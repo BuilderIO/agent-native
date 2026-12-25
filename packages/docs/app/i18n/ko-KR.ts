@@ -466,6 +466,36 @@ const koKR = {
           "Command-I를 눌러 채팅을 여세요. 코드를 선택하고 Command-L을 누르면 채팅에 첨부됩니다. Command-E를 누르면 편집기와 Agents 창 사이를 전환합니다. 화면에 보이는 프로젝트는 가상의 예시입니다.",
         alt: "어둡고 간결한 레이아웃의 편집기에 tide-clock이라는 가상의 프로젝트가 열려 있습니다. 왼쪽에 파일 목록, 가운데에 tide.ts, 오른쪽에 빈 채팅이 있습니다.",
       },
+      "vscode-code-move": {
+        intro:
+          "다른 파일로 옮긴 코드는 큰 삭제와 큰 추가처럼 보입니다. 새 자리로 미끄러지듯 이동하는 모습을 본 다음 남은 부분을 읽으세요.",
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
+        task: "다른 파일로 옮겨진 코드 검토하기",
+        workflow:
+          "여러 파일이 있는 변경 내용을 열고 Option-F7을 누르세요. 옮겨진 줄은 두 파일에서 각각 한 줄로 접힙니다. 파일 이름을 클릭하면 반대쪽으로 이동합니다. 함께 수정된 줄은 계속 보입니다.",
+        alt: "클래스가 별도 파일로 옮겨진 VS Code 비교 화면입니다. 코드 블록이 이전 파일에서 새 파일로 미끄러지듯 이동하고, 어디에서 왔는지 알려 주는 한 줄로 접힙니다. 그런 다음 줄들이 돌아옵니다.",
+      },
+      "vscode-pr-map": {
+        intro:
+          "풀 리퀘스트를 열면 변경된 모든 파일이 폴더별 타일로 표시됩니다. 변경이 클수록 타일도 커집니다.",
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git이 필요합니다. 비공개 풀 리퀘스트는 주소로 열 수 없습니다. 이 경우 Mac에서 브랜치를 비교하세요.",
+        task: "큰 풀 리퀘스트 한눈에 파악하기",
+        workflow:
+          "명령 팔레트에서 Pull Request Map: Open Comparison을 선택하고 공개 풀 리퀘스트의 주소를 붙여 넣으세요. Control-Command-M을 누르면 지도가 나타납니다. 타일을 클릭하면 변경 내용이 열리고, Option-Command-R을 누르면 파일이 검토됨으로 표시됩니다.",
+        alt: "VS Code 풀 리퀘스트에서 변경된 파일 192개가 폴더별로 지도에 놓여 있습니다. throwIfCanceled라는 이름이 선택되어 이를 사용하는 파일만 밝게 남습니다. 그중 하나가 변경 내용으로 열린 뒤 다시 지도로 돌아갑니다.",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "쌓인 풀 리퀘스트를 하나의 변경 내용으로 보고, 각각 무엇을 바꿨는지도 따로 살펴보세요.",
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git이 필요합니다. 비공개 풀 리퀘스트는 주소로 열 수 없습니다. 이 경우 Mac에서 브랜치를 비교하세요.",
+        task: "서로 이어지는 풀 리퀘스트 검토하기",
+        workflow:
+          "명령 팔레트에서 Git: Peel the Stack을 선택하고 스택에 속한 공개 풀 리퀘스트의 주소를 붙여 넣으세요. Enter를 누르면 합쳐진 변경 내용이 나타납니다. 번호를 오른쪽으로 당긴 뒤 아래로 드래그하면 풀 리퀘스트를 하나씩 볼 수 있습니다.",
+        alt: "PyTorch 풀 리퀘스트 21개의 목록이 하나의 합쳐진 변경 내용으로 접힙니다. 포인터가 첫 번호를 꺼내 아래로 움직이면 풀 리퀘스트가 하나씩 표시됩니다. 그런 다음 목록이 다시 열립니다.",
+      },
       "vscode-canvas": {
         requires:
           "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
@@ -682,12 +712,15 @@ const koKR = {
       "jspaint-mirror-brush": "미러 브러시",
       "jspaint-tile-preview": "타일 미리보기",
       "deckcraft-estimate-pacing": "발표 시간 예상",
+      "vscode-code-move": "코드 이동 보기",
       "vscode-canvas": "캔버스",
       "deckcraft-flag-overflow": "넘친 텍스트 표시",
       "wordcraft-find-repeats": "중복 단락 찾기",
       "wordcraft-check-acronyms": "약어 확인",
       "vscode-live-component": "실시간 컴포넌트",
       "vscode-agent-workbench": "에이전트 작업 공간",
+      "vscode-pr-map": "풀 리퀘스트 지도",
+      "vscode-peel-stack": "스택 펼치기",
       "designcraft-size-cover": "표지 크기 계산",
       "designcraft-weigh-copies": "인쇄물 무게 계산",
       "cadcraft-total-paths": "경로 길이 합산",
@@ -795,6 +828,8 @@ const koKR = {
         "가운데 타일을 그리면서 매끄러운 패턴을 실시간 3x3 그리드로 미리 봅니다.",
       "deckcraft-estimate-pacing":
         "노트를 소리 내어 읽는 시간이 슬라이드에 정해진 시간보다 긴 슬라이드를 찾으세요.",
+      "vscode-code-move":
+        "옮겨진 코드가 새 파일로 이동하는 모습을 본 다음 남은 부분을 읽으세요.",
       "vscode-canvas":
         "열린 파일을 카드에서 편집하고 가져오기 관계를 연결선으로 확인하세요.",
       "deckcraft-flag-overflow":
@@ -806,6 +841,10 @@ const koKR = {
         "React 코드에서 숫자를 드래그하면 바로 아래에서 컴포넌트가 바뀝니다.",
       "vscode-agent-workbench":
         "코드 옆에 채팅을 두고, 어둡고 간결한 레이아웃 그대로 별도의 Agents 창으로 전환하세요.",
+      "vscode-pr-map":
+        "풀 리퀘스트의 모든 파일을 타일로 보고 변경 내용을 확대하세요.",
+      "vscode-peel-stack":
+        "쌓인 풀 리퀘스트를 하나의 변경 내용으로 읽고, 그중 하나를 꺼내 보세요.",
       "designcraft-size-cover":
         "무선 제본 책의 책등 너비, 접는 위치와 표지 전체 크기를 계산합니다.",
       "designcraft-weigh-copies":
@@ -1292,7 +1331,7 @@ const koKR = {
       stackedit: "실시간 미리보기로 Markdown 작성.",
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",
-      graphviz: "DOT 그래프 렌더링 및 내보내기.",
+      graphviz: "DOT 그래프를 렌더링하고 입력하면서 다이어그램을 확인하세요.",
       memos: "비공개 노트에 빠르게 메모하세요.",
       "open-webui": "연결한 AI 모델과 비공개 워크스페이스에서 대화하세요.",
       zen: "워크스페이스와 분할 보기를 갖춘 Firefox 기반 브라우저입니다.",

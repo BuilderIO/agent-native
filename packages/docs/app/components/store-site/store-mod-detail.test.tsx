@@ -184,6 +184,9 @@ it("says what a mod needs with its command and nothing when it has no such line"
     "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.";
   for (const [id, needs] of [
     ["vscode-canvas", line],
+    ["vscode-code-move", line],
+    ["vscode-pr-map", "Private pull requests don’t open from their address."],
+    ["vscode-peel-stack", "Compare the branches on your Mac instead."],
     [
       "vscode-live-component",
       line + " Works with React projects that use Vite.",

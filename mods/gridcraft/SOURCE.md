@@ -6,7 +6,7 @@ open-source [GridCraft](https://github.com/storytold/gridcraft) spreadsheet
 official ArtCraft product.
 
 GridCraft is dual-licensed under the MIT License or the Apache License, Version
-2.0 (`MIT OR Apache-2.0`). The local patch in this folder is licensed under
+2.0 (`MIT OR Apache-2.0`). The local patches in this folder are licensed under
 `MIT OR Apache-2.0` as well, and `mods/build.sh` builds and distributes the
 editor under the MIT License while retaining upstream `LICENSE-MIT`,
 `LICENSE-APACHE`, `NOTICE`, `LICENSE-brand.txt`, `ATTRIBUTION.md`, and the
@@ -15,7 +15,12 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Upstream app: https://github.com/storytold/gridcraft
 - Pinned release: `v0.20.0`
 - Pinned revision: `fc9fd456b70041e7beced6d295085b83349c3ea3`
-- Base patch: `001-total-row-refuse-occupied.patch`
+- Base patches:
+  - `001-total-row-refuse-occupied.patch`
+  - `002-hidden-unsaved-workbook-notice.patch`
+  - `003-web-save-clear-dirty-and-title.patch`
+  - `004-warn-before-saving-without-macros.patch`
+  - `005-report-unsaved-macro-drafts.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -46,3 +51,88 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Includes upstream's four refusal tests plus tests for merged cells, preserved
   fill formatting, table resize refusals and same-row renames, escaped column
   names, narrow/re-widen cycles, Undo/Redo, and XLSX save/reopen.
+
+## What `002-hidden-unsaved-workbook-notice.patch` changes
+
+- In single-window views such as the web build, opening or creating a workbook
+  (Open, New, templates, or dropped files) keeps any previous unsaved workbook
+  open in the session behind the newly shown workbook. This patch shows a
+  persistent, dismissible message bar under the ribbon noting the hidden
+  unsaved workbook (and any additional unsaved workbooks behind it) with a
+  **Show** button that switches directly back to it.
+- Keeps **Show** and **Dismiss** visible in narrow panes by shortening long
+  workbook names with `…` while showing the full sentence on hover.
+- Keeps open-time file warnings (such as VBA macro notices) in their own bar so
+  neither bar erases the other.
+- Leaves untouched blank workbooks, clean workbooks, and native multi-window
+  desktop builds unchanged.
+- Dismissing the bar leaves the hidden workbook open in **View > Switch
+  Windows** and still counted by unsaved-changes quit checks.
+- Includes unit tests covering Open, New, templates, dropped files, multiple
+  hidden unsaved workbooks (singular and plural sentences), long filenames in
+  narrow panes, untouched blank workbooks, coexistence with open-time warnings,
+  dismissal, and quit checks.
+
+## What `003-web-save-clear-dirty-and-title.patch` changes
+
+- Updates the saved baseline (`doc.saved`) and displayed title in the web build
+  only after a Save or Save As actually completes (reported by Desktop's
+  `agentNative.download` completion event or by `showSaveFilePicker`). On
+  completion, unconditionally records the exact `Arc<Workbook>` snapshot that
+  was written to disk as `doc.saved` without modifying `doc.wb`, so `is_dirty()`
+  is `false` only when the current screen matches what was written (including
+  when the user edits or undoes before completion arrives).
+- Tracks the single open web save by request ID, document UID, written
+  snapshot, and monotonic start time (`OpenWebSave`). A second Save while one
+  is open shows `"Finish the open save first."` until the open save finishes,
+  aborts, or expires after 15 minutes (`"The save didn't finish in time, so the
+workbook is still unsaved."`). Outcomes only apply when their request ID
+  matches the open save; late or old-ID answers are ignored. If the
+  `agentNative.download` listener cannot be installed, no lock is taken and
+  saving falls back to an ordinary browser download.
+- Prevents `file.close`, `window.close`, and app Quit (`close_decision` /
+  `request_quit`) from treating a workbook with an open web save as clean
+  (including Save -> Edit -> Save -> Undo before completion): waits with
+  `"Waiting for the save to finish…"` and re-checks all workbooks once the save
+  settles before closing or asking. Choosing **Don't Save** drops the open save
+  record immediately.
+- When a hidden workbook's save completes while other hidden workbooks are
+  still unsaved, rebuilds the hidden-unsaved bar for the next unsaved workbook
+  instead of clearing it.
+- Uses the same full-fidelity format rule as native `file.save`
+  (`FileKind::Xlsx | FileKind::Json`): exports and copies (`CSV`, `HTML`,
+  `PDF`) never clear the dirty flag or change the title.
+- Ignores cancelled or interrupted downloads and rejects any saved name
+  containing path separators or control characters. When an older host reports
+  completion without a file name, records the saved baseline while keeping the
+  existing title.
+- Keeps the grid widget's focus ID stable per viewport when top notice bars
+  appear or disappear so the next keyboard shortcut after `Cmd+N` / `Cmd+O` is
+  never dropped.
+- Leaves host mode (`?host=parent` / `data-host="page"`) unchanged.
+- Includes unit tests covering completed saves with and without a chosen file
+  name, Save -> Edit -> Save -> Undo-before-complete -> Redo/branching Undo,
+  15-minute timeout + late/old-ID rejection, missing-listener plain download,
+  Close/Quit waiting and re-checking during an open save + Don't Save dropping
+  the open record, moving the hidden-unsaved bar to the next unsaved workbook,
+  single-open-save refusal and cancel recovery, exports, rejected path-like
+  names, `DownloadBridge` URL/state matching, 80 generated 12-step sequences
+  (with time passage, timeout, late answers, and Close/Quit) verifying
+  `is_dirty() == (screen != disk)`, and real `Cmd+N`, `Cmd+O`, and File-tab
+  keytip (`F10, F, N`) keyboard events.
+
+## What `004-warn-before-saving-without-macros.patch` changes
+
+- Before web Save or Save As creates an `.xlsx` copy, asks whether to continue
+  if the workbook contains a VBA project. The `.xlsm` extension alone does
+  not trigger the warning.
+- Cancel leaves edits unsaved and opens no file picker. Continue uses the
+  existing save flow for this copy only. The original workbook stays intact.
+
+## What `005-report-unsaved-macro-drafts.patch` changes
+
+- `window.list` reports an unsaved macro draft as an edit in every window of
+  the workbook that owns it, including hidden windows. Desktop can then ask
+  before quitting even when another workbook is in front.
+- Discarding the draft clears its warning. Applying it leaves the workbook
+  marked as edited until the workbook is saved.

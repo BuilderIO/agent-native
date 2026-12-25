@@ -250,9 +250,11 @@ export const codeServer: AppGuide = {
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",
     ],
-    [
-      "Pictures: The Vertical Tabs mod puts your open files in a searchable sidebar, grouped by which side of the window they’re on.",
-    ],
+  ],
+  credits: [
+    {
+      text: "Pictures: The Vertical Tabs mod puts your open files in a searchable sidebar, grouped by which side of the window they’re on.",
+    },
   ],
   original: "vs-code",
   studies: {},

@@ -479,6 +479,36 @@ const enUS = {
           "Press Command-I to open chat. Select code and press Command-L to attach it. Press Command-E to switch between the editor and the Agents window. The project shown is made up.",
         alt: "The editor in a compact dark layout with a made-up project called tide-clock. Files are on the left, tide.ts is in the middle and an empty chat is on the right.",
       },
+      "vscode-code-move": {
+        intro:
+          "Code that moved to another file looks like a big deletion and a big addition. Watch it slide to its new place, then read what’s left.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
+        task: "Review code that moved between files",
+        workflow:
+          "Open a diff with several files and press Option-F7. The moved lines fold into a row in both files. Click a file name to go to the other end. Lines that were also edited stay visible.",
+        alt: "A VS Code comparison where a class moved to its own file. The block slides from the old file to the new one and folds into a row that says where it came from. Then the lines come back.",
+      },
+      "vscode-pr-map": {
+        intro:
+          "Open a pull request and see every changed file as a tile, grouped by folder. Bigger changes get bigger tiles.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, and Git. Private pull requests don’t open from their address. Compare the branches on your Mac instead.",
+        task: "Find your way through a large pull request",
+        workflow:
+          "Choose Pull Request Map: Open Comparison in the Command Palette and paste the address of a public pull request. Press Control-Command-M to see the map. Click a tile to open its diff, then press Option-Command-R to mark the file reviewed.",
+        alt: "A map of the 192 changed files in a VS Code pull request, grouped by folder. The name throwIfCanceled is chosen and the files that use it stay bright. One of them opens as a diff, then the map returns.",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "See a stack of pull requests as one diff, then look at what each one changed by itself.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, and Git. Private pull requests don’t open from their address. Compare the branches on your Mac instead.",
+        task: "Review pull requests that build on each other",
+        workflow:
+          "Choose Git: Peel the Stack in the Command Palette and paste the address of a public pull request from the stack. Press Enter for the combined diff. Pull a number to the right and drag down to go through the pull requests one at a time.",
+        alt: "A list of 21 PyTorch pull requests folds into one combined diff. The pointer pulls out the first number and moves down, and the diff shows one pull request at a time. Then the list opens again.",
+      },
       "vscode-canvas": {
         requires:
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
@@ -696,12 +726,15 @@ const enUS = {
       "jspaint-mirror-brush": "Mirror brush",
       "jspaint-tile-preview": "Tile preview",
       "deckcraft-estimate-pacing": "Estimate pacing",
+      "vscode-code-move": "Watch Code Move",
       "vscode-canvas": "Canvas",
       "deckcraft-flag-overflow": "Flag overflow",
       "wordcraft-find-repeats": "Find repeats",
       "wordcraft-check-acronyms": "Check acronyms",
       "vscode-live-component": "Live Component",
       "vscode-agent-workbench": "Agent Workbench",
+      "vscode-pr-map": "Pull Request Map",
+      "vscode-peel-stack": "Peel the Stack",
       "designcraft-size-cover": "Size cover",
       "designcraft-weigh-copies": "Weigh copies",
       "cadcraft-total-paths": "Total paths",
@@ -809,6 +842,8 @@ const enUS = {
         "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
       "deckcraft-estimate-pacing":
         "Find slides whose notes take longer to read aloud than the slide allows.",
+      "vscode-code-move":
+        "Watch moved code travel to its new file, then read what’s left.",
       "vscode-canvas": "Edit open files on cards connected by their imports.",
       "deckcraft-flag-overflow":
         "Jump to text boxes that still spill past their edges after auto-fit.",
@@ -820,6 +855,10 @@ const enUS = {
         "Drag a number in React code and watch the component change just below it.",
       "vscode-agent-workbench":
         "Keep chat beside your code and switch to a separate Agents window in a compact dark layout.",
+      "vscode-pr-map":
+        "See every file in a pull request as a tile and zoom into its diff.",
+      "vscode-peel-stack":
+        "Read a stack of pull requests as one diff, then pull out any one of them.",
       "designcraft-size-cover":
         "Calculate the spine, folds and full cover size for a perfect-bound book.",
       "designcraft-weigh-copies":
@@ -1300,7 +1339,7 @@ const enUS = {
       stackedit: "Write Markdown with a live preview.",
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",
-      graphviz: "Render DOT graphs and export diagrams.",
+      graphviz: "Render DOT graphs and see the diagram as you type.",
       memos: "Capture quick notes in a private notebook.",
       "open-webui": "Chat with AI models you connect, in a private workspace.",
       zen: "A Firefox-based browser with workspaces and split views.",

@@ -30,6 +30,7 @@ export const univer: AppGuide = {
       "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The Agent-Native version does save your sheet, but only on that computer.",
     ],
   },
+  opensWithClip: true,
   slides: [],
   headline: "Will Univer Sheets feel familiar after Excel?",
   body: "For a list or a budget, **the free edition includes a formula engine, sorting and filters**. You can also add comments and use color rules to highlight cells.",
@@ -128,7 +129,11 @@ export const univer: AppGuide = {
     [
       "Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.",
     ],
-    ["Excel picture: This is Microsoft’s own Project Planner template."],
+  ],
+  credits: [
+    {
+      text: "Excel picture: This is Microsoft’s own Project Planner template.",
+    },
   ],
   original: "excel",
   studies: {},

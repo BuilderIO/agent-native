@@ -479,6 +479,36 @@ const deDE = {
           "Öffne den Chat mit Command-I. Markiere Code und hänge ihn mit Command-L an. Mit Command-E wechselst du zwischen dem Editor und dem Fenster „Agents“. Das gezeigte Projekt ist erfunden.",
         alt: "Der Editor im kompakten dunklen Layout mit einem erfundenen Projekt namens tide-clock. Links stehen die Dateien, in der Mitte tide.ts und rechts ein leerer Chat.",
       },
+      "vscode-code-move": {
+        intro:
+          "Code, der in eine andere Datei gewandert ist, sieht wie eine große Löschung und eine große Ergänzung aus. Sieh zu, wie er an seinen neuen Platz gleitet, und lies dann, was übrig bleibt.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
+        task: "Code prüfen, der in eine andere Datei gewandert ist",
+        workflow:
+          "Öffne einen Diff mit mehreren Dateien und drücke Option-F7. Die verschobenen Zeilen klappen in beiden Dateien zu einer Zeile zusammen. Klicke auf einen Dateinamen, um zum anderen Ende zu springen. Zeilen, die zusätzlich bearbeitet wurden, bleiben sichtbar.",
+        alt: "Ein Vergleich in VS Code, bei dem eine Klasse in eine eigene Datei gewandert ist. Der Block gleitet von der alten in die neue Datei und klappt zu einer Zeile zusammen, die seine Herkunft nennt. Danach erscheinen die Zeilen wieder.",
+      },
+      "vscode-pr-map": {
+        intro:
+          "Öffne einen Pull Request und sieh jede geänderte Datei als Kachel, nach Ordnern gruppiert. Größere Änderungen bekommen größere Kacheln.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
+        task: "Dich in einem großen Pull Request zurechtfinden",
+        workflow:
+          "Wähle in der Befehlspalette „Pull Request Map: Open Comparison“ und füge die Adresse eines öffentlichen Pull Requests ein. Mit Control-Command-M siehst du die Karte. Klicke auf eine Kachel, um ihren Diff zu öffnen, und markiere die Datei mit Option-Command-R als geprüft.",
+        alt: "Eine Karte der 192 geänderten Dateien eines Pull Requests von VS Code, nach Ordnern gruppiert. Der Name throwIfCanceled ist ausgewählt, und die Dateien, die ihn verwenden, bleiben hell. Eine davon öffnet sich als Diff, danach erscheint wieder die Karte.",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "Sieh einen Stapel von Pull Requests als einen einzigen Diff und dann, was jeder für sich geändert hat.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
+        task: "Pull Requests prüfen, die aufeinander aufbauen",
+        workflow:
+          "Wähle in der Befehlspalette „Git: Peel the Stack“ und füge die Adresse eines öffentlichen Pull Requests aus dem Stapel ein. Mit der Eingabetaste öffnest du den gemeinsamen Diff. Zieh eine Nummer nach rechts und dann nach unten, um die Pull Requests einzeln durchzugehen.",
+        alt: "Eine Liste mit 21 Pull Requests von PyTorch klappt zu einem gemeinsamen Diff zusammen. Der Zeiger zieht die erste Nummer heraus und wandert nach unten, dabei zeigt der Diff jeweils einen Pull Request. Danach öffnet sich wieder die Liste.",
+      },
       "vscode-canvas": {
         requires:
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
@@ -696,12 +726,15 @@ const deDE = {
       "jspaint-mirror-brush": "Spiegelpinsel",
       "jspaint-tile-preview": "Kachelvorschau",
       "deckcraft-estimate-pacing": "Redezeit schätzen",
+      "vscode-code-move": "Code beim Umzug zusehen",
       "vscode-canvas": "Arbeitsfläche",
       "deckcraft-flag-overflow": "Textüberlauf markieren",
       "wordcraft-find-repeats": "Wiederholungen finden",
       "wordcraft-check-acronyms": "Akronyme prüfen",
       "vscode-live-component": "Live-Komponente",
       "vscode-agent-workbench": "Arbeitsbereich für Agenten",
+      "vscode-pr-map": "Pull-Request-Karte",
+      "vscode-peel-stack": "Stapel auffächern",
       "designcraft-size-cover": "Umschlag berechnen",
       "designcraft-weigh-copies": "Exemplare wiegen",
       "cadcraft-total-paths": "Pfadlängen summieren",
@@ -810,6 +843,8 @@ const deDE = {
         "Prüfe nahtlose Muster live in einem 3x3-Raster, während du die mittlere Kachel bemalst.",
       "deckcraft-estimate-pacing":
         "Finde Folien, bei denen das Vorlesen der Notizen länger dauert als die vorgesehene Anzeigezeit.",
+      "vscode-code-move":
+        "Sieh verschobenem Code auf dem Weg in seine neue Datei zu und lies dann, was übrig bleibt.",
       "vscode-canvas":
         "Bearbeite offene Dateien auf Karten, die über ihre Importe verbunden sind.",
       "deckcraft-flag-overflow":
@@ -822,6 +857,10 @@ const deDE = {
         "Zieh an einer Zahl im React-Code und sieh direkt darunter, wie sich die Komponente verändert.",
       "vscode-agent-workbench":
         "Chatte neben deinem Code und wechsle im kompakten dunklen Layout zum eigenen Fenster „Agents“.",
+      "vscode-pr-map":
+        "Sieh jede Datei eines Pull Requests als Kachel und zoome in ihren Diff.",
+      "vscode-peel-stack":
+        "Lies einen Stapel von Pull Requests als einen Diff und zieh dann einen einzelnen heraus.",
       "designcraft-size-cover":
         "Berechne Rückenbreite, Falzpositionen und Umschlaggröße für ein klebegebundenes Buch.",
       "designcraft-weigh-copies":
@@ -1326,7 +1365,8 @@ const deDE = {
       stackedit: "Schreibe Markdown mit Live-Vorschau.",
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",
-      graphviz: "Visualisiere DOT-Graphen und exportiere Diagramme.",
+      graphviz:
+        "Visualisiere DOT-Graphen und sieh das Diagramm schon beim Tippen.",
       memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
       "open-webui":
         "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",

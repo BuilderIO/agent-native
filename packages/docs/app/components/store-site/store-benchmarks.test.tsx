@@ -40,6 +40,21 @@ async function showGuide(slug: string) {
   return show(<StoreAlternatives page={page} />);
 }
 
+it("keeps the CapCut pair out of the benchmark overview and its timing comparisons", () => {
+  const rows = benchmarkRows();
+  expect(rows.find(({ id }) => id === "shotcut")).toMatchObject({
+    slug: "premiere-pro",
+    performance: null,
+  });
+  expect(
+    rows.filter((row) => row.slug === "capcut" && row.performance !== null),
+  ).toEqual([]);
+  const view = show(<StoreBenchmarks rows={rows} />);
+  expect(view.container.textContent).not.toMatch(
+    /We timed opening|4\.94 seconds in Shotcut/,
+  );
+});
+
 // oracle-change: Every ranked app links to its own review, or to its row in the guide.
 it.each([390, 1440])(
   "links each bar and row directly to its study at %ipx",

@@ -8,7 +8,7 @@ export const gradeReasons: Partial<
     "Ableton Live": {
       Performance: {
         sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
+          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
         status: "Can't test yet",
       },
     },
@@ -42,7 +42,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
+          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -75,7 +75,7 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Performance: {
         sentence:
-          "We added ONLYOFFICE on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed ONLYOFFICE against Acrobat, because we didn’t finish checking whether merging and organizing pages could be timed the same way.",
         status: "Not tested",
       },
     },
@@ -161,7 +161,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added Umami on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed Umami, because we don’t have an Amplitude account with the same events to compare it with.",
         status: "Not tested",
       },
       "User feedback": {
@@ -180,7 +180,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
+          "We haven’t timed AFFiNE here, because our Apple Notes test ended without a speed grade.",
         status: "Can't test yet",
       },
     },
@@ -207,8 +207,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
-        status: "Can't test yet",
+          "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
+        status: "Not graded",
       },
     },
     Memos: {
@@ -219,8 +219,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
-        status: "Can't test yet",
+          "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -321,14 +321,14 @@ export const gradeReasons: Partial<
     LibreCAD: {
       Performance: {
         sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
     "QCAD Community": {
       Performance: {
         sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
@@ -357,11 +357,6 @@ export const gradeReasons: Partial<
           "We couldn’t confirm whether CapCut can exchange editable timelines with other editors, and the answer could change its grade.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
-      },
     },
     Concat: {
       Compatibility: {
@@ -370,9 +365,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
+        sentence: "We didn’t time Concat in the CapCut and Shotcut test.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -387,9 +381,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
+        sentence: "We didn’t time FilmCraft in the CapCut and Shotcut test.",
+        status: "Not tested",
       },
     },
     Kdenlive: {
@@ -399,16 +392,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
-      },
-    },
-    Shotcut: {
-      Performance: {
-        sentence:
-          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
-        status: "Not graded",
+        sentence: "We didn’t time Kdenlive in the CapCut and Shotcut test.",
+        status: "Not tested",
       },
     },
   },
@@ -445,7 +430,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added Jan on December 24, 2026, and haven’t timed it yet.",
+          "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
         status: "Not tested",
       },
       "User feedback": {
@@ -638,7 +623,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added ChartDB on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed ChartDB. dbdiagram.io didn’t show our whole 41-table diagram, so we couldn’t check that both apps had finished the same picture.",
         status: "Not tested",
       },
       "User feedback": {
@@ -686,7 +671,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added Nextcloud on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed Nextcloud, because a sync time would mostly measure the servers and the internet connection.",
         status: "Not tested",
       },
       "User feedback": {
@@ -797,15 +782,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed enough shared jobs in these apps for a speed grade yet.",
-        status: "Not tested",
+          "FilmCraft gets no speed grade. Its web edition stopped working twice with 4K files while we prepared the test.",
+        status: "Not graded",
       },
     },
     "Final Cut Pro": {
       Performance: {
         sentence:
-          "We haven’t timed enough shared jobs in these apps for a speed grade yet.",
-        status: "Not tested",
+          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
+        status: "Not graded",
       },
     },
     Kdenlive: {
@@ -816,14 +801,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed enough shared jobs in these apps for a speed grade yet.",
-        status: "Not tested",
+          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
+        status: "Not graded",
       },
     },
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+          "In this comparison, only the export met our rules for a shared job. A speed grade needs at least three shared jobs. We graded Shotcut’s speed separately in our CapCut comparison.",
         status: "Not graded",
       },
     },
@@ -866,7 +851,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added muCommander on December 24, 2026, and haven’t timed it yet.",
+          "We didn’t time muCommander against Finder. Both Macs failed our steadiness check before that comparison began.",
         status: "Not tested",
       },
       "User feedback": {
@@ -934,7 +919,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added Thunderbird on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed Thunderbird, because we have no test mailbox with the same mail in all the apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -959,12 +944,12 @@ export const gradeReasons: Partial<
       Features: {
         sentence:
           "We couldn’t verify enough features to grade Agent-Native Calendar, including booking reminders and checks for conflicts across calendars.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Overall: {
         sentence:
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -980,7 +965,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -996,11 +981,11 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a move to Thunderbird.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       Performance: {
         sentence:
-          "We added Thunderbird on December 24, 2026, and haven’t timed it yet.",
+          "We only tried Thunderbird on Linux, so we couldn’t compare it fairly with Google Calendar on a Mac.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1037,13 +1022,12 @@ export const gradeReasons: Partial<
     "GenOffice Docs": {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
-        status: "Not tested",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these editors against Google Docs.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -1054,8 +1038,8 @@ export const gradeReasons: Partial<
     "Google Docs": {
       Compatibility: {
         sentence:
-          "We haven’t checked enough Word files exported from Google Docs to tell whether formatting and edits survive when they return.",
-        status: "Can't test yet",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -1065,43 +1049,41 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
     },
     "LibreOffice Writer": {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
-        status: "Not tested",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these editors against Google Docs.",
+        status: "Not tested",
       },
     },
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
-        status: "Not tested",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these editors against Google Docs.",
+        status: "Not tested",
       },
     },
     WordCraft: {
       Compatibility: {
         sentence:
-          "We didn’t reopen the edited documents in Google Docs to check how they looked.",
-        status: "Not tested",
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
           "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
     },
   },
@@ -1138,12 +1120,12 @@ export const gradeReasons: Partial<
     "Ente Photos": {
       Compatibility: {
         sentence:
-          "We added Ente Photos on December 24, 2026, and haven’t tested moving photos from Google Photos to Ente Photos yet.",
+          "We didn’t test moving photos from Google Photos to Ente Photos.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We added Ente Photos on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed Ente Photos, because we don’t have the same photo library set up in both apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1157,7 +1139,7 @@ export const gradeReasons: Partial<
     "Google Sheets": {
       Compatibility: {
         sentence:
-          "We haven’t tested whether Google Sheets keeps number formatting when it reopens its own Excel exports.",
+          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
       Development: {
@@ -1174,7 +1156,7 @@ export const gradeReasons: Partial<
     GridCraft: {
       Compatibility: {
         sentence:
-          "We removed our file test because of a problem with how we set up the browser, so GridCraft has no count here for now.",
+          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
     },
@@ -1219,8 +1201,7 @@ export const gradeReasons: Partial<
   "alternatives/indesign": {
     "Adobe InDesign": {
       Performance: {
-        sentence:
-          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1231,8 +1212,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1270,8 +1250,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
-        status: "Not tested",
+          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
+        status: "Not graded",
       },
     },
     darktable: {
@@ -1282,8 +1262,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added darktable on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
+          "We couldn’t grade darktable’s speed because we couldn’t rule out that our own checks slowed it down.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -1463,7 +1443,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added Hermes Agent on December 24, 2026, and haven’t timed it yet.",
+          "Manus and Hermes Agent can take different steps each time they tackle a task. How long they take also depends on the AI models they use.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1521,7 +1501,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added InvokeAI on December 24, 2026, and haven’t timed it yet.",
+          "Midjourney makes pictures on its own servers and InvokeAI on your computer, so a time would mostly compare the machines and the models.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1636,8 +1616,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
+          "We haven’t timed Excalidraw against OmniGraffle, because Excalidraw couldn’t open OmniGraffle’s files as shapes we could edit.",
+        status: "Not tested",
       },
     },
     "Graphviz Online": {
@@ -1781,7 +1761,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added Thunderbird on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed Thunderbird against Outlook, because we don’t have a separate Microsoft mailbox for testing.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1885,7 +1865,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "PhotoCraft wasn’t part of our Pixelmator Pro speed test.",
         status: "Not tested",
       },
     },
@@ -1905,8 +1885,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't verified a third task we can time fairly on the same presentation across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -1922,14 +1902,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't verified a third task we can time fairly on the same presentation across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+        status: "Not graded",
       },
     },
     "Open Slide": {
       Performance: {
         sentence:
-          "We haven't verified a third task we can time fairly on the same presentation across these apps.",
+          "We haven’t timed Open Slide here, because it can’t open PowerPoint files.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1948,8 +1928,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t finished timing these video editors on the same project.",
-        status: "Not tested",
+          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
     Kdenlive: {
@@ -1959,8 +1939,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We haven’t finished timing these video editors on the same project.",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
         status: "Not tested",
       },
     },
@@ -1972,14 +1951,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t finished timing these video editors on the same project.",
-        status: "Not tested",
+          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+          "We left Shotcut out of a separate speed test after it quit twice during setup while opening the second project.",
         status: "Not graded",
       },
     },
@@ -2209,7 +2188,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added Thunderbird on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed Thunderbird against Superhuman, because we don’t have a paid Superhuman account for testing.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2328,7 +2307,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added AFFiNE on December 24, 2026, and haven’t timed it yet.",
+          "We haven’t timed AFFiNE, because its import list has no entry for tldraw boards.",
         status: "Not tested",
       },
     },
@@ -2463,7 +2442,8 @@ export const gradeReasons: Partial<
   "alternatives/word": {
     "GenOffice Docs": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2595,12 +2575,12 @@ export const gradeReasons: Partial<
       Features: {
         sentence:
           "We couldn’t verify enough features to grade Agent-Native Calendar, including booking reminders and checks for conflicts across calendars.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Overall: {
         sentence:
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these apps.",
@@ -2616,7 +2596,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -2764,9 +2744,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed Concat against CapCut.",
+        status: "Not tested",
       },
     },
     Concat: {
@@ -2776,9 +2755,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed Concat against CapCut.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2812,8 +2790,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't verified a third task we can time fairly on the same presentation across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2829,16 +2807,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't verified a third task we can time fairly on the same presentation across these apps.",
-        status: "Can't test yet",
+          "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably.",
+        status: "Not graded",
       },
     },
   },
   "reviews/designcraft": {
     "Adobe InDesign": {
       Performance: {
-        sentence:
-          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2849,8 +2826,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We haven't timed opening, editing and exporting the same booklet in InDesign and DesignCraft yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2991,8 +2967,8 @@ export const gradeReasons: Partial<
     FilmCraft: {
       Performance: {
         sentence:
-          "We haven’t finished timing these video editors on the same project.",
-        status: "Not tested",
+          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
     "Premiere Pro": {
@@ -3003,8 +2979,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t finished timing these video editors on the same project.",
-        status: "Not tested",
+          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
   },
@@ -3185,8 +3161,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We haven’t finished timing these video editors on the same project.",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
         status: "Not tested",
       },
     },
@@ -3197,8 +3172,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We haven’t finished timing these video editors on the same project.",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
         status: "Not tested",
       },
     },
@@ -3207,14 +3181,14 @@ export const gradeReasons: Partial<
     LibreCAD: {
       Performance: {
         sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
     AutoCAD: {
       Performance: {
         sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+          "We didn’t time AutoCAD against LibreCAD because LibreCAD’s Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
@@ -3228,7 +3202,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
+          "We didn’t time Lightroom against LightCraft because LightCraft’s web edition (0.23.0) stopped while exporting raw photos before the timed test.",
         status: "Not tested",
       },
     },
@@ -3240,8 +3214,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
-        status: "Not tested",
+          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
+        status: "Not graded",
       },
     },
   },
@@ -3412,8 +3386,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
-        status: "Can't test yet",
+          "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
+        status: "Not graded",
       },
     },
     Memos: {
@@ -3424,8 +3398,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We didn’t have the same set of notes in each app to check that every search covered the whole collection.",
-        status: "Can't test yet",
+          "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -3652,7 +3626,7 @@ export const gradeReasons: Partial<
     "Ableton Live": {
       Performance: {
         sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
+          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
         status: "Can't test yet",
       },
     },
@@ -3664,7 +3638,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app.",
+          "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3709,14 +3683,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't verified a third task we can time fairly on the same presentation across these apps.",
-        status: "Can't test yet",
+          "In our PowerPoint trial, two of the three jobs were too quick to time reliably.",
+        status: "Not graded",
       },
     },
     "Open Slide": {
       Performance: {
         sentence:
-          "We haven’t verified a third task we can time fairly on the same presentation across these apps.",
+          "We haven’t timed Open Slide here, because it can’t open PowerPoint files.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -3796,14 +3770,14 @@ export const gradeReasons: Partial<
     "QCAD Community": {
       Performance: {
         sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
     AutoCAD: {
       Performance: {
         sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+          "We didn’t time AutoCAD against QCAD because QCAD’s download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
@@ -3847,15 +3821,14 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We haven’t finished timing these video editors on the same project.",
+        sentence: "We couldn’t finish a fair speed test of these apps.",
         status: "Not tested",
       },
     },
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+          "We left Shotcut out of a separate speed test after it quit twice during setup while opening the second project.",
         status: "Not graded",
       },
     },
@@ -3946,8 +3919,9 @@ export const gradeReasons: Partial<
   "reviews/stackedit": {
     StackEdit: {
       Performance: {
-        sentence: "We haven’t timed StackEdit and Typora on the same document.",
-        status: "Can't test yet",
+        sentence:
+          "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -3962,8 +3936,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed StackEdit and Typora on the same document.",
-        status: "Can't test yet",
+        sentence:
+          "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
+        status: "Not graded",
       },
     },
   },

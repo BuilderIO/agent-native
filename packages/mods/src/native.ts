@@ -6,13 +6,15 @@ import {
   realpathSync,
   existsSync,
   fstatSync,
+  lstatSync,
   mkdirSync,
+  readdirSync,
   openSync,
   readFileSync,
   rmSync,
   statfsSync,
 } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 
 import {
   atomic,
@@ -165,11 +167,80 @@ function privateHome(home: string) {
   };
 }
 
+// The pinned editor appends the first four version characters and "-main.sock".
+// macOS reserves one of sun_path's 104 bytes for the terminating NUL.
+function fitsCodeSocket(data: string) {
+  return Buffer.byteLength(join(data, "1.15-main.sock")) <= 103;
+}
+
+function codeDirectory(path: string, create = true) {
+  if (!lstatSync(path, { throwIfNoEntry: false })) {
+    if (!create) return false;
+    check(
+      realpathSync(dirname(path)) === dirname(path),
+      "Refusing to create a redirected app profile.",
+    );
+    mkdirSync(path, { mode: 0o700 });
+  }
+  check(
+    lstatSync(path).isDirectory() && realpathSync(path) === path,
+    "Refusing to use a redirected app profile: " + path,
+  );
+  return true;
+}
+
+// Called under the app lease. Store a choice, never an absolute path: a
+// relocated installation must keep using the same settings and backups.
+export function codeUserData(common: string) {
+  const parent = join(common, "agent-native");
+  const profile = join(parent, "vscode");
+  codeDirectory(parent);
+  codeDirectory(profile);
+  const regular = join(profile, "data");
+  const compact = join(common, "an-vscode");
+  const choice = join(profile, "user-data.json");
+  const saved = lstatSync(choice, { throwIfNoEntry: false })
+    ? json(choice, 64)
+    : undefined;
+  check(
+    saved === undefined || saved === "regular" || saved === "compact",
+    "Invalid My Code profile selection: " + choice,
+  );
+  const hasRegular = codeDirectory(regular, false);
+  const hasCompact = codeDirectory(compact, false);
+  const legacy = hasRegular && readdirSync(regular).length > 0;
+  // Setup can stop between creating the compact directory and saving the
+  // choice. An unused empty directory is harmless even after a regular reopen.
+  const occupied = hasCompact && readdirSync(compact).length > 0;
+  check(
+    (saved === "compact" ? hasCompact && !legacy : !occupied) &&
+      (saved !== "regular" || hasRegular),
+    "My Code is installed, but its profile location is ambiguous or missing. Preserve " +
+      regular +
+      " and " +
+      compact +
+      " before repairing the install.",
+  );
+  const short =
+    saved === "compact" || (!saved && !legacy && !fitsCodeSocket(regular));
+  const data = short ? compact : regular;
+  check(
+    fitsCodeSocket(data),
+    "My Code is installed, but its macOS socket path is too long. " +
+      (saved || legacy ? "Keep your existing profile at " + data + ". " : "") +
+      "Install a separate copy with --dir <shorter-parent>.",
+  );
+  codeDirectory(data);
+  if (!saved) save(choice, short ? "compact" : "regular");
+  return data;
+}
+
 export function codeLaunch(
   cwd: string,
   profile: string,
   executable: string,
   env: NodeJS.ProcessEnv,
+  data: string,
 ) {
   const test = env.AN_MOD_TEST_PROFILE === "1";
   if (test) {
@@ -188,7 +259,7 @@ export function codeLaunch(
     executable,
     cwd,
     "--user-data-dir",
-    join(profile, "data"),
+    data,
     "--extensions-dir",
     join(profile, "extensions"),
     "--shared-data-dir",
@@ -608,14 +679,7 @@ export function nativeLaunch(
   for (const key of Object.keys(env))
     if (/^(VSCODE_|CURSOR_)/.test(key)) delete env[key];
   const profile = join(common, "agent-native", id);
-  for (const folder of ["home", "data", "extensions", "shared"]) {
-    const path = join(profile, folder);
-    mkdirSync(path, { recursive: true });
-    check(
-      realpathSync(path) === path,
-      "Refusing to use a redirected app profile.",
-    );
-  }
+  codeDirectory(join(common, "agent-native"));
   const name = codeIdentity.nameLong;
   const bundle = join(cwd, ".build/electron", name + ".app", "Contents");
   const executable = join(bundle, "MacOS", codeIdentity.nameShort);
@@ -625,6 +689,11 @@ export function nativeLaunch(
     existsSync(join(cwd, "out/main.js")) &&
     existsSync(join(cwd, "node_modules"));
   return withLease(common, () => {
+    const data = codeUserData(common);
+    const folders = ["home", "extensions", "shared", "built"].map((name) =>
+      join(profile, name),
+    );
+    for (const path of folders) codeDirectory(path);
     if (!existsSync(marker) || !ready()) {
       checkCodeProduct(cwd, true);
       rmSync(marker, { force: true });
@@ -656,7 +725,10 @@ export function nativeLaunch(
         (!info.CFBundleDisplayName || info.CFBundleDisplayName === name),
       "Refusing to open My Code. The built app has a different name or bundle ID.",
     );
+    // A build can take minutes. Recheck the paths before passing them to Electron.
+    for (const path of [data, ...folders])
+      check(codeDirectory(path, false), "My Code profile disappeared: " + path);
     if (!existsSync(marker)) save(marker, true);
-    return codeLaunch(cwd, profile, executable, env);
+    return codeLaunch(cwd, profile, executable, env, data);
   });
 }

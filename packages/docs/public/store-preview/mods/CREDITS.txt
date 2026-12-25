@@ -476,3 +476,8 @@ photocraft-smooth-brush-before.webp
   of Congress, Prints and Photographs Division. "No known restrictions on
   publication."
   https://www.loc.gov/item/2011630359/
+
+univer-split-rows.mp4
+univer-split-rows-result.webp
+univer-split-rows-result-800.webp
+  Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.

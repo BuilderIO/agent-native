@@ -240,6 +240,15 @@ const siteClips: Record<string, ModClip> = {
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
     },
   },
+  "univer-split-rows": {
+    src: "/store-preview/mods/univer-split-rows.mp4?v=b61c3b32d5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/univer-split-rows-result.webp?v=0ff2fc2add",
+      alt: "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
+    },
+  },
   "vscode-agent-workbench": {
     src: "/store-preview/mods/vscode-agent-workbench.mp4?v=4d29896a09",
     width: 1280,
@@ -408,6 +417,9 @@ export const mods = [
     height: 1570,
   },
   { id: "vscode-agent-workbench", app: "vscode", width: 1440, height: 900 },
+  { id: "vscode-code-move", app: "vscode", width: 1280, height: 800 },
+  { id: "vscode-pr-map", app: "vscode", width: 1280, height: 800 },
+  { id: "vscode-peel-stack", app: "vscode", width: 1280, height: 766 },
   { id: "figcraft-explode-layers", app: "figcraft", width: 2720, height: 1700 },
   {
     id: "figcraft-stress-test-text",
@@ -1193,6 +1205,9 @@ export const illustratedMods = [
   "vscode-canvas",
   "vscode-live-component",
   "vscode-agent-workbench",
+  "vscode-code-move",
+  "vscode-pr-map",
+  "vscode-peel-stack",
   "ghostty-tag-agent",
   "zed-test-screenshot",
   "photocraft-darkroom",

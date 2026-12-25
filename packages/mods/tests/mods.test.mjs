@@ -30,8 +30,13 @@ import { job } from "../src/updates.ts";
 const cli = resolve("src/cli.ts");
 const git = (cwd, ...args) =>
   execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
-function setup(t, runnable = false, files = {}) {
-  const home = realpathSync(mkdtempSync(join(tmpdir(), "an-mods-")));
+function setup(
+  t,
+  runnable = false,
+  files = {},
+  prefix = join(tmpdir(), "an-mods-"),
+) {
+  const home = realpathSync(mkdtempSync(prefix));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const repo = join(home, "fixture");
   mkdirSync(repo);
@@ -2616,6 +2621,140 @@ test("VS Code refuses each stock identity field, including mixed Cursor profiles
   }
 });
 
+test("My Code keeps the 103-byte socket boundary and a compact profile across moves", async (t) => {
+  if (process.platform === "win32") return t.skip("macOS paths");
+  const { codeLaunch, codeUserData } = await import("../src/native.ts");
+  const root = realpathSync(mkdtempSync("/tmp/an-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const commonAt = (home) => join(home, ".agent-native/apps/vscode/.git");
+  const socket = (data) => Buffer.byteLength(join(data, "1.15-main.sock"));
+  // Give the real temporary homes exactly the byte length of the Mac paths.
+  for (const [name, bytes] of [
+    ["a".repeat(25), 103],
+    ["b".repeat(26), 104],
+    ["界".repeat(9), 105],
+    ["d".repeat(34), 112],
+  ]) {
+    const size = Buffer.byteLength("/Users/" + name);
+    const prefix = join(root, name[0]);
+    const home = prefix + "x".repeat(size - Buffer.byteLength(prefix));
+    const common = commonAt(home);
+    mkdirSync(common, { recursive: true });
+    const profile = join(common, "agent-native/vscode");
+    const regular = join(profile, "data");
+    assert.equal(socket(regular), bytes);
+    // A failed older launch can leave the default directory empty.
+    if (bytes === 112) mkdirSync(regular, { recursive: true });
+    const data = codeUserData(common);
+    assert.equal(data, bytes === 103 ? regular : join(common, "an-vscode"));
+    assert.ok(socket(data) <= 103);
+    const env = { HOME: home };
+    const args = codeLaunch("/build", profile, "/app", env, data);
+    assert.deepEqual(args.slice(2, 8), [
+      "--user-data-dir",
+      data,
+      "--extensions-dir",
+      join(profile, "extensions"),
+      "--shared-data-dir",
+      join(profile, "shared"),
+    ]);
+    assert.equal(env.HOME, home);
+    writeFileSync(join(data, "settings"), "keep");
+    assert.equal(codeUserData(common), data);
+    if (bytes === 103) {
+      const deep = join(root, "moved-deeper-than-before");
+      renameSync(home, deep);
+      assert.throws(
+        () => codeUserData(commonAt(deep)),
+        /existing profile.*--dir/,
+      );
+    }
+    if (bytes === 112) {
+      const moved = join(root, "moved");
+      renameSync(home, moved);
+      const again = codeUserData(commonAt(moved));
+      assert.equal(again, join(commonAt(moved), "an-vscode"));
+      assert.equal(readFileSync(join(again, "settings"), "utf8"), "keep");
+    }
+  }
+});
+
+test("My Code recovers an empty compact directory left before the profile choice", async (t) => {
+  if (process.platform === "win32") return t.skip("macOS paths");
+  const { codeUserData } = await import("../src/native.ts");
+  const root = realpathSync(mkdtempSync("/tmp/an-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const width =
+    112 -
+    Buffer.byteLength(join(root, "agent-native/vscode/data/1.15-main.sock")) -
+    1;
+  for (const scenario of ["occupied", "empty", "regular"]) {
+    const common = join(
+      root,
+      scenario === "regular" ? scenario : scenario.padEnd(width, "x"),
+    );
+    const compact = join(common, "an-vscode");
+    const profile = join(common, "agent-native/vscode");
+    const choice = join(profile, "user-data.json");
+    const regular = join(profile, "data");
+    mkdirSync(compact, { recursive: true });
+    if (scenario !== "regular")
+      assert.equal(Buffer.byteLength(join(regular, "1.15-main.sock")), 112);
+    if (scenario === "occupied") {
+      const draft = join(compact, "draft");
+      writeFileSync(draft, "unsaved");
+      assert.throws(() => codeUserData(common), /ambiguous/);
+      assert.equal(existsSync(choice), false);
+      assert.equal(readFileSync(draft, "utf8"), "unsaved");
+      continue;
+    }
+    const expected = scenario === "regular" ? regular : compact;
+    assert.equal(codeUserData(common), expected);
+    assert.equal(
+      JSON.parse(readFileSync(choice, "utf8")),
+      scenario === "regular" ? "regular" : "compact",
+    );
+    assert.equal(codeUserData(common), expected);
+    rmSync(expected, { recursive: true });
+    assert.throws(() => codeUserData(common), /missing/);
+  }
+});
+
+test("My Code preserves legacy data, refuses redirects and explains when no socket fits", async (t) => {
+  if (process.platform === "win32") return t.skip("macOS paths");
+  const { codeUserData } = await import("../src/native.ts");
+  const root = realpathSync(mkdtempSync("/tmp/an-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const common = join(root, "c".repeat(70 - Buffer.byteLength(root) - 1));
+  const profile = join(common, "agent-native/vscode");
+  const data = join(profile, "data");
+  const compact = join(common, "an-vscode");
+  mkdirSync(data, { recursive: true });
+  writeFileSync(join(data, "draft"), "unsaved");
+  assert.throws(
+    () => codeUserData(common),
+    (e) => e.message.includes(data) && /installed.*--dir/.test(e.message),
+  );
+  assert.equal(readFileSync(join(data, "draft"), "utf8"), "unsaved");
+  assert.equal(existsSync(compact), false);
+  const deep = join(root, "x".repeat(100));
+  mkdirSync(deep);
+  assert.throws(() => codeUserData(deep), /installed.*--dir/);
+  assert.equal(existsSync(join(deep, "an-vscode")), false);
+  const other = join(root, "outside");
+  mkdirSync(other);
+  for (const path of [compact, data, profile]) {
+    rmSync(path, { recursive: true, force: true });
+    symlinkSync(other, path);
+    assert.throws(() => codeUserData(common), /redirected/);
+    rmSync(path);
+  }
+  mkdirSync(profile);
+  symlinkSync(join(other, "missing"), join(profile, "user-data.json"));
+  assert.throws(() => codeUserData(common), /regular file/);
+  assert.deepEqual(readdirSync(other), []);
+});
+
 test("VS Code preserves caller settings unless the test profile is explicit", async () => {
   const { codeLaunch } = await import("../src/native.ts");
   const user = {
@@ -2626,7 +2765,7 @@ test("VS Code preserves caller settings unless the test profile is explicit", as
   };
   for (const mode of [undefined, "0", "1"]) {
     const env = { ...user, AN_MOD_TEST_PROFILE: mode };
-    const args = codeLaunch("/build", "/profile", "/app", env);
+    const args = codeLaunch("/build", "/profile", "/app", env, "/profile/data");
     const testProfile = mode === "1";
     assert.equal(args.includes("--use-mock-keychain"), testProfile);
     assert.equal(args.includes("--password-store=basic"), testProfile);
@@ -2650,7 +2789,7 @@ test("VS Code preserves caller settings unless the test profile is explicit", as
     ]);
   }
   const inherited = {};
-  codeLaunch("/build", "/profile", "/app", inherited);
+  codeLaunch("/build", "/profile", "/app", inherited, "/profile/data");
   assert.equal("GIT_CONFIG_GLOBAL" in inherited, false);
 });
 
@@ -2709,7 +2848,13 @@ if [ "$1" = --version ]; then echo v24.22.3; else exec "${process.execPath}" "$@
 
 test("VS Code checks the bundle even on repeat opens and isolates all profile paths", (t) => {
   if (process.platform !== "darwin") return t.skip("macOS bundle fixture");
-  const { home, env, call, repo } = setup(t);
+  // macOS runner temp directories can exceed even the compact socket limit.
+  const { home, env, call, repo } = setup(
+    t,
+    false,
+    {},
+    "/private/tmp/an-mods-vscode-profile-",
+  );
   const product = {
     nameShort: "Code - OSS",
     nameLong: "Code - OSS",
@@ -2800,7 +2945,7 @@ esac
   const lines = readFileSync(join(home, "args"), "utf8").split("\n");
   assert.equal(lines[0], join(profile, "home"));
   for (const [flag, folder] of [
-    ["--user-data-dir", "data"],
+    ["--user-data-dir", "../../an-vscode"],
     ["--extensions-dir", "extensions"],
     ["--shared-data-dir", "shared"],
   ]) {
@@ -3188,7 +3333,10 @@ void test("bundled Excalidraw, Ghostty, VS Code, Zed and FigCraft mods plan offl
     ["ghostty", "ghostty-tag-agent", "ghostty-org/ghostty"],
     ["vscode", "vscode-agent-workbench", "microsoft/vscode"],
     ["vscode", "vscode-canvas", "microsoft/vscode"],
+    ["vscode", "vscode-code-move", "microsoft/vscode"],
     ["vscode", "vscode-live-component", "microsoft/vscode"],
+    ["vscode", "vscode-peel-stack", "microsoft/vscode"],
+    ["vscode", "vscode-pr-map", "microsoft/vscode"],
     ["zed", "zed-test-screenshot", "zed-industries/zed"],
     ["figcraft", "figcraft-compare-gaps", "storytold/figcraft"],
     ["figcraft", "figcraft-explode-layers", "storytold/figcraft"],

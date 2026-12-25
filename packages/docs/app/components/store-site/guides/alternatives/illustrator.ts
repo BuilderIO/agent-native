@@ -5,6 +5,9 @@ export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
   credits: [
     {
+      text: "VectorCraft Pathfinder picture: VectorCraft 0.25.3, our own logo with Pathfinder open.",
+    },
+    {
       text: "SVG-Edit picture: We changed the tent colors in SVG-Edit.",
     },
   ],
@@ -83,7 +86,14 @@ export const illustratorAlternatives: AlternativesGuide = {
     vectorcraft: {
       intro:
         "A free drawing app for Mac, Windows, Linux and the browser that puts Illustrator's tools where you expect them.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
+          width: 1440,
+          height: 900,
+          alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
+        },
+      ],
       review: {
         intro:
           "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
@@ -95,6 +105,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
           "**It isn’t finished, and its makers say so.** They call it an alpha, about 70% ready for real work. People have reported crashes on its public bug list.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
+          "**Recovery data didn’t save for our large drawing.** In Chrome, VectorCraft’s web version (0.25.3) reported “browser storage is full or turned off” when it tried to save recovery data for our 35 MB drawing. We didn’t test recovery after a crash. In all five rounds, the SVG we saved kept all 19,533 shapes.",
         ],
         clip: {
           src: "/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4?v=a49047375f",
@@ -166,11 +177,11 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
         },
         {
-          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp",
+          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp?v=1f28f24529",
           alt: "The green front tent of a campground icon selected in SVG-Edit 7.5.0, with the color palette along the bottom",
           caption: "We changed the tent colors in SVG-Edit.",
-          width: 2388,
-          height: 1648,
+          width: 2048,
+          height: 1280,
           credit: {
             text: "Icon: U.S. National Park Service, public domain",
             href: "https://github.com/nationalparkservice/symbol-library",

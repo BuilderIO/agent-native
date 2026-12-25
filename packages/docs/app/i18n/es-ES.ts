@@ -479,6 +479,36 @@ const esES = {
           "Pulsa Comando-I para abrir el chat. Selecciona código y pulsa Comando-L para adjuntarlo. Pulsa Comando-E para cambiar entre el editor y la ventana Agents. El proyecto que se muestra es inventado.",
         alt: "El editor con un diseño oscuro y compacto y un proyecto inventado llamado tide-clock. Los archivos están a la izquierda, tide.ts en el centro y un chat vacío a la derecha.",
       },
+      "vscode-code-move": {
+        intro:
+          "El código que pasa a otro archivo parece una gran eliminación y una gran adición. Míralo deslizarse a su nuevo sitio y luego lee lo que queda.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
+        task: "Revisar código que pasó a otro archivo",
+        workflow:
+          "Abre un diff con varios archivos y pulsa Opción-F7. Las líneas movidas se pliegan en una fila en ambos archivos. Haz clic en el nombre de un archivo para ir al otro extremo. Las líneas que además se editaron siguen a la vista.",
+        alt: "Una comparación en VS Code en la que una clase pasó a su propio archivo. El bloque se desliza del archivo antiguo al nuevo y se pliega en una fila que indica de dónde viene. Después vuelven las líneas.",
+      },
+      "vscode-pr-map": {
+        intro:
+          "Abre una pull request y mira cada archivo modificado como un recuadro, agrupado por carpeta. Cuanto mayor es el cambio, mayor es el recuadro.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, y Git. Las pull requests privadas no se abren desde su dirección. En ese caso, compara las ramas en tu Mac.",
+        task: "Orientarte en una pull request grande",
+        workflow:
+          "Elige Pull Request Map: Open Comparison en la paleta de comandos y pega la dirección de una pull request pública. Pulsa Control-Comando-M para ver el mapa. Haz clic en un recuadro para abrir su diff y pulsa Opción-Comando-R para marcar el archivo como revisado.",
+        alt: "Un mapa de los 192 archivos modificados en una pull request de VS Code, agrupados por carpeta. Está elegido el nombre throwIfCanceled y los archivos que lo usan siguen iluminados. Uno de ellos se abre como diff y después vuelve el mapa.",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "Mira una pila de pull requests como un solo diff y después lo que cambió cada una por separado.",
+        requires:
+          "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, y Git. Las pull requests privadas no se abren desde su dirección. En ese caso, compara las ramas en tu Mac.",
+        task: "Revisar pull requests que dependen unas de otras",
+        workflow:
+          "Elige Git: Peel the Stack en la paleta de comandos y pega la dirección de una pull request pública de la pila. Pulsa Intro para ver el diff combinado. Tira de un número hacia la derecha y arrastra hacia abajo para recorrer las pull requests una a una.",
+        alt: "Una lista de 21 pull requests de PyTorch se pliega en un solo diff combinado. El puntero saca el primer número y baja, y el diff muestra una pull request cada vez. Después vuelve a abrirse la lista.",
+      },
       "vscode-canvas": {
         requires:
           "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
@@ -696,12 +726,15 @@ const esES = {
       "jspaint-mirror-brush": "Pincel espejo",
       "jspaint-tile-preview": "Vista en mosaico",
       "deckcraft-estimate-pacing": "Estimar duración",
+      "vscode-code-move": "Ver el código en movimiento",
       "vscode-canvas": "Lienzo",
       "deckcraft-flag-overflow": "Marcar desbordes",
       "wordcraft-find-repeats": "Buscar repeticiones",
       "wordcraft-check-acronyms": "Revisar siglas",
       "vscode-live-component": "Componente en vivo",
       "vscode-agent-workbench": "Espacio de trabajo de agentes",
+      "vscode-pr-map": "Mapa de pull requests",
+      "vscode-peel-stack": "Desplegar la pila",
       "designcraft-size-cover": "Calcular cubierta",
       "designcraft-weigh-copies": "Pesar ejemplares",
       "cadcraft-total-paths": "Sumar trazados",
@@ -809,6 +842,8 @@ const esES = {
         "Previsualiza patrones continuos en una cuadrícula 3x3 en vivo mientras pintas el mosaico central.",
       "deckcraft-estimate-pacing":
         "Encuentra diapositivas cuyas notas tardan más en leerse en voz alta que el tiempo que tienen asignado.",
+      "vscode-code-move":
+        "Mira cómo el código movido viaja a su nuevo archivo y luego lee lo que queda.",
       "vscode-canvas":
         "Edita los archivos abiertos en tarjetas conectadas por sus importaciones.",
       "deckcraft-flag-overflow":
@@ -821,6 +856,10 @@ const esES = {
         "Arrastra un número en el código de React y observa cómo cambia el componente justo debajo.",
       "vscode-agent-workbench":
         "Ten el chat junto al código y cambia a la ventana independiente Agents con un diseño oscuro y compacto.",
+      "vscode-pr-map":
+        "Mira cada archivo de una pull request como un recuadro y amplía su diff.",
+      "vscode-peel-stack":
+        "Lee una pila de pull requests como un solo diff y luego saca una cualquiera.",
       "designcraft-size-cover":
         "Calcula el lomo, los pliegues y el tamaño total de la cubierta para un libro encuadernado con cola.",
       "designcraft-weigh-copies":
@@ -1324,7 +1363,8 @@ const esES = {
       stackedit: "Escribe Markdown con vista previa en vivo.",
       svgedit: "Dibuja iconos y edita SVG.",
       jspaint: "Pinta con pinceles de píxeles clásicos.",
-      graphviz: "Renderiza grafos DOT y exporta diagramas.",
+      graphviz:
+        "Renderiza grafos DOT y visualiza el diagrama mientras escribes.",
       memos: "Toma notas rápidas en un cuaderno privado.",
       "open-webui":
         "Chatea con los modelos de IA que conectes, en un espacio privado.",

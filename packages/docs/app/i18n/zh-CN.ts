@@ -429,6 +429,36 @@ const zhCN = {
           "按 Command-I 打开聊天。选中代码后按 Command-L，即可将其附加到聊天中。按 Command-E 可在编辑器和 Agents 窗口之间切换。画面中的项目是虚构的。",
         alt: "编辑器采用紧凑的深色布局，打开了名为 tide-clock 的虚构项目。左侧是文件列表，中间是 tide.ts，右侧是空白聊天。",
       },
+      "vscode-code-move": {
+        intro:
+          "移到另一个文件的代码看起来像一大段删除和一大段新增。看着它滑到新位置，然后查看剩下的部分。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
+        task: "审查在文件之间移动的代码",
+        workflow:
+          "打开包含多个文件的差异，然后按 Option-F7。移动的行会在两个文件中各折叠成一行。点击文件名可跳到另一端。同时被修改的行保持可见。",
+        alt: "VS Code 中的一个比较，其中一个类被移到单独的文件。代码块从旧文件滑到新文件，并折叠成一行，标明它来自哪里。随后这些行恢复显示。",
+      },
+      "vscode-pr-map": {
+        intro:
+          "打开一个拉取请求，每个更改的文件都会显示为方块，并按文件夹分组。更改越多，方块越大。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
+        task: "快速了解大型拉取请求",
+        workflow:
+          "在命令面板中选择 Pull Request Map: Open Comparison，然后粘贴公开拉取请求的地址。按 Control-Command-M 查看地图。点击方块打开差异，然后按 Option-Command-R 将文件标记为已审查。",
+        alt: "地图上按文件夹排列着 VS Code 某个拉取请求中更改的 192 个文件。选中名称 throwIfCanceled 后，使用它的文件保持明亮。其中一个文件以差异视图打开，随后返回地图。",
+      },
+      "vscode-peel-stack": {
+        intro:
+          "将一组堆叠的拉取请求显示为一个差异，再查看每个拉取请求各自更改了什么。",
+        requires:
+          "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git。私有拉取请求无法通过地址打开。请改为在你的 Mac 上比较分支。",
+        task: "审查相互依赖的拉取请求",
+        workflow:
+          "在命令面板中选择 Git: Peel the Stack，然后粘贴其中一个公开拉取请求的地址。按 Enter 查看合并后的差异。将编号向右拉出，再向下拖动，即可逐个查看拉取请求。",
+        alt: "21 个 PyTorch 拉取请求的列表折叠成一个合并后的差异。指针拉出第一个编号并向下移动，差异视图每次显示一个拉取请求。随后列表再次展开。",
+      },
       "vscode-canvas": {
         requires:
           "仅支持 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更高版本、Git 和 12 GB 可用空间。首次安装大约需要 5 分钟。",
@@ -637,12 +667,15 @@ const zhCN = {
       "jspaint-mirror-brush": "镜像画笔",
       "jspaint-tile-preview": "平铺预览",
       "deckcraft-estimate-pacing": "估算讲解时间",
+      "vscode-code-move": "观看代码移动",
       "vscode-canvas": "画布",
       "deckcraft-flag-overflow": "标记溢出",
       "wordcraft-find-repeats": "查找重复段落",
       "wordcraft-check-acronyms": "检查缩写",
       "vscode-live-component": "实时组件",
       "vscode-agent-workbench": "智能体工作台",
+      "vscode-pr-map": "拉取请求地图",
+      "vscode-peel-stack": "展开堆叠",
       "designcraft-size-cover": "计算封面尺寸",
       "designcraft-weigh-copies": "估算印刷重量",
       "cadcraft-total-paths": "汇总路径长度",
@@ -742,6 +775,7 @@ const zhCN = {
       "jspaint-tile-preview":
         "在绘制中心图块的同时，在实时 3x3 网格中预览无缝图案。",
       "deckcraft-estimate-pacing": "找出备注朗读时间超过幻灯片预定时长的页面。",
+      "vscode-code-move": "观看代码移到新文件的过程，然后查看剩下的部分。",
       "vscode-canvas": "在卡片上编辑已打开的文件，连线显示文件间的导入关系。",
       "deckcraft-flag-overflow": "跳转到自动调整后文字仍超出边框的文本框。",
       "wordcraft-find-repeats": "在文档中内容相同的段落之间跳转。",
@@ -750,6 +784,9 @@ const zhCN = {
         "拖动 React 代码中的数字，直接在下方查看组件的变化。",
       "vscode-agent-workbench":
         "在代码旁聊天，并在紧凑的深色布局中切换到独立的 Agents 窗口。",
+      "vscode-pr-map": "将拉取请求中的每个文件显示为方块，并放大查看差异。",
+      "vscode-peel-stack":
+        "将一组堆叠的拉取请求合为一个差异阅读，再单独查看其中任何一个。",
       "designcraft-size-cover":
         "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",
@@ -1179,7 +1216,7 @@ const zhCN = {
       stackedit: "编写 Markdown 并实时预览。",
       svgedit: "绘制图标并编辑 SVG。",
       jspaint: "用经典像素画笔绘画。",
-      graphviz: "渲染 DOT 图并导出图表。",
+      graphviz: "渲染 DOT 图，边输入边查看图表。",
       memos: "在私密笔记本中快速记录。",
       "open-webui": "在私密工作区中与你连接的 AI 模型聊天。",
       zen: "基于 Firefox 的浏览器，带工作区和分屏视图。",
