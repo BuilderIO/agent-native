@@ -500,12 +500,7 @@ export const mods = [
     openApp: true,
   },
   { id: "opencode-diff-bookmarks", app: "opencode", width: 1920, height: 1200 },
-  {
-    id: "opendaw-select-alternates",
-    app: "opendaw",
-    width: 2560,
-    height: 1600,
-  },
+  { id: "opendaw-select-alternates", app: "opendaw", width: 1248, height: 780 },
   { id: "opendaw-strip-silence", app: "opendaw", width: 2880, height: 1800 },
   {
     id: "openpencil-agent-mentions",
@@ -882,14 +877,14 @@ export const mods = [
   {
     id: "deckcraft-estimate-pacing",
     app: "deckcraft",
-    width: 2208,
-    height: 1380,
+    width: 2376,
+    height: 1462,
   },
   {
     id: "deckcraft-flag-overflow",
     app: "deckcraft",
-    width: 2208,
-    height: 1380,
+    width: 2272,
+    height: 1420,
   },
   { id: "wordcraft-find-repeats", app: "wordcraft", width: 2720, height: 1700 },
   {
@@ -1087,6 +1082,8 @@ export type ModAppId = Mod["app"];
 export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
+  "deckcraft-estimate-pacing": "45db7bc406",
+  "deckcraft-flag-overflow": "4cb2cfc83b",
   "excalidraw-code-window": "2b126e2582",
   "excalidraw-dark": "54384f867c",
   "excalidraw-export-grid": "10dedf9868",
@@ -1120,6 +1117,7 @@ export const pictureRevisions: Record<string, string> = {
   "mermaid-number-edges": "20d32fe235",
   "mermaid-rename-node": "e0632d44ee",
   "musescore-check-page-turns": "3eb62763dd",
+  "opendaw-select-alternates": "ae9572e193",
   "opendaw-strip-silence": "409be65642",
   "openslide-loop-slides": "cec0c91b7b",
   "openslide-print-handouts": "b93e83da6b",
