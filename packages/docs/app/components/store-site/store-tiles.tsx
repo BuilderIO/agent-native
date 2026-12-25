@@ -42,6 +42,8 @@ export function StoreScreenshot({
   );
 }
 
+/** Width over height of the picture on a card, the shape of most captures. */
+const frameRatio = 1.6;
 const heroSizes = "(min-width: 1280px) 730px, (min-width: 480px) 58vw, 90vw";
 export const cardSizes =
   "(min-width: 1280px) 590px, (min-width: 768px) 46vw, 90vw";
@@ -131,15 +133,22 @@ export function FeatureCard({
     name
   );
   const clip = video && image && (
-    <StoreVideo
-      clip={video}
-      poster={image}
-      alt=""
-      tile
-      hero={eager}
-      zoom={false}
-      sizes={hero ? heroSizes : cardSizes}
-    />
+    <div
+      className="rounded-[inherit]"
+      style={{
+        width: `min(100%, ${((video.width / video.height) * 100) / frameRatio}%)`,
+      }}
+    >
+      <StoreVideo
+        clip={video}
+        poster={image}
+        alt=""
+        tile
+        hero={eager}
+        zoom={false}
+        sizes={hero ? heroSizes : cardSizes}
+      />
+    </div>
   );
   const still = !video && image && (
     <StoreScreenshot
@@ -150,18 +159,18 @@ export function FeatureCard({
       width={dimensions?.width}
       height={dimensions?.height}
       alt={imageAlt}
-      className="block h-auto w-full rounded-[inherit]"
+      className="absolute inset-0 size-full rounded-[inherit] object-contain"
     />
   );
   const plain = !video && !image && icon && (
-    <div className="flex aspect-[16/10] items-center justify-center rounded-[inherit] bg-[color-mix(in_srgb,currentColor_6%,transparent)]">
+    <div className="grid size-full place-items-center rounded-[inherit] bg-[color-mix(in_srgb,currentColor_6%,transparent)]">
       {icon}
     </div>
   );
   const headingBlock = (
     <>
       <h3
-        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,28px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
+        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
       >
         {title}
       </h3>
@@ -184,11 +193,12 @@ export function FeatureCard({
       )}
     </>
   );
-  // Pictures keep their own shape, with no color around them.
+  // Every picture sits whole in the same frame, so the cards in a row match.
   const content = (
-    <div className={hero ? "store-hero" : "flex flex-col"}>
+    <div className={hero ? "store-hero" : "flex h-full flex-col"}>
       <div
-        className={`relative shrink-0 ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
+        className={`relative grid shrink-0 place-items-center bg-[var(--b-bg-raised)] ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
+        style={{ aspectRatio: frameRatio }}
       >
         {plain}
         {clip}
@@ -202,10 +212,10 @@ export function FeatureCard({
         )}
       </div>
       <div
-        className={`store-poster flex flex-col items-start gap-2.5 ${hero ? "store-hero-text flex-1 @min-[1185px]:flex-row @min-[1185px]:items-center" : "rounded-b-2xl border-t-0! p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4"}`}
+        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4"}`}
       >
         <div
-          className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading @min-[1185px]:flex-1" : "@min-[480px]:flex-1"}`}
+          className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading" : "@min-[480px]:flex-1"}`}
         >
           {textIcon}
           <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
@@ -213,7 +223,7 @@ export function FeatureCard({
           </div>
         </div>
         <span
-          className={`max-w-full shrink-0 rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "" : "@min-[480px]:max-w-1/2 @min-[480px]:text-center"}`}
+          className={`max-w-full shrink-0 rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "@min-[480px]:max-w-1/2 @min-[480px]:text-center"}`}
         >
           {action}
         </span>
@@ -221,7 +231,7 @@ export function FeatureCard({
     </div>
   );
   const card =
-    "group @container relative block self-start rounded-2xl text-inherit no-underline hover:no-underline";
+    "group @container relative block h-full rounded-2xl text-inherit no-underline hover:no-underline";
   return covered ? (
     <div className={card}>{content}</div>
   ) : (
@@ -272,7 +282,7 @@ export function AppRow({ app }: { app: App }) {
         <span className="block break-normal hyphens-none text-[15px] font-semibold tracking-[-0.01em]">
           {app.name}
         </span>
-        <span className="line-clamp-2 text-sm leading-snug text-[var(--b-text-secondary)]">
+        <span className="block text-sm leading-snug text-[var(--b-text-secondary)]">
           {listingText(app.id, t).tagline}
         </span>
       </span>
@@ -378,4 +388,4 @@ export function AppRows({
   );
 }
 
-export const promoGrid = "grid items-start gap-4 md:grid-cols-2";
+export const promoGrid = "grid gap-4 md:grid-cols-2";
