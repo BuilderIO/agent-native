@@ -808,7 +808,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We didn’t finish this speed test of Shotcut. It quit twice during setup when it opened the second project.",
+          "Only the export met our rules for a shared job. A speed grade needs at least three shared jobs.",
         status: "Not graded",
       },
     },
@@ -1964,7 +1964,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We didn’t finish this speed test of Shotcut. It quit twice during setup when it opened the second project.",
+          "We left Shotcut out of a separate speed test after it quit twice during setup while opening the second project.",
         status: "Not graded",
       },
     },
@@ -3838,7 +3838,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We didn’t finish this speed test of Shotcut. It quit twice during setup when it opened the second project.",
+          "We left Shotcut out of a separate speed test after it quit twice during setup while opening the second project.",
         status: "Not graded",
       },
     },
