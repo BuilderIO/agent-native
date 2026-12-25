@@ -1,0 +1,272 @@
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index bd0264c..9df2cd0 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -424,6 +424,52 @@ impl SheetApp {
+         self.session.active().and_then(|d| d.wb.active().map(|s| s.is_protected())).unwrap_or(false)
+     }
+ 
++    /// Web Save and Save As both write .xlsx, which cannot carry an imported VBA project.
++    pub(crate) fn save_web_xlsx(&mut self, confirmed_doc: Option<u64>) {
++        let now_mono = crate::monotonic_ms();
++        self.expire_open_web_save_at(now_mono);
++        if self.services.save_workbook.is_some() && self.open_web_save.is_some() {
++            self.toast = Some(("Finish the open save first.".into(), now_ms()));
++            return;
++        }
++        if self.services.save_workbook.is_none() && self.services.download.is_none() {
++            return;
++        }
++        let Some(doc) = self.session.active() else { return };
++        if let Some(uid) = confirmed_doc {
++            // A confirmation belongs to this save of this workbook only.
++            if doc.uid != uid {
++                return;
++            }
++        } else if doc.wb.vba_project.as_ref().is_some_and(|project| !project.is_empty()) {
++            self.dialog = Some(dialogs::Dialog::custom("saveWithoutMacros", "Save without macros?", json!({"doc": doc.uid})));
++            return;
++        }
++        if let Ok(r) = self.run("file.saveBytes", json!({"format": "xlsx"}))
++            && let Some(b) = r.get("base64").and_then(Json::as_str).and_then(gridcraft_engine::io::base64_decode)
++        {
++            let name = r.get("name").and_then(Json::as_str).unwrap_or("Book.xlsx").to_string();
++            if let Some(save_wb) = &self.services.save_workbook
++                && let Some(doc) = self.session.active()
++            {
++                let request_id = self.next_web_save_id;
++                self.next_web_save_id = self.next_web_save_id.saturating_add(1);
++                let uid = doc.uid;
++                let snapshot = doc.wb.clone();
++                if save_wb(request_id, uid, snapshot.clone(), &name, &b) {
++                    self.open_web_save = Some(crate::OpenWebSave {
++                        request_id,
++                        doc_uid: uid,
++                        workbook: snapshot,
++                        started_ms: now_mono,
++                    });
++                }
++            } else if let Some(dl) = &self.services.download {
++                dl(&name, &b);
++            }
++        }
++    }
++
+     pub fn open_dialog(&mut self, name: &str, params: Json) {
+         if let Err(e) = self.commit_text_box_edit() {
+             self.message = Some(("Text Box".into(), clean_error(&e)));
+@@ -475,34 +521,7 @@ impl SheetApp {
+                         self.run_or_alert("file.save", json!({"path": path}));
+                     }
+                 } else {
+-                    let now_mono = crate::monotonic_ms();
+-                    self.expire_open_web_save_at(now_mono);
+-                    if self.services.save_workbook.is_some() && self.open_web_save.is_some() {
+-                        self.toast = Some(("Finish the open save first.".into(), now_ms()));
+-                    } else if (self.services.save_workbook.is_some() || self.services.download.is_some())
+-                        && let Ok(r) = self.run("file.saveBytes", json!({"format": "xlsx"}))
+-                        && let Some(b) = r.get("base64").and_then(Json::as_str).and_then(gridcraft_engine::io::base64_decode)
+-                    {
+-                        let name = r.get("name").and_then(Json::as_str).unwrap_or("Book.xlsx").to_string();
+-                        if let Some(save_wb) = &self.services.save_workbook
+-                            && let Some(doc) = self.session.active()
+-                        {
+-                            let request_id = self.next_web_save_id;
+-                            self.next_web_save_id = self.next_web_save_id.saturating_add(1);
+-                            let uid = doc.uid;
+-                            let snapshot = doc.wb.clone();
+-                            if save_wb(request_id, uid, snapshot.clone(), &name, &b) {
+-                                self.open_web_save = Some(crate::OpenWebSave {
+-                                    request_id,
+-                                    doc_uid: uid,
+-                                    workbook: snapshot,
+-                                    started_ms: now_mono,
+-                                });
+-                            }
+-                        } else if let Some(dl) = &self.services.download {
+-                            dl(&name, &b);
+-                        }
+-                    }
++                    self.save_web_xlsx(None);
+                 }
+             }
+             // File › Options (`file.options`) and the File tab itself open the Backstage view.
+diff --git a/crates/ui-egui/src/app/quit.rs b/crates/ui-egui/src/app/quit.rs
+index d6622f6..9ebd74d 100644
+--- a/crates/ui-egui/src/app/quit.rs
++++ b/crates/ui-egui/src/app/quit.rs
+@@ -71,6 +71,17 @@ impl SheetApp {
+         }
+     }
+ 
++    pub(crate) fn wait_for_web_save(&mut self, active_uid: Option<u64>, quitting: bool) {
++        if let Some(doc_uid) = active_uid {
++            self.pending_close_after_web_save = Some(if quitting {
++                crate::PendingCloseAfterSave::Quit
++            } else {
++                crate::PendingCloseAfterSave::CloseDoc { doc_uid }
++            });
++            self.toast = Some(("Waiting for the save to finish…".into(), crate::now_ms()));
++        }
++    }
++
+     /// Answers the Save Changes question about the active workbook (its buttons). While quitting,
+     /// the next unsaved workbook is asked about once this one is answered; Cancel stops the quit.
+     /// Returns whether the question is settled: Save keeps it open when the cell being edited
+@@ -98,13 +109,11 @@ impl SheetApp {
+                 }
+                 let active_uid = self.session.active().map(|d| d.uid);
+                 self.run_or_alert("file.save", json!({}));
+-                if self.open_web_save.is_some() {
+-                    self.pending_close_after_web_save = if quitting {
+-                        Some(crate::PendingCloseAfterSave::Quit)
+-                    } else {
+-                        active_uid.map(|doc_uid| crate::PendingCloseAfterSave::CloseDoc { doc_uid })
+-                    };
+-                    self.toast = Some(("Waiting for the save to finish…".into(), crate::now_ms()));
++                if let Some(dialog) = self.dialog.as_mut().filter(|d| d.name == "saveWithoutMacros") {
++                    // Keep the close intent on the question. Cancel or Escape drops it with the dialog.
++                    dialog.values.insert("quit".into(), json!(quitting));
++                } else if self.open_web_save.is_some() {
++                    self.wait_for_web_save(active_uid, quitting);
+                 } else if self.session.active().is_some_and(|x| !x.is_dirty()) {
+                     self.run_or_alert("file.close", json!({"force": true, "document": true}));
+                     if quitting {
+diff --git a/crates/ui-egui/src/dialogs/show.rs b/crates/ui-egui/src/dialogs/show.rs
+index d2f1f0b..ea022f1 100644
+--- a/crates/ui-egui/src/dialogs/show.rs
++++ b/crates/ui-egui/src/dialogs/show.rs
+@@ -361,6 +361,25 @@ pub fn show(app: &mut SheetApp, ctx: &egui::Context) {
+                         }
+                     }
+                 }
++                "saveWithoutMacros" => {
++                    ui.label("Saving as .xlsx removes macros from this copy. Your original .xlsm file will stay unchanged.");
++                    ui.horizontal(|ui| {
++                        if ui.button("Cancel").clicked() {
++                            open = false;
++                        }
++                        if ui.button("Continue").clicked() {
++                            open = false;
++                            if let Some(uid) = d.values.get("doc").and_then(Json::as_u64) {
++                                app.save_web_xlsx(Some(uid));
++                                if app.open_web_save.as_ref().is_some_and(|save| save.doc_uid == uid)
++                                    && let Some(quitting) = d.values.get("quit").and_then(Json::as_bool)
++                                {
++                                    app.wait_for_web_save(Some(uid), quitting);
++                                }
++                            }
++                        }
++                    });
++                }
+                 "saveChanges" => {
+                     ui.label(format!("Do you want to save the changes you made to {}?", d.values.get("title").and_then(Json::as_str).unwrap_or("this workbook")));
+                     let quitting = d.values.get("quit").and_then(Json::as_bool) == Some(true);
+diff --git a/crates/ui-egui/tests/it/file_menu.rs b/crates/ui-egui/tests/it/file_menu.rs
+index d17f943..41a817c 100644
+--- a/crates/ui-egui/tests/it/file_menu.rs
++++ b/crates/ui-egui/tests/it/file_menu.rs
+@@ -767,3 +767,103 @@ fn control_requests_route_to_a_window_and_list_windows() {
+     let r = call(&mut h, "engine.execute", serde_json::json!({"command": "cell.get", "params": {"cell": "A1"}, "window": 999}));
+     assert_eq!(r["ok"], false, "{r}");
+ }
++
++#[test]
++fn web_xlsx_warns_before_each_lossy_save_and_cancel_preserves_edits() {
++    use gridcraft_ui_egui::{Inbox, SaveReceiptInbox, WebSaveOutcome};
++    let dir = std::env::temp_dir().join(format!("gridcraft-vba-save-{}", std::process::id()));
++    std::fs::create_dir_all(&dir).unwrap();
++    let source = dir.join("Budget.xlsm");
++    let copy = dir.join("Budget.xlsx");
++    let mut wb = gridcraft_engine::model::Workbook::new();
++    wb.vba_project = Some(Arc::new(b"opaque VBA project".to_vec()));
++    let original = gridcraft_xlsx::write_xlsx(&wb).unwrap();
++    std::fs::write(&source, &original).unwrap();
++
++    let inbox = Inbox::default();
++    let receipts = SaveReceiptInbox::default();
++    let completed = receipts.clone();
++    let destination = dir.clone();
++    let mut h = harness(Services {
++        inbox: Some(inbox.clone()),
++        save_receipts: Some(receipts),
++        save_workbook: Some(Box::new(move |request_id, doc_uid, workbook, name, bytes| {
++            assert_eq!(name, "Budget.xlsx");
++            std::fs::write(destination.join(name), bytes).unwrap();
++            completed.lock().unwrap().push(WebSaveOutcome::Completed {
++                request_id, doc_uid, workbook, format_name: name.into(), saved_name: Some(name.into()),
++            });
++            true
++        })),
++        ..Default::default()
++    });
++    inbox.lock().unwrap().push(("Budget.xlsm".into(), std::fs::read(&source).unwrap()));
++    h.run_steps(4);
++    click(&mut h, "  OK  "); // Acknowledge the existing VBA notice on open.
++    let warning = "Saving as .xlsx removes macros from this copy. Your original .xlsm file will stay unchanged.";
++    for (command, answer) in [("file.save", "Cancel"), ("file.saveAs", "Continue"), ("file.save", "Continue")] {
++        h.state_mut().run("cell.set", serde_json::json!({"cell": "A1", "input": command})).unwrap();
++        h.state_mut().run(command, serde_json::json!({})).unwrap();
++        h.run_steps(4);
++        assert!(!copy.exists(), "the picker must not run before consent");
++        assert_eq!(h.get_all_by_label(warning).count(), 1);
++        click(&mut h, answer);
++        assert!(h.query_by_label(warning).is_none());
++        assert_eq!(std::fs::read(&source).unwrap(), original);
++        if answer == "Cancel" {
++            assert!(!copy.exists());
++            assert!(h.state().session.active().unwrap().is_dirty());
++        } else {
++            let (saved, _) = gridcraft_xlsx::read_xlsx(&std::fs::read(&copy).unwrap()).unwrap();
++            assert!(saved.vba_project.is_none());
++            assert_eq!(saved.active().unwrap().value(CellRef::new(0, 0)), Value::Text(command.into()));
++            assert!(!h.state().session.active().unwrap().is_dirty());
++            std::fs::remove_file(&copy).unwrap();
++        }
++    }
++    // The extension alone is not evidence of a VBA project.
++    wb.vba_project = None;
++    let plain = gridcraft_xlsx::write_xlsx_as(&wb, gridcraft_xlsx::XlsxKind::MacroWorkbook).unwrap();
++    inbox.lock().unwrap().push(("Budget.xlsm".into(), plain));
++    h.run_steps(4);
++    h.state_mut().run("file.save", serde_json::json!({})).unwrap();
++    h.run_steps(4);
++    assert!(h.query_by_label(warning).is_none());
++    assert!(copy.exists());
++    std::fs::remove_dir_all(dir).unwrap();
++}
++
++#[test]
++fn web_xlsx_quit_waits_for_consent_and_completion() {
++    use gridcraft_ui_egui::{Inbox, SaveReceiptInbox, WebSaveOutcome};
++    let inbox = Inbox::default();
++    let receipts = SaveReceiptInbox::default();
++    let pending = Arc::new(Mutex::new(None));
++    let picker = pending.clone();
++    let mut h = harness(Services {
++        inbox: Some(inbox.clone()),
++        save_receipts: Some(receipts.clone()),
++        save_workbook: Some(Box::new(move |request_id, doc_uid, workbook, name, _| {
++            *picker.lock().unwrap() = Some(WebSaveOutcome::Completed {
++                request_id, doc_uid, workbook, format_name: name.into(), saved_name: None,
++            });
++            true
++        })),
++        ..Default::default()
++    });
++    let mut wb = gridcraft_engine::model::Workbook::new();
++    wb.vba_project = Some(Arc::new(b"opaque VBA project".to_vec()));
++    inbox.lock().unwrap().push(("Budget.xlsm".into(), gridcraft_xlsx::write_xlsx(&wb).unwrap()));
++    h.run_steps(4);
++    click(&mut h, "  OK  ");
++    h.state_mut().run("cell.set", serde_json::json!({"cell": "A1", "input": "42"})).unwrap();
++    for answer in ["Cancel", "Continue"] {
++        request_window_close(&mut h);
++        click(&mut h, "Save");
++        assert!(pending.lock().unwrap().is_none());
++        assert!(!click_commands(&mut h, answer).contains(&egui::ViewportCommand::Close));
++        assert!(h.state().session.active().unwrap().is_dirty());
++    }
++    receipts.lock().unwrap().push(pending.lock().unwrap().take().unwrap());
++    assert!(step_commands(&mut h).contains(&egui::ViewportCommand::Close));
++}

@@ -359,6 +359,10 @@
         {
           "file": "003-web-save-clear-dirty-and-title.patch",
           "digest": "6867802bdb6063698d3a746c027beff6eb98a2ebd5b5c0ed7ddd6deb220bd0a6"
+        },
+        {
+          "file": "004-warn-before-saving-without-macros.patch",
+          "digest": "c381f107f6cc18211ed34ae445269603ac81c37b4ecaef628e5d84b6e511dc75"
         }
       ]
     },
