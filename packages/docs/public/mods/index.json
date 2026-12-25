@@ -3140,6 +3140,22 @@
       }
     },
     {
+      "id": "photocraft-keep-the-warp",
+      "app": "photocraft",
+      "title": "Keep the warp",
+      "summary": "Keep the bend when swapping pictures in a warped smart object.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-keep-the-warp/",
+      "status": "source",
+      "source": {
+        "id": "photocraft-keep-the-warp",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "41927a0913ef5d88a6b7ebdbea086c5136860a311e36aa3bea60f027105a5ef0",
+        "patch": "8b0ce5f5010f5abf9fa548cf2a5a795a7e8888a0fc0e230329e01fb7fd5008c1",
+        "identity": "8b0ce5f5010f5abf9fa548cf2a5a795a7e8888a0fc0e230329e01fb7fd5008c1"
+      }
+    },
+    {
       "id": "posthog-rotate-dashboards",
       "app": "posthog",
       "title": "Rotate dashboards",
@@ -3345,22 +3361,6 @@
         "manifest": "4aa24fb4b2c08cfc6ab281f22ba8e25ce7ccafc7d9072139ab8a54ff4b631f25",
         "patch": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11",
         "identity": "c425043513ea890093539fddb28cc6c7f9efe514aa1574359f3a8d472cb35e11"
-      }
-    },
-    {
-      "id": "photocraft-keep-the-warp",
-      "app": "photocraft",
-      "title": "Keep the warp",
-      "summary": "Keep the bend when swapping pictures in a PSD.",
-      "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/photocraft/photocraft-keep-the-warp",
-      "status": "source",
-      "source": {
-        "id": "photocraft-keep-the-warp",
-        "version": 1,
-        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "41927a0913ef5d88a6b7ebdbea086c5136860a311e36aa3bea60f027105a5ef0",
-        "patch": "8b0ce5f5010f5abf9fa548cf2a5a795a7e8888a0fc0e230329e01fb7fd5008c1",
-        "identity": "8b0ce5f5010f5abf9fa548cf2a5a795a7e8888a0fc0e230329e01fb7fd5008c1"
       }
     },
     {
