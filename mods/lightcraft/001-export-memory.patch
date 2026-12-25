@@ -1,7 +1,16 @@
 diff --git a/apps/lightcraft-web/src/store.rs b/apps/lightcraft-web/src/store.rs
-index 26f39fbc4..dec08af10 100644
+index 26f39fbc4..01d51f4e3 100644
 --- a/apps/lightcraft-web/src/store.rs
 +++ b/apps/lightcraft-web/src/store.rs
+@@ -19,7 +19,7 @@ use lightcraft_engine::media::{FileLoader, FileProbe};
+ pub const PATH_PREFIX: &str = "web/";
+ 
+ /// Memory budget for original bytes on the main thread.
+-const MEM_BUDGET: usize = 768 << 20;
++pub const MEM_BUDGET: usize = 768 << 20;
+ 
+ /// Catalog path for a stored original.
+ pub fn original_path(hash: &str, name: &str) -> String {
 @@ -43,6 +43,22 @@ pub fn content_hash(bytes: &[u8]) -> String {
      lightcraft_preview::hash_bytes(bytes).to_string()
  }
@@ -51,7 +60,7 @@ index 26f39fbc4..dec08af10 100644
              g.wanted.push(hash.to_string());
          }
          None
-@@ -127,7 +146,114 @@ impl Originals {
+@@ -127,7 +146,170 @@ impl Originals {
      }
  
      pub fn load_failed(&self, hash: &str) {
@@ -129,14 +138,70 @@ index 26f39fbc4..dec08af10 100644
 +        self.lock().failed.remove(hash);
 +    }
 +
-+    /// Evict cached originals other than `keep_paths` (when persistent browser storage backs them).
++    /// Evict oldest-used cached originals other than `keep_paths` until at least `bytes_needed`
++    /// have been freed (or no other cached originals remain), returning the remaining bytes held.
 +    /// Recorded failures on `keep_paths` are preserved so the subsequent lookup surfaces the real
-+    /// error via `get_or_retry_command` and queues one fresh retry instead of saying "still loading".
-+    pub fn evict_except(&self, keep_paths: &[String]) {
-+        let keep: std::collections::HashSet<&str> = keep_paths.iter().filter_map(|p| hash_of_path(p)).collect();
++    /// error via `get_or_retry_command` instead of saying "still loading".
++    pub fn evict_oldest_except(&self, keep_paths: &[String], bytes_needed: u64) -> u64 {
 +        let mut g = self.lock();
-+        g.bytes.retain(|h, _| keep.contains(h.as_str()));
-+        g.total = g.bytes.values().map(|(b, _)| b.len()).sum();
++        if bytes_needed == 0 {
++            return g.total as u64;
++        }
++        let keep: std::collections::HashSet<&str> = keep_paths.iter().filter_map(|p| hash_of_path(p)).collect();
++        let mut victims: Vec<(u64, String)> = g
++            .bytes
++            .iter()
++            .filter(|(h, _)| !keep.contains(h.as_str()))
++            .map(|(h, (_, clock))| (*clock, h.clone()))
++            .collect();
++        victims.sort_by_key(|(clock, _)| *clock);
++        let mut freed = 0u64;
++        for (_, h) in victims {
++            if freed >= bytes_needed {
++                break;
++            }
++            if let Some((bytes, _)) = g.bytes.remove(&h) {
++                let len = bytes.len();
++                g.total = g.total.saturating_sub(len);
++                freed = freed.saturating_add(len as u64);
++            }
++        }
++        g.total as u64
++    }
++
++    /// Ensure all browser-stored originals in `paths` are in memory before running a direct
++    /// export, without evicting other cached originals. When `retry_failed` is true (the initial
++    /// call for an explicit export), a previously recorded transient read failure is cleared once
++    /// so the retry succeeds in the same action if browser storage works again.
++    pub fn ensure_for_direct(&self, paths: &[String], has_backend: bool, retry_failed: bool) -> OriginalLoad {
++        let mut g = self.lock();
++        let mut loading_any = false;
++        for path in paths {
++            let Some(hash) = hash_of_path(path) else {
++                continue;
++            };
++            g.clock += 1;
++            let clock = g.clock;
++            if let Some(v) = g.bytes.get_mut(hash) {
++                v.1 = clock;
++                continue;
++            }
++            if retry_failed {
++                g.failed.remove(hash);
++            } else if let Some(err) = g.failed.get(hash) {
++                return OriginalLoad::Failed(format!("{path}: {err}"));
++            }
++            if !has_backend {
++                return OriginalLoad::Failed(format!(
++                    "{path}: the original is no longer in browser memory (?store=memory); re-import it to export"
++                ));
++            }
++            if !g.loading.contains(hash) && !g.wanted.iter().any(|w| w == hash) {
++                g.wanted.push(hash.to_string());
++            }
++            loading_any = true;
++        }
++        if loading_any { OriginalLoad::Loading } else { OriginalLoad::Ready }
 +    }
 +
 +    /// Look up bytes for an explicit engine command (Auto, direct export). Unlike background
@@ -167,7 +232,7 @@ index 26f39fbc4..dec08af10 100644
      }
  
      /// Paths added since the last call.
-@@ -147,12 +273,20 @@ impl Originals {
+@@ -147,12 +329,20 @@ impl Originals {
          // (an imported camera profile is not applied on the web, as in the render worker: a raw keeps its own colour,
          // whether it decodes in a worker or inline when workers are unavailable)
          let loader: FileLoader = Arc::new(move |path: &str, max_edge: usize, with: lightcraft_engine::media::RawDecode<'_>| {
@@ -190,7 +255,7 @@ index 26f39fbc4..dec08af10 100644
              probe_bytes(path, &bytes)
          });
          (loader, probe)
-@@ -305,4 +439,103 @@ mod tests {
+@@ -305,4 +495,127 @@ mod tests {
          assert_eq!(mime_for("a"), "application/octet-stream");
          assert_eq!(download_name(""), "export.png");
      }
@@ -268,9 +333,10 @@ index 26f39fbc4..dec08af10 100644
 +        store.prefetch(path);
 +        assert!(store.take_wanted().is_empty());
 +
-+        // Direct export calls evict_except before reading; that must preserve recorded failures on
-+        // the target path so the subsequent lookup reports the real failure instead of "still loading".
-+        store.evict_except(&[path.to_string()]);
++        // Direct export calls evict_oldest_except before reading; that must preserve recorded
++        // failures on the target path so the subsequent lookup reports the real failure instead of
++        // "still loading".
++        store.evict_oldest_except(&[path.to_string()], 1024);
 +
 +        // An explicit command (Auto / direct export) surfaces the real error reason (not "still
 +        // loading") and triggers exactly one fresh reload attempt.
@@ -280,13 +346,36 @@ index 26f39fbc4..dec08af10 100644
 +        assert!(!err.contains("still loading"), "must not falsely say still loading: {err}");
 +        assert_eq!(store.take_wanted(), vec!["missing_hash".to_string()]);
 +
-+        // Direct export eviction keeps only target originals in memory and drops all others.
-+        store.insert("keep_me", Arc::from(vec![1u8; 32]));
-+        store.insert("drop_a", Arc::from(vec![2u8; 64]));
-+        store.insert("drop_b", Arc::from(vec![3u8; 64]));
++        // Partial LRU eviction drops oldest non-target originals only until bytes_needed is met,
++        // keeping newer originals in memory so a back-to-back export of B still hits RAM.
++        store.insert("oldest_a", Arc::from(vec![1u8; 64]));
++        store.insert("newer_b", Arc::from(vec![2u8; 64]));
++        store.insert("keep_me", Arc::from(vec![3u8; 32]));
 +        assert_eq!(store.usage(), (3, 160));
-+        store.evict_except(&["web/keep_me/photo.arw".to_string()]);
-+        assert_eq!(store.usage(), (1, 32));
++        // Zero needed evicts nothing.
++        assert_eq!(store.evict_oldest_except(&["web/keep_me/photo.arw".to_string()], 0), 160);
++        assert_eq!(store.usage(), (3, 160));
++        // Needing 50 bytes evicts only `oldest_a` (64 B), keeping `newer_b` and `keep_me`.
++        assert_eq!(store.evict_oldest_except(&["web/keep_me/photo.arw".to_string()], 50), 96);
++        assert_eq!(store.usage(), (2, 96));
++        assert!(store.get("web/newer_b/b.arw").is_some());
++        assert!(store.get("web/keep_me/photo.arw").is_some());
++        assert!(store.get("web/oldest_a/a.arw").is_none());
++        let _ = store.take_wanted();
++
++        // Direct export wait helper queues a reload for an evicted original (and retries once on a
++        // transient failure without evicting other cached originals).
++        store.load_failed_with("missing_hash", "transient read error".into());
++        assert_eq!(
++            store.ensure_for_direct(&[path.to_string()], true, true),
++            OriginalLoad::Loading
++        );
++        assert_eq!(store.take_wanted(), vec!["missing_hash".to_string()]);
++        store.load_failed_with("missing_hash", "still broken".into());
++        assert_eq!(
++            store.ensure_for_direct(&[path.to_string()], true, false),
++            OriginalLoad::Failed(format!("{path}: still broken"))
++        );
 +
 +        // Re-inserting the original (re-import or library restore) clears the failure immediately.
 +        store.insert("missing_hash", Arc::from(vec![9u8; 8]));
@@ -295,7 +384,7 @@ index 26f39fbc4..dec08af10 100644
 +    }
  }
 diff --git a/apps/lightcraft-web/src/web.rs b/apps/lightcraft-web/src/web.rs
-index 31169ca45..f10ce9707 100644
+index 31169ca45..ddc061c6f 100644
 --- a/apps/lightcraft-web/src/web.rs
 +++ b/apps/lightcraft-web/src/web.rs
 @@ -258,6 +258,9 @@ fn services(
@@ -308,7 +397,7 @@ index 31169ca45..f10ce9707 100644
      // what would be downloaded goes to the page framing LightCraft instead, when there is one
      let write: WriteFn = match bridge {
          Some(bridge) => Box::new(move |path: &str, bytes: &[u8]| bridge.save(path, bytes)),
-@@ -338,8 +341,29 @@ fn services(
+@@ -338,8 +341,31 @@ fn services(
          // the browser download path has no meaningful create-new file write; the control channel
          // (and therefore screenshot paths) is not available on the web
          write_new: None,
@@ -328,9 +417,11 @@ index 31169ca45..f10ce9707 100644
 +                rel_originals.release(path);
 +            }
 +        })),
-+        evict_originals_except: Some(Box::new(move |keep: &[String]| {
++        evict_originals_except: Some(Box::new(move |keep: &[String], bytes_needed: u64| {
 +            if has_backend {
-+                evict_originals.evict_except(keep);
++                evict_originals.evict_oldest_except(keep, bytes_needed)
++            } else {
++                evict_originals.usage().1 as u64
 +            }
 +        })),
 +        held_originals: Some(Box::new(move |evictable: bool| {
@@ -339,25 +430,40 @@ index 31169ca45..f10ce9707 100644
          png: Some(Box::new(|img: &lightcraft_raster::Rgba8| {
              lightcraft_codecs::encode_png(&lightcraft_codecs::EncodeImage::rgba8(img), &lightcraft_codecs::EncodeMeta::default()).unwrap_or_default()
          })),
-@@ -537,6 +561,9 @@ struct WebApp {
+@@ -537,6 +563,23 @@ struct WebApp {
      last_save: f64,
      ui_written: Vec<u8>,
      bridge: Option<crate::host::Bridge>,
 +    /// Active photo on the previous frame: switching away and selecting a photo again clears its
 +    /// failed-read mark so a transient browser storage error can recover on re-select.
 +    last_active_photo: Option<lightcraft_engine::catalog::PhotoId>,
++    /// Direct (`!background`) `app.export` calls waiting (bounded) for originals to finish
++    /// loading from browser storage before executing.
++    pending_direct_exports: Vec<PendingDirectExport>,
++}
++
++/// Bounded wait for a direct `app.export` whose original is loading from OPFS/IndexedDB.
++const DIRECT_EXPORT_LOAD_TIMEOUT_MS: f64 = 30_000.0;
++
++struct PendingDirectExport {
++    params: serde_json::Value,
++    paths: Vec<String>,
++    started_ms: f64,
++    resolve: js_sys::Function,
++    reject: js_sys::Function,
  }
  
  /// The browser host's drop queues, taken only through the shared gate: a prompt or blocking
-@@ -695,6 +722,7 @@ impl WebApp {
+@@ -695,6 +738,8 @@ impl WebApp {
              last_save: 0.0,
              ui_written,
              bridge,
 +            last_active_photo: None,
++            pending_direct_exports: Vec::new(),
          })
      }
  
-@@ -782,13 +810,24 @@ impl WebApp {
+@@ -782,13 +827,24 @@ impl WebApp {
  
      /// Load originals the main thread asked for (and the active photo's, ahead of time).
      fn load_originals(&mut self, ctx: &egui::Context) {
@@ -383,7 +489,7 @@ index 31169ca45..f10ce9707 100644
          for hash in self.originals.take_wanted() {
              let (b, originals, ctx) = (b.clone(), self.originals.clone(), ctx.clone());
              wasm_bindgen_futures::spawn_local(async move {
-@@ -799,11 +838,17 @@ impl WebApp {
+@@ -799,11 +855,17 @@ impl WebApp {
                      }
                      Ok(None) => {
                          log::warn!("original {hash} is not in browser storage");
@@ -403,7 +509,138 @@ index 31169ca45..f10ce9707 100644
                      }
                  }
              });
-@@ -921,6 +966,9 @@ impl eframe::App for WebApp {
+@@ -888,20 +950,114 @@ impl WebApp {
+         })
+     }
+ 
+-    fn run_inbox(&mut self) {
++    /// Catalog paths and total file size targeted by a direct (`!background`) `app.export` call.
++    fn direct_export_paths(&self, params: &serde_json::Value) -> Option<(Vec<String>, u64)> {
++        let merged = self.app.session.export_params(params).ok()?;
++        if merged.get("background").and_then(serde_json::Value::as_bool) == Some(true) {
++            return None;
++        }
++        let ids: Vec<lightcraft_engine::catalog::PhotoId> = match merged.get("ids").filter(|v| !v.is_null()) {
++            Some(v) => v
++                .as_array()?
++                .iter()
++                .map(|x| x.as_u64().map(lightcraft_engine::catalog::PhotoId))
++                .collect::<Option<Vec<_>>>()?,
++            None if !self.app.session.selection.ids.is_empty() => self.app.session.selection.ids.clone(),
++            None => self.app.session.active().into_iter().collect(),
++        };
++        if ids.is_empty() {
++            return None;
++        }
++        let mut paths = Vec::new();
++        let mut total_bytes = 0u64;
++        for id in ids {
++            if let Some(photo) = self.app.session.catalog.photo(id)
++                && let lightcraft_engine::catalog::Source::File { path } = &photo.source
++                && crate::store::hash_of_path(path).is_some()
++            {
++                paths.push(path.clone());
++                total_bytes = total_bytes.saturating_add(photo.file_size);
++            }
++        }
++        (!paths.is_empty()).then_some((paths, total_bytes))
++    }
++
++    fn run_inbox(&mut self, ctx: &egui::Context) {
+         let inbox = INBOX.with(|q| std::mem::take(&mut *q.borrow_mut()));
+         for (id, params, (resolve, reject)) in inbox {
+-            let r = match crate::automation::params(&params) {
+-                Err(e) => Err(format!("{id}: {e}")),
+-                Ok(_) if id == "web.stats" => Ok(self.web_stats()),
+-                Ok(params) => self.app.run(&id, params),
++            let parsed = match crate::automation::params(&params) {
++                Err(e) => {
++                    let _ = reject.call1(&JsValue::NULL, &format!("{id}: {e}").into());
++                    continue;
++                }
++                Ok(v) => v,
+             };
++            if id == "web.stats" {
++                let _ = resolve.call1(&JsValue::NULL, &self.web_stats().to_string().into());
++                continue;
++            }
++            if id == "app.export"
++                && let Some((paths, total_bytes)) = self.direct_export_paths(&parsed)
++                && (paths.len() == 1 || total_bytes <= crate::store::MEM_BUDGET as u64)
++            {
++                match self.originals.ensure_for_direct(&paths, self.backend.is_some(), true) {
++                    crate::store::OriginalLoad::Ready => {}
++                    crate::store::OriginalLoad::Loading => {
++                        self.pending_direct_exports.push(PendingDirectExport {
++                            params: parsed,
++                            paths,
++                            started_ms: lightcraft_ui_egui::monotonic_ms(),
++                            resolve,
++                            reject,
++                        });
++                        ctx.request_repaint();
++                        continue;
++                    }
++                    crate::store::OriginalLoad::Failed(err) => {
++                        let _ = reject.call1(&JsValue::NULL, &err.into());
++                        continue;
++                    }
++                }
++            }
++            let r = self.app.run(&id, parsed);
+             let _ = match r {
+                 Ok(v) => resolve.call1(&JsValue::NULL, &v.to_string().into()),
+                 Err(e) => reject.call1(&JsValue::NULL, &e.into()),
+             };
+         }
+     }
++
++    fn poll_pending_direct_exports(&mut self, ctx: &egui::Context) {
++        if self.pending_direct_exports.is_empty() {
++            return;
++        }
++        let now = lightcraft_ui_egui::monotonic_ms();
++        let pending = std::mem::take(&mut self.pending_direct_exports);
++        for entry in pending {
++            match self.originals.ensure_for_direct(&entry.paths, self.backend.is_some(), false) {
++                crate::store::OriginalLoad::Ready => {
++                    let r = self.app.run("app.export", entry.params);
++                    let _ = match r {
++                        Ok(v) => entry.resolve.call1(&JsValue::NULL, &v.to_string().into()),
++                        Err(e) => entry.reject.call1(&JsValue::NULL, &e.into()),
++                    };
++                }
++                crate::store::OriginalLoad::Failed(err) => {
++                    let _ = entry.reject.call1(&JsValue::NULL, &err.into());
++                }
++                crate::store::OriginalLoad::Loading => {
++                    if now - entry.started_ms >= DIRECT_EXPORT_LOAD_TIMEOUT_MS {
++                        let _ = entry
++                            .reject
++                            .call1(&JsValue::NULL, &"timed out waiting for original to load from browser storage".into());
++                    } else {
++                        self.pending_direct_exports.push(entry);
++                        ctx.request_repaint_after(std::time::Duration::from_millis(200));
++                    }
++                }
++            }
++        }
++    }
+ }
+ 
+ impl eframe::App for WebApp {
+@@ -912,15 +1068,19 @@ impl eframe::App for WebApp {
+             let now = self.app.tick_now();
+             self.app.ui.toast = Some((text, now + NOTICE_SECS, None));
+         }
+-        self.run_inbox();
++        self.run_inbox(ctx);
+         self.run_host(ctx);
+         self.load_originals(ctx);
++        self.poll_pending_direct_exports(ctx);
+         if let Some(w) = &self.workers {
+             // `library.preferences ▸ cacheMb` is read by the session; the worker index prunes on
+             // its own thread, so it gets the budget every frame and applies it on the next store.
              w.set_budget(self.app.session.cache_bytes());
          }
          self.app.logic(ctx);
@@ -429,7 +666,7 @@ index c1bf1dab5..cd35a1f49 100644
          write_new: Some(Box::new(lightcraft_engine::export::write_file_new)),
          png: Some(Box::new(|img: &lightcraft_raster::Rgba8| {
 diff --git a/crates/engine/src/export.rs b/crates/engine/src/export.rs
-index 8d0472c24..00a247fad 100644
+index 8d0472c24..81b846e16 100644
 --- a/crates/engine/src/export.rs
 +++ b/crates/engine/src/export.rs
 @@ -24,10 +24,10 @@ mod watermark;
@@ -446,13 +683,14 @@ index 8d0472c24..00a247fad 100644
  };
  pub use options::{
      Conflict, DestinationMode, ExportFormat, ExportPreset, HdrCurve, MAX_ENLARGED_PIXELS, MetadataPolicy, Resize, ResizeMode, RightsOverride,
-@@ -43,7 +43,8 @@ pub use place::{Disk, clean_album_name, clean_subfolder, expand_subfolder, write
+@@ -43,7 +43,9 @@ pub use place::{Disk, clean_album_name, clean_subfolder, expand_subfolder, write
  pub use prepare::{
      AfterExport, Destination, DngCompression, Exported, PreparedExport, SUBFOLDER_ALBUM_NAME_EMPTY_PART, SUBFOLDER_ALBUM_NAME_EMPTY_TO_FOLDER,
      SUBFOLDER_ALBUM_NAME_EMPTY_TO_ORIGINALS, SUBFOLDER_ALBUM_WARNINGS, SUBFOLDER_NO_ALBUM_PART, SUBFOLDER_NO_ALBUM_TO_FOLDER,
 -    SUBFOLDER_NO_ALBUM_TO_ORIGINALS, export_batch, export_photo, output_size, prepare_batch, prepare_export, subfolder_album_warning,
 +    SUBFOLDER_NO_ALBUM_TO_ORIGINALS, export_batch, export_memory_bytes, export_memory_bytes_with_held, export_photo, output_size, prepare_batch,
-+    prepare_batch_tolerant, prepare_batch_tolerant_with_held, prepare_export, subfolder_album_warning, too_big_for_memory_limit,
++    WEB_MEMORY_LIMIT_MSG, batch_eviction_needed, prepare_batch_tolerant, prepare_batch_tolerant_with_held, prepare_export,
++    subfolder_album_warning, too_big_for_memory_limit,
  };
  #[cfg(test)]
  use prepare::{render_weight, too_big_for_memory};
@@ -1155,7 +1393,7 @@ index b82697b3b..9250674ba 100644
 +    }
 +}
 diff --git a/crates/engine/src/export/prepare.rs b/crates/engine/src/export/prepare.rs
-index 1fc8fb7c9..8b4852373 100644
+index 1fc8fb7c9..9138c8a33 100644
 --- a/crates/engine/src/export/prepare.rs
 +++ b/crates/engine/src/export/prepare.rs
 @@ -1,5 +1,5 @@
@@ -1316,7 +1554,7 @@ index 1fc8fb7c9..8b4852373 100644
              label: p.file_name.clone(),
              size: (p.width as usize, p.height as usize),
          };
-@@ -275,19 +338,29 @@ fn original_folder(source: &lightcraft_catalog::Source) -> Option<String> {
+@@ -275,19 +338,75 @@ fn original_folder(source: &lightcraft_catalog::Source) -> Option<String> {
  /// can't be made on a computer with `ram` bytes, given its working memory `weight`: an export
  /// enlarged past the photo's size that needs more memory than the computer has would fail to
  /// allocate, which ends the process rather than the export. Full-size and smaller exports, and
@@ -1326,6 +1564,49 @@ index 1fc8fb7c9..8b4852373 100644
 +#[cfg(test)]
  pub(super) fn too_big_for_memory(out: (usize, usize), native_px: usize, weight: usize, ram: Option<usize>) -> Option<String> {
 +    too_big_for_memory_limit(out, native_px, weight as u64, ram.map(|r| r as u64), false)
++}
++
++/// User-facing error when a WebAssembly export exceeds the memory LightCraft can use.
++pub const WEB_MEMORY_LIMIT_MSG: &str = "This export needs more memory than LightCraft can use. Choose a smaller size.";
++
++/// How many bytes of non-target cached originals must be evicted so a direct batch export fits
++/// within `total_ram()` (0 when everything already fits).
++pub fn batch_eviction_needed(
++    s: &crate::Session,
++    ids: &[lightcraft_catalog::PhotoId],
++    o: &ExportOptions,
++    held_originals: u64,
++) -> u64 {
++    if held_originals == 0 || !o.format.is_rendered() {
++        return 0;
++    }
++    let Some(ram) = crate::memory::total_ram().map(|r| r as u64) else {
++        return 0;
++    };
++    let hard_limit = cfg!(target_arch = "wasm32");
++    let strip_limit = lightcraft_pipeline::local::nr_strip_limit_bytes();
++    let mut needed = 0u64;
++    for &id in ids {
++        let Some(p) = s.catalog.photo(id) else { continue };
++        let (w, h) = output_size(p, o);
++        let (nw, nh) = lightcraft_pipeline::native_output_size(p.width.max(1) as usize, p.height.max(1) as usize, &p.develop);
++        let native_px = (nw.round().max(1.0) * nh.round().max(1.0)) as u64;
++        let enlarged = (w as u64).saturating_mul(h as u64) > native_px;
++        if !hard_limit && !enlarged {
++            continue;
++        }
++        let gain_map = o.hdr_output() && o.format == ExportFormat::Jpeg;
++        let level = if w.max(h) <= 2560 {
++            crate::media::SourceLevel::Preview
++        } else {
++            crate::media::SourceLevel::Full
++        };
++        let weight = export_memory_bytes_with_held(p, level, (w, h), o, gain_map, held_originals, strip_limit);
++        if weight > ram {
++            needed = needed.max(weight - ram);
++        }
++    }
++    needed
 +}
 +
 +/// [`too_big_for_memory`] in `u64` bytes with an explicit `hard_limit` flag (true on `wasm32`,
@@ -1339,19 +1620,21 @@ index 1fc8fb7c9..8b4852373 100644
          return None;
      }
 -    let gb = |b: usize| b as f64 / (1u64 << 30) as f64;
++    if hard_limit {
++        return Some(WEB_MEMORY_LIMIT_MSG.to_string());
++    }
 +    let gb = |b: u64| b as f64 / (1u64 << 30) as f64;
-+    let ram_str = if ram.is_multiple_of(1u64 << 30) { format!("{:.0}", gb(ram)) } else { format!("{:.1}", gb(ram)) };
      Some(format!(
--        "exporting at {} × {} needs about {:.0} GB of memory, more than this computer has ({:.0} GB); choose a smaller size",
-+        "exporting at {} × {} needs about {:.0} GB of memory, more than this computer has ({ram_str} GB); choose a smaller size",
+         "exporting at {} × {} needs about {:.0} GB of memory, more than this computer has ({:.0} GB); choose a smaller size",
          out.0,
          out.1,
          gb(weight).ceil(),
 -        gb(ram)
++        gb(ram),
      ))
  }
  
-@@ -295,6 +368,7 @@ pub(super) fn too_big_for_memory(out: (usize, usize), native_px: usize, weight:
+@@ -295,6 +414,7 @@ pub(super) fn too_big_for_memory(out: (usize, usize), native_px: usize, weight:
  /// `level` into `out_px` output pixels: the decoded source (linear RGB f32, 12 B/px) plus the
  /// pipeline's planes and the encoded output (~36 B per output pixel). Measured: a 24 MP export
  /// peaks at ~1.2 GB, one at 2048 px from the 2560 px preview at ~150 MB.
@@ -1359,7 +1642,7 @@ index 1fc8fb7c9..8b4852373 100644
  pub(super) fn render_weight(full_px: usize, long: usize, level: crate::media::SourceLevel, out_px: usize) -> usize {
      let edge = level.max_edge().min(long.max(1));
      let scale = edge as f64 / long.max(1) as f64;
-@@ -302,24 +376,202 @@ pub(super) fn render_weight(full_px: usize, long: usize, level: crate::media::So
+@@ -302,24 +422,209 @@ pub(super) fn render_weight(full_px: usize, long: usize, level: crate::media::So
      src_px.saturating_mul(12).saturating_add(out_px.saturating_mul(36))
  }
  
@@ -1397,17 +1680,32 @@ index 1fc8fb7c9..8b4852373 100644
 +
 +    let effective = p.develop.effective();
 +    let frame = lightcraft_pipeline::geometry::Frame::new(p.width.max(1) as usize, p.height.max(1) as usize, &effective, true);
++    let src_w = ((p.width.max(1) as f64) * scale).round().max(1.0) as usize;
++    let src_h = ((p.height.max(1) as f64) * scale).round().max(1.0) as usize;
++    let sample_plan = frame.sample_plan(src_w, src_h, out.0, out.1);
 +    let identity_copy = frame.orient == lightcraft_geom::Orientation::Normal
-+        && frame.warp.is_none()
-+        && frame.crop.is_identity()
-+        && !frame.flip_h
-+        && !frame.flip_v
-+        && src_px == out_px;
++        && sample_plan.prefilter.is_none()
++        && matches!(sample_plan.mode, lightcraft_pipeline::geometry::SampleMode::Copy);
 +    let raw_decode = if p.kind == lightcraft_catalog::MediaKind::Raw { full_px.saturating_mul(16) } else { 0 };
++    // `Frame::sample` holds `src` alongside `src.oriented(self.orient)` (when rotated/turned),
++    // any downscale prefilter buffer, and the sampled/warped output simultaneously.
++    let oriented_bytes = if frame.orient != lightcraft_geom::Orientation::Normal {
++        src_px.saturating_mul(12)
++    } else {
++        0
++    };
++    let prefilter_bytes = sample_plan
++        .prefilter
++        .map_or(0u64, |(nw, nh)| (nw as u64).saturating_mul(nh as u64).saturating_mul(12));
 +    let stage_sample = if identity_copy {
 +        src_px.saturating_mul(12).max(raw_decode)
 +    } else {
-+        src_px.saturating_mul(12).saturating_add(out_px.saturating_mul(12)).max(raw_decode)
++        src_px
++            .saturating_mul(12)
++            .saturating_add(oriented_bytes)
++            .saturating_add(prefilter_bytes)
++            .saturating_add(out_px.saturating_mul(12))
++            .max(raw_decode)
 +    };
 +
 +    // Noise reduction runs in strips once its whole-image working memory exceeds `nr_strip_limit`;
@@ -1439,67 +1737,59 @@ index 1fc8fb7c9..8b4852373 100644
 +
 +    let px_per_long = frame.px_per_long(out.0);
 +    let sigmas = lightcraft_pipeline::local::plane_sigmas(&effective, px_per_long, long as f64, lightcraft_pipeline::Quality::Full, false);
-+    let mut planes_bpp = 16u64; // img (12) + log_l (4)
-+    if sigmas.sharpen.is_some() {
-+        planes_bpp += 4;
++    // Track live bytes/pixel step by step in the real `local::prepare` evaluation order so
++    // transient scratch (especially Refine Edges on an early mask) is not charged against masks
++    // that have not been allocated yet.
++    let mut cur_bpp = 16u64; // img (12) + log_l (4)
++    let mut peak_bpp = cur_bpp;
++    if sigmas.chroma.is_some() {
++        // `gaussian(&img.map(chromaticity), sg)` holds the chromaticity input + blur scratch.
++        peak_bpp = peak_bpp.max(cur_bpp.saturating_add(24));
++        cur_bpp = cur_bpp.saturating_add(12);
 +    }
 +    if sigmas.base.is_some() {
-+        planes_bpp += 4;
++        peak_bpp = peak_bpp.max(cur_bpp.saturating_add(8));
++        cur_bpp = cur_bpp.saturating_add(4);
 +    }
 +    if sigmas.clarity.is_some() {
-+        planes_bpp += 4;
++        peak_bpp = peak_bpp.max(cur_bpp.saturating_add(8));
++        cur_bpp = cur_bpp.saturating_add(4);
 +    }
 +    if sigmas.texture.is_some() {
-+        planes_bpp += 4;
++        peak_bpp = peak_bpp.max(cur_bpp.saturating_add(8));
++        cur_bpp = cur_bpp.saturating_add(4);
++    }
++    if sigmas.sharpen.is_some() {
++        peak_bpp = peak_bpp.max(cur_bpp.saturating_add(8));
++        cur_bpp = cur_bpp.saturating_add(4);
 +    }
 +    if sigmas.dark.is_some() {
-+        planes_bpp += 4;
-+    }
-+    if sigmas.chroma.is_some() {
-+        planes_bpp += 12;
-+    }
-+    // Count every mask the pipeline will actually evaluate (bounded by `masks::max_masks`,
-+    // i.e. the 2 GiB alpha-plane budget in `masks.rs`), not a fixed small cap.
-+    let mut active_masks = 0u64;
-+    let mut has_refine = false;
-+    for m in lightcraft_pipeline::masks::evaluated(&effective.masks, &frame, out.0, out.1) {
-+        active_masks += 1;
-+        if m.refine > 0.0 {
-+            has_refine = true;
-+        }
-+    }
-+    planes_bpp += active_masks.saturating_mul(4);
-+    // `guided_cross` (`masks::guided_coeffs`) keeps `mi`, `mp`, `cip`, `cii`, `a`, `b`, `ga` plus
-+    // two `gaussian` working planes alive at once = 36 B/px.
-+    let mask_scratch_bpp = if has_refine {
-+        36u64
-+    } else if active_masks > 0 {
-+        4u64
-+    } else {
-+        0u64
-+    };
-+    let blur_scratch_bpp = if sigmas.chroma.is_some() {
-+        12u64
-+    } else if sigmas.dark.is_some() {
 +        // Dehaze computes `gaussian(&img.map(dark_of), sg)`, holding the unblurred dark plane (4)
 +        // alongside box_blur's two working planes (8) before dropping the temporary input.
-+        8u64
-+    } else if sigmas.texture.is_some() || sigmas.base.is_some() {
-+        4u64
-+    } else {
-+        0u64
-+    };
++        peak_bpp = peak_bpp.max(cur_bpp.saturating_add(12));
++        cur_bpp = cur_bpp.saturating_add(4);
++    }
++    // Masks are evaluated sequentially in `masks::evaluate`: mask `i` runs with only masks
++    // `0..i` retained in memory, plus its own `alpha` (4 B/px) and its scratch (`36 B/px` for
++    // `guided_cross` when `refine > 0`, else `4 B/px` for `shape_alpha`), which is dropped
++    // before mask `i + 1` starts.
++    for m in lightcraft_pipeline::masks::evaluated(&effective.masks, &frame, out.0, out.1) {
++        cur_bpp = cur_bpp.saturating_add(4);
++        let mask_scratch = if m.refine > 0.0 { 36u64 } else { 4u64 };
++        peak_bpp = peak_bpp.max(cur_bpp.saturating_add(mask_scratch));
++    }
 +    let out_bpp = match o.effective_depth() {
 +        OutputDepth::U8 => 4u64,
 +        OutputDepth::U16 => 6u64,
 +        _ => 12u64,
 +    };
-+    let scratch_bpp = out_bpp.max(blur_scratch_bpp).max(mask_scratch_bpp);
++    let finish_scratch = if gain_map { 12u64 } else { out_bpp };
++    peak_bpp = peak_bpp.max(cur_bpp.saturating_add(finish_scratch));
 +    let stage_prepare = if gain_map {
-+        // Gain map JPEG keeps the 8-bit SDR base (4 B/px) alive while rendering the float HDR pass.
-+        out_px.saturating_mul(planes_bpp.saturating_add(12u64.max(scratch_bpp)).saturating_add(4))
++        // Gain map JPEG keeps the 8-bit SDR base (4 B/px) alive during the HDR pass.
++        out_px.saturating_mul(peak_bpp.saturating_add(4))
 +    } else {
-+        out_px.saturating_mul(planes_bpp.saturating_add(scratch_bpp))
++        out_px.saturating_mul(peak_bpp)
 +    };
 +
 +    let stage_encode = if gain_map {
@@ -1765,10 +2055,10 @@ index 61a41f99c..dd1506012 100644
      }
 diff --git a/crates/engine/tests/export_memory.rs b/crates/engine/tests/export_memory.rs
 new file mode 100644
-index 000000000..1e8e7f5fa
+index 000000000..ffc2822f1
 --- /dev/null
 +++ b/crates/engine/tests/export_memory.rs
-@@ -0,0 +1,846 @@
+@@ -0,0 +1,1042 @@
 +//! Tests for full-size export peak memory, bit-for-bit output parity, batch cleanup & failure
 +//! isolation, and the web memory safety net.
 +#![allow(unsafe_code, clippy::unwrap_used, clippy::expect_used)]
@@ -2488,7 +2778,7 @@ index 000000000..1e8e7f5fa
 +    );
 +    let why_masks = too_big_for_memory_limit((8256, 5504), 8256 * 5504, w45_masks, web_ram, true)
 +        .expect("45.4 MP + 11 radial masks must be refused under 3.5 GiB web hard limit");
-+    assert!(why_masks.contains("choose a smaller size"), "{why_masks}");
++    assert_eq!(why_masks, lightcraft_engine::export::WEB_MEMORY_LIMIT_MSG);
 +
 +    // 24 MP with heavy edits, local noise/moire, and 20 masks (no Refine) works in v0.23.0 and
 +    // must NOT be refused on web.
@@ -2522,13 +2812,67 @@ index 000000000..1e8e7f5fa
 +            on_photo: true,
 +        });
 +    }
-+    let p24_20 = make_raw(6000, 4000, 46 << 20, mp24_20);
++    let p24_20 = make_raw(6000, 4000, 46 << 20, mp24_20.clone());
 +    let w24_20 = export_memory_bytes_with_held(&p24_20, SourceLevel::Full, (6000, 4000), &jpeg, false, 0, web_strip);
 +    assert_eq!(
 +        too_big_for_memory_limit((6000, 4000), 6000 * 4000, w24_20, web_ram, true),
 +        None,
 +        "24 MP + heavy edits + 20 masks (no Refine) must not be refused (estimated {} MiB)",
 +        w24_20 >> 20
++    );
++
++    // 24 MP + heavy edits + 20 masks: Refine on the FIRST or MIDDLE mask finishes before later
++    // masks accumulate, so it fits under 3.5 GiB; Refine on the LAST mask peaks with all 20
++    // masks live alongside guided_cross (36 B/px) and is safely refused.
++    let mut mp24_ref_first = mp24_20.clone();
++    mp24_ref_first.masks[0].refine = 50.0;
++    let p24_rf = make_raw(6000, 4000, 46 << 20, mp24_ref_first);
++    let w24_rf = export_memory_bytes_with_held(&p24_rf, SourceLevel::Full, (6000, 4000), &jpeg, false, 0, web_strip);
++    assert_eq!(
++        too_big_for_memory_limit((6000, 4000), 6000 * 4000, w24_rf, web_ram, true),
++        None,
++        "24 MP + 20 masks with Refine on FIRST mask must fit (got {} MiB)",
++        w24_rf >> 20
++    );
++
++    let mut mp24_ref_mid = mp24_20.clone();
++    mp24_ref_mid.masks[9].refine = 50.0;
++    let p24_rm = make_raw(6000, 4000, 46 << 20, mp24_ref_mid);
++    let w24_rm = export_memory_bytes_with_held(&p24_rm, SourceLevel::Full, (6000, 4000), &jpeg, false, 0, web_strip);
++    assert_eq!(
++        too_big_for_memory_limit((6000, 4000), 6000 * 4000, w24_rm, web_ram, true),
++        None,
++        "24 MP + 20 masks with Refine on MIDDLE mask must fit (got {} MiB)",
++        w24_rm >> 20
++    );
++
++    let mut mp24_ref_last = mp24_20.clone();
++    mp24_ref_last.masks[19].refine = 50.0;
++    let p24_rl = make_raw(6000, 4000, 46 << 20, mp24_ref_last);
++    let w24_rl = export_memory_bytes_with_held(&p24_rl, SourceLevel::Full, (6000, 4000), &jpeg, false, 0, web_strip);
++    assert_eq!(
++        too_big_for_memory_limit((6000, 4000), 6000 * 4000, w24_rl, web_ram, true).as_deref(),
++        Some(lightcraft_engine::export::WEB_MEMORY_LIMIT_MSG),
++        "24 MP + 20 masks with Refine on LAST mask must be refused (got {} MiB)",
++        w24_rl >> 20
++    );
++    assert!(w24_rl > w24_rf, "Refine on last mask must estimate higher than Refine on first mask");
++
++    // Rotation + lens correction holds source, oriented copy, and warped output together (36 B/px).
++    let mut rot_lens = DevelopSettings::default();
++    rot_lens.orientation = Orientation::Rotate90;
++    rot_lens.optics.distortion = -25.0;
++    let mut no_rot_lens = DevelopSettings::default();
++    no_rot_lens.optics.distortion = -25.0;
++    let p_rot = make_raw(9504, 6336, 60 << 20, rot_lens);
++    let p_norot = make_raw(9504, 6336, 60 << 20, no_rot_lens);
++    let w_rot = export_memory_bytes_with_held(&p_rot, SourceLevel::Full, (6336, 9504), &jpeg, false, 0, web_strip);
++    let w_norot = export_memory_bytes_with_held(&p_norot, SourceLevel::Full, (9504, 6336), &jpeg, false, 0, web_strip);
++    assert!(
++        w_rot >= w_norot + (9504u64 * 6336 * 12) - (16 << 20),
++        "rotation + lens correction must account for source + oriented copy + output (rot={} MiB, norot={} MiB)",
++        w_rot >> 20,
++        w_norot >> 20
 +    );
 +
 +    // 45 MP + 4 masks + heavy edits + Refine (36 B/px guided_cross scratch) is safely refused.
@@ -2601,9 +2945,7 @@ index 000000000..1e8e7f5fa
 +    let w150 = export_memory_bytes_with_held(&p150, SourceLevel::Full, (15000, 10000), &jpeg, false, 0, web_strip);
 +    let why = too_big_for_memory_limit((15000, 10000), 15000 * 10000, w150, web_ram, true)
 +        .expect("150 MP full-size export must be refused under 3.5 GiB web hard limit");
-+    assert!(why.contains("15000 × 10000"), "{why}");
-+    assert!(why.contains("3.5 GB"), "{why}");
-+    assert!(why.contains("choose a smaller size"), "{why}");
++    assert_eq!(why, lightcraft_engine::export::WEB_MEMORY_LIMIT_MSG);
 +
 +    // On native (hard_limit = false), full-size exports are still never refused.
 +    assert_eq!(too_big_for_memory_limit((15000, 10000), 15000 * 10000, w150, web_ram, false), None);
@@ -2613,7 +2955,151 @@ index 000000000..1e8e7f5fa
 +    let w240 = export_memory_bytes_with_held(&p60, SourceLevel::Full, (19008, 12672), &jpeg, false, 0, web_strip);
 +    let why2 = too_big_for_memory_limit((19008, 12672), 9504 * 6336, w240, web_ram, true)
 +        .expect("240 MP enlarged export must be refused on web");
-+    assert!(why2.contains("choose a smaller size"), "{why2}");
++    assert_eq!(why2, lightcraft_engine::export::WEB_MEMORY_LIMIT_MSG);
++}
++
++#[test]
++fn strip_boundary_high_contrast_with_lens_spots_and_masks_is_pixel_identical() {
++    let _guard = HEAP_LOCK.lock().unwrap();
++    use lightcraft_develop::{Spot, SpotMode};
++
++    // 960 x 1152 crosses two 384-row strip boundaries (rows 384 and 768) with sharp high-contrast
++    // horizontal, vertical, and diagonal edges directly straddling both borders.
++    let (w, h) = (960usize, 1152usize);
++    let mut data = Vec::with_capacity(w * h);
++    for y in 0..h {
++        for x in 0..w {
++            let border_step = if y < 384 {
++                0.02f32
++            } else if y < 768 {
++                0.96f32
++            } else {
++                0.04f32
++            };
++            let diag = if ((x as isize - y as isize).rem_euclid(64)) < 32 { 0.92f32 } else { 0.05f32 };
++            let vert = if (x / 24) % 2 == 0 { 0.95f32 } else { 0.03f32 };
++            let noise = (((x * 73856093) ^ (y * 19349663)) & 255) as f32 / 255.0 * 0.06;
++            let r = (if x < w / 3 { border_step } else if x < 2 * w / 3 { diag } else { vert } + noise).clamp(0.0, 1.0);
++            let g = (if y % 384 < 16 || y % 384 >= 368 { 1.0 - r } else { (border_step + diag) * 0.5 } + noise * 0.5).clamp(0.0, 1.0);
++            let b = (if (x + y) % 48 < 24 { 0.9 } else { 0.05 } + noise).clamp(0.0, 1.0);
++            data.push([r, g, b]);
++        }
++    }
++    let src = Rgb32f { width: w, height: h, data };
++
++    let mut s = DevelopSettings::default();
++    // Lens correction (distortion + vignetting + CA) + straighten
++    s.optics.distortion = -24.0;
++    s.optics.vignetting = 35.0;
++    s.optics.ca_red = 18.0;
++    s.optics.ca_blue = -15.0;
++    // Spots straddling strip borders y = 384 (1/3) and y = 768 (2/3)
++    s.spots.push(Spot {
++        mode: SpotMode::Heal,
++        points: vec![Point::new(0.35, 384.0 / h as f64)],
++        size: 0.04,
++        feather: 45.0,
++        opacity: 100.0,
++        source_offset: Some(Point::new(0.08, -0.06)),
++    });
++    s.spots.push(Spot {
++        mode: SpotMode::Clone,
++        points: vec![Point::new(0.65, 768.0 / h as f64)],
++        size: 0.04,
++        feather: 35.0,
++        opacity: 90.0,
++        source_offset: Some(Point::new(-0.07, 0.05)),
++    });
++    // Masks straddling both 384-row strip borders (with Refine Edges and local noise)
++    let mut adj1 = lightcraft_develop::LocalAdjustments::default();
++    adj1.exposure = 0.35;
++    adj1.clarity = 25.0;
++    adj1.noise = 35.0;
++    s.masks.push(Mask {
++        id: 1,
++        name: "Border 384".into(),
++        visible: true,
++        invert: false,
++        components: vec![MaskComponent {
++            name: None,
++            op: MaskOp::Add,
++            invert: false,
++            shape: MaskShape::Radial {
++                center: Point::new(0.5, 384.0 / h as f64),
++                rx: 0.35,
++                ry: 0.22,
++                angle: 0.0,
++                feather: 40.0,
++                invert: false,
++            },
++        }],
++        adjust: adj1,
++        refine: 50.0,
++        on_photo: true,
++    });
++    let mut adj2 = lightcraft_develop::LocalAdjustments::default();
++    adj2.exposure = -0.3;
++    adj2.highlights = -40.0;
++    adj2.shadows = 40.0;
++    s.masks.push(Mask {
++        id: 2,
++        name: "Border 768".into(),
++        visible: true,
++        invert: false,
++        components: vec![MaskComponent {
++            name: None,
++            op: MaskOp::Add,
++            invert: false,
++            shape: MaskShape::Radial {
++                center: Point::new(0.5, 768.0 / h as f64),
++                rx: 0.4,
++                ry: 0.22,
++                angle: 0.0,
++                feather: 50.0,
++                invert: false,
++            },
++        }],
++        adjust: adj2,
++        refine: 0.0,
++        on_photo: true,
++    });
++    // Heavy global luminance + colour NR + Dehaze + Clarity + Sharpen
++    s.detail.nr_luminance = 40.0;
++    s.detail.nr_detail = 55.0;
++    s.detail.nr_color = 35.0;
++    s.detail.nr_color_detail = 50.0;
++    s.detail.nr_color_smoothness = 55.0;
++    s.detail.sharpen_amount = 55.0;
++    s.effects.clarity = 25.0;
++    s.effects.dehaze = 20.0;
++
++    let info = SourceInfo::default();
++    let req = RenderRequest::fit(w, h);
++
++    // Unstripped baseline (main) vs forced 384-row strips across all NR passes.
++    let unstripped = lightcraft_pipeline::local::with_nr_strip_limit(u64::MAX, || {
++        lightcraft_pipeline::render_owned(src.clone(), &info, &s, &req)
++    });
++    let stripped = lightcraft_pipeline::local::with_nr_strip_limit(1, || {
++        lightcraft_pipeline::render_owned(src, &info, &s, &req)
++    });
++
++    assert_eq!(unstripped.image.width, stripped.image.width);
++    assert_eq!(unstripped.image.height, stripped.image.height);
++    let mut diff_px = 0usize;
++    let mut max_diff = 0u8;
++    for (a, b) in unstripped.image.data.iter().zip(&stripped.image.data) {
++        if a != b {
++            diff_px += 1;
++            for c in 0..4 {
++                max_diff = max_diff.max(a[c].abs_diff(b[c]));
++            }
++        }
++    }
++    assert_eq!(
++        diff_px, 0,
++        "stripped vs unstripped with lens+spots+masks across 384-row strip borders differed in {diff_px} pixels (max channel diff {max_diff})"
++    );
 +}
 diff --git a/crates/pipeline/src/colorops.rs b/crates/pipeline/src/colorops.rs
 index b2b0ebfe0..3636d58a1 100644
@@ -3154,8 +3640,212 @@ index c038340a3..914b706d1 100644
      b
  }
  
+diff --git a/crates/ui-egui/locales/cs.json b/crates/ui-egui/locales/cs.json
+index c075a6e4f..e501f5005 100644
+--- a/crates/ui-egui/locales/cs.json
++++ b/crates/ui-egui/locales/cs.json
+@@ -2579,5 +2579,6 @@
+   "Export time (HHMM)": "Čas exportu (HHMM)",
+   "Insert variable": "Vložit proměnnou",
+   "Insert…": "Vložit…",
+-  "none  ({album}, {date}, {hour})": "žádné  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "žádné  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Tento export vyžaduje více paměti, než může LightCraft použít. Zvolte menší velikost."
+ }
+diff --git a/crates/ui-egui/locales/de.json b/crates/ui-egui/locales/de.json
+index 51130498c..890ba1c62 100644
+--- a/crates/ui-egui/locales/de.json
++++ b/crates/ui-egui/locales/de.json
+@@ -3636,5 +3636,6 @@
+   "Export time (HHMM)": "Exportzeit (HHMM)",
+   "Insert variable": "Variable einfügen",
+   "Insert…": "Einfügen…",
+-  "none  ({album}, {date}, {hour})": "keine  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "keine  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Dieser Export benötigt mehr Arbeitsspeicher, als LightCraft verwenden kann. Wähle eine kleinere Größe."
+ }
+diff --git a/crates/ui-egui/locales/es.json b/crates/ui-egui/locales/es.json
+index c8a95277c..36f2924d7 100644
+--- a/crates/ui-egui/locales/es.json
++++ b/crates/ui-egui/locales/es.json
+@@ -2533,5 +2533,6 @@
+   "Export time (HHMM)": "Hora de exportación (HHMM)",
+   "Insert variable": "Insertar variable",
+   "Insert…": "Insertar…",
+-  "none  ({album}, {date}, {hour})": "ninguno  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "ninguno  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Esta exportación necesita más memoria de la que LightCraft puede usar. Elige un tamaño más pequeño."
+ }
+diff --git a/crates/ui-egui/locales/fi.json b/crates/ui-egui/locales/fi.json
+index 89d0751da..8bf2d4010 100644
+--- a/crates/ui-egui/locales/fi.json
++++ b/crates/ui-egui/locales/fi.json
+@@ -2487,5 +2487,6 @@
+   "Export time (HHMM)": "Vientiaika (HHMM)",
+   "Insert variable": "Lisää muuttuja",
+   "Insert…": "Lisää…",
+-  "none  ({album}, {date}, {hour})": "ei mitään  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "ei mitään  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Tämä vienti tarvitsee enemmän muistia kuin LightCraft voi käyttää. Valitse pienempi koko."
+ }
+diff --git a/crates/ui-egui/locales/fr.json b/crates/ui-egui/locales/fr.json
+index 73f0a460a..c3a515076 100644
+--- a/crates/ui-egui/locales/fr.json
++++ b/crates/ui-egui/locales/fr.json
+@@ -3714,5 +3714,6 @@
+   "Export time (HHMM)": "Heure d'export (HHMM)",
+   "Insert variable": "Insérer une variable",
+   "Insert…": "Insérer…",
+-  "none  ({album}, {date}, {hour})": "aucun  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "aucun  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Cette exportation nécessite plus de mémoire que LightCraft ne peut en utiliser. Choisissez une taille plus petite."
+ }
+diff --git a/crates/ui-egui/locales/id.json b/crates/ui-egui/locales/id.json
+index 2326a11cc..4c935a293 100644
+--- a/crates/ui-egui/locales/id.json
++++ b/crates/ui-egui/locales/id.json
+@@ -2501,5 +2501,6 @@
+   "Export time (HHMM)": "Waktu ekspor (HHMM)",
+   "Insert variable": "Sisipkan variabel",
+   "Insert…": "Sisipkan…",
+-  "none  ({album}, {date}, {hour})": "tidak ada  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "tidak ada  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Ekspor ini memerlukan lebih banyak memori daripada yang dapat digunakan LightCraft. Pilih ukuran yang lebih kecil."
+ }
+diff --git a/crates/ui-egui/locales/it.json b/crates/ui-egui/locales/it.json
+index 9e5ed17b7..71a492b6f 100644
+--- a/crates/ui-egui/locales/it.json
++++ b/crates/ui-egui/locales/it.json
+@@ -2694,5 +2694,6 @@
+   "Export time (HHMM)": "Ora di esportazione (HHMM)",
+   "Insert variable": "Inserisci variabile",
+   "Insert…": "Inserisci…",
+-  "none  ({album}, {date}, {hour})": "nessuno  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "nessuno  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Questa esportazione richiede più memoria di quanta LightCraft possa usare. Scegli una dimensione più piccola."
+ }
+diff --git a/crates/ui-egui/locales/ja.json b/crates/ui-egui/locales/ja.json
+index 06e4258b3..74da02de4 100644
+--- a/crates/ui-egui/locales/ja.json
++++ b/crates/ui-egui/locales/ja.json
+@@ -2532,5 +2532,6 @@
+   "Export time (HHMM)": "書き出し時刻 (HHMM)",
+   "Insert variable": "変数を挿入",
+   "Insert…": "挿入…",
+-  "none  ({album}, {date}, {hour})": "なし  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "なし  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "この書き出しには LightCraft が使用できる以上のメモリが必要です。より小さいサイズを選んでください。"
+ }
+diff --git a/crates/ui-egui/locales/ka.json b/crates/ui-egui/locales/ka.json
+index c5a640111..401df38df 100644
+--- a/crates/ui-egui/locales/ka.json
++++ b/crates/ui-egui/locales/ka.json
+@@ -3795,5 +3795,6 @@
+   "Export time (HHMM)": "ექსპორტის დრო (HHMM)",
+   "Insert variable": "ცვლადის ჩასმა",
+   "Insert…": "ჩასმა…",
+-  "none  ({album}, {date}, {hour})": "არცერთი  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "არცერთი  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "ამ ექსპორტს იმაზე მეტი მეხსიერება სჭირდება, ვიდრე LightCraft-ს შეუძლია გამოიყენოს. აირჩიეთ უფრო მცირე ზომა."
+ }
+diff --git a/crates/ui-egui/locales/pl.json b/crates/ui-egui/locales/pl.json
+index d32bb5dbb..4ec1a2843 100644
+--- a/crates/ui-egui/locales/pl.json
++++ b/crates/ui-egui/locales/pl.json
+@@ -2458,5 +2458,6 @@
+   "Export time (HHMM)": "Czas eksportu (HHMM)",
+   "Insert variable": "Wstaw zmienną",
+   "Insert…": "Wstaw…",
+-  "none  ({album}, {date}, {hour})": "brak  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "brak  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Ten eksport wymaga więcej pamięci, niż LightCraft może użyć. Wybierz mniejszy rozmiar."
+ }
+diff --git a/crates/ui-egui/locales/pt-br.json b/crates/ui-egui/locales/pt-br.json
+index 41d4e644a..aa838ea15 100644
+--- a/crates/ui-egui/locales/pt-br.json
++++ b/crates/ui-egui/locales/pt-br.json
+@@ -2377,5 +2377,6 @@
+   "Export time (HHMM)": "Hora de exportação (HHMM)",
+   "Insert variable": "Inserir variável",
+   "Insert…": "Inserir…",
+-  "none  ({album}, {date}, {hour})": "nenhum  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "nenhum  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Esta exportação precisa de mais memória do que o LightCraft pode usar. Escolha um tamanho menor."
+ }
+diff --git a/crates/ui-egui/locales/ru.json b/crates/ui-egui/locales/ru.json
+index 0f757b3ae..34ecba023 100644
+--- a/crates/ui-egui/locales/ru.json
++++ b/crates/ui-egui/locales/ru.json
+@@ -2739,5 +2739,6 @@
+   "Export time (HHMM)": "Время экспорта (HHMM)",
+   "Insert variable": "Вставить переменную",
+   "Insert…": "Вставить…",
+-  "none  ({album}, {date}, {hour})": "нет  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "нет  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Для этого экспорта требуется больше памяти, чем может использовать LightCraft. Выберите меньший размер."
+ }
+diff --git a/crates/ui-egui/locales/sv.json b/crates/ui-egui/locales/sv.json
+index 48c2c9bf1..efadb8a21 100644
+--- a/crates/ui-egui/locales/sv.json
++++ b/crates/ui-egui/locales/sv.json
+@@ -3917,5 +3917,6 @@
+   "Export time (HHMM)": "Exporttid (HHMM)",
+   "Insert variable": "Infoga variabel",
+   "Insert…": "Infoga…",
+-  "none  ({album}, {date}, {hour})": "ingen  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "ingen  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Den här exporten kräver mer minne än LightCraft kan använda. Välj en mindre storlek."
+ }
+diff --git a/crates/ui-egui/locales/uk.json b/crates/ui-egui/locales/uk.json
+index a63119e8e..3e32e0708 100644
+--- a/crates/ui-egui/locales/uk.json
++++ b/crates/ui-egui/locales/uk.json
+@@ -2529,5 +2529,6 @@
+   "Export time (HHMM)": "Час експорту (HHMM)",
+   "Insert variable": "Вставити змінну",
+   "Insert…": "Вставити…",
+-  "none  ({album}, {date}, {hour})": "немає  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "немає  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Для цього експорту потрібно більше пам’яті, ніж може використати LightCraft. Виберіть менший розмір."
+ }
+diff --git a/crates/ui-egui/locales/vi.json b/crates/ui-egui/locales/vi.json
+index fef506dc9..836cf5ff5 100644
+--- a/crates/ui-egui/locales/vi.json
++++ b/crates/ui-egui/locales/vi.json
+@@ -2813,5 +2813,6 @@
+   "Export time (HHMM)": "Giờ xuất (HHMM)",
+   "Insert variable": "Chèn biến",
+   "Insert…": "Chèn…",
+-  "none  ({album}, {date}, {hour})": "không có  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "không có  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "Bản xuất này cần nhiều bộ nhớ hơn mức LightCraft có thể sử dụng. Hãy chọn kích thước nhỏ hơn."
+ }
+diff --git a/crates/ui-egui/locales/zh-hans.json b/crates/ui-egui/locales/zh-hans.json
+index 567a825e6..777c9dc08 100644
+--- a/crates/ui-egui/locales/zh-hans.json
++++ b/crates/ui-egui/locales/zh-hans.json
+@@ -2532,5 +2532,6 @@
+   "Export time (HHMM)": "导出时间 (HHMM)",
+   "Insert variable": "插入变量",
+   "Insert…": "插入…",
+-  "none  ({album}, {date}, {hour})": "无  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "无  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "此导出所需的内存超出了 LightCraft 的可用上限。请选择更小的尺寸。"
+ }
+diff --git a/crates/ui-egui/locales/zh-hant.json b/crates/ui-egui/locales/zh-hant.json
+index 5d64b0cec..07604b81a 100644
+--- a/crates/ui-egui/locales/zh-hant.json
++++ b/crates/ui-egui/locales/zh-hant.json
+@@ -2533,5 +2533,6 @@
+   "Export time (HHMM)": "匯出時間 (HHMM)",
+   "Insert variable": "插入變數",
+   "Insert…": "插入…",
+-  "none  ({album}, {date}, {hour})": "無  ({album}, {date}, {hour})"
++  "none  ({album}, {date}, {hour})": "無  ({album}, {date}, {hour})",
++  "This export needs more memory than LightCraft can use. Choose a smaller size.": "此匯出所需的記憶體超過 LightCraft 可使用的上限。請選擇較小的尺寸。"
+ }
 diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
-index 5bfd0de67..d735d77bd 100644
+index 5bfd0de67..81e1b69e6 100644
 --- a/crates/ui-egui/src/control.rs
 +++ b/crates/ui-egui/src/control.rs
 @@ -623,7 +623,7 @@ pub fn default_export_dir() -> String {
@@ -3167,7 +3857,7 @@ index 5bfd0de67..d735d77bd 100644
      let p = &app.session.export_params(p)?;
      // the format follows `path` (JPEG when it names none), and `bitDepth` is checked against it
      let opts = ExportOptions::from_params(p).map_err(|e| e.to_string())?;
-@@ -669,16 +669,58 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
+@@ -669,16 +669,65 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
      let to = Destination { dir: dir.clone(), exact };
      // Add to Apple Photos: refused here, before anything is written, when it can't be done
      let after = app.session.after_export(&opts)?;
@@ -3186,32 +3876,39 @@ index 5bfd0de67..d735d77bd 100644
 +    if cfg!(target_arch = "wasm32") && opts.format.is_rendered() {
 +        app.session.media.clear_sources();
 +    }
-+    // On the direct (non-stepped) web export route, evict cached originals for other photos before
-+    // memory preflight so viewing many photos does not cause a normal export to be refused.
++    let mut held_originals = app.services.held_originals.as_ref().map_or(0, |f| f(use_stepped));
++    // On the direct (non-stepped) web export route, evict oldest non-target cached originals only
++    // when the memory estimate actually needs the headroom, and only as much as needed.
 +    if !use_worker && !use_stepped
++        && held_originals > 0
 +        && let Some(evict) = app.services.evict_originals_except.as_mut()
 +    {
-+        let keep: Vec<String> = ids
-+            .iter()
-+            .filter_map(|id| match &app.session.catalog.photo(*id)?.source {
-+                lightcraft_catalog::Source::File { path } => Some(path.clone()),
-+                _ => None,
-+            })
-+            .collect();
-+        evict(&keep);
++        let needed = lightcraft_engine::export::batch_eviction_needed(&app.session, &ids, &opts, held_originals);
++        if needed > 0 {
++            let keep: Vec<String> = ids
++                .iter()
++                .filter_map(|id| match &app.session.catalog.photo(*id)?.source {
++                    lightcraft_catalog::Source::File { path } => Some(path.clone()),
++                    _ => None,
++                })
++                .collect();
++            held_originals = evict(&keep, needed);
++        }
 +    }
-+    let held_originals = app.services.held_originals.as_ref().map_or(0, |f| f(use_stepped));
 +    let mut out = if use_worker {
-+        let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_originals)?;
++        let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_originals)
++            .map_err(|e| crate::i18n::translate_export_error(&e))?;
          crate::export_task::start(app, items, opts, to, after, warning.clone())?
 +    } else if use_stepped {
-+        let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_originals)?;
++        let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_originals)
++            .map_err(|e| crate::i18n::translate_export_error(&e))?;
 +        crate::export_task::start_stepped(app, items, opts, to, after, warning.clone())?
      } else {
 +        // Adapted from upstream LightCraft MIT commit c0bd4cc1: in a multi-photo foreground
 +        // batch (including web exports), one failing photo records its error instead of ending
 +        // the rest of the batch; fail only when every photo failed.
-+        let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_originals)?;
++        let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_originals)
++            .map_err(|e| crate::i18n::translate_export_error(&e))?;
 +        let single = items.len() == 1;
          let w = app.services.write.as_mut().ok_or("no writer")?;
 -        let files = export_batch(&mut app.session, &ids, &opts, &to, &mut |path, bytes| w(path, bytes), lightcraft_engine::export::Disk::native())?;
@@ -3231,7 +3928,7 @@ index 5bfd0de67..d735d77bd 100644
          // Photos may take minutes (and waits for the permission prompt): in the desktop app on a
          // worker, never on this (UI) thread; the app announces the outcome and
 diff --git a/crates/ui-egui/src/export_task.rs b/crates/ui-egui/src/export_task.rs
-index f45da04ff..c06386acc 100644
+index f45da04ff..105bf1d21 100644
 --- a/crates/ui-egui/src/export_task.rs
 +++ b/crates/ui-egui/src/export_task.rs
 @@ -12,19 +12,37 @@ use std::sync::mpsc::{Receiver, channel};
@@ -3363,10 +4060,10 @@ index f45da04ff..c06386acc 100644
 -fn export_summary(files: &[Value], photos: Option<&Value>, total: usize, cancelled: bool) -> String {
 +fn failure_note(failed: &[&Value]) -> String {
 +    let Some(first) = failed.first() else { return String::new() };
-+    let first_err = first["error"].as_str().unwrap_or("error");
++    let first_err = crate::i18n::translate_export_error(first["error"].as_str().unwrap_or("error"));
 +    if failed.len() == 1 {
 +        let file = first["file"].as_str().unwrap_or_default();
-+        let detail = if !file.is_empty() && !first_err.contains(file) { format!("{file}: {first_err}") } else { first_err.to_string() };
++        let detail = if !file.is_empty() && !first_err.contains(file) { format!("{file}: {first_err}") } else { first_err };
 +        return crate::i18n::tr_format!(" · 1 failed: {detail}", detail = detail);
 +    }
 +    let mut names: Vec<&str> = failed.iter().filter_map(|f| f["file"].as_str()).filter(|s| !s.is_empty()).take(3).collect();
@@ -3781,6 +4478,30 @@ index f45da04ff..c06386acc 100644
 +        assert!(multi.contains("2 failed (B.ARW, C.ARW)"), "{multi}");
 +    }
  }
+diff --git a/crates/ui-egui/src/i18n.rs b/crates/ui-egui/src/i18n.rs
+index 60bd75138..f3315809b 100644
+--- a/crates/ui-egui/src/i18n.rs
++++ b/crates/ui-egui/src/i18n.rs
+@@ -226,6 +226,19 @@ pub fn language() -> Locale {
+     LOCALE.with(std::cell::Cell::get)
+ }
+ 
++/// Translate known user-facing engine export errors while preserving any `"<file>: "` prefix.
++pub fn translate_export_error(err: &str) -> String {
++    let msg = lightcraft_engine::export::WEB_MEMORY_LIMIT_MSG;
++    let localized = tr("This export needs more memory than LightCraft can use. Choose a smaller size.");
++    if err == msg {
++        return localized.to_string();
++    }
++    if let Some(prefix) = err.strip_suffix(msg) {
++        return format!("{prefix}{localized}");
++    }
++    err.to_string()
++}
++
+ /// The craft framework's own words (its dialogs' titles and buttons, menus, tooltips, table headers, common actions)
+ /// in LightCraft's language, for the whole window: the framework reads them from the `Host` the app gives each frame
+ /// (`FrameInput::host`), through craft-i18n catalogs. These are LightCraft's own catalogs, keyed by English text as
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
 index 61a7b64c9..825dd3e78 100644
 --- a/crates/ui-egui/src/lib.rs
@@ -3827,10 +4548,10 @@ index 14e15591d..1ab2323f2 100644
      Ok(r)
  }
 diff --git a/crates/ui-egui/src/panels/grid.rs b/crates/ui-egui/src/panels/grid.rs
-index d4fb37a48..d404ad06c 100644
+index d4fb37a48..89de50865 100644
 --- a/crates/ui-egui/src/panels/grid.rs
 +++ b/crates/ui-egui/src/panels/grid.rs
-@@ -1667,12 +1667,21 @@ pub(crate) fn preset_export_done(app: &mut LightcraftApp, ctx: &egui::Context, r
+@@ -1667,17 +1667,26 @@ pub(crate) fn preset_export_done(app: &mut LightcraftApp, ctx: &egui::Context, r
      match r {
          Ok(r) if r.get("background").is_some() => {}
          Ok(r) => {
@@ -3854,8 +4575,14 @@ index d4fb37a48..d404ad06c 100644
              } else {
                  app.toast(ctx, m);
              }
+         }
+-        Err(e) => app.toast(ctx, e),
++        Err(e) => app.toast(ctx, crate::i18n::translate_export_error(&e)),
+     }
+ }
+ 
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index af5afd8bb..dd958700d 100644
+index af5afd8bb..71bb7925e 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
 @@ -13,6 +13,35 @@ pub type WriteFn = Box<dyn FnMut(&str, &[u8]) -> Result<(), String>>;
@@ -3885,7 +4612,7 @@ index af5afd8bb..dd958700d 100644
 +
 +/// Evict cached originals other than `keep_paths` before a direct export when backing storage
 +/// holds them safely, and clear stale failed-read marks on `keep_paths`.
-+pub type EvictOriginalsFn = Box<dyn FnMut(&[String])>;
++pub type EvictOriginalsFn = Box<dyn FnMut(&[String], u64) -> u64>;
 +
 +/// Bytes of originals that remain pinned in memory during an export (`evictable` = true when the
 +/// export steps one photo at a time and may evict other cached originals).
