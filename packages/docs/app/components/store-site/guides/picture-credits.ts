@@ -1691,18 +1691,6 @@ for (const file of [
       " (AGPL-3.0-only), Agent-Native web edition (with our Import captions and Find and replace mod buttons visible in the left sidebar), using made-up sample text. We trimmed pauses and added the pointer.",
   });
 }
-for (const file of [
-  "/store-preview/mods/excalidraw-insert-equation.mp4",
-  "/store-preview/mods/excalidraw-insert-equation-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "Excalidraw",
-    href: "https://github.com/excalidraw/excalidraw",
-    suffix:
-      " (MIT), Agent-Native web edition, with our Insert equation mod (our Code window toolbar button is also visible in this build), using a made-up sample equation. We trimmed pauses and added the pointer.",
-  });
-}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

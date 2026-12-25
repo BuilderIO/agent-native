@@ -242,10 +242,10 @@ const deDE = {
         alt: "Eine schwarze Excalidraw-Tafel mit dem Titel The lighthouse coast: ein gezeichneter Leuchtturm bei Nacht neben einem Foto von Point Montara in natürlichen Farben, mit roten, blauen und grünen Notizen für Freitag, Samstag und Sonntag.",
       },
       "excalidraw-insert-equation": {
-        task: "Einen LaTeX-Bruch auf eine Tafel setzen",
+        task: "Die Formel der Standardabweichung auf eine Tafel setzen",
         workflow:
-          "Öffne in der Werkzeugleiste Weitere Werkzeuge und wähle Equation. Ersetze das Beispiel im Feld LaTeX durch einen Bruch wie \\frac{x+1}{y}. Sobald die Vorschau erscheint, klicke auf Insert equation. Der Bruch landet als bearbeitbare Formel auf deiner Tafel, und Rückgängig entfernt ihn wieder. Für eine längere Formel ersetze das Beispiel durch den Beispielcode unten.",
-        alt: "Eine helle Excalidraw-Tafel, in deren Mitte der gesetzte Bruch (x+1)/y ausgewählt ist.",
+          "Öffne in der Werkzeugleiste Weitere Werkzeuge und wähle Equation. Ersetze das Beispiel im Feld LaTeX durch den Beispielcode unten. Sobald die Vorschau erscheint, drücke Enter. Die Formel landet auf deiner Tafel, mit σ, einem langen Wurzelzeichen und einer Summe von i = 1 bis N. Um das Fenster zu schließen, ohne etwas hinzuzufügen, klicke auf Abbrechen.",
+        alt: "Eine dunkle Excalidraw-Tafel mit dem Titel Population standard deviation, auf der die Wurzelformel für Sigma groß unter einer blauen Frage zu Punktzahlen gesetzt ist.",
       },
       "squoosh-crop-freely": {
         task: "Ein Bergfoto auf den Grat zuschneiden",

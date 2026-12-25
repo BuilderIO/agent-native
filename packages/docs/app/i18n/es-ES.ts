@@ -243,10 +243,10 @@ const esES = {
         alt: "Una pizarra negra de Excalidraw titulada The lighthouse coast: un faro dibujado de noche junto a una foto de Point Montara en color natural, con notas roja, azul y verde para viernes, sábado y domingo.",
       },
       "excalidraw-insert-equation": {
-        task: "Pon una fracción de LaTeX en una pizarra",
+        task: "Pon la fórmula de la desviación estándar en una pizarra",
         workflow:
-          "Abre Más herramientas en la barra de herramientas y elige Equation. Sustituye el ejemplo del cuadro LaTeX por una fracción como \\frac{x+1}{y}. Cuando aparezca la vista previa, haz clic en Insert equation. La fracción llega a la pizarra como una ecuación editable y Deshacer la quita. Para una fórmula más larga, sustituye el ejemplo por el texto de muestra de más abajo.",
-        alt: "Una pizarra clara de Excalidraw con la fracción (x+1)/y seleccionada en el centro.",
+          "Abre Más herramientas en la barra de herramientas y elige Equation. Sustituye el ejemplo del cuadro LaTeX por el texto de muestra de más abajo. Cuando aparezca la vista previa, pulsa Enter. La fórmula llega a la pizarra con σ, una raíz cuadrada larga y un sumatorio que va de i = 1 a N. Para cerrar el cuadro sin añadir nada, haz clic en Cancelar.",
+        alt: "Una pizarra oscura de Excalidraw titulada Population standard deviation, con la fórmula de sigma y su raíz cuadrada compuesta en grande bajo una pregunta en azul sobre puntuaciones.",
       },
       "squoosh-crop-freely": {
         task: "Recorta la foto de una montaña hasta su arista",

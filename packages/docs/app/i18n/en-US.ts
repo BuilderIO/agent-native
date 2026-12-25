@@ -243,10 +243,10 @@ const enUS = {
         alt: "A black Excalidraw board titled The lighthouse coast: a drawn lighthouse at night beside a photo of Point Montara in natural color, with red, blue and green notes for Friday, Saturday and Sunday.",
       },
       "excalidraw-insert-equation": {
-        task: "Put a LaTeX fraction on a board",
+        task: "Put the standard deviation formula on a board",
         workflow:
-          "Open More tools in the toolbar and choose Equation. Replace the example in the LaTeX box with a fraction such as \\frac{x+1}{y}. Once the preview appears, click Insert equation. The fraction lands on your board as an editable equation, and Undo removes it. For a longer formula, replace the example with the sample below.",
-        alt: "A light Excalidraw board with the typeset fraction (x+1)/y selected in the center.",
+          "Open More tools in the toolbar and choose Equation. Replace the example in the LaTeX box with the sample below. Once the preview appears, press Enter. The formula lands on your board with σ, a long square root and a sum running from i = 1 to N. To close the box without adding anything, click Cancel.",
+        alt: "A dark Excalidraw board titled Population standard deviation, with the square root formula for sigma typeset large beneath a blue question about scores.",
       },
       "squoosh-crop-freely": {
         task: "Crop a mountain photo to its ridge",

@@ -231,10 +231,10 @@ const koKR = {
         alt: "The lighthouse coast라는 제목의 검은색 Excalidraw 보드입니다. 밤의 등대 그림 옆에 자연스러운 색의 Point Montara 사진이 있고, 금요일, 토요일, 일요일의 빨간색, 파란색, 녹색 메모가 있습니다.",
       },
       "excalidraw-insert-equation": {
-        task: "보드에 LaTeX 분수 넣기",
+        task: "보드에 표준편차 공식 넣기",
         workflow:
-          "도구 모음에서 ‘다른 도구’를 열고 Equation을 선택합니다. LaTeX 입력란의 예시를 \\frac{x+1}{y} 같은 분수로 바꿉니다. 미리 보기가 나타나면 Insert equation을 클릭합니다. 분수가 편집할 수 있는 수식으로 보드에 놓이고, 실행 취소하면 사라집니다. 더 긴 수식을 넣으려면 예시를 아래 샘플로 바꿉니다.",
-        alt: "밝은 Excalidraw 보드 가운데에 분수 (x+1)/y가 선택되어 있습니다.",
+          "도구 모음에서 ‘다른 도구’를 열고 Equation을 선택합니다. LaTeX 입력란의 예시를 아래 샘플로 바꿉니다. 미리 보기가 나타나면 Enter를 누릅니다. σ, 긴 제곱근, i = 1부터 N까지의 합이 있는 수식이 보드에 놓입니다. 아무것도 추가하지 않고 입력란을 닫으려면 ‘취소’를 클릭합니다.",
+        alt: "Population standard deviation이라는 제목의 어두운 Excalidraw 보드에서 점수에 관한 파란색 질문 아래에 시그마의 제곱근 공식이 크게 조판되어 있습니다.",
       },
       "squoosh-crop-freely": {
         task: "산 사진을 능선에 맞춰 자르기",

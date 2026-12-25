@@ -246,7 +246,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
     heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "A softer take can still light up, because each photo is marked against its own edges, up to about 8% of the frame. Choose View → Zoom 100% and compare the same ridge in both takes. “No sharp edges found” means nothing in that frame was sharp enough to mark.",
+      "A softer take can still light up, because each photo is marked against its own edges, up to about 8% of the frame. Choose View → Zoom 100% and compare the same tree edge in both takes. “No sharp edges found” means nothing in that frame was sharp enough to mark.",
   },
   "opendaw-strip-silence": {
     intro:

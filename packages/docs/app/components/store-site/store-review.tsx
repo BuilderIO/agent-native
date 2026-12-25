@@ -135,12 +135,17 @@ export function StoreReview({
   // One picture has no name under it, so the other app's never stands alone.
   const hero = editors.flatMap(({ name, icon, shot, slides }) => {
     if (!windows[0] || !shot) return [];
-    // A licensed opening slide already shows the maker and license below.
+    // The gallery below already credits an opening slide with a license of its
+    // own, and the app's opening clip when it is listed in creditedBelow.
     const first = slides.at(0);
-    const galleryCreditHref =
-      first?.src === shot.src && first.credit?.license
-        ? first.credit.href
+    const opening = first?.src === shot.src ? first : undefined;
+    const clipCreditHref =
+      opening && name === app.name && creditedBelow.has(app.id)
+        ? pictureCredit(shot.src)?.href
         : undefined;
+    const galleryCreditHref = opening?.credit?.license
+      ? opening.credit.href
+      : clipCreditHref;
     const clip = name === app.name ? appClip(app) : undefined;
     const creditsClip =
       clip &&
