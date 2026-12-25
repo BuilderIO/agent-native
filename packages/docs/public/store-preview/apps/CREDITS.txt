@@ -378,7 +378,6 @@ https://raw.githubusercontent.com/storytold/gridcraft/v0.20.0/docs/images/hero-s
 https://raw.githubusercontent.com/storytold/gridcraft/v0.20.0/docs/images/dark-insert.png
 https://raw.githubusercontent.com/storytold/gridcraft/v0.20.0/docs/images/pivot.png
 https://raw.githubusercontent.com/storytold/lightcraft/v0.22.0/docs/images/hero-tetons.jpg
-https://raw.githubusercontent.com/storytold/lightcraft/v0.22.0/docs/images/grading-migrant-mother.jpg
 https://raw.githubusercontent.com/storytold/lightcraft/v0.22.0/docs/images/ba-earthrise.jpg
 lightcraft-nofilmstrip.webp and lightcraft-3-nofilmstrip.webp are the hero-tetons and ba-earthrise captures with the filmstrip cropped off.
 https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/mail-light.png
@@ -2476,13 +2475,6 @@ MIT License
 https://raw.githubusercontent.com/storytold/texturecraft/v0.7.4/LICENSE-MIT
   /store-preview/guides/texturecraft-review/workspace-texturecraft.webp
   Source file: https://raw.githubusercontent.com/storytold/texturecraft/v0.7.4/docs/images/texturecraft-workspace.png
-
-Compositor
-Copyright (c) 2026 Wonder Assembly LLC
-MIT License
-https://raw.githubusercontent.com/robbietilton/Compositor/v1.9.5/LICENSE
-  /store-preview/samples/compositor-portrait.webp
-  Source file: https://raw.githubusercontent.com/robbietilton/Compositor/v1.9.5/docs/images/compositor.webp
 
 MailCraft
 Copyright (c) 2026 the MailCraft contributors
