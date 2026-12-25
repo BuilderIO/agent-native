@@ -54,16 +54,16 @@ export const lightroom: OriginalGuide = {
   plans:
     "Adobe’s US annual plan costs **$11.99 a month** and includes Lightroom, Lightroom Classic and 1 TB of online storage. The phone app is free to download, with paid upgrades. Prices checked in December 2026.",
   choices: [
-    [
-      "RawTherapee",
-      "https://www.rawtherapee.com/",
-      "for getting the most from single RAW files",
-    ],
-    [
-      "digiKam",
-      "https://www.digikam.org/",
-      "for organizing a large photo collection",
-    ],
+    {
+      name: "RawTherapee",
+      href: "https://www.rawtherapee.com/",
+      fit: "for getting the most from single RAW files",
+    },
+    {
+      name: "digiKam",
+      href: "https://www.digikam.org/",
+      fit: "for organizing a large photo collection",
+    },
   ],
   guideLink: "Compare free Lightroom alternatives",
   studies: [],

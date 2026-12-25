@@ -7,9 +7,9 @@ export const notecraft: AppGuide = {
   path: "/apps/reviews/notecraft/",
   title: "NoteCraft review: can it replace OneNote?",
   description:
-    "NoteCraft’s own desktop app suits people who like OneNote’s pages but want files they can keep on their computer. Keep OneNote if you share notebooks or rely on handwriting.",
+    "NoteCraft’s desktop app mirrors OneNote’s freeform pages in local folders you control, without iOS apps, live co-editing or aligned OneNote ink imports.",
   intro:
-    "If you underline a sentence in OneNote, will the line still be under the right words in NoteCraft? We opened a converted notebook on a Mac to find out.",
+    "NoteCraft brings OneNote’s freeform pages into ordinary local folders, with tradeoffs in handwriting alignment, sharing and mobile support.",
   edition:
     "Tested December 2026 · NoteCraft 0.0.42 on a Mac (also runs on Windows and Linux, with an Android test version)",
   choice: "A free, open-source notebook much like OneNote",
@@ -33,19 +33,19 @@ export const notecraft: AppGuide = {
       "NoteCraft’s own Mac app mirrors OneNote’s notebook-and-page layout while saving each page in ordinary folders you control. The Agent-Native version keeps your notes inside the app instead, not as files you can open, and NoteCraft has no iPhone or iPad app. Two people can’t edit a notebook at the same time.",
     good: [
       "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks, so keep the originals and check the pages that matter to you.",
-      "**You can type anywhere on the page.** Click an empty spot and start. Each piece of text gets its own box that you can move, and pictures go wherever you like. Notebooks, sections and the ribbon are where a OneNote user would look for them.",
+      "**You can type anywhere on the page.** Text sits in movable boxes alongside pictures, with notebooks, sections and the ribbon where OneNote users expect them.",
       "**One search covers every notebook.** The results stay beside your page while you read, so you don’t lose your place.",
       "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures. To use a second computer, keep the notebook in a folder you sync through Dropbox or iCloud.",
     ],
     bad: [
-      "**Handwriting can shift.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked. Keep OneNote if you annotate slides.",
+      "**Handwriting can shift.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked, which breaks slide annotation.",
       "**Keep a backup.** The makers call NoteCraft an early version. Your computer may warn you about the download because it isn’t signed with a trusted certificate.",
       "**It’s hard to share or take with you.** In NoteCraft’s own desktop app, two people can use the same folder, but they have to take turns. There’s no iPhone or iPad app, and the Android one is a test version.",
       "**Sending a notebook back is a problem.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
     ],
   },
   headline: "How does NoteCraft feel next to OneNote?",
-  body: "**NoteCraft puts notebooks, sections and pages down the side, with pens, tags and checklists in the ribbon.** On a Mac, click beside a picture to add a label, then drag the label wherever it fits. You can start without a NoteCraft account.",
+  body: "**NoteCraft puts notebooks, sections and pages down the side, with pens, tags and checklists in the ribbon.** You can place movable labels beside pictures and start without a NoteCraft account.",
   result:
     "NoteCraft’s own Mac app keeps each page in a folder with its pictures.",
   snag: "In our Desktop test with NoteCraft 0.0.34, opening File stopped the app from responding. The menu worked in web version 0.0.42. We also couldn’t export a notebook from that Desktop version, so keep a second copy of anything important. In our tests with NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099, deleting a notebook worked, while deleting a page or section gave a recycle bin error.",
@@ -100,7 +100,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "typing-anywhere-in-notecraft",
       heading: "Can I type anywhere on a NoteCraft page?",
-      body: "Yes. **Click an empty spot in NoteCraft and start typing.** Each piece of text sits in its own box, which you can move, and pictures go wherever you like. In our test of the Agent-Native version (0.0.34 web edition), typed notes stayed saved across restarts.",
+      body: "Yes. **You can place movable text boxes and pictures anywhere on a page.** In our test of the Agent-Native version (0.0.34 web edition), typed notes stayed saved across restarts.",
       images: [
         {
           label: "NoteCraft, a new note in an empty spot",

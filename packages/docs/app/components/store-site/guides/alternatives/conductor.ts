@@ -32,7 +32,7 @@ export const conductorAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Conductor turns coding with AI into something like running a small team. You give each job its own workspace, named after a city, and check in on them from a list down the side. When one looks right, you review the changes and merge without leaving the window.",
+        "Conductor turns coding with AI into something like running a small team. You give each job its own workspace, named after a city, and review the changes when one looks right.",
       good: [
         "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and its own set of ports for running servers.",
         "**It tells you what’s left before you merge.** Failing tests, unanswered comments and your own to-dos are collected in one Checks tab.",
@@ -222,7 +222,7 @@ export const conductorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Emdash works much like Conductor. Each task gets its own copy of the project and its own branch. You review the changes, create the pull request and merge it without leaving the app. It works on your own computer or on a remote machine over SSH, which means a secure connection to another computer.",
+          "Emdash works much like Conductor. Each task gets its own copy of the project and its own branch. You review the changes, create the pull request and merge it. It works on your own computer or on a remote machine over SSH, which means a secure connection to another computer.",
         good: [
           "**Each task starts in its own copy.** Two agents can’t overwrite each other’s files. Conductor does this too. In T3 Code, you choose it for each conversation or make it the default.",
           "**It is free, and you can start without an Emdash account.** The first screen offers to connect GitHub for pull requests, and you can choose Skip for now.",

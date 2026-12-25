@@ -51,17 +51,21 @@ export const pixelmator: OriginalGuide = {
   plans:
     "Pixelmator Pro costs $49.99 once for the Mac, or comes with Apple Creator Studio for $12.99 a month or $129 a year. They are two separate apps. Apple released version 3.8 of the one-time Mac app in April 2026. We tested the subscription app, version 5.0. Apple Creator Studio includes the Warp tool. US prices checked in December 2026.",
   choices: [
-    [
-      "GIMP",
-      "https://www.gimp.org/",
-      "for a long-established free editor on Mac, Windows or Linux",
-    ],
-    ["Krita", "https://krita.org/en/", "for drawing and digital painting"],
-    [
-      "Photopea",
-      "https://www.photopea.com/",
-      "for a quick PSD edit in a browser",
-    ],
+    {
+      name: "GIMP",
+      href: "https://www.gimp.org/",
+      fit: "for a long-established free editor on Mac, Windows or Linux",
+    },
+    {
+      name: "Krita",
+      href: "https://krita.org/en/",
+      fit: "for drawing and digital painting",
+    },
+    {
+      name: "Photopea",
+      href: "https://www.photopea.com/",
+      fit: "for a quick PSD edit in a browser",
+    },
   ],
   guideLink: "Compare free Pixelmator Pro alternatives",
   studies: [],

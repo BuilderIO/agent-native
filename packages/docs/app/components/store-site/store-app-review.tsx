@@ -59,9 +59,11 @@ export function GoodAndBad({
 export function VerdictText({ verdict }: { verdict: Verdict }) {
   return (
     <div className="min-w-0">
-      <p className={body}>
-        <Highlights text={verdict.intro} />
-      </p>
+      {verdict.intro && (
+        <p className={body}>
+          <Highlights text={verdict.intro} />
+        </p>
+      )}
       <GoodAndBad verdict={verdict} />
     </div>
   );

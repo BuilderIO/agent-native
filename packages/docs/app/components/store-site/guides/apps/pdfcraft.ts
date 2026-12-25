@@ -8,7 +8,7 @@ export const pdfcraft: AppGuide = {
   path: "/apps/reviews/pdfcraft/",
   title: "PdfCraft review: can you cancel Acrobat in 2027?",
   description:
-    "PdfCraft suits people who read, combine, rearrange and fill in PDFs. Check the layout after text edits and use another tool for sensitive redactions.",
+    "PdfCraft reads, combines, rearranges and fills PDFs offline for free, with tradeoffs in text-edit layout shifts, printing in Agent-Native Desktop and redaction gaps.",
   edition:
     "Tested December 2026 · PdfCraft 0.23.2 for Mac, its command-line tool and its web edition",
   choice: "A free PDF editor that feels like Acrobat",
@@ -58,13 +58,13 @@ export const pdfcraft: AppGuide = {
       "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. When we combined two PDFs with PdfCraft’s command-line tool on a Mac, each got a bookmark and kept its original bookmarks underneath.",
       "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. Check them in Acrobat if that’s what the recipient uses.",
       "**The desktop app works offline.** You don’t need an account, and the makers say they collect no usage data. There are versions for Mac, Windows and Linux.",
-      "**Save wrote a copy in our Mac test.** With PdfCraft’s web edition (0.23.2) in Agent-Native Desktop 0.2.2099, Save put new copies in Downloads and left the originals unchanged. Both copies kept our page deletion, including the PDF that PdfCraft had repaired.",
+      "**Save wrote a copy in our Mac test.** In PdfCraft’s web edition (0.23.2) inside Agent-Native Desktop 0.2.2099, Save wrote new copies to Downloads with page deletions intact (including on a repaired PDF), leaving originals unchanged.",
     ],
     bad: [
-      "**Keep sensitive redactions out of PdfCraft.** In the Mac app, blacking out a small label erased the photo behind it. In a copy made with its command-line tool on a Mac, the word survived in hidden picture descriptions that a screen reader can read aloud.",
-      "**A small edit can shift the layout.** Replacing a word with PdfCraft’s command-line tool on a Mac moved bullets and indents. The makers also warn that exporting to Word loses the layout.",
-      "**Try your printer before switching.** One person got color pages after choosing grayscale. Another got A3 instead of A4. In Agent-Native Desktop, nothing happened when we pressed Print. In Chrome, the same web edition opened the print window.",
-      "**Duplicate the original before editing.** When we saved without choosing a new name in PdfCraft’s command-line tool on a Mac, the changes went into the file we opened.",
+      "**Sensitive redactions aren’t safe.** In the Mac app, blacking out a small label erased the photo behind it; in our Mac command-line check, the word survived in hidden picture descriptions readable by screen readers.",
+      "**A small edit can shift the layout.** Replacing a word in our Mac command-line check moved bullets and indents, and the makers warn that Word export loses layout.",
+      "**Printing has reliability issues.** Users report color output when grayscale is checked and A3 instead of A4. In Agent-Native Desktop, Print did nothing; in Chrome, the same web edition opened the print dialog.",
+      "**Command-line saves overwrite in place by default.** Saving without a new filename in PdfCraft’s command-line tool overwrote the original file.",
     ],
   },
   headline: "How does PdfCraft feel next to Acrobat?",
@@ -74,7 +74,7 @@ export const pdfcraft: AppGuide = {
   snag: "PdfCraft for Mac labels some tools “Ready” and grays out others. A familiar button doesn’t always mean the feature is available.",
   comparison: "Features: can PdfCraft replace Acrobat?",
   tradeoff:
-    "PdfCraft covers reading, commenting and rearranging pages. **Need proof of when you signed?** Adobe’s guide explains how to add a trusted timestamp in Acrobat. PdfCraft can’t add one. With PdfCraft, you’ll also need a separate app to scan a paper document.",
+    "PdfCraft covers reading, commenting and rearranging pages, **but can’t add a trusted signing timestamp** like Acrobat or scan directly from a paper scanner without a separate app.",
   compatibility: {
     heading: "Will your PDFs open in Acrobat?",
     table: {
@@ -178,7 +178,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**For ordinary forms, yes.** PdfCraft’s makers warn that some older government forms have limited support.\n\n**The answers showed up in another reader.** We filled in three forms with PdfCraft’s command-line tool on a Mac and reopened them in MuPDF. We also used that tool to add a typed signature and date to the form pictured here.\n\n**Some signatures need more.** PdfCraft can’t add a trusted timestamp to confirm when you signed. We didn’t check the filled forms in Acrobat.",
+      body: "**For ordinary forms, yes.** PdfCraft’s makers warn that some older government forms have limited support.\n\n**Filled answers showed up in MuPDF.** Three forms filled in our Mac command-line check kept their entries on reopen, alongside the typed signature and date pictured here.\n\n**Some signatures need more.** PdfCraft can’t add a trusted timestamp to confirm when you signed, and we didn’t check the filled forms in Acrobat.",
       images: [
         {
           label: "PdfCraft",
@@ -207,7 +207,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can PdfCraft edit the text in a PDF?",
-      body: "In PdfCraft for Mac, boxes show which blocks of text you can edit. **For a rewrite, go back to the original document.**\n\n**Our replacement word kept its font** when we used PdfCraft’s command-line tool on a Mac. **Watch the spacing.** Bullets and indents shifted on one page. PdfCraft’s desktop editor only uses openly licensed installed fonts, so replacement text may look different.",
+      body: "In PdfCraft for Mac, boxes show editable text blocks, though **larger rewrites belong in the source document.**\n\n**Replacement text kept its font** in our Mac command-line check, **but bullets and indents shifted on one page.** The desktop editor uses only openly licensed installed fonts, so edited type may look different.",
       images: [
         {
           label: "PdfCraft",
@@ -277,7 +277,7 @@ export const pdfcraft: AppGuide = {
     ],
     [
       "Is PdfCraft safe for private documents?",
-      "**The desktop app works locally, and its makers say it collects no usage data.** Use another tool to remove sensitive information before sharing.",
+      "**The desktop app works locally, and its makers say it collects no usage data.** However, redaction left hidden text intact in our tests, so it shouldn’t be relied on to scrub sensitive information before sharing.",
       "PdfCraft on privacy",
       "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
     ],

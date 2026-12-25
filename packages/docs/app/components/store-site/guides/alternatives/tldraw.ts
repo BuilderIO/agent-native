@@ -48,8 +48,7 @@ export const tldrawAlternatives: AlternativesGuide = {
       "tldraw is a free whiteboard that lets you keep several pages in one drawing.",
     slides: [],
     review: {
-      intro:
-        "**You can start drawing before you sign in.** tldraw opens to a blank canvas with the tools at the bottom and style controls on the right.",
+      intro: "**You can start drawing before you sign in.**",
       good: [
         "**You can give each idea a page.** Keep alternatives side by side in the same file without zooming out to hunt for them.",
         "**A free account adds comments.** tldraw also lists a board library and view-only links that reflect later edits. Excalidraw reserves those features for Plus.",
@@ -131,8 +130,7 @@ export const tldrawAlternatives: AlternativesGuide = {
         "Excalidraw is a free browser whiteboard that opens without an account. It gets a C overall, held back because it can’t open tldraw files.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
-        intro:
-          "Excalidraw puts the tools at the top. **Select a box to change its look.** We turned one box blue, straightened its edges and switched to a plain font.",
+        intro: "",
         good: [
           "**Arrows follow the boxes.** We moved the middle box in a flowchart, and both arrows stayed connected.",
           "**Its makers say they can’t read a live session.** Excalidraw says the drawing is encrypted end to end.",
@@ -228,7 +226,7 @@ export const tldrawAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "AFFiNE puts the board inside your workspace. **Switch a doc to Edgeless, its whiteboard mode,** and the page becomes an endless canvas with frames, arrows and notes. We only made the board in the picture. The rest comes from its makers’ docs and code.",
+          "AFFiNE puts the board inside your workspace, in Edgeless whiteboard mode, with frames, arrows and notes. We only made the board in the picture; the rest comes from its makers’ docs and code.",
         good: [
           "**Notes and sketches share one doc.** Turn a page into a whiteboard and back, so the plan and the drawing stay together.",
           "**Your boards live in a workspace list.** They can stay on your computer, or up to three people can draw together live in a free cloud workspace.",

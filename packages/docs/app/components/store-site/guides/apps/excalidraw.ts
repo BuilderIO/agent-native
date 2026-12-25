@@ -17,7 +17,7 @@ export const excalidraw: AppGuide = {
     "**You can rearrange a flowchart without redrawing its arrows.** Excalidraw suits a small group working out a plan. Miro lists votes and a timer on its paid plans.",
   verdict: {
     intro:
-      "Excalidraw opens without an account, with one short row of tools above the drawing. **Move a step in a flowchart and its arrows follow.** For a workshop with timed rounds and voting, Miro’s paid plans cover more of the meeting.",
+      "Excalidraw opens without an account. **Move a step in a flowchart and its arrows follow.** For a workshop with timed rounds and voting, Miro’s paid plans cover more of the meeting.",
     good: [
       "**You can start with text.** Type a short plan into the Mermaid tool and it comes back as boxes joined by arrows.",
       "**One step can stand out.** Turn one box blue, straighten its edges and switch to a plain font, and the other boxes keep their style.",
@@ -33,7 +33,7 @@ export const excalidraw: AppGuide = {
   },
   slides: [clipSlide(excalidrawStroke)],
   headline: "How does Excalidraw feel next to Miro?",
-  body: "**Select a box and its color, line and font controls appear.** Deselect and the space goes back to the drawing. Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
+  body: "**Excalidraw keeps the canvas clear until you select a shape to edit.** Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
   result:
     "Arrows in Excalidraw hold on to their boxes, so you can rearrange a plan without redrawing the lines.",
   snag: "One user reports arrows attaching to the wrong box. Excalidraw’s own tool hint suggests holding Ctrl to stop that.",

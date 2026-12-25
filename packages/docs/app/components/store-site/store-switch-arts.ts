@@ -28,7 +28,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   midjourney: {
-    lead: "Choose Midjourney to try ideas with short prompts. Choose ComfyUI to **save and rerun a sequence of edits**. We haven’t tested whether a generated product keeps the same lighting and framing from one edit to the next.",
+    lead: "Choose Midjourney to try ideas with short prompts. Choose ComfyUI to **save and rerun a sequence of edits**. Compare the crop, lighting and shadow across edits before using either tool for a catalog, since keeping the same look is not established.",
     options: {
       comfyui: {
         fit: "Build a reusable image recipe on your Mac.",
@@ -132,7 +132,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-painter": {
-    lead: "Keep Substance 3D Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. We exported five maps from TextureCraft’s web version but didn’t check them in a game engine, so try yours there first.",
+    lead: "Keep Substance 3D Painter if you need to **edit layers in an existing .spp project**. Try TextureCraft for painting a new model. Check the five exported maps in your game engine before replacing Painter on a production asset.",
     options: {
       texturecraft: {
         fit: "Paint wear onto a model and see how it catches the light.",
@@ -158,7 +158,7 @@ export const artsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "substance-3d-designer": {
-    lead: "Keep Substance 3D Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, MaterialCraft can open an SBS graph and offers bitmap export. We haven’t verified that both editors produce the same maps from that graph.",
+    lead: "Keep Substance 3D Designer if another artist needs **adjustable controls in an SBSAR**. For a fixed finish, MaterialCraft can open an SBS graph and offers bitmap export. Compare maps from both editors on the same graph before relying on MaterialCraft for a fixed finish.",
     options: {
       materialcraft: {
         fit: "Build variations of a surface from one graph.",

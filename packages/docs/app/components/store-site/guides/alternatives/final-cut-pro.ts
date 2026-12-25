@@ -6,7 +6,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
   lead: "Apple’s Magnetic Timeline moves a connected title along with its interview clip by default. If you switch from Final Cut Pro to **Kdenlive**, **FilmCraft** or **Shotcut**, what happens to the titles, music and cuts you’ve already lined up?",
   overview:
-    "Libraries you still need to revise are safest in Final Cut Pro. For a new interview, Kdenlive’s manual shows how to cut between cameras, and Shotcut’s release notes explain how to make captions from speech. FilmCraft’s guide shows how to record volume changes as you listen. All three free editors use tracks, so try moving a scene with its music and titles before you switch.",
+    "Existing libraries still need Final Cut Pro for revisions on the Magnetic Timeline. For new work, Kdenlive’s manual shows how to cut between cameras, Shotcut’s release notes explain how to make captions from speech, and FilmCraft’s guide shows how to record volume changes as you listen. All three free editors use tracks, so moving a scene with its music and titles is the check that matters.",
   original: {
     intro:
       "Final Cut Pro is Apple’s video editor for Mac and iPad. This guide covers the Mac version.",

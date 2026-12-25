@@ -96,7 +96,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   opendaw: {
     alternative: "Ableton Live",
     overview:
-      "Arrange audio and MIDI in a multitrack studio. The first build requires Node.js 23 or later and Rust nightly with the wasm32 target.",
+      "Arrange audio and MIDI in a multitrack studio. This first build is for developers who already have Node.js and a nightly Rust toolchain set up to build it.",
     features: [
       "Edit melodies in the piano roll",
       "Mix tracks with synthesizers and samplers",

@@ -11,6 +11,8 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex } from "./benchmark-pages";
 import {
   alternativesGuide,
+  choiceDetails,
+  choiceSource,
   inPageOrder,
   type PageOrders,
   originalGuide,
@@ -1882,14 +1884,33 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <Shelf title={t("store.otherAlternatives", { product: guide.name })}>
           <p className={body}>{reviewCopy.outside}</p>
           <ul className="m-0 list-none space-y-2 p-0">
-            {original.choices.map(([name, url, fit]) => (
-              <li key={url}>
-                <a className="underline underline-offset-4" href={url}>
-                  {name}
-                </a>{" "}
-                {fit}
-              </li>
-            ))}
+            {original.choices.map((choice) => {
+              const details = choiceDetails(choice);
+              return (
+                <li key={choice.href}>
+                  <a
+                    className="underline underline-offset-4"
+                    href={choice.href}
+                  >
+                    {choice.name}
+                  </a>{" "}
+                  {choice.fit}
+                  {(details || choice.source) && (
+                    <p className="mt-1 mb-0 text-[var(--b-text-secondary)]">
+                      {details}{" "}
+                      {choice.source && (
+                        <a
+                          className="underline underline-offset-4"
+                          href={choice.source[1]}
+                        >
+                          {choiceSource(choice)}
+                        </a>
+                      )}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </Shelf>
       )}

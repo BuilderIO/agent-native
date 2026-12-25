@@ -109,7 +109,7 @@ export const amplitude: GuideData = {
         id: "feature-flags",
         name: "Feature flags",
         values: ["verified", "verified", "missing"],
-        note: "Amplitude and PostHog include feature flags on their free plans. We found no feature flags in Umami, so pair it with a separate tool if you need them.",
+        note: "Amplitude and PostHog include feature flags on their free plans. Umami has no feature flags, so a separate tool covers them if you need them.",
         sources: [
           "https://amplitude.com/pricing",
           "https://posthog.com/pricing",

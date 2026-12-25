@@ -29,7 +29,7 @@ const recommendations: Record<string, string> = {
   "ableton-live":
     "Choose openDAW to **build a beat with built-in instruments** or Helio to write a melody. Keep Ableton Live if you piece together a vocal from several takes.",
   sibelius:
-    "MuseScore Studio kept **every transposed note** when we reopened our short score as MusicXML. Use it to share a transposed part. Keep the Sibelius parts for rehearsal until you’ve checked the page turns.",
+    "MuseScore Studio kept **every transposed note** when a short score was reopened as MusicXML. Use it to share a transposed part. Keep the Sibelius parts for rehearsal until you’ve checked the page turns.",
   audition:
     "For steady fan noise, use Audacity’s noise profile or keep Audition for your usual plug-ins. For music under narration, try SoundCraft and **check the exported level**. In three exports from SoundCraft 0.21.0’s web version, each channel was 3 dB below the original mono track.",
   "after-effects":
@@ -37,21 +37,21 @@ const recommendations: Record<string, string> = {
   "final-cut-pro":
     "For a review copy, FilmCraft for Mac can **burn captions into an MP4 or MOV**. Keep the original Final Cut Pro library if another editor needs to move the interview and its connected cutaways together.",
   "premiere-pro":
-    "Keep Premiere Pro for an ongoing series. FilmCraft **can’t open a .prproj file**. For a new cut, try FilmCraft with a short captioned scene and check the exported movie before you commit.",
+    "Keep Premiere Pro for an ongoing series. FilmCraft web 0.21.1 **can’t open a .prproj file**. For a new cut, try FilmCraft with a short captioned scene and check the exported movie before you commit.",
   capcut:
     "Pick FilmCraft for tutorials where you need fine control over zooms. Stick with CapCut for **automatic captions on your phone**.",
   autocad:
     "Use CADCraft when the shop accepts **standalone DXF drawings**. Keep AutoCAD for DWG delivery or for editing a linked electrical plan in place while viewing the floor plan.",
   solidworks:
-    "SolidCraft’s web version kept **all nine features** of our test plate and offers a separate STL export for printing. Keep supplier assemblies in SOLIDWORKS so you can edit their mates. SolidCraft can’t open SLDASM files.",
+    "SolidCraft’s web version kept **all nine features** on a test plate and offers a separate STL export for printing. Keep supplier assemblies in SOLIDWORKS so you can edit their mates. SolidCraft can’t open SLDASM files.",
   "substance-3d-painter":
-    "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. In TextureCraft’s web version, our test brushstroke appeared in base color while metallic and height stayed uniform.",
+    "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. In TextureCraft’s web version, a test brushstroke appeared in base color while metallic and height stayed uniform.",
   "substance-3d-designer":
-    "Use Designer for **SBSAR delivery**. For a fixed surface, try MaterialCraft for Mac. It saved a 16-bit height map in our test. Check every map you need before handing the files to another artist.",
+    "Use Designer for **SBSAR delivery**. For a fixed surface, try MaterialCraft for Mac. It saved a 16-bit height map. Check every map you need before handing the files to another artist.",
   tldraw:
     "Choose Excalidraw for new flowcharts with **labeled arrows** that follow boxes as you move them. Keep existing diagrams in tldraw if you need editable shapes, since our paste into Excalidraw left only text.",
   pixelmator:
-    "For a portrait you’ll retouch again, keep the **original PXD** in Pixelmator Pro. Try mask edits on a PSD copy in PhotoCraft. For sharing picks, LightCraft kept our star rating in a resized JPEG.",
+    "For a portrait you’ll retouch again, keep the **original PXD** in Pixelmator Pro. Try mask edits on a PSD copy in PhotoCraft. For sharing picks, LightCraft kept the star rating in a resized JPEG.",
   figma:
     "Choose FigCraft for a self-contained design where **button styles** should update without overwriting custom labels. Keep Figma if one library update needs to reach designers across many files.",
   photoshop:

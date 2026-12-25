@@ -58,14 +58,14 @@ export const superProductivity: AppGuide = {
           app: "Repeating tasks written in English",
           cells: [
             { status: "partial", text: "Most keep repeating" },
-            "That’s what the guide says. We haven’t tried it.",
+            "That’s what the guide says. It is untried here.",
           ],
         },
         {
           app: "A real Todoist account moved",
           cells: [
             { status: "unknown", text: "Not tried" },
-            "We haven’t moved a real account.",
+            "No real account has been moved here.",
           ],
         },
       ],

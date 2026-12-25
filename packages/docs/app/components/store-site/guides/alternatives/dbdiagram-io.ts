@@ -27,7 +27,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         {
           app: "dbdiagram.io",
           cells: [
-            { status: "verified", text: "Sets the standard" },
+            { status: "verified", text: "Native format" },
             { status: "verified", text: "Nothing to convert" },
             "Its own files are the reference here. A Personal Pro subscriber can invite up to four free editors to a diagram.",
           ],
@@ -148,7 +148,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Each card in drawDB is a table. The lines show how the tables connect. **You can add a table with the mouse or type it out.** In a made-up database, we typed a crew table and linked it to the flights table.",
+          "Each card in drawDB is a table. The lines show how the tables connect. **You can type tables out as text.**",
         good: [
           "**You can keep your table colors.** drawDB also read the notes on our tables and columns. Check groups and sticky notes separately, since ours didn’t come through.",
           "**Colors, groups and notes are free.** Color a table, gather several into an area or leave yourself a note, all without paying or signing in.",
@@ -227,14 +227,14 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Paste SQL, import DBML or run one query in your database, and the tables appear linked.** You can also type DBML in a side panel, check a preview of the changes, and accept them. The editor is free and open source. Editing together live and version history need a paid hosted plan.",
+          "**Paste SQL, import DBML or run one query in your database, and the tables appear linked.** The editor is free and open source. Editing together live and version history need a paid hosted plan.",
         good: [
           "**Start from SQL you already have.** Its import choices include SQL files that create tables, DBML text, and the result of one query you run in your own database.",
           "**Export SQL without an account or an API key.** For the kind of database you picked, its own code writes the script. Using AI to move a design to a different kind of database asks for your own key.",
-          "**Add tables, colors, areas and notes with the mouse.** ChartDB can also reorder linked tables for you, and it saves pictures as PNG, JPEG or SVG.",
+          "**Add tables, colors, areas and notes directly.** ChartDB can also reorder linked tables for you, and it saves pictures as PNG, JPEG or SVG.",
         ],
         bad: [
-          "**Typing DBML is not live.** You edit in a side panel, read a preview of what would change, and press accept. drawDB redraws as you type.",
+          "**Typing DBML is not live.** Changes wait for a preview and accept before the diagram redraws. drawDB redraws as you type.",
           "**You can’t save a PDF.** Its picture export offers PNG, JPEG and SVG only. It has no Mermaid export either.",
           "**Editing together costs extra.** Its pricing page lists it under Team, at $59 a month. The open-source editor keeps diagrams in your browser.",
         ],
@@ -257,7 +257,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I run ChartDB on my own server?",
-            a: "Yes. Its README gives a Docker command that runs the editor on your own computer.",
+            a: "Yes. You can run the editor on your own computer with Docker.",
             sources: [["ChartDB", "https://github.com/chartdb/chartdb"]],
           },
         ],

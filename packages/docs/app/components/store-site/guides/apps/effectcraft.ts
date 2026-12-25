@@ -29,7 +29,7 @@ export const effectcraft: AppGuide = {
     },
   ],
   headline: "Can EffectCraft replace After Effects?",
-  body: "**Titles and layered graphics are where it fits best.** EffectCraft’s guide describes a familiar way to animate them. Put each title on its own layer, set keyframes and adjust the timing in the Graph Editor.",
+  body: "**EffectCraft suits animated titles and layered graphics.** Its guide shows how to time each layer independently with keyframes.",
   result:
     "**ProRes worked when H.264 failed.** In EffectCraft’s web edition, version 0.26.0, all three H.264 exports failed immediately without producing a video. We tried on M4 Mac minis, once by hand on macOS 26.6.2 and twice by script on 27.0.1.",
   snag: "Rendering our one-minute 1080p film on the CPU with the command-line tool used about 8 GB of memory at its peak, so on an 8 GB laptop there is little room left for other apps. We didn’t measure the desktop app using the graphics processor.",
@@ -79,7 +79,7 @@ export const effectcraft: AppGuide = {
     "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another said each frame used more video memory when rendering on a graphics card.",
   method: [
     [
-      "After Effects sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign After Effects an A for its own format without a separate compatibility test.",
     ],
     [
       "We built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again.",

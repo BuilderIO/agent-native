@@ -10,7 +10,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I read an old Outlook archive without reconnecting the account?",
-      "**Standalone MailCraft 0.17.1 can import a .pst archive.** Check that the old messages appear before you delete anything. New mail still requires an account connection.",
+      "**Standalone MailCraft can import a .pst archive.** Check that the old messages appear before you delete anything. New mail still requires an account connection.",
       "MailCraft’s supported files",
       "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
     ],
@@ -28,7 +28,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "How do I open a single saved message without importing a whole mailbox?",
-      "**Open the .eml file in standalone MailCraft.** For a folder of messages saved together, MailCraft 0.17.1 also accepts .mbox files.",
+      "**Open the .eml file in standalone MailCraft.** For a folder of messages saved together, it also accepts .mbox files.",
       "MailCraft’s message formats",
       "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
     ],
@@ -36,31 +36,31 @@ export const appsQuestions: Record<string, Question[]> = {
   "premiere-pro": [
     [
       "Can FilmCraft open my .prproj file?",
-      "**FilmCraft 0.21.1 can’t open or save .prproj files.** Keep Premiere if a client needs that format back. To try moving a sequence, export a short scene as Final Cut Pro 7 XML, relink the media in FilmCraft and compare the cuts, an audio fade and the last subtitle with a reference movie. We tested movie export only.",
+      "**FilmCraft web 0.21.1 can’t open or save .prproj files.** It rejected the Premiere projects we tried. Our exported OpenTimelineIO sequences opened with the footage offline. Keep Premiere available for revisions and save a reference movie.",
       "FilmCraft 0.21.1 format support",
       "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/file-format-parity.md",
     ],
     [
       "Do I have to redo the subtitles when I move an edit?",
-      "**Keep the SRT file.** Open your sequence in FilmCraft and choose File → Import to add the captions. FilmCraft rounds each start and end time to a frame. Check the first and last captions against the audio, then choose File → Export → Captions… and select the track and SRT format.",
+      "**You can bring subtitles across as an SRT file.** FilmCraft can import and save it. It rounds each start and end time to a frame, so check the first and last captions against the audio.",
       "FilmCraft’s caption import and export guide",
       "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/docs/captions.md",
     ],
     [
       "How do I send another Premiere editor the footage with my project?",
-      "**Use File → Project Manager in Premiere.** Select the sequences and choose Collect Files and Copy to New Location. Send the resulting folder so the editor gets the linked footage too.",
+      "**Send the project and its linked footage together.** Premiere’s Project Manager can collect the sequences and media in one folder.",
       "Adobe’s guide to copying projects",
       "https://helpx.adobe.com/premiere/desktop/organize-media/create-projects/copy-project.html",
     ],
     [
       "Can I change which part of a shot plays without moving either cut?",
-      "**Use a slip edit in FilmCraft.** Drag to shift the source frames inside the clip. The Slip Monitor shows the new first and last frames alongside the neighboring shots.",
+      "**Yes. A slip edit changes the frames inside a clip while keeping both cuts in place.** FilmCraft’s Slip Monitor shows the new first and last frames alongside the neighboring shots.",
       "FilmCraft’s trim tools",
       "https://github.com/storytold/filmcraft/blob/c4e987c11c3b06e9f2d337421b6697ce7bb081d0/README.md?plain=1#L91",
     ],
     [
       "How can I send a producer my notes without sending the video?",
-      "**Export the sequence markers as a CSV.** Give each marker a descriptive name, then choose Markers → Export Markers as CSV in FilmCraft.",
+      "**FilmCraft can export sequence markers as a CSV file.** Descriptive marker names make the list easier to follow.",
       "FilmCraft’s marker export",
       "https://github.com/storytold/filmcraft/blob/c4e987c11c3b06e9f2d337421b6697ce7bb081d0/README.md?plain=1#L93",
     ],
@@ -86,7 +86,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I tell if Open WebUI imported my ChatGPT conversations?",
-      "**Look for a chat where you regenerated a reply.** Check whether you can still switch between the answers before importing conversations.json again. We haven’t tested importing ChatGPT conversations.",
+      "**Look for a chat where you regenerated a reply.** Check whether you can still switch between the answers before importing conversations.json again. ChatGPT conversation imports are not verified here.",
       "Open WebUI’s import instructions",
       "https://docs.openwebui.com/features/chat/files-import-export#import-chats",
     ],
@@ -460,7 +460,7 @@ export const appsQuestions: Record<string, Question[]> = {
     ],
     [
       "How can I tell whether a portrait mask survived the move to PhotoCraft?",
-      "**Open a PSD copy and paint on the mask.** Check the hair against light and dark backgrounds. A mask we made in PhotoCraft’s Mac app stayed editable in a .pcraft file. We haven’t tested whether a mask in an imported PSD does too.",
+      "**Open a PSD copy and paint on the mask.** Check the hair against light and dark backgrounds. A mask created in PhotoCraft stays editable in a .pcraft file. Check a PSD mask separately, since that import is not established by the .pcraft result.",
       "PhotoCraft’s PSD and mask support",
       "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/docs/file-format-parity.md",
     ],

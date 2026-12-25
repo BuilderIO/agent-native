@@ -51,7 +51,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Google Docs puts a blank page in a browser tab. Share a link and your co-author’s cursor appears beside yours. Google saves each change, so you can pick up the same draft on another computer.",
+        "Share a link and your co-author’s cursor appears beside yours. Google saves each change, so you can pick up the same draft on another computer.",
       good: [
         "**Everyone edits the same copy.** One person described how a writer and editor reviewed a book in Google Docs before it was exported for layout.",
         "**You can undo a whole afternoon.** Google’s version history lets you bring back Monday’s draft if someone deletes a section on Tuesday.",
@@ -141,7 +141,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "WordCraft puts styles and a ruler above the page. After Google Docs, the rows of buttons take some getting used to. We checked files with WordCraft’s command-line tool on a Mac, while Get installs the web edition.",
+          "We checked files with WordCraft’s command-line tool on a Mac. Get installs the web edition.",
         good: [
           "**You get Word’s page tools without paying.** Its documentation lists numbered captions, a list of figures and clauses you can restart at any number. That’s the kind of finishing people leave Docs for.",
           "**You can review a draft on your own.** WordCraft shows tracked edits in different colors and puts comments in the margin. Save a separate copy for each round of edits.",
@@ -226,8 +226,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Writer is a traditional desktop word processor: menus, two rows of small buttons and a page. A sidebar keeps styles and spacing within reach. It’s busier than Google Docs and far more thorough.",
+        intro: "",
         good: [
           "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows.",
           "**You can make a stack of personalized letters.** Writer filled in names and addresses from a list in our Linux test. Check the address order before printing a whole batch.",
@@ -283,7 +282,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           },
           {
             q: "Is LibreOffice the same as OpenOffice?",
-            a: "No, though they share a family tree. LibreOffice grew out of the OpenOffice code and has its own makers. It’s the one we tested.",
+            a: "No, though they share a family tree. LibreOffice grew out of the OpenOffice code and has its own makers.",
             sources: [
               [
                 "LibreOffice’s license page",
@@ -320,8 +319,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "ONLYOFFICE is the tidy one. The tabs are short, the style samples are big enough to read, and most of the window is your page. Spreadsheets, slides and PDFs open in the same window, each in its own tab.",
+        intro: "",
         good: [
           "**You can still write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
           "**Most documents kept their page count.** We compared PDFs from ONLYOFFICE’s command-line tool with the authors’ PDFs from Word. A separate 1,000-file test by the maker of a competing tool ranked ONLYOFFICE’s server edition first among these four.",
@@ -405,7 +403,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "GenOffice Docs is a word processor with an assistant sitting beside the page. Its makers say you can ask it to rewrite a section, or you can close the panel and just type. It’s a desktop app, so your documents are files on your computer and not links.",
+          "GenOffice Docs’ makers say you can ask its assistant to rewrite a section. It’s a desktop app, so your documents are files on your computer and not links.",
         good: [
           "**The AI’s edits arrive like a colleague’s.** Its makers say that with Track Changes on, they show up as tracked changes, much like suggestions in Docs. You accept the good ones and throw out the rest.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer. In Docs, it’s Gemini.",
@@ -490,7 +488,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We ran 22 published Word files through each app’s command-line tool. GenOffice Docs finished 21, and the others finished all 22. Get installs WordCraft’s web edition, which we haven’t put through that check.",
+        "The counts come from 22 published Word files run through each app’s command-line tool: GenOffice Docs finished 21, and the others finished all 22. Get installs WordCraft’s web edition, which has not been put through that check.",
     },
     body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
     evidence: {

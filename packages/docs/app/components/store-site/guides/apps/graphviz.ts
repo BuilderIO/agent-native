@@ -57,7 +57,7 @@ export const graphviz: AppGuide = {
     },
   ],
   headline: "How does Graphviz Online feel after OmniGraffle?",
-  body: "Graphviz Online has a text box on the left, a drawing on the right and a short menu above it. **Type “London -> Rome” inside a directed DOT graph and the editor draws an arrow between the cities.** To change colors or fonts you edit the text too. Drag the divider to give the map more room, or hide the text altogether.",
+  body: "**Graphviz lays out the drawing for you.** In a directed DOT graph, “London -> Rome” draws an arrow between the cities. Colors and fonts are part of the text too.",
   result:
     "Add a city to a Graphviz Online map by typing one line, and it finds a place for it.",
   snag: "Graphviz Online won’t let you drag a shape or label. Try another layout if a line crosses a heading.",
@@ -107,7 +107,7 @@ export const graphviz: AppGuide = {
     "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports. Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback sources are listed with its reports.",
   method: [
     [
-      "OmniGraffle sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "We assign OmniGraffle an A for its own format without a separate compatibility test.",
     ],
     [
       "Pictures: Graphviz Online can draw a flowchart, though the lines take long detours.",

@@ -6,7 +6,7 @@ export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
   lead: "CapCut lets you try Pro effects for free, but its help page says even one can hold up an export. Can **Concat**, **Kdenlive**, **Shotcut** or **FilmCraft** take over your next short, captions and all?",
   overview:
-    "Concat has the most CapCut-like desktop layout: clips on the left, picture in the middle, settings on the right, with automatic captions you can correct and save as a separate file. **Kdenlive** puts subtitles on their own track, and **Shotcut** offers smaller working copies of your clips for slower laptops, according to its guide. **FilmCraft** looks more like Premiere Pro and needs captions supplied by you. Concat can open an unencrypted CapCut project, but it leaves out much of the edit.",
+    "Concat has the most CapCut-like desktop layout, with automatic captions you can correct and save as a separate file. **Kdenlive** puts subtitles on their own track, and **Shotcut** offers smaller working copies of your clips for slower laptops, according to its guide. **FilmCraft** looks more like Premiere Pro and needs captions supplied by you. Concat can open an unencrypted CapCut project, but it leaves out much of the edit.",
   original: {
     intro:
       "CapCut combines a phone template gallery with automatic captions and editors for desktop and web.",

@@ -54,16 +54,16 @@ export const premierePro: OriginalGuide = {
   plans:
     "Premiere Pro costs $22.99 a month in the US on a yearly plan, billed monthly. Checked December 2026.",
   choices: [
-    [
-      "Flowblade",
-      "https://github.com/jliljebl/flowblade",
-      "for a full editor on Linux",
-    ],
-    [
-      "LosslessCut",
-      "https://github.com/mifi/lossless-cut",
-      "for trimming long recordings without losing quality",
-    ],
+    {
+      name: "Flowblade",
+      href: "https://github.com/jliljebl/flowblade",
+      fit: "for a full editor on Linux",
+    },
+    {
+      name: "LosslessCut",
+      href: "https://github.com/mifi/lossless-cut",
+      fit: "for trimming long recordings without losing quality",
+    },
   ],
   guideLink: "Best free Premiere Pro alternatives in 2027",
   studies: [],

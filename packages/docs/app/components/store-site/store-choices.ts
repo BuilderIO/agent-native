@@ -31,8 +31,8 @@ const choices: Partial<Record<string, EditorChoice>> = {
     rows: [
       [
         "PSD compatibility",
-        "**All 26 small PSDs we tried reopened in Photoshop** after we added an empty layer in PhotoCraft’s Mac app. That check didn’t cover changing a mask, text or a filter. Some patterns and color adjustments looked different while we worked in PhotoCraft.",
-        "We could **edit the city name in Photoshop** after changing it in PhotoCraft’s Mac app. If a client needs to adjust layer effects, keep the master in Photoshop.",
+        "**PSD round trips need checking.** Reopening 26 small PSDs in Photoshop after adding a layer in PhotoCraft worked, but that does not prove masks, text or filters survive. Some patterns and color adjustments can look different in PhotoCraft.",
+        "The city name changed in PhotoCraft’s Mac app could **still be edited in Photoshop**. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [
         "Reusable designs",

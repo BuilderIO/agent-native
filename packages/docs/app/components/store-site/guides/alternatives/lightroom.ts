@@ -154,7 +154,7 @@ export const lightroomAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "darktable opens your own folders of photos, not a cloud library. You star and tag shots in one view, called the lighttable, and edit them in another, the darkroom. Your originals stay untouched, and every edit is saved in a small file beside them.",
+          "darktable opens your own folders of photos, not a cloud library. Your originals stay untouched, and every edit is saved in a small file beside them.",
         good: [
           "**It has been maintained for years.** New versions still come out several times a year, and it reads RAW files from most modern cameras. All 20 RAW photos we tried opened and exported at full size.",
           "**Your edits stay with your photos.** darktable never changes the original file. Ratings, tags and edits sit in small XMP files you can copy and back up with your photos.",
@@ -179,7 +179,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my RAW photos look the same in darktable?",
-            a: "**Not exactly.** In our test, 19 of 20 photos came out darker than the preview the camera had saved in the file, and one was much darker. Part of that was our choice: we set the exposure to +0.5, and darktable itself started at +0.7 where we checked. Two photos also looked clearly less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
+            a: "**Not exactly.** Photos came out darker than the preview saved in the file in 19 of 20 cases, one much darker. Part of that was our choice: we set exposure to +0.5, while darktable itself started at +0.7. Two also looked clearly less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
             sources: [
               ["Where our RAW photos came from", "https://raw.pixls.us/"],
             ],
@@ -227,7 +227,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. Our temp and nightfall clips show web edition 0.22.0, and our pictures show LightCraft 0.23.0 for Mac. In the web edition, version 0.23.0, we tried RAW photos from nine Canon, Nikon, Sony and Fujifilm cameras, one at a time. All five photos up to 42 megapixels exported at full size. So did batches of 12 and 20 photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
+        "LightCraft is a free photo editor and organizer. We’ve paused Get because large RAW exports crash the web edition. In version 0.23.0, all five individual photos up to 42 megapixels exported at full size, but every photo of 45 megapixels or more crashed on export. Our edits survived. The Mac app opened our Canon RAW files.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -253,12 +253,12 @@ export const lightroomAlternatives: AlternativesGuide = {
         intro:
           "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. Look closely at the colors before you move a whole library.",
         good: [
-          "**The desktop app can import a Classic catalog.** LightCraft’s makers say it imports ratings, flags, collections and many edits. The web edition has no catalog import, and no file picker appeared when we chose its preset import.",
+          "**The desktop app can import a Classic catalog.** LightCraft’s makers say it imports ratings, flags, collections and many edits. The web edition has no catalog import, and choosing its preset import shows no file picker.",
           "**You keep the originals.** LightCraft’s makers say the desktop app saves changes separately on your computer.",
-          "**Sorting feels familiar.** In LightCraft for Mac, we compared two shots side by side, rated photos and flagged favorites.",
+          "**Compare photos side by side.** In LightCraft for Mac, we could rate the two shots and flag a favorite.",
         ],
         bad: [
-          "**Exporting RAW photos can crash the web edition.** It happened in 6 of 8 batches with a 42-megapixel photo and every time we exported one photo of 45 megapixels or more.",
+          "**Exporting RAW photos can crash the web edition.** It happened in 6 of 8 batches with a 42-megapixel photo and every export of one photo of 45 megapixels or more.",
           "**Check the color of your RAW files.** PHLEARN and Manuel Rossi both found that older versions of LightCraft gave their photos a flatter look than Lightroom. Compare a few of your own pictures before switching.",
           "**Check the edges of automatic masks.** On a lake photo in the web edition, Sky selected part of the mountains too. For more control, draw a gradient by hand.",
           "**Keep a backup.** LightCraft’s makers call it alpha software. It doesn’t keep a second copy of your library online.",

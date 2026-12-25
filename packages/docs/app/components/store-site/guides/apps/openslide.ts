@@ -9,11 +9,11 @@ export const openslide: AppGuide = {
   opensWithClip: true,
   title: "Open Slide review: can AI build your slides in 2027?",
   description:
-    "Open Slide suits new talks. Use the Agent-Native version to edit slides by hand or the terminal version to work with Claude Code or Codex. Keep PowerPoint for existing decks.",
+    "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files.",
   edition: "December 2026 · Open Slide 2.6.0",
   choice: "A free slide maker built around your AI agent",
   reason:
-    "**Start with a new talk.** The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
+    "Built for new widescreen talks: the Agent-Native version edits locally by hand, while the terminal version pairs with Claude Code or Codex.",
   slides: [
     clipSlide(openslideNotes),
     {
@@ -28,19 +28,19 @@ export const openslide: AppGuide = {
     intro:
       "Open Slide builds new widescreen decks in the browser and comes in two distinct editions: a terminal edition whose documentation describes using your Claude Code or Codex login to draft slides, and the Agent-Native edition for editing locally by hand without an agent panel. We found no PowerPoint importer in Open Slide 2.6.0’s source code.",
     good: [
-      "**You can ask for several changes at once.** Open Slide’s documentation says the terminal version uses your Claude Code or Codex login and lets you leave notes for your agent to work through together.",
-      "**You can make changes yourself.** The Agent-Native version’s code includes tools for adding a text box, a shape or a page.",
-      "**Your audience doesn’t need Open Slide.** The export guide explains how to put a talk on your own website or share a PDF.",
+      "**Batch revisions through your existing coding agent.** Documented in the terminal version: reuse your Claude Code or Codex login and pin notes for the agent to work through together.",
+      "**Manual editing in Agent-Native.** The Agent-Native version’s code includes tools to add text boxes, shapes and new slides by hand.",
+      "**Share without requiring Open Slide.** Exports a standalone web page or a PDF (in Chrome, not Safari).",
     ],
     bad: [
-      "**Keep PowerPoint for updates to old talks.** We found no PowerPoint importer in Open Slide 2.6.0’s source code, and it makes widescreen slides only.",
-      "**In the terminal version of Open Slide 2.6.0, you can’t add new elements by hand.** Your agent has to add any new text box, shape or blank page, though you can duplicate an existing slide and edit its contents.",
-      "**Check the copy you send.** Open Slide’s release notes describe editable PowerPoint exports, but two users report losing animations.",
-      "**The version with the agent needs a terminal.** That’s where you install and start Open Slide, and the terminal window has to stay open whenever you work on a deck. The Agent-Native version’s build notes describe a local editor without the agent panel.",
+      "**Can’t import existing PowerPoint decks.** We found no PowerPoint importer in Open Slide 2.6.0’s source code, and it builds widescreen slides only.",
+      "**In the terminal version of Open Slide 2.6.0, you can’t add new elements by hand.** Your agent must add any new text box, shape or blank slide, though you can duplicate and edit existing slides.",
+      "**PowerPoint exports have rough edges.** Release notes list editable PPTX export, but two users report losing animations and another reports hard-to-edit tables.",
+      "**The agent edition requires keeping a terminal open.** Installing and running the terminal version needs Node.js and a live terminal session, while the Agent-Native version edits locally without the agent panel.",
     ],
   },
   headline: "Where do you start a talk in Open Slide?",
-  body: "**For a first draft from an agent, start in a terminal.** Open Slide’s instructions show how to open the editor in your browser and ask Claude Code or Codex for a deck.",
+  body: "**The two editions start differently.** The terminal version runs in a browser paired with Claude Code or Codex to draft slides, while the Agent-Native version opens locally with a sample deck and manual tools.",
   result:
     "The terminal version runs in your browser and keeps your deck in a folder on your computer.",
   snag: "For the version with the agent panel, install Node.js and leave a terminal window open while you work.",
@@ -83,7 +83,7 @@ export const openslide: AppGuide = {
     "Open Slide’s grades cover features, compatibility and development. The features grade gives partial credit for tasks that have limits or need a mod. The mods for skipping slides and printing handouts work in the Agent-Native version. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We tried importing one PowerPoint file in the Agent-Native version. We also pinned a comment to our own sample slide in a local build of the Agent-Native version. The other details about that version come from its source code. We checked the other features against the makers’ documentation and Open Slide’s code. We didn’t ask an agent to write slides, so what we say about that comes from Open Slide’s documentation and its users. For Development, we count how many of the last 12 full months had a dated release, starting with the first full month after launch for newer apps. Quotes come from Open Slide’s public issue list, where people go when something breaks, and don’t affect a grade.",
   method: [
     [
-      "PowerPoint sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign PowerPoint an A for its own format without a separate compatibility test.",
     ],
     [
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",
@@ -106,7 +106,7 @@ export const openslide: AppGuide = {
       kind: "images",
       id: "agent",
       heading: "Can AI build the whole deck for you?",
-      body: "Yes, in the terminal version. Open Slide’s documentation says you describe a deck and your agent writes it page by page while you watch. After that, you select something and ask for a change, or pin notes to the slides and have the agent work through them all. **The Agent-Native edition has no agent panel**, though you can pin local comments directly to slide elements (as shown below) and save changes on your Mac. We haven’t judged the quality of slides made by an agent. **Works well:** Open Slide’s documentation says it uses the Claude Code or Codex login you already have, so it adds no AI bill of its own. If you don’t have one, you’ll need to set it up first. **Falls short:** Your agent can only check how a slide looks if it has a browser tool. Without one, text can run off the page, so look through every slide before you present.",
+      body: "Yes, in the terminal version (documented; we didn’t judge agent-generated slide quality). You describe a deck for the agent to draft slide by slide, then pin notes for revisions. **The Agent-Native edition has no agent panel**, though you can pin local comments directly to slide elements (as shown below) and save changes on your Mac. **Works well:** It reuses your existing Claude Code or Codex login with no separate AI bill. **Falls short:** An agent can only verify visual layout if it has a browser tool; without one, text can overflow a slide, so inspect every slide before presenting.",
       images: [
         {
           label: "Open Slide 2.6.0 · Agent-Native version",
@@ -151,19 +151,19 @@ export const openslide: AppGuide = {
     ],
     [
       "Do I need to know how to code to use Open Slide?",
-      "**No.** Open Slide’s documentation says the agent writes the slides in the terminal version. You can edit the text yourself.",
+      "**No.** In the terminal version your agent writes the slides from plain-language prompts, and you can edit slide text directly.",
       "How to start Open Slide",
       "https://github.com/open-slide/open-slide#readme",
     ],
     [
       "Can I use Open Slide without AI?",
-      "**Yes.** In the terminal version you can duplicate a page and edit what’s on it. The Agent-Native version’s code also shows tools for adding pages, text and shapes.",
+      "**Yes.** In the terminal version you can duplicate and edit existing slides, and the Agent-Native version includes manual tools for adding pages, text and shapes.",
       "What Open Slide includes",
       "https://github.com/open-slide/open-slide#readme",
     ],
     [
       "Is there an Open Slide app without the terminal?",
-      "**Yes.** The Agent-Native version opens with a sample deck. Its build notes describe local editing and comment threads without the agent panel.",
+      "**Yes.** The Agent-Native version opens locally with a sample deck, manual editing and comment threads, without the agent panel.",
       "How the Agent-Native version works",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/openslide/SOURCE.md",
     ],

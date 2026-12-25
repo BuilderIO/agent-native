@@ -20,7 +20,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "Start with a question like “Where do people give up during signup?” Once your team has set up tracking, you can change the chart to explore what happened.",
+        "Amplitude answers product questions like “Where do people give up during signup?” once tracking is set up, and charts can be changed to explore what happened.",
       good: [
         "**Follow the people who left.** Amplitude’s funnel guide shows how to see which paths people took instead of finishing signup.",
         "**You can bring the whole team.** Even the free plan has no limit on teammates, and one company says it’s the only analytics tool its engineers, designers and operators all took to.",
@@ -107,7 +107,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If signups fall, you can open a recording of a visit and look for an error. PostHog puts those tools beside your charts, along with feature flags for trying out a fix.",
+          "When signups fall, a recording of a visit can show an error, with feature flags beside the charts for trying a fix.",
         good: [
           "**Give the bug an owner.** Amplitude shows errors in recordings and charts. PostHog’s guide also explains how to group errors into issues and assign them to an engineer.",
           "**Ask for a chart in plain English.** PostHog says its Cloud assistant can build a chart from your events. One user who usually dislikes AI in products loves it here.",
@@ -207,7 +207,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Umami starts from your website’s traffic and grows into product questions. Add events for steps like “Started signup”, then open a funnel, a saved cohort or a recording when numbers fall.",
+          "Umami starts from your website’s traffic and grows into product questions: events for steps like “Started signup” feed funnels, saved cohorts and recordings when numbers fall.",
         good: [
           "**Your data stays on your server for free.** Umami’s makers say self-hosting is always free, and the self-hosted version includes funnels, journeys, retention, simple cohorts and replays.",
           "**Recordings hide private details by default.** Umami masks every form field, and its strict setting masks all text on the page as well. You can also block whole sections from recording.",

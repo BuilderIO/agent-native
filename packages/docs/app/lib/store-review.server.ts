@@ -232,7 +232,9 @@ export function buildReviewPages(
     const { verdict } = review;
     const markdown = [
       "# " + review.title,
-      verdict?.intro ?? review.intro ?? review.description,
+      ...(verdict?.intro === ""
+        ? []
+        : [verdict?.intro ?? review.intro ?? review.description]),
 
       "## Grades",
       "### " + review.name,

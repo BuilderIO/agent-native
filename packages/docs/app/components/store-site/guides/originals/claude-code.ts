@@ -24,11 +24,11 @@ export const claudeCode: OriginalGuide = {
   plans:
     "Claude Code is included with Claude Pro at $20 a month or $200 a year, and with the $100 and $200 plans. API accounts pay by use. Checked December 2026.",
   choices: [
-    [
-      "Antigravity CLI",
-      "https://antigravity.google/product/antigravity-cli",
-      "for working in the terminal with Google’s models",
-    ],
+    {
+      name: "Antigravity CLI",
+      href: "https://antigravity.google/product/antigravity-cli",
+      fit: "for working in the terminal with Google’s models",
+    },
   ],
   guideLink: "See Claude Code alternatives",
   performance: {

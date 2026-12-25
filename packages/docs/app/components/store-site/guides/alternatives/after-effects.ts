@@ -104,13 +104,13 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "EffectCraft uses the same basic tools as After Effects. You arrange layers on a timeline and set keyframes to move them. Its makers still call it an alpha, so try a personal project first.",
+          "EffectCraft works like After Effects on a timeline, and its makers still call it an alpha.",
         good: [
           "**You can put a title over other footage.** EffectCraft’s command-line tool exports a transparent ProRes 4444 title that can sit over a finished clip.",
           "**It gives an older Mac something to run.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**Check your delivery format first.** All three of our H.264 exports failed in EffectCraft’s web edition, version 0.26.0. ProRes worked.",
+          "**Check your delivery format first.** All three H.264 exports failed in EffectCraft’s web edition 0.26.0. ProRes worked.",
           "**Large exports can use a lot of memory.** Our one-minute 1080p export peaked at about 8 GB with software rendering on the Mac command line.",
           "**Check which plug-ins a project needs.** EffectCraft can’t run After Effects plug-ins, so you may need to render those shots in After Effects first.",
         ],
@@ -170,11 +170,11 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       unique:
         "**Build one HyperFrames template, and new numbers make a new video.** A weekly chart or a set of personalized intros can come from a list instead of a folder of copies.",
       good: "HyperFrames can animate web graphics, including 3D scenes built with Three.js. **Because a project is plain text, a coding agent can write and revise it for you**, and you can track every change the way developers do.",
-      bad: "**HyperFrames isn’t a compositor.** Its tools can follow a hand or locate a face. We found no general motion tracker, .aep importer, After Effects expressions or green-screen keyer in its documentation or code. You can drag, resize and nudge things on screen, but some of the motion can only be changed in code.",
+      bad: "**HyperFrames isn’t a compositor.** Its tools can follow a hand or locate a face. There is no general motion tracker, .aep importer, After Effects expressions or green-screen keyer. You can drag, resize and nudge things on screen, but some of the motion can only be changed in code.",
       slides: [clipSlide(hyperframesFilm)],
       review: {
         intro:
-          "HyperFrames turns a web page into a video. You describe the video to an AI agent, the agent writes the page, and HyperFrames films it frame by frame. There’s an app with a timeline as well, for when you’d rather move something by hand.",
+          "HyperFrames turns a web page into a video, written by you or an AI agent and filmed frame by frame, with a timeline app for manual edits.",
         good: [
           "**Reuse a chart every week.** HyperFrames’ documentation shows how to give a template new values. You can update the numbers and keep the layout and motion.",
           "**You can edit the project as text.** The animation lives in a web page, so a coding agent can change a title or adjust its timing.",
@@ -235,7 +235,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           app: "EffectCraft",
           cells: [
             { status: "missing", text: "0 of 20 opened correctly" },
-            "Its web edition didn’t show the videos until each clip was chosen again in our test. After saving, 8 projects had lost video layers and After Effects showed color bars in the other 12. In the one project we tried again, the video came back when its clip sat in the same folder as the project.",
+            "Its web edition didn’t show the videos until each clip was chosen again. After saving, 8 projects had lost video layers and After Effects showed color bars in the other 12. In the one project we tried again, the video came back when its clip sat in the same folder as the project.",
           ],
         },
         {
@@ -247,7 +247,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We made the 20 projects ourselves. When only a title and one keyframe changed and the missing clips were left alone, After Effects showed the videos in all 20 in our test.",
+        "With only a title and one keyframe changed and the missing clips left alone, After Effects showed the videos in all 20 projects.",
     },
     body: "**If you only want to change a title, leave the missing clips alone**, save a copy and open it on the computer where After Effects already finds the original’s clips. EffectCraft’s web edition showed Arial titles slightly wider than After Effects did, but the saved files kept Arial.",
     evidence: {

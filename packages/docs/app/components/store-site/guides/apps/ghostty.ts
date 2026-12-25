@@ -13,7 +13,7 @@ export const ghostty: AppGuide = {
     "Warp gives each command its own box, with a menu for searching or sharing the result. How do you find the same error in Ghostty when it’s buried in a long log?",
   verdict: {
     intro:
-      "Ghostty is a native terminal for Mac and Linux: a prompt, tabs, panes and search, with very little else on screen. Warp’s terminal is free too and its account is optional. How much help you want beside the prompt is the difference. Ghostty leaves writing the command itself to you and your shell.",
+      "Ghostty is a free terminal for Mac and Linux. Unlike Warp, it leaves writing commands to you and your shell. Both work without an account.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
       "**You can find an error in a long log.** On the Mac, Ghostty highlighted every visible match and picked out the current one in a different color. Its release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
@@ -44,7 +44,7 @@ export const ghostty: AppGuide = {
     },
   ],
   headline: "How does Ghostty feel next to Warp?",
-  body: "Ghostty is a window with your prompt in it. **If you’ve used the Terminal app on a Mac, you already know how to use it.** Warp moves your typing into a text box, keeps each command and its result together as a block, and has an AI agent close by.",
+  body: "**If you’ve used the Terminal app on a Mac, you already know how to use it.** Warp moves your typing into a text box, keeps each command and its result together as a block, and has an AI agent close by.",
   result:
     "What you get is quiet: open Ghostty and the prompt is waiting, with no agent beside it unless you run one yourself.",
   snag: "Expect to look things up when you want to change something. Ghostty’s settings are a text file, so even a new font starts with finding the option’s name.",

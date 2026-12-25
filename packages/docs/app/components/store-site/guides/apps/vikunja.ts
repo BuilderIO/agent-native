@@ -13,7 +13,7 @@ export const vikunja: AppGuide = {
     "Vikunja is an open-source to-do app that you run on your own server or pay to have hosted. You can share projects with other people and see them as a list, a board, a table or a timeline.",
   verdict: {
     intro:
-      "Vikunja covers lists, reminders, boards and shared projects, without limits on projects or tasks, and it’s free on your own server. **Someone has to run, update and back up that server, or you can pay €10 a month to have it hosted for a household.** Its phone apps aren’t finished yet.",
+      "Vikunja lets a team share unlimited projects and tasks for free on its own server. **Someone has to run, update and back up that server, or you can pay €10 a month to have it hosted for a household.** Its phone apps aren’t finished yet.",
     good: [
       "**You can share with as many people as you like.** Vikunja’s guide says a project can go to a person, a team or anyone with the link, free on your own server. Todoist’s free plan stops at five personal projects, with five people in each, and five team projects.",
       "**You can see a project four ways.** We saw the same ten tasks as a list, a board, a table and a timeline.",
@@ -65,7 +65,7 @@ export const vikunja: AppGuide = {
           app: "Todoist account (direct import)",
           cells: [
             { status: "unknown", text: "Not connected here" },
-            "Vikunja’s guide lists Todoist among its import options, though we haven’t connected a Todoist account.",
+            "Todoist is listed among Vikunja’s import options in its guide. No Todoist account was connected here.",
           ],
         },
         {
@@ -77,7 +77,7 @@ export const vikunja: AppGuide = {
         },
       ],
     },
-    body: "**Vikunja’s own column choices would have given two untitled, urgent tasks without dates** in our test CSV, so set the columns yourself. We made that file in Todoist’s layout. It wasn’t saved by Todoist.",
+    body: "**Vikunja’s own column choices would have given two untitled, urgent tasks without dates** in a test CSV, so set the columns yourself. That file was made in Todoist’s layout, not saved by Todoist.",
     evidence: {
       label: "Vikunja’s import and export guide",
       href: "https://vikunja.io/help/import-and-export/",
@@ -263,6 +263,6 @@ export const vikunja: AppGuide = {
     subtasks: "In Vikunja, a subtask is a separate task linked to its parent.",
     "saved-filters": "Todoist’s free plan saves three.",
     import:
-      "Todoist opens CSV files and Microsoft To Do lists. Vikunja’s guide says it also imports from Todoist, Trello, TickTick and others. In a two-row CSV we made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates. After we set the title and due date columns in the app and left priority out, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
+      "Todoist opens CSV files and Microsoft To Do lists. Vikunja’s guide says it also imports from Todoist, Trello, TickTick and others. In a two-row CSV made in Todoist’s layout, Vikunja’s own column choices would have given two untitled tasks without dates. After we set the title and due date columns in the app and left priority out, both names and the plain date arrived, a label written as @Rooms stayed in the title, and “every Friday” arrived with no date, no repeat and no warning.",
   },
 };

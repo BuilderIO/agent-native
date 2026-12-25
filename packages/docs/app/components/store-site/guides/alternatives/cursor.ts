@@ -28,7 +28,7 @@ export const cursorAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Cursor’s newer window **puts a chat with an agent in the middle**, your other agents on the left and what they changed on the right. To write the code yourself, switch to the editor, which looks a lot like VS Code.",
+        "Cursor’s newer window **puts an agent chat first**. The editor is there when you want to write the code yourself, and it looks a lot like VS Code.",
       good: [
         "**Tab guesses where you’re going.** One user describes it filling in names across files and adding Python imports with a tap of Tab. Some people who tried leaving missed it.",
         "**You can take back a bad AI edit.** Cursor’s documentation says it saves a point before each big change, so you can return to it and ask again.",
@@ -200,7 +200,7 @@ export const cursorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Zed starts with your code, and **the agent stays in a side panel until you open it**. There are few buttons and almost everything has a shortcut. After Cursor, it can feel like someone turned the volume down.",
+          "Zed starts with your code, and **the agent stays out of the way until you open it**. After Cursor, it can feel like someone turned the volume down.",
         good: [
           "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory.",
           "**Your favorite agent can move in.** Zed’s documentation says Claude Code, Codex and even Cursor’s own agent run in its panel, and you sign in to each with your own account.",

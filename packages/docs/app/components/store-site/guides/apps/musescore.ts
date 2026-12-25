@@ -33,7 +33,7 @@ export const musescore: AppGuide = {
   ],
   verdict: {
     intro:
-      "MuseScore Studio is a clean page of music with the tools tucked away until you want them: keyboard note entry, playback as you write, and every player's part from the same score, free at orchestra size. The tradeoffs are old .sib files (MusicXML only), manual page turns, and a note-value key layout that differs from Sibelius.",
+      "MuseScore Studio is free even for a full orchestra. You can prepare each player’s part from the same score. To bring a Sibelius score across, you’ll need a MusicXML export.",
     good: [
       "**Nothing is held back for a paid edition.** Orchestra-sized scores, linked parts, PDFs, audio and MusicXML are all in the one free app. The free Sibelius stops at eight staves and can’t export a PDF.",
       "**You can hear the score as you write.** One musician especially liked hearing notes as they entered them. That’s useful for catching a wrong pitch before rehearsal.",
@@ -46,7 +46,7 @@ export const musescore: AppGuide = {
     ],
   },
   headline: "What is MuseScore Studio like if you know Sibelius?",
-  body: "The score gets most of the window. Note values and accidentals sit in one row above it, and everything else stays folded away in palettes until you need it. Your fingers will notice the change first. **Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5. You can reassign the keys if that drives you mad.",
+  body: "The keyboard shortcuts take some relearning. **Press 4 for a quarter note, as you do in Sibelius, and MuseScore Studio gives you an eighth.** The quarter note is on 5. You can reassign the keys if that drives you mad.",
   result:
     "We opened Beethoven’s Grosse Fuge and made a part for each member of the quartet. Open a player’s tab to check what they’ll see on the stand. A good page turn in the full score tells you little about the turns in the cello part.",
   snag: "Look closely at expression marks before printing. In the imported quartet, the word “sempre” overlaps the marking “pp”. It’s easy to miss at a full-page zoom.",
@@ -94,7 +94,7 @@ export const musescore: AppGuide = {
     "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** You’ll have everything you need to hand out parts. **Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it.",
   method: [
     [
-      "Sibelius sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "We assign Sibelius an A for its own format without a separate compatibility test.",
     ],
   ],
   credits: [

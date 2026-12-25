@@ -41,7 +41,7 @@ export const brave: AppGuide = {
   headline: "What can I keep from Chrome?",
   body: "**You can keep your Chrome extensions.** Brave also offers familiar ways to organize your tabs, from named groups to a sidebar.",
   result:
-    "Brave says you can install extensions directly from the Chrome Web Store.",
+    "Extensions install directly from the Chrome Web Store (documented, not tested).",
   snag: "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service.",
   notes: {
     "chrome-web-store-extensions":
@@ -54,7 +54,7 @@ export const brave: AppGuide = {
       "Brave supplies its own copy of the extension.",
     "built-in-ai-assistant": "Chrome has Gemini. Brave has Leo.",
     "netflix-and-other-protected-video":
-      "Brave says it asks before installing Widevine, the component Netflix uses for protected video.",
+      "Prompts to install Widevine for protected video such as Netflix (documented; not tested with a Netflix account).",
     "sync-between-computers":
       "Chrome uses a Google Account. Brave uses a private sync code.",
     "vertical-tabs": "Both browsers offer a sidebar for tabs.",
@@ -151,7 +151,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "Brave says it imports bookmarks from Chrome and lets you install extensions from the Chrome Web Store.",
+            "Brave supports importing Chrome bookmarks and installing extensions from the Chrome Web Store (documented, not tested).",
           ],
         },
         {
@@ -161,7 +161,7 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "The downside: Your Google Account won’t keep the two browsers in sync. Brave says you can share tabs and passwords with your phone by installing Brave there and linking your devices with a private code.",
+            "The downside: Your Google Account won’t keep the two browsers in sync. To share tabs and passwords with your phone, install Brave there and link devices with a private sync code.",
           ],
         },
       ],
@@ -173,7 +173,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Brave says Shields blocks third-party ads and trackers by default. That can mean fewer outside sites hear from your browser while you read.",
+            "Yes. Shields blocks third-party ads and trackers by default (documented), so fewer outside sites hear from your browser while you read.",
           ],
         },
         {
@@ -199,7 +199,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "No. Brave says its wallet and rewards program stay off until you turn them on.",
+            "No. Its wallet and rewards program stay off until you turn them on (documented).",
           ],
         },
         {
@@ -226,7 +226,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Brave’s release notes describe vertical tabs, named groups and a split view for two pages.",
+            "Yes. Brave supports vertical tabs, named groups and a split view for two pages.",
           ],
         },
         {
@@ -250,31 +250,31 @@ export const brave: AppGuide = {
   questions: [
     [
       "Does Brave sync through Google?",
-      "No. Brave has its own sync for bookmarks, passwords and open tabs. Brave says you link your devices with a private code.",
+      "No. Brave uses its own sync for bookmarks, passwords and open tabs, linking devices with a private code instead of a Google Account.",
       "How Brave Sync works",
       "https://github.com/brave/brave-browser/wiki/Brave-Sync-v2",
     ],
     [
       "How do I move passwords saved in Chrome?",
-      "Google says to open Google Password Manager in Chrome, then Settings. Choose Download file beside Export Passwords. Anyone who opens the file can read your passwords, so delete it when you’re done.",
+      "Export your saved passwords from Chrome’s Password Manager as a plain-text file, import them into Brave, then delete the file right away since anyone who opens it can read every password.",
       "Google’s steps for exporting passwords",
       "https://support.google.com/chrome/answer/95606",
     ],
     [
       "Which ads does Brave block?",
-      "Brave says Shields blocks third-party ads and trackers by default. That doesn’t mean every ad will disappear. One person left Brave over ads on its start page.",
+      "Shields blocks third-party ads and trackers by default (documented), though not every ad disappears: one user left Brave over ads on its start page.",
       "How Brave Shields work",
       "https://brave.com/shields/",
     ],
     [
       "Will my Chrome extensions work?",
-      "Brave says extensions that work in Chrome also work in Brave. You can install them from the Chrome Web Store.",
+      "Extensions that work in Chrome install from the Chrome Web Store (documented, not tested), and Brave also supplies its own copy of uBlock Origin.",
       "Brave’s comparison with Chrome",
       "https://brave.com/compare/chrome-vs-brave/",
     ],
     [
       "Does Netflix work?",
-      "Brave says it asks before installing Widevine, the software Netflix uses to play protected video. We didn’t try playing a show with a Netflix account.",
+      "Brave prompts to install Widevine for protected video like Netflix (documented; we didn’t test playback with a Netflix account).",
       "Brave on how it installs Widevine",
       "https://brave.com/blog/native-arm64-windows-support/",
     ],
@@ -329,13 +329,13 @@ export const brave: AppGuide = {
     intro:
       "Brave has familiar tab groups and the same extension store as Chrome. **You can block third-party ads without installing a thing.** Before you switch, check how you’ll get to your saved passwords, especially on your phone.",
     good: [
-      "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers by default.",
-      "**You can still use the full uBlock Origin.** Chrome no longer runs it. Brave keeps its own copy in the extension settings, for when you want finer control than Shields gives you. For everything else there’s the Chrome Web Store, and Brave says any extension that works in Chrome works here.",
-      "**You can bring your bookmarks.** Brave says it can import them from Chrome. Keep both browsers while you check the sites you depend on.",
-      "**Your phone can keep up without an account.** Install Brave there too and link the two with a private code. Brave’s documentation says bookmarks, passwords and open tabs can then follow you.",
+      "**Ad blocking is on from the start.** Shields blocks third-party ads and trackers by default (documented).",
+      "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",
+      "**You can bring your bookmarks.** Brave supports importing bookmarks from Chrome (documented); keep both browsers while you check the sites you depend on.",
+      "**Your phone can keep up without an account.** Install Brave on your phone and link devices with a private code to sync bookmarks, passwords and open tabs (documented).",
     ],
     bad: [
-      "**You may still see ads on the start page.** One person says that’s why they left. Brave says its crypto wallet and rewards program are optional.",
+      "**You may still see ads on the start page.** One person says that’s why they left. Its crypto wallet and rewards program stay off unless you turn them on.",
       "**Some sites ask for extra checks.** One user says sites that used to open straight away now ask them to prove they’re human.",
       "**Your Google Account won’t keep the two browsers in sync.** Make sure you can sign in to your work sites before you make Brave your main browser.",
       "**Tab groups only go so far.** You get named tab groups, along the top or down the side. If you want a separate place for each project, look at Zen.",

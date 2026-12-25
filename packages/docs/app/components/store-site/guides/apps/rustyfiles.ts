@@ -214,9 +214,7 @@ export const rustyfiles: AppGuide = {
           ],
         },
         {
-          text: [
-            "What doesn’t: According to its public code, you can change names in only one folder at a time.",
-          ],
+          text: ["What doesn’t: Names change in only one folder at a time."],
         },
       ],
       credit: ["Photographs: NASA"],
@@ -284,7 +282,7 @@ export const rustyfiles: AppGuide = {
     ],
     [
       "Does it work on Windows?",
-      "Yes. There’s a Windows version too. We used the Mac version.",
+      "Yes. There’s a Windows version too. This page covers the Mac version.",
       "RustyFiles’ documentation",
       "https://github.com/gelenmedya/rustyfiles#readme",
     ],

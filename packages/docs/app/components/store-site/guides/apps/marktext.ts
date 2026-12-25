@@ -12,7 +12,7 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again.",
   verdict: {
     intro:
-      "MarkText gives you Typora's single page for free: you write on one page and many Markdown symbols disappear as you type. **The tradeoff is inside your files: it can change parts you never touched, and wide table rows can lose text on save.**",
+      "Like Typora, MarkText hides much of the Markdown as you type. It’s free. **It can change parts you never touched, and wide table rows can lose text on save.**",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turned into finished text as we typed them. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** Colored code, equations and a flowchart all showed up right in the document.",

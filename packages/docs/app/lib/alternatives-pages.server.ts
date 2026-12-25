@@ -7,6 +7,8 @@ import {
 } from "../components/store-site/benchmark-pages";
 import {
   alternativesGuide,
+  choiceDetails,
+  choiceSource,
   inPageOrder,
   originalGuide,
   outsideApp,
@@ -284,7 +286,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
 function reviewMarkdown(review: AppReviewText) {
   return [
     ...(review.clip ? [clipMarkdown(review.clip)] : []),
-    review.intro,
+    ...(review.intro ? [review.intro] : []),
     ...pointsMarkdown(review, "####"),
     ...(review.quotes ?? []).map(
       ({ text, source, url }) => "> “" + text + "” " + link(source, url),
@@ -992,8 +994,14 @@ export function buildAlternativesPages(
                 "",
                 reviewCopy.outside,
                 "",
-                ...original.choices.map(
-                  ([name, href, fit]) => "- " + link(name, href) + " " + fit,
+                ...original.choices.map((item) =>
+                  [
+                    "- " + link(item.name, item.href) + " " + item.fit,
+                    choiceDetails(item),
+                    item.source && link(choiceSource(item), item.source[1]),
+                  ]
+                    .filter(Boolean)
+                    .join(" "),
                 ),
                 "",
               ]

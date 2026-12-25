@@ -7,37 +7,37 @@ export const openWebui: AppGuide = {
   path: "/apps/reviews/open-webui/",
   title: "Open WebUI review 2027: Can it replace ChatGPT?",
   description:
-    "Open WebUI lets you chat with a model on your own computer. Keep ChatGPT if you’d prefer OpenAI to run the model for you.",
+    "Open WebUI runs local or hosted AI models in a free chat interface you control, trading ChatGPT’s built-in search, image tools and hosting for model choice and offline use.",
   intro:
-    "Open WebUI lets you choose the model behind your chats. Its guide shows how to connect a model on your computer or use one hosted by a provider.",
+    "Open WebUI lets you choose local or hosted models behind your chats instead of tying your history to one AI provider.",
   verdict: {
     intro:
       "Open WebUI’s guides show how to chat with local or hosted models, compare two answers side by side and work offline with a local model. **The app is free, but you supply the models and look after the setup** instead of relying on OpenAI to run everything.",
     good: [
-      "**You can switch models mid-chat.** Open WebUI’s guide shows how to use the /model command to change which model answers next.",
-      "**You can chat offline.** Open WebUI’s guide explains how to run the app and model without an internet connection. With a hosted model, your messages go to its provider.",
-      "**One setup can serve a household.** A parent who runs Open WebUI at home gave their teenager a separate account. Open WebUI warns that administrators may be able to read other people’s chats.",
+      "**You can switch models mid-chat.** The /model command changes which model answers next without starting a new thread.",
+      "**You can chat offline.** Running the app with a local model works without internet access; hosted models still send your messages to their provider.",
+      "**One setup can serve a household.** A parent running Open WebUI at home gave their teenager a separate account. Note that Open WebUI warns administrators may be able to read other users’ chats.",
     ],
     bad: [
-      "**You supply the model.** Open WebUI’s guide covers both local and hosted models. OpenAI bills ordinary chats through its developer service separately from ChatGPT Plus.",
-      "**Web search needs extra setup.** Open WebUI says an administrator has to turn it on. To make images, you also need to connect an image service.",
-      "**Your phone needs a connection to your server.** Open WebUI’s phone guide shows how to open it in a browser. Away from home, you’ll need a way to reach that computer.",
+      "**You supply the model.** Local models use your hardware, and OpenAI bills API chats separately from ChatGPT Plus.",
+      "**Web search and images need extra setup.** An administrator must enable web search, and image generation requires connecting an external image service.",
+      "**Mobile access depends on your server.** Phone use runs in a browser, so using it away from home requires remote access to your host machine.",
     ],
   },
   edition: "Documentation reviewed December 2026",
   choice: "A chat app for people who want to choose their own models",
   reason:
-    "**You choose which model answers your questions.** Open WebUI’s guide covers both local and hosted models.",
+    "**You choose which model answers your questions**, whether running locally on your computer or through a hosted provider.",
   slides: [],
   originalLead: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
   headline: "What happens when you ask two models at once?",
-  body: "Open WebUI’s guide shows how to send one question to two models side by side, then **pick the reply you want to build on** before asking a follow-up.",
+  body: "You can send one prompt to two models side by side, then **pick the reply you want to build on** before asking a follow-up.",
   result:
-    "The next message continues from the selected reply. Both models get that answer as context.",
-  snag: "An administrator can turn off the option to use several models in a chat.",
+    "The next message continues from the selected reply, giving both models that answer as context.",
+  snag: "An administrator can turn off multi-model chats.",
   comparison: "Features: can Open WebUI replace ChatGPT?",
   tradeoff:
-    "OpenAI includes web search and image generation in ChatGPT. Open WebUI’s guides describe how to set up both. **The feature table covers the full version of Open WebUI.** The Agent-Native version leaves out document search.",
+    "ChatGPT includes web search and image generation out of the box, while Open WebUI requires configuring both yourself. **The feature table covers the full version of Open WebUI**; the Agent-Native version leaves out document search.",
   stories: [
     {
       kind: "story",
@@ -46,17 +46,17 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "Open WebUI’s chat guide shows how to regenerate a reply and step between versions, while **the Overview map shows where the conversation branched.**",
+            "You can regenerate any reply and step between versions, while **the Overview map shows where the conversation branched.**",
           ],
         },
         {
           text: [
-            "**On the plus side:** The map is there so you can follow two ideas and find your way back. One regular user says branching this way “has spoiled me from using most other interfaces”.",
+            "**On the plus side:** Branching lets you pursue two directions and return without losing context. One regular user says it “has spoiled me from using most other interfaces”.",
           ],
         },
         {
           text: [
-            "**The catch:** The same person finds the map’s jumps never quite line up. Another try from the same model can also repeat the same mistake, so ask a second model when the facts matter.",
+            "**The catch:** The same user notes the map’s jumps don’t always align cleanly. Retrying the same model can also repeat the same error, so query a second model when facts matter.",
           ],
         },
       ],
@@ -81,17 +81,17 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "Open WebUI’s guide shows how to attach a file and ask questions about it. The full version can also keep frequently used documents in a collection. **The Agent-Native version leaves out document search.**",
+            "You can attach files to ask questions about them, and the full version supports reusable document collections. **The Agent-Native version leaves out document search.**",
           ],
         },
         {
           text: [
-            "**On the plus side:** The guide shows how to follow a reference back to your document and check the answer.",
+            "**On the plus side:** Inline citations link back to the source passage so you can verify answers.",
           ],
         },
         {
           text: [
-            "**The catch:** A model can miss parts of a long file when it looks up passages. Open WebUI’s guide says the full text option requires Preload files to be on. Even then, the whole document has to fit in the model’s memory.",
+            "**The catch:** Retrieval can miss passages in long files. Sending the entire document requires enabling Preload files, and the whole text still has to fit in the model’s memory.",
           ],
         },
       ],
@@ -117,7 +117,7 @@ export const openWebui: AppGuide = {
           app: "Personal ChatGPT export (ZIP)",
           cells: [
             { status: "unknown", text: "Documented, untested" },
-            "Open WebUI’s guide explains how to import conversations.json from the ZIP file. Edited messages and regenerated replies become branches.",
+            "Documented ZIP import turns edited messages and regenerated replies into branches; pictures and attachments don’t transfer.",
           ],
         },
         {
@@ -136,7 +136,7 @@ export const openWebui: AppGuide = {
         },
       ],
     },
-    body: "Request a data export from ChatGPT and keep the whole download. In Open WebUI, the import is under Settings, then Data Controls. Another copy of Open WebUI can read an Open WebUI export.",
+    body: "Save pictures and attached files separately in either direction; another copy of Open WebUI can read an Open WebUI export.",
     evidence: {
       label: "Open WebUI’s guide to importing chats",
       href: "https://docs.openwebui.com/features/chat/files-import-export/",
@@ -182,7 +182,7 @@ export const openWebui: AppGuide = {
     ],
     [
       "What kind of computer do I need for Open WebUI?",
-      "**The model determines how much memory you need.** Open WebUI’s desktop guide lists 5 GB of disk space and macOS 12 or later, Windows 10 or later, or Linux. With a hosted model, the provider runs it for you.",
+      "**The model determines how much memory you need.** The desktop app requires 5 GB of disk space and macOS 12 or later, Windows 10 or later, or Linux. Hosted models run on the provider’s servers instead.",
       "Open WebUI’s desktop app",
       "https://github.com/open-webui/desktop",
     ],

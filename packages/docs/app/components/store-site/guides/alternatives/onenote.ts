@@ -23,8 +23,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "OneNote feels like a ring binder with no lines on the paper: notebooks, sections and pages, saved as you work and synced across devices.",
+      intro: "OneNote saves notes as you write and syncs them across devices.",
       good: [
         "**You can share a whole notebook.** Keep a project in OneDrive and give your team access to the same pages.",
         "**Handwriting and typing share the page.** You can sketch a diagram beside your notes or circle a detail by hand.",
@@ -120,7 +119,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts.** They stay inside the app, not in files you can open.",
+          "**In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts.** They stay inside the app, not in files you can open.",
         good: [
           "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks, so check the pages you rely on.",
           "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures.",

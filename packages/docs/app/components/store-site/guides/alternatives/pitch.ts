@@ -27,7 +27,7 @@ export const pitchAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Pitch opens on templates that already look designed, so you spend your time filling them in. A few controls sit around the page, and teammates can work in the same deck. When it’s ready, you send a link.",
+        "Pitch opens on templates that already look designed, so you spend your time filling them in. Teammates can work in the same deck, and when it’s ready, you send a link.",
       good: [
         "**It’s hard to make an ugly slide.** One person likes that the ready-made slides, charts and tables steer them away from bad choices.",
         "**One person can set the look for everyone.** Fix the fonts and colors once, and the rest of the team can write without redesigning anything.",
