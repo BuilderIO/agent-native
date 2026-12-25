@@ -1308,7 +1308,7 @@ const ptBR = {
       stackedit: "Escreva Markdown com prévia ao vivo.",
       svgedit: "Desenhe ícones e edite SVG.",
       jspaint: "Pinte com pincéis clássicos de pixels.",
-      graphviz: "Renderize grafos DOT e exporte diagramas.",
+      graphviz: "Renderize grafos DOT e veja o diagrama enquanto digita.",
       memos: "Faça anotações rápidas em um caderno privado.",
       "open-webui":
         "Converse com os modelos de IA que você conectar, em um espaço privado.",
