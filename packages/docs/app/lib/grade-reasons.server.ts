@@ -2430,9 +2430,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "We added iTerm2 on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
+        sentence: "We couldn’t finish a fair speed test of iTerm2.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
