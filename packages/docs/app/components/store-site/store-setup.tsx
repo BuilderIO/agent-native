@@ -25,7 +25,6 @@ import { Button, buttonClassName } from "../website-redesign/ds/button";
 import { type App, isLinuxOnly } from "./store-content";
 import { useModCopy } from "./store-mods-copy";
 import { modIcon, type Mod } from "./store-mods-data";
-import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
 
 type SetupProps = (
