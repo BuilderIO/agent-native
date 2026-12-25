@@ -10,6 +10,16 @@ export const sibeliusAlternatives: AlternativesGuide = {
     {
       text: "MuseScore Studio picture: The Check page turns mod flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
     },
+    {
+      text: "Picture: Avid",
+      href: "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
+    },
+    {
+      text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
+    },
+    {
+      text: "Sibelius picture: This is Sibelius Ultimate, the paid edition with the most features..",
+    },
   ],
   lead: "Sibelius, MuseScore Studio and LilyPond all turn a full score into parts for each player. **MuseScore Studio works much like Sibelius, for free. In LilyPond you type the music as text.** Can you move your score, and will the page still turn during a rest?",
   overview:

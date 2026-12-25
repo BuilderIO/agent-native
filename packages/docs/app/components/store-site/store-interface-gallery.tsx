@@ -53,13 +53,7 @@ export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
  * Licence lines that lived only in a caption now live in `credit` instead.
  * Every other caption leaves the visible page and stays offstage below.
  */
-export const visibleCaptions = new Set([
-  "ableton-live-main",
-  "figcraft-resize-clip",
-  "figcraft-sun-clip",
-  "mountain-weather-openpencil",
-  "sibelius-ultimate-main",
-]);
+export const visibleCaptions = new Set([]);
 
 export function captionBasename(src: string) {
   return src

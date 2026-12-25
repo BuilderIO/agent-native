@@ -65,6 +65,11 @@ export const helio: AppGuide = {
       "We removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.",
     ],
     ["Pictures: This short tune comes with Helio."],
+    [
+      "Picture: ",
+      { text: "Ableton", href: "https://www.ableton.com/en/press/" },
+      ". Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+    ],
   ],
   original: "ableton-live",
   stories: [
