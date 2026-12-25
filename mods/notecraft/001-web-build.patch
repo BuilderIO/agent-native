@@ -1940,10 +1940,51 @@ index e977ae0..6384640 100644
 +js-sys = "0.3"
 +getrandom = { version = "0.3", features = ["wasm_js"] }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 24b226d..35f5529 100644
+index 24b226d..8b777f3 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -3315,7 +3315,7 @@ impl NoteCraftApp {
+@@ -2321,6 +2321,20 @@ const HIDE_AUTHORS_KEY: &str = "hide_authors";
+ /// The version `--new-version` shows when no version is given. It is never downloaded.
+ pub const SIMULATED_NEW_VERSION: &str = "0.0.99";
+ 
++enum PendingCutTarget {
++    Across(pageedit::Across),
++    Caret { block: usize, selection: (usize, usize), text: String },
++}
++
++struct PendingCut {
++    token: u64,
++    page_dir: PathBuf,
++    generation: u64,
++    body: String,
++    blocks: Vec<notecraft_formats::Block>,
++    target: PendingCutTarget,
++}
++
+ pub struct NoteCraftApp {
+     window_requests: Vec<crate::windows::Request>,
+     secondary_window: bool,
+@@ -2682,6 +2696,10 @@ pub struct NoteCraftApp {
+     pending_copy: Option<String>,
+     /// Matching HTML flavor for the same copied item, when one is available.
+     pending_copy_html: Option<String>,
++    /// Deferred Cut waiting for an async browser clipboard write to succeed before deleting text.
++    pending_cut: Option<PendingCut>,
++    /// Token of an in-flight async browser Copy so status only reports "Copied" on success.
++    pending_copy_token: Option<u64>,
+     keyboard_paste_requested: bool,
+     /// The queued paste is Ctrl+Shift+V, the text only (issue #535).
+     keyboard_paste_plain: bool,
+@@ -3029,6 +3047,8 @@ impl NoteCraftApp {
+             theme_window: false,
+             pending_copy: None,
+             pending_copy_html: None,
++            pending_cut: None,
++            pending_copy_token: None,
+             keyboard_paste_requested: false,
+             keyboard_paste_plain: false,
+             backstage: None,
+@@ -3315,7 +3335,7 @@ impl NoteCraftApp {
          } else {
              self.session.root().join(saved.replace('/', std::path::MAIN_SEPARATOR_STR))
          };
@@ -1952,12 +1993,34 @@ index 24b226d..35f5529 100644
              return;
          }
          // NoteCraft closed while this page was being shown, last time: opening it again would
-@@ -4789,6 +4789,13 @@ impl NoteCraftApp {
+@@ -4789,6 +4809,35 @@ impl NoteCraftApp {
      /// Tells the user about a problem. The status line always says it. A box says it too, unless
      /// the user has asked not to see alerts with this `key` again this session; a box that is
      /// already open is not replaced, the next alert waits its turn in a queue.
 +    /// Clears the "handed to your browser for download" notice and records the error inline when
 +    /// the browser rejects an export download.
++    fn queue_portable_download(&mut self, portable: &mut crate::portable::Choice) {
++        if let Some(downloads) = self.file_downloads.as_mut()
++            && let Some(prepared) = self.session.reviewed_export()
++        {
++            match crate::portable::archive(prepared) {
++                Ok(bytes) => {
++                    downloads.push(FileDownload {
++                        name: format!("{}-export.zip", prepared.notebook_name()),
++                        mime: "application/zip",
++                        bytes,
++                    });
++                    portable.selection.result = None;
++                    portable.downloaded = true;
++                }
++                Err(e) => {
++                    portable.downloaded = false;
++                    portable.selection.result = Some(Err(e.to_string()));
++                }
++            }
++        }
++    }
++
 +    pub fn export_download_failed(&mut self, message: &str) {
 +        self.portable.downloaded = false;
 +        self.portable.selection.result = Some(Err(message.to_string()));
@@ -1966,7 +2029,7 @@ index 24b226d..35f5529 100644
      pub fn alert(&mut self, key: &str, title: &str, message: &str) {
          self.status = message.to_string();
          self.status_is_error = true;
-@@ -8971,7 +8978,7 @@ impl NoteCraftApp {
+@@ -8971,7 +9020,7 @@ impl NoteCraftApp {
                  }
                  backstage::Act::ExportTelemetry(session) => {
                      if let Some(id) = session.file_name()
@@ -1975,7 +2038,30 @@ index 24b226d..35f5529 100644
                              .set_title(crate::tl_id!("ui.export_telemetry_zip"))
                              .set_file_name(format!("notecraft-{}-telemetry.zip", id.to_string_lossy()))
                              .save_file()
-@@ -9271,7 +9278,7 @@ impl NoteCraftApp {
+@@ -9027,20 +9076,8 @@ impl NoteCraftApp {
+                     }
+                 }
+                 crate::portable::Act::Write => {
+-                    if let Some(downloads) = self.file_downloads.as_mut() {
+-                        if let Some(prepared) = self.session.reviewed_export() {
+-                            match crate::portable::archive(prepared) {
+-                                Ok(bytes) => {
+-                                    downloads.push(FileDownload {
+-                                        name: format!("{}-export.zip", prepared.notebook_name()),
+-                                        mime: "application/zip",
+-                                        bytes,
+-                                    });
+-                                    portable.downloaded = true;
+-                                }
+-                                Err(e) => portable.selection.result = Some(Err(e.to_string())),
+-                            }
+-                        }
++                    if self.file_downloads.is_some() {
++                        self.queue_portable_download(&mut portable);
+                     } else {
+                         portable.selection.result =
+                             Some(match self.session.run("export.write", &params(&[("folder", portable.selection.folder.trim())])) {
+@@ -9271,7 +9308,7 @@ impl NoteCraftApp {
              return;
          }
          let Some(picked) =
@@ -1984,7 +2070,7 @@ index 24b226d..35f5529 100644
          else {
              return;
          };
-@@ -9380,7 +9387,7 @@ impl NoteCraftApp {
+@@ -9380,7 +9417,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_onenote_notebook_folder"), crate::browse::Want::Folder, None, Picked::Import);
              return;
          }
@@ -1993,7 +2079,7 @@ index 24b226d..35f5529 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9393,7 +9400,7 @@ impl NoteCraftApp {
+@@ -9393,7 +9430,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_file_to_import"), crate::browse::Want::File(Vec::new()), None, Picked::Import);
              return;
          }
@@ -2002,7 +2088,7 @@ index 24b226d..35f5529 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9454,7 +9461,7 @@ impl NoteCraftApp {
+@@ -9454,7 +9491,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_an_obsidian_vault_folder"), crate::browse::Want::Folder, None, Picked::ImportObsidian);
              return;
          }
@@ -2011,7 +2097,7 @@ index 24b226d..35f5529 100644
          let Some(source) = dialog.pick_folder() else { return };
          self.import_obsidian_source(source);
      }
-@@ -10446,7 +10453,7 @@ impl NoteCraftApp {
+@@ -10446,7 +10483,7 @@ impl NoteCraftApp {
                      self.browse(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out"), want, None, Picked::Printout { dir });
                      return;
                  }
@@ -2020,7 +2106,7 @@ index 24b226d..35f5529 100644
                      crate::tl_id!("ui.pdf_and_office_documents"),
                      &["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"],
                  );
-@@ -10469,7 +10476,7 @@ impl NoteCraftApp {
+@@ -10469,7 +10506,7 @@ impl NoteCraftApp {
                      self.browse(title, want, None, Picked::Attach { dir });
                      return;
                  }
@@ -2029,7 +2115,7 @@ index 24b226d..35f5529 100644
                      crate::tl_id!("ui.choose_a_picture")
                  } else {
                      crate::tl_id!("ui.choose_a_file_to_attach")
-@@ -10704,7 +10711,7 @@ impl NoteCraftApp {
+@@ -10704,7 +10741,7 @@ impl NoteCraftApp {
                  self.status_is_error = false;
              }
              ribbon::Act::Tag(tag) => self.apply_tag(tag),
@@ -2038,7 +2124,7 @@ index 24b226d..35f5529 100644
              ribbon::Act::Paste => self.paste_here(),
              ribbon::Act::PastePlain => self.paste_plain(),
              ribbon::Act::PasteMerge => self.paste_merged(),
-@@ -11080,6 +11087,7 @@ impl NoteCraftApp {
+@@ -11080,6 +11117,7 @@ impl NoteCraftApp {
      /// clipper never arrived and Ctrl+V did nothing at all. The clipboard is read here
      /// directly instead.
      fn paste_here(&mut self) {
@@ -2046,7 +2132,7 @@ index 24b226d..35f5529 100644
          let Some(dir) = self.editor.as_ref().map(|e| e.dir.clone()) else {
              self.say(crate::tl_id!("ui.open_a_page_first"));
              return;
-@@ -14214,7 +14222,7 @@ impl NoteCraftApp {
+@@ -14214,7 +14252,7 @@ impl NoteCraftApp {
                          && !matches!(e, egui::Event::Key { key: Key::C | Key::X, modifiers, .. } if modifiers.command || modifiers.ctrl)
                  })
              });
@@ -2055,7 +2141,7 @@ index 24b226d..35f5529 100644
              if !(paste || all) {
                  return;
              }
-@@ -14240,10 +14248,10 @@ impl NoteCraftApp {
+@@ -14240,10 +14278,10 @@ impl NoteCraftApp {
          }
          let ours = self.words_are_ours();
          if copy && ours && !handled_page_clipboard {
@@ -2068,24 +2154,104 @@ index 24b226d..35f5529 100644
          }
          // A screenshot has no text for egui's text widget to consume. Route every Ctrl+V
          // through the same paste path; it reads the image clipboard exactly once. Probing
-@@ -14460,8 +14468,28 @@ impl NoteCraftApp {
+@@ -14460,8 +14498,108 @@ impl NoteCraftApp {
          self.say(crate::tl_id!("ui.paragraph_selected"));
      }
  
-+    /// Writes copied content to the clipboard immediately. Falls back to plain text when the host
-+    /// refuses rich HTML, and returns `true` only when at least plain text reached the clipboard.
-+    fn deliver_copy(&mut self, html: Option<&str>, text: &str) -> bool {
-+        if let Some(html) = html
-+            && self.clipboard.set_html(html, text).is_ok()
-+        {
-+            return true;
+-    fn clipboard(&mut self, which: &str) {
++    /// Writes copied content to the clipboard, reporting whether it finished synchronously,
++    /// started asynchronously, or failed immediately.
++    fn deliver_copy(&mut self, html: Option<&str>, text: &str) -> crate::clipboard::WriteOutcome {
++        self.clipboard.write_copy(html, text)
++    }
++
++    fn apply_across_cut(&mut self, open: pageedit::Across) {
++        let Some(ed) = self.editor.as_mut() else { return };
++        // The page before the cut is a step of its own, widths and justification with
++        // it, so Undo puts them back with the paragraphs.
++        Self::remember_step(ed);
++        let before = ed.blocks.len();
++        let (block, at) = pageedit::delete_span(&mut ed.blocks, open);
++        let marks = ed.blocks_removed(block + 1..block + 1 + before.saturating_sub(ed.blocks.len()));
++        let text = ed.blocks.get(block).map(pageedit::caret_text).unwrap_or_default();
++        ed.caret =
++            Some(pageedit::Caret { block, text, focus: true, selection: (at, at), place: Some(at), cell: None, span: None, inline: None });
++        ed.across = None;
++        ed.rebuild_body();
++        Self::mark_dirty_from_blocks(ed);
++        Self::remember_edit(ed);
++        self.save_block_marks(marks);
++    }
++
++    fn apply_caret_cut(&mut self) {
+         let Some(ed) = self.editor.as_mut() else { return };
++        Self::remember_step(ed);
++        let Some(caret) = ed.caret.as_mut() else { return };
++        let (text, at) = pageedit::insert_at_caret(&caret.text, caret.selection, "");
++        caret.text = text;
++        caret.selection = (at, at);
++        caret.place = Some(at);
++        caret.focus = true;
++        if let Some(b) = ed.blocks.get_mut(caret.block) {
++            caret.write(b);
 +        }
-+        self.clipboard.set_text(text).is_ok()
++        ed.rebuild_body();
++        Self::mark_dirty_from_blocks(ed);
++        Self::remember_edit(ed);
++    }
++
++    fn finish_pending_cut(&mut self, pending: PendingCut) {
++        let Some(ed) = self.editor.as_ref() else { return };
++        if !ed.writable
++            || ed.locked
++            || ed.dir != pending.page_dir
++            || ed.generation != pending.generation
++            || ed.body != pending.body
++            || ed.blocks != pending.blocks
++        {
++            return;
++        }
++        match pending.target {
++            PendingCutTarget::Across(open) => {
++                self.apply_across_cut(open);
++                self.say(crate::tl_id!("ui.cut"));
++            }
++            PendingCutTarget::Caret { block, selection, text } => {
++                if !ed.caret.as_ref().is_some_and(|c| c.block == block && c.selection == selection && c.text == text) {
++                    return;
++                }
++                self.apply_caret_cut();
++                self.say(crate::tl_id!("ui.cut"));
++            }
++        }
++    }
++
++    fn poll_clipboard_writes(&mut self) {
++        while let Some(result) = self.clipboard.take_write_result() {
++            if self.pending_cut.as_ref().is_some_and(|pending| pending.token == result.token) {
++                let pending = self.pending_cut.take();
++                if result.ok {
++                    if let Some(pending) = pending {
++                        self.finish_pending_cut(pending);
++                    }
++                } else {
++                    self.complain("Could not copy to the clipboard.");
++                }
++            } else if self.pending_copy_token == Some(result.token) {
++                self.pending_copy_token = None;
++                if result.ok {
++                    self.say(crate::tl_id!("ui.copied"));
++                } else {
++                    self.complain("Could not copy to the clipboard.");
++                }
++            } else if !result.ok {
++                self.complain("Could not copy to the clipboard.");
++            }
++        }
 +    }
 +
 +    #[cfg(test)]
-     fn clipboard(&mut self, which: &str) {
--        let Some(ed) = self.editor.as_mut() else { return };
++    fn clipboard(&mut self, which: &str) {
 +        self.clipboard_with_delivery(which, false);
 +    }
 +
@@ -2098,7 +2264,7 @@ index 24b226d..35f5529 100644
          let cut = which == "cut" && ed.writable && !ed.locked;
          // A selection that runs across blocks is not any one block's, so it is taken from
          // the blocks themselves. Cut takes the words out and joins what is left.
-@@ -14472,9 +14500,21 @@ impl NoteCraftApp {
+@@ -14472,23 +14610,48 @@ impl NoteCraftApp {
                  return;
              }
              let Some(copied) = pageedit::copied_span(&ed.blocks, open) else { return };
@@ -2106,47 +2272,132 @@ index 24b226d..35f5529 100644
 -            self.pending_copy_html = Some(notecraft_formats::render::blocks_to_html(&copied));
 +            let text = notecraft_formats::render::blocks_to_text(&copied);
 +            let html = notecraft_formats::render::blocks_to_html(&copied);
++            let snapshot = cut.then(|| PendingCut {
++                token: 0,
++                page_dir: ed.dir.clone(),
++                generation: ed.generation,
++                body: ed.body.clone(),
++                blocks: ed.blocks.clone(),
++                target: PendingCutTarget::Across(open),
++            });
 +            if deliver_now {
-+                if !self.deliver_copy(Some(&html), &text) {
-+                    self.complain("Could not copy to the clipboard.");
-+                    return;
-+                }
 +                self.pending_copy = None;
 +                self.pending_copy_html = None;
++                match self.deliver_copy(Some(&html), &text) {
++                    crate::clipboard::WriteOutcome::Written => {
++                        self.pending_cut = None;
++                        self.pending_copy_token = None;
++                    }
++                    crate::clipboard::WriteOutcome::Pending(token) => {
++                        if let Some(mut pending) = snapshot {
++                            pending.token = token;
++                            self.pending_cut = Some(pending);
++                            self.pending_copy_token = None;
++                        } else {
++                            self.pending_cut = None;
++                            self.pending_copy_token = Some(token);
++                        }
++                        return;
++                    }
++                    crate::clipboard::WriteOutcome::Failed => {
++                        self.pending_cut = None;
++                        self.pending_copy_token = None;
++                        self.complain("Could not copy to the clipboard.");
++                        return;
++                    }
++                }
 +            } else {
 +                self.pending_copy = Some(text);
 +                self.pending_copy_html = Some(html);
 +            }
              if cut {
-+                let Some(ed) = self.editor.as_mut() else { return };
-                 // The page before the cut is a step of its own, widths and justification with
-                 // it, so Undo puts them back with the paragraphs.
-                 Self::remember_step(ed);
-@@ -14506,9 +14546,21 @@ impl NoteCraftApp {
+-                // The page before the cut is a step of its own, widths and justification with
+-                // it, so Undo puts them back with the paragraphs.
+-                Self::remember_step(ed);
+-                let before = ed.blocks.len();
+-                let (block, at) = pageedit::delete_span(&mut ed.blocks, open);
+-                let marks = ed.blocks_removed(block + 1..block + 1 + before.saturating_sub(ed.blocks.len()));
+-                let text = ed.blocks.get(block).map(pageedit::caret_text).unwrap_or_default();
+-                ed.caret =
+-                    Some(pageedit::Caret { block, text, focus: true, selection: (at, at), place: Some(at), cell: None, span: None, inline: None });
+-                ed.across = None;
+-                ed.rebuild_body();
+-                Self::mark_dirty_from_blocks(ed);
+-                Self::remember_edit(ed);
+-                self.save_block_marks(marks);
++                self.apply_across_cut(open);
+             }
+             self.say(if cut { crate::tl_id!("ui.cut") } else { crate::tl_id!("ui.copied") });
+             return;
+@@ -14506,22 +14669,52 @@ impl NoteCraftApp {
              return;
          }
          let Some(copied) = ed.blocks.get(caret.block).and_then(|block| caret.copied_blocks(block)) else { return };
 -        self.pending_copy = Some(notecraft_formats::render::blocks_to_text(&copied));
 -        self.pending_copy_html = Some(notecraft_formats::render::blocks_to_html(&copied));
+-        if cut {
+-            Self::remember_step(ed);
+-            let Some(caret) = ed.caret.as_mut() else { return };
+-            let (text, at) = pageedit::insert_at_caret(&caret.text, caret.selection, "");
+-            caret.text = text;
+-            caret.selection = (at, at);
+-            caret.place = Some(at);
+-            caret.focus = true;
+-            if let Some(b) = ed.blocks.get_mut(caret.block) {
+-                caret.write(b);
 +        let text = notecraft_formats::render::blocks_to_text(&copied);
 +        let html = notecraft_formats::render::blocks_to_html(&copied);
++        let snapshot = cut.then(|| PendingCut {
++            token: 0,
++            page_dir: ed.dir.clone(),
++            generation: ed.generation,
++            body: ed.body.clone(),
++            blocks: ed.blocks.clone(),
++            target: PendingCutTarget::Caret {
++                block: caret.block,
++                selection: caret.selection,
++                text: caret.text.clone(),
++            },
++        });
 +        if deliver_now {
-+            if !self.deliver_copy(Some(&html), &text) {
-+                self.complain("Could not copy to the clipboard.");
-+                return;
-+            }
 +            self.pending_copy = None;
 +            self.pending_copy_html = None;
++            match self.deliver_copy(Some(&html), &text) {
++                crate::clipboard::WriteOutcome::Written => {
++                    self.pending_cut = None;
++                    self.pending_copy_token = None;
++                }
++                crate::clipboard::WriteOutcome::Pending(token) => {
++                    if let Some(mut pending) = snapshot {
++                        pending.token = token;
++                        self.pending_cut = Some(pending);
++                        self.pending_copy_token = None;
++                    } else {
++                        self.pending_cut = None;
++                        self.pending_copy_token = Some(token);
++                    }
++                    return;
++                }
++                crate::clipboard::WriteOutcome::Failed => {
++                    self.pending_cut = None;
++                    self.pending_copy_token = None;
++                    self.complain("Could not copy to the clipboard.");
++                    return;
++                }
+             }
+-            ed.rebuild_body();
+-            Self::mark_dirty_from_blocks(ed);
+-            Self::remember_edit(ed);
 +        } else {
 +            self.pending_copy = Some(text);
 +            self.pending_copy_html = Some(html);
 +        }
-         if cut {
-+            let Some(ed) = self.editor.as_mut() else { return };
-             Self::remember_step(ed);
-             let Some(caret) = ed.caret.as_mut() else { return };
-             let (text, at) = pageedit::insert_at_caret(&caret.text, caret.selection, "");
-@@ -17229,6 +17281,7 @@ impl NoteCraftApp {
++        if cut {
++            self.apply_caret_cut();
+         }
+         self.say(if cut { crate::tl_id!("ui.cut") } else { crate::tl_id!("ui.copied") });
+     }
+@@ -17229,6 +17422,7 @@ impl NoteCraftApp {
          let mut code = std::mem::take(&mut self.code);
          let mut save_cols: Option<(String, String)> = None;
          let mut save_justified: Option<(String, String)> = None;
@@ -2154,7 +2405,7 @@ index 24b226d..35f5529 100644
          // A link clicked in the page this frame, followed once the page's borrow is over.
          let mut follow: Option<String> = None;
          // The drawing on this page is lent to the block that holds it, and written back
-@@ -17671,10 +17724,8 @@ impl NoteCraftApp {
+@@ -17671,10 +17865,8 @@ impl NoteCraftApp {
                              if let Some(pad) = pad.as_mut() {
                                  widen_to_groups(ui.ctx(), &ed.dir, &ed.boxes, !ink_owns_canvas && ed.caret.is_some(), pad);
                              }
@@ -2167,12 +2418,12 @@ index 24b226d..35f5529 100644
                              }
                              // The ink of a page sits over its words, anywhere on it, the
                              // way a pen on paper does. It goes on after them so a press
-@@ -17902,6 +17953,14 @@ impl NoteCraftApp {
+@@ -17902,6 +18094,14 @@ impl NoteCraftApp {
              }
          }
          self.cursor = cursor;
 +        if let Some((html, text)) = box_copy
-+            && !self.deliver_copy(Some(&html), &text)
++            && self.deliver_copy(Some(&html), &text) == crate::clipboard::WriteOutcome::Failed
 +        {
 +            #[cfg(not(target_arch = "wasm32"))]
 +            ui.ctx().copy_text(text);
@@ -2182,7 +2433,7 @@ index 24b226d..35f5529 100644
          if let Some((path, line)) = save_cols {
              self.run("page.columns", &params(&[("path", &path), ("widths", &line)]));
          }
-@@ -17949,7 +18008,7 @@ impl NoteCraftApp {
+@@ -17949,7 +18149,7 @@ impl NoteCraftApp {
                      {
                          self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
                      } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
@@ -2191,12 +2442,12 @@ index 24b226d..35f5529 100644
                      {
                          self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
                      }
-@@ -21756,13 +21815,15 @@ impl NoteCraftApp {
+@@ -21756,13 +21956,15 @@ impl NoteCraftApp {
              self.dock_pending = false;
              self.toggle_dock(ctx);
          }
 +        #[cfg(target_arch = "wasm32")] if crate::clipboard::arboard::arrived(ctx) { self.paste_here(); }
-+        #[cfg(target_arch = "wasm32")] if crate::clipboard::arboard::take_write_failed() { self.complain("Could not copy to the clipboard."); }
++        self.poll_clipboard_writes();
          if let Some(text) = self.pending_copy.take() {
 -            if let Some(html) = self.pending_copy_html.take() {
 -                if self.clipboard.set_html(&html, &text).is_err() {
@@ -2204,7 +2455,7 @@ index 24b226d..35f5529 100644
 -                }
 -            } else {
 +            let html = self.pending_copy_html.take();
-+            if !self.deliver_copy(html.as_deref(), &text) {
++            if self.deliver_copy(html.as_deref(), &text) == crate::clipboard::WriteOutcome::Failed {
 +                #[cfg(not(target_arch = "wasm32"))]
                  ctx.copy_text(text);
 +                #[cfg(target_arch = "wasm32")]
@@ -2212,7 +2463,16 @@ index 24b226d..35f5529 100644
              }
          }
          // A search result's page opened from a synced folder: its words are found once it is in.
-@@ -25223,6 +25284,173 @@ mod literal_formatting_tests {
+@@ -21862,7 +22064,7 @@ impl NoteCraftApp {
+         // Taken before any widget sees them: a text box has an undo of its own that
+         // knows only about the letters in that one box, and the page's undo has to be the
+         // one that answers, or Ctrl+Z would mean two different things on one page.
+-        let ctrl_shift = Modifiers { ctrl: true, shift: true, command: true, ..Modifiers::NONE };
++        let ctrl_shift = Modifiers::COMMAND | Modifiers::SHIFT;
+         // Not while a dialog is open: it owns the keyboard, and the page behind it must not
+         // change unseen (issue #262: Ctrl+Z undid and saved an edit behind Insert symbol). A
+         // text box in the dialog keeps its own undo.
+@@ -25223,6 +25425,359 @@ mod literal_formatting_tests {
          );
      }
  
@@ -2375,18 +2635,204 @@ index 24b226d..35f5529 100644
 +    #[test]
 +    fn export_download_failed_clears_downloaded_flag_and_records_error() {
 +        let blocks = vec![Block::Paragraph(vec![Span { text: "Export test".into(), ..Default::default() }], Vec::new())];
-+        let (_temp, mut app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let (_temp, mut app, path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        app.enable_file_downloads();
++        let params = params(&[("path", &path.to_string_lossy())]);
++        app.session.run("export.prepare", &params).expect("prepare export");
 +        app.portable.downloaded = true;
 +        let message = crate::portable::download_error_message("download blocked");
 +        app.export_download_failed(&message);
 +        assert!(!app.portable.downloaded, "failed download must clear the handed-to-browser notice");
 +        assert_eq!(app.portable.selection.result, Some(Err(message)));
++
++        // A successful retry through the real download handler must clear the old error.
++        let mut portable = std::mem::take(&mut app.portable);
++        app.queue_portable_download(&mut portable);
++        app.portable = portable;
++        assert!(app.portable.downloaded);
++        assert_eq!(app.portable.selection.result, None, "successful retry must clear the old download error");
++        assert_eq!(app.take_file_downloads().len(), 1);
++    }
++
++    #[test]
++    fn async_ribbon_cut_waits_for_write_result_and_aborts_if_failed_or_page_changed() {
++        use crate::clipboard::{WriteOutcome, WriteResult};
++        use std::collections::VecDeque;
++        use std::sync::{Arc, Mutex};
++
++        struct AsyncBoard {
++            next_token: Arc<Mutex<u64>>,
++            results: Arc<Mutex<VecDeque<WriteResult>>>,
++            writes: Arc<Mutex<Vec<String>>>,
++        }
++
++        impl crate::clipboard::Board for AsyncBoard {
++            fn text(&mut self) -> Option<String> { None }
++            fn html(&mut self) -> Option<String> { None }
++            fn picture(&mut self) -> Option<crate::clipboard::Picture> { None }
++            fn has_picture(&mut self) -> bool { false }
++            fn set_text(&mut self, _text: &str) -> Result<(), String> { Err("async only".into()) }
++            fn set_html(&mut self, _html: &str, _text: &str) -> Result<(), String> { Err("async only".into()) }
++            fn write_copy(&mut self, _html: Option<&str>, text: &str) -> WriteOutcome {
++                self.writes.lock().expect("writes").push(text.to_string());
++                let mut next = self.next_token.lock().expect("token");
++                *next += 1;
++                WriteOutcome::Pending(*next)
++            }
++            fn take_write_result(&mut self) -> Option<WriteResult> {
++                self.results.lock().expect("results").pop_front()
++            }
++        }
++
++        let next_token = Arc::new(Mutex::new(0_u64));
++        let results = Arc::new(Mutex::new(VecDeque::new()));
++        let writes = Arc::new(Mutex::new(Vec::new()));
++        let blocks = vec![
++            Block::Paragraph(vec![Span { text: "Alpha beta".into(), ..Default::default() }], Vec::new()),
++            Block::Paragraph(vec![Span { text: "Gamma delta".into(), ..Default::default() }], Vec::new()),
++        ];
++        let (_temp, app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        let mut app = app.with_clipboard(Box::new(AsyncBoard {
++            next_token: Arc::clone(&next_token),
++            results: Arc::clone(&results),
++            writes: Arc::clone(&writes),
++        }));
++        app.dialog = None;
++
++        // 1. Ribbon Cut starts async write: text MUST NOT be deleted before the promise resolves.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            let source = pageedit::caret_text(&ed.blocks[0]);
++            ed.caret = Some(pageedit::Caret { block: 0, selection: (0, 6), text: source, ..Default::default() });
++        }
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        assert_eq!(app.editor.as_ref().expect("editor").blocks, blocks, "async ribbon Cut must not delete text while write is pending");
++
++        // 2. Async write fails -> text stays intact and error is reported.
++        results.lock().expect("results").push_back(WriteResult { token: 1, ok: false });
++        app.poll_clipboard_writes();
++        assert_eq!(app.editor.as_ref().expect("editor").blocks, blocks, "failed async Cut must keep page text");
++        assert!(app.status_is_error);
++        assert_ne!(app.status, crate::tl_id!("ui.cut"));
++
++        // 3. Page changes while async Cut is running -> even when write succeeds, delete NOTHING.
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.blocks[0] = Block::Paragraph(vec![Span { text: "Edited while writing".into(), ..Default::default() }], Vec::new());
++            ed.rebuild_body();
++            ed.generation = ed.generation.wrapping_add(1);
++        }
++        results.lock().expect("results").push_back(WriteResult { token: 2, ok: true });
++        app.poll_clipboard_writes();
++        assert_eq!(
++            pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]),
++            "Edited while writing",
++            "Cut must delete nothing if the page changed while the async clipboard write was running"
++        );
++
++        // 4. Unchanged page + async Cut succeeds -> deletes exact selection and reports Cut.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.blocks = blocks.clone();
++            ed.rebuild_body();
++            let source = pageedit::caret_text(&ed.blocks[0]);
++            ed.caret = Some(pageedit::Caret { block: 0, selection: (0, 6), text: source, ..Default::default() });
++        }
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Alpha beta");
++        results.lock().expect("results").push_back(WriteResult { token: 3, ok: true });
++        app.poll_clipboard_writes();
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "beta");
++        assert!(!app.status_is_error);
++        assert_eq!(app.status, crate::tl_id!("ui.cut"));
++
++        // 5. Across-blocks async Cut waits until write succeeds, then deletes span.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            ed.blocks = blocks.clone();
++            ed.rebuild_body();
++            ed.caret = None;
++            ed.across = Some(pageedit::Across { from: (0, 6), to: (1, 6) });
++        }
++        app.ribbon_act(ribbon::Act::Clipboard("cut"));
++        assert_eq!(app.editor.as_ref().expect("editor").blocks, blocks, "across-blocks async Cut must wait for write");
++        results.lock().expect("results").push_back(WriteResult { token: 4, ok: true });
++        app.poll_clipboard_writes();
++        assert_eq!(app.editor.as_ref().expect("editor").blocks.len(), 1);
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Alpha delta");
++        assert_eq!(app.status, crate::tl_id!("ui.cut"));
++    }
++
++    #[test]
++    fn cmd_shift_z_redoes_in_body_with_mac_modifiers() {
++        let initial = vec![Block::Paragraph(vec![Span { text: "Before".into(), ..Default::default() }], Vec::new())];
++        let (_temp, mut app, _path) = opened_literal_page(&initial, notecraft_model::PageFormat::Html);
++        app.dialog = None;
++
++        // Record an edit in body history so Undo/Redo have a real step.
++        {
++            let ed = app.editor.as_mut().expect("editor");
++            NoteCraftApp::remember_step(ed);
++            ed.blocks = vec![Block::Paragraph(vec![Span { text: "After".into(), ..Default::default() }], Vec::new())];
++            ed.rebuild_body();
++            NoteCraftApp::remember_edit(ed);
++        }
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "After");
++
++        let ctx = egui::Context::default();
++        let mac_cmd = egui::Modifiers { mac_cmd: true, command: true, ctrl: false, shift: false, alt: false };
++        let mac_cmd_shift = egui::Modifiers { mac_cmd: true, command: true, ctrl: false, shift: true, alt: false };
++
++        // Mac Cmd+Z -> Undo
++        ctx.run_ui(
++            egui::RawInput {
++                events: vec![egui::Event::Key {
++                    key: egui::Key::Z,
++                    physical_key: Some(egui::Key::Z),
++                    pressed: true,
++                    repeat: false,
++                    modifiers: mac_cmd,
++                }],
++                ..Default::default()
++            },
++            |ui| {
++                app.show(ui);
++            },
++        )
++        .textures_delta
++        .clear();
++        assert_eq!(pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]), "Before", "Mac Cmd+Z must undo");
++
++        // Mac Cmd+Shift+Z (command + shift, NO ctrl) -> Redo (must NOT fall through to Undo)
++        ctx.run_ui(
++            egui::RawInput {
++                events: vec![egui::Event::Key {
++                    key: egui::Key::Z,
++                    physical_key: Some(egui::Key::Z),
++                    pressed: true,
++                    repeat: false,
++                    modifiers: mac_cmd_shift,
++                }],
++                ..Default::default()
++            },
++            |ui| {
++                app.show(ui);
++            },
++        )
++        .textures_delta
++        .clear();
++        assert_eq!(
++            pageedit::block_text(&app.editor.as_ref().expect("editor").blocks[0]),
++            "After",
++            "Mac Cmd+Shift+Z (command + shift, no ctrl) must redo in the body"
++        );
 +    }
 +
      #[test]
      fn editor_review_fixes_unchanged_link_label_ending_in_backslash() {
          let words = r"C:\Temp\";
-@@ -27521,3 +27749,24 @@ impl NoteCraftApp {
+@@ -27521,3 +28076,24 @@ impl NoteCraftApp {
          Value::Null
      }
  }
@@ -2412,12 +2858,124 @@ index 24b226d..35f5529 100644
 +    pub use ::rfd::FileDialog;
 +}
 diff --git a/crates/ui-egui/src/clipboard.rs b/crates/ui-egui/src/clipboard.rs
-index 068a9b8..fb04813 100644
+index 068a9b8..1f0e588 100644
 --- a/crates/ui-egui/src/clipboard.rs
 +++ b/crates/ui-egui/src/clipboard.rs
-@@ -342,3 +342,6 @@ mod keyboard_paste_tests {
+@@ -18,6 +18,46 @@
+ #[path = "clipboard.android.rs"]
+ mod arboard;
+ 
++/// Whether a clipboard write finished synchronously, started asynchronously (browser Clipboard API),
++/// or failed immediately.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum WriteOutcome {
++    Written,
++    Pending(u64),
++    Failed,
++}
++
++/// Outcome of an asynchronous clipboard write once its browser promise settles.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct WriteResult {
++    pub token: u64,
++    pub ok: bool,
++}
++
++/// Holds a captured browser `copy`/`cut` event across per-listener microtask checkpoints and
++/// releases it once dispatch ends (`eventPhase == 0`).
++#[derive(Default)]
++pub(crate) struct ActiveCopyEvent<E> {
++    event: Option<E>,
++}
++
++impl<E> ActiveCopyEvent<E> {
++    pub const fn new() -> Self {
++        Self { event: None }
++    }
++
++    pub fn capture(&mut self, event: E) {
++        self.event = Some(event);
++    }
++
++    pub fn active(&mut self, is_active: impl Fn(&E) -> bool) -> Option<&E> {
++        if self.event.as_ref().is_some_and(|e| !is_active(e)) {
++            self.event = None;
++        }
++        self.event.as_ref()
++    }
++}
++
+ /// The clipboard as the app uses it. The app holds one of these, made at startup, so that the
+ /// system clipboard is the only place a platform's clipboard is reached.
+ pub trait Board {
+@@ -37,6 +77,24 @@ pub trait Board {
+     fn set_text(&mut self, text: &str) -> Result<(), String>;
+     /// Puts the same item on the clipboard as HTML and as plain text.
+     fn set_html(&mut self, html: &str, text: &str) -> Result<(), String>;
++    /// Writes HTML (falling back to plain text) and reports whether it finished synchronously,
++    /// started asynchronously, or failed immediately.
++    fn write_copy(&mut self, html: Option<&str>, text: &str) -> WriteOutcome {
++        if let Some(html) = html
++            && self.set_html(html, text).is_ok()
++        {
++            return WriteOutcome::Written;
++        }
++        if self.set_text(text).is_ok() {
++            WriteOutcome::Written
++        } else {
++            WriteOutcome::Failed
++        }
++    }
++    /// Pops the next completed asynchronous clipboard write result, if any.
++    fn take_write_result(&mut self) -> Option<WriteResult> {
++        None
++    }
+ }
+ 
+ /// The operating system's clipboard. On Windows this is the clipboard the user shares with
+@@ -66,6 +124,14 @@ impl Board for System {
+     fn set_html(&mut self, html: &str, text: &str) -> Result<(), String> {
+         set_html(html, text)
+     }
++    #[cfg(target_arch = "wasm32")]
++    fn write_copy(&mut self, html: Option<&str>, text: &str) -> WriteOutcome {
++        arboard::write_copy(html, text)
++    }
++    #[cfg(target_arch = "wasm32")]
++    fn take_write_result(&mut self) -> Option<WriteResult> {
++        arboard::take_write_result()
++    }
+ }
+ 
+ /// Opens the system clipboard once, at startup. An error says why it cannot be used, so the
+@@ -341,4 +407,31 @@ mod keyboard_paste_tests {
+         let mut events = vec![egui::Event::Text("v".into())];
          assert_eq!(take_keyboard_paste(&mut events), None);
      }
++
++    #[test]
++    fn active_copy_event_survives_microtask_checkpoint_until_event_phase_zero() {
++        use std::cell::Cell;
++        use std::rc::Rc;
++
++        struct FakeClipboardEvent {
++            phase: Rc<Cell<u16>>,
++            id: u32,
++        }
++
++        let phase = Rc::new(Cell::new(1)); // CAPTURING_PHASE on window
++        let mut slot = super::ActiveCopyEvent::new();
++        slot.capture(FakeClipboardEvent { phase: Rc::clone(&phase), id: 42 });
++
++        // Browser runs a microtask checkpoint after the window capture listener returns,
++        // before eframe's document bubble listener runs. The event is still dispatching (phase != 0).
++        phase.set(3); // BUBBLING_PHASE on document
++        assert_eq!(slot.active(|e| e.phase.get() != 0).map(|e| e.id), Some(42));
++
++        // Once dispatch finishes, eventPhase resets to 0 (NONE). Any later call must NOT reuse it.
++        phase.set(0);
++        assert!(slot.active(|e| e.phase.get() != 0).is_none());
++    }
  }
 +
 +// Playground's browser build: the browser's clipboard (patches/onenote.yaml).
@@ -2500,10 +3058,10 @@ index 669ba05..9dabcee 100644
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/ui-egui/src/playground_clipboard.rs b/crates/ui-egui/src/playground_clipboard.rs
 new file mode 100644
-index 0000000..832287e
+index 0000000..5dc2258
 --- /dev/null
 +++ b/crates/ui-egui/src/playground_clipboard.rs
-@@ -0,0 +1,319 @@
+@@ -0,0 +1,334 @@
 +// SPDX-License-Identifier: MIT OR Apache-2.0
 +//! NoteCraft's browser build in Playground (patches/onenote.yaml in github.com/daijro/openplayground): the `arboard`
 +//! that crates/ui-egui/src/clipboard.rs reads (`mod arboard` there on wasm), answered from the browser's clipboard.
@@ -2512,10 +3070,14 @@ index 0000000..832287e
 +//! The browser hands its clipboard over asynchronously (navigator.clipboard.read, which may ask the person first), so
 +//! the ribbon's Paste asks for it ([`ask`], first thing in `paste_here`) and runs again once it has arrived
 +//! ([`arrived`], first thing in the window's frame): that run reads it here, picture or words, as the desktop reads
-+//! arboard. Copy, Cut and Ctrl+V never come here: egui and the browser carry those.
++//! arboard. Copy and Cut write synchronously into `event.clipboardData` while a browser `copy`/`cut` event is
++//! actively dispatching (`eventPhase != 0`), and fall back to async `navigator.clipboard` for ribbon/menu clicks.
 +
++use crate::clipboard::{ActiveCopyEvent, WriteOutcome, WriteResult};
++use js_sys::Promise;
 +use std::borrow::Cow;
 +use std::cell::{Cell, RefCell};
++use std::collections::VecDeque;
 +use wasm_bindgen::{JsCast as _, JsValue, closure::Closure};
 +
 +/// Nothing to hand over: no read has arrived for this Paste, or the clipboard has no such thing.
@@ -2554,9 +3116,10 @@ index 0000000..832287e
 +thread_local! {
 +    static STATE: RefCell<State> = const { RefCell::new(State::Idle) };
 +    static CTX: RefCell<Option<egui::Context>> = const { RefCell::new(None) };
-+    static ACTIVE_COPY_DATA: RefCell<Option<JsValue>> = const { RefCell::new(None) };
++    static ACTIVE_COPY_EVENT: RefCell<ActiveCopyEvent<JsValue>> = const { RefCell::new(ActiveCopyEvent::new()) };
 +    static COPY_LISTENERS_INSTALLED: Cell<bool> = const { Cell::new(false) };
-+    static WRITE_FAILED: Cell<bool> = const { Cell::new(false) };
++    static NEXT_WRITE_TOKEN: Cell<u64> = const { Cell::new(0) };
++    static WRITE_RESULTS: RefCell<VecDeque<WriteResult>> = const { RefCell::new(VecDeque::new()) };
 +}
 +
 +pub struct Clipboard;
@@ -2576,7 +3139,10 @@ index 0000000..832287e
 +
 +impl Set {
 +    pub fn html(self, html: String, alt: Option<String>) -> Result<(), Error> {
-+        write_html(&html, alt.as_deref().unwrap_or("")).ok_or(Error)
++        match write_copy(Some(&html), alt.as_deref().unwrap_or("")) {
++            WriteOutcome::Written | WriteOutcome::Pending(_) => Ok(()),
++            WriteOutcome::Failed => Err(Error),
++        }
 +    }
 +}
 +
@@ -2593,7 +3159,10 @@ index 0000000..832287e
 +    }
 +
 +    pub fn set_text(&mut self, text: String) -> Result<(), Error> {
-+        write_text(&text).ok_or(Error)
++        match write_copy(None, &text) {
++            WriteOutcome::Written | WriteOutcome::Pending(_) => Ok(()),
++            WriteOutcome::Failed => Err(Error),
++        }
 +    }
 +
 +    pub fn get_text(&mut self) -> Result<String, Error> {
@@ -2625,15 +3194,16 @@ index 0000000..832287e
 +                STATE.set(State::Arrived(read));
 +                CTX.with_borrow(|c| c.as_ref().map(egui::Context::request_repaint));
 +            });
-+            Some("Reading the clipboardâ€¦")
++            Some("Reading the clipboard…")
 +        }
-+        State::Reading | State::Arrived(_) => Some("Reading the clipboardâ€¦"),
++        State::Reading | State::Arrived(_) => Some("Reading the clipboard…"),
 +    })
 +}
 +
 +/// Each frame: true when the browser's clipboard has just arrived, so the Paste that asked runs again.
 +pub fn arrived(ctx: &egui::Context) -> bool {
 +    install_copy_listeners();
++    ACTIVE_COPY_EVENT.with_borrow_mut(|slot| { let _ = slot.active(event_is_active); });
 +    CTX.with_borrow_mut(|c| { c.get_or_insert_with(|| ctx.clone()); });
 +    STATE.with_borrow_mut(|s| {
 +        let (next, again) = match std::mem::replace(s, State::Idle) {
@@ -2646,13 +3216,18 @@ index 0000000..832287e
 +    })
 +}
 +
-+/// True once if an asynchronous browser clipboard write was refused after falling back to plain text.
-+pub fn take_write_failed() -> bool {
-+    WRITE_FAILED.with(|failed| failed.replace(false))
++/// Pops the next completed asynchronous browser clipboard write result, if any.
++pub fn take_write_result() -> Option<WriteResult> {
++    WRITE_RESULTS.with_borrow_mut(VecDeque::pop_front)
 +}
 +
-+/// Captures `event.clipboardData` on `window` in capture phase before eframe's document listener runs
-+/// `runner.logic()`, so `Cmd+C` and `Cmd+X` write synchronously inside the same browser event.
++fn event_is_active(event: &JsValue) -> bool {
++    get(event, "eventPhase").as_f64().is_some_and(|phase| phase != 0.0)
++}
++
++/// Captures the `ClipboardEvent` itself on `window` in capture phase before eframe's document listener
++/// runs `runner.logic()`. Kept without a microtask timer so per-listener microtask checkpoints cannot
++/// clear it early; `eventPhase != 0` ensures it is used strictly while the event is still dispatching.
 +fn install_copy_listeners() {
 +    COPY_LISTENERS_INSTALLED.with(|installed| {
 +        if installed.replace(true) {
@@ -2664,17 +3239,8 @@ index 0000000..832287e
 +        };
 +        for kind in ["copy", "cut"] {
 +            let on_event = Closure::<dyn FnMut(JsValue)>::new(|event: JsValue| {
-+                let data = get(&event, "clipboardData");
-+                if !data.is_object() {
-+                    return;
-+                }
-+                ACTIVE_COPY_DATA.with(|slot| *slot.borrow_mut() = Some(data));
-+                let clear = Closure::once_into_js(|| {
-+                    ACTIVE_COPY_DATA.with(|slot| *slot.borrow_mut() = None);
-+                });
-+                let promise = js_sys::Promise::resolve(&JsValue::UNDEFINED);
-+                if let Ok(then) = get(&promise, "then").dyn_into::<js_sys::Function>() {
-+                    let _ = then.call1(&promise, &clear);
++                if event_is_active(&event) {
++                    ACTIVE_COPY_EVENT.with_borrow_mut(|slot| slot.capture(event));
 +                }
 +            });
 +            let _ = add.call3(&global, &JsValue::from_str(kind), on_event.as_ref().unchecked_ref(), &JsValue::from_bool(true));
@@ -2690,7 +3256,7 @@ index 0000000..832287e
 +/// `o[method](...args)`, awaited.
 +async fn call(o: &JsValue, method: &str, args: &[JsValue]) -> Option<JsValue> {
 +    let f = get(o, method).dyn_into::<js_sys::Function>().ok()?;
-+    let promise = f.apply(o, &args.iter().collect::<js_sys::Array>()).ok()?.dyn_into::<js_sys::Promise>().ok()?;
++    let promise = f.apply(o, &args.iter().collect::<js_sys::Array>()).ok()?.dyn_into::<Promise>().ok()?;
 +    wasm_bindgen_futures::JsFuture::from(promise).await.ok()
 +}
 +
@@ -2722,8 +3288,16 @@ index 0000000..832287e
 +    Some((text, html, picture))
 +}
 +
-+fn note_write_failed() {
-+    WRITE_FAILED.with(|failed| failed.set(true));
++fn next_token() -> u64 {
++    NEXT_WRITE_TOKEN.with(|next| {
++        let token = next.get().wrapping_add(1).max(1);
++        next.set(token);
++        token
++    })
++}
++
++fn finish_async_write(token: u64, ok: bool) {
++    WRITE_RESULTS.with_borrow_mut(|results| results.push_back(WriteResult { token, ok }));
 +    CTX.with_borrow(|c| {
 +        if let Some(ctx) = c.as_ref() {
 +            ctx.request_repaint();
@@ -2731,11 +3305,17 @@ index 0000000..832287e
 +    });
 +}
 +
-+/// Writes synchronously into the active browser `copy`/`cut` event when one is dispatching.
-+/// Returns `None` outside a copy/cut event, `Some(true)` if at least plain text was written,
-+/// or `Some(false)` if the browser refused even plain text.
++/// Writes synchronously into the active browser `copy`/`cut` event while `event.eventPhase != 0`.
++/// Returns `None` outside an active event, `Some(true)` if at least plain text was written,
++/// or `Some(false)` if the event refused even plain text.
 +fn write_active_copy_event(html: Option<&str>, text: &str) -> Option<bool> {
-+    let data = ACTIVE_COPY_DATA.with(|slot| slot.borrow().clone())?;
++    let data = ACTIVE_COPY_EVENT.with_borrow_mut(|slot| {
++        let event = slot.active(event_is_active)?;
++        Some(get(event, "clipboardData"))
++    })?;
++    if !data.is_object() {
++        return Some(false);
++    }
 +    let Ok(set_data) = get(&data, "setData").dyn_into::<js_sys::Function>() else {
 +        return Some(false);
 +    };
@@ -2745,8 +3325,8 @@ index 0000000..832287e
 +    Some(set_data.call2(&data, &JsValue::from_str("text/plain"), &JsValue::from_str(text)).is_ok())
 +}
 +
-+fn start_write_text_promise(text: &str) -> Option<js_sys::Promise> {
-+    use js_sys::{Function, Promise};
++fn start_write_text_promise(text: &str) -> Option<Promise> {
++    use js_sys::Function;
 +    let global = js_sys::global();
 +    if get(&global, "isSecureContext").as_bool() != Some(true) {
 +        return None;
@@ -2756,72 +3336,65 @@ index 0000000..832287e
 +    write_text.call1(&clipboard, &JsValue::from_str(text)).ok()?.dyn_into::<Promise>().ok()
 +}
 +
-+fn write_text_async(text: &str) -> Option<()> {
-+    let promise = start_write_text_promise(text)?;
-+    wasm_bindgen_futures::spawn_local(async move {
-+        if wasm_bindgen_futures::JsFuture::from(promise).await.is_err() {
-+            note_write_failed();
-+        }
-+    });
-+    Some(())
-+}
-+
-+fn write_text(text: &str) -> Option<()> {
-+    if let Some(ok) = write_active_copy_event(None, text) {
-+        return ok.then_some(());
-+    }
-+    write_text_async(text)
-+}
-+
-+/// Writes both formats inside the active copy/cut event when possible, or via the async Clipboard API
-+/// with automatic plain-text fallback when the browser refuses rich HTML.
-+fn write_html(html: &str, text: &str) -> Option<()> {
-+    use js_sys::{Array, Function, Object, Promise, Reflect};
-+    if let Some(ok) = write_active_copy_event(Some(html), text) {
-+        return ok.then_some(());
-+    }
++fn start_write_rich_promise(html: &str, text: &str) -> Option<Promise> {
++    use js_sys::{Array, Function, Object, Reflect};
 +    let global = js_sys::global();
 +    if get(&global, "isSecureContext").as_bool() != Some(true) {
 +        return None;
 +    }
-+    let start_rich = (|| -> Option<Promise> {
-+        let blob_ctor = get(&global, "Blob").dyn_into::<Function>().ok()?;
-+        let make_blob = |data: &str, mime: &str| {
-+            let parts = Array::new();
-+            parts.push(&JsValue::from_str(data));
-+            let options = Object::new();
-+            Reflect::set(&options, &JsValue::from_str("type"), &JsValue::from_str(mime)).ok()?;
-+            let args = Array::new();
-+            args.push(&parts);
-+            args.push(&options);
-+            Reflect::construct(&blob_ctor, &args).ok()
-+        };
-+        let values = Object::new();
-+        Reflect::set(&values, &JsValue::from_str("text/html"), &make_blob(html, "text/html")?).ok()?;
-+        Reflect::set(&values, &JsValue::from_str("text/plain"), &make_blob(text, "text/plain")?).ok()?;
-+        let item_ctor = get(&global, "ClipboardItem").dyn_into::<Function>().ok()?;
-+        let item = Reflect::construct(&item_ctor, &Array::of1(&values)).ok()?;
-+        let clipboard = get(&get(&global, "navigator"), "clipboard");
-+        let write = get(&clipboard, "write").dyn_into::<Function>().ok()?;
-+        write.apply(&clipboard, &Array::of1(&Array::of1(&item))).ok()?.dyn_into::<Promise>().ok()
-+    })();
-+    let Some(promise) = start_rich else {
-+        return write_text_async(text);
++    let blob_ctor = get(&global, "Blob").dyn_into::<Function>().ok()?;
++    let make_blob = |data: &str, mime: &str| {
++        let parts = Array::new();
++        parts.push(&JsValue::from_str(data));
++        let options = Object::new();
++        Reflect::set(&options, &JsValue::from_str("type"), &JsValue::from_str(mime)).ok()?;
++        let args = Array::new();
++        args.push(&parts);
++        args.push(&options);
++        Reflect::construct(&blob_ctor, &args).ok()
 +    };
-+    let fallback_text = text.to_owned();
++    let values = Object::new();
++    Reflect::set(&values, &JsValue::from_str("text/html"), &make_blob(html, "text/html")?).ok()?;
++    Reflect::set(&values, &JsValue::from_str("text/plain"), &make_blob(text, "text/plain")?).ok()?;
++    let item_ctor = get(&global, "ClipboardItem").dyn_into::<Function>().ok()?;
++    let item = Reflect::construct(&item_ctor, &Array::of1(&values)).ok()?;
++    let clipboard = get(&get(&global, "navigator"), "clipboard");
++    let write = get(&clipboard, "write").dyn_into::<Function>().ok()?;
++    write.apply(&clipboard, &Array::of1(&Array::of1(&item))).ok()?.dyn_into::<Promise>().ok()
++}
++
++/// Writes synchronously inside an active `copy`/`cut` event when one is dispatching, or starts an
++/// async browser Clipboard API write (with automatic plain-text fallback) and returns `Pending(token)`.
++pub fn write_copy(html: Option<&str>, text: &str) -> WriteOutcome {
++    if let Some(ok) = write_active_copy_event(html, text) {
++        return if ok { WriteOutcome::Written } else { WriteOutcome::Failed };
++    }
++    if let Some(html) = html
++        && let Some(promise) = start_write_rich_promise(html, text)
++    {
++        let token = next_token();
++        let fallback_text = text.to_owned();
++        wasm_bindgen_futures::spawn_local(async move {
++            let ok = if wasm_bindgen_futures::JsFuture::from(promise).await.is_ok() {
++                true
++            } else if let Some(plain) = start_write_text_promise(&fallback_text) {
++                wasm_bindgen_futures::JsFuture::from(plain).await.is_ok()
++            } else {
++                false
++            };
++            finish_async_write(token, ok);
++        });
++        return WriteOutcome::Pending(token);
++    }
++    let Some(promise) = start_write_text_promise(text) else {
++        return WriteOutcome::Failed;
++    };
++    let token = next_token();
 +    wasm_bindgen_futures::spawn_local(async move {
-+        if wasm_bindgen_futures::JsFuture::from(promise).await.is_err() {
-+            match start_write_text_promise(&fallback_text) {
-+                Some(plain) => {
-+                    if wasm_bindgen_futures::JsFuture::from(plain).await.is_err() {
-+                        note_write_failed();
-+                    }
-+                }
-+                None => note_write_failed(),
-+            }
-+        }
++        let ok = wasm_bindgen_futures::JsFuture::from(promise).await.is_ok();
++        finish_async_write(token, ok);
 +    });
-+    Some(())
++    WriteOutcome::Pending(token)
 +}
 diff --git a/crates/ui-egui/src/portable.rs b/crates/ui-egui/src/portable.rs
 index 082d4d7..16dd40e 100644

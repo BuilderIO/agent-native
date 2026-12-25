@@ -136,6 +136,18 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
   );
   assert.match(appDiff, /fn deliver_copy\(/);
   assert.match(appDiff, /fn clipboard_now\(/);
+  assert.match(appDiff, /fn poll_clipboard_writes\(/);
+  assert.match(appDiff, /fn queue_portable_download\(/);
+  assert.match(appDiff, /struct PendingCut/);
+  assert.match(
+    appDiff,
+    /\+        let ctrl_shift = Modifiers::COMMAND \| Modifiers::SHIFT;/,
+  );
+  assert.match(
+    appDiff,
+    /fn async_ribbon_cut_waits_for_write_result_and_aborts_if_failed_or_page_changed/,
+  );
+  assert.match(appDiff, /fn cmd_shift_z_redoes_in_body_with_mac_modifiers/);
   assert.match(
     appDiff,
     /fn copy_event_delivers_in_same_frame_and_falls_back_to_plain_text/,
@@ -149,6 +161,18 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
     /fn cut_event_delivers_with_plain_fallback_and_removes_text_in_same_frame/,
   );
 
+  const clipboardDiff = patchSection(patch, "crates/ui-egui/src/clipboard.rs");
+  assert.ok(
+    clipboardDiff,
+    "001-web-build.patch must patch crates/ui-egui/src/clipboard.rs",
+  );
+  assert.match(clipboardDiff, /pub enum WriteOutcome/);
+  assert.match(clipboardDiff, /pub\(crate\) struct ActiveCopyEvent/);
+  assert.match(
+    clipboardDiff,
+    /fn active_copy_event_survives_microtask_checkpoint_until_event_phase_zero/,
+  );
+
   const clipDiff = patchSection(
     patch,
     "crates/ui-egui/src/playground_clipboard.rs",
@@ -159,7 +183,9 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
   );
   assert.match(clipDiff, /fn install_copy_listeners\(/);
   assert.match(clipDiff, /fn write_active_copy_event\(/);
-  assert.match(clipDiff, /pub fn take_write_failed\(\) -> bool/);
+  assert.match(clipDiff, /eventPhase/);
+  assert.match(clipDiff, /pub fn write_copy\(/);
+  assert.match(clipDiff, /pub fn take_write_result\(\)/);
 });
 
 test("Desktop finds every NoteCraft mod on 0.0.42 by current and previous patch digests", () => {
