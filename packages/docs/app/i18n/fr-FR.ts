@@ -258,12 +258,12 @@ const frFR = {
         alt: "Une photo de montagne dans Squoosh, recadrée sur une partie de son arête, avec 640 × 440 à côté de Crop dans le panneau Edit.",
       },
       "photocraft-smooth-brush": {
-        task: "Dessiner des courbes rapides sans coins",
+        task: "Tracez des courbes rapides sans angles",
         workflow:
-          "Prends un petit pinceau dur et règle le Lissage sur 10 %. Dessine une boucle rapide sur la photo : la courbe reste ronde au lieu de montrer des coins aux jonctions des positions de la souris. Dessine un angle vif ou une ligne avec Maj-clic pour vérifier les parties droites : les segments droits restent droits, et un angle vif peut être légèrement plus arrondi que sans le mod. Annule ensuite le trait. La courbe s'applique aussi quand le Lissage est à 0 %. Les lignes au crayon ne sont pas courbées.",
+          "Choisissez un petit pinceau dur et réglez le lissage sur 10 %. Tracez rapidement une boucle sur la photo. La courbe reste fluide entre les points enregistrés par la souris. Dessinez un angle vif ou tracez une ligne avec Maj + clic. Les segments restent droits, mais l’angle peut être un peu plus arrondi que sans le mod. Annulez ensuite le trait. Le mod arrondit les courbes même à 0 % de lissage. Les traits au crayon restent inchangés.",
         alt: "Dans PhotoCraft, une fioriture cursive noire dessinée rapidement avec un petit pinceau dans le ciel de la photo du phare de Montara. Avec Smooth brush, la courbe reste ronde.",
         beforeAlt:
-          "Dans PhotoCraft sans Smooth brush, la même fioriture noire montre des coins aux jonctions des positions de la souris.",
+          "Dans PhotoCraft sans Smooth brush, la même fioriture noire montre des angles aux jonctions des positions de la souris.",
       },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
@@ -882,7 +882,7 @@ const frFR = {
       "photocraft-check-fringes":
         "Trouvez les halos clairs ou sombres autour d’un détourage et accédez à chacun dans Select and Mask.",
       "photocraft-smooth-brush":
-        "Garde les traits de pinceau rapides ronds, pas dentelés.",
+        "Tracez des courbes fluides même quand vous déplacez le pinceau rapidement.",
       "posthog-rotate-dashboards":
         "Choisissez les tableaux de bord à faire défiler sur un écran partagé et la fréquence de changement.",
       "opendesign-comments":
