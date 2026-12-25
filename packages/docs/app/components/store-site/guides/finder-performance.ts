@@ -2,9 +2,9 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "If you zip big folders a lot, RustyFiles is the clear pick: about 3 seconds where Finder and muCommander took more than 20. Finder is the fastest at unpacking and only a few seconds behind RustyFiles at copying. muCommander took about 24 seconds to copy the folder, compared with Finder\u2019s 13. It took about twice as long to unpack. We tested with a folder of 86,602 files, so that\u2019s where you\u2019d feel it.";
+  "If you zip big folders a lot, RustyFiles is the clear pick: about 3 seconds where Finder and muCommander took more than 20. Finder is the fastest at unpacking and only a few seconds behind RustyFiles at copying. muCommander took about 24 seconds to copy the folder, compared with Finder’s 13. It took about twice as long to unpack. We tested with a folder of 86,602 files, so that’s where you’d feel it.";
 const method =
-  "December 24-25, 2026 \u00b7 We timed Finder on macOS 26.6.2 and RustyFiles 1.3.0 on December 24, five rounds each, and muCommander 1.6.2 on December 25, three rounds, on M4 Mac minis with 10 cores and 16 GB of memory. A script clicked the controls. We measured from mouse release to the last file written. We tested Finder and RustyFiles on one Mac mini and muCommander on another of the same model, on consecutive days, all with macOS 26.6.2. We show Finder\u2019s times without a grade. When we repeated Finder\u2019s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%. The other two grades would stay the same even with a 20% difference. We used the same files, packed again for muCommander. We timed copying the folder, making a ZIP and unpacking a ZIP. Timing ended at the last file write. Our window checks ran in all three tests, but we didn\u2019t record how much time they took. We repeated the first unpack for Finder and RustyFiles because other programs used different amounts of processor time. Finder went first in rounds 1, 3 and 5. In round 1, during Finder\u2019s turn other programs used 17.2% of the Mac, and during RustyFiles\u2019 turn 4.0%. RustyFiles\u2019 five times for compressing ranged from 2.6 to 5.9 seconds. We don\u2019t know why. In rounds 1 and 2, both apps also took longer to unpack than in the later rounds. We left nothing out; each time shown is the middle one of its rounds.";
+  "December 24 and 25, 2026 · We timed Finder on macOS 26.6.2 and RustyFiles 1.3.0 on December 24, five rounds each, and muCommander 1.6.2 on December 25, three rounds, on M4 Mac minis with 10 cores and 16 GB of memory. A script clicked the controls. We measured from mouse release to the last file written. We tested Finder and RustyFiles on one Mac mini and muCommander on another of the same model, on consecutive days, all with macOS 26.6.2. We show Finder’s times without a grade. When we repeated Finder’s test on the second Mac, it was 5 to 9% faster in every job, more than our limit of 5%. The other two grades would stay the same even with a 20% difference. We used the same files, packed again for muCommander. We timed copying the folder, making a ZIP and unpacking a ZIP. Timing ended at the last file write. Our window checks ran in all three tests, but we didn’t record how much time they took. We repeated the first unpack for Finder and RustyFiles because other programs used different amounts of processor time. Finder went first in rounds 1, 3 and 5. In round 1, during Finder’s turn other programs used 17.2% of the Mac, and during RustyFiles’ turn 4.0%. RustyFiles’ five times for compressing ranged from 2.6 to 5.9 seconds. We don’t know why. In rounds 1 and 2, both apps also took longer to unpack than in the later rounds. For the first unpack, we used the repeat for both apps. Each time shown is the middle one of the accepted rounds.";
 const limits =
   "We checked names, sizes, contents and executable marks. We didn’t compare dates, other permissions or extended attributes. Finder was already running. RustyFiles was started fresh each round, signed out, with default settings and its update check off. Finder’s time for unpacking includes starting Archive Utility. RustyFiles needs one more menu step to unpack. Menus aren’t counted for either app.";
 
@@ -20,6 +20,8 @@ export const finderNotes = [
 
 export const finderTrial: Trial = {
   fullGroup: true,
+  timesOnly: ["Finder"],
+  ownSession: ["muCommander"],
   summary,
   method: method + " " + limits,
   source:
@@ -109,7 +111,7 @@ export const finderPerformance = {
   method,
   limits,
   scope:
-    "Five rounds for Finder and RustyFiles, three for muCommander \u00b7 December 24-25, 2026",
+    "Five rounds for Finder and RustyFiles, three for muCommander · December 24 and 25, 2026",
   evidence: "See all timings",
   shortLabels: {
     "Copy a folder": "Copy",

@@ -311,6 +311,43 @@ it("fails instead of guessing which round a time is from", () => {
   expect(() => speedScores(names, mixed)).toThrow("Apps ran different rounds");
 });
 
+it("scores an app from its own session, and shows times without a grade", () => {
+  const all = ["Timed", "Fast", "Later"];
+  const run = (app: string, ms: number, rounds: number[]) => ({
+    app,
+    tasks: [0, 1, 2].map((job) => ({
+      task: "Job " + job,
+      ms: rounds.map(() => ms),
+      rounds,
+    })),
+  });
+  const trial: Trial = {
+    ...trialOf([]),
+    runs: [
+      run("Timed", 1900, [1, 2, 3, 4, 5]),
+      run("Fast", 4000, [1, 2, 3, 4, 5]),
+      run("Later", 8000, [1, 2, 3]),
+    ],
+  };
+  expect(() => speedScores(all, trial)).toThrow("Apps ran different rounds");
+  const own = { ...trial, ownSession: ["Later"] };
+  expect(speedScores(all, own).map((s) => s?.score)).toEqual([100, 50, 25]);
+  // The ungraded app is still the fastest, so the others keep their scores.
+  const shown = { ...own, timesOnly: ["Timed"] };
+  expect(speedScores(all, shown).map((s) => s?.score)).toEqual([
+    undefined,
+    50,
+    25,
+  ]);
+  expect(speedRatios(all, shown)).toEqual([null, 2, 4]);
+  // A round missing within one session is still a mistake.
+  const gap = {
+    ...own,
+    runs: [run("Timed", 1900, [1, 2, 3]), ...own.runs.slice(1)],
+  };
+  expect(() => speedScores(all, gap)).toThrow("Apps ran different rounds");
+});
+
 it.each([
   { rounds: [1, 2, 3, 3], problem: "Missing round numbers" },
   { rounds: [1, 2, 3, 3.5], problem: "Missing round numbers" },
