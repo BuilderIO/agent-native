@@ -173,7 +173,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Try Kdenlive for an interview filmed with several cameras. Its manual shows how to **switch angles as the interview plays**. You can then turn the whole scene into one clip for the longer edit.",
+          "Kdenlive’s manual describes how to **switch angles as an interview plays** and turn the whole scene into one clip for the longer edit. That comes from the manual, not from our editing checks.",
         good: [
           "**Reuse a scene without copying it.** Kdenlive’s manual says that when you change a nested sequence, every place you’ve used it updates.",
           "**Check color and brightness together.** Kdenlive’s color wheels sat beside the scopes in our project, so you can check levels without switching panels.",

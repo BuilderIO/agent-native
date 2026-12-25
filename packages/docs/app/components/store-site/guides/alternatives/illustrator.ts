@@ -8,7 +8,7 @@ export const illustratorAlternatives: AlternativesGuide = {
       text: "VectorCraft Pathfinder picture: VectorCraft 0.25.3, our own logo with Pathfinder open.",
     },
     {
-      text: "SVG-Edit picture: We changed the tent colors in SVG-Edit.",
+      text: "SVG-Edit picture: Shapes are recolored from the palette along the bottom of SVG-Edit 7.5.0.",
     },
   ],
   lead: "All three of these apps can fix a simple logo. But what happens when a client sends you an Illustrator file, or a printer asks for one? **VectorCraft** has the tools for everyday drawing, and its makers say it opens .ai files. **SVG-Edit** is a small editor for changing an existing SVG.",
@@ -177,7 +177,8 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp?v=1f28f24529",
           alt: "The green front tent of a campground icon selected in SVG-Edit 7.5.0, with the color palette along the bottom",
-          caption: "We changed the tent colors in SVG-Edit.",
+          caption:
+            "Shapes are recolored from the palette along the bottom of SVG-Edit 7.5.0.",
           width: 2048,
           height: 1280,
           credit: {

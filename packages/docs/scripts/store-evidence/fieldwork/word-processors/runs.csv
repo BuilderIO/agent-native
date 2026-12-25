@@ -1,0 +1,37 @@
+app,task,round,ms
+Microsoft Word,Open a long illustrated book and type,1,8366.774791657925
+Microsoft Word,Open a long illustrated book and type,2,8442.435791671276
+Microsoft Word,Open a long illustrated book and type,3,8562.321083337069
+Microsoft Word,Replace a word throughout the book,1,4320.3552916646
+Microsoft Word,Replace a word throughout the book,2,4304.5930833518505
+Microsoft Word,Replace a word throughout the book,3,4369.567666649818
+Microsoft Word,Save as a Word document,1,1094.3974166810513
+Microsoft Word,Save as a Word document,2,1079.1383750140667
+Microsoft Word,Save as a Word document,3,1123.6120833158493
+WordCraft,Open a long illustrated book and type,1,2687.7714583277702
+WordCraft,Open a long illustrated book and type,2,2614.145249992609
+WordCraft,Open a long illustrated book and type,3,2624.277166649699
+WordCraft,Replace a word throughout the book,1,1536.5219583511353
+WordCraft,Replace a word throughout the book,2,1537.7148333340883
+WordCraft,Replace a word throughout the book,3,1541.8968333303928
+WordCraft,Save as a Word document,1,493.9479999989271
+WordCraft,Save as a Word document,2,466.0495833158493
+WordCraft,Save as a Word document,3,448.00445833802223
+LibreOffice Writer,Open a long illustrated book and type,1,1813.7495000064373
+LibreOffice Writer,Open a long illustrated book and type,2,1842.7297916710377
+LibreOffice Writer,Open a long illustrated book and type,3,1829.5525833070278
+LibreOffice Writer,Replace a word throughout the book,1,3133.8457083404064
+LibreOffice Writer,Replace a word throughout the book,2,3119.6475000083447
+LibreOffice Writer,Replace a word throughout the book,3,3114.775708347559
+LibreOffice Writer,Save as a Word document,1,257.63058334589005
+LibreOffice Writer,Save as a Word document,2,259.4817083477974
+LibreOffice Writer,Save as a Word document,3,245.78504166007042
+ONLYOFFICE Document Editor,Open a long illustrated book and type,1,6265.1637916862965
+ONLYOFFICE Document Editor,Open a long illustrated book and type,2,6096.508791685104
+ONLYOFFICE Document Editor,Open a long illustrated book and type,3,6201.630583375692
+ONLYOFFICE Document Editor,Replace a word throughout the book,1,337099.04745835066
+ONLYOFFICE Document Editor,Replace a word throughout the book,2,337985.08712500334
+ONLYOFFICE Document Editor,Replace a word throughout the book,3,335948.03616666794
+ONLYOFFICE Document Editor,Save as a Word document,1,1656.498750001192
+ONLYOFFICE Document Editor,Save as a Word document,2,1646.8674166798592
+ONLYOFFICE Document Editor,Save as a Word document,3,1649.9487083554268

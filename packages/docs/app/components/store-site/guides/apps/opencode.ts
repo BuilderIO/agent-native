@@ -309,7 +309,7 @@ export const opencode: AppGuide = {
       "We checked features against both makers’ documentation and OpenCode’s public code. The grades don’t measure which app writes better code.",
     ],
     [
-      "We timed three scripted jobs in the terminal with no AI model running. The speed grade leaves out the waits we added to each reply and doesn’t count toward Overall.",
+      "We timed three scripted jobs in the terminal with no AI model running. The speed grade leaves out the waits we added to each reply.",
     ],
     [
       "Development counts the months with a dated public release over the last 12 full months (December 2025 through November 2026).",

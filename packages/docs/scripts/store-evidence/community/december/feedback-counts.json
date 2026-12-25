@@ -1477,6 +1477,11 @@
         "label": "Hacker News",
         "counts": [24, 3, 23],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 1],
+        "href": "https://www.youtube.com/"
       }
     ]
   },
@@ -1988,7 +1993,13 @@
   },
   "GenOffice Docs": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [2, 1, 7],
+        "href": "https://www.youtube.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 46
     }
@@ -2481,6 +2492,11 @@
         "label": "X",
         "counts": [23, 0, 6],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [6, 0, 1],
+        "href": "https://forum.level1techs.com/"
       },
       {
         "label": "YouTube",
@@ -3005,7 +3021,7 @@
       },
       {
         "label": "YouTube",
-        "counts": [11, 1, 7],
+        "counts": [11, 1, 8],
         "href": "https://www.youtube.com/"
       }
     ]
@@ -4337,7 +4353,7 @@
     "sources": [
       {
         "label": "YouTube",
-        "counts": [15, 4, 9],
+        "counts": [22, 6, 9],
         "href": "https://www.youtube.com/"
       },
       {
@@ -4527,6 +4543,11 @@
         "label": "Hacker News",
         "counts": [30, 0, 3],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [45, 11, 18],
+        "href": "https://www.youtube.com/"
       },
       {
         "label": "Linux app store reviews",
@@ -5534,6 +5555,11 @@
         "label": "Hacker News",
         "counts": [0, 0, 1],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [0, 2, 0],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {

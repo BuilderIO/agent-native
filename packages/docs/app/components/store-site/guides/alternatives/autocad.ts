@@ -96,7 +96,7 @@ export const autocadAlternatives: AlternativesGuide = {
   apps: {
     cadcraft: {
       intro:
-        "CADCraft puts the command line below the drawing and the Properties panel on the right.",
+        "CADCraft keeps the AutoCAD habit of a command line below the drawing and a Properties panel on the right.",
       good: "**Show a plan at scale.** CADCraft’s guide shows how to put a scaled view of a drawing on a sheet.",
       bad: "**The Agent-Native version can’t open DWG.** DWG needs a DXF instead, and the web app has no autosave, so an unsaved tab is lost work.",
       slides: [
@@ -194,7 +194,7 @@ export const autocadAlternatives: AlternativesGuide = {
     librecad: {
       intro:
         "LibreCAD is a free 2D drafting app for plans you can exchange as DXF.",
-      good: "**You can work from a DXF.** On Linux, LibreCAD opened a three-bedroom house plan with its glazing layer in the list on the right.",
+      good: "**You can work from a DXF.** LibreCAD opens DXF plans with their layers listed, as a three-bedroom house plan did on Linux, glazing layer included.",
       bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and older DWGs failed to open in Linux checks.",
       slides: [
         {
@@ -221,7 +221,7 @@ export const autocadAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**You can work from a DXF.** On Linux, LibreCAD opened a three-bedroom house plan with its glazing layer in the list on the right.",
+          "**You can work from a DXF.** LibreCAD opens DXF plans with their layers listed, as a three-bedroom house plan did on Linux, glazing layer included.",
           "**Edit one block to change every copy.** In LibreCAD on Linux, adding a ring to a plant symbol updated all three places we’d used it, and the changes survived reopening.",
         ],
         bad: [

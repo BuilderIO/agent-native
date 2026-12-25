@@ -10,7 +10,7 @@ export const excalidraw: AppGuide = {
   description:
     "Excalidraw is a free whiteboard with a hand-drawn look that turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans.",
   intro:
-    "Excalidraw turns a simple Mermaid flowchart into boxes and arrows you can rearrange with your team. Keep the source text separately. In a check with Excalidraw’s conversion library, changing a label didn’t update the Mermaid text.",
+    "Excalidraw turns a simple Mermaid flowchart into boxes and arrows your team can rearrange. That makes it handy for working out a plan together. Miro has more tools for turning the plan into a board of tasks.",
   edition: "December 23, 2026 · Free Excalidraw web editor",
   choice: "A free, open-source Miro alternative with a hand-drawn look",
   reason:
@@ -98,12 +98,12 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "For sketching together, yes. Excalidraw lists live collaboration on its free plan. Miro lets visitors view a board for free but lists account-free guest editing from Starter up.",
+            "**Excalidraw is easier for a quick sketch with guests.** They can join by link and draw without an account. Miro lists visitor editing from Starter up, but its paid workshop tools save you from keeping time and counting votes by hand.",
           ],
         },
         {
           text: [
-            "Excalidraw says shared sessions are encrypted end to end. We verified the collaboration options in its documentation and code, without running a shared session.",
+            "Excalidraw documents end-to-end encryption for shared sessions. We checked its documentation and code without running a shared session.",
           ],
         },
         {
@@ -119,16 +119,18 @@ export const excalidraw: AppGuide = {
       heading: "Can you turn a written plan into an editable diagram?",
       blocks: [
         {
-          text: ["Yes, if the plan is a simple flowchart in Mermaid format."],
-        },
-        {
           text: [
-            "Edit on the canvas when you’re arranging the steps for a presentation and the drawing is the finished copy.",
+            "Yes, if you start with a simple Mermaid flowchart. **Excalidraw gives you shapes you can rearrange together.**",
           ],
         },
         {
           text: [
-            "Edit the Mermaid source instead when a teammate maintains the diagram in a document. Then convert the updated text into a new drawing.",
+            "For a presentation, you can finish the diagram on the canvas. For a diagram that lives in a document, keep the Mermaid text as your master copy.",
+          ],
+        },
+        {
+          text: [
+            "If you change the plan, update that text and convert it again. Edits to labels didn’t flow back to the source in our check with Excalidraw’s conversion library.",
           ],
         },
       ],
@@ -178,7 +180,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Save a separate file for each drawing you want to keep.** Free Excalidraw remembers one drawing in the browser, and clearing browser data can erase it. Excalidraw lists folders and cloud storage under Plus. Miro’s free plan lets you edit three boards.",
+            "**Miro is easier if you revisit the same boards every week.** Its free plan keeps three boards editable. Free Excalidraw remembers one drawing in the browser, so save a file for each project before starting another. Online folders require Plus.",
           ],
         },
       ],
@@ -203,7 +205,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "Rearranging a simple flowchart is easy when the arrows are attached. Moving the middle step in a three-step flowchart kept both connections intact, so the rest of the diagram didn’t need redrawing.",
+            "**Excalidraw works well while the plan is changing.** Attached arrows follow a step when you move it, so you can rearrange a flow without reconnecting each box. Miro is a better fit if the team also needs to track the resulting tasks on the board.",
           ],
         },
       ],

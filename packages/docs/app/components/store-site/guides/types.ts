@@ -145,9 +145,11 @@ export type GuideSlide = {
   src: string;
   alt: string;
   /** Only what the picture can’t show, such as made-up data or a modded build. */
-  caption?: string;
+  caption?: string | undefined;
   source?: string;
   credit?: Credit;
+  /** Everyone behind a picture that several people made, shown under it. */
+  credits?: Inline[];
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;

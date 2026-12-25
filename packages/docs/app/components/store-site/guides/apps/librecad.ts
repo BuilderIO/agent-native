@@ -11,18 +11,18 @@ export const librecad: AppGuide = {
   edition: "Tested December 2026 · LibreCAD 2.2.1.6 on Linux (Debian 13.7)",
   choice: "A free, open-source AutoCAD alternative for 2D plans and parts",
   reason:
-    "LibreCAD covers **single-sheet DXF plans** you mark up and send as a scaled PDF. A DWG needs a DXF copy first: none of the DWGs we tried opened, and even a readable DXF could lose its sheet layouts.",
+    "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files.",
   verdict: {
     intro:
-      "LibreCAD handles single-sheet 2D plans you exchange as DXF and print as a scaled PDF, with keyboard commands and snaps. The tradeoffs come when you exchange files. None of the DWGs we tried opened, and sheet layouts, units and text can change in a DXF.",
+      "**Agree on the delivery format first.** If the recipient needs to edit layouts in AutoCAD, exchange one drawing and check the result together before moving the rest.",
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
-      "**You can update a repeated symbol once.** Change a shared block and every copy follows. On our plan, one edit updated all three plants, and the change was still there when we reopened it.",
+      "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",
       "**Make a PDF to scale.** With the drawing in millimeters and the scale set to 1:50, a known span came out at the expected length to the nearest millimeter.",
     ],
     bad: [
       "**Get a DXF before you start, and check what goes back.** None of the five DWGs we tried opened. LibreCAD saves your edits as DXF, but none of the 20 public drawings we tried passed our round trip with AutoCAD, though 12 looked right in both apps.",
-      "**You can lose the sheets around a plan.** We saved a two-sheet drawing, closed it and opened it again. The house was there, but one empty layout had replaced the two named sheets.",
+      "**Keep your original sheets.** A plan survived saving in LibreCAD, but one empty layout replaced both named sheets.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
   },
@@ -51,7 +51,7 @@ export const librecad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "Can I keep drawing from the keyboard?",
-  body: "Press Space to type a command. If you use relative coordinates in AutoCAD, **the familiar @ still lets you measure from the last point**. The command history also shows measurements, though you may have to scroll down to see the latest one.\n\nCheck the shortcuts you use most. Lowercase “l” and “c” start a line and a circle, but “tr” starts a circle tool instead of Trim. LibreCAD lists “tm” for Trim in the menu.",
+  body: "**If you draft by measurement in AutoCAD, the keyboard will feel familiar.** You can enter a point relative to the last one with @ and snap dimensions to endpoints.\n\nSome shortcuts change meaning. Typing “tr” starts a circle tool in LibreCAD. Use “tm” for Trim.",
   result:
     "For a drawing with lots of layers, the Layer Tree keeps useful controls together. You can hide the furniture with the eye icon, or lock a section to select what’s underneath it.",
   snag: "Check which snap is active before placing a dimension. Placing one by eye gave us 111 on a section that measured 110 when we snapped to its endpoints.",
@@ -100,7 +100,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "repeated-symbols",
       heading: "Can I change every copy of a symbol at once?",
-      body: "Yes, if they share a block. **Insert the symbol once from the Library Browser, then place the other copies from the Block List.** LibreCAD’s manual warns that repeated inserts from the browser create independent blocks. When we added a rim to a shared plant symbol, all three plants gained the outline.",
+      body: "**Yes, provided the copies share a block.** That makes it easy to revise a symbol throughout a plan. LibreCAD’s manual warns that each insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
       images: [
         {
           label: "LibreCAD, a shared planting symbol",
@@ -120,7 +120,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "stretch-dimensions",
       heading: "Will dimensions follow an edit?",
-      body: "**Only if you select them too.** When you stretch a part, include the points that define its dimension, or the old measurement can stay behind. Check the outline as well as the number. One of our stretches changed the measurement from 37 to 47 but left the upright edges sloped. We didn’t establish that measurements update automatically.",
+      body: "**Check the shape and the dimension separately.** Include the dimension points when stretching a part. Even with the new measurement showing, edges that were square can end up sloping. We couldn’t confirm that dimensions follow edits automatically.",
       images: [
         {
           label: "LibreCAD, before stretching",
@@ -139,7 +139,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "print-a-plan",
       heading: "Can I export a floor plan to scale?",
-      body: "Yes. **Check the drawing units before you trust the preview.** Mix up meters and millimeters and you can get a convincing preview at the wrong scale. Once we’d fixed that, the PDF came out to scale. We didn’t print it. On paper, choose actual size and check a known length with a ruler.\n\nFor editable sheets, keep the original. Saving a two-sheet version of our plan replaced both named sheets with one empty layout.",
+      body: "**Yes, for a single sheet.** The scale was accurate in the exported PDF once the drawing units were correct. A mix-up between meters and millimeters can still look convincing in the preview. For a paper copy, print at actual size and check a known length with a ruler. We checked the PDF only.",
       images: [
         {
           label: "LibreCAD, A3 print preview",
@@ -158,7 +158,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "part-labels",
       heading: "Will the labels still make sense?",
-      body: "Not always, so check each sheet at reading size before using it to identify cut parts. **A font name can show up as part of a label.** In one drawing, LibreCAD displayed “Arial” before and after saving because the original uses that word in its font instructions.",
+      body: "**Proofread labels before sending a drawing to a shop.** Font instructions appeared as extra text on a cutting plan, and some Cyrillic labels displayed as diamonds on our system. Ask for a reference PDF so you can distinguish a display problem from a wrong part number.",
       images: [
         {
           label: "LibreCAD, labels on cutting sheets",

@@ -15,7 +15,13 @@ import {
   pointsMarkdown,
   priceMarkdown,
   studiesMarkdown,
+  switchingMarkdown,
 } from "../components/store-site/guides/markdown";
+import {
+  reviewPictures,
+  reviewWindows,
+} from "../components/store-site/guides/study-pictures";
+import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppGuide } from "../components/store-site/guides/types";
 import {
   reviewsDirectory,
@@ -36,7 +42,6 @@ import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
 import { psdNote } from "../components/store-site/store-file-fidelity";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import { modIntro } from "../components/store-site/store-mod-ideas";
-import { modsForApp } from "../components/store-site/store-mods-data";
 import {
   labels,
   evidenceUrl,
@@ -198,11 +203,9 @@ export function buildReviewPages(
   const pages = reviews.map((review) => {
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
-    const windows = review.pairs?.windows ?? [review.window, original.window];
-    const slides = review.pairs?.slides ?? [
-      ...review.slides,
-      ...original.slides,
-    ];
+    const windows = reviewWindows(review);
+    const pictures = reviewPictures(review);
+    const slides = [...pictures.app, ...pictures.original];
     const outside = outsideApp(review.name);
     const {
       score: row,
@@ -231,6 +234,11 @@ export function buildReviewPages(
       return [{ ...item, quotes: name === review.name ? quotes : [] }];
     });
     const { verdict } = review;
+    const switching = switchingFor(
+      review.original,
+      [review],
+      review.compatibility.samples ? undefined : review.compatibility,
+    );
     const markdown = [
       "# " + review.title,
       ...(verdict?.intro === ""
@@ -282,11 +290,16 @@ export function buildReviewPages(
             .join(" · ") +
           (item.note ? "\n\n" + item.note : ""),
       ),
-      "## " + review.compatibility.heading,
-      ...(review.compatibility.table
-        ? [fileTableMarkdown(review.compatibility.table)]
-        : []),
-      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`.trim(),
+      ...(switching ? switchingMarkdown(switching) : []),
+      ...(switching && !review.compatibility.samples
+        ? []
+        : [
+            (switching ? "### " : "## ") + review.compatibility.heading,
+            ...(review.compatibility.table
+              ? [fileTableMarkdown(review.compatibility.table)]
+              : []),
+            `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`.trim(),
+          ]),
       ...(review.compatibility.samples ? [psdNote] : []),
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [
@@ -338,10 +351,10 @@ export function buildReviewPages(
             ).join("\n"),
           ]
         : []),
-      ...(modsForApp(review.id).length
+      ...(modIntro(review.id, review.name)
         ? ["## Mods", modIntro(review.id, review.name)]
         : []),
-      "## Would we switch?",
+      "## Should you switch?",
       review.takeaway,
       "## Frequently asked questions",
       ...(questionsFor(review.id) ?? []).flatMap(

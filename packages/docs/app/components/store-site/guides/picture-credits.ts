@@ -344,8 +344,8 @@ credits.set("/store-preview/guides/arc/zen-space-route.webp", {
 credit(
   "LightCraft contributors",
   "https://github.com/storytold/lightcraft",
-  "/store-preview/apps/lightcraft.webp",
-  "/store-preview/apps/lightcraft-2.webp",
+  "/store-preview/apps/lightcraft-nofilmstrip.webp",
+  "/store-preview/apps/lightcraft-3-nofilmstrip.webp",
 );
 credit(
   "MaterialCraft contributors",
@@ -439,11 +439,6 @@ credit(
   "MarkText",
   "https://github.com/marktext/marktext",
   "/store-preview/guides/typora/table-marktext.webp",
-);
-credit(
-  "Compositor",
-  "https://github.com/robbietilton/Compositor#readme",
-  "/store-preview/samples/compositor-portrait.webp",
 );
 credit(
   "T3 Tools",
@@ -2037,6 +2032,9 @@ for (const file of [
   "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
   "/store-preview/guides/figcraft/figcraft-developer.webp",
+  "/store-preview/guides/figcraft/figcraft-component-before-close.webp",
+  "/store-preview/guides/figcraft/figcraft-component-after-close.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-play-close.webp",
 ]) {
   credits.set(file, {
     prefix: "Our own build of ",
@@ -2073,6 +2071,78 @@ credits.set("/store-preview/guides/effectcraft-review/effectcraft-3d.webp", {
   suffix:
     " (MIT or Apache-2.0) by the EffectCraft contributors, with mods in it. This is the app’s own demo project.",
 });
+for (const file of [
+  "/store-preview/mods/filmcraft-zoom-clicks.mp4",
+  "/store-preview/mods/filmcraft-zoom-clicks-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "FilmCraft 0.21.1",
+    href: "https://github.com/storytold/filmcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Zoom clicks mod, using the built-in Demo Project and three invented CSV click rows; added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/cadcraft-group-circles.mp4",
+  "/store-preview/mods/cadcraft-group-circles-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "CADCraft 0.21.0",
+    href: "https://github.com/storytold/cadcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Group circles mod (Total paths command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/cadcraft-total-paths.mp4",
+  "/store-preview/mods/cadcraft-total-paths-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "CADCraft 0.21.0",
+    href: "https://github.com/storytold/cadcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Total paths mod (Group circles command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-stress-test-text.mp4",
+  "/store-preview/mods/openpencil-stress-test-text-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenPencil",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " (MIT, local web build) with Stress test text mod (Export sets button also visible in the Export panel), using an invented Harbor trips board; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/ghostty-clip.mp4",
+  "/store-preview/apps/ghostty-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Ghostty 1.4.0",
+    href: "https://github.com/ghostty-org/ghostty",
+    suffix:
+      " (MIT) running on macOS with invented harbor TypeScript files and check output; trimmed static pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/musescore-clip.mp4",
+  "/store-preview/apps/musescore-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MuseScore Studio 4.7.8",
+    href: "https://github.com/musescore/MuseScore",
+    suffix:
+      " (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

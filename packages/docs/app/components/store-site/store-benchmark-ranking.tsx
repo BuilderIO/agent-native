@@ -14,13 +14,11 @@ import {
   defaults,
   doesNotApply,
   missingFileNote,
-  notCounted,
-  notCountedText,
   outsideOverall,
   pendingText,
   rankApps,
-  rankingFields,
   rankingNote,
+  testedText,
   unrankedNote,
   type RankedApp,
   type Weights,
@@ -53,6 +51,11 @@ const text = {
   compared: "Compared with ",
   months:
     "Development is the share of recent months with a release. Each app’s page shows its months.",
+  overall: "{{n}} overall",
+  testedMeans:
+    "“80% tested” means the grades we have make up 80% of the full weight. Missing grades share their weight among the rest, so an app we’ve tested less can still score high.",
+  empty: "No apps match these filters.",
+  clear: "Clear filters",
   open: "See its grades",
   all: "All grades for {{app}}",
   files:
@@ -61,10 +64,9 @@ const text = {
 const development = "Development";
 /** How many apps the chart has room for. */
 const charted = 12;
-/** The grades that count come first, then the ones beside them. */
-const everyColumn = benchmarkFields
-  .map((field, i) => ({ field, i, apart: notCounted.includes(field) }))
-  .sort((a, b) => Number(a.apart) - Number(b.apart));
+const everyColumn = benchmarkFields.map((field, i) => ({ field, i }));
+/** A narrow row shows these two before it’s opened. */
+const inView = ["Performance", "User feedback"];
 const colors = ["#168477", "#75bfa4", "#daaa49", "#7197c6", "#aa8acc"];
 const muted = "text-[var(--b-text-secondary)]";
 const fine = "text-xs " + muted;
@@ -82,10 +84,10 @@ const sliderFill = (weight: number, color = "currentColor") => {
   } as React.CSSProperties;
 };
 
-/** Moves one weight and shares the rest of the 100 among the others that count. */
+/** Moves one weight and shares the rest of the 100 among the others. */
 function redistribute(weights: Weights, index: number, next: number): Weights {
   const others = weights.flatMap((weight, i) =>
-    weight === undefined || i === index ? [] : [{ i, weight }],
+    i === index ? [] : [{ i, weight }],
   );
   const before = others.reduce((sum, { weight }) => sum + weight, 0);
   const shares = others.map(({ i, weight }) => ({
@@ -102,18 +104,22 @@ function redistribute(weights: Weights, index: number, next: number): Weights {
   return weights.map((weight, i) =>
     i === index
       ? next
-      : weight === undefined
-        ? undefined
-        : shares.find((share) => share.i === i)?.weight,
+      : (shares.find((share) => share.i === i)?.weight ?? weight),
   );
 }
 export { display };
 export function Ranking({
   rows,
+  everyone,
+  onClear,
   notes,
   children,
 }: {
   rows: RankedApp[];
+  /** All ranked apps, when `rows` is only some of them. */
+  everyone?: RankedApp[] | undefined;
+  /** Shows every app again. */
+  onClear?: (() => void) | undefined;
   /** Why some other apps aren’t here. */
   notes: string[];
   children: React.ReactNode;
@@ -128,27 +134,19 @@ export function Ranking({
     return { ...row, icon, href: benchmarkHref(row, path) };
   };
   const ranked = result.ranked.map(listed);
-  const fields = rankingFields(result);
-  const columns = everyColumn.filter(({ field }) => fields.includes(field));
+  const whole = everyone && rankApps(everyone, weights);
+  const places =
+    whole && new Map(whole.ranked.map(({ id, rank }) => [id, rank] as const));
+  const note = rankingNote(result);
   const about = [
-    columns.length > 0 && ranked.length > 0
-      ? text.months + " " + notCountedText(columns.map(({ field }) => field))
-      : "",
+    ranked.length > 0 ? text.testedMeans : "",
+    ranked.length > 0 ? text.months : "",
     ranked.some(({ compatibility }) => compatibility?.note)
       ? text.files + " " + missingFileNote
       : "",
     [unrankedNote(result), ...notes].filter(Boolean).join(" "),
   ].filter(Boolean);
   const scored = ranked.filter(({ rank }) => rank !== null);
-  const compared = scored.filter((row) => row.compares);
-  const missing = compared.filter((row) => row.values[1] == null).length;
-  const subject =
-    compared.length === 1
-      ? "The only ranked app that needs a file test"
-      : `${missing} of the ${compared.length} ranked apps that need a file test`;
-  const note = missing
-    ? `${subject} ${missing === 1 ? "doesn't" : "don't"} have a grade for it yet. ${missing === 1 ? "Its score" : "Their scores"} could still change.`
-    : rankingNote(result);
   const top = scored.slice(0, charted);
   const caption = !scored.length
     ? text.none
@@ -167,7 +165,26 @@ export function Ranking({
             </h2>
             {children}
           </div>
-          {note && (
+          {everyone && (
+            <p
+              role="status"
+              className={ranked.length ? "sr-only" : "mt-6 mb-0"}
+            >
+              {ranked.length
+                ? ranked.length + (ranked.length === 1 ? " app" : " apps")
+                : text.empty}
+            </p>
+          )}
+          {!ranked.length && onClear && (
+            <button
+              type="button"
+              className="mt-2 cursor-pointer py-2 text-sm font-medium underline! underline-offset-4"
+              onClick={onClear}
+            >
+              {text.clear}
+            </button>
+          )}
+          {note && ranked.length > 0 && (
             <p className={"mt-4 mb-0 max-w-[74ch] leading-relaxed " + muted}>
               {note}
             </p>
@@ -301,7 +318,7 @@ export function Ranking({
               <th scope="col" className={head + " ps-3 text-end"}>
                 {text.score}
               </th>
-              {columns.map(({ field }) => (
+              {everyColumn.map(({ field }) => (
                 <th
                   key={field}
                   scope="col"
@@ -315,8 +332,8 @@ export function Ranking({
           <tbody>
             {ranked.map((item) => (
               <Fragment key={item.id}>
-                <Row columns={columns} item={item} />
-                <NarrowGrades columns={columns} item={item} />
+                <Row item={item} overall={places?.get(item.id)} />
+                <NarrowGrades item={item} />
               </Fragment>
             ))}
           </tbody>
@@ -408,14 +425,8 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
 }
 
 /** Too narrow for more columns, so these grades get a line that opens the rest. */
-function NarrowGrades({
-  item: r,
-  columns,
-}: {
-  item: Listed;
-  columns: typeof everyColumn;
-}) {
-  const grades = columns.map((column) => ({
+function NarrowGrades({ item: r }: { item: Listed }) {
+  const grades = everyColumn.map((column) => ({
     ...column,
     ...gradeCell(r, column),
   }));
@@ -425,7 +436,6 @@ function NarrowGrades({
     ) : (
       <Grade value={value} field={field} />
     );
-  if (!grades.length) return null;
   return (
     <tr className="lg:hidden">
       <td />
@@ -434,7 +444,7 @@ function NarrowGrades({
           <summary className="flex cursor-pointer list-none items-start gap-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
             <span className="grid min-w-0 flex-1 gap-x-4 gap-y-1 sm:flex sm:flex-wrap sm:items-baseline">
               {grades
-                .filter(({ apart }) => apart)
+                .filter(({ field }) => inView.includes(field))
                 .map((grade) => (
                   <span
                     key={grade.field}
@@ -455,8 +465,10 @@ function NarrowGrades({
           </summary>
           <dl className="m-0 mt-2 space-y-2">
             {grades
-              // The line above already shows the grades that stand apart.
-              .filter(({ apart, details }) => !apart || details)
+              // The line above already shows these two.
+              .filter(
+                ({ field, details }) => !inView.includes(field) || details,
+              )
               .map((grade) => (
                 <div
                   key={grade.field}
@@ -481,14 +493,26 @@ function NarrowGrades({
 /** The whole row opens the app’s page. An unfinished score says why first. */
 function Row({
   item: r,
-  columns,
+  overall,
 }: {
   item: Listed;
-  columns: typeof everyColumn;
+  /** Its place among all apps, in a filtered list. */
+  overall?: number | null | undefined;
 }) {
   return (
     <tr className="group relative hover:bg-black/5">
-      <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
+      <td className={box + " pe-3 " + muted}>
+        {overall == null ? (
+          (r.rank ?? "—")
+        ) : (
+          <span className="flex items-baseline gap-2 whitespace-nowrap">
+            <span className="text-[var(--b-text-primary)]">{r.rank}</span>{" "}
+            <span className="text-xs">
+              {text.overall.replace("{{n}}", "#" + overall)}
+            </span>
+          </span>
+        )}
+      </td>
       <th scope="row" className={box + " text-start font-medium"}>
         <a
           href={r.href}
@@ -530,8 +554,9 @@ function Row({
             <Grade value={r.score} />
           </GradeLink>
         )}
+        <span className={"block " + fine}>{testedText(r.measured)}</span>
       </td>
-      {columns.map((column) => {
+      {everyColumn.map((column) => {
         const { field } = column;
         const { value, status, reports, details } = gradeCell(r, column);
         const grade =

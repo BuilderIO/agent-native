@@ -15,7 +15,7 @@ export const solidcraft: AppGuide = {
     "SolidCraft documents tools for designing parts to print. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind.",
   verdict: {
     intro:
-      "Suppose you need to move a hole in a bracket. **The file you start with determines what you can edit.** SolidCraft lets you revise its own sketches, but a STEP copy from SOLIDWORKS leaves the original sketch behind.",
+      "**SolidCraft is easiest to justify for a part you design yourself.** Its guide describes editable sketches and printable exports. If a supplier sends you a SOLIDWORKS assembly, first check whether you can finish the job without its original constraints.",
     good: [
       "**Prepare a part for a slicer.** SolidCraft’s file guide lists STL and 3MF export. Check the dimensions in your slicer before you print.",
       "**Give the shop a drawing.** SolidCraft documents drawing sheets with several views and dimensions.",
@@ -85,16 +85,16 @@ export const solidcraft: AppGuide = {
     {
       kind: "story",
       id: "build-with-ai",
-      heading: "Can AI build a part for me?",
+      heading: "How much modeling can you hand to an AI assistant?",
       blocks: [
         {
           text: [
-            "SolidCraft’s ",
+            "**Treat the assistant as a starting point for a design.** One user reports turning a sketch and a short description into a model with Codex. SolidCraft’s ",
             {
               text: "desktop guide",
               href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
             },
-            " says you can connect Claude Code, Codex or a local model. **You can undo a whole request at once.** One user described turning a photo of a pencil sketch and a paragraph into a model with Codex.",
+            " lists Claude Code, Codex and local models, and says you can undo an entire request. We haven’t checked the resulting geometry ourselves.",
           ],
         },
       ],
@@ -102,11 +102,11 @@ export const solidcraft: AppGuide = {
     {
       kind: "story",
       id: "3d-printing",
-      heading: "How do I send the part to a printer?",
+      heading: "Can you keep a print job on your own computer?",
       blocks: [
         {
           text: [
-            "**Export an STL or 3MF file and open it in your slicer.** SolidCraft’s ",
+            "**Yes. Export an STL or 3MF file and open it in your own slicer.** Check the dimensions there before printing. SolidCraft’s ",
             {
               text: "file guide",
               href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",

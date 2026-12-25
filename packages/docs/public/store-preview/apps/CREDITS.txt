@@ -378,8 +378,8 @@ https://raw.githubusercontent.com/storytold/gridcraft/v0.20.0/docs/images/hero-s
 https://raw.githubusercontent.com/storytold/gridcraft/v0.20.0/docs/images/dark-insert.png
 https://raw.githubusercontent.com/storytold/gridcraft/v0.20.0/docs/images/pivot.png
 https://raw.githubusercontent.com/storytold/lightcraft/v0.22.0/docs/images/hero-tetons.jpg
-https://raw.githubusercontent.com/storytold/lightcraft/v0.22.0/docs/images/grading-migrant-mother.jpg
 https://raw.githubusercontent.com/storytold/lightcraft/v0.22.0/docs/images/ba-earthrise.jpg
+lightcraft-nofilmstrip.webp and lightcraft-3-nofilmstrip.webp are the hero-tetons and ba-earthrise captures with the filmstrip cropped off.
 https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/mail-light.png
 https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/calendar-week.png
 https://raw.githubusercontent.com/UCSLabs/mailcraft/v0.17.1/docs/images/html-mail.png
@@ -2476,13 +2476,6 @@ https://raw.githubusercontent.com/storytold/texturecraft/v0.7.4/LICENSE-MIT
   /store-preview/guides/texturecraft-review/workspace-texturecraft.webp
   Source file: https://raw.githubusercontent.com/storytold/texturecraft/v0.7.4/docs/images/texturecraft-workspace.png
 
-Compositor
-Copyright (c) 2026 Wonder Assembly LLC
-MIT License
-https://raw.githubusercontent.com/robbietilton/Compositor/v1.9.5/LICENSE
-  /store-preview/samples/compositor-portrait.webp
-  Source file: https://raw.githubusercontent.com/robbietilton/Compositor/v1.9.5/docs/images/compositor.webp
-
 MailCraft
 Copyright (c) 2026 the MailCraft contributors
 MIT License
@@ -2592,7 +2585,7 @@ Still for the clip on the Univer Sheets app page, the first frame of /store-prev
   Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.
 
 Pictures in the FigCraft review of a shared button and a linked prototype
-  /store-preview/guides/figcraft/figcraft-component-before.webp, figcraft-component-after.webp, figcraft-developer.webp, figcraft-prototype-link.webp, figcraft-prototype-play.webp
+  /store-preview/guides/figcraft/figcraft-component-before.webp, figcraft-component-after.webp, figcraft-developer.webp, figcraft-component-before-close.webp, figcraft-component-after-close.webp, figcraft-prototype-play-close.webp, figcraft-prototype-link.webp, figcraft-prototype-play.webp
   Our own build of FigCraft web 0.20.0 (MIT or Apache-2.0, https://github.com/storytold/figcraft) with mods in it. We made the sample design. Photos: Cleveland Museum of Art, CC0.
 
 Pictures in the HyperFrames review
@@ -2734,3 +2727,15 @@ Clip of filling a header row in GridCraft. The poster is the clip's first frame.
 Clip of changing a title in Pireel. The poster is the clip's first frame.
   /store-preview/apps/pireel-clip.mp4, pireel-clip.webp
   Recorded in Pireel 0.1.0 (AGPL-3.0-only), Agent-Native web edition (with our Import captions and Find and replace mod buttons visible in the left sidebar), using made-up sample text. We trimmed pauses and added the pointer.
+
+ghostty-clip.mp4
+ghostty-clip.webp
+ghostty-clip-640.webp
+ghostty-clip-960.webp
+  Recorded in Ghostty 1.4.0 (MIT) running on macOS with invented harbor TypeScript files and check output; trimmed static pauses.
+
+musescore-clip.mp4
+musescore-clip.webp
+musescore-clip-640.webp
+musescore-clip-960.webp
+  Recorded in MuseScore Studio 4.7.8 (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.

@@ -317,7 +317,7 @@ export function ModRows({
           alt=""
         />
       )}
-      <span className={"min-w-0 flex-1" + (summaries ? "" : " line-clamp-3")}>
+      <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-semibold">
           {copy.name(mod.id)}
         </span>

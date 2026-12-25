@@ -417,7 +417,12 @@ const labels: Record<string, string> = {
 function sampleCount({ ms, attempts }: Measurement) {
   return attempts === undefined
     ? ms.length + " " + (ms.length === 1 ? copy.run : copy.runs)
-    : [ms.length, copy.of, attempts, copy.validated].join(" ");
+    : [
+        ms.length,
+        copy.of,
+        attempts,
+        attempts === 1 ? copy.validatedOne : copy.validated,
+      ].join(" ");
 }
 
 export function separateTests(trial: Trial, extras: Trial[]) {
@@ -435,7 +440,7 @@ export function separateTests(trial: Trial, extras: Trial[]) {
     shared,
     other,
     extra,
-    sentence: `We tested ${shared} twice. Its grade comes from the ${other} test. ${extra}’s grade comes from a separate test against ${shared}.`,
+    sentence: `${shared} appears in two comparisons. Its grade comes from the one with ${other}. ${extra} gets its grade from a separate comparison with ${shared}.`,
   };
 }
 
@@ -621,9 +626,10 @@ const copy = {
   csv: "measurements (CSV)",
   matched:
     "These times cover only the steps shown. Small differences may reflect background activity.",
-  extra: "These additional tasks lack matching runs across all apps.",
+  extra:
+    "These extra tasks weren’t timed under matching conditions in every app.",
   separate:
-    "No task has three valid runs in every app. These medians cover separate tests.",
+    "No task has three valid runs in every app. The medians below come from separate tests.",
   independent:
     "Each median covers a separate test. Times can’t be compared across apps.",
   missing: "No comparable timing for ",
@@ -633,4 +639,5 @@ const copy = {
   median: "ms median",
   of: "of",
   validated: "attempts verified",
+  validatedOne: "attempt verified",
 };
