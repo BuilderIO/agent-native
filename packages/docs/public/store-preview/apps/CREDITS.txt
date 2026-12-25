@@ -2323,6 +2323,14 @@ Local captures of ComfyUI 0.49.0 running a small sample workflow without a model
 Photo of a butterfly by Wilfredo Rodríguez (Wilfredor), CC0. Preview resized and cropped.
 https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
 
+Pictures of Ghostty in the Ghostty review, taken by us on Dec 25, 2026
+  /store-preview/guides/warp/ghostty-config-lookup.webp, ghostty-quick-terminal.webp
+  Ghostty 1.4.0 (MIT, https://github.com/ghostty-org/ghostty). Made-up config and project files.
+
+Picture of link routing in the Zen review, taken by us on Dec 25, 2026
+  /store-preview/guides/arc/zen-space-route.webp
+  Zen 1.28b (MPL-2.0, https://github.com/zen-browser/desktop). Made-up local route and space.
+
 Zen Browser, https://zen-browser.app/
 zen.webp is a local capture of Zen Browser 1.27b in split view with two sample pages.
 The Blue Marble (NASA / Apollo 17 crew) and Earthrise (NASA / Bill Anders):

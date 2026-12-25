@@ -194,6 +194,85 @@ export const ghostty: AppGuide = {
         ".",
       ],
     },
+    {
+      kind: "story",
+      id: "quick-terminal",
+      heading: "Can Ghostty drop down over your other apps?",
+      blocks: [
+        {
+          text: [
+            "Yes. Ghostty calls it the quick terminal. **Press a shortcut and a terminal slides in at the edge of the screen.** Run your command, press the shortcut again and it’s gone. You choose the shortcut yourself in the settings file.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Ghostty",
+              detail: "Version 1.4.0 for Mac",
+              src: "/store-preview/guides/warp/ghostty-quick-terminal.webp",
+              alt: "Ghostty’s quick terminal across the top of a Mac desktop, after three passing checks",
+              width: 1920,
+              height: 1080,
+            },
+          ],
+        },
+        {
+          text: [
+            "On Linux it depends on your desktop. Ghostty’s guide lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11. Warp can do this too, with limits of its own on some Linux desktops.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "Ghostty’s quick terminal",
+          href: "https://ghostty.org/docs/config/keybind/reference#toggle_quick_terminal",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "settings",
+      heading: "Do you have to edit a file to change Ghostty’s settings?",
+      blocks: [
+        {
+          text: [
+            "For now, yes. A settings window is planned, but it isn’t here yet. **A change is usually one line**, such as a new font size. The slow part is finding the option’s name the first time. Ghostty can print its own explanation of each one.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Ghostty",
+              detail: "Version 1.4.0 for Mac",
+              src: "/store-preview/guides/warp/ghostty-config-lookup.webp",
+              alt: "A four-line Ghostty settings file, followed by Ghostty’s explanation of where the quick terminal can appear",
+              width: 1440,
+              height: 900,
+            },
+          ],
+        },
+        {
+          text: [
+            "You may not need to change anything. Ghostty is meant to work with no settings at all, so use it for a few days before you start adjusting it.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "Ghostty on settings",
+          href: "https://ghostty.org/docs/config",
+        },
+        " and ",
+        {
+          text: "the full list of options",
+          href: "https://ghostty.org/docs/config/reference",
+        },
+        ".",
+      ],
+    },
   ],
   performance: terminalPerformance.summary,
   compatibility: {
@@ -270,12 +349,6 @@ export const ghostty: AppGuide = {
       "**Not built in.** You can run any coding agent inside it, such as Claude Code or Codex. On a Mac, the Suggest commands mod turns a description into a command you can check before it runs. It needs a signed-in Codex or Claude Code, and you have to build Ghostty yourself.",
       "The Suggest commands mod",
       "https://github.com/BuilderIO/agent-native/tree/main/mods/ghostty-natural-language-terminal",
-    ],
-    [
-      "Can Ghostty drop down over other apps on Linux?",
-      "**It depends on your desktop.** Ghostty’s guide lists support for some Wayland desktops, including KDE. The shortcut won’t bring up a terminal on GNOME or X11. On a Mac it works once you pick a shortcut in the settings file.",
-      "Ghostty’s quick terminal",
-      "https://ghostty.org/docs/config/keybind/reference#toggle_quick_terminal",
     ],
     [
       "Should I update an older copy of Ghostty?",

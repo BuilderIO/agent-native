@@ -173,6 +173,43 @@ export const zen: AppGuide = {
     },
     {
       kind: "story",
+      id: "links-in-the-right-space",
+      heading: "Can links open in the right space?",
+      blocks: [
+        {
+          text: [
+            "Yes, according to Zen’s release notes. **You can tie a site to one space**, so your work tracker always opens with your work tabs. If you used Air Traffic Control in Arc, it’s much the same idea.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Zen",
+              detail: "1.28b",
+              src: "/store-preview/guides/arc/zen-space-route.webp",
+              alt: "Zen’s routing panel, where a link that contains a chosen address opens in a space called Studio",
+              width: 1440,
+              height: 900,
+            },
+          ],
+        },
+        {
+          text: [
+            "The picture shows where you set it up. You give it part of the address and pick the space.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "Zen’s release notes",
+          href: "https://zen-browser.app/release-notes/",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
       id: "can-i-peek-at-a-link-without-leaving-the-page",
       heading: "Can I peek at a link without leaving the page?",
       blocks: [
