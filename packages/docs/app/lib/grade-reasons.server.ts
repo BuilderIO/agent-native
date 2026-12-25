@@ -302,11 +302,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/autocad": {
     CADCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
@@ -316,24 +311,18 @@ export const gradeReasons: Partial<
     LibreCAD: {
       Performance: {
         sentence:
-          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
+          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
     "QCAD Community": {
       Performance: {
         sentence:
-          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
+          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-    },
+    AutoCAD: {},
   },
   "alternatives/capcut": {
     CapCut: {
@@ -2487,24 +2476,13 @@ export const gradeReasons: Partial<
   },
   "reviews/cadcraft": {
     CADCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
         status: "Too few reports",
       },
     },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-    },
+    AutoCAD: {},
   },
   "reviews/calendar": {
     "Agent-Native Calendar": {
@@ -3122,14 +3100,7 @@ export const gradeReasons: Partial<
     LibreCAD: {
       Performance: {
         sentence:
-          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
-        status: "Not tested",
-      },
-    },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We didn’t time AutoCAD against LibreCAD because LibreCAD’s Mac app isn’t signed by its maker.",
+          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
@@ -3702,14 +3673,7 @@ export const gradeReasons: Partial<
     "QCAD Community": {
       Performance: {
         sentence:
-          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
-        status: "Not tested",
-      },
-    },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We didn’t time AutoCAD against QCAD because QCAD’s download opens with a trial of the paid Professional version.",
+          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },

@@ -368,7 +368,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       result &&
       (shared?.note
         ? [shared.note, from?.note].filter(Boolean).join(" ")
-        : trial?.gradeNotes?.[name]);
+        : index === original && review && !participants.includes(review.name)
+          ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[name])
+          : trial?.gradeNotes?.[name]);
     return {
       ...(result &&
         shared?.note && {
