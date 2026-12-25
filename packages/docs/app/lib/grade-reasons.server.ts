@@ -2444,7 +2444,8 @@ export const gradeReasons: Partial<
   "alternatives/word": {
     "GenOffice Docs": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
         status: "Not tested",
       },
       "User feedback": {
