@@ -330,7 +330,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can FilmCraft import just part of a Premiere project?",
-            a: "Version 0.21.1 needs a timeline export. The makers describe partial .prproj import in a later test build, with captions and some effects left out. We haven’t tried it.",
+            a: "FilmCraft web 0.21.1 rejected all three .prproj files we tried. The makers describe partial import in a later test build, with captions and some effects left out. We haven’t tried it.",
             sources: [
               [
                 "FilmCraft 0.21.1",
@@ -496,9 +496,9 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           app: "FilmCraft",
           cells: [
-            { status: "unknown", text: "No documented import in 0.21.1" },
+            { status: "missing", text: "0 of 3 opened" },
             { status: "missing", text: "0 of 12 intact" },
-            "The web edition opened our exported timelines but couldn’t link the footage.",
+            "FilmCraft web 0.21.1 didn’t recognize the project format. It opened the exported timelines but couldn’t link the footage.",
           ],
         },
         {
@@ -511,7 +511,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We made the 12 timelines in Premiere and tested them in Kdenlive and FilmCraft. Only Shotcut had a separate test with native projects, three public sample files.",
+        "We tried three public Premiere projects in FilmCraft and Shotcut. We made the 12 exported timelines ourselves, so those results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
     body: "**Compare the result with your reference movie.** Look for missing titles, changes in framing and clips that start in the wrong place.\n\n**Check your titles in FilmCraft.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {

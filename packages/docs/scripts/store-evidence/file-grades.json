@@ -57,13 +57,17 @@
     "label": "Projects from other editors",
     "total": 7,
     "passed": {
+      "FilmCraft": 0,
       "Shotcut": 0
     },
     "instead": {
+      "FilmCraft": "The web edition (0.21.1) can’t open Premiere Pro projects",
       "Shotcut": "No way to open Premiere Pro projects"
     },
+    "notes": {
+      "FilmCraft": "FilmCraft’s web edition (0.21.1) rejected all three public Premiere projects we tried as an unrecognized format. Its makers describe partial support in a later test build we haven’t tried. The 12 timelines we exported from Premiere ourselves don’t count toward this grade."
+    },
     "counts": {
-      "FilmCraft": "0 of 12 timelines exported from Premiere opened correctly in FilmCraft’s web edition. All 12 opened, but their footage was offline. We made the timelines ourselves. There’s no grade, because we don’t have 20 by other people that we’re allowed to use. We haven’t tested opening a Premiere project (.prproj) directly.",
       "Kdenlive": "0 of 12 timelines exported from Premiere came back right after a small edit in Kdenlive. We made the timelines ourselves. A letter needs files made by other people."
     }
   },
