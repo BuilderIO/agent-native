@@ -21,7 +21,7 @@ export const lightroom: GuideData = {
         id: "light-and-color",
         name: "Adjust light and color",
         values: ["verified", "partial", "verified"],
-        note: "In Lightroom and LightCraft, you can change exposure, contrast, highlights, shadows and saturation for the whole photo. Both Mac apps set exposure, highlights, shadows and vibrance. LightCraft’s web edition (0.23.0) raised exposure on nine RAW photos, one at a time. In darktable, exposure, contrast and saturation sit in separate modules.",
+        note: "In Lightroom and LightCraft, you can change exposure, contrast, highlights, shadows and saturation for the whole photo. We set exposure, highlights, shadows and vibrance in both of their Mac apps. In LightCraft’s web edition, version 0.23.0, we raised the exposure of nine RAW photos, one at a time. In darktable, exposure, contrast and saturation sit in separate modules.",
         sources: [
           "https://www.agent-native.com/store-preview/guides/lightroom/edit-lightroom.webp",
           "https://github.com/storytold/lightcraft/blob/v0.22.0/docs/parity-checklist.md?plain=1#L187",

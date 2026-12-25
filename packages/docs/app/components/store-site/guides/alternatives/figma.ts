@@ -144,7 +144,7 @@ export const figmaAlternatives: AlternativesGuide = {
         intro:
           "**You can start drawing in FigCraft without an account** and keep your designs on your computer.",
         good: [
-          "**Sketch, prototype and developer handoff are in one free app, according to its documentation.** It describes linking screens into a prototype and giving developers the sizes, colors and code; we haven’t tested them.",
+          "**Sketch, prototype and developer handoff are in one free app, according to its documentation.** It describes linking screens into a prototype and giving developers the sizes, colors and code.",
           "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
           "**Reuse the same button across screens.** According to its documentation, changing the main button updates its copies.",
         ],

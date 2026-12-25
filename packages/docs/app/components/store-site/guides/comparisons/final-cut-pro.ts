@@ -104,7 +104,7 @@ export const finalCutPro: GuideData = {
           "#scoring",
           "https://www.shotcut.org/features/",
         ],
-        note: "FilmCraft 0.21.1’s web edition can import captions and save them in a new SRT file.",
+        note: "In our test, FilmCraft 0.21.1’s web edition imported two captions and saved both in a new SRT file.",
         tested: [2],
       },
       {

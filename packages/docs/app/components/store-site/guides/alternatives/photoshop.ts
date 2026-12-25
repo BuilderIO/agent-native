@@ -269,7 +269,7 @@ export const photoshopAlternatives: AlternativesGuide = {
           },
           {
             q: "Will Compositor open all my PSDs?",
-            a: "Some PSDs won’t open, and others may look different. Version 2.1.1 turns down 32-bit files, and its code accepts 8-bit and 16-bit RGB or CMYK but not grayscale, though its README still says 8-bit RGB only. Before importing most files it lists what it will change or leave out, so read that list. Smart Objects became ordinary pictures in the template we checked.",
+            a: "Some PSDs won’t open, and others may look different. Version 2.1.1 turned down our 32-bit files. Its code accepts 8-bit and 16-bit files in RGB or CMYK, but not grayscale, though its README still says 8-bit RGB only. Before importing most of our files, it listed what it would change or leave out, so read that list. In our template, Smart Objects became ordinary pictures.",
             sources: [
               [
                 "What Compositor imports",

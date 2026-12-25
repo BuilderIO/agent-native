@@ -116,7 +116,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         intro:
           "In MuseScore Studio, the conductor and the players can all use the same free app, and each player’s part shows where they will have to turn the page.",
         good: [
-          "**A change in the score reaches the parts.** Parts made from a score, such as the four players in Beethoven’s Grosse Fuge, follow it, and you switch from the score to a part, such as the cello, in a tab.",
+          "**A change in the score reaches the parts.** We made all four players’ parts from Beethoven’s Grosse Fuge and could switch from the score to the cello part in a tab.",
           "**You can hand out the parts in one go.** The MuseScore handbook explains how to export each part as a separate PDF without a subscription.",
           "**You hear the notes as you enter them.** One musician singled out the playback and how quickly the notes appeared on the page.",
         ],
