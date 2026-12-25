@@ -6,7 +6,6 @@ export const zen: AppGuide = {
   id: "zen",
   name: "Zen",
   path: "/apps/reviews/zen/",
-  opensWithClip: true,
   title: "Zen review 2027: Is it the new Arc?",
   description:
     "Zen suits Arc users who want their spaces and pinned tabs back. Choose another browser if you watch Netflix on a Mac or Windows PC, or need a phone app.",

@@ -31,4 +31,9 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     width: 1920,
     height: 1200,
   },
+  zen: {
+    src: "/store-preview/apps/zen.webp",
+    width: 2176,
+    height: 1360,
+  },
 };

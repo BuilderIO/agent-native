@@ -2687,7 +2687,3 @@ Clip of filling a header row in GridCraft. The poster is the clip's first frame.
 Clip of changing a title in Pireel. The poster is the clip's first frame.
   /store-preview/apps/pireel-clip.mp4, pireel-clip.webp
   Recorded in Pireel 0.1.0 (AGPL-3.0-only), Agent-Native web edition (with our Import captions and Find and replace mod buttons visible in the left sidebar), using made-up sample text. We trimmed pauses and added the pointer.
-
-Clip of following a link in Zen Browser. The poster is the clip's first frame.
-  /store-preview/apps/zen-clip.mp4, zen-clip.webp
-  Recorded in Zen Browser 1.27.1b (MPL-2.0) on macOS, using made-up local sample pages.

@@ -252,15 +252,6 @@ export const pdfcraftPageJump: StudyClip = {
   alt: "PdfCraft’s Organize pages view with a made-up two-page PDF. Clicking the page 2 thumbnail selects it and changes Pages selected from 1 to 2, then clicking page 1 selects that page again.",
 };
 
-export const zenBrowse: StudyClip = {
-  src: "/store-preview/apps/zen-clip.mp4?v=5e88e7952a",
-  poster: "/store-preview/apps/zen-clip.webp?v=8ee247efbe",
-  width: 1280,
-  height: 800,
-  alt: "Zen on a Mac with its tabs down the left side and a made-up Harbor Home page open. Clicking the tide table link opens the Tide Table page and renames the tab, then a link on that page goes back to Harbor Home.",
-  caption: "Zen on a Mac with made-up local pages.",
-};
-
 export const gridcraftEdit: StudyClip = {
   src: "/store-preview/apps/gridcraft-clip.mp4?v=e5a4745116",
   poster: "/store-preview/apps/gridcraft-clip.webp?v=0a645fc169",

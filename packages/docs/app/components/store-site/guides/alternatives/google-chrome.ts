@@ -1,4 +1,3 @@
-import { clipSlide, zenBrowse } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -227,7 +226,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
       bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Zen says Netflix and Prime Video won’t play in the Mac and Windows release we reviewed.",
       slides: [
-        clipSlide(zenBrowse),
         {
           src: "/store-preview/apps/zen.webp",
           alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
