@@ -1,8 +1,8 @@
 diff --git a/crates/paint/src/dynamics.rs b/crates/paint/src/dynamics.rs
-index 56b7167..ac8f49a 100644
+index 56b7167e03..84fb28c7ac 100644
 --- a/crates/paint/src/dynamics.rs
 +++ b/crates/paint/src/dynamics.rs
-@@ -1052,9 +1052,16 @@ pub fn resolve_no_pen(b: &BrushSettings, p: StrokePoint) -> StrokePoint {
+@@ -1052,9 +1052,18 @@ pub fn resolve_no_pen(b: &BrushSettings, p: StrokePoint) -> StrokePoint {
      }
  }
  
@@ -16,19 +16,23 @@ index 56b7167..ac8f49a 100644
  pub struct DabGenerator {
 +    curve: Option<Freehand>,
 +    clock: EvenClock,
++    held_raw: Option<StrokePoint>,
++    tail_raw_time: f64,
      smoother: Smoother,
      walker: PathWalker,
      dual_walker: Option<PathWalker>,
-@@ -1102,6 +1109,8 @@ impl DabGenerator {
+@@ -1102,6 +1111,10 @@ impl DabGenerator {
              walker = walker.pixel_grid(f64::from(crate::render::grid_center(0.0, 0.0, brush.size).0));
          }
          Self {
 +            curve: None,
 +            clock: EvenClock::default(),
++            held_raw: None,
++            tail_raw_time: 0.0,
              smoother: Smoother::new(&brush.smoothing, zoom),
              walker,
              dual_walker: dual_on.then(|| PathWalker::new(None)),
-@@ -1112,18 +1121,36 @@ impl DabGenerator {
+@@ -1112,18 +1125,36 @@ impl DabGenerator {
          }
      }
  
@@ -69,16 +73,31 @@ index 56b7167..ac8f49a 100644
          }
      }
  
-@@ -1140,17 +1167,35 @@ impl DabGenerator {
+@@ -1140,17 +1171,79 @@ impl DabGenerator {
              if !p.pressure_present {
                  p = resolve_no_pen(&self.builder.brush, p);
              }
 -            self.smoother.push(p, &mut sm);
 +            if self.curve.is_some() {
-+                let Some(time) = self.clock.time(&p) else { continue };
++                let raw_time = p.time;
++                let Some(time) = self.clock.time(&p) else {
++                    // A repeat the clock still holds: only its real time is owed to the
++                    // stroke, carried by the next point (or the stroke end).
++                    self.held_raw = Some(p);
++                    continue;
++                };
 +                p.time = time;
++                let start = sm.len();
++                self.smooth(p, &mut sm);
++                if sm.len() > start {
++                    // The smoother saw evened times so its lag stays even; everything
++                    // downstream (spacing by time, build-up) sees the real mouse time.
++                    sm[start].time = raw_time;
++                    self.tail_raw_time = raw_time;
++                }
++            } else {
++                self.smoother.push(p, &mut sm);
 +            }
-+            self.smooth(p, &mut sm);
          }
 -        self.walk(&sm, dabs, dual);
 +        self.walk(&sm, false, dabs, dual);
@@ -96,21 +115,277 @@ index 56b7167..ac8f49a 100644
 +        }
 +    }
 +
++    /// The tail a live preview may show: finish without releasing a repeat the clock
++    /// still holds. The real stroke has not travelled to it yet, so showing it would
++    /// run the line ahead and then back.
++    pub fn finish_tail(&mut self, dabs: &mut Vec<Dab>, dual: &mut Vec<Dab>) {
++        let mut sm = Vec::new();
++        let start = sm.len();
++        self.smoother.finish(&mut sm);
++        if sm.len() > start {
++            sm[start].time = self.tail_raw_time;
++        }
++        self.walk(&sm, true, dabs, dual);
++        self.walker.finish(&mut |s| self.builder.build_step(s, dabs));
++        if let (Some(w), Some(db)) = (self.dual_walker.as_mut(), self.dual.as_mut()) {
++            w.finish(&mut |s| db.build(&s, dual));
++        }
++    }
++
      /// End of stroke.
      pub fn finish(&mut self, dabs: &mut Vec<Dab>, dual: &mut Vec<Dab>) {
          let mut sm = Vec::new();
 +        if let Some(p) = self.clock.finish() {
++            let start = sm.len();
 +            self.smooth(p, &mut sm);
++            if sm.len() > start {
++                if let Some(raw) = self.held_raw.take() {
++                    sm[start].time = raw.time;
++                    self.tail_raw_time = raw.time;
++                }
++            }
 +        }
++        let start = sm.len();
          self.smoother.finish(&mut sm);
 -        self.walk(&sm, dabs, dual);
++        if sm.len() > start {
++            // The catch-up tail point is the last pointer point: give it its real time.
++            sm[start].time = self.tail_raw_time;
++        }
 +        self.walk(&sm, true, dabs, dual);
          self.walker.finish(&mut |s| self.builder.build_step(s, dabs));
          if let (Some(w), Some(db)) = (self.dual_walker.as_mut(), self.dual.as_mut()) {
              w.finish(&mut |s| db.build(&s, dual));
+@@ -1435,3 +1528,226 @@ mod smoothing_long_stroke_lag_tests;
+ #[cfg(test)]
+ #[path = "pen_tilt_angle_tests.rs"]
+ mod pen_tilt_angle_tests;
++// Appended test module for dynamics.rs (part of the Smooth brush patch).
++#[cfg(test)]
++mod smooth_clock_fault_tests {
++    use super::*;
++
++    fn pt(x: f64, y: f64, t: f64) -> StrokePoint {
++        let mut p = StrokePoint::new(x, y, 1.0);
++        p.time = t;
++        p
++    }
++
++    fn run(brush: &BrushSettings, pts: &[StrokePoint], stroke: bool, preview_each: bool) -> Vec<Dab> {
++        let g0 = DabGenerator::new(brush, 1.0);
++        let mut g = if stroke { g0.for_stroke() } else { g0 };
++        let (mut dabs, mut dual) = (Vec::new(), Vec::new());
++        for p in pts {
++            g.push(&[*p], &mut dabs, &mut dual);
++            if preview_each {
++                let mut c = g.clone();
++                let (mut td, mut tdu) = (Vec::new(), Vec::new());
++                c.finish_tail(&mut td, &mut tdu);
++            }
++        }
++        g.finish(&mut dabs, &mut dual);
++        dabs
++    }
++
++    fn centers(dabs: &[Dab]) -> Vec<(f64, f64)> {
++        dabs.iter().map(|d| (d.center.x, d.center.y)).collect()
++    }
++
++    /// Live end (max x of everything painted so far plus the clone-finished tail) after each point,
++    /// for a mouse that only moves forward.
++    fn live_ends(brush: &BrushSettings, pts: &[StrokePoint]) -> Vec<f64> {
++        let mut g = DabGenerator::new(brush, 1.0).for_stroke();
++        let (mut dabs, mut dual) = (Vec::new(), Vec::new());
++        let mut ends = Vec::new();
++        for p in pts {
++            g.push(&[*p], &mut dabs, &mut dual);
++            let mut c = g.clone();
++            let (mut td, mut tdu) = (Vec::new(), Vec::new());
++            c.finish_tail(&mut td, &mut tdu);
++            let end = dabs
++                .iter()
++                .chain(td.iter())
++                .map(|d| d.center.x)
++                .fold(f64::MIN, f64::max);
++            ends.push(end);
++        }
++        ends
++    }
++
++    #[test]
++    fn preview_end_never_moves_back_for_forward_mouse() {
++        let mut brush = BrushSettings::default();
++        brush.smoothing.amount = 0.10;
++        let feed: Vec<StrokePoint> = [(0.0, 0.0), (100.0, 16.0), (100.0, 32.0), (100.0, 48.0), (101.0, 64.0), (102.0, 80.0), (103.0, 96.0)]
++            .iter()
++            .map(|&(x, t)| pt(x, 0.0, t))
++            .collect();
++        let ends = live_ends(&brush, &feed);
++        for w in ends.windows(2) {
++            assert!(w[1] >= w[0] - 1e-9, "live end moved back: {} -> {}", w[0], w[1]);
++        }
++    }
++
++    #[test]
++    fn preview_end_never_moves_back_with_bunched_times_and_pauses() {
++        let mut brush = BrushSettings::default();
++        brush.smoothing.amount = 0.10;
++        // Bunched native-style stamps (several points per frame), repeats inside the 50 ms
++        // window, then forward again and a longer held pause.
++        let feed: Vec<StrokePoint> = [
++            (0.0, 0.0), (30.0, 0.0), (55.0, 0.0), (80.0, 0.0), (95.0, 8.0), (100.0, 16.0),
++            (100.0, 32.0), (100.0, 48.0), (101.0, 64.0), (102.0, 80.0), (102.0, 140.0), (102.0, 400.0), (110.0, 420.0),
++        ]
++        .iter()
++        .map(|&(x, t)| pt(x, 0.0, t))
++        .collect();
++        let ends = live_ends(&brush, &feed);
++        for w in ends.windows(2) {
++            assert!(w[1] >= w[0] - 1e-9, "live end moved back: {} -> {}", w[0], w[1]);
++        }
++    }
++
++    #[test]
++    fn previews_do_not_change_the_final_dabs() {
++        let mut brush = BrushSettings::default();
++        brush.smoothing.amount = 0.10;
++        let feed: Vec<StrokePoint> = [(0.0, 0.0), (100.0, 16.0), (100.0, 32.0), (100.0, 48.0), (101.0, 64.0), (140.0, 80.0), (140.0, 400.0), (180.0, 416.0)]
++            .iter()
++            .map(|&(x, t)| pt(x, 20.0, t))
++            .collect();
++        let plain = centers(&run(&brush, &feed, true, false));
++        let previewed = centers(&run(&brush, &feed, true, true));
++        assert_eq!(plain.len(), previewed.len(), "dab count changed by previewing");
++        for (a, b) in plain.iter().zip(&previewed) {
++            assert!((a.0 - b.0).abs() < 1e-9 && (a.1 - b.1).abs() < 1e-9, "dab moved by previewing: {a:?} vs {b:?}");
++        }
++    }
++
++    #[test]
++    fn time_based_dabs_match_stock_with_spacing_unchecked() {
++        let mut brush = BrushSettings::default();
++        brush.spacing_enabled = false;
++        brush.smoothing.amount = 0.0;
++        let feed: Vec<StrokePoint> = [(0.0, 0.0), (90.0, 16.0), (100.0, 32.0)].iter().map(|&(x, t)| pt(x, 0.0, t)).collect();
++        let stock = centers(&run(&brush, &feed, false, false));
++        let moduled = centers(&run(&brush, &feed, true, false));
++        assert_eq!(stock.len(), moduled.len(), "time-based dab count differs: stock {stock:?} modded {moduled:?}");
++        for (a, b) in stock.iter().zip(&moduled) {
++            assert!((a.0 - b.0).abs() < 1e-6 && (a.1 - b.1).abs() < 1e-6, "dab differs: stock {a:?} modded {b:?}");
++        }
++    }
++
++    #[test]
++    fn time_based_dabs_match_stock_with_bunched_times_and_a_pause() {
++        let mut brush = BrushSettings::default();
++        brush.spacing_enabled = false;
++        brush.smoothing.amount = 0.0;
++        let feed: Vec<StrokePoint> = [
++            (0.0, 0.0), (40.0, 0.0), (75.0, 0.0), (90.0, 16.0), (100.0, 16.0),
++            (100.0, 200.0), (100.0, 500.0), (108.0, 516.0), (130.0, 516.0),
++        ]
++        .iter()
++        .map(|&(x, t)| pt(x, 0.0, t))
++        .collect();
++        let stock = run(&brush, &feed, false, false).len();
++        let moduled = run(&brush, &feed, true, false).len();
++        assert_eq!(stock, moduled, "time-based dab count over bunched stamps plus pause differs");
++    }
++
++    #[test]
++    fn airbrush_buildup_matches_stock_over_a_pause() {
++        let mut brush = BrushSettings::default();
++        brush.build_up = true;
++        brush.build_up_rate = 40.0;
++        brush.smoothing.amount = 0.0;
++        let feed: Vec<StrokePoint> = [
++            (0.0, 0.0), (60.0, 16.0), (60.0, 106.0), (120.0, 122.0), (120.0, 212.0),
++            (180.0, 228.0), (180.0, 318.0), (240.0, 334.0),
++        ]
++        .iter()
++        .map(|&(x, t)| pt(x, 0.0, t))
++        .collect();
++        let stock = run(&brush, &feed, false, false).len();
++        let moduled = run(&brush, &feed, true, false).len();
++        assert_eq!(stock, moduled, "airbrush build-up dab count differs");
++    }
++
++    fn max_turning_angle(dabs: &[Dab]) -> f64 {
++        // Collapse dabs closer than 2 px, then measure the sharpest direction change.
++        let mut pts: Vec<(f64, f64)> = Vec::new();
++        for d in dabs {
++            if pts.last().is_none_or(|q: &(f64, f64)| (d.center.x - q.0).hypot(d.center.y - q.1) >= 2.0) {
++                pts.push((d.center.x, d.center.y));
++            }
++        }
++        let mut worst = 0.0f64;
++        for w in pts.windows(3) {
++            let a = (w[1].0 - w[0].0, w[1].1 - w[0].1);
++            let b = (w[2].0 - w[1].0, w[2].1 - w[1].1);
++            let (la, lb) = (a.0.hypot(a.1), b.0.hypot(b.1));
++            if la > 0.0 && lb > 0.0 {
++                let cos = ((a.0 * b.0 + a.1 * b.1) / (la * lb)).clamp(-1.0, 1.0);
++                worst = worst.max(cos.acos());
++            }
++        }
++        worst
++    }
++
++    #[test]
++    fn bunched_frame_times_stay_round_on_a_loop() {
++        let mut brush = BrushSettings::default();
++        brush.smoothing.amount = 0.10;
++        // A hand loop: 48 points around a circle, true times 8 ms apart, then native-style
++        // frame stamps (quantized to 16.7 ms frames, so stamps bunch and jump).
++        let mut pts = Vec::new();
++        for i in 0..48 {
++            let a = f64::from(i) / 48.0 * std::f64::consts::TAU;
++            pts.push(pt(100.0 + 60.0 * a.cos(), 100.0 + 60.0 * a.sin(), f64::from(i) * 8.0));
++        }
++        let bunched: Vec<StrokePoint> = pts
++            .iter()
++            .map(|p| pt(p.x, p.y, (p.time / 16.7).floor() * 16.7))
++            .collect();
++        let with_true = max_turning_angle(&run(&brush, &pts, true, false));
++        let with_bunched = max_turning_angle(&run(&brush, &bunched, true, false));
++        let stock_bunched = max_turning_angle(&run(&brush, &bunched, false, false));
++        eprintln!("loop turning: modded true={with_true:.3} modded bunched={with_bunched:.3} stock bunched={stock_bunched:.3}");
++        assert!(with_true < 0.6, "modded loop with true times kinks: {with_true}");
++        assert!(with_bunched < 0.6, "modded loop with bunched frame times kinks: {with_bunched}");
++    }
++
++    #[test]
++    fn curve_preview_lag_matches_stock() {
++        // A fast straight drag: the live line end (emitted dabs plus the preview tail)
++        // must sit no further behind the pointer with the curve than without it.
++        for amount in [0.10f32, 0.50] {
++            let mut brush = BrushSettings::default();
++            brush.smoothing.amount = amount;
++            let feed: Vec<StrokePoint> = (0..=36).map(|i| pt(18.0 * f64::from(i), 0.0, 16.0 * f64::from(i))).collect();
++            let end = |stroke: bool| -> f64 {
++                let g0 = DabGenerator::new(&brush, 1.0);
++                let mut g = if stroke { g0.for_stroke() } else { g0 };
++                let (mut dabs, mut dual) = (Vec::new(), Vec::new());
++                let mut ends = Vec::new();
++                for p in &feed {
++                    g.push(&[*p], &mut dabs, &mut dual);
++                    let mut c = g.clone();
++                    let (mut td, mut tdu) = (Vec::new(), Vec::new());
++                    if stroke { c.finish_tail(&mut td, &mut tdu); } else { c.finish(&mut td, &mut tdu); }
++                    ends.push(dabs.iter().chain(td.iter()).map(|d| d.center.x).fold(f64::MIN, f64::max));
++                }
++                ends[30]
++            };
++            let (stock, moduled) = (end(false), end(true));
++            eprintln!("lag amount={amount}: stock preview end={stock:.1} modded={moduled:.1} pointer=540");
++            assert!(moduled >= stock - 5.0, "modded line end lags stock by more than 5px at smoothing {amount}");
++        }
++    }
++}
++
 diff --git a/crates/paint/src/dynamics/clock.rs b/crates/paint/src/dynamics/clock.rs
 new file mode 100644
-index 0000000..a04fd59
+index 0000000000..a04fd59eaf
 --- /dev/null
 +++ b/crates/paint/src/dynamics/clock.rs
 @@ -0,0 +1,102 @@
@@ -218,7 +493,7 @@ index 0000000..a04fd59
 +}
 diff --git a/crates/paint/src/dynamics/freehand.rs b/crates/paint/src/dynamics/freehand.rs
 new file mode 100644
-index 0000000..7dce084
+index 0000000000..7dce084385
 --- /dev/null
 +++ b/crates/paint/src/dynamics/freehand.rs
 @@ -0,0 +1,165 @@
@@ -388,7 +663,7 @@ index 0000000..7dce084
 +    assert!(spread(stroke(true)) < 1.0);
 +}
 diff --git a/crates/paint/src/lib.rs b/crates/paint/src/lib.rs
-index c3f1ceb..35404aa 100644
+index c3f1ceb97b..35404aab77 100644
 --- a/crates/paint/src/lib.rs
 +++ b/crates/paint/src/lib.rs
 @@ -211,7 +211,7 @@ impl Dab {
@@ -401,7 +676,7 @@ index c3f1ceb..35404aa 100644
      g.push(&stroke.points, &mut out, &mut dual);
      g.finish(&mut out, &mut dual);
 diff --git a/crates/paint/src/render.rs b/crates/paint/src/render.rs
-index 41064e0..4ad05ac 100644
+index 41064e0738..c76f32e5d9 100644
 --- a/crates/paint/src/render.rs
 +++ b/crates/paint/src/render.rs
 @@ -1257,7 +1257,7 @@ impl StrokeRenderer {
@@ -413,3 +688,21 @@ index 41064e0..4ad05ac 100644
              cov: CoverageMap::new(nc),
              dual: brush.dual_brush.enabled.then(|| CoverageMap::new(0)),
              fmt,
+@@ -1400,7 +1400,7 @@ impl StrokeRenderer {
+     pub fn tail_dabs(&self) -> Vec<Dab> {
+         let mut generator = self.generator.clone();
+         let (mut dabs, mut duals) = (Vec::new(), Vec::new());
+-        generator.finish(&mut dabs, &mut duals);
++        generator.finish_tail(&mut dabs, &mut duals);
+         dabs
+     }
+ 
+@@ -1411,7 +1411,7 @@ impl StrokeRenderer {
+     pub fn tail_preview(&self) -> Option<StrokeRenderer> {
+         let mut generator = self.generator.clone();
+         let (mut dabs, mut duals) = (Vec::new(), Vec::new());
+-        generator.finish(&mut dabs, &mut duals);
++        generator.finish_tail(&mut dabs, &mut duals);
+         if dabs.is_empty() && duals.is_empty() {
+             return None;
+         }
