@@ -32,7 +32,7 @@ export const lightcraft: AppGuide = {
       "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "**Exporting RAW photos crashed the web edition.** It crashed in 6 of 8 batches with a 42-megapixel photo and on every single export from 45 megapixels up.",
+      "**Exporting RAW photos crashed the web edition.** It crashed in 6 of 8 batches with a 42-megapixel photo and on every single export from 45 megapixels up. In a separate test, five tries at exporting 20 large RAW photos together left us no files. A batch of 14 smaller photos worked both times.",
       "**Check the colors in RAW photos.** LightCraft’s makers say it estimates color for many cameras from the JPEG inside the RAW file. Matching Lightroom’s slider settings can give you a different picture.",
       "**Check what the automatic masks select.** On a lake photo in the web edition, Sky included part of the mountains and Subject selected a soft patch in the middle.",
       "**You need your own backup.** LightCraft has no cloud library or shared web albums. Keep Lightroom if you want to start an edit on your phone and finish it on a laptop.",
@@ -283,7 +283,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "How does LightCraft’s web edition differ from the Mac app?",
-      "LightCraft’s web edition, version 0.23.0, can’t import a Lightroom catalog, and no file picker appeared when we chose Import Profiles & Presets. The web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
+      "LightCraft’s web edition, version 0.23.0, can’t import a Lightroom catalog, and no file picker appeared when we chose Import Profiles & Presets. The web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. The separate test with 20 large RAW photos also used web version 0.23.0. One of its five tries ran in a visible window on an M4 Mac mini with macOS 27.2, and four ran hidden. For the Mac app, download LightCraft from its makers. Our LightCraft pictures of the heath show the Mac app.",
       "How the Agent-Native version differs",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],

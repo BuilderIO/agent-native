@@ -110,7 +110,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           "**It gives an older Mac something to run.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**Check your delivery format first.** H.264 MP4 export is listed in EffectCraft’s source code, but it is not confirmed in the web edition Get installs.",
+          "**Check your delivery format first.** All three of our H.264 exports failed in EffectCraft’s web edition, version 0.26.0. ProRes worked.",
           "**Large exports can use a lot of memory.** Our one-minute 1080p export peaked at about 8 GB with software rendering on the Mac command line.",
           "**Check which plug-ins a project needs.** EffectCraft can’t run After Effects plug-ins, so you may need to render those shots in After Effects first.",
         ],

@@ -519,7 +519,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn't confirm whether Cursor's desktop app had a dated release in July 2026, so our 12-month record is incomplete.",
+          "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
         status: "No public record",
       },
       Performance: {
@@ -636,7 +636,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn't verify every month of updates to Dropbox's file sync app from the combined release notes we checked.",
+          "Dropbox’s release notes include changes to its website and admin tools, so we couldn’t verify a full year of updates to its desktop sync app.",
         status: "No public record",
       },
       Performance: {
@@ -1553,7 +1553,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of Miro releases for the past 12 months.",
+          "We verified updates every month from April through November 2026, including nested frames in September, but couldn’t check the preceding four months.",
         status: "No public record",
       },
       Features: {
@@ -1966,7 +1966,7 @@ export const gradeReasons: Partial<
     Sibelius: {
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of Sibelius desktop releases, and some listed versions have no dates.",
+          "Avid dates the desktop release of Sibelius 2026.6 to June 25, but leaves other versions undated.",
         status: "No public record",
       },
       Performance: {
@@ -2148,7 +2148,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of updates to Superhuman Mail on desktop.",
+          "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
         status: "No public record",
       },
       Features: {
@@ -2349,7 +2349,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
+          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
       },
     },
@@ -2904,7 +2904,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of Miro releases for the past 12 months.",
+          "We verified updates every month from April through November 2026, including nested frames in September, but couldn’t check the preceding four months.",
         status: "No public record",
       },
       Features: {
@@ -3318,7 +3318,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
+          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
       },
     },
@@ -3462,7 +3462,7 @@ export const gradeReasons: Partial<
     Sibelius: {
       Development: {
         sentence:
-          "We couldn’t read a complete dated record of Sibelius desktop releases, and some listed versions have no dates.",
+          "Avid dates the desktop release of Sibelius 2026.6 to June 25, but leaves other versions undated.",
         status: "No public record",
       },
       Performance: {
@@ -3919,7 +3919,7 @@ export const gradeReasons: Partial<
     Typora: {
       Development: {
         sentence:
-          "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
+          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
       },
       Performance: {
@@ -3981,7 +3981,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "We couldn't verify every month of updates to Dropbox's file sync app from the combined release notes we checked.",
+          "Dropbox’s release notes include changes to its website and admin tools, so we couldn’t verify a full year of updates to its desktop sync app.",
         status: "No public record",
       },
       Performance: {
@@ -4191,7 +4191,7 @@ export const gradeReasons: Partial<
       },
       Development: {
         sentence:
-          "Typora lists some versions without dates, so we couldn’t verify which months had updates.",
+          "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
       },
     },

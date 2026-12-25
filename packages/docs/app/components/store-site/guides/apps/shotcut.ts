@@ -173,6 +173,11 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
+            "**Close your project before quitting.** On a Mac mini M4 running macOS 26.6.2, Shotcut 26.11.15 crashed all 13 times we quit with a clip project open. Our saved work was intact. When we closed the project first, it crashed in none of 11 tries.",
+          ],
+        },
+        {
+          text: [
             "Keep a separate copy of your project and its footage. We didn’t test whether Shotcut could recover a long edit after a crash.",
           ],
         },
