@@ -4,9 +4,7 @@ import {
 } from "@agent-native/core/collab/live-copy-tasks";
 import type { Node as PMNode, Schema } from "@tiptap/pm/model";
 import {
-  initProseMirrorDoc,
   prosemirrorToYXmlFragment,
-  updateYFragment,
   yXmlFragmentToProseMirrorRootNode,
 } from "@tiptap/y-tiptap";
 import * as Y from "yjs";
@@ -40,6 +38,7 @@ import {
   type ApplySuggestionInput,
 } from "./apply-suggestion-edit.js";
 import { buildEditorBody } from "./build-body.js";
+import { patchYFragment } from "./patch-y-fragment.js";
 import {
   CONTENT_ANCHOR_TEXT_TASK,
   CONTENT_BLOCK_IDS_TASK,
@@ -300,8 +299,7 @@ const liveCopyTasks = defineLiveCopyTasks({
         }
       }
       const fragment = doc.getXmlFragment(field);
-      const { meta } = initProseMirrorDoc(fragment, schema());
-      updateYFragment(doc, fragment, root, meta);
+      patchYFragment(doc, fragment, root);
     },
 
     /**
@@ -329,8 +327,7 @@ const liveCopyTasks = defineLiveCopyTasks({
       const root = buildBody(content);
       if (isRefusal(root)) return root;
       const fragment = doc.getXmlFragment(field);
-      const { meta } = initProseMirrorDoc(fragment, schema());
-      updateYFragment(doc, fragment, root, meta);
+      patchYFragment(doc, fragment, root);
     },
 
     "append-body"(doc, field, input) {
@@ -344,8 +341,7 @@ const liveCopyTasks = defineLiveCopyTasks({
       const root = buildBody(next);
       if (isRefusal(root)) return root;
       const fragment = doc.getXmlFragment(field);
-      const { meta } = initProseMirrorDoc(fragment, schema());
-      updateYFragment(doc, fragment, root, meta);
+      patchYFragment(doc, fragment, root);
     },
 
     /** Accepts suggestions; see `applySuggestionEdit`. */
