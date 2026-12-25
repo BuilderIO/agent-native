@@ -333,8 +333,7 @@ describe("docs agent web generation", () => {
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
         // oracle-change: Pictures with photographs by others name their source.
         const credit = pictureCredit(
-          still?.poster.split("?")[0] ??
-            "/store-preview/mods/" + id + ".webp",
+          still?.poster.split("?")[0] ?? "/store-preview/mods/" + id + ".webp",
         );
         expect(page?.markdown).toContain(credit?.maker ?? "");
         expect(sources).toEqual([
