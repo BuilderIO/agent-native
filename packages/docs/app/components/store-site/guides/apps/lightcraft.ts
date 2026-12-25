@@ -76,7 +76,7 @@ export const lightcraft: AppGuide = {
   snag: "Pick flags may not leave the Mac app’s library. We couldn’t find ours in the exported JPEG, so use stars if you want the rating in the file.",
   comparison: "Features",
   tradeoff:
-    "LightCraft for Mac covers comparing, rating and developing photos on one computer. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
+    "LightCraft for Mac covers comparing, rating and developing photos on one computer. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work. The features grade is for LightCraft’s desktop app. Get installs the web edition, and we’ve only checked part of it there.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
     table: {

@@ -21,6 +21,7 @@ import {
   currentReports,
   reportsNeeded,
 } from "../components/store-site/store-community-data";
+import { prices } from "../components/store-site/store-comparison-sources";
 import { storeApps } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
 import {
@@ -217,10 +218,11 @@ const xDates = new Map([
   ["Codex CLI", " from December 20 and 21, 2026"],
   ["Hermes Agent", " from December 21, 2026"],
 ]);
-/** Forums whose reports change an app’s letter. */
-const decidingForums = new Map([
-  ["darktable", "Cameraderie"],
-  ["Thunderbird", "Talk Photography"],
+/** Sources whose reports change an app’s letter. */
+const decidingSources = new Map([
+  ["darktable", { label: "Cameraderie", text: "Cameraderie" }],
+  ["SolidCraft", { label: "YouTube", text: "six YouTube videos" }],
+  ["Thunderbird", { label: "Talk Photography", text: "Talk Photography" }],
 ]);
 
 function feedbackSource(
@@ -248,16 +250,16 @@ function feedbackSource(
     return onX === 1
       ? `One of the ${total} reports is a post on X. Without it, there wouldn’t be enough for a grade.`
       : `${onX} of the ${total} reports are posts on X${xDates.get(name) ?? ""}. Without them, there wouldn’t be enough for a grade.`;
-  const forum = decidingForums.get(name);
+  const deciding = decidingSources.get(name);
   const [positive, mixed, negative] = [0, 1, 2].map((kind) =>
     sources
-      .filter(({ label }) => label !== forum)
+      .filter(({ label }) => label !== deciding?.label)
       .reduce((sum, { counts }) => sum + (counts[kind] ?? 0), 0),
   ) as [number, number, number];
   const rest = positive + mixed + negative;
-  if (forum && rest < total) {
+  if (deciding && rest < total) {
     const without = (100 * (positive + mixed / 2)) / rest;
-    return `Without the ${total - rest} reports from ${forum}, ${name} would score ${without.toFixed(1)} (${letterGrade(without)}) from ${rest} reports.`;
+    return `Without the ${total - rest} reports from ${deciding.text}, ${name} would score ${without.toFixed(1)} (${letterGrade(without)}) from ${rest} reports.`;
   }
   if (!swayingSource) return undefined;
   const swaying = sources.filter(({ label }) => label === swayingSource);
@@ -296,6 +298,40 @@ function sourceSpeed(slug: string, name: string) {
     names.indexOf(name)
   ];
   return { result, note: source?.trial?.gradeNotes?.[name] };
+}
+
+const identity = (name: string) =>
+  name.toLowerCase().replaceAll(/[^a-z0-9]/g, "");
+/** Every open source app we compare, under each name it goes by. */
+const comparedApps = new Set(
+  [
+    ...alternatives.flatMap(({ apps, slug }) => [
+      ...apps.flatMap(({ aliases = [] }) => aliases),
+      ...[...apps, ...(alternativesGuide(slug)?.outside ?? [])].flatMap(
+        ({ id, name }) => [id, name],
+      ),
+    ]),
+    ...reviews.flatMap(({ id, name }) => [id, name]),
+  ].map(identity),
+);
+const priceOf = (name: string) =>
+  (prices[name] ?? prices[name.replace(/^Adobe /, "")])?.label;
+/**
+ * Why an original counts as 100 on files we haven’t measured. Only an app with
+ * a paid plan that defines its own format does, and the plan has to be in our
+ * prices. “Free tier” is one with paid plans beside it. An app we compare is
+ * graded on its results alone.
+ */
+export function referenceStandard(
+  slug: string,
+  name: string,
+  price = priceOf(name),
+) {
+  const compared = [slug, name].some((label) =>
+    comparedApps.has(identity(label)),
+  );
+  const paid = price?.startsWith("$") || price === "Free tier";
+  return paid && !compared ? standardFor(slug, name) : undefined;
 }
 
 // Both editions use the same fieldwork snapshot for scores and observations.
@@ -386,7 +422,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     compatibility: fileGrade(guide.slug, guide.name),
-    standard: standardFor(guide.slug, guide.name),
+    standard: referenceStandard(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
   if (review) return { rows, fieldwork, grid, original, originalScores };

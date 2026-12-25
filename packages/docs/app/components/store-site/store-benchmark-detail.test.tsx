@@ -347,8 +347,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(guideText).toContain(
     "VS Code (OSS) ran inside Agent-Native, where the Store installs it, not as a separate desktop app.",
   );
-  // oracle-change: Zed still has every grade that counts toward Overall. Speed does not count toward Overall, so its letter stays B.
-  expect(code).toMatch(/aria-label="Zed · Overall · B · /);
+  // oracle-change: Speed counts now and Compatibility isn’t graded yet, so Zed’s score comes with a panel that says so.
+  expect(guideText).toMatch(
+    /Compatibility isn’t graded\. This score is a weighted average of its other grades\./,
+  );
   // oracle-change: A new test with larger files and all three editors replaces the one from December 23. The page rounds the scores to one decimal.
   expect(code).toContain(
     'aria-label="Visual Studio Code · Performance · D · 43.2/100"',
