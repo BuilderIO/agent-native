@@ -135,7 +135,7 @@ export const claudeCode: GuideData = {
     summary:
       "We timed three jobs in a terminal with scripted replies. Median times, Claude Code against OpenCode: 4.2 and 13.1 seconds to read and edit 40 files, 11.1 and 30.1 to read 200 files, and 4.8 and 4.9 to search for 100 phrases. Search was practically a tie.",
     method:
-      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2, one after the other on the same Mac. Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal. Three rounds per app, no round thrown out. Each app read and edited 40 files from VS Code, read 200 others, and searched Git's source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A small server on the same Mac sent scripted replies, and we took their waiting time off. We didn't time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model's answers are. We turned off Claude Code's automatic download of its plugin list, because every round began with a fresh profile. The speed grades compare Claude Code and OpenCode only. We haven't timed Codex CLI yet. When we do, we'll work out all the scores again. Medians of background and kit CPU use, reported separately per app and job in the test record, stayed under two percent, with no gap between the apps over ten points. File and stability checks followed the stop and are not in the times.",
+      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2, one after the other on the same Mac. Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal. Three rounds per app, no round thrown out. Each app read and edited 40 files from VS Code, read 200 others, and searched Git’s source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A small server on the same Mac sent scripted replies, and we took their waiting time off. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. The speed grades compare Claude Code and OpenCode only. We haven’t timed Codex CLI yet. When we do, we’ll work out all the scores again.",
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/coding-agents/README.md",
     runs: [
@@ -182,7 +182,6 @@ export const claudeCode: GuideData = {
     ],
     images: [],
   },
-
   feedback: [
     {
       name: "Claude Code",
