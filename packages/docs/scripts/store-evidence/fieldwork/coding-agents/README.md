@@ -14,4 +14,4 @@ Median times:
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results.
 
-Scores: Codex CLI A (100), Claude Code A (99), OpenCode D (48.53, shown rounded). Codex CLI and Claude Code are too close to call the fastest. OpenCode was slower at reading and editing, not at searching; searching was close across all three. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.
+Scores: Codex CLI A (100), Claude Code A (99), OpenCode D (48.53, shown rounded). Codex CLI and Claude Code are too close to name a winner. OpenCode was slower at reading and editing, not at searching; searching was close across all three. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.

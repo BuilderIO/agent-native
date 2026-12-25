@@ -262,7 +262,7 @@ export const opencode: AppGuide = {
     },
   ],
   performance:
-    "**In our scripted terminal test, OpenCode took longer than Claude Code to read and change files. Search was practically a tie.** Reading and editing 40 files took it 13.1 seconds against 4.2, and reading 200 files took 30.1 against 11.1, counting only the apps’ own time. Finding 100 phrases took it 4.9 seconds against 4.8. No AI model ran, and a model’s thinking time would come on top.",
+    "**In our scripted terminal test, OpenCode took much longer than Claude Code and Codex CLI to read and change files. Searching was close across all three.** Reading and editing 40 files took OpenCode 13.1 seconds and the other two 4.2 each, counting only the apps’ own time. Reading 200 files took 30.1 seconds against 11.1 for each of the others. Finding 100 phrases took OpenCode 4.9 seconds, Claude Code 4.8 and Codex CLI 4.5. No AI model ran, and a model’s thinking time would come on top.",
   compatibility: {
     heading: "Does your Claude Code setup work in OpenCode?",
     body: "Your project files stay where they are. OpenCode’s guide says it reads CLAUDE.md unless the same folder has an AGENTS.md file, and it can find skills in your .claude folder. **Connecting through Claude Agent is different.** That mode skips your Claude Code settings, instructions and skills. Check your permissions in OpenCode before you let it change anything.",

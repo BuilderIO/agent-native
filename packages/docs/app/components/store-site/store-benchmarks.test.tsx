@@ -612,6 +612,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
     ["GridCraft", "29.0"],
+    // oracle-change: The December 25 test timed Codex CLI for the first time.
+    ["Codex CLI", "100.0"],
     ["LibreOffice Calc", "77.0"],
     // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
     ["DbGate", "100.0"],

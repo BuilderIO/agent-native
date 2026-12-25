@@ -132,6 +132,7 @@ export const claudeCode: GuideData = {
   gridIntro:
     "**All three apps support project instructions, permissions, skills and helper agents.** Claude Code and OpenCode describe limits on what each can undo, and Codex CLI has no undo for file edits. OpenCode supports more model providers. Anthropic can run Claude Code’s scheduled jobs while your computer is off, and Codex CLI can open a session on Codex Cloud.",
   trial: {
+    fullGroup: true,
     summary:
       "We timed three jobs in a terminal with scripted replies. Median times, Codex CLI, Claude Code and OpenCode: 4.2, 4.2 and 13.1 seconds to read and edit 40 files, 11.1, 11.1 and 30.1 to read 200 files, and 4.5, 4.8 and 4.9 to search for 100 phrases. Codex CLI and Claude Code were too close to call, and searching was close across all three.",
     method:
