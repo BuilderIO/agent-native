@@ -1,5 +1,5 @@
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 
 import { pictureCredit } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
@@ -19,23 +19,28 @@ export const publisherScreenshot = "Publisher image"; // i18n-ignore: English co
  * grows too tall goes back to normal flow instead of sticking clipped.
  */
 export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
-  const ref = useRef<T | null>(null);
+  const [el, setEl] = useState<T | null>(null);
   const [fits, setFits] = useState(false);
   useEffect(() => {
-    const el = ref.current;
     if (!el) return;
-    const update = () =>
-      setFits(el.offsetHeight + offset <= window.innerHeight);
+    const measure = () => el.offsetHeight + offset <= window.innerHeight;
+    const update = () => setFits(measure());
+    // A taller slide mid-scroll must not unstick and jump the picture away:
+    // size changes only latch on, window resizes recompute.
+    const latch = () => setFits((prev) => prev || measure());
     update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(latch);
+      observer.observe(el);
+    }
     window.addEventListener("resize", update);
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
       window.removeEventListener("resize", update);
     };
-  }, [offset]);
-  return { ref, fits };
+  }, [el, offset]);
+  return { ref: setEl, fits };
 }
 
 /**
