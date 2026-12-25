@@ -149,7 +149,7 @@ export const premierePro: GuideData = {
           "#scoring",
           "https://forum.shotcut.org/t/view-subtitles/45312",
         ],
-        note: "We imported and exported subtitles in Premiere. A script imported two captions into FilmCraft 0.21.1’s web edition and saved both in a new SRT file. The pictures show the film’s own subtitles.",
+        note: "Premiere and FilmCraft’s web edition can import and save SRT files. In the standalone FilmCraft Mac app, corrections stayed editable after reopening the project. The pictures show the film’s own subtitles.",
       },
       {
         id: "exchange",

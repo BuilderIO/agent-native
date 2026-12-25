@@ -6,7 +6,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
   lead: "It’s one thing to leave Premiere Pro after a final cut and another to leave halfway through a client’s revisions. How much of your edit can you take to Kdenlive, FilmCraft or Shotcut, and what will you have to rebuild?",
   overview:
-    "**Keep Premiere Pro if a client needs an editable Premiere project back.** For new work, Kdenlive’s manual shows how to cut between cameras as an interview plays. FilmCraft puts the source and your edit side by side as Premiere does. Shotcut lets you switch between them in one viewer.",
+    "Kdenlive’s manual shows how to cut between camera angles as an interview plays. FilmCraft puts the source and your edit side by side, much like Premiere. Shotcut uses one viewer for both. An unfinished Premiere cut is harder to bring across. Expect to repair it in Kdenlive or FilmCraft and rebuild it in Shotcut.",
   original: {
     intro:
       "Premiere Pro is Adobe’s subscription video editor for Mac and Windows.",
@@ -229,7 +229,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "Plan to rebuild them. When FilmCraft’s command-line tool opened a short film we exported from Kdenlive as OpenTimelineIO, the cuts and music came through, but the titles were missing. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips.",
+            a: "Plan to rebuild them. FilmCraft’s command-line tool kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -307,7 +307,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         good: [
           "**Trim from the keyboard.** FilmCraft’s manual lists Q and W for ripple trims and a monitor that shows both sides of the cut.",
           "**Ride the music under a voice.** The makers describe a mixer that records fader moves during playback so you can adjust them later.",
-          "**Keep the words with the video.** In FilmCraft 0.21.1’s web edition, a script burned two captions into a ten-second clip. Both the MP4 and the MOV showed the words and played both test tones.",
+          "**Keep captions visible without a separate file.** FilmCraft’s web edition can burn subtitles into the picture. Our MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [
           "**Bring your own captions.** FilmCraft 0.21.1 can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
@@ -444,7 +444,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "No. On Linux, the three Premiere Pro projects we tried didn’t open, and Shotcut’s code has no importer for them. If you just need to trim a finished movie, open the exported video. The original tracks won’t be separate.",
+            a: "No. Shotcut on Linux couldn’t open our Premiere projects, and its code has no importer for them. You can trim an exported movie, but you won’t have separate tracks.",
             sources: [
               [
                 "Shotcut’s supported formats",
@@ -476,7 +476,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Premiere projects open?",
-    body: "**We found no documented way to open a Premiere project file in the current releases of these three.** For Kdenlive, the format to try is OpenTimelineIO. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them, and the other three only failed back in Premiere, where their shots were smaller. FilmCraft 0.21.1 lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. For Shotcut, plan to start with the original footage or a finished video.\n\n**Keep a reference movie and the original media.** When FilmCraft’s command-line tool opened a short film from Kdenlive, the clips and music came through, but the titles were missing and three transitions became crossfades. Kdenlive had left the color adjustments out of the OpenTimelineIO file.\n\n**If a client expects a Premiere project back, finish it in Premiere.** Even before you switch editors, a timeline export can lose work. When we used FilmCraft’s command-line tool to export and reopen one of its own edits, both Final Cut Pro 7 XML and AAF lost the title. AAF also lost the speed change, zoom and color adjustments.",
+    body: "**A Premiere project and an exported timeline are different files.** We found no documented way to open a native .prproj file in the current releases of these three. Save a reference movie and the original media so you can spot missing titles, changes in framing and clips that start in the wrong place.\n\n**Kdenlive** can import an OpenTimelineIO sequence. Most of ours already looked wrong when they opened. Even the ones that looked right came back to Premiere with smaller pictures after a minor edit.\n\n**FilmCraft** lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. Its web edition opened our Premiere timeline exports but couldn’t link the footage. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.\n\n**Shotcut** can trim a finished movie. To work on individual shots again, plan to rebuild the edit from your source footage.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
