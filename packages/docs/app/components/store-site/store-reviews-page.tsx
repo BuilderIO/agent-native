@@ -14,7 +14,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { PictureCredit } from "./store-picture-credit";
 import { reviewLinkLabel } from "./store-review-data";
 import { useStorePath } from "./store-site-flag";
-import { AppIcon, FeatureCard, smallerCopies } from "./store-tiles";
+import { AppIcon, FeatureCard } from "./store-tiles";
 
 const title =
   "m-0 text-balance text-[clamp(2rem,4vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.04em] [overflow-wrap:anywhere]";
@@ -105,9 +105,6 @@ export function StoreReviewsPage() {
                   icon={listed && <AppIcon app={listed} size={96} />}
                   video={clip}
                   {...(shot && { dimensions: shot })}
-                  srcSet={
-                    clip ? smallerCopies(clip.poster, clip.width) : undefined
-                  }
                   eager={index < 2}
                   badge={
                     listed && image ? (

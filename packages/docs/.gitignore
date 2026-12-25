@@ -22,4 +22,5 @@ todos.json
 
 public/source-index.json
 public/docs-source-index.json
+/public/store-preview/small/
 /public/store-preview/social/

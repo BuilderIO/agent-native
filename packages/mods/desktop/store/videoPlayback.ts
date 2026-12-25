@@ -26,6 +26,7 @@ export function attachVideo(
   let disposed = false;
   let loadingSource = false;
   let retry: number | undefined;
+  let settle: number | undefined;
   let retried = false;
   // With reduced motion or data saving on, nothing loads until someone presses
   // play, so the control stays on show.
@@ -91,15 +92,21 @@ export function attachVideo(
     }
   }
   const loading = new IntersectionObserver(
-    ([entry]) => {
-      near = !!entry?.isIntersecting;
-      sync();
+    (entries) => {
+      window.clearTimeout(settle);
+      near = false;
+      if (!entries.at(-1)?.isIntersecting) return;
+      // A quick scroll past a clip shouldn't download it.
+      settle = window.setTimeout(() => {
+        near = true;
+        sync();
+      }, 200);
     },
     { rootMargin: "180px" },
   );
   const playing = new IntersectionObserver(
-    ([entry]) => {
-      visible = !!entry && entry.intersectionRatio > 0;
+    (entries) => {
+      visible = (entries.at(-1)?.intersectionRatio ?? 0) > 0;
       sync();
     },
     { threshold: [0, 0.001] },
@@ -108,7 +115,8 @@ export function attachVideo(
     event.preventDefault();
     event.stopPropagation();
     stopped = !video.paused;
-    if (!stopped) chosen = true;
+    // Pressing play skips the wait for a clip that just came into view.
+    if (!stopped) chosen = near = true;
     sync();
   };
   const show = () => {
@@ -154,6 +162,7 @@ export function attachVideo(
     disposed = true;
     ready();
     window.clearTimeout(retry);
+    window.clearTimeout(settle);
     loading.disconnect();
     playing.disconnect();
     for (const source of changes) source?.removeEventListener("change", limit);

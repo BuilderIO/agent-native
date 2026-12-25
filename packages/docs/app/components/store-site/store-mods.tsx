@@ -58,8 +58,12 @@ import {
   promoGrid,
   rowGrid,
   Shelf,
+  StoreScreenshot,
 } from "./store-tiles";
 import { StoreVideo } from "./store-video";
+
+const reviewModSizes =
+  "(min-width: 1024px) 290px, (min-width: 640px) 48vw, 92vw";
 
 const t3 = apps.find((app) => app.id === "t3");
 
@@ -241,15 +245,18 @@ export function ModPreviewLink({
 
 export function ModPreview({
   mod,
+  sizes,
   children,
 }: {
   mod: Mod;
+  /** How wide the preview is on the page. */
+  sizes: string;
   children: ReactNode;
 }) {
   const clip = modVideo(mod);
   const poster = modCardPoster(mod);
   return clip && poster ? (
-    <StoreVideo clip={clip} poster={poster} alt="" />
+    <StoreVideo clip={clip} poster={poster} sizes={sizes} alt="" />
   ) : (
     <span className="relative block">
       {children}
@@ -285,13 +292,12 @@ export function ModRows({
     >
       {thumbnails && modImage(mod) ? (
         <span className="block w-[32%] max-w-40 shrink-0 rounded-lg">
-          <ModPreview mod={mod}>
-            <img
-              loading="lazy"
-              decoding="async"
-              width={160}
-              height={100}
-              className="w-full rounded-lg object-contain"
+          <ModPreview mod={mod} sizes="160px">
+            <StoreScreenshot
+              hero={false}
+              sizes="160px"
+              width={"width" in mod ? mod.width : undefined}
+              className="aspect-[8/5] w-full rounded-lg object-contain"
               src={modImage(mod)}
               alt=""
             />
@@ -657,11 +663,11 @@ export function ReviewMods({ appId }: { appId: string }) {
             className="grid min-w-0 scroll-mt-32 items-center gap-4 sm:grid-cols-2 sm:gap-6"
           >
             <div className="relative rounded-[10px]">
-              <ModPreview mod={mod}>
+              <ModPreview mod={mod} sizes={reviewModSizes}>
                 {modImage(mod) && "width" in mod ? (
-                  <img
-                    loading="lazy"
-                    decoding="async"
+                  <StoreScreenshot
+                    hero={false}
+                    sizes={reviewModSizes}
                     width={mod.width}
                     height={mod.height}
                     src={modImage(mod)}
