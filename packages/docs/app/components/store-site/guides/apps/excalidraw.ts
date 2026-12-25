@@ -1,4 +1,4 @@
-import { clipSlide, excalidrawStroke } from "../clips";
+import { clipSlide, excalidrawPlan, excalidrawStroke } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -197,6 +197,24 @@ export const excalidraw: AppGuide = {
         },
         ".",
       ],
+    },
+    {
+      kind: "story",
+      id: "arrows-stay-attached",
+      heading: "Can I rearrange a plan without redrawing its arrows?",
+      blocks: [
+        {
+          text: [
+            "**Yes - the arrows stay attached.** In the clip, a made-up launch plan’s Build box is dragged to the right and back, and its arrows stay attached.",
+          ],
+        },
+        {
+          text: [
+            "**Falls short:** This covers moving a box on the board. Whether an exported PNG or SVG reopens for editing wasn’t checked, so send the drawing file itself to a teammate who needs to change it.",
+          ],
+        },
+      ],
+      clip: excalidrawPlan,
     },
   ],
   notes: {
