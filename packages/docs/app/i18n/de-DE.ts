@@ -1439,7 +1439,7 @@ const deDE = {
   feedback: {
     label: "Rückmeldung",
     placeholder: "Sag uns, wie diese Dokumentation besser werden kann.",
-    title: "Was Nutzer über {{name}}",
+    title: "Was Nutzer über {{name}} sagen",
     quotes: "In ihren Worten",
     from: "Von {{sources}}",
     sourcesMethod: "Methodik und Quellen",
@@ -1458,7 +1458,7 @@ const deDE = {
     noReports:
       "In den öffentlichen Foren, die wir geprüft haben, fanden wir keine Nutzerberichte, die wir zählen konnten.",
     fewReports:
-      "Für eine Benotung werden {{reportsNeeded}} Nutzerberichte benötigt.",
+      "Für eine Bewertung werden {{reportsNeeded}} Nutzerberichte benötigt.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native Demo für visuelle Planung",
