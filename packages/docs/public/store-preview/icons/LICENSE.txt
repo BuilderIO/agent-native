@@ -181,7 +181,7 @@ AGPL-3.0, resized. Identifies Ente Photos in our comparison.
 https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/desktop/build/icon.png
 
 iterm2.png
-GPL v2 or later, effectively GPL v3 (repo COPYING at 156c65f7cf6bbf9cda886673313d3c14214c5777), resized. Identifies iTerm2 in our comparison.
+GPL v2 or later, effectively GPL v3 (repo COPYING at 156c65f7cf6bbf9cda886673313d3c14214c5777), resized and set on a white tile. Identifies iTerm2 in our comparison.
 https://github.com/gnachman/iTerm2/blob/156c65f7cf6bbf9cda886673313d3c14214c5777/images/AppIcon.png
 
 zettlr.png is not covered by the MIT license above. Zettlr is a registered
