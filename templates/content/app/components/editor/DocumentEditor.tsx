@@ -1711,10 +1711,17 @@ export function ownConfirmedContentBase(args: {
 // generation instead of rejecting the second as a reused attempt. Page
 // recovery keeps checking the earlier ID too, as long as that copy sent
 // everything the new one does.
+export type AcceptedAuthoredIntent = {
+  baseRevision: string;
+  editGeneration: number;
+  candidateContent: string;
+};
+
 export function adoptOwnConfirmedBases(
   options: DocumentSaveOptions,
   content: string,
   ownBase: (captured: DocumentContentBase) => ContentSaveWatermark | null,
+  priorAcceptedIntent: AcceptedAuthoredIntent | null = null,
 ): DocumentSaveOptions {
   const ownContentBase = options.contentBase && ownBase(options.contentBase);
   // The keepalive copy leaves out a body that matches its captured base, so
@@ -1732,19 +1739,38 @@ export function adoptOwnConfirmedBases(
       updatedAt: null,
       revision: intent.baseRevision,
     });
-  if (!ownContentBase && !ownIntentBase) return options;
+  const adoptedPriorIntent =
+    !ownIntentBase &&
+    intent &&
+    intent.baseRevision &&
+    priorAcceptedIntent &&
+    priorAcceptedIntent.baseRevision === intent.baseRevision &&
+    priorAcceptedIntent.editGeneration < intent.editGeneration &&
+    priorAcceptedIntent.editGeneration > (intent.priorEditGeneration ?? -1)
+      ? priorAcceptedIntent
+      : null;
+  if (!ownContentBase && !ownIntentBase && !adoptedPriorIntent) return options;
   return {
     ...options,
     ...(ownContentBase ? { contentBase: { ...ownContentBase } } : {}),
     ...(intent && ownIntentBase
       ? {
           authoredContentIntent: {
-            ...intent,
+            editGeneration: intent.editGeneration,
             baseRevision: ownIntentBase.revision,
             baseContent: ownIntentBase.content,
+            candidateContent: intent.candidateContent,
           },
         }
-      : {}),
+      : intent && adoptedPriorIntent
+        ? {
+            authoredContentIntent: {
+              ...intent,
+              priorCandidateContent: adoptedPriorIntent.candidateContent,
+              priorEditGeneration: adoptedPriorIntent.editGeneration,
+            },
+          }
+        : {}),
     ...(options.saveAttemptId
       ? {
           saveAttemptId: crypto.randomUUID(),
@@ -2712,6 +2738,8 @@ type AuthoredContentIntent = {
   baseRevision?: string;
   baseContent: string;
   candidateContent: string;
+  priorCandidateContent?: string;
+  priorEditGeneration?: number;
 };
 
 type DocumentUpdates = {
@@ -4200,6 +4228,9 @@ function PageEditorSessionBody({
   const editorEditGenerationRef = useRef(0);
   const confirmedEditGenerationRef = useRef(0);
   const authoredContentIntentRef = useRef<AuthoredContentIntent | null>(null);
+  const lastAcceptedAuthoredIntentRef = useRef<AcceptedAuthoredIntent | null>(
+    null,
+  );
   const authoredContentBaseRef = useRef(createAuthoredContentBase());
   const authoredContentBase = useCallback(
     () => authoredContentBaseRef.current.base(lastSavedContentRef.current),
@@ -4510,6 +4541,18 @@ function PageEditorSessionBody({
                   authoredBaseRevision: authored.baseRevision,
                   authoredBaseContent: authored.baseContent,
                   authoredCandidateContent: authored.candidateContent,
+                  ...(authored.priorCandidateContent !== undefined
+                    ? {
+                        priorAuthoredCandidateContent:
+                          authored.priorCandidateContent,
+                      }
+                    : {}),
+                  ...(authored.priorEditGeneration !== undefined
+                    ? {
+                        priorAuthoredEditGeneration:
+                          authored.priorEditGeneration,
+                      }
+                    : {}),
                 }
               : {}),
           },
@@ -4750,6 +4793,7 @@ function PageEditorSessionBody({
       historySessionRef.current.reset();
       ownContentSaveLineageRef.current.clear();
       authoredContentBaseRef.current.reset();
+      lastAcceptedAuthoredIntentRef.current = null;
       unansweredTitleRef.current = null;
       prevDocIdRef.current = documentId;
       isInitializedRef.current = false;
@@ -5115,6 +5159,20 @@ function PageEditorSessionBody({
                       options.authoredContentIntent.baseContent,
                     authoredCandidateContent:
                       options.authoredContentIntent.candidateContent,
+                    ...(options.authoredContentIntent.priorCandidateContent !==
+                    undefined
+                      ? {
+                          priorAuthoredCandidateContent:
+                            options.authoredContentIntent.priorCandidateContent,
+                        }
+                      : {}),
+                    ...(options.authoredContentIntent.priorEditGeneration !==
+                    undefined
+                      ? {
+                          priorAuthoredEditGeneration:
+                            options.authoredContentIntent.priorEditGeneration,
+                        }
+                      : {}),
                   }
                 : {}),
               editorSnapshotTitle: options.editorSnapshotTitle,
@@ -5617,13 +5675,17 @@ function PageEditorSessionBody({
         serverUpdatedAt: documentUpdatedAtRef.current,
         lastSaved: lastSavedContentRef.current,
       });
-      const adopted = adoptOwnConfirmedBases(options, content, (captured) =>
-        ownConfirmedContentBase({
-          captured,
-          latest: lastSavedContentRef.current,
-          lineage: ownContentSaveLineageRef.current,
-          editGeneration: editorEditGeneration,
-        }),
+      const adopted = adoptOwnConfirmedBases(
+        options,
+        content,
+        (captured) =>
+          ownConfirmedContentBase({
+            captured,
+            latest: lastSavedContentRef.current,
+            lineage: ownContentSaveLineageRef.current,
+            editGeneration: editorEditGeneration,
+          }),
+        lastAcceptedAuthoredIntentRef.current,
       );
       // Page recovery looks up the journaled attempt ID, so record a minted
       // replacement before any branch below can send it.
@@ -5821,6 +5883,7 @@ function PageEditorSessionBody({
           return { contentPersisted: false, outcome: "abandoned" };
         }
         if (result.status === "preservation") {
+          lastAcceptedAuthoredIntentRef.current = null;
           toast.error(t("editor.pageSaveBeforeNavigationFailed"));
           return {
             contentPersisted: false,
@@ -5854,6 +5917,7 @@ function PageEditorSessionBody({
           };
         }
         if (result.status === "displaced-preserved") {
+          lastAcceptedAuthoredIntentRef.current = null;
           // The server kept another writer's version of a block this typing
           // changed too and filed the typing in History. The editor still
           // holds it: the page says so and lets the person choose what the
@@ -5874,6 +5938,7 @@ function PageEditorSessionBody({
           };
         }
         if (result.status === "displaced") {
+          lastAcceptedAuthoredIntentRef.current = null;
           const adopted = await retainThenAdoptDisplacedWinner({
             ownerVersion: contentEditVersion,
             currentVersion: () => contentEditVersionRef.current,
@@ -5920,6 +5985,9 @@ function PageEditorSessionBody({
         isDocumentUpdatePreservationRequired(saved) ||
         isDocumentUpdateDisplacedPreserved(saved)
       ) {
+        if (!isDocumentUpdateSuperseded(saved)) {
+          lastAcceptedAuthoredIntentRef.current = null;
+        }
         return { contentPersisted: false };
       }
       const savedAt = saved?.updatedAt ?? new Date().toISOString();
@@ -5960,6 +6028,30 @@ function PageEditorSessionBody({
         );
         if (order === null || order >= 0) {
           const sentIntent = options.authoredContentIntent;
+          const savedMeta = saved as Document & {
+            bodyIntentOutcome?: { status?: string };
+            browserSaveAttempt?: { bodySave?: { status?: string } };
+          };
+          if (
+            !adoptedDisplacedWinner &&
+            sentIntent?.baseRevision &&
+            savedMeta.browserSaveAttempt?.bodySave?.status !== "live_copy" &&
+            (savedMeta.bodyIntentOutcome?.status === "applied" ||
+              saved.content === sentIntent.candidateContent)
+          ) {
+            const previousAccepted = lastAcceptedAuthoredIntentRef.current;
+            if (
+              !previousAccepted ||
+              previousAccepted.baseRevision !== sentIntent.baseRevision ||
+              sentIntent.editGeneration >= previousAccepted.editGeneration
+            ) {
+              lastAcceptedAuthoredIntentRef.current = {
+                baseRevision: sentIntent.baseRevision,
+                editGeneration: sentIntent.editGeneration,
+                candidateContent: sentIntent.candidateContent,
+              };
+            }
+          }
           authoredContentBaseRef.current.saved({
             saved,
             sentContent: options.editorSnapshotContent,
@@ -7114,6 +7206,20 @@ function PageEditorSessionBody({
                     pending.authoredContentIntent.baseContent,
                   authoredCandidateContent:
                     pending.authoredContentIntent.candidateContent,
+                  ...(pending.authoredContentIntent.priorCandidateContent !==
+                  undefined
+                    ? {
+                        priorAuthoredCandidateContent:
+                          pending.authoredContentIntent.priorCandidateContent,
+                      }
+                    : {}),
+                  ...(pending.authoredContentIntent.priorEditGeneration !==
+                  undefined
+                    ? {
+                        priorAuthoredEditGeneration:
+                          pending.authoredContentIntent.priorEditGeneration,
+                      }
+                    : {}),
                 }
               : {}),
             ...updates,
@@ -9272,11 +9378,25 @@ function PageEditorSessionBody({
       contentEditVersionRef.current += 1;
       editorEditGenerationRef.current += 1;
       const authoredBase = authoredContentBase();
+      const priorAccepted = lastAcceptedAuthoredIntentRef.current;
+      const matchingPrior =
+        authoredBase.revision &&
+        priorAccepted &&
+        priorAccepted.baseRevision === authoredBase.revision &&
+        priorAccepted.editGeneration < editorEditGenerationRef.current
+          ? priorAccepted
+          : null;
       authoredContentIntentRef.current = {
         editGeneration: editorEditGenerationRef.current,
         baseRevision: authoredBase.revision,
         baseContent: authoredBase.content,
         candidateContent: newContent,
+        ...(matchingPrior
+          ? {
+              priorCandidateContent: matchingPrior.candidateContent,
+              priorEditGeneration: matchingPrior.editGeneration,
+            }
+          : {}),
       };
       localContentRef.current = newContent;
       publishEditorSaveStateRef.current();

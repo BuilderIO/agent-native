@@ -14,6 +14,106 @@ import { docToNfm, nfmToDoc, type PMNode } from "./nfm.js";
 export interface PriorDocumentBodyIntent extends CommittedDocumentBodyIntent {
   affectedBlockIndexes: number[];
   canonicalChanged: boolean;
+  candidateHash?: string | null;
+  displacedCheckpointId?: string | null;
+}
+
+export interface VerifiedPriorSameWriterCandidate {
+  /** Exact authoredCandidateContent from this writer's previous accepted save on the same base. */
+  content: string;
+  /** Generation of that prior save (strictly less than incoming.generation). */
+  generation: number;
+  /** Revision at which that prior save committed (after incoming.authoredBaseRevision). */
+  committedRevision: number;
+}
+
+export function verifyPriorSameWriterCandidate(args: {
+  priorIntents: readonly PriorDocumentBodyIntent[];
+  incoming: DocumentBodyIntent;
+  currentRevision: number;
+  priorCandidateContent: string | undefined;
+  priorCandidateHash: string | undefined;
+  priorEditGeneration: number | undefined;
+}): VerifiedPriorSameWriterCandidate | undefined {
+  const {
+    priorIntents,
+    incoming,
+    currentRevision,
+    priorCandidateContent,
+    priorCandidateHash,
+    priorEditGeneration,
+  } = args;
+  if (
+    priorCandidateContent === undefined ||
+    priorCandidateHash === undefined ||
+    incoming.generation === undefined ||
+    currentRevision <= incoming.authoredBaseRevision
+  ) {
+    return undefined;
+  }
+  // Only browser sessions carry a monotonic generation per tab; agent calls
+  // share `${scope}:edit-document` without a generation and must never chain.
+  if (!incoming.writerId.startsWith("browser:")) {
+    return undefined;
+  }
+  const incomingGeneration = incoming.generation;
+  const sameWriter = priorIntents.filter(
+    (intent) =>
+      intent.writerId === incoming.writerId &&
+      intent.committedRevision > incoming.authoredBaseRevision &&
+      intent.committedRevision <= currentRevision,
+  );
+  if (!sameWriter.length) return undefined;
+  if (
+    sameWriter.some(
+      (intent) =>
+        intent.generation === undefined ||
+        intent.generation >= incomingGeneration,
+    )
+  ) {
+    return undefined;
+  }
+  let latest = sameWriter[0];
+  if (!latest) return undefined;
+  for (const intent of sameWriter) {
+    if (
+      intent.committedRevision > latest.committedRevision ||
+      (intent.committedRevision === latest.committedRevision &&
+        (intent.generation ?? -1) > (latest.generation ?? -1))
+    ) {
+      latest = intent;
+    }
+  }
+  if (latest.generation === undefined) return undefined;
+  if (
+    sameWriter.some(
+      (intent) => (intent.generation ?? -1) > (latest.generation ?? -1),
+    )
+  ) {
+    return undefined;
+  }
+  if (latest.authoredBaseRevision !== incoming.authoredBaseRevision) {
+    return undefined;
+  }
+  if (
+    priorEditGeneration !== undefined &&
+    latest.generation !== priorEditGeneration
+  ) {
+    return undefined;
+  }
+  // Only trust a prior save that landed in full on the page (never displaced,
+  // partially merged, or preserved only to History).
+  if (latest.displacedCheckpointId) {
+    return undefined;
+  }
+  if (!latest.candidateHash || latest.candidateHash !== priorCandidateHash) {
+    return undefined;
+  }
+  return {
+    content: priorCandidateContent,
+    generation: latest.generation,
+    committedRevision: latest.committedRevision,
+  };
 }
 
 export type DocumentIntentMerge =
@@ -526,6 +626,83 @@ function mergePlainParagraph(
   };
 }
 
+function mergePlainParagraphFromPrior(
+  base: PMNode,
+  prior: PMNode,
+  candidate: PMNode,
+  current: PMNode,
+  incomingWins: boolean,
+): { block: PMNode; displaced: boolean } | null {
+  const original = plainParagraphText(base);
+  const before = plainParagraphText(prior);
+  const desired = plainParagraphText(candidate);
+  const existing = plainParagraphText(current);
+  if (
+    original === null ||
+    before === null ||
+    desired === null ||
+    existing === null
+  ) {
+    return null;
+  }
+  const priorEditsInPrior = textHunks(before, original);
+  const incomingHunks = textHunks(before, desired);
+  const currentHunks = textHunks(before, existing);
+  let displaced = false;
+  const acceptedCurrent = new Set(currentHunks);
+  const acceptedIncoming: TextHunk[] = [];
+  for (const hunk of incomingHunks) {
+    const overlaps = currentHunks.filter((other) =>
+      textHunksOverlap(hunk, other),
+    );
+    const held =
+      overlaps.length === 1 && overlaps[0]
+        ? heldInsertion(hunk, overlaps[0])
+        : null;
+    if (held) {
+      if (held === hunk && overlaps[0]) {
+        acceptedCurrent.delete(overlaps[0]);
+        acceptedIncoming.push(hunk);
+      }
+    } else if (!overlaps.length) {
+      // If another writer modified or deleted a span that this tab typed in
+      // its previous save, and this new edit touches or extends that same
+      // span, treat it as a real conflict rather than silently attaching text
+      // to their rewrite.
+      const touchesModifiedPriorEdit = priorEditsInPrior.some(
+        (priorEdit) =>
+          priorEdit.from <= hunk.to &&
+          hunk.from <= priorEdit.to &&
+          currentHunks.some((other) => textHunksOverlap(other, priorEdit)),
+      );
+      if (touchesModifiedPriorEdit) {
+        displaced = true;
+      } else {
+        acceptedIncoming.push(hunk);
+      }
+    } else if (incomingWins) {
+      for (const other of overlaps) acceptedCurrent.delete(other);
+      acceptedIncoming.push(hunk);
+    } else {
+      displaced = true;
+    }
+  }
+  const all = [...acceptedCurrent, ...acceptedIncoming].sort(
+    (left, right) => right.from - left.from || right.to - left.to,
+  );
+  let merged = before;
+  for (const hunk of all) {
+    merged = `${merged.slice(0, hunk.from)}${hunk.insert}${merged.slice(hunk.to)}`;
+  }
+  const { content: _priorContent, ...priorRest } = prior;
+  return {
+    block: merged
+      ? { ...priorRest, content: [{ type: "text", text: merged }] }
+      : priorRest,
+    displaced,
+  };
+}
+
 /** The blocks `after` changed from `before`; none when the structure changed. */
 export function changedBlocksBetween(before: string, after: string): number[] {
   if (before === after) return [];
@@ -545,6 +722,7 @@ export function mergeDocumentBodyIntents(args: {
   currentRevision: number;
   incoming: DocumentBodyIntent;
   priorIntents: PriorDocumentBodyIntent[];
+  priorSameWriterCandidate?: VerifiedPriorSameWriterCandidate;
 }): DocumentIntentMerge {
   if (
     args.currentRevision === args.incoming.authoredBaseRevision &&
@@ -596,7 +774,94 @@ export function mergeDocumentBodyIntents(args: {
   const baseKeys = base.map(stableBlock);
   const candidateKeys = candidate.map(stableBlock);
   const currentKeys = current.map(stableBlock);
-  const baseText = comparableText(baseContent, base);
+
+  // Only activate a verified prior same-writer candidate when the intent log,
+  // generation ordering, and block structure all align with zero ambiguity.
+  const eligiblePriorBlocks = (() => {
+    const prior = args.priorSameWriterCandidate;
+    if (!prior || args.incoming.generation === undefined) return null;
+    if (
+      prior.generation >= args.incoming.generation ||
+      prior.committedRevision <= args.incoming.authoredBaseRevision ||
+      prior.committedRevision > args.currentRevision
+    ) {
+      return null;
+    }
+    const sameWriter = args.priorIntents.filter(
+      (intent) =>
+        intent.writerId === args.incoming.writerId &&
+        intent.committedRevision > args.incoming.authoredBaseRevision &&
+        intent.committedRevision <= args.currentRevision,
+    );
+    if (!sameWriter.length) return null;
+    if (
+      sameWriter.some(
+        (intent) =>
+          intent.generation === undefined ||
+          intent.generation >= (args.incoming.generation as number),
+      )
+    ) {
+      return null;
+    }
+    let latest = sameWriter[0];
+    if (!latest) return null;
+    for (const intent of sameWriter) {
+      if (
+        intent.committedRevision > latest.committedRevision ||
+        (intent.committedRevision === latest.committedRevision &&
+          (intent.generation ?? -1) > (latest.generation ?? -1))
+      ) {
+        latest = intent;
+      }
+    }
+    if (
+      latest.generation !== prior.generation ||
+      latest.committedRevision !== prior.committedRevision ||
+      latest.authoredBaseRevision !== args.incoming.authoredBaseRevision ||
+      latest.displacedCheckpointId ||
+      sameWriter.some(
+        (intent) => (intent.generation ?? -1) > (latest.generation ?? -1),
+      )
+    ) {
+      return null;
+    }
+    const parsed = parseStableBlocks(prior.content);
+    if (
+      !parsed ||
+      parsed.length !== base.length ||
+      parsed.length !== candidate.length ||
+      parsed.length !== current.length
+    ) {
+      return null;
+    }
+    const keys = parsed.map(stableBlock);
+    const priorChanged = keys.flatMap((block, index) =>
+      block !== candidateKeys[index] || block !== currentKeys[index]
+        ? [index]
+        : [],
+    );
+    if (hasAmbiguousIdentity(keys, candidateKeys, currentKeys, priorChanged)) {
+      return null;
+    }
+    const text = comparableText(prior.content, parsed);
+    return { blocks: parsed, keys, text };
+  })();
+
+  if (
+    eligiblePriorBlocks &&
+    args.authoredCandidateContent === args.priorSameWriterCandidate?.content
+  ) {
+    return {
+      status: "resolved",
+      content: args.currentContent,
+      changedBlockIndexes: [],
+      displaced: false,
+    };
+  }
+
+  const baseText = eligiblePriorBlocks
+    ? eligiblePriorBlocks.text
+    : comparableText(baseContent, base);
   const candidateText = comparableText(
     args.authoredCandidateContent,
     candidate,
@@ -655,6 +920,57 @@ export function mergeDocumentBodyIntents(args: {
   const merged = [...current];
   let displaced = false;
   for (const index of changed) {
+    if (eligiblePriorBlocks) {
+      const priorKey = eligiblePriorBlocks.keys[index];
+      const priorBlock = eligiblePriorBlocks.blocks[index];
+      const baseBlock = base[index];
+      const candidateBlock = candidate[index];
+      const currentBlock = current[index];
+      if (!priorBlock || !baseBlock || !candidateBlock || !currentBlock) {
+        return { status: "preservation-required", reason: "structure" };
+      }
+      if (candidateKeys[index] === priorKey) continue;
+      if (
+        currentKeys[index] === priorKey ||
+        currentKeys[index] === candidateKeys[index]
+      ) {
+        merged[index] = candidateBlock;
+        continue;
+      }
+      const touching = committed.filter((intent) =>
+        intent.affectedBlockIndexes.includes(index),
+      );
+      if (!touching.length) {
+        return { status: "preservation-required", reason: "provenance" };
+      }
+      const orders = touching.map((prior) =>
+        compareDocumentBodyIntents(args.incoming, prior),
+      );
+      if (orders.includes("same")) {
+        return { status: "preservation-required", reason: "provenance" };
+      }
+      const incomingWins = orders.every(
+        (order) =>
+          order === "incoming-after" || order === "incoming-concurrent-wins",
+      );
+      const paragraph = mergePlainParagraphFromPrior(
+        baseBlock,
+        priorBlock,
+        candidateBlock,
+        currentBlock,
+        incomingWins,
+      );
+      if (paragraph) {
+        merged[index] = paragraph.block;
+        displaced ||= paragraph.displaced;
+      } else if (incomingWins) {
+        merged[index] = candidateBlock;
+      } else {
+        displaced = true;
+      }
+      continue;
+    }
+
     if (candidateKeys[index] === baseKeys[index]) continue;
     if (
       currentKeys[index] === baseKeys[index] ||

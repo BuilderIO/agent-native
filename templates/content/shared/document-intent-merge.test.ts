@@ -1,9 +1,13 @@
+import { createHash } from "node:crypto";
+
 import { describe, expect, it } from "vitest";
 
 import {
   bodyHoldsChanges,
   mergeBlocksFieldEdits,
   mergeDocumentBodyIntents,
+  verifyPriorSameWriterCandidate,
+  type PriorDocumentBodyIntent,
 } from "./document-intent-merge.js";
 
 const base = "Paragraph one\nParagraph two\nParagraph three";
@@ -1076,6 +1080,553 @@ describe("Blocks field edit merge", () => {
         ? otherParagraph.content.match(/markerFull/g)
         : [],
     ).toHaveLength(1);
+  });
+
+  it("uses verified prior same-writer text to avoid doubling across repeated stale saves, while supporting repeats and shortening", () => {
+    const hash = (value: string) =>
+      `sha256:${createHash("sha256").update(value).digest("hex")}`;
+    const baseText = "Charlie alpha here";
+    const priorIntents: PriorDocumentBodyIntent[] = [
+      {
+        writerId: "mcp:edit-document",
+        operationId: "agent:1",
+        authoredBaseRevision: 0,
+        committedRevision: 1,
+        affectedBlockIndexes: [0],
+        canonicalChanged: true,
+        candidateHash: hash("Charlie AG0k here"),
+        displacedCheckpointId: null,
+      },
+    ];
+    let current = "Charlie AG0k here";
+    let currentRevision = 1;
+    let lastAccepted: { content: string; generation: number } | null = null;
+
+    const saves = [
+      {
+        gen: 1,
+        candidate: "Charlie alpha here U0",
+        expected: "Charlie AG0k here U0",
+      },
+      {
+        gen: 2,
+        candidate: "Charlie alpha here U0 U1x",
+        expected: "Charlie AG0k here U0 U1x",
+      },
+      {
+        gen: 3,
+        candidate: "Charlie alpha here U0 U1xab",
+        expected: "Charlie AG0k here U0 U1xab",
+      },
+      // Exact repeat save is a no-op
+      {
+        gen: 4,
+        candidate: "Charlie alpha here U0 U1xab",
+        expected: "Charlie AG0k here U0 U1xab",
+      },
+      // Deliberate double words stay intact
+      {
+        gen: 5,
+        candidate: "Charlie alpha here U0 U1xab U1xab",
+        expected: "Charlie AG0k here U0 U1xab U1xab",
+      },
+      // Shortening / deleting works cleanly
+      {
+        gen: 6,
+        candidate: "Charlie alpha here U0",
+        expected: "Charlie AG0k here U0",
+      },
+    ];
+
+    for (const save of saves) {
+      const incoming = {
+        writerId: "browser:user@example.test:tab-1",
+        operationId: `tab-1:${save.gen}`,
+        generation: save.gen,
+        authoredBaseRevision: 0,
+      };
+      const verifiedPrior = verifyPriorSameWriterCandidate({
+        priorIntents,
+        incoming,
+        currentRevision,
+        priorCandidateContent: lastAccepted?.content,
+        priorCandidateHash: lastAccepted
+          ? hash(lastAccepted.content)
+          : undefined,
+        priorEditGeneration: lastAccepted?.generation,
+      });
+      const merged = mergeDocumentBodyIntents({
+        authoredBaseContent: baseText,
+        authoredCandidateContent: save.candidate,
+        currentContent: current,
+        currentRevision,
+        incoming,
+        priorIntents: [...priorIntents],
+        ...(verifiedPrior ? { priorSameWriterCandidate: verifiedPrior } : {}),
+      });
+      expect(merged).toMatchObject({
+        status: "resolved",
+        content: save.expected,
+        displaced: false,
+      });
+      if (merged.status === "resolved") {
+        const changed = merged.content !== current;
+        if (changed) {
+          current = merged.content;
+          currentRevision += 1;
+        }
+        priorIntents.push({
+          ...incoming,
+          committedRevision: currentRevision,
+          affectedBlockIndexes: merged.changedBlockIndexes,
+          canonicalChanged: changed,
+          candidateHash: hash(save.candidate),
+          displacedCheckpointId: null,
+        });
+        lastAccepted = { content: save.candidate, generation: save.gen };
+      }
+    }
+  });
+
+  it("preserves single-tab edits, deliberate repeats, emoji, and Chinese without letter-guessing corruption", () => {
+    const hash = (value: string) =>
+      `sha256:${createHash("sha256").update(value).digest("hex")}`;
+    const cases = [
+      {
+        base: "send the draft to Anna",
+        saves: [
+          "send the draft to Anna before",
+          "send the draft to Anna before noon",
+          "please send the draft to Anna before noon",
+          "please send the draft to Anna before noon today",
+        ],
+      },
+      {
+        base: "table 5",
+        saves: [
+          "table 5 5 chairs",
+          "table 5 5 chairs 🎉",
+          "table 5 5 chairs 🎉🎊",
+        ],
+      },
+      {
+        base: "你好 世界",
+        saves: ["你好 世界 草稿", "你好 世界 草稿 草稿", "你好 世界 草稿"],
+      },
+    ];
+
+    for (const testCase of cases) {
+      let current = testCase.base;
+      let rev = 0;
+      const intents: PriorDocumentBodyIntent[] = [];
+      let lastAccepted: { content: string; generation: number } | null = null;
+      testCase.saves.forEach((candidate, idx) => {
+        const gen = idx + 1;
+        const incoming = {
+          writerId: "browser:user@example.test:tab-1",
+          operationId: `tab-1:${gen}`,
+          generation: gen,
+          authoredBaseRevision: 0,
+        };
+        const verifiedPrior = verifyPriorSameWriterCandidate({
+          priorIntents: intents,
+          incoming,
+          currentRevision: rev,
+          priorCandidateContent: lastAccepted?.content,
+          priorCandidateHash: lastAccepted
+            ? hash(lastAccepted.content)
+            : undefined,
+          priorEditGeneration: lastAccepted?.generation,
+        });
+        const merged = mergeDocumentBodyIntents({
+          authoredBaseContent: testCase.base,
+          authoredCandidateContent: candidate,
+          currentContent: current,
+          currentRevision: rev,
+          incoming,
+          priorIntents: [...intents],
+          ...(verifiedPrior ? { priorSameWriterCandidate: verifiedPrior } : {}),
+        });
+        expect(merged).toMatchObject({
+          status: "resolved",
+          content: candidate,
+          displaced: false,
+        });
+        if (merged.status === "resolved") {
+          const changed = merged.content !== current;
+          if (changed) {
+            current = merged.content;
+            rev += 1;
+          }
+          intents.push({
+            ...incoming,
+            committedRevision: rev,
+            affectedBlockIndexes: merged.changedBlockIndexes,
+            canonicalChanged: changed,
+            candidateHash: hash(candidate),
+            displacedCheckpointId: null,
+          });
+          lastAccepted = { content: candidate, generation: gen };
+        }
+      });
+    }
+  });
+
+  it("reports displaced when another writer modified or deleted what this tab typed before", () => {
+    const hash = (value: string) =>
+      `sha256:${createHash("sha256").update(value).digest("hex")}`;
+    const baseText = "Charlie alpha here";
+    const save1 = "Charlie alpha here T1WORD";
+    for (const otherEdited of [
+      "Charlie alpha here OTHERWORD",
+      "Charlie alpha here",
+    ]) {
+      const intents: PriorDocumentBodyIntent[] = [
+        {
+          writerId: "browser:user@example.test:tab-1",
+          operationId: "tab-1:1",
+          generation: 1,
+          authoredBaseRevision: 0,
+          committedRevision: 1,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+          candidateHash: hash(save1),
+          displacedCheckpointId: null,
+        },
+        {
+          writerId: "mcp:edit-document",
+          operationId: "agent:1",
+          authoredBaseRevision: 1,
+          committedRevision: 2,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+          candidateHash: hash(otherEdited),
+          displacedCheckpointId: null,
+        },
+      ];
+      const incoming = {
+        writerId: "browser:user@example.test:tab-1",
+        operationId: "tab-1:2",
+        generation: 2,
+        authoredBaseRevision: 0,
+      };
+      const verifiedPrior = verifyPriorSameWriterCandidate({
+        priorIntents: intents,
+        incoming,
+        currentRevision: 2,
+        priorCandidateContent: save1,
+        priorCandidateHash: hash(save1),
+        priorEditGeneration: 1,
+      });
+      expect(verifiedPrior).toBeDefined();
+      expect(
+        mergeDocumentBodyIntents({
+          authoredBaseContent: baseText,
+          authoredCandidateContent: "Charlie alpha here T1WORDext",
+          currentContent: otherEdited,
+          currentRevision: 2,
+          incoming,
+          priorIntents: intents,
+          ...(verifiedPrior ? { priorSameWriterCandidate: verifiedPrior } : {}),
+        }),
+      ).toMatchObject({
+        status: "resolved",
+        content: otherEdited,
+        displaced: true,
+      });
+    }
+  });
+
+  it("rejects unverified, displaced, agent, out-of-order, or gapped prior candidates", () => {
+    const hash = (value: string) =>
+      `sha256:${createHash("sha256").update(value).digest("hex")}`;
+    const priorContent = "Charlie alpha here U0";
+    const validIntent: PriorDocumentBodyIntent = {
+      writerId: "browser:user@example.test:tab-1",
+      operationId: "tab-1:2",
+      generation: 2,
+      authoredBaseRevision: 0,
+      committedRevision: 2,
+      affectedBlockIndexes: [0],
+      canonicalChanged: true,
+      candidateHash: hash(priorContent),
+      displacedCheckpointId: null,
+    };
+    const baseIncoming = {
+      writerId: "browser:user@example.test:tab-1",
+      operationId: "tab-1:3",
+      generation: 3,
+      authoredBaseRevision: 0,
+    };
+
+    // Valid baseline succeeds
+    expect(
+      verifyPriorSameWriterCandidate({
+        priorIntents: [validIntent],
+        incoming: baseIncoming,
+        currentRevision: 2,
+        priorCandidateContent: priorContent,
+        priorCandidateHash: hash(priorContent),
+        priorEditGeneration: 2,
+      }),
+    ).toEqual({
+      content: priorContent,
+      generation: 2,
+      committedRevision: 2,
+    });
+
+    // Displaced prior save is rejected
+    expect(
+      verifyPriorSameWriterCandidate({
+        priorIntents: [{ ...validIntent, displacedCheckpointId: "cp-1" }],
+        incoming: baseIncoming,
+        currentRevision: 2,
+        priorCandidateContent: priorContent,
+        priorCandidateHash: hash(priorContent),
+        priorEditGeneration: 2,
+      }),
+    ).toBeUndefined();
+
+    // Hash mismatch is rejected
+    expect(
+      verifyPriorSameWriterCandidate({
+        priorIntents: [validIntent],
+        incoming: baseIncoming,
+        currentRevision: 2,
+        priorCandidateContent: priorContent,
+        priorCandidateHash: hash("tampered"),
+        priorEditGeneration: 2,
+      }),
+    ).toBeUndefined();
+
+    // Two agent runs sharing `${scope}:edit-document` never chain
+    const { generation: _agentGen, ...agentIntentBase } = validIntent;
+    expect(
+      verifyPriorSameWriterCandidate({
+        priorIntents: [
+          {
+            ...agentIntentBase,
+            writerId: "mcp:edit-document",
+          },
+        ],
+        incoming: {
+          writerId: "mcp:edit-document",
+          operationId: "agent:3",
+          authoredBaseRevision: 0,
+        },
+        currentRevision: 2,
+        priorCandidateContent: priorContent,
+        priorCandidateHash: hash(priorContent),
+        priorEditGeneration: undefined,
+      }),
+    ).toBeUndefined();
+
+    // Generation hole is rejected
+    expect(
+      verifyPriorSameWriterCandidate({
+        priorIntents: [validIntent],
+        incoming: baseIncoming,
+        currentRevision: 2,
+        priorCandidateContent: priorContent,
+        priorCandidateHash: hash(priorContent),
+        priorEditGeneration: 1,
+      }),
+    ).toBeUndefined();
+
+    // Out-of-order / late generation is rejected
+    expect(
+      verifyPriorSameWriterCandidate({
+        priorIntents: [validIntent],
+        incoming: { ...baseIncoming, operationId: "tab-1:1", generation: 1 },
+        currentRevision: 2,
+        priorCandidateContent: priorContent,
+        priorCandidateHash: hash(priorContent),
+        priorEditGeneration: 2,
+      }),
+    ).toBeUndefined();
+
+    // Different authored base revision is rejected
+    expect(
+      verifyPriorSameWriterCandidate({
+        priorIntents: [{ ...validIntent, authoredBaseRevision: 1 }],
+        incoming: baseIncoming,
+        currentRevision: 2,
+        priorCandidateContent: priorContent,
+        priorCandidateHash: hash(priorContent),
+        priorEditGeneration: 2,
+      }),
+    ).toBeUndefined();
+  });
+
+  it("matches or improves on main across fixed-seed randomized single-tab, multi-writer, agent, Blocks, emoji, and Chinese runs", () => {
+    const hash = (value: string) =>
+      `sha256:${createHash("sha256").update(value).digest("hex")}`;
+    const hasLoneSurrogate = (text: string) => {
+      for (let i = 0; i < text.length; i += 1) {
+        const code = text.charCodeAt(i);
+        if (code >= 0xd800 && code <= 0xdbff) {
+          const next = text.charCodeAt(i + 1);
+          if (!(next >= 0xdc00 && next <= 0xdfff)) return true;
+          i += 1;
+        } else if (code >= 0xdc00 && code <= 0xdfff) {
+          return true;
+        }
+      }
+      return false;
+    };
+    const createRng = (seed: number) => {
+      let state = seed >>> 0;
+      return () => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return state / 0x100000000;
+      };
+    };
+    const words = [
+      "Charlie",
+      "alpha",
+      "here",
+      "before",
+      "table",
+      "5",
+      "chairs",
+      "ok",
+      "🎉",
+      "🎊",
+      "你好",
+      "世界",
+    ];
+    const pick = <T>(rng: () => number, items: readonly T[]): T =>
+      items[Math.floor(rng() * items.length)]!;
+
+    let mainDoubled = 0;
+    let headDoubled = 0;
+    let headWorseThanMain = 0;
+
+    for (let seed = 1; seed <= 250; seed += 1) {
+      const rng = createRng(seed * 7919);
+      const baseWords = Array.from({ length: 3 + (seed % 2) }, () =>
+        pick(rng, words),
+      );
+      const baseText = baseWords.join(" ");
+      const agentWords = [...baseWords];
+      agentWords[agentWords.length - (seed % 2 === 0 ? 2 : 1)] = "AG0k";
+      const agentText = agentWords.join(" ");
+
+      let suffix = "";
+      const tokens: string[] = [];
+      const saves: string[] = [];
+      for (let step = 1; step <= 4; step += 1) {
+        const roll = rng();
+        if (roll < 0.5) {
+          const tok = `U${step}x`;
+          tokens.push(tok);
+          suffix += ` ${tok}`;
+        } else if (roll < 0.8) {
+          const tok = `E${step}z`;
+          tokens.push(tok);
+          suffix += tok;
+        } else if (suffix.includes(" ")) {
+          suffix = suffix.slice(0, suffix.lastIndexOf(" "));
+        } else {
+          const tok = `U${step}x`;
+          tokens.push(tok);
+          suffix += ` ${tok}`;
+        }
+        saves.push(`${baseText}${suffix}`);
+      }
+      const expected = `${agentText}${suffix}`;
+
+      const run = (usePrior: boolean) => {
+        let current = agentText;
+        let rev = 1;
+        const intents: PriorDocumentBodyIntent[] = [
+          {
+            writerId: "mcp:edit-document",
+            operationId: "agent:1",
+            authoredBaseRevision: 0,
+            committedRevision: 1,
+            affectedBlockIndexes: [0],
+            canonicalChanged: true,
+            candidateHash: hash(agentText),
+            displacedCheckpointId: null,
+          },
+        ];
+        let last: { content: string; generation: number } | null = null;
+        let doubled = false;
+        for (let i = 0; i < saves.length; i += 1) {
+          const cand = saves[i]!;
+          const gen = i + 1;
+          const incoming = {
+            writerId: "browser:user@example.test:tab-1",
+            operationId: `tab-1:${gen}`,
+            generation: gen,
+            authoredBaseRevision: 0,
+          };
+          const verified = usePrior
+            ? verifyPriorSameWriterCandidate({
+                priorIntents: intents,
+                incoming,
+                currentRevision: rev,
+                priorCandidateContent: last?.content,
+                priorCandidateHash: last ? hash(last.content) : undefined,
+                priorEditGeneration: last?.generation,
+              })
+            : undefined;
+          const res = mergeDocumentBodyIntents({
+            authoredBaseContent: baseText,
+            authoredCandidateContent: cand,
+            currentContent: current,
+            currentRevision: rev,
+            incoming,
+            priorIntents: [...intents],
+            ...(verified ? { priorSameWriterCandidate: verified } : {}),
+          });
+          if (res.status !== "resolved" || res.displaced)
+            return { ok: false, doubled };
+          expect(hasLoneSurrogate(res.content)).toBe(false);
+          const changed = res.content !== current;
+          if (changed) {
+            current = res.content;
+            rev += 1;
+          }
+          intents.push({
+            ...incoming,
+            committedRevision: rev,
+            affectedBlockIndexes: res.changedBlockIndexes,
+            canonicalChanged: changed,
+            candidateHash: hash(cand),
+            displacedCheckpointId: null,
+          });
+          last = { content: cand, generation: gen };
+          for (const tok of tokens) {
+            if (current.split(tok).length > cand.split(tok).length) {
+              doubled = true;
+            }
+          }
+        }
+        return { ok: current === expected && !doubled, doubled };
+      };
+
+      const mainRes = run(false);
+      const headRes = run(true);
+      if (mainRes.doubled) mainDoubled += 1;
+      if (headRes.doubled) headDoubled += 1;
+      if (mainRes.ok && !headRes.ok) headWorseThanMain += 1;
+      expect(headRes.ok).toBe(true);
+
+      // Verify Blocks field merge keeps no lone surrogates on emoji/Chinese too.
+      const blocksOut = mergeBlocksFieldEdits(
+        baseText,
+        `${baseText} ok`,
+        agentText,
+      );
+      expect(hasLoneSurrogate(blocksOut.content)).toBe(false);
+      expect(blocksOut.content).toContain("ok");
+    }
+
+    expect(mainDoubled).toBeGreaterThan(0);
+    expect(headDoubled).toBe(0);
+    expect(headWorseThanMain).toBe(0);
   });
 
   it("takes either side unchanged when the other made no edit", () => {

@@ -4576,6 +4576,184 @@ describe("update-document save outcome counts", () => {
     },
   );
 
+  it("uses verified priorAuthoredCandidateContent to prevent doubling across repeated stale saves and rejects unverified or displaced priors", async () => {
+    const rev0Body = "Charlie alpha here";
+    const id = await createDocument({ content: rev0Body });
+    const rev0 = documentRevisionToken(0, rev0Body);
+
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocumentAction.run(
+        {
+          id,
+          baseRevision: rev0,
+          idempotencyKey: nextId("agent-near-end"),
+          find: "alpha",
+          replace: "AG0k",
+        },
+        { caller: "mcp", userEmail: OWNER },
+      ),
+    );
+    expect((await documentRow(id)).content).toBe("Charlie AG0k here");
+
+    const sessionId = nextId("prior-delta-session");
+    const cand1 = "Charlie alpha here U0";
+    const save1 = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: cand1,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: rev0Body,
+          authoredCandidateContent: cand1,
+          editorSessionId: sessionId,
+          editorEditGeneration: 1,
+          browserSaveAttemptId: nextId("prior-delta-1"),
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(save1.bodyIntentOutcome).toEqual({ status: "applied" });
+    expect(save1.content).toBe("Charlie AG0k here U0");
+
+    const cand2 = "Charlie alpha here U0 U1x";
+    const attempt2 = nextId("prior-delta-2");
+    const save2 = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: cand2,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: rev0Body,
+          authoredCandidateContent: cand2,
+          priorAuthoredCandidateContent: cand1,
+          priorAuthoredEditGeneration: 1,
+          editorSessionId: sessionId,
+          editorEditGeneration: 2,
+          browserSaveAttemptId: attempt2,
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(save2.bodyIntentOutcome).toEqual({ status: "applied" });
+    expect(save2.content).toBe("Charlie AG0k here U0 U1x");
+
+    // Retrying attempt2 with the exact same payload replays cleanly.
+    const save2Retry = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: cand2,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: rev0Body,
+          authoredCandidateContent: cand2,
+          priorAuthoredCandidateContent: cand1,
+          priorAuthoredEditGeneration: 1,
+          editorSessionId: sessionId,
+          editorEditGeneration: 2,
+          browserSaveAttemptId: attempt2,
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(save2Retry.browserSaveAttempt?.result).toBe("replayed");
+
+    // Save 3 extends mid-word on the same old base without doubling U0 U1x.
+    const cand3 = "Charlie alpha here U0 U1xab";
+    const save3 = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: cand3,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: rev0Body,
+          authoredCandidateContent: cand3,
+          priorAuthoredCandidateContent: cand2,
+          priorAuthoredEditGeneration: 2,
+          editorSessionId: sessionId,
+          editorEditGeneration: 3,
+          browserSaveAttemptId: nextId("prior-delta-3"),
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(save3.bodyIntentOutcome).toEqual({ status: "applied" });
+    expect(save3.content).toBe("Charlie AG0k here U0 U1xab");
+
+    // Save 4 shortens back to U0 on the same old base.
+    const save4 = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: cand1,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: rev0Body,
+          authoredCandidateContent: cand1,
+          priorAuthoredCandidateContent: cand3,
+          priorAuthoredEditGeneration: 3,
+          editorSessionId: sessionId,
+          editorEditGeneration: 4,
+          browserSaveAttemptId: nextId("prior-delta-4"),
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(save4.bodyIntentOutcome).toEqual({ status: "applied" });
+    expect(save4.content).toBe("Charlie AG0k here U0");
+
+    // Save 5 conflicts with the agent's word -> displaced-preserved (stored in History).
+    const displacedCand = "Charlie beta here U0";
+    const save5 = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: displacedCand,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: rev0Body,
+          authoredCandidateContent: displacedCand,
+          priorAuthoredCandidateContent: cand1,
+          priorAuthoredEditGeneration: 4,
+          editorSessionId: sessionId,
+          editorEditGeneration: 5,
+          browserSaveAttemptId: nextId("prior-delta-5"),
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(save5.bodyIntentOutcome?.status).toBe("displaced-preserved");
+    expect(save5.content).toBe("Charlie AG0k here U0");
+
+    // Save 6 tries to name the displaced Save 5 as its prior -> server rejects
+    // the displaced prior and does NOT treat "beta" as already on the page.
+    const cand6 = "Charlie beta here U0 more";
+    const save6 = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: cand6,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: rev0Body,
+          authoredCandidateContent: cand6,
+          priorAuthoredCandidateContent: displacedCand,
+          priorAuthoredEditGeneration: 5,
+          editorSessionId: sessionId,
+          editorEditGeneration: 6,
+          browserSaveAttemptId: nextId("prior-delta-6"),
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(save6.bodyIntentOutcome?.status).toBe("displaced-preserved");
+    expect(save6.content).toContain("AG0k");
+    expect(save6.content).not.toContain("beta");
+  });
+
   it.each(["throws", "rejects", "never settles"])(
     "preserves real save results and ordering when telemetry %s",
     async (failure) => {

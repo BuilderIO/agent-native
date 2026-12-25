@@ -26,7 +26,11 @@ export async function readDocumentBodyIntents(args: {
         lte(schema.documentBodyIntents.committedRevision, args.throughRevision),
       ),
     )
-    .orderBy(asc(schema.documentBodyIntents.committedRevision));
+    .orderBy(
+      asc(schema.documentBodyIntents.committedRevision),
+      asc(schema.documentBodyIntents.createdAt),
+      asc(schema.documentBodyIntents.generation),
+    );
   return rows.map((row) => ({
     writerId: row.writerId,
     operationId: row.operationId,
@@ -35,6 +39,8 @@ export async function readDocumentBodyIntents(args: {
     committedRevision: row.committedRevision,
     affectedBlockIndexes: JSON.parse(row.affectedBlockIndexesJson) as number[],
     canonicalChanged: row.canonicalChanged,
+    candidateHash: row.candidateHash,
+    displacedCheckpointId: row.displacedCheckpointId,
   }));
 }
 
