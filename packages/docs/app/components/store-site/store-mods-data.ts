@@ -257,7 +257,27 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/actual-budget-check-balances-result.webp?v=07266d9db2",
-      alt: "Actual Budget 26.12.0 on the Import From dialog. Choosing nYNAB and Check balances without importing reads a made-up YNAB export locally, listing Savings Jar as Different (Reported 50.00, Transactions 48.00) and Harbor Checking as Matches (125.00 and 125.00), then closing returns to the start.",
+      alt: "Actual Budget 26.12.0 with the Import From window open. The window closes to show the welcome screen, and Import my budget opens it again. Choosing nYNAB, then Check balances without importing, shows the results for a made-up YNAB export. Savings Jar is marked Different (Reported 50.00, Transactions 48.00) and Harbor Checking is marked Matches (125.00 and 125.00). Closing the results returns to the Import From window.",
+    },
+  },
+  "actual-budget-find-repeats": {
+    src: "/store-preview/mods/actual-budget-find-repeats.mp4?v=4247213c06",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/actual-budget-find-repeats-result.webp?v=82d3922df7",
+      alt: "An Everyday account in Actual Budget 26.12.0 with two made-up Harbor Market rows for 42.50. Choosing Find possible duplicates from the account menu adds the Possible duplicates filter chip and shows Filtered balance: -85.00, then closing the chip restores the unfiltered register.",
+    },
+  },
+  "figcraft-swatch-pinning": {
+    src: "/store-preview/mods/figcraft-swatch-pinning.mp4?v=2a8e75fcb8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-swatch-pinning-result.webp?v=1fa09a0af6",
+      alt: "A gray sample rectangle in FigCraft with the Fill color picker open. Right-clicking the page swatch and choosing Pin swatch adds a blue pinned outline around it, then right-clicking and choosing Unpin swatch removes the outline.",
     },
   },
   "figcraft-compare-gaps": {
@@ -267,7 +287,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
-      alt: "Four grey sample squares in a row in FigCraft, spaced 24, 24, and 40 pixels apart. Selecting all four and pressing Alt+Shift+R shows 24 and 24 in neutral and 40 in red with a pink band, then Escape clears the measurements and clicking the canvas deselects the squares.",
+      alt: "Four gray sample squares in a row in FigCraft, spaced 24, 24, and 40 pixels apart. Selecting all four and pressing Alt+Shift+R shows both 24s in gray and the 40 in red with a pink band, then Escape clears the measurements and clicking the canvas deselects the squares.",
     },
   },
   "openslide-loop-slides": {

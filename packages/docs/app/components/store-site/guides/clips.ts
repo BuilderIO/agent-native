@@ -164,6 +164,22 @@ export const wordcraftItalic: StudyClip = {
   alt: "The Open Studio Handbook template in WordCraft. Dragging across “share a studio?” in the heading and clicking Italic slants the selection, then clicking Italic again returns it to upright text.",
 };
 
+export const wordcraftAlign: StudyClip = {
+  src: "/store-preview/guides/word/wordcraft-align-clip.mp4?v=aaf855fce3",
+  poster: "/store-preview/guides/word/wordcraft-align-clip.webp?v=ab1ec96ab7",
+  width: 1280,
+  height: 800,
+  alt: "The Open Studio Handbook template in WordCraft 0.21.0. Clicking the Why share a studio? heading and choosing Center align centers the heading on the page, then clicking Left align returns it to the left margin.",
+};
+
+export const wordcraftList: StudyClip = {
+  src: "/store-preview/guides/word/wordcraft-list-clip.mp4?v=42fb9b54cb",
+  poster: "/store-preview/guides/word/wordcraft-list-clip.webp?v=8476627a3d",
+  width: 1280,
+  height: 800,
+  alt: "A made-up four-line Harbor checklist memo in WordCraft 0.21.0. Selecting the three checklist lines and clicking Bullets turns them into an indented bulleted list, then clicking Bullets again restores plain lines.",
+};
+
 export const squooshQuality: StudyClip = {
   src: "/store-preview/guides/squoosh/squoosh-quality-clip.mp4?v=cd3612a30a",
   poster:
@@ -252,15 +268,6 @@ export const syncthingFolder: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Syncthing 2.2.0 on Studio Mac with no folders yet. Adding a made-up Harbor notes folder at /tmp/harbor-notes shows the new folder card, expands its details, then removes it to return to the start.",
-};
-
-export const syncthingVersioning: StudyClip = {
-  src: "/store-preview/guides/dropbox/syncthing-versioning-clip.mp4?v=2327d2b0f1",
-  poster:
-    "/store-preview/guides/dropbox/syncthing-versioning-clip.webp?v=45f4ef2ede",
-  width: 1280,
-  height: 800,
-  alt: "Syncthing 2.2.0 on Studio Mac with a made-up Harbor notes folder. Expanding the folder, opening Edit and File Versioning, choosing Simple File Versioning to show its fields, switching back to No File Versioning, and clicking Save returns to the start.",
 };
 
 export const drawdbEdit: StudyClip = {

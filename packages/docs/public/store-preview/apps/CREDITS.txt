@@ -2670,5 +2670,8 @@ Clips of adjusting brightness in PhotoCraft and resizing in Squoosh. Each poster
   /store-preview/guides/squoosh/squoosh-resize-clip.mp4, squoosh-resize-clip.webp
   Resize clip recorded in our own build of Squoosh (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.
 
-  /store-preview/guides/dropbox/syncthing-versioning-clip.mp4, syncthing-versioning-clip.webp
-  File-versioning clip recorded in Syncthing 2.2.0 (MPL-2.0) on a Mac with a made-up Harbor notes sample folder, in a separate setup from our two-copy test. We added the pointer and trimmed static pauses for smooth playback.
+Clips of centering a heading and making a bulleted list in WordCraft. Each poster is the clip's first frame.
+  /store-preview/guides/word/wordcraft-align-clip.mp4, wordcraft-align-clip.webp
+  Heading-alignment clip recorded in WordCraft 0.21.0 (MIT), Agent-Native web edition, on the built-in Open Studio Handbook sample document. We added the pointer and trimmed pauses.
+  /store-preview/guides/word/wordcraft-list-clip.mp4, wordcraft-list-clip.webp
+  Bulleted-list clip recorded in WordCraft 0.21.0 (MIT), Agent-Native web edition, with a made-up Harbor checklist memo. We added the pointer and trimmed pauses.

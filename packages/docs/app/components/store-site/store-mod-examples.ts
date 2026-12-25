@@ -17,14 +17,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "See which accounts in a YNAB export don’t add up before you bring them into Actual Budget.",
     heading: "Find the account that’s off", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In the picture, Everyday Card reports -2,138.67, but its transactions add up to -2,106.67. The gap is 32.00, so look for a missing or extra entry of that amount in YNAB before you import the file.",
+      "In the clip, Savings Jar reports 50.00, but its transactions add up to 48.00. The gap is 2.00, so look for a missing or extra entry of that amount in YNAB before you import the file.",
   },
   "actual-budget-find-repeats": {
     intro:
       "Filter an account down to payments and deposits that may have been entered twice.",
     heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Two cinema payments of 32.00 on the same day could be a repeat or two real visits. In the picture, only one has a note, so check your receipts or bank statement before you delete the other. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+      "In the clip, Harbor Market shows up twice for 42.50 on the same day. That could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
   },
   "appflowy-export-markdown": {
     intro:

@@ -1524,15 +1524,51 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/guides/dropbox/syncthing-versioning-clip.mp4",
-  "/store-preview/guides/dropbox/syncthing-versioning-clip.webp",
+  "/store-preview/mods/figcraft-swatch-pinning.mp4",
+  "/store-preview/mods/figcraft-swatch-pinning-result.webp",
 ]) {
   credits.set(file, {
-    prefix: "File-versioning clip recorded in ",
-    maker: "Syncthing 2.2.0",
-    href: "https://github.com/syncthing/syncthing",
+    prefix: "Recorded in the ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
     suffix:
-      " (MPL-2.0) on a Mac with a made-up Harbor notes sample folder, in a separate setup from our two-copy test. We added the pointer and trimmed static pauses for smooth playback.",
+      " web edition (MIT or Apache-2.0) with our Pinned Swatches mod on a sample rectangle. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/actual-budget-find-repeats.mp4",
+  "/store-preview/mods/actual-budget-find-repeats-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Actual Budget 26.12.0",
+    href: "https://github.com/actualbudget/actual",
+    suffix:
+      " (MIT) with our Find possible duplicates mod on a made-up Everyday account with sample rows. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/word/wordcraft-align-clip.mp4",
+  "/store-preview/guides/word/wordcraft-align-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Heading-alignment clip recorded in ",
+    maker: "WordCraft 0.21.0",
+    href: "https://github.com/storytold/wordcraft",
+    suffix:
+      " (MIT), Agent-Native web edition, on the built-in Open Studio Handbook sample document. We added the pointer and trimmed pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/word/wordcraft-list-clip.mp4",
+  "/store-preview/guides/word/wordcraft-list-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Bulleted-list clip recorded in ",
+    maker: "WordCraft 0.21.0",
+    href: "https://github.com/storytold/wordcraft",
+    suffix:
+      " (MIT), Agent-Native web edition, with a made-up Harbor checklist memo. We added the pointer and trimmed pauses.",
   });
 }
 

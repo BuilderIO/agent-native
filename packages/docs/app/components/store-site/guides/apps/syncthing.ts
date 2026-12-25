@@ -1,4 +1,4 @@
-import { clipSlide, syncthingFolder, syncthingVersioning } from "../clips";
+import { clipSlide, syncthingFolder } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -18,7 +18,6 @@ export const syncthing: AppGuide = {
     "Syncthing keeps folders the same across your own computers, with no account and no storage bill.",
   slides: [
     clipSlide(syncthingFolder),
-    clipSlide(syncthingVersioning),
     {
       src: "/store-preview/guides/dropbox/syncthing-dec23-folder-cropped.png",
       width: 1110,
