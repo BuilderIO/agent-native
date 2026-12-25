@@ -354,16 +354,15 @@ export function Prices({
                 {free ? (
                   price.label
                 ) : (
-                  <a
-                    className="underline! underline-offset-4"
-                    href={price.url}
-                  >
+                  <a className="underline! underline-offset-4" href={price.url}>
                     {price.label}
                   </a>
                 )}
-                {free && app && storeDestination({ type: "app", id: app.id }) && (
-                  <StoreActions type="app" id={app.id} hidePublisherLink />
-                )}
+                {free &&
+                  app &&
+                  storeDestination({ type: "app", id: app.id }) && (
+                    <StoreActions type="app" id={app.id} hidePublisherLink />
+                  )}
               </dd>
               {english && (
                 <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">

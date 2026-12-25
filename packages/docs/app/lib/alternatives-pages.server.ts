@@ -78,8 +78,8 @@ import {
   interfaceReferences,
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
-import { modName } from "../components/store-site/store-mods-copy";
 import { modIntro } from "../components/store-site/store-mod-ideas";
+import { modName } from "../components/store-site/store-mods-copy";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
   medianMs,

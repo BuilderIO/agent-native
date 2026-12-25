@@ -905,10 +905,7 @@ it("gives every English comparison a table and sourced questions that start clos
           ({ cells }) => cells[1]?.applies !== false,
         ),
       ],
-      [
-        "Performance",
-        grades.some(({ cells }) => cells[2]?.value != null),
-      ],
+      ["Performance", grades.some(({ cells }) => cells[2]?.value != null)],
       // oracle-change: User feedback shows only with a grade, the original’s included. The counts are further down.
       [
         "User feedback",

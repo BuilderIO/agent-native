@@ -773,7 +773,13 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       (item) =>
         hasGrade(item) && (!item.original || withOriginal.includes(label)),
     );
-    const applies = items.some((item) => item.applies !== false);
+    // The original’s files alone don’t make a column when no alternative opens any.
+    const compared = items.some((item) => !item.original);
+    const applies = items.some(
+      (item) =>
+        item.applies !== false &&
+        !(label === "Compatibility" && compared && item.original),
+    );
     const shown = applies && (graded || alwaysShown.includes(label));
     const some = items.some(hasGrade);
     return {
@@ -836,10 +842,7 @@ export type GradeTextCopy = {
   statusLabel: (status: string) => string;
 };
 
-export function gradeText(
-  item: GradeValue,
-  copy?: GradeTextCopy,
-) {
+export function gradeText(item: GradeValue, copy?: GradeTextCopy) {
   const { reason, value, applies, gone, standard, range } = item;
   if (value == null && reason) {
     const status = copy

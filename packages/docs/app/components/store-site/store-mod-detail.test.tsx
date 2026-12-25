@@ -259,9 +259,7 @@ it("shows NoteCraft's mods without Get buttons or an invitation to install", () 
   );
   expect(screen.getAllByText("View mod")).toHaveLength(2);
   expect(screen.queryByText("Get mod")).toBeNull();
-  expect(
-    screen.queryByRole("link", { name: "Make your own mod" }),
-  ).toBeNull();
+  expect(screen.queryByRole("link", { name: "Make your own mod" })).toBeNull();
 });
 
 it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {

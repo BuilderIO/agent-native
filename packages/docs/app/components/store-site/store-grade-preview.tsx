@@ -775,7 +775,16 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
     <div>
       <div className="flex flex-wrap gap-x-9 gap-y-4">
         {graded.map(
-          ({ label, value, standard, range, count, reason, tally, ...rest }) => (
+          ({
+            label,
+            value,
+            standard,
+            range,
+            count,
+            reason,
+            tally,
+            ...rest
+          }) => (
             <GradeLink
               key={label}
               name={props.product.name}
