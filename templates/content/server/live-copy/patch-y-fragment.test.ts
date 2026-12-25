@@ -113,6 +113,121 @@ describe("patchYFragment and live-copy granular edits", () => {
     expect(r8.patch[1]).toBe("dog PERSON");
   });
 
+  it("keeps concurrent typing in a paragraph that an agent edit just emptied (y-prosemirror#108)", () => {
+    const res = comparePatchVsMain({
+      initial: "Alpha.\n\nOld text to clear.\n\nGamma.",
+      target: "Alpha.\n\n<empty-block/>\n\nGamma.",
+      peerEdit: (peer) => {
+        const p1 = paragraphText(peer, 1);
+        return spliceParagraph(peer, 1, p1.length, p1.length, " TYPED");
+      },
+    });
+    expect(res.main[1]).toBe(" TYPED");
+    expect(res.patch[1]).toBe(" TYPED");
+
+    const single = comparePatchVsMain({
+      initial: "Only paragraph",
+      target: "",
+      peerEdit: (peer) => {
+        const p0 = paragraphText(peer, 0);
+        return spliceParagraph(peer, 0, p0.length, p0.length, " KEEP");
+      },
+    });
+    expect(single.main[0]).toBe(" KEEP");
+    expect(single.patch[0]).toBe(" KEEP");
+  });
+
+  it("inserts before deleting on replacement so typing after the replaced word always lands after it across client IDs", () => {
+    const runWithClientIds = (
+      serverClientId: number,
+      peerClientId: number,
+      position: "after" | "before",
+    ): string => {
+      const server = new Y.Doc();
+      server.clientID = serverClientId;
+      const frag = server.getXmlFragment(LIVE_BODY_FIELD);
+      const initNode = schema.nodeFromJSON(nfmToDoc("Alpha.\n\ncat\n\nGamma."));
+      const { meta } = initProseMirrorDoc(frag, schema);
+      updateYFragment(server, frag, initNode, meta);
+
+      const peer = new Y.Doc();
+      peer.clientID = peerClientId;
+      Y.applyUpdate(peer, Y.encodeStateAsUpdate(server));
+
+      const peerUpdate =
+        position === "after"
+          ? spliceParagraph(peer, 1, 3, 3, " PERSON")
+          : spliceParagraph(peer, 1, 0, 0, "PRE ");
+
+      const sv = Y.encodeStateVector(server);
+      const targetNode = schema.nodeFromJSON(nfmToDoc("Alpha.\n\ndog\n\nGamma."));
+      patchYFragment(server, frag, targetNode);
+      const serverUpdate = Y.encodeStateAsUpdate(server, sv);
+
+      Y.applyUpdate(server, peerUpdate);
+      Y.applyUpdate(peer, serverUpdate);
+      const result = paragraphText(server, 1);
+      expect(paragraphText(peer, 1)).toBe(result);
+      server.destroy();
+      peer.destroy();
+      return result;
+    };
+
+    // Typing right AFTER the replaced word lands after "dog" on 100% of client ID orders.
+    for (let i = 1; i <= 50; i += 1) {
+      const serverId = i % 2 === 0 ? 1000 + i : 100 + i;
+      const peerId = i % 2 === 0 ? 100 + i : 1000 + i;
+      expect(runWithClientIds(serverId, peerId, "after")).toBe("dog PERSON");
+    }
+
+    // Known trade-off: typing directly BEFORE the replaced word ties on client ID,
+    // and both sides' text is still preserved without loss or garbling.
+    const beforeResults = new Set<string>();
+    for (let i = 1; i <= 20; i += 1) {
+      const serverId = i % 2 === 0 ? 2000 + i : 200 + i;
+      const peerId = i % 2 === 0 ? 200 + i : 2000 + i;
+      const out = runWithClientIds(serverId, peerId, "before");
+      expect(["PRE dog", "dogPRE "]).toContain(out);
+      beforeResults.add(out);
+    }
+    expect(beforeResults.size).toBe(2);
+  });
+
+  it("preserves boundary formatting when insert-before-delete replaces formatted and plain words", () => {
+    const cases = [
+      { initial: "**bold** tail", target: "plain tail" },
+      { initial: "plain tail", target: "**bold** tail" },
+      { initial: "**prefix bold** tail", target: "**prefix **plain tail" },
+      { initial: "prefix plain tail", target: "prefix **bold** tail" },
+      { initial: "**a old b**", target: "**a **new** b**" },
+      { initial: "a **old** b", target: "a new b" },
+      { initial: "*italic* **bold**", target: "*italic* plain" },
+      { initial: "**bold** *italic*", target: "plain *italic*" },
+    ];
+    for (const c of cases) {
+      const plainDoc = new Y.Doc();
+      const plainFrag = plainDoc.getXmlFragment(LIVE_BODY_FIELD);
+      const initNode = schema.nodeFromJSON(nfmToDoc(c.initial));
+      const targetNode = schema.nodeFromJSON(nfmToDoc(c.target));
+      const { meta: m1 } = initProseMirrorDoc(plainFrag, schema);
+      updateYFragment(plainDoc, plainFrag, initNode, m1);
+      const { meta: m2 } = initProseMirrorDoc(plainFrag, schema);
+      updateYFragment(plainDoc, plainFrag, targetNode, m2);
+      const expectedMd = docMarkdown(plainDoc);
+
+      const patchDoc = new Y.Doc();
+      const patchFrag = patchDoc.getXmlFragment(LIVE_BODY_FIELD);
+      const { meta: pm1 } = initProseMirrorDoc(patchFrag, schema);
+      updateYFragment(patchDoc, patchFrag, initNode, pm1);
+      patchYFragment(patchDoc, patchFrag, targetNode);
+      const actualMd = docMarkdown(patchDoc);
+
+      expect(actualMd).toBe(expectedMd);
+      plainDoc.destroy();
+      patchDoc.destroy();
+    }
+  });
+
   it("keeps concurrent typing in the right block across headings, bullet lists, and tables", () => {
     const res = comparePatchVsMain({
       initial: [

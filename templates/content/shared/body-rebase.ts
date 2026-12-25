@@ -224,8 +224,8 @@ function blockCounts(
   return counts;
 }
 
-function itemAt<T>(items: readonly T[], index: number): T | undefined {
-  return items[index];
+function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
+  return index >= 0 && index < items.length ? items[index] : undefined;
 }
 
 function placedOnce(
@@ -364,13 +364,13 @@ function rebaseContainerChildren(
   const resolvedEdit = new Set<BlockHunk>();
   const resolvedOther = new Set<BlockHunk>();
   for (let index = 0; index < edit.length; index += 1) {
-    const eHunk = edit.at(index);
-    const eRange = editRanges.at(index);
+    const eHunk = itemAt(edit, index);
+    const eRange = itemAt(editRanges, index);
     if (eHunk === undefined || eRange === undefined || shared.has(eHunk)) {
       continue;
     }
     const overlappingOthers = others.filter((oHunk, oIdx) => {
-      const oRange = otherRanges.at(oIdx);
+      const oRange = itemAt(otherRanges, oIdx);
       return (
         oRange !== undefined &&
         !shared.has(oHunk) &&
@@ -378,7 +378,7 @@ function rebaseContainerChildren(
       );
     });
     if (overlappingOthers.length !== 1) continue;
-    const oHunk = overlappingOthers.at(0);
+    const oHunk = itemAt(overlappingOthers, 0);
     if (
       oHunk === undefined ||
       eHunk.to - eHunk.from !== 1 ||
@@ -389,9 +389,9 @@ function rebaseContainerChildren(
     ) {
       continue;
     }
-    const baseBlock = baseBlocks.at(eHunk.from);
-    const candBlock = eHunk.insert.at(0);
-    const currBlock = oHunk.insert.at(0);
+    const baseBlock = itemAt(baseBlocks, eHunk.from);
+    const candBlock = itemAt(eHunk.insert, 0);
+    const currBlock = itemAt(oHunk.insert, 0);
     if (
       !isRebaseableContainer(baseBlock) ||
       !isRebaseableContainer(candBlock) ||
@@ -404,7 +404,7 @@ function rebaseContainerChildren(
     let probeBlock: PMNode[] | undefined;
     if (probeBlocks) {
       if (probeBlocks.length !== baseBlocks.length) return null;
-      const probeNode = probeBlocks.at(eHunk.from);
+      const probeNode = itemAt(probeBlocks, eHunk.from);
       if (
         probeNode === undefined ||
         !sameContainerShell(baseBlock, probeNode) ||
@@ -439,8 +439,8 @@ function rebaseContainerChildren(
   for (const key of hunkBlocks(others, baseKeys, counts, otherSkip))
     if (editBlocks.has(key)) return null;
   for (let index = 0; index < edit.length; index += 1) {
-    const eHunk = edit.at(index);
-    const eRange = editRanges.at(index);
+    const eHunk = itemAt(edit, index);
+    const eRange = itemAt(editRanges, index);
     if (
       eHunk === undefined ||
       eRange === undefined ||
@@ -449,8 +449,8 @@ function rebaseContainerChildren(
       continue;
     }
     for (let other = 0; other < others.length; other += 1) {
-      const oHunk = others.at(other);
-      const oRange = otherRanges.at(other);
+      const oHunk = itemAt(others, other);
+      const oRange = itemAt(otherRanges, other);
       if (
         oHunk === undefined ||
         oRange === undefined ||
@@ -476,7 +476,7 @@ function rebaseContainerChildren(
       insertion: hunk.from === hunk.to,
     }));
     const othersTouch = others.some((other, index) => {
-      const oRange = otherRanges.at(index);
+      const oRange = itemAt(otherRanges, index);
       if (
         oRange === undefined ||
         shared.has(other) ||
@@ -551,10 +551,10 @@ export function rebaseBodyEdit(
   // If any top-level edit/other overlap sits on the exact same container block,
   // delegate to recursive container rebase (checking authored child ranges too).
   const hasContainerOverlap = edit.some((eHunk, index) => {
-    const eRange = editRanges.at(index);
+    const eRange = itemAt(editRanges, index);
     if (eRange === undefined || shared.has(eHunk)) return false;
     return others.some((oHunk, oIdx) => {
-      const oRange = otherRanges.at(oIdx);
+      const oRange = itemAt(otherRanges, oIdx);
       if (oRange === undefined || shared.has(oHunk)) return false;
       if (!rangesOverlap(eRange, oRange)) return false;
       if (
@@ -566,9 +566,9 @@ export function rebaseBodyEdit(
       ) {
         return false;
       }
-      const b = baseBlocks.at(eHunk.from);
-      const c = eHunk.insert.at(0);
-      const u = oHunk.insert.at(0);
+      const b = itemAt(baseBlocks, eHunk.from);
+      const c = itemAt(eHunk.insert, 0);
+      const u = itemAt(oHunk.insert, 0);
       return (
         isRebaseableContainer(b) &&
         isRebaseableContainer(c) &&

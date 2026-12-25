@@ -392,6 +392,10 @@ function rewriteChildren(
     insert(start + index, replacing[index]!);
 }
 
+function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
+  return index >= 0 && index < items.length ? items[index] : undefined;
+}
+
 /**
  * Rewrites the top-level blocks the change at `range` meets, so `fragment`
  * reads `placed`, and returns the text it should now read.
@@ -408,7 +412,10 @@ function rewriteBlocks(
   const rawBlocks = liveJson.content ?? [];
   const hasTerminalFiller =
     rawBlocks.length >= 2 &&
-    isEditorTerminalFiller(rawBlocks.at(-1), rawBlocks.at(-2));
+    isEditorTerminalFiller(
+      itemAt(rawBlocks, rawBlocks.length - 1),
+      itemAt(rawBlocks, rawBlocks.length - 2),
+    );
   const blocks = hasTerminalFiller ? rawBlocks.slice(0, -1) : rawBlocks;
   const spans = locateBlocks(blocks, current);
   const elements = fragment.toArray();
