@@ -286,7 +286,7 @@ export function AppReview({
           <div
             id={quoted ? undefined : feedbackId}
             className={
-              "min-w-0 scroll-mt-32 pt-5 lg:pt-0 lg:[border-top-width:0] " +
+              "min-w-0 scroll-mt-32 pt-5 lg:mb-6 lg:pt-0 lg:[border-top-width:0] " +
               rule
             }
             onClick={(event) => {

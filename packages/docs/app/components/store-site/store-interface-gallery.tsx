@@ -150,7 +150,11 @@ export function InterfaceGallery({
           (name ? " text-sm" : "")
         }
       >
-        {name && <span className="sr-only">{name}</span>}
+        {name && (
+          <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
+            {name}
+          </span>
+        )}
         {slide.caption && <Highlights text={slide.caption} />}
         {slide.credit && (
           <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
