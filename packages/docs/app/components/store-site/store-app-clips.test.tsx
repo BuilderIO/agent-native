@@ -202,6 +202,9 @@ it("plays the front window’s clip and keeps the switch and other stills", () =
     />,
   );
   const video = () => container.querySelector("video");
+  const picture = () => container.querySelector(`img[src="${clip.poster}"]`);
+  const first = picture();
+  expect(first).not.toBeNull();
   expect(video()).not.toBeNull();
   expect(container.querySelector(`img[src="${still.src}"]`)).not.toBeNull();
   expect(container.querySelector("a button")).toBeNull();
@@ -211,6 +214,11 @@ it("plays the front window’s clip and keeps the switch and other stills", () =
   expect(container.querySelector(`img[src="${clip.poster}"]`)).not.toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "One" }));
   expect(video()).not.toBeNull();
+  // The same picture stays in place, and a sharper copy is decoded before it
+  // shows, so a window never opens empty.
+  expect(picture()).toBe(first);
+  for (const image of container.querySelectorAll(".aspect-\\[8\\/5\\] img"))
+    expect(image.getAttribute("decoding")).toBe("sync");
 });
 
 it("hides the still only while a playing clip covers it", () => {
@@ -271,6 +279,7 @@ it("hides the still only while a playing clip covers it", () => {
 
 /** Every clip is on screen, and downloads and settings are up to the test. */
 function startPlayer({ reduced = false } = {}) {
+  const reports: ((entries: object[]) => void)[] = [];
   vi.useFakeTimers();
   onTestFinished(() => {
     vi.useRealTimers();
@@ -278,13 +287,19 @@ function startPlayer({ reduced = false } = {}) {
   vi.stubGlobal(
     "IntersectionObserver",
     class {
-      constructor(private report: (entries: object[]) => void) {}
+      constructor(private report: (entries: object[]) => void) {
+        reports.push(report);
+      }
       observe() {
         this.report([{ isIntersecting: true, intersectionRatio: 1 }]);
       }
       disconnect() {}
     },
   );
+  const leave = () => {
+    for (const report of reports)
+      report([{ isIntersecting: false, intersectionRatio: 0 }]);
+  };
   const motion = Object.assign(new EventTarget(), { matches: reduced });
   const off = Object.assign(new EventTarget(), { matches: false });
   vi.stubGlobal("matchMedia", (query: string) =>
@@ -316,7 +331,8 @@ function startPlayer({ reduced = false } = {}) {
       if (playing.delete(this)) this.dispatchEvent(new Event("pause"));
     },
   );
-  const settle = (ms = 0) =>
+  // oracle-change: A clip waits 200 ms before it downloads, so a quick scroll past it doesn't.
+  const settle = (ms = 200) =>
     act(async () => {
       await vi.advanceTimersByTimeAsync(ms);
     });
@@ -333,8 +349,26 @@ function startPlayer({ reduced = false } = {}) {
   };
   const moving = (videos: HTMLVideoElement[]) =>
     videos.map((video) => !video.paused);
-  return { connection, download, motion, moving, settle, show };
+  return { connection, download, leave, motion, moving, settle, show };
 }
+
+it("downloads nothing for a clip someone scrolls past", async () => {
+  const { download, leave, settle, show } = startPlayer();
+  show();
+  await settle(150);
+  leave();
+  await settle(1000);
+  expect(download).not.toHaveBeenCalled();
+});
+
+it("plays at once when someone presses play before the wait is over", async () => {
+  const { download, moving, settle, show } = startPlayer({ reduced: true });
+  const { videos, button } = show();
+  fireEvent.click(button);
+  await settle(0);
+  expect(download).toHaveBeenCalledTimes(1);
+  expect(moving(videos)).toEqual([true]);
+});
 
 it("offers a play button and downloads nothing until it is pressed", async () => {
   const { connection, download, moving, settle, show } = startPlayer({
@@ -397,9 +431,14 @@ it("starts clips the browser refused on the first tap anywhere", async () => {
 
 it("downloads a failed clip once more, for every place that shows it", async () => {
   const { download, moving, settle, show } = startPlayer();
-  download.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+  download.mockImplementationOnce(
+    () =>
+      new Promise((_, reject) => {
+        setTimeout(() => reject(new TypeError("Failed to fetch")), 50);
+      }),
+  );
   const { videos } = show(2);
-  await settle();
+  await settle(300);
   expect(download).toHaveBeenCalledTimes(1);
   expect(moving(videos)).toEqual([false, false]);
   await settle(1000);

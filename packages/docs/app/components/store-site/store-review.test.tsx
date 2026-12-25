@@ -97,7 +97,8 @@ it.each(reviews)(
     for (const src of windows.slice(0, 1)) {
       const hero = html.split(">").find((tag) => tag.includes(`src="${src}"`));
       expect(hero).toContain('loading="eager"');
-      expect(hero).toContain('decoding="async"');
+      // oracle-change: A window's sharper picture is decoded before it replaces the small one.
+      expect(hero).toContain('decoding="sync"');
     }
     expect(shown).toContain(review.headline);
     const intro = html.split('id="interface"')[1]?.split("</p>")[0];

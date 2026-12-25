@@ -6,9 +6,10 @@ import { pictureFrame } from "./guides/picture-frames";
 import type { Credit, StudyClip } from "./guides/types";
 import { CreditLine } from "./store-guide-parts";
 import { Highlights } from "./store-highlights";
+import { pictureCopies } from "./store-picture-copies";
 import { PictureCredit } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
-import { StoreVideo } from "./store-video";
+import { pictureSizes, StoreVideo } from "./store-video";
 
 export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
 
@@ -59,6 +60,19 @@ export function captionBasename(src: string) {
     .replace(/\?.*$/, "")
     .replace(/^.*\//, "")
     .replace(/\.(webp|png|jpe?g|mp4)$/, "");
+}
+
+/** Fetches the picture a preview opens as someone reaches for it. */
+function warm(
+  slide: Parameters<typeof pictureFrame>[0] & { clip?: StudyClip | undefined },
+) {
+  const { src } = slide;
+  const image = new Image();
+  image.referrerPolicy = "no-referrer";
+  image.sizes = pictureSizes;
+  image.srcset =
+    pictureCopies(src, slide.clip?.width ?? pictureFrame(slide).width) ?? "";
+  image.src = src;
 }
 
 export function InterfaceGallery({
@@ -182,6 +196,8 @@ export function InterfaceGallery({
               type="button"
               aria-label={item.alt}
               aria-pressed={selected === i}
+              onPointerEnter={() => warm(item)}
+              onFocus={() => warm(item)}
               onClick={() => setSelected(i)}
               className={
                 (side
@@ -194,6 +210,11 @@ export function InterfaceGallery({
             >
               <StoreScreenshot
                 src={item.src}
+                width={item.width ?? 1200}
+                height={item.height ?? 720}
+                sizes={
+                  side ? `(min-width: 1160px) ${previewWidth}px, 112px` : "80px"
+                }
                 alt=""
                 hero={false}
                 referrerPolicy="no-referrer"
