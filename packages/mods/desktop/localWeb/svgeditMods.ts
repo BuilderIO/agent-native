@@ -238,6 +238,25 @@ const SHARED_RUNTIME = String.raw`
     clearTimeout(el._t);
     el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
   }
+  function mountMainMenuItem(id, text, onActivate) {
+    const mainMenu = document.getElementById("main_button");
+    if (!mainMenu || document.getElementById(id)) return;
+    // <se-menu-item> reads its nested <elix-menu-item>'s shadowRoot synchronously
+    // during construction (throwing on dynamic mounts and aborting upgrade) and
+    // routes label through i18next.t(). Mount <elix-menu-item> directly so the
+    // visible label and accessible menuitem name survive upgrade.
+    const item = document.createElement("elix-menu-item");
+    item.id = id;
+    const label = document.createElement("span");
+    label.style.marginLeft = "7px";
+    label.textContent = text;
+    item.append(label);
+    item.addEventListener("click", async () => {
+      await mainMenu.shadowRoot?.querySelector("elix-menu-button")?.close();
+      onActivate();
+    });
+    mainMenu.append(item);
+  }
 `;
 
 const SELECT_MATCHING_PAINT_SCRIPT = String.raw`(() => {
@@ -331,31 +350,35 @@ const SELECT_MATCHING_PAINT_SCRIPT = String.raw`(() => {
     const cmenu = document.getElementById("se-cmenu_canvas");
     if (cmenu && cmenu.shadowRoot) {
       const list = cmenu.shadowRoot.getElementById("cmenu_canvas");
-      if (list && !list.querySelector("#an-select-matching-paint")) {
-        const li = document.createElement("li");
-        li.className = "separator";
-        const a = document.createElement("a");
-        a.href = "#select-matching-paint";
-        a.id = "an-select-matching-paint";
-        a.textContent = "Select matching paint";
-        a.addEventListener("mousedown", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          list.style.display = "none";
-          triggerSelectMatchingPaint();
-        });
-        li.append(a);
-        list.append(li);
+      if (list) {
+        let a = list.querySelector("#an-select-matching-paint");
+        if (!a) {
+          const li = document.createElement("li");
+          li.className = "separator";
+          a = document.createElement("a");
+          a.href = "#select-matching-paint";
+          a.id = "an-select-matching-paint";
+          a.textContent = "Select matching paint";
+          a.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            list.style.display = "none";
+            triggerSelectMatchingPaint();
+          });
+          li.append(a);
+          list.append(li);
+        }
+        if (a.parentElement) a.parentElement.classList.remove("disabled");
+        if (!cmenu.dataset.anSelectPaintCmenuGuard) {
+          cmenu.dataset.anSelectPaintCmenuGuard = "1";
+          new MutationObserver(() => {
+            const link = list.querySelector("#an-select-matching-paint");
+            if (link && link.parentElement) link.parentElement.classList.remove("disabled");
+          }).observe(cmenu, { attributes: true, attributeFilter: ["disableallmenu"] });
+        }
       }
     }
-    const mainMenu = document.getElementById("main_button");
-    if (mainMenu && !document.getElementById("an_tool_select_matching_paint")) {
-      const item = document.createElement("se-menu-item");
-      item.id = "an_tool_select_matching_paint";
-      item.setAttribute("label", "Select matching paint");
-      item.addEventListener("click", () => triggerSelectMatchingPaint());
-      mainMenu.append(item);
-    }
+    mountMainMenuItem("an_tool_select_matching_paint", "Select matching paint", triggerSelectMatchingPaint);
   }
 
   function onKeyDown(e) {
@@ -568,22 +591,7 @@ const MERGE_SHADES_SCRIPT = String.raw`(() => {
   window.__anMergeShades = openMergeShadesDialog;
 
   function mount() {
-    const mainMenu = document.getElementById("main_button");
-    if (mainMenu && !document.getElementById("an_tool_merge_shades")) {
-      // The editor wrapper reads its nested item's shadow root during construction.
-      // Dynamic mounts use the underlying Elix item directly so its label survives upgrade.
-      const item = document.createElement("elix-menu-item");
-      item.id = "an_tool_merge_shades";
-      const label = document.createElement("span");
-      label.style.marginLeft = "7px";
-      label.textContent = "Merge shades";
-      item.append(label);
-      item.addEventListener("click", async () => {
-        await mainMenu.shadowRoot?.querySelector("elix-menu-button")?.close();
-        openMergeShadesDialog();
-      });
-      mainMenu.append(item);
-    }
+    mountMainMenuItem("an_tool_merge_shades", "Merge shades", openMergeShadesDialog);
   }
 
   mount();
