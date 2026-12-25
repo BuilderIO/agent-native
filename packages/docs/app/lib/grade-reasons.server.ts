@@ -808,7 +808,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "Only the export met our rules for a shared job. A speed grade needs at least three shared jobs.",
+          "In this comparison, only the export met our rules for a shared job. A speed grade needs at least three shared jobs. We graded Shotcut’s speed separately in our CapCut comparison.",
         status: "Not graded",
       },
     },
