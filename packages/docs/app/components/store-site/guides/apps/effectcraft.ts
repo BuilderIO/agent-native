@@ -125,7 +125,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Put the title above your clip in the timeline, and it shows on top of the video.** Here, the word EffectCraft sits over a short harbor clip.",
+            "Yes. **Put the title above your clip in the timeline, and it shows on top of the video.**",
           ],
         },
         {

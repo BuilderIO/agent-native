@@ -16,9 +16,9 @@ export const freecad: AppGuide = {
     intro:
       "Where you start matters. A new part can go from a sketch to a drawing with simulated cuts in FreeCAD. With an existing SOLIDWORKS design, the first job may be getting a copy you can open.",
     good: [
-      "**One part can cover several sizes.** We linked the thickness to a spreadsheet. The holes went through the plate at every size, and the recess stayed in place.",
-      "**Show someone how it goes together.** We slid four pins through a bracket, then saved a view with the pins pulled clear. We could bring that view back after closing the assembly.",
-      "**See where the cutter will leave material.** FreeCAD’s milling simulation left two thin pieces at the corners. That’s a reason to revisit the cut before using any stock.",
+      "**One part can cover several sizes.** Link its thickness to a spreadsheet and you can change it without redrawing the part. In our plate, the holes went all the way through at every size and the recess stayed in place.",
+      "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
+      "**See where the cutter will leave material.** The milling simulation can show leftover pieces, such as the two it left at our part’s corners, before you use any stock.",
     ],
     bad: [
       "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
@@ -115,7 +115,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "resize-a-part",
       heading: "Can I change the thickness without redrawing the holes?",
-      body: "Yes. We built this carrier and linked its thickness to a cell in FreeCAD’s spreadsheet. **At 14, 16 and 22 mm, the pocket and both threaded holes stayed in place.** We had to edit the cell reference each time we wanted a different size.",
+      body: "Yes. Link the thickness to a cell in FreeCAD’s spreadsheet and the rest of the part can follow. **At 14, 16 and 22 mm, the pocket and both threaded holes stayed in place.** The catch is that we had to edit the cell reference each time we wanted a different size.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -139,7 +139,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "moving-assembly",
       heading: "Can I check how the parts fit together?",
-      body: "We fixed a bracket in place and joined each pin to a hole. We could drag the pins along their axes and save an exploded view for assembly instructions. **To see a clash, we had to pick the two parts to check.** The blue crescent shows where a separate test cylinder cuts into the bracket. We didn’t test automatic collision detection during motion.",
+      body: "Yes, two parts at a time. You can join a pin to a hole, drag it along its axis and save an exploded view for assembly instructions. **To see a clash, you have to pick the two parts to check.** We didn’t test automatic collision detection during motion.",
       images: [
         {
           label: "FreeCAD, sliding pins",
@@ -177,7 +177,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "milling",
       heading: "Can I plan the cuts for a CNC mill?",
-      body: "We set up a pocket cut and an outside profile in FreeCAD, then played them back with a virtual cutter. **Two slivers remained at the corners.** FreeCAD also warned that the machine was missing. The GRBL program covered only the pocket and profile. It left the threaded holes for another operation. We haven’t verified the cutting settings or run it on a mill.",
+      body: "For a simple pocket and outside profile, yes. You can play the cuts back with a virtual cutter before you use any stock. **Check the corners**, where ours still had two slivers. FreeCAD also warned that the machine was missing. The GRBL program covered only the pocket and profile, and left the threaded holes for another operation. We haven’t verified the cutting settings or run it on a mill.",
       images: [
         {
           label: "FreeCAD, cutter paths",

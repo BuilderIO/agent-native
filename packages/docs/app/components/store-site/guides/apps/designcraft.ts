@@ -28,7 +28,7 @@ export const designcraft: AppGuide = {
       "DesignCraft covers the occasional layout: a menu, a zine, a club newsletter, or an old InDesign booklet that needs one date changed. It’s free, but imported text can go missing without warning. Check each page against the original.",
     good: [
       "**You can reopen old work.** DesignCraft’s command-line tool opened a flyer and a leaflet saved in InDesign. Keep the originals so you can compare the text.",
-      "**Text flows between linked frames.** In the web edition, we added a line near the top of the first frame. Its last line moved into the second frame.",
+      "**Text flows between linked frames.** In the web edition, adding a line to the first frame moves the overflow into the next one.",
       "**You can use it without a subscription.** DesignCraft is free and open source. InDesign’s US annual plan costs $22.99 a month.",
     ],
     bad: [
@@ -153,7 +153,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Change a paragraph style once and every heading that uses it follows.** In the web edition, we enlarged a heading and applied the same style to a second heading. A character style let us underline just one word. Check the bottom of the page afterwards, since larger headings push the text below them down.",
+            "Yes, in the web edition. **Change a paragraph style once and every heading that uses it follows.** A character style changes just the words you choose, such as underlining one word. Check the bottom of the page afterwards, since larger headings push the text below them down.",
           ],
         },
       ],

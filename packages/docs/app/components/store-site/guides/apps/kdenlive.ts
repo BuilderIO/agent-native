@@ -8,14 +8,15 @@ export const kdenlive: AppGuide = {
   path: "/apps/reviews/kdenlive/",
   title: "Kdenlive review: Can it replace Premiere Pro in 2027?",
   description:
-    "Kdenlive is a free video editor with multicam, color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there.",
+    "Kdenlive is a free video editor with color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there.",
   intro:
-    "Kdenlive gives you a proper timeline, multicam and color wheels, and it never sends a bill. So what would you give up by leaving Premiere Pro, and can you trust it with a video that matters?",
+    "If your next editor needs a Premiere Pro project, plan the handoff before you switch. Kdenlive 26.12.0 on Mac can’t open .prproj files directly.",
   edition:
     "December 2026 · Kdenlive 26.12 · Seen on a Mac, also for Windows and Linux",
-  choice: "A free, open-source video editor with room to grow",
+  choice:
+    "A free, open-source Premiere Pro alternative for videos you finish yourself",
   reason:
-    "Kdenlive gives you multicam, color wheels, scopes and captions without a subscription, on Mac, Windows and Linux. Some editors report crashes, so keep a second copy of your project.",
+    "Kdenlive gives you color wheels, scopes and captions without a subscription, on Mac, Windows and Linux. Some editors report crashes, so keep a second copy of your project.",
   window: {
     src: "/store-preview/guides/kdenlive/main-kdenlive.webp",
     width: 3200,
@@ -60,7 +61,7 @@ export const kdenlive: AppGuide = {
   ],
   verdict: {
     intro:
-      "Kdenlive lets you cut a multicamera interview without a subscription. Bringing an edit back to Premiere is harder. None of the 12 timelines we tried came back intact. Some editors also report crashes.",
+      "**Kdenlive brings editing, color and sound together without a subscription.** Passing an editable timeline back to Premiere is risky. None of the 12 timelines we exchanged through OpenTimelineIO came back intact.",
     good: [
       "**It covers the whole edit.** Kdenlive’s manual takes you through trimming, switching between cameras, balancing color, adding captions and mixing sound, all in one free app. Nothing waits behind a paid version.",
       "**You can change computers and keep going.** Kdenlive runs on Windows, Mac and Linux. Premiere Pro doesn’t run on Linux, and Final Cut Pro only runs on Apple devices.",

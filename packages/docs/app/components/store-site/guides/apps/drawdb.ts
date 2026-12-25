@@ -10,7 +10,8 @@ export const drawdb: AppGuide = {
   description:
     "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra.",
   edition: "December 2026 · drawDB in a browser",
-  choice: "A free, open-source designer for databases",
+  choice:
+    "A free, open-source dbdiagram.io alternative for designing databases",
   reason:
     "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
@@ -116,7 +117,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Either works.** Add a table with the mouse, or switch to Code and type it in DBML. We typed a crew table with four columns and linked it to the flights table.",
+            "**Either works.** Add a table with the mouse, or switch to Code and type it in DBML. You can type the links between tables there too.",
           ],
         },
         {

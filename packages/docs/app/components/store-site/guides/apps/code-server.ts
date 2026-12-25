@@ -53,7 +53,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, with the Vertical Tabs mod. A row of tabs along the top soon gets too crowded to read. **The mod lists your open files down the side instead**, where there’s room for their full names. You can see it in the picture near the top of this page.",
+            "Yes, with the Vertical Tabs mod. A row of tabs along the top soon gets too crowded to read. **The mod lists your open files down the side instead**, where there’s room for their full names.",
           ],
         },
         {

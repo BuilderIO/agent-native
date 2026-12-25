@@ -33,7 +33,7 @@ export const svgedit: AppGuide = {
     intro:
       "SVG-Edit is a free editor that runs in your browser and changes SVG files, the kind often used for icons and logos on websites. **It’s made for small repairs**: a wrong color, a wobbly curve, a typo. You’ll learn it quickly, but you’ll also reach the end of it quickly.",
     good: [
-      "**Recoloring an icon is two clicks.** In SVG-Edit 7.5.0 we clicked the front tent in a National Park Service campground icon and chose green from the strip along the bottom. The two lines behind it stayed black. Use Open for this.",
+      "**You can fix a single color.** Open an SVG with Open to recolor one shape without changing the others.",
       "**The code is one button away.** Press SVG at the top, change a number or a color, choose Apply Changes and look at the result. If a developer has given you an exact brand color, you can paste it straight in.",
     ],
     bad: [
@@ -187,7 +187,7 @@ export const svgedit: AppGuide = {
   questions: [
     [
       "How do I edit one label when SVG-Edit selects the whole drawing?",
-      "Right-click the group and choose Ungroup Elements. Then double-click the label to edit it. In an unsaved copy of a diagram, we changed “allocatable” to “available” this way.",
+      "Right-click the group and choose Ungroup Elements. Then double-click the label to edit it.",
       "SVG-Edit’s tool and menu names",
       "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
     ],

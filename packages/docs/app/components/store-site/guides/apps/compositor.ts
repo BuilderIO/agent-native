@@ -260,9 +260,9 @@ export const compositor: AppGuide = {
     "template-test": {
       heading: "Text and fonts",
       result:
-        "We changed NICE to LYON on this travel poster. Compositor stored the full name, but the canvas and export both read LYO. Even the original NICE came through as NIC.",
+        "Check the end of every line of text. When we changed a word on a poster, Compositor stored all of it, but the canvas and export both lost the last letter. The original word lost its last letter too.",
       advice:
-        "Arial Bold was installed, and Photoshop showed all four letters on the same Mac. If this happens to you, drag the text box wider. That brought back the N in LYON, though the name then needed centering again.",
+        "The font was installed, and Photoshop showed the whole word on the same Mac. If this happens to you, drag the text box wider. That brought back the missing letter, though the word then needed centering again.",
       evidence: {
         label: "Compare the type layers and exports",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",

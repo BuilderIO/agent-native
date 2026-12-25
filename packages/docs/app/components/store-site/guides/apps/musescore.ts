@@ -10,7 +10,7 @@ export const musescore: AppGuide = {
     "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See what happens to an old Sibelius score on the way in.",
   edition:
     "Tested December 2026 · MuseScore Studio 4.7.8 on a Mac with Apple silicon",
-  choice: "A free, open-source notation app for ensembles of any size",
+  choice: "A free, open-source Sibelius alternative for ensembles of any size",
   reason:
     "MuseScore Studio gives you a full score, linked parts and the export formats you’ll need without a paid edition, on Mac, Windows and Linux.",
   window: {

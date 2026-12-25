@@ -179,7 +179,7 @@ export const lightcraft: AppGuide = {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you darken just the sky in LightCraft?",
-      body: "Yes. In LightCraft for Mac and Lightroom, we dragged a gradient down from the top of the photo. **The red shows where the sky will darken.** The effect fades before it reaches the flowers. We placed each gradient separately, so they cover slightly different areas.",
+      body: "Yes, in LightCraft for Mac. As in Lightroom, you drag a gradient down from the top of the photo. **A red overlay shows where the sky will darken**, and the effect fades out gradually, so you can keep it off whatever is below. We placed the gradient separately in each app, so the two cover slightly different areas.",
       images: [
         {
           label: "LightCraft for Mac",

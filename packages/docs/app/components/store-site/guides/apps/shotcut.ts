@@ -11,7 +11,7 @@ export const shotcut: AppGuide = {
   intro:
     "Not every video needs Premiere Pro. If yours are mostly one person talking, a screen recording or a family trip, Shotcut might be all the editor you need. The question is how much you’d miss on the days when a project gets bigger.",
   edition: "December 2026 · Shotcut 26.11.15 for Mac, Windows and Linux",
-  choice: "A free, open-source video editor for simple videos",
+  choice: "A free, open-source Premiere Pro alternative for simple videos",
   reason:
     "Shotcut covers cutting, titles, captions and color without a subscription. It suits people who finish their own videos and don’t trade projects with other editors.",
   window: {

@@ -11,7 +11,7 @@ export const superProductivity: AppGuide = {
     "Super Productivity is a free to-do list with a timer and a daily planner that adds up your estimates. Adding tasks from your phone all day and shared projects are where Todoist differs.",
   edition:
     "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android and web",
-  choice: "A free, open-source to‑do list with a timer",
+  choice: "A free, open-source Todoist alternative with a timer",
   reason:
     "Give each task a time estimate and the planner adds them up, so you can spot an overfilled day before it starts.",
   opensWithClip: true,

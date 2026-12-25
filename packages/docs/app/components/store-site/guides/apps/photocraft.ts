@@ -442,7 +442,7 @@ export const photocraft: AppGuide = {
     "template-test": {
       heading: "Could a teammate pick up the PSD in Photoshop?",
       result:
-        "Yes. We changed this poster’s city from Nice to Lyon in both Mac apps. In PhotoCraft’s PSD, the new name is still editable in Photoshop, with its font, size and letter spacing intact. Look closely at Lyon, though. The whole word sits a hair farther left in PhotoCraft.",
+        "Yes, for simple text. After we changed a word on a poster in PhotoCraft for Mac, it was still editable in Photoshop, with its font, size and letter spacing intact. The whole word sat a hair farther left than when we made the same change in Photoshop.",
       advice:
         "You’d never notice on a travel poster, but you might on a business card. Editing the type in Photoshop settles it into place. For a print job, proof the final layout in the app that will produce it.",
       evidence: {

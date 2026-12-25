@@ -190,7 +190,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "vertical",
       heading: "Can FilmCraft make vertical videos for TikTok and Reels?",
-      body: "**The Vertical workspace gives the picture a tall panel of its own.** You can see whether the title still fits on a phone screen. **Filling a 9:16 frame with 16:9 footage crops away about two thirds of the width.** In the picture, the aurora footage has been enlarged and moved to fill the frame. FilmCraft’s makers describe Auto Reframe as approximate, so check the subject stays in view.",
+      body: "**The Vertical workspace gives the picture a tall panel of its own.** You can see whether the title still fits on a phone screen. **Filling a 9:16 frame with 16:9 footage crops away about two thirds of the width.** FilmCraft’s makers describe Auto Reframe as approximate, so check the subject stays in view.",
       images: [
         {
           label: "FilmCraft for Mac",

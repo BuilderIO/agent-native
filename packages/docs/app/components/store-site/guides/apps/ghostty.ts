@@ -126,7 +126,7 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "On the Mac you can press Command-G to jump to the next match. In the picture, the search box shows which of the four matches you’re on.",
+            "On the Mac you can press Command-G to jump to the next match. The search box shows which match you’re on and how many there are.",
           ],
         },
         {

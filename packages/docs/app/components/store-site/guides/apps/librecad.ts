@@ -51,10 +51,10 @@ export const librecad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "Can I keep drawing from the keyboard?",
-  body: "Press Space to type a command. If you use relative coordinates in AutoCAD, **the familiar @ still lets you measure from the last point**. We used it to draw the little notch for a key inside a hub. The command history on the right also shows measurements, though we had to scroll down to see the latest one.\n\nWatch the shortcuts. Lowercase “l” and “c” started a line and a circle. Typing tr started a circle tool when we wanted Trim. LibreCAD lists tm for Trim in the menu.",
+  body: "Press Space to type a command. If you use relative coordinates in AutoCAD, **the familiar @ still lets you measure from the last point**. The command history also shows measurements, though you may have to scroll down to see the latest one.\n\nCheck the shortcuts you use most. Lowercase “l” and “c” start a line and a circle, but “tr” starts a circle tool instead of Trim. LibreCAD lists “tm” for Trim in the menu.",
   result:
-    "For a drawing with lots of layers, the Layer Tree keeps useful controls together. We could hide the furniture with the eye icon and lock a section so the next click picked a different circle underneath.",
-  snag: "Check which snap is active before placing a dimension. On the same section we got 111 by eye and 110 when we snapped to the endpoints.",
+    "For a drawing with lots of layers, the Layer Tree keeps useful controls together. You can hide the furniture with the eye icon, or lock a section to select what’s underneath it.",
+  snag: "Check which snap is active before placing a dimension. Placing one by eye gave us 111 on a section that measured 110 when we snapped to its endpoints.",
   comparison: "Features",
   tradeoff:
     "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
@@ -158,7 +158,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "part-labels",
       heading: "Will the labels still make sense?",
-      body: "Look at the text running up the narrow panels in the middle. **“Arial” appears as part of the label.** The original drawing uses that word in its font instructions. In LibreCAD it was visible before and after saving. Check a sheet at reading size before using it to identify cut parts.",
+      body: "Not always, so check each sheet at reading size before using it to identify cut parts. **A font name can show up as part of a label.** In one drawing, LibreCAD displayed “Arial” before and after saving because the original uses that word in its font instructions.",
       images: [
         {
           label: "LibreCAD, labels on cutting sheets",

@@ -110,7 +110,7 @@ export const cadcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, if a DXF or a PDF is all you need at the end. If you know AutoCAD, the screen will look familiar: tools on the left, layers and properties on the right, and a line for typed commands at the bottom. **This small studio keeps its doors, furniture and dimensions on separate layers**, so you can hide the furniture before you print.",
+            "Yes, if a DXF or a PDF is all you need at the end. If you know AutoCAD, the screen will look familiar, down to the line for typed commands. **Keep doors, furniture and dimensions on separate layers**, and you can hide the furniture before you print.",
           ],
         },
         {

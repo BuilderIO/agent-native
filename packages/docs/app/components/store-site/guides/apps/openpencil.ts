@@ -20,7 +20,7 @@ export const openpencil: AppGuide = {
     good: [
       "**There’s no conversion step.** OpenPencil works directly in Figma’s format. Use Save As to keep your changes separate from the original.",
       "**You can work offline.** Local designs can be edited without signing in.",
-      "**Optional bring-your-own AI.** Supports your own paid AI key or, in the desktop app, an existing ChatGPT plan (untested), or you can leave AI chat off.",
+      "**AI is optional.** OpenPencil’s guide says you can use your own paid AI key or, in the desktop app, a ChatGPT plan. We haven’t tried either, and you can leave AI chat off.",
     ],
     bad: [
       "**Clients can’t click through multi-screen flows.** Screen-to-screen prototype links aren’t supported yet. Single components like menus or switches can respond in preview and slides can present, but neither replaces a clickable prototype like Figma or FigCraft.",
@@ -30,7 +30,7 @@ export const openpencil: AppGuide = {
   },
   edition: "December 2026 · OpenPencil 0.18.0 · Command-line file checks",
   choice:
-    "A free, open-source design app for Mac, Windows, Linux and the browser",
+    "A free, open-source Figma alternative for reviewing and editing Figma files",
   reason:
     "OpenPencil edits local Figma files directly with no conversion step (use Save As to protect originals) and supports optional bring-your-own AI models.",
   slides: [
@@ -50,7 +50,8 @@ export const openpencil: AppGuide = {
   ],
   headline: "What changes when you switch from Figma?",
   body: "**Editing an existing design is easier than building a design system from scratch.** Existing styles in a file keep working and variables cover colors and sizes, but you can’t create new text or color styles yet.",
-  result: "Documented code export covers HTML, React and Vue.",
+  result:
+    "OpenPencil’s documentation lists code export for HTML, React and Vue.",
   snag: "There’s no full inspect view like Figma’s Dev Mode.",
   comparison: "Features",
   tradeoff:

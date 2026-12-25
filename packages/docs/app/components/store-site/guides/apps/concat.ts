@@ -81,7 +81,7 @@ export const concat: AppGuide = {
     },
   ],
   headline: "What’s it like to cut a short in Concat?",
-  body: "You can see an entire short at once. **Follow the pink blocks to see when the words come in**, the green ones for sound and the blue ones for video. Select a sound and its volume and fades appear beside the picture. Hide that panel when you want to judge how easy a caption is to read.",
+  body: "You can see an entire short at once. **Captions, sound and video each have their own color**, so it’s easy to see when the words come in. Select a sound and its volume and fades appear beside the picture. Hide that panel when you want to judge how easy a caption is to read.",
   result:
     "Once you split a clip, color adjustments stay isolated to the side you edited.",
   snag: "Watch which block is selected before pressing Delete. It is easy to mean to remove a transition and delete a title instead; Undo brings it back, though the mistake is easy to miss until export.",

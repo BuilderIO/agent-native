@@ -16,9 +16,9 @@ export const texturecraft: AppGuide = {
     "TextureCraft puts the tools for painting a new prop in familiar places. **Projects that need their original Painter layers stay in Painter.**",
   verdict: {
     intro:
-      "Get installs the free web edition. On Mac we painted on the flat texture and saw the stroke appear on the model. **TextureCraft is still an alpha, so start with a new prop you can afford to redo.** If a teammate sends you an SPP file to revise, you’ll need Painter, because TextureCraft can’t read it.",
+      "Get installs the free web edition. **TextureCraft is still an alpha, so start with a new prop you can afford to redo.** If a teammate sends you an SPP file to revise, you’ll need Painter, because TextureCraft can’t read it.",
     good: [
-      "**You'll find your way around.** Materials are on the left, your model is in the middle, and layers and settings are on the right, just as they are in Painter.",
+      "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
       "**Build a finish without a brush.** With TextureCraft’s command-line tool, we combined library materials, plain fills and masks to give a camera a leather strap, a glass lens and worn metal rims.",
       "**You can try it before you install it.** TextureCraft runs in a browser, and there are free apps for Windows, Mac and Linux.",
     ],

@@ -249,12 +249,12 @@ export const syncthing: AppGuide = {
         },
         {
           text: [
-            "Look at the last picture in the gallery. Syncthing counts the draft on Laptop as a local addition.",
+            "You can still add a file to that copy. Syncthing marks it as a local addition instead of sending it to your other devices.",
           ],
         },
         {
           text: [
-            "**A receive-only folder still gets deletions.** When we deleted the test JPEG on Studio, it disappeared from Laptop too. Keep a separate backup.",
+            "**A receive-only folder still gets deletions.** Delete a file on the sending device and it disappears from the receive-only copy too. Keep a separate backup.",
           ],
         },
       ],

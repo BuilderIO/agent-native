@@ -26,7 +26,7 @@ export const vikunja: AppGuide = {
     ],
   },
   edition: "Tested December 2026 · Vikunja 2.9.1 · In a browser on a Mac",
-  choice: "The one for sharing projects on your own terms",
+  choice: "A free, open-source Todoist alternative for sharing projects",
   reason:
     "Vikunja keeps shared projects on a server you run yourself, or on paid hosting, without Todoist’s project limits. **Sharing is free on your own server for any number of people.**",
   window: {
@@ -142,10 +142,10 @@ export const vikunja: AppGuide = {
       kind: "images",
       id: "repeating-in-vikunja",
       heading: "Can Vikunja repeat tasks and remind me?",
-      body: "Yes, with simpler rules than Todoist’s. **Type “every 2 weeks” or “next monday at 10:00” into a new task, and Vikunja sets the repeat or the date.** It also picked up the label we typed on each task and the priority we typed on one. The “every 2 weeks” task got a due date for today too, which we didn’t type. Vikunja’s guide says it can also repeat on the same day each month, but rules like the third Friday of each month aren’t supported yet. The guide says a task can have several reminders, for free. They appear in the app. To get them by email too, you switch that on in your settings, and the server has to be set up to send email. Vikunja says its Android test version reminds you on your phone too. In Todoist, a separate reminder for one task needs a paid plan.",
+      body: "Yes, with simpler rules than Todoist’s. **Type “every 2 weeks” or “next monday at 10:00” into a new task, and Vikunja sets the repeat or the date.** You can type its label and priority there too. Check the due date on a repeating task, because “every 2 weeks” also sets it to today. Vikunja’s guide says a task can repeat on the same day each month, but rules like the third Friday of each month aren’t supported yet.\n\nYou can add several reminders to a task for free, according to the guide. They appear in the app. For email reminders, you turn them on in your settings, and the server has to be set up to send email. Vikunja says its Android test version reminds you on your phone too. In Todoist, a separate reminder for one task needs a paid plan.",
       images: [
         {
-          label: "Vikunja, a task we typed with “every 2 weeks”",
+          label: "Vikunja, a repeating task",
           src: "/store-preview/guides/vikunja/typed-vikunja.webp",
           alt: "Vikunja task “Call the framer” with a Prints label, High priority, a repeat every two weeks and a due date today",
         },
