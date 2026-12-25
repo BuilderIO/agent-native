@@ -459,7 +459,8 @@ export const mods: readonly LocalWebMod[] = [
   {
     id: "number-edges",
     name: "Number edges",
-    description: "See linkStyle numbers and jump from an edge to its code.",
+    description:
+      "Click a numbered arrow in a flowchart to jump to its line of code.",
     style:
       editorStyle +
       `

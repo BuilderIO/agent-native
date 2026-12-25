@@ -107,7 +107,7 @@ export const immichModListings = [
     promoId: "immich-compare-details",
     name: msg("Compare details"),
     summary: msg(
-      "Zoom into the same face in two photos at once and pick the better expression.",
+      "Zoom and pan two photos together to compare the same spot side by side.",
     ),
   },
 ] as const;
@@ -163,7 +163,9 @@ export const staticEditorListings = [
     appId: "mermaid",
     promoId: "mermaid-number-edges",
     name: msg("Number edges"),
-    summary: msg("See linkStyle numbers and jump from an edge to its code."),
+    summary: msg(
+      "Click a numbered arrow in a flowchart to jump to its line of code.",
+    ),
     search: "linkStyle edge numbers indices chain jump connector arrows",
   },
 ] as const;
@@ -194,7 +196,9 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     appId: "openclaw",
     promoId: "openclaw-prompt-preflight",
     name: msg("Check before sending"),
-    summary: msg("Spot a risky action in your prompt before it runs."),
+    summary: msg(
+      "Review warnings about risky commands in your prompt before you send it.",
+    ),
   },
   {
     id: "session-brief-export",
@@ -202,7 +206,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "openclaw-session-brief-export",
     name: msg("Copy a handoff"),
     summary: msg(
-      "Take a clean summary of this session into another workspace.",
+      "Copy your first request and recent replies into an editable handoff.",
     ),
   },
   {
@@ -335,7 +339,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "storybook-story-jump",
     name: msg("Quick Story Jump"),
     summary: msg(
-      "Jump straight to any story from your local Storybook index directly from the top bar.",
+      "Pick any story from the top bar to open it in your local Storybook.",
     ),
   },
   {
@@ -343,7 +347,9 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     appId: "storybook",
     promoId: "storybook-viewport-bar",
     name: msg("Responsive Viewport Bar"),
-    summary: msg("Check whether a story spills past the selected width."),
+    summary: msg(
+      "Check whether a story fits on mobile, tablet and full-width screens.",
+    ),
   },
   {
     id: "select-matching-paint",
@@ -351,7 +357,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "svgedit-select-matching-paint",
     name: msg("Select matching paint"),
     summary: msg(
-      "Select unlocked visible shapes with the same solid fill or stroke without touching gradients or inherited styles.",
+      "Select visible, unlocked shapes with the same fill or outline color.",
     ),
   },
   {
@@ -378,7 +384,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "graphviz-shortest-route",
     name: msg("Shortest route"),
     summary: msg(
-      "Right-click a start node and pick a destination to highlight the fewest directed edges between them. Press Escape to clear.",
+      "Right-click a start node, click a destination, and see the route with the fewest edges highlighted.",
     ),
   },
   {
@@ -387,7 +393,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "jsoncrack-create-patch",
     name: msg("Create patch"),
     summary: msg(
-      "Open Tools to generate and export an RFC 6902 JSON Patch edit list against pasted JSON.",
+      "Compare two versions of your JSON and copy or download the changes as a patch.",
     ),
   },
   {
