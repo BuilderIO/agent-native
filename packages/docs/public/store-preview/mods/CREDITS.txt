@@ -642,3 +642,8 @@ openpencil-spacing-guides.mp4
 openpencil-spacing-guides-result.webp
 openpencil-spacing-guides-result-800.webp
   Recorded in OpenPencil 0.19.0-beta.1 (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.
+
+hyperframes-copy-chapters.mp4
+hyperframes-copy-chapters-result.webp
+hyperframes-copy-chapters-result-800.webp
+  Recorded in HyperFrames Studio 0.10.42 (Apache-2.0), Agent-Native web edition, with our Copy chapters mod, using a made-up sample project. We trimmed pauses and added the pointer.

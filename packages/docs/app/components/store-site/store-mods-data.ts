@@ -480,6 +480,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "Four colored squares in a row in OpenPencil. With all four selected, Compare gaps shows two gray labels of 24 pixels and a red one of 40 where the gap is wider. Then the labels are hidden and the squares are deselected.",
     },
   },
+  "hyperframes-copy-chapters": {
+    src: "/store-preview/mods/hyperframes-copy-chapters.mp4?v=961fad51f9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/hyperframes-copy-chapters-result.webp?v=068d13a4a7",
+      alt: "A made-up one-minute project in HyperFrames Studio. Right-clicking the playback bar and choosing Copy chapters lists six chapters, from 0:00 to 0:50. Copy changes to Copied, then Close brings back the timeline.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

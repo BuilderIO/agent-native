@@ -1835,6 +1835,18 @@ for (const file of [
       " (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/mods/hyperframes-copy-chapters.mp4",
+  "/store-preview/mods/hyperframes-copy-chapters-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "HyperFrames Studio 0.10.42",
+    href: "https://github.com/heygen-com/hyperframes",
+    suffix:
+      " (Apache-2.0), Agent-Native web edition, with our Copy chapters mod, using a made-up sample project. We trimmed pauses and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
