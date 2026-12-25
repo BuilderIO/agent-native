@@ -2615,6 +2615,10 @@ Clip of Kdenlive 26.12.0 for Mac, recorded by us on Dec 25, 2026. The poster is 
   /store-preview/guides/kdenlive/kdenlive-play-clip.mp4, kdenlive-play-clip.webp
   Recorded in Kdenlive 26.12.0 (GPL-3.0-or-later, https://kdenlive.org/) with sunset and lighthouse clips we made up.
 
+Clip of SVG-Edit, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/apps/svgedit-clip.mp4, svgedit-clip.webp, svgedit-clip-640.webp, svgedit-clip-960.webp
+  Recorded in SVG-Edit 7.5.0 (MIT, https://github.com/SVG-Edit/svgedit), editing and saving a harbor drawing we made up. We trimmed static pauses and added the pointer.
+
 Clip of FilmCraft 0.21.1 for Mac, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4, filmcraft-desktop-clip.webp
   Recorded in the FilmCraft 0.21.1 Mac app using its built-in Demo Project (by the FilmCraft contributors, MIT or Apache-2.0, https://github.com/storytold/filmcraft).

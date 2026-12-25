@@ -629,6 +629,11 @@ svgedit-merge-shades-result.webp
 svgedit-merge-shades-result-800.webp
   Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Merge shades mod, using a made-up sample drawing. We trimmed pauses and added the pointer.
 
+hyperframes-zoom-clicks.mp4
+hyperframes-zoom-clicks-result.webp
+hyperframes-zoom-clicks-result-800.webp
+  Recorded in HyperFrames Studio 0.10.42 (Apache-2.0, https://github.com/heygen-com/hyperframes), web edition, with our Zoom clicks mod, using a made-up Harbor Ferries screen recording and click log. We trimmed static pauses and added the pointer.
+
 openpencil-spacing-guides.mp4
 openpencil-spacing-guides-result.webp
 openpencil-spacing-guides-result-800.webp
