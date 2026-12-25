@@ -456,9 +456,10 @@ it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
   const { originalScores, rows } = guideScores(guide);
   expect(originalScores.performance).toBeNull();
   const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app)).toEqual(["Open Slide", "DeckCraft"]);
-  expect(timed[0]?.performance).toBe(100);
-  expect(timed[1]?.performance).toBeCloseTo(44.96, 2);
+  // The rows are in order of their overall scores.
+  expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
+  expect(timed[0]?.performance).toBeCloseTo(44.96, 2);
+  expect(timed[1]?.performance).toBe(100);
 });
 
 // oracle-change: These guides now bring their own checked page file, which has no timings.

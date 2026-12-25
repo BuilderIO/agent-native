@@ -485,22 +485,25 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     `${missing} of the ${compared.length} ranked apps that need a file test don't have a grade for it yet. Their scores could still change.`,
   );
   // oracle-change: The ranking uses a curly apostrophe, like the grade tables.
-  expect(view.getAllByText("Can’t test yet")).toHaveLength(
-    compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
-      .length,
-  );
   // oracle-change: VS Code (OSS) has no Features grade either, so this reads the file column alone.
   const column = view
     .getAllByRole("columnheader")
     .findIndex((header) => header.textContent === "Compatibility");
+  const files = view
+    .getAllByRole("rowheader")
+    .map(
+      (header) => header.closest("tr")?.cells.item(column)?.textContent ?? "",
+    );
+  // oracle-change: Ten ranked apps have a speed grade now, so Performance has a column with the same words.
+  expect(files.filter((text) => text.includes("Can’t test yet"))).toHaveLength(
+    compared.filter((row) => !row.compatibility && row.whyMissing.Compatibility)
+      .length,
+  );
   expect(
-    view
-      .getAllByRole("rowheader")
-      .map((header) => header.closest("tr")?.cells.item(column)?.textContent)
-      .filter((text) =>
-        // A cell with a note holds the note’s text too.
-        /Not tested|Can’t test yet|Not graded/.test(text ?? ""),
-      ),
+    files.filter((text) =>
+      // A cell with a note holds the note’s text too.
+      /Not tested|Can’t test yet|Not graded/.test(text),
+    ),
   ).toHaveLength(missing);
   const one = rows.filter(({ id }) =>
     // oracle-change: PhotoCraft has a count without a letter, so SoundCraft stands in.
