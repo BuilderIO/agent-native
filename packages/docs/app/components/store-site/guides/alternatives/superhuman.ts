@@ -15,14 +15,14 @@ export const superhumanAlternatives: AlternativesGuide = {
   ],
   lead: "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**",
   overview:
-    "Thunderbird is the free desktop inbox for Gmail, and Microsoft 365 can be set up too; whether a work account can send depends on the employer allowing another mail app. Agent-Native Mail is the lighter web option for Gmail and still in alpha. If you rely on Superhuman’s read receipts or keyboard routine, check those first.",
+    "Thunderbird is the free desktop inbox, for Gmail and Microsoft 365 alike. Agent-Native Mail is the lighter web option for Gmail and still in alpha. If you rely on Superhuman’s read receipts or keyboard routine, check those first.",
   original: {
     intro:
       "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard.",
     slides: [],
     review: {
       intro:
-        "Superhuman puts a conversation in front of you and gives you keyboard shortcuts to reply, archive it or set a reminder. Split your inbox into groups and you can work through one kind of mail at a time.",
+        "**Superhuman is built for people who want to clear their mail from the keyboard, and its price is what drives some of them away.**",
       good: [
         "**You rarely need the mouse.** Almost everything has a key. One person says doing “absolutely everything” that way makes a huge difference.",
         "**You can deal with mail in batches.** Split it into groups, and send a message away until the day you need it.",
@@ -48,15 +48,15 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Does Superhuman work offline?",
-          a: "Yes. Offline support is listed on every plan, Starter included. We haven’t tried it, so test it before a long flight.",
+          q: "Can you rely on Superhuman without a connection?",
+          a: "**On paper, yes.** Offline support is listed on every plan, Starter included. We haven’t tried it, so test it before a long flight.",
           sources: [
             ["Superhuman’s plans", "https://superhuman.com/plans/mail"],
           ],
         },
         {
-          q: "Does Superhuman include a calendar?",
-          a: "**Yes.** You can see your day or week beside your mail, create events and share booking links. The events stay in your Google or Microsoft calendar.",
+          q: "How much calendar do you get in Superhuman?",
+          a: "**The basics, right beside your mail.** You can see your day or week, create events and share booking links, and the events stay in your Google or Microsoft calendar.",
           sources: [
             ["Superhuman’s plans", "https://superhuman.com/plans/mail"],
             ["Superhuman’s website", "https://superhuman.com/mail"],
@@ -82,7 +82,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Thunderbird runs on Windows, Mac and Linux. It does not copy Superhuman’s keyboard-first routine. You sort mail with tags, filters that run when new mail arrives, and saved search folders that act as your own splits.",
+          "**Thunderbird can recreate Superhuman’s splits with filters and saved searches, but not its keyboard-first routine.**",
         good: [
           "**No monthly bill for the app.** It is open source and free, for Gmail and Microsoft 365 accounts alike. Your mailbox bill, if you have one, stays whatever it is now.",
           "**Several accounts in one list.** Unified Folders brings accounts together, and saved search folders split the mail back into groups such as one sender or one project.",
@@ -90,13 +90,13 @@ export const superhumanAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It is not built around the keyboard.** Shortcuts exist, including a button for its filter bar, but clearing mail without the mouse is not the routine Thunderbird is organized around.",
-          "**Sending later is not a clock.** Its Send Later button saves a message to send later instead of sending it now. No pick-a-time option was found in the built-in app.",
+          "**Sending later is not a clock.** Its Send Later button saves a message to send later instead of sending it now. We found no pick-a-time option in the built-in app.",
           "**Check a work account before you rely on it.** Setup can find Microsoft Exchange and Office 365 servers, and your employer may still need to allow another mail app.",
         ],
         questions: [
           {
-            q: "Can Thunderbird tell me when someone opened my mail?",
-            a: "Only if you ask for a return receipt and the other person’s mail app sends one back. That is not automatic open tracking, and a receipt can be blocked or arrive late.",
+            q: "Can Thunderbird replace Superhuman’s read receipts?",
+            a: "**No.** It can ask for a return receipt, but only the other person’s mail app decides whether to send one back. That is not automatic open tracking, and a receipt can be blocked or arrive late.",
             sources: [
               [
                 "Thunderbird’s read receipt settings",
@@ -105,8 +105,8 @@ export const superhumanAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can I send a message at a chosen time?",
-            a: "Not in the built-in app. Send Later saves a message to send later instead of sending it now. No pick-a-time option was found in the built-in app.",
+            q: "How close can Thunderbird get to Superhuman’s routine?",
+            a: "**Close on sorting, further off on speed.** Filters that run as mail arrives, tags and saved search folders can split your inbox into groups such as one sender or one project. Shortcuts exist, but clearing mail without the mouse isn’t what it’s organized around, and Send Later holds a message without letting you pick a time.",
             sources: [
               [
                 "Thunderbird’s send strings",
@@ -135,7 +135,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "This page covers the newer Agent-Native Mail web app. It’s separate from the older open-source version.",
+          "**This page covers the newer Agent-Native Mail web app, separate from the older open-source version; treat it as an early alpha to try, not yet a full Superhuman replacement.**",
         good: [
           "**You can try it beside Superhuman.** Both work with Gmail accounts, so you don’t have to choose on day one.",
           "**You can work from the keyboard.** Move through conversations with the keyboard and see the thread as you reply.",
@@ -146,13 +146,13 @@ export const superhumanAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Will my Superhuman reminders and snippets come across?",
-            a: "We haven’t confirmed that they transfer. Save the snippets you use most in a document, and let your reminders finish in Superhuman before you cancel.",
+            q: "What will you have to rebuild from Superhuman?",
+            a: "**Possibly your reminders and snippets.** We haven’t confirmed that they transfer. Save the snippets you use most in a document, and let your reminders finish in Superhuman before you cancel.",
             sources: [["Superhuman’s website", "https://superhuman.com/mail"]],
           },
           {
-            q: "Can I cut off its access to my Gmail later?",
-            a: "Yes. Open your Google Account, find it in the list of linked apps and choose Remove access. That stops it reading your mail. It doesn’t delete anything the app has already stored, so ask for that too. The privacy policy says how.",
+            q: "Can you cut off its access to your Gmail later?",
+            a: "**Yes, but that alone doesn’t erase anything.** Open your Google Account, find it in the list of linked apps and choose Remove access, which stops it reading your mail. Anything it has already stored stays until you ask for it to be deleted, and the privacy policy says how.",
             sources: [
               [
                 "Google’s help page",
