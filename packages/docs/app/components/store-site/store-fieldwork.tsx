@@ -23,6 +23,10 @@ export type Trial = {
   source: string;
   /** What readers need to know beside an app’s speed grade, by app. */
   gradeNotes?: Partial<Record<string, string>>;
+  /** Apps whose times we show without a grade. Their times still count as the fastest. */
+  timesOnly?: readonly string[];
+  /** Apps timed in a session of their own, so their rounds have their own numbers. */
+  ownSession?: readonly string[];
   runs: {
     app: string;
     tasks: {
@@ -252,9 +256,10 @@ export function speedRatios(
     gradedTasks(names, trial, pooled),
     ...separate.map((item) => gradedTasks(names, item)),
   ].map((rows) => ratiosFor(names, rows));
-  return names.map(
-    (_, i) =>
-      perTrial.map((ratios) => ratios[i]).find((r) => r !== null) ?? null,
+  return names.map((name, i) =>
+    trial.timesOnly?.includes(name)
+      ? null
+      : (perTrial.map((ratios) => ratios[i]).find((r) => r !== null) ?? null),
   );
 }
 
@@ -276,7 +281,7 @@ const sortedRounds = (entry: Measurement) =>
  * say which round it’s from. This looks at every recorded task before we choose
  * the ones that count, so a mistake can’t make a task disappear. We never guess.
  */
-function checkRounds({ runs }: Trial) {
+function checkRounds({ runs, ownSession = [] }: Trial) {
   if (new Set(runs.map(({ app }) => app)).size !== runs.length)
     throw new Error("An app is listed twice");
   const tasks = new Set(
@@ -287,6 +292,9 @@ function checkRounds({ runs }: Trial) {
       run.tasks.filter((entry) => entry.task.trim() === task),
     );
     const series = entries.flat();
+    const together = runs.flatMap(({ app }, i) =>
+      ownSession.includes(app) ? [] : (entries[i] ?? []),
+    );
     const same = (of: (entry: Measurement) => unknown) =>
       new Set(series.map(of)).size === 1;
     const problem =
@@ -296,7 +304,7 @@ function checkRounds({ runs }: Trial) {
           ? "Invalid times"
           : !series.every(numbered)
             ? "Missing round numbers"
-            : !same(sortedRounds)
+            : new Set(together.map(sortedRounds)).size > 1
               ? "Apps ran different rounds"
               : !series.every(({ ms }) => ms.length >= 3 && ms.length <= 5)
                 ? "Needs three to five rounds"
@@ -370,9 +378,10 @@ export function speedScores(
     gradedTasks(names, trial, pooled),
     ...separate.map((item) => gradedTasks(names, item)),
   ].map((rows) => scored(rows));
-  return names.map(
-    (_, i) =>
-      perTrial.map((scores) => scores[i]).find((s) => s !== null) ?? null,
+  return names.map((name, i) =>
+    trial.timesOnly?.includes(name)
+      ? null
+      : (perTrial.map((scores) => scores[i]).find((s) => s !== null) ?? null),
   );
 }
 
