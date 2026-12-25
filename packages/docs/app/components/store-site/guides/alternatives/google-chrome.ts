@@ -7,6 +7,21 @@ export const googleChromeAlternatives: AlternativesGuide = {
     {
       text: "Zen picture: Both pages in this picture of Zen 1.27b are made up.",
     },
+    {
+      text: "Google Chrome and Brave pictures: Taken in Google Chrome 159.0.8154.113 and Brave 1.101.68 on an invented local magazine called Larkhollow Journal (larkhollow.localhost). Brave’s Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks.",
+    },
+    {
+      text: "Photo: Moraine Lake by James Wheeler, Pexels License",
+      href: "https://www.pexels.com/photo/lake-and-mountain-417074/",
+    },
+    {
+      text: "Photo: Matterhorn by Tingwei Zhang, Unsplash License, cropped",
+      href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+    },
+    {
+      text: "Photo: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped",
+      href: "https://www.loc.gov/item/2011630340/",
+    },
   ],
   lead: "Which extensions, passwords and tabs can you take with you if you leave **Google Chrome** for **Brave** or **Zen**?",
   overview:
@@ -16,7 +31,14 @@ export const googleChromeAlternatives: AlternativesGuide = {
       "Google’s browser keeps your bookmarks and passwords handy across devices when you sign in.",
     good: "**Your bookmarks and passwords can follow you.** Google lets you sync open tabs and history too. You can also put tabs down the side or view two pages side by side.",
     bad: "**The original uBlock Origin no longer runs in it.** Chrome removes only the most intrusive ads by itself, so for the rest you need a newer, more limited kind of blocker.",
-    slides: [],
+    slides: [
+      {
+        src: "/store-preview/guides/google-chrome/chrome-tabs.webp",
+        alt: "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo",
+        width: 1440,
+        height: 900,
+      },
+    ],
     review: {
       intro:
         "Chrome keeps out of the way: tabs, an address bar and the page. Sign in on a new computer and you can get back the bookmarks and passwords you saved with Google. If you’ve used it for years, leaving is less about the browser than about everything it remembers for you.",
@@ -101,7 +123,26 @@ export const googleChromeAlternatives: AlternativesGuide = {
         "An open source browser on the same engine as Chrome, with ad and tracker blocking built in.",
       good: "**You can keep using the Chrome Web Store.** Brave imports bookmarks and blocks third-party ads and trackers by default. It also offers the original uBlock Origin in its settings.",
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/google-chrome/brave-tabs.webp",
+          alt: "Brave with five tabs down the left sidebar, showing an invented magazine called Larkhollow Journal with photos of a lake, a mountain peak and a coastal lighthouse",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/store-preview/guides/google-chrome/brave-shields.webp",
+          alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
+          width: 1440,
+          height: 900,
+        },
+        {
+          src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
+          alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",
+          width: 1440,
+          height: 900,
+        },
+      ],
       review: {
         intro:
           "If you’ve built your workday around Chrome extensions, Brave lets you keep using the same store. The bigger change comes when you reach for your phone. Your Google Account won’t bring over the tabs you opened in Brave.",

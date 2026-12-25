@@ -56,6 +56,23 @@ export const reviewCardCredits: Partial<
   },
   "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp":
     { note: "Shown with our Focus Blocks mod. Events are invented." },
+  "/store-preview/guides/google-chrome/brave-tabs.webp": {
+    note: "Invented local magazine.",
+    credits: [
+      {
+        text: "Photo: Moraine Lake by James Wheeler, Pexels License",
+        href: "https://www.pexels.com/photo/lake-and-mountain-417074/",
+      },
+      {
+        text: "Photo: Matterhorn by Tingwei Zhang, Unsplash License, cropped",
+        href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+      },
+      {
+        text: "Photo: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped",
+        href: "https://www.loc.gov/item/2011630340/",
+      },
+    ],
+  },
   "/store-preview/guides/graphviz-review/circle-graphviz.webp": {
     credits: [
       {
