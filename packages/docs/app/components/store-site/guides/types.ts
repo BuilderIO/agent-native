@@ -148,6 +148,8 @@ export type GuideSlide = {
   caption?: string;
   source?: string;
   credit?: Credit;
+  /** Everyone behind a picture that several people made, shown under it. */
+  credits?: Inline[];
   /** Pixel size, for close-ups that aren’t 8:5. */
   width?: number;
   height?: number;

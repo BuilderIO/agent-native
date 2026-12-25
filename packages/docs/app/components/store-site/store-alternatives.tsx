@@ -22,7 +22,7 @@ import {
 } from "./guides";
 import { guideData, sharedEntry } from "./guides/comparisons";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
-import { GuideStudies } from "./guides/studies";
+import { studyPictures, withStudyPictures } from "./guides/study-pictures";
 import { switchingFor } from "./guides/switching";
 import {
   alternatives,
@@ -1053,7 +1053,7 @@ function AppSections({
   const english = page.locale === "en-US";
   const words = english ? alternativesGuide(guide.slug) : undefined;
   const { captures, displayName, highlight, reference, decision } = screens;
-  const products = [
+  const sections = [
     ...inPageOrder(
       guide.slug,
       [
@@ -1082,6 +1082,13 @@ function AppSections({
     })),
     ...originalSection(guide, page, screens),
   ];
+  const pictures = english
+    ? studyPictures(guide.slug, sections).placed
+    : undefined;
+  const products = sections.map((section) => ({
+    ...section,
+    slides: withStudyPictures(section.slides, pictures?.get(section.id)),
+  }));
   const firstFeedback = products.find(({ name }) =>
     feedbackFor(page.fieldwork, name, displayName(name)),
   )?.name;
@@ -1379,7 +1386,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const switching = english
     ? switchingFor(guide.slug, apps, sharing)
     : undefined;
-  const studies = english ? (original?.studies ?? []) : [];
   const graded = originalGrades(
     guide.name,
     screens.displayName(guide.name),
@@ -1497,7 +1503,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   matrix: true,
                   "file-compatibility": files,
                   performance: desktopEditors || hasPrimary || Boolean(extra),
-                  workflows: studies.length > 0,
                   prices: true,
                   development: Boolean(scoreGrid) && named.some(development),
                   customization: true,
@@ -1644,7 +1649,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       {group && guide.slug === "miro" && !guideData(guide.slug) && (
         <DiagramTiming />
       )}
-      <GuideStudies studies={studies} />
       {page.locale !== "en-US" &&
         !group &&
         !page.choice &&

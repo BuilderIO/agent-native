@@ -28,9 +28,12 @@ import {
   galleryMarkdown,
   pointsMarkdown,
   priceMarkdown,
-  studiesMarkdown,
   switchingMarkdown,
 } from "../components/store-site/guides/markdown";
+import {
+  studyPictures,
+  withStudyPictures,
+} from "../components/store-site/guides/study-pictures";
 import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppReviewText } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
@@ -410,6 +413,10 @@ export function buildAlternativesPages(
           inPageOrder(guide.slug, guide.apps, pageOrders()),
           finding ? undefined : words?.compatibility,
         );
+      const pictures =
+        slug &&
+        studyPictures(slug, [...(guide?.apps ?? []), ...(words?.outside ?? [])])
+          .placed;
       const hosts = [...new Set(tasks.map((t) => t.host))];
       return {
         title,
@@ -545,7 +552,10 @@ export function buildAlternativesPages(
                 const review = id === "original" ? undefined : reviewFor(id);
                 const opening =
                   id === "original" ? original?.window : review?.window;
-                const slides = text?.slides ?? review?.slides ?? [];
+                const slides = withStudyPictures(
+                  text?.slides ?? review?.slides ?? [],
+                  pictures ? pictures.get(id) : undefined,
+                );
                 return [
                   "### " + (href ? link(name, href) : name),
                   "",
@@ -910,10 +920,6 @@ export function buildAlternativesPages(
                 ),
               ]
             : []),
-          ...studiesMarkdown(original?.studies ?? []).flatMap((part) => [
-            part,
-            "",
-          ]),
           ...(slug
             ? [
                 "## Price",

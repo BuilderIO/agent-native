@@ -14,6 +14,7 @@ import {
 import { alternativesGuide, withoutPictures } from "./guides";
 import { excalidrawPlan, excalidrawStroke } from "./guides/clips";
 import { guideData } from "./guides/comparisons";
+import { studyPictures } from "./guides/study-pictures";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
 import {
@@ -188,11 +189,6 @@ it("keeps app links and visible switching advice in the generated guides", async
       .filter((id) => sections.some((section) => section === id));
     expect(ids).toEqual(sections);
   }
-  // oracle-change: Compatibility comes right after the feature table, and the step-by-step studies follow it.
-  for (const id of ["color-adjustments", "template-test"]) {
-    const position = html.indexOf('id="' + id + '"');
-    expect(position).toBeGreaterThan(html.indexOf('id="file-compatibility"'));
-  }
   // oracle-change: Mods link to their own pages.
   expect(html).toContain("/apps/mods/photocraft-history-wipe/");
   expect(html).toContain("Partial");
@@ -211,7 +207,7 @@ it("keeps app links and visible switching advice in the generated guides", async
   );
   expect(html).toContain("Hands-on");
   // oracle-change: The shared example compares the same live type in three native exports.
-  expect(html).toContain("riviera-nice.webp");
+  // oracle-change: The poster before the edit shows no app, so only the reviews have it.
   for (const app of ["photoshop", "photocraft", "compositor"])
     expect(html).toContain("riviera-" + app + "-label.webp");
   expect(html).not.toMatch(/compositor-(day|night)\.webp|info-label\.png/);
@@ -496,7 +492,6 @@ it.each([
         for (const term of [
           "/apps/reviews/photocraft/",
           "/apps/reviews/compositor/",
-          "Can you keep editing a Photoshop template?",
           ...[...choice.voices, ...choice.sources].map(({ url }) => url),
         ])
           assert.include(content, term);
@@ -864,6 +859,7 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
 });
 
 it("gives every English comparison a table and sourced questions that start closed", async () => {
+  const pages = buildAlternativesPages(undefined);
   for (const { slug, path } of alternatives) {
     const page = await loader({
       params: { slug },
@@ -960,6 +956,22 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html.indexOf('id="matrix"')).toBeGreaterThan(
       html.lastIndexOf(' id="option-'),
     );
+    // oracle-change: A workflow’s pictures are in the section of the app they show, never in one of their own.
+    expect(html).not.toMatch(/id="workflows"|>Workflows</);
+    const markdown = pages.find((entry) => entry.path === path)?.markdown;
+    expect(markdown).not.toContain("## Workflows");
+    const { placed } = studyPictures(slug, [
+      ...(group?.apps ?? []),
+      ...(alternativesGuide(slug)?.outside ?? []),
+    ]);
+    for (const [id, pictures] of placed)
+      for (const { src } of pictures) {
+        const section = html
+          .split(`id="option-${id}"`)[1]
+          ?.split(/id="(?:option-|matrix")/)[0];
+        expect(section).toContain(src);
+        expect(markdown).toContain(src);
+      }
     const ids = [
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
@@ -967,8 +979,6 @@ it("gives every English comparison a table and sourced questions that start clos
       ...(html.includes('id="file-compatibility"')
         ? ["file-compatibility"]
         : []),
-      // oracle-change: The recorded workflows share one section.
-      ...(html.includes('id="workflows"') ? ["workflows"] : []),
       // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
       "development",
       "customization",
@@ -987,9 +997,8 @@ it("gives every English comparison a table and sourced questions that start clos
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
     }
     if (timed) {
-      // oracle-change: Performance comes after the apps and before the workflows.
-      const at = ids.indexOf("workflows");
-      ids.splice(at < 0 ? ids.indexOf("development") : at, 0, "performance");
+      // oracle-change: Performance comes after Features and Compatibility.
+      ids.splice(ids.indexOf("development"), 0, "performance");
     }
     expect(html.includes('id="performance"')).toBe(timed);
     expect(html).not.toMatch(
