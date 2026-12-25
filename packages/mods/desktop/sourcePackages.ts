@@ -419,7 +419,7 @@ export const sourcePackages = {
   },
   "photocraft-keep-the-warp": {
     manifest: photocraftKeepTheWarp,
-    patchId: "11e4e2671d310fd25f160e4e705b182e21c8031cffe18f7ebbbbcdb1bee76d91",
+    patchId: "e0e849e365e67882613b121b72f3b0d67779252ea57936e66f7f3c3ac6998440",
   },
   "pdfcraft-agent-mentions": {
     manifest: pdfcraftAgentMentions,

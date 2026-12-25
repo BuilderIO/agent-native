@@ -248,10 +248,9 @@ diff --git a/crates/engine-core/src/cmd/smart_cmds/tests.rs b/crates/engine-core
 +    }
 +}
 diff --git a/crates/io/src/blocks.rs b/crates/io/src/blocks.rs
-index 45e44e5a27..cc74b43c3c 100644
 --- a/crates/io/src/blocks.rs
 +++ b/crates/io/src/blocks.rs
-@@ -694,7 +694,7 @@ pub fn parse_placed_warp(key: &[u8; 4], data: &[u8]) -> Option<photocraft_geom::
+@@ -694,7 +694,7 @@
  /// A `warp` or `quiltWarp` descriptor (the `SoLd` key, or the whole descriptor after a `PlLd`
  /// record's corners) as a warp: `Some(None)` for no warp (`warpNone`, or a warp that moves
  /// nothing), `None` when it can't be read (an unknown style, missing bounds, a mesh that is
@@ -260,34 +259,39 @@ index 45e44e5a27..cc74b43c3c 100644
  /// without perspective, the only kind measured).
  pub(crate) fn warp_of(w: &Descriptor) -> Option<Option<photocraft_geom::warp::Warp>> {
      use photocraft_geom::warp::{BezierMesh, Warp, WarpStyle};
-@@ -732,10 +732,13 @@ pub(crate) fn warp_of(w: &Descriptor) -> Option<Option<photocraft_geom::warp::Wa
+@@ -732,7 +732,20 @@
              return None;
          }
          let points: Vec<[f64; 2]> = xs.iter().zip(&ys).map(|(x, y)| [*x, *y]).collect();
 -        let mesh = if points.len() == 16 && env.get("quiltSliceX").is_none() {
-+        let mesh = if points.len() <= 16 && env.get("quiltSliceX").is_none() {
-+            let points = cubic_patch(w, points)?;
++        let sliced = env.get("quiltSliceX").is_some() || env.get("quiltSliceY").is_some();
++        let mesh = if points.len() == 8 {
++            // An eight-point patch can only span one cell. Never reinterpret
++            // an inconsistent or truncated multi-cell grid as a single patch.
++            for (slices, count, order) in [("quiltSliceX", "deformNumCols", "uOrder"), ("quiltSliceY", "deformNumRows", "vOrder")] {
++                if env.get(slices).is_some() {
++                    quilt_knots(env, slices, 1)?;
++                }
++                if w.get(count).is_some() && num(w.get(count))? != num(w.get(order))? {
++                    return None;
++                }
++            }
++            BezierMesh { us: vec![0.0, 1.0], vs: vec![0.0, 1.0], points: cubic_patch(w, points)? }
++        } else if points.len() == 16 && !sliced {
              BezierMesh { us: vec![0.0, 1.0], vs: vec![0.0, 1.0], points }
          } else {
--            quilt_mesh(w, env, points)?
-+            // A single supported patch stored under quiltWarp (slice keys present, one patch's
-+            // worth of points) is still that patch: an 8-point grid can never be a quilt grid.
-+            quilt_mesh(w, env, points.clone()).or_else(|| cubic_patch(w, points).map(|points| BezierMesh { us: vec![0.0, 1.0], vs: vec![0.0, 1.0], points }))?
-         };
-         warp.mesh = mesh.is_valid().then_some(mesh);
+             quilt_mesh(w, env, points)?
+@@ -741,6 +754,147 @@
          warp.mesh.as_ref()?;
-@@ -743,6 +746,126 @@ pub(crate) fn warp_of(w: &Descriptor) -> Option<Option<photocraft_geom::warp::Wa
+     }
      Some((!warp.is_identity()).then_some(warp))
- }
- 
++}
++
 +/// A single custom patch can be linear along one axis and cubic along
 +/// the other (#10207). Degree elevation preserves every point on the
 +/// surface, including the extrema of the linear control polygon used to
 +/// recover placement. The renderer and PSD writer both use bicubics.
 +fn cubic_patch(w: &Descriptor, points: Vec<[f64; 2]>) -> Option<Vec<[f64; 2]>> {
-+    if points.len() == 16 {
-+        return Some(points);
-+    }
 +    let along_rows = match (num(w.get("uOrder"))?, num(w.get("vOrder"))?, points.len()) {
 +        (4.0, 2.0, 8) => true,
 +        (2.0, 4.0, 8) => false,
@@ -370,29 +374,39 @@ index 45e44e5a27..cc74b43c3c 100644
 +    assert!(cubic_patch(&desc(Some(2), Some(4)), pts8).is_some(), "2x4 stays supported");
 +}
 +
-+#[test]
-+fn linear_axis_single_patch_under_quilt_slices_is_read() {
++#[cfg(test)]
++fn patch_descriptor(rows: i32, cols: i32, declared_rows: i32, sx: &[f64], sy: &[f64]) -> Descriptor {
 +    use craft_psd::descriptor::{Id, ObjectArray};
 +    let e = |t: &str, v: &str| Value::Enumerated { type_id: Id::new(t), value: Id::new(v) };
-+    let pts: Vec<[f64; 2]> = (0..8).map(|i| [(i % 4) as f64 * 20.0, (i / 4) as f64 * 90.0 + [0.0, -60.0, 60.0, 0.0][i % 4]]).collect();
++    let pts: Vec<[f64; 2]> = (0..(rows * 4)).map(|i| [(i % 4) as f64 * 20.0, (i / 4) as f64 * 90.0 + [0.0, -60.0, 60.0, 0.0][(i % 4) as usize]]).collect();
 +    let mesh = Descriptor::new("null")
 +        .with("Hrzn", Value::UnitFloats { unit: *b"#Pxl", values: pts.iter().map(|p| p[0]).collect() })
 +        .with("Vrtc", Value::UnitFloats { unit: *b"#Pxl", values: pts.iter().map(|p| p[1]).collect() });
-+    let slices = Descriptor::new("null").with("quiltSliceX", Value::UnitFloats { unit: *b"#Pxl", values: vec![0.0, 60.0] });
-+    let env = Descriptor::new("customEnvelopeWarp")
-+        .with("meshPoints", Value::ObjectArray(ObjectArray { prefix: 16, body: mesh }))
-+        .with("quiltSliceX", Value::ObjectArray(ObjectArray { prefix: 2, body: slices }));
++    let mut env = Descriptor::new("customEnvelopeWarp").with("meshPoints", Value::ObjectArray(ObjectArray { prefix: 16, body: mesh }));
++    for (key, values) in [("quiltSliceX", sx), ("quiltSliceY", sy)] {
++        if !values.is_empty() {
++            let slices = Descriptor::new("null").with(key, Value::UnitFloats { unit: *b"#Pxl", values: values.to_vec() });
++            env = env.with(key, Value::ObjectArray(ObjectArray { prefix: 2, body: slices }));
++        }
++    }
 +    let bounds = Descriptor::new("Rctn")
 +        .with("Top ", Value::Double(0.0))
 +        .with("Left", Value::Double(0.0))
 +        .with("Btom", Value::Double(90.0))
 +        .with("Rght", Value::Double(60.0));
-+    let warp = Descriptor::new("quiltWarp")
++    Descriptor::new("quiltWarp")
 +        .with("warpStyle", e("warpStyle", "warpCustom"))
 +        .with("bounds", Value::Descriptor(bounds))
 +        .with("uOrder", Value::Integer(4))
-+        .with("vOrder", Value::Integer(2))
-+        .with("customEnvelopeWarp", Value::Descriptor(env));
++        .with("vOrder", Value::Integer(rows))
++        .with("deformNumCols", Value::Integer(cols))
++        .with("deformNumRows", Value::Integer(declared_rows))
++        .with("customEnvelopeWarp", Value::Descriptor(env))
++}
++
++#[test]
++fn linear_axis_single_patch_under_quilt_slices_is_read() {
++    let warp = patch_descriptor(2, 4, 2, &[0., 60.], &[]);
 +    let w = warp_of(&warp).expect("readable").expect("a warp");
 +    let mesh = w.mesh.as_ref().expect("custom mesh");
 +    assert_eq!(mesh.points.len(), 16, "the single 4x2 patch elevates to one cubic patch");
@@ -400,6 +414,18 @@ index 45e44e5a27..cc74b43c3c 100644
 +    assert_eq!(w.bounds, [0.0, 0.0, 60.0, 90.0]);
 +}
 +
- /// The most patches a `quiltWarp` is read with along each side.
- pub(crate) const QUILT_MAX_PATCHES: usize = 64;
++#[test]
++fn linear_axis_rejects_inconsistent_quilts() {
++    let (x, y) = (&[0., 60.][..], &[0., 90.][..]);
++    for rows in [2, 4] {
++        assert!(warp_of(&patch_descriptor(rows, 4, rows, x, y)).is_some());
++        assert!(warp_of(&patch_descriptor(rows, 7, rows, x, y)).is_none());
++        assert!(warp_of(&patch_descriptor(rows, 4, 7, x, y)).is_none());
++        for bad in [&[0., 30., 60.][..], &[60., 0.], &[0., f64::NAN]] {
++            assert!(warp_of(&patch_descriptor(rows, 4, rows, bad, y)).is_none());
++            assert!(warp_of(&patch_descriptor(rows, 4, rows, &[], bad)).is_none());
++        }
++    }
+ }
  
+ /// The most patches a `quiltWarp` is read with along each side.
