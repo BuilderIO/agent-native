@@ -107,3 +107,27 @@ export const filmcraftDesktop: StudyClip = {
   alt: "FilmCraft 0.21.1 for Mac with its built-in Demo Project. Dragging the playhead moves the preview from an ocean sunset to an aurora, then back to the sunset.",
   caption: "FilmCraft for Mac.",
 };
+
+export const stackeditNotes: StudyClip = {
+  src: "/store-preview/apps/stackedit-clip.mp4?v=6e43c3dc7a",
+  poster: "/store-preview/apps/stackedit-clip.webp?v=e5ca5be137",
+  width: 1280,
+  height: 800,
+  alt: "StackEdit with Markdown notes on the left and the formatted page on the right. Both sides scroll to a checklist, where an item gets more text and a check mark. Then the edits are undone and the page scrolls back to the top.",
+};
+
+export const readestReader: StudyClip = {
+  src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
+  poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",
+  width: 1280,
+  height: 800,
+  alt: "Readest Web showing Chapter 1 of The Scarlet Letter in two columns. The table of contents sidebar on the left scrolls down through the chapters and back to Chapter 1.",
+};
+
+export const drawdbSchema: StudyClip = {
+  src: "/store-preview/guides/drawdb/drawdb-schema-clip.mp4?v=845c7dc5ff",
+  poster: "/store-preview/guides/drawdb/drawdb-schema-clip.webp?v=093ce5cdc5",
+  width: 1280,
+  height: 800,
+  alt: "drawDB with its built-in twelve-table database schema. The hosts table card is dragged down and left while its relationship lines redraw live, then dragged back to its starting spot.",
+};

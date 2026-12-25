@@ -1,3 +1,4 @@
+import { clipSlide, drawdbSchema } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,7 +6,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
   credits: [
     {
-      text: "drawDB pictures: The database is made up.",
+      text: "drawDB pictures: We made up the botanic garden and flights databases. The clip of the hosts table shows drawDB’s own sample.",
     },
   ],
   lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **drawDB** lets you keep typing the text format you know, and **ChartDB** starts from your SQL.",
@@ -93,6 +94,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     drawdb: {
       intro: "drawDB is a free, open source editor for database diagrams.",
       slides: [
+        clipSlide(drawdbSchema),
         {
           src: "/store-preview/apps/drawdb-clip.webp",
           alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",
@@ -102,7 +104,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
-          alt: "The same made-up database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
+          alt: "A made-up flights database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom",
           caption: "The database is made up.",
           width: 2880,
           height: 1800,

@@ -1064,6 +1064,41 @@ credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
 });
 
 for (const file of [
+  "/store-preview/apps/stackedit-clip.mp4",
+  "/store-preview/apps/stackedit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "StackEdit",
+    href: "https://github.com/benweet/stackedit",
+    suffix: " (Apache-2.0) with our own made-up notes.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/readest-clip.mp4",
+  "/store-preview/apps/readest-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Readest Web",
+    href: "https://github.com/readest/readest",
+    suffix:
+      " (AGPL-3.0) showing Nathaniel Hawthorne’s The Scarlet Letter (1850, public domain) from Readest’s built-in sample library.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/drawdb/drawdb-schema-clip.mp4",
+  "/store-preview/guides/drawdb/drawdb-schema-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "drawDB",
+    href: "https://github.com/drawdb-io/drawdb",
+    suffix: " (AGPL-3.0) using its built-in Airbnb database schema example.",
+  });
+}
+
+for (const file of [
   "/store-preview/apps/graphviz-clip.mp4",
   "/store-preview/apps/graphviz-clip.webp",
 ]) {
@@ -1098,6 +1133,6 @@ export function needsCredit(src: string) {
   if (!credit) return false;
   return [credit, ...(credit.more ?? [])].some(
     ({ prefix, maker, suffix = "" }) =>
-      /\b(MIT|Apache|BSD|GPL|CC BY)\b/.test(prefix + maker + suffix),
+      /\b(MIT|Apache|BSD|A?GPL|CC BY)\b/.test(prefix + maker + suffix),
   );
 }

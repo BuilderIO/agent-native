@@ -1,3 +1,4 @@
+import { clipSlide, drawdbSchema } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -33,7 +34,7 @@ export const drawdb: AppGuide = {
     height: 800,
     alt: "drawDB’s web editor with our own made-up botanic garden database of eleven linked tables: a list of the tables on the left and the diagram on the drawing",
   },
-  slides: [],
+  slides: [clipSlide(drawdbSchema)],
   headline: "How does drawDB feel next to dbdiagram.io?",
   body: "If you already write DBML in dbdiagram.io, you can keep typing in drawDB. **Switch between Structure and Code** to see the same design as a list of tables or as text.",
   result:
@@ -68,6 +69,11 @@ export const drawdb: AppGuide = {
     [
       "drawDB’s Features grade went from a B to a C because we now give half a point for features its maker sells in paid plans. The free version didn’t change. We count dbdiagram.io’s paid features the same way.",
     ],
+  ],
+  credits: [
+    {
+      text: "Opening clip: We made up the botanic garden database.",
+    },
   ],
   original: "dbdiagram-io",
   stories: [

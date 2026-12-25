@@ -36,11 +36,6 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     width: 1920,
     height: 1200,
   },
-  stackedit: {
-    src: "/store-preview/apps/stackedit.webp",
-    width: 2880,
-    height: 1800,
-  },
   "super-productivity": {
     src: "/store-preview/apps/super-productivity-2.webp",
     width: 2880,
