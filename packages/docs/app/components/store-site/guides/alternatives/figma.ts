@@ -20,7 +20,7 @@ export const figmaAlternatives: AlternativesGuide = {
     "If you need a working web page instead of a design file, Agent-Native Design takes a different approach.",
   original: {
     intro:
-      "Figma lets a team draw, comment and try out a prototype in **one shared file**.",
+      "You can share a link to the design so everyone works in the same file.",
     slides: [
       {
         src: img + "it-wallet-figma.webp",
@@ -196,7 +196,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     openpencil: {
       intro:
-        "OpenPencil opens and saves Figma’s own file format, so files need no conversion, but you can’t link screens into a prototype.",
+        "OpenPencil suits small edits to an existing Figma file.",
       slides: [
         {
           src: img + "mountain-weather-openpencil.webp?v=695a910b36",
@@ -270,7 +270,7 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     design: {
       intro:
-        "Our open-source app Agent-Native Design promises to turn a description into a working web page, a feature we haven’t tested.",
+        "Our open-source app Agent-Native Design is designed to turn a description into a web page, though we haven’t tested it for this guide.",
       slides: [
         {
           src: "/store-preview/apps/design.webp",

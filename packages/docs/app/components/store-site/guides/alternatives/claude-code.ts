@@ -37,6 +37,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         "**It can remember the little things.** One developer says Claude Code remembers the terms they use and tracks details they’d otherwise overlook.",
         "**You can close your laptop.** Anthropic says its cloud service runs scheduled jobs for you. Local desktop schedules still need your computer on.",
         "**You can review code inside your editor.** Anthropic’s VS Code example shows the conversation, the original function and the new test together.",
+        "**You can see what’s waiting.** When several jobs need your input, Claude Code groups their questions in the terminal.",
       ],
       bad: [
         "**Chat and coding share an allowance.** Anthropic says using Claude on the web can leave you with less of your plan for Claude Code.",
@@ -111,7 +112,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   apps: {
     opencode: {
       intro:
-        "OpenCode is free and open source, and its maker says it works with more than 200 model providers.",
+        "OpenCode lets you switch models without leaving the project.",
       slides: [
         {
           src: "/store-preview/guides/claude-code/opencode-session.webp",
@@ -132,7 +133,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         intro:
           "You can keep working in the same project when you change models. One developer switches models depending on the task and the limits of each plan.",
         good: [
-          "**You can start for free.** OpenCode offers free models. One developer says they’ve built working products with those and an occasional paid subscription.",
+          "**You can start for free.** OpenCode offers free models, and its maker lists more than 200 model providers. One developer says they’ve built working products with those and an occasional paid subscription.",
           "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this. Try a task you know well before trusting a new model with a bigger job.",
           "**You can keep project instructions.** OpenCode’s guide says it normally reads CLAUDE.md if the folder has no AGENTS.md. Its Claude Agent mode skips those Claude Code instructions.",
         ],

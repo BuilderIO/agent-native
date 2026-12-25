@@ -18,13 +18,14 @@ export const photoshopAlternatives: AlternativesGuide = {
     "Compositor flattened Smart Objects in the file we checked. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections.",
   original: {
     intro:
-      "Photoshop is Adobe’s subscription photo editor, built around layered PSDs, plug-ins and actions.",
+      "Photoshop is worth keeping if clients expect layered files back with Smart Objects they can still edit.",
     review: {
       intro:
         "If a client sends you a layered design and wants it back ready to edit, **Photoshop keeps the most options open**. The question is whether you use enough of them to keep paying each month.",
       good: [
         "**Cutouts and removing large objects are where it pulls ahead of PhotoCraft.** One click separated an owl from its background, wispy feathers and all. Content-Aware Fill replaced a whole bus with mostly believable desert.",
         "**Your PSDs keep everything you can edit.** Text, adjustment layers and Smart Objects (artwork you can swap in one place) all stay that way, so a new logo across a set of mockups can be one change.",
+        "**It runs your plug-ins and actions.** Photoshop’s panels won’t load in PhotoCraft, and an action can stop there at a step it doesn’t support.",
         "**A small brush follows a fast stroke.** The same mouse movement drew smooth loops in Photoshop and short straight lines in PhotoCraft’s Mac app.",
       ],
       bad: [
@@ -232,7 +233,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A PSD can come in looking wrong.** In Compositor 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**Keep the Compositor project for revisions.** Even a PSD that looks right in Photoshop can lose an adjustment or turn a shape into pixels. When we exported a poster from Compositor 1.9.5, the headline became a picture, so fixing the spelling meant typing it again.",
+          "**Keep the Compositor project for revisions.** Even a PSD that looks right in Photoshop can lose an adjustment or turn a shape into pixels. In our template, Smart Objects became ordinary pictures. When we exported a poster from Compositor 1.9.5, the headline became a picture, so fixing the spelling meant typing it again.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
