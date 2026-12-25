@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 /** Keep evidence statuses stable while using plain language on the page. */
 export const gradeStatusLabel = (status: string) =>
   status === "No public record"
@@ -99,5 +101,28 @@ export function Grade({
         {display(value)}
       </span>
     </span>
+  );
+}
+
+/** A section’s heading, with the app’s grade for it when there is one. */
+export function GradedHeading({
+  id,
+  value,
+  field,
+  children,
+}: {
+  id?: string;
+  value: number | null | undefined;
+  /** The English column name. */
+  field?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h2 id={id} className="m-0 text-2xl font-medium tracking-tight">
+        {children}
+      </h2>
+      <Grade value={value ?? null} field={field} />
+    </div>
   );
 }

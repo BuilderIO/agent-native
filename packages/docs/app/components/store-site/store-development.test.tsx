@@ -174,6 +174,14 @@ it("names only the months a lone project has, and the shared months for several"
   expect(activityPeriod).toBe("June to November 2026");
 });
 
+it("shows a grade beside an app that has no chart", () => {
+  const view = render(<Development names={["FigCraft", "Figma"]} />);
+  const figma = view.getByRole("link", { name: "Figma" }).closest("li");
+  expect(figma?.textContent).toBe(
+    "Figma A100: a public release in each of the last 12 months",
+  );
+});
+
 it("draws public projects on one scale and leaves out private code", () => {
   const names = ["Microsoft Excel", "GridCraft", "Univer Sheets"];
   const view = render(<Development names={names} />);

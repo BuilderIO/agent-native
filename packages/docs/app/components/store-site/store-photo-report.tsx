@@ -21,7 +21,7 @@ import { AdditionalFeatures } from "./store-additional-features";
 import { BesideTable } from "./store-beside-table";
 import { DataDate } from "./store-data-date";
 import { ExpandRows } from "./store-expand-rows";
-import { Grade } from "./store-grade";
+import { GradedHeading } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
   assembleFeatureRows,
@@ -157,15 +157,9 @@ export function FeatureReport({
       id="matrix"
       className="min-w-0 max-w-full scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2
-          id="matrix-heading"
-          className="m-0 text-2xl font-medium tracking-tight"
-        >
-          {english ? reportCopy.heading : t("features.heading")}
-        </h2>
-        <Grade value={score ?? null} />
-      </div>
+      <GradedHeading id="matrix-heading" value={score}>
+        {english ? reportCopy.heading : t("features.heading")}
+      </GradedHeading>
       <div className="mt-4">
         <BesideTable lead={introduction}>
           <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">

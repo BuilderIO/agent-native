@@ -349,9 +349,11 @@ function PsdResult({ opened, ...result }: MacResult & { opened: boolean }) {
 export function PsdFidelity({
   solo,
   switching,
+  score,
 }: {
   solo?: { heading: string; body: string };
   switching?: Switching | undefined;
+  score?: number | null | undefined;
 } = {}) {
   const Heading = switching ? "h3" : "h2";
   return (
@@ -363,6 +365,7 @@ export function PsdFidelity({
         <div className="mb-8 grid gap-4">
           <SwitchingAnswer
             switching={switching}
+            score={score}
             method={solo ? undefined : templateMethod}
           />
         </div>

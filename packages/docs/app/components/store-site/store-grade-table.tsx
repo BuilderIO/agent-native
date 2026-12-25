@@ -153,6 +153,8 @@ const deadOnTranslatedPages = new Set([
 ]);
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
 const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
+// The third column runs past the edge of a phone, so “Can’t test yet” takes two lines there.
+const besideEdge = " min-[360px]:max-[460px]:max-w-15";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
@@ -428,7 +430,11 @@ function Row({
             });
           const grade =
             value == null ? (
-              <span className={plain}>{text}</span>
+              <span
+                className={plain + (column === "Features" ? besideEdge : "")}
+              >
+                {text}
+              </span>
             ) : (
               <Grade
                 value={value}
@@ -450,12 +456,11 @@ function Row({
                 >
                   {grade}
                 </GradeLink>
-              ) : value == null ? (
-                <span className={unlinked + plain}>{text}</span>
-              ) : !english &&
-                !item.performanceHref &&
-                deadOnTranslatedPages.has(href) &&
-                !(href === "matrix" && matrixLive) ? (
+              ) : value == null ||
+                (!english &&
+                  !item.performanceHref &&
+                  deadOnTranslatedPages.has(href) &&
+                  !(href === "matrix" && matrixLive)) ? (
                 <span className={unlinked}>{grade}</span>
               ) : (
                 <a

@@ -113,8 +113,11 @@ export function ChangesLine({
 function Releases({
   items,
   reasons,
+  graded = false,
 }: {
   items: ProductDevelopment[];
+  /** Shows each grade here, for apps without a chart to show it. */
+  graded?: boolean;
   reasons?: DevelopmentReasons | undefined;
 }) {
   return (
@@ -136,6 +139,12 @@ function Releases({
                 second source
               </a>
               )
+            </>
+          )}
+          {graded && item.score !== null && (
+            <>
+              {" "}
+              <Grade value={item.score} />
             </>
           )}
           {": " + releaseLine(item, reasons)}
@@ -213,7 +222,7 @@ export function Development({
       )}
       {inOpen.length > 0 && (
         <div className={"max-w-[80ch] text-sm leading-relaxed " + muted}>
-          <Releases items={inOpen} reasons={reasons} />
+          <Releases items={inOpen} reasons={reasons} graded />
         </div>
       )}
       <details className={"mt-4 max-w-[80ch] text-sm leading-relaxed " + muted}>
