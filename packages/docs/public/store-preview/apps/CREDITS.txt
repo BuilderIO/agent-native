@@ -2583,6 +2583,14 @@ Clip of Graphviz Online, recorded by us on Dec 25, 2026. The poster is the clip'
   /store-preview/apps/graphviz-clip.mp4, graphviz-clip.webp, graphviz-clip-640.webp, graphviz-clip-960.webp
   Recorded on Graphviz Online (https://dreampuf.github.io/GraphvizOnline/, BSD 3-Clause), using its built-in cluster sample from Graphviz (Eclipse Public License).
 
+Second clip of Graphviz Online, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/guides/graphviz-review/graphviz-layout-clip.mp4, graphviz-layout-clip.webp
+  Recorded on Graphviz Online (https://dreampuf.github.io/GraphvizOnline/, BSD 3-Clause), which draws with Graphviz (Eclipse Public License), using ferry routes we made up. We added the pointer.
+
+Clip of Kdenlive 26.12.0 for Mac, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/guides/kdenlive/kdenlive-play-clip.mp4, kdenlive-play-clip.webp
+  Recorded in Kdenlive 26.12.0 (GPL-3.0-or-later, https://kdenlive.org/) with sunset and lighthouse clips we made up.
+
 Clip of FilmCraft 0.21.1 for Mac, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4, filmcraft-desktop-clip.webp
   Recorded in the FilmCraft 0.21.1 Mac app using its built-in Demo Project (by the FilmCraft contributors, MIT or Apache-2.0, https://github.com/storytold/filmcraft).
