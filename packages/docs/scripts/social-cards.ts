@@ -36,6 +36,7 @@ import en from "../app/i18n/en-US";
 // Remove a key when its replacement screenshots are published.
 export const textOnlyKeys = new Set([
   "apps/appflowy",
+  "apps/audacity",
   "apps/brave",
   "apps/cadcraft",
   "apps/calendar",
@@ -101,6 +102,7 @@ export const titleOnlyGuides = new Set([
   "after-effects",
   "amplitude",
   "apple-notes",
+  "audition",
   "autocad",
   "chatgpt",
   "cursor",
