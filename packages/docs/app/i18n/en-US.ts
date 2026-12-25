@@ -873,7 +873,7 @@ const enUS = {
       "designcraft-weigh-copies":
         "Estimate the paper weight of one copy or a whole print run.",
       "cadcraft-total-paths":
-        "Total lines, arcs, circles and lightweight polylines by layer for a cutting estimate. Blocks are skipped.",
+        "Add up the lengths of lines, arcs, circles and lightweight polylines by layer for a cutting estimate. Blocks are skipped.",
       "cadcraft-group-circles":
         "Compare standalone circles by diameter and copy their center coordinates by layer.",
       "filmcraft-copy-chapters":

@@ -2783,7 +2783,7 @@
       "id": "cadcraft-total-paths",
       "app": "cadcraft",
       "title": "Total paths",
-      "summary": "Total lines, arcs, circles and lightweight polylines by layer for a cutting estimate. Blocks are skipped.",
+      "summary": "Add up the lengths of lines, arcs, circles and lightweight polylines by layer for a cutting estimate. Blocks are skipped.",
       "url": "https://www.agent-native.com/apps/mods/cadcraft-total-paths/",
       "status": "source",
       "source": {
