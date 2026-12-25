@@ -2676,10 +2676,6 @@ Clips of centering a heading and making a bulleted list in WordCraft. Each poste
   /store-preview/guides/word/wordcraft-list-clip.mp4, wordcraft-list-clip.webp
   Bulleted-list clip recorded in WordCraft 0.21.0 (MIT), Agent-Native web edition, with a made-up Harbor checklist memo. We added the pointer and trimmed pauses.
 
-notecraft-clip.mp4
-notecraft-clip.webp
-  Recorded in a local NoteCraft web build (MIT or Apache-2.0). We made the sample page, adjusted clip timing slightly, and added the pointer. Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (https://www.loc.gov/item/2011630340/).
-
 Clip of selecting pages in PdfCraft. The poster is the clip's first frame.
   /store-preview/guides/pdfcraft/pdfcraft-page-jump-clip.mp4, pdfcraft-page-jump-clip.webp
   Page-selection clip recorded in PdfCraft 0.23.2 (MIT or Apache-2.0), Agent-Native web edition. We made the two-page sample PDF, trimmed pauses, and added the pointer.

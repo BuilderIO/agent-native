@@ -216,7 +216,7 @@ it("publishes the flowchart result", () => {
     (page) => page.path === "/apps/mods/excalidraw-tidy-diagram/",
   );
   // oracle-change: a clip that plays alone shows its own still in the markdown.
-  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram-result.webp");
+  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram-coast-result.webp");
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
 });
 

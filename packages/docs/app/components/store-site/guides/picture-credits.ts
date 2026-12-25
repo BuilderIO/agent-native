@@ -1572,26 +1572,6 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/apps/notecraft-clip.mp4",
-  "/store-preview/apps/notecraft-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in a local ",
-    maker: "NoteCraft",
-    href: "https://github.com/AlienTechSoftware/notecraft",
-    suffix:
-      " web build (MIT or Apache-2.0). We made the sample page, adjusted clip timing slightly, and added the pointer.",
-    more: [
-      {
-        prefix: " Photo: ",
-        ...heceta,
-        suffix:
-          ", Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.",
-      },
-    ],
-  });
-}
-for (const file of [
   "/store-preview/mods/figcraft-export-presets.mp4",
   "/store-preview/mods/figcraft-export-presets-result.webp",
 ]) {

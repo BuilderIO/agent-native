@@ -271,14 +271,6 @@ export const superProductivityPriority: StudyClip = {
   caption: "The tasks are made up.",
 };
 
-export const notecraftPage: StudyClip = {
-  src: "/store-preview/apps/notecraft-clip.mp4?v=fd191ffacb",
-  poster: "/store-preview/apps/notecraft-clip.webp?v=537cd0c037",
-  width: 1280,
-  height: 800,
-  alt: "A made-up Heceta Head page in NoteCraft with a caption and a lighthouse photo. Dragging the photo moves it down and to the right, then dragging it back returns it to its starting spot.",
-};
-
 export const syncthingFolder: StudyClip = {
   src: "/store-preview/apps/syncthing-clip.mp4?v=407a52c8ca",
   poster: "/store-preview/apps/syncthing-clip.webp?v=dd578f4b04",

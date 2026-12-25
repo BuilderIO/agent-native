@@ -32,7 +32,7 @@ import { isReleased, storeApps } from "./components/store-site/store-content";
 import { listingCopy } from "./components/store-site/store-listing-copy";
 import { unlistedHosts } from "./components/store-site/store-mod-hosts";
 import { modSummary } from "./components/store-site/store-mods-copy";
-import { mods } from "./components/store-site/store-mods-data";
+import { mods, modVideo } from "./components/store-site/store-mods-data";
 import { buildStorePages } from "./components/store-site/store-pages";
 import { rankApps } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
@@ -321,16 +321,27 @@ describe("docs agent web generation", () => {
         const page = byPath.get(path);
         expect(page?.title).toContain(guide.task);
         expect(page?.markdown).toContain(guide.workflow);
-        expect(page?.markdown).toContain("![" + guide.alt + "]");
+        const mod = mods.find((entry) => entry.id === id);
+        const still = mod && modVideo(mod)?.alone;
+        // oracle-change: A clip that plays alone shows its own still here too.
+        expect(page?.markdown).toContain(
+          still ? "](" + still.poster + ")" : "![" + guide.alt + "]",
+        );
         const discussion =
           "link" in guide ? "[" + guide.link + "](https://" : undefined;
         const sources =
           page?.markdown?.match(/\[[^\]\n]+\]\(https:\/\//g) ?? [];
         // oracle-change: Pictures with photographs by others name their source.
-        const credit = pictureCredit("/store-preview/mods/" + id + ".webp");
+        const credit = pictureCredit(
+          still?.poster.split("?")[0] ??
+            "/store-preview/mods/" + id + ".webp",
+        );
         expect(page?.markdown).toContain(credit?.maker ?? "");
         expect(sources).toEqual([
           ...(credit?.href ? ["[" + credit.maker + "](https://"] : []),
+          ...(credit?.more ?? []).flatMap((item) =>
+            item.href ? ["[" + item.maker + "](https://"] : [],
+          ),
           ...(discussion ? [discussion] : []),
         ]);
         expect(page?.markdown).toContain(
