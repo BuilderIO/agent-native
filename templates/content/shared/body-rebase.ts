@@ -4,7 +4,13 @@ import DiffMatchPatch, {
   DIFF_INSERT,
 } from "diff-match-patch";
 
-import { docToNfm, nfmToDoc, parseNfmWithLosses, type PMNode } from "./nfm.js";
+import {
+  docToNfm,
+  nfmToDoc,
+  parseNfmWithLosses,
+  serializeToggleTitle,
+  type PMNode,
+} from "./nfm.js";
 
 /** Base blocks `from`..`to` become `insert`, whose keys are `keys`. */
 type BlockHunk = {
@@ -131,6 +137,17 @@ function rangesOverlap(left: SlidRange, right: SlidRange): boolean {
 /** A range of a body's Markdown text. */
 export type BodyTextRange = { start: number; end: number };
 
+function probeBody(base: string, ranges: readonly BodyTextRange[]): string {
+  let word = "authoredrange";
+  while (base.includes(word)) word += "x";
+  let probe = base;
+  for (const range of [...ranges].sort(
+    (left, right) => right.start - left.start,
+  ))
+    probe = probe.slice(0, range.start) + word + probe.slice(range.end);
+  return probe;
+}
+
 // The base blocks a range touches are the ones that change when its text
 // becomes a word the body doesn't hold.
 function touchedBlocks(
@@ -139,14 +156,7 @@ function touchedBlocks(
   ranges: readonly BodyTextRange[],
   codes: Map<string, string>,
 ): SlidRange[] | null {
-  let word = "authoredrange";
-  while (base.includes(word)) word += "x";
-  let probe = base;
-  for (const range of [...ranges].sort(
-    (left, right) => right.start - left.start,
-  ))
-    probe = probe.slice(0, range.start) + word + probe.slice(range.end);
-  const blocks = nfmToDoc(probe).content;
+  const blocks = nfmToDoc(probeBody(base, ranges)).content;
   const hunks = blockHunks(
     baseKeys,
     blocks.map((block) => JSON.stringify(block)),
@@ -224,8 +234,8 @@ function blockCounts(
   return counts;
 }
 
-function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
-  return index >= 0 && index < items.length ? items[index] : undefined;
+function itemAt<T>(items: readonly T[], index: number): T | undefined {
+  return items[index];
 }
 
 function placedOnce(
@@ -278,380 +288,158 @@ function hunkBlocks(
   return keys;
 }
 
-const CONTAINER_BLOCK_TYPES = new Set([
-  "notionToggle",
-  "notionCallout",
-  "blockquote",
-  "notionColumns",
-  "notionColumn",
-]);
-
 export type RebaseBodyOptions = {
   /**
-   * Rebase non-overlapping child edits inside a single matching container
-   * block (toggle, callout, blockquote, columns). Off by default; only
-   * live-copy's `rebase-body` task opts in.
+   * When true, two writers changing different paragraphs in place inside one
+   * uniquely-titled top-level attribute-summary toggle may rebase instead of
+   * conflicting. Off by default; only live-copy's `rebase-body` task opts in.
    */
   rebaseContainers?: boolean;
 };
 
-function isRebaseableContainer(node: PMNode | undefined): node is PMNode & {
-  content: PMNode[];
-} {
-  return (
-    node !== undefined &&
-    CONTAINER_BLOCK_TYPES.has(node.type) &&
-    Array.isArray(node.content) &&
-    node.content.length > 0
-  );
+function inlinePlainText(node: PMNode): string {
+  if (typeof node.text === "string") return node.text;
+  if (!Array.isArray(node.content)) return "";
+  return node.content.map(inlinePlainText).join("");
 }
 
-function sameContainerShell(a: PMNode, b: PMNode): boolean {
-  return (
-    a.type === b.type &&
-    JSON.stringify(a.attrs ?? null) === JSON.stringify(b.attrs ?? null)
-  );
-}
-
-function hunkTouchesBlockType(
-  hunk: BlockHunk,
-  baseBlocks: readonly PMNode[],
-  blockType: string,
-): boolean {
-  for (let k = hunk.from; k < hunk.to; k += 1) {
-    if (itemAt(baseBlocks, k)?.type === blockType) return true;
-  }
-  return hunk.insert.some((node) => node.type === blockType);
-}
-
-function isValidMergedContainer(
-  baseBlock: PMNode,
-  mergedKids: readonly PMNode[],
-): boolean {
-  if (mergedKids.length === 0) return false;
-  if (baseBlock.type === "notionToggle") {
-    const hadSummary =
-      itemAt(baseBlock.content ?? [], 0)?.type === "notionToggleSummary";
-    if (hadSummary) {
-      if (itemAt(mergedKids, 0)?.type !== "notionToggleSummary") return false;
-      if (mergedKids.length < 2) return false;
-    }
-  }
-  if (baseBlock.type === "notionColumns") {
-    if (mergedKids.length < 2) return false;
-    if (!mergedKids.every((child) => child.type === "notionColumn")) {
-      return false;
-    }
-  }
-  return true;
-}
-
-const ALL_BLOCK_CONTAINER_TYPES = new Set([
-  ...CONTAINER_BLOCK_TYPES,
-  "bulletList",
-  "orderedList",
-  "taskList",
-  "listItem",
-  "taskItem",
-  "table",
-  "tableRow",
-  "tableCell",
-  "tableHeader",
-  "notionSyncedBlock",
-]);
-
-function collectNodeAndDescendantKeys(node: PMNode, target: Set<string>): void {
-  target.add(JSON.stringify(node));
-  if (
-    ALL_BLOCK_CONTAINER_TYPES.has(node.type) &&
-    Array.isArray(node.content)
-  ) {
-    for (const child of node.content) {
-      collectNodeAndDescendantKeys(child, target);
-    }
-  }
-}
-
-function collectSideBlockChanges(
-  baseBlocks: readonly PMNode[],
-  afterBlocks: readonly PMNode[],
-  removed: Set<string>,
-  added: Set<string>,
-): boolean {
-  const baseKeys = baseBlocks.map((block) => JSON.stringify(block));
-  const afterKeys = afterBlocks.map((block) => JSON.stringify(block));
-  const codes = new Map<string, string>();
-  const hunks = blockHunks(baseKeys, afterKeys, afterBlocks, codes);
-  if (!hunks) return false;
-  for (const hunk of hunks) {
-    if (hunk.to - hunk.from === 1 && hunk.insert.length === 1) {
-      const baseBlock = itemAt(baseBlocks, hunk.from);
-      const afterBlock = itemAt(hunk.insert, 0);
-      if (
-        isRebaseableContainer(baseBlock) &&
-        isRebaseableContainer(afterBlock) &&
-        sameContainerShell(baseBlock, afterBlock)
-      ) {
-        if (
-          !collectSideBlockChanges(
-            baseBlock.content,
-            afterBlock.content,
-            removed,
-            added,
-          )
-        ) {
-          return false;
-        }
-        continue;
-      }
-    }
-    for (let k = hunk.from; k < hunk.to; k += 1) {
-      const node = itemAt(baseBlocks, k);
-      if (node !== undefined) collectNodeAndDescendantKeys(node, removed);
-    }
-    for (const node of hunk.insert) {
-      collectNodeAndDescendantKeys(node, added);
-    }
-  }
-  return true;
-}
-
-function setsIntersect(left: ReadonlySet<string>, right: ReadonlySet<string>): boolean {
-  for (const key of left) {
-    if (right.has(key)) return true;
-  }
-  return false;
-}
-
-function hasCrossLevelMove(
-  baseBlocks: readonly PMNode[],
-  candidateBlocks: readonly PMNode[],
-  currentBlocks: readonly PMNode[],
-): boolean {
-  const removedEdit = new Set<string>();
-  const addedEdit = new Set<string>();
-  const removedOther = new Set<string>();
-  const addedOther = new Set<string>();
-  if (
-    !collectSideBlockChanges(
-      baseBlocks,
-      candidateBlocks,
-      removedEdit,
-      addedEdit,
-    ) ||
-    !collectSideBlockChanges(
-      baseBlocks,
-      currentBlocks,
-      removedOther,
-      addedOther,
+function uniqueTitle(blocks: readonly PMNode[], title: string): boolean {
+  let found = false;
+  const pending = [...blocks];
+  for (const node of pending) {
+    for (const child of node.content ?? []) pending.push(child);
+    if (node.type !== "notionToggle") continue;
+    const first = itemAt(node.content ?? [], 0);
+    if (
+      node.attrs?.summary !== title &&
+      !(
+        first?.type === "notionToggleSummary" &&
+        (serializeToggleTitle(first) === title ||
+          inlinePlainText(first) === title)
+      )
     )
-  ) {
-    return true;
+      continue;
+    if (found) return false;
+    found = true;
   }
-  return (
-    setsIntersect(removedEdit, addedEdit) ||
-    setsIntersect(removedOther, addedOther) ||
-    setsIntersect(removedEdit, addedOther) ||
-    setsIntersect(removedOther, addedEdit)
-  );
+  return found;
 }
 
-function rebaseContainerChildren(
-  baseBlocks: readonly PMNode[],
-  candidateBlocks: readonly PMNode[],
-  currentBlocks: readonly PMNode[],
-  probeBlocks?: readonly PMNode[],
-): PMNode[] | null {
-  const baseKeys = baseBlocks.map((block) => JSON.stringify(block));
-  const currentKeys = currentBlocks.map((block) => JSON.stringify(block));
-  const codes = new Map<string, string>();
-  const edit = blockHunks(
-    baseKeys,
-    candidateBlocks.map((block) => JSON.stringify(block)),
-    candidateBlocks,
-    codes,
-  );
-  const others = blockHunks(baseKeys, currentKeys, currentBlocks, codes);
-  if (!edit || !others) return null;
-  if (!edit.length) return [...currentBlocks];
-  const counts = blockCounts(baseKeys, currentKeys);
-  if (!edit.every((hunk) => placedOnce(hunk, baseKeys, counts))) return null;
-  const editRanges = edit.map((hunk) => slidRange(baseKeys, hunk));
-  const otherRanges = others.map((hunk) => slidRange(baseKeys, hunk));
-  const shared = sharedHunks(edit, editRanges, others);
+function changedKeys(hunk: BlockHunk, base: readonly string[]) {
+  return [...base.slice(hunk.from, hunk.to), ...hunk.keys];
+}
 
-  // Pair 1-to-1 overlapping edits on the same container block only when
-  // neither side touches any other block of the same type at this level and
-  // neither replacement copies an existing base block.
-  const recursiveMerges = new Map<
-    number,
-    { editHunk: BlockHunk; otherHunk: BlockHunk; merged: PMNode }
-  >();
-  const resolvedEdit = new Set<BlockHunk>();
-  const resolvedOther = new Set<BlockHunk>();
-  for (let index = 0; index < edit.length; index += 1) {
-    const eHunk = itemAt(edit, index);
-    const eRange = itemAt(editRanges, index);
-    if (eHunk === undefined || eRange === undefined || shared.has(eHunk)) {
+// Resolve at most one overlapping rewrite. Feeding the result back as a
+// shared block keeps the normal page-level checks and insertion rules.
+function reconcileToggle(
+  pages: [PMNode[], PMNode[], PMNode[]],
+  baseKeys: readonly string[],
+  edit: BlockHunk[],
+  others: BlockHunk[],
+  probe: () => PMNode[] | undefined,
+) {
+  const left = edit.flatMap(eachRewrittenBlock);
+  const right = others.flatMap(eachRewrittenBlock);
+  const byIndex = new Map(right.map((h) => [h.from, h]));
+  for (const a of left) {
+    const b = byIndex.get(a.from);
+    if (
+      !b ||
+      sameHunk(a, b) ||
+      a.to !== a.from + 1 ||
+      b.to !== a.to ||
+      a.insert.length !== 1 ||
+      b.insert.length !== 1
+    )
       continue;
-    }
-    const overlappingOthers = others.filter((oHunk, oIdx) => {
-      const oRange = itemAt(otherRanges, oIdx);
-      return (
-        oRange !== undefined &&
-        !shared.has(oHunk) &&
-        rangesOverlap(eRange, oRange)
+    const original = itemAt(pages[0], a.from);
+    const title = original?.attrs?.summary;
+    if (
+      original?.type !== "notionToggle" ||
+      typeof title !== "string" ||
+      !title.trim()
+    )
+      continue;
+    const matches = (node: PMNode | undefined) =>
+      node?.type === original.type &&
+      JSON.stringify(node.attrs) === JSON.stringify(original.attrs);
+    const candidate = itemAt(a.insert, 0);
+    const current = itemAt(b.insert, 0);
+    if (!candidate || !current) return;
+    if (
+      !matches(candidate) ||
+      !matches(current) ||
+      !pages.every((page) => uniqueTitle(page, title))
+    )
+      return;
+    const children = original.content ?? [];
+    const keys = children.map((node) => JSON.stringify(node));
+    const codes = new Map<string, string>();
+    const changes = (nodes: PMNode[] = []) =>
+      blockHunks(
+        keys,
+        nodes.map((node) => JSON.stringify(node)),
+        nodes,
+        codes,
       );
-    });
-    if (overlappingOthers.length !== 1) continue;
-    const oHunk = itemAt(overlappingOthers, 0);
-    if (
-      oHunk === undefined ||
-      eHunk.to - eHunk.from !== 1 ||
-      eHunk.insert.length !== 1 ||
-      oHunk.from !== eHunk.from ||
-      oHunk.to !== eHunk.to ||
-      oHunk.insert.length !== 1
-    ) {
-      continue;
-    }
-    const baseBlock = itemAt(baseBlocks, eHunk.from);
-    const candBlock = itemAt(eHunk.insert, 0);
-    const currBlock = itemAt(oHunk.insert, 0);
-    if (
-      !isRebaseableContainer(baseBlock) ||
-      !isRebaseableContainer(candBlock) ||
-      !isRebaseableContainer(currBlock) ||
-      !sameContainerShell(baseBlock, candBlock) ||
-      !sameContainerShell(baseBlock, currBlock)
-    ) {
-      continue;
-    }
-    const candKey = itemAt(eHunk.keys, 0);
-    const currKey = itemAt(oHunk.keys, 0);
-    if (
-      (candKey !== undefined && counts.has(candKey)) ||
-      (currKey !== undefined && counts.has(currKey))
-    ) {
-      continue;
-    }
-    const containerType = baseBlock.type;
-    const otherSameTypeTouched =
-      edit.some(
-        (h) => h !== eHunk && hunkTouchesBlockType(h, baseBlocks, containerType),
-      ) ||
-      others.some(
-        (h) => h !== oHunk && hunkTouchesBlockType(h, baseBlocks, containerType),
-      );
-    if (otherSameTypeTouched) continue;
-
-    let probeBlock: PMNode[] | undefined;
-    if (probeBlocks) {
-      if (probeBlocks.length !== baseBlocks.length) return null;
-      const probeNode = itemAt(probeBlocks, eHunk.from);
-      if (
-        probeNode === undefined ||
-        !sameContainerShell(baseBlock, probeNode) ||
-        !Array.isArray(probeNode.content)
-      ) {
-        return null;
-      }
-      probeBlock = probeNode.content;
-    }
-    const mergedKids = rebaseContainerChildren(
-      baseBlock.content,
-      candBlock.content,
-      currBlock.content,
-      probeBlock,
+    const ours = changes(candidate.content);
+    const theirs = changes(current.content);
+    if (!ours?.length || !theirs?.length) return;
+    const counts = blockCounts(
+      keys,
+      (current.content ?? []).map((node) => JSON.stringify(node)),
     );
-    if (!mergedKids || !isValidMergedContainer(baseBlock, mergedKids)) {
-      return null;
-    }
-    recursiveMerges.set(eHunk.from, {
-      editHunk: eHunk,
-      otherHunk: oHunk,
-      merged: { ...baseBlock, content: mergedKids },
-    });
-    resolvedEdit.add(eHunk);
-    resolvedOther.add(oHunk);
-  }
-
-  const editSkip = new Set([...shared, ...resolvedEdit]);
-  const otherSkip = new Set([...shared, ...resolvedOther]);
-  const editBlocks = hunkBlocks(edit, baseKeys, counts, resolvedEdit);
-  const otherBlocks = hunkBlocks(others, baseKeys, counts, resolvedOther);
-  for (const key of hunkBlocks(edit, baseKeys, counts, editSkip))
-    if (otherBlocks.has(key)) return null;
-  for (const key of hunkBlocks(others, baseKeys, counts, otherSkip))
-    if (editBlocks.has(key)) return null;
-  for (let index = 0; index < edit.length; index += 1) {
-    const eHunk = itemAt(edit, index);
-    const eRange = itemAt(editRanges, index);
+    const all = [...ours, ...theirs];
     if (
-      eHunk === undefined ||
-      eRange === undefined ||
-      resolvedEdit.has(eHunk)
-    ) {
-      continue;
-    }
-    for (let other = 0; other < others.length; other += 1) {
-      const oHunk = itemAt(others, other);
-      const oRange = itemAt(otherRanges, other);
-      if (
-        oHunk === undefined ||
-        oRange === undefined ||
-        resolvedOther.has(oHunk)
-      ) {
-        continue;
-      }
-      if (shared.has(eHunk) && sameHunk(eHunk, oHunk)) continue;
-      if (rangesOverlap(eRange, oRange)) return null;
-    }
-  }
-  if (probeBlocks) {
-    const touched = blockHunks(
-      baseKeys,
-      probeBlocks.map((block) => JSON.stringify(block)),
-      probeBlocks,
-      codes,
-    );
-    if (!touched) return null;
-    const touchedRanges = touched.map((hunk) => ({
-      from: hunk.from,
-      to: hunk.to,
-      insertion: hunk.from === hunk.to,
-    }));
-    const othersTouch = others.some((other, index) => {
-      const oRange = itemAt(otherRanges, index);
-      if (
-        oRange === undefined ||
-        shared.has(other) ||
-        resolvedOther.has(other)
-      ) {
-        return false;
-      }
-      return touchedRanges.some((range) => rangesOverlap(range, oRange));
-    });
-    if (othersTouch) return null;
-  }
+      all.some(
+        (h) =>
+          h.to - h.from !== h.insert.length || !placedOnce(h, keys, counts),
+      )
+    )
+      return;
+    const touched = new Set(ours.flatMap((h) => changedKeys(h, keys)));
+    if (
+      theirs.some((h) => changedKeys(h, keys).some((key) => touched.has(key)))
+    )
+      return;
+    const inside = new Set(all.flatMap((h) => changedKeys(h, keys)));
+    const outside = [...left, ...right].filter((h) => h !== a && h !== b);
+    if (
+      outside.some((h) =>
+        changedKeys(h, baseKeys).some((key) => inside.has(key)),
+      )
+    )
+      return;
+    if (
+      left.some((h) => {
+        const other = byIndex.get(h.from);
+        return other && sameHunk(h, other);
+      })
+    )
+      return;
 
-  const merged = [...baseBlocks];
-  const toApply: BlockHunk[] = [
-    ...edit.filter((h) => !resolvedEdit.has(h)),
-    ...others.filter((h) => !shared.has(h) && !resolvedOther.has(h)),
-    ...[...recursiveMerges.entries()].map(([pos, { merged: node }]) => ({
-      from: pos,
-      to: pos + 1,
-      insert: [node],
-      keys: [JSON.stringify(node)],
-    })),
-  ];
-  for (const hunk of toApply.sort(
-    (left, right) => right.from - left.from || right.to - left.to,
-  )) {
-    merged.splice(hunk.from, hunk.to - hunk.from, ...hunk.insert);
+    const marked = probe();
+    if (marked) {
+      const toggle = itemAt(marked, a.from);
+      if (marked.length !== baseKeys.length || !matches(toggle)) return;
+      const authored = changes(toggle?.content);
+      if (
+        !authored ||
+        authored.some((h) =>
+          theirs.some((t) =>
+            rangesOverlap(slidRange(keys, h), slidRange(keys, t)),
+          ),
+        )
+      )
+        return;
+    }
+    const content = [...children];
+    for (const h of all) content.splice(h.from, h.to - h.from, ...h.insert);
+    const merged = { ...original, content };
+    a.insert = b.insert = [merged];
+    a.keys = b.keys = [JSON.stringify(merged)];
+    return { left, right };
   }
-  return merged;
 }
 
 /**
@@ -671,10 +459,10 @@ function rebaseContainerChildren(
  * A change both made at the same place is taken once, unless it could slide,
  * since they may have made it at different places.
  *
- * When `options.rebaseContainers` is true, non-overlapping edits inside a
- * single matching toggle, callout, blockquote, or columns container may rebase
- * recursively provided neither side touches another block of that same type at
- * the same level, no block is moved across levels, and no container ends empty.
+ * When `options.rebaseContainers` is true, two writers replacing different
+ * direct child blocks in place inside one uniquely-titled top-level
+ * attribute-summary toggle merge just as two neighbouring paragraphs on a page
+ * already do.
  */
 export function rebaseBodyEdit(
   base: string,
@@ -689,80 +477,36 @@ export function rebaseBodyEdit(
   const baseKeys = baseBlocks.map((block) => JSON.stringify(block));
   const currentKeys = currentBlocks.map((block) => JSON.stringify(block));
   const codes = new Map<string, string>();
-  const edit = blockHunks(
+  let edit = blockHunks(
     baseKeys,
     candidateBlocks.map((block) => JSON.stringify(block)),
     candidateBlocks,
     codes,
   );
-  const others = blockHunks(baseKeys, currentKeys, currentBlocks, codes);
+  let others = blockHunks(baseKeys, currentKeys, currentBlocks, codes);
   if (!edit || !others) return null;
   if (!edit.length) return current;
   const counts = blockCounts(baseKeys, currentKeys);
   if (!edit.every((hunk) => placedOnce(hunk, baseKeys, counts))) return null;
+  if (options?.rebaseContainers) {
+    const resolved = reconcileToggle(
+      [baseBlocks, candidateBlocks, currentBlocks],
+      baseKeys,
+      edit,
+      others,
+      () =>
+        authored.length
+          ? nfmToDoc(probeBody(base, authored)).content
+          : undefined,
+    );
+    if (resolved) {
+      edit = resolved.left;
+      others = resolved.right;
+    }
+  }
   const editRanges = edit.map((hunk) => slidRange(baseKeys, hunk));
   const otherRanges = others.map((hunk) => slidRange(baseKeys, hunk));
   const shared = sharedHunks(edit, editRanges, others);
-
-  if (options?.rebaseContainers === true) {
-    const hasContainerOverlap = edit.some((eHunk, index) => {
-      const eRange = itemAt(editRanges, index);
-      if (eRange === undefined || shared.has(eHunk)) return false;
-      return others.some((oHunk, oIdx) => {
-        const oRange = itemAt(otherRanges, oIdx);
-        if (oRange === undefined || shared.has(oHunk)) return false;
-        if (!rangesOverlap(eRange, oRange)) return false;
-        if (
-          eHunk.to - eHunk.from !== 1 ||
-          eHunk.insert.length !== 1 ||
-          oHunk.from !== eHunk.from ||
-          oHunk.to !== eHunk.to ||
-          oHunk.insert.length !== 1
-        ) {
-          return false;
-        }
-        const b = itemAt(baseBlocks, eHunk.from);
-        const c = itemAt(eHunk.insert, 0);
-        const u = itemAt(oHunk.insert, 0);
-        return (
-          isRebaseableContainer(b) &&
-          isRebaseableContainer(c) &&
-          isRebaseableContainer(u) &&
-          sameContainerShell(b, c) &&
-          sameContainerShell(b, u)
-        );
-      });
-    });
-
-    if (hasContainerOverlap) {
-      if (hasCrossLevelMove(baseBlocks, candidateBlocks, currentBlocks)) {
-        return null;
-      }
-      let probeBlocks: PMNode[] | undefined;
-      if (authored.length) {
-        let word = "authoredrange";
-        while (base.includes(word)) word += "x";
-        let probe = base;
-        for (const range of [...authored].sort(
-          (left, right) => right.start - left.start,
-        )) {
-          probe = probe.slice(0, range.start) + word + probe.slice(range.end);
-        }
-        probeBlocks = nfmToDoc(probe).content;
-      }
-      const merged = rebaseContainerChildren(
-        baseBlocks,
-        candidateBlocks,
-        currentBlocks,
-        probeBlocks,
-      );
-      if (!merged) return null;
-      return docToNfm({
-        type: "doc",
-        content: merged.length ? merged : [{ type: "paragraph" }],
-      });
-    }
-  }
 
   const editBlocks = hunkBlocks(edit, baseKeys, counts);
   const otherBlocks = hunkBlocks(others, baseKeys, counts);
