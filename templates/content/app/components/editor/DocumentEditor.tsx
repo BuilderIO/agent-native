@@ -151,6 +151,7 @@ import {
 import {
   mergeDocumentIntoDocumentCache,
   isDocumentUpdateConflict,
+  isDocumentUpdateDisplacedPreserved,
   isDocumentUpdatePreservationRequired,
   isDocumentUpdateSuperseded,
   patchDocumentCaches,
@@ -1780,6 +1781,17 @@ function readOnPageReturn(read: () => void) {
   };
 }
 
+function compareBodyRevisionTokens(
+  first: string | undefined,
+  second: string | undefined,
+): number | null {
+  if (!first || !second) return null;
+  const firstMatch = /^body:(0|[1-9]\d*):/.exec(first);
+  const secondMatch = /^body:(0|[1-9]\d*):/.exec(second);
+  if (!firstMatch || !secondMatch) return null;
+  return Number(firstMatch[1]) - Number(secondMatch[1]);
+}
+
 function adoptConfirmedSaveWatermarks({
   saved,
   savedAt,
@@ -1813,11 +1825,17 @@ function adoptConfirmedSaveWatermarks({
     };
   }
   if (updates.content !== undefined) {
-    lastSavedContentRef.current = {
-      content,
-      updatedAt: savedAt,
-      revision: saved?.revision,
-    };
+    const order = compareBodyRevisionTokens(
+      saved?.revision,
+      lastSavedContentRef.current.revision,
+    );
+    if (order === null || order >= 0) {
+      lastSavedContentRef.current = {
+        content,
+        updatedAt: savedAt,
+        ...(saved?.revision !== undefined ? { revision: saved.revision } : {}),
+      };
+    }
   } else if (
     (updates.title !== undefined || updates.icon !== undefined) &&
     saved?.content === lastSavedContentRef.current.content
@@ -5183,7 +5201,8 @@ function PageEditorSessionBody({
             return;
           } else if (
             isDocumentUpdateConflict(result) ||
-            isDocumentUpdatePreservationRequired(result)
+            isDocumentUpdatePreservationRequired(result) ||
+            isDocumentUpdateDisplacedPreserved(result)
           ) {
             const error = new Error(
               "The page changed before the latest edit could be saved.",
@@ -5677,7 +5696,8 @@ function PageEditorSessionBody({
         const confirmed =
           !isDocumentUpdateConflict(attested) &&
           !isDocumentUpdateSuperseded(attested) &&
-          !isDocumentUpdatePreservationRequired(attested);
+          !isDocumentUpdatePreservationRequired(attested) &&
+          !isDocumentUpdateDisplacedPreserved(attested);
         // The page already held this edit, as when a peer's save carried it,
         // so the attestation settles it as a written save would.
         if (confirmed) settleConfirmedEdit();
@@ -5841,6 +5861,7 @@ function PageEditorSessionBody({
           reportReconcileRef.current("conflict", localContentRef.current);
           return {
             contentPersisted: false,
+            outcome: "displaced_preserved",
             recoveryDraft: {
               title,
               content: result.localDraft,
@@ -5896,7 +5917,8 @@ function PageEditorSessionBody({
       if (
         isDocumentUpdateConflict(saved) ||
         isDocumentUpdateSuperseded(saved) ||
-        isDocumentUpdatePreservationRequired(saved)
+        isDocumentUpdatePreservationRequired(saved) ||
+        isDocumentUpdateDisplacedPreserved(saved)
       ) {
         return { contentPersisted: false };
       }
@@ -5932,17 +5954,25 @@ function PageEditorSessionBody({
         });
       }
       if (updates.content !== undefined) {
-        const sentIntent = options.authoredContentIntent;
-        authoredContentBaseRef.current.saved({
-          saved,
-          sentContent: options.editorSnapshotContent,
-          authoredOn: sentIntent
-            ? {
-                revision: sentIntent.baseRevision,
-                content: sentIntent.baseContent,
-              }
-            : null,
-        });
+        const order = compareBodyRevisionTokens(
+          saved.revision,
+          lastSavedContentRef.current.revision,
+        );
+        if (order === null || order >= 0) {
+          const sentIntent = options.authoredContentIntent;
+          authoredContentBaseRef.current.saved({
+            saved,
+            sentContent: options.editorSnapshotContent,
+            authoredOn: sentIntent
+              ? {
+                  ...(sentIntent.baseRevision !== undefined
+                    ? { revision: sentIntent.baseRevision }
+                    : {}),
+                  content: sentIntent.baseContent,
+                }
+              : null,
+          });
+        }
       }
       settleConfirmedEdit();
 
@@ -9463,7 +9493,26 @@ function PageEditorSessionBody({
       localContentRef.current = result.content;
       setLocalContent(result.content);
       if (result.status === "merged") {
+        const order = compareBodyRevisionTokens(
+          result.serverRevision,
+          lastSavedContentRef.current.revision,
+        );
+        if (order === null || order >= 0) {
+          lastSavedContentRef.current = {
+            content: result.serverContent,
+            updatedAt:
+              documentContentRef.current === result.serverContent
+                ? (documentUpdatedAtRef.current ??
+                  lastSavedContentRef.current.updatedAt)
+                : lastSavedContentRef.current.updatedAt,
+            revision: result.serverRevision,
+          };
+        }
         authoredContentBaseRef.current.merged(result.serverRevision);
+        authoredContentBaseRef.current.observed(
+          result.content,
+          lastSavedContentRef.current,
+        );
         if (documentContentRef.current === result.serverContent) {
           void resolveReconcileAutomatically(
             {

@@ -2306,8 +2306,7 @@ export function DocumentSidebar({
                           }
                         ).bodyIntentOutcome;
                         const confirmsBodyIntent =
-                          intentOutcome?.status === "applied" ||
-                          intentOutcome?.status === "displaced-preserved";
+                          intentOutcome?.status === "applied";
                         if (
                           result.title !== finalReplay.snapshot.title ||
                           (result.content !== finalReplay.snapshot.content &&

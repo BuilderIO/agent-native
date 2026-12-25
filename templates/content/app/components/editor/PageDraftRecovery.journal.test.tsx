@@ -621,6 +621,46 @@ describe("Page browser journal recovery", () => {
     expect(container.querySelector("textarea")).not.toBeNull();
   });
 
+  it("promotes a journal draft instead of clearing it when its save attempt receipt was displaced-preserved", async () => {
+    state.entries = [
+      {
+        ...entry("first", "Local displaced text", "attempt-displaced"),
+        snapshot: {
+          ...entry("first", "Local displaced text", "attempt-displaced")
+            .snapshot,
+          baseRevision: "body:0:sha256:base",
+        },
+      },
+    ];
+    state.receipt.mockResolvedValue({
+      found: true,
+      displacedPreserved: {
+        checkpointId: "cp-displaced-1",
+        revision: "body:2:sha256:server",
+        updatedAt: page.updatedAt,
+      },
+      browserSaveAttempt: {
+        attemptId: "attempt-displaced",
+        result: "displaced-preserved",
+        revision: "body:2:sha256:server",
+        updatedAt: page.updatedAt,
+        displacedCheckpointId: "cp-displaced-1",
+      },
+    });
+    state.upsert.mockResolvedValue({ draft: { id: "draft-1", version: 1 } });
+    await act(async () => render());
+    expect(state.update).not.toHaveBeenCalled();
+    expect(state.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        operation: "upsert",
+        documentId: page.id,
+        draft: expect.objectContaining({
+          content: "Local displaced text",
+        }),
+      }),
+    );
+  });
+
   it("retains a peer-extended observation in History without confirming an unlineaged save", async () => {
     state.entries = [
       {

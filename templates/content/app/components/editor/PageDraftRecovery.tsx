@@ -484,6 +484,14 @@ export function PageDraftRecovery({
             reason: "structure" | "provenance";
             checkpointId: string;
           };
+          displacedPreserved?: {
+            checkpointId?: string;
+            revision: string;
+            updatedAt: string;
+          };
+          browserSaveAttempt?: {
+            result?: string;
+          };
         }>(
           "get-document-save-attempt",
           {
@@ -497,6 +505,14 @@ export function PageDraftRecovery({
             throw new Error("The journal changed during History preservation.");
           toast.success(t("editor.previewDraftSavedToHistory"));
           setJournalState("checking");
+          return;
+        }
+        if (
+          receipt.found &&
+          (receipt.displacedPreserved ||
+            receipt.browserSaveAttempt?.result === "displaced-preserved")
+        ) {
+          await promote();
           return;
         }
         if (receipt.found) {
@@ -632,8 +648,7 @@ export function PageDraftRecovery({
             intentOutcome &&
             typeof intentOutcome === "object" &&
             "status" in intentOutcome &&
-            (intentOutcome.status === "applied" ||
-              intentOutcome.status === "displaced-preserved")
+            intentOutcome.status === "applied"
           )) ||
         outcome.document.title !==
           (localChangedTitle ? entry.snapshot.title : winnerTitle)

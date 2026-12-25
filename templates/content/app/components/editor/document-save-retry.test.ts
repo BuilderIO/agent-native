@@ -287,4 +287,31 @@ describe("pending save retry", () => {
       }),
     ).toBeNull();
   });
+
+  it("stops retrying a displaced-preserved save unless a newer peer observation arrived", () => {
+    const displaced = {
+      contentPersisted: false,
+      outcome: "displaced_preserved" as const,
+      recoveryDraft: {
+        title: "Page",
+        content: "Local edit",
+        baseContent: "Server kept",
+        baseUpdatedAt: "2026-09-23T00:00:01.000Z",
+        baseRevision: "body:2:sha256:kept",
+      },
+    };
+    expect(pendingSaveRetrySnapshot(displaced, pending, live)).toBeNull();
+    expect(
+      pendingSaveRetrySnapshot(displaced, pending, {
+        ...live,
+        contentObservationEpoch: pending.contentObservationEpoch + 1,
+      }),
+    ).toEqual({
+      title: live.title,
+      content: live.content,
+      contentBase: live.contentBase,
+      titleBase: live.titleBase,
+      contentObservationEpoch: pending.contentObservationEpoch + 1,
+    });
+  });
 });
