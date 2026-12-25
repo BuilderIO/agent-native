@@ -622,13 +622,14 @@ describe("Page browser journal recovery", () => {
   });
 
   it("promotes a journal draft instead of clearing it when its save attempt receipt was displaced-preserved", async () => {
+    const baseEntry = entry("first", "Local displaced text", "v1");
     state.entries = [
       {
-        ...entry("first", "Local displaced text", "attempt-displaced"),
+        ...baseEntry,
         snapshot: {
-          ...entry("first", "Local displaced text", "attempt-displaced")
-            .snapshot,
+          ...baseEntry.snapshot,
           baseRevision: "body:0:sha256:base",
+          saveAttemptId: "attempt-displaced",
         },
       },
     ];
@@ -647,8 +648,21 @@ describe("Page browser journal recovery", () => {
         displacedCheckpointId: "cp-displaced-1",
       },
     });
-    state.upsert.mockResolvedValue({ draft: { id: "draft-1", version: 1 } });
+    state.upsert.mockResolvedValue({
+      status: "saved",
+      draft: {
+        title: "Saved",
+        content: "Local displaced text",
+        version: 1,
+      },
+    });
     await act(async () => render());
+    expect(state.receipt).toHaveBeenCalledWith(
+      "get-document-save-attempt",
+      { id: page.id, browserSaveAttemptId: "attempt-displaced" },
+      { method: "GET" },
+    );
+    expect(state.rebase).not.toHaveBeenCalled();
     expect(state.update).not.toHaveBeenCalled();
     expect(state.upsert).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -659,6 +673,14 @@ describe("Page browser journal recovery", () => {
         }),
       }),
     );
+    expect(state.resolve).toHaveBeenCalledWith(
+      expect.objectContaining({
+        choice: "automatic",
+        documentId: page.id,
+        expectedDraftContent: "Local displaced text",
+      }),
+    );
+    expect(state.entries).toEqual([]);
   });
 
   it("retains a peer-extended observation in History without confirming an unlineaged save", async () => {
