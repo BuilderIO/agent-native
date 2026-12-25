@@ -261,6 +261,79 @@ export const zed: AppGuide = {
         ".",
       ],
     },
+    {
+      kind: "story",
+      id: "debugging",
+      heading: "Can you track down a bug in Zed?",
+      blocks: [
+        {
+          text: [
+            "Yes. Debuggers for eight languages, including Python and TypeScript, are built in. Click beside a line to set a breakpoint, and your code stops there when it runs. **Zed keeps everything in one panel under the code**: how you got to that line, your variables and a place to try an expression.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Zed",
+              src: "/store-preview/guides/vs-code/d-zed-debug.webp",
+              alt: "Zed paused on line 16 of a script, with the debugger’s frames, console and terminal in a row below the code",
+              width: 1600,
+              height: 1000,
+            },
+          ],
+        },
+        {
+          text: [
+            "We paused the same TypeScript script in both. VS Code puts the call stack and breakpoints down the left side instead. If your project needs an unusual language, check that Zed has a debugger for it before you switch.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "Zed’s debugger",
+          href: "https://zed.dev/docs/debugger",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "two-files",
+      heading: "Can you work on two files at once in Zed?",
+      blocks: [
+        {
+          text: [
+            "Yes. Type part of a file’s name to open it, then split the window. **Each side keeps its own tabs**, so you can read the rules in one file while you change the code that uses them.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Zed",
+              detail: "finding a file",
+              src: "/store-preview/guides/vs-code/d-zed-find.webp",
+              alt: "Zed listing files that match the letters slot, with slots.ts second in the list",
+              width: 1600,
+              height: 1000,
+            },
+            {
+              label: "Zed",
+              detail: "two files open",
+              src: "/store-preview/guides/vs-code/d-zed-side.webp",
+              alt: "Zed with slots.ts on the left and rules.ts on the right, each side with its own tabs",
+              width: 1600,
+              height: 1000,
+            },
+          ],
+        },
+        {
+          text: [
+            "The list can be longer than you expect. For “slot”, it also offered looser matches such as time.ts. The file we wanted was second, just under the one we already had open.",
+          ],
+        },
+      ],
+    },
   ],
   performance: vsCodePerformance.summary,
   compatibility: {
