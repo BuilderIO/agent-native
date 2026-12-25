@@ -418,10 +418,10 @@ index 00000000..d93a6481
 +}
 diff --git a/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts
 new file mode 100644
-index 00000000..ec1e0535
+index 00000000..3110e178
 --- /dev/null
 +++ b/src/vs/editor/browser/widget/multiDiffEditor/codeMoveFolds.ts
-@@ -0,0 +1,117 @@
+@@ -0,0 +1,119 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -516,7 +516,9 @@ index 00000000..ec1e0535
 +		}
 +
 +		for (const side of ['original', 'modified'] as const) {
-+			const entries = current.filter(fold => fold.side === side);
++			// Rows with only hidden lines between them meet. The one added first is on top.
++			const entries = current.filter(fold => fold.side === side)
++				.sort((a, b) => a.match.move.lineRangeMapping[side].startLineNumber - b.match.move.lineRangeMapping[side].startLineNumber);
 +			if (!entries.length) {
 +				continue;
 +			}
@@ -1242,6 +1244,91 @@ index 00000000..618f4909
 +		), edits),
 +	}));
 +}
+diff --git a/src/vs/editor/test/browser/widget/codeMoveFolds.test.ts b/src/vs/editor/test/browser/widget/codeMoveFolds.test.ts
+new file mode 100644
+index 00000000..d6d55335
+--- /dev/null
++++ b/src/vs/editor/test/browser/widget/codeMoveFolds.test.ts
+@@ -0,0 +1,79 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { Event } from '../../../../base/common/event.js';
++import { URI } from '../../../../base/common/uri.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../base/test/common/utils.js';
++import { IOverlayWidget, IViewZone } from '../../../browser/editorBrowser.js';
++import { DiffEditorWidget } from '../../../browser/widget/diffEditor/diffEditorWidget.js';
++import { bindCodeMoveFolds, codeMoveFolds } from '../../../browser/widget/multiDiffEditor/codeMoveFolds.js';
++import { DocumentDiffItemViewModel } from '../../../browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
++import { findCodeMoves, hiddenMoveLines } from '../../../common/diff/codeMoves.js';
++import { linesDiffComputers } from '../../../common/diff/linesDiffComputers.js';
++
++suite('Rows for moved code', () => {
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++
++	const code = (name: string) => [`function ${name}(order) {`, `  const items = order.${name}Items;`, `  let ${name} = 0;`, '  for (const item of items) {',
++		`    if (item.${name}) {`, `      ${name} += item.${name};`, '    }', '  }', `  return ${name};`, '}'];
++
++	/** Draws the real rows and returns their text from top to bottom, with the hidden line count. */
++	function rows(files: readonly (readonly [original: string, modified: string])[], file: number, side: 'original' | 'modified') {
++		const inputs = files.map(pair => {
++			const [original, modified] = pair.map(text => text.split('\n'));
++			const { changes } = linesDiffComputers.getDefault().computeDiff(original, modified, { ignoreTrimWhitespace: false, maxComputationTimeMs: 0, computeMoves: false });
++			return { original, modified, originalEOL: '\n', modifiedEOL: '\n', changes };
++		});
++		const scan = findCodeMoves(inputs);
++		let step = scan.next();
++		while (!step.done) {
++			step = scan.next();
++		}
++		const items = files.map((_, i) => ({ originalUri: URI.file(`/old${i}.js`), modifiedUri: URI.file(`/new${i}.js`) }) as Partial<DocumentDiffItemViewModel> as DocumentDiffItemViewModel);
++		const matches = step.value.filter(match => match[side === 'original' ? 'source' : 'destination'] === file);
++		const hidden = hiddenMoveLines(matches, side, inputs[file][side].length);
++		codeMoveFolds(items[file]).set(matches.map((match, i) => ({
++			match, side, hidden: hidden[i], other: items[side === 'original' ? match.destination : match.source], open() { }
++		})), undefined);
++
++		const zones: IViewZone[] = [];
++		const widgets: IOverlayWidget[] = [];
++		let hiddenLines = 0;
++		const editor = {
++			getOption: () => 14, onDidChangeCursorSelection: Event.None, removeOverlayWidget() { },
++			addOverlayWidget: (widget: IOverlayWidget) => widgets.push(widget),
++			changeViewZones: (change: (accessor: object) => void) => change({ addZone: (zone: IViewZone) => String(zones.push(zone)), removeZone() { } }),
++			setHiddenAreas: (ranges: { startLineNumber: number; endLineNumber: number }[]) => hiddenLines = ranges.reduce((sum, r) => sum + r.endLineNumber - r.startLineNumber + 1, 0),
++		};
++		const binding = bindCodeMoveFolds({ renderSideBySide: true, getOriginalEditor: () => editor, getModifiedEditor: () => editor } as unknown as DiffEditorWidget, items[file], () => { });
++		const result = { rows: widgets.map(widget => widget.getDomNode().textContent), after: zones.map(zone => zone.afterLineNumber), hiddenLines };
++		store.add(binding);
++		return result;
++	}
++
++	const first = code('total');
++	const second = code('rate');
++	const third = code('last');
++
++	test('rows follow the lines of their file on both sides', () => {
++		// Everything between the rows is hidden, so they meet. The one added first is on top.
++		const all = [...first, ...second, ...third].join('\n') + '\n';
++		const parts = [third, first, second].map(lines => lines.join('\n') + '\n');
++		assert.deepStrictEqual(rows([[all, ''], ...parts.map(part => ['', part] as const)], 0, 'original'),
++			{ rows: ['Moved to new2.js, 10 lines', 'Moved to new3.js, 10 lines', 'Moved to new1.js, 10 lines'], after: [0, 10, 20], hiddenLines: 30 });
++		assert.deepStrictEqual(rows([['', all], ...parts.map(part => [part, ''] as const)], 0, 'modified'),
++			{ rows: ['Moved from old2.js, 10 lines', 'Moved from old3.js, 10 lines', 'Moved from old1.js, 10 lines'], after: [0, 10, 20], hiddenLines: 30 });
++	});
++
++	test('each row says how many lines it hides', () => {
++		// Without a final line break the old file keeps its last line, so the two rows differ by one.
++		const files = [[first.join('\n'), ''], [second.join('\n'), [...second, ...first].join('\n')]] as const;
++		assert.deepStrictEqual(rows(files, 0, 'original'), { rows: ['Moved to new1.js, 9 lines'], after: [0], hiddenLines: 9 });
++		assert.deepStrictEqual(rows(files, 1, 'modified'), { rows: ['Moved from old0.js, 10 lines'], after: [10], hiddenLines: 10 });
++		const split = [[[...first, ...second].join('\n'), ''], ['', first.join('\n') + '\n'], ['', second.join('\n')]] as const;
++		assert.deepStrictEqual(rows(split, 0, 'original'), { rows: ['Moved to new1.js, 10 lines', 'Moved to new2.js, 9 lines'], after: [0, 10], hiddenLines: 19 });
++	});
++});
 diff --git a/src/vs/editor/test/common/diff/codeMoves.test.ts b/src/vs/editor/test/common/diff/codeMoves.test.ts
 new file mode 100644
 index 00000000..a031176e

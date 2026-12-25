@@ -20,7 +20,7 @@ Choose the default location for a separate checkout. The app opens as **My Code*
 Open changes from several files in one diff. **Open Changes** in Source Control does that, and so does **Git: Compare Two Revisions for Moves** in the Command Palette, which asks for two branches or commits and doesn't switch branches.
 
 - Press **⌥F7**, or use the arrows button in the editor's title bar. The button appears when there is a move to show. The animation plays the longest unbroken run of moved lines, then every move folds into a row in both files.
-- Each row says where the code went or came from and how many lines it folds. VS Code always needs one visible line, so if everything in a file moved and the file doesn't end with a line break, its last line stays and isn't counted. Click the file name to go to the other end. Click the arrow to show the lines again.
+- Each row says where the code went or came from and how many lines it folds. VS Code always needs one visible line, so if everything in a file moved and the file doesn't end with a line break, its last line stays and isn't counted. The two rows can then differ by one. Click the file name to go to the other end. Click the arrow to show the lines again.
 - Press **⌥F7** again to bring all lines back.
 - Run **Show Moved Code Side by Side** in the Command Palette to look at both ends first. Press **Space** to play the move or **Esc** to return to the diff.
 

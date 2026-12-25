@@ -146,7 +146,7 @@ export const sourcePackages = {
   },
   "vscode-code-move": {
     manifest: vscodeCodeMove,
-    patchId: "d3b80a82728109166116578f3cce3de2a92e3501791980ffb6545c4466f6cf33",
+    patchId: "91e32edd7d49ee91b04815e6f3502dcf2ee0081e3e10251936ec919e98e9c587",
   },
   "presenton-flag-overflow": {
     manifest: presentonFlagOverflow,
