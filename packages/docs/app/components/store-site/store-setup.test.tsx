@@ -391,7 +391,7 @@ it("gives every released mod the way into Desktop that fits it", () => {
   }
   const { terminal, ...others } = kinds;
   // oracle-change: named by app, so a new VS Code mod needs no new count here.
-  expect(terminal?.sort()).toEqual(
+  expect(terminal.sort()).toEqual(
     [
       ...mods
         .filter((mod) => mod.app === "vscode" && isReleasedMod(mod))
