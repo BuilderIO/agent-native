@@ -28,6 +28,15 @@ const MAX_ALIGN_CELLS = 40_000;
 let totalOversizedTextFallbacks = 0;
 
 type PatchStats = { oversizedTextFallbacks: number };
+export type PatchOptions = { keepFirstOnSplit?: boolean };
+
+function cellAt(arr: Float64Array | Uint8Array, index: number): number {
+  const value = arr.at(index);
+  if (value === undefined) {
+    throw new RangeError(`Alignment table index ${index} out of bounds`);
+  }
+  return value;
+}
 
 function cleanAttrs(raw: unknown): Attrs {
   const out: Attrs = {};
@@ -115,8 +124,10 @@ function isLowSurrogate(code: number): boolean {
 function keepSurrogatePairsWhole(raw: readonly Diff[]): Diff[] {
   const diffs: Diff[] = raw.map(([op, text]) => [op, text]);
   for (let i = 0; i < diffs.length; i += 1) {
-    const cur = diffs[i];
-    if (!cur || cur[0] !== DIFF_EQUAL || cur[1].length === 0) continue;
+    const cur = diffs.at(i);
+    if (cur === undefined || cur[0] !== DIFF_EQUAL || cur[1].length === 0) {
+      continue;
+    }
     if (isHighSurrogate(cur[1].charCodeAt(cur[1].length - 1))) {
       const ch = cur[1].slice(-1);
       cur[1] = cur[1].slice(0, -1);
@@ -190,13 +201,13 @@ function patchYText(
     const newSlices = sliceOps(newOps, newOff, newOff + text.length);
     let oi = 0;
     let ni = 0;
-    let oRem = oldSlices[0]?.text.length ?? 0;
-    let nRem = newSlices[0]?.text.length ?? 0;
+    let oRem = oldSlices.at(0)?.text.length ?? 0;
+    let nRem = newSlices.at(0)?.text.length ?? 0;
     let subOff = 0;
     while (oi < oldSlices.length && ni < newSlices.length) {
-      const oSlice = oldSlices[oi];
-      const nSlice = newSlices[ni];
-      if (!oSlice || !nSlice) break;
+      const oSlice = oldSlices.at(oi);
+      const nSlice = newSlices.at(ni);
+      if (oSlice === undefined || nSlice === undefined) break;
       const step = Math.min(oRem, nRem);
       const delta = attrDiff(oSlice.attrs, nSlice.attrs);
       if (delta) liveText.format(pos + subOff, step, delta);
@@ -204,8 +215,14 @@ function patchYText(
       subOff += step;
       oRem -= step;
       nRem -= step;
-      if (oRem === 0) oRem = oldSlices[++oi]?.text.length ?? 0;
-      if (nRem === 0) nRem = newSlices[++ni]?.text.length ?? 0;
+      if (oRem === 0) {
+        oi += 1;
+        oRem = oldSlices.at(oi)?.text.length ?? 0;
+      }
+      if (nRem === 0) {
+        ni += 1;
+        nRem = newSlices.at(ni)?.text.length ?? 0;
+      }
     }
     pos += text.length;
     oldOff += text.length;
@@ -277,16 +294,23 @@ function alignGapIndices(
   lEnd: number,
   tStart: number,
   tEnd: number,
+  options?: PatchOptions,
 ): Array<[number, number]> {
   const m = lEnd - lStart;
   const n = tEnd - tStart;
   if (m === 0 || n === 0 || m * n > MAX_ALIGN_CELLS) return [];
 
+  if (options?.keepFirstOnSplit && m === 1 && n > 1) {
+    if (sameKind(liveKids.at(lStart), targetKids.at(tStart))) {
+      return [[lStart, tStart]];
+    }
+  }
+
   const liveTexts = Array.from({ length: m }, (_, i) =>
-    plainText(liveKids[lStart + i]),
+    plainText(liveKids.at(lStart + i)),
   );
   const targetTexts = Array.from({ length: n }, (_, j) =>
-    plainText(targetKids[tStart + j]),
+    plainText(targetKids.at(tStart + j)),
   );
 
   const dp = new Float64Array((m + 1) * (n + 1));
@@ -296,20 +320,24 @@ function alignGapIndices(
   for (let i = m - 1; i >= 0; i -= 1) {
     for (let j = n - 1; j >= 0; j -= 1) {
       const idx = i * cols + j;
-      let best = dp[(i + 1) * cols + j] ?? 0;
+      let best = cellAt(dp, (i + 1) * cols + j);
       let pick = 1; // skip live[i]
-      const skipTarget = dp[i * cols + (j + 1)] ?? 0;
+      const skipTarget = cellAt(dp, i * cols + (j + 1));
       if (skipTarget > best) {
         best = skipTarget;
         pick = 2; // skip target[j]
       }
-      if (sameKind(liveKids[lStart + i], targetKids[tStart + j])) {
-        const sim = textSimilarity(liveTexts[i] ?? "", targetTexts[j] ?? "");
-        if (sim > 0) {
-          const take = sim + (dp[(i + 1) * cols + (j + 1)] ?? 0);
-          if (take >= best) {
-            best = take;
-            pick = 3; // pair (i, j)
+      if (sameKind(liveKids.at(lStart + i), targetKids.at(tStart + j))) {
+        const lText = liveTexts.at(i);
+        const tText = targetTexts.at(j);
+        if (lText !== undefined && tText !== undefined) {
+          const sim = textSimilarity(lText, tText);
+          if (sim > 0) {
+            const take = sim + cellAt(dp, (i + 1) * cols + (j + 1));
+            if (take >= best) {
+              best = take;
+              pick = 3; // pair (i, j)
+            }
           }
         }
       }
@@ -322,7 +350,7 @@ function alignGapIndices(
   let i = 0;
   let j = 0;
   while (i < m && j < n) {
-    const pick = choice[i * cols + j] ?? 1;
+    const pick = cellAt(choice, i * cols + j);
     if (pick === 3) {
       anchors.push([lStart + i, tStart + j]);
       i += 1;
@@ -342,7 +370,7 @@ function alignGapIndices(
   const fillLeftover = (endL: number, endT: number) => {
     const count = Math.min(endL - curL, endT - curT);
     for (let k = 0; k < count; k += 1) {
-      if (sameKind(liveKids[curL + k], targetKids[curT + k])) {
+      if (sameKind(liveKids.at(curL + k), targetKids.at(curT + k))) {
         pairs.push([curL + k, curT + k]);
       }
     }
@@ -361,6 +389,7 @@ function patchAlignedChildren(
   liveParent: Y.XmlFragment | Y.XmlElement,
   targetParent: Y.XmlFragment | Y.XmlElement,
   stats: PatchStats,
+  options?: PatchOptions,
 ): void {
   const liveKids = liveParent.toArray();
   const targetKids = targetParent.toArray();
@@ -371,12 +400,14 @@ function patchAlignedChildren(
 
   let prefix = 0;
   const minLen = Math.min(liveKeys.length, targetKeys.length);
-  while (prefix < minLen && liveKeys[prefix] === targetKeys[prefix]) prefix += 1;
+  while (prefix < minLen && liveKeys.at(prefix) === targetKeys.at(prefix)) {
+    prefix += 1;
+  }
   let suffix = 0;
   while (
     prefix + suffix < minLen &&
-    liveKeys[liveKeys.length - 1 - suffix] ===
-      targetKeys[targetKeys.length - 1 - suffix]
+    liveKeys.at(liveKeys.length - 1 - suffix) ===
+      targetKeys.at(targetKeys.length - 1 - suffix)
   ) {
     suffix += 1;
   }
@@ -407,7 +438,15 @@ function patchAlignedChildren(
 
   if (encLive === null || encTarget === null) {
     pairs.push(
-      ...alignGapIndices(liveKids, targetKids, prefix, lMidEnd, prefix, tMidEnd),
+      ...alignGapIndices(
+        liveKids,
+        targetKids,
+        prefix,
+        lMidEnd,
+        prefix,
+        tMidEnd,
+        options,
+      ),
     );
   } else {
     let oldOff = prefix;
@@ -426,6 +465,7 @@ function patchAlignedChildren(
               oldOff,
               gapTStart,
               newOff,
+              options,
             ),
           );
           inGap = false;
@@ -454,6 +494,7 @@ function patchAlignedChildren(
           oldOff,
           gapTStart,
           newOff,
+          options,
         ),
       );
     }
@@ -469,16 +510,16 @@ function patchAlignedChildren(
   for (const [li, ti] of pairs) {
     keptLive.add(li);
     pairedTarget.add(ti);
-    if (liveKeys[li] === targetKeys[ti]) continue;
-    const lChild = liveKids[li];
-    const tChild = targetKids[ti];
+    if (liveKeys.at(li) === targetKeys.at(ti)) continue;
+    const lChild = liveKids.at(li);
+    const tChild = targetKids.at(ti);
     if (lChild instanceof Y.XmlText && tChild instanceof Y.XmlText) {
       patchYText(lChild, tChild, stats);
     } else if (
       lChild instanceof Y.XmlElement &&
       tChild instanceof Y.XmlElement
     ) {
-      patchAlignedChildren(lChild, tChild, stats);
+      patchAlignedChildren(lChild, tChild, stats, options);
     }
   }
 
@@ -491,7 +532,7 @@ function patchAlignedChildren(
   // equal lengths in the exact right order and only fills new/skipped nodes.
   for (let ti = 0; ti < targetKids.length; ti += 1) {
     if (pairedTarget.has(ti)) continue;
-    const tChild = targetKids[ti];
+    const tChild = targetKids.at(ti);
     if (tChild instanceof Y.XmlText) {
       liveParent.insert(ti, [new Y.XmlText()]);
     } else if (tChild instanceof Y.XmlElement) {
@@ -513,6 +554,7 @@ export function patchYFragment(
   doc: Y.Doc,
   liveContainer: Y.XmlFragment | Y.XmlElement,
   targetNode: PMNode,
+  options?: PatchOptions,
 ): PatchStats {
   const stats: PatchStats = { oversizedTextFallbacks: 0 };
   const scratch = new Y.Doc();
@@ -520,7 +562,7 @@ export function patchYFragment(
     const targetFragment = scratch.getXmlFragment("target");
     prosemirrorToYXmlFragment(targetNode, targetFragment);
     doc.transact(() => {
-      patchAlignedChildren(liveContainer, targetFragment, stats);
+      patchAlignedChildren(liveContainer, targetFragment, stats, options);
       updateYFragment(doc, liveContainer, targetNode, {
         mapping: new Map(),
         isOMark: new Map(),

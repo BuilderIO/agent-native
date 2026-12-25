@@ -408,10 +408,7 @@ function rewriteBlocks(
   const rawBlocks = liveJson.content ?? [];
   const hasTerminalFiller =
     rawBlocks.length >= 2 &&
-    isEditorTerminalFiller(
-      rawBlocks[rawBlocks.length - 1],
-      rawBlocks[rawBlocks.length - 2],
-    );
+    isEditorTerminalFiller(rawBlocks.at(-1), rawBlocks.at(-2));
   const blocks = hasTerminalFiller ? rawBlocks.slice(0, -1) : rawBlocks;
   const spans = locateBlocks(blocks, current);
   const elements = fragment.toArray();

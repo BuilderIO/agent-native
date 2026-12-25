@@ -92,6 +92,7 @@ test(
 
     // Tab B sees b2 gone, retypes b2, pauses past one autosave debounce, then types b4.
     await typeAtParagraphEnd(b, "Delta paragraph", ` ${b2}`);
+    // fixed-sleep-ok: pausing past the 500 ms autosave debounce is the scenario under test
     await b.waitForTimeout(600);
     await typeAtParagraphEnd(b, "Delta paragraph", ` ${b4}`);
 
@@ -126,6 +127,7 @@ test(
       );
       const freshTab = await freshCtx.newPage();
       await gotoEditor(freshTab, id);
+      // fixed-sleep-ok: waits past the 4 s PEER_SETTLE_MS failover window to verify no late overwrite
       await freshTab.waitForTimeout(4_500); // e2e-harness-ignore: waits past 4s PEER_SETTLE_MS failover window where fresh viewers regressed
       expect(await readTabParagraphs(freshTab)).toEqual(wantBeforeLetter);
     } finally {
@@ -163,6 +165,7 @@ test(
       "true",
       { timeout: 30_000 },
     );
+    // fixed-sleep-ok: waits past the 4 s post-reload reconcile settle window to verify no late overwrite
     await a.waitForTimeout(4_000); // e2e-harness-ignore: waits past post-reload reconcile settle to verify no late overwrite
     expect(await readTabParagraphs(a)).toEqual(wantAfterLetter);
     expect(await readTabParagraphs(b)).toEqual(wantAfterLetter);
@@ -219,6 +222,7 @@ test(
     await expect
       .poll(() => readSavedParagraphs(page, id), { timeout: 20_000 })
       .toEqual(want);
+    // fixed-sleep-ok: waits past the 6 s reconcile failover window to prove the deleted word stays gone
     await a.waitForTimeout(6_000); // e2e-harness-ignore: waits past 6s poll/failover reconcile window to ensure deleted word stays gone
     await expect
       .poll(() => readTabParagraphs(a), { timeout: 20_000 })
