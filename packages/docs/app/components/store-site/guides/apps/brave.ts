@@ -90,8 +90,8 @@ export const brave: AppGuide = {
     [
       "Pictures of Brave 1.101.68 and Google Chrome 159.0.8154.113 show an invented local magazine called Larkhollow Journal (larkhollow.localhost). Brave’s Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks. Photos in the magazine: ",
       {
-        text: "Moraine Lake by James Wheeler, Pexels License",
-        href: "https://www.pexels.com/photo/lake-and-mountain-417074/",
+        text: "Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
+        href: "https://unsplash.com/photos/00VPCxkLBbo",
       },
       "; ",
       {

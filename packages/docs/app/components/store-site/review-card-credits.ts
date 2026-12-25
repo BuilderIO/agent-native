@@ -60,8 +60,8 @@ export const reviewCardCredits: Partial<
     note: "Invented local magazine.",
     credits: [
       {
-        text: "Photo: Moraine Lake by James Wheeler, Pexels License",
-        href: "https://www.pexels.com/photo/lake-and-mountain-417074/",
+        text: "Photo: Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
+        href: "https://unsplash.com/photos/00VPCxkLBbo",
       },
       {
         text: "Photo: Matterhorn by Tingwei Zhang, Unsplash License, cropped",

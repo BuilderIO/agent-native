@@ -11,8 +11,8 @@ export const arcAlternatives: AlternativesGuide = {
       text: "Brave pictures: Taken in Brave 1.101.68 on an invented local magazine called Larkhollow Journal (larkhollow.localhost). The Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks.",
     },
     {
-      text: "Photo: Moraine Lake by James Wheeler, Pexels License",
-      href: "https://www.pexels.com/photo/lake-and-mountain-417074/",
+      text: "Photo: Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
+      href: "https://unsplash.com/photos/00VPCxkLBbo",
     },
     {
       text: "Photo: Matterhorn by Tingwei Zhang, Unsplash License, cropped",
