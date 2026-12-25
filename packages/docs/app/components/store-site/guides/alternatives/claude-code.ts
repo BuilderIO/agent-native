@@ -111,8 +111,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   },
   apps: {
     opencode: {
-      intro:
-        "OpenCode lets you switch models without leaving the project.",
+      intro: "OpenCode lets you switch models without leaving the project.",
       slides: [
         {
           src: "/store-preview/guides/claude-code/opencode-session.webp",

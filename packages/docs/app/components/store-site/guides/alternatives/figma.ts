@@ -195,8 +195,7 @@ export const figmaAlternatives: AlternativesGuide = {
       },
     },
     openpencil: {
-      intro:
-        "OpenPencil suits small edits to an existing Figma file.",
+      intro: "OpenPencil suits small edits to an existing Figma file.",
       slides: [
         {
           src: img + "mountain-weather-openpencil.webp?v=695a910b36",
