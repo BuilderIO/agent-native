@@ -721,7 +721,7 @@ export function fileNotes(products: ProductGrades[]) {
     notes.set(note, [...(notes.get(note) ?? []), name]);
   }
   return [...notes].map(([note, names]) =>
-    apps.length > 1
+    apps.length > 1 || (lead && fileTally({ value: null, note }))
       ? listed(names) + ": " + note.charAt(0).toLowerCase() + note.slice(1)
       : note,
   );
@@ -742,34 +742,22 @@ export function gradeNotesMarkdown({
     .join("\n\n");
 }
 
-/**
- * Names the grades only the original has. A hidden compatibility grade still
- * counts toward the original’s Overall, so the note says by how much.
- */
-function leadOnlyNote(
-  { name, overall, pending, cells }: ProductGrades,
-  alone: readonly string[],
-) {
-  const note = `Only ${name} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`;
-  const files = cells.at(1);
-  if (!alone.includes("Compatibility") || files?.value == null) return note;
-  const letter = overall !== null && !pending;
-  const points = files.standard ? "100" : display(files.value);
-  if (alone.length > 1)
-    return letter
-      ? `${note} Its compatibility counts as ${points} toward its overall grade.`
-      : note;
-  if (files.standard)
-    return letter
-      ? `${note} It sets the standard, so it counts as ${points} toward its overall grade.`
-      : `Only ${name} has a compatibility grade, because it sets the standard for its own files.`;
-  return letter
-    ? `${note} Its ${points} out of 100 counts toward its overall grade.`
-    : note;
-}
+/** Names the grades only the original has. */
+const leadOnlyNote = ({ name }: ProductGrades, alone: readonly string[]) =>
+  `Only ${name} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`;
 
-/** These columns stay while they’re empty. Every app is due both grades. */
-const alwaysShown = ["Features", "Development"];
+/** A file count without a letter, such as “9 of 12” or “None of the 19”. Its note opens with it. */
+export const fileTally = ({ value, note }: GradeValue) =>
+  value == null
+    ? /^(None|\d+) of (?:the )?(\d+)(?= )/
+        .exec(note ?? "")
+        ?.slice(1)
+        .join(" of ")
+        .replace("None", "0")
+    : undefined;
+
+/** These columns stay while they’re empty, wherever they apply. */
+const alwaysShown = ["Features", "Compatibility", "Development"];
 /** The original’s own grade is enough to show these. */
 const withOriginal = ["Overall", "User feedback"];
 
@@ -791,7 +779,13 @@ export function gradeCoverage(products: ProductGrades[], left = notCounted) {
       (item) =>
         hasGrade(item) && (!item.original || withOriginal.includes(label)),
     );
-    const applies = items.some((item) => item.applies !== false);
+    // The original’s files alone don’t make a column when no alternative opens any.
+    const compared = items.some((item) => !item.original);
+    const applies = items.some(
+      (item) =>
+        item.applies !== false &&
+        !(label === "Compatibility" && compared && item.original),
+    );
     const shown = applies && (graded || alwaysShown.includes(label));
     const some = items.some(hasGrade);
     return {
@@ -854,14 +848,16 @@ export type GradeTextCopy = {
   statusLabel: (status: string) => string;
 };
 
-export function gradeText(
-  { reason, value, applies, gone, standard, range }: GradeValue,
-  copy?: GradeTextCopy,
-) {
-  if (value == null && reason)
-    return copy
+export function gradeText(item: GradeValue, copy?: GradeTextCopy) {
+  const { reason, value, applies, gone, standard, range } = item;
+  if (value == null && reason) {
+    const status = copy
       ? copy.statusLabel(reason.status)
       : gradeStatusLabel(reason.status);
+    const tally = fileTally(item);
+    if (!tally) return status;
+    return (copy ? tally.replace(" of ", "/") : tally) + " · " + status;
+  }
   return value == null
     ? gone
       ? (copy?.discontinued ?? discontinued)

@@ -1,3 +1,5 @@
+import { storeApps } from "../store-content";
+import { storeDestination } from "../store-destination";
 import { reviewCopy } from "../store-review-data";
 import { pictureCredit } from "./picture-credits";
 import type {
@@ -11,6 +13,27 @@ import type {
 } from "./types";
 
 const link = (text: string, href: string) => "[" + text + "](" + href + ")";
+/** A free app gets a Store link. A paid price links to its publisher. */
+export function priceMarkdown(
+  name: string,
+  price: { label: string; url: string; note: string },
+  origin: string,
+) {
+  if (price.label !== "Free")
+    return link(name + " · " + price.label, price.url) + " " + price.note;
+  const app = storeApps.find(
+    (item) => item.name === name || item.name === name + " Browser",
+  );
+  const target = app && storeDestination({ type: "app", id: app.id });
+  return (
+    name +
+    " · Free. " +
+    price.note +
+    (target
+      ? " " + link("Get " + name, origin + "/download" + target.hash)
+      : "")
+  );
+}
 /** Puts a dot between two links in a row, so their names don't run together. */
 export const separateLinks = (parts: Inline[]) =>
   parts.flatMap((part, i): Inline[] =>
@@ -26,17 +49,29 @@ export const inlineMarkdown = (parts: Inline[]) =>
     )
     .join("");
 
-export function fileTableMarkdown({ columns, rows, caption }: FileResults) {
+export function fileTableMarkdown({
+  rowLabel = "App",
+  takeaway,
+  columns,
+  rows,
+  caption,
+}: FileResults) {
   const row = (cells: (string | number)[]) => "| " + cells.join(" | ") + " |";
   const table = [
-    row(["App", ...columns]),
-    row(["App", ...columns].map(() => "---")),
+    row([rowLabel, ...columns]),
+    row([rowLabel, ...columns].map(() => "---")),
     ...rows.map(({ app, cells = [], note }) => {
       const shown = note ? [note] : cells;
-      return row([app, ...columns.map((_, i) => shown.at(i) ?? "")]);
+      return row([
+        app,
+        ...columns.map((_, i) => {
+          const cell = shown.at(i) ?? "";
+          return typeof cell === "object" ? cell.text : cell;
+        }),
+      ]);
     }),
   ].join("\n");
-  return caption ? table + "\n\n" + caption : table;
+  return [takeaway, table, caption].filter(Boolean).join("\n\n");
 }
 
 /** The good and bad points, on a review and on an alternatives page. */

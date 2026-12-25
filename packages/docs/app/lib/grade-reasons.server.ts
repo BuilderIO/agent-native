@@ -173,11 +173,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/apple-notes": {
     AFFiNE: {
-      Compatibility: {
-        sentence:
-          "None of the 13 notes we tried passed in AFFiNE. The other seven weren’t in Apple Notes’ export, so we can’t give a grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We haven’t timed AFFiNE here, because our Apple Notes test ended without a speed grade.",

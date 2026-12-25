@@ -1,4 +1,4 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import {
   Command,
   CommandInput,
@@ -25,9 +25,11 @@ import {
   isReleased,
   supportsLargeCards,
 } from "./store-content";
+import { Highlights } from "./store-highlights";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
+import { modIntro } from "./store-mod-ideas";
 import { ModOutline } from "./store-mod-outline";
 import { useModCopy } from "./store-mods-copy";
 import {
@@ -602,10 +604,6 @@ const reviewMods = {
   title: "Mods",
   view: "View mod",
   all: "See all mods",
-  lead: "Mods change how an app looks or works.",
-  get: " Get one below, or ",
-  make: "make your own",
-  describe: " by describing the change you want. ",
   what: "What are mods?",
   action: "Get mod",
   linux: "Linux only",
@@ -615,7 +613,7 @@ const modAction = (mod: Mod) =>
   isReleasedMod(mod) ? reviewMods.action : reviewMods.view;
 
 /** An app's mods in its review: a picture, what it does and a way to get it. */
-export function ReviewMods({ appId }: { appId: string }) {
+export function ReviewMods({ appId, name }: { appId: string; name: string }) {
   const path = useStorePath();
   const copy = useModCopy();
   const list = modsForApp(appId);
@@ -639,22 +637,16 @@ export function ReviewMods({ appId }: { appId: string }) {
         </Link>
       </div>
       <p className="mt-4 mb-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
-        <span className="text-[var(--b-text-primary)]">{reviewMods.lead}</span>
-        {offersMods(appId) ? (
-          <>
-            {reviewMods.get}
-            <Link className={link} to="/docs/mods/#make-your-own-mod">
-              {reviewMods.make}
-            </Link>
-            {reviewMods.describe}
-          </>
-        ) : (
-          " "
-        )}
+        <Highlights text={modIntro(appId, name)} />{" "}
         <Link className={link} to={path(modsHub.path)}>
           {reviewMods.what}
         </Link>
       </p>
+      {offersMods(appId) && (
+        <div className="mt-5">
+          <MakeModAction appId={appId} />
+        </div>
+      )}
       <div className="mt-8 grid gap-x-11 gap-y-8 lg:grid-cols-2">
         {list.map((mod) => (
           <div
@@ -725,6 +717,8 @@ export function StoreMods({
   current?: Mod;
 }) {
   const t = useT();
+  const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
+  const host = hostApp(appId);
   const storePath = useStorePath();
   const list = modsForApp(appId)
     .filter((mod) => mod.id !== current?.id)
@@ -750,7 +744,11 @@ export function StoreMods({
       </h2>
       {!current && (
         <p className="m-0 -mt-2 text-base leading-relaxed text-[var(--b-text-secondary)]">
-          {t("store.modsIntro")}
+          {locale === "en-US" && host ? (
+            <Highlights text={modIntro(appId, host.name)} />
+          ) : (
+            t("store.modsIntro")
+          )}
         </p>
       )}
       {promos.length > 0 && <ModPromoGrid list={promos} />}

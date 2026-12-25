@@ -240,7 +240,7 @@ it("names VS Code as Canvas's app without linking to VS Code (OSS) and credits i
 it("offers View mod for Explode layers and Get mod for FigCraft's other mods", () => {
   render(
     <MemoryRouter>
-      <ReviewMods appId="figcraft" />
+      <ReviewMods appId="figcraft" name="FigCraft" />
     </MemoryRouter>,
   );
   expect(
@@ -254,12 +254,12 @@ it("offers View mod for Explode layers and Get mod for FigCraft's other mods", (
 it("shows NoteCraft's mods without Get buttons or an invitation to install", () => {
   render(
     <MemoryRouter>
-      <ReviewMods appId="notecraft" />
+      <ReviewMods appId="notecraft" name="NoteCraft" />
     </MemoryRouter>,
   );
   expect(screen.getAllByText("View mod")).toHaveLength(2);
   expect(screen.queryByText("Get mod")).toBeNull();
-  expect(screen.queryByRole("link", { name: "make your own" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Make your own mod" })).toBeNull();
 });
 
 it("plays Darkroom in the main image slot and keeps its poster link separate from pause", () => {

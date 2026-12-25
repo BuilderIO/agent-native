@@ -40,7 +40,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       filmcraft: {
         fit: "Cut an interview on a multitrack timeline.",
         detail:
-          "Start with a sentence of dialogue. Cover the middle with a second shot while the voice continues, lower the music under the speech and add a caption. Play the export on the delivery device and listen for a jump in the voice at either cut.",
+          "Start with a sentence of dialogue. Cover the middle with a second shot while the voice continues, lower the music under the speech and add a caption you type or import. Play the export on the delivery device and listen for a jump in the voice at either cut.",
       },
     },
     notes: [

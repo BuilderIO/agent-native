@@ -124,7 +124,7 @@ it("marks Linux-only mods in a review", () => {
   ] as const) {
     const { queryAllByText } = render(
       <MemoryRouter>
-        <ReviewMods appId={appId} />
+        <ReviewMods appId={appId} name={appId} />
       </MemoryRouter>,
     );
     expect(queryAllByText("Get mod")).toHaveLength(modsForApp(appId).length);

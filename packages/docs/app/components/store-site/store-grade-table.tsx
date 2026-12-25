@@ -386,7 +386,10 @@ function Row({
               (soFar && pending ? pendingText(pending, name) : undefined))
             : undefined;
           // A borderline score’s range is under the table.
-          const text = gradeText({ ...item, range: undefined }, textCopy);
+          const text = gradeText(
+            { ...item, range: undefined },
+            english ? undefined : textCopy,
+          );
           const column = columnKeys[i] ?? "";
           const panel =
             panels?.find((entry) => entry.label === column) ??
