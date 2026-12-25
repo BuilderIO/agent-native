@@ -8,11 +8,11 @@ export const graphviz: AppGuide = {
   path: "/apps/reviews/graphviz/",
   title: "Graphviz Online review: Can it replace OmniGraffle?",
   description:
-    "Graphviz Online suits maps of connections you’d rather type than draw. Keep OmniGraffle for floor plans, wireframes and anything you place by hand.",
+    "Graphviz Online is a free page that arranges a map of connections from a typed list. Floor plans, wireframes and hand-placed labels are where OmniGraffle differs.",
   edition: "December 2026 · Graphviz Online in a browser",
   choice: "A free, open-source page that arranges a map of connections for you",
   reason:
-    "**List the connections and Graphviz Online arranges them for you.** Choose OmniGraffle if you need to move a label or route a line by hand.",
+    "Type the connections as a list and the layout is drawn for you. Moving a label or routing a line by hand is where the typed list stops helping.",
   verdict: {
     intro:
       "Type the routes between airports into Graphviz Online and the same list can give you a circle of cities or a network of connecting flights. **You never have to line up the cities.** The tradeoff comes when a line crosses a label and you can’t drag it clear.",
@@ -66,7 +66,36 @@ export const graphviz: AppGuide = {
     "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. OmniGraffle’s documentation also shows rulers, layers and several canvases in one file, useful when the exact position of a wall or a door matters.",
   compatibility: {
     heading: "Can I move a diagram between Graphviz Online and OmniGraffle?",
-    body: "**Keep your DOT file if you want to make changes in Graphviz Online.** OmniGraffle’s Mac guide lists support for part of DOT. Our file didn’t open when we tried without an Omni account. We couldn’t tell why, so try a small diagram first. OmniGraffle doesn’t list DOT as an export format. If someone only needs to see the diagram, send a PNG or SVG.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep the DOT file, and try a small diagram in OmniGraffle before moving the whole map.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "DOT text in (typed or imported list)",
+          cells: [
+            { status: "verified", text: "Drawn automatically" },
+            "Type or paste the list, then pick a layout from the menu.",
+          ],
+        },
+        {
+          app: "DOT file into OmniGraffle",
+          cells: [
+            { status: "unknown", text: "Our file didn’t open" },
+            "OmniGraffle lists support for part of DOT. We tried without an Omni account and couldn’t tell why it failed.",
+          ],
+        },
+        {
+          app: "Diagram out (PNG or SVG)",
+          cells: [
+            { status: "partial", text: "PNG and SVG, no PDF" },
+            "Send either one to anyone who only needs to see the map. In our Mac app, downloading a picture doesn’t work yet, so use the website for that.",
+          ],
+        },
+      ],
+    },
+    body: "**OmniGraffle doesn’t list DOT as an export format.** Don’t count on bringing changes back to Graphviz Online.",
     evidence: {
       label: "Which parts of DOT OmniGraffle understands",
       href: "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",

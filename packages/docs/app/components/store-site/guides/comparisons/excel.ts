@@ -18,7 +18,7 @@ export const excel: GuideData = {
         id: "cell-formulas",
         name: "Cell formulas",
         values: ["verified", "verified", "verified", "verified", "verified"],
-        note: "All five include spreadsheet formulas. In GridCraft’s Mac app, XLOOKUP found the same price as in Excel. In Univer Sheets, nine formulas we tried on a small list gave the right answers.",
+        note: "All five include spreadsheet formulas. In GridCraft’s Mac app, XLOOKUP found the same price as in Excel. Nine formulas on a small list gave the right answers in Univer Sheets.",
         sources: [
           "https://support.microsoft.com/en-us/excel/overview-of-formulas-in-excel-for-the-web",
           "https://help.libreoffice.org/latest/en-US/text/scalc/01/04060100.html",
@@ -97,7 +97,7 @@ export const excel: GuideData = {
         id: "charts-that-follow-your-data",
         name: "Charts that follow your data",
         values: ["verified", "partial", "partial", "partial", "partial"],
-        note: "Ordinary charts work in all of them except the free version of Univer Sheets. Its maker sells charts in the paid commercial version. Special types are harder. GridCraft’s documentation lists no support for error bars. A Pareto chart stayed blank in LibreOffice Calc and GenOffice Sheets. GenOffice Sheets also leaves out some details, such as second axes and trendlines.",
+        note: "Ordinary charts work in all of them except the free version of Univer Sheets. Its maker sells charts in the paid commercial version. Special types are harder. GridCraft’s documentation lists no support for error bars. In our test, a Pareto chart stayed blank in LibreOffice Calc and GenOffice Sheets. GenOffice Sheets also leaves out some details, such as second axes and trendlines.",
         sources: [
           "https://support.microsoft.com/en-us/excel/basic-tasks-in-excel-for-the-web",
           "https://help.libreoffice.org/latest/en-US/text/shared/guide/chart_insert.html",
@@ -193,7 +193,7 @@ export const excel: GuideData = {
         id: "tables",
         name: "Tables with a total row",
         values: ["verified", "partial", "partial", "partial", "missing"],
-        note: "Excel, GridCraft and GenOffice Sheets can add a total row to a table. LibreOffice Calc can mark one, but you write its formula yourself. When we typed a new row just below a table, it didn’t grow in any of the four free apps. Univer Sheets makes a table with filter buttons, without a total row.",
+        note: "Excel, GridCraft and GenOffice Sheets can add a total row to a table. LibreOffice Calc can mark one, but you write its formula yourself. A new row typed just below a table didn’t grow the table in any of the four free apps. Univer Sheets makes a table with filter buttons, without a total row.",
         sources: [
           "https://ittrainingcontent.iu.edu/training/exlbs/files/pc/creating-excel-table.html",
           "",

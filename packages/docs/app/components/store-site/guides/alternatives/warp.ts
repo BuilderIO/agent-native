@@ -8,7 +8,7 @@ export const warpAlternatives: AlternativesGuide = {
       text: "iTerm2 picture: This needs shell integration.",
     },
   ],
-  lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output, so you will copy the output or save it to a file instead.",
+  lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output.",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. Its Share button sends a link that runs the command elsewhere, so your output isn’t in it.",
   original: {
@@ -250,6 +250,43 @@ export const warpAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can I still share output and find old commands?",
+    table: {
+      takeaway:
+        "Neither app sends a link to your output, so copy the output itself to share an error.",
+      columns: ["Output link", "Old output and commands", "What to expect"],
+      rows: [
+        {
+          app: "Ghostty",
+          cells: [
+            { status: "missing", text: "No viewable link" },
+            {
+              status: "verified",
+              text: "50 MB of output per terminal by default",
+            },
+            "You select what one command printed. Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
+          ],
+        },
+        {
+          app: "iTerm2",
+          cells: [
+            { status: "missing", text: "Link only runs the command" },
+            {
+              status: "verified",
+              text: "Command history, with shell integration",
+            },
+            "Its Share button makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command; your output is not in it.",
+          ],
+        },
+      ],
+    },
+    body: "**To show someone an error, copy the output.** In Ghostty you can also save it to a file.",
+    evidence: {
+      label: "Ghostty 1.4’s scrollback limit",
+      href: "https://ghostty.org/docs/install/release-notes/1-4-0",
     },
   },
   outside: [

@@ -9,9 +9,9 @@ export const pitchAlternatives: AlternativesGuide = {
       text: "Open Slide picture: This is Open Slide’s Agent-Native version.",
     },
   ],
-  lead: "**Pitch** can tell you which slide a client lingered on. What would you give up for a free replacement? **DeckCraft** opens PowerPoint files on your own computer, while **Open Slide** saves the talk as files you can publish on your own site.",
+  lead: "**Pitch** can tell you which slide a client lingered on. For a free replacement, **DeckCraft** opens PowerPoint files on your own computer, while **Open Slide** saves the talk as files you can publish on your own site. DeckCraft sends a file, and we couldn’t confirm visit tracking in Open Slide.",
   overview:
-    "Pitch hosts your deck and tracks visits. **DeckCraft opens and saves PowerPoint files.** Open Slide lets you publish the deck on your own site, and its documentation explains how to export the talk as a web page.",
+    "Pitch hosts your deck and tracks visits. **DeckCraft opens and saves PowerPoint files.** Open Slide lets you publish the deck on your own site, and its documentation explains how to export the talk as a web page. Moving an existing Pitch deck means exporting it first, and animations and uploaded videos won’t survive that trip.",
   original: {
     intro:
       "Pitch is an online presentation app for teams that send decks to investors, clients and partners.",
@@ -115,7 +115,7 @@ export const pitchAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**There’s no hosted link, and it can’t tell you who viewed your deck.** You send a file or a PDF. If you follow up based on who read which slide, stay with Pitch.",
-          "**Teammates take turns with the file.** DeckCraft 0.20.0 has no live editing. Its makers are working on it.",
+          "**Teammates take turns with the file.** DeckCraft has no live editing yet. Its makers are working on it.",
           "**It’s an early version, so rehearse the show.** DeckCraft’s makers call it alpha software. People have reported private notes visible in a shared screen.",
         ],
         quotes: [
@@ -210,8 +210,8 @@ export const pitchAlternatives: AlternativesGuide = {
           "**There’s no paid plan.** Google Fonts, video, PDFs without a watermark and PowerPoint export are all included. Two users report that PowerPoint exports lose animations, and another says tables are hard to edit.",
         ],
         bad: [
-          "**Plan to rebuild old talks.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. That matters even if your Pitch plan lets you export PowerPoint files.",
-          "**There’s no visit history.** If you follow up with investors based on who opened what, you’ll miss Pitch on the first day.",
+          "**Plan to rebuild old talks.** We found no PowerPoint importer in Open Slide. That matters even if your Pitch plan lets you export PowerPoint files.",
+          "**We couldn’t confirm visit tracking.** If you publish the slides on your own site, you can add your own analytics.",
           "**Reviewing as a team is harder.** One user of the self-hosted version found it hard to tell who left each comment.",
           "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge unnoticed. Pitch’s templates make that harder to do.",
         ],
@@ -270,6 +270,43 @@ export const pitchAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Will your Pitch decks open?",
+    table: {
+      takeaway:
+        "Export old Pitch decks to PowerPoint for DeckCraft, and keep the originals in Pitch until you have checked them.",
+      columns: [
+        "PowerPoint file (.pptx)",
+        "Pitch deck exported to PowerPoint",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "DeckCraft",
+          cells: [
+            { status: "partial", text: "12 of 19 passed" },
+            { status: "unknown", text: "Not tried" },
+            "The 12-of-19 count is from DeckCraft’s web edition in our PowerPoint test, not from a Pitch export. We have not tried a deck exported from Pitch.",
+          ],
+        },
+        {
+          app: "Open Slide",
+          cells: [
+            { status: "missing", text: "No way found" },
+            { status: "missing", text: "No importer found" },
+            "We found no PowerPoint importer in Open Slide, so plan to start those decks again.",
+          ],
+        },
+      ],
+      caption:
+        "Pitch itself imports widescreen PPTX files only, and parts can go missing: our NASA cover lost its telescope picture and its black background turned cream.",
+    },
+    body: "**Exporting from Pitch loses work.** Animations are lost and videos you uploaded turn into still pictures, and PowerPoint export needs a paid Pitch plan. Check that your plan includes it before you rely on the move.",
+    evidence: {
+      label: "Pitch on PowerPoint export",
+      href: "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
     },
   },
 };

@@ -3151,7 +3151,7 @@
       "id": "photocraft-keep-the-warp",
       "app": "photocraft",
       "title": "Keep the warp",
-      "summary": "Keep the bend when swapping pictures in a warped smart object.",
+      "summary": "Keep a 4 × 2, 2 × 4 or 4 × 4 warp when you use Replace Contents on a smart object.",
       "url": "https://www.agent-native.com/apps/mods/photocraft-keep-the-warp/",
       "status": "source",
       "source": {
@@ -3279,7 +3279,7 @@
       "id": "pireel-correct-all",
       "app": "pireel",
       "title": "Find and replace",
-      "summary": "Correct a name or phrase across captions without changing their timing.",
+      "summary": "Replace repeated text within each caption without changing its timing.",
       "url": "https://www.agent-native.com/apps/mods/pireel-correct-all/",
       "status": "source",
       "source": {

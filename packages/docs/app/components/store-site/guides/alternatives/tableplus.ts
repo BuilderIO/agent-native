@@ -10,7 +10,7 @@ export const tableplusAlternatives: AlternativesGuide = {
   ],
   lead: "Open two tables in free **TablePlus** and you’re out of tabs for the query that joins them. **DBeaver Community** and **DbGate Community** both give you room for all three, but what else changes when you switch?",
   overview:
-    "**Choose DBeaver if you keep closing one table to open another.** It also shows PostgreSQL query plans as a tree. **DbGate** includes MongoDB and Redis for free, and previews the SQL for your edits before you save. TablePlus has a tidier window, and you can turn a query result straight into a chart in the Mac app.",
+    "**DBeaver Community and DbGate Community both let you keep two tables and a query open at once.** DBeaver also shows PostgreSQL query plans as a tree. **DbGate** includes MongoDB and Redis for free, and previews the SQL for your edits before you save. TablePlus has a tidier window, and you can turn a query result straight into a chart in the Mac app. DBeaver’s import guide doesn’t list TablePlus, so plan to set up your connections again.",
   original: {
     intro:
       "TablePlus is a paid native app for Mac, Windows and Linux, with iPhone and iPad versions and a free edition that has limits.",
@@ -301,6 +301,38 @@ export const tableplusAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can I bring my TablePlus connections and queries?",
+    table: {
+      takeaway:
+        "Plan to set up your connections again. Your data stays in the database.",
+      columns: ["Saved connections", "Saved queries", "What to expect"],
+      rows: [
+        {
+          app: "DBeaver Community",
+          cells: [
+            { status: "missing", text: "No TablePlus import listed" },
+            { status: "unknown", text: "Not checked here" },
+            "Set connections up again, or import the details from a CSV.",
+          ],
+        },
+        {
+          app: "DbGate Community",
+          cells: [
+            { status: "unknown", text: "Not checked here" },
+            { status: "unknown", text: "Not checked here" },
+            "We didn’t check whether DbGate can bring over either one, so allow time to set them up again.",
+          ],
+        },
+      ],
+      caption: "DBeaver’s import guide does not list TablePlus.",
+    },
+    body: "**Your TablePlus charts have no free match here.** DBeaver and DbGate both keep charts of query results for paid editions.",
+    evidence: {
+      label: "DBeaver on importing connections",
+      href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
     },
   },
   outside: [

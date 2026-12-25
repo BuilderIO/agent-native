@@ -32,7 +32,7 @@ export const claudeCode: GuideData = {
         id: "undo",
         name: "Undo edits",
         values: ["partial", "partial", "missing"],
-        note: "Claude Code can’t undo a file that only a shell command changed, or most edits by helper agents. OpenCode needs a Git project, and skips ignored files and new files over 2 MB. Codex CLI has no command to undo file edits. Pressing Esc twice steps back in the chat, but it does not put files back, so keep your work in Git if you’ll need a way back.",
+        note: "Claude Code can’t undo a file that only a shell command changed, or most edits by helper agents. OpenCode needs a Git project, and skips ignored files and new files over 2 MB. Codex CLI has no command to undo file edits. Pressing Esc twice steps back in the chat, but it does not put files back; Git is the way back for file edits.",
         sources: [
           "https://code.claude.com/docs/en/checkpointing",
           "https://opencode.ai/docs/snapshots/",

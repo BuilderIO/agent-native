@@ -687,10 +687,10 @@ const esES = {
       },
       pireel: {
         overview:
-          "Recorta y organiza clips en una línea de tiempo, da formato a los subtítulos y exporta un MP4. Esta versión no incluye IA alojada ni transcripción.",
+          "Recorta y organiza clips en una línea de tiempo, añade subtítulos a mano al primer clip de vídeo y exporta un MP4. Esta versión no incluye IA alojada ni transcripción automática.",
         features: {
           "0": "Importar clips de vídeo",
-          "1": "Dar formato a los subtítulos",
+          "1": "Editar el texto de los subtítulos",
           "2": "Exportar un MP4",
         },
       },
@@ -924,7 +924,7 @@ const esES = {
       "texturecraft-budget-maps":
         "Compara cuánta memoria gráfica necesitan tus texturas a resolución completa y a la mitad.",
       "photocraft-keep-the-warp":
-        "Mantener la curva al cambiar la imagen de un objeto inteligente deformado.",
+        "Mantén una deformación de 4 × 2, 2 × 4 o 4 × 4 al usar Replace Contents en un objeto inteligente.",
       "photocraft-check-fringes":
         "Encuentra halos claros u oscuros alrededor de un recorte y salta a cada uno en Select and Mask.",
       "photocraft-smooth-brush":
@@ -940,7 +940,7 @@ const esES = {
       "pireel-import-captions":
         "Importa un SRT como subtítulos editables en la línea de tiempo.",
       "pireel-correct-all":
-        "Corrige un nombre o una frase en los subtítulos sin alterar los tiempos.",
+        "Reemplaza el texto repetido dentro de cada subtítulo sin alterar los tiempos.",
       "musescore-find-parallels":
         "Recorre las quintas y octavas paralelas entre dos partes seleccionadas.",
       "musescore-check-page-turns":

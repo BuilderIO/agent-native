@@ -8,7 +8,7 @@ export const conductorAlternatives: AlternativesGuide = {
       text: "Emdash task list picture: we made up this shop and its six tasks, and made the changes by hand, without an AI agent.",
     },
   ],
-  lead: "**Conductor** gives each coding task a separate copy of your project. **T3 Code** and **Emdash** do the same for free on Mac, Windows and Linux. Conductor’s Overall grade went from an A to a B because working with your laptop closed needs its paid Cloud plan.",
+  lead: "**Conductor** gives each coding task a separate copy of your project. **T3 Code** and **Emdash** do the same for free on Mac, Windows and Linux. Working with your laptop closed needs Conductor’s paid Cloud plan; the free apps need a computer of your own that stays on.",
   overview:
     "**T3 Code lists conversations, while Conductor and Emdash list tasks as workspaces.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer. Emdash gives each task its own copy of the project, with the changes and pull request in the same window.",
   original: {
@@ -138,7 +138,7 @@ export const conductorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It needs a computer that’s awake.** Close the last window and the desktop app stops its server too, unless you’ve set up the background service.",
-          "**New tasks can change the same files.** T3 Code starts in your current copy of the project. Choose New worktree for a separate copy and Supervised to have the agent ask before editing.",
+          "**New tasks can change the same files.** T3 Code starts in your current copy of the project; choose New worktree for a separate copy, and Supervised to have the agent ask before editing.",
           "**It’s still a beta, and it can feel like one.** One person gave up after a short try because of bugs. Another who switched misses how neatly Conductor cleans up old copies of a project.",
         ],
         quotes: [
@@ -266,6 +266,43 @@ export const conductorAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you bring your projects to T3 Code or Emdash?",
+    table: {
+      takeaway:
+        "Commit or push each workspace, then open the same project in the new app.",
+      columns: [
+        "Git project",
+        "Work with your laptop closed",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "T3 Code",
+          cells: [
+            { status: "verified", text: "Same Git repository" },
+            { status: "partial", text: "Needs a computer that stays on" },
+            "Setup scripts are skipped when an agent makes the copy, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor.",
+          ],
+        },
+        {
+          app: "Emdash",
+          cells: [
+            { status: "verified", text: "Same Git repository" },
+            { status: "partial", text: "Needs a remote machine" },
+            "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and .env files are no longer copied into each task by itself, so list them there.",
+          ],
+        },
+      ],
+      caption:
+        "Both tools work directly on your code, so you can switch without converting a project file. Conductor Cloud work moves back to your Mac first with “Transfer to local”.",
+    },
+    body: "**Your setup scripts and buttons don’t move across unchanged.** You can run more than one of these apps on the same project while you decide. Give each its own branch. In November 2026 Conductor said it isn’t shutting down, but an older page on its site still says the cloud service will close.",
+    evidence: {
+      label: "Emdash on remote projects",
+      href: "https://github.com/generalaction/emdash/blob/v1.2.24/README.md",
     },
   },
   outside: [

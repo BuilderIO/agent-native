@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "You can buy Pixelmator Pro for Mac outright or get it with Apple Creator Studio. Can **Compositor** or **PhotoCraft** take over for free and keep your work editable?",
+  lead: "Pixelmator Pro for Mac can be bought outright or rented with Apple Creator Studio. **Compositor** and **PhotoCraft** are free, but neither lists support for Pixelmator’s PXD files. What happens to the work you already have?",
   overview:
-    "**Keep your original Pixelmator Pro files.** Neither free editor lists PXD support. If you already have a Photoshop copy, open it in the free app and check the type and colors before you switch. Try Compositor for posters on a recent Mac or PhotoCraft if you also work on Windows or Linux.",
+    "**Neither free editor lists PXD support.** Keep your original files. If you already have a Photoshop copy, open it in the free app and check the type and colors before you switch. Compositor suits posters on a recent Mac; PhotoCraft also runs on Windows and Linux.",
   original: {
     intro:
       "Apple sells Pixelmator Pro for Mac on its own and also includes it in Apple Creator Studio.",
@@ -60,7 +60,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         "**You can still pay once.** The $49.99 Mac app has no monthly fee, so you can keep editing without a subscription.",
       ],
       bad: [
-        "**The version we tested has a recurring fee.** Apple Creator Studio includes the Warp tool. The plan costs $12.99 a month or $129 a year.",
+        "**Apple Creator Studio is a subscription.** It includes the Warp tool. The plan costs $12.99 a month or $129 a year.",
         "**Tools can be hard to find.** The icons have no labels, so you may have to hunt for a tool you rarely use.",
         "**It stays with Apple.** There's no Windows version, so a shared project can leave a coworker out.",
       ],
@@ -221,7 +221,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "PhotoCraft looks and works a lot like Photoshop, with tools on the left and panels on the right. We tested the Mac app. Get installs the web edition, also version 0.24.6.",
+          "PhotoCraft looks and works a lot like Photoshop, with tools on the left and panels on the right. We tested the Mac app. Get installs the web edition.",
         good: [
           "**You can send editable type back to Photoshop.** We changed a city name in PhotoCraft’s Mac app. Photoshop could still edit the text in the saved PSD.",
           "**It does more for print and repeat work.** Its documentation covers editing in CMYK, and recording a set of steps to run over a folder. Some Photoshop actions won't load fully.",
@@ -286,6 +286,39 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can the free apps open your Pixelmator files?",
+    table: {
+      takeaway:
+        "Keep your Pixelmator files where they are, and move work only through a Photoshop copy you have checked.",
+      columns: ["Pixelmator file (.pxd)", "Layered PSD", "What to expect"],
+      rows: [
+        {
+          app: "Compositor",
+          cells: [
+            { status: "unknown", text: "No PXD support listed" },
+            { status: "partial", text: "10 of 19 passed in 1.9.5" },
+            "We have not tested opening a .pxd file in Compositor; its documentation lists no PXD support. The PSD count is from version 1.9.5, and we haven’t repeated it in 2.1.1. All 10 came back less editable.",
+          ],
+        },
+        {
+          app: "PhotoCraft",
+          cells: [
+            { status: "unknown", text: "No PXD support listed" },
+            { status: "partial", text: "16 of 19 passed (web edition)" },
+            "We have not tested opening a .pxd file in PhotoCraft; its documentation lists no PXD support. The count is from the web edition, version 0.24.6. In the Mac app, poster text stayed editable in Photoshop.",
+          ],
+        },
+      ],
+      caption:
+        "PSD counts are from our Photoshop template test. Pixelmator Pro opened our seven-layer poster with text, mask and Curves separate; we did not edit it or save a copy to try in Photoshop.",
+    },
+    body: "**Read Compositor’s import list before you open a PSD.** It tells you what will change or be left out. In our template its Smart Objects became ordinary pictures, so you can move them but lose the link to the originals.",
+    evidence: {
+      label: "Our poster in Pixelmator Pro",
+      href: "https://www.agent-native.com/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
     },
   },
   credits: [

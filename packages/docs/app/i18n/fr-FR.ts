@@ -690,10 +690,10 @@ const frFR = {
       },
       pireel: {
         overview:
-          "Coupez et organisez les clips sur la timeline, stylisez les sous-titres et exportez un MP4. Cette version ne propose ni IA hébergée ni transcription.",
+          "Coupez et organisez les clips sur la timeline, ajoutez des sous-titres à la main au premier clip vidéo et exportez un MP4. Cette version ne propose ni IA hébergée ni transcription automatique.",
         features: {
           "0": "Importer des clips vidéo",
-          "1": "Styliser les sous-titres",
+          "1": "Modifier le texte des sous-titres",
           "2": "Exporter un MP4",
         },
       },
@@ -928,7 +928,7 @@ const frFR = {
       "texturecraft-budget-maps":
         "Comparez la mémoire graphique nécessaire à vos textures en pleine résolution et en demi-résolution.",
       "photocraft-keep-the-warp":
-        "Garder la courbure lors du remplacement d'une image dans un objet dynamique déformé.",
+        "Gardez une déformation 4 × 2, 2 × 4 ou 4 × 4 quand vous utilisez Replace Contents sur un objet dynamique.",
       "photocraft-check-fringes":
         "Trouvez les halos clairs ou sombres autour d’un détourage et accédez à chacun dans Select and Mask.",
       "photocraft-smooth-brush":
@@ -945,7 +945,7 @@ const frFR = {
       "pireel-import-captions":
         "Importez un fichier SRT sous forme de sous-titres modifiables sur la timeline.",
       "pireel-correct-all":
-        "Corrigez un nom ou une expression dans les sous-titres sans modifier le minutage.",
+        "Remplacez le texte répété dans chaque sous-titre sans modifier le minutage.",
       "musescore-find-parallels":
         "Parcourez les quintes et octaves parallèles entre deux parties sélectionnées.",
       "musescore-check-page-turns":

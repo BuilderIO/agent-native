@@ -11,7 +11,7 @@ export const chatgptAlternatives: AlternativesGuide = {
       text: "Jan pictures: Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off. “Fits” is Jan’s own mark for our Mac with 16 GB of memory.",
     },
   ],
-  lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, but you have to set up a server and connect a model. **Jan** is the easy start, a normal app you download and open.",
+  lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, with a server to set up and a model to connect. **Jan** is a normal desktop app you download and open, with a model that runs on your own computer.",
   overview:
     "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI’s guide walks you through setting up both and shows how to **compare two models’ answers** side by side. Jan’s guide covers web search, projects and a default model that downloads on first launch.",
   original: {
@@ -208,13 +208,13 @@ export const chatgptAlternatives: AlternativesGuide = {
         intro:
           "Jan’s guide says it downloads a default model on first launch, so you can chat without connecting anything first. Local models stay on your computer. If you switch to a cloud model, the messages you send it go to that provider.",
         good: [
-          "**It opens and works.** We installed it, let it download its own 2.8 GB model, and got answers without a server, an account or a key.",
+          "**It opens and works.** Its own 2.8 GB model downloads, and answers come without a server, an account or a key.",
           "**Web search needs no key.** Jan’s guide says built-in web search is on by default and works with no API key, with a model that can use tools.",
           "**Projects keep files together.** Jan lets you upload documents to a project once, so every chat in it can ask about the same files.",
         ],
         bad: [
-          "**Web search stopped on our test Mac.** With search on, Jan’s own model ran out of room both times we asked and never answered. With search off, the same question worked.",
-          "**The starter model gets facts wrong.** With search off, we asked it to plan three days in Lisbon. It sent us to São Bento station, which is in Porto.",
+          "**Web search can run the starter model out of room.** With search on, Jan’s own model ran out of room both times we asked on a 16 GB Mac and never answered. With search off, the same question worked.",
+          "**The starter model gets facts wrong.** With search off, our three-day plan for Lisbon included São Bento station, which is in Porto.",
           "**It leaves out some of ChatGPT’s tools.** The stable desktop app doesn’t make pictures, talk out loud or remember you between chats.",
         ],
         questions: [
@@ -230,7 +230,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
           {
             q: "Does web search in Jan need a key?",
-            a: "Not by default. Jan’s guide says built-in web search is on by default and uses a free search service that needs no key. It works with a model that supports tool use, and you turn it on or off from the chat toolbar. On our Mac mini with 16 GB of memory, it stopped with an error, so turn it off if that happens to you.",
+            a: "Not by default. Jan’s guide says built-in web search is on by default and uses a free search service that needs no key. It works with a model that supports tool use, and you turn it on or off from the chat toolbar. On our 16 GB Mac it stopped with an error, so turn it off if that happens to you.",
             sources: [
               [
                 "Jan’s web search guide",
@@ -264,6 +264,39 @@ export const chatgptAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you bring your ChatGPT chats with you?",
+    table: {
+      takeaway:
+        "Export your ChatGPT history before you leave, and upload your documents again.",
+      columns: ["Documents and files", "Chat history", "What to expect"],
+      rows: [
+        {
+          app: "Open WebUI",
+          cells: [
+            { status: "partial", text: "Knowledge base in the full version" },
+            { status: "verified", text: "Import conversations.json" },
+            "Unzip your ChatGPT export and import conversations.json from it. Save pictures and attachments separately. The Agent-Native version leaves document search out.",
+          ],
+        },
+        {
+          app: "Jan",
+          cells: [
+            { status: "verified", text: "Upload once per project" },
+            { status: "unknown", text: "Not confirmed" },
+            "Every chat in a Jan project can ask about the same files. We haven’t confirmed a way to bring in your ChatGPT chats.",
+          ],
+        },
+      ],
+      caption:
+        "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
+    },
+    body: "**Ask for your export early.** It can take up to 7 days to arrive, and the link lasts 24 hours. ChatGPT Business and Enterprise accounts have no export button.",
+    evidence: {
+      label: "Jan’s quickstart guide",
+      href: "https://jan.ai/docs/desktop/quickstart",
     },
   },
   outside: [

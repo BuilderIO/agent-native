@@ -107,7 +107,7 @@ export const finder: GuideData = {
         id: "airdrop",
         name: "AirDrop",
         values: ["verified", "partial", "missing"],
-        note: "RustyFiles: The Agent-Native version has nearby sharing switched off. The maker’s own Mac download has AirDrop. muCommander: We found no AirDrop in its release README.",
+        note: "RustyFiles: The Agent-Native version has nearby sharing switched off. The maker’s own Mac download has AirDrop. muCommander’s release README lists no AirDrop.",
         sources: [
           "https://support.apple.com/guide/mac-help/mh35868/mac",
           "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
@@ -280,7 +280,7 @@ export const finder: GuideData = {
     ],
     [
       "Can I use AirDrop from RustyFiles?",
-      "Not from the copy in Apps & Mods, which has nearby sharing switched off. In the maker’s own Mac download, we saw AirDrop under Send with Ferry when you right-click a file. We didn’t send a file with it.",
+      "Not from the copy in Apps & Mods, which has nearby sharing switched off. In the maker’s own Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t send a file with it.",
       "How the Agent-Native version is set up",
       "https://github.com/BuilderIO/agent-native/blob/main/mods/rustyfiles/README.md",
     ],

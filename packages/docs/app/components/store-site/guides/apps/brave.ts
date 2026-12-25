@@ -65,7 +65,45 @@ export const brave: AppGuide = {
     "Brave offers Chrome Web Store extensions and built-in ad blocking. To share passwords and open tabs with your phone, you’ll need Brave there too.",
   compatibility: {
     heading: "Moving over from Chrome",
-    body: "Brave says it can import your Chrome bookmarks. Keep Chrome installed until you can open your saved sites and sign in to them from Brave. If you need a copy of your passwords, Google explains how to export them from Chrome.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Your Google Account won’t carry your passwords and tabs into Brave, so plan for that before you switch.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Chrome bookmarks",
+          cells: [
+            { status: "unknown", text: "Import documented" },
+            "Brave’s documentation says it imports Chrome bookmarks; we didn’t test importing them.",
+          ],
+        },
+        {
+          app: "Chrome extensions",
+          cells: [
+            { status: "unknown", text: "Documented, not tested" },
+            "Brave says you can install extensions from the Chrome Web Store. It also offers its own copy of uBlock Origin.",
+          ],
+        },
+        {
+          app: "Saved passwords",
+          cells: [
+            { status: "unknown", text: "Export from Chrome" },
+            "Google’s guide explains how to export passwords from Chrome. Anyone who opens the file can read them, so delete it when you’re done.",
+          ],
+        },
+        {
+          app: "Google Account sync",
+          cells: [
+            { status: "missing", text: "Not supported" },
+            "Brave uses its own private sync code instead of Google; install Brave on your phone to share tabs and passwords.",
+          ],
+        },
+      ],
+      caption:
+        "Based on Brave 1.101.67 and Google Chrome documentation; we didn’t try moving a Chrome profile.",
+    },
+    body: "**Keep Chrome installed until you can open your saved sites and sign in to them from Brave.**",
     evidence: {
       label: "Google’s steps for exporting passwords",
       href: "https://support.google.com/chrome/answer/95606",
@@ -108,6 +146,28 @@ export const brave: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "can-i-bring-everything-from-chrome",
+      heading: "Can I bring everything from Chrome?",
+      blocks: [
+        {
+          text: [
+            "Brave says it imports bookmarks from Chrome and lets you install extensions from the Chrome Web Store.",
+          ],
+        },
+        {
+          text: [
+            "The upside: **You can keep Chrome while you try Brave.** Start with a few sites you use every day. Check that you can sign in and that your password manager works.",
+          ],
+        },
+        {
+          text: [
+            "The downside: Your Google Account won’t keep the two browsers in sync. Brave says you can share tabs and passwords with your phone by installing Brave there and linking your devices with a private code.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "can-it-block-ads-without-any-setup",
       heading: "Can it block ads without any setup?",
       blocks: [
@@ -128,28 +188,6 @@ export const brave: AppGuide = {
               text: "“Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis.”",
               href: "https://news.ycombinator.com/item?id=44597599",
             },
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
-      id: "can-i-bring-everything-from-chrome",
-      heading: "Can I bring everything from Chrome?",
-      blocks: [
-        {
-          text: [
-            "Brave says it imports bookmarks from Chrome and lets you install extensions from the Chrome Web Store.",
-          ],
-        },
-        {
-          text: [
-            "The upside: **You can keep Chrome while you try Brave.** Start with a few sites you use every day. Check that you can sign in and that your password manager works.",
-          ],
-        },
-        {
-          text: [
-            "The downside: Your Google Account won’t keep the two browsers in sync. Brave says you can share tabs and passwords with your phone by installing Brave there and linking your devices with a private code.",
           ],
         },
       ],

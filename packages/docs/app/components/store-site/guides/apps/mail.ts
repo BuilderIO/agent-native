@@ -6,14 +6,14 @@ export const mail: AppGuide = {
   path: "/apps/reviews/mail/",
   title: "Agent-Native Mail review 2027: Can it replace Gmail’s inbox?",
   description:
-    "Try Agent-Native Mail alongside Gmail if you prefer a quieter inbox. Keep Gmail if you need offline mail or several accounts together on your phone.",
+    "Agent-Native Mail is a quieter inbox for the Gmail account you already have, and you can move through conversations with the keyboard. See what it can and cannot do beside Gmail.",
   edition: "Reviewed December 2026 · Alpha · Web version",
   choice: "A free, early inbox for the Gmail account you already have",
   reason:
-    "Agent-Native Mail suits people with one Gmail account who like trying new tools early. **It works with the account you have, so you can keep using Gmail beside it.** Stay with Gmail if you want several accounts together on your phone.",
+    "**It works with the Gmail account you already have, so you can keep using Gmail beside it.** One account, a quieter list, and conversations you can move through from the keyboard.",
   verdict: {
     intro:
-      "We make Agent-Native Mail. This review covers the newer web app, separate from the older open-source version. Try it alongside Gmail before you switch.",
+      "We make Agent-Native Mail; this review covers the newer web app, separate from the older open-source version. It gives one Gmail account a quieter list you can work from the keyboard. We haven’t confirmed a phone app, offline mail or several accounts together.",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
       "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
@@ -49,7 +49,36 @@ export const mail: AppGuide = {
     "**Gmail has filters, a reading pane, its own phone apps and offline mail in Chrome.** Some of those need switching on. Gmail also summarizes long conversations for free in some languages. A question mark for Agent-Native Mail means we haven’t confirmed that feature. Gmail’s answers come from Google’s help pages.",
   compatibility: {
     heading: "Does Agent-Native Mail work with Outlook or several accounts?",
-    body: "The version live on December 23, 2026, connects only to Gmail, not Outlook, iCloud or Yahoo. **If you want those in the same list, Gmail’s phone app already does that.** On a computer, Gmail lets you switch from one Google account to another, and Thunderbird is a free app that can show them all in one inbox.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep Gmail beside it while you decide, especially for phone, offline and multi-account mail.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Gmail account",
+          cells: [
+            { status: "verified", text: "Works, per our listing" },
+            "Our listing says you can use the Gmail account you already have. You can keep using Gmail beside it.",
+          ],
+        },
+        {
+          app: "Outlook, iCloud or Yahoo mail",
+          cells: [
+            { status: "missing", text: "Gmail only" },
+            "The version live on December 23, 2026 connects only to Gmail, not Outlook, iCloud or Yahoo.",
+          ],
+        },
+        {
+          app: "Several accounts in one list",
+          cells: [
+            { status: "unknown", text: "Not confirmed" },
+            "We haven’t confirmed that it can show more than one account together.",
+          ],
+        },
+      ],
+    },
+    body: "**If the account belongs to an employer or school, check whether outside apps may read it first.** Gmail’s phone app already shows several accounts together, and Thunderbird can show them all in one inbox on a computer.",
     evidence: {
       label: "How to add other accounts to the Gmail app",
       href: "https://support.google.com/mail/answer/6078445?hl=en",

@@ -7,14 +7,14 @@ export const immich: AppGuide = {
   path: "/apps/reviews/immich/",
   title: "Immich review: Can it replace Google Photos in 2027?",
   description:
-    "Immich suits families who want their own photo library and don't mind running a small server. Keep Google Photos if you'd rather not look after one.",
+    "Immich keeps your original photos on a server you run, with phone backup and search by face or description. See what moving a Google Photos library takes.",
   edition: "December 2026 · Immich 4.0.1 · Full version, from its guides",
   choice: "A free, open-source photo library that runs on your own computer",
   reason:
-    "Immich keeps your originals on your own drive. It suits people with a big library and the patience to look after a small server.",
+    "Your originals stay on your own drive, with phone backup, face and description search, and albums and sharing you control.",
   verdict: {
     intro:
-      "**Would you be happy running the family photo server?** You choose where the pictures live, but you also look after the drive and the backups.",
+      "Immich puts your originals on a server you run, searchable by face and description, with no storage subscription. The tradeoff is upkeep: you look after the drive, updates, backups and the remote access that sharing needs.",
     good: [
       "**You choose where to keep your photos.** Immich’s guides explain how to back up phone photos and search by face or description on your server. Your library doesn't depend on one company's account rules or prices.",
       "**There’s no subscription for storage on your own drive.** As your library grows, you can add more space. Allow for the cost of the computer, the drives and the electricity.",
@@ -56,7 +56,29 @@ export const immich: AppGuide = {
     "Immich’s guides cover phone backup, search by description, face groups and shared albums. **Google Photos goes further with editing and search.** You can remove objects from a photo or ask a question about your pictures on phones where Ask Photos is available.",
   compatibility: {
     heading: "Can you move your Google Photos library to Immich?",
-    body: "Google Takeout can put comments in files alongside your pictures. **Immich recommends a separate tool called immich-go** to read the export. It runs from the command line. Before you delete anything, compare your albums and check the dates and captions on photos you changed in Google Photos.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep your Google Photos library until you’ve checked the copy in Immich.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Google Photos library (Takeout)",
+          cells: [
+            { status: "unknown", text: "Migration not tested" },
+            "We haven’t tested moving photos from Google Photos to Immich. Google Takeout can put comments in files beside your pictures. Immich recommends a separate tool, immich-go, to read the export. It runs from the command line.",
+          ],
+        },
+        {
+          app: "Albums and people's names",
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so back that up along with the photos.",
+          ],
+        },
+      ],
+    },
+    body: "**Before you delete anything, compare your albums.** Check the dates and captions on photos you changed in Google Photos against the imported copies.",
     evidence: {
       label: "Immich's advice on Google exports",
       href: "https://docs.immich.app/features/command-line-interface",

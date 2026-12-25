@@ -62,7 +62,7 @@ export const pitch: GuideData = {
         id: "speaker-view",
         name: "Speaker view",
         values: ["verified", "verified", "partial"],
-        note: "Open Slide’s 2.6.0 source code shows a presenter view with speaker notes. DeckCraft opens presenter view in a separate window. Drag it to the right screen before you start.",
+        note: "Open Slide shows a presenter view with speaker notes. DeckCraft opens presenter view in a separate window. Drag it to the right screen before you start.",
         sources: [
           "https://help.pitch.com/en/articles/4056889-present-using-speaker-view",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/routes/presenter.tsx",
@@ -118,7 +118,7 @@ export const pitch: GuideData = {
         id: "viewer-analytics",
         name: "See who viewed a deck",
         values: ["partial", "missing", "missing"],
-        note: "Pitch includes detailed tracking on Team and above. With DeckCraft you send a file, so it can’t tell you who opened it.",
+        note: "Pitch includes detailed tracking on Team and above. With DeckCraft you send a file, so it can’t tell you who opened it. We couldn’t confirm visit tracking in Open Slide.",
         sources: [
           "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L273-L351",
@@ -129,7 +129,7 @@ export const pitch: GuideData = {
         id: "skip-slides",
         name: "Skip a slide without deleting it",
         values: ["verified", "mod", "verified"],
-        note: "Pitch has this built in. Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version. That’s why it counts as half in the features grade. DeckCraft can hide a slide without deleting it.",
+        note: "Pitch has this built in. Open Slide can’t do this itself. The Skip slides mod adds it, but only in the Agent-Native version. DeckCraft can hide a slide without deleting it.",
         sources: [
           "https://help.pitch.com/en/articles/4914907-skip-a-slide",
           "https://github.com/open-slide/open-slide/issues/716",
@@ -254,13 +254,13 @@ export const pitch: GuideData = {
     ],
     [
       "Can either free option show who viewed my deck?",
-      "**Open Slide can’t, and neither can DeckCraft.** With Open Slide you could publish the deck as a website and add your own analytics. With DeckCraft you send a file.",
+      "**DeckCraft can’t, because you send a file.** We couldn’t confirm visit tracking in Open Slide. You could publish its slides on your own site and add your own analytics.",
       "How Pitch’s tracking works",
       "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
     ],
     [
       "Can I move my Pitch decks to a free option?",
-      "**Use DeckCraft for old decks, and keep the original in Pitch.** Export from Pitch first, checking that your plan includes PowerPoint export. DeckCraft opens PPTX files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code, so start those decks again.",
+      "**Use DeckCraft for old decks, and keep the original in Pitch.** Export from Pitch first, checking that your plan includes PowerPoint export. DeckCraft opens PPTX files. We found no PowerPoint importer in Open Slide, so start those decks again.",
       "Exporting from Pitch",
       "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
     ],

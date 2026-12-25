@@ -12,7 +12,7 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again.",
   verdict: {
     intro:
-      "MarkText gives you Typora’s idea for free. You write on one page, and many of the Markdown symbols disappear as you type. **It’s a pleasant place to write, but it can change parts of a file you never touched.** We used MarkText on Linux. We didn’t open the Mac version.",
+      "MarkText gives you Typora's single page for free: you write on one page and many Markdown symbols disappear as you type. **The tradeoff is inside your files: it can change parts you never touched, and wide table rows can lose text on save.**",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turned into finished text as we typed them. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** Colored code, equations and a flowchart all showed up right in the document.",
@@ -21,14 +21,14 @@ export const marktext: AppGuide = {
     bad: [
       "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. On Linux, we kept the text by switching to source view with Ctrl+E before editing and saving.",
       "**Your Mac may block it at first.** MarkText’s release notes say the Mac download is unsigned. A Mac’s command-line check rejected our copy.",
-      "**Check what you paste and export.** Rows of text we pasted into a table all landed in one cell. A command-line check of a web page we saved on Linux found a picture link pointing to our own computer.",
+      "**Check what you paste and export.** Rows of text we pasted into a table all landed in one cell. A web page we saved on Linux had a picture link pointing to our own computer.",
     ],
   },
   edition:
     "Tested December 2026 · MarkText 0.24.0 on Linux. We haven’t opened it on a Mac",
   choice: "A free, open-source editor built on Typora’s idea",
   reason:
-    "MarkText suits people who want Typora’s single, clean page without paying for it. **It’s free, open source and being updated again.**",
+    "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**",
   window: {
     src: "/store-preview/guides/marktext/search-marktext.webp",
     width: 1920,
@@ -54,7 +54,36 @@ export const marktext: AppGuide = {
     "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. A Mac’s command-line check accepted Typora and rejected MarkText. MarkText also sometimes changes text or spacing outside the part you edited.",
   compatibility: {
     heading: "Can MarkText open my Typora files?",
-    body: "Yes. Both apps save ordinary Markdown files in your own folders, so there’s nothing to convert. **Try it on a copy first, because MarkText can change more of a file than you did.** On Linux, MarkText lost text from tables when we changed only a heading and saved the file. Some extras are off until you turn them on in MarkText’s Markdown preferences, including footnotes, highlights, superscript and GitHub-style callouts. Keep pictures in the same place beside your files, so the links still work. New ones you paste go to MarkText’s own folder unless you choose one beside your notes in the settings. Your Typora theme stays behind.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Try it on copies first, and keep wide tables in source view until you trust a save.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Markdown files (shared with Typora)",
+          cells: [
+            { status: "partial", text: "8 of 18 passed on Linux" },
+            "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. In our Linux test, 8 of 18 public files passed. Typora itself got 7 of those 18 right.",
+          ],
+        },
+        {
+          app: "Wide table rows",
+          cells: [
+            { status: "missing", text: "Extra cells lost on save" },
+            "In version 0.24.0 on Linux, changing only a title and saving erased the extra cells in rows wider than their headings, and Undo didn’t bring them back.",
+          ],
+        },
+        {
+          app: "Typora theme",
+          cells: [
+            { status: "missing", text: "Does not carry over" },
+            "Your Typora theme stays behind. Pick a MarkText theme instead.",
+          ],
+        },
+      ],
+    },
+    body: "**Keep pictures beside your files so links still work**, and choose where pasted pictures go in settings. Some extras, such as footnotes and highlights, are off until you turn them on in the Markdown preferences.",
     evidence: {
       label: "MarkText’s guide to Markdown",
       href: "https://marktext.me/docs/markdown-syntax",

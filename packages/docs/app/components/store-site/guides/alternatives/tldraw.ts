@@ -17,7 +17,27 @@ export const tldrawAlternatives: AlternativesGuide = {
     "**Excalidraw turns a typed flowchart into boxes you can move.** In tldraw you can split one board into pages. AFFiNE keeps the drawing and your written notes in one doc.",
   compatibility: {
     heading: "Can I keep editing a tldraw board if I paste it into Excalidraw?",
-    body: "**Keep the original in tldraw.** Pasting into Excalidraw left only plain text. If you want to move a box or reconnect an arrow there, you’ll need to redraw it.",
+    table: {
+      takeaway: "Keep editing the original board in tldraw.",
+      columns: ["Pasted board", "What to expect"],
+      rows: [
+        {
+          app: "Excalidraw",
+          cells: [
+            { status: "missing", text: "Shapes lost" },
+            "Only plain text arrived when we pasted tldraw boards. Boxes and arrows need redrawing there.",
+          ],
+        },
+        {
+          app: "AFFiNE",
+          cells: [
+            { status: "unknown", text: "Not tried" },
+            "We haven’t tried moving a tldraw board into AFFiNE.",
+          ],
+        },
+      ],
+    },
+    body: "**If someone only needs to see the board, send a picture.** tldraw’s web export menu offers SVG and PNG.",
     evidence: {
       label: "How we grade whiteboard transfers",
       href: "/oss-benchmarks/methodology/#scoring",

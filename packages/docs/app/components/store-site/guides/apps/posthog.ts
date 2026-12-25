@@ -38,7 +38,29 @@ export const posthog: AppGuide = {
     "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. PostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
-    body: "**Your events can move. Your charts, dashboards and saved groups need rebuilding.** PostHog’s migration guide says each import covers up to a year and requires a paid plan. The import itself is free. Large projects may need a manual export.\n\nRun both services side by side before you compare totals. PostHog says it filters out bots by default and Amplitude doesn’t, so visitor counts can differ.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Your events can move, but plan time to rebuild your charts, dashboards and saved groups.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Historical Amplitude events",
+          cells: [
+            { status: "partial", text: "Paid plan required" },
+            "PostHog’s migration guide says each import covers up to a year and requires a paid plan (the import itself is free); large projects may need a manual export.",
+          ],
+        },
+        {
+          app: "Saved charts, dashboards & groups",
+          cells: [
+            { status: "missing", text: "Must rebuild" },
+            "You’ll need to build these again in PostHog.",
+          ],
+        },
+      ],
+    },
+    body: "Run both services side by side before you compare totals. PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ.",
     evidence: {
       label: "PostHog’s guide to moving from Amplitude",
       href: "https://posthog.com/docs/migrate/migrate-from-amplitude",
@@ -132,16 +154,10 @@ export const posthog: AppGuide = {
       "https://posthog.com/product-analytics/pricing",
     ],
     [
-      "Can PostHog’s AI answer questions about my data?",
-      "**Yes, if your organization has enabled PostHog AI on PostHog Cloud.** PostHog’s guide says you can ask in plain English to build a chart, write SQL or find a recording. The free plan includes 500 credits a month, and after that each credit costs a cent. It isn’t in the version you host yourself. Amplitude has AI agents on every plan too, including the free one.",
-      "What PostHog AI can do",
-      "https://posthog.com/docs/posthog-ai",
-    ],
-    [
-      "Does PostHog train AI on my data?",
-      "**On its US servers it can, unless you opt out.** An administrator can turn that off in the organization’s settings. It’s off by default on the EU servers. PostHog says it makes that data anonymous first and doesn’t let other companies train on it. Its AI features do pass your data to Anthropic, OpenAI and Google, and an administrator can turn them off. Amplitude says it doesn’t use your data to train generative AI or models shared between customers.",
-      "PostHog on training AI models",
-      "https://posthog.com/blog/training-ai-models",
+      "How long does PostHog keep my data?",
+      "**A year of events and up to 30 days of recordings on the free plan.** Paying as you go raises that to two years and up to 90 days. Amplitude’s free plan also gives you a year of data and a month of recordings, but saves only 10 charts. Its Plus plan has no chart limit.",
+      "PostHog’s prices and limits",
+      "https://posthog.com/pricing",
     ],
     [
       "Is all of PostHog open source?",
@@ -156,10 +172,16 @@ export const posthog: AppGuide = {
       "https://posthog.com/docs/self-host/open-source/disclaimer",
     ],
     [
-      "How long does PostHog keep my data?",
-      "**A year of events and up to 30 days of recordings on the free plan.** Paying as you go raises that to two years and up to 90 days. Amplitude’s free plan also gives you a year of data and a month of recordings, but saves only 10 charts. Its Plus plan has no chart limit.",
-      "PostHog’s prices and limits",
-      "https://posthog.com/pricing",
+      "Can PostHog’s AI answer questions about my data?",
+      "**Yes, if your organization has enabled PostHog AI on PostHog Cloud.** PostHog’s guide says you can ask in plain English to build a chart, write SQL or find a recording. The free plan includes 500 credits a month, and after that each credit costs a cent. It isn’t in the version you host yourself. Amplitude has AI agents on every plan too, including the free one.",
+      "What PostHog AI can do",
+      "https://posthog.com/docs/posthog-ai",
+    ],
+    [
+      "Does PostHog train AI on my data?",
+      "**On its US servers it can, unless you opt out.** An administrator can turn that off in the organization’s settings. It’s off by default on the EU servers. PostHog says it makes that data anonymous first and doesn’t let other companies train on it. Its AI features do pass your data to Anthropic, OpenAI and Google, and an administrator can turn them off. Amplitude says it doesn’t use your data to train generative AI or models shared between customers.",
+      "PostHog on training AI models",
+      "https://posthog.com/blog/training-ai-models",
     ],
     [
       "Do I need a PostHog account to use the Agent-Native version?",

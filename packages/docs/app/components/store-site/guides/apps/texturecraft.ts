@@ -8,15 +8,15 @@ export const texturecraft: AppGuide = {
   title:
     "TextureCraft review: A free app for painting 3D models, compared with Substance 3D Painter",
   description:
-    "TextureCraft is free for new 3D props. Keep Substance 3D Painter for shared SPP projects, adjustable SBSAR materials or a studio color workflow.",
+    "TextureCraft is a free, open-source app for painting 3D models, with Painter’s layout: materials on the left, your model in the middle, layers on the right. It has no SPP reader, so shared Painter projects stay in Painter.",
   edition:
     "December 2026 · TextureCraft 0.7.4 on Mac and by command line, 0.7.3 on Mac",
   choice: "A free, open-source Substance 3D Painter alternative",
   reason:
-    "TextureCraft puts the tools for painting a new prop in familiar places. **Keep Painter for projects that need their original layers.**",
+    "TextureCraft puts the tools for painting a new prop in familiar places. **Projects that need their original Painter layers stay in Painter.**",
   verdict: {
     intro:
-      "**Try TextureCraft on a new prop you can afford to redo.** Get installs the free web edition. On Mac we painted on the flat texture and saw the stroke appear on the model. Keep Painter handy if a teammate sends you an SPP file to revise.",
+      "Get installs the free web edition. On Mac we painted on the flat texture and saw the stroke appear on the model. **TextureCraft is still an alpha, so start with a new prop you can afford to redo.** If a teammate sends you an SPP file to revise, you’ll need Painter, because TextureCraft can’t read it.",
     good: [
       "**You'll find your way around.** Materials are on the left, your model is in the middle, and layers and settings are on the right, just as they are in Painter.",
       "**Build a finish without a brush.** With TextureCraft’s command-line tool, we combined library materials, plain fills and masks to give a camera a leather strap, a glass lens and worn metal rims.",
@@ -91,9 +91,38 @@ export const texturecraft: AppGuide = {
     "**The gap is in the files a studio shares.** Adobe documents support for SPP projects, adjustable SBSAR materials from Designer and OpenColorIO color settings. TextureCraft’s guide lists its own project format and shows OpenColorIO as disabled.",
   compatibility: {
     heading: "Can I carry on with my Painter projects?",
-    body: "**Keep the SPP file and a copy of Painter.** TextureCraft’s roadmap, last reviewed on November 25, 2026 for version 0.6.1, says the app has no SPP reader and can’t save to SPP.\n\nIf you only need the finished surface, export the texture maps from Painter and keep the model with its original UV layout. TextureCraft’s makers describe importing a folder of maps as a single fill layer. You could paint over it, but you’d lose access to the individual masks and layers. We haven’t tried that transfer with a Painter export.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep the SPP file and a copy of Painter for anything that needs its original layers.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Painter project (.spp)",
+          cells: [
+            { status: "missing", text: "No SPP reader" },
+            "The roadmap entry for 0.6.1, last reviewed on November 25, 2026, says the app has no SPP reader and can’t save to SPP.",
+          ],
+        },
+        {
+          app: "Exported texture maps + model with original UVs",
+          cells: [
+            { status: "partial", text: "One fill layer, per its makers" },
+            "TextureCraft’s makers describe importing a folder of maps as one fill layer. Painting over it loses the individual masks and layers. We haven’t tried that transfer with a Painter export.",
+          ],
+        },
+        {
+          app: "OBJ model that won’t open directly on Mac",
+          cells: [
+            { status: "partial", text: "Works via New Project" },
+            "In TextureCraft 0.7.3, one OBJ that wouldn’t open directly did open when we chose File > New Project and selected the model there.",
+          ],
+        },
+      ],
+    },
+    body: "**If you only need the finished surface**, export the texture maps from Painter and keep the model with its original UV layout.",
     evidence: {
-      label: "TextureCraft 0.7.3 roadmap",
+      label: "TextureCraft’s roadmap at the 0.7.3 release",
       href: "https://github.com/storytold/texturecraft/blob/v0.7.3/ROADMAP.md?plain=1#L17-L21",
     },
   },

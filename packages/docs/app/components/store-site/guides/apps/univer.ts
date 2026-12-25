@@ -8,17 +8,17 @@ export const univer: AppGuide = {
   path: "/apps/reviews/univer/",
   title: "Univer Sheets review: a free spreadsheet for your own app",
   description:
-    "Univer Sheets puts a spreadsheet inside your web app for free. Keep Excel for workbooks you exchange with colleagues, or budget for Univer’s commercial license.",
+    "Univer Sheets embeds a free spreadsheet in your own web app, with formulas, sorting, filtering, comments and color rules. Excel files, charts and live editing are paid features, from $99 a month.",
   edition:
     "Reviewed December 2026 · Univer Sheets 1.6.3 · Compared with Microsoft Excel",
   intro:
     "Univer Sheets puts a spreadsheet inside your web app. Here’s what’s free and **which everyday Excel tools you’d have to pay for**.",
   choice: "A free, open-source spreadsheet for developers",
   reason:
-    "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. As a replacement for Excel on your desk, it leaves out too much.",
+    "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. Excel files, charts, PivotTables and live editing are commercial features.",
   verdict: {
     intro:
-      "**Choose Univer Sheets if you’re building a spreadsheet into your own app.** For an order form or a price list, you can use its free tools. Its maker charges for Excel file support.",
+      "**Univer Sheets is for building a spreadsheet into your own app.** The free tools can cover an order form or a price list. Excel file support is a paid feature, and commercial plans start at $99 a month.",
     good: [
       "**It works inside your own page.** Developers can embed a spreadsheet in a web page and choose where to save the data.",
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
@@ -68,7 +68,7 @@ export const univer: AppGuide = {
       blocks: [
         {
           text: [
-            "A script typed nine formulas into a made-up list of 24 sales, including XLOOKUP and FILTER. **Every answer was right.** On a sample furniture quote, it changed six chairs to eight and the total updated. Check Univer’s list of supported formulas for the others your workbook needs.",
+            "We tried nine formulas, including XLOOKUP and FILTER, on a made-up list of 24 sales. **Every answer was right.** On a sample furniture quote, changing six chairs to eight updated the total. Check Univer’s list of supported formulas for the others your workbook needs.",
           ],
         },
       ],
@@ -106,7 +106,36 @@ export const univer: AppGuide = {
   ],
   compatibility: {
     heading: "Can Univer Sheets open an Excel workbook?",
-    body: "**Univer lists Excel import and export as paid features.** We haven’t tried the commercial version. For a small list, you can copy the cells and check the result. To work on a whole workbook without paying, consider LibreOffice Calc, and check the copy in Excel before you send it.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Budget for the commercial version if people will bring Excel files.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Excel workbook (.xlsx), free version",
+          cells: [
+            { status: "missing", text: "Paid feature" },
+            "Univer lists Excel import and export as commercial features, from $99 a month. We haven’t tried the commercial version.",
+          ],
+        },
+        {
+          app: "Small list, cells copied by hand",
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "You can copy the cells, but check the result yourself.",
+          ],
+        },
+        {
+          app: "Sheet data in your own web app",
+          cells: [
+            { status: "partial", text: "You add the storage" },
+            "Univer Sheets doesn’t store anything until a developer adds that. Decide where changes are saved before customers use it.",
+          ],
+        },
+      ],
+    },
+    body: "**To work on a whole workbook without paying, consider LibreOffice Calc**, and check the copy in Excel before you send it.",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",
@@ -114,8 +143,7 @@ export const univer: AppGuide = {
   },
   takeaway:
     "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits. Budget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** Univer lists opening and saving Excel files as paid features. If you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
-  feedback:
-    "We leave bug reports out of the user feedback grade for every app.",
+  feedback: "We don’t count bug reports here.",
   method: [
     [
       "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",

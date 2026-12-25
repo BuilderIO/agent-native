@@ -216,7 +216,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
         bad: [
           "**Retention only counts daily returns.** Umami groups people by the day they first visited. You can’t start a retention chart from a chosen event or switch it to weeks or months.",
           "**Journeys show the top paths only.** Umami’s journey report uses 3 to 7 steps you choose first, so it shows less of what people did before a signup than Amplitude’s Journeys.",
-          "**We found no feature flags.** If you turn new features on for some people first, you need a separate tool for that.",
+          "**There are no feature flags.** If you turn new features on for some people first, you need a separate tool for that.",
         ],
         questions: [
           {
@@ -261,6 +261,43 @@ export const amplitudeAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you bring your Amplitude setup with you?",
+    table: {
+      takeaway:
+        "Set up tracking in the new tool, and keep Amplitude until the new dashboards match.",
+      columns: [
+        "Tracked events",
+        "Saved charts and dashboards",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "PostHog",
+          cells: [
+            { status: "verified", text: "Import, up to a year at a time" },
+            { status: "missing", text: "Make them again" },
+            "PostHog’s guide covers the event import. You need a paid PostHog plan to run it, though the import itself is free. Cohorts have to be made again too.",
+          ],
+        },
+        {
+          app: "Umami",
+          cells: [
+            { status: "unknown", text: "Not confirmed" },
+            { status: "unknown", text: "Not confirmed" },
+            "We haven’t confirmed a way to bring Amplitude data into Umami. Plan to add your events and build your funnels again.",
+          ],
+        },
+      ],
+      caption:
+        "These tools read activity from a website or app, so there’s no project file to move between them.",
+    },
+    body: "**Set a spending limit before you add a card to PostHog.** A busy site can pass the free limit sooner than you expect.",
+    evidence: {
+      label: "PostHog’s guide to migrating from Amplitude",
+      href: "https://posthog.com/docs/migrate/migrate-from-amplitude",
     },
   },
   outside: [

@@ -21,7 +21,7 @@ export const illustrator: GuideData = {
         id: "draw-and-reshape-curves",
         name: "Draw and reshape curves",
         values: ["verified", "verified", "verified"],
-        note: "In VectorCraft, we moved one point in an SVG with Direct Selection. The curve next to it moved too. In SVG-Edit the pen is called the Path tool.",
+        note: "Moving one point in VectorCraft with Direct Selection moves the neighboring curve too. In SVG-Edit the pen is called the Path tool.",
         sources: [
           "https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html",
           "https://github.com/storytold/vectorcraft#readme",
@@ -111,7 +111,7 @@ export const illustrator: GuideData = {
         id: "edit-svg-files",
         name: "Edit SVG files",
         values: ["verified", "verified", "verified"],
-        note: "In VectorCraft, hiding a group in an SVG hid one hut and left the rest of the scene visible. In SVG-Edit, we ungrouped a diagram to change a label in an unsaved copy.",
+        note: "Hiding a group in VectorCraft hides just that group and leaves the rest of the scene visible. In SVG-Edit you can ungroup a diagram to change a label.",
         sources: [
           "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/supported-file-formats.html",
           "https://github.com/storytold/vectorcraft#readme",
@@ -189,7 +189,7 @@ export const illustrator: GuideData = {
     ],
   },
   gridIntro:
-    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
+    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards.",
   feedback: [
     {
       name: "Adobe Illustrator",

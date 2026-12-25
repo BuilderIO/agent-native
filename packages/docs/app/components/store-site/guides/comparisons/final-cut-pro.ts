@@ -104,7 +104,7 @@ export const finalCutPro: GuideData = {
           "#scoring",
           "https://www.shotcut.org/features/",
         ],
-        note: "A script imported two captions into FilmCraft 0.21.1’s web edition and saved both in a new SRT file.",
+        note: "In our test, FilmCraft 0.21.1’s web edition imported two captions and saved both in a new SRT file.",
         tested: [2],
       },
       {
@@ -141,7 +141,7 @@ export const finalCutPro: GuideData = {
           "https://github.com/storytold/filmcraft/issues/510",
           "https://www.shotcut.org/features/",
         ],
-        note: "In Chrome 159, a script set a clip in FilmCraft 0.21.1’s web edition to slow gradually from 100% to 25% over eight seconds. The preview and the exported MOV both played at normal speed.",
+        note: "In our test, a clip set to slow gradually from 100% to 25% over eight seconds in FilmCraft 0.21.1’s web edition came out at normal speed, in the preview and in the exported MOV.",
         tested: [2],
       },
       {

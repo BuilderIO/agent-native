@@ -317,7 +317,36 @@ export const googlePhotosAlternatives: AlternativesGuide = {
   ],
   compatibility: {
     heading: "Can you bring your Google Photos library with you?",
-    body: "Google Takeout can put details like comments in separate files beside your pictures. **Keep the whole download together.** Immich’s guides recommend a community tool called immich-go that can read those extra files.\n\n**Check more than the photo count.** Pick a few pictures with captions, dates you changed and albums you share. Find them in Immich and check the details before deleting anything in Google Photos.\n\n**Keep a backup of Immich’s database, too.** Your original photos live on your drive, but the albums and names you give people in Immich live in the database. Ente Photos can also import a Google Takeout download. Its desktop app exports albums as folders, with photo details in separate files, while the web app cannot export.",
+    table: {
+      takeaway:
+        "Keep the Google copy until dates, captions and albums check out in the new library.",
+      columns: [
+        "Google Takeout library",
+        "Albums and details",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Immich",
+          cells: [
+            { status: "partial", text: "Via immich-go" },
+            "Albums live in its database",
+            "immich-go is a separate community tool that reads the detail files beside your photos. Back up the database with the photos.",
+          ],
+        },
+        {
+          app: "Ente Photos",
+          cells: [
+            { status: "verified", text: "Desktop or website import" },
+            "Desktop exports albums as folders",
+            "Each photo needs the detail file Google made for it beside it. The web app can’t export albums.",
+          ],
+        },
+      ],
+      caption:
+        "Outcomes follow each maker's import guidance. We did not run a full Takeout import in either app for this guide.",
+    },
+    body: "**Keep the whole download together.** Google Takeout can put details like comments in separate files beside your pictures.\n\n**Check more than the photo count.** Find a few pictures with captions, dates you changed and albums you share in the new library.",
     evidence: {
       label: "Immich on importing with immich-go",
       href: "https://docs.immich.app/features/command-line-interface",

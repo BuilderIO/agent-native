@@ -8,12 +8,12 @@ export const ghostty: AppGuide = {
   path: "/apps/reviews/ghostty/",
   title: "Ghostty review 2027: Can it replace Warp?",
   description:
-    "Ghostty suits people who want a quiet terminal on a Mac, with no account. Keep Warp if you use Windows, its text box or sharing with teammates.",
+    "Ghostty is a free, open-source terminal for Mac and Linux with tabs, panes and search. You don’t need an account. Help writing commands, sharing blocks and a Windows version are where Warp differs.",
   intro:
     "Warp gives each command its own box, with a menu for searching or sharing the result. How do you find the same error in Ghostty when it’s buried in a long log?",
   verdict: {
     intro:
-      "Ghostty is a native terminal for Mac and Linux that gives you a prompt and very little else. **It suits people who already know their commands** and want tabs, panes and search without an AI agent beside them. Warp’s terminal is free too and its account is optional, so the choice is about how much help you want on screen.",
+      "Ghostty is a native terminal for Mac and Linux: a prompt, tabs, panes and search, with very little else on screen. Warp’s terminal is free too and its account is optional. How much help you want beside the prompt is the difference. Ghostty leaves writing the command itself to you and your shell.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
       "**You can find an error in a long log.** On the Mac, Ghostty highlighted every visible match and picked out the current one in a different color. Its release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
@@ -28,7 +28,7 @@ export const ghostty: AppGuide = {
   edition: "Checked December 2026 · Ghostty 1.4.0 · Mac and Linux",
   choice: "A free, open-source Warp alternative for Mac and Linux",
   reason:
-    "Ghostty is for people who want a terminal and nothing else. **It’s free, open source and ready to use as soon as you open it.**",
+    "Open it and you are at a prompt: no account, no payment, with tabs and panes whenever you need them.",
   window: {
     src: "/store-preview/guides/warp/ghostty-output.webp",
     width: 2236,
@@ -46,7 +46,7 @@ export const ghostty: AppGuide = {
   headline: "How does Ghostty feel next to Warp?",
   body: "Ghostty is a window with your prompt in it. **If you’ve used the Terminal app on a Mac, you already know how to use it.** Warp moves your typing into a text box, keeps each command and its result together as a block, and has an AI agent close by.",
   result:
-    "The quiet is the point. Some people left Warp over its growing focus on AI. In Ghostty, the only thing waiting for you is the prompt.",
+    "What you get is quiet: open Ghostty and the prompt is waiting, with no agent beside it unless you run one yourself.",
   snag: "Expect to look things up when you want to change something. Ghostty’s settings are a text file, so even a new font starts with finding the option’s name.",
   comparison: "Features: can Ghostty replace Warp?",
   tradeoff:
@@ -198,7 +198,36 @@ export const ghostty: AppGuide = {
   performance: terminalPerformance.summary,
   compatibility: {
     heading: "Will your shell and servers work in Ghostty?",
-    body: "Keep using the same shell and your usual aliases, scripts and prompt should feel familiar. Copy out any commands you keep in Warp Drive before switching. **Some servers don’t recognize Ghostty.** Its SSH guide recommends typing ghostty +ssh -- followed by the server address. Ghostty tries to install its terminal description on the server. If that fails, it falls back to a more widely supported terminal type.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Copy out Warp Drive commands before switching, then test SSH once.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Shell, aliases, scripts and prompt",
+          cells: [
+            { status: "unknown", text: "Not tested separately" },
+            "Keep using the same shell, and your usual aliases, scripts and prompt should feel familiar.",
+          ],
+        },
+        {
+          app: "Commands saved in Warp Drive",
+          cells: [
+            { status: "unknown", text: "Transfer not tested" },
+            "Save them in a file of your own while you still have Warp.",
+          ],
+        },
+        {
+          app: "SSH connection to a server",
+          cells: [
+            { status: "partial", text: "Some servers need a workaround" },
+            "With its +ssh command, Ghostty tries to install its terminal description on the server. If that fails, it falls back to a more widely supported terminal type.",
+          ],
+        },
+      ],
+    },
+    body: "**Some servers don’t recognize Ghostty.** Its SSH guide recommends typing ghostty +ssh -- followed by the server address.",
     evidence: {
       label: "How Ghostty works with SSH",
       href: "https://ghostty.org/docs/features/ssh",
