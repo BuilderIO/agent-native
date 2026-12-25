@@ -786,9 +786,9 @@ const koKR = {
       "drawdb-find-unindexed-keys":
         "일치하는 인덱스가 없는 외래 키를 찾으세요.",
       "actual-budget-check-balances":
-        "YNAB 파일을 가져오기 전에 잔액과 거래 합계를 비교하세요.",
+        "가져오기 전에 YNAB 전체 JSON 내보내기 파일의 계좌 잔액과 거래 합계를 비교하세요.",
       "actual-budget-find-repeats":
-        "계좌, 거래처, 날짜, 금액이 같은 거래를 모아 보세요.",
+        "계좌, 거래처, 날짜, 금액을 기준으로 중복일 수 있는 출금과 입금을 찾아보세요.",
       "stackedit-paste-table":
         "스프레드시트의 셀 범위를 편집기에 붙여넣어 마크다운 표를 만드세요.",
       "stackedit-check-anchors":
@@ -859,9 +859,9 @@ const koKR = {
       "designcraft-weigh-copies":
         "한 부 또는 전체 인쇄 부수에 쓰이는 종이 무게를 추정합니다.",
       "cadcraft-total-paths":
-        "레이어별 경로 길이를 더하고 절단 견적용 합계를 복사합니다.",
+        "절단 견적용으로 선, 호, 원, 경량 폴리선의 길이를 레이어별로 더합니다. 블록은 제외됩니다.",
       "cadcraft-group-circles":
-        "원의 지름을 비교하고 레이어별로 중심 좌표를 복사합니다.",
+        "독립된 원을 지름별로 비교하고 레이어별로 중심 좌표를 복사합니다.",
       "filmcraft-copy-chapters":
         "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
       "filmcraft-zoom-clicks":
@@ -879,9 +879,9 @@ const koKR = {
       "materialcraft-trace-impact":
         "선택한 노드에서 영향을 받는 각 출력까지의 최단 경로를 표시합니다.",
       "effectcraft-find-gaps":
-        "활성화된 비디오나 이미지 레이어가 없는 타임라인 구간으로 이동하세요.",
+        "작업 영역에서 활성화된 시각 레이어가 없는 공백을 찾으세요.",
       "effectcraft-find-busy-frames":
-        "타임라인에서 레이어가 가장 많이 겹치는 구간으로 이동하세요.",
+        "작업 영역에서 시각 레이어가 가장 많이 겹치는 구간으로 이동하세요.",
       "notecraft-show-backlinks":
         "현재 페이지로 연결되는 다른 페이지의 문단으로 이동하세요.",
       "notecraft-find-broken-links":
@@ -906,7 +906,7 @@ const koKR = {
       "texturecraft-check-seams":
         "텍스처를 반복할 때 이음새가 보일 수 있는 어긋난 가장자리를 찾으세요.",
       "texturecraft-budget-maps":
-        "전체 해상도와 절반 해상도에서 텍스처에 필요한 그래픽 메모리를 비교하세요.",
+        "전체 해상도와 절반 해상도에서 텍스처의 예상 그래픽 메모리 사용량을 비교하세요.",
       "photocraft-keep-the-warp":
         "스마트 오브젝트에 Replace Contents를 사용할 때 4 × 2, 2 × 4, 4 × 4 뒤틀기를 유지합니다.",
       "photocraft-check-fringes":
@@ -926,7 +926,7 @@ const koKR = {
       "pireel-correct-all":
         "자막 시간을 바꾸지 않고 각 자막 안에서 반복되는 텍스트를 바꿉니다.",
       "musescore-find-parallels":
-        "선택한 두 성부 사이의 병행 5도와 병행 8도를 차례로 확인하세요.",
+        "두 성부가 동시에 시작하는 단음을 연주하는 곳에서 병행 5도와 병행 8도를 찾으세요.",
       "musescore-check-page-turns":
         "연주자가 악보를 넘길 시간이 부족한 곳을 찾으세요.",
       "audacity-detect-plosives":
@@ -1000,7 +1000,7 @@ const koKR = {
       "univer-quick-pivot":
         "매출을 지역과 월별로 묶는 방식을 정하고 합계를 새 시트에 넣으세요.",
       "posthog-pin-baseline":
-        "대시보드의 숫자를 고정하고 새로 고침 후 각 숫자가 얼마나 변하는지 확인합니다.",
+        "불러온 숫자 타일의 값을 고정하고 대시보드를 새로 고칠 때 무엇이 변하는지 확인합니다.",
       "univer-keep-latest":
         "각 ID의 가장 최신 행을 유지하고 오래된 행은 참조용으로 저장합니다.",
       "design-check-tap-zones": "작거나 겹치는 터치 대상을 강조 표시합니다.",

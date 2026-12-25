@@ -800,9 +800,9 @@ const esES = {
       "drawdb-find-unindexed-keys":
         "Encuentra claves externas sin un índice que coincida.",
       "actual-budget-check-balances":
-        "Compara los saldos de un archivo de YNAB con sus movimientos antes de importarlo.",
+        "Compara los saldos de las cuentas con los movimientos en una exportación JSON completa de YNAB antes de importarla.",
       "actual-budget-find-repeats":
-        "Muestra movimientos con la misma cuenta, beneficiario, fecha e importe.",
+        "Detecta posibles pagos e ingresos repetidos por cuenta, beneficiario, fecha e importe.",
       "stackedit-paste-table":
         "Pega un rango de celdas en el editor para crear una tabla Markdown.",
       "stackedit-check-anchors":
@@ -874,9 +874,9 @@ const esES = {
       "designcraft-weigh-copies":
         "Estima el peso del papel de un ejemplar o de toda la tirada.",
       "cadcraft-total-paths":
-        "Suma las longitudes de los trazados por capa y copia los totales para presupuestar el corte.",
+        "Suma las longitudes de líneas, arcos, círculos y polilíneas ligeras por capa para presupuestar el corte. Los bloques se omiten.",
       "cadcraft-group-circles":
-        "Compara los diámetros de los círculos y copia las coordenadas de los centros por capa.",
+        "Compara los círculos sueltos por diámetro y copia las coordenadas de sus centros por capa.",
       "filmcraft-copy-chapters":
         "Previsualiza los marcadores de la línea de tiempo como capítulos de YouTube y copia las marcas de tiempo.",
       "filmcraft-zoom-clicks":
@@ -894,9 +894,9 @@ const esES = {
       "materialcraft-trace-impact":
         "Consulta la ruta más corta desde el nodo seleccionado hasta cada salida afectada.",
       "effectcraft-find-gaps":
-        "Salta a los tramos de la línea de tiempo donde no hay ninguna capa activa de vídeo o imagen.",
+        "Encuentra huecos en el área de trabajo donde no hay ninguna capa visual activa.",
       "effectcraft-find-busy-frames":
-        "Salta a los tramos de la línea de tiempo donde se superponen más capas.",
+        "Salta a las partes del área de trabajo donde se superponen más capas visuales.",
       "notecraft-show-backlinks":
         "Salta a los párrafos de otras páginas que enlazan con la página actual.",
       "notecraft-find-broken-links":
@@ -922,7 +922,7 @@ const esES = {
       "texturecraft-check-seams":
         "Encuentra bordes que no encajan y podrían dejar costuras visibles al repetir una textura.",
       "texturecraft-budget-maps":
-        "Compara cuánta memoria gráfica necesitan tus texturas a resolución completa y a la mitad.",
+        "Compara la memoria gráfica estimada que usan tus texturas a resolución completa y a la mitad.",
       "photocraft-keep-the-warp":
         "Mantén una deformación de 4 × 2, 2 × 4 o 4 × 4 al usar Replace Contents en un objeto inteligente.",
       "photocraft-check-fringes":
@@ -942,7 +942,7 @@ const esES = {
       "pireel-correct-all":
         "Reemplaza el texto repetido dentro de cada subtítulo sin alterar los tiempos.",
       "musescore-find-parallels":
-        "Recorre las quintas y octavas paralelas entre dos partes seleccionadas.",
+        "Encuentra quintas y octavas paralelas donde dos partes tocan notas sueltas que empiezan a la vez.",
       "musescore-check-page-turns":
         "Encuentra los cambios de página en los que el músico no tiene tiempo suficiente para pasarla.",
       "audacity-detect-plosives":
@@ -1017,7 +1017,7 @@ const esES = {
       "univer-quick-pivot":
         "Elige cómo agrupar las ventas por región y mes, y pon los totales en una hoja nueva.",
       "posthog-pin-baseline":
-        "Fija los números de un panel y consulta cuánto cambia cada uno tras una actualización.",
+        "Fija los valores de las tarjetas numéricas cargadas y mira qué cambia al actualizar el panel.",
       "univer-keep-latest":
         "Conserva la fila más reciente de cada ID y guarda las anteriores como referencia.",
       "design-check-tap-zones":
