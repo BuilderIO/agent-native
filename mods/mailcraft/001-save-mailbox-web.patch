@@ -1,0 +1,179 @@
+diff --git a/crates/engine/src/cmd/file.rs b/crates/engine/src/cmd/file.rs
+index f443196..cd7e7e6 100644
+--- a/crates/engine/src/cmd/file.rs
++++ b/crates/engine/src/cmd/file.rs
+@@ -21,7 +21,7 @@ pub fn specs() -> Vec<CommandSpec> {
+         ),
+         CommandSpec::new("file.saveAs", "Save Mailbox As", "File › Open & Export", save_as)
+             .pure()
+-            .params(r#"{"path": string} — everything in one self-contained file; a copy, unless the mailbox wasn't kept anywhere yet"#),
++            .params(r#"{"path"?: string} — everything in one self-contained file; without a path, answers one self-contained file's bytes as base64 `data`; a copy, unless the mailbox wasn't kept anywhere yet"#),
+         CommandSpec::new("file.import", "Import", "File › Open & Export", import)
+             .params(r#"{"path": string} | {"name": string, "data": base64}, "folder"?: number — .eml, .mbox, .ics, .vcf; messages meant for an account a server keeps (Microsoft, IMAP, JMAP, Exchange) go to the local folder Imported (`local`, `account` its kind), or into its Drafts to this computer's Drafts, as drafts (`drafts`); a message already whole in the folder it lands in, or the folder it was meant for (same Message-ID, date, sender, subject and To/Cc), is left out and counted (`already`); `"opened": true` (a message file the system asked to open) puts one .eml into the local folder Imported as a received message, or finds the one already there (`opened`, `already`), whatever `folder` says"#),
+         CommandSpec::new("file.importFolderTree", "Import a Folder of Mailboxes", "File › Open & Export", import_tree).params(
+@@ -310,7 +310,12 @@ fn save(s: &mut Session, v: &Value) -> CmdResult {
+ /// the next time it is saved there); one that already has its place stays there, so that saving
+ /// as you go doesn't wander off to the copy.
+ fn save_as(s: &mut Session, v: &Value) -> CmdResult {
+-    let path = p::req_str(v, "path")?.to_string();
++    let Some(path) = p::str(v, "path").map(str::to_string) else {
++        // Nowhere to write on disk (browser download): hand back one self-contained file's
++        // bytes as base64 `data`. Whether the download is kept is decided outside the engine,
++        // so the mailbox stays edited.
++        return deliver(v, &format!("mailbox.{MAILBOX_EXT}"), single_file(s)?).map(|r| with(r, "copy", json!(true)));
++    };
+     // Saved onto the file the mailbox is kept in (the dialog suggests its very name): that is a
+     // save, never the one-file form written over it, which would leave its content folder
+     // orphaned and a large mailbox unreadable (#649).
+diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
+index f1b6ba1..a0624ff 100644
+--- a/crates/ui-egui/src/backstage.rs
++++ b/crates/ui-egui/src/backstage.rs
+@@ -729,8 +729,10 @@ fn open(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
+         ("people", tl!("Export Contacts"), tl!("Every contact, as .vcf"), "file.exportContacts"),
+     ];
+     for (icon, title, text, command) in save_out {
+-        if tile(ui, icon, title, text, t) {
+-            let _ = app.run(command, json!({}));
++        if tile(ui, icon, title, text, t)
++            && let Err(e) = app.run(command, json!({}))
++        {
++            app.status(e);
+         }
+     }
+     section(ui, tl!("Start over"), t);
+diff --git a/crates/ui-egui/src/files.rs b/crates/ui-egui/src/files.rs
+index d1f029b..e758758 100644
+--- a/crates/ui-egui/src/files.rs
++++ b/crates/ui-egui/src/files.rs
+@@ -85,7 +85,9 @@ fn export_name(app: &MailApp, id: &str, params: &Value) -> Option<String> {
+     let clean = mailcraft_engine::opening::export_name;
+     Some(match id {
+         "file.saveAs" => format!("mailbox.{}", mailcraft_engine::io::MAILBOX_EXT),
+-        "file.save" if s.path.is_none() && app.services.persist.is_none() => format!("mailbox.{}", mailcraft_engine::io::MAILBOX_EXT),
++        "file.save" if s.path.is_none() && (app.services.persist.is_none() || app.services.download.is_some()) => {
++            format!("mailbox.{}", mailcraft_engine::io::MAILBOX_EXT)
++        }
+         // The message named (a Save As that waited for its download names it), else the selected,
+         // by the name the command gives it.
+         "file.exportMessage" => {
+@@ -166,7 +168,11 @@ pub(crate) fn intercept(app: &mut MailApp, id: &str, params: &Value) -> Option<R
+     }
+     let name = export_name(app, id, params)?;
+     if app.services.download.is_some() {
+-        return Some(download(app, id, params.clone()));
++        let r = download(app, id, params.clone());
++        if let Err(e) = &r {
++            app.status(e.clone());
++        }
++        return Some(r);
+     }
+     // No way to ask: let the command answer with its bytes (scripts, tests).
+     app.services.file_dialog.as_ref()?;
+@@ -956,6 +962,9 @@ mod attach_many_tests;
+ #[cfg(test)]
+ mod export_name_tests;
+ 
++#[cfg(test)]
++mod save_mailbox_tests;
++
+ #[cfg(test)]
+ mod system_tests;
+ 
+diff --git a/crates/ui-egui/src/files/save_mailbox_tests.rs b/crates/ui-egui/src/files/save_mailbox_tests.rs
+new file mode 100644
+index 0000000..a1b2c3d
+--- /dev/null
++++ b/crates/ui-egui/src/files/save_mailbox_tests.rs
+@@ -0,0 +1,91 @@
++// SPDX-FileCopyrightText: MailCraft contributors
++// SPDX-License-Identifier: MIT OR Apache-2.0
++//! Web Save Mailbox and Save Mailbox As download one self-contained `.mailcraft` file that opens
++//! again with the same messages, never mark the mailbox saved on cancel/failure, and never place
++//! mail contents in status messages.
++
++use std::sync::{Arc, Mutex};
++
++use mailcraft_engine::Session;
++use mailcraft_model::Mailbox;
++use serde_json::json;
++
++use super::base64_lite;
++use crate::{MailApp, Services};
++
++/// Wednesday 2026-10-14 16:00 UTC.
++const NOW: i64 = 1_791_993_600;
++
++fn web_app() -> (MailApp, Arc<Mutex<Vec<(String, Vec<u8>)>>>) {
++    let downloads = Arc::new(Mutex::new(Vec::new()));
++    let sink = downloads.clone();
++    let mut services = Services::default();
++    services.persist = Some(Box::new(|_| Ok(())));
++    services.download = Some(Box::new(move |name, bytes| {
++        sink.lock().unwrap().push((name.to_string(), bytes.to_vec()));
++        Ok(())
++    }));
++    let mut app = MailApp::new(Session::at(mailcraft_engine::sample::mailbox(NOW, 0), NOW, 0), services);
++    app.session.dirty = true;
++    (app, downloads)
++}
++
++#[test]
++fn web_save_and_save_as_download_reopenable_mailbox() {
++    let (mut app, downloads) = web_app();
++    let original: Vec<(u64, String, String)> = app
++        .session
++        .mailbox
++        .messages
++        .values()
++        .map(|m| (m.id, m.subject.clone(), m.body.text.clone()))
++        .collect();
++    assert!(!original.is_empty());
++
++    for command in ["file.saveAs", "file.save"] {
++        downloads.lock().unwrap().clear();
++        let result = app.run(command, json!({})).unwrap();
++        assert_eq!(result["downloaded"], true, "{command}");
++        assert!(app.session.dirty, "{command} must not mark mailbox saved before browser save completes");
++        let saved = downloads.lock().unwrap().clone();
++        assert_eq!(saved.len(), 1, "{command}");
++        assert_eq!(saved[0].0, "mailbox.mailcraft", "{command}");
++
++        let mut reopened = MailApp::new(Session::new(Mailbox::with_local_account("Test", "test@example.com")), Services::default());
++        reopened.run("file.open", json!({"name": &saved[0].0, "data": base64_lite::encode(&saved[0].1)})).unwrap();
++        let got: Vec<(u64, String, String)> = reopened
++            .session
++            .mailbox
++            .messages
++            .values()
++            .map(|m| (m.id, m.subject.clone(), m.body.text.clone()))
++            .collect();
++        assert_eq!(got, original, "{command} round-trip mismatch");
++    }
++}
++
++#[test]
++fn failed_web_save_shows_error_without_mail_contents_and_stays_dirty() {
++    let secret_body = "PRIVATE_MAIL_BODY_SENTINEL_98";
++    let secret_subject = "PRIVATE_MAIL_SUBJECT_SENTINEL_98";
++    let mut services = Services::default();
++    services.persist = Some(Box::new(|_| Ok(())));
++    services.download = Some(Box::new(|_, _| Err("download failed".into())));
++    let mut app = MailApp::new(Session::at(mailcraft_engine::sample::mailbox(NOW, 0), NOW, 0), services);
++    if let Some(&id) = app.session.mailbox.messages.keys().next()
++        && let Ok(first) = app.session.mailbox.message_mut(id)
++    {
++        first.subject = secret_subject.into();
++        first.body.text = secret_body.into();
++    }
++    app.session.dirty = true;
++    for command in ["file.saveAs", "file.save"] {
++        app.status_msg = None;
++        let err = app.run(command, json!({})).unwrap_err();
++        assert!(app.session.dirty, "{command}");
++        let status = app.status_msg.as_ref().map(|(s, _)| s.as_str()).unwrap_or("");
++        assert!(status.contains("download failed"), "{command}: {status}");
++        assert!(!err.contains(secret_body) && !err.contains(secret_subject), "{command}: leaked mail content in err");
++        assert!(!status.contains(secret_body) && !status.contains(secret_subject), "{command}: leaked mail content in status");
++    }
++}
