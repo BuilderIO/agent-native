@@ -393,7 +393,7 @@ it("gives every released mod the way into Desktop that fits it", () => {
     Object.fromEntries(
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
-  ).toEqual({ mod: 158, app: 27, search: 6, terminal: 4, none: 4 });
+  ).toEqual({ mod: 158, app: 27, search: 6, terminal: 5, none: 4 });
 });
 
 it("puts the terminal icon before a right-aligned Get and after a left-aligned one", () => {
