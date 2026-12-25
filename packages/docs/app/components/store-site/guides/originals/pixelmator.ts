@@ -68,5 +68,31 @@ export const pixelmator: OriginalGuide = {
     },
   ],
   guideLink: "Compare free Pixelmator Pro alternatives",
-  studies: [],
+  studies: [
+    {
+      kind: "images",
+      id: "photocraft-brush-strokes",
+      heading: "Will a quick curve come out smooth?",
+      body: "**Brush size made a difference in PhotoCraft for Mac.** A broad soft brush gave us a smooth stroke. With a small hard brush, a quick loop broke into short straight lines. We used a mouse, so this doesn’t tell you how a pen will behave.",
+      images: [
+        {
+          label: "PhotoCraft",
+          src: "/store-preview/guides/photocraft/photocraft-brush.webp",
+          alt: "The same loops with visible corners above an equally soft wave in PhotoCraft",
+          width: 2000,
+          height: 1250,
+        },
+        {
+          label: "PhotoCraft, up close",
+          src: "/store-preview/guides/photocraft/photocraft-brush-close.webp",
+          alt: "A close view of the PhotoCraft loops, made of short straight segments",
+          width: 1280,
+          height: 800,
+        },
+      ],
+      credit: [
+        "40-pixel hard brush and 300-pixel soft brush, with default smoothing and 60 mouse positions a second in PhotoCraft for Mac. A mouse or pen that sends more positions may draw smoother curves.",
+      ],
+    },
+  ],
 };
