@@ -42,6 +42,7 @@ import {
 import {
   collabStateDigest,
   ensureTable,
+  CollabStateMalformedError,
   loadYDocRecord,
   loadYDocRecordWithClient,
   lockYDocRowWithClient,
@@ -1215,7 +1216,11 @@ export type SnapshotAdoptionDecision =
   | "allow"
   | "already-adopted"
   | "stale"
-  | "refuse-and-mark";
+  | "refuse-and-mark"
+  | {
+      decision: "refuse-and-mark";
+      stampBase?: { revision: string; body: string } | null;
+    };
 
 export interface SnapshotAdoptionBeforeCommitContext {
   committed: Y.Doc;
@@ -1223,6 +1228,7 @@ export interface SnapshotAdoptionBeforeCommitContext {
   adoptedRevision: string | null;
   adoptedBody: string | null;
   isEmptyLiveDoc: boolean;
+  hasPriorWrites: boolean;
 }
 
 const SNAPSHOT_ADOPTION_REFUSED_KEY = "refusedRevision";
@@ -1275,25 +1281,35 @@ function writeRefusedRevisions(marker: Y.Map<unknown>, revisions: string[]) {
   }
 }
 
-export async function readSnapshotAdoptionState(docId: string): Promise<{
+export async function readSnapshotAdoptionState(
+  docId: string,
+  options?: { skipEnsureTable?: boolean },
+): Promise<{
   adoptedRevision: string | null;
   adoptedBody: string | null;
   refusedRevision: string | null;
   refusedRevisions: string[];
 } | null> {
-  const stored = await loadYDocRecord(docId);
+  const stored = await loadYDocRecord(docId, options);
   if (!stored?.state.length) return null;
   const doc = new Y.Doc();
   try {
-    Y.applyUpdate(doc, stored.state);
+    try {
+      Y.applyUpdate(doc, stored.state);
+    } catch (error) {
+      throw new CollabStateMalformedError(
+        docId,
+        "yjs",
+        "Failed to decode stored collab state while reading adoption metadata",
+        { cause: error },
+      );
+    }
     const refusedRevisions = refusedRevisionsOf(doc);
+    const latestRefused = refusedRevisions[refusedRevisions.length - 1] ?? null;
     return {
       adoptedRevision: adoptedRevisionOf(doc),
       adoptedBody: adoptedBodyOf(doc),
-      refusedRevision:
-        refusedRevisions.length > 0
-          ? refusedRevisions[refusedRevisions.length - 1]
-          : null,
+      refusedRevision: latestRefused,
       refusedRevisions,
     };
   } finally {
@@ -1384,6 +1400,7 @@ export async function markSnapshotAdoptedIfHeld(
             state,
             textSnapshot,
             stored.version,
+            { preserveUpdatedAt: true },
           );
           if (!saved) continue;
           releaseDoc(docId);
@@ -1528,7 +1545,7 @@ async function adoptProposal(
           }
 
           if (options.beforeCommit) {
-            const decision = await options.beforeCommit({
+            const rawDecision = await options.beforeCommit({
               committed,
               proposal,
               adoptedRevision,
@@ -1536,7 +1553,18 @@ async function adoptProposal(
               isEmptyLiveDoc: isEmptyXmlSeedTarget(
                 committed.getXmlFragment("default"),
               ),
+              hasPriorWrites:
+                stored !== null &&
+                (adoptedRevision !== null || holdsAnyWrite(committed)),
             });
+            const decision =
+              typeof rawDecision === "string"
+                ? rawDecision
+                : rawDecision.decision;
+            const stampBase =
+              typeof rawDecision === "string"
+                ? null
+                : (rawDecision.stampBase ?? null);
             if (decision === "already-adopted") {
               return answer("already-adopted");
             }
@@ -1545,14 +1573,21 @@ async function adoptProposal(
             }
             if (decision === "refuse-and-mark") {
               const existingRefused = refusedRevisionsOf(committed);
-              if (!existingRefused.includes(revision)) {
+              const needsRefusedMark = !existingRefused.includes(revision);
+              const needsBaseStamp =
+                adoptedRevision === null && stampBase !== null;
+              if (needsRefusedMark || needsBaseStamp) {
                 const refusedBefore = Y.encodeStateVector(committed);
-                const nextRefused = [...existingRefused, revision];
+                const nextRefused = needsRefusedMark
+                  ? [...existingRefused, revision]
+                  : existingRefused;
                 committed.transact(() => {
-                  writeRefusedRevisions(
-                    committed.getMap(SNAPSHOT_ADOPTION_MAP),
-                    nextRefused,
-                  );
+                  const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
+                  writeRefusedRevisions(marker, nextRefused);
+                  if (adoptedRevision === null && stampBase !== null) {
+                    marker.set("revision", stampBase.revision);
+                    marker.set("body", stampBase.body);
+                  }
                 });
                 const refusedState = Y.encodeStateAsUpdate(committed);
                 const refusedUpdate = Y.encodeStateAsUpdate(
@@ -1567,6 +1602,7 @@ async function adoptProposal(
                   refusedState,
                   refusedText,
                   stored?.version ?? null,
+                  { preserveUpdatedAt: true },
                 );
                 if (!savedRefusal) continue;
                 releaseDoc(docId);

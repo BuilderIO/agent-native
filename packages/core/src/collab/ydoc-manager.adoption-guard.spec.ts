@@ -388,4 +388,72 @@ describe("ydoc-manager adoption guards and markers", () => {
     expect(afterAdopt?.refusedRevisions).not.toContain("body:18:ref");
     expect(afterAdopt?.refusedRevisions).toContain("body:17:ref");
   });
+
+  it("preserves updated_at on metadata-only writes, stamps base atomically on refuse-and-mark, and throws CollabStateMalformedError on corrupt bytes", async () => {
+    const { manager, storage, db } = await createIsolatedCollab();
+    const seeded = await manager.seedXmlFragmentIfEmpty(
+      "doc-meta-ts",
+      xmlSeedUpdate("Initial text"),
+    );
+    const oldTs = "2025-01-01T00:00:00.000Z";
+    await db.execute({
+      sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+      args: [oldTs, "doc-meta-ts"],
+    });
+
+    // Atomic refuse-and-mark + stampBase preserves updated_at!
+    const prop = buildUpdateOnState(seeded.state, (d) => {
+      const p = d.getXmlFragment("default").get(0) as Y.XmlElement;
+      (p.get(0) as Y.XmlText).insert(0, "New ");
+    });
+    const ref = await manager.adoptSnapshotOnce(
+      "doc-meta-ts",
+      prop,
+      "body:2:agent",
+      {
+        beforeCommit: async () => ({
+          decision: "refuse-and-mark",
+          stampBase: { revision: "body:1:base", body: "Initial text" },
+        }),
+      },
+    );
+    expect(ref.status).toBe("stale");
+    const tsAfterRefuse = await storage.loadYDocUpdatedAt("doc-meta-ts");
+    expect(tsAfterRefuse?.updatedAt).toBe(oldTs);
+    const stateAfterRefuse = await manager.readSnapshotAdoptionState(
+      "doc-meta-ts",
+      { skipEnsureTable: true },
+    );
+    expect(stateAfterRefuse).toEqual({
+      adoptedRevision: "body:1:base",
+      adoptedBody: "Initial text",
+      refusedRevision: "body:2:agent",
+      refusedRevisions: ["body:2:agent"],
+    });
+
+    // markSnapshotAdoptedIfHeld also preserves updated_at!
+    const marked = await manager.markSnapshotAdoptedIfHeld(
+      "doc-meta-ts",
+      "body:3:saved",
+      "Initial text",
+      { holdsBody: () => true },
+    );
+    expect(marked.marked).toBe(true);
+    const tsAfterMark = await storage.loadYDocUpdatedAt("doc-meta-ts");
+    expect(tsAfterMark?.updatedAt).toBe(oldTs);
+
+    // Corrupt Yjs bytes raise CollabStateMalformedError!
+    await db.execute({
+      sql: "UPDATE _collab_docs SET yjs_state = ? WHERE doc_id = ?",
+      args: [
+        Buffer.from([255, 255, 255, 255]).toString("base64"),
+        "doc-meta-ts",
+      ],
+    });
+    await expect(
+      manager.readSnapshotAdoptionState("doc-meta-ts", {
+        skipEnsureTable: true,
+      }),
+    ).rejects.toBeInstanceOf(storage.CollabStateMalformedError);
+  });
 });

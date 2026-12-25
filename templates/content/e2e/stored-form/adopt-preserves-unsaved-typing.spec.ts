@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+
 import {
   expect,
   test,
@@ -22,11 +24,22 @@ import {
   TabSet,
 } from "../helpers";
 import { enterGateArm } from "../live-body-gate";
+import { collabBlocks } from "./collab-blocks";
 
 // @SF-02: Opening a second tab, opening as a second person, reconnecting, or
 // concurrent agent+human edits must never wipe unsaved typing or drop an agent
 // edit through adopt-document-snapshot.
 test.describe.configure({ timeout: 150_000, retries: 0 });
+
+const waitForCollabText = async (page: Page, id: string, expected: string) => {
+  await expect
+    .poll(
+      async () =>
+        (await collabBlocks(page, id)).map((block) => block.text).join("\n"),
+      { timeout: 15_000 },
+    )
+    .toContain(expected);
+};
 
 const readLines = async (page: Page): Promise<string[]> =>
   page.evaluate((selector: string) => {
@@ -175,7 +188,7 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
         page,
         context,
       }) => {
-        const tag = `tab_${revMode}_${Date.now().toString(36).slice(-4)}`;
+        const tag = `tab_${revMode}_${randomUUID().slice(0, 6)}`;
         const id = await createPage(
           page,
           `adopt-second-tab-${tag}`,
@@ -224,25 +237,13 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
 
         const inserted = `INS_${tag}`;
         const replaced = `REPL_${tag}`;
-        const collabPush1 = a.waitForResponse(
-          (res) =>
-            res.url().includes("/_agent-native/collab/") &&
-            res.url().endsWith("/update") &&
-            res.status() === 200,
-        );
         await selectText(a, "P3 tail gamma", "after");
         await a.keyboard.type(` ${inserted}`, { delay: 12 });
-        await collabPush1;
+        await waitForCollabText(page, id, inserted);
 
-        const collabPush2 = a.waitForResponse(
-          (res) =>
-            res.url().includes("/_agent-native/collab/") &&
-            res.url().endsWith("/update") &&
-            res.status() === 200,
-        );
         await selectText(a, "replaceMe", "select");
         await a.keyboard.type(replaced, { delay: 12 });
-        await collabPush2;
+        await waitForCollabText(page, id, replaced);
 
         expect((await getDocument(page, id)).content ?? "").not.toContain(
           inserted,
@@ -295,7 +296,7 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
       browser,
       baseURL,
     }) => {
-      const tag = `peer_${Date.now().toString(36).slice(-4)}`;
+      const tag = `peer_${randomUUID().slice(0, 6)}`;
       const id = await createPage(
         page,
         `adopt-second-person-${tag}`,
@@ -325,15 +326,9 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
       await a.route("**/actions/update-document*", holdA);
 
       const unsaved = `PEER_UNSAVED_${tag}`;
-      const collabPush = a.waitForResponse(
-        (res) =>
-          res.url().includes("/_agent-native/collab/") &&
-          res.url().endsWith("/update") &&
-          res.status() === 200,
-      );
       await selectText(a, "P2 shared beta", "after");
       await a.keyboard.type(` ${unsaved}`, { delay: 12 });
-      await collabPush;
+      await waitForCollabText(page, id, unsaved);
 
       const peerEmail = `adopt-peer-${tag}@content.test`;
       let peerCtx: BrowserContext | null = null;
@@ -380,7 +375,7 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
       page,
       context,
     }) => {
-      const tag = `reconn_${Date.now().toString(36).slice(-4)}`;
+      const tag = `reconn_${randomUUID().slice(0, 6)}`;
       const id = await createPage(
         page,
         `adopt-reconnect-${tag}`,
@@ -413,20 +408,17 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
       await a.route("**/actions/update-document*", holdA);
 
       const unsaved = `RECONN_${tag}`;
-      const collabPush = a.waitForResponse(
-        (res) =>
-          res.url().includes("/_agent-native/collab/") &&
-          res.url().endsWith("/update") &&
-          res.status() === 200,
-      );
       await selectText(a, "P2 beta", "after");
       await a.keyboard.type(` ${unsaved}`, { delay: 12 });
-      await collabPush;
+      await waitForCollabText(page, id, unsaved);
 
       // Reload B in front to simulate reconnect as reconcile lead.
       await tabs.showOnly(b);
       await b.reload({ waitUntil: "domcontentloaded" });
       await expectEditorReady(b);
+      await expect
+        .poll(async () => (await readLines(b)).join("\n"), { timeout: 15_000 })
+        .toContain(unsaved);
       // wall-clock-ok: browser peer reconcile settle window is a real-time quiet period
       await assertHeldAcrossWindow(2_800, async () => {
         expect((await readLines(b)).join("\n")).toContain(unsaved);
@@ -448,7 +440,7 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
       page,
       context,
     }) => {
-      const tag = `t1_${Date.now().toString(36).slice(-4)}`;
+      const tag = `t1_${randomUUID().slice(0, 6)}`;
       const id = await createPage(
         page,
         `adopt-t1-${tag}`,
@@ -572,7 +564,7 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
         page,
         context,
       }) => {
-        const tag = `t7_${agentMode}_${Date.now().toString(36).slice(-4)}`;
+        const tag = `t7_${agentMode}_${randomUUID().slice(0, 6)}`;
         const id = await createPage(
           page,
           `adopt-t7-${tag}`,
@@ -711,7 +703,7 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
     page,
     context,
   }) => {
-    const tag = `agent_${Date.now().toString(36).slice(-4)}`;
+    const tag = `agent_${randomUUID().slice(0, 6)}`;
     const id = await createPage(
       page,
       `adopt-agent-closed-${tag}`,

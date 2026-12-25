@@ -6,6 +6,8 @@ import { writeAppState } from "@agent-native/core/application-state";
 import { withCommittedActionAudit } from "@agent-native/core/audit";
 import {
   agentTouchDocument,
+  CollabStateMalformedError,
+  ensureCollabDocsTable,
   markSnapshotAdoptedIfHeld,
   readSnapshotAdoptionState,
 } from "@agent-native/core/collab";
@@ -1256,6 +1258,9 @@ const updateDocumentAction = defineAction({
         args.editorEditGeneration !== undefined &&
         (args.title !== undefined || args.content !== undefined);
 
+      if (ctx?.caller === "frontend" && content !== undefined) {
+        await ensureCollabDocsTable();
+      }
       let writeCommitted = false;
       if (anyChange || settlesPreviewDraft || args.browserSaveAttemptId) {
         if (isAgentCaller) {
@@ -1654,17 +1659,22 @@ const updateDocumentAction = defineAction({
             content !== historyBefore.content
           ) {
             try {
-              collabAdoptionState = await readSnapshotAdoptionState(id);
+              collabAdoptionState = await readSnapshotAdoptionState(id, {
+                skipEnsureTable: true,
+              });
             } catch (error) {
-              console.warn(
-                "update-document: failed to read collab adoption state; preserving candidate in History",
-                error,
-              );
-              await preserveUnmergedContent(
-                authoredCandidateContent ?? content,
-                "provenance",
-              );
-              return;
+              if (error instanceof CollabStateMalformedError) {
+                console.warn(
+                  "update-document: malformed collab adoption state; preserving candidate in History",
+                  error,
+                );
+                await preserveUnmergedContent(
+                  authoredCandidateContent ?? content,
+                  "provenance",
+                );
+                return;
+              }
+              throw error;
             }
           }
           let effectiveAuthoredBase = authoredBase;

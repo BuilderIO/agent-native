@@ -1,4 +1,5 @@
 export {
+  ensureTable as ensureCollabDocsTable,
   loadYDocState,
   loadYDocVersion,
   loadYDocUpdatedAt,

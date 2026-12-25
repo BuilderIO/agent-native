@@ -7,8 +7,7 @@ import {
   loadYDocUpdatedAt,
   uint8ArrayToBase64,
 } from "@agent-native/core/collab";
-import DiffMatchPatch, { DIFF_DELETE } from "diff-match-patch";
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import * as Y from "yjs";
 import { z } from "zod";
 
@@ -25,7 +24,6 @@ import { canonicalizeNfm } from "../shared/nfm.js";
 import { isSoftDeletedDatabaseDocument } from "./_database-utils.js";
 import { resolveDocumentAccess } from "./_document-access.js";
 
-const BROWSER_SAVE_CLOCK_SKEW_MS = 5_000;
 const ACTIVE_TYPING_RECENCY_MS = 10_000;
 const EXPLICIT_RESTORE_OPERATIONS = new Set([
   "restore-document-version",
@@ -75,18 +73,31 @@ function materializeDocCopy(source: Y.Doc) {
   }
 }
 
+function extractFallbackPlainText(source: Y.Doc): string {
+  const parts: string[] = [];
+  const walk = (node: unknown) => {
+    if (node instanceof Y.XmlText) {
+      const text = node.toString();
+      if (text) parts.push(text);
+      return;
+    }
+    if (node instanceof Y.XmlElement || node instanceof Y.XmlFragment) {
+      for (let i = 0; i < node.length; i += 1) {
+        walk(node.get(i));
+      }
+      if (node instanceof Y.XmlElement && parts.length > 0) {
+        parts.push("\n");
+      }
+    }
+  };
+  walk(source.getXmlFragment("default"));
+  return parts.join("").trim();
+}
+
 function parseTimestampMs(raw: string | null | undefined): number | null {
   if (!raw) return null;
   const parsed = Date.parse(raw);
   return Number.isFinite(parsed) ? parsed : null;
-}
-
-function onlyAddsText(fromMarkdown: string, toMarkdown: string): boolean {
-  const fromCanon = canonicalizeNfm(fromMarkdown);
-  const toCanon = canonicalizeNfm(toMarkdown);
-  if (fromCanon === toCanon) return true;
-  const diffs = new DiffMatchPatch().diff_main(fromCanon, toCanon);
-  return diffs.every(([op]) => op !== DIFF_DELETE);
 }
 
 function liveMatchesSaved(live: LiveBody, expected: string): boolean {
@@ -95,42 +106,15 @@ function liveMatchesSaved(live: LiveBody, expected: string): boolean {
   return parity === "match" || parity === "equivalent";
 }
 
-function savedHoldsSomethingLiveLacks(args: {
-  liveBefore: LiveBody;
-  currentSavedBody: string;
-  adoptedBody: string | null;
-  previousSavedBody: string | null;
-  bodyRevision: number;
-}): boolean {
-  if (args.liveBefore.kind !== "body") return true;
-  if (liveMatchesSaved(args.liveBefore, args.currentSavedBody)) return false;
-  if (args.adoptedBody !== null) {
-    return !bodyHoldsChanges(
-      args.adoptedBody,
-      args.liveBefore.markdown,
-      args.currentSavedBody,
-    );
-  }
-  if (args.previousSavedBody !== null) {
-    return !bodyHoldsChanges(
-      args.previousSavedBody,
-      args.liveBefore.markdown,
-      args.currentSavedBody,
-    );
-  }
-  if (args.bodyRevision === 0 && args.currentSavedBody.trim() === "") {
-    return false;
-  }
-  return !onlyAddsText(args.currentSavedBody, args.liveBefore.markdown);
-}
-
 interface BodyCreationMetadata {
   groupId: string | null;
   groupKind: string | null;
   actorKind: string | null;
   operation: string | null;
   createdAt: string;
+  isCleanOwnBrowserSave: boolean;
   previousSavedBody: string | null;
+  verifiedBase: { revision: string; body: string } | null;
 }
 
 async function readBodyCreationMetadata(args: {
@@ -140,28 +124,44 @@ async function readBodyCreationMetadata(args: {
   currentSavedBody: string;
 }): Promise<BodyCreationMetadata | null> {
   const db = getDb();
-  const creatingRows = await db
-    .select({
-      groupId: schema.documentVersions.groupId,
-      groupKind: schema.documentVersions.groupKind,
-      actorKind: schema.documentVersions.actorKind,
-      operation: schema.documentVersions.operation,
-      createdAt: schema.documentVersions.createdAt,
-    })
-    .from(schema.documentVersions)
-    .where(
-      and(
-        eq(schema.documentVersions.ownerEmail, args.ownerEmail),
-        eq(schema.documentVersions.documentId, args.documentId),
-        eq(schema.documentVersions.bodyRevision, args.bodyRevision),
-        eq(schema.documentVersions.checkpointKind, "after"),
-      ),
-    )
-    .orderBy(
-      asc(schema.documentVersions.createdAt),
-      asc(schema.documentVersions.id),
-    )
-    .limit(1);
+  const [creatingRows, intentRows] = await Promise.all([
+    db
+      .select({
+        groupId: schema.documentVersions.groupId,
+        groupKind: schema.documentVersions.groupKind,
+        actorKind: schema.documentVersions.actorKind,
+        operation: schema.documentVersions.operation,
+        createdAt: schema.documentVersions.createdAt,
+      })
+      .from(schema.documentVersions)
+      .where(
+        and(
+          eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+          eq(schema.documentVersions.documentId, args.documentId),
+          eq(schema.documentVersions.bodyRevision, args.bodyRevision),
+          eq(schema.documentVersions.checkpointKind, "after"),
+        ),
+      )
+      .orderBy(
+        asc(schema.documentVersions.createdAt),
+        asc(schema.documentVersions.id),
+      )
+      .limit(1),
+    db
+      .select({
+        writerId: schema.documentBodyIntents.writerId,
+        authoredBaseRevision: schema.documentBodyIntents.authoredBaseRevision,
+      })
+      .from(schema.documentBodyIntents)
+      .where(
+        and(
+          eq(schema.documentBodyIntents.ownerEmail, args.ownerEmail),
+          eq(schema.documentBodyIntents.documentId, args.documentId),
+          eq(schema.documentBodyIntents.committedRevision, args.bodyRevision),
+        ),
+      )
+      .limit(4),
+  ]);
 
   let creating = creatingRows.length > 0 ? creatingRows[0] : undefined;
   if (!creating) {
@@ -198,10 +198,22 @@ async function readBodyCreationMetadata(args: {
   }
   if (!creating) return null;
 
+  const browserIntent = intentRows.find((r) =>
+    r.writerId.startsWith("browser:"),
+  );
+  const isCleanOwnBrowserSave =
+    creating.groupKind === "human_session" &&
+    browserIntent !== undefined &&
+    browserIntent.authoredBaseRevision === args.bodyRevision - 1;
+
   let previousSavedBody: string | null = null;
+  let previousSavedRevNum: number | null = null;
   if (creating.groupId) {
     const beforeRows = await db
-      .select({ content: schema.documentVersions.content })
+      .select({
+        content: schema.documentVersions.content,
+        bodyRevision: schema.documentVersions.bodyRevision,
+      })
       .from(schema.documentVersions)
       .where(
         and(
@@ -216,19 +228,25 @@ async function readBodyCreationMetadata(args: {
         desc(schema.documentVersions.id),
       )
       .limit(1);
-    if (beforeRows.length > 0) {
-      previousSavedBody = beforeRows[0].content;
+    const beforeRow = beforeRows.at(0);
+    if (beforeRow) {
+      previousSavedBody = beforeRow.content;
+      previousSavedRevNum = beforeRow.bodyRevision;
     }
   }
   if (previousSavedBody === null && args.bodyRevision > 0) {
     const prevRevRows = await db
-      .select({ content: schema.documentVersions.content })
+      .select({
+        content: schema.documentVersions.content,
+        bodyRevision: schema.documentVersions.bodyRevision,
+      })
       .from(schema.documentVersions)
       .where(
         and(
           eq(schema.documentVersions.ownerEmail, args.ownerEmail),
           eq(schema.documentVersions.documentId, args.documentId),
           eq(schema.documentVersions.bodyRevision, args.bodyRevision - 1),
+          inArray(schema.documentVersions.checkpointKind, ["before", "after"]),
         ),
       )
       .orderBy(
@@ -236,8 +254,66 @@ async function readBodyCreationMetadata(args: {
         asc(schema.documentVersions.id),
       )
       .limit(1);
-    if (prevRevRows.length > 0) {
-      previousSavedBody = prevRevRows[0].content;
+    const prevRevRow = prevRevRows.at(0);
+    if (prevRevRow) {
+      previousSavedBody = prevRevRow.content;
+      previousSavedRevNum = prevRevRow.bodyRevision;
+    }
+  }
+
+  let verifiedBase: { revision: string; body: string } | null = null;
+  const targetBaseRevNum =
+    browserIntent !== undefined &&
+    browserIntent.authoredBaseRevision < args.bodyRevision
+      ? browserIntent.authoredBaseRevision
+      : previousSavedRevNum !== null && previousSavedRevNum < args.bodyRevision
+        ? previousSavedRevNum
+        : args.bodyRevision > 0
+          ? args.bodyRevision - 1
+          : null;
+
+  if (targetBaseRevNum !== null && targetBaseRevNum >= 0) {
+    if (
+      previousSavedBody !== null &&
+      previousSavedRevNum === targetBaseRevNum
+    ) {
+      verifiedBase = {
+        revision: documentRevisionToken(targetBaseRevNum, previousSavedBody),
+        body: previousSavedBody,
+      };
+    } else {
+      const baseRows = await db
+        .select({
+          content: schema.documentVersions.content,
+          bodyRevision: schema.documentVersions.bodyRevision,
+        })
+        .from(schema.documentVersions)
+        .where(
+          and(
+            eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+            eq(schema.documentVersions.documentId, args.documentId),
+            eq(schema.documentVersions.bodyRevision, targetBaseRevNum),
+            inArray(schema.documentVersions.checkpointKind, [
+              "before",
+              "after",
+            ]),
+          ),
+        )
+        .orderBy(
+          asc(schema.documentVersions.createdAt),
+          asc(schema.documentVersions.id),
+        )
+        .limit(1);
+      const baseRow = baseRows.at(0);
+      if (baseRow && baseRow.bodyRevision !== null) {
+        verifiedBase = {
+          revision: documentRevisionToken(
+            baseRow.bodyRevision,
+            baseRow.content,
+          ),
+          body: baseRow.content,
+        };
+      }
     }
   }
 
@@ -247,7 +323,9 @@ async function readBodyCreationMetadata(args: {
     actorKind: creating.actorKind,
     operation: creating.operation,
     createdAt: creating.createdAt,
+    isCleanOwnBrowserSave,
     previousSavedBody,
+    verifiedBase,
   };
 }
 
@@ -257,6 +335,7 @@ async function preserveLiveTextBeforeAdopt(args: {
   title: string;
   liveMarkdown: string;
 }): Promise<boolean> {
+  if (args.liveMarkdown.trim().length === 0) return false;
   const db = getDb();
   const recent = await db
     .select({ content: schema.documentVersions.content })
@@ -339,8 +418,6 @@ export default defineAction({
         statusCode: 403,
       });
     }
-    // A live-copy page's saved body is written through its live doc, so
-    // there is never an outside snapshot to take in.
     if (await isLiveBodyWriterPage(id)) {
       throw Object.assign(
         new Error("This page's body is already its live document."),
@@ -354,8 +431,6 @@ export default defineAction({
       base64ToUint8Array(adoptionUpdateBase64),
       revision,
       {
-        // Checked under the doc lock: a body saved since the editor read this
-        // revision would be reverted by adopting it.
         isCurrent: async () => {
           const current = await resolveDocumentAccess(id);
           return (
@@ -366,8 +441,6 @@ export default defineAction({
             ) === revision
           );
         },
-        // Read before the lock; `isCurrent` refuses the adoption unless the
-        // saved body is still this one.
         body:
           documentRevisionToken(access.resource.bodyRevision, savedBody) ===
           revision
@@ -379,8 +452,9 @@ export default defineAction({
           adoptedRevision,
           adoptedBody,
           isEmptyLiveDoc,
+          hasPriorWrites,
         }) => {
-          if (isEmptyLiveDoc) {
+          if (isEmptyLiveDoc && !hasPriorWrites) {
             decisionReason = "empty_live_doc";
             return "allow";
           }
@@ -407,9 +481,6 @@ export default defineAction({
             return "allow";
           }
 
-          // Rule (a): With a known adopted base, allow immediately whenever the
-          // proposal keeps every change the live copy made since that base —
-          // regardless of author or timing.
           if (
             adoptedBody !== null &&
             liveBefore.kind === "body" &&
@@ -428,21 +499,6 @@ export default defineAction({
             }
           }
 
-          // Rule (b): With no marker yet, allow immediately when going from the
-          // live copy to the proposal only adds text.
-          if (
-            adoptedRevision === null &&
-            liveBefore.kind === "body" &&
-            liveAfter.kind === "body" &&
-            onlyAddsText(liveBefore.markdown, liveAfter.markdown)
-          ) {
-            decisionReason = "no_marker_additive_proposal";
-            return "allow";
-          }
-
-          // Rule (c) & (d): Live text would be lost (or live/proposal cannot be
-          // read cleanly). Use the body's creating author/time to decide, and
-          // mark every refusal where the saved body holds something live lacks.
           const [bodyMeta, collabTime] = await Promise.all([
             readBodyCreationMetadata({
               ownerEmail: doc.ownerEmail,
@@ -453,23 +509,6 @@ export default defineAction({
             loadYDocUpdatedAt(id),
           ]);
           const previousSavedBody = bodyMeta?.previousSavedBody ?? null;
-          const refuseDecision = (reason: string) => {
-            decisionReason = reason;
-            return savedHoldsSomethingLiveLacks({
-              liveBefore,
-              currentSavedBody,
-              adoptedBody,
-              previousSavedBody,
-              bodyRevision: doc.bodyRevision,
-            })
-              ? ("refuse-and-mark" as const)
-              : ("stale" as const);
-          };
-
-          if (doc.bodyRevision === 0) {
-            return refuseDecision("body0_nonempty_live");
-          }
-
           const collabUpdatedAtMs = parseTimestampMs(collabTime?.updatedAt);
           const dbNowMs = parseTimestampMs(collabTime?.dbNow);
           const bodySavedAtMs = parseTimestampMs(
@@ -488,76 +527,102 @@ export default defineAction({
             bodyMeta.operation !== null &&
             EXPLICIT_RESTORE_OPERATIONS.has(bodyMeta.operation);
 
-          if (bodyMeta?.groupKind === "human_session") {
-            const nearOrAfterSave =
-              collabUpdatedAtMs !== null &&
-              bodySavedAtMs !== null &&
-              collabUpdatedAtMs >= bodySavedAtMs - BROWSER_SAVE_CLOCK_SKEW_MS;
-            if (nearOrAfterSave || collabRecentlyEdited) {
-              return refuseDecision("browser_save_live_active");
-            }
+          if (doc.bodyRevision === 0) {
+            decisionReason = "body0_nonempty_live";
+            return "stale";
           }
 
-          // When no marker exists yet and the live copy still exactly equals
-          // the body from right before this outside edit, there is no unsaved
-          // typing to lose (including when an agent clears or deletes text).
+          if (bodyMeta?.isCleanOwnBrowserSave) {
+            decisionReason = "browser_save_live_active";
+            return "stale";
+          }
+
           if (
             adoptedRevision === null &&
-            previousSavedBody !== null &&
-            liveMatchesSaved(liveBefore, previousSavedBody)
+            ((previousSavedBody !== null &&
+              liveMatchesSaved(liveBefore, previousSavedBody)) ||
+              (bodyMeta?.verifiedBase != null &&
+                liveMatchesSaved(liveBefore, bodyMeta.verifiedBase.body)))
           ) {
             decisionReason = "no_marker_live_matches_previous";
             return "allow";
           }
 
-          if (currentSavedBody.trim() === "") {
-            if (
-              collabYoungerThanSave ||
-              (!isExplicitRestore && collabRecentlyEdited)
-            ) {
-              return refuseDecision("empty_snapshot_live_active");
-            }
-            if (
-              liveBefore.kind === "body" &&
-              liveBefore.markdown.trim().length > 0
-            ) {
+          const backupLiveBeforeAllow = async () => {
+            const textToBackup =
+              liveBefore.kind === "body"
+                ? liveBefore.markdown
+                : extractFallbackPlainText(committed);
+            if (textToBackup.trim().length > 0) {
               await preserveLiveTextBeforeAdopt({
                 ownerEmail: doc.ownerEmail,
                 documentId: id,
                 title: doc.title,
-                liveMarkdown: liveBefore.markdown,
+                liveMarkdown: textToBackup,
               });
             }
-            decisionReason = "empty_snapshot_outside_clear";
+          };
+
+          const refuseWithVerifiedBase = (reason: string) => {
+            decisionReason = reason;
+            if (
+              adoptedBody !== null &&
+              liveBefore.kind === "body" &&
+              bodyHoldsChanges(
+                adoptedBody,
+                liveBefore.markdown,
+                currentSavedBody,
+              )
+            ) {
+              return "stale" as const;
+            }
+            return {
+              decision: "refuse-and-mark" as const,
+              stampBase:
+                adoptedRevision === null
+                  ? (bodyMeta?.verifiedBase ?? null)
+                  : null,
+            };
+          };
+
+          if (isExplicitRestore) {
+            if (collabYoungerThanSave && collabRecentlyEdited) {
+              return refuseWithVerifiedBase("restore_live_active");
+            }
+            await backupLiveBeforeAllow();
+            decisionReason = "explicit_restore_with_backup";
             return "allow";
           }
 
-          if (
-            collabYoungerThanSave ||
-            (!isExplicitRestore && collabRecentlyEdited)
-          ) {
-            return refuseDecision(
+          // Release invariant: when a base is known or can be verified in History,
+          // NEVER overwrite a live copy that is younger than the save (even >10 s
+          // later); stamping the verified base at refusal lets the next save merge
+          // base + live + outside edit cleanly. Only when NO base can be verified
+          // (old page without History) does the 10 s idle window allow adopting
+          // with a History backup first so the page never gets stuck.
+          const hasVerifiedBase =
+            adoptedRevision !== null || bodyMeta?.verifiedBase != null;
+          const mustRefuseForLive = hasVerifiedBase
+            ? collabYoungerThanSave || collabRecentlyEdited
+            : collabRecentlyEdited;
+          if (mustRefuseForLive) {
+            if (currentSavedBody.trim() === "") {
+              return refuseWithVerifiedBase("empty_snapshot_live_active");
+            }
+            return refuseWithVerifiedBase(
               adoptedRevision === null
                 ? "live_newer_no_marker"
                 : "blind_overwrite_active_live",
             );
           }
 
-          if (
-            liveBefore.kind === "body" &&
-            liveBefore.markdown.trim().length > 0
-          ) {
-            await preserveLiveTextBeforeAdopt({
-              ownerEmail: doc.ownerEmail,
-              documentId: id,
-              title: doc.title,
-              liveMarkdown: liveBefore.markdown,
-            });
-          }
+          await backupLiveBeforeAllow();
           decisionReason =
-            adoptedRevision === null
-              ? "no_marker_outside_edit"
-              : "marker_overwrite_with_backup";
+            currentSavedBody.trim() === ""
+              ? "empty_snapshot_outside_clear"
+              : adoptedRevision === null
+                ? "no_marker_outside_edit"
+                : "marker_overwrite_with_backup";
           return "allow";
         },
       },

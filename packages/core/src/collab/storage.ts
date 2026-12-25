@@ -1,4 +1,8 @@
-import { getDbExec, type DbExec } from "../db/client.js";
+import {
+  getDbExec,
+  getEnclosingTransactionDbExec,
+  type DbExec,
+} from "../db/client.js";
 import { ensureTableExists, ensureColumnExists } from "../db/ddl-guard.js";
 import { defineStore } from "../db/store-registry.js";
 
@@ -62,9 +66,14 @@ export async function loadYDocUpdatedAt(
 
 export async function loadYDocRecord(
   docId: string,
+  options?: { skipEnsureTable?: boolean },
 ): Promise<YDocStateRecord | null> {
-  await ensureTable();
-  return loadYDocRecordWithClient(getDbExec(), docId);
+  if (!options?.skipEnsureTable) {
+    await ensureTable();
+  }
+  const client =
+    getEnclosingTransactionDbExec({ allowUnscoped: true }) ?? getDbExec();
+  return loadYDocRecordWithClient(client, docId);
 }
 
 export async function loadYDocRecordWithClient(
@@ -258,6 +267,7 @@ export async function trySaveYDocState(
   state: Uint8Array,
   textSnapshot: string,
   expectedVersion: number | null,
+  options?: { preserveUpdatedAt?: boolean },
 ): Promise<boolean> {
   await ensureTable();
   return trySaveYDocStateWithClient(
@@ -266,6 +276,8 @@ export async function trySaveYDocState(
     state,
     textSnapshot,
     expectedVersion,
+    undefined,
+    options,
   );
 }
 
@@ -277,6 +289,7 @@ export async function trySaveYDocStateWithClient(
   expectedVersion: number | null,
   /** Also requires the stored text to have this digest; see `YDocStamp`. */
   expectedDigest?: string,
+  options?: { preserveUpdatedAt?: boolean },
 ): Promise<boolean> {
   const b64 = uint8ArrayToBase64(state);
   const nowExpr = "NOW()::text";
@@ -288,14 +301,17 @@ export async function trySaveYDocStateWithClient(
     return result.rowsAffected > 0;
   }
 
+  const updatedAtClause = options?.preserveUpdatedAt
+    ? ""
+    : `, updated_at = ${nowExpr}`;
   const result = await client.execute(
     expectedDigest === undefined
       ? {
-          sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1, updated_at = ${nowExpr} WHERE doc_id = ? AND version = ?`,
+          sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1${updatedAtClause} WHERE doc_id = ? AND version = ?`,
           args: [b64, textSnapshot, docId, expectedVersion],
         }
       : {
-          sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1, updated_at = ${nowExpr} WHERE doc_id = ? AND version = ? AND ${STATE_DIGEST_SQL} = ?`,
+          sql: `UPDATE _collab_docs SET yjs_state = ?, text_snapshot = ?, version = version + 1${updatedAtClause} WHERE doc_id = ? AND version = ? AND ${STATE_DIGEST_SQL} = ?`,
           args: [b64, textSnapshot, docId, expectedVersion, expectedDigest],
         },
   );

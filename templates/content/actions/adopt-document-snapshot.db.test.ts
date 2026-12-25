@@ -1284,49 +1284,28 @@ describe("adopt-document-snapshot", () => {
   it("Rule (d): clean browser save whose text live already holds is NOT marked refused, so A's next save succeeds cleanly", async () => {
     const r0Body = "Start paragraph.";
     const r1Body = "Start paragraph. A1";
-    const t0 = new Date(Date.now() - 2_000).toISOString();
-    const t1 = new Date(Date.now() - 1_000).toISOString();
     await getDb()
       .update(schema.documents)
-      .set({ content: r1Body, bodyRevision: 1, updatedAt: t1 })
+      .set({ content: r0Body, bodyRevision: 0 })
       .where(eq(schema.documents.id, DOCUMENT_ID));
-    const grp = `grp-clean-${testRun}`;
-    await getDb()
-      .insert(schema.documentVersions)
-      .values([
+    const rev0 = await currentRevision();
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
         {
-          id: `ver-before-${testRun}`,
-          ownerEmail: OWNER,
-          documentId: DOCUMENT_ID,
-          title: "Page",
-          content: r0Body,
-          bodyRevision: 0,
-          groupId: grp,
-          groupKind: "human_session",
-          actorKind: "human",
-          origin: "frontend",
-          operation: "update-document",
-          checkpointKind: "before",
-          createdAt: t0,
-          updatedAt: t0,
-        },
-        {
-          id: `ver-after-${testRun}`,
-          ownerEmail: OWNER,
-          documentId: DOCUMENT_ID,
-          title: "Page",
+          id: DOCUMENT_ID,
           content: r1Body,
-          bodyRevision: 1,
-          groupId: grp,
-          groupKind: "human_session",
-          actorKind: "human",
-          origin: "frontend",
-          operation: "update-document",
-          checkpointKind: "after",
-          createdAt: t1,
-          updatedAt: t1,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: r0Body,
+          authoredCandidateContent: r1Body,
+          editorSessionId: "tab-a-clean",
+          editorEditGeneration: 1,
+          historySessionId: "hist-clean",
+          browserSaveAttemptId: "attempt-clean-1",
         },
-      ]);
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
     // Live already holds A1 + newer unsaved A2 (no marker yet).
     const liveA1A2 = await seedRawCollabState(
       ["Start paragraph. A1 A2"],
@@ -1374,25 +1353,33 @@ describe("adopt-document-snapshot", () => {
     expect(docRow.content).toBe("Start paragraph. A1 A2");
   });
 
-  it("Astra C.3: fails closed into History when collab adoption state cannot be read during a frontend save", async () => {
+  it("Astra C.3 & 4a: malformed collab state preserves into History, while a DB read error fails cleanly so the transaction rolls back", async () => {
     const rev0 = await currentRevision();
-    const spy = vi
+
+    // Case 1: malformed Yjs state (CollabStateMalformedError) preserves candidate into History.
+    const spyMalformed = vi
       .spyOn(collab, "readSnapshotAdoptionState")
-      .mockRejectedValueOnce(new Error("collab read unavailable"));
+      .mockRejectedValueOnce(
+        new collab.CollabStateMalformedError(
+          DOCUMENT_ID,
+          "yjs",
+          "corrupt yjs payload",
+        ),
+      );
     try {
       const saveRes = (await runWithRequestContext({ userEmail: OWNER }, () =>
         updateDocument.run(
           {
             id: DOCUMENT_ID,
-            content: "Outside paragraph. Unprotected edit.",
+            content: "Outside paragraph. Malformed edit.",
             baseRevision: rev0,
             authoredBaseRevision: rev0,
             authoredBaseContent: "Outside paragraph.",
-            authoredCandidateContent: "Outside paragraph. Unprotected edit.",
-            editorSessionId: "tab-c3",
+            authoredCandidateContent: "Outside paragraph. Malformed edit.",
+            editorSessionId: "tab-c3-malformed",
             editorEditGeneration: 1,
-            historySessionId: "hist-c3",
-            browserSaveAttemptId: "attempt-c3",
+            historySessionId: "hist-c3-malformed",
+            browserSaveAttemptId: "attempt-c3-malformed",
           },
           { caller: "frontend", userEmail: OWNER } as never,
         ),
@@ -1407,11 +1394,45 @@ describe("adopt-document-snapshot", () => {
         .select()
         .from(schema.documentVersions)
         .where(eq(schema.documentVersions.documentId, DOCUMENT_ID));
-      expect(
-        versions.some((v) => v.content.includes("Unprotected edit.")),
-      ).toBe(true);
+      expect(versions.some((v) => v.content.includes("Malformed edit."))).toBe(
+        true,
+      );
     } finally {
-      spy.mockRestore();
+      spyMalformed.mockRestore();
+    }
+
+    // Case 2: real DB read error rethrows cleanly (never hits 25P02 inside catch)
+    // and leaves SQL untouched so the browser keeps its draft and retries.
+    const spyDbErr = vi
+      .spyOn(collab, "readSnapshotAdoptionState")
+      .mockRejectedValueOnce(new Error("simulated db read failure"));
+    try {
+      await expect(
+        runWithRequestContext({ userEmail: OWNER }, () =>
+          updateDocument.run(
+            {
+              id: DOCUMENT_ID,
+              content: "Outside paragraph. Db error edit.",
+              baseRevision: rev0,
+              authoredBaseRevision: rev0,
+              authoredBaseContent: "Outside paragraph.",
+              authoredCandidateContent: "Outside paragraph. Db error edit.",
+              editorSessionId: "tab-c3-dberr",
+              editorEditGeneration: 1,
+              historySessionId: "hist-c3-dberr",
+              browserSaveAttemptId: "attempt-c3-dberr",
+            },
+            { caller: "frontend", userEmail: OWNER } as never,
+          ),
+        ),
+      ).rejects.toThrow("simulated db read failure");
+      const [docRow] = await getDb()
+        .select()
+        .from(schema.documents)
+        .where(eq(schema.documents.id, DOCUMENT_ID));
+      expect(docRow.content).toBe("Outside paragraph.");
+    } finally {
+      spyDbErr.mockRestore();
     }
   });
 });
