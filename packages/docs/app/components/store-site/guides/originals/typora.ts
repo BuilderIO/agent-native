@@ -27,11 +27,11 @@ export const typora: OriginalGuide = {
     },
   ],
   choices: [
-    [
-      "Obsidian",
-      "https://obsidian.md/",
-      "for linked notes, if open source doesn’t matter to you",
-    ],
+    {
+      name: "Obsidian",
+      href: "https://obsidian.md/",
+      fit: "for linked notes, if open source doesn’t matter to you",
+    },
   ],
   guideLink: "See Typora alternatives",
   studies: [],

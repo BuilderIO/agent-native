@@ -20,21 +20,21 @@ export const googleCalendar: OriginalGuide = {
   plans:
     "Google Calendar is free with a Google account and includes one booking page checked against one calendar. Google Workspace Business Starter has the same limit, and the Frontline and Essentials plans have no booking pages. Checking several calendars, sending reminders and taking payments all come with Business Standard, at $14 per person a month billed yearly or $16.80 billed monthly. Google One Premium and Google AI Pro include the first two, but not payments. US prices, checked December 2026.",
   choices: [
-    [
-      "Proton Calendar",
-      "https://proton.me/calendar",
-      "for an encrypted calendar",
-    ],
-    [
-      "Calendly",
-      "https://calendly.com/",
-      "for booking pages that take payments",
-    ],
-    [
-      "Fantastical",
-      "https://flexibits.com/fantastical",
-      "for Google, Outlook and iCloud calendars together",
-    ],
+    {
+      name: "Proton Calendar",
+      href: "https://proton.me/calendar",
+      fit: "for an encrypted calendar",
+    },
+    {
+      name: "Calendly",
+      href: "https://calendly.com/",
+      fit: "for booking pages that take payments",
+    },
+    {
+      name: "Fantastical",
+      href: "https://flexibits.com/fantastical",
+      fit: "for Google, Outlook and iCloud calendars together",
+    },
   ],
   guideLink: "See free Google Calendar alternatives",
   studies: [],

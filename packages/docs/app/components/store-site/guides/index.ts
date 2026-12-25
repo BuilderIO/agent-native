@@ -3,6 +3,7 @@ import type {
   AlternativesGuide,
   AppGuide,
   OriginalGuide,
+  OutsideChoice,
   StoryStudy,
   Study,
 } from "./types";
@@ -30,6 +31,20 @@ export function outsideApp(name: string) {
     .flatMap(({ outside = [] }) => outside)
     .find((app) => app.name === name);
 }
+
+// Both only appear in the English editorial edition.
+export const choiceDetails = ({
+  name,
+  compared,
+  free,
+  tested,
+}: OutsideChoice) =>
+  [compared, free, tested === false && `We haven’t tested ${name}.`]
+    .filter(Boolean)
+    .join(" ");
+
+export const choiceSource = ({ source, checked }: OutsideChoice) =>
+  [source?.[0], checked && `checked ${checked}`].filter(Boolean).join(", ");
 
 /** App ids by guide, for the pages whose scores change the guide’s own order. */
 export type PageOrders = Partial<Record<string, readonly string[]>>;

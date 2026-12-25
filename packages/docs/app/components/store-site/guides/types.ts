@@ -86,6 +86,24 @@ export type PerformanceText = {
   shortLabels?: Record<string, string>;
 };
 
+/** An app we name beside the graded ones. It never gets a grade, a rank or a Get button. */
+export type OutsideChoice = {
+  name: string;
+  /** The maker's own page. */
+  href: string;
+  /** Who it suits, as the end of a sentence that starts with the name. */
+  fit: string;
+  /** How it differs from the apps we graded. */
+  compared?: string;
+  /** What the free version includes and where it stops. */
+  free?: string;
+  source?: [label: string, href: string];
+  /** When we read the source, such as "December 2026". */
+  checked?: string;
+  /** False adds “We haven’t tested …”. */
+  tested?: boolean;
+};
+
 /** Results that compare products live here once. Every guide reads them. */
 export type OriginalGuide = {
   slug: string;
@@ -100,7 +118,7 @@ export type OriginalGuide = {
   /** What the original costs and what its plan includes. */
   plans: string;
   /** Good options outside this Store: name, link, who it suits. */
-  choices: [name: string, href: string, fit: string][];
+  choices: OutsideChoice[];
   /** Label for links to the alternatives page. */
   guideLink: string;
   performance?: PerformanceText & { summary: string };

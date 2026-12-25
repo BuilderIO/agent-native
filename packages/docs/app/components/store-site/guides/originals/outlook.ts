@@ -17,16 +17,16 @@ export const outlook: OriginalGuide = {
   plans:
     "Outlook for Mac is free for personal use. Microsoft offers ad-free email for a fee. Microsoft 365 Personal includes Word and Excel and costs $9.99 a month or $99.99 a year in the US. Prices checked December 2026.",
   choices: [
-    [
-      "eM Client",
-      "https://www.emclient.com/",
-      "for mail and calendar with its own phone apps",
-    ],
-    [
-      "Zoho Mail",
-      "https://www.zoho.com/mail/",
-      "for moving a small company’s mail off Microsoft",
-    ],
+    {
+      name: "eM Client",
+      href: "https://www.emclient.com/",
+      fit: "for mail and calendar with its own phone apps",
+    },
+    {
+      name: "Zoho Mail",
+      href: "https://www.zoho.com/mail/",
+      fit: "for moving a small company’s mail off Microsoft",
+    },
   ],
   guideLink: "See free Outlook alternatives",
   studies: [],

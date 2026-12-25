@@ -23,16 +23,16 @@ export const warp: OriginalGuide = {
   plans:
     "Warp’s terminal is free. The Build plan, with AI use included, costs $20 a month or $18 a month paid yearly. Checked December 2026.",
   choices: [
-    [
-      "kitty",
-      "https://sw.kovidgoyal.net/kitty/",
-      "for people who live in the terminal on Mac or Linux",
-    ],
-    [
-      "WezTerm",
-      "https://wezterm.org/",
-      "for one terminal across Mac, Linux and Windows",
-    ],
+    {
+      name: "kitty",
+      href: "https://sw.kovidgoyal.net/kitty/",
+      fit: "for people who live in the terminal on Mac or Linux",
+    },
+    {
+      name: "WezTerm",
+      href: "https://wezterm.org/",
+      fit: "for one terminal across Mac, Linux and Windows",
+    },
   ],
   guideLink: "See Warp alternatives",
   performance: terminalPerformance,

@@ -24,11 +24,11 @@ export const notion: OriginalGuide = {
     },
   ],
   choices: [
-    [
-      "Obsidian",
-      "https://obsidian.md/",
-      "for linked notes in Markdown files, if open source doesn’t matter to you",
-    ],
+    {
+      name: "Obsidian",
+      href: "https://obsidian.md/",
+      fit: "for linked notes in Markdown files, if open source doesn’t matter to you",
+    },
   ],
   guideLink: "See Notion alternatives",
   studies: [],
