@@ -12,6 +12,97 @@ import { StoreVideo } from "./store-video";
 
 export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
 
+/**
+ * Captions that must stay visible beside their picture: edition or build
+ * lines, misleading-without-a-line pictures, demo-data lines, trademark
+ * sentences and the altered-picture line (gallery audit, 2026-12-24).
+ * Licence lines that lived only in a caption now live in `credit` instead.
+ * Every other caption leaves the visible page and stays offstage below.
+ */
+const visibleCaptions = new Set([
+  "ableton-live-main",
+  "agent-openslide",
+  "audio-filmcraft",
+  "bear-midjourney",
+  "calendar-focus-blocks-agent-native-calendar",
+  "calendar-thunderbird",
+  "camera-baking-texturecraft",
+  "camera-render-texturecraft",
+  "camera-texturecraft",
+  "cap-editor",
+  "captions-filmcraft",
+  "castle-midjourney",
+  "chart-tableplus",
+  "clips-copy-chapters",
+  "clips-loop-selection",
+  "clips-recording",
+  "code-server-vertical-tabs-detail",
+  "codex-change",
+  "codex-session",
+  "coast-walk-comment",
+  "color-filmcraft",
+  "comfyui-butterfly-2",
+  "compare-lightcraft",
+  "cover-pdfcraft",
+  "dashboard-posthog",
+  "dashboard-umami",
+  "document-pdfcraft",
+  "dropbox-files",
+  "edit-pdfcraft",
+  "emdash-tasks",
+  "figcraft-resize-clip",
+  "figcraft-sun-clip",
+  "form-onlyoffice",
+  "funnel-posthog",
+  "funnel-umami",
+  "google-calendar-conflict-check-by-google",
+  "hermes-agent-routine",
+  "hermes-agent-suppliers",
+  "iterm2-command",
+  "kettle-invokeai",
+  "local-gridcraft",
+  "mail-priority-inbox",
+  "mail-thunderbird",
+  "mail-unanswered-questions",
+  "mailcraft-calendar-week",
+  "mailcraft-import-pst",
+  "mailcraft-inbox",
+  "main-filmcraft",
+  "mountain-weather-openpencil",
+  "musescore-page-turns",
+  "open-webui",
+  "openclaw-chat",
+  "openclaw-trip",
+  "organize-pdfcraft",
+  "page-affine",
+  "page-scribus",
+  "page-turns-musescore",
+  "photocraft-cutout-box",
+  "pivot-gridcraft",
+  "share-nextcloud",
+  "sheet-freecad",
+  "sibelius-ultimate-main",
+  "sources-umami",
+  "squoosh-clip",
+  "tame-sibilance-audacity",
+  "tile-graph-materialcraft",
+  "tile-render-materialcraft",
+  "unanswered-questions-agent-native-mail",
+  "vertical-filmcraft",
+  "wiring-solidworks",
+  "office-univer",
+  "working-together-google-docs",
+  "workspace-texturecraft",
+]);
+
+function captionBasename(src: string) {
+  return src
+    .split("?")[0]
+    .split("/")
+    .at(-1)
+    ?.replace(/\.(webp|png|jpe?g|mp4)$/, "");
+}
+
 export function InterfaceGallery({
   slides,
   name,
@@ -150,12 +241,15 @@ export function InterfaceGallery({
           (name ? " text-sm" : "")
         }
       >
-        {name && (
-          <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
-            {name}
-          </span>
-        )}
-        {slide.caption && <Highlights text={slide.caption} />}
+        {name && <span className="sr-only">{name}</span>}
+        {slide.caption &&
+          (visibleCaptions.has(captionBasename(slide.src) ?? "") ? (
+            <Highlights text={slide.caption} />
+          ) : (
+            <span className="sr-only">
+              <Highlights text={slide.caption} />
+            </span>
+          ))}
         {slide.credit && (
           <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
             <CreditLine {...slide.credit} />
