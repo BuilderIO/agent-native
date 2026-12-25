@@ -23,7 +23,7 @@ export const zed: AppGuide = {
       "**People say it feels light.** Some who switched from VS Code praise Zed’s speed.",
     ],
     bad: [
-      "**Extensions can’t add everything they do in VS Code.** Zed’s documentation lists what an extension can add, and a custom panel such as a database browser isn’t on the list.",
+      "**Check your extensions before you move.** Zed’s documented extension options don’t include custom panels such as a database browser.",
       "**There’s no full notebook editor.** Zed’s guide shows how to run code cells in an ordinary file. VS Code opens Jupyter notebooks with a free extension.",
       "**Try your project’s language tools first.** One Python developer kept going back to PyCharm. Another found VS Code handled a large TypeScript project better.",
     ],
@@ -317,7 +317,7 @@ export const zed: AppGuide = {
     "The grades compare Zed with VS Code. We used both Mac apps to edit files, run a program in the terminal, debug it, review Git changes and resolve a merge conflict. Other features come from documentation and public code. We used Cursor’s documentation, pictures and user reports for the advice on switching from Cursor. Development tracks months with a dated public release from December 2025 through November 2026. Comments on how fast Zed feels come from users.",
   method: [
     [
-      "We used AI models from Anthropic, OpenAI, Google and Meta to help prepare this review and sort the user reports. All four companies offer coding tools that compete with GitHub Copilot and Cursor.",
+      "We used AI models from Anthropic, OpenAI, Google and Meta to help prepare this review and sort user reports. Some of these companies also make competing coding tools.",
     ],
   ],
   original: "vs-code",
