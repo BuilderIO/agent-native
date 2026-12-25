@@ -16,8 +16,8 @@ export const vikunja: AppGuide = {
       "Vikunja lets a team share unlimited projects and tasks for free on its own server. **Someone has to run, update and back up that server, or you can pay €10 a month to have it hosted for a household.** Its phone apps aren’t finished yet.",
     good: [
       "**You can share with as many people as you like.** Vikunja’s guide says a project can go to a person, a team or anyone with the link, free on your own server. Todoist’s free plan stops at five personal projects, with five people in each, and five team projects.",
-      "**You can see a project four ways.** We saw the same ten tasks as a list, a board, a table and a timeline.",
-      "**One typed line can set up a whole task.** We typed “every 2 weeks” in one task and “next monday at 10:00” in another. Vikunja set the repeat on the first and the date and time on the second, and picked up the labels and the one priority we typed.",
+      "**You can see a project four ways.** The same tasks can be a list, a board, a table or a timeline.",
+      "**One typed line can set up a whole task.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat or the date. It picks up labels and a priority from the same line too.",
     ],
     bad: [
       "**Someone has to run it.** If you host Vikunja yourself, you handle updates and backups and keep the server online when people need it. If you’d rather not, Vikunja hosts it for €4 a month for one person, or €10 for a household of up to five.",
@@ -48,7 +48,7 @@ export const vikunja: AppGuide = {
   headline: "How does Vikunja compare with Todoist?",
   body: "For everyday lists, they’re close. **You type a task with its date in plain words, give it a label, and tick it off.** Vikunja’s guide says it can even use Todoist’s typing shortcuts, once you choose them in the settings. The difference is where your tasks live. Todoist keeps them in its own cloud. Vikunja keeps them on a server you or someone you trust runs, or on its paid hosting in Europe. Vikunja has desktop apps for Mac, Windows and Linux that connect to that server.",
   result:
-    "We saw the same ten tasks as a list, a board, a table and a timeline.",
+    "You can switch between a list, a board, a table and a timeline without entering the tasks again.",
   snag: "Vikunja’s phone apps aren’t finished. The Android app is a test version, and the iPhone app isn’t out yet.",
   comparison: "Features",
   tradeoff:

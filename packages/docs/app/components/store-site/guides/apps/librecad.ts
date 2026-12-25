@@ -16,12 +16,12 @@ export const librecad: AppGuide = {
     intro:
       "LibreCAD handles single-sheet 2D plans you exchange as DXF and print as a scaled PDF, with keyboard commands and snaps. The tradeoffs come when you exchange files. None of the DWGs we tried opened, and sheet layouts, units and text can change in a DXF.",
     good: [
-      "**Make a clean copy for printing.** We could hide furniture while working on the walls or keep an entire layer out of the print preview. Switching the furniture layer back on brought it straight back.",
-      "**Update a repeated symbol once.** Adding a circle to one plant in the Block List changed all three on our plan. The new outlines were still there when we reopened it.",
+      "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
+      "**You can update a repeated symbol once.** Change a shared block and every copy follows. On our plan, one edit updated all three plants, and the change was still there when we reopened it.",
       "**Make a PDF to scale.** With the drawing in millimeters and the scale set to 1:50, a known span came out at the expected length to the nearest millimeter.",
     ],
     bad: [
-      "**Get a DXF before you start.** Even two older R14 DWGs failed to open. LibreCAD offered DXF for saving our edits, so agree on that format with whoever needs the drawing back.",
+      "**Get a DXF before you start, and check what goes back.** None of the five DWGs we tried opened. LibreCAD saves your edits as DXF, but none of the 20 public drawings we tried passed our round trip with AutoCAD, though 12 looked right in both apps.",
       "**You can lose the sheets around a plan.** We saved a two-sheet drawing, closed it and opened it again. The house was there, but one empty layout had replaced the two named sheets.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
@@ -120,7 +120,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "stretch-dimensions",
       heading: "Will dimensions follow an edit?",
-      body: "It depends on what you select. Our first stretch left the old measurement in place. The next one changed it from 37 to 47, but **the upright edges of the step now sloped**. Include the points that define the dimension, then check the outline as well as the number. We didn’t establish that the measurement updates automatically.",
+      body: "**Only if you select them too.** When you stretch a part, include the points that define its dimension, or the old measurement can stay behind. Check the outline as well as the number. One of our stretches changed the measurement from 37 to 47 but left the upright edges sloped. We didn’t establish that measurements update automatically.",
       images: [
         {
           label: "LibreCAD, before stretching",
@@ -139,7 +139,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "print-a-plan",
       heading: "Can I export a floor plan to scale?",
-      body: "Yes. **Check the drawing units before you trust the preview.** A mix-up between meters and millimeters gave us a convincing preview at the wrong scale. A script confirmed the scale in our corrected PDF. We didn’t print it. On paper, choose actual size and check a known length with a ruler.\n\nFor editable sheets, keep the original. In a separate check we hid the fixtures in a two-sheet version of this plan prepared by script and saved it. A script found that Ground and Kitchen had been replaced by one empty layout.",
+      body: "Yes. **Check the drawing units before you trust the preview.** Mix up meters and millimeters and you can get a convincing preview at the wrong scale. Once we’d fixed that, the PDF came out to scale. We didn’t print it. On paper, choose actual size and check a known length with a ruler.\n\nFor editable sheets, keep the original. Saving a two-sheet version of our plan replaced both named sheets with one empty layout.",
       images: [
         {
           label: "LibreCAD, A3 print preview",

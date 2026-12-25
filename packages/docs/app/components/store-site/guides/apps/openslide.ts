@@ -27,11 +27,11 @@ export const openslide: AppGuide = {
   ],
   verdict: {
     intro:
-      "Open Slide builds new widescreen decks in the browser and comes in two distinct editions: a terminal edition whose documentation describes using your Claude Code or Codex login to draft slides, and the Agent-Native edition for editing locally by hand without an agent panel. We found no PowerPoint importer in Open Slide 2.6.0’s source code.",
+      "Open Slide is for new widescreen talks, and you’ll need to pick an edition first. **Its documentation says the terminal edition uses your Claude Code or Codex login to draft slides. The Agent-Native edition is for editing by hand, with no agent panel.** We found no PowerPoint importer in Open Slide 2.6.0’s source code, so keep PowerPoint for revising old decks.",
     good: [
-      "**Batch revisions through your existing coding agent.** Documented in the terminal version: reuse your Claude Code or Codex login and pin notes for the agent to work through together.",
-      "**Manual editing in Agent-Native.** The Agent-Native version’s code includes tools to add text boxes, shapes and new slides by hand.",
-      "**Share without requiring Open Slide.** Exports a standalone web page or a PDF (in Chrome, not Safari).",
+      "**You can revise in batches with the coding agent you already have.** Open Slide’s documentation says you can pin notes in the terminal version and have Claude Code or Codex work through them together.",
+      "**You can edit by hand in the Agent-Native version.** Its code includes tools to add text boxes, shapes and new slides.",
+      "**Your audience doesn’t need Open Slide.** You can export a standalone web page or a PDF. Make the PDF in Chrome, because Safari can’t.",
     ],
     bad: [
       "**Can’t import existing PowerPoint decks.** We found no PowerPoint importer in Open Slide 2.6.0’s source code, and it builds widescreen slides only.",
@@ -107,7 +107,7 @@ export const openslide: AppGuide = {
       kind: "images",
       id: "agent",
       heading: "Can AI build the whole deck for you?",
-      body: "Yes, in the terminal version (documented; we didn’t judge agent-generated slide quality). You describe a deck for the agent to draft slide by slide, then pin notes for revisions. **The Agent-Native edition has no agent panel**, though you can pin local comments directly to slide elements (as shown below) and save changes on your Mac. **Works well:** It reuses your existing Claude Code or Codex login with no separate AI bill. **Falls short:** An agent can only verify visual layout if it has a browser tool; without one, text can overflow a slide, so inspect every slide before presenting.",
+      body: "Yes, in the terminal version, according to its documentation. You describe a deck, the agent drafts it slide by slide, and you pin notes for revisions. It uses your existing Claude Code or Codex login, so there’s no separate AI bill. **Look at every slide before you present.** An agent can check the layout only if it has a browser tool. Without one, text can run off a slide. We haven’t judged the slides it makes.\n\nThe Agent-Native version has no agent panel, though you can pin your own comments to parts of a slide and save changes on your Mac.",
       images: [
         {
           label: "Open Slide 2.6.0 · Agent-Native version",

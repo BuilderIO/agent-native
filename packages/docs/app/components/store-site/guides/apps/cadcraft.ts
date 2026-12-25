@@ -17,14 +17,14 @@ export const cadcraft: AppGuide = {
     intro:
       "CADCraft is a pre-alpha, open-source 2D drafting app that will feel familiar to AutoCAD users. **Agent-Native installs its web edition, which handles DXF drafting but leaves out DWG support, autosave and linked drawings.**",
     good: [
-      "**Hatches respect holes and stay editable.** In our web test, shading a panel left interior cutouts clear, stayed adjustable after reopening the saved DXF and plotted cleanly to a monochrome A4 PDF.",
-      "**Line up walls precisely.** Snaps cover endpoints, midpoints and line intersections (documented).",
-      "**Show a drawing at scale.** Sheet views display a drawing at scale while keeping model geometry at full size (documented).",
+      "**Hatches respect holes and stay editable.** Shade a panel and its cutouts stay clear. In our web test, we could still adjust the hatch after reopening the saved DXF, and it printed cleanly to a monochrome A4 PDF.",
+      "**Walls can line up precisely.** CADCraft’s documentation lists snaps for endpoints, midpoints and line intersections.",
+      "**You can lay out a drawing at scale.** CADCraft’s documentation describes sheet views that do this while the model stays at full size.",
     ],
     bad: [
-      "**The web edition can’t open DWG files or attach linked drawings.** In our web test, attaching a DWG was rejected outright, and trying to link a DXF opened it in a separate tab instead of creating a reference. CADCraft’s desktop app reads DWGs and links drawings (documented), though saving a DWG can drop objects.",
+      "**The web edition can’t open DWG files or attach linked drawings.** It refused our DWGs, and linking a DXF just opened it in a separate tab. CADCraft says its desktop app reads DWGs and links drawings, though saving a DWG can drop objects.",
       "**Save before closing the tab.** The web edition has no autosave, so closing a tab can lose unsaved changes.",
-      "**Check your office tools first.** Visual LISP support has gaps, and CADCraft can’t import AutoCAD’s binary plot styles.",
+      "**Sending a drawing back to an AutoCAD office is risky.** None of the 20 public drawings we tried passed our test, though in 14 the drawing itself looked right in both apps. Visual LISP support has gaps too, and CADCraft can’t import AutoCAD’s binary plot styles.",
     ],
   },
   window: {

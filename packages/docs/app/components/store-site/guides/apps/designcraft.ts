@@ -33,7 +33,7 @@ export const designcraft: AppGuide = {
     ],
     bad: [
       "**Check every heading.** A leaflet opened without its original fonts lost three headings in DesignCraft’s command-line tool. The importer also skips endnotes without warning.",
-      "**Sending work back is a gamble.** DesignCraft can't save .indd. It exports IDML for InDesign to open, but its makers say that trip isn't proven on real files.",
+      "**Sending work back is a gamble.** DesignCraft can’t save .indd. It exports IDML for InDesign to open, but only 5 of the 16 layouts we could judge came back right.",
       "**Ask your printer for a proof.** One report describes gray or brown bands in blue gradients in PDF/X-1a files. Check skies and other smooth changes of color.",
     ],
   },
@@ -117,7 +117,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "DesignCraft reads .indd and IDML. **Compare the last line in each frame with your original.** When we used the command-line tool to open a flyer without its fonts, text no longer fit in 24 places. The importer also skips endnotes without warning.",
+            "**Yes, but compare the last line in each frame with your original.** DesignCraft reads .indd and IDML. Missing fonts are the big risk: in a flyer we opened without them, text no longer fit in 24 places. The importer also skips endnotes without warning.",
           ],
         },
       ],
@@ -141,7 +141,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Ask the print shop whether it takes PDF/X-1a or PDF/X-4. **The Commercial Printing preset alone doesn’t select either standard.** DesignCraft’s code shows that RGB colors in a layout or a placed PDF can fail its PDF/X-4 check. A user reported bands in blue gradients with PDF/X-1a. Ask for a proof before the full run.",
+            "Yes, but choose the format yourself. Ask the print shop whether it takes PDF/X-1a or PDF/X-4. **The Commercial Printing preset alone doesn’t select either standard.** DesignCraft’s code shows that RGB colors in a layout or a placed PDF can fail its PDF/X-4 check. A user reported bands in blue gradients with PDF/X-1a. Ask for a proof before the full run.",
           ],
         },
       ],

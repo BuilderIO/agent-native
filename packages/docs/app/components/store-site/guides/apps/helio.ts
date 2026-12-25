@@ -141,7 +141,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Does Helio keep my work when I close it?",
-      body: "**Our edited melody came back when we reopened Helio on the Mac.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
+      body: "**Yes. An edited melody was still there when we reopened Helio on the Mac.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
       images: [
         {
           label: "Helio, before we closed it",

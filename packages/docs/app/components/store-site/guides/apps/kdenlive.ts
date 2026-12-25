@@ -256,7 +256,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "Yes, for most videos. Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture. In this frame they show that the brightest parts have already hit the top, so brightening the whole shot could wash out the pale sky.",
+            "Yes, for most videos. Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture. If the brightest parts have already hit the top, you know that brightening the whole shot could wash out a pale sky.",
           ],
         },
         {

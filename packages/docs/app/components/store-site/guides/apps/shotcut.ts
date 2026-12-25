@@ -261,7 +261,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "**Shotcut won’t find the subject for you.** Check every shot yourself, or have the frame follow something you’ve tracked. The frame stays one size for the whole video. Shotcut’s guide says Reframe is unavailable in Linear 10-bit GPU/CPU mode. If you only need a vertical version, start with a vertical project instead, like this one.",
+            "**Shotcut won’t find the subject for you.** Check every shot yourself, or have the frame follow something you’ve tracked. The frame stays one size for the whole video. Shotcut’s guide says Reframe is unavailable in Linear 10-bit GPU/CPU mode. If you only need a vertical version, start with a vertical project instead.",
           ],
         },
         {

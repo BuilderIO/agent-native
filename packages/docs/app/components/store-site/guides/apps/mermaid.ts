@@ -192,7 +192,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Give each team a lane when a flowchart gets hard to follow.** Start with “swimlane LR” to run the steps from left to right. In our flight delay plan that made it easier to see who takes over at each decision.",
+            "Yes, but **give each team a lane once it gets busy.** Start with “swimlane LR” to run the steps from left to right. It’s then easier to see who takes over at each decision.",
           ],
         },
         {
@@ -264,7 +264,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **We downloaded a PNG and an SVG without signing in.** Keep a copy of the Mermaid text too, so you can edit the diagram later.",
+            "Yes. **You can save a PNG or an SVG without signing in.** Keep a copy of the Mermaid text too, so you can edit the diagram later.",
           ],
         },
         {

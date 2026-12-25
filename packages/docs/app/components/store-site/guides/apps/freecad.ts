@@ -59,13 +59,13 @@ export const freecad: AppGuide = {
   originalLead:
     "/store-preview/guides/solidworks/control-panel-solidworks.webp",
   headline: "Where are the tools I know from SOLIDWORKS?",
-  body: "**FreeCAD groups tools by job.** We used Part Design to model the part, TechDraw to make a drawing and CAM to plan the cuts. The original sketch controls the outline, and Pad controls thickness in this example.\n\nWhat you select matters too. On our bent bracket the wall tool stayed gray when we picked the narrow face. Selecting the edge brought it to life.",
+  body: "**FreeCAD groups tools by job.** Model the part in Part Design, make a drawing in TechDraw and plan the cuts in CAM.\n\nWhat you select matters too. If a sheet metal tool stays gray, try selecting an edge instead of a face.",
   result:
-    "For a shop drawing, start with a page template. We placed four views and six dimensions on an A3 sheet, and all of them appeared when we rendered the PDF from the command line.",
-  snag: "The sheet looked finished before it was. We still needed to specify the hole threads and pocket depth, and the template came with example material and tolerance values.",
+    "For a shop drawing, start with a page template, add your views and dimensions, then export a PDF.",
+  snag: "A sheet can look finished before it is. The template comes with example material and tolerance values, and you still have to specify the hole threads and pocket depth.",
   comparison: "Features",
   tradeoff:
-    "**FreeCAD can take a new design well beyond the sketch.** We made moving joints, drew the part and planned milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
+    "**FreeCAD can take a new design well beyond the sketch.** You can make moving joints, draw the part and plan milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
   compatibility: {
     heading: "Can I send an edited part back to someone using SOLIDWORKS?",
     table: {
@@ -115,7 +115,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "resize-a-part",
       heading: "Can I change the thickness without redrawing the holes?",
-      body: "Yes. Link the thickness to a cell in FreeCAD’s spreadsheet and the rest of the part can follow. **At 14, 16 and 22 mm, the pocket and both threaded holes stayed in place.** The catch is that we had to edit the cell reference each time we wanted a different size.",
+      body: "Yes. Link the thickness to a cell in FreeCAD’s spreadsheet and the rest of the part can follow. **The pocket and both threaded holes stayed in place when we took a plate from 14 to 22 mm.** The catch is that you have to edit the cell reference each time you want a different size.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -163,7 +163,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "flat-pattern",
       heading: "Can I get a flat pattern for a sheet metal shop?",
-      body: "Yes, once we got the free SheetMetal add-on running. **We installed it and NetworkX separately** after the catalog failed to load. We then bent the bracket, unfolded it and exported a DXF in the app. A command-line check found all five circles. Check the bend allowance with your shop before cutting. We didn’t bend a physical part.",
+      body: "**Yes, but expect some setup.** The SheetMetal add-on is free. FreeCAD’s add-on catalog wouldn’t load for us, so we installed it and a package called NetworkX by hand. After that, you can bend a bracket, unfold it and export a DXF for the shop. Ours kept all five holes. Check the bend allowance with your shop before cutting, because we didn’t bend a physical part.",
       images: [
         {
           label: "FreeCAD, folded and flat",

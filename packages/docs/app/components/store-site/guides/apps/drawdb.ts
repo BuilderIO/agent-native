@@ -26,7 +26,7 @@ export const drawdb: AppGuide = {
       "**Live editing costs extra.** drawDB lists it under Team Pro, at $17 a month per person. A colleague who just needs to see the design can use a picture.",
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
-      "**Check your imports.** The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
+      "**Check your imports.** Ten of the 16 published DBML designs we tried didn’t open. The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
     ],
   },
   window: {
@@ -168,7 +168,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Some of them.** Some DBML files do not open in drawDB at all. Even in files that open, a setting can go missing. In a small file we made up, the drawDB edition Get installs dropped an empty default on a text column. In a copy with a non-empty default, it kept the value. The picture shows the column’s settings after the empty default was lost.",
+            "**Some of them.** Of the 16 published designs we tried, 10 didn’t open in drawDB at all. Even in files that open, a setting can go missing. In a small example, an empty default on a text column disappeared, while a default with a value in it survived. Keep your original DBML until you’ve checked the copy.",
           ],
         },
         {
@@ -191,7 +191,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Start with a layered layout.** In our example, that put related tables in rows. We hid the link names in the View menu and saved a PNG without signing in.",
+            "**Start with a layered layout**, which puts related tables in rows. If the link names get in the way, hide them in the View menu. You can then save a PNG without signing in.",
           ],
         },
         {

@@ -24,7 +24,7 @@ export const materialcraft: AppGuide = {
     ],
     bad: [
       "**Detailed materials can stop with an error.** Some blocks give up when a pattern gets too fine, and one person who went through the code found no setting to raise the limit.",
-      "**It can’t make an SBSAR.** If your team opens those in Painter or a game engine’s Substance plug-in, MaterialCraft can’t replace Designer.",
+      "**Working with Designer users is risky.** Of 12 Designer projects we changed and sent back, only four looked right with our change in place. MaterialCraft can’t make an SBSAR either, so it can’t replace Designer if your team opens those in Painter or a game engine’s Substance plug-in.",
     ],
   },
   window: {
@@ -91,7 +91,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Can I start from something ready-made?",
-      body: "**Yes.** Start with a pattern or combine blocks to make your own. With the Mac command-line tool, 163 of 180 library items worked at 1024 pixels. The other 17 didn't.\n\nFor this tile we used two FX-Maps to repeat shapes. We then added color and softened the edges with a blur.",
+      body: "**Yes, and most of it works.** Start with a library pattern or combine blocks to make your own. At 1024 pixels, 163 of 180 library items worked with the Mac command-line tool, and the other 17 didn’t.\n\nTo make a tile from scratch, repeat shapes with FX-Maps, then add color and soften the edges with a blur.",
       images: [
         {
           label: "MaterialCraft, Mac command-line render",

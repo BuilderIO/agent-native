@@ -116,7 +116,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "word-files",
       heading: "Can ONLYOFFICE open Word files without changing the layout?",
-      body: "Usually, as long as you care about pages more than lines. Across 22 published Word files converted to PDFs via each app’s command-line tool on a Mac, ONLYOFFICE and WordCraft each matched the publisher’s page count in 18 files, LibreOffice Writer in 15, and GenOffice Docs in 18 of the 21 files it finished (Get installs WordCraft’s web edition, which we didn’t test here). The four that changed in ONLYOFFICE were each off by a single page, but in three of them at least half the words landed on a different page. Check page references before you print. **Inside a page, text moves more often.** This library guide is one of the best results, with every line where Word put it. At least 95% of the words stayed within about 2 mm of their original positions in seven of the 22 files for ONLYOFFICE and 13 for WordCraft. An outside test of 1,000 files ranked ONLYOFFICE’s server version ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs (our test used WordCraft 0.21.0).",
+      body: "Usually, as long as you care about pages more than lines. ONLYOFFICE kept the page count in 18 of 22 published Word files, the same as WordCraft. LibreOffice Writer managed 15, and GenOffice Docs 18 of the 21 it finished. The four that changed in ONLYOFFICE were each off by a single page, but in three of them at least half the words landed on a different page.\n\n**Inside a page, text moves more often**, so check page references before you print. At least 95% of the words stayed within about 2 mm of their original positions in seven of the 22 files for ONLYOFFICE and 13 for WordCraft.\n\nWe made the PDFs with each app’s command-line tool on a Mac, not the WordCraft web edition Get installs. An outside test of 1,000 files ranked ONLYOFFICE’s server version ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs. Our test used WordCraft 0.21.0.",
       images: [
         {
           label: "The original, made with Word",
@@ -178,7 +178,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "writing-together",
       heading: "Can ONLYOFFICE replace Google Docs for writing together?",
-      body: "ONLYOFFICE documents co-authoring through its own free cloud, Nextcloud, Dropbox or your own server, **supporting either live typing or save-to-sync updates.** One user praised a full year of team editing, while a 2023 update broke another team’s file-server connection. We didn’t test co-authoring ourselves, so verify the connection with your team before moving over.",
+      body: "It can, once you’ve set up somewhere to share. ONLYOFFICE’s help describes co-authoring through its free cloud, Nextcloud, Dropbox or your own server, **either live or each time someone saves.** One user praised a full year of team editing, while a 2023 update broke another team’s file-server connection. We didn’t test it ourselves, so try it with your team before moving over.",
       images: [],
       credit: [
         "The happy year is from ",

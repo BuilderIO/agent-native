@@ -19,7 +19,7 @@ export const concat: AppGuide = {
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
       "**You can finish a video without paying.** No account is required (documented), and our default Mac export had no watermark (4K unchecked). In CapCut, some caption options can trigger a Pro prompt at export.",
-      "**Moving a file doesn’t mean rebuilding the edit.** When we moved a video, Concat flagged both clips that used it. Locating the file once reconnected them.",
+      "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them.",
     ],
     bad: [
       "**Subtitles can run past the last shot.** If an imported subtitle file is longer than your edit, the export can keep going over black. In our test, a 36-second edit exported as 140 seconds. Check where the last line ends before exporting.",
@@ -93,7 +93,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "correct-captions",
       heading: "Can I fix automatic captions without generating them again?",
-      body: "Yes. **Replace all fixed both mistakes in our captions**, and you can export the corrected words and timings as a separate SRT file.\n\nEnlarging a hard-to-read line and adding a translucent background in the Text panel both survived reopening the project. Picking Box in the caption-generation panel left existing captions unchanged.",
+      body: "Yes. **Replace all lets you fix a repeated mistake once**, and you can export the corrected words and timings as a separate SRT file.\n\nIf a line is hard to read, enlarge it or add a translucent background in the Text panel. Do it there, because changing the style in the caption-generation panel leaves the captions you already have unchanged.",
       images: [
         {
           label: "Concat on Linux, corrected words",
@@ -124,7 +124,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "speed-curves",
       heading: "What moves when I speed up a clip?",
-      body: "Applying Concat’s Hero speed curve sped up the start and end of a voiceover while slowing the middle, and **the captions shifted automatically to match the shorter narration** (our Linux computer had no audio output, so we couldn’t check the timing by ear).\n\n**Look at the next cut, too.** Shortening a clip with the Montage curve left an empty gap before the closing photo instead of pulling it closed, so drag the next clip left if you want it to start right away.",
+      body: "**Captions move with the voiceover, but the next clip may not.** Concat’s Hero speed curve sped up the start and end of our narration and slowed the middle, and the captions shifted to match. We couldn’t listen to check the timing by ear.\n\nShortening a clip with the Montage curve left an empty gap before the one after it. Drag the next clip left if you want it to start right away.",
       images: [
         {
           label: "Concat on Linux, voiceover",
@@ -155,7 +155,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "vertical-video",
       heading: "Can I use one edit for vertical and wide video?",
-      body: "Yes, but **check the framing shot by shot**. Switching a project between vertical, square and wide layouts left black bars beside vertical clips in wide view, while an enlarged photo filled the frame.\n\nKeyframes on Scale and Position let you zoom and pan to reframe a shot. We exported only the vertical version and tested with animated photos rather than phone footage, so test a recording from your own phone before you switch.",
+      body: "Yes, but **check the framing shot by shot.** In a wide layout, vertical clips get black bars at the sides unless you enlarge them.\n\nKeyframes on Scale and Position let you zoom and pan to reframe a shot. We exported only a vertical version, made with animated photos, so test a recording from your own phone before you switch.",
       images: [
         {
           label: "Concat on Linux, vertical crop",
@@ -242,7 +242,7 @@ export const concat: AppGuide = {
       caption:
         "We didn’t grade the MP4 exchange or test encrypted or complex CapCut projects, real vertical phone footage, 4K camera footage or HDR.",
     },
-    body: "**Keep the original CapCut project.** Concat’s import code skips effects, filters, transitions, stickers, keyframes and masks.\n\nWe opened a CapCut 10.0.0 project folder in Concat 0.2.14 on a Mac. All three clips appeared in order, with cuts at 6 and 12 seconds. We deleted the middle clip and saved. That left a six-second gap in the 18-second timeline. We didn’t reopen it after the edit or test sending it back to CapCut.\n\n**Select the individual project folder.** Our Mac project contained draft_info.json. The separate Linux test used draft_content.json, and choosing its parent folder gave us an error.",
+    body: "**Keep the original CapCut project.** Only the basic cut is likely to come across. Concat’s import code skips effects, filters, transitions, stickers, keyframes and masks. In a simple CapCut 10.0.0 project on a Mac, all three clips arrived in order. Deleting the middle one left a gap in the timeline. We found no way to send an editable project back to CapCut.\n\n**Select the individual project folder.** Choosing its parent folder gave us an error.",
     evidence: {
       label: "What Concat leaves out on import",
       href: "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",

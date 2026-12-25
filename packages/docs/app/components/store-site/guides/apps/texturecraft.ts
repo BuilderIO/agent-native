@@ -19,7 +19,7 @@ export const texturecraft: AppGuide = {
       "Get installs the free web edition. **TextureCraft is still an alpha, so start with a new prop you can afford to redo.** If a teammate sends you an SPP file to revise, you’ll need Painter, because TextureCraft can’t read it.",
     good: [
       "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
-      "**Build a finish without a brush.** With TextureCraft’s command-line tool, we combined library materials, plain fills and masks to give a camera a leather strap, a glass lens and worn metal rims.",
+      "**You can build a finish without a brush.** Combine library materials, plain fills and masks. That’s how we gave a camera a leather strap, a glass lens and worn metal rims with TextureCraft’s command-line tool.",
       "**You can try it before you install it.** TextureCraft runs in a browser, and there are free apps for Windows, Mac and Linux.",
     ],
     bad: [
@@ -131,7 +131,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "wear-and-scratches",
       heading: "Will wear and scratches find the edges by themselves?",
-      body: "**You can make metal show through worn paint without tracing each edge.** The camera was baked with TextureCraft’s command-line tool, then a black mask went on a nickel layer over black enamel. The edge wear generator exposed nickel along the lens rims.\n\nIf the model changes, check the bake before adjusting the mask. TextureCraft’s guide says a clock marks maps that need updating. Adobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
+      body: "**Yes, so metal can show through worn paint without you tracing each edge.** Put a black mask on a metal layer above the paint, then add the edge wear generator. On our camera model, it exposed nickel along the lens rims. We did this with the command-line tool.\n\nThe model has to be baked first. If you change it, check the bake before adjusting the mask. TextureCraft’s guide says a clock marks maps that need updating. Adobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
       images: [
         {
           label: "TextureCraft, command-line render",
