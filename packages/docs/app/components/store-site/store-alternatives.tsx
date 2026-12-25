@@ -1267,12 +1267,12 @@ function AppSections({
                 }
               >
                 {gallery.length > 0 ? (
-                  <div className="min-w-0">
-                    <InterfaceGallery slides={gallery} />
+                  <div className="min-w-0 lg:top-[130px] [@media(min-height:700px)]:lg:sticky">
+                    <InterfaceGallery slides={gallery} largeThumbs />
                   </div>
                 ) : (
                   illustration && (
-                    <div className="min-w-0">
+                    <div className="min-w-0 lg:top-[130px] [@media(min-height:700px)]:lg:sticky">
                       <StoreScreenshot
                         {...illustration}
                         hero={false}

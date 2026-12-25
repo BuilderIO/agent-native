@@ -268,46 +268,69 @@ export function AppReview({
   const { clip } = text;
   const gallery = clip ? [clipSlide(clip), ...slides] : slides;
   return (
-    <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-11">
-      {gallery.length > 0 && (
-        <div className="min-w-0 lg:col-start-1">
-          <InterfaceGallery slides={gallery} />
+    <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:items-start lg:gap-x-11">
+      {/* Left rail: on desktop the gallery, grades and quotes stick below the
+          64px header and 54px section bar (plus a gap) while the words scroll,
+          bounded by this app, and only on tall-enough windows. On a phone the
+          wrappers are contents, so the order below stays picture, grades,
+          words, quotes. */}
+      <div className="contents lg:col-start-1 lg:flex lg:min-w-0 lg:flex-col lg:self-stretch">
+        <div className="contents lg:top-[130px] lg:flex lg:flex-col [@media(min-height:980px)]:lg:sticky">
+          {gallery.length > 0 && (
+            <div className="order-1 min-w-0 lg:order-none">
+              <InterfaceGallery slides={gallery} largeThumbs />
+            </div>
+          )}
+          {grades && (
+            <div
+              id={quoted ? undefined : feedbackId}
+              className={
+                "order-2 min-w-0 scroll-mt-32 pt-5 lg:order-none " + rule
+              }
+              onClick={(event) => {
+                // The User feedback grade goes to the quotes and opens the rest. A
+                // first tap only shows the grade's panel.
+                const link = (event.target as Element).closest("a");
+                if (
+                  !event.isDefaultPrevented() &&
+                  link?.hash === "#" + feedbackId
+                )
+                  setOpen(true);
+              }}
+            >
+              {grades}
+            </div>
+          )}
+          {quoted && (
+            <div
+              id={feedbackId}
+              className="order-4 min-w-0 scroll-mt-32 lg:order-none"
+            >
+              <LeadQuote {...quotes} onToggle={() => setOpen(!open)} />
+            </div>
+          )}
         </div>
-      )}
-      {grades && (
-        <div
-          id={quoted ? undefined : feedbackId}
-          className={"min-w-0 scroll-mt-32 pt-5 lg:col-start-1 " + rule}
-          onClick={(event) => {
-            // The User feedback grade goes to the quotes and opens the rest. A
-            // first tap only shows the grade's panel.
-            const link = (event.target as Element).closest("a");
-            if (!event.isDefaultPrevented() && link?.hash === "#" + feedbackId)
-              setOpen(true);
-          }}
-        >
-          {grades}
+      </div>
+      <div className="contents lg:col-start-2 lg:row-start-1 lg:block">
+        <div className="order-3 lg:order-none">
+          <VerdictText verdict={text} />
         </div>
-      )}
-      <div className="contents lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:block">
-        <VerdictText verdict={text} />
         <div className="order-last flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 lg:mt-6">
           {actions}
         </div>
       </div>
-      {quoted && (
-        <div id={feedbackId} className="min-w-0 scroll-mt-32 lg:col-start-1">
-          <LeadQuote {...quotes} onToggle={() => setOpen(!open)} />
-        </div>
-      )}
       <MoreQuotes
         {...quotes}
         className={
-          "pt-5 lg:col-span-2 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] " +
+          "order-5 pt-5 lg:order-none lg:col-span-2 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] " +
           rule
         }
       />
-      {text.questions.length > 0 && <Questions items={text.questions} />}
+      {text.questions.length > 0 && (
+        <div className="order-6 lg:contents">
+          <Questions items={text.questions} />
+        </div>
+      )}
     </div>
   );
 }

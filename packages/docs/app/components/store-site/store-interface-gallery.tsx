@@ -17,12 +17,15 @@ export function InterfaceGallery({
   name,
   hero = Boolean(name),
   side = false,
+  largeThumbs = false,
 }: {
   name?: string;
   /** The gallery opens the page, so its first picture loads at once. */
   hero?: boolean;
   /** Puts larger previews beside the picture when a 960px one leaves room for them. */
   side?: boolean;
+  /** Comparison pages only: 80px previews under the picture. Reviews and Store keep their own sizes. */
+  largeThumbs?: boolean;
   slides: {
     src: string;
     alt: string;
@@ -93,9 +96,9 @@ export function InterfaceGallery({
               : undefined
           }
           className={
-            "mt-3 flex gap-2" +
+            "mt-3 flex flex-wrap gap-2" +
             (side
-              ? " flex-wrap @min-[1160px]:flex-nowrap @min-[1160px]:col-start-2 @min-[1160px]:row-span-2 @min-[1160px]:row-start-1 @min-[1160px]:mt-0 @min-[1160px]:w-(--preview) @min-[1160px]:max-w-full @min-[1160px]:flex-col @min-[1160px]:gap-3"
+              ? " @min-[1160px]:flex-nowrap @min-[1160px]:col-start-2 @min-[1160px]:row-span-2 @min-[1160px]:row-start-1 @min-[1160px]:mt-0 @min-[1160px]:w-(--preview) @min-[1160px]:max-w-full @min-[1160px]:flex-col @min-[1160px]:gap-3"
               : "")
           }
         >
@@ -111,7 +114,8 @@ export function InterfaceGallery({
                   ? "w-[calc((100%-1rem)/3)] max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
                   : "opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 ") +
                 "min-w-0 cursor-pointer rounded-md aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]" +
-                (item.clip ? " relative" : "")
+                (item.clip ? " relative" : "") +
+                (largeThumbs && !side ? " shrink-0" : "")
               }
             >
               <StoreScreenshot
@@ -123,7 +127,9 @@ export function InterfaceGallery({
                   "max-w-full rounded-md object-contain " +
                   (side
                     ? "aspect-[8/5] w-full border border-[var(--b-border-default)]"
-                    : "aspect-[5/3] w-16")
+                    : largeThumbs
+                      ? "aspect-[5/3] w-20 shrink-0"
+                      : "aspect-[5/3] w-16")
                 }
               />
               {item.clip && (
@@ -144,11 +150,7 @@ export function InterfaceGallery({
           (name ? " text-sm" : "")
         }
       >
-        {name && (
-          <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
-            {name}
-          </span>
-        )}
+        {name && <span className="sr-only">{name}</span>}
         {slide.caption && <Highlights text={slide.caption} />}
         {slide.credit && (
           <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
@@ -162,12 +164,9 @@ export function InterfaceGallery({
         ) : (
           slide.source &&
           !slide.credit && (
-            <>
-              {" "}
-              <a className="underline! underline-offset-4" href={slide.source}>
-                {publisherScreenshot}
-              </a>
-            </>
+            <span className="sr-only">
+              <a href={slide.source}>{publisherScreenshot}</a>
+            </span>
           )
         )}
       </figcaption>
