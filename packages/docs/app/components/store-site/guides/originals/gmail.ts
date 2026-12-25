@@ -18,7 +18,13 @@ export const gmail: OriginalGuide = {
     {
       name: "Proton Mail",
       href: "https://proton.me/mail",
-      fit: "for encrypted mail at a new address",
+      fit: "for a new mailbox at a new address",
+      compared:
+        "If you want to keep using your Gmail address, Thunderbird and Agent-Native Mail open your existing inbox.",
+      free: "The free plan has one address and allows 150 messages a day. Storage starts at 500 MB and can grow to 1 GB if you complete the Mail setup steps.",
+      source: ["Proton’s plan details", "https://proton.me/support/proton-plans"],
+      checked: "December 2026",
+      tested: false,
     },
     {
       name: "Fastmail",
