@@ -267,7 +267,12 @@
       "name": "LightCraft",
       "repo": "storytold/lightcraft",
       "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-export-memory.patch",
+          "digest": "f721583d6a7a44d55ec4fbb329e5c51bc1671f50615856cb861a7cff09c74d39"
+        }
+      ]
     },
     {
       "id": "pdfcraft",
@@ -354,6 +359,14 @@
         {
           "file": "002-hidden-unsaved-workbook-notice.patch",
           "digest": "bb7303a6f5b07b04dcc3f3f8705b382407a36a8ab3281712727539ce8e7a2e9a"
+        },
+        {
+          "file": "003-web-save-clear-dirty-and-title.patch",
+          "digest": "6867802bdb6063698d3a746c027beff6eb98a2ebd5b5c0ed7ddd6deb220bd0a6"
+        },
+        {
+          "file": "004-warn-before-saving-without-macros.patch",
+          "digest": "c381f107f6cc18211ed34ae445269603ac81c37b4ecaef628e5d84b6e511dc75"
         }
       ]
     },
