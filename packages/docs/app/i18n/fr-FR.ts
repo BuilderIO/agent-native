@@ -260,8 +260,8 @@ const frFR = {
       "photocraft-smooth-brush": {
         task: "Tracez des courbes rapides avec moins d’angles visibles",
         workflow:
-          "Choisissez un petit pinceau dur et réglez le lissage sur 10 %. Tracez rapidement une boucle sur la photo. La courbe reste fluide entre les points enregistrés par la souris. Dessinez un angle vif ou tracez une ligne avec Maj + clic. Les segments restent droits, mais l’angle peut être un peu plus arrondi que sans le mod. Annulez ensuite le trait. Le mod arrondit les courbes même à 0 % de lissage. Les traits au crayon restent inchangés.",
-        alt: "Dans PhotoCraft, une fioriture cursive noire dessinée rapidement avec un petit pinceau dans le ciel de la photo du phare de Montara. Avec Smooth brush, la courbe reste ronde.",
+          "Choisissez un petit pinceau dur et réglez le lissage sur 10 %. Tracez rapidement une boucle sur la photo. La courbe est plus arrondie et présente moins d’angles visibles. Dessinez un angle vif ou tracez une ligne avec Maj + clic. Les segments restent droits, mais l’angle peut être un peu plus arrondi que sans le mod. Annulez ensuite le trait. Le mod arrondit les courbes même à 0 % de lissage. Les traits au crayon restent inchangés.",
+        alt: "Dans PhotoCraft, une fioriture cursive noire dessinée rapidement avec un petit pinceau dans le ciel de la photo du phare de Montara. Avec Smooth brush, la courbe est plus arrondie.",
         beforeAlt:
           "Dans PhotoCraft sans Smooth brush, la même fioriture noire montre des angles aux jonctions des positions de la souris.",
       },

@@ -875,7 +875,8 @@ const enUS = {
         "Compare how much graphics memory your textures need at full and half resolution.",
       "photocraft-check-fringes":
         "Find light or dark halos around a cutout and jump to each one in Select and Mask.",
-      "photocraft-smooth-brush": "Make fast brush strokes rounder, less jagged.",
+      "photocraft-smooth-brush":
+        "Make fast brush strokes rounder, less jagged.",
       "posthog-rotate-dashboards":
         "Choose which dashboards to cycle through on a shared screen and how often to switch.",
       "opendesign-comments":

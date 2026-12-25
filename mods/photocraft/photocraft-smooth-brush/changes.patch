@@ -620,7 +620,7 @@ new file mode 100644
 index 0000000000..33fb1f9004
 --- /dev/null
 +++ b/crates/paint/src/dynamics/clock.rs
-@@ -0,0 +1,116 @@
+@@ -0,0 +1,126 @@
 +use super::StrokePoint;
 +
 +const WINDOW: usize = 8;
@@ -629,7 +629,7 @@ index 0000000000..33fb1f9004
 +
 +// Apps stamp a mouse move with the frame that handled it, so even motion can
 +// arrive as 2 ms then 31 ms, or twice at one time. Smoothing turns that into
-+// uneven lag, a kink. Share the recent time out by distance travelled instead.
++// uneven lag, a kink. Average the intervals unless motion is already uniform.
 +// Pauses and untimed strokes keep the time they came with.
 +//
 +// The canvas also repeats the last point whenever a frame has no move. In the
@@ -664,13 +664,17 @@ index 0000000000..33fb1f9004
 +            self.recent.rotate_right(1);
 +            self.recent[0] = (dt, distance);
 +            self.len = (self.len + 1).min(WINDOW);
-+            // Average the last few beats. A busy app delivers a steady hand in
-+            // uneven pairs (28ms + 4ms); the mean passes that pace through
-+            // unchanged while smoothing what the curve sees. Sharing the window
-+            // out by distance instead would squeeze a slowing tail's beats and
-+            // lag the brush behind the pointer.
-+            let time: f64 = self.recent[..self.len].iter().map(|r| r.0).sum();
-+            time / self.len as f64
++            // A shorter interval can be real, e.g. a short last segment
++            // at constant speed. Keep the elapsed time when consecutive
++            // samples agree on speed. Otherwise average the frame intervals
++            // without compressing a slowing stroke's tail by distance.
++            let recent = &self.recent[..self.len];
++            let uniform = self.len >= 3 && dt > 0.0 && recent.iter().all(|&(ms, px)| {
++                ms > 0.0 && (px * dt - distance * ms).abs() <= 1e-6 * distance * ms
++            });
++            if uniform { dt } else {
++                recent.iter().map(|r| r.0).sum::<f64>() / self.len as f64
++            }
 +        } else {
 +            self.len = 0;
 +            dt
@@ -714,6 +718,12 @@ index 0000000000..33fb1f9004
 +        let out = times(&[(0., 0.), (150., 16.), (375., 32.), (600., 48.), (780., 64.), (900., 80.)]);
 +        assert_eq!(out.len(), 6);
 +        assert!(out.windows(2).skip(3).all(|w| (w[1] - w[0] - 16.0).abs() < 1e-9), "{out:?}");
++    }
++
++    #[test]
++    fn constant_speed_keeps_a_short_last_interval() {
++        let out = times(&[(0., 0.), (6., 60.), (12., 120.), (18., 180.), (20., 200.)]);
++        assert_eq!(out, vec![0., 60., 120., 180., 200.]);
 +    }
 +
 +    #[test]
@@ -992,16 +1002,3 @@ index 41064e0738..c76f32e5d9 100644
          if dabs.is_empty() && duals.is_empty() {
              return None;
          }
-diff --git a/crates/paint/src/smoothing_long_stroke_lag_tests.rs b/crates/paint/src/smoothing_long_stroke_lag_tests.rs
-index 5374560e45..01b9e9475d 100644
---- a/crates/paint/src/smoothing_long_stroke_lag_tests.rs
-+++ b/crates/paint/src/smoothing_long_stroke_lag_tests.rs
-@@ -73,7 +73,7 @@ fn the_rendered_dabs_keep_the_start_and_end_with_the_measured_lag() {
-         render_stroke(&mut surface, &brush, points, None, false, 1.0);
-         surface.content_bounds()
-     };
--    for (step_ms, band) in [(8.0, 150..=175), (30.0, 70..=110), (60.0, 38..=64)] {
-+    for (step_ms, band) in [(8.0, 150..=175), (30.0, 70..=110), (60.0, 34..=64) // curve sampling at the evened pace can end a few px closer] {
-         let points = straight(step_ms, 0.0);
-         let unsmoothed = bounds(0.0, &points);
-         let smoothed = bounds(0.5, &points);

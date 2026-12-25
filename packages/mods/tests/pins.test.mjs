@@ -30,12 +30,23 @@ test("every source pin matches its package, including the README and artwork", (
 test("Desktop finds Smooth brush by the patch it ships", () => {
   const root = resolve("../../mods");
   const digest = createHash("sha256")
-    .update(readFileSync(join(root, "photocraft/photocraft-smooth-brush/changes.patch")))
+    .update(
+      readFileSync(
+        join(root, "photocraft/photocraft-smooth-brush/changes.patch"),
+      ),
+    )
     .digest("hex");
   const mod = sourcePackages["photocraft-smooth-brush"];
   assert.ok(mod, "photocraft-smooth-brush is not registered");
-  assert.equal(mod.patchId, digest, "photocraft-smooth-brush has an outdated patchId");
-  assert.equal(packageForPatch("photocraft", digest)?.manifest.id, "photocraft-smooth-brush");
+  assert.equal(
+    mod.patchId,
+    digest,
+    "photocraft-smooth-brush has an outdated patchId",
+  );
+  assert.equal(
+    packageForPatch("photocraft", digest)?.manifest.id,
+    "photocraft-smooth-brush",
+  );
   assert.equal(packageForPatch("figcraft", digest), undefined);
 });
 
