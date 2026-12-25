@@ -34,7 +34,7 @@ export const soundcraft: AppGuide = {
   headline: "Can SoundCraft replace Audition?",
   body: "**SoundCraft fits mixing a podcast with music, provided you check your work.** It is laid out like Pro Tools, with a timeline for arranging and a separate mixer for balancing. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
   result:
-    "On a Mac, the maximizer raised an episode from −21.5 to −16 LUFS. Check the loudness after export to see if you need another adjustment.",
+    "The maximizer can bring a quiet episode up to a set loudness. On a Mac, it took ours from −21.5 to −16 LUFS. Check the loudness after export to see if you need another adjustment.",
   snag: "On the Mac, SoundCraft cut about 22 minutes from our 115-minute recording when converting from 44.1 to 48 kHz. At 44.1 kHz it kept the full recording. Check the length before editing.",
   comparison: "Features",
   tradeoff:
@@ -112,7 +112,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "music-under-voice",
       heading: "Can SoundCraft fade music under a voice?",
-      body: "**Yes, and you can see every fade in the show at once.** The white lines are the music’s volume, and moving a dot moves the fade. Clear the selection before exporting the whole show. Leaving one clip selected on the Mac exports just that clip: 20 seconds of a four-minute episode in our try.",
+      body: "**Yes, and you can see every fade in the show at once.** The music’s volume is drawn as a line, and moving a dot on it moves the fade. **Clear your selection before you export the whole show.** If one clip is still selected on the Mac, SoundCraft exports only that clip.",
       images: [
         {
           label: "SoundCraft",
@@ -139,7 +139,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "podcast-loudness",
       heading: "Can SoundCraft get a podcast to the right loudness?",
-      body: "**Use the maximizer on the master track.** On the Mac, lowering the threshold raised the level of our episode. SoundCraft shows loudness after export, so check the finished mix and adjust again if needed.",
+      body: "**Yes, but you’ll have to check it yourself.** Put the maximizer on the master track and lower its threshold to make the episode louder. SoundCraft shows the loudness after export, so check the finished mix and adjust again if needed.",
       images: [
         {
           label: "SoundCraft",
@@ -166,7 +166,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "long-recording",
       heading: "Can SoundCraft handle a long recording?",
-      body: "**Check the sample rate before importing a long interview.** On a Mac, the same 44.1 kHz recording was marked where it should end in both pictures. In a 48 kHz session it stopped about 22 minutes early without warning. Both the app and the command-line tool cut it short. In a 44.1 kHz session the recording reached the marker.",
+      body: "**Yes, if the session matches the recording’s sample rate.** On a Mac, a 44.1 kHz recording of nearly two hours lost its last 22 minutes in a 48 kHz session, with no warning. The app and the command-line tool both cut it short. In a 44.1 kHz session it kept its full length. Check the rate before you import a long interview, then check the length.",
       images: [
         {
           label: "48 kHz session",

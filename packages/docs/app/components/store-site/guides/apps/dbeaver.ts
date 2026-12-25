@@ -23,7 +23,7 @@ export const dbeaver: AppGuide = {
     good: [
       "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs.",
       "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query.",
-      "**You can catch a mistake before you save.** In the SQL preview, SET shows the new value and WHERE identifies the row. In the flight example, you can check both the new status and the flight ID before the change reaches the database.",
+      "**You can catch a mistake before you save.** In the SQL preview, SET shows the new value and WHERE identifies the row. You can check both before the change reaches the database.",
     ],
     bad: [
       "**The screen is busy.** Toolbars surround both the SQL editor and the results. If you like the space TablePlus leaves for your query, try hiding the buttons you rarely use.",
@@ -51,7 +51,7 @@ export const dbeaver: AppGuide = {
   headline: "How does DBeaver feel next to DataGrip and TablePlus?",
   body: "**You can keep your query and its results in view together.** DBeaver gives each its own controls, so the window feels busier than TablePlus.",
   result:
-    "The diagram is a good place to start. Follow the line from bookings to tickets and you can see which columns to use in a join.",
+    "The diagram is a good place to start with a database you don’t know. Follow the line between two tables and you can see which columns to use in a join.",
   snag: "If you usually turn the result into a chart, TablePlus puts that option beside the grid. DBeaver reserves charts of query results for its paid editions.",
   comparison: "Features",
   tradeoff:
@@ -107,7 +107,7 @@ export const dbeaver: AppGuide = {
   studies: {
     "everyday-query": {
       heading: "Can DBeaver handle everyday queries?",
-      body: "Yes. **You can keep your query and the rows it returns in view together.** In the Mac app, you can read the top routes by revenue without leaving the SQL editor. DBeaver’s guide explains how to get suggestions for table and column names as you type. **Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own. Raise the limit only as far as you need.",
+      body: "Yes. **You can read the results without leaving the SQL editor**, and DBeaver’s guide explains how to get suggestions for table and column names as you type. **Showing 50,000 rows can pause the app.** After we raised the row limit from its usual 200, DBeaver paused for about 20 seconds with PostgreSQL and about eight with SQLite, then recovered on its own. Raise the limit only as far as you need.",
       images: [
         {
           label: "DBeaver",
@@ -196,7 +196,7 @@ export const dbeaver: AppGuide = {
     },
     "database-diagram": {
       heading: "Can DBeaver show how my tables connect?",
-      body: "Yes. **Follow the lines to see which columns connect two tables.** In the airline database, tickets link back to bookings. That gives you the columns to use when you join those tables. DataGrip and TablePlus draw those links too.",
+      body: "Yes. **Follow the lines to see which columns connect two tables.** That saves guesswork when you write a join. DataGrip and TablePlus draw those links too.",
       images: [
         {
           label: "DBeaver",
@@ -231,7 +231,7 @@ export const dbeaver: AppGuide = {
     },
     "slow-query": {
       heading: "Can DBeaver tell me why a query is slow?",
-      body: "DBeaver shows the plan PostgreSQL intends to use. **The costs beside the steps are estimates.** Use them to decide where to investigate. DataGrip shows a similar tree. A visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition.",
+      body: "It can show you where to look. DBeaver displays the plan PostgreSQL intends to use, but **the costs beside the steps are estimates.** DataGrip shows a similar tree. A visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition.",
       images: [
         {
           label: "DBeaver",

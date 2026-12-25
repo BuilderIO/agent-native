@@ -72,11 +72,11 @@ export const lightcraft: AppGuide = {
   headline: "How does LightCraft feel next to Lightroom?",
   body: "In LightCraft for Mac, **light, color, effects and detail follow much the same order as in Lightroom.** LightCraft’s makers still call it alpha software.",
   result:
-    "In our test, LightCraft for Mac kept a five-star rating and a Pick flag after a restart. The stars also went into the exported JPEG.",
-  snag: "The Pick flag stayed in the Mac app’s library. We couldn’t find it in the exported JPEG, so use stars if you want the rating in the file.",
+    "Star ratings stay put after you restart LightCraft for Mac, and they go into the exported JPEG too.",
+  snag: "Pick flags may not leave the Mac app’s library. We couldn’t find ours in the exported JPEG, so use stars if you want the rating in the file.",
   comparison: "Features",
   tradeoff:
-    "In LightCraft for Mac we compared photos, rated them and darkened a sky with a gradient. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
+    "LightCraft for Mac covers comparing, rating and developing photos on one computer. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
     table: {
@@ -123,7 +123,7 @@ export const lightcraft: AppGuide = {
   takeaway:
     "**Try LightCraft if you sort and edit on one computer.** Start with a copy of a finished shoot. Keep Lightroom if you edit on your phone, share web albums or need years of finished edits to look the same.",
   feedback:
-    "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
+    "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
   original: "lightroom",
   studies: {},
   credits: [
@@ -139,7 +139,7 @@ export const lightcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "In LightCraft for Mac, pick two photos, open Compare and zoom in. **Both move together, so you see the same detail in each.** Flagging a favorite can leave both photos selected. Click just the one you want before exporting. In the Agent-Native version, the optional Blink Compare mod switches between the two shots at the same zoom.",
+            "Yes, and it makes the sharper one easy to spot. In LightCraft for Mac, pick two photos, open Compare and zoom in. **Both move together, so you see the same detail in each.** Flagging a favorite can leave both photos selected, so click just the one you want before exporting. In the Agent-Native version, the optional Blink Compare mod switches between the two shots at the same zoom.",
           ],
         },
         {
@@ -179,7 +179,7 @@ export const lightcraft: AppGuide = {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you darken just the sky in LightCraft?",
-      body: "Yes, in LightCraft for Mac. As in Lightroom, you drag a gradient down from the top of the photo. **A red overlay shows where the sky will darken**, and the effect fades out gradually, so you can keep it off whatever is below. We placed the gradient separately in each app, so the two cover slightly different areas.",
+      body: "Yes. In LightCraft for Mac, you drag a gradient down from the top of the photo, as in Lightroom. **A red overlay shows where the sky will darken**, and the effect fades out gradually, so you can keep it off whatever is below. Be more careful with the automatic Sky mask. On a lake photo in the web edition, it took in part of the mountains.",
       images: [
         {
           label: "LightCraft for Mac",
@@ -247,7 +247,7 @@ export const lightcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**The five stars made it into the JPEG.** In LightCraft 0.22.0 for Mac, we set Metadata to All and found the rating in both EXIF and XMP. We couldn’t find the Pick flag in either. We haven’t opened that JPEG in Lightroom. ",
+            "**Stars do, but Pick flags may not.** LightCraft 0.22.0 for Mac wrote our five stars into the exported JPEG’s EXIF and XMP with Metadata set to All. We couldn’t find the Pick flag in either, and we haven’t opened that JPEG in Lightroom. ",
             {
               text: "How we checked the JPEG",
               href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/README.md#keeping-a-rating-in-a-resized-jpeg",

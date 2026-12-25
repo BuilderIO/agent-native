@@ -48,7 +48,7 @@ export const opencode: AppGuide = {
   ],
   originalLead: "/store-preview/guides/claude-code/claude-code-editor.webp",
   headline: "How does OpenCode look next to Claude Code?",
-  body: "In the makers’ screenshots, **OpenCode shows the files it changed beside the test results** in its desktop app. **Claude Code shows the test it wrote beside the original function** in VS Code.",
+  body: "**OpenCode’s desktop app puts the files it changed beside the test results.** Claude Code can work inside VS Code, where a new test appears beside the original function.",
   result:
     "In OpenCode, the model’s name sits at the bottom of the message box. Check it before you send a request.",
   snag: "More choice means more to decide. Before your first real job you’ll want to pick a model, read its terms and set your permissions.",
@@ -63,7 +63,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. One developer switches models to fit the task or when a plan runs low. **Check which model is selected before you send any code.** In OpenCode’s example below, it’s Claude.",
+            "Yes, and it’s the best reason to switch. One developer changes models to fit the task or when a plan runs low. **Check which model is selected before you send any code.**",
           ],
         },
         {
@@ -217,7 +217,7 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**You can read the changes line by line.** In the makers’ examples, OpenCode puts test results below the edit in the terminal. Claude Code groups the edits by file in its desktop app.",
+            "**You can read the changes line by line.** OpenCode puts test results below the edit in the terminal. Claude Code groups the edits by file in its desktop app.",
           ],
         },
         {

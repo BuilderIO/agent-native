@@ -109,17 +109,13 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Zen’s guide says each workspace has its own tabs, pins and folders. Give each space its own container if you use the same site with two different accounts.",
+            "Yes. **Your work and home accounts can share a window without sharing a sign-in.** Zen’s guide says each space has its own tabs, pins and folders. Give each one its own container if you use the same site with two different accounts.",
           ],
         },
+
         {
           text: [
-            "**Your work and home accounts can share a window without sharing a sign-in.**",
-          ],
-        },
-        {
-          text: [
-            "Zen says the containers still share your history and extensions, so this keeps sign-ins apart, not everything you do.",
+            "Zen says the containers still share your history and extensions. If work has to stay completely separate, use another browser for it.",
           ],
         },
       ],
@@ -215,12 +211,10 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Zen calls this Glance. It opens a link in a panel over the page you’re reading. Close it and you’re back where you were.",
+            "Yes. **It stops one article from becoming twelve tabs.** Zen calls this Glance. It opens a link in a panel over the page you’re reading. Close it and you’re back where you were.",
           ],
         },
-        {
-          text: ["**It stops one article from becoming twelve tabs.**"],
-        },
+
         {
           text: [
             "In an ordinary tab, you have to hold Shift while you click. From a pinned tab, links to other sites open this way by themselves.",
@@ -327,13 +321,13 @@ export const zen: AppGuide = {
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut.",
       "**You can compare pages in one window.** Zen’s split view fits up to four pages. For reading two drafts side by side, start with two.",
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
-      "**Your Arc spaces can move in.** Zen’s release notes and code describe an import for spaces, folders and pinned tabs. We didn’t have Arc installed to try it ourselves. It skips unpinned tabs, so open Arc’s signed-out screen and export your links too.",
+      "**Zen’s importer is designed to bring over Arc spaces, folders and pinned tabs.** We haven’t tried it with Arc. It skips unpinned tabs, so open Arc’s signed-out screen and export your links too.",
     ],
     bad: [
       "**Plan on another browser for streaming.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
-      "**Try a busy day’s worth of tabs.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",
+      "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong. Try Zen with a normal day’s tabs before you commit.",
     ],
   },
 };
