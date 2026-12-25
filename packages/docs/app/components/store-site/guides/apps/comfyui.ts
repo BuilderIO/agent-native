@@ -102,6 +102,35 @@ export const comfyui: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "boxes",
+      heading: "What do all the boxes do?",
+      blocks: [
+        {
+          text: [
+            "Read them from left to right. The first box opens a photo of a butterfly. The second sets the new size, and the third shows the result. **Change the width or height in the middle box, then press Run to make the picture again.**",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "ComfyUI",
+              detail: "0.49.0",
+              src: "/store-preview/apps/comfyui-butterfly.webp",
+              alt: "Three connected boxes in ComfyUI that open a butterfly photo, resize it to 960 by 640 and show the result",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        {
+          text: [
+            "This small example only resizes a photo, so it doesn’t need an AI model. Making a picture from words takes more boxes and a model file.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "recipe-in-picture",
       heading: "Can you pick up an old picture where you left off?",
       blocks: [
