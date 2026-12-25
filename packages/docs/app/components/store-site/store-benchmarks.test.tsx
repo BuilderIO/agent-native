@@ -100,7 +100,10 @@ it.each([390, 1440])(
       ],
     ] as const) {
       for (const name of bar ? [bar, row] : [row]) {
-        const link = view.getByRole("link", { name });
+        // oracle-change: The row can be on a later page of the table.
+        const link = view.getByRole("link", { name, hidden: true });
+        turnTo(view, link);
+        clicks.length = 0;
         expect(link.getAttribute("href")).toBe(href);
         expect(link.tabIndex).toBe(0);
         link.focus();
@@ -790,6 +793,16 @@ const press = (view: ReturnType<typeof show>, name: string) =>
   fireEvent.click(view.getByRole("button", { name }));
 const blocked = (view: ReturnType<typeof show>, name: string) =>
   view.getByRole("button", { name }).getAttribute("aria-disabled") === "true";
+/** Turns the table back, then on, until the link’s row shows. */
+const turnTo = (view: ReturnType<typeof show>, link: HTMLElement) => {
+  for (const name of [
+    "Previous page of the table",
+    "Next page of the table",
+  ])
+    while (link.closest("tr")?.hidden && !blocked(view, name))
+      press(view, name);
+  expect(link.closest("tr")?.hidden).not.toBe(true);
+};
 
 it("turns the pages of the table and keeps each app’s place in the whole ranking", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
