@@ -153,6 +153,10 @@ const koKR = {
     cliSkills: "에이전트 스킬",
     macApp: "Mac 앱입니다.",
     ownBuild: "모드를 추가한 자체 빌드입니다.",
+    ownBuildPointer:
+      "모드를 추가한 자체 빌드입니다. 클립 속 포인터는 나중에 그려 넣은 것이며 실제 마우스를 따라 움직입니다.",
+    testServer:
+      "테스트용으로 직접 설정한 전체 버전 Immich 서버입니다. 일부 날짜는 임의로 지정했습니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
       "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",
@@ -1122,6 +1126,8 @@ const koKR = {
     terminalInstall: "터미널에서 설치",
     getPaused:
       "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
+    getPausedSaving:
+      "Mac 앱의 저장 문제를 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
@@ -1275,7 +1281,7 @@ const koKR = {
       stackedit: "실시간 미리보기로 Markdown 작성.",
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",
-      graphviz: "DOT 그래프 렌더링 및 내보내기.",
+      graphviz: "DOT 그래프를 렌더링하고 입력하면서 다이어그램을 확인하세요.",
       memos: "비공개 노트에 빠르게 메모하세요.",
       "open-webui": "연결한 AI 모델과 비공개 워크스페이스에서 대화하세요.",
       zen: "워크스페이스와 분할 보기를 갖춘 Firefox 기반 브라우저입니다.",

@@ -1000,6 +1000,35 @@ credits.set("/store-preview/guides/lightroom/lightcraft-nightfall-clip.mp4", {
   suffix: ", Prints and Photographs Division. Cropped.",
 });
 
+credits.set("/store-preview/apps/immich.webp", {
+  prefix: "Photos: ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "/store-preview/apps/immich-photo-credits.txt",
+  more: [
+    {
+      prefix: ". Old bus: ",
+      maker: "Pablo Garcia Saldaña",
+      href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+      suffix: ", CC0 1.0.",
+    },
+  ],
+});
+credits.set("/store-preview/apps/immich-2.webp", {
+  prefix: "Photos: ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "/store-preview/apps/immich-photo-credits.txt",
+  suffix: ".",
+});
+credits.set("/store-preview/apps/immich-3.webp", {
+  prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+  maker:
+    "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division",
+  href: "https://www.loc.gov/item/2011630340/",
+  suffix: ".",
+});
+
 credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
   prefix: "Data: ",
   maker: "Airlines demo database by Postgres Professional",

@@ -90,7 +90,7 @@ it("shows each app icon at its own size, never stretched over the picture area",
   }
 });
 
-// oracle-change: only Immich's credit stays on its card. The others moved to the list under the reviews.
+// oracle-change: Immich's card shows our own picture, so its credit moved to the list under the reviews too.
 it("shows each chosen picture on its own app's card, with its note", () => {
   const { container } = wrap(<StoreReviewsPage />);
   const chosen = Object.entries(reviewCardPictures);
@@ -113,6 +113,7 @@ it("shows each chosen picture on its own app's card, with its note", () => {
     })),
   );
   expect(container.querySelector("a a")).toBeNull();
+  expect(container.textContent).not.toContain("Picture: Immich");
 });
 
 it("lists the credits its pictures need under the reviews, by app", () => {
@@ -146,8 +147,12 @@ it("lists the credits its pictures need under the reviews, by app", () => {
   expect(text("LibreCAD")).toContain("floorplan-suite contributors");
   expect(text("DBeaver")).toContain("Postgres Professional");
   expect(text("Graphviz Online")).toContain("Postgres Professional");
-  // Immich's credit is at its picture. MarkText's picture needs none.
-  expect(["Immich", "MarkText"].filter((name) => lines.has(name))).toEqual([]);
+  expect(text("Immich")).toContain(
+    "Our own test server; some dates are made up.",
+  );
+  expect(text("Immich")).toContain("Carol M. Highsmith Archive");
+  expect(text("Immich")).toContain("Pablo Garcia Saldaña");
+  expect(lines.has("MarkText")).toBe(false);
   expect([...lines.keys()]).toEqual(
     [...lines.keys()].sort((a, b) => (a ?? "").localeCompare(b ?? "", "en")),
   );

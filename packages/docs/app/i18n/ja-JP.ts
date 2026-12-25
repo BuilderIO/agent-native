@@ -155,6 +155,10 @@ const jaJP = {
     cliSkills: "エージェントスキル",
     macApp: "Mac版アプリ。",
     ownBuild: "MODを加えた独自ビルドです。",
+    ownBuildPointer:
+      "MODを加えた独自ビルドです。クリップ内のポインターは後から描き加えたもので、実際のマウスの動きに沿っています。",
+    testServer:
+      "テスト用に用意した、全機能版のImmichサーバーです。日付の一部は架空のものです。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
@@ -1127,6 +1131,8 @@ const jaJP = {
     terminalInstall: "ターミナルからインストール",
     getPaused:
       "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
+    getPausedSaving:
+      "Mac版アプリの保存の問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
@@ -1283,7 +1289,7 @@ const jaJP = {
       stackedit: "プレビューしながらMarkdownを執筆。",
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",
-      graphviz: "DOTグラフを描画して出力。",
+      graphviz: "DOTグラフを描画し、入力しながら図を確認。",
       memos: "プライベートなノートにすばやくメモ。",
       "open-webui":
         "接続したAIモデルと、プライベートなワークスペースでチャット。",

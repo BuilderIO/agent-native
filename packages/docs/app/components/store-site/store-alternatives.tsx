@@ -41,10 +41,10 @@ import {
   listingCopies,
   appGroups,
   canPromote,
+  englishTextExplainsPause,
   groupForApp,
   isListed,
   isPaused,
-  isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -639,11 +639,6 @@ function heroImage(
       shot: shots[2],
       alt: "Open Slide presenter view with a timer, next slide and speaker notes",
     };
-  if (app.id === "musescore" && shots[1])
-    return {
-      shot: shots[1],
-      alt: "MuseScore Studio displaying a short score in standard notation",
-    };
   const modExample =
     slug === "capcut"
       ? page.reading?.options[app.id]?.illustration
@@ -1159,8 +1154,7 @@ function AppSections({
             : undefined;
         const actions = (
           <>
-            {/* The English text already says why Get is paused. */}
-            {app && (!english || isReleased(app.id)) && (
+            {app && !(english && englishTextExplainsPause(app.id)) && (
               <StoreActions type="app" id={app.id} />
             )}
             {found && (

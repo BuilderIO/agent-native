@@ -166,6 +166,10 @@ const frFR = {
     cliSkills: "Compétences de l’agent",
     macApp: "App Mac.",
     ownBuild: "Notre propre version, avec des mods.",
+    ownBuildPointer:
+      "Notre propre version, avec des mods. Le pointeur du clip a été dessiné après coup et suit les mouvements de la vraie souris.",
+    testServer:
+      "Le serveur Immich complet, installé par nos soins pour des tests. Certaines dates sont inventées.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",
@@ -1153,6 +1157,8 @@ const frFR = {
     terminalInstall: "Installer depuis le terminal",
     getPaused:
       "Le téléchargement est suspendu le temps de corriger un plantage avec les photos RAW.",
+    getPausedSaving:
+      "Le téléchargement est suspendu le temps de corriger l’enregistrement dans l’app Mac.",
     excalidrawIntro:
       "Esquissez un organigramme sur un tableau blanc partagé. Ajoutez Tidy diagram pour aligner les formes reliées ou collez des cellules d’une feuille de calcul sous forme de tableau modifiable.",
     otherAlternatives: "Autres alternatives à {{product}}",
@@ -1317,7 +1323,8 @@ const frFR = {
       stackedit: "Rédigez en Markdown avec aperçu en direct.",
       svgedit: "Dessinez des icônes et modifiez des SVG.",
       jspaint: "Peignez avec des pinceaux pixel classiques.",
-      graphviz: "Visualisez des graphes DOT et exportez des diagrammes.",
+      graphviz:
+        "Visualisez des graphes DOT et voyez le diagramme à mesure que vous tapez.",
       memos: "Prenez des notes rapides dans un carnet privé.",
       "open-webui":
         "Discutez avec les modèles d'IA que vous connectez, dans un espace privé.",

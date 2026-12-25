@@ -124,6 +124,9 @@ const zhCN = {
     cliSkills: "智能体技能",
     macApp: "Mac 版应用。",
     ownBuild: "我们自行构建并加入模组的版本。",
+    ownBuildPointer:
+      "我们自行构建并加入模组的版本。片段中的指针是后期绘制的，跟随真实鼠标移动。",
+    testServer: "我们为测试搭建的完整版 Immich 服务器。部分日期是虚构的。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
@@ -1014,6 +1017,7 @@ const zhCN = {
     freeAlternative: "{{product}} 的免费开源替代方案",
     terminalInstall: "从终端安装",
     getPaused: "我们正在修复 RAW 照片导致的崩溃，暂时无法获取。",
+    getPausedSaving: "我们正在修复 Mac 版应用的保存问题，暂时无法获取。",
     excalidrawIntro:
       "在共享白板上绘制流程图。添加 Tidy diagram 来对齐相连的图形，或将电子表格中的单元格粘贴为可编辑的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1165,7 +1169,7 @@ const zhCN = {
       stackedit: "编写 Markdown 并实时预览。",
       svgedit: "绘制图标并编辑 SVG。",
       jspaint: "用经典像素画笔绘画。",
-      graphviz: "渲染 DOT 图并导出图表。",
+      graphviz: "渲染 DOT 图，边输入边查看图表。",
       memos: "在私密笔记本中快速记录。",
       "open-webui": "在私密工作区中与你连接的 AI 模型聊天。",
       zen: "基于 Firefox 的浏览器，带工作区和分屏视图。",

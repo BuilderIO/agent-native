@@ -164,6 +164,10 @@ const esES = {
     cliSkills: "Habilidades del agente",
     macApp: "App para Mac.",
     ownBuild: "Nuestra propia compilación con mods.",
+    ownBuildPointer:
+      "Nuestra propia compilación con mods. El puntero del clip se dibujó después y sigue el movimiento del ratón real.",
+    testServer:
+      "El servidor completo de Immich, configurado por nosotros para hacer pruebas. Algunas fechas son inventadas.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",
@@ -1147,6 +1151,8 @@ const esES = {
     terminalInstall: "Instalar desde el terminal",
     getPaused:
       "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
+    getPausedSaving:
+      "La descarga está en pausa mientras corregimos el guardado en la app para Mac.",
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
     otherAlternatives: "Otras alternativas a {{product}}",
@@ -1307,7 +1313,8 @@ const esES = {
       stackedit: "Escribe Markdown con vista previa en vivo.",
       svgedit: "Dibuja iconos y edita SVG.",
       jspaint: "Pinta con pinceles de píxeles clásicos.",
-      graphviz: "Renderiza grafos DOT y exporta diagramas.",
+      graphviz:
+        "Renderiza grafos DOT y visualiza el diagrama mientras escribes.",
       memos: "Toma notas rápidas en un cuaderno privado.",
       "open-webui":
         "Chatea con los modelos de IA que conectes, en un espacio privado.",

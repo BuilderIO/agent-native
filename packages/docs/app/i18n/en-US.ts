@@ -165,6 +165,10 @@ const enUS = {
     cliSkills: "Agent Skills",
     macApp: "Mac app.",
     ownBuild: "Our own build with mods in it.",
+    ownBuildPointer:
+      "Our own build with mods in it. The pointer in the clip was drawn in and follows the real mouse.",
+    testServer:
+      "The full Immich server, set up by us for testing. Some dates are made up.",
     fullComparison: "Read the full comparison",
     modsIntro:
       "Mods let you add features or change how the app looks and works.",
@@ -1132,6 +1136,7 @@ const enUS = {
     freeAlternative: "Free, open-source alternative to {{product}}",
     terminalInstall: "Install from the terminal",
     getPaused: "Get is paused while we fix a crash with RAW photos.",
+    getPausedSaving: "Get is paused while we fix saving in the Mac app.",
     excalidrawIntro:
       "Sketch a flowchart on a shared whiteboard. Add Tidy diagram to line up connected shapes, or paste cells from a spreadsheet as an editable table.",
     otherAlternatives: "Other alternatives to {{product}}",
@@ -1284,7 +1289,7 @@ const enUS = {
       stackedit: "Write Markdown with a live preview.",
       svgedit: "Draw vector icons and edit SVG files.",
       jspaint: "Paint with pixel brushes and a classic toolbox.",
-      graphviz: "Render DOT graphs and export diagrams.",
+      graphviz: "Render DOT graphs and see the diagram as you type.",
       memos: "Capture quick notes in a private notebook.",
       "open-webui": "Chat with AI models you connect, in a private workspace.",
       zen: "A Firefox-based browser with workspaces and split views.",

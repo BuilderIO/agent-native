@@ -163,6 +163,10 @@ const deDE = {
     cliSkills: "Agenten-Skills",
     macApp: "Mac-App.",
     ownBuild: "Unser eigener Build mit Mods.",
+    ownBuildPointer:
+      "Unser eigener Build mit Mods. Der Mauszeiger im Clip wurde nachträglich eingezeichnet und folgt der echten Maus.",
+    testServer:
+      "Der vollständige Immich-Server, von uns zum Testen eingerichtet. Einige Datumsangaben sind erfunden.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",
@@ -1149,6 +1153,8 @@ const deDE = {
     terminalInstall: "Über das Terminal installieren",
     getPaused:
       "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
+    getPausedSaving:
+      "Der Download ist pausiert, bis wir das Speichern in der Mac-App repariert haben.",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",
@@ -1309,7 +1315,8 @@ const deDE = {
       stackedit: "Schreibe Markdown mit Live-Vorschau.",
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",
-      graphviz: "Visualisiere DOT-Graphen und exportiere Diagramme.",
+      graphviz:
+        "Visualisiere DOT-Graphen und sieh das Diagramm schon beim Tippen.",
       memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
       "open-webui":
         "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",

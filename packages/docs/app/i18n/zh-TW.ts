@@ -123,6 +123,9 @@ const messages = {
     cliSkills: "代理技能",
     macApp: "Mac 版應用。",
     ownBuild: "我們自行建置並加入模組的版本。",
+    ownBuildPointer:
+      "我們自行建置並加入模組的版本。片段中的指標是後製畫上的，會跟著真實滑鼠移動。",
+    testServer: "我們為測試架設的完整版 Immich 伺服器。部分日期是虛構的。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
@@ -1029,6 +1032,7 @@ const messages = {
     freeAlternative: "{{product}} 的免費開放原始碼替代方案",
     terminalInstall: "從終端機安裝",
     getPaused: "我們正在修正 RAW 相片造成的當機問題，暫時無法取得。",
+    getPausedSaving: "我們正在修正 Mac 版應用的儲存問題，暫時無法取得。",
     excalidrawIntro:
       "在共用白板上繪製流程圖。加入 Tidy diagram 來對齊相連的圖形，或將試算表中的儲存格貼上為可編輯的表格。",
     otherAlternatives: "{{product}} 的其他替代方案",
@@ -1180,7 +1184,7 @@ const messages = {
       stackedit: "撰寫 Markdown 並即時預覽。",
       svgedit: "繪製圖示並編輯 SVG。",
       jspaint: "用經典像素筆刷繪圖。",
-      graphviz: "算繪 DOT 圖並匯出圖表。",
+      graphviz: "算繪 DOT 圖，邊輸入邊查看圖表。",
       memos: "在私密筆記本中快速記錄。",
       "open-webui": "在私密工作區中與你連接的 AI 模型聊天。",
       zen: "以 Firefox 為基礎的瀏覽器，具備工作區與分割檢視。",

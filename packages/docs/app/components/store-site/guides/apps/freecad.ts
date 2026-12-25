@@ -165,7 +165,11 @@ export const freecad: AppGuide = {
     [
       "SOLIDWORKS sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
-    ["SOLIDWORKS picture: This needs the Premium plan, $4,716 a year."],
+  ],
+  credits: [
+    {
+      text: "SOLIDWORKS picture: This needs the Premium plan, $4,716 a year.",
+    },
   ],
   original: "solidworks",
   studies: {},
