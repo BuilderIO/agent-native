@@ -117,6 +117,18 @@ export const figmaAlternatives: AlternativesGuide = {
           caption:
             "This is our own build with mods in it, not an untouched download.",
         }),
+        {
+          src: img + "mountain-weather-figcraft.webp?v=1dd550fc2a",
+          width: 2880,
+          height: 1800,
+          alt: "FigCraft with a poster, a programme cover and a ticket side by side, all showing Hokusai’s print of Mount Fuji. The poster is selected, with pages and layers on the left and its size and colors on the right.",
+          caption:
+            "This is our own build with mods in it, not an untouched download.",
+          credit: {
+            text: "Designs made by us for an invented museum. Art: Katsushika Hokusai, Rain Below the Mountain, early 1830s, The Cleveland Museum of Art, Bequest of James Parmelee, 1940.1002, CC0.",
+            license: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
+        },
       ],
       review: {
         intro:
@@ -323,6 +335,9 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     {
       text: "OpenPencil Mountain Weather picture: This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+    },
+    {
+      text: "FigCraft Mountain Weather picture: This is our own build with mods in it, not an untouched download.",
     },
   ],
 };
