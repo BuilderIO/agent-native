@@ -1002,7 +1002,7 @@ const hackRpiLicense = {
 };
 credits.set("/store-preview/guides/figcraft/mentor-queue-original.webp", {
   ...hackRpi,
-  more: [{ ...hackRpiLicense, suffix: ". Captured in Figma." }],
+  more: [{ ...hackRpiLicense, suffix: ". Captured in Figma. Cropped." }],
 });
 credits.set("/store-preview/guides/figcraft/mentor-queue-returned.webp", {
   ...hackRpi,
@@ -1010,7 +1010,7 @@ credits.set("/store-preview/guides/figcraft/mentor-queue-returned.webp", {
     {
       ...hackRpiLicense,
       suffix:
-        ". We added “- Linux edition” to the heading in FigCraft web 0.20.0. Captured in Figma.",
+        ". We added “- Linux edition” to the heading in FigCraft web 0.20.0. Captured in Figma. Cropped.",
     },
   ],
 });
