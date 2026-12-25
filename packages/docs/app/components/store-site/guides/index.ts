@@ -33,7 +33,12 @@ export function outsideApp(name: string) {
 }
 
 // Both only appear in the English editorial edition.
-export const choiceDetails = ({ name, compared, free, tested }: OutsideChoice) =>
+export const choiceDetails = ({
+  name,
+  compared,
+  free,
+  tested,
+}: OutsideChoice) =>
   [compared, free, tested === false && `We haven’t tested ${name}.`]
     .filter(Boolean)
     .join(" ");

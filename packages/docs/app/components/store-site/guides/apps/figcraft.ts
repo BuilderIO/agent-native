@@ -1,4 +1,9 @@
-import { clipSlide, figcraftCards, figcraftRadius, figcraftResize } from "../clips";
+import {
+  clipSlide,
+  figcraftCards,
+  figcraftRadius,
+  figcraftResize,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -32,9 +37,7 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source design app for Mac, Windows and Linux",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
-  slides: [
-    clipSlide(figcraftRadius),
-  ],
+  slides: [clipSlide(figcraftRadius)],
   headline: "How does FigCraft feel next to Figma?",
   body: "One reviewer kept finding familiar tools where Figma puts them. **Sharing is the bigger change.** You can keep a design on your own computer, but the Agent-Native version cannot connect to a team server.",
   result:
@@ -161,7 +164,8 @@ export const figcraft: AppGuide = {
       ],
       clip: {
         ...figcraftCards,
-        caption: "We recorded this page in our own build of FigCraft with mods installed.",
+        caption:
+          "We recorded this page in our own build of FigCraft with mods installed.",
       },
     },
     {
