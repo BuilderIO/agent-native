@@ -287,7 +287,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
       caption:
         "Pylance, Live Share and Microsoft’s C# and C++ tools were missing from Open VSX when we checked.",
     },
-    body: "**Check your extensions first.** We found Python and Jupyter in Open VSX, but the Microsoft-only tools above were not there.",
+    body: "**Check your must-have extensions before switching.** A few missing tools can matter more than a familiar layout.",
     evidence: {
       label: "code-server guide",
       href: "https://coder.com/docs/code-server/guide",

@@ -146,7 +146,7 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "We changed Nice to Lyon in PhotoCraft’s Mac app. The city name stayed editable in Photoshop. We haven’t checked whether a painted mask stays editable there.",
+        "Poster text changed in PhotoCraft’s Mac app stayed editable in Photoshop. We haven’t checked whether a painted mask does.",
         posterType,
         posterType,
       ],
