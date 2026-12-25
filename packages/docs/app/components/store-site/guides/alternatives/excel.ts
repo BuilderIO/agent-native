@@ -95,12 +95,12 @@ export const excelAlternatives: AlternativesGuide = {
         good: [
           "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
           "**It’s the only free app here that can run Excel macros,** though not all of them.",
-          "**It’s less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc. Excel for Mac and GenOffice Sheets treated it as a date.",
+          "**It’s less eager to make dates.** A part number like 1-2 stays text in Calc, while Excel for Mac and GenOffice Sheets turn it into a date.",
         ],
         bad: [
           "**Check the copy in Excel.** Of 20 Excel files edited and saved in Calc, seven kept the edit and looked right in both apps.",
           "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
-          "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
+          "**Some newer charts don’t work.** A Pareto chart can come out blank and a funnel chart slanted.",
         ],
         quotes: [
           {
@@ -321,7 +321,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "How close are GenOffice Sheets charts to Excel’s?",
-            a: "Everyday charts are saved as real Excel charts. Its documentation says they won’t match Excel exactly, and that second axes, trendlines and 3D effects may be missing on screen. A Pareto chart stayed blank in our test.",
+            a: "Everyday charts are saved as real Excel charts. Its documentation says they won’t match Excel exactly, and that second axes, trendlines and 3D effects may be missing on screen. A Pareto chart can come out blank.",
             sources: [
               [
                 "What GenOffice Sheets supports",

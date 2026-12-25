@@ -141,7 +141,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It needs a recent Mac.** Compositor runs only on Apple silicon with macOS 26 or later.",
-          "**Photoshop files need checking.** In our tests, a word lost its last letter until we widened its text box, and a photo of a nebula turned yellow.",
+          "**Photoshop files need checking.** Text can lose its last letter until you widen its box, and a photo can change color, as a nebula photo turned yellow.",
           "**Logo work is limited.** Compositor’s guide lists rectangles, ellipses and lines, but no pen tool for drawing your own shapes.",
         ],
         quotes: [
@@ -213,7 +213,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
           alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",
           caption:
-            "We drew a box around the owl in PhotoCraft’s Mac app. Some background stayed behind its head and between its ear tufts.",
+            "In PhotoCraft’s Mac app, a box drawn around the owl left some background behind its head and between its ear tufts.",
           width: 2000,
           height: 1250,
         },
@@ -314,7 +314,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       caption:
         "PSD counts are from our Photoshop template test. Pixelmator Pro opened our seven-layer poster with text, mask and Curves separate; we did not edit it or save a copy to try in Photoshop.",
     },
-    body: "**Read Compositor’s import list before you open a PSD.** It tells you what will change or be left out. In our template its Smart Objects became ordinary pictures, so you can move them but lose the link to the originals.",
+    body: "**Read Compositor’s import list before you open a PSD.** It tells you what will change or be left out. Smart Objects become ordinary pictures, so you can move them but lose the link to the originals.",
     evidence: {
       label: "Our poster in Pixelmator Pro",
       href: "https://www.agent-native.com/store-preview/guides/pixelmator/layers-pixelmator-5.webp",

@@ -42,7 +42,7 @@ export const searchDescriptions: Partial<Record<string, string>> = {
   figma:
     "FigCraft suits solo screens and prototypes. OpenPencil suits screens without prototypes. Keep Figma if your team shares libraries or relies on plugins.",
   "final-cut-pro":
-    "Choose Kdenlive for multicamera interviews or Shotcut for a single camera and captions. Keep Final Cut Pro if you still work in your existing libraries.",
+    "Kdenlive, Shotcut and FilmCraft all use tracks, so check that titles and music stay lined up. Keep Final Cut Pro for existing libraries.",
   finder:
     "RustyFiles suits sorting photos between two folders. muCommander suits servers and comparing folders. Keep Finder for iCloud, AirDrop and Smart Folders.",
   gmail:
