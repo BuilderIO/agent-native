@@ -70,10 +70,6 @@ export const helio: AppGuide = {
       text: "Pictures: This short tune comes with Helio.",
     },
     {
-      text: "Picture: Ableton",
-      href: "https://www.ableton.com/en/press/",
-    },
-    {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],

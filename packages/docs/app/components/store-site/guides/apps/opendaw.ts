@@ -53,10 +53,6 @@ export const opendaw: AppGuide = {
   ],
   credits: [
     {
-      text: "Picture: Ableton",
-      href: "https://www.ableton.com/en/press/",
-    },
-    {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
