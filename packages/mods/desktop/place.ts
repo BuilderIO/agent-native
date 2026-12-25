@@ -341,8 +341,33 @@ export async function alreadyApplied(
   return true;
 }
 
-// Check syntax without evaluating the source. Only reject newly introduced
-// errors. A draft may already be incomplete, or use syntax Node can't read.
+// Node's default strip mode works across CLI and Electron versions. It can
+// reject valid, non-erasable TypeScript, so only count explicit syntax errors.
+function syntaxOf(path: string, text: string): "valid" | "broken" | "unknown" {
+  const json = path.endsWith(".json");
+  try {
+    if (json) JSON.parse(text);
+    else NodeModule.stripTypeScriptTypes(text);
+    return "valid";
+  } catch (error) {
+    const code =
+      error instanceof Error && "code" in error ? error.code : undefined;
+    if (
+      (json && error instanceof SyntaxError) ||
+      code === "ERR_INVALID_TYPESCRIPT_SYNTAX"
+    )
+      return "broken";
+    // Parser errors can contain private source lines. Report only the category.
+    console.warn(
+      "Mod syntax check inconclusive:",
+      code === "ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX"
+        ? "unsupported TypeScript syntax"
+        : "parser unavailable or incompatible",
+    );
+    return "unknown";
+  }
+}
+
 export async function preservesSyntax(
   repo: Repo,
   before: string,
@@ -352,19 +377,10 @@ export async function preservesSyntax(
     if (!/\.(?:[cm]?[jt]s|json)$/.test(path)) continue;
     const next = await fileId(repo, after, path);
     if (!next || !next.includes(" blob ")) continue;
-    const parses = async (id: string) => {
-      const text = await textOf(repo, id);
-      try {
-        if (path.endsWith(".json")) JSON.parse(text);
-        else NodeModule.stripTypeScriptTypes(text, { mode: "transform" });
-        return true;
-      } catch {
-        return false;
-      }
-    };
-    if (await parses(next)) continue;
+    if (syntaxOf(path, await textOf(repo, next)) !== "broken") continue;
     const prior = await fileId(repo, before, path);
-    if (!prior || (await parses(prior))) return false;
+    if (prior && syntaxOf(path, await textOf(repo, prior)) === "valid")
+      return false;
   }
   return true;
 }
