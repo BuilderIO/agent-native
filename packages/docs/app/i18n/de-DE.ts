@@ -471,6 +471,16 @@ const deDE = {
           "Öffne den Chat mit Command-I. Markiere Code und hänge ihn mit Command-L an. Mit Command-E wechselst du zwischen dem Editor und dem Fenster „Agents“. Das gezeigte Projekt ist erfunden.",
         alt: "Der Editor im kompakten dunklen Layout mit einem erfundenen Projekt namens tide-clock. Links stehen die Dateien, in der Mitte tide.ts und rechts ein leerer Chat.",
       },
+      "vscode-code-move": {
+        intro:
+          "Code, der in eine andere Datei gewandert ist, sieht wie eine große Löschung und eine große Ergänzung aus. Sieh zu, wie er an seinen neuen Platz gleitet, und lies dann, was übrig bleibt.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
+        task: "Code prüfen, der in eine andere Datei gewandert ist",
+        workflow:
+          "Öffne einen Diff mit mehreren Dateien und drücke Option-F7. Die verschobenen Zeilen klappen in beiden Dateien zu einer Zeile zusammen. Klicke auf einen Dateinamen, um zum anderen Ende zu springen. Zeilen, die zusätzlich bearbeitet wurden, bleiben sichtbar.",
+        alt: "Ein Vergleich in VS Code, bei dem eine Klasse in eine eigene Datei gewandert ist. Der Block gleitet von der alten in die neue Datei und klappt zu einer Zeile zusammen, die seine Herkunft nennt. Danach erscheinen die Zeilen wieder.",
+      },
       "vscode-canvas": {
         requires:
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
@@ -688,6 +698,7 @@ const deDE = {
       "jspaint-mirror-brush": "Spiegelpinsel",
       "jspaint-tile-preview": "Kachelvorschau",
       "deckcraft-estimate-pacing": "Redezeit schätzen",
+      "vscode-code-move": "Code beim Umzug zusehen",
       "vscode-canvas": "Arbeitsfläche",
       "deckcraft-flag-overflow": "Textüberlauf markieren",
       "wordcraft-find-repeats": "Wiederholungen finden",
@@ -801,6 +812,8 @@ const deDE = {
         "Prüfe nahtlose Muster live in einem 3x3-Raster, während du die mittlere Kachel bemalst.",
       "deckcraft-estimate-pacing":
         "Finde Folien, bei denen das Vorlesen der Notizen länger dauert als die vorgesehene Anzeigezeit.",
+      "vscode-code-move":
+        "Sieh verschobenem Code auf dem Weg in seine neue Datei zu und lies dann, was übrig bleibt.",
       "vscode-canvas":
         "Bearbeite offene Dateien auf Karten, die über ihre Importe verbunden sind.",
       "deckcraft-flag-overflow":

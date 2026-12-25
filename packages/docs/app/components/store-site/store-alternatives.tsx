@@ -1043,6 +1043,8 @@ function AppSections({
   grid: FeatureGrid | undefined;
 }) {
   const { shown } = gradeCoverage(grades);
+  if (page.fieldwork?.trial?.pairedGradeNotice)
+    shown[gradeColumns.indexOf("Performance")] = false;
   const path = useStorePath();
   const t = useT();
   const english = page.locale === "en-US";
@@ -1489,6 +1491,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
         />
+      )}
+      {page.fieldwork?.trial?.pairedGradeNotice && (
+        <p className="mt-4 max-w-[74ch] text-sm font-medium">
+          {page.fieldwork.trial.pairedGradeNotice}
+        </p>
       )}
       {page.separateTests && (
         <p className="mt-4 max-w-[74ch] text-sm font-medium">

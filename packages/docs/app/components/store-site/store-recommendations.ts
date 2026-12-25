@@ -43,7 +43,7 @@ const recommendations: Record<string, string> = {
   autocad:
     "Use CADCraft when the shop accepts **standalone DXF drawings**. Keep AutoCAD for DWG delivery or for editing a linked electrical plan in place while viewing the floor plan.",
   solidworks:
-    "SolidCraft’s web version saved **all nine features** of our plate and offers a separate STL export for printing. Keep supplier assemblies in SOLIDWORKS so you can edit their mates. SolidCraft can’t open SLDASM files.",
+    "SolidCraft’s web version kept **all nine features** of our plate and offers a separate STL export for printing. Keep supplier assemblies in SOLIDWORKS so you can edit their mates. SolidCraft can’t open SLDASM files.",
   "substance-3d-painter":
     "Keep Painter for **editable SPP layers**. For a new prop in TextureCraft, check the exported maps in your renderer. In TextureCraft’s web version, our brushstroke showed up in base color while metallic and height stayed uniform.",
   "substance-3d-designer":
