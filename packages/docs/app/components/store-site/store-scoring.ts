@@ -485,11 +485,7 @@ export const weightsText = () =>
   capital(
     listed(
       benchmarkFields.map(
-        (field, i) =>
-          field.toLowerCase() +
-          " for " +
-          defaults[i] +
-          "%",
+        (field, i) => field.toLowerCase() + " for " + defaults[i] + "%",
       ),
     ),
   ).replace(" for ", " count for ") +
