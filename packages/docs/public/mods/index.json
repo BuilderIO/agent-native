@@ -371,6 +371,10 @@
         {
           "file": "004-warn-before-saving-without-macros.patch",
           "digest": "c381f107f6cc18211ed34ae445269603ac81c37b4ecaef628e5d84b6e511dc75"
+        },
+        {
+          "file": "005-report-unsaved-macro-drafts.patch",
+          "digest": "26f4038bf817dbdf12847e6823893c200bb815f12af8e8c5dc5856a73cfa8195"
         }
       ]
     },
