@@ -78,7 +78,7 @@ it("shares the Apps gallery and the Mods before and after on both networks", () 
     expect(JSON.stringify(tags)).not.toContain("private-text");
   }
   for (const card of cards.filter((item) => !item.pictures && !item.kept)) {
-    expect(card.icon, card.path).toBeTruthy();
+    expect(card.icon).toBeTruthy();
     expect(() => fitText(card.title, 600, 580)).not.toThrow();
   }
 });
