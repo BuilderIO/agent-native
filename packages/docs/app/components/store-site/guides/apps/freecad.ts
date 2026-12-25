@@ -11,14 +11,14 @@ export const freecad: AppGuide = {
   edition: "Tested December 2026 · FreeCAD 26.3.0 on Linux (Debian 13.7)",
   choice: "A free, open-source alternative to SOLIDWORKS for mechanical design",
   reason:
-    "A supplier wants the same part in three thicknesses. **FreeCAD let us change one measurement and keep the pocket and threaded holes**, but it refused the part we tried to open in SOLIDWORKS format.",
+    "FreeCAD is a good fit for designing parts you expect to resize. The harder question is whether your next revision starts from a FreeCAD sketch or a customer’s SOLIDWORKS file.",
   verdict: {
     intro:
-      "Where you start matters. A new part can go from a sketch to a drawing with simulated cuts in FreeCAD. With an existing SOLIDWORKS design, the first job may be getting a copy you can open.",
+      "**Start in FreeCAD if you control the design.** You can link dimensions, check how parts fit and plan cuts in the same app. For a supplier’s existing SOLIDWORKS part, agree on what needs to stay editable before you accept a STEP copy.",
     good: [
-      "**One part can cover several sizes.** Link its thickness to a spreadsheet and you can change it without redrawing the part. In our plate, the holes went all the way through at every size and the recess stayed in place.",
+      "**Make several sizes from one design.** A spreadsheet can control a part’s thickness while its recess and threaded holes stay in place.",
       "**Show someone how it goes together.** Save a view with the parts pulled clear, and you can bring it back after closing the assembly.",
-      "**See where the cutter will leave material.** The milling simulation can show leftover pieces, such as the two it left at our part’s corners, before you use any stock.",
+      "**Check a toolpath before cutting.** The milling simulation can reveal stock the cutter will leave behind.",
     ],
     bad: [
       "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
@@ -114,8 +114,8 @@ export const freecad: AppGuide = {
     {
       kind: "images",
       id: "resize-a-part",
-      heading: "Can I change the thickness without redrawing the holes?",
-      body: "Yes. Link the thickness to a cell in FreeCAD’s spreadsheet and the rest of the part can follow. **The pocket and both threaded holes stayed in place when we took a plate from 14 to 22 mm.** The catch is that you have to edit the cell reference each time you want a different size.",
+      heading: "How easy is it to revise a part?",
+      body: "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes. In our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native part we tried, and we haven’t verified that sketches or assembly mates transfer.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -139,7 +139,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "moving-assembly",
       heading: "Can I check how the parts fit together?",
-      body: "Yes, two parts at a time. You can join a pin to a hole, drag it along its axis and save an exploded view for assembly instructions. **To see a clash, you have to pick the two parts to check.** We didn’t test automatic collision detection during motion.",
+      body: "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view helps someone assemble the parts. For a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion.",
       images: [
         {
           label: "FreeCAD, sliding pins",
@@ -163,7 +163,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "flat-pattern",
       heading: "Can I get a flat pattern for a sheet metal shop?",
-      body: "**Yes, but expect some setup.** The SheetMetal add-on is free. FreeCAD’s add-on catalog wouldn’t load for us, so we installed it and a package called NetworkX by hand. After that, you can bend a bracket, unfold it and export a DXF for the shop. Ours kept all five holes. Check the bend allowance with your shop before cutting, because we didn’t bend a physical part.",
+      body: "**Yes, with the free SheetMetal add-on.** You can unfold a bent part and send a flat DXF to the shop. Our bracket kept all five holes, but we didn’t bend a physical part. Confirm the bend allowance with the shop before cutting.",
       images: [
         {
           label: "FreeCAD, folded and flat",
@@ -177,7 +177,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "milling",
       heading: "Can I plan the cuts for a CNC mill?",
-      body: "For a simple pocket and outside profile, yes. You can play the cuts back with a virtual cutter before you use any stock. **Check the corners**, where ours still had two slivers. FreeCAD also warned that the machine was missing. The GRBL program covered only the pocket and profile, and left the threaded holes for another operation. We haven’t verified the cutting settings or run it on a mill.",
+      body: "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners. The GRBL program covered the pocket and outside profile only, so the threaded holes still needed a separate operation. FreeCAD warned that the machine was missing. We haven’t verified those settings on a mill.",
       images: [
         {
           label: "FreeCAD, cutter paths",

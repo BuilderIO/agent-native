@@ -164,7 +164,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, and it’s what Mermaid does best. **The order of events gives it all the layout it needs**, so there’s nothing to untangle. Use one to explain a handover, an approval or how two systems talk.",
+            "**Mermaid is particularly good at showing handoffs.** In a sequence diagram the order of your text sets the order of events. You can revise an approval process without moving every later step by hand.",
           ],
         },
         {
@@ -192,7 +192,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, but **give each team a lane once it gets busy.** Start with “swimlane LR” to run the steps from left to right. It’s then easier to see who takes over at each decision.",
+            "**Yes, especially when responsibility changes hands.** Give each team a lane and readers can see who takes over at each decision. Lucidchart gives you more control if you need to position each box yourself.",
           ],
         },
         {
@@ -218,7 +218,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "**Mermaid is a good fit for explaining a database.** Type or paste the tables, keys and links into the editor to make a picture for your documentation. Lucidchart’s help shows how to build one from an existing database.",
+            "**Mermaid works well for documenting a database you already understand.** You describe the tables, keys and links in text. If you need the diagram built from the database itself, Lucidchart documents a direct way to do that.",
           ],
         },
         {
@@ -264,7 +264,7 @@ export const mermaid: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **You can save a PNG or an SVG without signing in.** Keep a copy of the Mermaid text too, so you can edit the diagram later.",
+            "**Use SVG when the diagram needs to scale, and PNG when the recipient’s software struggles with SVG.** Neither export requires a sign-in. Keep the Mermaid source so you can revise the diagram later.",
           ],
         },
         {
