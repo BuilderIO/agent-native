@@ -1393,9 +1393,9 @@ const arSA = {
     quotes: "بكلماتهم",
     from: "من {{sources}}",
     sourcesMethod: "المنهجية والمصادر",
-    evidence: "اقرأ التقارير",
+    evidence: "اقرأ التعليقات",
     love: "يحبّ المستخدمون",
-    miss: "يفتقده المستخدمون",
+    miss: "يفتقد المستخدمون",
     countedOne:
       "لقد احتسبنا تعليقًا من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     countedMany:
@@ -4215,7 +4215,7 @@ const arSA = {
     sections: "الأقسام",
     sourcesAndGrading: "المصادر والتقييم",
     license: "الترخيص",
-    credits: "الاعتمادات",
+    credits: "حقوق الإسناد",
     relatedLinks: "روابط ذات صلة",
   },
   desktopHome: {
@@ -4301,8 +4301,8 @@ const arSA = {
   status: {
     notTested: "لم يُختبر",
     notGraded: "غير مُقيَّم",
-    cantTestYet: "لم يُمكن اختباره بعد",
-    tooFewReports: "تقارير قليلة جدًا",
+    cantTestYet: "لا يمكن اختباره بعد",
+    tooFewReports: "تعليقات قليلة جدًا",
     new: "جديد",
     noDatedReleases: "لا إصدارات مؤرّخة",
     couldntCheck: "تعذّر التحقق",

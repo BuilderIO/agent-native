@@ -1304,13 +1304,13 @@ const messages = {
     barMixed: "正面與負面混合",
     barNegative: "負面",
     countedOne:
-      "我們已計算一人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
+      "我們已計算一人的使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     countedMany:
-      "我們已計算 {{count}} 人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
+      "我們已計算 {{count}} 人的使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     reportsCount: "{{total}} 則使用者貼文",
     reportsCountOne: "{{total}} 則使用者貼文",
     noReports: "在我們查看的公開論壇中，沒有找到可以計入的使用者貼文。",
-    fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評級。",
+    fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評分。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 視覺化規劃示範",
@@ -4150,7 +4150,7 @@ const messages = {
     tooFewReports: "回饋數量不足",
     new: "新推出",
     noDatedReleases: "無附日期的發布版本",
-    couldntCheck: "無法核查",
+    couldntCheck: "無法確認",
     doesNotApply: "不適用",
     noLongerAvailable: "不再提供",
   },
