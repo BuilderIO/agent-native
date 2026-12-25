@@ -28,21 +28,18 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   with an additional check for merged cells below the table.
 - Keeps existing cell formatting (such as fill color) on an empty row below the
   table when Total Row is turned on, instead of removing empty formatted cells
-  in columns without a label or subtotal.
-- When turning Total Row off, removes cells that match the labels or `SUBTOTAL`
-  formulas the table itself writes, leaving other user-typed values or formulas
-  in place below the smaller table (a user-typed cell whose text or formula
-  matches the table's own generated total is removed too, and Undo restores it
-  in one step). Changing one column's total function only touches that column's
-  cell. Resizing a table with a Total Row refuses without mutating if the
-  resize would change the bottom row ("Turn off the total row first, then
-  resize the table."). Same-row horizontal resizes never delete or overwrite
-  existing content inside or outside the table, start newly added columns with
-  no total settings, and rewrite structured references across the workbook when
-  a kept column is renamed.
+  in columns without a label or subtotal. Turning Total Row off and setting a
+  column's total to `none` clear total-row cells just like upstream (recoverable
+  in one Undo step).
+- Refuses **Table Design > Resize Table** (`table.resize`) without mutating when
+  a table has a Total Row and the resize would change its bottom row ("Turn off
+  the total row first, then resize the table."). Same-row horizontal resizes
+  never delete or overwrite existing content inside or outside the table, start
+  newly added columns with no total settings, and rewrite structured references
+  across the workbook when a kept column is renamed.
 - Updates the About dialog description line so the modified build says it is
   based on the open-source GridCraft project rather than "Part of ArtCraft",
   while keeping the makers' names, licenses, and links.
 - Includes upstream's four refusal tests plus tests for merged cells, preserved
-  fill formatting, turning Total Row off / changing a single column's total
-  while keeping user-typed content, and Undo behavior.
+  fill formatting, table resize refusals and same-row renames, escaped column
+  names, narrow/re-widen cycles, Undo/Redo, and XLSX save/reopen.

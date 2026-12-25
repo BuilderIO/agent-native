@@ -83,10 +83,10 @@ index cc4490e..a0c05fb 100644
          t.columns = cols;
          t.range = r;
 diff --git a/crates/engine/src/cmd/insert.rs b/crates/engine/src/cmd/insert.rs
-index cb39a20..49d9de2 100644
+index cb39a20..0d60494 100644
 --- a/crates/engine/src/cmd/insert.rs
 +++ b/crates/engine/src/cmd/insert.rs
-@@ -794,4 +794,452 @@ mod tests {
+@@ -794,4 +794,440 @@ mod tests {
          };
          assert_eq!(stops, vec![(CfValueKind::Formula("$B$1".into()), Color::Rgb(0xABCABC)), (CfValueKind::Max, Color::Rgb(0xDEFDEF))]);
      }
@@ -199,7 +199,7 @@ index cb39a20..49d9de2 100644
 +    }
 +
 +    #[test]
-+    fn total_row_refusal_keeps_undo_clean_and_off_keeps_typed_cells() {
++    fn total_row_refusal_keeps_undo_clean_and_toggle_off_undoes_in_one_step() {
 +        let mut s = Session::new();
 +        s.new_workbook();
 +        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "H3"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
@@ -221,9 +221,8 @@ index cb39a20..49d9de2 100644
 +            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
 +        }
 +
-+        // Clearing the remaining cells allows Total Row. Turning Total Row off removes only
-+        // the cells the table wrote itself, keeps user-typed content below the smaller table,
-+        // and undoes cleanly in one step.
++        // Clearing the remaining cells allows Total Row. Typing into the totals row and turning
++        // Total Row off clears its cells, and a single Undo restores Total Row and what was typed.
 +        s.execute("cell.set", json!({"cell": "A4", "input": ""})).unwrap();
 +        s.execute("cell.set", json!({"cell": "B4", "input": ""})).unwrap();
 +        s.execute("table.totalRow", json!({"on": true})).unwrap();
@@ -235,101 +234,23 @@ index cb39a20..49d9de2 100644
 +            assert!(!sh.tables[0].totals_row);
 +            assert_eq!(sh.tables[0].range.end.row, 2);
 +            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "");
-+            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "custom");
++            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "");
 +            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
-+        }
-+        let undone = s.execute("edit.undo", json!({})).unwrap();
-+        assert_eq!(undone["undone"], "Total Row");
-+        {
-+            let sh = s.doc().unwrap().wb.active().unwrap();
-+            assert!(sh.tables[0].totals_row);
-+            assert_eq!(sh.tables[0].range.end.row, 3);
-+            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
-+            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "custom");
-+            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
-+        }
-+
-+        // User-edited label and custom formula in the first/last total columns stay too.
-+        s.execute("cell.set", json!({"cell": "A4", "input": "Grand Total"})).unwrap();
-+        s.execute("cell.set", json!({"cell": "C4", "input": "=C2+C3"})).unwrap();
-+        s.execute("selection.set", json!({"range": "A2"})).unwrap();
-+        s.execute("table.totalRow", json!({"on": false})).unwrap();
-+        {
-+            let sh = s.doc().unwrap().wb.active().unwrap();
-+            assert!(!sh.tables[0].totals_row);
-+            assert_eq!(sh.tables[0].range.end.row, 2);
-+            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Grand Total");
-+            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "custom");
-+            assert_eq!(
-+                sh.cell(CellRef::new(3, 2)).and_then(|c| c.formula.as_ref()).map(|f| f.text.as_str()),
-+                Some("C2+C3")
-+            );
 +        }
 +        let undone = s.execute("edit.undo", json!({})).unwrap();
 +        assert_eq!(undone["undone"], "Total Row");
 +        let sh = s.doc().unwrap().wb.active().unwrap();
 +        assert!(sh.tables[0].totals_row);
 +        assert_eq!(sh.tables[0].range.end.row, 3);
-+        assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Grand Total");
++        assert_eq!(sh.value(CellRef::new(3, 0)).display(), "Total");
 +        assert_eq!(sh.value(CellRef::new(3, 1)).display(), "custom");
-+        assert_eq!(
-+            sh.cell(CellRef::new(3, 2)).and_then(|c| c.formula.as_ref()).map(|f| f.text.as_str()),
-+            Some("C2+C3")
-+        );
-+    }
-+
-+    #[test]
-+    fn total_function_only_touches_its_own_column_and_undoes() {
-+        let mut s = Session::new();
-+        s.new_workbook();
-+        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "H3"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
-+        s.execute("insert.table", json!({"range": "A1:C3", "header": true})).unwrap();
-+        s.execute("selection.set", json!({"range": "A2"})).unwrap();
-+        s.execute("table.totalRow", json!({"on": true})).unwrap();
-+        s.execute("cell.set", json!({"cell": "A4", "input": "My Total"})).unwrap();
-+        s.execute("cell.set", json!({"cell": "B4", "input": "note"})).unwrap();
-+        s.execute("selection.set", json!({"range": "A2"})).unwrap();
-+
-+        // Changing H3's total updates only C4 and leaves A4 and B4 untouched.
-+        s.execute("table.totalFunction", json!({"column": "H3", "function": "average"})).unwrap();
-+        {
-+            let sh = s.doc().unwrap().wb.active().unwrap();
-+            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "My Total");
-+            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "note");
-+            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "4.5");
-+        }
-+
-+        // Setting H2's total to none does not erase user-typed content in B4.
-+        s.execute("table.totalFunction", json!({"column": "H2", "function": "none"})).unwrap();
-+        {
-+            let sh = s.doc().unwrap().wb.active().unwrap();
-+            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "My Total");
-+            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "note");
-+            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "4.5");
-+        }
-+
-+        // Setting H3's total to none clears its table-written SUBTOTAL while leaving A4 and B4 alone,
-+        // and one Undo restores it.
-+        s.execute("table.totalFunction", json!({"column": "H3", "function": "none"})).unwrap();
-+        {
-+            let sh = s.doc().unwrap().wb.active().unwrap();
-+            assert_eq!(sh.value(CellRef::new(3, 0)).display(), "My Total");
-+            assert_eq!(sh.value(CellRef::new(3, 1)).display(), "note");
-+            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
-+        }
-+        let undone = s.execute("edit.undo", json!({})).unwrap();
-+        assert_eq!(undone["undone"], "Totals Function");
-+        let sh = s.doc().unwrap().wb.active().unwrap();
-+        assert_eq!(sh.value(CellRef::new(3, 0)).display(), "My Total");
-+        assert_eq!(sh.value(CellRef::new(3, 1)).display(), "note");
-+        assert_eq!(sh.value(CellRef::new(3, 2)).display(), "4.5");
++        assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
 +    }
 +
 +    #[test]
 +    fn table_resize_refuses_moving_total_row_and_keeps_cells_on_same_row_resize() {
 +        let mut s = Session::new();
 +        s.new_workbook();
-+        // Table A1:C3 with costs 3 and 6, totals on (C4 = 9), and F8 = C4 + 1 (10).
 +        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "Cost"], ["1", "2", "3"], ["Total", "5", "6"]]})).unwrap();
 +        s.execute("insert.table", json!({"range": "A1:C3", "header": true, "name": "T"})).unwrap();
 +        s.execute("selection.set", json!({"range": "A2"})).unwrap();
@@ -338,7 +259,7 @@ index cb39a20..49d9de2 100644
 +        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(7, 5)).display(), "10");
 +
 +        // Any resize that would move the total row (larger OR smaller) is refused with the exact
-+        // guidance and changes nothing, so F8 stays 10 and A3 stays "Total".
++        // guidance, pushes no undo entry, and leaves F8 at 10 and A3 at "Total".
 +        for to in ["A1:C5", "A1:C3", "A1:C2"] {
 +            let err = s.execute("table.resize", json!({"table": "T", "range": to})).unwrap_err().to_string();
 +            assert_eq!(err, "Turn off the total row first, then resize the table.");
@@ -350,6 +271,11 @@ index cb39a20..49d9de2 100644
 +            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "9");
 +            assert_eq!(sh.value(CellRef::new(7, 5)).display(), "10");
 +        }
++        // Refused resizes add no undo step: one undo reverts the Enter Cell on F8, then redo brings it back.
++        let undone = s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(undone["undone"], "Enter Cell");
++        s.execute("edit.redo", json!({})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(7, 5)).display(), "10");
 +
 +        // Typing directly under the table does not move or expand the table either.
 +        s.execute("cell.set", json!({"cell": "A5", "input": "below"})).unwrap();
@@ -409,8 +335,6 @@ index cb39a20..49d9de2 100644
 +        s.execute("cell.set", json!({"cell": "F1", "input": "=SUM(T[Cost])"})).unwrap();
 +        assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(0, 5)).display(), "9");
 +
-+        // Growing left into another "Cost" header renames D1 to Cost2: D4's subtotal and F1's
-+        // outside formula both follow Cost2, A4 stays empty, and turning totals off clears D4.
 +        s.execute("cell.set", json!({"cell": "A1", "input": "Cost"})).unwrap();
 +        s.execute("table.resize", json!({"table": "T", "range": "A1:D4"})).unwrap();
 +        let check_resized = |sh: &Sheet| {
@@ -465,7 +389,6 @@ index cb39a20..49d9de2 100644
 +
 +    #[test]
 +    fn table_resize_keeps_hidden_rows_and_neighbouring_tables_intact() {
-+        // Manually hidden row on a filtered table stays hidden on a same-row widen (Undo/Redo/XLSX).
 +        let mut s = Session::new();
 +        s.new_workbook();
 +        s.execute("range.setValues", json!({"range": "B1", "values": [["Item", "Note", "Cost"], ["a", "x", "3"], ["b", "y", "6"]]})).unwrap();
@@ -494,9 +417,6 @@ index cb39a20..49d9de2 100644
 +        s.execute("edit.redo", json!({})).unwrap();
 +        check_widened(s.doc().unwrap().wb.active().unwrap());
 +
-+        // Neighbouring table G1:H6 excludes row 5 (value 100, subtotal 10): resizing T vertically
-+        // is refused and leaves row 5 and U's subtotal untouched; widening T on the same row works
-+        // and keeps row 5 hidden and U's subtotal at 10.
 +        let mut s2 = Session::new();
 +        s2.new_workbook();
 +        s2.execute("range.setValues", json!({"range": "B1", "values": [["Item", "Note", "Cost"], ["a", "x", "3"], ["b", "y", "6"]]})).unwrap();
@@ -538,9 +458,77 @@ index cb39a20..49d9de2 100644
 +        s2.execute("edit.redo", json!({})).unwrap();
 +        check_n(s2.doc().unwrap().wb.active().unwrap());
 +    }
++
++    #[test]
++    fn total_row_off_clears_escaped_column_names_and_narrow_widen_totals() {
++        // Case 1: column names containing brackets or apostrophes ("Cost [USD]", "Cost's").
++        for header in ["Cost [USD]", "Cost's"] {
++            let mut s = Session::new();
++            s.new_workbook();
++            s.execute("range.setValues", json!({"range": "A1", "values": [["Item", "Old"], ["a", "2"], ["b", "5"]]})).unwrap();
++            s.execute("insert.table", json!({"range": "A1:B3", "header": true, "name": "T"})).unwrap();
++            s.execute("cell.set", json!({"cell": "F1", "input": "=SUM(T[Old])"})).unwrap();
++            s.execute("selection.set", json!({"range": "A2"})).unwrap();
++            s.execute("table.totalRow", json!({"on": true})).unwrap();
++            s.execute("cell.set", json!({"cell": "B1", "input": header})).unwrap();
++            // Setting total function to "none" clears B4 cleanly, and Undo brings it back.
++            s.execute("table.totalFunction", json!({"table": "T", "column": header, "function": "none"})).unwrap();
++            assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 1)).display(), "");
++            s.execute("edit.undo", json!({})).unwrap();
++            assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(3, 1)).display(), "7");
++
++            // Turning Total Row off removes B4, so growing to A1:B6 does not double-count it.
++            s.execute("table.totalRow", json!({"table": "T", "on": false})).unwrap();
++            s.execute("table.resize", json!({"table": "T", "range": "A1:B6"})).unwrap();
++            let check7 = |sh: &Sheet| {
++                assert_eq!(sh.tables[0].range, RangeRef::parse("A1:B6").unwrap());
++                assert_eq!(sh.value(CellRef::new(3, 1)).display(), "");
++                assert_eq!(sh.value(CellRef::new(0, 5)).display(), "7");
++            };
++            check7(s.doc().unwrap().wb.active().unwrap());
++            s.execute("edit.undo", json!({})).unwrap();
++            assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("A1:B3").unwrap());
++            s.execute("edit.redo", json!({})).unwrap();
++            check7(s.doc().unwrap().wb.active().unwrap());
++
++            // Typing 10 into B5 gives 17 (not 34) and survives XLSX save and reopen.
++            s.execute("cell.set", json!({"cell": "B5", "input": "10"})).unwrap();
++            assert_eq!(s.doc().unwrap().wb.active().unwrap().value(CellRef::new(0, 5)).display(), "17");
++            let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "escaped.xlsx").unwrap();
++            let (reopened, _) = crate::io::open_bytes("escaped.xlsx", &bytes).unwrap();
++            assert_eq!(reopened.active().unwrap().value(CellRef::new(3, 1)).display(), "");
++            assert_eq!(reopened.active().unwrap().value(CellRef::new(0, 5)).display(), "17");
++        }
++
++        // Case 2: narrow A1:C4 -> A1:B4, re-widen to A1:C4, turn totals off, grow to A1:C6.
++        let mut s = Session::new();
++        s.new_workbook();
++        s.execute("range.setValues", json!({"range": "A1", "values": [["H1", "H2", "Cost"], ["1", "2", "3"], ["4", "5", "6"]]})).unwrap();
++        s.execute("insert.table", json!({"range": "A1:C3", "header": true, "name": "T"})).unwrap();
++        s.execute("cell.set", json!({"cell": "F1", "input": "=SUM(T[Cost])"})).unwrap();
++        s.execute("selection.set", json!({"range": "A2"})).unwrap();
++        s.execute("table.totalRow", json!({"on": true})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:B4"})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:C4"})).unwrap();
++        s.execute("table.totalRow", json!({"table": "T", "on": false})).unwrap();
++        s.execute("table.resize", json!({"table": "T", "range": "A1:C6"})).unwrap();
++        let check9 = |sh: &Sheet| {
++            assert_eq!(sh.tables[0].range, RangeRef::parse("A1:C6").unwrap());
++            assert_eq!(sh.value(CellRef::new(3, 2)).display(), "");
++            assert_eq!(sh.value(CellRef::new(0, 5)).display(), "9");
++        };
++        check9(s.doc().unwrap().wb.active().unwrap());
++        let bytes = crate::io::save_bytes(&s.doc().unwrap().wb, "narrow_widen.xlsx").unwrap();
++        let (reopened, _) = crate::io::open_bytes("narrow_widen.xlsx", &bytes).unwrap();
++        check9(reopened.active().unwrap());
++        s.execute("edit.undo", json!({})).unwrap();
++        assert_eq!(s.doc().unwrap().wb.active().unwrap().tables[0].range, RangeRef::parse("A1:C3").unwrap());
++        s.execute("edit.redo", json!({})).unwrap();
++        check9(s.doc().unwrap().wb.active().unwrap());
++    }
  }
 diff --git a/crates/engine/src/cmd/insert/table.rs b/crates/engine/src/cmd/insert/table.rs
-index 9cb6b72..6a2bf51 100644
+index 9cb6b72..839bd82 100644
 --- a/crates/engine/src/cmd/insert/table.rs
 +++ b/crates/engine/src/cmd/insert/table.rs
 @@ -164,6 +164,22 @@ pub(super) fn table_flag(s: &mut Session, p: &Json, which: &str) -> Result<Json>
@@ -566,145 +554,22 @@ index 9cb6b72..6a2bf51 100644
          let Some(t) = sh.tables.get_mut(ti) else { return Ok(Json::Null) };
          match which {
              "totals" => {
-@@ -184,15 +200,19 @@ pub(super) fn table_flag(s: &mut Session, p: &Json, which: &str) -> Result<Json>
-                         {
-                             last.totals = TotalsFn::Sum;
-                         }
-+                        let name = t.name.clone();
-+                        let row = t.range.end.row;
-+                        let start_col = t.range.start.col;
-+                        let cols = t.columns.clone();
-+                        write_totals_row(sh, &name, row, start_col, &cols);
-                     } else {
-+                        let name = t.name.clone();
-                         let row = t.range.end.row;
-+                        let start_col = t.range.start.col;
-+                        let cols = t.columns.clone();
-                         t.range.end.row = t.range.end.row.saturating_sub(1);
--                        let (c0, c1) = (t.range.start.col, t.range.end.col);
--                        for c in c0..=c1 {
--                            sh.remove_cell(CellRef::new(row, c));
--                        }
-+                        clear_totals_row(sh, &name, row, start_col, &cols);
-                     }
--                    write_totals(sh, ti);
-                     cx.structural = true;
-                 }
-             }
-@@ -212,25 +232,62 @@ pub(super) fn table_flag(s: &mut Session, p: &Json, which: &str) -> Result<Json>
-     })
- }
- 
-+fn clear_cell_preserving_style(sh: &mut Sheet, c: CellRef) {
-+    if let Some(cell) = sh.cell(c) {
-+        if cell.style == gridcraft_model::StyleId::DEFAULT {
-+            sh.remove_cell(c);
-+        } else {
-+            let style = cell.style;
-+            sh.set_cell(c, Cell { style, ..Cell::default() });
-+        }
-+    }
-+}
-+
-+fn is_table_written_total(sh: &Sheet, table_name: &str, col: &TableColumn, c: CellRef) -> bool {
-+    let Some(cell) = sh.cell(c) else { return false };
-+    if cell.py.is_some() {
-+        return false;
-+    }
-+    if let Some(code) = col.totals.subtotal_code() {
-+        let with_table = Formula::new(&format!("=SUBTOTAL({code},{table_name}[{}])", col.name));
-+        let local = Formula::new(&format!("=SUBTOTAL({code},[{}])", col.name));
-+        cell.formula.as_ref().is_some_and(|f| {
-+            f.array.is_none() && !f.dynamic && (f.text.eq_ignore_ascii_case(&with_table.text) || f.text.eq_ignore_ascii_case(&local.text))
-+        })
-+    } else if let Some(label) = &col.totals_label {
-+        cell.formula.is_none() && cell.value.as_text() == Some(label.as_str())
-+    } else {
-+        false
-+    }
-+}
-+
-+fn write_total_cell(sh: &mut Sheet, table_name: &str, c: CellRef, col: &TableColumn) {
-+    if let Some(code) = col.totals.subtotal_code() {
-+        let f = format!("=SUBTOTAL({code},{table_name}[{}])", col.name);
-+        sh.set_cell(
-+            c,
-+            Cell { formula: Some(std::sync::Arc::new(Formula::new(&f))), value: gridcraft_core::Value::Empty, style: sh.style_id(c), py: None },
-+        );
-+    } else if let Some(l) = &col.totals_label {
-+        sh.set_value(c, gridcraft_core::Value::text(l.as_str()));
-+    } else {
-+        clear_cell_preserving_style(sh, c);
-+    }
-+}
-+
- /// Writes the totals row cells (labels and SUBTOTAL formulas).
--fn write_totals(sh: &mut Sheet, ti: usize) {
--    let Some(t) = sh.tables.get(ti).cloned() else { return };
--    if !t.totals_row {
--        return;
-+fn write_totals_row(sh: &mut Sheet, table_name: &str, row: u32, start_col: u32, cols: &[TableColumn]) {
-+    for (i, col) in cols.iter().enumerate() {
-+        write_total_cell(sh, table_name, CellRef::new(row, start_col + i as u32), col);
-     }
--    let row = t.range.end.row;
--    for (i, col) in t.columns.iter().enumerate() {
--        let c = CellRef::new(row, t.range.start.col + i as u32);
--        if let Some(code) = col.totals.subtotal_code() {
--            let f = format!("=SUBTOTAL({code},{}[{}])", t.name, col.name);
--            sh.set_cell(
--                c,
--                Cell { formula: Some(std::sync::Arc::new(Formula::new(&f))), value: gridcraft_core::Value::Empty, style: sh.style_id(c), py: None },
--            );
--        } else if let Some(l) = &col.totals_label {
--            sh.set_value(c, gridcraft_core::Value::text(l.as_str()));
+@@ -229,8 +245,13 @@ fn write_totals(sh: &mut Sheet, ti: usize) {
+             );
+         } else if let Some(l) = &col.totals_label {
+             sh.set_value(c, gridcraft_core::Value::text(l.as_str()));
 -        } else {
 -            sh.remove_cell(c);
-+}
-+
-+/// Clears only the totals row cells that match what the table itself writes.
-+fn clear_totals_row(sh: &mut Sheet, table_name: &str, row: u32, start_col: u32, cols: &[TableColumn]) {
-+    for (i, col) in cols.iter().enumerate() {
-+        let c = CellRef::new(row, start_col + i as u32);
-+        if is_table_written_total(sh, table_name, col, c) {
-+            clear_cell_preserving_style(sh, c);
++        } else if let Some(cell) = sh.cell(c) {
++            if cell.style == gridcraft_model::StyleId::DEFAULT {
++                sh.remove_cell(c);
++            } else {
++                let style = cell.style;
++                sh.set_cell(c, Cell { style, ..Cell::default() });
++            }
          }
      }
  }
-@@ -251,13 +308,27 @@ pub(super) fn table_total_fn(s: &mut Session, p: &Json) -> Result<Json> {
-     };
-     edit(s, |cx| {
-         let sh = cx.sheet_mut(si)?;
--        if let Some(t) = sh.tables.get_mut(ti)
--            && let Some(i) = t.column_index(&col)
--            && let Some(c) = t.columns.get_mut(i)
--        {
--            c.totals = f;
-+        let col_idx = sh.tables.get(ti).and_then(|t| t.column_index(&col));
-+        if let Some(i) = col_idx {
-+            let target = sh.tables.get(ti).filter(|t| t.totals_row).and_then(|t| {
-+                let col = t.columns.get(i)?;
-+                let c = CellRef::new(t.range.end.row, t.range.start.col + i as u32);
-+                let was_written = is_table_written_total(sh, &t.name, col, c);
-+                let mut updated = col.clone();
-+                updated.totals = f;
-+                Some((t.name.clone(), c, updated, was_written))
-+            });
-+            if let Some(t) = sh.tables.get_mut(ti)
-+                && let Some(c) = t.columns.get_mut(i)
-+            {
-+                c.totals = f;
-+            }
-+            if let Some((table_name, c, updated, was_written)) = target
-+                && (f != TotalsFn::None || was_written)
-+            {
-+                write_total_cell(sh, &table_name, c, &updated);
-+            }
-         }
--        write_totals(sh, ti);
-         cx.structural = true;
-         Ok(Json::Null)
-     })
 diff --git a/crates/engine/src/tables.rs b/crates/engine/src/tables.rs
 index fd34fe2..d2bd8e3 100644
 --- a/crates/engine/src/tables.rs
