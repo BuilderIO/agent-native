@@ -486,7 +486,7 @@ export const weightsText = () =>
     listed(
       benchmarkFields.map(
         (field, i) =>
-          (i === 1 ? "file compatibility" : field.toLowerCase()) +
+          field.toLowerCase() +
           " for " +
           defaults[i] +
           "%",

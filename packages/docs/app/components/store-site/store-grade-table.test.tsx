@@ -844,7 +844,7 @@ it("shares the weight of a missing grade among the grades an app has", () => {
     "/100 · 60% tested. Performance and user feedback aren’t graded. This score is a weighted average of its other grades.",
   );
   expect(weightsText()).toMatch(
-    /^Features count for 40%, file compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. When another grade is missing, the others share its weight in the same proportions, and the score can still change\. We never fill in a missing grade\./,
+    /^Features count for 40%, compatibility for 20%, performance for 20%, development for 10% and user feedback for 10%\. An app needs a features grade to get a score\. When another grade is missing, the others share its weight in the same proportions, and the score can still change\. We never fill in a missing grade\./,
   );
 });
 
