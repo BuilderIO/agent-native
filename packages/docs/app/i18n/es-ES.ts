@@ -162,9 +162,8 @@ const esES = {
     cliSetup: "Ver la guía de la habilidad y la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades del agente",
-    macApp: "Es {{app}} para Mac. La tienda instala la versión web.",
-    ownBuild:
-      "Es nuestra propia versión de {{app}} con mods, no una descarga sin modificar.",
+    macApp: "App para Mac.",
+    ownBuild: "Nuestra propia compilación con mods.",
     fullComparison: "Leer la comparación completa",
     modsIntro:
       "Los mods te permiten añadir funciones o cambiar el aspecto y el funcionamiento de la app.",
@@ -1098,7 +1097,8 @@ const esES = {
       "mail-priority-inbox": "Muestra primero las conversaciones importantes.",
       "calendar-conflict-preview":
         "Mira qué eventos se solapan y prueba hasta dos horarios alternativos antes de guardar.",
-      "mail-split-pane": "Lee el correo junto a tu bandeja de entrada.",
+      "mail-split-pane":
+        "Mantén la bandeja de entrada a la izquierda y lee la conversación seleccionada a la derecha.",
       inbox:
         "Mira qué chats esperan una respuesta, la revisión de un plan o una aprobación.",
       "calendar-focus-blocks":
@@ -4421,6 +4421,7 @@ const esES = {
   status: {
     notTested: "Sin probar",
     notGraded: "Sin nota",
+    notCompared: "Sin comparar",
     cantTestYet: "Aún no se puede probar",
     tooFewReports: "Muy pocas publicaciones",
     new: "Nuevo",

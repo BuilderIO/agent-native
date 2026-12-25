@@ -164,9 +164,8 @@ const frFR = {
     cliSetup: "Consulter le guide de la compétence et de la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
-    macApp: "Il s’agit de {{app}} pour Mac. Le Store installe la version web.",
-    ownBuild:
-      "Il s’agit de notre propre version de {{app}} avec des mods, et non du téléchargement d’origine.",
+    macApp: "App Mac.",
+    ownBuild: "Notre propre version, avec des mods.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",
@@ -1104,7 +1103,7 @@ const frFR = {
       "calendar-conflict-preview":
         "Voyez quels événements se chevauchent et essayez jusqu’à deux autres horaires avant d’enregistrer.",
       "mail-split-pane":
-        "Lisez vos e-mails à côté de votre boîte de réception.",
+        "Gardez votre boîte de réception à gauche et lisez la conversation sélectionnée à droite.",
       inbox:
         "Voyez quels chats attendent une réponse, la relecture d’un plan ou une approbation.",
       "calendar-focus-blocks":
@@ -4450,6 +4449,7 @@ const frFR = {
   status: {
     notTested: "Non testé",
     notGraded: "Non noté",
+    notCompared: "Non comparé",
     cantTestYet: "Test impossible pour l’instant",
     tooFewReports: "Trop peu d’avis",
     new: "Nouveau",

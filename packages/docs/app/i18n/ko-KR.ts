@@ -151,9 +151,8 @@ const koKR = {
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
-    macApp: "Mac용 {{app}} 화면입니다. 스토어에서는 웹 버전이 설치됩니다.",
-    ownBuild:
-      "모드를 추가해 직접 빌드한 {{app}}이며, 배포판 그대로가 아닙니다.",
+    macApp: "Mac 앱입니다.",
+    ownBuild: "모드를 추가한 자체 빌드입니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
       "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",
@@ -1076,7 +1075,8 @@ const koKR = {
       "mail-priority-inbox": "중요한 대화를 먼저 표시하세요.",
       "calendar-conflict-preview":
         "겹치는 일정을 확인하고 저장하기 전에 다른 시간을 최대 두 개까지 시험해 보세요.",
-      "mail-split-pane": "받은 편지함 옆에서 메일을 읽으세요.",
+      "mail-split-pane":
+        "왼쪽에 받은 편지함을 두고 오른쪽에서 선택한 대화를 읽으세요.",
       inbox: "답변, 계획 검토 또는 승인이 필요한 채팅을 확인하세요.",
       "calendar-focus-blocks":
         "집중할 시간을 정하고 캘린더에서 비어 있는 시간을 찾으세요.",
@@ -4324,6 +4324,7 @@ const koKR = {
   status: {
     notTested: "테스트하지 않음",
     notGraded: "등급 없음",
+    notCompared: "비교하지 않음",
     cantTestYet: "아직 테스트할 수 없음",
     tooFewReports: "후기가 너무 적음",
     new: "신규",

@@ -15,10 +15,8 @@ export const lightroom: OriginalGuide = {
     {
       src: "/store-preview/guides/lightroom/edit-lightroom.webp",
       alt: "A misty purple heath at sunrise in Lightroom with light and color sliders on the right",
-      caption:
-        "**This heath began as a RAW file.** Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
       credit: {
-        text: "Photo: Kees, CC0",
+        text: "Photo: Kees, CC0. This heath began as a RAW file. Small photos: indygnome (CC BY 2.0), ESA/Hubble (CC BY 4.0), Pablo Garcia Saldaña and Jonatan Pie.",
         href: "https://discuss.pixls.us/t/13804",
       },
     },

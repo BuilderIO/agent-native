@@ -78,6 +78,9 @@ export const graphviz: AppGuide = {
     [
       "OmniGraffle sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
+    [
+      "Pictures: Graphviz Online can draw a flowchart, though the lines take long detours.",
+    ],
   ],
   original: "omnigraffle",
   notes: {

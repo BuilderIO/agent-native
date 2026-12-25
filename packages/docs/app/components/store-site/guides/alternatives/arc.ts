@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const arcAlternatives: AlternativesGuide = {
   slug: "arc",
+  credits: [
+    {
+      text: "Zen picture: Both pages in this picture of Zen 1.27b are made up.",
+    },
+  ],
   lead: "Arc no longer opens websites on a Mac or Windows PC, but you may still have years of tabs on your computer. Can **Zen** or **Brave** bring back the way you worked?",
   overview:
     "**Keep Arc installed until you’ve checked your new browser.** Open Arc’s signed-out screen and save your list of links. Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but plan to rebuild your spaces as tab groups.",

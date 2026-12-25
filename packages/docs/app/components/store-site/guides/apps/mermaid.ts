@@ -42,7 +42,9 @@ export const mermaid: AppGuide = {
     {
       src: "/store-preview/guides/mermaid-review/database-mermaid.webp",
       alt: "Airports, flights, bookings and tickets as linked tables in Mermaid Live Editor",
-      caption: "The data is Postgres Professional’s Airlines demo.",
+      credit: {
+        text: "Airlines demo database by Postgres Professional, MIT",
+      },
     },
     {
       src: "/store-preview/guides/mermaid-review/export-mermaid.webp",

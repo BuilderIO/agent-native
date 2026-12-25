@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
+  credits: [
+    {
+      text: "Super Productivity pictures: The tasks in these pictures of Super Productivity 20.3.2 are made up.",
+    },
+  ],
   lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
   overview:
     "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja is the one to pick if you share projects with other people. Both offer Todoist importers. **Stay with Todoist if you add tasks on your phone and expect them to be waiting on your computer.**",

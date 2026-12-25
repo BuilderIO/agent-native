@@ -505,6 +505,39 @@ it.each([
   expect(credit?.textContent).toBe(text);
 });
 
+it.each(["mail-split-pane", "mailcraft-split-inbox"])(
+  "outlines what %s adds and links to the clean picture",
+  (id) => {
+    const { container } = render(
+      <MemoryRouter>
+        <StoreModDetail mod={findMod(id)} />
+      </MemoryRouter>,
+    );
+    const outline = container.querySelector("[data-mod-outline]");
+    expect(outline?.closest("a")?.getAttribute("href")).toBe(
+      modImage(findMod(id)),
+    );
+    expect(outline?.getAttribute("aria-hidden")).toBe("true");
+  },
+);
+
+it("outlines a still tile and leaves a clip alone", () => {
+  const { container } = render(
+    <MemoryRouter>
+      <ModRows
+        thumbnails
+        list={[
+          findMod("mail-split-pane"),
+          findMod("figcraft-stress-test-text"),
+        ]}
+      />
+    </MemoryRouter>,
+  );
+  const outlines = container.querySelectorAll("[data-mod-outline]");
+  expect(outlines).toHaveLength(1);
+  expect(outlines[0]?.closest("#mod-mail-split-pane")).not.toBeNull();
+});
+
 it("credits the photo under the excalidraw-dark clip", () => {
   render(
     <MemoryRouter>

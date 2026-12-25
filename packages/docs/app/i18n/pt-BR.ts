@@ -161,9 +161,8 @@ const ptBR = {
     cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
-    macApp: "Este é o {{app}} para Mac. A loja instala a versão web.",
-    ownBuild:
-      "Esta é a nossa própria versão do {{app}} com mods, não um download sem alterações.",
+    macApp: "App para Mac.",
+    ownBuild: "Nossa própria compilação com mods.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
       "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",
@@ -1095,7 +1094,8 @@ const ptBR = {
       "mail-priority-inbox": "Mostre as conversas importantes primeiro.",
       "calendar-conflict-preview":
         "Veja quais eventos se sobrepõem e teste até dois outros horários antes de salvar.",
-      "mail-split-pane": "Leia seus e-mails ao lado da caixa de entrada.",
+      "mail-split-pane":
+        "Mantenha a caixa de entrada à esquerda e leia a conversa selecionada à direita.",
       inbox:
         "Veja quais chats precisam de uma resposta, da revisão de um plano ou de uma aprovação.",
       "calendar-focus-blocks":
@@ -4404,6 +4404,7 @@ const ptBR = {
   status: {
     notTested: "Não testado",
     notGraded: "Sem nota",
+    notCompared: "Não comparado",
     cantTestYet: "Ainda não dá para testar",
     tooFewReports: "Poucos relatos",
     new: "Novo",

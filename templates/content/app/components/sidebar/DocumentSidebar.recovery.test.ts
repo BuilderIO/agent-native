@@ -7,13 +7,17 @@ import type {
 } from "../editor/page-draft-journal";
 import {
   holdPageDraftWriter,
+  readPageDraftJournal,
   writePageDraftJournal,
 } from "../editor/page-draft-journal";
 import {
   mergeCreatedDocumentWithDraft,
+  notifyCreatedPageReplaySettled,
   prepareCreatedDraftReplay,
   readDocumentBeforeCreateDiscard,
   readReplayableDraft,
+  replayCreatedPageDraft,
+  resolveCreatedDraftReplayOutcome,
   retryCreateAfterDraftRead,
   retryCreateAfterIntentWrite,
 } from "./DocumentSidebar";
@@ -228,6 +232,181 @@ describe("document sidebar create recovery", () => {
       authoredBaseRevision: "original-revision",
       authoredBaseContent: "Previously saved body",
     });
+  });
+
+  it("confirms a displaced-preserved replay answer so the created page opens with a History notice instead of looping Retry", () => {
+    const serverDoc = {
+      ...createdDocument({
+        title: "Recovered title",
+        content: "Agent version",
+      }),
+      urlPath: "/page/page-1",
+      softDeletedDatabaseIds: [] as string[],
+    };
+    const displacedByOutcome = {
+      ...serverDoc,
+      bodyIntentOutcome: {
+        status: "displaced-preserved" as const,
+        displacedCheckpointId: "cp-1",
+      },
+    };
+    const displacedByReceipt = {
+      ...serverDoc,
+      browserSaveAttempt: {
+        attemptId: "attempt-1",
+        result: "displaced-preserved" as const,
+        revision: "body:2:sha256:server",
+        updatedAt: serverDoc.updatedAt,
+        displacedCheckpointId: "cp-1",
+      },
+    };
+    const snapshot = {
+      title: "Recovered title",
+      content: "Recovered body",
+    };
+
+    expect(
+      resolveCreatedDraftReplayOutcome(displacedByOutcome, snapshot),
+    ).toEqual({
+      kind: "confirmed",
+      document: displacedByOutcome,
+      displacedPreservedToHistory: true,
+    });
+    expect(
+      resolveCreatedDraftReplayOutcome(displacedByReceipt, snapshot),
+    ).toEqual({
+      kind: "confirmed",
+      document: displacedByReceipt,
+      displacedPreservedToHistory: true,
+    });
+
+    // Normal applied merge confirms without the displaced History notice.
+    const mergedDoc = {
+      ...serverDoc,
+      content: "Agent version + Recovered body",
+      bodyIntentOutcome: { status: "applied" as const },
+    };
+    expect(resolveCreatedDraftReplayOutcome(mergedDoc, snapshot)).toEqual({
+      kind: "confirmed",
+      document: mergedDoc,
+      displacedPreservedToHistory: false,
+    });
+
+    // Genuine conflicts or mismatched body without applied/displaced remain retryable.
+    expect(
+      resolveCreatedDraftReplayOutcome(
+        { conflict: true, id: serverDoc.id, document: serverDoc },
+        snapshot,
+      ),
+    ).toEqual({ kind: "retryable-failure" });
+    expect(resolveCreatedDraftReplayOutcome(serverDoc, snapshot)).toEqual({
+      kind: "retryable-failure",
+    });
+  });
+
+  it("clears the journal on a displaced-preserved replay and offers Open page without stealing focus", async () => {
+    const values = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        get length() {
+          return values.size;
+        },
+        getItem: (key: string) => values.get(key) ?? null,
+        key: (index: number) => Array.from(values.keys())[index] ?? null,
+        removeItem: (key: string) => values.delete(key),
+        setItem: (key: string, value: string) => values.set(key, value),
+      },
+    });
+    try {
+      const created = createdDocument();
+      const draft = draftEntry();
+      const written = writePageDraftJournal({
+        scope: draft.scope,
+        snapshot: draft.snapshot,
+      });
+      const serverDoc = {
+        ...createdDocument({
+          title: "Recovered title",
+          content: "Agent version",
+        }),
+        urlPath: "/page/page-1",
+        softDeletedDatabaseIds: [] as string[],
+        bodyIntentOutcome: {
+          status: "displaced-preserved" as const,
+          displacedCheckpointId: "cp-1",
+        },
+      };
+      const updateDocument = vi.fn(async () => serverDoc);
+
+      const replayed = await replayCreatedPageDraft({
+        created,
+        draft: written,
+        updateDocument,
+        failureMessage: "Failed to save",
+      });
+
+      expect(updateDocument).toHaveBeenCalledOnce();
+      expect(replayed).toEqual({
+        document: serverDoc,
+        displacedPreservedToHistory: true,
+      });
+      expect(readPageDraftJournal(draft.scope)).toBeNull();
+
+      // When working on another page, dismiss the retry toast, stay put, and offer Open page.
+      const dismissToast = vi.fn();
+      const showSuccessToast = vi.fn();
+      const openPage = vi.fn();
+      notifyCreatedPageReplaySettled({
+        retryToastId: "create-page-retry-page-1",
+        documentId: created.id,
+        currentPathname: "/page/other-page",
+        displacedPreservedToHistory: true,
+        savedToHistoryMessage: "Your edits were saved to Version History",
+        openPageLabel: "Open page",
+        openPage,
+        dismissToast,
+        showSuccessToast,
+      });
+
+      expect(dismissToast).toHaveBeenCalledWith("create-page-retry-page-1");
+      expect(openPage).not.toHaveBeenCalled();
+      expect(showSuccessToast).toHaveBeenCalledWith(
+        "Your edits were saved to Version History",
+        {
+          action: expect.objectContaining({
+            label: "Open page",
+          }),
+        },
+      );
+      const toastOptions = showSuccessToast.mock.calls[0]?.[1] as
+        | { action?: { label: string; onClick: () => void } }
+        | undefined;
+      toastOptions?.action?.onClick();
+      expect(openPage).toHaveBeenCalledWith(created.id);
+
+      // When already on the created page, show the History notice without an Open page button.
+      showSuccessToast.mockClear();
+      openPage.mockClear();
+      notifyCreatedPageReplaySettled({
+        retryToastId: "create-page-retry-page-1",
+        documentId: created.id,
+        currentPathname: "/page/page-1",
+        displacedPreservedToHistory: true,
+        savedToHistoryMessage: "Your edits were saved to Version History",
+        openPageLabel: "Open page",
+        openPage,
+        dismissToast,
+        showSuccessToast,
+      });
+
+      expect(openPage).not.toHaveBeenCalled();
+      expect(showSuccessToast).toHaveBeenCalledWith(
+        "Your edits were saved to Version History",
+        undefined,
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("does not invoke create when the draft journal is unreadable", async () => {

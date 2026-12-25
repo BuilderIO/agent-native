@@ -142,6 +142,39 @@ it.each([
   expect(dialog.queryAllByText("Linux only")).toHaveLength(count);
   expect(dialog.queryAllByText("macOS")).toHaveLength(1 - count);
 });
+it("says when Get offers a saved installer and replaces it on retry", async () => {
+  const saved = {
+    ...release,
+    tag: "v1.0.0",
+    version: "1.0.0",
+    assets: release.assets.map((asset) => ({
+      ...asset,
+      url: asset.url.replace("v1.2.3", "v1.0.0"),
+    })),
+  };
+  localStorage.setItem(
+    "agent-native-desktop-download-manifest-v2-production",
+    JSON.stringify(saved),
+  );
+  vi.stubGlobal("fetch", async (url: string, options?: RequestInit) =>
+    !url.includes("desktop-latest")
+      ? Response.json({})
+      : options?.cache === "reload"
+        ? Response.json(release)
+        : new Response(null, { status: 503 }),
+  );
+  show("Linux x86_64", "photocraft");
+  fireEvent.click(screen.getByRole("link", { name: "Get PhotoCraft" }));
+  const href = () =>
+    screen
+      .getByRole("link", { name: "Get via Agent-Native" })
+      .getAttribute("href");
+  expect((await screen.findByRole("alert")).textContent).toContain("1.0.0");
+  expect(href()).toBe(saved.assets[2]?.url);
+  fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+  await waitFor(() => expect(href()).toBe(release.assets[2]?.url));
+  expect(screen.queryByRole("alert")).toBeNull();
+});
 it("does not offer Mac binaries to Windows visitors", async () => {
   vi.stubGlobal(
     "fetch",
@@ -355,11 +388,12 @@ it.each([
 
 it("gives every released mod the way into Desktop that fits it", () => {
   vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+  const terminal: string[] = [];
   const kinds: Record<string, string[]> = {
     mod: [],
     app: [],
     search: [],
-    terminal: [],
+    terminal,
     none: [],
   };
   for (const mod of mods.filter(isReleasedMod)) {
@@ -389,11 +423,26 @@ it("gives every released mod the way into Desktop that fits it", () => {
     (kinds[kind] ??= []).push(mod.id);
     cleanup();
   }
+  // oracle-change: named by app, so a new VS Code mod needs no new count here.
+  expect(terminal.sort()).toEqual(
+    [
+      ...mods
+        .filter((mod) => mod.app === "vscode" && isReleasedMod(mod))
+        .map((mod) => mod.id),
+      "ghostty-tag-agent",
+    ].sort(),
+  );
   expect(
     Object.fromEntries(
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
-  ).toEqual({ mod: 158, app: 27, search: 6, terminal: 5, none: 4 });
+  ).toEqual({
+    mod: 158,
+    app: 27,
+    search: 6,
+    terminal: terminal.length,
+    none: 4,
+  });
 });
 
 it("puts the terminal icon before a right-aligned Get and after a left-aligned one", () => {

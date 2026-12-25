@@ -68,8 +68,8 @@ if [[ "$app" == gridcraft ]]; then
     jq -e '.packages[] | select(.name == "gridcraft-web") | .version == "0.20.0" and .license == "MIT OR Apache-2.0"'
 fi
 for patch in "$mods/$app/"*.patch; do
-  IFS= read -r first < "$patch"
-  [[ "$first" == "diff --git "* ]]
+  IFS= read -r first < "$patch" || exit 1
+  [[ "$first" == "diff --git "* ]] || exit 1
 done
 git apply "$mods/$app/"*.patch
 if [[ -n "${bindgen_version:-}" ]]; then

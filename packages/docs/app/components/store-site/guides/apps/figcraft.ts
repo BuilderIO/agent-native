@@ -96,6 +96,9 @@ export const figcraft: AppGuide = {
       { text: "FigCraft’s documentation", href: fc + "README.md" },
       ". We haven’t tried them.",
     ],
+    [
+      "FigCraft Red hour picture: This is our own build with mods in it, not an untouched download.",
+    ],
   ],
   original: "figma",
   studies: {},

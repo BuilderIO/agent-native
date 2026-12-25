@@ -161,9 +161,8 @@ const deDE = {
     cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
-    macApp: "Das ist {{app}} für Mac. Der Store installiert die Web-Version.",
-    ownBuild:
-      "Das ist unsere eigene Version von {{app}} mit Mods, kein unveränderter Download.",
+    macApp: "Mac-App.",
+    ownBuild: "Unser eigener Build mit Mods.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",
@@ -1098,7 +1097,8 @@ const deDE = {
       "mail-priority-inbox": "Zeige wichtige Unterhaltungen zuerst an.",
       "calendar-conflict-preview":
         "Sieh, welche Termine sich überschneiden, und probiere vor dem Speichern bis zu zwei andere Zeiten aus.",
-      "mail-split-pane": "Lies E-Mails neben deinem Posteingang.",
+      "mail-split-pane":
+        "Behalte links deinen Posteingang im Blick und lies rechts die ausgewählte Unterhaltung.",
       inbox:
         "Sieh, welche Chats auf eine Antwort, eine Planprüfung oder eine Freigabe warten.",
       "calendar-focus-blocks":
@@ -4428,6 +4428,7 @@ const deDE = {
   status: {
     notTested: "Nicht getestet",
     notGraded: "Nicht bewertet",
+    notCompared: "Nicht verglichen",
     cantTestYet: "Noch nicht testbar",
     tooFewReports: "Zu wenige Berichte",
     new: "Neu",

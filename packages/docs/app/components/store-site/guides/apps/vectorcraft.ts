@@ -15,10 +15,10 @@ export const vectorcraft: AppGuide = {
   reason:
     "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and its makers say it opens many .ai files.",
   window: {
-    src: "/store-preview/apps/vectorcraft.webp",
-    alt: "The Neon Drive poster in VectorCraft with the title selected",
-    width: 2240,
-    height: 1400,
+    src: "/store-preview/guides/illustrator/vectorcraft-sail-clip.webp",
+    alt: "A sailboat drawing in VectorCraft, with anchor points on the green sail and panels on the right",
+    width: 1280,
+    height: 800,
   },
   slides: [
     {

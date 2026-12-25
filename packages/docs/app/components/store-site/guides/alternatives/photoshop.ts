@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
+  credits: [
+    {
+      text: "PhotoCraft picture: This is PhotoCraft’s web edition.",
+    },
+    {
+      text: "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
+    },
+  ],
   heroNote:
     "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
   lead: "A Photoshop file can look right and still leave you with a headline you can’t edit. We tried **PhotoCraft** and **Compositor** to see what you can change for free and what a teammate gets back in Photoshop.",

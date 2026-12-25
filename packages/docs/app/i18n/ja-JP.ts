@@ -153,10 +153,8 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
-    macApp:
-      "これは Mac 版の {{app}} です。ストアからインストールされるのはウェブ版です。",
-    ownBuild:
-      "これは Mod を加えた当社独自ビルドの {{app}} で、配布されているそのままのものではありません。",
+    macApp: "Mac版アプリ。",
+    ownBuild: "MODを加えた独自ビルドです。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
@@ -1083,7 +1081,8 @@ const jaJP = {
       "mail-priority-inbox": "重要な会話を先に表示します。",
       "calendar-conflict-preview":
         "重なっている予定を確認し、保存する前に別の時間を2つまで試せます。",
-      "mail-split-pane": "受信トレイの横でメールを読めます。",
+      "mail-split-pane":
+        "左に受信トレイを表示したまま、選んだ会話を右側で読めます。",
       inbox: "返答、プランの確認、承認が必要なチャットを確認できます。",
       "calendar-focus-blocks":
         "集中したい時間の長さを選び、カレンダーの空き時間を見つけられます。",
@@ -4369,6 +4368,7 @@ const jaJP = {
   status: {
     notTested: "未テスト",
     notGraded: "未評価",
+    notCompared: "未比較",
     cantTestYet: "まだテストできません",
     tooFewReports: "レポート数が不足",
     new: "リリース直後",

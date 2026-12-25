@@ -652,7 +652,7 @@
       "id": "mail-split-pane",
       "app": "mail",
       "title": "Split Reading Pane",
-      "summary": "Read mail beside your inbox.",
+      "summary": "Keep your inbox on the left and read the selected conversation on the right.",
       "url": "https://www.agent-native.com/apps/mods/mail-split-pane/",
       "status": "desktop"
     },

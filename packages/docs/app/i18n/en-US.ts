@@ -163,9 +163,8 @@ const enUS = {
     cliSetup: "Read the skill and CLI guide",
     cliTerminal: "Terminal",
     cliSkills: "Agent Skills",
-    macApp: "This is {{app}} for Mac. The Store installs the web edition.",
-    ownBuild:
-      "This is our own build of {{app}} with mods in it, not an untouched download.",
+    macApp: "Mac app.",
+    ownBuild: "Our own build with mods in it.",
     fullComparison: "Read the full comparison",
     modsIntro:
       "Mods let you add features or change how the app looks and works.",
@@ -1089,7 +1088,8 @@ const enUS = {
       "mail-priority-inbox": "Show important conversations first.",
       "calendar-conflict-preview":
         "See which events overlap and try up to two other times before saving.",
-      "mail-split-pane": "Read mail beside your inbox.",
+      "mail-split-pane":
+        "Keep your inbox on the left and read the selected conversation on the right.",
       inbox: "See which chats need an answer, a plan review or an approval.",
       "calendar-focus-blocks":
         "Choose how long you need to focus and find open times on your calendar.",
@@ -4349,6 +4349,7 @@ const enUS = {
   status: {
     notTested: "Not tested",
     notGraded: "Not graded",
+    notCompared: "Not compared",
     cantTestYet: "Can’t test yet",
     tooFewReports: "Too few reports",
     new: "New",

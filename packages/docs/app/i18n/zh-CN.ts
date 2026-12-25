@@ -122,8 +122,8 @@ const zhCN = {
     cliSetup: "阅读技能和 CLI 指南",
     cliTerminal: "终端",
     cliSkills: "智能体技能",
-    macApp: "图中为 Mac 版 {{app}}。商店安装的是网页版。",
-    ownBuild: "这是我们自行构建并加入模组的 {{app}}，并非未经修改的下载版本。",
+    macApp: "Mac 版应用。",
+    ownBuild: "我们自行构建并加入模组的版本。",
     fullComparison: "查看完整对比",
     modsIntro: "你可以通过模组添加功能，或改变应用的外观和操作方式。",
     modsDescription:
@@ -975,7 +975,7 @@ const zhCN = {
       "mail-priority-inbox": "优先显示重要会话。",
       "calendar-conflict-preview":
         "查看哪些日程有冲突，并在保存前试试最多两个其他时间。",
-      "mail-split-pane": "在收件箱旁边阅读邮件。",
+      "mail-split-pane": "左侧保留收件箱，右侧阅读所选会话。",
       inbox: "查看哪些聊天需要回答、审阅计划或批准。",
       "calendar-focus-blocks": "选择需要专注多久，然后在日历中找到空闲时间。",
       "mail-compose-dock": "一边浏览收件箱，一边写草稿。",
@@ -4140,6 +4140,7 @@ const zhCN = {
   status: {
     notTested: "未测试",
     notGraded: "未评分",
+    notCompared: "未比较",
     cantTestYet: "尚无法测试",
     tooFewReports: "反馈太少",
     new: "新应用",

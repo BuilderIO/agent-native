@@ -11,6 +11,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { docsI18nCatalog } from "../../i18n";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews, reviewFor } from "./guides";
+import { reviewCardCredits } from "./review-card-credits";
 import { reviewCardPictures } from "./review-card-pictures";
 import { reviewsDirectory } from "./reviews-directory";
 import { storeApps } from "./store-content";
@@ -89,6 +90,7 @@ it("shows each app icon at its own size, never stretched over the picture area",
   }
 });
 
+// oracle-change: only Immich's credit stays on its card. The others moved to the list under the reviews.
 it("shows each chosen picture on its own app's card, with its note", () => {
   const { container } = wrap(<StoreReviewsPage />);
   const chosen = Object.entries(reviewCardPictures);
@@ -111,6 +113,52 @@ it("shows each chosen picture on its own app's card, with its note", () => {
     })),
   );
   expect(container.querySelector("a a")).toBeNull();
+});
+
+it("lists the credits its pictures need under the reviews, by app", () => {
+  const { container } = wrap(<StoreReviewsPage />);
+  const section = [...container.querySelectorAll("section")].find((entry) =>
+    entry.querySelector("h2")?.textContent.startsWith("Credits and image"),
+  );
+  ok(section);
+  const lines = new Map(
+    [...section.querySelectorAll("li")].map((line) => [
+      line.querySelector("span")?.textContent,
+      line,
+    ]),
+  );
+  const text = (name: string) => lines.get(name)?.textContent;
+  const links = (name: string) =>
+    [...(lines.get(name)?.querySelectorAll("a") ?? [])].map((a) => a.href);
+  const by = "https://creativecommons.org/licenses/by/";
+  for (const [name, credit, license] of [
+    ["HyperFrames", "anotherview", by + "3.0/"],
+    ["Kdenlive", "anotherview", by + "3.0/"],
+    ["Shotcut", "Footage by anotherview, CC BY 3.0", by + "3.0/"],
+    ["Concat", "Footage by Intel IoT DevKit, CC BY 4.0", by + "4.0/"],
+    ["Audacity", "Kevin MacLeod", by + "4.0/"],
+    ["QCAD Community", "QCAD project icons, CC BY 3.0", by + "3.0/"],
+    ["FreeCAD", "Voron Design", "https://www.gnu.org/licenses/gpl-3.0.html"],
+  ] as const) {
+    expect(text(name)).toContain(credit);
+    expect(links(name)).toContain(license);
+  }
+  expect(text("LibreCAD")).toContain("floorplan-suite contributors");
+  expect(text("DBeaver")).toContain("Postgres Professional");
+  expect(text("Graphviz Online")).toContain("Postgres Professional");
+  // Immich's credit is at its picture. MarkText's picture needs none.
+  expect(["Immich", "MarkText"].filter((name) => lines.has(name))).toEqual([]);
+  expect([...lines.keys()]).toEqual(
+    [...lines.keys()].sort((a, b) => (a ?? "").localeCompare(b ?? "", "en")),
+  );
+  // An entry whose picture has left its card is stale and shows nowhere.
+  const missing = Object.values(reviewCardCredits)
+    .flatMap((entry) => [
+      entry?.note,
+      ...(entry?.credits ?? []).map((credit) => credit.text),
+    ])
+    .filter((line) => line && !section.textContent.includes(line));
+  expect(missing).toEqual([]);
 });
 
 it.each(["figcraft", "zen"])(

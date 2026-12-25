@@ -559,5 +559,8 @@ export const capcutAlternatives: AlternativesGuide = {
     {
       text: "Scripts trimmed, color corrected and titled the clips for this comparison.",
     },
+    {
+      text: "FilmCraft pictures: FilmCraft for Mac.",
+    },
   ],
 };

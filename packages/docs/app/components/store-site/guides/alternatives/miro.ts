@@ -4,6 +4,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
+  credits: [
+    {
+      text: "Excalidraw clip: The launch plan is made up.",
+    },
+  ],
   lead: "How much of a Miro workshop can you run for free? **Excalidraw** lets everyone sketch on the same board, while **Mermaid Live Editor** turns the steps you agree on into a diagram.",
   overview:
     "**Excalidraw is the closer match for a brainstorm.** Excalidraw lists live collaboration in its free editor. A Mermaid Live Editor link gives each person a separate copy. If you need a timer and a vote, Miro lists both from Starter up.",
@@ -189,7 +194,9 @@ export const miroAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/miro-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          caption: "The data is Postgres Professional’s Airlines demo.",
+          credit: {
+            text: "Airlines demo database by Postgres Professional, MIT",
+          },
         },
         {
           src: "/store-preview/guides/miro-alternatives/export-mermaid.webp",

@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
+  credits: [
+    {
+      text: "CADCraft picture: We drew this plate with two vents for CADCraft 0.21.0 on the web.",
+    },
+    {
+      text: "LibreCAD pictures: Drawing by us, CC0.",
+    },
+  ],
   lead: "Some AutoCAD users need more than a drawing they can print. Can CADCraft, LibreCAD or QCAD Community edit a plan and send it back in a format the next drafter can use?",
   overview:
     "**Ask for DXF before you switch.** The Agent-Native version of CADCraft can’t open DWG files or attach linked drawings. CADCraft’s documentation says the desktop app can do both. On Linux, neither LibreCAD nor QCAD Community opened the DWG files we tried. Both lost sheet content when we saved a DXF.",

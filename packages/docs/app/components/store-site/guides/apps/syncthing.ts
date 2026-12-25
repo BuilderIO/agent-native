@@ -122,6 +122,10 @@ export const syncthing: AppGuide = {
       },
       ".",
     ],
+    [
+      "Pictures: We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy. The three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file. We added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio.",
+    ],
+    ["Dropbox picture: The profile photos are covered."],
   ],
   stories: [
     {

@@ -18,8 +18,9 @@ export const afterEffectsAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/after-effects/after-effects-main.webp",
         alt: "A film about Arctic Norway open in After Effects, with effect controls on the left, the title over a snowy river and the layers along the bottom",
-        caption:
-          "Footage by anotherview, CC BY 3.0, through Wikimedia Commons.",
+        credit: {
+          text: "Footage by anotherview, CC BY 3.0, through Wikimedia Commons.",
+        },
       },
       {
         src: "/store-preview/guides/after-effects/after-effects-graph.webp",

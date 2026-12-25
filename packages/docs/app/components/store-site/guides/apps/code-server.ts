@@ -44,7 +44,7 @@ export const codeServer: AppGuide = {
       height: 1800,
     },
   ],
-  originalLead: "/store-preview/guides/zed-review/c-vs-main.webp",
+  originalLead: "/store-preview/guides/vs-code/d-vs-main.webp",
   headline: "What is VS Code (OSS) like next to VS Code?",
   body: "**What changes is where the editor runs.** The Agent-Native version runs code-server on your computer and opens your project inside Agent-Native. You can also host code-server yourself and connect from a browser on another device.",
   result:
@@ -249,6 +249,9 @@ export const codeServer: AppGuide = {
     ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort the user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer coding tools that compete with GitHub Copilot.",
+    ],
+    [
+      "Pictures: The Vertical Tabs mod puts your open files in a searchable sidebar, grouped by which side of the window they’re on.",
     ],
   ],
   original: "vs-code",

@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
+  credits: [
+    {
+      text: "Open Slide picture: This is Open Slide’s Agent-Native version, in our own screenshot.",
+    },
+  ],
   lead: "Is your next presentation a new talk or an update to last year’s slides? We compared **DeckCraft** and **Open Slide** with **PowerPoint** to see how much work each would save you.",
   overview:
     "**DeckCraft opens and saves PPTX files.** Its Mac app puts the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex.",
@@ -92,8 +97,8 @@ export const powerpointAlternatives: AlternativesGuide = {
         "DeckCraft is a free slide editor that opens PowerPoint files, looks like PowerPoint and saves back to the same format.",
       slides: [
         {
-          src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
-          alt: "The same galaxy slide open in DeckCraft, with tabs across the top and thumbnails on the left.",
+          src: "/store-preview/apps/deckcraft-clip.webp",
+          alt: "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle.",
         },
         {
           src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",

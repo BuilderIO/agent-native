@@ -133,9 +133,11 @@ import {
   useTrashedDocuments,
   useUpdateDocument,
   isDocumentUpdateConflict,
+  isDocumentUpdateDisplacedPreserved,
   isDocumentUpdatePreservationRequired,
   isDocumentUpdateSuperseded,
   type DocumentUpdateRequestWithCas,
+  type DocumentUpdateResult,
   documentQueryFilter,
   removeCreatedDocumentNavigation,
   rollbackOptimisticCreatedDocument,
@@ -450,6 +452,141 @@ export function prepareCreatedDraftReplay(
         : {}),
     },
   };
+}
+
+export type CreatedDraftReplayOutcome =
+  | {
+      kind: "confirmed";
+      document: Document;
+      displacedPreservedToHistory: boolean;
+    }
+  | { kind: "retryable-failure" };
+
+export function resolveCreatedDraftReplayOutcome(
+  result: DocumentUpdateResult,
+  snapshot: Pick<PageDraftJournalSnapshot, "title" | "content">,
+): CreatedDraftReplayOutcome {
+  if (
+    isDocumentUpdateConflict(result) ||
+    isDocumentUpdatePreservationRequired(result) ||
+    isDocumentUpdateSuperseded(result)
+  ) {
+    return { kind: "retryable-failure" };
+  }
+  if (isDocumentUpdateDisplacedPreserved(result)) {
+    return {
+      kind: "confirmed",
+      document: result,
+      displacedPreservedToHistory: true,
+    };
+  }
+  const confirmsBodyIntent = result.bodyIntentOutcome?.status === "applied";
+  if (
+    result.title !== snapshot.title ||
+    (result.content !== snapshot.content && !confirmsBodyIntent)
+  ) {
+    return { kind: "retryable-failure" };
+  }
+  return {
+    kind: "confirmed",
+    document: result,
+    displacedPreservedToHistory: false,
+  };
+}
+
+export async function replayCreatedPageDraft(args: {
+  created: Document;
+  draft: PageDraftJournalEntry | null;
+  updateDocument: (
+    request: DocumentUpdateRequestWithCas,
+  ) => Promise<DocumentUpdateResult>;
+  failureMessage: string;
+}): Promise<{ document: Document; displacedPreservedToHistory: boolean }> {
+  const { created, draft, updateDocument, failureMessage } = args;
+  let confirmedDocument: Document = created;
+  let displacedPreservedToHistory = false;
+  if (draft) {
+    const replay = prepareCreatedDraftReplay(created, draft);
+    if (replay) {
+      const requeued = writePageDraftJournal({
+        scope: draft.scope,
+        snapshot: replay.snapshot,
+      });
+      const replayWithLatest = prepareCreatedDraftReplay(created, {
+        ...draft,
+        snapshot: requeued.snapshot,
+      });
+      if (replayWithLatest) {
+        const current = writePageDraftJournal({
+          scope: draft.scope,
+          snapshot: replayWithLatest.snapshot,
+        });
+        const finalReplay = prepareCreatedDraftReplay(created, {
+          ...draft,
+          snapshot: current.snapshot,
+        });
+        if (finalReplay) {
+          const result = await updateDocument(finalReplay.request);
+          const outcome = resolveCreatedDraftReplayOutcome(
+            result,
+            finalReplay.snapshot,
+          );
+          if (outcome.kind !== "confirmed") {
+            throw new Error(failureMessage);
+          }
+          confirmedDocument = outcome.document;
+          displacedPreservedToHistory = outcome.displacedPreservedToHistory;
+          clearPageDraftJournal(draft.scope, finalReplay.snapshot);
+        }
+      } else {
+        clearPageDraftJournal(draft.scope, requeued.snapshot);
+      }
+    } else {
+      clearPageDraftJournal(draft.scope, draft.snapshot);
+    }
+  }
+  return { document: confirmedDocument, displacedPreservedToHistory };
+}
+
+export function notifyCreatedPageReplaySettled(args: {
+  retryToastId: string;
+  documentId: string;
+  currentPathname: string;
+  displacedPreservedToHistory: boolean;
+  savedToHistoryMessage: string;
+  openPageLabel: string;
+  openPage: (id: string) => void;
+  dismissToast?: (id: string) => void;
+  showSuccessToast?: (
+    message: string,
+    options?: { action?: { label: string; onClick: () => void } },
+  ) => void;
+}) {
+  const {
+    retryToastId,
+    documentId,
+    currentPathname,
+    displacedPreservedToHistory,
+    savedToHistoryMessage,
+    openPageLabel,
+    openPage,
+    dismissToast = (id) => toast.dismiss(id),
+    showSuccessToast = (message, options) => toast.success(message, options),
+  } = args;
+  dismissToast(retryToastId);
+  if (!displacedPreservedToHistory) return;
+  const onCreatedPage = currentPathname === `/page/${documentId}`;
+  showSuccessToast(
+    savedToHistoryMessage,
+    onCreatedPage
+      ? undefined
+      : {
+          action: {
+            label: openPageLabel,
+            onClick: () => openPage(documentId),
+          },
+        },
+  );
 }
 
 function openCommandMenuFrom(trigger: HTMLButtonElement | null) {
@@ -2261,74 +2398,15 @@ export function DocumentSidebar({
                         : (currentIntent.spaceId ?? undefined),
                     }),
                 );
-                let confirmedDocument: Document = created;
-                if (draft) {
-                  const replay = prepareCreatedDraftReplay(created, draft);
-                  if (replay) {
-                    const requeued = writePageDraftJournal({
-                      scope: draft.scope,
-                      snapshot: replay.snapshot,
-                    });
-                    const replayWithLatest = prepareCreatedDraftReplay(
-                      created,
-                      {
-                        ...draft,
-                        snapshot: requeued.snapshot,
-                      },
-                    );
-                    if (replayWithLatest) {
-                      const current = writePageDraftJournal({
-                        scope: draft.scope,
-                        snapshot: replayWithLatest.snapshot,
-                      });
-                      const finalReplay = prepareCreatedDraftReplay(created, {
-                        ...draft,
-                        snapshot: current.snapshot,
-                      });
-                      if (finalReplay) {
-                        const result = await updateDocumentAsync(
-                          finalReplay.request,
-                        );
-                        if (
-                          isDocumentUpdateConflict(result) ||
-                          isDocumentUpdatePreservationRequired(result) ||
-                          isDocumentUpdateSuperseded(result)
-                        ) {
-                          throw new Error(
-                            t("editor.pageSaveBeforeNavigationFailed"),
-                          );
-                        }
-                        const intentOutcome = (
-                          result as Document & {
-                            bodyIntentOutcome?: {
-                              status: "applied" | "displaced-preserved";
-                            };
-                          }
-                        ).bodyIntentOutcome;
-                        const confirmsBodyIntent =
-                          intentOutcome?.status === "applied";
-                        if (
-                          result.title !== finalReplay.snapshot.title ||
-                          (result.content !== finalReplay.snapshot.content &&
-                            !confirmsBodyIntent)
-                        ) {
-                          throw new Error(
-                            t("editor.pageSaveBeforeNavigationFailed"),
-                          );
-                        }
-                        confirmedDocument = result;
-                        clearPageDraftJournal(
-                          draft.scope,
-                          finalReplay.snapshot,
-                        );
-                      }
-                    } else {
-                      clearPageDraftJournal(draft.scope, requeued.snapshot);
-                    }
-                  } else {
-                    clearPageDraftJournal(draft.scope, draft.snapshot);
-                  }
-                }
+                const replayed = await replayCreatedPageDraft({
+                  created,
+                  draft,
+                  updateDocument: updateDocumentAsync,
+                  failureMessage: t("editor.pageSaveBeforeNavigationFailed"),
+                });
+                let confirmedDocument: Document = replayed.document;
+                const displacedPreservedToHistory =
+                  replayed.displacedPreservedToHistory;
                 const remainingDraft = await read();
                 confirmedDocument = mergeCreatedDocumentWithDraft(
                   confirmedDocument,
@@ -2366,6 +2444,13 @@ export function DocumentSidebar({
                     id: created.id,
                   });
                 }
+                if (displacedPreservedToHistory) {
+                  seedCreatedDocumentNavigation(
+                    queryClient,
+                    confirmedDocument,
+                    intent.filesDatabaseId ?? null,
+                  );
+                }
                 void queryClient.invalidateQueries(
                   documentQueryFilter(intent.id),
                 );
@@ -2380,7 +2465,15 @@ export function DocumentSidebar({
                     ),
                   });
                 }
-                toast.dismiss(retryToastId);
+                notifyCreatedPageReplaySettled({
+                  retryToastId,
+                  documentId: created.id,
+                  currentPathname: locationRef.current.pathname,
+                  displacedPreservedToHistory,
+                  savedToHistoryMessage: t("editor.previewDraftSavedToHistory"),
+                  openPageLabel: t("editor.previewDraftOpenSavedPage"),
+                  openPage: navigateToDocument,
+                });
               } catch (error) {
                 const currentDraft = readCreateRecoveryDraft(() =>
                   readPageDraftJournal(draftScope),
@@ -2457,6 +2550,7 @@ export function DocumentSidebar({
     }
   }, [
     createDocumentAsync,
+    navigateToDocument,
     queryClient,
     session?.email,
     session?.orgId,

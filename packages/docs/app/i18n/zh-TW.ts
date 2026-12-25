@@ -121,8 +121,8 @@ const messages = {
     cliSetup: "查看技能與 CLI 指南",
     cliTerminal: "終端機",
     cliSkills: "代理技能",
-    macApp: "圖中為 Mac 版 {{app}}。商店安裝的是網頁版。",
-    ownBuild: "這是我們自行建置並加入模組的 {{app}}，並非未經修改的下載版本。",
+    macApp: "Mac 版應用。",
+    ownBuild: "我們自行建置並加入模組的版本。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
     modsDescription:
@@ -987,7 +987,7 @@ const messages = {
       "mail-priority-inbox": "先顯示重要的對話。",
       "calendar-conflict-preview":
         "查看哪些行程重疊，並在儲存前試試最多兩個其他時間。",
-      "mail-split-pane": "在收件匣旁邊閱讀郵件。",
+      "mail-split-pane": "左側保留收件匣，右側閱讀所選對話。",
       inbox: "查看哪些聊天需要回答、審閱計畫或核准。",
       "calendar-focus-blocks": "選擇需要專注多久，然後在行事曆中找到空檔。",
       "mail-compose-dock": "一邊瀏覽收件匣，一邊撰寫草稿。",
@@ -4158,6 +4158,7 @@ const messages = {
   status: {
     notTested: "未測試",
     notGraded: "未評分",
+    notCompared: "未比較",
     cantTestYet: "目前無法測試",
     tooFewReports: "回饋數量不足",
     new: "新推出",

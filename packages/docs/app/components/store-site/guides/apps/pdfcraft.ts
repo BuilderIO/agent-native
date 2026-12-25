@@ -14,10 +14,10 @@ export const pdfcraft: AppGuide = {
   reason:
     "PdfCraft lets you combine PDFs and rearrange pages for free. Check the result carefully if you change text or remove private details.",
   window: {
-    src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
-    width: 2000,
-    height: 1250,
-    alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
+    src: "/store-preview/apps/pdfcraft-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "Travel guide pages in PdfCraft, with tools on the left and one page selected among thumbnails in the middle",
   },
   slides: [
     {
@@ -94,6 +94,8 @@ export const pdfcraft: AppGuide = {
     [
       "For the scan check, PdfCraft’s command-line tool on a Mac read ten English pages converted to pictures. We counted matching words regardless of order. We didn’t test handwriting or a scanner.",
     ],
+    ["Pictures: PdfCraft for Mac."],
+    ["Acrobat picture: The page comes from NASA’s Earth at Night."],
   ],
   activity:
     "PdfCraft first came out in October 2026. Its makers still describe the desktop editor as an alpha version.",
