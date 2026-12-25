@@ -140,7 +140,6 @@ export const visibleCaptions = new Set([
   "designcraft-sun-clip",
   "designcraft-text-wrap-clip",
   "document-acrobat",
-  "drawdb-clip",
   "edit-onlyoffice",
   "excalidraw-clip",
   "files-nextcloud",
@@ -225,7 +224,6 @@ export function InterfaceGallery({
   // A clip's credit is filed under its MP4 without the `?v=` version.
   const credited = clip?.src.split("?")[0] ?? slide.src;
   const attribution = pictureCredit(credited);
-  const captionVisible = visibleCaptions.has(captionBasename(slide.src) ?? "");
   const { width, height, border } = pictureFrame(slide);
   // Four or more previews get narrower, so the column ends near the bottom of an 8:5 picture.
   const previewWidth = Math.floor(
@@ -363,7 +361,7 @@ export function InterfaceGallery({
             </span>
           )}
           {slide.caption &&
-            (captionVisible ? (
+            (visibleCaptions.has(captionBasename(slide.src) ?? "") ? (
               <Highlights text={slide.caption} />
             ) : (
               <span className="sr-only">
@@ -379,8 +377,7 @@ export function InterfaceGallery({
           (!slide.credit ||
             (attribution.href
               ? attribution.href !== slide.credit.href
-              : attribution.maker !== slide.credit.text)) &&
-          !(captionVisible && !attribution.href) ? (
+              : attribution.maker !== slide.credit.text)) ? (
             <span className="mt-1 block">
               <PictureCredit src={credited} />
             </span>
