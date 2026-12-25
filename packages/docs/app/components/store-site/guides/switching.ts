@@ -44,7 +44,7 @@ const templates = (app: string): FileCell | undefined => {
 const setups: Partial<Record<string, Setup>> = {
   "claude-code": {
     from: "Claude Code",
-    lead: "**Finish open work in Claude Code before you switch.** We haven’t seen any of your setup move over, so plan to set things up again.",
+    lead: "**Keep your existing setup** until you’ve checked that your project instructions, model choices and connected tools work in the new app.",
     rows: allUntested(
       ["opencode"],
       [
@@ -58,7 +58,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "vs-code": {
     from: "VS Code",
-    lead: "**Plan to set up your editor again.** We haven’t seen preferences, tasks, shortcuts or extensions move over.",
+    lead: "**Check your shortcuts, tasks and extensions before you switch.** Opening your files doesn’t tell you whether your setup will carry over.",
     rows: [
       {
         bring: "Source files on your computer",
@@ -86,7 +86,14 @@ const setups: Partial<Record<string, Setup>> = {
       ["brave", "zen"],
       ["Bookmarks", "History", "Logins", "Extensions"],
     ),
-    checked: [],
+    checked: [
+      {
+        app: "brave",
+        note: [
+          "Brave’s guides say it imports Chrome bookmarks and you can install extensions from the Chrome Web Store. We haven’t tested the import. We haven’t checked whether installed extensions or their settings transfer.",
+        ],
+      },
+    ],
   },
   photoshop: {
     from: "Photoshop",
@@ -100,10 +107,10 @@ const setups: Partial<Record<string, Setup>> = {
         },
       },
       {
-        bring: "Editing those templates",
+        bring: "Moving or hiding one layer in them",
         results: {
-          photocraft: cell("verified", "Just as editable"),
-          compositor: cell("partial", "Less editable"),
+          photocraft: cell("verified", "Kept, still editable"),
+          compositor: cell("partial", "Kept, but less editable"),
         },
       },
       {
@@ -119,14 +126,14 @@ const setups: Partial<Record<string, Setup>> = {
       {
         app: "photocraft",
         note: [
-          "In PhotoCraft’s web edition, version 0.24.6, 17 of the 22 small PSDs we could compare opened within eight color levels of Photoshop. Twelve of them were exactly the same. We couldn’t compare three 32-bit files and one with a different crop. ",
+          "**Opening small sample PSDs.** This is a separate test from the templates. In PhotoCraft’s web edition, version 0.24.6, 17 of the 22 files we could compare opened within eight color levels of Photoshop. Twelve of them were exactly the same. We couldn’t compare three 32-bit files and one with a different crop. ",
           { text: "Results", href: evidence + "psd-import/README.md" },
         ],
       },
       {
         app: "photocraft",
         note: [
-          "Photoshop reopened all 26 files saved by the web edition, with the added layer, size, depth and layer types intact. All 23 of the 8-bit files looked exactly the same again. ",
+          "**Going back to Photoshop.** In another test, we added an empty layer to each of 26 files in the web edition. Photoshop reopened them all with that layer, their size, depth and layer types intact. The 23 8-bit files looked exactly the same as before. ",
           {
             text: "Files back in Photoshop", // i18n-ignore: English comparison guides and reviews.
             href: evidence + "psd-import/handoff/README.md",
@@ -136,7 +143,7 @@ const setups: Partial<Record<string, Setup>> = {
     ],
   },
 };
-const found = "What we found in the makers’ guides and catalogs:";
+const found = "More about what carries over";
 
 const cellText = (cell: FileCell) =>
   String(typeof cell === "object" ? cell.text : cell);
