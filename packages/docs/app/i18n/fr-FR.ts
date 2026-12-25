@@ -180,8 +180,7 @@ const frFR = {
       intro:
         "Les mods ajoutent des fonctions à une application ou changent son apparence. Choisis-en un ci-dessous, ou dis à ton agent IA ce que tu veux.",
       all: "Tous",
-      title:
-        "Les mods changent l’apparence et le fonctionnement d’une application",
+      title: "Personnalisez vos applications open source avec des mods",
       body: "Ajoute un mod créé par quelqu’un d’autre, ou décris la modification voulue et demande à ton agent de la faire. Tu peux retirer un mod quand tu veux, ou partager le tien pour que d’autres l’utilisent. Les mods fonctionnent avec de nombreuses applications gratuites et open source d’Apps et mods.",
       developers:
         "Pour les développeurs, c’est comme un gestionnaire de paquets pour les modifications du code source d’une application.",
@@ -1286,6 +1285,7 @@ const frFR = {
     tagline:
       "Des applis libres et gratuites que vous pouvez faire vôtres. Dites à votre agent IA quoi changer ou installez des mods de la communauté. Fonctionne avec votre abonnement Claude ou ChatGPT.",
     demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
+    appsPageTitle: "Applications open source gratuites à personnaliser",
     browseAll: "Voir toutes les applications",
     mods: "Mods gratuits",
     framework:

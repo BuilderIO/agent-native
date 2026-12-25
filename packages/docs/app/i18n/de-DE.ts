@@ -177,7 +177,7 @@ const deDE = {
       intro:
         "Mods geben einer App neue Funktionen oder ändern ihr Aussehen. Hol dir unten einen Mod oder sag deinem KI-Agenten, was du möchtest.",
       all: "Alle",
-      title: "Mods ändern, wie eine App aussieht und funktioniert",
+      title: "Open-Source-Apps mit Mods anpassen",
       body: "Füge einen Mod hinzu, den jemand anderes erstellt hat, oder beschreibe die gewünschte Änderung und lass sie von deinem Agenten umsetzen. Du kannst einen Mod jederzeit entfernen oder deinen eigenen mit anderen teilen. Mods funktionieren mit vielen der kostenlosen Open-Source-Apps in Apps & Mods.",
       developers:
         "Für Entwickler ist es wie ein Paketmanager für Änderungen am Quellcode einer App.",
@@ -1280,6 +1280,7 @@ const deDE = {
     tagline:
       "Kostenlose Open-Source-Apps, die du dir zu eigen machst. Sag deinem KI-Agenten, was er ändern soll, oder installiere Community-Mods. Funktioniert mit deinem Claude- oder ChatGPT-Abo.",
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
+    appsPageTitle: "Kostenlose Open-Source-Apps zum Anpassen",
     browseAll: "Alle Apps ansehen",
     mods: "Kostenlose Mods",
     framework:

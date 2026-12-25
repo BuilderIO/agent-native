@@ -179,7 +179,7 @@ const enUS = {
       intro:
         "Mods add features to an app or change how it looks. Get one below, or tell your AI agent what you want.",
       all: "All",
-      title: "Mods change how an app looks and works",
+      title: "Customize Open-Source Apps with Mods",
       body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in Apps & Mods.",
       developers:
         "For developers, it’s like a package manager for edits to an app’s source code.",
@@ -1262,6 +1262,7 @@ const enUS = {
     tagline:
       "Free, open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
+    appsPageTitle: "Free Open-Source Apps You Can Customize",
     browseAll: "Browse all apps",
     mods: "Free mods",
     framework:

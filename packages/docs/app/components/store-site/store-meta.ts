@@ -35,7 +35,11 @@ export function pageMeta(
 }
 export const STORE_META = {
   home: pageMeta("Agent-Native · " + title.replace(/\.$/, ""), null),
-  apps: pageMeta(apps + " · Agent-Native"),
+  apps: pageMeta(
+    enUS.store.appsPageTitle + " · Agent-Native",
+    apps,
+    enUS.store.intro,
+  ),
 };
 
 export function markdownAlternate(path: string) {
@@ -66,7 +70,7 @@ export function storeHubMeta(
       )
     : locale || card
       ? pageMeta(
-          messages.store.apps + " · Agent-Native",
+          messages.store.appsPageTitle + " · Agent-Native",
           socialImageTitle(messages.store.apps, apps),
           messages.store.intro,
           card,

@@ -61,6 +61,22 @@ it("shares the Apps gallery and the Mods before and after on both networks", () 
   ] as const) {
     const card = cards.find((item) => item.path === path);
     expect(card?.pictures).toHaveLength(count);
+    const title =
+      path === "/apps/mods/"
+        ? "Customize Open-Source Apps with Mods · Agent-Native"
+        : "Free Open-Source Apps You Can Customize · Agent-Native";
+    for (const image of [undefined, site + "/example.jpg"]) {
+      const meta = storeHubMeta(
+        "",
+        path === "/apps/mods/",
+        undefined,
+        null,
+        image,
+      );
+      expect(meta).toContainEqual({ title });
+      expect(meta).toContainEqual({ property: "og:title", content: title });
+      expect(meta).toContainEqual({ name: "twitter:title", content: title });
+    }
     const url = site + "/store-preview/social/" + card?.key + ".jpg?v=test";
     const tags = storeHubMeta(
       "?q=private-text",

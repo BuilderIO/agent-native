@@ -178,7 +178,7 @@ const esES = {
       intro:
         "Los mods añaden funciones a una app o cambian su aspecto. Consigue uno aquí abajo o dile a tu agente de IA lo que quieres.",
       all: "Todos",
-      title: "Los mods cambian el aspecto y el funcionamiento de una app",
+      title: "Personaliza apps de código abierto con mods",
       body: "Añade un mod creado por otra persona o describe el cambio que quieres y pide a tu agente que lo haga. Puedes quitar un mod cuando quieras o compartir el tuyo para que otros lo usen. Los mods funcionan con muchas de las apps gratuitas y de código abierto de Apps y mods.",
       developers:
         "Para desarrolladores, es como un gestor de paquetes para cambios en el código fuente de una app.",
@@ -1278,6 +1278,7 @@ const esES = {
     tagline:
       "Apps gratuitas de código abierto que puedes hacer tuyas. Dile a tu agente de IA qué cambiar o instala mods de la comunidad. Funciona con tu plan de Claude o ChatGPT.",
     demo: "Instala dos mods en FigCraft y pide a Claude una herramienta para editar solo el texto.",
+    appsPageTitle: "Apps gratuitas de código abierto que puedes personalizar",
     browseAll: "Ver todas las aplicaciones",
     mods: "Mods gratuitos",
     framework:
