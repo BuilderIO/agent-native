@@ -741,8 +741,8 @@ export const mods = [
   {
     id: "hyperframes-copy-chapters",
     app: "hyperframes",
-    width: 2880,
-    height: 1800,
+    width: 2400,
+    height: 1500,
   },
   {
     id: "mailspring-split-inbox",
@@ -867,8 +867,8 @@ export const mods = [
   {
     id: "hyperframes-zoom-clicks",
     app: "hyperframes",
-    width: 2880,
-    height: 1800,
+    width: 2400,
+    height: 1500,
   },
   {
     id: "pdfcraft-interleave-scans",
@@ -1104,10 +1104,10 @@ export const pictureRevisions: Record<string, string> = {
   "figcraft-stress-test-text": "884ce6fec4",
   "graphviz-shortest-route": "3edcc9c64f",
   "graphviz-trace-branch": "7d65edc257",
-  "hyperframes-copy-chapters": "7ac7d81b6a",
+  "hyperframes-copy-chapters": "b03e8883d9",
   "hyperframes-linked-narration": "43edf933a8",
   "hyperframes-linked-narration-after": "f433b257c5",
-  "hyperframes-zoom-clicks": "8fe4df8a83",
+  "hyperframes-zoom-clicks": "2e78ae8389",
   "jspaint-mirror-brush": "aa5f44a7a7",
   "jspaint-tile-preview": "8847d6c6ca",
   "mailcraft-check-audience": "55138ccc9a",
