@@ -5,7 +5,7 @@ import type { AppClip } from "./store-app-clips";
 import { EvenIcon } from "./store-even-icon";
 import { Highlights } from "./store-highlights";
 import { PictureCredit } from "./store-picture-credit";
-import { StoreScreenshot } from "./store-tiles";
+import { cardSizes, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
 type EditorWindow = {
@@ -35,6 +35,9 @@ export function EditorWindows({
   note?: string | undefined;
 }) {
   const [active, setActive] = useState(0);
+  // Only the edges of a window behind show, so a small copy does until it has
+  // been in front.
+  const [opened, setOpened] = useState([0]);
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
   // A clip's credit takes the place of its still's. App pages credit every clip.
@@ -76,6 +79,8 @@ export function EditorWindows({
               width={picture.width}
               height={picture.height}
               hero
+              fetchPriority={i === 0 ? "high" : undefined}
+              sizes={opened.includes(i) ? cardSizes : "200px"}
               alt={alt}
               className={
                 "h-full w-full rounded-lg object-contain" +
@@ -87,7 +92,14 @@ export function EditorWindows({
           return clip ? (
             <div key={name} {...box}>
               {depth === 0 ? (
-                <StoreVideo hero clip={clip} poster={picture.src} alt={alt} />
+                <StoreVideo
+                  hero={i === 0}
+                  zoom
+                  sizes={cardSizes}
+                  clip={clip}
+                  poster={picture.src}
+                  alt={alt}
+                />
               ) : (
                 still
               )}
@@ -111,7 +123,10 @@ export function EditorWindows({
               type="button"
               key={name}
               aria-pressed={active === i}
-              onClick={() => setActive(i)}
+              onClick={() => {
+                setActive(i);
+                setOpened([...opened, i]);
+              }}
               className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full px-3 text-sm text-[var(--b-text-secondary)] hover:bg-white/5 aria-pressed:bg-white/10 light:hover:bg-black/4 light:aria-pressed:bg-black/7 aria-pressed:text-[var(--b-text-primary)]"
             >
               <EvenIcon src={icon} size={22} />

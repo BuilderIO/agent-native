@@ -118,13 +118,7 @@ import {
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
-import {
-  FeatureCard,
-  rowGrid,
-  Shelf,
-  smallerCopies,
-  StoreScreenshot,
-} from "./store-tiles";
+import { FeatureCard, rowGrid, Shelf, StoreScreenshot } from "./store-tiles";
 import { comparisonTrial } from "./store-trial-data";
 import { StoreTrial } from "./store-trials";
 type Page = ReturnType<typeof comparisonPage> & {
@@ -263,7 +257,6 @@ function GuideCards({
             image={clip?.poster ?? item.shot.src}
             video={clip}
             dimensions={item.shot}
-            srcSet={clip && smallerCopies(clip.poster, clip.width)}
             eager={eager}
             summary={guideAppNames(item, locale, orders)}
             to={path(item.path)}

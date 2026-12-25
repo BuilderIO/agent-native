@@ -5,13 +5,14 @@ import { Link, useLocation } from "react-router";
 
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import { appClip } from "./store-app-clips";
-import { type App, appScreenshots, homeCatalog } from "./store-content";
+import { type App, appScreenshots } from "./store-content";
 import { iconEdge } from "./store-even-icon";
 import { listingText } from "./store-listing-copy";
+import { pictureCopies } from "./store-picture-copies";
 import { Rail } from "./store-rail";
 import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
-import { StoreVideo } from "./store-video";
+import { pictureSizes, StoreVideo } from "./store-video";
 
 const asset = "/store-preview/icons/";
 export const storeTitle =
@@ -21,28 +22,28 @@ const pill =
 
 export function StoreScreenshot({
   hero,
+  sizes = pictureSizes,
   ...props
-}: Omit<ComponentProps<"img">, "loading" | "decoding"> & {
+}: Omit<ComponentProps<"img">, "loading" | "decoding" | "srcSet"> & {
   alt: string;
   hero: boolean;
 }) {
-  return <img {...props} loading={hero ? "eager" : "lazy"} decoding="async" />;
-}
-
-const copyWidths = [640, 960, 1400];
-
-// Smaller copies sit next to the original as name-640.webp and so on. Only the
-// Featured and Mods header pictures and the app clips' stills have them.
-export function smallerCopies(src: string, width: number) {
-  const copies = copyWidths
-    .filter((size) => size < width)
-    .map((size) => src.replace(/\.(webp|png)/, `-${size}.webp`) + ` ${size}w`);
-  if (width <= 1400) copies.push(`${src} ${width}w`);
-  return copies.join(", ");
+  const { src, width } = props;
+  const srcSet = pictureCopies(src, width ? Number(width) : undefined);
+  return (
+    <img
+      {...props}
+      srcSet={srcSet}
+      sizes={srcSet && sizes}
+      loading={hero ? "eager" : "lazy"}
+      decoding="async"
+    />
+  );
 }
 
 const heroSizes = "(min-width: 1280px) 730px, (min-width: 480px) 58vw, 90vw";
-const cardSizes = "(min-width: 1280px) 590px, (min-width: 768px) 46vw, 90vw";
+export const cardSizes =
+  "(min-width: 1280px) 590px, (min-width: 768px) 46vw, 90vw";
 
 export function AppIcon({
   app,
@@ -88,7 +89,6 @@ export function FeatureCard({
   imageAlt = "",
   video,
   dimensions,
-  srcSet,
   eager = false,
   hero = false,
   badge,
@@ -107,7 +107,6 @@ export function FeatureCard({
   imageAlt?: string | undefined;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
-  srcSet?: string | undefined;
   eager?: boolean;
   hero?: boolean;
   badge?: ReactNode;
@@ -138,16 +137,14 @@ export function FeatureCard({
       tile
       hero={eager}
       zoom={false}
-      srcSet={srcSet}
-      sizes={srcSet && (hero ? heroSizes : cardSizes)}
+      sizes={hero ? heroSizes : cardSizes}
     />
   );
   const still = !video && image && (
     <StoreScreenshot
       hero={eager}
       fetchPriority={hero && eager ? "high" : undefined}
-      srcSet={srcSet}
-      sizes={srcSet && (hero ? heroSizes : cardSizes)}
+      sizes={hero ? heroSizes : cardSizes}
       src={image}
       width={dimensions?.width}
       height={dimensions?.height}
@@ -261,13 +258,6 @@ export function PromoTile({
       image={clip?.poster ?? shot?.src ?? asset + app.icon}
       video={clip}
       dimensions={shot}
-      srcSet={
-        clip
-          ? smallerCopies(clip.poster, clip.width)
-          : shot && homeCatalog.includes(app)
-            ? smallerCopies(shot.src, shot.width)
-            : undefined
-      }
       eager={eager}
       hero={hero}
       textIcon={clip || shot ? <AppIcon app={app} size={52} /> : undefined}

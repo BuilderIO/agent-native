@@ -9,6 +9,10 @@ import {
   attachVideo,
   type StoreClip,
 } from "../../../../mods/desktop/store/videoPlayback";
+import { pictureCopies } from "./store-picture-copies";
+
+/** Up to a full-width picture. Smaller places name their own size. */
+export const pictureSizes = "(min-width: 1024px) 960px, 92vw";
 
 // Several shelves can show the same clip at once. Share the in-flight request
 // and release its object URL when the last placement leaves the page.
@@ -52,8 +56,7 @@ export function StoreVideo({
   hero = false,
   zoom = hero,
   fill = false,
-  srcSet,
-  sizes,
+  sizes = pictureSizes,
 }: {
   clip: StoreClip;
   poster: string;
@@ -63,8 +66,7 @@ export function StoreVideo({
   zoom?: boolean;
   /** Fills a frame of another shape from its top edge, like the still it replaces. */
   fill?: boolean;
-  /** Smaller copies of the still. */
-  srcSet?: string | undefined;
+  /** How wide the still is on the page. */
   sizes?: string | undefined;
 }) {
   const t = useT();
@@ -104,13 +106,14 @@ export function StoreVideo({
       if (clip) release(src, clip);
     };
   }, [src]);
+  const srcSet = pictureCopies(poster, width);
   const crop = fill ? "object-top" : "";
   // The player drops data-playing before React hears of the pause, so the
   // still depends on both and is back in the frame the video disappears.
   const image = (
     <img
       srcSet={srcSet}
-      sizes={sizes}
+      sizes={srcSet && sizes}
       src={poster}
       alt={alt}
       loading={hero ? "eager" : "lazy"}
