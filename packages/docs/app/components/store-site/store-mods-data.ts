@@ -320,16 +320,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "Three blue sample rectangles selected in FigCraft. Choosing Edit and Merge shades opens the panel with 2 similar shades and #2563EB checked, and leaves the lighter blue out. Clicking Merge shades keeps #2563EB for both dark blues.",
     },
   },
-  "filmcraft-copy-chapters": {
-    src: "/store-preview/mods/filmcraft-copy-chapters.mp4?v=3fb70d172d",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/filmcraft-copy-chapters-result.webp?v=fe60210748",
-      alt: "FilmCraft 0.21.0 with its built-in Demo Project and four timeline markers. Choosing Markers and Copy chapters opens the YouTube timestamps dialog listing 00:00 Open, 00:09 Music hit, 00:17 Midpoint, and 00:23 Closing shot. A note says each YouTube chapter needs at least 10 seconds, and Copy timestamps is grayed out. Then the dialog closes.",
-    },
-  },
   "openpencil-export-sets": {
     src: "/store-preview/mods/openpencil-export-sets.mp4?v=8b5adb4843",
     width: 1280,

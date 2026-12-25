@@ -1640,18 +1640,6 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/mods/filmcraft-copy-chapters.mp4",
-  "/store-preview/mods/filmcraft-copy-chapters-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "FilmCraft 0.21.0",
-    href: "https://github.com/storytold/filmcraft",
-    suffix:
-      " (MIT or Apache-2.0), Agent-Native web edition, with our Copy chapters mod, using the built-in Demo Project. We trimmed pauses and added the pointer.",
-  });
-}
-for (const file of [
   "/store-preview/mods/openpencil-merge-shades.mp4",
   "/store-preview/mods/openpencil-merge-shades-result.webp",
 ]) {
