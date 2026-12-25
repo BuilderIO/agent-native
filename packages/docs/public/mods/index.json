@@ -23,7 +23,7 @@
       "recipe": [
         {
           "file": "001-local.patch",
-          "digest": "576fe0a025090d80fc5d2d457e997a0a78417d6c067d4080d878bf850f5c5b6d"
+          "digest": "6a5bbc8956071f9815d049c6a07237bad17e602c16caed5c0cd06431b5bfa27e"
         }
       ]
     },
@@ -314,7 +314,12 @@
       "name": "DeckCraft",
       "repo": "storytold/deckcraft",
       "base": "99f845c691382f9d6e38d224cd19b617ac49096d",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-hidden-unsaved-presentation-notice.patch",
+          "digest": "f17a928c6e9512e18a5adbc0e95567c5ef2b1bd197f9124395f7ed252d3b2dad"
+        }
+      ]
     },
     {
       "id": "cadcraft",
@@ -336,10 +341,6 @@
         {
           "file": "002-hidden-unsaved-workbook-notice.patch",
           "digest": "bb7303a6f5b07b04dcc3f3f8705b382407a36a8ab3281712727539ce8e7a2e9a"
-        },
-        {
-          "file": "003-web-save-clear-dirty-and-title.patch",
-          "digest": "f9c65e52566adf84bd00fe06263c5746c8800c21bb497090f7834a3ad0346d7b"
         }
       ]
     },

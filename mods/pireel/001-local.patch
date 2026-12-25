@@ -30,10 +30,10 @@ index 7f79d22..a717630 100644
    return result;
  }
 diff --git a/packages/studio-ui/src/editor.tsx b/packages/studio-ui/src/editor.tsx
-index 57d07a5..68b2171 100644
+index 57d07a5..c5ffafa 100644
 --- a/packages/studio-ui/src/editor.tsx
 +++ b/packages/studio-ui/src/editor.tsx
-@@ -3,6 +3,7 @@
+@@ -3,12 +3,14 @@
  import { useEffect, useState } from 'react';
  import { IntlProvider } from 'use-intl';
  import { UiI18nProvider, uiMessagesForLocale } from '@pireel/ui/i18n';
@@ -41,9 +41,34 @@ index 57d07a5..68b2171 100644
  import { Toaster } from '@pireel/ui/toast';
  import { studioProviders, setStudioProviders, unavailableProviders, type StudioProviders } from '@pireel/studio-engine/providers';
  import { HyperframesWorkbench } from './hyperframes-workbench';
-@@ -36,6 +37,7 @@ export function PireelEditor({ projectId, locale = 'zh', providers = LOCAL_SERVI
+ import { useEditorPageMark } from './editor-page-mark';
+ import { StudioShellProvider, type StudioShell } from './shell-context';
+-import { setStudioLocale, studioLocale } from './i18n';
++import { setStudioLocale, studioLocale, t } from './i18n';
++import { useProjectEditLock } from './use-draft-persist';
+ 
+ const LOCAL_SERVICES = unavailableProviders('Configure AI and storage providers in the editor host.');
+ const NO_EXTENSIONS: StudioShell = {};
+@@ -24,18 +26,22 @@ export interface PireelEditorProps {
+ /** The original full editor, packaged for embedding. Product pages and presets are host extensions. */
+ export function PireelEditor({ projectId, locale = 'zh', providers = LOCAL_SERVICES, extensions = NO_EXTENSIONS, className = 'h-full w-full min-h-0' }: PireelEditorProps) {
+   const [ready, setReady] = useState(false);
++  const lock = useProjectEditLock(projectId);
+   useEditorPageMark();
+   useEffect(() => {
+     const previous = studioProviders(); const previousLocale = studioLocale();
+     setStudioProviders(providers); setStudioLocale(locale); setReady(true);
+     return () => { setStudioProviders(previous); setStudioLocale(previousLocale); };
+   }, [providers, locale]);
+-  if (!ready) return null;
++  if (!ready || lock.status === 'checking') return null;
+   return <IntlProvider locale={locale} timeZone="UTC" messages={{}}>
+     <UiI18nProvider messages={uiMessagesForLocale(locale)}>
        <StudioShellProvider value={extensions}>
-         <div className={`pireel-editor-theme ${className}`}><HyperframesWorkbench key={projectId} projectId={projectId}/></div>
+-        <div className={`pireel-editor-theme ${className}`}><HyperframesWorkbench key={projectId} projectId={projectId}/></div>
++        {lock.status === 'blocked'
++          ? <div role="status" className={`pireel-editor-theme ${className} flex items-center justify-center p-6 text-center text-sm text-muted-foreground`}><p>{t('common.openInAnotherWindow')}</p></div>
++          : <div className={`pireel-editor-theme ${className}`}><HyperframesWorkbench key={`${projectId}:${lock.generation}`} projectId={projectId}/></div>}
        </StudioShellProvider>
 +      <ConfirmHost/>
        <Toaster/>
@@ -231,6 +256,20 @@ index 9ae038c..3ad3cac 100644
    'captions.fullLineStaysEach': 'Full line stays on; each word lights up as spoken',
    'captions.generatingCaptions': 'Generating captions…',
    'captions.inUse': 'In use',
+diff --git a/packages/studio-ui/src/messages/en/common.ts b/packages/studio-ui/src/messages/en/common.ts
+index b40d7d1..44df599 100644
+--- a/packages/studio-ui/src/messages/en/common.ts
++++ b/packages/studio-ui/src/messages/en/common.ts
+@@ -75,6 +75,9 @@ export const COMMON_EN: Record<string, string> = {
+   'common.leftHalf': 'Left half',
+   'common.localSourceVideoMissing': 'The local source video is missing — re-upload it, then export again',
+   'common.media': 'Media',
++  'common.mediaClip': 'Video clip',
++  'common.openInAnotherWindow': 'Pireel is open in another window. Close it there to edit here.',
++  'common.storageFullWarning': 'Could not save draft: browser storage is full or disabled. Free space, delete unused projects, or export your video before closing.',
+   'common.mediapipeDelegateFailedLoad': 'MediaPipe ({delegate}) failed to load: {msg}',
+   'common.mine': 'Mine',
+   'common.shot': 'Shot',
 diff --git a/packages/studio-ui/src/messages/en/panels.ts b/packages/studio-ui/src/messages/en/panels.ts
 index 7572ab5..a4f49cf 100644
 --- a/packages/studio-ui/src/messages/en/panels.ts
@@ -257,6 +296,20 @@ index 4c6676b..d47f1d3 100644
    'captions.fullLineStaysEach': '整句常显，读到哪个词强调哪个词',
    'captions.generatingCaptions': '字幕生成中…',
    'captions.inUse': '使用中',
+diff --git a/packages/studio-ui/src/messages/zh/common.ts b/packages/studio-ui/src/messages/zh/common.ts
+index 54daa47..22cbd65 100644
+--- a/packages/studio-ui/src/messages/zh/common.ts
++++ b/packages/studio-ui/src/messages/zh/common.ts
+@@ -75,6 +75,9 @@ export const COMMON_ZH: Record<string, string> = {
+   'common.leftHalf': '左半',
+   'common.localSourceVideoMissing': '本地视频丢失，重新上传原片后再导出',
+   'common.media': '素材位',
++  'common.mediaClip': '视频片段',
++  'common.openInAnotherWindow': 'Pireel 已在另一个窗口中打开。请先关闭该窗口后再在此处编辑。',
++  'common.storageFullWarning': '无法保存草稿：浏览器存储空间已满或被禁用。关闭前请清理空间、删除不用的项目或导出视频。',
+   'common.mediapipeDelegateFailedLoad': 'MediaPipe({delegate}) 加载失败: {msg}',
+   'common.mine': '我的',
+   'common.shot': '分镜',
 diff --git a/packages/studio-ui/src/messages/zh/panels.ts b/packages/studio-ui/src/messages/zh/panels.ts
 index 94285cf..744a51f 100644
 --- a/packages/studio-ui/src/messages/zh/panels.ts
@@ -283,6 +336,1398 @@ index 501d262..5f56408 100644
                  </div>
                ))}
              {visibleTrackCards.map((c) =>
+diff --git a/packages/studio-ui/src/native-project-session.ts b/packages/studio-ui/src/native-project-session.ts
+index 8b59ad6..34e17a3 100644
+--- a/packages/studio-ui/src/native-project-session.ts
++++ b/packages/studio-ui/src/native-project-session.ts
+@@ -5,6 +5,11 @@ import {
+   type StudioProjectContext,
+   type TranscriptSegment,
+ } from '@pireel/studio-engine/project-dto';
++import { t } from '@pireel/studio-ui/i18n';
++
++function isHashLabel(value?: string | null): boolean {
++  return !value || value.startsWith('content:');
++}
+ 
+ export interface NativeProjectSessionMetadata {
+   mainTranscript: TranscriptSegment[] | null;
+@@ -53,7 +58,7 @@ export function nativeProjectSessionMetadata(
+         assetId: asset.id,
+         contentSig: sig,
+         sig,
+-        label: asset.label ?? sig,
++        label: !isHashLabel(asset.label) ? asset.label! : !isHashLabel(sig) ? sig : t('common.mediaClip'),
+         kind: asset.kind,
+         w: asset.metadata.width ?? null,
+         h: asset.metadata.height ?? null,
+@@ -104,6 +109,7 @@ export function nativeProjectSharedLocalAssets(
+       ...entry,
+       ...previous,
+       assetId,
++      label: isHashLabel(previous.label) && !isHashLabel(entry.label) ? entry.label : previous.label,
+       kind: previous.kind ?? entry.kind,
+       w: previous.w ?? entry.w,
+       h: previous.h ?? entry.h,
+diff --git a/packages/studio-ui/src/use-clip-insert.ts b/packages/studio-ui/src/use-clip-insert.ts
+index 4fcaa51..c289a0e 100644
+--- a/packages/studio-ui/src/use-clip-insert.ts
++++ b/packages/studio-ui/src/use-clip-insert.ts
+@@ -284,12 +284,15 @@ export function useClipInsert(deps: ClipInsertDeps) {
+       ...(options.sceneId ? { sceneId: options.sceneId } : {}),
+       ...(options.localAsset ? {
+         assetId: options.localAsset.assetId,
+-        assetLabel: options.localAsset.label,
++        assetLabel:
++          options.localAsset.label && !options.localAsset.label.startsWith('content:')
++            ? options.localAsset.label
++            : file?.name || t('common.mediaClip'),
+         assetLibrary: {
+           createdAt: options.localAsset.createdAt,
+           ...(options.localAsset.folder ? { folder: options.localAsset.folder } : {}),
+         },
+-      } : {}),
++      } : { assetLabel: file?.name || t('common.mediaClip') }),
+     } });
+     if (!edit.ok || !edit.assetId) {
+       if (newlyOwnedObjectUrl) URL.revokeObjectURL(url);
+diff --git a/packages/studio-ui/src/use-draft-persist.test.ts b/packages/studio-ui/src/use-draft-persist.test.ts
+index da11097..726e073 100644
+--- a/packages/studio-ui/src/use-draft-persist.test.ts
++++ b/packages/studio-ui/src/use-draft-persist.test.ts
+@@ -7,27 +7,146 @@ configureHttpHost(() => {
+ });
+ restoreHttpHost(() => setStudioProviders(previousHttpHost));
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+-import { emptyComposition, type EditorDocumentV2 } from '@pireel/studio-engine/composition';
++import {
++  compositionToEditorDocument,
++  emptyComposition,
++  type Composition,
++  type EditorDocumentV2,
++} from '@pireel/studio-engine/composition';
+ import { sanitizeProjectContext } from '@pireel/studio-engine/project-dto';
+ import {
+   cacheProjectLocally,
++  createDraftPersistence,
+   createProject,
+   migrateLegacyDraft,
+   renameProject,
++  resetDraftPersistenceForTests,
+   serverSaveProject,
+   serverLoadProject,
+   loadDraft,
++  type ProjectEditLockManager,
++  type ProjectEditLockSnapshot,
+ } from '@pireel/studio-ui/use-draft-persist';
++import {
++  nativeProjectSessionMetadata,
++  nativeProjectSharedLocalAssets,
++} from '@pireel/studio-ui/native-project-session';
+ 
+ class MemoryStorage implements Storage {
+   private readonly values = new Map<string, string>();
++  quotaFull = false;
++  writes = 0;
+ 
+   get length() { return this.values.size; }
+   clear() { this.values.clear(); }
+   getItem(key: string) { return this.values.get(key) ?? null; }
+   key(index: number) { return [...this.values.keys()][index] ?? null; }
+   removeItem(key: string) { this.values.delete(key); }
+-  setItem(key: string, value: string) { this.values.set(key, String(value)); }
++  setItem(key: string, value: string) {
++    if (this.quotaFull) throw new Error('QuotaExceededError');
++    this.writes += 1;
++    this.values.set(key, String(value));
++  }
++}
++
++class MockWindow {
++  readonly listeners = new Map<string, Set<(event: BeforeUnloadEvent) => void>>();
++  constructor(readonly localStorage: Storage) {}
++  addEventListener(type: string, listener: (event: BeforeUnloadEvent) => void) {
++    let set = this.listeners.get(type);
++    if (!set) {
++      set = new Set();
++      this.listeners.set(type, set);
++    }
++    set.add(listener);
++  }
++  removeEventListener(type: string, listener: (event: BeforeUnloadEvent) => void) {
++    this.listeners.get(type)?.delete(listener);
++  }
++  dispatchBeforeUnload(): { defaultPrevented: boolean; returnValue: string } {
++    const event = {
++      defaultPrevented: false,
++      returnValue: '',
++      preventDefault() {
++        this.defaultPrevented = true;
++      },
++    };
++    for (const listener of [...(this.listeners.get('beforeunload') ?? [])]) {
++      listener(event as unknown as BeforeUnloadEvent);
++    }
++    return event;
++  }
++  dispatch(type: string) {
++    for (const listener of [...(this.listeners.get(type) ?? [])]) {
++      listener({} as BeforeUnloadEvent);
++    }
++  }
++}
++
++class MockLockManager {
++  private readonly holders = new Map<string, { clientId: string; release: () => void }>();
++  private readonly waiters = new Map<string, Array<() => void>>();
++
++  forClient(clientId: string): ProjectEditLockManager {
++    return {
++      request: (name, options, callback) => {
++        if (this.holders.has(name)) {
++          if (options.ifAvailable) {
++            return Promise.resolve().then(() => callback(null));
++          }
++          return new Promise<void>((resolve, reject) => {
++            const queue = this.waiters.get(name) ?? [];
++            queue.push(() => {
++              this.grant(name, clientId, callback).then(resolve, reject);
++            });
++            this.waiters.set(name, queue);
++          });
++        }
++        return this.grant(name, clientId, callback);
++      },
++    };
++  }
++
++  private grant(
++    name: string,
++    clientId: string,
++    callback: (lock: unknown) => Promise<void> | void,
++  ): Promise<void> {
++    let released = false;
++    const release = () => {
++      if (released) return;
++      released = true;
++      if (this.holders.get(name)?.release === release) {
++        this.holders.delete(name);
++      }
++      const next = this.waiters.get(name)?.shift();
++      if (next) next();
++    };
++    this.holders.set(name, { clientId, release });
++    return Promise.resolve()
++      .then(() => callback({ name, mode: 'exclusive' }))
++      .finally(release);
++  }
++
++  /** Simulate a tab crash: browser drops locks held by clientId with no unload handlers. */
++  crashClient(clientId: string) {
++    for (const [name, holder] of [...this.holders.entries()]) {
++      if (holder.clientId === clientId) holder.release();
++    }
++  }
++}
++
++function docWithBlock(projectId: string, blockId: string): { comp: Composition; document: EditorDocumentV2 } {
++  const comp: Composition = {
++    ...emptyComposition(),
++    blocks: [{ id: blockId, templateId: 'custom', slots: {}, startSec: 0, durationSec: 1, trackIndex: 1 }],
++  };
++  const { document } = compositionToEditorDocument({ projectId, composition: comp });
++  return { comp, document };
++}
++
++async function flushMicrotasks(rounds = 6) {
++  for (let i = 0; i < rounds; i += 1) await Promise.resolve();
+ }
+ 
+ describe('local project document persistence', () => {
+@@ -38,7 +157,11 @@ describe('local project document persistence', () => {
+     vi.stubGlobal('window', { localStorage: storage });
+   });
+ 
+-  afterEach(() => vi.unstubAllGlobals());
++  afterEach(() => {
++    resetDraftPersistenceForTests();
++    vi.useRealTimers();
++    vi.unstubAllGlobals();
++  });
+ 
+   it('writes a new draft as V2 without persisting the compatibility Composition', () => {
+     const id = createProject(emptyComposition(), 'Empty');
+@@ -105,11 +228,12 @@ describe('local project document persistence', () => {
+ 
+   it('returns the acknowledgement fields the sync layer needs', async () => {
+     const id = createProject(emptyComposition(), 'Acked');
+-    const stored = JSON.parse(storage.getItem(`studio:draft:${id}`)!) as { document: EditorDocumentV2 };
+-    const project = { id, title: 'Acked', document: stored.document, context: sanitizeProjectContext(null), videoSig: null, videoDurationSec: null, coverThumb: null, version: 8, updatedAt: Date.now() };
++    expect(id).not.toBeNull();
++    const stored = JSON.parse(storage.getItem(`studio:draft:${id!}`)!) as { document: EditorDocumentV2 };
++    const project = { id: id!, title: 'Acked', document: stored.document, context: sanitizeProjectContext(null), videoSig: null, videoDurationSec: null, coverThumb: null, version: 8, updatedAt: Date.now() };
+     vi.stubGlobal('fetch', vi.fn(async () => Response.json({ project, applied: ['tx_0000000000000001'], rejected: [], baseVersion: 7, documentHash: 'h' })));
+ 
+-    const result = await serverSaveProject(id, { documentSchemaVersion: 2, knownVersion: 7, title: 'Acked' });
++    const result = await serverSaveProject(id!, { documentSchemaVersion: 2, knownVersion: 7, title: 'Acked' });
+ 
+     expect(result).toMatchObject({ status: 'saved', version: 8, applied: ['tx_0000000000000001'], baseVersion: 7, documentHash: 'h', project: { version: 8 } });
+   });
+@@ -118,4 +242,367 @@ describe('local project document persistence', () => {
+     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: 'need_full' }), { status: 422 })));
+     expect(await serverSaveProject('p1', { documentSchemaVersion: 2, knownVersion: 1, contextPatch: [], contextHash: 'x' })).toBe('need-full');
+   });
++
++  it('returns null from createProject when storage rejects the write', () => {
++    storage.quotaFull = true;
++    expect(createProject(emptyComposition(), 'Blocked')).toBeNull();
++    expect(storage.length).toBe(0);
++  });
++
++  it('blocks a second window from editing or writing and lets it take over with the newest draft when the first closes', async () => {
++    const locks = new MockLockManager();
++    const winA = new MockWindow(storage);
++    const winB = new MockWindow(storage);
++    const a = createDraftPersistence({ storage, window: winA, locks: locks.forClient('A') });
++    const b = createDraftPersistence({ storage, window: winB, locks: locks.forClient('B') });
++
++    const seenB: ProjectEditLockSnapshot[] = [];
++    a.acquireProjectLock('local');
++    await flushMicrotasks();
++    expect(a.canWrite('local')).toBe(true);
++
++    b.acquireProjectLock('local');
++    b.subscribeProjectLock('local', (snap) => seenB.push(snap));
++    await flushMicrotasks();
++    expect(b.canWrite('local')).toBe(false);
++    expect(seenB.at(-1)).toEqual({ status: 'blocked', generation: 0 });
++
++    // Window B cannot schedule or write while blocked.
++    const editB = docWithBlock('local', 'stale-b');
++    expect(b.scheduleDraft({ projectId: 'local', document: editB.document, videoSig: null })).toBe(false);
++    expect(storage.writes).toBe(0);
++
++    // Window A edits and closes cleanly (beforeunload flushes newest draft before lock releases).
++    const editA = docWithBlock('local', 'newest-from-a');
++    expect(a.scheduleDraft({ projectId: 'local', document: editA.document, videoSig: null })).toBe(true);
++    const unloadA = winA.dispatchBeforeUnload();
++    expect(unloadA.defaultPrevented).toBe(false);
++    a.dispose();
++    await flushMicrotasks();
++
++    // Window B acquires the lock with bumped generation and loads A's newest draft.
++    expect(b.canWrite('local')).toBe(true);
++    expect(seenB.at(-1)).toEqual({ status: 'acquired', generation: 1 });
++    expect(b.loadDraft('local')?.comp.blocks.map((block) => block.id)).toEqual(['newest-from-a']);
++    b.dispose();
++  });
++
++  it('releases the lock for the second window when the first window crashes', async () => {
++    const locks = new MockLockManager();
++    const a = createDraftPersistence({ storage, window: new MockWindow(storage), locks: locks.forClient('A') });
++    const b = createDraftPersistence({ storage, window: new MockWindow(storage), locks: locks.forClient('B') });
++
++    a.acquireProjectLock('local');
++    await flushMicrotasks();
++    const seenB: ProjectEditLockSnapshot[] = [];
++    b.acquireProjectLock('local');
++    b.subscribeProjectLock('local', (snap) => seenB.push(snap));
++    await flushMicrotasks();
++    expect(b.canWrite('local')).toBe(false);
++
++    // First window crashes abruptly without running dispose/unload.
++    locks.crashClient('A');
++    await flushMicrotasks();
++
++    expect(b.canWrite('local')).toBe(true);
++    expect(seenB.at(-1)).toEqual({ status: 'acquired', generation: 1 });
++    b.dispose();
++  });
++
++  it('does not block editing when the browser has no Web Locks API', () => {
++    const p = createDraftPersistence({ storage, window: new MockWindow(storage), locks: null });
++    expect(p.acquireProjectLock('local')).toEqual({ status: 'acquired', generation: 0 });
++    expect(p.canWrite('local')).toBe(true);
++    const edit = docWithBlock('local', 'no-locks-edit');
++    expect(p.scheduleDraft({ projectId: 'local', document: edit.document, videoSig: null })).toBe(true);
++    expect(p.flushProject('local')).toBe(true);
++    expect(p.loadDraft('local')?.comp.blocks.map((block) => block.id)).toEqual(['no-locks-edit']);
++    p.dispose();
++  });
++
++  it('keeps a quota-failed edit across remount, blocks unload while full, clears armed timers on early flush, and saves once space is free', () => {
++    vi.useFakeTimers();
++    const win = new MockWindow(storage);
++    const warnings: number[] = [];
++    const p = createDraftPersistence({
++      storage,
++      window: win,
++      locks: null,
++      debounceMs: 1000,
++      onStorageError: () => warnings.push(1),
++    });
++
++    // Early flush clears the armed debounce timer so no redundant second write occurs.
++    const first = docWithBlock('local', 'first-edit');
++    p.scheduleDraft({ projectId: 'local', document: first.document, videoSig: null });
++    expect(p.flushProject('local')).toBe(true);
++    expect(storage.writes).toBe(1);
++    vi.advanceTimersByTime(1500);
++    expect(storage.writes).toBe(1);
++
++    // Quota failure: edit stays pending above the keyed workbench, warns once, and vetoes unload.
++    storage.quotaFull = true;
++    const second = docWithBlock('local', 'after-quota-fail');
++    p.scheduleDraft({ projectId: 'local', document: second.document, videoSig: null });
++    vi.advanceTimersByTime(1000);
++    expect(warnings).toHaveLength(1);
++    expect(p.hasPendingDrafts()).toBe(true);
++    expect(win.dispatchBeforeUnload().defaultPrevented).toBe(true);
++    expect(warnings).toHaveLength(1);
++
++    // Remount while storage is still full: detach does not drop the pending edit, loadDraft returns it.
++    expect(p.detachProjectMount('local')).toBe(false);
++    expect(p.hasPendingDrafts()).toBe(true);
++    expect(p.loadDraft('local')?.comp.blocks.map((block) => block.id)).toEqual(['after-quota-fail']);
++    const savedOnRemount: number[] = [];
++    expect(p.attachProjectMount('local', (ts) => savedOnRemount.push(ts))).toBe(false);
++
++    // Space becomes free again: focus / retry saves the pending edit and clears unload protection.
++    storage.quotaFull = false;
++    win.dispatch('focus');
++    expect(p.hasPendingDrafts()).toBe(false);
++    expect(savedOnRemount).toHaveLength(1);
++    expect(win.dispatchBeforeUnload().defaultPrevented).toBe(false);
++    expect(p.rawDraft('local')?.comp.blocks.map((block) => block.id)).toEqual(['after-quota-fail']);
++    p.dispose();
++  });
++
++  it('replaces content: hash labels with readable clip names when reusing local assets', () => {
++    const base = compositionToEditorDocument({ projectId: 'local', composition: emptyComposition() }).document;
++    const withHash: EditorDocumentV2 = {
++      ...base,
++      assets: {
++        a1: {
++          id: 'a1',
++          kind: 'video',
++          label: 'content:deadbeef',
++          locator: { localSig: 'content:deadbeef' },
++          metadata: { durationSec: 3, width: 1280, height: 720 },
++          library: { createdAt: 10 },
++        },
++      },
++    };
++    const meta = nativeProjectSessionMetadata(withHash);
++    expect(meta.localAssets[0]?.label).not.toMatch(/^content:/);
++
++    const upgraded = nativeProjectSharedLocalAssets(
++      {
++        ...withHash,
++        assets: {
++          a1: {
++            ...withHash.assets.a1!,
++            label: 'interview.mp4',
++          },
++        },
++      },
++      sanitizeProjectContext({
++        localAssets: [
++          {
++            assetId: 'a1',
++            contentSig: 'content:deadbeef',
++            sig: 'content:deadbeef',
++            label: 'content:deadbeef',
++            kind: 'video',
++            w: 1280,
++            h: 720,
++            createdAt: 10,
++          },
++        ],
++      }),
++    );
++    expect(upgraded[0]?.label).toBe('interview.mp4');
++  });
++
++  it('keeps B blocked and unable to write on AbortError while A holds the lock, then acquires on retry', async () => {
++    const locks = new MockLockManager();
++    const winA = new MockWindow(storage);
++    const winB = new MockWindow(storage);
++    const a = createDraftPersistence({ storage, window: winA, locks: locks.forClient('A') });
++    a.acquireProjectLock('local');
++    await flushMicrotasks();
++
++    const realB = locks.forClient('B');
++    let failFirst = true;
++    const flakyB: ProjectEditLockManager = {
++      request(name, options, callback) {
++        if (failFirst) {
++          failFirst = false;
++          const err = new Error('aborted');
++          err.name = 'AbortError';
++          return Promise.reject(err);
++        }
++        return realB.request(name, options, callback);
++      },
++    };
++    const b = createDraftPersistence({ storage, window: winB, locks: flakyB, lockRetryMs: 1000 });
++    b.acquireProjectLock('local');
++    await flushMicrotasks();
++
++    expect(b.canWrite('local')).toBe(false);
++    expect(b.scheduleDraft({ projectId: 'local', document: docWithBlock('local', 'b-write').document, videoSig: null })).toBe(false);
++    expect(storage.writes).toBe(0);
++
++    a.dispose();
++    winB.dispatch('focus');
++    await flushMicrotasks();
++    expect(b.canWrite('local')).toBe(true);
++    b.dispose();
++  });
++
++  it('falls back to writable when Web Locks throws SecurityError or NotSupportedError', async () => {
++    for (const errName of ['SecurityError', 'NotSupportedError']) {
++      const unsupported: ProjectEditLockManager = {
++        request() {
++          const err = new Error(errName);
++          err.name = errName;
++          return Promise.reject(err);
++        },
++      };
++      const p = createDraftPersistence({ storage, window: new MockWindow(storage), locks: unsupported });
++      p.acquireProjectLock('local');
++      await flushMicrotasks();
++      expect(p.canWrite('local')).toBe(true);
++      const edit = docWithBlock('local', `ok-${errName}`);
++      expect(p.scheduleDraft({ projectId: 'local', document: edit.document, videoSig: null })).toBe(true);
++      expect(p.flushProject('local')).toBe(true);
++      p.dispose();
++    }
++  });
++
++  it('retries takeover on focus/pageshow after a rejected takeover request without pending drafts', async () => {
++    const locks = new MockLockManager();
++    const winA = new MockWindow(storage);
++    const winB = new MockWindow(storage);
++    const a = createDraftPersistence({ storage, window: winA, locks: locks.forClient('A') });
++    a.acquireProjectLock('local');
++    await flushMicrotasks();
++
++    const realB = locks.forClient('B');
++    let failTakeover = true;
++    let openRequests = 0;
++    let maxOpenRequests = 0;
++    const flakyB: ProjectEditLockManager = {
++      request(name, options, callback) {
++        if (!options.ifAvailable && failTakeover) {
++          failTakeover = false;
++          const err = new Error('takeover aborted');
++          err.name = 'AbortError';
++          return Promise.reject(err);
++        }
++        openRequests += 1;
++        maxOpenRequests = Math.max(maxOpenRequests, openRequests);
++        return realB.request(name, options, callback).finally(() => {
++          openRequests -= 1;
++        });
++      },
++    };
++    const seenB: ProjectEditLockSnapshot[] = [];
++    const b = createDraftPersistence({ storage, window: winB, locks: flakyB, lockRetryMs: 60_000 });
++    b.acquireProjectLock('local');
++    b.subscribeProjectLock('local', (snap) => seenB.push(snap));
++    await flushMicrotasks();
++
++    expect(b.hasPendingDrafts()).toBe(false);
++    expect(b.canWrite('local')).toBe(false);
++    expect(winB.listeners.get('focus')?.size).toBe(1);
++    expect(winB.listeners.get('pageshow')?.size).toBe(1);
++
++    a.dispose();
++    await flushMicrotasks();
++    winB.dispatch('focus');
++    winB.dispatch('pageshow');
++    await flushMicrotasks();
++
++    expect(b.canWrite('local')).toBe(true);
++    expect(seenB.at(-1)).toEqual({ status: 'acquired', generation: 1 });
++    expect(maxOpenRequests).toBe(1);
++    b.dispose();
++  });
++
++  it('does not overwrite a newer draft saved by B on automatic retry when Web Locks are absent', () => {
++    vi.useFakeTimers();
++    const winA = new MockWindow(storage);
++    const winB = new MockWindow(storage);
++    const warningsA: number[] = [];
++    const a = createDraftPersistence({
++      storage,
++      window: winA,
++      locks: null,
++      debounceMs: 1000,
++      onStorageError: () => warningsA.push(1),
++    });
++    const b = createDraftPersistence({ storage, window: winB, locks: null, debounceMs: 1000 });
++
++    // Seed initial draft.
++    const initial = docWithBlock('local', 'v0');
++    a.scheduleDraft({ projectId: 'local', document: initial.document, videoSig: null });
++    expect(a.flushProject('local')).toBe(true);
++
++    // A's edit fails on quota.
++    storage.quotaFull = true;
++    const editA = docWithBlock('local', 'stale-a');
++    a.scheduleDraft({ projectId: 'local', document: editA.document, videoSig: null });
++    vi.advanceTimersByTime(1000);
++    expect(warningsA).toHaveLength(1);
++    expect(a.hasPendingDrafts()).toBe(true);
++
++    // Space frees up and B saves a newer draft.
++    storage.quotaFull = false;
++    const editB = docWithBlock('local', 'newer-b');
++    b.scheduleDraft({ projectId: 'local', document: editB.document, videoSig: null });
++    expect(b.flushProject('local')).toBe(true);
++
++    // A gets focus: automatic retry sees storage changed, keeps B's draft, keeps pending entry, and warns.
++    winA.dispatch('focus');
++    expect(b.rawDraft('local')?.comp.blocks.map((block) => block.id)).toEqual(['newer-b']);
++    expect(a.hasPendingDrafts()).toBe(true);
++    expect(warningsA).toHaveLength(2);
++
++    // A new user edit in A still saves as today.
++    const newerA = docWithBlock('local', 'fresh-edit-a');
++    a.scheduleDraft({ projectId: 'local', document: newerA.document, videoSig: null });
++    vi.advanceTimersByTime(1000);
++    expect(b.rawDraft('local')?.comp.blocks.map((block) => block.id)).toEqual(['fresh-edit-a']);
++    a.dispose();
++    b.dispose();
++  });
++
++  it('does not resurrect a draft cleared by B on automatic retry when Web Locks are absent', () => {
++    vi.useFakeTimers();
++    const winA = new MockWindow(storage);
++    const winB = new MockWindow(storage);
++    const warningsA: number[] = [];
++    const a = createDraftPersistence({
++      storage,
++      window: winA,
++      locks: null,
++      debounceMs: 1000,
++      onStorageError: () => warningsA.push(1),
++    });
++    const b = createDraftPersistence({ storage, window: winB, locks: null, debounceMs: 1000 });
++
++    const initial = docWithBlock('local', 'v0');
++    a.scheduleDraft({ projectId: 'local', document: initial.document, videoSig: null });
++    expect(a.flushProject('local')).toBe(true);
++
++    // A's edit fails on quota.
++    storage.quotaFull = true;
++    const editA = docWithBlock('local', 'stale-a');
++    a.scheduleDraft({ projectId: 'local', document: editA.document, videoSig: null });
++    vi.advanceTimersByTime(1000);
++    expect(warningsA).toHaveLength(1);
++
++    // Space frees up and B clears the draft.
++    storage.quotaFull = false;
++    b.clearDraft('local');
++    expect(storage.getItem('studio:draft:local')).toBeNull();
++
++    // A gets focus: storage changed from v0 to null, so B's clear stays, A keeps pending entry and warns.
++    winA.dispatch('focus');
++    expect(storage.getItem('studio:draft:local')).toBeNull();
++    expect(a.hasPendingDrafts()).toBe(true);
++    expect(warningsA).toHaveLength(2);
++    a.dispose();
++    b.dispose();
++  });
+ });
+diff --git a/packages/studio-ui/src/use-draft-persist.ts b/packages/studio-ui/src/use-draft-persist.ts
+index 1010ea2..e6435d1 100644
+--- a/packages/studio-ui/src/use-draft-persist.ts
++++ b/packages/studio-ui/src/use-draft-persist.ts
+@@ -36,14 +36,32 @@ import type {
+   StudioProjectMeta,
+ } from '@pireel/studio-engine/project-dto';
+ import { t } from '@pireel/studio-ui/i18n';
++import { toast } from '@pireel/ui/toast';
+ import { collectUploadedMediaKeys } from '@pireel/studio-engine/cloud-media-persistence';
+ 
+ const PREFIX = 'studio:draft:';
++const LOCK_PREFIX = 'studio:edit:';
+ const LEGACY_KEY = 'studio:draft:v1'; // single-draft era; 'v1' is a reserved id, skipped during scans
+ const LEGACY_CHAT_KEY = 'studio:chat:v1';
+ const LEGACY_CHAT_PREFIX = 'studio:chat:v1:';
++const AUTOSAVE_DEBOUNCE_MS = 1000;
++const LOCK_RETRY_MS = 1000;
+ 
+ const keyFor = (id: string) => `${PREFIX}${id}`;
++const lockKeyFor = (id: string) => `${LOCK_PREFIX}${id}`;
++
++function isLockUnsupportedError(error: unknown): boolean {
++  const name = (error as { name?: unknown } | null)?.name;
++  return name === 'SecurityError' || name === 'NotSupportedError';
++}
++
++function warnStorageUnavailable(): void {
++  try {
++    toast.error(t('common.storageFullWarning'));
++  } catch {
++    /* ignore */
++  }
++}
+ 
+ export interface StudioDraft {
+   /** Project id (= draft id, stable across saves). */
+@@ -65,44 +83,615 @@ export interface StudioDraft {
+ 
+ type StoredStudioDraft = Omit<StudioDraft, 'comp'>;
+ 
++export type ProjectEditLockStatus = 'checking' | 'acquired' | 'blocked';
++
++export interface ProjectEditLockSnapshot {
++  status: ProjectEditLockStatus;
++  generation: number;
++}
++
++export interface ProjectEditLockManager {
++  request(
++    name: string,
++    options: { mode?: 'exclusive' | 'shared'; ifAvailable?: boolean },
++    callback: (lock: unknown) => Promise<void> | void,
++  ): Promise<unknown>;
++}
++
++interface PersistenceWindow {
++  localStorage?: Storage;
++  addEventListener?: (type: string, listener: (event: BeforeUnloadEvent) => void) => void;
++  removeEventListener?: (type: string, listener: (event: BeforeUnloadEvent) => void) => void;
++  setTimeout?: typeof setTimeout;
++  clearTimeout?: typeof clearTimeout;
++}
++
++export interface DraftSnapshotInput {
++  projectId: string;
++  document: EditorDocumentV2;
++  videoSig: string | null;
++  coverThumbRef?: MutableRefObject<string | null> | undefined;
++  context?: StudioDraft['context'];
++  onSaved?: ((savedAt: number) => void) | undefined;
++  onStorageError?: (() => void) | undefined;
++}
++
++export interface DraftPersistenceEnv {
++  storage?: Storage | null;
++  locks?: ProjectEditLockManager | null;
++  window?: PersistenceWindow | null;
++  debounceMs?: number;
++  lockRetryMs?: number;
++  now?: () => number;
++  onStorageError?: () => void;
++}
++
++interface ProjectLockEntry {
++  status: ProjectEditLockStatus;
++  generation: number;
++  lockHeld: boolean;
++  requestInFlight: boolean;
++  needsRetry: boolean;
++  retryTimer: ReturnType<typeof setTimeout> | null;
++  release: (() => void) | null;
++  listeners: Set<(snapshot: ProjectEditLockSnapshot) => void>;
++  disposed: boolean;
++}
++
++interface PendingDraftEntry {
++  projectId: string;
++  document: EditorDocumentV2;
++  videoSig: string | null;
++  hasCoverRef: boolean;
++  coverThumb: string | null | undefined;
++  coverThumbRef?: MutableRefObject<string | null> | undefined;
++  context?: StudioDraft['context'];
++  onSaved?: ((savedAt: number) => void) | undefined;
++  onStorageError?: (() => void) | undefined;
++  timer: ReturnType<typeof setTimeout> | null;
++  failed: boolean;
++  storageWarned: boolean;
++  hasExpectedRawOnRetry: boolean;
++  expectedRawOnRetry: string | null;
++  conflictWarned: boolean;
++}
++
++export function createDraftPersistence(env: DraftPersistenceEnv = {}) {
++  const debounceMs = env.debounceMs ?? AUTOSAVE_DEBOUNCE_MS;
++  const lockRetryMs = env.lockRetryMs ?? LOCK_RETRY_MS;
++  const now = env.now ?? (() => Date.now());
++  const defaultStorageError = env.onStorageError ?? warnStorageUnavailable;
++  const lockEntries = new Map<string, ProjectLockEntry>();
++  const pendingByProject = new Map<string, PendingDraftEntry>();
++  let attachedWindow: PersistenceWindow | null = null;
++
++  const getWindow = (): PersistenceWindow | null => {
++    if ('window' in env) return env.window ?? null;
++    return typeof window !== 'undefined' ? (window as unknown as PersistenceWindow) : null;
++  };
++
++  const getStorage = (): Storage | null => {
++    if ('storage' in env) return env.storage ?? null;
++    return getWindow()?.localStorage ?? null;
++  };
++
++  const getLocks = (): ProjectEditLockManager | null => {
++    if ('locks' in env) return env.locks ?? null;
++    if (typeof navigator === 'undefined') return null;
++    const candidate = (navigator as Navigator & { locks?: ProjectEditLockManager }).locks;
++    return candidate && typeof candidate.request === 'function' ? candidate : null;
++  };
++
++  const scheduleTimer = (fn: () => void, ms: number): ReturnType<typeof setTimeout> => {
++    const win = getWindow();
++    if (win?.setTimeout) return win.setTimeout(fn, ms);
++    return setTimeout(fn, ms);
++  };
++
++  const cancelTimer = (handle: ReturnType<typeof setTimeout>): void => {
++    const win = getWindow();
++    if (win?.clearTimeout) win.clearTimeout(handle);
++    else clearTimeout(handle);
++  };
++
++  const notifyLock = (entry: ProjectLockEntry): void => {
++    const snapshot: ProjectEditLockSnapshot = { status: entry.status, generation: entry.generation };
++    for (const listener of [...entry.listeners]) listener(snapshot);
++  };
++
++  const hasBlockedLock = (): boolean => {
++    for (const entry of lockEntries.values()) {
++      if (!entry.disposed && entry.status !== 'acquired') return true;
++    }
++    return false;
++  };
++
++  const holdsLock = (projectId: string): boolean => lockEntries.get(projectId)?.lockHeld === true;
++
++  const scheduleLockRetry = (projectId: string, entry: ProjectLockEntry): void => {
++    if (entry.disposed || entry.status === 'acquired') return;
++    entry.needsRetry = true;
++    syncWindowListeners();
++    if (entry.retryTimer === null) {
++      entry.retryTimer = scheduleTimer(() => {
++        entry.retryTimer = null;
++        requestProjectLock(projectId, entry);
++      }, lockRetryMs);
++    }
++  };
++
++  const requestProjectLock = (projectId: string, entry: ProjectLockEntry): void => {
++    if (entry.disposed || entry.status === 'acquired' || entry.requestInFlight) return;
++    const locks = getLocks();
++    if (!locks) {
++      entry.lockHeld = false;
++      entry.status = 'acquired';
++      syncWindowListeners();
++      notifyLock(entry);
++      return;
++    }
++    if (entry.retryTimer !== null) {
++      cancelTimer(entry.retryTimer);
++      entry.retryTimer = null;
++    }
++    entry.requestInFlight = true;
++    entry.needsRetry = false;
++
++    const waitForTakeover = () => {
++      try {
++        void locks.request(lockKeyFor(projectId), { mode: 'exclusive' }, (taken) => {
++          entry.requestInFlight = false;
++          if (entry.disposed) return;
++          if (!taken) {
++            scheduleLockRetry(projectId, entry);
++            return;
++          }
++          entry.lockHeld = true;
++          entry.status = 'acquired';
++          entry.generation += 1;
++          syncWindowListeners();
++          notifyLock(entry);
++          return new Promise<void>((resolve) => {
++            entry.release = resolve;
++          });
++        }).catch(() => {
++          entry.requestInFlight = false;
++          if (entry.disposed || entry.status === 'acquired') return;
++          scheduleLockRetry(projectId, entry);
++        });
++      } catch {
++        entry.requestInFlight = false;
++        if (entry.disposed || entry.status === 'acquired') return;
++        scheduleLockRetry(projectId, entry);
++      }
++    };
++
++    const onProbeFailure = (error: unknown) => {
++      entry.requestInFlight = false;
++      if (entry.disposed || entry.status === 'acquired') return;
++      if (isLockUnsupportedError(error)) {
++        entry.lockHeld = false;
++        entry.status = 'acquired';
++        syncWindowListeners();
++        notifyLock(entry);
++        return;
++      }
++      entry.status = 'blocked';
++      notifyLock(entry);
++      scheduleLockRetry(projectId, entry);
++    };
++
++    let gotLock = false;
++    try {
++      void locks
++        .request(lockKeyFor(projectId), { mode: 'exclusive', ifAvailable: true }, (lock) => {
++          if (entry.disposed) {
++            entry.requestInFlight = false;
++            return;
++          }
++          if (lock) {
++            gotLock = true;
++            const wasBlocked = entry.status === 'blocked';
++            entry.requestInFlight = false;
++            entry.lockHeld = true;
++            if (wasBlocked) entry.generation += 1;
++            entry.status = 'acquired';
++            syncWindowListeners();
++            notifyLock(entry);
++            return new Promise<void>((resolve) => {
++              entry.release = resolve;
++            });
++          }
++          entry.status = 'blocked';
++          syncWindowListeners();
++          notifyLock(entry);
++        })
++        .then(() => {
++          if (!gotLock && !entry.disposed && entry.status !== 'acquired') {
++            waitForTakeover();
++          }
++        }, onProbeFailure);
++    } catch (error) {
++      onProbeFailure(error);
++    }
++  };
++
++  const retryBlockedLocks = (): void => {
++    for (const [projectId, entry] of lockEntries.entries()) {
++      if (!entry.disposed && entry.status !== 'acquired' && entry.needsRetry && !entry.requestInFlight) {
++        requestProjectLock(projectId, entry);
++      }
++    }
++  };
++
++  const acquireProjectLock = (projectId: string): ProjectEditLockSnapshot => {
++    if (!projectId) return { status: 'acquired', generation: 0 };
++    const locks = getLocks();
++    if (!locks) return { status: 'acquired', generation: 0 };
++    const existing = lockEntries.get(projectId);
++    if (existing) return { status: existing.status, generation: existing.generation };
++
++    const entry: ProjectLockEntry = {
++      status: 'checking',
++      generation: 0,
++      lockHeld: false,
++      requestInFlight: false,
++      needsRetry: false,
++      retryTimer: null,
++      release: null,
++      listeners: new Set(),
++      disposed: false,
++    };
++    lockEntries.set(projectId, entry);
++    requestProjectLock(projectId, entry);
++    return { status: entry.status, generation: entry.generation };
++  };
++
++  const subscribeProjectLock = (
++    projectId: string,
++    listener: (snapshot: ProjectEditLockSnapshot) => void,
++  ): (() => void) => {
++    const entry = lockEntries.get(projectId);
++    if (!entry) return () => {};
++    entry.listeners.add(listener);
++    return () => {
++      entry.listeners.delete(listener);
++    };
++  };
++
++  const canWrite = (projectId: string): boolean => {
++    const locks = getLocks();
++    if (!locks) return true;
++    const entry = lockEntries.get(projectId);
++    if (!entry) return true;
++    return entry.status === 'acquired';
++  };
++
++  const writeDraftToStorage = (draft: StudioDraft): void => {
++    const storage = getStorage();
++    if (!storage) throw new Error('localStorage unavailable');
++    const { comp: _projection, ...stored } = draft;
++    storage.setItem(keyFor(draft.id), JSON.stringify(stored));
++  };
++
++  const readRawString = (id: string): string | null => {
++    try {
++      return getStorage()?.getItem(keyFor(id)) ?? null;
++    } catch {
++      return null;
++    }
++  };
++
++  const readRawDraft = (id: string): StudioDraft | null => {
++    try {
++      const raw = getStorage()?.getItem(keyFor(id));
++      if (!raw) return null;
++      const stored = JSON.parse(raw) as StoredStudioDraft;
++      if (!stored) return null;
++      const document = parseEditorDocumentV2(stored.document);
++      if (!document) return null;
++      return {
++        ...stored,
++        id: stored.id || id,
++        document,
++        comp: projectDocumentToComposition(document),
++      };
++    } catch {
++      return null;
++    }
++  };
++
++  const buildDraftFromEntry = (entry: PendingDraftEntry): StudioDraft => {
++    const prev = readRawDraft(entry.projectId);
++    // Passing a ref means the caller is authoritative: null is an intentional clear after
++    // the last timeline video was removed. Only callers without a cover ref inherit the
++    // previous draft value.
++    const cover = entry.hasCoverRef
++      ? (entry.coverThumbRef ? entry.coverThumbRef.current : entry.coverThumb)
++      : prev?.coverThumb;
++    const videoDurationSec = firstNarrativeAsset(entry.document)?.metadata.durationSec ?? prev?.videoDurationSec ?? null;
++    return {
++      id: entry.projectId,
++      ...(prev?.title ? { title: prev.title } : {}),
++      ...(cover ? { coverThumb: cover } : {}),
++      document: entry.document,
++      comp: projectDocumentToComposition(entry.document),
++      videoSig: entry.videoSig,
++      videoDurationSec,
++      savedAt: now(),
++      ...(entry.context && Object.keys(entry.context).length ? { context: entry.context } : {}),
++    };
++  };
++
++  const onBeforeUnload = (event: BeforeUnloadEvent): void => {
++    if (pendingByProject.size === 0) return;
++    let ok = true;
++    for (const [projectId, entry] of [...pendingByProject.entries()]) {
++      if (!flushProject(projectId, entry.failed)) ok = false;
++    }
++    if (!ok) {
++      event.preventDefault();
++      event.returnValue = '';
++    }
++  };
++
++  const onFocus = (): void => {
++    retryBlockedLocks();
++    flushFailedPending();
++  };
++
++  const onPageShow = (): void => {
++    retryBlockedLocks();
++  };
++
++  const onStorage = (): void => {
++    flushFailedPending();
++  };
++
++  const detachWindowListeners = (): void => {
++    if (!attachedWindow?.removeEventListener) {
++      attachedWindow = null;
++      return;
++    }
++    attachedWindow.removeEventListener('beforeunload', onBeforeUnload);
++    attachedWindow.removeEventListener('focus', onFocus);
++    attachedWindow.removeEventListener('pageshow', onPageShow);
++    attachedWindow.removeEventListener('storage', onStorage);
++    attachedWindow = null;
++  };
++
++  const syncWindowListeners = (): void => {
++    if (pendingByProject.size === 0 && !hasBlockedLock()) {
++      detachWindowListeners();
++      return;
++    }
++    const win = getWindow();
++    if (!win?.addEventListener) return;
++    if (attachedWindow === win) return;
++    detachWindowListeners();
++    win.addEventListener('beforeunload', onBeforeUnload);
++    win.addEventListener('focus', onFocus);
++    win.addEventListener('pageshow', onPageShow);
++    win.addEventListener('storage', onStorage);
++    attachedWindow = win;
++  };
++
++  const flushProject = (projectId: string, autoRetry = false): boolean => {
++    const entry = pendingByProject.get(projectId);
++    if (!entry) return true;
++    if (entry.timer !== null) {
++      cancelTimer(entry.timer);
++      entry.timer = null;
++    }
++    if (!canWrite(projectId)) return false;
++    if (autoRetry && entry.hasExpectedRawOnRetry && !holdsLock(projectId)) {
++      const currentRaw = readRawString(projectId);
++      if (currentRaw !== entry.expectedRawOnRetry) {
++        entry.failed = true;
++        if (!entry.conflictWarned) {
++          entry.conflictWarned = true;
++          (entry.onStorageError ?? defaultStorageError)();
++        }
++        syncWindowListeners();
++        return false;
++      }
++    }
++    try {
++      const draft = buildDraftFromEntry(entry);
++      writeDraftToStorage(draft);
++      pendingByProject.delete(projectId);
++      syncWindowListeners();
++      entry.onSaved?.(draft.savedAt);
++      return true;
++    } catch {
++      entry.failed = true;
++      if (!holdsLock(projectId) && !entry.hasExpectedRawOnRetry) {
++        entry.hasExpectedRawOnRetry = true;
++        entry.expectedRawOnRetry = readRawString(projectId);
++      }
++      if (!entry.storageWarned) {
++        entry.storageWarned = true;
++        (entry.onStorageError ?? defaultStorageError)();
++      }
++      syncWindowListeners();
++      return false;
++    }
++  };
++
++  const flushAllPending = (): boolean => {
++    let ok = true;
++    for (const [projectId, entry] of [...pendingByProject.entries()]) {
++      if (!flushProject(projectId, entry.failed)) ok = false;
++    }
++    return ok;
++  };
++
++  const flushFailedPending = (): boolean => {
++    let ok = true;
++    for (const [projectId, entry] of [...pendingByProject.entries()]) {
++      if (entry.failed && !flushProject(projectId, true)) ok = false;
++    }
++    return ok;
++  };
++
++  const scheduleDraft = (input: DraftSnapshotInput): boolean => {
++    if (!input.projectId || !canWrite(input.projectId)) return false;
++    const prev = pendingByProject.get(input.projectId);
++    if (prev?.timer != null) cancelTimer(prev.timer);
++    const entry: PendingDraftEntry = {
++      projectId: input.projectId,
++      document: input.document,
++      videoSig: input.videoSig,
++      hasCoverRef: input.coverThumbRef !== undefined,
++      coverThumb: input.coverThumbRef?.current,
++      coverThumbRef: input.coverThumbRef,
++      context: input.context,
++      onSaved: input.onSaved,
++      onStorageError: input.onStorageError,
++      timer: null,
++      failed: false,
++      storageWarned: prev?.storageWarned ?? false,
++      hasExpectedRawOnRetry: false,
++      expectedRawOnRetry: null,
++      conflictWarned: false,
++    };
++    pendingByProject.set(input.projectId, entry);
++    syncWindowListeners();
++    entry.timer = scheduleTimer(() => {
++      entry.timer = null;
++      flushProject(input.projectId);
++    }, debounceMs);
++    return true;
++  };
++
++  const attachProjectMount = (projectId: string, onSaved?: (savedAt: number) => void): boolean => {
++    const entry = pendingByProject.get(projectId);
++    if (!entry) return true;
++    entry.onSaved = onSaved;
++    return flushProject(projectId, entry.failed);
++  };
++
++  const detachProjectMount = (projectId: string, onSaved?: (savedAt: number) => void): boolean => {
++    const entry = pendingByProject.get(projectId);
++    if (!entry) return true;
++    if (entry.coverThumbRef) {
++      entry.coverThumb = entry.coverThumbRef.current;
++      entry.coverThumbRef = undefined;
++    }
++    if (!onSaved || entry.onSaved === onSaved) {
++      entry.onSaved = undefined;
++    }
++    return flushProject(projectId, entry.failed);
++  };
++
++  const loadProjectDraft = (id: string): StudioDraft | null => {
++    const pending = pendingByProject.get(id);
++    if (pending) {
++      if (!flushProject(id, pending.failed)) {
++        const draft = buildDraftFromEntry(pending);
++        if (!hasTimelineContent(draft.comp) && !draft.context?.outputs?.inactive.length) return null;
++        return draft;
++      }
++    }
++    const d = readRawDraft(id);
++    if (!d || (!hasTimelineContent(d.comp) && !d.context?.outputs?.inactive.length)) return null;
++    return d;
++  };
++
++  const clearProjectDraft = (id: string): void => {
++    if (!canWrite(id)) return;
++    const pending = pendingByProject.get(id);
++    if (pending) {
++      if (pending.timer !== null) cancelTimer(pending.timer);
++      pendingByProject.delete(id);
++      syncWindowListeners();
++    }
++    try {
++      getStorage()?.removeItem(keyFor(id));
++    } catch {
++      /* ignore */
++    }
++    flushFailedPending();
++  };
++
++  const hasPendingDrafts = (): boolean => pendingByProject.size > 0;
++
++  const dispose = (): void => {
++    for (const entry of pendingByProject.values()) {
++      if (entry.timer !== null) cancelTimer(entry.timer);
++    }
++    pendingByProject.clear();
++    detachWindowListeners();
++    for (const entry of lockEntries.values()) {
++      entry.disposed = true;
++      if (entry.retryTimer !== null) {
++        cancelTimer(entry.retryTimer);
++        entry.retryTimer = null;
++      }
++      entry.listeners.clear();
++      entry.release?.();
++      entry.release = null;
++    }
++    lockEntries.clear();
++  };
++
++  return {
++    acquireProjectLock,
++    subscribeProjectLock,
++    canWrite,
++    writeDraft: writeDraftToStorage,
++    rawDraft: readRawDraft,
++    loadDraft: loadProjectDraft,
++    clearDraft: clearProjectDraft,
++    scheduleDraft,
++    flushProject,
++    flushAllPending,
++    flushFailedPending,
++    attachProjectMount,
++    detachProjectMount,
++    hasPendingDrafts,
++    handleBeforeUnload: onBeforeUnload,
++    dispose,
++  };
++}
++
++const defaultPersistence = createDraftPersistence();
++
++export function resetDraftPersistenceForTests(): void {
++  defaultPersistence.dispose();
++}
++
++export function useProjectEditLock(projectId: string): ProjectEditLockSnapshot {
++  const [snapshot, setSnapshot] = useState<ProjectEditLockSnapshot>(() =>
++    defaultPersistence.acquireProjectLock(projectId),
++  );
++  useEffect(() => {
++    setSnapshot(defaultPersistence.acquireProjectLock(projectId));
++    return defaultPersistence.subscribeProjectLock(projectId, setSnapshot);
++  }, [projectId]);
++  return snapshot;
++}
++
++export function flushPendingDrafts(): boolean {
++  return defaultPersistence.flushAllPending();
++}
++
+ function writeDraft(draft: StudioDraft): void {
+-  const { comp: _projection, ...stored } = draft;
+-  window.localStorage.setItem(keyFor(draft.id), JSON.stringify(stored));
++  defaultPersistence.writeDraft(draft);
+ }
+ 
+ /** Raw read (no empty-content filter): list/rename need to read empty projects. */
+ function rawDraft(id: string): StudioDraft | null {
+-  try {
+-    const raw = window.localStorage.getItem(keyFor(id));
+-    if (!raw) return null;
+-    const stored = JSON.parse(raw) as StoredStudioDraft;
+-    if (!stored) return null;
+-    const document = parseEditorDocumentV2(stored.document);
+-    if (!document) return null;
+-    return {
+-      ...stored,
+-      id: stored.id || id,
+-      document,
+-      comp: projectDocumentToComposition(document),
+-    };
+-  } catch {
+-    return null;
+-  }
++  return defaultPersistence.rawDraft(id);
+ }
+ 
+ /** Only a draft with timeline content counts as recoverable (including audio-only projects). */
+ export function loadDraft(id: string): StudioDraft | null {
+-  const d = rawDraft(id);
+-  if (!d || (!hasTimelineContent(d.comp) && !d.context?.outputs?.inactive.length)) return null;
+-  return d;
++  return defaultPersistence.loadDraft(id);
+ }
+ 
+ export function clearDraft(id: string) {
+-  try {
+-    window.localStorage.removeItem(keyFor(id));
+-  } catch {
+-    /* ignore */
+-  }
++  defaultPersistence.clearDraft(id);
+ }
+ 
+ /* ============================ Project layer ============================ */
+@@ -144,21 +733,23 @@ export function listProjects(): ProjectMeta[] {
+ }
+ 
+ /** New project: write an empty-shell draft first (otherwise an unsaved new project vanishes from the list). */
+-export function createProject(comp: Composition, title = t('common.untitledProject')): string {
++export function createProject(comp: Composition, title = t('common.untitledProject')): string | null {
+   const id = newProjectId();
+   const document = compositionToEditorDocument({ projectId: id, composition: comp }).document;
+   const draft: StudioDraft = { id, title, document, comp: projectDocumentToComposition(document), videoSig: null, videoDurationSec: null, savedAt: Date.now() };
+   try {
+     writeDraft(draft);
++    return id;
+   } catch {
+-    /* ignore */
++    warnStorageUnavailable();
++    return null;
+   }
+-  return id;
+ }
+ 
+ /** Patch or clear the cover in an existing draft. Thumbnail generation lags the debounced save,
+  *  while clearing must happen as soon as the final timeline video disappears. */
+ export function saveCoverThumb(id: string, thumb: string | null) {
++  if (!defaultPersistence.canWrite(id)) return;
+   const d = rawDraft(id);
+   if (!d) return;
+   try {
+@@ -173,12 +764,13 @@ export function saveCoverThumb(id: string, thumb: string | null) {
+ }
+ 
+ export function renameProject(id: string, title: string) {
++  if (!defaultPersistence.canWrite(id)) return;
+   const d = rawDraft(id);
+   if (!d) return;
+   try {
+     writeDraft({ ...d, title: title.trim() || d.title });
+   } catch {
+-    /* ignore */
++    warnStorageUnavailable();
+   }
+ }
+ 
+@@ -340,49 +932,32 @@ export function useDraftAutosave(
+   contextOf?: () => StudioDraft['context'],
+   contextRevision?: unknown,
+ ) {
+-  const timer = useRef<number | null>(null);
+   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
+   // Boot-empty must not clobber a real draft, but "the user emptied a loaded project" is a legit
+   // final state that MUST persist — otherwise a refresh resurrects the last non-empty draft.
+   // "Emptied" = this hook saw content earlier in the session and now it's gone.
+   const everContent = useRef(false);
++  useEffect(() => {
++    everContent.current = false;
++    if (!projectId) return;
++    defaultPersistence.attachProjectMount(projectId, setLastSavedAt);
++    return () => {
++      defaultPersistence.detachProjectMount(projectId, setLastSavedAt);
++    };
++  }, [projectId]);
+   useEffect(() => {
+     const context = contextOf?.();
+     const hasContent = hasTimelineContent(comp) || !!context?.outputs?.inactive.length;
+     if (hasContent) everContent.current = true;
+     if ((!hasContent && !everContent.current) || !projectId) return;
+-    if (timer.current) window.clearTimeout(timer.current);
+-    timer.current = window.setTimeout(() => {
+-      try {
+-        const prev = rawDraft(projectId);
+-        // Passing a ref means the caller is authoritative: null is an intentional clear after
+-        // the last timeline video was removed. Only callers without a cover ref inherit the
+-        // previous draft value.
+-        const cover = coverThumbRef ? coverThumbRef.current : prev?.coverThumb;
+-        const videoDurationSec = firstNarrativeAsset(document)?.metadata.durationSec ?? prev?.videoDurationSec ?? null;
+-        const draft: StudioDraft = {
+-          id: projectId,
+-          ...(prev?.title ? { title: prev.title } : {}),
+-          ...(cover ? { coverThumb: cover } : {}),
+-          document,
+-          comp: projectDocumentToComposition(document),
+-          videoSig,
+-          videoDurationSec,
+-          savedAt: Date.now(),
+-          ...(() => {
+-            const ctx = context;
+-            return ctx && Object.keys(ctx).length ? { context: ctx } : {};
+-          })(),
+-        };
+-        writeDraft(draft);
+-        setLastSavedAt(draft.savedAt);
+-      } catch {
+-        /* quota full / private mode: silent (a draft is a bonus, not a promise) */
+-      }
+-    }, 1000);
+-    return () => {
+-      if (timer.current) window.clearTimeout(timer.current);
+-    };
++    defaultPersistence.scheduleDraft({
++      projectId,
++      document,
++      videoSig,
++      coverThumbRef,
++      context,
++      onSaved: setLastSavedAt,
++    });
+   }, [comp, videoSig, projectId, document, contextRevision]);
+   return { lastSavedAt };
+ }
 diff --git a/packages/studio-ui/src/use-export.ts b/packages/studio-ui/src/use-export.ts
 index 4e55cbb..5de6587 100644
 --- a/packages/studio-ui/src/use-export.ts
