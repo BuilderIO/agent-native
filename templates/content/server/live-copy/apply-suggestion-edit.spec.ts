@@ -431,18 +431,27 @@ describe("applySuggestionEdit", () => {
     ];
 
     for (const fixture of fixtures) {
-      it(`accepts on ${fixture.name} and leaves the other blocks alone`, () => {
-        const doc = seededDoc(fixture.page);
-        const body = bodyOf(doc);
-        const before = doc.getXmlFragment("default").toArray();
-        expect(
-          accept(doc, suggestion(body, fixture.find, fixture.replace)),
-        ).toBeUndefined();
-        expect(bodyOf(doc)).toBe(body.replace(fixture.find, fixture.replace));
-        const after = doc.getXmlFragment("default").toArray();
-        expect(after).toHaveLength(before.length);
-        after.forEach((element, index) => expect(element).toBe(before[index]));
-      });
+      it.each([false, true])(
+        `accepts on ${fixture.name} and leaves the other blocks alone (empty final line %s)`,
+        (trailing) => {
+          const doc = seededDoc(fixture.page);
+          if (trailing) {
+            const fragment = doc.getXmlFragment("default");
+            fragment.insert(fragment.length, [new Y.XmlElement("paragraph")]);
+          }
+          const body = bodyOf(doc);
+          const before = doc.getXmlFragment("default").toArray();
+          expect(
+            accept(doc, suggestion(body, fixture.find, fixture.replace)),
+          ).toBeUndefined();
+          expect(bodyOf(doc)).toBe(body.replace(fixture.find, fixture.replace));
+          const after = doc.getXmlFragment("default").toArray();
+          expect(after).toHaveLength(before.length);
+          after.forEach((element, index) =>
+            expect(element).toBe(before[index]),
+          );
+        },
+      );
     }
   });
 

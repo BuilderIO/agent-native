@@ -12,6 +12,7 @@ import { LIVE_BODY_FIELD } from "../../shared/live-body.js";
 import { canonicalizeNfm, nfmToDoc } from "../../shared/nfm.js";
 import { APPLY_SUGGESTION_EDIT } from "./apply-suggestion-edit.js";
 import {
+  compareConcurrentProse,
   comparePatchVsMain,
   docMarkdown,
   hasLoneSurrogate,
@@ -32,6 +33,148 @@ import {
 const schema = createContentEditorStructuralSchema();
 
 describe("patchYFragment and live-copy granular edits", () => {
+  it.each(["paragraph", "code"] as const)(
+    "bounds comparison across 18 long %s blocks, including the work before the last block",
+    (kind) => {
+      const doc = new Y.Doc();
+      try {
+        const body = (word: string) =>
+          Array.from({ length: 18 }, (_, i) => {
+            const text = i + " " + word.repeat(4890);
+            return kind === "code" ? "```\n" + text + "\n```" : text;
+          }).join("\n\n");
+        const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
+        const initial = schema.nodeFromJSON(nfmToDoc(body("a")));
+        const target = schema.nodeFromJSON(nfmToDoc(body("b")));
+        expect(initial.childCount).toBe(18);
+        expect(initial.firstChild?.type.name).toBe(
+          kind === "code" ? "codeBlock" : "paragraph",
+        );
+        updateYFragment(
+          doc,
+          frag,
+          initial,
+          initProseMirrorDoc(frag, schema).meta,
+        );
+        const result = patchYFragment(doc, target);
+        expect(result.standard).toBe(true);
+        expect(
+          yXmlFragmentToProseMirrorRootNode(frag, schema).toJSON(),
+        ).toEqual(target.toJSON());
+      } finally {
+        doc.destroy();
+      }
+    },
+  );
+
+  it.each([
+    ["en", false],
+    ["zh", false],
+    ["en", true],
+    ["zh", true],
+  ] as const)(
+    "checks every insertion, deletion and retype in %s prose (split %s)",
+    (language, split) => {
+      const result = compareConcurrentProse(language, split);
+      expect(result.cases).toBeGreaterThan(100);
+      expect(result.quietMismatch).toBe(0);
+      expect(result.patch.damaged).toBe(0);
+      expect(result.patch.lost).toBe(0);
+      expect(result.worse).toEqual({
+        damaged: 0,
+        lost: 0,
+        doubled: 0,
+        wrongBlock: 0,
+        ignoredDelete: 0,
+      });
+    },
+  );
+
+  it("does not transfer deletion of a character into an unrelated Chinese word", () => {
+    const result = comparePatchVsMain({
+      initial: "小猫和小狗一起回家了。",
+      target: "明天大家去公园散步。",
+      peerEdit: (doc) => spliceParagraph(doc, 0, 8, 9, ""),
+    });
+    expect(result.patchMd).toBe("明天大家去公园散步。");
+  });
+
+  const originalSentence = "We should ship the new editor next week.";
+  const newSentence = "The team plans to release a faster editor in January.";
+
+  it("never reuses letters of a deleted old word inside new words", () => {
+    const { patchMd } = comparePatchVsMain({
+      initial: originalSentence,
+      target: newSentence,
+      peerEdit: (doc) => spliceParagraph(doc, 0, 3, 9, ""),
+    });
+    expect(patchMd).toBe(newSentence);
+  });
+
+  it("keeps typing inside an old word out of the replacement word", () => {
+    const { patchMd } = comparePatchVsMain({
+      initial: originalSentence,
+      target: newSentence,
+      peerEdit: (doc) => spliceParagraph(doc, 0, 12, 12, " TYPED"),
+    });
+    expect(patchMd.split(" TYPED")).toHaveLength(2);
+    expect(patchMd.replace(" TYPED", "")).toBe(newSentence);
+    expect(patchMd).not.toMatch(/\p{L} TYPED\p{L}/u);
+  });
+
+  it.each([
+    ["the cat and the dog ran home", "the cat", "and the dog ran home", 7],
+    ["# Alpha beta gamma delta", "# Alpha", "# beta gamma delta", 5],
+    ["# Alpha beta gamma delta", "# Alpha", "beta gamma delta", 5],
+    [
+      "> the cat and the dog ran home",
+      "> the cat",
+      "> and the dog ran home",
+      7,
+    ],
+    [
+      "- the cat and the dog ran home",
+      "- the cat",
+      "- and the dog ran home",
+      7,
+    ],
+    ["猫和猫一起回家", "猫", "和猫一起回家", 1],
+  ] as const)(
+    "keeps a split at the typed boundary in %s",
+    (initial, left, right, offset) => {
+      const { patchMd } = comparePatchVsMain({
+        initial,
+        target: left + "\n" + right,
+        peerEdit: (doc) => {
+          const vector = Y.encodeStateVector(doc);
+          must(leafTextNodes(doc)[0], "first text").insert(offset, " TYPED");
+          return Y.encodeStateAsUpdate(doc, vector);
+        },
+      });
+      expect(patchMd).toBe(left + " TYPED\n" + right);
+    },
+  );
+
+  it("uses one standard plan above the token limit even below the character limit", () => {
+    const doc = new Y.Doc();
+    try {
+      const initial = "原".repeat(4900);
+      const target = "改".repeat(4900);
+      const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
+      updateYFragment(
+        doc,
+        frag,
+        schema.nodeFromJSON(nfmToDoc(initial)),
+        initProseMirrorDoc(frag, schema).meta,
+      );
+      const result = patchYFragment(doc, schema.nodeFromJSON(nfmToDoc(target)));
+      expect(result.standard).toBe(true);
+      expect(docMarkdown(doc)).toBe(target);
+    } finally {
+      doc.destroy();
+    }
+  });
+
   it("compares structural edits and the trade-off when both neighbours disappear", () => {
     const typeAtEndOfBlock1 = (peer: Y.Doc) => {
       const p1 = paragraphText(peer, 1);

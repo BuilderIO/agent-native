@@ -11,7 +11,7 @@ import {
   LIVE_BODY_FIELD,
   materializeLiveBody,
 } from "../../shared/live-body.js";
-import { appendNfmBlocks, nfmToDoc } from "../../shared/nfm.js";
+import { appendNfmBlocks, docToNfm, nfmToDoc } from "../../shared/nfm.js";
 import { patchYFragment, patchScratchFragment } from "./patch-y-fragment.js";
 import { tasks } from "./tasks.js";
 
@@ -1305,7 +1305,8 @@ export function runComparativePatchVsMain(
     stats.runs += 1;
     const noTypeMain = runScenario(false, false);
     const noTypePatch = runScenario(true, false);
-    if (noTypeMain.md !== noTypePatch.md) {
+    const wanted = docToNfm(nfmToDoc(targetMd));
+    if (noTypePatch.md !== wanted) {
       stats.wrongWithoutTyping += 1;
       if (stats.samples.length < 10) {
         stats.samples.push({
@@ -1313,6 +1314,7 @@ export function runComparativePatchVsMain(
           seed: seedOffset * 1_000_000 + n,
           initialMd,
           targetMd,
+          wanted,
           noTypeMain: noTypeMain.md,
           noTypePatch: noTypePatch.md,
         });
@@ -1359,5 +1361,211 @@ export function runComparativePatchVsMain(
     }
   }
 
+  return stats;
+}
+
+// Independent fixtures specify what the writer meant to keep. A rewrite
+// retains only the named span, while a split retains both sides in order.
+const PROSE = [
+  {
+    language: "en",
+    before: "We should ship the new editor next week.",
+    after: "The team plans to release a faster editor in January.",
+    kept: "editor",
+  },
+  {
+    language: "en",
+    before: "the cat and the dog ran home",
+    after: "Our neighbours brought both pets inside.",
+    kept: "",
+  },
+  {
+    language: "en",
+    before: "We will meet at the park and walk to the river.",
+    after: "Please join our river tour tomorrow.",
+    kept: "river",
+  },
+  {
+    language: "en",
+    before: "A second train leaves after the first train arrives.",
+    after: "Passengers can now change platforms safely.",
+    kept: "",
+  },
+  {
+    language: "zh",
+    before: "小猫和小狗一起回家了。",
+    after: "明天大家去公园散步。",
+    kept: "",
+  },
+  {
+    language: "zh",
+    before: "今天的会议要讨论明天的会议。",
+    after: "团队决定下周发布新版本。",
+    kept: "",
+  },
+  {
+    language: "zh",
+    before: "山上的风吹过山下的村子。",
+    after: "湖边开满了白色小花。",
+    kept: "",
+  },
+] as const;
+
+type ProseFault =
+  | "damaged"
+  | "lost"
+  | "doubled"
+  | "wrongBlock"
+  | "ignoredDelete";
+
+function proseCounts() {
+  return { damaged: 0, lost: 0, doubled: 0, wrongBlock: 0, ignoredDelete: 0 };
+}
+
+export function compareConcurrentProse(language: "en" | "zh", split: boolean) {
+  const stats = {
+    cases: 0,
+    standard: 0,
+    quietMismatch: 0,
+    main: proseCounts(),
+    patch: proseCounts(),
+    worse: proseCounts(),
+  };
+  for (const example of PROSE) {
+    if (example.language !== language) continue;
+    const { before, after, kept } = example;
+    // These fixtures use plain single-code-point Han characters. Do not use
+    // the writer's tokenizer to decide where the independent probes belong.
+    const words = Array.from(
+      before.matchAll(language === "zh" ? /\p{Script=Han}/gu : /[a-z]+/gi),
+    );
+    const cuts = split
+      ? words.slice(0, -1).map((word) => word.index + word[0].length)
+      : [-1];
+    for (const cut of cuts) {
+      const right = cut + (language === "en" ? 1 : 0);
+      const wanted = split
+        ? [before.slice(0, cut), before.slice(right)]
+        : [after];
+      const base = new Y.Doc();
+      const initial = schema.nodeFromJSON(nfmToDoc(before));
+      const fragment = base.getXmlFragment(LIVE_BODY_FIELD);
+      updateYFragment(
+        base,
+        fragment,
+        initial,
+        initProseMirrorDoc(fragment, schema).meta,
+      );
+      const original = Y.encodeStateAsUpdate(base);
+      const vector = Y.encodeStateVector(base);
+      base.destroy();
+
+      const makeUpdate = (usePatch: boolean) => {
+        const doc = new Y.Doc();
+        try {
+          Y.applyUpdate(doc, original);
+          const target = schema.nodeFromJSON(nfmToDoc(wanted.join("\n")));
+          const f = doc.getXmlFragment(LIVE_BODY_FIELD);
+          let standard = false;
+          if (usePatch) standard = patchYFragment(doc, target).standard;
+          else
+            updateYFragment(doc, f, target, initProseMirrorDoc(f, schema).meta);
+          if (docMarkdown(doc) !== wanted.join("\n")) stats.quietMismatch++;
+          return { update: Y.encodeStateAsUpdate(doc, vector), standard };
+        } finally {
+          doc.destroy();
+        }
+      };
+      const main = makeUpdate(false);
+      const patch = makeUpdate(true);
+
+      function probe(at: number, remove: string, insert: string) {
+        const block =
+          split && (at > cut || (at === cut && remove !== "")) ? 1 : 0;
+        const expected = [...wanted];
+        const unchanged =
+          kept && before.indexOf(kept) === at && kept === remove;
+        if (remove && (split || unchanged)) {
+          const offset = split
+            ? at - (block ? right : 0)
+            : after.indexOf(remove);
+          const target = must(itemAt(expected, block), "target paragraph");
+          expected[block] =
+            target.slice(0, offset) + target.slice(offset + remove.length);
+        }
+
+        const check = (update: Uint8Array) => {
+          const peer = new Y.Doc();
+          const faults = new Set<ProseFault>();
+          try {
+            Y.applyUpdate(peer, original);
+            spliceParagraph(peer, 0, at, at + remove.length, insert);
+            const text = must(itemAt(leafTextNodes(peer), 0), "initial text");
+            const position = insert
+              ? Y.createRelativePositionFromTypeIndex(text, at)
+              : null;
+            Y.applyUpdate(peer, update);
+            const actual = paragraphTexts(peer);
+            if (position) {
+              const resolved = Y.createAbsolutePositionFromRelativePosition(
+                position,
+                peer,
+              );
+              const index = leafTextNodes(peer).findIndex(
+                (node) => node === resolved?.type,
+              );
+              const line = itemAt(actual, index);
+              if (
+                !resolved ||
+                !line ||
+                !line.startsWith(insert, resolved.index)
+              ) {
+                faults.add("lost");
+              } else {
+                if (index !== block) faults.add("wrongBlock");
+                const left = line.slice(0, resolved.index);
+                const rest = line.slice(resolved.index + insert.length);
+                actual[index] = left + rest;
+                // A surviving insertion may still bisect an entirely new word.
+                if (
+                  !split &&
+                  /[a-z]$/i.test(left) &&
+                  /^[a-z]/i.test(rest) &&
+                  !(
+                    kept &&
+                    at > before.indexOf(kept) &&
+                    at < before.indexOf(kept) + kept.length
+                  )
+                )
+                  faults.add("damaged");
+              }
+            }
+            if (actual.join("\n") !== expected.join("\n")) {
+              if (remove && actual.join("\n") === wanted.join("\n"))
+                faults.add(insert ? "doubled" : "ignoredDelete");
+              else faults.add("damaged");
+            }
+            return faults;
+          } finally {
+            peer.destroy();
+          }
+        };
+        const baseline = check(main.update);
+        const current = check(patch.update);
+        stats.cases++;
+        if (patch.standard) stats.standard++;
+        for (const fault of baseline) stats.main[fault]++;
+        for (const fault of current) {
+          stats.patch[fault]++;
+          if (!baseline.has(fault)) stats.worse[fault]++;
+        }
+      }
+      for (let at = 0; at <= before.length; at++) probe(at, "", " TYPED");
+      for (const word of words) {
+        probe(word.index, word[0], "");
+        probe(word.index, word[0], word[0]);
+      }
+    }
+  }
   return stats;
 }

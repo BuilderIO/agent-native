@@ -29,6 +29,7 @@ import { resolveMarkdownSuggestionRange } from "../../shared/suggestion-rebase.j
 import {
   applyLiveEditPlan,
   patchScratchFragment,
+  type EditBudget,
   type LiveEditPlan,
 } from "./patch-y-fragment.js";
 
@@ -270,6 +271,7 @@ function rewriteChildren(
     scratch: Y.Doc;
     meta: UpdateMeta;
     plan: LiveEditPlan;
+    budget: EditBudget;
     current: string;
     range: MarkdownRange;
   },
@@ -368,7 +370,7 @@ function rewriteChildren(
           : undefined;
       if (edit.plan === "standard")
         updateYFragment(scratch, element, node, meta);
-      else patchScratchFragment(scratch, element, node);
+      else patchScratchFragment(scratch, element, node, edit.budget);
       if (savedColwidth != null && element.getAttribute("colwidth") == null) {
         element.setAttribute("colwidth", savedColwidth);
       }
@@ -410,6 +412,7 @@ function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
 function rewriteBlocks(
   scratch: Y.Doc,
   plan: LiveEditPlan,
+  budget: EditBudget,
   fragment: Y.XmlFragment,
   live: Extract<LiveBody, { kind: "body" }>,
   range: MarkdownRange,
@@ -492,6 +495,7 @@ function rewriteBlocks(
       {
         scratch,
         plan,
+        budget,
         meta: { mapping: new Map(), isOMark: new Map() },
         current,
         range,
@@ -540,7 +544,7 @@ export function applySuggestionEdit(
   // after it runs, so both happen on a copy; `doc` only takes a checked diff.
   const { stopped } = applyLiveEditPlan<ApplySuggestionRefusal | "unchanged">(
     doc,
-    (scratch, plan) => {
+    (scratch, plan, budget) => {
       const fragment = scratch.getXmlFragment(field);
       let live = materializeLiveBody(scratch);
       if (live.kind !== "body")
@@ -568,6 +572,7 @@ export function applySuggestionEdit(
         const rewritten = rewriteBlocks(
           scratch,
           plan,
+          budget,
           fragment,
           live,
           changedRange(current, step, placed),

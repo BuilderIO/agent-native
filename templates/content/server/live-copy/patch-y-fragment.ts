@@ -1,3 +1,5 @@
+/// <reference lib="es2022.intl" />
+
 import type { Node as PMNode } from "@tiptap/pm/model";
 import {
   initProseMirrorDoc,
@@ -33,7 +35,19 @@ const MAX_ALIGN_CELLS = 40_000;
 // Each cell looks up every distinct word of its live block. Limit the
 // product before scoring, even for a gap that fits in the alignment table.
 const MAX_WORD_LOOKUPS = 250_000;
-class AlignmentLimit extends Error {}
+class UseStandardPlan extends Error {}
+
+// One allowance for the entire write, including all suggestion steps.
+// Charge before diffing so even an abandoned scratch edit stays bounded.
+function editBudget() {
+  return {
+    characters: 32_000,
+    tokenPairs: 1_100_000,
+    wordLookups: MAX_WORD_LOOKUPS,
+    cells: MAX_ALIGN_CELLS,
+  };
+}
+export type EditBudget = ReturnType<typeof editBudget>;
 
 let totalOversizedTextFallbacks = 0;
 
@@ -125,62 +139,89 @@ function attrDiff(fromAttrs: Attrs, toAttrs: Attrs): Attrs | null {
   return changed ? diff : null;
 }
 
-function isHighSurrogate(code: number): boolean {
-  return code >= 0xd800 && code <= 0xdbff;
+// Segment only graphemes, never locale-dependent dictionary words. Keep
+// marks, variation selectors and joined emoji on their base character.
+const graphemes = new Intl.Segmenter("en", { granularity: "grapheme" });
+const unspaced =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
+const MAX_TEXT_TOKENS = 1024;
+
+function textTokens(text: string): string[] {
+  const tokens: string[] = [];
+  let run = "";
+  let space = false;
+  for (const { segment } of graphemes.segment(text)) {
+    const isSpace = /^\s/u.test(segment);
+    const word = /^[\p{L}\p{N}]/u.test(segment) && !unspaced.test(segment);
+    if (run && (isSpace !== space || !(isSpace || word))) {
+      tokens.push(run);
+      run = "";
+    }
+    if (word || isSpace) run += segment;
+    else tokens.push(segment);
+    space = isSpace;
+    if (tokens.length > MAX_TEXT_TOKENS) throw new UseStandardPlan();
+  }
+  if (run) tokens.push(run);
+  if (tokens.length > MAX_TEXT_TOKENS) throw new UseStandardPlan();
+  return tokens;
 }
 
-function isLowSurrogate(code: number): boolean {
-  return code >= 0xdc00 && code <= 0xdfff;
-}
-
-/** Keeps UTF-16 surrogate pairs (e.g. emoji) whole across diff boundaries. */
-function keepSurrogatePairsWhole(raw: readonly Diff[]): Diff[] {
-  const diffs: Diff[] = raw.map(([op, text]) => [op, text]);
-  for (let i = 0; i < diffs.length; i += 1) {
-    const cur = itemAt(diffs, i);
-    if (cur === undefined || cur[0] !== DIFF_EQUAL || cur[1].length === 0) {
+// Diff one code unit per token. Expanding the edits before applying them
+// keeps all Yjs offsets and mark boundaries in the original UTF-16 units.
+function textDiff(before: string, after: string, budget: EditBudget): Diff[] {
+  const codes = new Map<string, string>();
+  const dictionary: string[] = [];
+  function encode(text: string) {
+    return textTokens(text)
+      .map((token) => {
+        let code = codes.get(token);
+        if (code === undefined) {
+          code = String.fromCharCode(dictionary.length);
+          dictionary.push(token);
+          codes.set(token, code);
+        }
+        return code;
+      })
+      .join("");
+  }
+  const left = encode(before);
+  const right = encode(after);
+  budget.tokenPairs -= left.length * right.length;
+  if (budget.tokenPairs < 0) throw new UseStandardPlan();
+  const changes = makeDmp().diff_main(left, right, false);
+  // An isolated character with both neighbours rewritten may now be part
+  // of a different word (回家 → 大家). Treat both replacements as one.
+  for (let i = changes.length - 3; i >= 2; i--) {
+    const equal = itemAt(changes, i);
+    const oldLeft = itemAt(changes, i - 2);
+    const newLeft = itemAt(changes, i - 1);
+    const oldRight = itemAt(changes, i + 1);
+    const newRight = itemAt(changes, i + 2);
+    if (
+      equal?.[0] !== DIFF_EQUAL ||
+      equal[1].length !== 1 ||
+      oldLeft?.[0] !== DIFF_DELETE ||
+      newLeft?.[0] !== DIFF_INSERT ||
+      oldRight?.[0] !== DIFF_DELETE ||
+      newRight?.[0] !== DIFF_INSERT
+    )
       continue;
-    }
-    if (isHighSurrogate(cur[1].charCodeAt(cur[1].length - 1))) {
-      const ch = cur[1].slice(-1);
-      cur[1] = cur[1].slice(0, -1);
-      diffs.splice(i + 1, 0, [DIFF_DELETE, ch], [DIFF_INSERT, ch]);
-    }
-    if (cur[1].length > 0 && isLowSurrogate(cur[1].charCodeAt(0))) {
-      const ch = cur[1].slice(0, 1);
-      cur[1] = cur[1].slice(1);
-      diffs.splice(i, 0, [DIFF_DELETE, ch], [DIFF_INSERT, ch]);
-      i += 2;
+    const token = itemAt(dictionary, equal[1].charCodeAt(0));
+    if (token && unspaced.test(token)) {
+      oldLeft[1] += equal[1] + oldRight[1];
+      newLeft[1] += equal[1] + newRight[1];
+      changes.splice(i, 3);
     }
   }
-  // Coalesce consecutive non-EQUAL diffs into one DELETE + one INSERT so a
-  // rescued surrogate half rejoins its partner as a single whole replacement.
-  const out: Diff[] = [];
-  let pendingDel = "";
-  let pendingIns = "";
-  const flushPending = () => {
-    if (pendingDel.length > 0) {
-      out.push([DIFF_DELETE, pendingDel]);
-      pendingDel = "";
-    }
-    if (pendingIns.length > 0) {
-      out.push([DIFF_INSERT, pendingIns]);
-      pendingIns = "";
-    }
-  };
-  for (const [op, text] of diffs) {
-    if (text.length === 0) continue;
-    if (op === DIFF_EQUAL) {
-      flushPending();
-      out.push([DIFF_EQUAL, text]);
-    } else if (op === DIFF_DELETE) {
-      pendingDel += text;
-    } else {
-      pendingIns += text;
-    }
-  }
-  flushPending();
-  return out;
+  return changes.map(([op, keys]) => {
+    const text = Array.from(keys, (key) => {
+      const token = itemAt(dictionary, key.charCodeAt(0));
+      if (token === undefined) throw new RangeError("Missing text token");
+      return token;
+    }).join("");
+    return [op, text];
+  });
 }
 
 function makeDmp(): DiffMatchPatch {
@@ -194,6 +235,7 @@ function patchYText(
   liveText: Y.XmlText,
   targetText: Y.XmlText,
   stats: PatchStats,
+  budget: EditBudget,
 ): void {
   const oldOps = parseDelta(liveText);
   const newOps = parseDelta(targetText);
@@ -202,12 +244,14 @@ function patchYText(
 
   const oldStr = oldOps.map((o) => o.insert).join("");
   const newStr = newOps.map((o) => o.insert).join("");
+  budget.characters -= oldStr.length + newStr.length;
+  if (budget.characters < 0) throw new UseStandardPlan();
   if (oldStr.length + newStr.length > MAX_GRANULAR_TEXT_CHARS) {
     stats.oversizedTextFallbacks += 1;
     return;
   }
 
-  const diffs = keepSurrogatePairsWhole(makeDmp().diff_main(oldStr, newStr));
+  const diffs = textDiff(oldStr, newStr, budget);
   let pos = 0;
   let oldOff = 0;
   let newOff = 0;
@@ -313,9 +357,20 @@ function sameKind(a: unknown, b: unknown): boolean {
   );
 }
 
+// A list that split between items is not a split of one text block.
+// Follow wrappers such as a quote or list item down to the text.
+function hasSingleText(node: unknown): boolean {
+  while (node instanceof Y.XmlElement && node.length === 1) {
+    node = node.get(0);
+  }
+  return node instanceof Y.XmlText;
+}
+
 function indexText(text: string) {
   const counts = new Map<string, number>();
-  const words = text.trim().split(/\s+/).filter(Boolean);
+  const words = unspaced.test(text)
+    ? textTokens(text).filter((token) => token.trim())
+    : text.trim().split(/\s+/).filter(Boolean);
   for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1);
   return { text, counts, words, length: words.length };
 }
@@ -350,6 +405,7 @@ function textSimilarity(
  * sibling edits already made, so the standard writer can start cleanly.
  */
 function alignGapIndices(
+  budget: EditBudget,
   liveKids: readonly unknown[],
   targetKids: readonly unknown[],
   lStart: number,
@@ -360,7 +416,8 @@ function alignGapIndices(
   const m = lEnd - lStart;
   const n = tEnd - tStart;
   if (m === 0 || n === 0) return [];
-  if (m * n > MAX_ALIGN_CELLS) throw new AlignmentLimit();
+  budget.cells -= m * n;
+  if (budget.cells < 0) throw new UseStandardPlan();
 
   const liveTexts = Array.from({ length: m }, (_, i) =>
     indexText(plainText(itemAt(liveKids, lStart + i))),
@@ -369,7 +426,8 @@ function alignGapIndices(
     (sum, block) => sum + block.counts.size * n,
     0,
   );
-  if (lookups > MAX_WORD_LOOKUPS) throw new AlignmentLimit();
+  budget.wordLookups -= lookups;
+  if (budget.wordLookups < 0) throw new UseStandardPlan();
   const targetTexts = Array.from({ length: n }, (_, j) =>
     indexText(plainText(itemAt(targetKids, tStart + j))),
   );
@@ -425,44 +483,45 @@ function alignGapIndices(
     }
   }
 
-  // Keep the first piece of a split live, even across an insertion. Only
-  // consider paragraphs between neighbouring matches. Ambiguous fragments
-  // leave the original similarity match alone.
-  nextMatch: for (const [k, anchor] of anchors.entries()) {
+  // Only consider fragments between neighbouring matches. Look up repeated
+  // words from the previous match forward, never by their first occurrence.
+  for (const [k, anchor] of anchors.entries()) {
     const [li, tj] = anchor;
+    const source = itemAt(liveTexts, li - lStart);
     const node = itemAt(liveKids, li);
-    if (!(node instanceof Y.XmlElement) || node.nodeName !== "paragraph")
+    if (!source || !(node instanceof Y.XmlElement) || !hasSingleText(node))
       continue;
     const start = (itemAt(anchors, k - 1)?.[1] ?? tStart - 1) + 1;
     const end = itemAt(anchors, k + 1)?.[1] ?? tEnd;
-    const source = itemAt(liveTexts, li - lStart);
-    if (!source || start === tj || source.counts.size !== source.length)
-      continue;
+    if (start === tj) continue;
+
     let first = tj;
-    let lastWord = -1;
     let includesMatch = false;
+    let cursor = 0;
+    let sharedWords = 0;
+    let ordered = true;
     for (let j = start; j < end; j++) {
-      const target = itemAt(targetKids, j);
       const part = itemAt(targetTexts, j - tStart);
-      if (
-        !(target instanceof Y.XmlElement) ||
-        target.nodeName !== "paragraph" ||
-        !part
-      )
-        continue;
-      let shared = 0;
-      for (const [position, word] of source.words.entries()) {
-        if (!part.counts.has(word)) continue;
-        if (position <= lastWord) continue nextMatch;
-        shared++;
-        lastWord = position;
-      }
-      if (shared === 0) continue;
-      if (shared * 2 < part.length) continue nextMatch;
+      if (!part || !hasSingleText(itemAt(targetKids, j))) continue;
+      const shared = part.words.filter((word) => source.counts.has(word));
+      if (!shared.length || shared.length * 2 < part.length) continue;
       first = Math.min(first, j);
       if (j === tj) includesMatch = true;
+      sharedWords += shared.length;
+      for (const word of shared) {
+        const at = source.words.indexOf(word, cursor);
+        if (at < 0) {
+          ordered = false;
+          break;
+        }
+        cursor = at + 1;
+      }
     }
-    if (includesMatch) anchor[1] = first;
+    // Two replacements can share words without partitioning the old text.
+    if (!includesMatch || first === tj || sharedWords > source.length) continue;
+    if (!ordered || !sameKind(node, itemAt(targetKids, first)))
+      throw new UseStandardPlan();
+    anchor[1] = first;
   }
 
   // Pair leftover same-kind siblings between anchored pairs in order so a fully
@@ -492,6 +551,7 @@ function patchAlignedChildren(
   liveParent: Y.XmlFragment | Y.XmlElement,
   targetParent: Y.XmlFragment | Y.XmlElement,
   stats: PatchStats,
+  budget: EditBudget,
 ): void {
   const liveKids = liveParent.toArray();
   const targetKids = targetParent.toArray();
@@ -554,6 +614,7 @@ function patchAlignedChildren(
   if (encLive === null || encTarget === null) {
     pairs.push(
       ...alignGapIndices(
+        budget,
         liveKids,
         targetKids,
         prefix,
@@ -573,6 +634,7 @@ function patchAlignedChildren(
         if (inGap) {
           pairs.push(
             ...alignGapIndices(
+              budget,
               liveKids,
               targetKids,
               gapLStart,
@@ -601,6 +663,7 @@ function patchAlignedChildren(
     if (inGap) {
       pairs.push(
         ...alignGapIndices(
+          budget,
           liveKids,
           targetKids,
           gapLStart,
@@ -626,12 +689,12 @@ function patchAlignedChildren(
     const lChild = itemAt(liveKids, li);
     const tChild = itemAt(targetKids, ti);
     if (lChild instanceof Y.XmlText && tChild instanceof Y.XmlText) {
-      patchYText(lChild, tChild, stats);
+      patchYText(lChild, tChild, stats, budget);
     } else if (
       lChild instanceof Y.XmlElement &&
       tChild instanceof Y.XmlElement
     ) {
-      patchAlignedChildren(lChild, tChild, stats);
+      patchAlignedChildren(lChild, tChild, stats, budget);
     }
   }
 
@@ -666,6 +729,7 @@ export function patchScratchFragment(
   doc: Y.Doc,
   liveContainer: Y.XmlFragment | Y.XmlElement,
   targetNode: PMNode,
+  budget = editBudget(),
 ): PatchStats {
   const stats: PatchStats = { oversizedTextFallbacks: 0 };
   const scratch = new Y.Doc();
@@ -673,7 +737,7 @@ export function patchScratchFragment(
     const targetFragment = scratch.getXmlFragment("target");
     prosemirrorToYXmlFragment(targetNode, targetFragment);
     doc.transact(() => {
-      patchAlignedChildren(liveContainer, targetFragment, stats);
+      patchAlignedChildren(liveContainer, targetFragment, stats, budget);
       updateYFragment(doc, liveContainer, targetNode, {
         mapping: new Map(),
         isOMark: new Map(),
@@ -715,7 +779,11 @@ export type LiveEditPlan = "granular" | "standard";
 // identities on two copies of the same state, then publish just one update.
 export function applyLiveEditPlan<T>(
   doc: Y.Doc,
-  run: (scratch: Y.Doc, plan: LiveEditPlan) => T | undefined,
+  run: (
+    scratch: Y.Doc,
+    plan: LiveEditPlan,
+    budget: EditBudget,
+  ) => T | undefined,
   retryable: (stop: T) => boolean = () => true,
 ): { standard: boolean; stopped?: T } {
   const state = Y.encodeStateAsUpdate(doc);
@@ -725,24 +793,24 @@ export function applyLiveEditPlan<T>(
     Y.applyUpdate(granular, state);
     const original = textLeaves(granular);
     let stopped: T | undefined;
-    let exceeded = false;
+    let useStandard = false;
     try {
-      stopped = run(granular, "granular");
+      stopped = run(granular, "granular", editBudget());
     } catch (error) {
-      if (!(error instanceof AlignmentLimit)) throw error;
-      exceeded = true;
+      if (!(error instanceof UseStandardPlan)) throw error;
+      useStandard = true;
     }
     if (stopped !== undefined && !retryable(stopped))
       return { standard: false, stopped };
     const remaining = new Set(textLeaves(granular));
-    const needsStandard = exceeded || stopped !== undefined;
+    const needsStandard = useStandard || stopped !== undefined;
     let selected = granular;
     if (needsStandard || original.some((leaf) => !remaining.has(leaf))) {
       standard = new Y.Doc();
       Y.applyUpdate(standard, state);
       // Both traversals precede the edit, so positions identify the same leaves.
       const before = textLeaves(standard);
-      const failure = run(standard, "standard");
+      const failure = run(standard, "standard", editBudget());
       if (failure !== undefined && needsStandard)
         return { standard: true, stopped: stopped ?? failure };
       const kept = new Set(textLeaves(standard));
@@ -774,13 +842,13 @@ export function applyLiveEditPlan<T>(
 
 export function patchYFragment(doc: Y.Doc, target: PMNode) {
   let stats: PatchStats = { oversizedTextFallbacks: 0 };
-  const { standard } = applyLiveEditPlan(doc, (scratch, plan) => {
+  const { standard } = applyLiveEditPlan(doc, (scratch, plan, budget) => {
     const fragment = scratch.getXmlFragment(LIVE_BODY_FIELD);
     if (plan === "standard") {
       const { meta } = initProseMirrorDoc(fragment, target.type.schema);
       updateYFragment(scratch, fragment, target, meta);
     } else {
-      stats = patchScratchFragment(scratch, fragment, target);
+      stats = patchScratchFragment(scratch, fragment, target, budget);
     }
     return undefined;
   });
