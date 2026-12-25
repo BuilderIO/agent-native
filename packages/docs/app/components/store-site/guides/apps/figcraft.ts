@@ -1,4 +1,4 @@
-import { clipSlide, figcraftRadius, figcraftResize } from "../clips";
+import { clipSlide, figcraftCards, figcraftRadius, figcraftResize } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -33,14 +33,7 @@ export const figcraft: AppGuide = {
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
   slides: [
-    clipSlide(figcraftResize),
     clipSlide(figcraftRadius),
-    {
-      src: "/store-preview/guides/figma-alternatives/figcraft-dev.webp",
-      width: 1440,
-      height: 900,
-      alt: "FigCraft 0.20.0 in developer view with a Trail Pass Card component, a 28 px spacing guide on the canvas, and Layout sizes, Fills and CSS code in the right panel",
-    },
   ],
   headline: "How does FigCraft feel next to Figma?",
   body: "One reviewer kept finding familiar tools where Figma puts them. **Sharing is the bigger change.** You can keep a design on your own computer, but the Agent-Native version cannot connect to a team server.",
@@ -109,7 +102,7 @@ export const figcraft: AppGuide = {
         },
       ],
     },
-    body: "**Open the .fig copy in Figma before you send it.**",
+    body: "**The headline stayed editable in all 19 files that came back. Only five kept the rest of the design looking the same in the views we checked.** We started with 21 designs. FigCraft crashed while importing two. Before handing a file back, open the copy in Figma beside the original and compare the whole screen, even if the text looks right.",
     evidence: {
       label: "What FigCraft keeps in a Figma file",
       href: fc + "docs/file-format-parity.md",
@@ -135,7 +128,7 @@ export const figcraft: AppGuide = {
       "The web edition (FigCraft 0.20.0) shows Share options and a local component with library and Publish controls. The Agent-Native version blocks outside server connections. We didn’t start a session or publish anything.",
     ],
     [
-      "Our descriptions of prototypes, comments, developer tools, auto layout, the desktop Agent tab, plugins and version history come from ",
+      "We checked how the trip cards wrapped and inspected the Trail Pass Card in developer view. Our descriptions of prototypes, comments, the desktop Agent tab, plugins and version history come from ",
       { text: "FigCraft’s documentation", href: fc + "README.md" },
       ". We haven’t tried them.",
     ],
@@ -149,6 +142,72 @@ export const figcraft: AppGuide = {
     },
   ],
   original: "figma",
+  stories: [
+    {
+      kind: "story",
+      id: "trip-card-layout",
+      heading: "Do the cards rearrange themselves on a narrower screen?",
+      blocks: [
+        {
+          text: [
+            "Watch the Shore and Bloom cards beside the yellow title card. **As the page narrows, the cards that no longer fit move to the next row.** Widen it again and they move back. We could try different widths without dragging each trip into place.",
+          ],
+        },
+        {
+          text: [
+            "This travel page was set up to wrap in FigCraft. If you’re importing a Figma layout, try narrowing a copy before you build another screen from it.",
+          ],
+        },
+      ],
+      clip: {
+        ...figcraftCards,
+        caption: "We recorded this page in our own build of FigCraft with mods installed.",
+      },
+    },
+    {
+      kind: "story",
+      id: "cover-art",
+      heading: "Can you change the cover without moving the headline?",
+      blocks: [
+        {
+          text: [
+            "On our Red hour cover, the painting starts above the title. **We enlarged the painting behind the words while the type stayed put.** Watch the contrast behind the letters as the picture grows. You can judge whether the title still stands out before changing the type.",
+          ],
+        },
+      ],
+      clip: figcraftResize,
+    },
+    {
+      kind: "story",
+      id: "developer-handoff",
+      heading: "What can a developer read from the design?",
+      blocks: [
+        {
+          text: [
+            "If a card looks too cramped in the finished app, you need the intended spacing. **The guide above the green Save Offline Route button reads 28 px.** Developer view also shows the selected component’s dimensions, fill colors and CSS.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "FigCraft",
+              detail: "Trail Pass Card in developer view",
+              src: "/store-preview/guides/figma-alternatives/figcraft-dev.webp",
+              width: 1440,
+              height: 900,
+              alt: "A 28 px guide on the Trail Pass Card beside the component’s layout, fill colors and CSS in FigCraft.",
+            },
+          ],
+          wide: true,
+        },
+        {
+          text: [
+            "**Send the measurements along with the file.** FigCraft’s export notes say a .fig copy leaves out measurements and developer notes. If a teammate only uses Figma, include a marked-up picture of the card.",
+          ],
+        },
+      ],
+    },
+  ],
   studies: {},
   questions: [
     [
