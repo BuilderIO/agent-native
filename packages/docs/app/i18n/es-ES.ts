@@ -239,6 +239,12 @@ const esES = {
           "En el panel Edit, haz clic en Crop. Arrastra las esquinas y los bordes del marco para ajustarlo a la arista, o arrastra por dentro para moverlo. Si arrastras por fuera, dibujas un marco nuevo. Fíjate en el tamaño que aparece debajo, como 640 × 440 px. Haz clic en Apply para recortar los dos lados o pulsa Escape para dejar la foto como estaba. Para recuperar la foto entera, vuelve a hacer clic en Crop y después en Reset y Apply.",
         alt: "La foto de una montaña en Squoosh, recortada a una parte de su arista, con 640 × 440 junto a Crop en el panel Edit.",
       },
+      "photocraft-smooth-brush": {
+        task: "Dibuja curvas rápidas sin esquinas",
+        workflow:
+          "Elige un pincel duro pequeño y ajusta el Suavizado al 10 %. Dibuja un bucle rápido en la foto: la curva se mantiene redondeada en lugar de mostrar esquinas donde se unen las posiciones del ratón. Dibuja una esquina pronunciada o una línea con Mayús+clic para comprobar que se mantienen rectas y luego deshaz el trazo. Las líneas de lápiz y las líneas sin tiempos conservan su forma.",
+        alt: "En PhotoCraft, un floreo cursivo negro dibujado rápidamente con un pincel pequeño sobre el cielo de la foto del faro de Montara. Con Smooth brush la curva se mantiene redondeada.",
+      },
       "photocraft-check-fringes": {
         task: "Encuentra halos alrededor de un recorte",
         workflow:
@@ -707,6 +713,7 @@ const esES = {
       "texturecraft-check-seams": "Revisar costuras",
       "texturecraft-budget-maps": "Presupuesto de mapas",
       "photocraft-check-fringes": "Revisar halos",
+      "photocraft-smooth-brush": "Pincel suave",
       "posthog-rotate-dashboards": "Alternar paneles",
       "opendesign-comments": "Comentarios de diseño",
       "opendesign-check-tap-targets": "Revisar áreas táctiles",
@@ -853,6 +860,8 @@ const esES = {
         "Estima la memoria por conjunto y canal con niveles mip, comparando formatos a resolución completa y media.",
       "photocraft-check-fringes":
         "Detecta halos claros y oscuros en Seleccionar y aplicar máscara.",
+      "photocraft-smooth-brush":
+        "Mantén los trazos rápidos redondeados, no dentados.",
       "posthog-rotate-dashboards":
         "Muestra por turnos los paneles de producto, ingresos y fiabilidad a pantalla completa en una sola pantalla para el equipo.",
       "opendesign-comments":

@@ -240,6 +240,12 @@ const enUS = {
           "In the Edit panel, click Crop. Drag the corners and edges of the frame to fit the ridge, or drag inside it to move it. A drag outside it draws a new frame. Watch the size below, such as 640 × 440 px. Click Apply to crop both sides, or press Escape to leave the photo as it was. To bring back the whole photo, click Crop again, then Reset and Apply.",
         alt: "A mountain photo in Squoosh cropped to a section of its ridge, with 640 × 440 beside Crop in the Edit panel.",
       },
+      "photocraft-smooth-brush": {
+        task: "Draw quick curves without corners",
+        workflow:
+          "Pick a small hard brush and set Smoothing to 10%. Draw a quick loop on the photo: the curve stays round instead of showing corners where mouse positions join. Draw a sharp corner or a Shift-click line to check those stay straight, then undo the stroke. Pencil lines and untimed lines keep their shape.",
+        alt: "In PhotoCraft, a black cursive flourish drawn quickly with a small brush across the sky of the Montara lighthouse photo. With Smooth brush the curve stays round.",
+      },
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
         workflow:
@@ -708,6 +714,7 @@ const enUS = {
       "texturecraft-check-seams": "Check seams",
       "texturecraft-budget-maps": "Budget maps",
       "photocraft-check-fringes": "Check fringes",
+      "photocraft-smooth-brush": "Smooth brush",
       "posthog-rotate-dashboards": "Rotate dashboards",
       "opendesign-comments": "Design feedback",
       "opendesign-check-tap-targets": "Check tap targets",
@@ -852,6 +859,8 @@ const enUS = {
         "Estimate delivery memory by set and channel with mip levels, comparing full and half resolution formats.",
       "photocraft-check-fringes":
         "Spot white and dark matte halo fringes in Select and Mask.",
+      "photocraft-smooth-brush":
+        "Keep fast brush strokes round, not jagged.",
       "posthog-rotate-dashboards":
         "Cycle through product, revenue and reliability dashboards on one fullscreen team display.",
       "opendesign-comments": "Mention @Claude in an OpenDesign comment.",

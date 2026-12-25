@@ -229,6 +229,12 @@ const koKR = {
           "Edit 패널에서 Crop을 클릭합니다. 프레임의 모서리와 가장자리를 드래그해 능선에 맞추거나, 안쪽을 드래그해 프레임을 옮깁니다. 프레임 바깥에서 드래그하면 새 프레임이 그려집니다. 아래에 표시되는 크기(예: 640 × 440 px)를 확인합니다. Apply를 클릭하면 양쪽 모두 잘리고, Esc를 누르면 사진이 그대로 유지됩니다. 사진 전체를 되돌리려면 Crop을 다시 클릭한 다음 Reset과 Apply를 차례로 클릭합니다.",
         alt: "Squoosh에서 능선 일부만 남기고 자른 산 사진. Edit 패널의 Crop 옆에 640 × 440이 표시되어 있습니다.",
       },
+      "photocraft-smooth-brush": {
+        task: "모서리 없이 빠른 곡선 그리기",
+        workflow:
+          "작은 하드 브러시를 선택하고 스무딩을 10%로 설정하세요. 사진 위에 빠른 루프를 그리면 마우스 위치가 이어지는 지점에 모서리가 보이는 대신 곡선이 둥글게 유지됩니다. 날카로운 모서리나 Shift 클릭 직선을 그려 직선이 유지되는지 확인한 뒤 스트록을 실행 취소하세요. 연필 선과 시간 정보가 없는 선은 모양을 유지합니다.",
+        alt: "PhotoCraft에서 작은 브러시로 몬타라 등대 사진의 하늘에 빠르게 그린 검은 필기체 장식 곡선입니다. Smooth brush를 사용하면 곡선이 둥글게 유지됩니다.",
+      },
       "photocraft-check-fringes": {
         task: "누끼 가장자리의 헤일로 찾기",
         workflow:
@@ -695,6 +701,7 @@ const koKR = {
       "texturecraft-check-seams": "이음새 확인",
       "texturecraft-budget-maps": "맵 메모리 예산",
       "photocraft-check-fringes": "프린지 확인",
+      "photocraft-smooth-brush": "부드러운 브러시",
       "posthog-rotate-dashboards": "대시보드 순환 표시",
       "opendesign-comments": "디자인 피드백",
       "opendesign-check-tap-targets": "터치 영역 확인",
@@ -839,6 +846,8 @@ const koKR = {
         "밉 레벨을 포함해 세트 및 채널별 전송 메모리를 전체 해상도와 절반 해상도 형식으로 비교합니다.",
       "photocraft-check-fringes":
         "선택 및 마스크에서 흰색과 어두운 매트 후광 프린지를 찾습니다.",
+      "photocraft-smooth-brush":
+        "빠른 브러시 스트록을 울퉁불퉁하지 않게 둥글게 유지하세요.",
       "posthog-rotate-dashboards":
         "제품, 매출, 안정성 대시보드를 팀 공용 디스플레이 하나에 전체 화면으로 번갈아 표시합니다.",
       "opendesign-comments": "OpenDesign 댓글에서 @Claude를 멘션합니다.",

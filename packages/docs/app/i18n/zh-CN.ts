@@ -195,6 +195,12 @@ const zhCN = {
           "在 Edit 面板中点击 Crop。拖动裁剪框的角和边，让它框住山脊，或在框内拖动以移动它。在框外拖动会画出一个新框。留意下方的尺寸，例如 640 × 440 px。点击 Apply 裁剪两侧画面，或按 Escape 键保持照片原样。要恢复整张照片，请再次点击 Crop，然后依次点击 Reset 和 Apply。",
         alt: "Squoosh 中一张裁剪到山脊局部的山峰照片，Edit 面板的 Crop 旁显示 640 × 440。",
       },
+      "photocraft-smooth-brush": {
+        task: "画出没有拐角的快速曲线",
+        workflow:
+          "选择小号硬边画笔，将平滑设为 10%。在照片上快速画一个圈：曲线保持圆润，而不是在鼠标位置相接处出现拐角。再画一个尖角或 Shift 点击直线，检查它们是否保持笔直，然后撤销该笔触。铅笔线条和无时间信息的线条保持原有形状。",
+        alt: "在 PhotoCraft 中，用小画笔在蒙塔拉灯塔照片的天空上快速画出一条黑色花体曲线。使用平滑画笔后，曲线保持圆润。",
+      },
       "photocraft-check-fringes": {
         task: "找出抠图边缘的光晕",
         workflow:
@@ -651,6 +657,7 @@ const zhCN = {
       "texturecraft-check-seams": "检查接缝",
       "texturecraft-budget-maps": "贴图内存预算",
       "photocraft-check-fringes": "检查杂边",
+      "photocraft-smooth-brush": "平滑画笔",
       "posthog-rotate-dashboards": "轮播仪表盘",
       "opendesign-comments": "设计反馈",
       "opendesign-check-tap-targets": "检查点按区域",
@@ -778,6 +785,8 @@ const zhCN = {
       "texturecraft-budget-maps":
         "按贴图集和通道估算含多级渐远纹理的显存占用，并对比全分辨率与半分辨率格式。",
       "photocraft-check-fringes": "在选择并遮住中识别浅色和深色底色光晕杂边。",
+      "photocraft-smooth-brush":
+        "让快速画笔笔触保持圆润，不出现折角。",
       "posthog-rotate-dashboards":
         "在团队共用的一块屏幕上全屏轮播产品、收入和可靠性仪表盘。",
       "opendesign-comments": "在 OpenDesign 评论中提及 @Claude。",

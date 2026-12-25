@@ -79,6 +79,7 @@ import photocraftCheckFringes from "../../../mods/photocraft/photocraft-check-fr
 import photocraftHistory from "../../../mods/photocraft/photocraft-history/mod.json" with { type: "json" };
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
 import photocraftSeparateTexture from "../../../mods/photocraft/photocraft-separate-texture/mod.json" with { type: "json" };
+import photocraftSmoothBrush from "../../../mods/photocraft/photocraft-smooth-brush/mod.json" with { type: "json" };
 import pireelCorrect from "../../../mods/pireel/pireel-correct-all/mod.json" with { type: "json" };
 import pireelImport from "../../../mods/pireel/pireel-import-captions/mod.json" with { type: "json" };
 import posthogPinBaseline from "../../../mods/posthog/posthog-pin-baseline/mod.json" with { type: "json" };
@@ -397,6 +398,10 @@ export const sourcePackages = {
   "photocraft-check-fringes": {
     manifest: photocraftCheckFringes,
     patchId: "8ae23052d0b8cf0c868434cefa316cd102882e02135ab7cd1e1ae17baa1299e1",
+  },
+  "photocraft-smooth-brush": {
+    manifest: photocraftSmoothBrush,
+    patchId: "c38b832ca8e64b07b16fa2f58055728144a4336444121d078b07f81a736ce26a",
   },
   "pdfcraft-agent-mentions": {
     manifest: pdfcraftAgentMentions,

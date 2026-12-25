@@ -240,6 +240,12 @@ const deDE = {
           "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Grat passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 640 × 440 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Um das ganze Foto zurückzuholen, klicke noch einmal auf Crop, dann auf Reset und Apply.",
         alt: "Ein Bergfoto in Squoosh, auf einen Abschnitt des Grats zugeschnitten. Im Panel Edit steht 640 × 440 neben Crop.",
       },
+      "photocraft-smooth-brush": {
+        task: "Schnelle Kurven ohne Ecken zeichnen",
+        workflow:
+          "Wählen Sie einen kleinen harten Pinsel und stellen Sie Glätten auf 10 %. Zeichnen Sie eine schnelle Schleife auf dem Foto: Die Kurve bleibt rund, statt Ecken an den Verbindungsstellen der Mauspositionen zu zeigen. Zeichnen Sie eine scharfe Ecke oder eine Linie mit Umschalt-Klick, um zu prüfen, ob diese gerade bleiben, und machen Sie den Strich dann rückgängig. Bleistiftlinien und Linien ohne Zeitangaben behalten ihre Form.",
+        alt: "In PhotoCraft ein schwarzer, kursiver Schwung, der schnell mit einem kleinen Pinsel über den Himmel des Montara-Leuchtturmfotos gezeichnet wurde. Mit Smooth brush bleibt die Kurve rund.",
+      },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
         workflow:
@@ -709,6 +715,7 @@ const deDE = {
       "texturecraft-check-seams": "Nähte prüfen",
       "texturecraft-budget-maps": "Map-Budget",
       "photocraft-check-fringes": "Randsäume prüfen",
+      "photocraft-smooth-brush": "Glatter Pinsel",
       "posthog-rotate-dashboards": "Dashboards rotieren",
       "opendesign-comments": "Design-Feedback",
       "opendesign-check-tap-targets": "Tippflächen prüfen",
@@ -856,6 +863,8 @@ const deDE = {
         "Schätze den Grafikspeicher pro Set und Kanal inklusive Mip-Stufen im Vergleich von voller und halber Auflösung.",
       "photocraft-check-fringes":
         "Helle und dunkle Randsäume in Auswählen und maskieren erkennen.",
+      "photocraft-smooth-brush":
+        "Hält schnelle Pinselstriche rund statt gezackt.",
       "posthog-rotate-dashboards":
         "Zeige Dashboards zu Produkt, Umsatz und Zuverlässigkeit abwechselnd im Vollbild auf einem gemeinsamen Bildschirm.",
       "opendesign-comments": "Erwähne @Claude in einem OpenDesign-Kommentar.",

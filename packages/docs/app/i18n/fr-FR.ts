@@ -243,6 +243,12 @@ const frFR = {
           "Dans le panneau Edit, clique sur Crop. Fais glisser les coins et les bords du cadre pour l’ajuster à l’arête, ou fais glisser à l’intérieur pour le déplacer. Un glissement à l’extérieur trace un nouveau cadre. Surveille la taille affichée en dessous, par exemple 640 × 440 px. Clique sur Apply pour recadrer les deux côtés, ou appuie sur Échap pour laisser la photo telle qu’elle était. Pour retrouver la photo entière, clique de nouveau sur Crop, puis sur Reset et Apply.",
         alt: "Une photo de montagne dans Squoosh, recadrée sur une partie de son arête, avec 640 × 440 à côté de Crop dans le panneau Edit.",
       },
+      "photocraft-smooth-brush": {
+        task: "Dessiner des courbes rapides sans coins",
+        workflow:
+          "Choisissez un petit pinceau dur et réglez le Lissage sur 10 %. Dessinez une boucle rapide sur la photo : la courbe reste ronde au lieu de montrer des coins aux jonctions des positions de la souris. Dessinez un angle vif ou une ligne avec Maj-clic pour vérifier qu'ils restent droits, puis annulez le trait. Les lignes au crayon et les lignes sans temps gardent leur forme.",
+        alt: "Dans PhotoCraft, une fioriture cursive noire dessinée rapidement avec un petit pinceau dans le ciel de la photo du phare de Montara. Avec Smooth brush, la courbe reste ronde.",
+      },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
         workflow:
@@ -711,6 +717,7 @@ const frFR = {
       "texturecraft-check-seams": "Vérifier les coutures",
       "texturecraft-budget-maps": "Budget des textures",
       "photocraft-check-fringes": "Vérifier les franges",
+      "photocraft-smooth-brush": "Pinceau lisse",
       "posthog-rotate-dashboards": "Faire défiler les tableaux de bord",
       "opendesign-comments": "Retours sur le design",
       "opendesign-check-tap-targets": "Vérifier les zones tactiles",
@@ -858,6 +865,8 @@ const frFR = {
         "Estimez la mémoire par jeu et par canal avec les niveaux mip, en comparant pleine et demi-résolution.",
       "photocraft-check-fringes":
         "Repérez les franges claires et sombres dans Sélectionner et masquer.",
+      "photocraft-smooth-brush":
+        "Gardez les traits de pinceau rapides ronds, pas dentelés.",
       "posthog-rotate-dashboards":
         "Affichez à tour de rôle les tableaux de bord produit, revenus et fiabilité en plein écran sur un écran partagé par l’équipe.",
       "opendesign-comments":

@@ -1,0 +1,415 @@
+diff --git a/crates/paint/src/dynamics.rs b/crates/paint/src/dynamics.rs
+index 56b7167..ac8f49a 100644
+--- a/crates/paint/src/dynamics.rs
++++ b/crates/paint/src/dynamics.rs
+@@ -1052,9 +1052,16 @@ pub fn resolve_no_pen(b: &BrushSettings, p: StrokePoint) -> StrokePoint {
+     }
+ }
+ 
++mod clock;
++mod freehand;
++use clock::EvenClock;
++use freehand::Freehand;
++
+ /// Incremental dab generation for a whole brush (primary and optional dual dabs).
+ #[derive(Clone, Debug)]
+ pub struct DabGenerator {
++    curve: Option<Freehand>,
++    clock: EvenClock,
+     smoother: Smoother,
+     walker: PathWalker,
+     dual_walker: Option<PathWalker>,
+@@ -1102,6 +1109,8 @@ impl DabGenerator {
+             walker = walker.pixel_grid(f64::from(crate::render::grid_center(0.0, 0.0, brush.size).0));
+         }
+         Self {
++            curve: None,
++            clock: EvenClock::default(),
+             smoother: Smoother::new(&brush.smoothing, zoom),
+             walker,
+             dual_walker: dual_on.then(|| PathWalker::new(None)),
+@@ -1112,18 +1121,36 @@ impl DabGenerator {
+         }
+     }
+ 
+-    fn walk(&mut self, pts: &[StrokePoint], dabs: &mut Vec<Dab>, dual: &mut Vec<Dab>) {
+-        for p in pts {
+-            let p = apply_pose(&self.builder.brush, *p);
++    // Other tools that consume individual dabs keep their own path semantics.
++    pub(crate) fn for_stroke(mut self) -> Self {
++        if !self.step_brush.aliased {
++            self.curve = Some(Freehand::default());
++        }
++        self
++    }
++
++    fn walk(&mut self, pts: &[StrokePoint], finish: bool, dabs: &mut Vec<Dab>, dual: &mut Vec<Dab>) {
++        let brush = &*self.step_brush;
++        let mut feed = |p| {
++            let p = apply_pose(&self.builder.brush, p);
+             // Each step becomes its dabs as the walker emits it: a long segment never holds its
+             // step list (the pixel-grid mode can emit 1e7 steps for one).
+-            let brush = &*self.step_brush;
+             let builder = &mut self.builder;
+             self.walker.push_indexed(p, &|q, step| step_len_for(brush, q, step), &mut |s| builder.build_step(s, dabs));
+             if let (Some(w), Some(db)) = (self.dual_walker.as_mut(), self.dual.as_mut()) {
+                 let step = db.step_len(&p);
+                 w.push(p, &|_| step, &mut |s| db.build(&s, dual));
+             }
++        };
++        if let Some(curve) = &mut self.curve {
++            for &p in pts {
++                curve.push(p, &mut feed);
++            }
++            if finish {
++                curve.finish(feed);
++            }
++        } else {
++            pts.iter().copied().for_each(feed);
+         }
+     }
+ 
+@@ -1140,17 +1167,35 @@ impl DabGenerator {
+             if !p.pressure_present {
+                 p = resolve_no_pen(&self.builder.brush, p);
+             }
+-            self.smoother.push(p, &mut sm);
++            if self.curve.is_some() {
++                let Some(time) = self.clock.time(&p) else { continue };
++                p.time = time;
++            }
++            self.smooth(p, &mut sm);
+         }
+-        self.walk(&sm, dabs, dual);
++        self.walk(&sm, false, dabs, dual);
+         self.scratch = sm;
+     }
+ 
++    fn smooth(&mut self, p: StrokePoint, sm: &mut Vec<StrokePoint>) {
++        let start = sm.len();
++        self.smoother.push(p, sm);
++        // A single timed move can take several collinear pulls with
++        // identical timestamps. Its last pull is the smoothed sample.
++        if self.curve.is_some() && sm.len() > start + 1 {
++            sm[start] = sm[sm.len() - 1];
++            sm.truncate(start + 1);
++        }
++    }
++
+     /// End of stroke.
+     pub fn finish(&mut self, dabs: &mut Vec<Dab>, dual: &mut Vec<Dab>) {
+         let mut sm = Vec::new();
++        if let Some(p) = self.clock.finish() {
++            self.smooth(p, &mut sm);
++        }
+         self.smoother.finish(&mut sm);
+-        self.walk(&sm, dabs, dual);
++        self.walk(&sm, true, dabs, dual);
+         self.walker.finish(&mut |s| self.builder.build_step(s, dabs));
+         if let (Some(w), Some(db)) = (self.dual_walker.as_mut(), self.dual.as_mut()) {
+             w.finish(&mut |s| db.build(&s, dual));
+diff --git a/crates/paint/src/dynamics/clock.rs b/crates/paint/src/dynamics/clock.rs
+new file mode 100644
+index 0000000..a04fd59
+--- /dev/null
++++ b/crates/paint/src/dynamics/clock.rs
+@@ -0,0 +1,102 @@
++use super::StrokePoint;
++
++const WINDOW: usize = 8;
++const PAUSE_MS: f64 = 100.0;
++const HOLD_MS: f64 = 50.0;
++
++// Apps stamp a mouse move with the frame that handled it, so even motion can
++// arrive as 2 ms then 31 ms, or twice at one time. Smoothing turns that into
++// uneven lag, a kink. Share the recent time out by distance travelled instead.
++// Pauses and untimed strokes keep the time they came with.
++//
++// The canvas also repeats the last point whenever a frame has no move. In the
++// middle of a stroke that pulls the brush towards a pointer that has already
++// left, another kink. A repeat counts once the pointer has rested for HOLD_MS,
++// or when the stroke ends on it.
++#[derive(Clone, Debug, Default)]
++pub(super) struct EvenClock {
++    last: Option<(StrokePoint, f64)>,
++    recent: [(f64, f64); WINDOW],
++    len: usize,
++    held: Option<StrokePoint>,
++    resting: bool,
++}
++
++impl EvenClock {
++    /// The point's time, or `None` for a repeat that may still turn out to be a late move.
++    pub(super) fn time(&mut self, p: &StrokePoint) -> Option<f64> {
++        let Some((q, clock)) = self.last else {
++            self.last = Some((*p, p.time));
++            return Some(p.time);
++        };
++        let still = StrokePoint { time: q.time, ..*p } == q;
++        if still && !self.resting && p.time > q.time && p.time - q.time < HOLD_MS {
++            self.held = Some(*p);
++            return None;
++        }
++        self.held = None;
++        self.resting = still;
++        let (dt, distance) = (p.time - q.time, (p.x - q.x).hypot(p.y - q.y));
++        let step = if distance > 0.0 && distance.is_finite() && (0.0..=PAUSE_MS).contains(&dt) {
++            self.recent.rotate_right(1);
++            self.recent[0] = (dt, distance);
++            self.len = (self.len + 1).min(WINDOW);
++            let (time, travel) = self.recent[..self.len].iter().fold((0.0, 0.0), |sum, r| (sum.0 + r.0, sum.1 + r.1));
++            distance * time / travel
++        } else {
++            self.len = 0;
++            dt
++        };
++        self.last = Some((*p, clock + step));
++        Some(clock + step)
++    }
++
++    /// The repeat the stroke ended on, if it was still waiting.
++    pub(super) fn finish(&mut self) -> Option<StrokePoint> {
++        let (q, clock) = self.last?;
++        self.held.take().map(|p| StrokePoint { time: clock + p.time - q.time, ..p })
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn times(input: &[(f64, f64)]) -> Vec<f64> {
++        let mut clock = EvenClock::default();
++        input.iter().filter_map(|&(x, time)| clock.time(&StrokePoint { time, ..StrokePoint::new(x, 0.0, 1.0) })).collect()
++    }
++
++    #[test]
++    fn even_pauses_and_untimed_points_keep_their_times() {
++        for input in [
++            vec![(0., 0.), (10., 16.), (20., 32.), (30., 48.)],
++            vec![(0., 0.), (10., 16.), (20., 516.), (30., 532.)],
++            vec![(0., 0.), (10., 0.), (40., 0.)],
++        ] {
++            let expected: Vec<f64> = input.iter().map(|p| p.1).collect();
++            assert!(times(&input).iter().zip(&expected).all(|(a, b)| (a - b).abs() < 1e-9));
++        }
++    }
++
++    #[test]
++    fn two_moves_in_one_frame_still_advance() {
++        let out = times(&[(0., 0.), (10., 16.), (20., 32.), (30., 32.), (40., 64.)]);
++        assert!(out.windows(2).all(|w| w[1] - w[0] > 8.0 && w[1] - w[0] < 20.0));
++    }
++
++    #[test]
++    fn a_repeat_waits_until_the_pointer_rests_or_the_stroke_ends() {
++        let at = |x, time| StrokePoint { time, ..StrokePoint::new(x, 0.0, 1.0) };
++        let mut clock = EvenClock::default();
++        assert_eq!([(0., 0.), (10., 16.), (10., 32.)].map(|(x, t)| clock.time(&at(x, t))), [Some(0.), Some(16.), None]);
++        assert_eq!(clock.clone().finish(), Some(at(10., 32.)));
++        // A late move takes the whole gap, and the repeat is forgotten.
++        let mut late = clock.clone();
++        assert!((late.time(&at(30., 48.)).unwrap() - 48.).abs() < 1e-9);
++        assert_eq!(late.finish(), None);
++        // A pointer at rest gets all of its time back, then every repeat.
++        assert_eq!([48., 64., 70., 86.].map(|t| clock.time(&at(10., t))), [None, None, Some(70.), Some(86.)]);
++        assert_eq!(clock.finish(), None);
++    }
++}
+diff --git a/crates/paint/src/dynamics/freehand.rs b/crates/paint/src/dynamics/freehand.rs
+new file mode 100644
+index 0000000..7dce084
+--- /dev/null
++++ b/crates/paint/src/dynamics/freehand.rs
+@@ -0,0 +1,165 @@
++use super::{StrokePoint, lerp_pt};
++
++// A timed freehand stroke needs one following sample to know the tangent at
++// the end of the current span. StrokeRenderer::tail_preview already draws
++// finish() on a copy every frame, so the pending span stays under the cursor.
++#[derive(Clone, Debug, Default)]
++pub(super) struct Freehand {
++    before: Option<StrokePoint>,
++    start: Option<StrokePoint>,
++    end: Option<StrokePoint>,
++}
++
++impl Freehand {
++    pub(super) fn push(&mut self, p: StrokePoint, mut emit: impl FnMut(StrokePoint)) {
++        let Some(a) = self.start else {
++            self.start = Some(p);
++            emit(p);
++            return;
++        };
++        let last = self.end.unwrap_or(a);
++        if p.time <= last.time || (p.x, p.y) == (last.x, last.y) {
++            // Untimed geometry (including Shift-click), a pause or a repeated
++            // position breaks the curve. Preserve the original pose/time event.
++            self.finish(&mut emit);
++            emit(p);
++            self.start = Some(p);
++            return;
++        }
++        if let Some(b) = self.end.replace(p) {
++            Self::span(self.before, a, b, Some(p), emit);
++            self.before = Some(a);
++            self.start = Some(b);
++        }
++    }
++
++    pub(super) fn finish(&mut self, emit: impl FnMut(StrokePoint)) {
++        if let (Some(a), Some(b)) = (self.start, self.end) {
++            Self::span(self.before, a, b, None, emit);
++        }
++        *self = Self::default();
++    }
++
++    // Cubic Hermite interpolant with chord-length tangents. Blend unit
++    // directions, so a short span beside a long one cannot loop back.
++    fn span(prev: Option<StrokePoint>, a: StrokePoint, b: StrokePoint, next: Option<StrokePoint>, mut emit: impl FnMut(StrokePoint)) {
++        let (dx, dy) = (b.x - a.x, b.y - a.y);
++        let len = dx.hypot(dy);
++        if !(1.0..=16384.0).contains(&len) {
++            emit(b);
++            return;
++        }
++        let tangent = |x: f64, y: f64| {
++            let n = x.hypot(y);
++            // At a sharp turn use this span's own direction on either side.
++            if n < 1e-6 || dx * x + dy * y < 0.5 * len * n {
++                return (0.0, 0.0);
++            }
++            ((x * len / n - dx) * 0.5, (y * len / n - dy) * 0.5)
++        };
++        let (sx, sy) = prev.map_or((0.0, 0.0), |p| tangent(a.x - p.x, a.y - p.y));
++        let (ex, ey) = next.map_or((0.0, 0.0), |p| tangent(p.x - b.x, p.y - b.y));
++        // Bound chord error by max |P''| / (8 * steps^2). Straight spans
++        // take one step. The same walker carries spacing across every piece.
++        let curvature = (4.0 * sx + 2.0 * ex).hypot(4.0 * sy + 2.0 * ey).max((2.0 * sx + 4.0 * ex).hypot(2.0 * sy + 4.0 * ey));
++        let steps = (curvature / 0.8).sqrt().ceil().min(64.0) as u32;
++        for i in 1..steps {
++            let t = f64::from(i) / f64::from(steps);
++            let mut q = lerp_pt(&a, &b, t);
++            q.x += t * (1.0 - t) * ((1.0 - t) * sx - t * ex);
++            q.y += t * (1.0 - t) * ((1.0 - t) * sy - t * ey);
++            emit(q);
++        }
++        emit(b);
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn sample(x: f64, y: f64, time: f64) -> StrokePoint {
++        StrokePoint { time, ..StrokePoint::new(x, y, (time / 40.0) as f32) }
++    }
++
++    #[test]
++    fn each_live_tail_reaches_the_sample_with_interpolated_pressure() {
++        let mut path = Freehand::default();
++        let mut points = vec![];
++        let input = [sample(0., 0., 0.), sample(32., 0., 10.), sample(64., 18., 20.), sample(82., 50., 30.)];
++        for p in input {
++            path.push(p, |q| points.push(q));
++            let mut shown = points.clone();
++            path.clone().finish(|q| shown.push(q));
++            assert_eq!(shown.last(), Some(&p));
++        }
++        path.finish(|q| points.push(q));
++        assert!(points.iter().any(|q| q.x < 32. && q.y < -0.5));
++        assert!(input.iter().all(|p| points.contains(p)));
++        assert!(points.iter().all(|q| (q.pressure - (q.time / 40.) as f32).abs() < 1e-6));
++    }
++
++    #[test]
++    fn sharp_corners_and_untimed_lines_keep_their_segments() {
++        for last in [sample(25., 30., 20.), sample(50., 12., 10.)] {
++            let input = [sample(0., 0., 0.), sample(25., 0., 10.), last];
++            let mut path = Freehand::default();
++            let mut out = vec![];
++            for p in input {
++                path.push(p, |q| out.push(q));
++            }
++            path.finish(|q| out.push(q));
++            assert_eq!(out, input);
++        }
++    }
++}
++
++#[test]
++fn freehand_dabs_follow_the_arc_without_moving_the_pencil() {
++    use crate::{BrushSettings, Stroke, StrokePoint, dabs};
++    let points: Vec<_> = (0..=6)
++        .map(|i| {
++            let t = std::f64::consts::PI * f64::from(i) / 12.0;
++            StrokePoint { time: 17.0 * f64::from(i), ..StrokePoint::new(t.cos() * 200., t.sin() * 200., 1.) }
++        })
++        .collect();
++    let stroke = |aliased| Stroke { brush: BrushSettings { size: 1., spacing: 1., aliased, ..Default::default() }, points: points.clone() };
++    let curved = dabs(&stroke(false));
++    let pencil = dabs(&stroke(true));
++    let error = |d: &crate::Dab| (d.center.x.hypot(d.center.y) - 200.).abs();
++    assert!(curved.iter().skip(55).take(200).all(|d| error(d) < 0.25));
++    assert!(pencil.iter().any(|d| error(d) > 1.0));
++    assert!(curved.windows(2).all(|pair| {
++        let (a, b) = (pair[0].center, pair[1].center);
++        ((a.x - b.x).hypot(a.y - b.y) - 1.).abs() < 0.01
++    }));
++}
++
++#[test]
++fn uneven_frame_times_do_not_kink_a_smoothed_curve() {
++    use crate::brush::Smoothing;
++    use crate::{BrushSettings, Stroke, StrokePoint, dabs};
++    // The same even motion, stamped evenly and as a busy app does it.
++    let stroke = |uneven: bool| {
++        let mut points = vec![];
++        for i in 0..=60 {
++            let t = std::f64::consts::PI * f64::from(i) / 18.0;
++            let late = if uneven { [0.0, 14.0, 3.0, 17.0, 8.0][i as usize % 5] } else { 0.0 };
++            let p = StrokePoint { time: 17.0 * f64::from(i) + late, ..StrokePoint::new(t.cos() * 200., t.sin() * 200., 1.) };
++            // The canvas repeats the last point in a frame without a move.
++            if let Some(&last) = points.last().filter(|q: &&StrokePoint| uneven && p.time - q.time > 16.0) {
++                points.push(StrokePoint { time: last.time + 16.0, ..last });
++            }
++            points.push(p);
++        }
++        let smoothing = Smoothing { amount: 0.1, ..Default::default() };
++        dabs(&Stroke { brush: BrushSettings { size: 1., spacing: 1., smoothing, ..Default::default() }, points })
++    };
++    let spread = |dabs: Vec<crate::Dab>| {
++        let r: Vec<f32> = dabs.iter().skip(600).take(1000).map(|d| d.center.x.hypot(d.center.y) as f32).collect();
++        assert!(r.len() == 1000);
++        r.iter().copied().fold(f32::MIN, f32::max) - r.iter().copied().fold(f32::MAX, f32::min)
++    };
++    assert!(spread(stroke(false)) < 0.5);
++    assert!(spread(stroke(true)) < 1.0);
++}
+diff --git a/crates/paint/src/lib.rs b/crates/paint/src/lib.rs
+index c3f1ceb..35404aa 100644
+--- a/crates/paint/src/lib.rs
++++ b/crates/paint/src/lib.rs
+@@ -211,7 +211,7 @@ impl Dab {
+ 
+ /// All primary dabs of a stroke (smoothing, pose, spacing, build-up and dynamics applied).
+ pub fn dabs(stroke: &Stroke) -> Vec<Dab> {
+-    let mut g = dynamics::DabGenerator::new(&stroke.brush, 1.0);
++    let mut g = dynamics::DabGenerator::new(&stroke.brush, 1.0).for_stroke();
+     let (mut out, mut dual) = (Vec::new(), Vec::new());
+     g.push(&stroke.points, &mut out, &mut dual);
+     g.finish(&mut out, &mut dual);
+diff --git a/crates/paint/src/render.rs b/crates/paint/src/render.rs
+index 41064e0..4ad05ac 100644
+--- a/crates/paint/src/render.rs
++++ b/crates/paint/src/render.rs
+@@ -1257,7 +1257,7 @@ impl StrokeRenderer {
+         let nc = if per_dab_color { fmt.map_or(0, |f| f.mode.color_channels()) } else { 0 };
+         Self {
+             ctx: BrushContext::new(brush).for_format(fmt),
+-            generator: DabGenerator::new(brush, zoom),
++            generator: DabGenerator::new(brush, zoom).for_stroke(),
+             cov: CoverageMap::new(nc),
+             dual: brush.dual_brush.enabled.then(|| CoverageMap::new(0)),
+             fmt,
