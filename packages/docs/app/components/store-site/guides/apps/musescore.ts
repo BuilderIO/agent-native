@@ -67,17 +67,14 @@ export const musescore: AppGuide = {
     [
       "Sibelius sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
-    [
-      "Pictures: The Check page turns mod for MuseScore Studio, run here on the first violin in the full score, flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
-    ],
-    [
-      "Picture: ",
-      {
-        text: "Avid",
-        href: "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
-      },
-      ". Sibelius is a trademark of Avid, which has no connection to this guide. This is Sibelius Ultimate, the paid edition with the most features.",
-    ],
+  ],
+  credits: [
+    {
+      text: "Pictures: The Check page turns mod for MuseScore Studio, run here on the first violin in the full score, flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
+    },
+    {
+      text: "The Sibelius picture shows Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+    },
   ],
   original: "sibelius",
   stories: [

@@ -62,9 +62,11 @@ export const clips: AppGuide = {
     [
       "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. Loom has no grade for Customization, because we have no record of reading its developer pages.",
     ],
-    [
-      "Pictures: The Loop selection mod for Agent-Native Clips repeats the part of the transcript you pick. One picture is shown with the Copy chapters mod.",
-    ],
+  ],
+  credits: [
+    {
+      text: "Pictures: The Loop selection mod for Agent-Native Clips repeats the part of the transcript you pick. One picture is shown with the Copy chapters mod.",
+    },
   ],
   original: "loom",
   notes: {

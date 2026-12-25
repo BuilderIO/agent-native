@@ -122,7 +122,12 @@ export const memos: AppGuide = {
         text: "Apple’s App Store description of Notes",
         href: "https://apps.apple.com/us/app/notes/id1110145109",
       },
-      " and its Mac import and export guide. The pictures show our own notes, made up for this page, in Memos 26.11.3 and Apple Notes 4.13.",
+      " and its Mac import and export guide.",
     ],
+  ],
+  credits: [
+    {
+      text: "The pictures show our own notes, made up for this page, in Memos 26.11.3 and Apple Notes 4.13.",
+    },
   ],
 };

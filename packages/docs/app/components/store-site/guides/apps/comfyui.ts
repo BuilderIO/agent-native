@@ -57,10 +57,14 @@ export const comfyui: AppGuide = {
     [
       "We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture.",
     ],
-    ["Pictures: No AI model is used here."],
-    [
-      "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4.",
-    ],
+  ],
+  credits: [
+    {
+      text: "Pictures: No AI model is used here.",
+    },
+    {
+      text: "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4.",
+    },
   ],
   original: "midjourney",
   studies: {},
