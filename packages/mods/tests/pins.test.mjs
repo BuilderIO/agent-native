@@ -27,7 +27,7 @@ test("every source pin matches its package, including the README and artwork", (
     );
 });
 
-test("Desktop finds Smooth brush by the patch it ships", () => {
+await test("Desktop finds Smooth brush by the patch it ships", () => {
   const root = resolve("../../mods");
   const digest = createHash("sha256")
     .update(

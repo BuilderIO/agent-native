@@ -257,7 +257,7 @@ const enUS = {
       "photocraft-smooth-brush": {
         task: "Draw quick curves with fewer visible corners",
         workflow:
-          "Pick a small hard brush and set Smoothing to 10%. Draw a quick loop on the photo: the curve comes out rounder, with fewer visible corners where the mouse points join. Draw a sharp corner or a Shift-click line to check the straight parts: straight segments stay straight, and a sharp corner may be slightly rounder than without the mod. Then undo the stroke. The curve also applies when Smoothing is at 0%. Pencil lines are not curved.",
+          "Pick a small hard brush and set Smoothing to 10%. Draw a quick loop on the photo: the curve comes out rounder, with fewer visible corners where the mouse points join. Draw a sharp corner or a Shift-click line to check the straight parts: straight segments stay straight, and a sharp corner may be slightly rounder than without the mod. Then undo the stroke. The curve also applies when Smoothing is at 0%. Pencil lines are not curved. With Spacing off or Build-up on, PhotoCraft uses its usual brush strokes.",
         alt: "In PhotoCraft, a black cursive flourish drawn quickly with a small brush across the sky of the Montara lighthouse photo. With Smooth brush the curve comes out rounder.",
         beforeAlt:
           "In PhotoCraft without Smooth brush, the same black flourish shows corners where the mouse points join.",
