@@ -43,7 +43,7 @@ export const svgedit: AppGuide = {
     ],
   },
   headline: "How does SVG-Edit feel next to Illustrator?",
-  body: "**Recoloring an icon is straightforward.** The settings follow the selected shape, with a strip of colors always in view. Some buttons are hard to decipher until you try them.",
+  body: "**Recoloring an icon is straightforward.** The settings follow the selected shape, with a strip of colors along the bottom. Some buttons are hard to decipher until you try them.",
   result:
     "A National Park Service campground icon opened, with the color of one tent changed.",
   snag: "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing.",

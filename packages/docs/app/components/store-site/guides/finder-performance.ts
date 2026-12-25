@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "RustyFiles saved nearly 18 seconds zipping a folder of small files and also copied it sooner. Finder saved about 20 seconds unpacking the ZIP. These results don’t cover large individual files or network drives.";
+  "RustyFiles saved nearly 18 seconds zipping a folder of 86,602 small files and also copied it sooner. Finder saved about 20 seconds unpacking the ZIP. These results don’t cover large individual files, network drives, search or browsing.";
 const method =
   "December 24, 2026 · We timed Finder on macOS 26.6.2 and RustyFiles 1.3.0 on a rented M4 Mac mini with 16 GB of memory. A script clicked the controls. We measured from mouse release to the last file written. Finder went first in rounds 1, 3 and 5. In round 1, we repeated unpacking for both apps. During Finder’s turn, other programs used 17.2% of the Mac, and during RustyFiles’ turn 4.0%. Our rules allow a gap of at most 10 points. Only the repeat counts. RustyFiles’ five times for compressing ranged from 2.6 to 5.9 seconds. We don’t know why. In rounds 1 and 2, both apps also took longer to unpack than in the later rounds. We left nothing out; the grade uses the middle one of five times.";
 const limits =

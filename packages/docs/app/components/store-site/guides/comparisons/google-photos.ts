@@ -185,7 +185,7 @@ export const googlePhotos: GuideData = {
     ],
   },
   gridIntro:
-    "**Searching for a face or a phrase like “red car” depends on the edition.** Both features are turned off in the Agent-Native version of Immich. Ente Photos offers both in its phone and desktop apps once recognition is enabled, and Google Photos limits face grouping in some regions.",
+    "**Searching for a face or a phrase like “red car” depends on the edition.** Both features are turned off in the Agent-Native version of Immich. Ente Photos offers both in its phone and desktop apps once recognition is enabled, and Google Photos doesn’t offer face grouping in every region.",
   feedback: [
     {
       name: "Google Photos",
