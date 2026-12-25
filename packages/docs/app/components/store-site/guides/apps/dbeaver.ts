@@ -67,7 +67,7 @@ export const dbeaver: AppGuide = {
   takeaway:
     "**Switch to DBeaver Community** if you need more than two tabs for everyday queries and edits, or want a free way to explore databases at work.\n\n**Keep DataGrip** if you often rename columns across queries or compare whole tables. It’s free for non-commercial use.\n\n**Keep TablePlus** if you like its simpler layout or often turn query results into charts.",
   feedback:
-    "This review covers DBeaver Community for Mac. We checked how it displayed 50,000 rows in PostgreSQL and ran a separate check with SQLite. The feature comparison uses DataGrip as the reference. DBeaver’s user feedback comes from Hacker News and Linux app store reviews.",
+    "This review covers DBeaver Community for Mac. We checked how it displayed 50,000 rows in PostgreSQL and ran a separate check with SQLite. The feature comparison uses DataGrip as the reference. Most of DBeaver’s user feedback comes from Hacker News.",
   method: [
     [
       "DBeaver’s Features and Overall grades both went from a C to a B because we now give half a point for features its maker sells in paid editions. The free version didn’t change.",

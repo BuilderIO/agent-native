@@ -83,7 +83,7 @@ export const shotcut: AppGuide = {
   takeaway:
     "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films. Make one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects. **Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, look at Kdenlive first.",
   feedback:
-    "Shotcut’s user feedback comes from Linux app store reviews and Hacker News.",
+    "Most of Shotcut’s user feedback comes from Linux app store reviews and Hacker News.",
   method: [
     [
       "Premiere Pro sets the standard for its own files, so we didn't measure its A for compatibility.",
