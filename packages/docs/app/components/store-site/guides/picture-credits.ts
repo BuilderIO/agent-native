@@ -1812,6 +1812,67 @@ for (const file of [
   });
 }
 
+for (const file of [
+  "/store-preview/mods/hyperframes-zoom-clicks.mp4",
+  "/store-preview/mods/hyperframes-zoom-clicks-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "",
+    maker: "HyperFrames Studio 0.10.42",
+    href: "https://github.com/heygen-com/hyperframes",
+    suffix:
+      " (Apache-2.0) web edition with Zoom clicks mod, using an invented harbor-route sample composition; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openslide-skip-slides.mp4",
+  "/store-preview/mods/openslide-skip-slides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Skip slides mod, using the starter Product Launch Brief deck. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4",
+  "/store-preview/mods/vectorcraft-flag-fractional-edges-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "",
+    maker: "VectorCraft 0.25.3",
+    href: "https://github.com/storytold/vectorcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Flag fractional edges mod, using invented sample artwork.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/syncthing-test-ignores.mp4",
+  "/store-preview/mods/syncthing-test-ignores-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "",
+    maker: "Syncthing 2.2.0",
+    href: "https://github.com/syncthing/syncthing",
+    suffix:
+      " (MPL-2.0) with Test ignores mod, using an invented Harbor notes folder under /tmp/harbor-notes; added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/materialcraft-trace-impact.mp4",
+  "/store-preview/mods/materialcraft-trace-impact-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "",
+    maker: "MaterialCraft 0.5.0",
+    href: "https://github.com/storytold/materialcraft",
+    suffix:
+      " (MIT or Apache-2.0) web edition with Trace impact mod (Find dead ends command also in the Tools menu), using the built-in Atomic sample template; trimmed static pauses and added the pointer overlay.",
+  });
+}
+
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
   credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));
