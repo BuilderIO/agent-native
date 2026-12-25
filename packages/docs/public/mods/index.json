@@ -251,6 +251,10 @@
         {
           "file": "001-wasm-h264.patch",
           "digest": "7c59a153d3d5ea97a6e48730a557b7d2490afeb8f34dbb9c5fff72e4fb332495"
+        },
+        {
+          "file": "002-confirm-before-replace.patch",
+          "digest": "f903fc3be48219199cc1b2dd675b68d0fff8723fc84bbd31e2fc3cc056eb5e97"
         }
       ]
     },
@@ -277,6 +281,10 @@
         {
           "file": "001-wasm-h264.patch",
           "digest": "170e508ed32e8df26e6ec347780f39078d356328a0e1c5a514ececf432492262"
+        },
+        {
+          "file": "002-await-save-before-open.patch",
+          "digest": "8d53cfdbfecbafa8697ef49bf22b0444da9444abdccdbba61e5de4e15f4c80ad"
         }
       ]
     },
@@ -306,7 +314,12 @@
       "name": "DeckCraft",
       "repo": "storytold/deckcraft",
       "base": "99f845c691382f9d6e38d224cd19b617ac49096d",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-hidden-unsaved-presentation-notice.patch",
+          "digest": "f17a928c6e9512e18a5adbc0e95567c5ef2b1bd197f9124395f7ed252d3b2dad"
+        }
+      ]
     },
     {
       "id": "cadcraft",
@@ -324,6 +337,10 @@
         {
           "file": "001-total-row-refuse-occupied.patch",
           "digest": "cd050f3c57a39d7bc67abda358dfa158bb401535bd515f71f61cec9b610a677d"
+        },
+        {
+          "file": "002-hidden-unsaved-workbook-notice.patch",
+          "digest": "bb7303a6f5b07b04dcc3f3f8705b382407a36a8ab3281712727539ce8e7a2e9a"
         }
       ]
     },
@@ -365,7 +382,12 @@
       "name": "MailCraft",
       "repo": "UCSLabs/mailcraft",
       "base": "6fb3439400eccf50ff2627dd4f4383fc1e433c46",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-save-mailbox-web.patch",
+          "digest": "3dc743ed3e09bbc5c0e3912a7de9b1568f9d0298278932e645ead5b73dd91137"
+        }
+      ]
     },
     {
       "id": "anicraft",
@@ -1189,6 +1211,22 @@
         "manifest": "7120b719bc770387f358aaf69f664c86f46800ff500f24cb79b374fc333a1751",
         "patch": "c206de86997373d9835a622150ead6dfbdca0f1129995e615e774d5e324e8f8a",
         "identity": "c206de86997373d9835a622150ead6dfbdca0f1129995e615e774d5e324e8f8a"
+      }
+    },
+    {
+      "id": "vscode-code-move",
+      "app": "vscode",
+      "title": "Watch Code Move",
+      "summary": "Watch moved code travel to its new file, then read what’s left.",
+      "url": "https://www.agent-native.com/apps/mods/vscode-code-move/",
+      "status": "source",
+      "source": {
+        "id": "vscode-code-move",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "2288feaedc79f4e0b4203f028c599cf631089d5111c61d23704ad3af04ede3fb",
+        "patch": "91e32edd7d49ee91b04815e6f3502dcf2ee0081e3e10251936ec919e98e9c587",
+        "identity": "91e32edd7d49ee91b04815e6f3502dcf2ee0081e3e10251936ec919e98e9c587"
       }
     },
     {

@@ -105,6 +105,7 @@ async function editor(t, files) {
   };
   return {
     base,
+    indexed: git,
     run,
     save,
     // The person edits the installed app.
@@ -380,7 +381,7 @@ it("A mod an agent placed elsewhere comes off after more edits", async (t) => {
     name: "Zoom",
     patch: await patch(original, functions(list("menu", added))),
   };
-  const mine = (now) => functions(list("other", ["x"]), list("mine", now));
+  const mine = (now) => functions(list("menu", ["x"]), list("mine", now));
   const before = {
     saved: { tree: "", mods: [] },
   };
@@ -388,7 +389,398 @@ it("A mod an agent placed elsewhere comes off after more edits", async (t) => {
   const adapted = { id: "zoom", patch: await patch(mine(items), mine(added)) };
   let state = await run(start, "install", mod, { adapted });
   assert.equal(await read(state), mine(added));
+  const legacy = structuredClone(state);
+  delete legacy.saved.mods[0].removal;
+  assert.equal(await read(await run(legacy, "remove", mod)), mine(items));
   state = await edit(state, { "a.ts": "import mine;\n" + mine(added) });
   state = await run(state, "remove", mod);
   assert.equal(await read(state), "import mine;\n" + mine(items));
+});
+
+it("A draft can move a whole function but cannot substitute a commented copy", async (t) => {
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const original = list("menu", items);
+  const modified = list("menu", added);
+  const { base, save, indexed } = await editor(t, { "a.ts": original });
+  const tree = (text) => save({ "a.ts": text });
+  const repo = { indexed };
+  const changes = await changesBetween(repo, base, await tree(modified));
+  for (const [wrap, expected] of [
+    [(text) => text + list("menu", ["mine"]), false],
+    [
+      (text) =>
+        "if (ok) /`/.test(value);\nconst example = `\n" +
+        text +
+        "`;\n" +
+        list("menu", ["edited"]),
+      false,
+    ],
+    [(text) => "// moved\n" + text, true],
+    [(text) => "/*\n" + text + "*/\n" + list("menu", ["mine"]), false],
+    [(text) => text + "/*\n" + original + "*/\n", false],
+    [(text) => text + "function other() {\n" + original + "}\n", false],
+  ]) {
+    assert.equal(
+      await doesOnly(
+        repo,
+        await tree(wrap(original)),
+        await tree(wrap(modified)),
+        changes,
+      ),
+      expected,
+    );
+  }
+});
+
+it("Remove keeps both comment marks around the only copy and all personal lines", async (t) => {
+  const body = (values) => list("menu", values);
+  const text = (values) => functions(body(values));
+  const commented = (values) => functions("/*\n" + body(values) + "*/\n");
+  const fixture = await editor(t, { "a.ts": text(items) });
+  const mod = {
+    id: "zoom",
+    name: "Zoom",
+    patch: await fixture.patch(text(items), text(added)),
+  };
+  const installed = await fixture.run({}, "install", mod);
+  const edited = await fixture.edit(installed, { "a.ts": commented(added) });
+  const result = await fixture.run(edited, "remove", mod);
+  assert.equal(await fixture.read(result), commented(items));
+});
+
+it("Update keeps earlier edits and requires an agent for an old draft receipt", async (t) => {
+  const text = (values) => functions(list("menu", values));
+  const mine = "const personal = true;\n";
+  const fixture = await editor(t, { "a.ts": text(items) });
+  const mod = {
+    id: "zoom",
+    name: "Zoom",
+    patch: await fixture.patch(text(items), text(added)),
+  };
+  const state = await fixture.run({}, "install", mod, {
+    adapted: {
+      ...mod,
+      patch: await fixture.patch(text(items), text(added) + mine),
+      draftPatch: await fixture.patch(text(items) + mine, text(added) + mine),
+    },
+  });
+  const update = {
+    ...mod,
+    replacement: {
+      id: mod.id,
+      patch: await fixture.patch(text(items), text(updated)),
+    },
+  };
+  const legacy = structuredClone(state);
+  delete legacy.saved.mods[0].draftRemoval;
+  delete legacy.saved.mods[0].removal;
+  assert.equal(
+    await fixture.read(await fixture.run(legacy, "remove", mod)),
+    text(items),
+  );
+  await assert.rejects(fixture.run(legacy, "update", update), {
+    unclearPlace: true,
+  });
+  const assisted = await fixture.run(legacy, "update", update, {
+    adapted: {
+      id: mod.id,
+      patch: await fixture.patch(text(added) + mine, text(updated) + mine),
+    },
+  });
+  assert.equal(await fixture.read(assisted), text(updated) + mine);
+  assert.equal(
+    await fixture.read(
+      await fixture.run(assisted, "remove", { ...mod, ...update.replacement }),
+    ),
+    text(items) + mine,
+  );
+  const next = await fixture.run(state, "update", update);
+  assert.equal(await fixture.read(next), text(updated) + mine);
+  const removed = await fixture.run(next, "remove", {
+    ...mod,
+    ...update.replacement,
+  });
+  assert.equal(await fixture.read(removed), text(items) + mine);
+});
+
+it("compares the enclosing lines and their original counts in any text", async (t) => {
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const fixture = await editor(t, {});
+  const cases = [
+    ["a.css", ".menu {"],
+    ["a.scss", ".menu {"],
+    ["a.ts", "export interface Menu {"],
+    ["a.ts", "abstract class Menu {"],
+    ["a.ts", 'register("menu", () => {'],
+    ["a.rs", "impl Menu {"],
+    ["a.rs", "pub(crate) fn menu() {"],
+    ["a.swift", "func menu() {"],
+    ["a.kt", "fun menu() {"],
+    ["a.go", "func menu() {"],
+    ["a.tsx", "function menu() {"],
+    ["a.json", '  "menu": {'],
+  ];
+  for (const [path, header] of cases) {
+    const block = (line, end = "end") =>
+      [
+        header,
+        "    one",
+        "    two",
+        line,
+        "    three",
+        "    " + end,
+        "}",
+        "",
+      ].join("\n");
+    const old = block("    old");
+    const next = block("    new");
+    const other = block("    other");
+    const personal =
+      header.slice(0, header.length - header.trimStart().length) +
+      "<a>Don't</a> / 2 <br />\n";
+    const tree = (text) => fixture.save({ [path]: text });
+    const changes = await changesBetween(
+      fixture,
+      await tree(old + other),
+      await tree(next + other),
+    );
+    for (const [wrap, expected] of [
+      [(x) => x + other + personal, true],
+      [(x) => personal + x + other, true],
+      [(x) => x + block("    old", "edited") + other, false],
+      [(x) => block("    old", "edited") + x + other, false],
+      [
+        (x) =>
+          x.replace(header, "different {") + block("    old", "edited") + other,
+        false,
+      ],
+    ]) {
+      assert.equal(
+        await doesOnly(
+          fixture,
+          await tree(wrap(old)),
+          await tree(wrap(next)),
+          changes,
+        ),
+        expected,
+        header,
+      );
+    }
+  }
+});
+
+it("uses the unchanged neighbours when a line has no indentation", async (t) => {
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const fixture = await editor(t, {});
+  const tree = (line, more = "") =>
+    fixture.save({
+      "notes.txt":
+        "heading\none\ntwo\nthree\n" + line + "\nfour\nfive\nsix\n" + more,
+    });
+  const changes = await changesBetween(
+    fixture,
+    await tree("old"),
+    await tree("new"),
+  );
+  for (const [more, ok] of [
+    ["Don't / <br />\n", true],
+    ["heading\none\ntwo\nthree\nmy own\nfour\nfive\nsix\n", false],
+  ]) {
+    assert.equal(
+      await doesOnly(
+        fixture,
+        await tree("old", more),
+        await tree("new", more),
+        changes,
+      ),
+      ok,
+    );
+  }
+});
+
+it("compares the same deletion when Git shifts a repeated closing line", async (t) => {
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const fixture = await editor(t, {});
+  const tree = (middle, end = "") =>
+    fixture.save({ "a.ts": "first();\nend();\n" + middle + "last();\n" + end });
+  const mod = "second();\nend();\n";
+  const mine = "personal();\n";
+  const before = await tree(mod);
+  const after = await tree("");
+  // Both ranges leave the same end() between first() and last().
+  const indexed = (args) =>
+    args.includes("-U0")
+      ? Promise.resolve(
+          args.includes(before) ? "@@ -2,2 +1,0 @@\n" : "@@ -3,2 +2,0 @@\n",
+        )
+      : fixture.indexed(args);
+  const changes = await changesBetween({ indexed }, before, after);
+  assert.equal(
+    await doesOnly(
+      { indexed },
+      await tree(mod, mine),
+      await tree("", mine),
+      changes,
+    ),
+    true,
+  );
+});
+
+it("separates combined receipts in either order, including before removal records existed", async (t) => {
+  const text = (value) => `const menu = "${value}";\n` + lines(10, "pad");
+  const third = "const grid = true;\n";
+  const fixture = await editor(t, {
+    "a.ts": text("stock"),
+  });
+  const { run, read, base, treeOf } = fixture;
+  const mod = async (id) => ({
+    id,
+    name: id,
+    patch: await fixture.patch(text("stock"), text(id)),
+  });
+  const a = await mod("classic");
+  const b = await mod("tools");
+  const c = {
+    id: "grid",
+    name: "Grid",
+    patch: await fixture.patch(text("stock"), text("stock") + third),
+  };
+  const combined = await run(await run({}, "install", a), "install", b, {
+    adapted: {
+      id: b.id,
+      patch: await fixture.patch(text(a.id), text("classic + tools")),
+    },
+  });
+  const legacy = structuredClone(combined);
+  for (const entry of legacy.saved.mods) delete entry.removal;
+  for (const saved of [combined, legacy]) {
+    const mine = "// my own line\n";
+    const kept = await fixture.edit(saved, {
+      "a.ts": text("classic + tools") + mine,
+    });
+    for (const [first, second] of [
+      [a, b],
+      [b, a],
+    ]) {
+      const one = await run(kept, "remove", first);
+      assert.equal(await read(one), text(second.id) + mine);
+      assert.equal(
+        await read(await run(one, "remove", second)),
+        text("stock") + mine,
+      );
+    }
+    for (const extra of [false, true]) {
+      const start = extra ? await run(saved, "install", c) : saved;
+      for (const [first, second] of [
+        [a, b],
+        [b, a],
+      ]) {
+        const one = await run(start, "remove", first);
+        assert.equal(await read(one), text(second.id) + (extra ? third : ""));
+        const none = await run(one, "remove", second);
+        assert.equal(await read(none), text("stock") + (extra ? third : ""));
+        assert.equal(treeOf(extra ? await run(none, "remove", c) : none), base);
+      }
+    }
+    await assert.rejects(
+      run(saved, "update", { ...a, replacement: await mod("new") }),
+      (error) => !error.unclearPlace && /conflicts/.test(error.message),
+    );
+  }
+});
+
+it("keeps a new unindented line beside an insertion in both directions", async (t) => {
+  const block = (extra, mine = "") =>
+    "function menu() {\n  start();\n" +
+    mine +
+    "  draw();\n" +
+    extra +
+    "  close();\n}\n";
+  const line = "  highlight();\n";
+  const mine = "// my own note\n";
+  const { indexed, save } = await editor(t, { "a.ts": block("") });
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const file = (extra, own) => save({ "a.ts": block(extra, own) });
+  for (const [from, to] of [
+    ["", line],
+    [line, ""],
+  ]) {
+    const changes = await changesBetween(
+      { indexed },
+      await file(from),
+      await file(to),
+    );
+    assert.equal(
+      await doesOnly(
+        { indexed },
+        await file(from, mine),
+        await file(to, mine),
+        changes,
+      ),
+      true,
+    );
+  }
+});
+
+it("checks for newly broken syntax before publishing a removal", async (t) => {
+  const { preservesSyntax } = await import("../desktop/place.ts");
+  const { base, indexed, save } = await editor(t, {
+    "a.ts": "function menu() {}\n",
+  });
+  const broken = await save({ "a.ts": "function menu() {\n" });
+  assert.equal(await preservesSyntax({ indexed }, base, broken), false);
+  assert.equal(await preservesSyntax({ indexed }, broken, base), true);
+});
+
+it("accepts a valid TypeScript file restored by Undo without a prior blob", async (t) => {
+  const { preservesSyntax } = await import("../desktop/place.ts");
+  const { base, indexed, save } = await editor(t, {});
+  const restored = await save({
+    "codeWindow.ts": "export const code = true;\n",
+  });
+  assert.equal(await preservesSyntax({ indexed }, base, restored), true);
+});
+
+it("reports an inconclusive syntax check for a new TypeScript enum without refusing Undo", async (t) => {
+  const { preservesSyntax } = await import("../desktop/place.ts");
+  const { base, indexed, save } = await editor(t, {});
+  const restored = await save({
+    "codeWindow.ts": "export enum Mode { Code, Canvas }\n",
+  });
+  const warn = t.mock.method(console, "warn", () => {});
+  assert.equal(await preservesSyntax({ indexed }, base, restored), true);
+  assert.deepEqual(
+    warn.mock.calls.map((call) => call.arguments),
+    [["Mod syntax check inconclusive:", "unsupported TypeScript syntax"]],
+  );
+});
+
+it("rejects a no-op when the old mod line has moved away", async (t) => {
+  const { alreadyApplied } = await import("../desktop/place.ts");
+  const old = "highlight();\n";
+  const other = "draw();\n";
+  const { base, indexed, save } = await editor(t, { "a.ts": old + other });
+  const target = await save({ "a.ts": other });
+  const moved = await save({ "a.ts": other + old });
+  const done = await save({ "a.ts": other + "// mine\n" });
+  assert.equal(await alreadyApplied({ indexed }, base, target, moved), false);
+  assert.equal(await alreadyApplied({ indexed }, base, target, done), true);
+});
+
+it("places a personal note between two added lines back in the original file", async (t) => {
+  const before = "start();\nend();\n";
+  const mine = "// my note\n";
+  const on = "start();\nfirst();\nsecond();\nend();\n";
+  const app = await editor(t, { "a.ts": before });
+  const item = {
+    id: "highlight",
+    name: "Highlight",
+    patch: await app.patch(before, on),
+  };
+  const installed = await app.run({}, "install", item);
+  const edited = await app.edit(installed, {
+    "a.ts": on.replace("second();", mine + "second();"),
+  });
+  const removed = await app.run(edited, "remove", item);
+  assert.equal(await app.read(removed), "start();\n" + mine + "end();\n");
 });

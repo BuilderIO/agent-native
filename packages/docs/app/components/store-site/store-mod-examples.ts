@@ -43,6 +43,11 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "In Settings, search for @id:workbench.agentWorkbench and clear Workbench: Agent Workbench. VS Code’s standard look and settings come back without a rebuild. Pane sizes, open panes and the current chat’s agent can stay as they are.",
   },
+  "vscode-code-move": {
+    heading: "Find the line that changed on the way", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Say you move a long function to a new file and fix one condition in it. Press Option-F7. Runs of ten or more code lines that stayed the same fold away, and the condition is still there to read in both files.",
+  },
   "code-server-modern-workbench": {
     intro:
       "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",

@@ -357,11 +357,6 @@ export const gradeReasons: Partial<
           "We couldn’t confirm whether CapCut can exchange editable timelines with other editors, and the answer could change its grade.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
-      },
     },
     Concat: {
       Compatibility: {
@@ -370,9 +365,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
+        sentence: "We didn’t time Concat in the CapCut and Shotcut test.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -387,9 +381,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
+        sentence: "We didn’t time FilmCraft in the CapCut and Shotcut test.",
+        status: "Not tested",
       },
     },
     Kdenlive: {
@@ -399,16 +392,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
-      },
-    },
-    Shotcut: {
-      Performance: {
-        sentence:
-          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
-        status: "Not graded",
+        sentence: "We didn’t time Kdenlive in the CapCut and Shotcut test.",
+        status: "Not tested",
       },
     },
   },
@@ -823,7 +808,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+          "Only the export met our rules for a shared job. A speed grade needs at least three shared jobs.",
         status: "Not graded",
       },
     },
@@ -1979,7 +1964,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+          "We left Shotcut out of a separate speed test after it quit twice during setup while opening the second project.",
         status: "Not graded",
       },
     },
@@ -2764,9 +2749,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed Concat against CapCut.",
+        status: "Not tested",
       },
     },
     Concat: {
@@ -2776,9 +2760,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We don't have a fair way to time opening a project or jumping to frames across these video editors.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed Concat against CapCut.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -3855,7 +3838,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We haven’t finished a speed test of Shotcut. It quit twice while we were setting up, each time when it opened our second test project.",
+          "We left Shotcut out of a separate speed test after it quit twice during setup while opening the second project.",
         status: "Not graded",
       },
     },

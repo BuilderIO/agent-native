@@ -470,6 +470,16 @@ const ptBR = {
           "Pressione Command-I para abrir o chat. Selecione um trecho de código e pressione Command-L para anexá-lo. Pressione Command-E para alternar entre o editor e a janela Agents. O projeto mostrado é fictício.",
         alt: "O editor em um layout escuro e compacto com um projeto fictício chamado tide-clock. Os arquivos ficam à esquerda, tide.ts no centro e um chat vazio à direita.",
       },
+      "vscode-code-move": {
+        intro:
+          "Código que foi para outro arquivo parece uma grande exclusão e uma grande adição. Veja o bloco deslizar até o novo lugar e depois leia o que sobrou.",
+        requires:
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
+        task: "Revisar código que mudou de arquivo",
+        workflow:
+          "Abra um diff com vários arquivos e pressione Option-F7. As linhas movidas se recolhem em uma linha nos dois arquivos. Clique no nome de um arquivo para ir à outra ponta. Linhas que também foram editadas continuam visíveis.",
+        alt: "Uma comparação no VS Code em que uma classe foi para um arquivo próprio. O bloco desliza do arquivo antigo para o novo e se recolhe em uma linha que diz de onde veio. Depois as linhas voltam.",
+      },
       "vscode-canvas": {
         requires:
           "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
@@ -687,6 +697,7 @@ const ptBR = {
       "jspaint-mirror-brush": "Pincel espelhado",
       "jspaint-tile-preview": "Prévia em mosaico",
       "deckcraft-estimate-pacing": "Estimar duração",
+      "vscode-code-move": "Ver o código se mover",
       "vscode-canvas": "Tela de edição",
       "deckcraft-flag-overflow": "Sinalizar excesso",
       "wordcraft-find-repeats": "Encontrar repetições",
@@ -799,6 +810,8 @@ const ptBR = {
         "Visualize padrões contínuos em uma grade 3x3 ao vivo enquanto pinta o bloco central.",
       "deckcraft-estimate-pacing":
         "Encontre slides cujas anotações levam mais tempo para ler em voz alta do que o tempo do slide.",
+      "vscode-code-move":
+        "Veja o código movido ir até o novo arquivo e depois leia o que sobrou.",
       "vscode-canvas":
         "Edite arquivos abertos em cartões ligados pelas importações.",
       "deckcraft-flag-overflow":

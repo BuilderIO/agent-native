@@ -752,12 +752,18 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const { shown } = gradeCoverage(props.products);
   // The reports are worth reading before there are enough for a grade.
   const bar = props.reports && feedbackSummary(props.reports).counts;
-  const graded = gradePanels(props).filter(({ label, value }) =>
-    value === null
-      ? (label === "User feedback" && bar) ||
-        (label === "Development" && item?.changes)
-      : shown[gradeColumns.findIndex((grade) => grade === label)],
-  );
+  const graded = gradePanels(props)
+    .filter(
+      ({ label }) =>
+        label !== "Performance" ||
+        !props.trials?.some((trial) => trial.pairedGradeNotice),
+    )
+    .filter(({ label, value }) =>
+      value === null
+        ? (label === "User feedback" && bar) ||
+          (label === "Development" && item?.changes)
+        : shown[gradeColumns.findIndex((grade) => grade === label)],
+    );
   if (!graded.length && !since) return null;
   return (
     <div>
