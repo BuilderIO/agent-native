@@ -309,7 +309,9 @@ pasteTest(
     await settle(frame);
     await saveUntil((body) => {
       const imgs = body.match(/!\[[^\]]*\]\([^)]+\)/g) || [];
-      return body.includes(plain) && !body.includes("red blue!") && imgs.length === 1;
+      return (
+        body.includes(plain) && !body.includes("red blue!") && imgs.length === 1
+      );
     });
     await page.keyboard.press("ControlOrMeta+z");
     await settle(frame);

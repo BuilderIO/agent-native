@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
+import { resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
-import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+
 import { chromium, expect } from "@playwright/test";
 
-const { noteFilesScript } = await import(pathToFileURL(resolve(process.env.NOTECRAFT_GUEST)).href);
+const { noteFilesScript } = await import(
+  pathToFileURL(resolve(process.env.NOTECRAFT_GUEST)).href
+);
 const url = new URL(process.env.NOTECRAFT_URL);
 assert.ok(["127.0.0.1", "localhost"].includes(url.hostname));
 const guest = noteFilesScript(url.origin);
@@ -41,7 +44,8 @@ function installClock() {
 async function settle(frame, passes = 6) {
   await frame.evaluate(async (n) => {
     window.holdPaint = false;
-    for (let pass = 0; pass < n; pass++) await new Promise(requestAnimationFrame);
+    for (let pass = 0; pass < n; pass++)
+      await new Promise(requestAnimationFrame);
   }, passes);
 }
 
@@ -50,12 +54,18 @@ function isOptionalAsset(assetUrl) {
   return path === "/welcome-notebook.zip" || path.startsWith("/models/ocr/");
 }
 
-async function allLines(page, canvas, { yStart = 0.28, yEnd = 0.85, xStart = 0.35, xEnd = 0.92 } = {}) {
+async function allLines(
+  page,
+  canvas,
+  { yStart = 0.28, yEnd = 0.85, xStart = 0.35, xEnd = 0.92 } = {},
+) {
   const png = await page.screenshot({ clip: canvas });
   return page.evaluate(
     async ({ image, canvas, yStart, yEnd, xStart, xEnd }) => {
       const bytes = Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+      const bitmap = await createImageBitmap(
+        new Blob([bytes], { type: "image/png" }),
+      );
       const { width, height } = bitmap;
       const ctx = new OffscreenCanvas(width, height).getContext("2d");
       ctx.drawImage(bitmap, 0, 0);
@@ -65,12 +75,14 @@ async function allLines(page, canvas, { yStart = 0.28, yEnd = 0.85, xStart = 0.3
         const xs = [];
         for (let x = Math.round(width * xStart); x < width * xEnd; x++) {
           const at = (y * width + x) * 4;
-          if (pixels[at] < 145 && pixels[at + 1] < 145 && pixels[at + 2] < 145) xs.push(x);
+          if (pixels[at] < 145 && pixels[at + 1] < 145 && pixels[at + 2] < 145)
+            xs.push(x);
         }
         if (xs.length < 4) continue;
         const span = xs.at(-1) - xs[0] + 1;
         if (span > 40 && xs.length / span > 0.85) continue;
-        if (!rows.length || rows.at(-1).bottom < y - 2) rows.push({ top: y, left: width, right: 0 });
+        if (!rows.length || rows.at(-1).bottom < y - 2)
+          rows.push({ top: y, left: width, right: 0 });
         const row = rows.at(-1);
         row.bottom = y;
         row.left = Math.min(row.left, xs[0]);
@@ -90,12 +102,19 @@ async function allLines(page, canvas, { yStart = 0.28, yEnd = 0.85, xStart = 0.3
   );
 }
 
-async function splitHorizontalSegments(page, canvas, y, { xStart = 0.35, xEnd = 0.92 } = {}) {
+async function splitHorizontalSegments(
+  page,
+  canvas,
+  y,
+  { xStart = 0.35, xEnd = 0.92 } = {},
+) {
   const png = await page.screenshot({ clip: canvas });
   return page.evaluate(
     async ({ image, canvas, y, xStart, xEnd }) => {
       const bytes = Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+      const bitmap = await createImageBitmap(
+        new Blob([bytes], { type: "image/png" }),
+      );
       const { width, height } = bitmap;
       const ctx = new OffscreenCanvas(width, height).getContext("2d");
       ctx.drawImage(bitmap, 0, 0);
@@ -107,7 +126,11 @@ async function splitHorizontalSegments(page, canvas, y, { xStart = 0.35, xEnd = 
         let dark = false;
         for (let yy = y0; yy <= y1; yy++) {
           const at = (yy * width + x) * 4;
-          if (pixels[at] < 145 && pixels[at + 1] < 145 && pixels[at + 2] < 145) {
+          if (
+            pixels[at] < 145 &&
+            pixels[at + 1] < 145 &&
+            pixels[at + 2] < 145
+          ) {
             dark = true;
             break;
           }
@@ -116,10 +139,15 @@ async function splitHorizontalSegments(page, canvas, y, { xStart = 0.35, xEnd = 
       }
       const segs = [];
       for (const x of cols) {
-        if (!segs.length || segs.at(-1).right < x - 20) segs.push({ left: x, right: x });
+        if (!segs.length || segs.at(-1).right < x - 20)
+          segs.push({ left: x, right: x });
         else segs.at(-1).right = x;
       }
-      return segs.map((s) => ({ x: canvas.x + s.left, end: canvas.x + s.right, y }));
+      return segs.map((s) => ({
+        x: canvas.x + s.left,
+        end: canvas.x + s.right,
+        y,
+      }));
     },
     { image: png.toString("base64"), canvas, y, xStart, xEnd },
   );
@@ -130,7 +158,9 @@ async function findGreenPicture(page, canvas) {
   return page.evaluate(
     async ({ image, canvas }) => {
       const bytes = Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+      const bitmap = await createImageBitmap(
+        new Blob([bytes], { type: "image/png" }),
+      );
       const { width, height } = bitmap;
       const ctx = new OffscreenCanvas(width, height).getContext("2d");
       ctx.drawImage(bitmap, 0, 0);
@@ -172,7 +202,9 @@ async function findTableBottom(page, canvas, minY) {
   return page.evaluate(
     async ({ image, canvas, minY }) => {
       const bytes = Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }));
+      const bitmap = await createImageBitmap(
+        new Blob([bytes], { type: "image/png" }),
+      );
       const { width, height } = bitmap;
       const ctx = new OffscreenCanvas(width, height).getContext("2d");
       ctx.drawImage(bitmap, 0, 0);
@@ -180,13 +212,21 @@ async function findTableBottom(page, canvas, minY) {
       let maxY = -1;
       let minX = width;
       let maxX = -1;
-      for (let y = Math.max(0, Math.round(minY - canvas.y)); y < height * 0.85; y++) {
+      for (
+        let y = Math.max(0, Math.round(minY - canvas.y));
+        y < height * 0.85;
+        y++
+      ) {
         let count = 0;
         let rowMinX = width;
         let rowMaxX = -1;
         for (let x = Math.round(width * 0.35); x < width * 0.92; x++) {
           const at = (y * width + x) * 4;
-          if (pixels[at] < 225 || pixels[at + 1] < 225 || pixels[at + 2] < 225) {
+          if (
+            pixels[at] < 225 ||
+            pixels[at + 1] < 225 ||
+            pixels[at + 2] < 225
+          ) {
             count++;
             if (x < rowMinX) rowMinX = x;
             if (x > rowMaxX) rowMaxX = x;
@@ -212,11 +252,15 @@ async function findTableBottom(page, canvas, minY) {
 async function pages(frame) {
   return frame.evaluate(async () => {
     const files = window.playgroundFiles;
-    const paths = (await files.files("browser:/NoteCraft")).filter((p) => p.endsWith("/index.md"));
+    const paths = (await files.files("browser:/NoteCraft")).filter((p) =>
+      p.endsWith("/index.md"),
+    );
     const result = {};
     for (const path of paths.sort()) {
       const raw = new TextDecoder().decode(await files.read(path));
-      result[path] = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, "").trimEnd();
+      result[path] = raw
+        .replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n+/, "")
+        .trimEnd();
     }
     return result;
   });
@@ -224,7 +268,11 @@ async function pages(frame) {
 
 async function inkDirFiles(frame) {
   return frame.evaluate(async () =>
-    (await window.playgroundFiles.files("browser:/NoteCraft/quick-notes/opened-files/ink")).sort(),
+    (
+      await window.playgroundFiles.files(
+        "browser:/NoteCraft/quick-notes/opened-files/ink",
+      )
+    ).sort(),
   );
 }
 
@@ -281,7 +329,10 @@ function runCase(name, initial, fn, { hold = false } = {}) {
       const response = await route.fetch();
       const html = await response.text();
       const setup = guest + `<script>(${installClock})();</script>`;
-      await route.fulfill({ response, body: html.replace("<head>", () => "<head>" + setup) });
+      await route.fulfill({
+        response,
+        body: html.replace("<head>", () => "<head>" + setup),
+      });
     });
     async function load() {
       await page.goto(host);
@@ -292,7 +343,10 @@ function runCase(name, initial, fn, { hold = false } = {}) {
     }
     const frame = await load();
     await frame.evaluate((text) => {
-      window.openNote({ name: "Ink.md", bytes: new TextEncoder().encode(text) });
+      window.openNote({
+        name: "Ink.md",
+        bytes: new TextEncoder().encode(text),
+      });
     }, initial);
     await expect.poll(async () => (await pages(frame))[file]).toBe(initial);
     await settle(frame);
@@ -305,7 +359,9 @@ function runCase(name, initial, fn, { hold = false } = {}) {
             await page.keyboard.press("ControlOrMeta+s");
             await settle(targetFrame);
             const all = await pages(targetFrame);
-            const othersOk = Object.keys(all).every((k) => k === file || all[k] === before[k]);
+            const othersOk = Object.keys(all).every(
+              (k) => k === file || all[k] === before[k],
+            );
             return othersOk && predicate(all[file] ?? "");
           },
           { timeout: 10000 },
@@ -313,10 +369,23 @@ function runCase(name, initial, fn, { hold = false } = {}) {
         .toBe(true);
       return (await pages(targetFrame))[file];
     };
-    const saveExact = (expected, targetFrame = frame) => saveUntil((body) => body === expected, targetFrame);
-    const setHold = (v) => frame.evaluate((h) => { window.holdPaint = h; }, v);
+    const saveExact = (expected, targetFrame = frame) =>
+      saveUntil((body) => body === expected, targetFrame);
+    const setHold = (v) =>
+      frame.evaluate((h) => {
+        window.holdPaint = h;
+      }, v);
     if (hold) await setHold(true);
-    await fn({ page, frame, load, before, canvas, saveExact, saveUntil, setHold });
+    await fn({
+      page,
+      frame,
+      load,
+      before,
+      canvas,
+      saveExact,
+      saveUntil,
+      setHold,
+    });
     assert.deepEqual(errors, []);
   });
 }
@@ -328,7 +397,10 @@ for (const hold of [false, true]) {
     async ({ page, frame, load, canvas, saveUntil, setHold }) => {
       await setHold(false);
       const rows = await allLines(page, canvas);
-      assert.ok(rows.length >= 3, `expected >= 3 wrapped lines, got ${rows.length}`);
+      assert.ok(
+        rows.length >= 3,
+        `expected >= 3 wrapped lines, got ${rows.length}`,
+      );
       if (hold) await setHold(true);
       await page.mouse.click(rows[0].x - 5, rows[0].y);
       await page.keyboard.type("FIRST ");
@@ -348,16 +420,24 @@ for (const hold of [false, true]) {
     async ({ page, frame, load, canvas, saveUntil, setHold }) => {
       await setHold(false);
       const rows = await allLines(page, canvas);
-      assert.ok(rows.length >= 3, `expected >= 3 wrapped lines, got ${rows.length}`);
+      assert.ok(
+        rows.length >= 3,
+        `expected >= 3 wrapped lines, got ${rows.length}`,
+      );
       if (hold) await setHold(true);
       await page.mouse.click(rows[2].x - 5, rows[2].y);
       await page.keyboard.type("THIRD ");
       await settle(frame);
       const saved = await saveUntil((b) => b.includes("THIRD "));
       assert.equal((saved.match(/class="nc-box"/g) || []).length, 1);
-      const inner = saved.replace(/^<div[^>]*>\n\n/, "").replace(/\n\n<\/div>$/, "");
+      const inner = saved
+        .replace(/^<div[^>]*>\n\n/, "")
+        .replace(/\n\n<\/div>$/, "");
       const idx = inner.indexOf("THIRD ");
-      assert.ok(idx > 20 && idx < inner.length - 10, `expected THIRD inside line 3, got index ${idx} in "${inner}"`);
+      assert.ok(
+        idx > 20 && idx < inner.length - 10,
+        `expected THIRD inside line 3, got index ${idx} in "${inner}"`,
+      );
       assert.equal(inner.replace("THIRD ", ""), wrapped);
       const reopened = await load();
       await settle(reopened);
@@ -476,7 +556,12 @@ for (const hold of [false, true]) {
       await page.mouse.click(table.x, table.bottom + 14);
       await page.keyboard.type("below table");
       await settle(frame);
-      const saved = await saveUntil((b) => b.includes("| blue |") && b.endsWith("\n\nbelow table") && !b.includes("nc-box"));
+      const saved = await saveUntil(
+        (b) =>
+          b.includes("| blue |") &&
+          b.endsWith("\n\nbelow table") &&
+          !b.includes("nc-box"),
+      );
       const reopened = await load();
       await settle(reopened);
       assert.equal((await pages(reopened))[file], saved);
@@ -501,7 +586,9 @@ for (const hold of [false, true]) {
       await page.mouse.click(pic.x, pic.bottom + 14);
       await page.keyboard.type("below pic");
       await settle(frame);
-      const saved = await saveUntil((b) => b.endsWith("\n\nbelow pic") && !b.includes("nc-box"));
+      const saved = await saveUntil(
+        (b) => b.endsWith("\n\nbelow pic") && !b.includes("nc-box"),
+      );
       const reopened = await load();
       await settle(reopened);
       assert.equal((await pages(reopened))[file], saved);
@@ -510,154 +597,203 @@ for (const hold of [false, true]) {
   );
 }
 
-runCase("left edge line 3 while paragraph is already active", wrappedBox, async ({ page, frame, canvas, saveUntil }) => {
-  const rows = await allLines(page, canvas);
-  assert.ok(rows.length >= 3);
-  await page.mouse.click(rows[0].end, rows[0].y);
-  await settle(frame);
-  // fixed-sleep-ok: separate click outside egui double-click interval
-  await delay(350);
-  await page.mouse.click(rows[2].x - 5, rows[2].y);
-  await page.keyboard.type("ACT3 ");
-  await settle(frame);
-  const saved = await saveUntil((b) => b.includes("ACT3 "));
-  const inner = saved.replace(/^<div[^>]*>\n\n/, "").replace(/\n\n<\/div>$/, "");
-  const idx = inner.indexOf("ACT3 ");
-  assert.ok(idx > 20 && idx < inner.length - 10, `expected ACT3 inside line 3, got index ${idx}`);
-  assert.equal(inner.replace("ACT3 ", ""), wrapped);
-});
+runCase(
+  "left edge line 3 while paragraph is already active",
+  wrappedBox,
+  async ({ page, frame, canvas, saveUntil }) => {
+    const rows = await allLines(page, canvas);
+    assert.ok(rows.length >= 3);
+    await page.mouse.click(rows[0].end, rows[0].y);
+    await settle(frame);
+    // fixed-sleep-ok: separate click outside egui double-click interval
+    await delay(350);
+    await page.mouse.click(rows[2].x - 5, rows[2].y);
+    await page.keyboard.type("ACT3 ");
+    await settle(frame);
+    const saved = await saveUntil((b) => b.includes("ACT3 "));
+    const inner = saved
+      .replace(/^<div[^>]*>\n\n/, "")
+      .replace(/\n\n<\/div>$/, "");
+    const idx = inner.indexOf("ACT3 ");
+    assert.ok(
+      idx > 20 && idx < inner.length - 10,
+      `expected ACT3 inside line 3, got index ${idx}`,
+    );
+    assert.equal(inner.replace("ACT3 ", ""), wrapped);
+  },
+);
 
-runCase("below picture without typing is neither saved nor an Undo step", plain, async ({ page, frame, load, canvas, saveExact, saveUntil }) => {
-  const [row] = await allLines(page, canvas);
-  await page.mouse.click(row.end, row.y);
-  await settle(frame);
-  await page.keyboard.type(" one");
-  await saveExact("red blue one");
-  await writeGreenPngToClipboard(page);
-  await page.keyboard.press("ControlOrMeta+v");
-  const withPic = await saveUntil((b) => b.includes("red blue one") && /!\[[^\]]*\]\([^)]+\)/.test(b));
-  const pic = await findGreenPicture(page, canvas);
-  assert.ok(pic);
-  await page.mouse.click(pic.x, pic.bottom + 14);
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+s");
-  await settle(frame);
-  // fixed-sleep-ok: verify untouched trailing blank paragraph does not write to disk
-  await delay(200);
-  assert.equal((await pages(frame))[file], withPic);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await saveExact("red blue one");
-  const reopened = await load();
-  await settle(reopened);
-  assert.equal((await pages(reopened))[file], "red blue one");
-});
+runCase(
+  "below picture without typing is neither saved nor an Undo step",
+  plain,
+  async ({ page, frame, load, canvas, saveExact, saveUntil }) => {
+    const [row] = await allLines(page, canvas);
+    await page.mouse.click(row.end, row.y);
+    await settle(frame);
+    await page.keyboard.type(" one");
+    await saveExact("red blue one");
+    await writeGreenPngToClipboard(page);
+    await page.keyboard.press("ControlOrMeta+v");
+    const withPic = await saveUntil(
+      (b) => b.includes("red blue one") && /!\[[^\]]*\]\([^)]+\)/.test(b),
+    );
+    const pic = await findGreenPicture(page, canvas);
+    assert.ok(pic);
+    await page.mouse.click(pic.x, pic.bottom + 14);
+    await settle(frame);
+    await page.keyboard.press("ControlOrMeta+s");
+    await settle(frame);
+    // fixed-sleep-ok: verify untouched trailing blank paragraph does not write to disk
+    await delay(200);
+    assert.equal((await pages(frame))[file], withPic);
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveExact("red blue one");
+    const reopened = await load();
+    await settle(reopened);
+    assert.equal((await pages(reopened))[file], "red blue one");
+  },
+);
 
-runCase("below table without typing is neither saved nor an Undo step", "top\n\n| sky |\n| --- |\n| blue |", async ({ page, frame, load, canvas, saveExact }) => {
-  const rows = await allLines(page, canvas);
-  const table = await findTableBottom(page, canvas, rows[0].bottom + 4);
-  assert.ok(table);
-  await page.mouse.click(rows[0].end, rows[0].y);
-  await settle(frame);
-  await page.keyboard.type("1");
-  const edited = "top1\n\n| sky |\n| --- |\n| blue |";
-  await saveExact(edited);
-  await page.mouse.click(table.x, table.bottom + 14);
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+s");
-  await settle(frame);
-  // fixed-sleep-ok: verify untouched trailing blank paragraph below table is not saved
-  await delay(200);
-  assert.equal((await pages(frame))[file], edited);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await saveExact("top\n\n| sky |\n| --- |\n| blue |");
-  const reopened = await load();
-  await settle(reopened);
-  assert.equal((await pages(reopened))[file], "top\n\n| sky |\n| --- |\n| blue |");
-});
+runCase(
+  "below table without typing is neither saved nor an Undo step",
+  "top\n\n| sky |\n| --- |\n| blue |",
+  async ({ page, frame, load, canvas, saveExact }) => {
+    const rows = await allLines(page, canvas);
+    const table = await findTableBottom(page, canvas, rows[0].bottom + 4);
+    assert.ok(table);
+    await page.mouse.click(rows[0].end, rows[0].y);
+    await settle(frame);
+    await page.keyboard.type("1");
+    const edited = "top1\n\n| sky |\n| --- |\n| blue |";
+    await saveExact(edited);
+    await page.mouse.click(table.x, table.bottom + 14);
+    await settle(frame);
+    await page.keyboard.press("ControlOrMeta+s");
+    await settle(frame);
+    // fixed-sleep-ok: verify untouched trailing blank paragraph below table is not saved
+    await delay(200);
+    assert.equal((await pages(frame))[file], edited);
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveExact("top\n\n| sky |\n| --- |\n| blue |");
+    const reopened = await load();
+    await settle(reopened);
+    assert.equal(
+      (await pages(reopened))[file],
+      "top\n\n| sky |\n| --- |\n| blue |",
+    );
+  },
+);
 
-runCase("two boxes close together focus box 2 from its left margin", twoBoxes, async ({ page, frame, load, canvas, saveUntil }) => {
-  const rows = await allLines(page, canvas);
-  assert.ok(rows.length >= 1);
-  const segs = await splitHorizontalSegments(page, canvas, rows[0].y);
-  assert.equal(segs.length, 2, `expected 2 side-by-side boxes, got ${segs.length}`);
-  await page.mouse.click(segs[1].x - 4, segs[1].y);
-  await page.keyboard.type("TWO ");
-  await settle(frame);
-  const saved = await saveUntil((b) => b.includes("TWO right box"));
-  assert.ok(saved.includes("left box") && !saved.includes("TWO left box"));
-  const reopened = await load();
-  await settle(reopened);
-  assert.equal((await pages(reopened))[file], saved);
-});
+runCase(
+  "two boxes close together focus box 2 from its left margin",
+  twoBoxes,
+  async ({ page, frame, load, canvas, saveUntil }) => {
+    const rows = await allLines(page, canvas);
+    assert.ok(rows.length >= 1);
+    const segs = await splitHorizontalSegments(page, canvas, rows[0].y);
+    assert.equal(
+      segs.length,
+      2,
+      `expected 2 side-by-side boxes, got ${segs.length}`,
+    );
+    await page.mouse.click(segs[1].x - 4, segs[1].y);
+    await page.keyboard.type("TWO ");
+    await settle(frame);
+    const saved = await saveUntil((b) => b.includes("TWO right box"));
+    assert.ok(saved.includes("left box") && !saved.includes("TWO left box"));
+    const reopened = await load();
+    await settle(reopened);
+    assert.equal((await pages(reopened))[file], saved);
+  },
+);
 
-runCase("dragging and resizing a box stay unchanged", wrappedBox, async ({ page, frame, canvas, saveUntil }) => {
-  const rows = await allLines(page, canvas);
-  assert.ok(rows.length >= 3);
-  const barX = rows[0].x + 60;
-  const barY = rows[0].top - 9;
-  await page.mouse.move(barX, barY);
-  await page.mouse.down();
-  await page.mouse.move(barX + 80, barY + 40, { steps: 6 });
-  await page.mouse.up();
-  await settle(frame);
-  const moved = await saveUntil((b) => {
-    const mx = b.match(/data-x="(\d+)"/);
-    const my = b.match(/data-y="(\d+)"/);
-    return Boolean(mx && my && Number(mx[1]) >= 70 && Number(my[1]) >= 40);
-  });
-  const afterMoveRows = await allLines(page, canvas);
-  const edgeX = afterMoveRows[0].x + 220 + 1;
-  const edgeY = afterMoveRows[0].y;
-  await page.mouse.move(edgeX, edgeY);
-  await page.mouse.down();
-  await page.mouse.move(edgeX + 70, edgeY, { steps: 6 });
-  await page.mouse.up();
-  await settle(frame);
-  const resized = await saveUntil((b) => {
-    const mw = b.match(/data-width="(\d+)"/);
-    return Boolean(mw && Number(mw[1]) >= 260);
-  });
-  assert.notEqual(resized, moved);
-});
+runCase(
+  "dragging and resizing a box stay unchanged",
+  wrappedBox,
+  async ({ page, frame, canvas, saveUntil }) => {
+    const rows = await allLines(page, canvas);
+    assert.ok(rows.length >= 3);
+    const barX = rows[0].x + 60;
+    const barY = rows[0].top - 9;
+    await page.mouse.move(barX, barY);
+    await page.mouse.down();
+    await page.mouse.move(barX + 80, barY + 40, { steps: 6 });
+    await page.mouse.up();
+    await settle(frame);
+    const moved = await saveUntil((b) => {
+      const mx = b.match(/data-x="(\d+)"/);
+      const my = b.match(/data-y="(\d+)"/);
+      return Boolean(mx && my && Number(mx[1]) >= 70 && Number(my[1]) >= 40);
+    });
+    const afterMoveRows = await allLines(page, canvas);
+    const edgeX = afterMoveRows[0].x + 220 + 1;
+    const edgeY = afterMoveRows[0].y;
+    await page.mouse.move(edgeX, edgeY);
+    await page.mouse.down();
+    await page.mouse.move(edgeX + 70, edgeY, { steps: 6 });
+    await page.mouse.up();
+    await settle(frame);
+    const resized = await saveUntil((b) => {
+      const mw = b.match(/data-width="(\d+)"/);
+      return Boolean(mw && Number(mw[1]) >= 260);
+    });
+    assert.notEqual(resized, moved);
+  },
+);
 
-runCase("Shift+click in left margin does not trigger plain-click focus", plain, async ({ page, frame, canvas, saveExact }) => {
-  const [row] = await allLines(page, canvas);
-  await page.keyboard.down("Shift");
-  await page.mouse.click(row.x - 4, row.y);
-  await page.keyboard.up("Shift");
-  await settle(frame);
-  await page.keyboard.type("Z");
-  await settle(frame);
-  // fixed-sleep-ok: verify Shift+click in left margin did not focus text box
-  await delay(200);
-  await saveExact(plain);
-});
+runCase(
+  "Shift+click in left margin does not trigger plain-click focus",
+  plain,
+  async ({ page, frame, canvas, saveExact }) => {
+    const [row] = await allLines(page, canvas);
+    await page.keyboard.down("Shift");
+    await page.mouse.click(row.x - 4, row.y);
+    await page.keyboard.up("Shift");
+    await settle(frame);
+    await page.keyboard.type("Z");
+    await settle(frame);
+    // fixed-sleep-ok: verify Shift+click in left margin did not focus text box
+    await delay(200);
+    await saveExact(plain);
+  },
+);
 
-runCase("clicking left margin while right-click menu is open only dismisses menu", plain, async ({ page, frame, canvas, saveExact }) => {
-  const [row] = await allLines(page, canvas);
-  await page.mouse.click(row.x + 80, row.y + 80, { button: "right" });
-  await settle(frame);
-  await page.mouse.click(row.x - 4, row.y);
-  await settle(frame);
-  await page.keyboard.type("X");
-  await settle(frame);
-  // fixed-sleep-ok: verify typing after menu-dismiss click did not focus box
-  await delay(200);
-  await saveExact(plain);
-});
+runCase(
+  "clicking left margin while right-click menu is open only dismisses menu",
+  plain,
+  async ({ page, frame, canvas, saveExact }) => {
+    const [row] = await allLines(page, canvas);
+    await page.mouse.click(row.x + 80, row.y + 80, { button: "right" });
+    await settle(frame);
+    await page.mouse.click(row.x - 4, row.y);
+    await settle(frame);
+    await page.keyboard.type("X");
+    await settle(frame);
+    // fixed-sleep-ok: verify typing after menu-dismiss click did not focus box
+    await delay(200);
+    await saveExact(plain);
+  },
+);
 
-runCase("open paper outside 3pt rim still starts a new box", plain, async ({ page, frame, load, canvas, saveUntil }) => {
-  const [row] = await allLines(page, canvas);
-  await page.mouse.click(row.x, row.bottom + 90);
-  await page.keyboard.type("newbox");
-  await settle(frame);
-  const saved = await saveUntil((b) => (b.match(/class="nc-box"/g) || []).length === 2 && b.includes("newbox"));
-  const reopened = await load();
-  await settle(reopened);
-  assert.equal((await pages(reopened))[file], saved);
-});
+runCase(
+  "open paper outside 3pt rim still starts a new box",
+  plain,
+  async ({ page, frame, load, canvas, saveUntil }) => {
+    const [row] = await allLines(page, canvas);
+    await page.mouse.click(row.x, row.bottom + 90);
+    await page.keyboard.type("newbox");
+    await settle(frame);
+    const saved = await saveUntil(
+      (b) =>
+        (b.match(/class="nc-box"/g) || []).length === 2 && b.includes("newbox"),
+    );
+    const reopened = await load();
+    await settle(reopened);
+    assert.equal((await pages(reopened))[file], saved);
+  },
+);
 
 for (const hold of [false, true]) {
   runCase(
@@ -672,8 +808,14 @@ for (const hold of [false, true]) {
       await saveExact("start before");
       await writeGreenPngToClipboard(page);
       await page.keyboard.press("ControlOrMeta+v");
-      const afterPic = await saveUntil((b) => b.includes("start before") && (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1);
-      const pngsAfterPaste = (await inkDirFiles(frame)).filter((p) => p.endsWith(".png"));
+      const afterPic = await saveUntil(
+        (b) =>
+          b.includes("start before") &&
+          (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1,
+      );
+      const pngsAfterPaste = (await inkDirFiles(frame)).filter((p) =>
+        p.endsWith(".png"),
+      );
       assert.equal(pngsAfterPaste.length, 1);
       const pic = await findGreenPicture(page, canvas);
       assert.ok(pic);
@@ -682,20 +824,32 @@ for (const hold of [false, true]) {
       await page.keyboard.type("after");
       await settle(frame);
       const afterThird = await saveUntil(
-        (b) => b.includes("start before") && (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1 && b.endsWith("\n\nafter"),
+        (b) =>
+          b.includes("start before") &&
+          (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1 &&
+          b.endsWith("\n\nafter"),
       );
       await page.keyboard.press("ControlOrMeta+z");
       await settle(frame);
       await saveExact(afterPic);
-      assert.deepEqual((await inkDirFiles(frame)).filter((p) => p.endsWith(".png")), pngsAfterPaste);
+      assert.deepEqual(
+        (await inkDirFiles(frame)).filter((p) => p.endsWith(".png")),
+        pngsAfterPaste,
+      );
       await page.keyboard.press("ControlOrMeta+z");
       await settle(frame);
       await saveExact("start before");
-      assert.deepEqual((await inkDirFiles(frame)).filter((p) => p.endsWith(".png")), pngsAfterPaste);
+      assert.deepEqual(
+        (await inkDirFiles(frame)).filter((p) => p.endsWith(".png")),
+        pngsAfterPaste,
+      );
       await page.keyboard.press("ControlOrMeta+z");
       await settle(frame);
       await saveExact("start");
-      assert.deepEqual((await inkDirFiles(frame)).filter((p) => p.endsWith(".png")), pngsAfterPaste);
+      assert.deepEqual(
+        (await inkDirFiles(frame)).filter((p) => p.endsWith(".png")),
+        pngsAfterPaste,
+      );
       await page.keyboard.press("ControlOrMeta+Shift+z");
       await settle(frame);
       await saveExact("start before");
@@ -705,112 +859,163 @@ for (const hold of [false, true]) {
       await page.keyboard.press("ControlOrMeta+Shift+z");
       await settle(frame);
       await saveExact(afterThird);
-      assert.deepEqual((await inkDirFiles(frame)).filter((p) => p.endsWith(".png")), pngsAfterPaste);
+      assert.deepEqual(
+        (await inkDirFiles(frame)).filter((p) => p.endsWith(".png")),
+        pngsAfterPaste,
+      );
       const reopened = await load();
       await settle(reopened);
       assert.equal((await pages(reopened))[file], afterThird);
-      assert.deepEqual((await inkDirFiles(reopened)).filter((p) => p.endsWith(".png")), pngsAfterPaste);
+      assert.deepEqual(
+        (await inkDirFiles(reopened)).filter((p) => p.endsWith(".png")),
+        pngsAfterPaste,
+      );
     },
     { hold },
   );
 }
 
-runCase("isolated picture Undo 3x and Redo 3x in same paragraph with reload", "start", async ({ page, frame, load, canvas, saveExact, saveUntil }) => {
-  const [row] = await allLines(page, canvas);
-  await page.mouse.click(row.end, row.y);
-  await settle(frame);
-  await page.keyboard.type(" before");
-  await saveExact("start before");
-  await writeGreenPngToClipboard(page);
-  await page.keyboard.press("ControlOrMeta+v");
-  const afterPic = await saveUntil((b) => b.includes("start before") && (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1);
-  const pngs = (await inkDirFiles(frame)).filter((p) => p.endsWith(".png"));
-  assert.equal(pngs.length, 1);
-  await page.keyboard.type(" after");
-  const afterThird = await saveUntil(
-    (b) => b.includes("start before after") && (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1,
-  );
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await saveExact(afterPic);
-  assert.deepEqual((await inkDirFiles(frame)).filter((p) => p.endsWith(".png")), pngs);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await saveExact("start before");
-  assert.deepEqual((await inkDirFiles(frame)).filter((p) => p.endsWith(".png")), pngs);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await saveExact("start");
-  assert.deepEqual((await inkDirFiles(frame)).filter((p) => p.endsWith(".png")), pngs);
-  await page.keyboard.press("ControlOrMeta+Shift+z");
-  await settle(frame);
-  await saveExact("start before");
-  await page.keyboard.press("ControlOrMeta+Shift+z");
-  await settle(frame);
-  await saveExact(afterPic);
-  await page.keyboard.press("ControlOrMeta+Shift+z");
-  await settle(frame);
-  await saveExact(afterThird);
-  assert.deepEqual((await inkDirFiles(frame)).filter((p) => p.endsWith(".png")), pngs);
-  const reopened = await load();
-  await settle(reopened);
-  assert.equal((await pages(reopened))[file], afterThird);
-  assert.deepEqual((await inkDirFiles(reopened)).filter((p) => p.endsWith(".png")), pngs);
-});
+runCase(
+  "isolated picture Undo 3x and Redo 3x in same paragraph with reload",
+  "start",
+  async ({ page, frame, load, canvas, saveExact, saveUntil }) => {
+    const [row] = await allLines(page, canvas);
+    await page.mouse.click(row.end, row.y);
+    await settle(frame);
+    await page.keyboard.type(" before");
+    await saveExact("start before");
+    await writeGreenPngToClipboard(page);
+    await page.keyboard.press("ControlOrMeta+v");
+    const afterPic = await saveUntil(
+      (b) =>
+        b.includes("start before") &&
+        (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1,
+    );
+    const pngs = (await inkDirFiles(frame)).filter((p) => p.endsWith(".png"));
+    assert.equal(pngs.length, 1);
+    await page.keyboard.type(" after");
+    const afterThird = await saveUntil(
+      (b) =>
+        b.includes("start before after") &&
+        (b.match(/!\[[^\]]*\]\([^)]+\)/g) || []).length === 1,
+    );
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveExact(afterPic);
+    assert.deepEqual(
+      (await inkDirFiles(frame)).filter((p) => p.endsWith(".png")),
+      pngs,
+    );
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveExact("start before");
+    assert.deepEqual(
+      (await inkDirFiles(frame)).filter((p) => p.endsWith(".png")),
+      pngs,
+    );
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveExact("start");
+    assert.deepEqual(
+      (await inkDirFiles(frame)).filter((p) => p.endsWith(".png")),
+      pngs,
+    );
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await settle(frame);
+    await saveExact("start before");
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await settle(frame);
+    await saveExact(afterPic);
+    await page.keyboard.press("ControlOrMeta+Shift+z");
+    await settle(frame);
+    await saveExact(afterThird);
+    assert.deepEqual(
+      (await inkDirFiles(frame)).filter((p) => p.endsWith(".png")),
+      pngs,
+    );
+    const reopened = await load();
+    await settle(reopened);
+    assert.equal((await pages(reopened))[file], afterThird);
+    assert.deepEqual(
+      (await inkDirFiles(reopened)).filter((p) => p.endsWith(".png")),
+      pngs,
+    );
+  },
+);
 
-runCase("Undo 3x end state survives save and reload with png kept", "start", async ({ page, frame, load, canvas, saveExact, saveUntil }) => {
-  const [row] = await allLines(page, canvas);
-  await page.mouse.click(row.end, row.y);
-  await settle(frame);
-  await page.keyboard.type(" before");
-  await saveExact("start before");
-  await writeGreenPngToClipboard(page);
-  await page.keyboard.press("ControlOrMeta+v");
-  await saveUntil((b) => b.includes("start before") && /!\[[^\]]*\]\([^)]+\)/.test(b));
-  const pngs = (await inkDirFiles(frame)).filter((p) => p.endsWith(".png"));
-  assert.equal(pngs.length, 1);
-  const pic = await findGreenPicture(page, canvas);
-  assert.ok(pic);
-  await page.mouse.click(pic.x, pic.bottom + 14);
-  await page.keyboard.type("after");
-  await settle(frame);
-  await saveUntil((b) => b.endsWith("\n\nafter"));
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await saveExact("start");
-  const reopened = await load();
-  await settle(reopened);
-  assert.equal((await pages(reopened))[file], "start");
-  assert.deepEqual((await inkDirFiles(reopened)).filter((p) => p.endsWith(".png")), pngs);
-});
+runCase(
+  "Undo 3x end state survives save and reload with png kept",
+  "start",
+  async ({ page, frame, load, canvas, saveExact, saveUntil }) => {
+    const [row] = await allLines(page, canvas);
+    await page.mouse.click(row.end, row.y);
+    await settle(frame);
+    await page.keyboard.type(" before");
+    await saveExact("start before");
+    await writeGreenPngToClipboard(page);
+    await page.keyboard.press("ControlOrMeta+v");
+    await saveUntil(
+      (b) => b.includes("start before") && /!\[[^\]]*\]\([^)]+\)/.test(b),
+    );
+    const pngs = (await inkDirFiles(frame)).filter((p) => p.endsWith(".png"));
+    assert.equal(pngs.length, 1);
+    const pic = await findGreenPicture(page, canvas);
+    assert.ok(pic);
+    await page.mouse.click(pic.x, pic.bottom + 14);
+    await page.keyboard.type("after");
+    await settle(frame);
+    await saveUntil((b) => b.endsWith("\n\nafter"));
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveExact("start");
+    const reopened = await load();
+    await settle(reopened);
+    assert.equal((await pages(reopened))[file], "start");
+    assert.deepEqual(
+      (await inkDirFiles(reopened)).filter((p) => p.endsWith(".png")),
+      pngs,
+    );
+  },
+);
 
-runCase("unreadable picture paste creates no Undo step", "start", async ({ page, frame, canvas, saveExact }) => {
-  const [row] = await allLines(page, canvas);
-  await page.mouse.click(row.end, row.y);
-  await settle(frame);
-  await page.keyboard.type(" kept");
-  await saveExact("start kept");
-  await frame.evaluate(() => {
-    const bad = new Blob([new Uint8Array([1, 2, 3, 4, 5])], { type: "image/png" });
-    Object.defineProperty(navigator, "clipboard", {
-      configurable: true,
-      value: {
-        read: async () => [{ types: ["image/png"], getType: async () => bad }],
-        readText: async () => "",
-      },
+runCase(
+  "unreadable picture paste creates no Undo step",
+  "start",
+  async ({ page, frame, canvas, saveExact }) => {
+    const [row] = await allLines(page, canvas);
+    await page.mouse.click(row.end, row.y);
+    await settle(frame);
+    await page.keyboard.type(" kept");
+    await saveExact("start kept");
+    await frame.evaluate(() => {
+      const bad = new Blob([new Uint8Array([1, 2, 3, 4, 5])], {
+        type: "image/png",
+      });
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          read: async () => [
+            { types: ["image/png"], getType: async () => bad },
+          ],
+          readText: async () => "",
+        },
+      });
     });
-  });
-  await page.keyboard.press("ControlOrMeta+v");
-  await settle(frame);
-  // fixed-sleep-ok: verify unreadable clipboard image creates no insert or Undo step
-  await delay(250);
-  await saveExact("start kept");
-  assert.equal((await inkDirFiles(frame)).filter((p) => p.endsWith(".png")).length, 0);
-  await page.keyboard.press("ControlOrMeta+z");
-  await settle(frame);
-  await saveExact("start");
-});
+    await page.keyboard.press("ControlOrMeta+v");
+    await settle(frame);
+    // fixed-sleep-ok: verify unreadable clipboard image creates no insert or Undo step
+    await delay(250);
+    await saveExact("start kept");
+    assert.equal(
+      (await inkDirFiles(frame)).filter((p) => p.endsWith(".png")).length,
+      0,
+    );
+    await page.keyboard.press("ControlOrMeta+z");
+    await settle(frame);
+    await saveExact("start");
+  },
+);
