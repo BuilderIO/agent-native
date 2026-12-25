@@ -131,3 +131,11 @@ export const drawdbSchema: StudyClip = {
   height: 800,
   alt: "drawDB with its built-in twelve-table database schema. The hosts table card is dragged down and left while its relationship lines redraw live, then dragged back to its starting spot.",
 };
+
+export const superProductivityTasks: StudyClip = {
+  src: "/store-preview/apps/super-productivity-clip.mp4?v=333589501d",
+  poster: "/store-preview/apps/super-productivity-clip.webp?v=8efe7e8306",
+  width: 1280,
+  height: 800,
+  alt: "Today’s list in Super Productivity with three made-up tasks. The pointer checks off the first task so it moves into Completed Tasks, then unchecks it so it returns to Today.",
+};

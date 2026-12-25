@@ -36,11 +36,6 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     width: 1920,
     height: 1200,
   },
-  "super-productivity": {
-    src: "/store-preview/apps/super-productivity-2.webp",
-    width: 2880,
-    height: 1800,
-  },
   zen: {
     src: "/store-preview/apps/zen.webp",
     width: 2176,

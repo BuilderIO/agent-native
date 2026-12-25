@@ -13,6 +13,7 @@ export const superProductivity: AppGuide = {
   choice: "A free, open-source to‑do list with a timer",
   reason:
     "Super Productivity suits people who overfill their days. **Give each task a time estimate and the planner adds them up.**",
+  opensWithClip: true,
   slides: [],
   verdict: {
     intro:

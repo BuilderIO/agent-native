@@ -8,6 +8,7 @@ import {
   solidcraftPlate,
   stackeditNotes,
   squooshColors,
+  superProductivityTasks,
   wordcraftReport,
 } from "./guides/clips";
 import type { AppGuide, GuideWindow } from "./guides/types";
@@ -91,6 +92,7 @@ const clips: Record<string, AppClip> = {
     alt: "SoundCraft audio editor with six waveform tracks playing; the playhead moves across the tracks and returns to the beginning. Cropped.",
   },
   squoosh: squooshColors,
+  "super-productivity": superProductivityTasks,
   stackedit: stackeditNotes,
   vectorcraft: {
     src: "/store-preview/apps/vectorcraft-clip.mp4?v=8b81ab9565",

@@ -1064,6 +1064,19 @@ credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
 });
 
 for (const file of [
+  "/store-preview/apps/super-productivity-clip.mp4",
+  "/store-preview/apps/super-productivity-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Super Productivity",
+    href: "https://github.com/super-productivity/super-productivity",
+    suffix:
+      " (MIT) with made-up tasks. We added the pointer and sped up the clip a little.",
+  });
+}
+
+for (const file of [
   "/store-preview/apps/stackedit-clip.mp4",
   "/store-preview/apps/stackedit-clip.webp",
 ]) {
