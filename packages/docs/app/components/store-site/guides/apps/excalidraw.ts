@@ -205,12 +205,7 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes - the arrows stay attached.** In the clip, a made-up launch plan’s Build box is dragged to the right and back, and its arrows stay attached.",
-          ],
-        },
-        {
-          text: [
-            "**Falls short:** This covers moving a box on the board. Whether an exported PNG or SVG reopens for editing wasn’t checked, so send the drawing file itself to a teammate who needs to change it.",
+            "Yes. **Drag a box and its arrows follow.** In this made-up launch plan, we moved the Build box to the right and back, and its arrows stayed attached the whole way.",
           ],
         },
       ],
