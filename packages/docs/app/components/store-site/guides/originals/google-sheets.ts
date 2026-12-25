@@ -14,7 +14,7 @@ export const googleSheets: OriginalGuide = {
       kind: "images",
       id: "gridcraft-formulas",
       heading: "Will a price lookup give the same answer?",
-      body: "**GridCraft for Mac and Excel found the same monitor arm price with XLOOKUP.** That example covers a small price list. It doesn’t establish that a whole Google Sheets workbook will transfer or that the web edition behaves identically.",
+      body: "**GridCraft for Mac and Excel found the same monitor arm price with XLOOKUP.** We tried it on a small price list in the Mac app, so check a copy of your own sheet before you move.",
       images: [
         {
           label: "GridCraft, Mac app",
@@ -32,15 +32,10 @@ export const googleSheets: OriginalGuide = {
         },
       ],
       credit: [
-        "Sources: ",
+        "Source: ",
         {
           text: "GridCraft’s list of functions",
           href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
-        },
-        " and ",
-        {
-          text: "the report on European numbers and dates",
-          href: "https://github.com/storytold/gridcraft/issues/889",
         },
         ".",
       ],

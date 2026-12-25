@@ -38,22 +38,5 @@ export const dropbox: OriginalGuide = {
     "Dropbox lists 2 GB free with Basic. For one person, Plus includes 2 TB at the regular US price of $11.99 a month or $9.99 a month billed yearly. Checked in December 2026.",
   choices: [],
   guideLink: "Best Dropbox alternatives",
-  studies: [
-    {
-      kind: "images",
-      id: "syncthing-receive",
-      heading: "Will a local draft go back to the other computer?",
-      body: "**A receive-only folder keeps local changes from travelling back.** We added a draft on Laptop. Syncthing showed a local addition there, and the draft was still absent from Studio eleven seconds later.",
-      images: [
-        {
-          label: "Syncthing",
-          src: "/store-preview/guides/dropbox/syncthing-dec23-receive-only.png",
-          width: 1110,
-          height: 946,
-          alt: "Earth from Above in Receive Only mode with one local addition and Studio Mac listed as the other device",
-        },
-      ],
-      credit: ["Our two test computers, Studio and Laptop."],
-    },
-  ],
+  studies: [],
 };

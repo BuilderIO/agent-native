@@ -51,7 +51,7 @@ export const claudeCode: OriginalGuide = {
       kind: "images",
       id: "opencode-review",
       heading: "Can you undo every change in a large edit?",
-      body: "**Commit before handing over a large edit.** OpenCode says its undo needs Git and skips ignored files and new files over 2 MB. Anthropic says Claude Code can miss changes made only by shell commands and most edits by helper agents. The scripted comparison of editing 40 files, reading 200 and searching for 100 phrases measures time alone.",
+      body: "**Commit before handing over a large edit.** OpenCode says its undo needs Git and skips ignored files and new files over 2 MB. Anthropic says Claude Code can miss changes made only by shell commands and most edits by helper agents.",
       images: [
         {
           label: "OpenCode",
