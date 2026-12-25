@@ -119,9 +119,6 @@ export const audacity: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
-      ],
     },
     {
       kind: "images",
