@@ -164,9 +164,12 @@ export function InterfaceGallery({
         ) : (
           slide.source &&
           !slide.credit && (
-            <span className="sr-only">
-              <a href={slide.source}>{publisherScreenshot}</a>
-            </span>
+            <>
+              {" "}
+              <a className="underline! underline-offset-4" href={slide.source}>
+                {publisherScreenshot}
+              </a>
+            </>
           )
         )}
       </figcaption>
