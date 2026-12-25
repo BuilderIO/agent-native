@@ -1,8 +1,14 @@
 import { existsSync, realpathSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-import { install, openApp, shortcut } from "./apps.ts";
+import {
+  cargoTools,
+  install,
+  openApp,
+  requireCargo,
+  shortcut,
+} from "./apps.ts";
 import {
   catalog,
   type Catalog,
@@ -181,6 +187,9 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
+    const cargoEnv = v.plan
+      ? undefined
+      : requireCargo(command, repo ? dirname(resolve(repo)) : dir);
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (reason)
       console.error(
@@ -203,6 +212,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       ),
       !!v.plan,
       !!v.foreground,
+      cargoEnv,
     );
   }
   if (action === "skills") {
@@ -212,6 +222,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "install") {
     count(1);
+    if (!first.includes("/")) requireCargo(first, dir);
     return install(
       first,
       first.includes("/") || nativeApps.some((a) => a.id === first)
@@ -495,6 +506,7 @@ async function launchMod(
   interactive: boolean,
   plan = false,
   foreground = false,
+  cargoEnv?: NodeJS.ProcessEnv,
 ) {
   const requested = name === "t3-code" ? "t3" : name;
   check(
@@ -594,6 +606,7 @@ async function launchMod(
       repo: target.repo,
       mod: summary(mod),
       installed: !!receipt,
+      warning: cargoTools(id, repo ? dirname(resolve(repo)) : dir)?.warning,
       root: current?.root,
       custom,
       next,
@@ -626,7 +639,7 @@ async function launchMod(
   );
   remember?.();
   return {
-    ...(await openApp(app, foreground, status.commit, !custom)),
+    ...(await openApp(app, foreground, status.commit, !custom, cargoEnv)),
     root: app.root,
     branch: status.branch,
     mod: mod.manifest.id,
