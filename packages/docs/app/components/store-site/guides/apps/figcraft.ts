@@ -29,7 +29,7 @@ export const figcraft: AppGuide = {
     ],
     bad: [
       "**A Figma copy can lose part of the design.** Icons can disappear, and FigCraft says its Figma export leaves out comments, measurements, developer notes and pattern fills.",
-      "**Don’t plan on designing together live in the edition Get installs.** FigCraft says its web edition can’t host a session, and the Agent-Native version blocks outside servers.",
+      "**Don’t plan on designing together live in the Agent-Native web edition.** FigCraft says its web edition can’t host a session, and the Agent-Native version blocks outside servers.",
       "**Figma’s plugins won’t run.** Before switching, check how you’d handle the jobs you use them for.",
     ],
   },
@@ -39,12 +39,12 @@ export const figcraft: AppGuide = {
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
   slides: [clipSlide(figcraftRadius)],
   headline: "How does FigCraft feel next to Figma?",
-  body: "**Working together means sending files.** In the edition Get installs, there’s no shared canvas that everyone has open, so agree on who has the current copy.",
+  body: "**Working together means sending files.** In the Agent-Native web edition, there’s no shared canvas that everyone has open, so agree on who has the current copy.",
   result: "A shared component library isn’t an option there either.",
   snag: "FigCraft is still an alpha. Keep backups of anything a client is waiting for.",
   comparison: "Features",
   tradeoff:
-    "**FigCraft covers drawing, components and layout, but not every Dev Mode tool.** Its AI assistant needs the desktop app, so the edition Get installs doesn’t have it.",
+    "**FigCraft covers drawing, components and layout, but not every Dev Mode tool.** Its AI assistant needs the desktop app, so the Agent-Native web edition doesn’t have it.",
   notes: {
     prototypes:
       "FigCraft’s guide describes linking screens and playing a prototype. The exported version leaves out scrolling and overlays.",

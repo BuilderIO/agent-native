@@ -58,7 +58,7 @@ export const mail: AppGuide = {
         {
           app: "Gmail account",
           cells: [
-            { status: "verified", text: "Works, per our listing" },
+            { status: "unknown", text: "Listed, not tested" },
             "Our listing says you can use the Gmail account you already have. You can keep using Gmail beside it.",
           ],
         },
