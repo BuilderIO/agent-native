@@ -1,6 +1,7 @@
 // Git takes a mod out at the first place that looks right. After a person moved or copied
-// code, that can be their own. So a file they edited only changes where a whole block still
-// reads exactly as the mod left it, once. In every other case nothing changes.
+// code, that can be their own. So a file they edited only changes where a whole block of code
+// still reads exactly as the mod left it, and nothing else in the file reads the same. In
+// every other case nothing changes.
 
 type Repo = { indexed(args: string[], input?: string): Promise<string> };
 type Lines = readonly string[];
@@ -57,9 +58,140 @@ const isImport = (line: string) =>
     line,
   );
 
+/** A statement on one line of its own. */
+const isStatement = (line: string) =>
+  isOuter(line) && !closes(line) && /^[\w@#].*;\s*$/.test(line);
+
+/**
+ * Which lines start outside every bracket, comment and text, so code there is really code.
+ * After something this can't read, no line counts.
+ */
+function outerLines(path: string, text: string) {
+  const rust = path.endsWith(".rs");
+  const css = /css$|less$/.test(path);
+  const script = /\.[cm]?[jt]sx?$/.test(path);
+  const outer = [true];
+  // What is open: brackets, and "`" for a template around the code in its ${}.
+  const open: string[] = [];
+  let at = 0;
+  let code = "";
+  const skip = (to: number) => {
+    const end = to < 0 ? text.length : to;
+    for (; at < end; at++) if (text[at] === "\n") outer.push(false);
+    return to >= 0;
+  };
+  const template = () => {
+    while (at < text.length) {
+      if (text[at] === "\\" && text[at + 1] !== "\n") at += 2;
+      else if (text[at] === "`") return void at++;
+      else if (script && text.startsWith("${", at)) {
+        at += 2;
+        return void open.push("`");
+      } else skip(at + 1);
+    }
+    open.push("");
+  };
+  while (at < text.length) {
+    const char = text[at] ?? "";
+    const next = text[at + 1];
+    if (char === "\n") {
+      outer.push(!open.length);
+      at++;
+      continue;
+    }
+    if (/\s/.test(char)) {
+      at++;
+      continue;
+    }
+    if (char === "/" && next === "*") {
+      let end = text.indexOf("*/", at + 2);
+      // Rust comments can hold others.
+      for (let from = at + 2; rust && end >= 0; ) {
+        const inner = text.slice(from, end).indexOf("/*");
+        if (inner < 0) break;
+        from += inner + 2;
+        end = text.indexOf("*/", end + 2);
+      }
+      if (!skip(end < 0 ? end : end + 2)) open.push("");
+      continue;
+    }
+    if (char === "/" && next === "/" && !css) {
+      const end = text.indexOf("\n", at);
+      at = end < 0 ? text.length : end;
+      continue;
+    }
+    const raw = rust && /^b?r(#*)"/.exec(text.slice(at, at + 20));
+    if (raw && !/\w/.test(text[at - 1] ?? "")) {
+      const end = text.indexOf('"' + raw[1], at + raw[0].length);
+      if (!skip(end < 0 ? end : end + 1 + (raw[1]?.length ?? 0))) open.push("");
+      code = '"';
+      continue;
+    }
+    if (text.startsWith('"""', at)) {
+      const end = text.indexOf('"""', at + 3);
+      if (!skip(end < 0 ? end : end + 3)) open.push("");
+      code = '"';
+      continue;
+    }
+    if (char === "`" && !rust && !css) {
+      at++;
+      template();
+      code = '"';
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      let end = at + 1;
+      while (end < text.length && text[end] !== char) {
+        if (text[end] === "\n" && !(rust && char === '"')) break;
+        end += text[end] === "\\" ? 2 : 1;
+      }
+      const closed = text[end] === char;
+      // In Rust, 'a is a lifetime unless one character and a quote follow.
+      const quoted =
+        rust && char === "'"
+          ? /^'(?:\\.[^']*|[^\\'\n]{1,2})'/.exec(text.slice(at, at + 14))?.[0]
+              .length
+          : closed && end + 1 - at;
+      if (quoted) skip(at + quoted);
+      else if (rust && char === '"') {
+        skip(-1);
+        open.push("");
+      } else at++;
+      code = '"';
+      continue;
+    }
+    if (char === "/" && script && /[(,=:[!&|?{};\n>]|^$/.test(code)) {
+      const found = /^\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\//.exec(
+        text.slice(at, at + 2000),
+      );
+      if (found) {
+        at += found[0].length;
+        code = '"';
+        continue;
+      }
+    }
+    if (/[([{]/.test(char)) open.push(char);
+    else if (/[)\]}]/.test(char)) {
+      const from = open.pop();
+      if (char === "}" && from === "`") {
+        at++;
+        template();
+        code = '"';
+        continue;
+      }
+      // Something was read wrong. Stop trusting the rest.
+      if (from !== { ")": "(", "]": "[", "}": "{" }[char]) open.push("", "");
+    }
+    code = char;
+    at++;
+  }
+  return outer;
+}
+
 /** Where the block that starts at this line ends, if it is a clear one. */
 function blockEnd(lines: Lines, start: number) {
   const first = lines[start] ?? "";
+  if (isStatement(first)) return start + 1;
   if (!isOuter(first) || closes(first) || !opens(first) || !/\w/.test(first))
     return;
   for (let at = start + 1; at < lines.length; at++) {
@@ -84,24 +216,23 @@ function blockAround(lines: Lines, at: number, end: number) {
   return { start, stop };
 }
 
-/** Lines that mean the same wherever they are: imports, and blocks that are all there. */
-function standsAlone(lines: Lines) {
-  let found = false;
+/** The imports and whole blocks these lines are made of, if they are nothing else. */
+function partsOf(lines: Lines) {
+  const parts: Lines[] = [];
   for (let at = 0; at < lines.length; ) {
     const line = lines[at] ?? "";
     if (!line.trim() || /^(?:\/\/|#\[.*\]$)/.test(line)) at++;
     else if (line.startsWith("/*")) {
-      const end = lines.findIndex((text, i) => i >= at && text.includes("*/"));
-      if (end < 0) return false;
-      at = end + 1;
+      while (at < lines.length && !lines[at]?.includes("*/")) at++;
+      if (at++ === lines.length) return;
     } else {
       const end = isImport(line) ? at + 1 : blockEnd(lines, at);
-      if (end === undefined) return false;
-      found = true;
+      if (end === undefined) return;
+      parts.push(lines.slice(at, end));
       at = end;
     }
   }
-  return found;
+  return parts.length ? parts : undefined;
 }
 
 /** The whole blocks one change of a file touches. Undefined when some of it isn't in one. */
@@ -109,6 +240,7 @@ function blocksOf(path: string, before: string, after: string, edits: string) {
   if (!hasBlocks.test(path)) return;
   const from = before.split("\n");
   const to = after.split("\n");
+  const outside = outerLines(path, before);
   const ranges: { start: number; stop: number; at: number; end: number }[] = [];
   for (const [, a, aCount = "1", b, bCount = "1"] of edits.matchAll(
     /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm,
@@ -123,11 +255,12 @@ function blocksOf(path: string, before: string, after: string, edits: string) {
       at--;
     }
     const alone =
-      standsAlone(from.slice(start, stop)) &&
-      (at === end || standsAlone(to.slice(at, end)));
+      outside[start] &&
+      partsOf(from.slice(start, stop)) &&
+      (at === end || partsOf(to.slice(at, end)));
     if (!alone) {
       const block = blockAround(from, start, stop);
-      if (!block) return;
+      if (!block || !outside[block.start]) return;
       at -= start - block.start;
       end += block.stop - stop;
       ({ start, stop } = block);
@@ -170,18 +303,55 @@ export async function changesBetween(repo: Repo, from: string, to: string) {
   return changes;
 }
 
-/** The text with every block replaced, if each one is there exactly once. */
-function withBlocks(text: string, blocks: NonNullable<FileChange["blocks"]>) {
-  let lines = text.split("\n");
+/** A line without its indentation or the marks of a comment around it. */
+const bare = (line: string) =>
+  line.replace(/^\s*(?:(?:\/\/+[!/]?|\/?\*+|#)\s*)?/, "").trimEnd();
+
+/** How often these lines are in the text, also as a part of a comment, a text or a function. */
+function copiesOf(lines: Lines, wanted: Lines) {
+  const last = wanted.length - 1;
+  const text = wanted.map(bare);
+  return lines.filter((_, at) =>
+    text.every((part, i) => {
+      const line = lines[at + i];
+      if (line === undefined) return false;
+      if (i > 0 && i < last) return line === part;
+      if (!last) return line.includes(part);
+      return i ? line.startsWith(part) : line.endsWith(part);
+    }),
+  ).length;
+}
+
+/** The text with every block replaced, if each one is there exactly once, as code. */
+function withBlocks(
+  path: string,
+  text: string,
+  blocks: NonNullable<FileChange["blocks"]>,
+) {
+  const lines = text.split("\n");
+  const outside = outerLines(path, text);
+  const everywhere = lines.map(bare);
+  const found: { at: number; stop: number; after: Lines }[] = [];
   for (const { before, after } of blocks) {
-    const found = lines.flatMap((_, at) =>
-      before.every((line, i) => lines[at + i] === line) ? [at] : [],
+    const at = lines.findIndex((_, i) =>
+      before.every((line, n) => lines[i + n] === line),
     );
-    const [at] = found;
-    if (at === undefined || found.length > 1) return;
-    lines = lines.toSpliced(at, before.length, ...after);
+    if (at < 0 || !outside[at]) return;
+    if (
+      (partsOf(before) ?? [before]).some((p) => copiesOf(everywhere, p) !== 1)
+    )
+      return;
+    found.push({ at, stop: at + before.length, after });
   }
-  return lines.join("\n");
+  found.sort((a, b) => a.at - b.at);
+  const result: Lines[] = [];
+  let from = 0;
+  for (const { at, stop, after } of found) {
+    if (at < from) return;
+    result.push(lines.slice(from, at), after);
+    from = stop;
+  }
+  return [...result, lines.slice(from)].flat().join("\n");
 }
 
 /**
@@ -207,7 +377,7 @@ export async function doesOnly(
     if (now === before && next === after) continue;
     if (!blocks || !now || !next || now.split(" ")[0] !== next.split(" ")[0])
       return false;
-    const expected = withBlocks(await textOf(repo, now), blocks);
+    const expected = withBlocks(path, await textOf(repo, now), blocks);
     if (expected !== (await textOf(repo, next))) return false;
   }
   return true;
