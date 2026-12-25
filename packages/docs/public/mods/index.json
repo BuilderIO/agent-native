@@ -267,7 +267,12 @@
       "name": "LightCraft",
       "repo": "storytold/lightcraft",
       "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-export-memory.patch",
+          "digest": "f721583d6a7a44d55ec4fbb329e5c51bc1671f50615856cb861a7cff09c74d39"
+        }
+      ]
     },
     {
       "id": "pdfcraft",
