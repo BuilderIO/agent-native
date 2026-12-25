@@ -194,6 +194,68 @@ describe("rebaseBodyEdit", () => {
       "A\nDone\nC\nDone",
     );
   });
+
+  describe("inside container blocks (toggles and tables)", () => {
+    const toggle = [
+      "<details open>",
+      "<summary>Notes</summary>",
+      "\tAlpha paragraph.",
+      "\tBravo paragraph.",
+      "\tCharlie paragraph.",
+      "\tDelta paragraph.",
+      "</details>",
+    ].join("\n");
+
+    it("rebases an agent edit in one paragraph of a toggle while a tab types in another paragraph", () => {
+      const candidate = toggle.replace(
+        "Delta paragraph.",
+        "Delta paragraph edited by agent.",
+      );
+      const current = toggle.replace(
+        "Alpha paragraph.",
+        "Alpha paragraph. A1 A2",
+      );
+      const start = toggle.indexOf("Delta paragraph.");
+      const result = rebaseBodyEdit(toggle, candidate, current, [
+        { start, end: start + "Delta paragraph.".length },
+      ]);
+      expect(result).toContain("Alpha paragraph. A1 A2");
+      expect(result).toContain("Delta paragraph edited by agent.");
+    });
+
+    it("refuses when both writers edit the same paragraph inside a toggle", () => {
+      const candidate = toggle.replace("Alpha paragraph.", "Alpha agent.");
+      const current = toggle.replace("Alpha paragraph.", "Alpha tab.");
+      const start = toggle.indexOf("Alpha paragraph.");
+      expect(
+        rebaseBodyEdit(toggle, candidate, current, [
+          { start, end: start + "Alpha paragraph.".length },
+        ]),
+      ).toBeNull();
+    });
+
+    it("rebases edits in different table cells and refuses edits in the same cell", () => {
+      const table = [
+        "<table>",
+        "<tr><td>A1</td><td>B1</td></tr>",
+        "<tr><td>A2</td><td>B2</td></tr>",
+        "</table>",
+      ].join("\n");
+      const cand = table.replace("B2", "B2_agent");
+      const curr = table.replace("A1", "A1_tab");
+      const start = table.indexOf("B2");
+      const merged = rebaseBodyEdit(table, cand, curr, [
+        { start, end: start + 2 },
+      ]);
+      expect(merged).toContain("A1_tab");
+      expect(merged).toContain("B2_agent");
+
+      const sameCellCurr = table.replace("B2", "B2_tab");
+      expect(
+        rebaseBodyEdit(table, cand, sameCellCurr, [{ start, end: start + 2 }]),
+      ).toBeNull();
+    });
+  });
 });
 
 describe("revertBodyEdit", () => {

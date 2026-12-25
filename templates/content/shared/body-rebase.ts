@@ -224,8 +224,8 @@ function blockCounts(
   return counts;
 }
 
-function itemAt<T>(items: readonly T[], index: number): T | undefined {
-  return items[index];
+function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
+  return index >= 0 && index < items.length ? items[index] : undefined;
 }
 
 function placedOnce(
@@ -295,6 +295,219 @@ function hunkBlocks(
  * A change both made at the same place is taken once, unless it could slide,
  * since they may have made it at different places.
  */
+const CONTAINER_BLOCK_TYPES = new Set([
+  "notionToggle",
+  "notionCallout",
+  "blockquote",
+  "bulletList",
+  "orderedList",
+  "taskList",
+  "listItem",
+  "taskItem",
+  "columnList",
+  "column",
+  "table",
+  "tableRow",
+  "tableCell",
+  "tableHeader",
+]);
+
+function isRebaseableContainer(node: PMNode | undefined): node is PMNode & {
+  content: PMNode[];
+} {
+  return (
+    node !== undefined &&
+    CONTAINER_BLOCK_TYPES.has(node.type) &&
+    Array.isArray(node.content) &&
+    node.content.length > 0
+  );
+}
+
+function sameContainerShell(a: PMNode, b: PMNode): boolean {
+  return (
+    a.type === b.type &&
+    JSON.stringify(a.attrs ?? null) === JSON.stringify(b.attrs ?? null)
+  );
+}
+
+function rebaseContainerChildren(
+  baseBlocks: readonly PMNode[],
+  candidateBlocks: readonly PMNode[],
+  currentBlocks: readonly PMNode[],
+  probeBlocks?: readonly PMNode[],
+): PMNode[] | null {
+  const baseKeys = baseBlocks.map((block) => JSON.stringify(block));
+  const currentKeys = currentBlocks.map((block) => JSON.stringify(block));
+  const codes = new Map<string, string>();
+  const edit = blockHunks(
+    baseKeys,
+    candidateBlocks.map((block) => JSON.stringify(block)),
+    candidateBlocks,
+    codes,
+  );
+  const others = blockHunks(baseKeys, currentKeys, currentBlocks, codes);
+  if (!edit || !others) return null;
+  if (!edit.length) return [...currentBlocks];
+  const counts = blockCounts(baseKeys, currentKeys);
+  if (!edit.every((hunk) => placedOnce(hunk, baseKeys, counts))) return null;
+  const editRanges = edit.map((hunk) => slidRange(baseKeys, hunk));
+  const otherRanges = others.map((hunk) => slidRange(baseKeys, hunk));
+  const shared = sharedHunks(edit, editRanges, others);
+
+  // Pair 1-to-1 overlapping edits on the same container block so edits inside
+  // different child blocks (e.g., two paragraphs in one <details> toggle)
+  // rebase cleanly while overlapping child edits still refuse.
+  const recursiveMerges = new Map<
+    number,
+    { editHunk: BlockHunk; otherHunk: BlockHunk; merged: PMNode }
+  >();
+  const resolvedEdit = new Set<BlockHunk>();
+  const resolvedOther = new Set<BlockHunk>();
+  for (let index = 0; index < edit.length; index += 1) {
+    const eHunk = itemAt(edit, index);
+    const eRange = itemAt(editRanges, index);
+    if (eHunk === undefined || eRange === undefined || shared.has(eHunk)) {
+      continue;
+    }
+    const overlappingOthers = others.filter((oHunk, oIdx) => {
+      const oRange = itemAt(otherRanges, oIdx);
+      return (
+        oRange !== undefined &&
+        !shared.has(oHunk) &&
+        rangesOverlap(eRange, oRange)
+      );
+    });
+    if (overlappingOthers.length !== 1) continue;
+    const oHunk = itemAt(overlappingOthers, 0);
+    if (
+      oHunk === undefined ||
+      eHunk.to - eHunk.from !== 1 ||
+      eHunk.insert.length !== 1 ||
+      oHunk.from !== eHunk.from ||
+      oHunk.to !== eHunk.to ||
+      oHunk.insert.length !== 1
+    ) {
+      continue;
+    }
+    const baseBlock = itemAt(baseBlocks, eHunk.from);
+    const candBlock = itemAt(eHunk.insert, 0);
+    const currBlock = itemAt(oHunk.insert, 0);
+    if (
+      !isRebaseableContainer(baseBlock) ||
+      !isRebaseableContainer(candBlock) ||
+      !isRebaseableContainer(currBlock) ||
+      !sameContainerShell(baseBlock, candBlock) ||
+      !sameContainerShell(baseBlock, currBlock)
+    ) {
+      continue;
+    }
+    let probeBlock: PMNode[] | undefined;
+    if (probeBlocks) {
+      if (probeBlocks.length !== baseBlocks.length) return null;
+      const probeNode = itemAt(probeBlocks, eHunk.from);
+      if (
+        probeNode === undefined ||
+        !sameContainerShell(baseBlock, probeNode) ||
+        !Array.isArray(probeNode.content)
+      ) {
+        return null;
+      }
+      probeBlock = probeNode.content;
+    }
+    const mergedKids = rebaseContainerChildren(
+      baseBlock.content,
+      candBlock.content,
+      currBlock.content,
+      probeBlock,
+    );
+    if (!mergedKids) return null;
+    recursiveMerges.set(eHunk.from, {
+      editHunk: eHunk,
+      otherHunk: oHunk,
+      merged: { ...baseBlock, content: mergedKids },
+    });
+    resolvedEdit.add(eHunk);
+    resolvedOther.add(oHunk);
+  }
+
+  const editSkip = new Set([...shared, ...resolvedEdit]);
+  const otherSkip = new Set([...shared, ...resolvedOther]);
+  const editBlocks = hunkBlocks(edit, baseKeys, counts, resolvedEdit);
+  const otherBlocks = hunkBlocks(others, baseKeys, counts, resolvedOther);
+  for (const key of hunkBlocks(edit, baseKeys, counts, editSkip))
+    if (otherBlocks.has(key)) return null;
+  for (const key of hunkBlocks(others, baseKeys, counts, otherSkip))
+    if (editBlocks.has(key)) return null;
+  for (let index = 0; index < edit.length; index += 1) {
+    const eHunk = itemAt(edit, index);
+    const eRange = itemAt(editRanges, index);
+    if (
+      eHunk === undefined ||
+      eRange === undefined ||
+      resolvedEdit.has(eHunk)
+    ) {
+      continue;
+    }
+    for (let other = 0; other < others.length; other += 1) {
+      const oHunk = itemAt(others, other);
+      const oRange = itemAt(otherRanges, other);
+      if (
+        oHunk === undefined ||
+        oRange === undefined ||
+        resolvedOther.has(oHunk)
+      ) {
+        continue;
+      }
+      if (shared.has(eHunk) && sameHunk(eHunk, oHunk)) continue;
+      if (rangesOverlap(eRange, oRange)) return null;
+    }
+  }
+  if (probeBlocks) {
+    const touched = blockHunks(
+      baseKeys,
+      probeBlocks.map((block) => JSON.stringify(block)),
+      probeBlocks,
+      codes,
+    );
+    if (!touched) return null;
+    const touchedRanges = touched.map((hunk) => ({
+      from: hunk.from,
+      to: hunk.to,
+      insertion: hunk.from === hunk.to,
+    }));
+    const othersTouch = others.some((other, index) => {
+      const oRange = itemAt(otherRanges, index);
+      if (
+        oRange === undefined ||
+        shared.has(other) ||
+        resolvedOther.has(other)
+      ) {
+        return false;
+      }
+      return touchedRanges.some((range) => rangesOverlap(range, oRange));
+    });
+    if (othersTouch) return null;
+  }
+
+  const merged = [...baseBlocks];
+  const toApply: BlockHunk[] = [
+    ...edit.filter((h) => !resolvedEdit.has(h)),
+    ...others.filter((h) => !shared.has(h) && !resolvedOther.has(h)),
+    ...[...recursiveMerges.entries()].map(([pos, { merged: node }]) => ({
+      from: pos,
+      to: pos + 1,
+      insert: [node],
+      keys: [JSON.stringify(node)],
+    })),
+  ];
+  for (const hunk of toApply.sort(
+    (left, right) => right.from - left.from || right.to - left.to,
+  )) {
+    merged.splice(hunk.from, hunk.to - hunk.from, ...hunk.insert);
+  }
+  return merged;
+}
+
 export function rebaseBodyEdit(
   base: string,
   candidate: string,
@@ -321,6 +534,65 @@ export function rebaseBodyEdit(
   const editRanges = edit.map((hunk) => slidRange(baseKeys, hunk));
   const otherRanges = others.map((hunk) => slidRange(baseKeys, hunk));
   const shared = sharedHunks(edit, editRanges, others);
+
+  let probeBlocks: PMNode[] | undefined;
+  if (authored.length) {
+    let word = "authoredrange";
+    while (base.includes(word)) word += "x";
+    let probe = base;
+    for (const range of [...authored].sort(
+      (left, right) => right.start - left.start,
+    )) {
+      probe = probe.slice(0, range.start) + word + probe.slice(range.end);
+    }
+    probeBlocks = nfmToDoc(probe).content;
+  }
+
+  // If any top-level edit/other overlap sits on the exact same container block,
+  // delegate to recursive container rebase (checking authored child ranges too).
+  const hasContainerOverlap = edit.some((eHunk, index) => {
+    const eRange = itemAt(editRanges, index);
+    if (eRange === undefined || shared.has(eHunk)) return false;
+    return others.some((oHunk, oIdx) => {
+      const oRange = itemAt(otherRanges, oIdx);
+      if (oRange === undefined || shared.has(oHunk)) return false;
+      if (!rangesOverlap(eRange, oRange)) return false;
+      if (
+        eHunk.to - eHunk.from !== 1 ||
+        eHunk.insert.length !== 1 ||
+        oHunk.from !== eHunk.from ||
+        oHunk.to !== eHunk.to ||
+        oHunk.insert.length !== 1
+      ) {
+        return false;
+      }
+      const b = itemAt(baseBlocks, eHunk.from);
+      const c = itemAt(eHunk.insert, 0);
+      const u = itemAt(oHunk.insert, 0);
+      return (
+        isRebaseableContainer(b) &&
+        isRebaseableContainer(c) &&
+        isRebaseableContainer(u) &&
+        sameContainerShell(b, c) &&
+        sameContainerShell(b, u)
+      );
+    });
+  });
+
+  if (hasContainerOverlap) {
+    const merged = rebaseContainerChildren(
+      baseBlocks,
+      candidateBlocks,
+      currentBlocks,
+      probeBlocks,
+    );
+    if (!merged) return null;
+    return docToNfm({
+      type: "doc",
+      content: merged.length ? merged : [{ type: "paragraph" }],
+    });
+  }
+
   const editBlocks = hunkBlocks(edit, baseKeys, counts);
   const otherBlocks = hunkBlocks(others, baseKeys, counts);
   for (const key of hunkBlocks(edit, baseKeys, counts, shared))
