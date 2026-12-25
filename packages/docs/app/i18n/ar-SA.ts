@@ -1184,7 +1184,7 @@ const arSA = {
     photocraftIntro:
       "حرّر الصور باستخدام الطبقات والأقنعة. أضف إلى PhotoCraft عبر Agent-Native فاصلًا يمكنك سحبه لمقارنة تعديلاتك بإصدار سابق.",
     modDetail: {
-      about: "المزيد عن {{app}}",
+      about: "حول {{app}}",
       more: "تعديلات أخرى لتطبيق {{app}}",
       alternativeInfo:
         "{{app}} بديل مفتوح المصدر لتطبيق {{product}}. نزّله مجانًا وخصّصه باستخدام Agent-Native.",

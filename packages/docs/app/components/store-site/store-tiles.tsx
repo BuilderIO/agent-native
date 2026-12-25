@@ -161,7 +161,7 @@ export function FeatureCard({
   const headingBlock = (
     <>
       <h3
-        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
+        className={`m-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,28px)]" : "text-[clamp(20px,4.6cqw,28px)]"}`}
       >
         {title}
       </h3>
@@ -186,7 +186,7 @@ export function FeatureCard({
   );
   // Pictures keep their own shape, with no color around them.
   const content = (
-    <div className={hero ? "store-hero" : "flex h-full flex-col"}>
+    <div className={hero ? "store-hero" : "flex flex-col"}>
       <div
         className={`relative shrink-0 ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
       >
@@ -202,33 +202,24 @@ export function FeatureCard({
         )}
       </div>
       <div
-        className={`store-poster flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : "rounded-b-2xl border-t-0! p-5 pt-6"}`}
+        className={`store-poster flex flex-col items-start gap-2.5 ${hero ? "store-hero-text flex-1 @min-[1100px]:flex-row @min-[1100px]:items-center" : "rounded-b-2xl border-t-0! p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4"}`}
       >
-        {textIcon ? (
-          <div
-            className={
-              "flex min-w-0 items-end gap-3 self-stretch" +
-              (hero ? " store-hero-heading" : "")
-            }
-          >
-            {textIcon}
-            <div className="flex min-w-0 flex-1 flex-col items-start gap-2.5">
-              {headingBlock}
-            </div>
-          </div>
-        ) : (
-          headingBlock
-        )}
-        <span
-          className={`max-w-full rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "mt-auto"}`}
+        <div
+          className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading @min-[1100px]:flex-1" : "@min-[480px]:flex-1"}`}
         >
+          {textIcon}
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+            {headingBlock}
+          </div>
+        </div>
+        <span className="max-w-full shrink-0 rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold">
           {action}
         </span>
       </div>
     </div>
   );
   const card =
-    "group @container relative h-full rounded-2xl text-inherit no-underline hover:no-underline " +
+    "group @container relative self-start rounded-2xl text-inherit no-underline hover:no-underline " +
     (hero ? "grid items-center" : "block");
   return covered ? (
     <div className={card}>{content}</div>
@@ -386,4 +377,4 @@ export function AppRows({
   );
 }
 
-export const promoGrid = "grid gap-4 md:grid-cols-2";
+export const promoGrid = "grid items-start gap-4 md:grid-cols-2";

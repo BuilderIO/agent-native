@@ -1230,7 +1230,7 @@ const frFR = {
     photocraftIntro:
       "Retouchez vos photos à l’aide de calques et de masques. Dans Agent-Native, ajoutez à PhotoCraft un séparateur à faire glisser pour comparer vos retouches à une version antérieure.",
     modDetail: {
-      about: "En savoir plus sur {{app}}",
+      about: "À propos de {{app}}",
       more: "Autres mods pour {{app}}",
       alternativeInfo:
         "{{app}} est une alternative open source à {{product}}. Téléchargez-la gratuitement et personnalisez-la avec Agent-Native.",
