@@ -13,7 +13,25 @@ export const superProductivity: AppGuide = {
   choice: "A free, open-source to‑do list with a timer",
   reason:
     "Super Productivity suits people who overfill their days. **Give each task a time estimate and the planner adds them up.**",
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/todoist/superprod-today.webp",
+      alt: "Super Productivity 20.4.0 showing a Shop task list with seven tasks and a running timer on the first task",
+      width: 1552,
+      height: 1012,
+    },
+    {
+      src: "/store-preview/guides/todoist/superprod-week.webp",
+      alt: "Super Productivity 20.4.0 planner with five days from Monday to Friday side by side, each showing its Shop tasks and planned and available hours",
+      width: 1552,
+      height: 1012,
+    },
+  ],
+  credits: [
+    {
+      text: "Super Productivity pictures: The tasks in these pictures of Super Productivity 20.4.0 are made up.",
+    },
+  ],
   verdict: {
     intro:
       "Super Productivity plans your day in hours as well as tasks. You guess how long each job will take, time it as you work and see whether the plan fits. It’s free, but it asks more of you than Todoist does.",

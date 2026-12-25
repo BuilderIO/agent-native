@@ -5,7 +5,7 @@ export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
   credits: [
     {
-      text: "Super Productivity pictures: The tasks in these pictures of Super Productivity 20.3.2 are made up.",
+      text: "Super Productivity pictures: The tasks in these pictures of Super Productivity 20.4.0 are made up.",
     },
   ],
   lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
@@ -86,19 +86,16 @@ export const todoistAlternatives: AlternativesGuide = {
         "Super Productivity is a free task list with a timer on every task and a plan for each day.",
       slides: [
         {
-          src: "/store-preview/apps/super-productivity.webp",
-          alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",
-          caption:
-            "The tasks in this picture of Super Productivity 20.3.2 are made up.",
-          width: 2880,
-          height: 1800,
+          src: "/store-preview/guides/todoist/superprod-today.webp",
+          alt: "Super Productivity 20.4.0 showing a Shop task list with seven tasks and a running timer on the first task",
+          width: 1552,
+          height: 1012,
         },
         {
-          src: "/store-preview/apps/super-productivity-2.webp",
-          alt: "Super Productivity’s planner with three days side by side and the planned and available hours for each day",
-          caption: "These tasks are made up, too.",
-          width: 2880,
-          height: 1800,
+          src: "/store-preview/guides/todoist/superprod-week.webp",
+          alt: "Super Productivity 20.4.0 planner with five days from Monday to Friday side by side, each showing its Shop tasks and planned and available hours",
+          width: 1552,
+          height: 1012,
         },
       ],
       review: {
