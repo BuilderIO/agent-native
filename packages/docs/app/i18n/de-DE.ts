@@ -1413,6 +1413,8 @@ const deDE = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Praktische Anleitungen für die Arbeit mit KI-Agenten",
+    articlesPage: "Seite {{page}}",
     recipeWhen: "Wann",
     howOften: "Wie oft",
     filterRole: "Rolle",
@@ -3724,6 +3726,9 @@ const deDE = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native Desktop herunterladen",
+    metaDescription:
+      "Installiere Open-Source-Apps und passe sie mit Mods an. Prüfe, ob die Desktop-App für Mac, Windows oder Linux verfügbar ist.",
     getApp: "{{app}} holen",
     alreadyInstalled: "Hast du Agent-Native schon?",
     makeMod: "Eigenen Mod erstellen",

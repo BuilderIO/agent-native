@@ -1341,6 +1341,8 @@ const hiIN = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI एजेंट के साथ काम करने की गाइड",
+    articlesPage: "पेज {{page}}",
     recipeWhen: "कब",
     howOften: "कितनी बार",
     filterRole: "भूमिका",
@@ -3600,6 +3602,9 @@ const hiIN = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native डेस्कटॉप डाउनलोड करें",
+    metaDescription:
+      "ओपन सोर्स ऐप इंस्टॉल करें और उन्हें मॉड से बदलें। देखें कि डेस्कटॉप ऐप Mac, Windows और Linux के लिए उपलब्ध है या नहीं।",
     getApp: "{{app}} पाएँ",
     alreadyInstalled: "क्या आपके पास पहले से Agent-Native है?",
     makeMod: "अपना मॉड बनाएँ",

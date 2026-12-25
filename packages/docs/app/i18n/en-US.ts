@@ -1380,6 +1380,8 @@ const enUS = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Practical Guides to Working with AI Agents",
+    articlesPage: "Page {{page}}",
     recipeWhen: "When",
     howOften: "How often",
     filterRole: "Role",
@@ -3650,6 +3652,9 @@ const enUS = {
     },
   },
   downloadPage: {
+    metaTitle: "Download Agent-Native Desktop",
+    metaDescription:
+      "Get the desktop app to install open-source apps and customize them with mods. Check availability for Mac, Windows and Linux.",
     getApp: "Get {{app}}",
     alreadyInstalled: "Already have Agent-Native?",
     makeMod: "Make your own mod",

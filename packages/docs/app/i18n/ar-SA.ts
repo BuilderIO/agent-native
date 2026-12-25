@@ -1354,6 +1354,8 @@ const arSA = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "أدلة عملية للعمل مع وكلاء الذكاء الاصطناعي",
+    articlesPage: "الصفحة {{page}}",
     recipeWhen: "متى",
     howOften: "معدل التكرار",
     filterRole: "الدور",
@@ -3619,6 +3621,9 @@ const arSA = {
     },
   },
   downloadPage: {
+    metaTitle: "تنزيل Agent-Native للكمبيوتر",
+    metaDescription:
+      "ثبّت تطبيقات مفتوحة المصدر وخصّصها بالتعديلات. تحقّق من توفّر تطبيق سطح المكتب لأنظمة Mac وWindows وLinux.",
     getApp: "احصل على {{app}}",
     alreadyInstalled: "هل لديك Agent-Native بالفعل؟",
     makeMod: "أنشئ تعديلك الخاص",

@@ -1385,6 +1385,8 @@ const jaJP = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI エージェント活用ガイド",
+    articlesPage: "{{page}} ページ目",
     recipeWhen: "いつ",
     howOften: "頻度",
     filterRole: "役割",
@@ -3662,6 +3664,9 @@ const jaJP = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native デスクトップ版をダウンロード",
+    metaDescription:
+      "オープンソースアプリをインストールし、Mod でカスタマイズできます。Mac、Windows、Linux 向けのデスクトップ版の配信状況をご確認ください。",
     getApp: "{{app}} を入手",
     alreadyInstalled: "Agent-Native はインストール済みですか？",
     makeMod: "自分だけの Mod を作る",

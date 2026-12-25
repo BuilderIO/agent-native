@@ -1371,6 +1371,8 @@ const koKR = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI 에이전트 실무 가이드",
+    articlesPage: "{{page}}페이지",
     recipeWhen: "언제",
     howOften: "빈도",
     filterRole: "역할",
@@ -3628,6 +3630,9 @@ const koKR = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native 데스크톱 다운로드",
+    metaDescription:
+      "오픈소스 앱을 설치하고 모드로 맞춤 설정하세요. Mac, Windows, Linux용 데스크톱 앱의 출시 여부를 확인하세요.",
     getApp: "{{app}} 받기",
     alreadyInstalled: "이미 Agent-Native를 설치하셨나요?",
     makeMod: "나만의 모드 만들기",

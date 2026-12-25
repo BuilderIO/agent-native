@@ -1255,6 +1255,8 @@ const zhCN = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI 智能体实用指南",
+    articlesPage: "第 {{page}} 页",
     recipeWhen: "何时使用",
     howOften: "使用频率",
     filterRole: "角色",
@@ -3458,6 +3460,9 @@ const zhCN = {
     },
   },
   downloadPage: {
+    metaTitle: "下载 Agent-Native 桌面版",
+    metaDescription:
+      "安装开源应用，使用模组自定义功能和外观。查看 Mac、Windows 和 Linux 桌面版的发布情况。",
     getApp: "获取 {{app}}",
     alreadyInstalled: "已安装 Agent-Native？",
     makeMod: "制作自己的模组",

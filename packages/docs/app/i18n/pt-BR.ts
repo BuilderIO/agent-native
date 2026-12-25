@@ -1404,6 +1404,8 @@ const ptBR = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Guias práticos para trabalhar com agentes de IA",
+    articlesPage: "Página {{page}}",
     recipeWhen: "Quando",
     howOften: "Com que frequência",
     filterRole: "Função",
@@ -3700,6 +3702,9 @@ const ptBR = {
     },
   },
   downloadPage: {
+    metaTitle: "Baixe o Agent-Native para desktop",
+    metaDescription:
+      "Instale apps de código aberto e personalize-os com mods. Confira a disponibilidade do aplicativo para Mac, Windows e Linux.",
     getApp: "Obter {{app}}",
     alreadyInstalled: "Já tem o Agent-Native?",
     makeMod: "Crie seu próprio mod",
