@@ -22,8 +22,11 @@ export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
   const [el, setEl] = useState<T | null>(null);
   const [fits, setFits] = useState(false);
   useEffect(() => {
-    if (!el) return;
-    const measure = () => el.offsetHeight + offset <= window.innerHeight;
+    if (!el) {
+      setFits(false);
+      return;
+    }
+    const measure = () => el.scrollHeight + offset <= window.innerHeight;
     const update = () => setFits(measure());
     // A taller slide mid-scroll must not unstick and jump the picture away:
     // size changes only latch on, window resizes recompute.
@@ -91,7 +94,14 @@ export function InterfaceGallery({
       }
     >
       {clip ? (
-        <div className="rounded-xl">
+        <div
+          className={
+            "rounded-xl" +
+            (largeThumbs
+              ? " lg:max-h-[calc(100dvh-330px)] [&>span]:max-h-[calc(100dvh-330px)]"
+              : "")
+          }
+        >
           <StoreVideo
             key={clip.src}
             clip={clip}
@@ -114,7 +124,8 @@ export function InterfaceGallery({
               "w-full rounded-xl object-contain " +
               (width ? "h-auto" : "aspect-[8/5]") +
               (border ? " border border-[var(--b-border-subtle)]" : "") +
-              (attribution?.lightBackground ? " bg-white" : "")
+              (attribution?.lightBackground ? " bg-white" : "") +
+              (largeThumbs ? " lg:max-h-[calc(100dvh-330px)]" : "")
             }
           />
         </a>

@@ -1023,10 +1023,7 @@ function StickyMedia({ children }: { children: ReactNode }) {
     <div
       ref={ref}
       className={
-        "min-w-0 lg:self-start" +
-        (fits
-          ? " lg:sticky lg:top-[130px] lg:max-h-[calc(100dvh-130px)] lg:overflow-y-auto"
-          : "")
+        "min-w-0 lg:self-start" + (fits ? " lg:sticky lg:top-[130px]" : "")
       }
     >
       {children}
