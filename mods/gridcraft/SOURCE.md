@@ -73,19 +73,32 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 
 ## What `003-web-save-clear-dirty-and-title.patch` changes
 
-- Clears the unsaved-changes dot and updates the displayed title in the web
-  build only after a Save or Save As actually completes (reported by Desktop's
-  `agentNative.download` completion event or by `showSaveFilePicker`), and only
-  when the workbook is still the exact snapshot that was saved
-  (`Arc::ptr_eq`).
+- Updates the saved baseline (`doc.saved`) and displayed title in the web build
+  only after a Save or Save As actually completes (reported by Desktop's
+  `agentNative.download` completion event or by `showSaveFilePicker`). On
+  completion, unconditionally records the exact `Arc<Workbook>` snapshot that
+  was written to disk as `doc.saved` without modifying `doc.wb`, so `is_dirty()`
+  is `false` only when the current screen matches what was written (including
+  when the user edits or undoes before completion arrives).
+- Keeps at most one web Save / Save As dialog open at a time so out-of-order
+  completions cannot race; a second Save while one is open shows
+  `"Finish the open save first."` until the active save completes or aborts.
 - Uses the same full-fidelity format rule as native `file.save`
   (`FileKind::Xlsx | FileKind::Json`): exports and copies (`CSV`, `HTML`,
   `PDF`) never clear the dirty flag or change the title.
-- Ignores cancelled or interrupted downloads and rejects any saved name
+- Ignores cancelled or interrupted downloads (releasing the in-flight save lock
+  without changing `doc.saved` or `doc.title`) and rejects any saved name
   containing path separators or control characters. When an older host reports
-  completion without a file name, clears the dirty dot while keeping the
+  completion without a file name, records the saved baseline while keeping the
   existing title.
+- Keeps the grid widget's focus ID stable per viewport when top notice bars
+  appear or disappear so the next keyboard shortcut after `Cmd+N` / `Cmd+O` is
+  never dropped.
 - Leaves host mode (`?host=parent` / `data-host="page"`) unchanged.
 - Includes unit tests covering completed saves with and without a chosen file
-  name, edits made while the save dialog is open, exports, rejected path-like
-  names, and saves completing after switching to another workbook.
+  name, Save -> Edit -> Save -> Undo-before-complete -> Redo/branching Undo,
+  single-open-save refusal and recovery after cancel, exports, rejected
+  path-like names, saves completing after switching workbooks, `DownloadBridge`
+  URL/state matching, 60 generated 10-step edit/save/complete/cancel/undo/redo/
+  switch/export sequences verifying `is_dirty() == (screen != disk)`, and real
+  `Cmd+N`, `Cmd+O`, and File-tab keytip (`F10, F, N`) keyboard events.

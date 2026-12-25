@@ -10,29 +10,45 @@ index a59e39a..d62179c 100644
          services.download = Some(Box::new(move |name: &str, bytes: &[u8]| {
              if let Err(e) = bridge.post_save(name, bytes) {
                  log::error!("couldn't hand {name} to the page: {e}");
+diff --git a/apps/gridcraft-web/src/main.rs b/apps/gridcraft-web/src/main.rs
+index a321bb9..2de2f32 100644
+--- a/apps/gridcraft-web/src/main.rs
++++ b/apps/gridcraft-web/src/main.rs
+@@ -33,6 +33,8 @@ mod hostmode;
+ mod prefs;
+ #[cfg(target_arch = "wasm32")]
+ mod web;
++#[cfg(any(target_arch = "wasm32", test))]
++mod web_save;
+ 
+ #[cfg(target_arch = "wasm32")]
+ fn main() {
 diff --git a/apps/gridcraft-web/src/web.rs b/apps/gridcraft-web/src/web.rs
-index 428772f..444b139 100644
+index 428772f..13d54d1 100644
 --- a/apps/gridcraft-web/src/web.rs
 +++ b/apps/gridcraft-web/src/web.rs
-@@ -1,7 +1,10 @@
+@@ -1,10 +1,12 @@
  //! The browser shell: web `Services`, drag-and-drop, and the eframe web runner.
  
-+use std::cell::RefCell;
-+use std::rc::Rc;
-+
  use gridcraft_engine::Session;
 -use gridcraft_ui_egui::{Inbox, Services, SheetApp};
-+use gridcraft_ui_egui::{Inbox, SaveReceiptInbox, Services, SheetApp, WebSaveReceipt};
++use gridcraft_ui_egui::{Inbox, SaveReceiptInbox, Services, SheetApp};
  use wasm_bindgen::JsCast as _;
  use wasm_bindgen::JsValue;
  
-@@ -51,6 +54,9 @@ pub fn start() {
++use crate::web_save::{DownloadBridge, PendingWebSave, is_packaged_desktop_host};
++
+ const CANVAS_ID: &str = "gridcraft_canvas";
+ const LOADING_ID: &str = "gridcraft_loading";
+ 
+@@ -51,6 +53,10 @@ pub fn start() {
                  Box::new(move |cc| {
                      gridcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
                      let inbox: Inbox = Inbox::default();
 +                    let save_receipts: SaveReceiptInbox = SaveReceiptInbox::default();
-+                    let pending_saves: PendingWebSaves = Rc::default();
-+                    let download_listener = install_download_listener(pending_saves.clone(), save_receipts.clone(), cc.egui_ctx.clone());
++                    let repaint_ctx = cc.egui_ctx.clone();
++                    let download_bridge = DownloadBridge::new(save_receipts.clone(), move || repaint_ctx.request_repaint());
++                    let download_listener = install_download_listener(download_bridge.clone());
                      let mut session = Session::new();
                      // In host mode the host sends the workbook to edit; no sample meanwhile.
                      let q = if app_bridge.is_some() { String::new() } else { query() };
@@ -41,7 +57,7 @@ index 428772f..444b139 100644
                          let _ = session.execute("file.new", serde_json::json!({"sample": "sales"}));
                      }
 -                    let mut services = services(inbox.clone(), cc.egui_ctx.clone());
-+                    let mut services = services(inbox.clone(), save_receipts, pending_saves, cc.egui_ctx.clone());
++                    let mut services = services(inbox.clone(), save_receipts, download_bridge, cc.egui_ctx.clone());
                      if let Some(bridge) = &app_bridge {
                          bridge.connect(&mut services, inbox.clone(), cc.egui_ctx.clone());
                      }
@@ -54,22 +70,12 @@ index 428772f..444b139 100644
                  }),
              )
              .await;
-@@ -130,6 +136,68 @@ struct WebShell {
+@@ -130,6 +136,43 @@ struct WebShell {
      inbox: Inbox,
      bridge: Option<crate::host::Bridge>,
      prefs: crate::prefs::PrefsSync,
 +    _download_listener: Option<DownloadListener>,
 +}
-+
-+struct PendingWebSave {
-+    doc_uid: u64,
-+    workbook: std::sync::Weak<gridcraft_engine::model::Workbook>,
-+    format_name: String,
-+}
-+
-+type PendingWebSaves = Rc<RefCell<Vec<(String, PendingWebSave)>>>;
-+
-+const MAX_PENDING_WEB_SAVES: usize = 32;
 +
 +struct DownloadListener {
 +    window: web_sys::Window,
@@ -82,7 +88,7 @@ index 428772f..444b139 100644
 +    }
 +}
 +
-+fn install_download_listener(pending: PendingWebSaves, receipts: SaveReceiptInbox, ctx: egui::Context) -> Option<DownloadListener> {
++fn install_download_listener(bridge: DownloadBridge) -> Option<DownloadListener> {
 +    let window = web_sys::window()?;
 +    let closure = wasm_bindgen::closure::Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
 +        let Ok(detail) = js_sys::Reflect::get(&event, &JsValue::from_str("detail")) else {
@@ -98,22 +104,7 @@ index 428772f..444b139 100644
 +            return;
 +        };
 +        let saved_name = js_sys::Reflect::get(&detail, &JsValue::from_str("name")).ok().and_then(|v| v.as_string());
-+        let matched = {
-+            let mut list = pending.borrow_mut();
-+            list.iter().position(|(u, _)| u == &url).map(|i| list.remove(i).1)
-+        };
-+        let Some(entry) = matched else {
-+            return;
-+        };
-+        if state == "completed" {
-+            receipts.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(WebSaveReceipt {
-+                doc_uid: entry.doc_uid,
-+                workbook: entry.workbook,
-+                format_name: entry.format_name,
-+                saved_name,
-+            });
-+            ctx.request_repaint();
-+        }
++        bridge.handle_download_event(&url, &state, saved_name);
 +    });
 +    if let Err(e) = window.add_event_listener_with_callback("agentNative.download", closure.as_ref().unchecked_ref()) {
 +        log::warn!("could not attach agentNative.download listener: {e:?}");
@@ -123,20 +114,16 @@ index 428772f..444b139 100644
  }
  
  fn local_storage() -> Option<web_sys::Storage> {
-@@ -190,9 +258,11 @@ impl eframe::App for WebShell {
+@@ -190,7 +233,7 @@ impl eframe::App for WebShell {
      }
  }
  
 -fn services(inbox: Inbox, ctx: egui::Context) -> Services {
-+fn services(inbox: Inbox, save_receipts: SaveReceiptInbox, pending_saves: PendingWebSaves, ctx: egui::Context) -> Services {
++fn services(inbox: Inbox, save_receipts: SaveReceiptInbox, download_bridge: DownloadBridge, ctx: egui::Context) -> Services {
      let open_inbox = inbox.clone();
      let picture_ctx = ctx.clone();
-+    let save_ctx = ctx.clone();
-+    let save_receipts_cb = save_receipts.clone();
      Services {
-         copy_html: Some(Box::new(copy_html)),
-         open_async: Some(Box::new(move || {
-@@ -223,10 +293,22 @@ fn services(inbox: Inbox, ctx: egui::Context) -> Services {
+@@ -223,10 +266,21 @@ fn services(inbox: Inbox, ctx: egui::Context) -> Services {
              });
          })),
          download: Some(Box::new(|name: &str, bytes: &[u8]| {
@@ -146,122 +133,428 @@ index 428772f..444b139 100644
              }
          })),
 +        save_workbook: Some(Box::new(move |doc_uid, workbook, name: &str, bytes: &[u8]| {
-+            let tracker = SaveTracker {
-+                entry: PendingWebSave { doc_uid, workbook, format_name: name.to_string() },
-+                pending: pending_saves.clone(),
-+                receipts: save_receipts_cb.clone(),
-+                ctx: save_ctx.clone(),
-+            };
-+            if let Err(e) = download(name, bytes, Some(tracker)) {
-+                log::error!("save of {name} failed: {e}");
++            let entry = PendingWebSave { doc_uid, workbook, format_name: name.to_string() };
++            match download(name, bytes, Some((entry, download_bridge.clone()))) {
++                Ok(awaiting) => awaiting,
++                Err(e) => {
++                    log::error!("save of {name} failed: {e}");
++                    false
++                }
 +            }
 +        })),
 +        save_receipts: Some(save_receipts),
          print: Some(Box::new(|bytes: &[u8]| {
              if let Err(e) = print_pdf(bytes) {
                  log::error!("print failed: {e}");
-@@ -366,8 +448,35 @@ fn mime_for(name: &str) -> &'static str {
-     }
+@@ -367,7 +421,8 @@ fn mime_for(name: &str) -> &'static str {
  }
  
-+struct SaveTracker {
-+    entry: PendingWebSave,
-+    pending: PendingWebSaves,
-+    receipts: SaveReceiptInbox,
-+    ctx: egui::Context,
-+}
-+
-+impl SaveTracker {
-+    fn register_blob(self, url: String) {
-+        let mut list = self.pending.borrow_mut();
-+        if list.len() >= MAX_PENDING_WEB_SAVES {
-+            list.remove(0);
-+        }
-+        list.push((url, self.entry));
-+    }
-+
-+    fn complete(self, saved_name: Option<String>) {
-+        self.receipts.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(WebSaveReceipt {
-+            doc_uid: self.entry.doc_uid,
-+            workbook: self.entry.workbook,
-+            format_name: self.entry.format_name,
-+            saved_name,
-+        });
-+        self.ctx.request_repaint();
-+    }
-+}
-+
  /// Trigger a browser save dialog or download of `bytes` named after `name`.
 -fn download(name: &str, bytes: &[u8]) -> Result<(), String> {
-+fn download(name: &str, bytes: &[u8], tracker: Option<SaveTracker>) -> Result<(), String> {
++/// Returns `true` when a workbook save is awaiting an asynchronous completion or abort outcome.
++fn download(name: &str, bytes: &[u8], save: Option<(PendingWebSave, DownloadBridge)>) -> Result<bool, String> {
      let js = |e: wasm_bindgen::JsValue| format!("{e:?}");
      let window = web_sys::window().ok_or("no window")?;
  
-@@ -418,9 +527,9 @@ fn download(name: &str, bytes: &[u8]) -> Result<(), String> {
+@@ -416,13 +471,31 @@ fn download(name: &str, bytes: &[u8]) -> Result<(), String> {
+ 
+         let bytes_vec = bytes.to_vec();
          let name_owned = name.to_string();
++        let awaiting = save.is_some();
          // Anything but the user cancelling (no user gesture, a denied permission, a failed write)
          // falls back to an ordinary download, so a save never fails silently.
 -        let fallback = move |bytes: &[u8]| {
-+        let fallback = move |bytes: &[u8], tracker: Option<SaveTracker>| {
-             if let Some(w) = web_sys::window()
+-            if let Some(w) = web_sys::window()
 -                && let Err(e) = trigger_anchor_download(&w, &name_owned, bytes)
-+                && let Err(e) = trigger_anchor_download(&w, &name_owned, bytes, tracker)
-             {
-                 log::error!("download fallback failed: {e}");
+-            {
+-                log::error!("download fallback failed: {e}");
++        let fallback = move |bytes: &[u8], save: Option<(PendingWebSave, DownloadBridge)>| {
++            let Some(w) = web_sys::window() else {
++                if let Some((_, bridge)) = save {
++                    bridge.abort();
++                }
++                return;
++            };
++            let desktop = w.location().hostname().ok().is_some_and(|h| is_packaged_desktop_host(&h));
++            match trigger_anchor_download(&w, &name_owned, bytes, if desktop { save.as_ref() } else { None }) {
++                Ok(()) => {
++                    if !desktop
++                        && let Some((_, bridge)) = save
++                    {
++                        bridge.abort();
++                    }
++                }
++                Err(e) => {
++                    log::error!("download fallback failed: {e}");
++                    if let Some((_, bridge)) = save {
++                        bridge.abort();
++                    }
++                }
              }
-@@ -430,9 +539,14 @@ fn download(name: &str, bytes: &[u8]) -> Result<(), String> {
+         };
+         wasm_bindgen_futures::spawn_local(async move {
+@@ -430,27 +503,38 @@ fn download(name: &str, bytes: &[u8]) -> Result<(), String> {
                  Ok(handle_val) => {
                      if let Err(e) = write_file_handle(&handle_val, &bytes_vec).await {
                          log::error!("failed writing to file handle: {e}");
 -                        fallback(&bytes_vec);
-+                        fallback(&bytes_vec, tracker);
++                        fallback(&bytes_vec, save);
                      } else {
                          log::info!("Successfully saved file through save file picker");
-+                        if let Some(tracker) = tracker {
++                        if let Some((entry, bridge)) = save {
 +                            let saved_name =
 +                                js_sys::Reflect::get(&handle_val, &JsValue::from_str("name")).ok().and_then(|v| v.as_string());
-+                            tracker.complete(saved_name);
++                            bridge.complete_picker(entry, saved_name);
 +                        }
                      }
                  }
                  Err(e) => {
-@@ -441,7 +555,7 @@ fn download(name: &str, bytes: &[u8]) -> Result<(), String> {
+                     let err_name = js_sys::Reflect::get(&e, &JsValue::from_str("name")).ok().and_then(|v| v.as_string()).unwrap_or_default();
+                     if err_name == "AbortError" {
                          log::info!("Save file dialog cancelled by user");
++                        if let Some((_, bridge)) = save {
++                            bridge.abort();
++                        }
                      } else {
                          log::warn!("showSaveFilePicker refused ({err_name}); downloading instead");
 -                        fallback(&bytes_vec);
-+                        fallback(&bytes_vec, tracker);
++                        fallback(&bytes_vec, save);
                      }
                  }
              }
-@@ -450,7 +564,7 @@ fn download(name: &str, bytes: &[u8]) -> Result<(), String> {
+         });
+-        return Ok(());
++        return Ok(awaiting);
      }
  
-     // Fallback for browsers without showSaveFilePicker (e.g. Firefox, Safari):
+-    // Fallback for browsers without showSaveFilePicker (e.g. Firefox, Safari):
 -    trigger_anchor_download(&window, name, bytes)
-+    trigger_anchor_download(&window, name, bytes, tracker)
++    // Fallback for browsers without showSaveFilePicker (and packaged Desktop Electron):
++    let desktop = window.location().hostname().ok().is_some_and(|h| is_packaged_desktop_host(&h));
++    let awaiting = desktop && save.is_some();
++    trigger_anchor_download(&window, name, bytes, if awaiting { save.as_ref() } else { None })?;
++    Ok(awaiting)
  }
  
  async fn write_file_handle(handle: &JsValue, bytes: &[u8]) -> Result<(), String> {
-@@ -475,7 +589,7 @@ async fn write_file_handle(handle: &JsValue, bytes: &[u8]) -> Result<(), String>
+@@ -475,7 +559,12 @@ async fn write_file_handle(handle: &JsValue, bytes: &[u8]) -> Result<(), String>
      Ok(())
  }
  
 -fn trigger_anchor_download(window: &web_sys::Window, name: &str, bytes: &[u8]) -> Result<(), String> {
-+fn trigger_anchor_download(window: &web_sys::Window, name: &str, bytes: &[u8], tracker: Option<SaveTracker>) -> Result<(), String> {
++fn trigger_anchor_download(
++    window: &web_sys::Window,
++    name: &str,
++    bytes: &[u8],
++    save: Option<&(PendingWebSave, DownloadBridge)>,
++) -> Result<(), String> {
      let js = |e: wasm_bindgen::JsValue| format!("{e:?}");
      let document = window.document().ok_or("no document")?;
      let parts = js_sys::Array::of1(&js_sys::Uint8Array::from(bytes));
-@@ -489,6 +603,9 @@ fn trigger_anchor_download(window: &web_sys::Window, name: &str, bytes: &[u8]) -
+@@ -489,6 +578,9 @@ fn trigger_anchor_download(window: &web_sys::Window, name: &str, bytes: &[u8]) -
      a.style().set_property("display", "none").map_err(js)?;
      let body = document.body().ok_or("no body")?;
      body.append_child(&a).map_err(js)?;
-+    if let Some(tracker) = tracker {
-+        tracker.register_blob(url.clone());
++    if let Some((entry, bridge)) = save {
++        bridge.register_blob(url.clone(), entry.clone());
 +    }
      a.click();
      a.remove();
      let revoke = wasm_bindgen::closure::Closure::once_into_js(move || {
+diff --git a/apps/gridcraft-web/src/web_save.rs b/apps/gridcraft-web/src/web_save.rs
+new file mode 100644
+index 0000000..2b8b20a
+--- /dev/null
++++ b/apps/gridcraft-web/src/web_save.rs
+@@ -0,0 +1,288 @@
++//! Web Save / Save As download-event bridge and state-machine tests, shared with native tests.
++
++use std::cell::RefCell;
++use std::rc::Rc;
++use std::sync::Arc;
++
++use gridcraft_engine::model::Workbook;
++use gridcraft_ui_egui::{SaveReceiptInbox, WebSaveOutcome};
++
++#[derive(Clone)]
++pub struct PendingWebSave {
++    pub doc_uid: u64,
++    pub workbook: Arc<Workbook>,
++    pub format_name: String,
++}
++
++/// Coordinates the single open web Save / Save As between the browser download/file-picker
++/// callback and `SheetApp`'s receipt inbox.
++#[derive(Clone)]
++pub struct DownloadBridge {
++    pending: Rc<RefCell<Option<(String, PendingWebSave)>>>,
++    receipts: SaveReceiptInbox,
++    notify: Rc<dyn Fn()>,
++}
++
++impl DownloadBridge {
++    pub fn new(receipts: SaveReceiptInbox, notify: impl Fn() + 'static) -> Self {
++        Self { pending: Rc::default(), receipts, notify: Rc::new(notify) }
++    }
++
++    /// Record the blob URL started for the single open workbook save.
++    pub fn register_blob(&self, url: String, entry: PendingWebSave) {
++        *self.pending.borrow_mut() = Some((url, entry));
++    }
++
++    /// Handle an `agentNative.download` event delivered by Desktop's `EditorDownloadBridge`.
++    /// Returns `true` when the event matched the pending workbook save.
++    pub fn handle_download_event(&self, url: &str, state: &str, saved_name: Option<String>) -> bool {
++        let matched = {
++            let mut slot = self.pending.borrow_mut();
++            if slot.as_ref().is_some_and(|(u, _)| u == url) {
++                slot.take().map(|(_, entry)| entry)
++            } else {
++                None
++            }
++        };
++        let Some(entry) = matched else {
++            return false;
++        };
++        let outcome = if state == "completed" {
++            WebSaveOutcome::Completed {
++                doc_uid: entry.doc_uid,
++                workbook: entry.workbook,
++                format_name: entry.format_name,
++                saved_name,
++            }
++        } else {
++            WebSaveOutcome::Aborted
++        };
++        self.push_outcome(outcome);
++        true
++    }
++
++    /// Complete a `showSaveFilePicker` write directly.
++    pub fn complete_picker(&self, entry: PendingWebSave, saved_name: Option<String>) {
++        self.push_outcome(WebSaveOutcome::Completed {
++            doc_uid: entry.doc_uid,
++            workbook: entry.workbook,
++            format_name: entry.format_name,
++            saved_name,
++        });
++    }
++
++    /// Abort a cancelled or failed save without touching `doc.saved` or `doc.title`.
++    pub fn abort(&self) {
++        *self.pending.borrow_mut() = None;
++        self.push_outcome(WebSaveOutcome::Aborted);
++    }
++
++    fn push_outcome(&self, outcome: WebSaveOutcome) {
++        self.receipts.lock().unwrap_or_else(std::sync::PoisonError::into_inner).push(outcome);
++        (self.notify)();
++    }
++}
++
++/// True when GridCraft is served from a packaged Desktop origin (`*.artcraft.invalid`) where
++/// `EditorDownloadBridge` reports `agentNative.download` outcomes.
++pub fn is_packaged_desktop_host(hostname: &str) -> bool {
++    hostname.to_ascii_lowercase().ends_with(".artcraft.invalid")
++}
++
++#[cfg(test)]
++mod tests {
++    #![allow(clippy::unwrap_used, clippy::expect_used)]
++    use std::collections::HashMap;
++    use std::sync::atomic::{AtomicUsize, Ordering};
++
++    use gridcraft_engine::Session;
++    use gridcraft_ui_egui::{Services, SheetApp};
++    use serde_json::json;
++
++    use super::*;
++
++    fn active_a1(app: &SheetApp) -> String {
++        app.session
++            .active()
++            .and_then(|d| d.wb.active())
++            .and_then(|sh| sh.cells.get(gridcraft_engine::core::CellRef::new(0, 0)))
++            .map(|c| c.input_text())
++            .unwrap_or_default()
++    }
++
++    fn doc_a1(app: &SheetApp, uid: u64) -> String {
++        app.session
++            .documents()
++            .iter()
++            .find(|d| d.uid == uid)
++            .and_then(|d| d.wb.active())
++            .and_then(|sh| sh.cells.get(gridcraft_engine::core::CellRef::new(0, 0)))
++            .map(|c| c.input_text())
++            .unwrap_or_default()
++    }
++
++    #[test]
++    fn download_bridge_matches_url_handles_states_and_ignores_unrelated_events() {
++        let receipts = SaveReceiptInbox::default();
++        let repaints = Arc::new(AtomicUsize::new(0));
++        let repaints_cb = repaints.clone();
++        let bridge = DownloadBridge::new(receipts.clone(), move || {
++            repaints_cb.fetch_add(1, Ordering::SeqCst);
++        });
++
++        let mut s = Session::new();
++        s.new_workbook();
++        let doc = s.active().unwrap();
++        let url = "blob:t3code://gridcraft.artcraft.invalid/save-1";
++        bridge.register_blob(
++            url.into(),
++            PendingWebSave { doc_uid: doc.uid, workbook: doc.wb.clone(), format_name: "Book1.xlsx".into() },
++        );
++
++        assert!(!bridge.handle_download_event("blob:t3code://gridcraft.artcraft.invalid/export-csv", "completed", Some("x.csv".into())));
++        assert_eq!(repaints.load(Ordering::SeqCst), 0);
++
++        assert!(bridge.handle_download_event(url, "completed", Some("Budget.xlsx".into())));
++        assert_eq!(repaints.load(Ordering::SeqCst), 1);
++        assert!(!bridge.handle_download_event(url, "completed", Some("Dup.xlsx".into())));
++
++        let items = std::mem::take(&mut *receipts.lock().unwrap());
++        assert_eq!(items.len(), 1);
++        assert!(matches!(items[0], WebSaveOutcome::Completed { saved_name: Some(ref n), .. } if n == "Budget.xlsx"));
++
++        for state in ["cancelled", "interrupted"] {
++            let u = format!("blob:t3code://gridcraft.artcraft.invalid/{state}");
++            bridge.register_blob(
++                u.clone(),
++                PendingWebSave { doc_uid: doc.uid, workbook: doc.wb.clone(), format_name: "Book1.xlsx".into() },
++            );
++            assert!(bridge.handle_download_event(&u, state, Some("Ignored.xlsx".into())));
++            let got = std::mem::take(&mut *receipts.lock().unwrap());
++            assert_eq!(got.len(), 1);
++            assert!(matches!(got[0], WebSaveOutcome::Aborted));
++        }
++
++        assert!(is_packaged_desktop_host("gridcraft.artcraft.invalid"));
++        assert!(is_packaged_desktop_host("GRIDCRAFT.ARTCRAFT.INVALID"));
++        assert!(!is_packaged_desktop_host("example.com"));
++        assert!(!is_packaged_desktop_host("localhost"));
++    }
++
++    #[test]
++    fn generated_multistep_sequences_keep_not_dirty_only_when_disk_equals_screen() {
++        let mut seed: u64 = 0x5EED_C0DE_1202_9003;
++        let mut next_u32 = || {
++            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
++            (seed >> 32) as u32
++        };
++
++        for seq in 0..60u32 {
++            let receipts = SaveReceiptInbox::default();
++            let bridge = DownloadBridge::new(receipts.clone(), || {});
++            let next_url_id = Rc::new(RefCell::new(0u64));
++            let active_blob: Rc<RefCell<Option<(String, u64, String)>>> = Rc::default();
++
++            let bridge_cb = bridge.clone();
++            let next_url_cb = next_url_id.clone();
++            let active_blob_cb = active_blob.clone();
++            let services = Services {
++                download: Some(Box::new(|_name: &str, _bytes: &[u8]| {})),
++                save_workbook: Some(Box::new(move |uid, wb, name, _bytes| {
++                    let mut id = next_url_cb.borrow_mut();
++                    *id += 1;
++                    let url = format!("blob:t3code://gridcraft.artcraft.invalid/seq-{seq}-save-{}", *id);
++                    let a1 = wb
++                        .active()
++                        .and_then(|sh| sh.cells.get(gridcraft_engine::core::CellRef::new(0, 0)))
++                        .map(|c| c.input_text())
++                        .unwrap_or_default();
++                    *active_blob_cb.borrow_mut() = Some((url.clone(), uid, a1));
++                    bridge_cb.register_blob(url, PendingWebSave { doc_uid: uid, workbook: wb, format_name: name.to_string() });
++                    true
++                })),
++                save_receipts: Some(receipts.clone()),
++                ..Default::default()
++            };
++
++            let mut session = Session::new();
++            session.new_workbook();
++            let mut app = SheetApp::new(session, services);
++            let uid1 = app.session.active().unwrap().uid;
++            app.run("file.new", json!({})).unwrap();
++            let uid2 = app.session.active().unwrap().uid;
++            let uids = [uid1, uid2];
++
++            let mut disk_a1: HashMap<u64, String> = HashMap::from([(uid1, String::new()), (uid2, String::new())]);
++            let mut edit_counter = 0u32;
++
++            for step in 0..10u32 {
++                let op = next_u32() % 9;
++                match op {
++                    0 | 1 => {
++                        edit_counter += 1;
++                        let val = format!("v{seq}_{step}_{edit_counter}");
++                        app.run("cell.set", json!({"cell": "A1", "input": val})).unwrap();
++                    }
++                    2 => {
++                        let was_open = active_blob.borrow().is_some();
++                        let prev_url = active_blob.borrow().as_ref().map(|(u, _, _)| u.clone());
++                        app.open_dialog("saveAs", json!({}));
++                        if was_open {
++                            assert_eq!(active_blob.borrow().as_ref().map(|(u, _, _)| u.clone()), prev_url);
++                            assert_eq!(app.toast.as_ref().map(|(m, _)| m.as_str()), Some("Finish the open save first."));
++                        } else {
++                            assert!(active_blob.borrow().is_some());
++                            assert!(app.web_save_in_flight);
++                        }
++                    }
++                    3 => {
++                        if let Some((url, uid, saved_a1)) = active_blob.borrow_mut().take() {
++                            let name = if step % 2 == 0 { Some(format!("Doc_{seq}_{step}.xlsx")) } else { None };
++                            assert!(bridge.handle_download_event(&url, "completed", name));
++                            app.logic(&egui::Context::default());
++                            disk_a1.insert(uid, saved_a1);
++                        }
++                    }
++                    4 => {
++                        if let Some((url, _, _)) = active_blob.borrow_mut().take() {
++                            let state = if step % 2 == 0 { "cancelled" } else { "interrupted" };
++                            assert!(bridge.handle_download_event(&url, state, Some("Cancelled.xlsx".into())));
++                            app.logic(&egui::Context::default());
++                        }
++                    }
++                    5 => {
++                        let _ = app.run("edit.undo", json!({}));
++                    }
++                    6 => {
++                        let _ = app.run("edit.redo", json!({}));
++                    }
++                    7 => {
++                        let cur = app.session.active().unwrap().uid;
++                        let other = if cur == uids[0] { uids[1] } else { uids[0] };
++                        if let Some(w) = app.session.doc_window(other) {
++                            app.run("view.switchWindows", json!({"window": w})).unwrap();
++                        }
++                    }
++                    _ => {
++                        let before_flight = app.web_save_in_flight;
++                        assert!(gridcraft_ui_egui::backstage::export_as(&mut app, "csv"));
++                        assert_eq!(app.web_save_in_flight, before_flight);
++                    }
++                }
++
++                assert_eq!(app.web_save_in_flight, active_blob.borrow().is_some(), "seq={seq} step={step}");
++                for uid in uids {
++                    let doc = app.session.documents().iter().find(|d| d.uid == uid).unwrap();
++                    let screen = doc_a1(&app, uid);
++                    let disk = disk_a1.get(&uid).unwrap();
++                    assert_eq!(
++                        doc.is_dirty(),
++                        screen != *disk,
++                        "seq={seq} step={step} uid={uid} screen={screen:?} disk={disk:?} active_a1={:?}",
++                        active_a1(&app),
++                    );
++                }
++            }
++        }
++    }
++}
 diff --git a/crates/engine/src/lib.rs b/crates/engine/src/lib.rs
 index 52a0c64..c3a9576 100644
 --- a/crates/engine/src/lib.rs
@@ -278,27 +571,37 @@ index 52a0c64..c3a9576 100644
          self.docs.get_mut(self.active)
      }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 51fb47c..1173ecd 100644
+index 51fb47c..2c23751 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -147,6 +147,8 @@ impl SheetApp {
+@@ -42,6 +42,7 @@ impl SheetApp {
+             toast: None,
+             notice: None,
+             hidden_unsaved_notice: None,
++            web_save_in_flight: false,
+             services,
+             printing: Default::default(),
+             print_feedback_seen: None,
+@@ -147,6 +148,8 @@ impl SheetApp {
          updates_ui::tick(self, ctx);
          // Files read asynchronously (web file picker, dropped files).
          self.poll_async_opens();
-+        // Completed web workbook saves (from Desktop's download bridge or showSaveFilePicker).
++        // Completed or aborted web workbook saves (Desktop download bridge or showSaveFilePicker).
 +        self.poll_web_save_receipts();
          self.autosave(ctx);
          self.update_title(ctx);
          self.request_hidden_paint(ctx);
 diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
-index c6de48e..e78a788 100644
+index c6de48e..2364416 100644
 --- a/crates/ui-egui/src/app/commands.rs
 +++ b/crates/ui-egui/src/app/commands.rs
-@@ -469,13 +469,18 @@ impl SheetApp {
+@@ -469,13 +469,22 @@ impl SheetApp {
                          let path = if std::path::Path::new(&path).extension().is_none() { format!("{path}.xlsx") } else { path };
                          self.run_or_alert("file.save", json!({"path": path}));
                      }
 -                } else if self.services.download.is_some()
++                } else if self.services.save_workbook.is_some() && self.web_save_in_flight {
++                    self.toast = Some(("Finish the open save first.".into(), now_ms()));
 +                } else if (self.services.save_workbook.is_some() || self.services.download.is_some())
                      && let Ok(r) = self.run("file.saveBytes", json!({"format": "xlsx"}))
 -                    && let Some(dl) = &self.services.download
@@ -309,7 +612,9 @@ index c6de48e..e78a788 100644
 +                    if let Some(save_wb) = &self.services.save_workbook
 +                        && let Some(doc) = self.session.active()
 +                    {
-+                        save_wb(doc.uid, std::sync::Arc::downgrade(&doc.wb), &name, &b);
++                        let uid = doc.uid;
++                        let snapshot = doc.wb.clone();
++                        self.web_save_in_flight = save_wb(uid, snapshot, &name, &b);
 +                    } else if let Some(dl) = &self.services.download {
 +                        dl(&name, &b);
 +                    }
@@ -317,46 +622,47 @@ index c6de48e..e78a788 100644
              }
              // File › Options (`file.options`) and the File tab itself open the Backstage view.
 diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
-index 992ea40..b666cc6 100644
+index 992ea40..50f4a36 100644
 --- a/crates/ui-egui/src/app/files.rs
 +++ b/crates/ui-egui/src/app/files.rs
-@@ -108,6 +108,52 @@ impl SheetApp {
+@@ -108,6 +108,53 @@ impl SheetApp {
          }
      }
  
-+    /// Applies completed web Save / Save As receipts reported by the host shell or file picker.
-+    /// Only full-fidelity workbook formats (the same rule as native `file.save`) clear the dirty
-+    /// dot, and only when the workbook is still the exact snapshot that was saved.
++    /// Applies web Save / Save As outcomes reported by the host download bridge or file picker.
++    /// On completion for a full-fidelity workbook format (the same rule as native `file.save`),
++    /// unconditionally records the snapshot that was written to disk as `doc.saved` — even if
++    /// the user edited or undid while the dialog was open — without touching `doc.wb`.
 +    pub(super) fn poll_web_save_receipts(&mut self) {
-+        let receipts: Vec<crate::WebSaveReceipt> = self
++        let outcomes: Vec<crate::WebSaveOutcome> = self
 +            .services
 +            .save_receipts
 +            .as_ref()
 +            .map(|q| std::mem::take(&mut *q.lock().unwrap_or_else(std::sync::PoisonError::into_inner)))
 +            .unwrap_or_default();
-+        if receipts.is_empty() {
++        if outcomes.is_empty() {
 +            return;
 +        }
 +        let mut changed = false;
-+        for receipt in receipts {
++        for outcome in outcomes {
++            self.web_save_in_flight = false;
++            let crate::WebSaveOutcome::Completed { doc_uid, workbook, format_name, saved_name } = outcome else {
++                continue;
++            };
 +            if !matches!(
-+                gridcraft_engine::io::FileKind::from_path(&receipt.format_name),
++                gridcraft_engine::io::FileKind::from_path(&format_name),
 +                Some(gridcraft_engine::io::FileKind::Xlsx | gridcraft_engine::io::FileKind::Json)
 +            ) {
 +                continue;
 +            }
-+            let Some(saved_wb) = receipt.workbook.upgrade() else {
++            let Some(doc) = self.session.document_mut(doc_uid) else {
 +                continue;
 +            };
-+            let Some(doc) = self.session.document_mut(receipt.doc_uid) else {
-+                continue;
-+            };
-+            if !std::sync::Arc::ptr_eq(&doc.wb, &saved_wb) {
-+                continue;
-+            }
-+            doc.saved = doc.wb.clone();
++            // Always record the written snapshot as the saved baseline so `is_dirty()` reflects
++            // whether the current screen matches disk (including Undo/Redo after a save started).
++            doc.saved = workbook;
 +            if doc.path.is_none()
-+                && let Some(name) = sanitize_saved_file_name(receipt.saved_name.as_deref())
++                && let Some(name) = sanitize_saved_file_name(saved_name.as_deref())
 +            {
 +                doc.title = name;
 +            }
@@ -373,7 +679,7 @@ index 992ea40..b666cc6 100644
      /// AutoSave: save workbooks that have a file shortly after they change. This decision lives in
      /// `logic` so a hidden or logic-only frame still saves; the monotonic timestamp check keeps a
      /// forced hidden UI pass from saving the same change twice.
-@@ -197,6 +243,20 @@ impl SheetApp {
+@@ -197,6 +244,20 @@ impl SheetApp {
      }
  }
  
@@ -394,7 +700,7 @@ index 992ea40..b666cc6 100644
  #[cfg(test)]
  mod hidden_unsaved_tests {
      #![allow(clippy::unwrap_used, clippy::expect_used)]
-@@ -542,3 +602,183 @@ mod hidden_unsaved_tests {
+@@ -542,3 +603,325 @@ mod hidden_unsaved_tests {
          assert_eq!(active_a1(&app), "long-name edit");
      }
  }
@@ -402,70 +708,90 @@ index 992ea40..b666cc6 100644
 +#[cfg(test)]
 +mod web_save_receipt_tests {
 +    #![allow(clippy::unwrap_used, clippy::expect_used)]
-+    use std::sync::{Arc, Mutex, Weak};
++    use std::sync::{Arc, Mutex};
 +
++    use craft_ui::shell::embed::CloseDecision;
++    use egui::{Event, Key, Modifiers, Rect, pos2, vec2};
 +    use gridcraft_engine::Session;
 +    use gridcraft_engine::model::Workbook;
 +    use serde_json::json;
 +
-+    use crate::{SaveReceiptInbox, Services, SheetApp, WebSaveReceipt};
++    use crate::{Inbox, SaveReceiptInbox, Services, SheetApp, WebSaveOutcome};
 +
-+    type CapturedSave = (u64, Weak<Workbook>, String, usize);
++    type CapturedSave = (u64, Arc<Workbook>, String, usize);
 +
-+    fn web_test_app() -> (SheetApp, Arc<Mutex<Vec<CapturedSave>>>, Arc<Mutex<Vec<String>>>, SaveReceiptInbox) {
++    fn web_test_app() -> (SheetApp, Arc<Mutex<Vec<CapturedSave>>>, Arc<Mutex<Vec<String>>>, SaveReceiptInbox, Inbox) {
 +        let saves: Arc<Mutex<Vec<CapturedSave>>> = Arc::default();
 +        let downloads: Arc<Mutex<Vec<String>>> = Arc::default();
 +        let receipts: SaveReceiptInbox = SaveReceiptInbox::default();
++        let inbox: Inbox = Inbox::default();
 +
 +        let saves_cb = saves.clone();
 +        let downloads_cb = downloads.clone();
++        let open_inbox = inbox.clone();
 +        let services = Services {
 +            download: Some(Box::new(move |name: &str, _bytes: &[u8]| {
 +                downloads_cb.lock().unwrap().push(name.to_string());
 +            })),
 +            save_workbook: Some(Box::new(move |uid, wb, name, bytes| {
 +                saves_cb.lock().unwrap().push((uid, wb, name.to_string(), bytes.len()));
++                true
 +            })),
 +            save_receipts: Some(receipts.clone()),
++            open_async: Some(Box::new(move || {
++                let mut s = Session::new();
++                s.new_workbook();
++                let r = s.execute("file.saveBytes", json!({"format": "xlsx"})).unwrap();
++                let b = gridcraft_engine::io::base64_decode(r.get("base64").and_then(|v| v.as_str()).unwrap()).unwrap();
++                open_inbox.lock().unwrap().push(("PickedByCmdO.xlsx".into(), b));
++            })),
++            inbox: Some(inbox.clone()),
 +            ..Default::default()
 +        };
 +        let mut session = Session::new();
 +        session.new_workbook();
-+        (SheetApp::new(session, services), saves, downloads, receipts)
++        (SheetApp::new(session, services), saves, downloads, receipts, inbox)
++    }
++
++    fn active_a1(app: &SheetApp) -> String {
++        app.session
++            .active()
++            .and_then(|d| d.wb.active())
++            .and_then(|sh| sh.cells.get(gridcraft_engine::core::CellRef::new(0, 0)))
++            .map(|c| c.input_text())
++            .unwrap_or_default()
 +    }
 +
 +    #[test]
 +    fn completed_save_clears_dirty_and_updates_title_with_and_without_name() {
-+        let (mut app, saves, _downloads, receipts) = web_test_app();
++        let (mut app, saves, _downloads, receipts, _) = web_test_app();
 +        app.run("cell.set", json!({"cell": "A1", "input": "100"})).unwrap();
 +        assert!(app.session.active().unwrap().is_dirty());
 +        assert_eq!(app.session.active().unwrap().display_title(), "Book1");
 +
-+        // Trigger Save As (web path): dirty dot and title must NOT change before completion.
 +        app.open_dialog("saveAs", json!({}));
++        assert!(app.web_save_in_flight);
 +        let (uid, wb, fmt, len) = saves.lock().unwrap().pop().expect("save_workbook called");
 +        assert!(len > 0);
 +        assert_eq!(fmt, "Book1.xlsx");
 +        assert!(app.session.active().unwrap().is_dirty());
-+        assert_eq!(app.session.active().unwrap().display_title(), "Book1");
 +
-+        // Older Desktop (no saved_name): dot clears, title stays Book1.
-+        receipts.lock().unwrap().push(WebSaveReceipt {
++        receipts.lock().unwrap().push(WebSaveOutcome::Completed {
 +            doc_uid: uid,
-+            workbook: wb.clone(),
-+            format_name: fmt.clone(),
++            workbook: wb,
++            format_name: fmt,
 +            saved_name: None,
 +        });
 +        app.poll_web_save_receipts();
++        assert!(!app.web_save_in_flight);
 +        assert!(!app.session.active().unwrap().is_dirty());
 +        assert_eq!(app.session.active().unwrap().display_title(), "Book1");
 +
-+        // New edit + completed save with chosen bare file name: dot clears and title updates.
 +        app.run("cell.set", json!({"cell": "A2", "input": "200"})).unwrap();
 +        assert!(app.session.active().unwrap().is_dirty());
 +        app.open_dialog("saveAs", json!({}));
 +        let (uid2, wb2, fmt2, _) = saves.lock().unwrap().pop().expect("second save_workbook called");
-+        receipts.lock().unwrap().push(WebSaveReceipt {
++        receipts.lock().unwrap().push(WebSaveOutcome::Completed {
 +            doc_uid: uid2,
 +            workbook: wb2,
 +            format_name: fmt2,
@@ -477,34 +803,96 @@ index 992ea40..b666cc6 100644
 +    }
 +
 +    #[test]
-+    fn edit_while_save_dialog_is_open_ignores_stale_receipt() {
-+        let (mut app, saves, _downloads, receipts) = web_test_app();
++    fn save_edit_save_undo_before_complete_marks_dirty_and_never_touches_contents() {
++        let (mut app, saves, _downloads, receipts, _) = web_test_app();
++
++        // 1. Write A1=1 and complete first save -> disk = 1, screen = 1 (clean).
 +        app.run("cell.set", json!({"cell": "A1", "input": "1"})).unwrap();
 +        app.open_dialog("saveAs", json!({}));
-+        let (uid, wb, fmt, _) = saves.lock().unwrap().pop().expect("save_workbook called");
++        let (uid, wb1, fmt1, _) = saves.lock().unwrap().pop().unwrap();
++        receipts.lock().unwrap().push(WebSaveOutcome::Completed {
++            doc_uid: uid,
++            workbook: wb1,
++            format_name: fmt1,
++            saved_name: Some("Plan.xlsx".into()),
++        });
++        app.poll_web_save_receipts();
++        assert!(!app.session.active().unwrap().is_dirty());
 +
-+        // User types another cell before the OS save dialog completes.
-+        app.run("cell.set", json!({"cell": "B1", "input": "2"})).unwrap();
++        // 2. Change A1 to 2, start second save over the same file, then Undo BEFORE completion arrives.
++        app.run("cell.set", json!({"cell": "A1", "input": "2"})).unwrap();
++        app.open_dialog("saveAs", json!({}));
++        let (uid2, wb2, fmt2, _) = saves.lock().unwrap().pop().unwrap();
++        app.run("edit.undo", json!({})).unwrap();
++        assert_eq!(active_a1(&app), "1");
 +
-+        receipts.lock().unwrap().push(WebSaveReceipt {
++        // 3. Second save finishes: disk = 2, screen = 1 -> MUST be dirty and close MUST ask!
++        receipts.lock().unwrap().push(WebSaveOutcome::Completed {
++            doc_uid: uid2,
++            workbook: wb2,
++            format_name: fmt2,
++            saved_name: Some("Plan.xlsx".into()),
++        });
++        app.poll_web_save_receipts();
++        assert_eq!(active_a1(&app), "1", "completed save must never alter workbook contents");
++        assert!(app.session.active().unwrap().is_dirty(), "disk=2 vs screen=1 must be dirty");
++        let close_ctx = egui::Context::default();
++        assert_eq!(app.close_decision(&close_ctx), CloseDecision::Hold, "File > Close / quit must ask");
++        assert_eq!(app.dialog.as_ref().map(|d| d.name()), Some("saveChanges"));
++        app.dialog = None;
++
++        // 4. Redo back to 2 -> screen == disk (2 == 2) -> clean again!
++        app.run("edit.redo", json!({})).unwrap();
++        assert_eq!(active_a1(&app), "2");
++        assert!(!app.session.active().unwrap().is_dirty(), "disk=2 vs screen=2 must be clean");
++
++        // 5. Undo to 1, branch with a new edit A1=3 (dropping redo), then Undo back to 1 -> still dirty!
++        app.run("edit.undo", json!({})).unwrap();
++        app.run("cell.set", json!({"cell": "A1", "input": "3"})).unwrap();
++        app.run("edit.undo", json!({})).unwrap();
++        assert_eq!(active_a1(&app), "1");
++        assert!(app.session.active().unwrap().is_dirty(), "strong baseline keeps disk=2 distinct from screen=1");
++    }
++
++    #[test]
++    fn second_save_while_one_is_open_is_refused_until_aborted_or_completed() {
++        let (mut app, saves, _downloads, receipts, _) = web_test_app();
++        app.run("cell.set", json!({"cell": "A1", "input": "1"})).unwrap();
++        app.open_dialog("saveAs", json!({}));
++        assert_eq!(saves.lock().unwrap().len(), 1);
++        assert!(app.web_save_in_flight);
++
++        app.run("cell.set", json!({"cell": "A1", "input": "2"})).unwrap();
++        app.open_dialog("saveAs", json!({}));
++        assert_eq!(saves.lock().unwrap().len(), 1, "must not start a second concurrent save");
++        assert_eq!(app.toast.as_ref().map(|(m, _)| m.as_str()), Some("Finish the open save first."));
++
++        receipts.lock().unwrap().push(WebSaveOutcome::Aborted);
++        app.poll_web_save_receipts();
++        assert!(!app.web_save_in_flight);
++        assert!(app.session.active().unwrap().is_dirty());
++
++        app.open_dialog("saveAs", json!({}));
++        assert_eq!(saves.lock().unwrap().len(), 2);
++        let (uid, wb, fmt, _) = saves.lock().unwrap().pop().unwrap();
++        receipts.lock().unwrap().push(WebSaveOutcome::Completed {
 +            doc_uid: uid,
 +            workbook: wb,
 +            format_name: fmt,
-+            saved_name: Some("Renamed.xlsx".into()),
++            saved_name: Some("AfterCancel.xlsx".into()),
 +        });
 +        app.poll_web_save_receipts();
-+
-+        // Must stay dirty and keep original title because the saved snapshot is stale.
-+        assert!(app.session.active().unwrap().is_dirty());
-+        assert_eq!(app.session.active().unwrap().display_title(), "Book1");
++        assert!(!app.web_save_in_flight);
++        assert!(!app.session.active().unwrap().is_dirty());
++        assert_eq!(app.session.active().unwrap().display_title(), "AfterCancel.xlsx");
 +    }
 +
 +    #[test]
 +    fn exports_never_use_save_workbook_or_clear_dirty_state() {
-+        let (mut app, saves, downloads, receipts) = web_test_app();
++        let (mut app, saves, downloads, receipts, _) = web_test_app();
 +        app.run("cell.set", json!({"cell": "A1", "input": "42"})).unwrap();
 +        let uid = app.session.active().unwrap().uid;
-+        let wb = Arc::downgrade(&app.session.active().unwrap().wb);
++        let wb = app.session.active().unwrap().wb.clone();
 +
 +        assert!(crate::backstage::export_as(&mut app, "csv"));
 +        assert!(crate::backstage::export_as(&mut app, "html"));
@@ -512,9 +900,8 @@ index 992ea40..b666cc6 100644
 +        assert_eq!(downloads.lock().unwrap().len(), 2);
 +        assert!(app.session.active().unwrap().is_dirty());
 +
-+        // Even if a non-workbook format receipt arrives, it must be rejected.
 +        for bad_fmt in ["Book1.csv", "Book1.html", "Book1.pdf", "Book1.txt"] {
-+            receipts.lock().unwrap().push(WebSaveReceipt {
++            receipts.lock().unwrap().push(WebSaveOutcome::Completed {
 +                doc_uid: uid,
 +                workbook: wb.clone(),
 +                format_name: bad_fmt.into(),
@@ -528,13 +915,13 @@ index 992ea40..b666cc6 100644
 +
 +    #[test]
 +    fn saved_name_with_path_separators_or_dotdot_is_rejected() {
-+        let (mut app, saves, _downloads, receipts) = web_test_app();
++        let (mut app, saves, _downloads, receipts, _) = web_test_app();
 +        app.run("cell.set", json!({"cell": "A1", "input": "7"})).unwrap();
 +        app.open_dialog("saveAs", json!({}));
 +        let (uid, wb, fmt, _) = saves.lock().unwrap().pop().expect("save_workbook called");
 +
 +        for bad in ["/tmp/Secret.xlsx", "C:\\Docs\\Secret.xlsx", "..", ".", "  ", "bad\nname.xlsx"] {
-+            receipts.lock().unwrap().push(WebSaveReceipt {
++            receipts.lock().unwrap().push(WebSaveOutcome::Completed {
 +                doc_uid: uid,
 +                workbook: wb.clone(),
 +                format_name: fmt.clone(),
@@ -548,19 +935,17 @@ index 992ea40..b666cc6 100644
 +
 +    #[test]
 +    fn receipt_updates_saved_document_even_after_switching_to_another_workbook() {
-+        let (mut app, saves, _downloads, receipts) = web_test_app();
++        let (mut app, saves, _downloads, receipts, _) = web_test_app();
 +        app.run("cell.set", json!({"cell": "A1", "input": "first"})).unwrap();
 +        app.open_dialog("saveAs", json!({}));
 +        let (book1_uid, book1_wb, fmt, _) = saves.lock().unwrap().pop().expect("save_workbook called");
 +
-+        // Open a second workbook while Book1's save is in flight -> hidden-unsaved bar appears.
 +        app.run("file.new", json!({})).unwrap();
 +        let book2_uid = app.session.active().unwrap().uid;
 +        assert_ne!(book1_uid, book2_uid);
 +        assert!(app.hidden_unsaved_notice.is_some());
 +
-+        // Book1's save completes while Book2 is active.
-+        receipts.lock().unwrap().push(WebSaveReceipt {
++        receipts.lock().unwrap().push(WebSaveOutcome::Completed {
 +            doc_uid: book1_uid,
 +            workbook: book1_wb,
 +            format_name: fmt,
@@ -571,15 +956,93 @@ index 992ea40..b666cc6 100644
 +        let book1 = app.session.documents().iter().find(|d| d.uid == book1_uid).unwrap();
 +        assert!(!book1.is_dirty());
 +        assert_eq!(book1.display_title(), "SavedFirst.xlsx");
-+        // Hidden-unsaved bar clears because Book1 is now clean.
 +        assert!(app.hidden_unsaved_notice.is_none());
-+        // Active workbook (Book2) is untouched.
 +        assert_eq!(app.session.active().unwrap().uid, book2_uid);
 +        assert_eq!(app.session.active().unwrap().display_title(), "Book2");
 +    }
++
++    #[test]
++    fn grid_keyboard_cmd_n_cmd_o_and_file_tab_keytips_show_hidden_unsaved_bar() {
++        let (mut app, _, _, _, _) = web_test_app();
++        app.use_prepared_fonts();
++        let ctx = egui::Context::default();
++        crate::framework::install_headless(&ctx);
++        crate::theme::apply(&ctx, false);
++
++        let step = |app: &mut SheetApp, events: Vec<Event>| {
++            let mut raw = egui::RawInput {
++                screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(1200.0, 700.0))),
++                focused: true,
++                events,
++                ..Default::default()
++            };
++            app.raw_input_hook(&ctx, &mut raw);
++            let mut out = ctx.run_ui(raw, |ui| {
++                let c = ui.ctx().clone();
++                app.logic(&c);
++                app.ui(ui);
++            });
++            out.textures_delta.clear();
++        };
++
++        let press = |key: Key, modifiers: Modifiers| {
++            vec![
++                Event::Key { key, physical_key: Some(key), pressed: true, repeat: false, modifiers },
++                Event::Key { key, physical_key: Some(key), pressed: false, repeat: false, modifiers },
++            ]
++        };
++
++        step(&mut app, vec![]);
++        step(&mut app, vec![]);
++
++        // 1. Dirty Book1, then press real Cmd+N with the grid focused.
++        app.run("cell.set", json!({"cell": "A1", "input": "from-grid"})).unwrap();
++        let book1_uid = app.session.active().unwrap().uid;
++        step(&mut app, press(Key::N, Modifiers::COMMAND));
++        let book2_uid = app.session.active().unwrap().uid;
++        assert_ne!(book2_uid, book1_uid, "Cmd+N with grid focused must create a new workbook");
++        let notice = app.hidden_unsaved_notice.as_ref().expect("Cmd+N must show hidden-unsaved bar");
++        assert_eq!(notice.doc, book1_uid);
++
++        // 2. Dirty Book2, then immediately press real Cmd+O while the notice bar is shown (grid must keep focus).
++        app.run("cell.set", json!({"cell": "A1", "input": "second-dirty"})).unwrap();
++        step(&mut app, press(Key::O, Modifiers::COMMAND));
++        step(&mut app, vec![]);
++        let book3_uid = app.session.active().unwrap().uid;
++        assert_ne!(book3_uid, book2_uid, "Cmd+O with grid focused must open picked workbook");
++        let notice2 = app.hidden_unsaved_notice.as_ref().expect("Cmd+O must show hidden-unsaved bar");
++        assert_eq!(notice2.doc, book2_uid);
++
++        // 3. Dirty Book3, then use the File tab keytip shortcut (F10 activates keytips cross-platform,
++        //    F opens Backstage, N runs file.new).
++        app.run("cell.set", json!({"cell": "A1", "input": "third-dirty"})).unwrap();
++        step(&mut app, press(Key::F10, Modifiers::NONE));
++        step(&mut app, press(Key::F, Modifiers::NONE));
++        assert!(app.backstage.is_some(), "F10, F should open Backstage");
++        step(&mut app, press(Key::N, Modifiers::NONE));
++        let book4_uid = app.session.active().unwrap().uid;
++        assert_ne!(book4_uid, book3_uid, "File tab keytip F10, F, N must create a new workbook");
++        let notice3 = app.hidden_unsaved_notice.as_ref().expect("File tab keytip must show hidden-unsaved bar");
++        assert_eq!(notice3.doc, book3_uid);
++    }
 +}
+diff --git a/crates/ui-egui/src/grid/show.rs b/crates/ui-egui/src/grid/show.rs
+index 0000000..1111111 100644
+--- a/crates/ui-egui/src/grid/show.rs
++++ b/crates/ui-egui/src/grid/show.rs
+@@ -50,7 +50,9 @@ pub fn show(app: &mut SheetApp, ui: &mut egui::Ui) {
+     } else {
+         Rect::from_min_max(available.min, pos2(available.right() - bar, available.bottom()))
+     };
+-    let resp = ui.allocate_rect(rect, crate::dialogs::grid_sense(app));
++    // Keep the grid's focus ID stable when top notice bars appear or disappear above the canvas.
++    ui.advance_cursor_after_rect(rect);
++    let resp = ui.interact(rect, egui::Id::unique(("gridcraft.grid", ui.ctx().viewport_id())), crate::dialogs::grid_sense(app));
+     app.grid.rect = Some(rect);
+     let Some(d) = app.session.active() else { return };
+     let wb: Arc<Workbook> = d.wb.clone();
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index 24ccfe2..364c80c 100644
+index 24ccfe2..f50085e 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
 @@ -87,7 +87,7 @@ mod services;
@@ -587,19 +1050,28 @@ index 24ccfe2..364c80c 100644
  
  pub use clock::{monotonic_ms, now_ms};
 -pub use services::{Chrome, Inbox, Services};
-+pub use services::{Chrome, Inbox, SaveReceiptInbox, Services, WebSaveReceipt};
++pub use services::{Chrome, Inbox, SaveReceiptInbox, Services, WebSaveOutcome};
  pub use state::{NoticeKind, OpenWindow, SaveAnswer, SheetView};
  pub mod desktop_theme;
  
+@@ -277,6 +277,8 @@ pub struct SheetApp {
+     pub notice: Option<Notice>,
+     /// Dismissible bar under the ribbon noting an unsaved workbook left open behind this one.
+     pub hidden_unsaved_notice: Option<HiddenUnsavedNotice>,
++    /// True while a web Save / Save As dialog is open and awaiting its completion or abort outcome.
++    pub web_save_in_flight: bool,
+     pub services: Services,
+     pub printing: printing::State,
+     print_feedback_seen: Option<printing::Feedback>,
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index 20b8da8..2ba3541 100644
+index 20b8da8..0f367cb 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
 @@ -4,6 +4,7 @@ type PickSave = Box<dyn Fn(&str) -> Option<String>>;
  type OpenUrl = Box<dyn Fn(&str)>;
  type CopyHtml = Box<dyn FnMut(&str, &str) -> Result<(), String>>;
  type Download = Box<dyn Fn(&str, &[u8])>;
-+type SaveWorkbook = Box<dyn Fn(u64, std::sync::Weak<gridcraft_engine::model::Workbook>, &str, &[u8])>;
++type SaveWorkbook = Box<dyn Fn(u64, std::sync::Arc<gridcraft_engine::model::Workbook>, &str, &[u8]) -> bool>;
  type PrintPdf = Box<dyn Fn(&[u8])>;
  
  /// Host services the platform shell provides (file pickers, opening URLs).
@@ -607,32 +1079,39 @@ index 20b8da8..2ba3541 100644
      pub paste_image: Option<Box<dyn FnMut() -> Option<image::RgbaImage>>>,
      /// Web: deliver a file to the user (name, bytes).
      pub download: Option<Download>,
-+    /// Web: save a workbook (doc uid, exact workbook snapshot, suggested file name, bytes).
-+    /// Unlike `download` (used for exports and copies), a completed save posts a
-+    /// [`WebSaveReceipt`] into `save_receipts`.
++    /// Web: save a workbook (doc uid, exact workbook snapshot written, suggested file name, bytes).
++    /// Returns `true` when the host or file picker will report a matching [`WebSaveOutcome`]
++    /// into `save_receipts`, so the UI keeps at most one save dialog open at a time.
 +    pub save_workbook: Option<SaveWorkbook>,
-+    /// Completed web workbook saves waiting to clear dirty state and update the display title.
++    /// Outcomes of web workbook saves reported by the host download bridge or file picker.
 +    pub save_receipts: Option<SaveReceiptInbox>,
      /// Web: start an asynchronous file pick; the bytes arrive later in `inbox`.
      pub open_async: Option<Box<dyn Fn()>>,
      /// Files delivered asynchronously (name, bytes), opened on the next frame.
-@@ -49,6 +56,20 @@ pub struct Services {
+@@ -49,6 +56,27 @@ pub struct Services {
  /// Shared queue of files read asynchronously (browser file picker, drag and drop).
  pub type Inbox = std::sync::Arc<std::sync::Mutex<Vec<(String, Vec<u8>)>>>;
  
-+/// A completed web Save / Save As waiting to update the matching workbook on the next frame.
++/// Outcome of an asynchronous web Save / Save As.
 +#[derive(Clone, Debug)]
-+pub struct WebSaveReceipt {
-+    pub doc_uid: u64,
-+    pub workbook: std::sync::Weak<gridcraft_engine::model::Workbook>,
-+    /// The suggested file name whose extension identifies the format written.
-+    pub format_name: String,
-+    /// Optional bare file name chosen in the OS Save dialog (never a folder or path).
-+    pub saved_name: Option<String>,
++pub enum WebSaveOutcome {
++    /// The file was written to disk. `workbook` is the exact snapshot written, recorded as the
++    /// new saved baseline even if the user edited or undid while the dialog was open.
++    Completed {
++        doc_uid: u64,
++        workbook: std::sync::Arc<gridcraft_engine::model::Workbook>,
++        /// The suggested file name whose extension identifies the format written.
++        format_name: String,
++        /// Optional bare file name chosen in the OS Save dialog (never a folder or path).
++        saved_name: Option<String>,
++    },
++    /// Cancelled, interrupted, or failed to write — releases the in-flight save lock without
++    /// changing `doc.saved` or `doc.title`.
++    Aborted,
 +}
 +
-+/// Shared queue of completed web workbook saves reported by the host shell or file picker.
-+pub type SaveReceiptInbox = std::sync::Arc<std::sync::Mutex<Vec<WebSaveReceipt>>>;
++/// Shared queue of web workbook save outcomes reported by the host shell or file picker.
++pub type SaveReceiptInbox = std::sync::Arc<std::sync::Mutex<Vec<WebSaveOutcome>>>;
 +
  /// Which parts of the app's own window chrome are drawn. Everything is on by default; a host
  /// that embeds the sheet in its own window (and owns files itself) can turn off the title bar
