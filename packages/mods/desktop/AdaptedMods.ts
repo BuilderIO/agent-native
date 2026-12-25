@@ -7,6 +7,7 @@ import * as NodePath from "node:path";
 import {
   changesBetween,
   doesOnly,
+  madeFrom,
   unclearPlace,
   type FileChange,
 } from "./place.ts";
@@ -192,6 +193,28 @@ export async function mergeIndependent(
     return merged;
 }
 
+// Mods over each other only come out from the top, so go round until none is left.
+async function withoutMods(
+  repo: Index,
+  tree: string,
+  mods: readonly AdaptedMod[],
+) {
+  let left = [...mods];
+  while (left.length) {
+    const stuck: AdaptedMod[] = [];
+    for (const mod of left.toReversed()) {
+      let next: string | undefined;
+      for (const patch of new Set([mod.patch, mod.standalone ?? mod.patch]))
+        next ??= await applyTo(repo, tree, patch, true).catch(patchMismatch);
+      if (next) tree = next;
+      else stuck.unshift(mod);
+    }
+    if (stuck.length === left.length) return;
+    left = stuck;
+  }
+  return tree;
+}
+
 async function onBase(
   repo: Index,
   base: string,
@@ -280,27 +303,42 @@ export function createModComposer<App extends string>({
             to: string,
             present: string[],
             target: string[],
+            receipt?: AdaptedMod["removal"],
           ) => {
             const [one, two] = [
               await published(present),
               await published(target),
             ];
-            if (!one || !two) return false;
+            // An agent combined these mods, so there is no published form of them all.
+            if (!one || !two)
+              return doesOnly(repo, from, to, receipt ?? [], clean);
+            // Shared deletions can reverse cleanly but restore a line another mod
+            // still deletes. Check the remaining mods before trusting a receipt.
+            if (await doesOnly(repo, from, to, [], [[from, one]]))
+              return doesOnly(repo, from, to, [], [[to, two]]);
             const changes = await changesBetween(repo, one, two);
-            return doesOnly(repo, from, to, changes, one);
+            return (
+              (await doesOnly(repo, from, to, changes)) ||
+              (!!receipt && (await doesOnly(repo, from, to, receipt)))
+            );
           };
+          // When the original is left without the mods, only they changed a file.
+          const stripped = await withoutMods(
+            repo,
+            before,
+            old ? mods : [...mods, { id, patch: item.patch }],
+          );
+          const clean: [string, string][] = stripped ? [[stripped, base]] : [];
           const certain = async () => {
             const others = mods.filter((mod) => mod !== old).map(publishedOf);
             const all = old ? mods.map(publishedOf) : [...others, item.patch];
-            // An agent's update was made for exactly this source. Only its receipt
-            // depends on where the old version was.
+            // An agent's update was made for exactly this source, or its place isn't certain.
+            if (addition && !(await madeFrom(repo, before, addition.patch)))
+              return false;
             const whole = updating && !addition;
             if (whole && (await only(before, after, all, [...others, source])))
               return true;
-            const out =
-              (old?.removal &&
-                (await doesOnly(repo, before, without, old.removal))) ||
-              (await only(before, without, all, others));
+            const out = await only(before, without, all, others, old?.removal);
             if (!out || !whole) return out;
             return only(without, after, others, [...others, source]);
           };
@@ -339,6 +377,7 @@ export function createModComposer<App extends string>({
               modId: id,
               message: "These changes cannot be separated safely.",
               cause: undefined,
+              ...((removing || updating) && { unclearPlace: true }),
             });
           mods[index] = {
             ...mod,
@@ -384,6 +423,7 @@ export function createModComposer<App extends string>({
           modId: id,
           message: `${name} conflicts with existing changes.`,
           cause,
+          ...(change.operation !== "install" && { unclearPlace: true }),
         });
       }
     }

@@ -62,7 +62,7 @@ async function editor(t, files) {
     state,
     operation,
     mod,
-    { adapted, composed = true } = {},
+    { adapted, composed = true, installed } = {},
   ) => {
     let live = state.saved?.tree ?? base;
     let next = state;
@@ -81,6 +81,7 @@ async function editor(t, files) {
     const wanted = {
       operation,
       patches: [mod],
+      installed,
       signal: new AbortController().signal,
     };
     const { change, mods } = composed
@@ -276,13 +277,20 @@ for (const composed of [true, false])
         list("menu", ["a", "zoom2", "g"]),
       ),
     };
-    const refuses = async (t, texts, text, operation) => {
+    const refuses = async (
+      t,
+      texts,
+      text,
+      operation,
+      message = /It's unclear which lines Zoom added.*so nothing was changed\. Ask in a chat/,
+    ) => {
       const { edit, read, change, installed } = await start(t, texts);
       const state = await edit(installed, { "a.ts": text });
-      await assert.rejects(change(state, operation), {
-        message:
-          /It's unclear which lines Zoom added.*so nothing was changed\. Ask in a chat/,
-        unclearPlace: true,
+      await assert.rejects(change(state, operation), (error) => {
+        assert.match(error.message, message);
+        if (error.message !== "blocked: stale-revision")
+          assert.equal(error.unclearPlace, true);
+        return true;
       });
       assert.equal(await read(state), text);
     };
@@ -344,6 +352,67 @@ for (const composed of [true, false])
         );
       });
 
+      const indent = (text) => text.replace(/^(?=.)/gm, "    ");
+      const edited = list("menu", ["a", "zoom2", "g"]);
+      for (const [name, copy] of Object.entries({
+        "a comment": `/*\n${list("menu", added)}*/\n`,
+        "a commented-out part": list("menu", added).replace(/^(?=.)/gm, "// "),
+        "a text": `const example = \`\n${list("menu", added)}\`;\n`,
+        "a text in a function": `function help() {\n  return \`\n${list("menu", added)}\`;\n}\n`,
+        "another function": `function outer() {\n${indent(list("menu", added))}}\n`,
+        "a callback": `export const view = (\n  <Menu\n    open={() => {\n${indent(list("menu", added))}    }}\n  />\n);\n`,
+      }))
+        for (const [place, text] of Object.entries({
+          "with the original edited": functions(copy, edited),
+          "with the original unchanged": functions(
+            copy,
+            list("menu", added) + "// Mine\n",
+          ),
+        }))
+          it(`Nothing changes on ${operation} with a copy in ${name}, ${place}`, async (t) => {
+            await refuses(
+              t,
+              versions((now) => functions(list("menu", now))),
+              text,
+              operation,
+              // Git itself can also find no place for the change.
+              /nothing was changed|conflicts with|stale-revision/,
+            );
+          });
+
+      it(`Nothing changes on ${operation} with half of two neighbors twice`, async (t) => {
+        const pair = (one, two) =>
+          `import ${one} from "zoom";\nimport ${two} from "fit";\n`;
+        const file = (imports, after = "") =>
+          `import a from "a";\n${imports}${functions(list("menu", items), after)}`;
+        await refuses(
+          t,
+          [file(""), file(pair("zoom", "fit")), file(pair("zoomed", "fitted"))],
+          file(pair("zoom", "fit"), `import zoom from "zoom";\n`),
+          operation,
+        );
+      });
+
+      it(`A one-line statement is clear on ${operation}, unless it is there twice`, async (t) => {
+        const title = (name) => `export const title = "${name}";\n`;
+        const text = (name, mine = "") =>
+          functions(title(name) + "export const other = 1;\n", mine);
+        const texts = ["Stock", "Zoom", "Fit"].map((name) => text(name));
+        const { edit, read, change, installed } = await start(t, texts);
+        const mine = list("mine", ["x"]);
+        const state = await edit(installed, { "a.ts": text("Zoom", mine) });
+        assert.equal(
+          await read(await change(state, operation)),
+          text(operation === "remove" ? "Stock" : "Fit", mine),
+        );
+        await refuses(
+          t,
+          texts,
+          text("Zoom", `function mine() {\n  ${title("Zoom")}}\n`),
+          operation,
+        );
+      });
+
       const page = (name, now) =>
         `# ${name}\n\n${now.map((item) => `- ${item}\n`).join("")}\n`;
       const section = (name, now) =>
@@ -392,6 +461,198 @@ it("A mod an agent placed elsewhere comes off after more edits", async (t) => {
   state = await edit(state, { "a.ts": "import mine;\n" + mine(added) });
   state = await run(state, "remove", mod);
   assert.equal(await read(state), "import mine;\n" + mine(items));
+});
+
+it("Another mod that is no longer there doesn't explain a person's code", async (t) => {
+  const original = functions(list("menu", items), list("last", items));
+  const { base, run, edit, read, patch } = await editor(t, {
+    "a.ts": original,
+  });
+  const mod = {
+    id: "zoom",
+    name: "Zoom",
+    patch: await patch(
+      original,
+      functions(list("menu", added), list("last", items)),
+    ),
+  };
+  // The person took the other mod out and wrote these lines where it was.
+  const gone = await patch(
+    original,
+    functions(list("menu", items), list("last", [...items, "gone"])),
+  );
+  const state = await run({}, "install", mod, { composed: false });
+  const mine = functions(
+    list("menu", added.with(0, "mine")),
+    list("last", items),
+  );
+  const edited = await edit(
+    { saved: { ...state.saved, mods: [] } },
+    { "a.ts": mine },
+  );
+  await assert.rejects(
+    run(edited, "remove", mod, { composed: false, installed: [gone] }),
+    { unclearPlace: true },
+  );
+  assert.equal(await read(edited), mine);
+  assert.equal(
+    (await run(state, "remove", mod, { composed: false, installed: [gone] }))
+      .saved?.tree ?? base,
+    base,
+  );
+});
+
+it("An agent's update only goes into the source it was made for", async (t) => {
+  const original = functions(list("menu", items));
+  const { run, edit, read, patch } = await editor(t, { "a.ts": original });
+  const mod = {
+    id: "zoom",
+    name: "Zoom",
+    patch: await patch(original, functions(list("menu", added))),
+  };
+  const state = await run({}, "install", mod);
+  const before = functions(list("menu", added), list("second", items));
+  const replacement = {
+    id: "zoom",
+    patch: await patch(original, functions(list("menu", updated))),
+  };
+  const adapted = {
+    id: "zoom",
+    patch: await patch(
+      before,
+      functions(list("menu", updated), list("second", updated)),
+    ),
+  };
+  const update = (from) =>
+    run(from, "update", { ...mod, replacement }, { adapted });
+  const now = await edit(state, { "a.ts": before });
+  assert.equal(
+    await read(await update(now)),
+    functions(list("menu", updated), list("second", updated)),
+  );
+  // Since then, the person moved their own function to where the agent's change was.
+  const moved = functions(
+    list("menu", added),
+    list("mine", items) + list("second", ["a", "d2", "g"]),
+  );
+  const later = await edit(state, { "a.ts": moved });
+  await assert.rejects(update(later), { unclearPlace: true });
+  assert.equal(await read(later), moved);
+});
+
+it("Mods an agent combined come off in any order, also with older receipts", async (t) => {
+  const line = (text) => functions(`export const title = "${text}";\n`);
+  const { base, run, read, patch, treeOf } = await editor(t, {
+    "a.ts": line("Stock"),
+  });
+  const one = {
+    id: "one",
+    name: "One",
+    patch: await patch(line("Stock"), line("One")),
+  };
+  const two = {
+    id: "two",
+    name: "Two",
+    patch: await patch(line("Stock"), line("Two")),
+  };
+  const combined = await patch(line("One"), line("One + Two"));
+  // The agent added the second mod to the first, or both at once.
+  const added = await run(await run({}, "install", one), "install", two, {
+    adapted: { id: "two", patch: combined },
+  });
+  const together = await run({}, "install", two, {
+    adapted: {
+      id: "two",
+      patch: await patch(line("Stock"), line("One + Two")),
+      members: [
+        {
+          id: "one",
+          patch: await patch(line("Two"), line("One + Two")),
+          standalone: one.patch,
+        },
+        { id: "two", patch: combined, standalone: two.patch },
+      ],
+    },
+  });
+  for (const both of [added, together]) {
+    assert.equal(await read(both), line("One + Two"));
+    for (const older of [false, true])
+      for (const order of [
+        [one, two],
+        [two, one],
+      ]) {
+        let state = structuredClone(both);
+        if (older) for (const mod of state.saved.mods) delete mod.removal;
+        for (const mod of order) state = await run(state, "remove", mod);
+        assert.equal(treeOf(state), base);
+      }
+  }
+});
+
+it("A very long file still works", async (t) => {
+  const long = (now, after = "") =>
+    list("menu", now) + lines(130_000, "row") + after;
+  const { run, edit, read, patch } = await editor(t, { "a.ts": long(items) });
+  const mod = {
+    id: "zoom",
+    name: "Zoom",
+    patch: await patch(long(items), long(added)),
+  };
+  const state = await edit(await run({}, "install", mod), {
+    "a.ts": long(added, "// Mine\n"),
+  });
+  assert.equal(
+    await read(await run(state, "remove", mod)),
+    long(items, "// Mine\n"),
+  );
+});
+
+it("Removing one shared deletion cannot restore a line the remaining mod deletes", async (t) => {
+  const original =
+    "  go();\n  save();\n  save();\nfunction f() {\n\nx1\nx2\nx3\nx4\nx5\nlast\n";
+  const { run, read, patch } = await editor(t, { "a.ts": original });
+  const removed = original.replace("function f() {\n", "");
+  const moved = removed.replace("x1", "function f() {");
+  const one = {
+    id: "delete",
+    name: "Delete",
+    patch: await patch(original, removed),
+  };
+  const two = { id: "move", name: "Move", patch: await patch(original, moved) };
+  const both = await run(await run({}, "install", one), "install", two);
+  assert.equal(await read(both), moved);
+  await assert.rejects(run(both, "remove", one), { unclearPlace: true });
+  assert.equal(await read(both), moved);
+  const first = await run(both, "remove", two);
+  assert.equal(await read(first), removed);
+  assert.equal(await read(await run(first, "remove", one)), original);
+});
+
+it("A guessed sibling order cannot move a removal onto a similar personal block", async (t) => {
+  const file = (menu, label, extra = "") =>
+    functions(list("menu", menu), list("label", [label]) + extra);
+  const original = file(items, "stock");
+  const { run, patch, read, edit } = await editor(t, { "a.ts": original });
+  const mod = {
+    id: "menu",
+    name: "Menu",
+    patch: await patch(original, file(added, "stock")),
+  };
+  const one = await patch(original, file(items, "one"));
+  const two = await patch(file(items, "one"), file(items, "two"));
+  const installed = await run({}, "install", mod, { composed: false });
+  const mine = file(["mine"], "two", list("copy", added));
+  const state = await edit(installed, { "a.ts": mine });
+  for (const order of [
+    [two, one],
+    [one, two],
+  ]) {
+    await assert.rejects(
+      run(state, "remove", mod, { composed: false, installed: order }),
+      { unclearPlace: true },
+    );
+    assert.equal(await read(state), mine);
+  }
 });
 
 it("A draft can move a whole function but cannot substitute a commented copy", async (t) => {

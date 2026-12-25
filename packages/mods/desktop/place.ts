@@ -191,6 +191,7 @@ function outerLines(path: string, text: string) {
 /** Where the block that starts at this line ends, if it is a clear one. */
 function blockEnd(lines: Lines, start: number) {
   const first = lines[start] ?? "";
+  if (isStatement(first)) return start + 1;
   if (!isOuter(first) || closes(first) || !opens(first) || !/\w/.test(first))
     return;
   for (let at = start + 1; at < lines.length; at++) {
@@ -264,19 +265,10 @@ function blocksOf(
       start--;
       at--;
     }
-    // A draft is checked against a known saved version. A single statement
-    // can be matched directly there without inferring ownership from receipts.
-    const statement =
-      draft &&
-      stop === start + 1 &&
-      end === at + 1 &&
-      isStatement(from[start] ?? "") &&
-      isStatement(to[at] ?? "");
     const alone =
       outside[start] &&
-      (statement ||
-        (partsOf(from.slice(start, stop)) &&
-          (at === end || partsOf(to.slice(at, end)))));
+      partsOf(from.slice(start, stop)) &&
+      (at === end || partsOf(to.slice(at, end)));
     if (!alone) {
       const block = blockAround(boundaries, start, stop);
       if (!block || !outside[block.start]) return;
@@ -381,21 +373,28 @@ function withBlocks(
 
 /**
  * Whether going from `from` to `to` does exactly these changes, and nothing to lines that
- * can be a person's own. `mods` is a source without any edits of theirs.
+ * can be a person's own. A file that is the same in both trees of an `unedited` pair has no
+ * edits of theirs.
  */
 export async function doesOnly(
   repo: Repo,
   from: string,
   to: string,
   changes: readonly FileChange[],
-  mods?: string,
+  unedited: readonly (readonly [string, string])[] = [],
 ) {
+  const isUnedited = async (path: string) => {
+    for (const [one, two] of unedited)
+      if ((await fileId(repo, one, path)) === (await fileId(repo, two, path)))
+        return true;
+    return false;
+  };
   const paths = await changedPaths(repo, from, to);
   for (const path of new Set([...paths, ...changes.map((c) => c.path)])) {
+    // Nobody but the mods changed this file, so no line in it is a person's.
+    if (await isUnedited(path)) continue;
     const now = await fileId(repo, from, path);
     const next = await fileId(repo, to, path);
-    // Nobody but the mods changed this file, so no line in it is a person's.
-    if (mods && now === (await fileId(repo, mods, path))) continue;
     const change = changes.find((item) => item.path === path);
     if (!change) return false;
     const { before, after, blocks } = change;
@@ -404,6 +403,24 @@ export async function doesOnly(
       return false;
     const expected = withBlocks(path, await textOf(repo, now), blocks);
     if (expected !== (await textOf(repo, next))) return false;
+  }
+  return true;
+}
+
+/** Whether a patch was made from exactly these files, so its lines can't be anywhere else. */
+export async function madeFrom(repo: Repo, tree: string, patch: string) {
+  for (const part of patch.split(/^(?=diff --git )/m)) {
+    const path = /^diff --git a\/(.+) b\/\1$/m.exec(part)?.[1];
+    if (!path) {
+      if (part.trim()) return false;
+      continue;
+    }
+    const id = /^index ([a-f0-9]{7,40})\.\./m.exec(part)?.[1];
+    const now = (await fileId(repo, tree, path))?.split(" ")[2];
+    const same = now
+      ? id && now.startsWith(id)
+      : /^new file mode /m.test(part) && !/[^0]/.test(id ?? "");
+    if (!same) return false;
   }
   return true;
 }
