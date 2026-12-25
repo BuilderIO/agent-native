@@ -178,10 +178,10 @@ const zhCN = {
         alt: "FigCraft 中选中的灰色示例矩形，Export 的 Presets 菜单中已启用 PNG 1x 和 SVG。",
       },
       "code-server-modern-workbench": {
-        task: "不离开代码就能询问一个循环",
+        task: "不离开代码就能询问一个函数",
         workflow:
-          "选中 route.ts 的第 22–28 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。输入你的问题，确认 @route.ts:22-28 标签，然后按 Return 键。Agents 面板会打开并填好你的问题，等你发送。按 Esc 键关闭提问框。",
-        alt: "高亮循环上方的提问框，标有 @route.ts:22-28，请求防范长度为零的线段。",
+          "选中 welcome.ts 的第 24–27 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。输入你的问题，确认 @welcome.ts:24-27 标签，然后按 Return 键。Agents 面板会打开并填好你的问题，等你发送。按 Esc 键关闭提问框。",
+        alt: "高亮函数上方的提问框，标有 @welcome.ts:24-27。",
       },
       "excalidraw-select-branch": {
         task: "给公路旅行流程图中的一站换颜色",
@@ -607,10 +607,10 @@ const zhCN = {
       "code-server-vertical-tabs": {
         task: "在垂直标签列表中找已打开的编辑器",
         workflow:
-          "打开侧栏的 Tabs 视图，在 Filter open tabs 中输入文件名的一部分。结果仍按编辑器分组，所以两个 index.ts 文件可按所属分组区分。选择条目回到文件。",
+          "打开侧栏的 Tabs 视图，在 Filter open tabs 中输入文件名的一部分，例如 .test。列表中只留下匹配的文件，例如 cart.test.ts 和 tax.test.ts。选择条目即可切换到该文件。",
         detailAlt:
           "左侧的竖向 Tabs 栏按编辑器窗格将六个文件分组，orbit.ts 和 planets.ts 并排打开。",
-        alt: "垂直列表中打开的 TypeScript 文件分成两个编辑器组，位于活动文件旁。",
+        alt: "活动文件旁的垂直列表，已打开的 TypeScript 文件筛选后只剩 cart.test.ts 和 tax.test.ts。",
       },
       "excalidraw-export-grid": {
         task: "导出绘图时保留网格",

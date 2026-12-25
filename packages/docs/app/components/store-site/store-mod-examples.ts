@@ -63,7 +63,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",
     heading: "Use another Cmd+K shortcut on selected code", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Say you want to comment out lines 22–28 with Cmd+K, then Cmd+C. The first shortcut opens the question box. Leave it empty and press Cmd+C: the box closes and your shortcut runs. Use Ctrl in place of Cmd on Windows and Linux. With nothing selected, the question box never opens.",
+      "Say you want to comment out lines 24–27 with Cmd+K, then Cmd+C. The first shortcut opens the question box. Leave it empty and press Cmd+C: the box closes and your shortcut runs. Use Ctrl in place of Cmd on Windows and Linux. With nothing selected, the question box never opens.",
   },
   "code-server-vertical-tabs": {
     intro: "A searchable sidebar lists open files by editor group.",
