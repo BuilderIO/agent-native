@@ -44,5 +44,5 @@ We also saved the moved drawing as DXF. Both apps took well under a second, so t
 - Our own checks ran during part of opening in both apps, about 8% of the time in AutoCAD and 5% in CADCraft. Taken out, the grades are the same.
 - Counted per click instead of per job, with 0.4 seconds free for the move, AutoCAD gets 33.4, still a D.
 - With one app 5% faster and the other 5% slower, AutoCAD gets 29.5 or 35.3, still a D, and CADCraft still gets an A.
-- Without any one round, AutoCAD gets 31.8 to 32.8. Without any one job, it gets 23.1 to 38.7. Both are always a D.
+- Without any one round of either app, AutoCAD gets 31.9 to 32.8. Without any one job, it gets 23.1 to 38.7. Both are always a D.
 - No round was thrown out and neither app crashed in a counted round. Before any practice, AutoCAD stopped answering once after we pressed Cancel in its settings. Our own helper was operating it, so we can’t rule out our tool.
