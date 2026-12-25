@@ -136,7 +136,7 @@ export const claudeCode: GuideData = {
     summary:
       "Claude Code and Codex CLI were neck and neck. Both saved about 19 seconds over OpenCode when reading 200 files, but searches were close across all three. Scripted replies leave out the time an AI model spends thinking.",
     method:
-      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal, one after the other on the same Mac. Three rounds per app, no round thrown out. Each app read and edited 40 files from VS Code, read 200 others, and searched Git’s source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A small server on the same Mac sent scripted replies, and we took their waiting time off. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.",
+      "December 25, 2026 · We tested on a Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 ran in a terminal, one after the other, on the same model of Mac. Three rounds per app, no round thrown out. Each app read 40 TypeScript files from VS Code in full, added “and contributors” to one copyright line in each, and ran git diff --stat to sum up the changes. In two more jobs, each app read 200 other VS Code files in full, one at a time, and searched Git’s source code for the same 100 phrases in five batches of 20. We checked the searches against 1,066 expected matches. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A local server sent scripted replies, and we took their waiting time off. We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model’s answers are. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99.",
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/coding-agents/README.md",
     runs: [
@@ -144,17 +144,17 @@ export const claudeCode: GuideData = {
         app: "Codex CLI",
         tasks: [
           {
-            task: "Read and edit 40 files",
+            task: "Read and edit 40 VS Code files",
             ms: [4124.753, 4167.491, 4184.685],
             rounds: [1, 2, 3],
           },
           {
-            task: "Read 200 files",
+            task: "Read 200 VS Code files",
             ms: [11070.621, 11084.044, 11015.815],
             rounds: [1, 2, 3],
           },
           {
-            task: "Search for 100 phrases",
+            task: "Search Git’s source for 100 phrases",
             ms: [4467.619, 4563.11, 4487.123],
             rounds: [1, 2, 3],
           },
@@ -164,17 +164,17 @@ export const claudeCode: GuideData = {
         app: "Claude Code",
         tasks: [
           {
-            task: "Read and edit 40 files",
+            task: "Read and edit 40 VS Code files",
             ms: [4228.431, 4162.346, 4166.841],
             rounds: [1, 2, 3],
           },
           {
-            task: "Read 200 files",
+            task: "Read 200 VS Code files",
             ms: [11215.15, 11083.238, 11073.256],
             rounds: [1, 2, 3],
           },
           {
-            task: "Search for 100 phrases",
+            task: "Search Git’s source for 100 phrases",
             ms: [4754.467, 4756.439, 4722.565],
             rounds: [1, 2, 3],
           },
@@ -184,17 +184,17 @@ export const claudeCode: GuideData = {
         app: "OpenCode",
         tasks: [
           {
-            task: "Read and edit 40 files",
+            task: "Read and edit 40 VS Code files",
             ms: [13116.645, 13239.285, 12992.855],
             rounds: [1, 2, 3],
           },
           {
-            task: "Read 200 files",
+            task: "Read 200 VS Code files",
             ms: [30028.053, 30056.885, 30104.719],
             rounds: [1, 2, 3],
           },
           {
-            task: "Search for 100 phrases",
+            task: "Search Git’s source for 100 phrases",
             ms: [4923.542, 4852.734, 4833.383],
             rounds: [1, 2, 3],
           },
