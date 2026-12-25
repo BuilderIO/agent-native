@@ -851,7 +851,12 @@ function benchmarkPages() {
     ).map((line) => {
       const months =
         line.startsWith("- Development") && releaseMonths(row.project);
-      return line.slice(2) + (months ? ` (a release in ${months})` : "");
+      const text = line.slice(2) + (months ? ` (a release in ${months})` : "");
+      if (!row.reports || !line.startsWith("- User feedback")) return text;
+      const count = ` (${row.reports} ${row.reports === 1 ? "report" : "reports"})`;
+      return text.includes("/100")
+        ? text.replace("/100", "/100" + count)
+        : text + count;
     });
     return [
       `- ${row.rank === null ? "" : `#${row.rank} · `}[${row.app}](${benchmarkHref(row)}), compared with ${row.original}`,
