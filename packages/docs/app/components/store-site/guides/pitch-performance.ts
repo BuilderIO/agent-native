@@ -2,6 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchTrial: Trial = {
+  fullGroup: true,
   summary:
     "We timed three jobs in one deck of 93 slides: opening it, replacing eight pictures and exporting it as a PDF. Median times, Open Slide against DeckCraft: 0.91 and 1.13 seconds to open, 1.10 and 3.48 seconds to replace eight pictures, added up, and 7.8 and 42.0 seconds to export a PDF. Pitch has no speed grade, because we couldn’t time its picture job reliably. We didn’t time starting the apps, typing or presenting.",
   method:
