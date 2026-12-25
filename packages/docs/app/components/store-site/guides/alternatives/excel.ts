@@ -12,7 +12,7 @@ export const excelAlternatives: AlternativesGuide = {
       text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft web 0.20.0 (the edition our Store installs), and the sales list is made up.",
     },
     {
-      text: "Excel dashboard picture: This is Microsoft’s own Project Planner template.",
+      text: "Excel Project Planner picture: This is Microsoft’s own Project Planner template.",
     },
     {
       text: "LibreOffice Calc picture: The same Excel file opened in LibreOffice Calc. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
@@ -28,11 +28,6 @@ export const excelAlternatives: AlternativesGuide = {
     intro:
       "The original, from Microsoft: **the spreadsheet every other one gets measured against**, and still the only one here with everything on our list.",
     slides: [
-      {
-        src: "/store-preview/guides/excel/dash-excel.webp",
-        alt: "Microsoft’s Project Planner template open in Microsoft Excel",
-        caption: "This is Microsoft’s own Project Planner template.",
-      },
       {
         src: "/store-preview/guides/excel/excel-dashboard.webp",
         alt: "A sales dashboard with three charts and data bars open in Microsoft Excel",
@@ -91,8 +86,7 @@ export const excelAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
           alt: "The same Project Planner file open in LibreOffice Calc",
-          caption:
-            "The same Excel file opened in **LibreOffice Calc**. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
+          caption: "The file is Microsoft’s Project Planner template.",
         },
       ],
       review: {
@@ -182,13 +176,6 @@ export const excelAlternatives: AlternativesGuide = {
           caption: "GridCraft in Chrome. The bird counts are made up.",
           width: 1440,
           height: 920,
-        },
-        {
-          src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp?v=71e189e418",
-          alt: "A PivotTable in GridCraft adding up sales by region and month, with the list of fields beside it",
-          caption: "Made-up sales list in GridCraft web 0.20.0.",
-          width: 1440,
-          height: 900,
         },
       ],
       review: {
@@ -291,16 +278,8 @@ export const excelAlternatives: AlternativesGuide = {
         "The spreadsheet in GenOffice, a free office suite from Genspark with **an AI agent beside every document**.",
       slides: [
         {
-          src: "/store-preview/guides/excel/dash-genoffice.webp",
-          alt: "The same Project Planner file open in GenOffice Sheets, without its colored bars",
-          caption:
-            "The same Excel file opened in **GenOffice Sheets**. The plan’s numbers are there, but the colored bars are missing and the box that sets the highlighted period is solid black.",
-        },
-        {
           src: "/store-preview/guides/excel/genoffice-dashboard.webp",
           alt: "A sales dashboard with charts and data bars open in GenOffice Sheets",
-          caption:
-            "The colors and charts come through. The small trend lines in the last column are drawn flat.",
         },
       ],
       review: {
