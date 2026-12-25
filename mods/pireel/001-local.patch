@@ -232,14 +232,16 @@ index 9ae038c..3ad3cac 100644
    'captions.generatingCaptions': 'Generating captions…',
    'captions.inUse': 'In use',
 diff --git a/packages/studio-ui/src/messages/en/common.ts b/packages/studio-ui/src/messages/en/common.ts
-index b40d7d1..8fbd173 100644
+index b40d7d1..1311c8f 100644
 --- a/packages/studio-ui/src/messages/en/common.ts
 +++ b/packages/studio-ui/src/messages/en/common.ts
-@@ -111,6 +111,9 @@ export const COMMON_EN: Record<string, string> = {
+@@ -111,6 +111,11 @@ export const COMMON_EN: Record<string, string> = {
    'common.zoomInstant': 'Instant zoom',
    'common.zoomSlowPush': 'Slow push',
    'common.zoomInOut': 'Zoom in & out',
 +  'common.mediaClip': 'Video clip',
++  'common.fromAnotherWindow': '{title} (from another window)',
++  'common.savedAsCopyFromAnotherWindow': 'Saved as a copy: {title}',
 +  'common.storageFullWarning':
 +    'Could not save draft: browser storage is full or disabled. Free space, delete unused projects, or export your video before closing.',
    'editorError.invalidCommand': 'This edit could not be applied. Check the selected item and try again.',
@@ -272,14 +274,16 @@ index 4c6676b..d47f1d3 100644
    'captions.generatingCaptions': '字幕生成中…',
    'captions.inUse': '使用中',
 diff --git a/packages/studio-ui/src/messages/zh/common.ts b/packages/studio-ui/src/messages/zh/common.ts
-index 54daa47..6905e38 100644
+index 54daa47..ba180c1 100644
 --- a/packages/studio-ui/src/messages/zh/common.ts
 +++ b/packages/studio-ui/src/messages/zh/common.ts
-@@ -111,6 +111,9 @@ export const COMMON_ZH: Record<string, string> = {
+@@ -111,6 +111,11 @@ export const COMMON_ZH: Record<string, string> = {
    'common.zoomInstant': '瞬间推近',
    'common.zoomSlowPush': '缓慢推近',
    'common.zoomInOut': '推近再拉回',
 +  'common.mediaClip': '视频片段',
++  'common.fromAnotherWindow': '{title}（来自其他窗口）',
++  'common.savedAsCopyFromAnotherWindow': '已另存为副本：{title}',
 +  'common.storageFullWarning':
 +    '无法保存草稿：浏览器存储空间已满或被禁用。关闭前请清理空间、删除不用的项目或导出视频。',
    'editorError.invalidCommand': '无法应用这项编辑，请检查所选内容后重试。',
@@ -367,7 +371,7 @@ index 4fcaa51..c289a0e 100644
      if (!edit.ok || !edit.assetId) {
        if (newlyOwnedObjectUrl) URL.revokeObjectURL(url);
 diff --git a/packages/studio-ui/src/use-draft-persist.test.ts b/packages/studio-ui/src/use-draft-persist.test.ts
-index da11097..f2a49e6 100644
+index da11097..a0fe4c6 100644
 --- a/packages/studio-ui/src/use-draft-persist.test.ts
 +++ b/packages/studio-ui/src/use-draft-persist.test.ts
 @@ -11,13 +11,18 @@ import { emptyComposition, type EditorDocumentV2 } from '@pireel/studio-engine/c
@@ -398,7 +402,7 @@ index da11097..f2a49e6 100644
      const stored = JSON.parse(storage.getItem(`studio:draft:${id}`)!) as { document: EditorDocumentV2 };
      const project = { id, title: 'Acked', document: stored.document, context: sanitizeProjectContext(null), videoSig: null, videoDurationSec: null, coverThumb: null, version: 8, updatedAt: Date.now() };
      vi.stubGlobal('fetch', vi.fn(async () => Response.json({ project, applied: ['tx_0000000000000001'], rejected: [], baseVersion: 7, documentHash: 'h' })));
-@@ -118,4 +123,96 @@ describe('local project document persistence', () => {
+@@ -118,4 +123,247 @@ describe('local project document persistence', () => {
      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: 'need_full' }), { status: 422 })));
      expect(await serverSaveProject('p1', { documentSchemaVersion: 2, knownVersion: 1, contextPatch: [], contextHash: 'x' })).toBe('need-full');
    });
@@ -411,7 +415,7 @@ index da11097..f2a49e6 100644
 +    expect(storage.length).toBe(0);
 +  });
 +
-+  it('handles storage-full, beforeunload refusal, early-flush timer clear, retry, project switch, and stale-window guards', () => {
++  it('never drops failed edits across project switches, forks conflicts and post-delete edits, and uses navigator.locks', () => {
 +    vi.useFakeTimers();
 +    try {
 +      const makeDraft = (id: string, title: string, savedAt: number): StudioDraft => {
@@ -427,48 +431,199 @@ index da11097..f2a49e6 100644
 +      });
 +      storage.setItem = writes;
 +
-+      const warned = vi.fn();
-+      const saver = createDraftSaver(1000, warned);
++      const lockNames: string[] = [];
++      vi.stubGlobal('navigator', {
++        locks: {
++          request: (name: string, fn: () => unknown) => {
++            lockNames.push(name);
++            return Promise.resolve(fn());
++          },
++        },
++      });
 +
-+      // 1. Storage full -> debounced save fails, warns once, and beforeunload vetoes.
-+      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'First', savedAt));
++      const warned = vi.fn();
++      const forked = vi.fn();
++      const saver = createDraftSaver(1000, warned, forked);
++
++      // 1. Storage full -> debounced save fails, warns once, beforeunload vetoes, and switching projects keeps p1 pending.
++      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'KeepAcrossSwitch', savedAt));
 +      vi.advanceTimersByTime(1000);
++      expect(lockNames).toEqual(['studio:draft:p1']);
 +      expect(warned).toHaveBeenCalledTimes(1);
 +      expect(saver.hasPending()).toBe(true);
 +      const vetoEvent = { preventDefault: vi.fn(), returnValue: undefined as unknown };
 +      saver.onBeforeUnload(vetoEvent);
 +      expect(vetoEvent.preventDefault).toHaveBeenCalledOnce();
-+      expect(warned).toHaveBeenCalledTimes(1);
 +
-+      // 2. Space freed -> early flush writes once, clears armed timer (no second write), beforeunload allows leave.
++      // Switch to p2 while storage is still full -> p1 stays pending, switchProject returns false.
++      expect(saver.switchProject('p2')).toBe(false);
++      expect(saver.hasPending()).toBe(true);
++
++      // Free space and return to p1 -> p1 retries and writes cleanly, clearing armed timer.
 +      failWrites = false;
 +      writes.mockClear();
-+      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'Recovered', savedAt));
-+      expect(saver.flush()).toBe(true);
-+      expect(writes).toHaveBeenCalledTimes(1);
++      expect(saver.switchProject('p1')).toBe(true);
++      expect(saver.hasPending()).toBe(false);
++      expect(JSON.parse(storage.getItem('studio:draft:p1')!).title).toBe('KeepAcrossSwitch');
 +      vi.advanceTimersByTime(2000);
 +      expect(writes).toHaveBeenCalledTimes(1);
-+      const okEvent = { preventDefault: vi.fn(), returnValue: undefined as unknown };
-+      saver.onBeforeUnload(okEvent);
-+      expect(okEvent.preventDefault).not.toHaveBeenCalled();
 +
-+      // 3. Switching projects within 1 s flushes p1 before tracking p2.
-+      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'BeforeSwitch', savedAt));
-+      saver.switchProject('p2');
-+      expect(JSON.parse(storage.getItem('studio:draft:p1')!).title).toBe('BeforeSwitch');
++      // 2. Two windows start empty on p3: B flushes first, A's timer fires -> A forks without overwriting B.
++      const winA = createDraftSaver(1000, vi.fn(), forked);
++      const winB = createDraftSaver(1000, vi.fn(), forked);
++      winA.schedule('p3', (_prev, savedAt) => makeDraft('p3', 'FromA', savedAt));
++      winB.schedule('p3', (_prev, savedAt) => makeDraft('p3', 'FromB', savedAt));
++      expect(winB.flush()).toBe(true);
++      vi.advanceTimersByTime(1000);
++      expect(JSON.parse(storage.getItem('studio:draft:p3')!).title).toBe('FromB');
++      const forkA = winA.storageIdFor('p3');
++      expect(forkA).not.toBe('p3');
++      expect(JSON.parse(storage.getItem(`studio:draft:${forkA}`)!).title).toContain('FromA');
++      expect(forked).toHaveBeenCalledTimes(1);
 +
-+      // 4. Older window does not overwrite a newer draft or resurrect a deleted draft.
-+      saver.switchProject('p1');
-+      const existing = JSON.parse(storage.getItem('studio:draft:p1')!) as StudioDraft;
-+      baseSetItem('studio:draft:p1', JSON.stringify({ ...existing, title: 'NewerWindow', savedAt: existing.savedAt + 5000 }));
-+      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'StaleWindow', savedAt));
-+      expect(saver.flush()).toBe(true);
-+      expect(JSON.parse(storage.getItem('studio:draft:p1')!).title).toBe('NewerWindow');
++      // 3. Same loaded project in A and B: A saves, B edits and closes -> B forks instead of dropping or overwriting.
++      const wA = createDraftSaver(1000, vi.fn(), forked);
++      const wB = createDraftSaver(1000, vi.fn(), forked);
++      wA.switchProject('p1');
++      wB.switchProject('p1');
++      wA.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'WinANew', savedAt));
++      expect(wA.flush()).toBe(true);
++      wB.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'WinBEdit', savedAt));
++      const closeB = { preventDefault: vi.fn(), returnValue: undefined as unknown };
++      wB.onBeforeUnload(closeB);
++      expect(closeB.preventDefault).not.toHaveBeenCalled();
++      expect(JSON.parse(storage.getItem('studio:draft:p1')!).title).toBe('WinANew');
++      const forkB = wB.storageIdFor('p1');
++      expect(forkB).not.toBe('p1');
++      expect(JSON.parse(storage.getItem(`studio:draft:${forkB}`)!).title).toContain('WinBEdit');
 +
++      // 4. Deleted project is never resurrected under its old id; post-delete edit forks to a new project.
 +      deleteProject('p1');
-+      saver.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'Resurrected', savedAt));
-+      expect(saver.flush()).toBe(true);
++      wA.schedule('p1', (_prev, savedAt) => makeDraft('p1', 'AfterDelete', savedAt));
++      expect(wA.flush()).toBe(true);
 +      expect(storage.getItem('studio:draft:p1')).toBeNull();
++      const forkDel = wA.storageIdFor('p1');
++      expect(forkDel).not.toBe('p1');
++      expect(JSON.parse(storage.getItem(`studio:draft:${forkDel}`)!).title).toContain('AfterDelete');
++    } finally {
++      vi.useRealTimers();
++    }
++  });
++
++  it('preserves every edit and never lets an older write overwrite a newer one across 2,500 randomized multi-window sequences', () => {
++    vi.useFakeTimers();
++    try {
++      const makeDraft = (id: string, title: string, savedAt: number): StudioDraft => {
++        const comp = emptyComposition();
++        const document = compositionToEditorDocument({ projectId: id, composition: comp }).document;
++        return { id, title, document, comp, videoSig: null, videoDurationSec: null, savedAt };
++      };
++      const baseSetItem = storage.setItem.bind(storage);
++      let failWrites = false;
++      storage.setItem = (key: string, value: string) => {
++        if (failWrites) throw new Error('QuotaExceededError');
++        baseSetItem(key, value);
++      };
++
++      for (let seed = 1; seed <= 2500; seed += 1) {
++        storage.clear();
++        failWrites = false;
++        let state = seed >>> 0;
++        const nextInt = (bound: number) => {
++          state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
++          return state % bound;
++        };
++
++        const warnings = [0, 0];
++        let savers = [
++          createDraftSaver(1000, () => { warnings[0]! += 1; }, () => {}),
++          createDraftSaver(1000, () => { warnings[1]! += 1; }, () => {}),
++        ];
++        // Track highest written edit sequence per stored draft key so an older write can never overwrite a newer one.
++        const maxSeqByKey = new Map<string, number>();
++        // Track latest intended edit token per (window, logicalProject).
++        const latestEdit = new Map<string, { token: string; seq: number; win: number }>();
++        const deletedIds = new Set<string>();
++        let editSeq = 0;
++
++        const recordStored = () => {
++          for (let i = 0; i < storage.length; i += 1) {
++            const k = storage.key(i);
++            if (!k || !k.startsWith('studio:draft:')) continue;
++            const parsed = JSON.parse(storage.getItem(k)!) as { id: string; title?: string };
++            expect(deletedIds.has(parsed.id)).toBe(false);
++            const match = /#(\d+)/.exec(parsed.title ?? '');
++            if (match) {
++              const seq = Number(match[1]);
++              const prevMax = maxSeqByKey.get(k) ?? 0;
++              expect(seq).toBeGreaterThanOrEqual(prevMax);
++              maxSeqByKey.set(k, seq);
++            }
++          }
++        };
++
++        const steps = 6 + nextInt(4);
++        for (let step = 0; step < steps; step += 1) {
++          const action = nextInt(7);
++          const w = nextInt(2);
++          const pid = nextInt(2) === 0 ? 'pA' : 'pB';
++
++          if (action === 0 || action === 1) {
++            editSeq += 1;
++            const token = `W${w}-${pid}#${editSeq}`;
++            latestEdit.set(`${w}:${pid}`, { token, seq: editSeq, win: w });
++            savers[w]!.schedule(pid, (_prev, savedAt) => makeDraft(pid, token, savedAt));
++          } else if (action === 2) {
++            failWrites = !failWrites;
++          } else if (action === 3) {
++            savers[w]!.switchProject(pid);
++          } else if (action === 4) {
++            vi.advanceTimersByTime(1000);
++          } else if (action === 5) {
++            const targetId = savers[w]!.storageIdFor(pid);
++            if (storage.getItem(`studio:draft:${targetId}`) !== null) {
++              deleteProject(targetId);
++              deletedIds.add(targetId);
++              maxSeqByKey.delete(`studio:draft:${targetId}`);
++              // Drop expectation for edits whose only copy was explicitly deleted.
++              for (const [k, info] of [...latestEdit.entries()]) {
++                if (savers[info.win]!.storageIdFor(k.split(':')[1]!) === targetId && !savers[info.win]!.hasPending()) {
++                  latestEdit.delete(k);
++                }
++              }
++            }
++          } else {
++            // Simulate reload of window w: flush on unload; if allowed, replace with a fresh saver.
++            const ev = { preventDefault: vi.fn(), returnValue: undefined as unknown };
++            savers[w]!.onBeforeUnload(ev);
++            if (ev.preventDefault.mock.calls.length === 0) {
++              savers[w] = createDraftSaver(1000, () => { warnings[w]! += 1; }, () => {});
++            }
++          }
++          recordStored();
++        }
++
++        // Verify every surviving latest edit is either stored in some draft or still pending with a warning.
++        const storedTitles: string[] = [];
++        for (let i = 0; i < storage.length; i += 1) {
++          const k = storage.key(i);
++          if (!k || !k.startsWith('studio:draft:')) continue;
++          const parsed = JSON.parse(storage.getItem(k)!) as { title?: string };
++          if (parsed.title) storedTitles.push(parsed.title);
++        }
++        for (const info of latestEdit.values()) {
++          const inStorage = storedTitles.some((title) => title.includes(info.token));
++          if (!inStorage) {
++            expect(savers[info.win]!.hasPending()).toBe(true);
++            if (failWrites) {
++              const ev = { preventDefault: vi.fn(), returnValue: undefined as unknown };
++              savers[info.win]!.onBeforeUnload(ev);
++              expect(ev.preventDefault).toHaveBeenCalledOnce();
++              expect(warnings[info.win]!).toBeGreaterThan(0);
++            }
++          }
++        }
++      }
 +    } finally {
 +      vi.useRealTimers();
 +    }
@@ -496,10 +651,10 @@ index da11097..f2a49e6 100644
 +  });
  });
 diff --git a/packages/studio-ui/src/use-draft-persist.ts b/packages/studio-ui/src/use-draft-persist.ts
-index 1010ea2..74f1a0d 100644
+index 1010ea2..d12f0ae 100644
 --- a/packages/studio-ui/src/use-draft-persist.ts
 +++ b/packages/studio-ui/src/use-draft-persist.ts
-@@ -36,6 +36,7 @@ import type {
+@@ -36,9 +36,11 @@ import type {
    StudioProjectMeta,
  } from '@pireel/studio-engine/project-dto';
  import { t } from '@pireel/studio-ui/i18n';
@@ -507,7 +662,11 @@ index 1010ea2..74f1a0d 100644
  import { collectUploadedMediaKeys } from '@pireel/studio-engine/cloud-media-persistence';
  
  const PREFIX = 'studio:draft:';
-@@ -70,6 +71,10 @@ function writeDraft(draft: StudioDraft): void {
++const DELETED_KEY = 'studio:deleted-projects';
+ const LEGACY_KEY = 'studio:draft:v1'; // single-draft era; 'v1' is a reserved id, skipped during scans
+ const LEGACY_CHAT_KEY = 'studio:chat:v1';
+ const LEGACY_CHAT_PREFIX = 'studio:chat:v1:';
+@@ -70,6 +72,10 @@ function writeDraft(draft: StudioDraft): void {
    window.localStorage.setItem(keyFor(draft.id), JSON.stringify(stored));
  }
  
@@ -518,7 +677,7 @@ index 1010ea2..74f1a0d 100644
  /** Raw read (no empty-content filter): list/rename need to read empty projects. */
  function rawDraft(id: string): StudioDraft | null {
    try {
-@@ -143,17 +148,19 @@ export function listProjects(): ProjectMeta[] {
+@@ -143,17 +149,19 @@ export function listProjects(): ProjectMeta[] {
    return out.sort((a, b) => b.savedAt - a.savedAt);
  }
  
@@ -542,121 +701,219 @@ index 1010ea2..74f1a0d 100644
  }
  
  /** Patch or clear the cover in an existing draft. Thumbnail generation lags the debounced save,
-@@ -178,7 +185,7 @@ export function renameProject(id: string, title: string) {
+@@ -178,12 +186,37 @@ export function renameProject(id: string, title: string) {
    try {
      writeDraft({ ...d, title: title.trim() || d.title });
    } catch {
 -    /* ignore */
 +    warnStorageUnavailable();
++  }
++}
++
++function readDeletedIds(): string[] {
++  try {
++    const raw = window.localStorage.getItem(DELETED_KEY);
++    if (!raw) return [];
++    const parsed = JSON.parse(raw);
++    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
++  } catch {
++    return [];
++  }
++}
++
++function isDeletedProject(id: string): boolean {
++  return readDeletedIds().includes(id);
++}
++
++function recordDeletedProject(id: string): void {
++  try {
++    const next = [...readDeletedIds().filter((existing) => existing !== id), id].slice(-200);
++    window.localStorage.setItem(DELETED_KEY, JSON.stringify(next));
++  } catch {
++    /* ignore quota errors when recording a deletion tombstone */
    }
  }
  
-@@ -328,6 +335,112 @@ export function cacheProjectLocally(p: StudioProjectDto): StudioDraft {
+ export function deleteProject(id: string) {
+   clearDraft(id);
++  recordDeletedProject(id);
+ }
+ 
+ /** Retired single-draft cache is discarded; the online V2 row is the recovery source. */
+@@ -328,6 +361,180 @@ export function cacheProjectLocally(p: StudioProjectDto): StudioDraft {
    return draft;
  }
  
 +export interface DraftSaver {
-+  switchProject(projectId: string): void;
++  switchProject(projectId: string): boolean;
 +  schedule(projectId: string, buildDraft: (prev: StudioDraft | null, savedAt: number) => StudioDraft, onSaved?: (savedAt: number) => void): void;
 +  flush(): boolean;
 +  onBeforeUnload(event: { preventDefault(): void; returnValue?: unknown }): void;
-+  dispose(): void;
++  dispose(): boolean;
 +  hasPending(): boolean;
++  storageIdFor(projectId: string): string;
 +}
 +
-+/** Coordinates debounced draft persistence with early flush on switch/unload, single-toast quota
-+ *  warnings, and stale-window protection so an older window cannot overwrite a newer or deleted draft. */
-+export function createDraftSaver(delayMs = 1000, onStorageError: () => void = warnStorageUnavailable): DraftSaver {
-+  let timer: ReturnType<typeof setTimeout> | null = null;
-+  let activeProjectId: string | null = null;
-+  let knownSavedAt: number | null = null;
-+  let hadStoredDraft = false;
-+  let storageWarned = false;
-+  let pending: (() => void) | null = null;
++interface PendingDraftWrite {
++  buildDraft: (prev: StudioDraft | null, savedAt: number) => StudioDraft;
++  onSaved?: (savedAt: number) => void;
++}
 +
-+  const clearTimer = () => {
-+    if (timer !== null) {
-+      clearTimeout(timer);
-+      timer = null;
++interface ProjectSaveSlot {
++  storageId: string;
++  knownSavedAt: number | null;
++  hadStoredDraft: boolean;
++  storageWarned: boolean;
++  timer: ReturnType<typeof setTimeout> | null;
++  pending: PendingDraftWrite | null;
++}
++
++function notifyConflictFork(title: string): void {
++  toast.info(t('common.savedAsCopyFromAnotherWindow', { title }));
++}
++
++function forkedProjectTitle(baseTitle?: string): string {
++  const clean = (baseTitle ?? '').trim() || t('common.untitledProject');
++  return t('common.fromAnotherWindow', { title: clean });
++}
++
++/** Coordinates debounced draft persistence per project with never-overwrite / never-drop
++ *  semantics: conflicting or post-delete writes fork to a new project, failed writes stay pending
++ *  per project and are retried, and flush returns true only when every pending edit was written. */
++export function createDraftSaver(
++  delayMs = 1000,
++  onStorageError: () => void = warnStorageUnavailable,
++  onConflictFork: (title: string) => void = notifyConflictFork,
++): DraftSaver {
++  const slots = new Map<string, ProjectSaveSlot>();
++  let activeProjectId: string | null = null;
++
++  const clearSlotTimer = (slot: ProjectSaveSlot) => {
++    if (slot.timer !== null) {
++      clearTimeout(slot.timer);
++      slot.timer = null;
 +    }
 +  };
 +
-+  const trackProject = (projectId: string) => {
-+    activeProjectId = projectId;
-+    const existing = projectId ? rawDraft(projectId) : null;
-+    knownSavedAt = existing?.savedAt ?? null;
-+    hadStoredDraft = existing !== null;
-+    storageWarned = false;
++  const ensureSlot = (projectId: string): ProjectSaveSlot => {
++    const existingSlot = slots.get(projectId);
++    if (existingSlot) return existingSlot;
++    const stored = projectId ? rawDraft(projectId) : null;
++    const created: ProjectSaveSlot = {
++      storageId: projectId,
++      knownSavedAt: stored?.savedAt ?? null,
++      hadStoredDraft: stored !== null,
++      storageWarned: false,
++      timer: null,
++      pending: null,
++    };
++    slots.set(projectId, created);
++    return created;
 +  };
 +
-+  const runPending = (): boolean => {
-+    clearTimer();
-+    const task = pending;
++  const writeSlot = (slot: ProjectSaveSlot): boolean => {
++    clearSlotTimer(slot);
++    const task = slot.pending;
 +    if (!task) return true;
 +    try {
-+      task();
++      const current = rawDraft(slot.storageId);
++      const conflict =
++        isDeletedProject(slot.storageId) ||
++        (slot.hadStoredDraft
++          ? current === null || current.savedAt !== slot.knownSavedAt
++          : current !== null);
++      const savedAt = Math.max(Date.now(), (current?.savedAt ?? slot.knownSavedAt ?? 0) + 1);
++      const built = task.buildDraft(current, savedAt);
++      if (conflict) {
++        const forkId = newProjectId();
++        const forkedTitle = forkedProjectTitle(built.title ?? current?.title);
++        const forkedDraft: StudioDraft = { ...built, id: forkId, title: forkedTitle, savedAt };
++        writeDraft(forkedDraft);
++        slot.storageId = forkId;
++        slot.knownSavedAt = savedAt;
++        slot.hadStoredDraft = true;
++        slot.pending = null;
++        slot.storageWarned = false;
++        onConflictFork(forkedTitle);
++        task.onSaved?.(savedAt);
++        return true;
++      }
++      const draft: StudioDraft = { ...built, id: slot.storageId, savedAt };
++      writeDraft(draft);
++      slot.knownSavedAt = savedAt;
++      slot.hadStoredDraft = true;
++      slot.pending = null;
++      slot.storageWarned = false;
++      task.onSaved?.(savedAt);
 +      return true;
 +    } catch {
-+      if (!storageWarned) {
-+        storageWarned = true;
++      if (!slot.storageWarned) {
++        slot.storageWarned = true;
 +        onStorageError();
 +      }
 +      return false;
 +    }
 +  };
 +
++  const flushAll = (): boolean => {
++    let allWritten = true;
++    for (const slot of slots.values()) {
++      if (slot.pending && !writeSlot(slot)) allWritten = false;
++    }
++    return allWritten;
++  };
++
 +  return {
 +    switchProject(projectId: string) {
-+      if (activeProjectId === projectId) return;
-+      if (activeProjectId !== null) runPending();
-+      pending = null;
-+      trackProject(projectId);
++      if (activeProjectId === projectId) return flushAll();
++      const flushed = flushAll();
++      activeProjectId = projectId;
++      if (projectId) ensureSlot(projectId);
++      return flushed;
 +    },
 +    schedule(projectId, buildDraft, onSaved) {
-+      if (activeProjectId !== projectId) {
-+        if (activeProjectId !== null) runPending();
-+        pending = null;
-+        trackProject(projectId);
++      if (!projectId) return;
++      if (activeProjectId !== null && activeProjectId !== projectId) {
++        flushAll();
 +      }
-+      clearTimer();
-+      pending = () => {
-+        const prev = rawDraft(projectId);
-+        // Never resurrect a draft deleted in another window or overwrite a newer window's save.
-+        if ((hadStoredDraft && prev === null) || (prev !== null && knownSavedAt !== null && prev.savedAt > knownSavedAt)) {
-+          pending = null;
-+          storageWarned = false;
-+          return;
++      activeProjectId = projectId;
++      const slot = ensureSlot(projectId);
++      clearSlotTimer(slot);
++      slot.pending = { buildDraft, ...(onSaved ? { onSaved } : {}) };
++      slot.timer = setTimeout(() => {
++        slot.timer = null;
++        const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined;
++        if (locks && typeof locks.request === 'function') {
++          void locks.request(keyFor(slot.storageId), () => {
++            writeSlot(slot);
++          });
++        } else {
++          writeSlot(slot);
 +        }
-+        const savedAt = Math.max(Date.now(), (knownSavedAt ?? 0) + 1);
-+        const draft = buildDraft(prev, savedAt);
-+        writeDraft(draft);
-+        knownSavedAt = savedAt;
-+        hadStoredDraft = true;
-+        pending = null;
-+        storageWarned = false;
-+        onSaved?.(savedAt);
-+      };
-+      timer = setTimeout(() => {
-+        timer = null;
-+        runPending();
 +      }, delayMs);
 +    },
 +    flush() {
-+      return runPending();
++      return flushAll();
 +    },
 +    onBeforeUnload(event) {
-+      if (!pending) return;
-+      if (!runPending()) {
++      if (![...slots.values()].some((slot) => slot.pending !== null)) return;
++      if (!flushAll()) {
 +        event.preventDefault();
 +        event.returnValue = '';
 +      }
 +    },
 +    dispose() {
-+      runPending();
-+      pending = null;
++      for (const slot of slots.values()) clearSlotTimer(slot);
++      return flushAll();
 +    },
 +    hasPending() {
-+      return pending !== null;
++      for (const slot of slots.values()) {
++        if (slot.pending !== null) return true;
++      }
++      return false;
++    },
++    storageIdFor(projectId: string) {
++      return slots.get(projectId)?.storageId ?? projectId;
 +    },
 +  };
 +}
@@ -664,7 +921,7 @@ index 1010ea2..74f1a0d 100644
  /** Debounced autosave: don't write an empty canvas (just-opened, don't clobber an existing draft); strip the blob
   *  video down to sig/duration; preserve title as-is (renaming happens in the project list); read the first-frame
   *  thumbnail from a ref (including an intentional null after deletion). Returns lastSavedAt for the workbench badge. */
-@@ -340,27 +453,34 @@ export function useDraftAutosave(
+@@ -340,27 +547,34 @@ export function useDraftAutosave(
    contextOf?: () => StudioDraft['context'],
    contextRevision?: unknown,
  ) {
@@ -705,7 +962,7 @@ index 1010ea2..74f1a0d 100644
            id: projectId,
            ...(prev?.title ? { title: prev.title } : {}),
            ...(cover ? { coverThumb: cover } : {}),
-@@ -368,21 +488,24 @@ export function useDraftAutosave(
+@@ -368,21 +582,24 @@ export function useDraftAutosave(
            comp: projectDocumentToComposition(document),
            videoSig,
            videoDurationSec,
