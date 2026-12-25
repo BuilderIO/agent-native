@@ -1239,8 +1239,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We haven't timed importing, adjusting and exporting the same set of raw photos in Lightroom and LightCraft yet.",
+        sentence: "We haven’t timed Lightroom Classic and RawTherapee.",
         status: "Not tested",
       },
     },
