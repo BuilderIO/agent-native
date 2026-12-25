@@ -321,14 +321,14 @@ export const gradeReasons: Partial<
     LibreCAD: {
       Performance: {
         sentence:
-          "We left LibreCAD out of the speed test, because its Mac app isn’t signed by its maker.",
+          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
     "QCAD Community": {
       Performance: {
         sentence:
-          "We left QCAD out of the speed test, because its download opens with a trial of the paid Professional version.",
+          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
@@ -1026,7 +1026,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed this app against Google Docs.",
+        sentence: "We haven’t timed these editors against Google Docs.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1059,7 +1059,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed this app against Google Docs.",
+        sentence: "We haven’t timed these editors against Google Docs.",
         status: "Can't test yet",
       },
     },
@@ -1070,7 +1070,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed this app against Google Docs.",
+        sentence: "We haven’t timed these editors against Google Docs.",
         status: "Can't test yet",
       },
     },
@@ -1252,8 +1252,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "LightCraft gets no speed grade. In our trial runs it stopped while exporting 20 raw photos, and again with 12.",
-        status: "Not tested",
+          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
+        status: "Not graded",
       },
     },
     darktable: {
@@ -1931,7 +1931,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not tested",
+        status: "Not graded",
       },
     },
     Kdenlive: {
@@ -1954,7 +1954,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not tested",
+        status: "Not graded",
       },
     },
     Shotcut: {
@@ -2971,7 +2971,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not tested",
+        status: "Not graded",
       },
     },
     "Premiere Pro": {
@@ -2983,7 +2983,7 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
-        status: "Not tested",
+        status: "Not graded",
       },
     },
   },
@@ -3184,7 +3184,7 @@ export const gradeReasons: Partial<
     LibreCAD: {
       Performance: {
         sentence:
-          "We left LibreCAD out of the speed test, because its Mac app isn’t signed by its maker.",
+          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
@@ -3217,8 +3217,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "LightCraft gets no speed grade. In our trial runs it stopped while exporting 20 raw photos, and again with 12.",
-        status: "Not tested",
+          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
+        status: "Not graded",
       },
     },
   },
@@ -3773,7 +3773,7 @@ export const gradeReasons: Partial<
     "QCAD Community": {
       Performance: {
         sentence:
-          "We left QCAD out of the speed test, because its download opens with a trial of the paid Professional version.",
+          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
