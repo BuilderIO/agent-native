@@ -134,10 +134,10 @@ export const figmaAlternatives: AlternativesGuide = {
           },
         },
         {
-          src: img + "figcraft-dev.webp",
-          width: 1440,
-          height: 900,
-          alt: "FigCraft 0.20.0 in developer view with a Trail Pass Card component, a 28 px spacing guide on the canvas, and Layout sizes, Fills and CSS code in the right panel",
+          src: "/store-preview/guides/figcraft/figcraft-developer.webp",
+          width: 2880,
+          height: 1800,
+          alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
         },
       ],
       review: {
@@ -381,9 +381,6 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     {
       text: "FigCraft Mountain Weather picture: This is our own build with mods in it, not an untouched download.",
-    },
-    {
-      text: "FigCraft developer-view picture: FigCraft 0.20.0, developer view with spacing guides and CSS code on our own card design.",
     },
   ],
 };

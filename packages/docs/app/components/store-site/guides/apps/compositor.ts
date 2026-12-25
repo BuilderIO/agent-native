@@ -43,12 +43,6 @@ export const compositor: AppGuide = {
       src: "/store-preview/samples/riviera-compositor-sun.webp",
       alt: "Compositor with the sun moved to the left behind the Riviera coastline",
     },
-    {
-      src: "/store-preview/samples/compositor-portrait.webp",
-      alt: "A portrait in Compositor with Levels and Curves above the photo",
-      source:
-        "https://github.com/robbietilton/Compositor/blob/v1.9.5/README.md",
-    },
   ],
   originalLead: "/store-preview/samples/riviera-photoshop.webp",
   compatibility: {

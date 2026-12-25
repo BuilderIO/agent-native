@@ -344,8 +344,8 @@ credits.set("/store-preview/guides/arc/zen-space-route.webp", {
 credit(
   "LightCraft contributors",
   "https://github.com/storytold/lightcraft",
-  "/store-preview/apps/lightcraft.webp",
-  "/store-preview/apps/lightcraft-2.webp",
+  "/store-preview/apps/lightcraft-nofilmstrip.webp",
+  "/store-preview/apps/lightcraft-3-nofilmstrip.webp",
 );
 credit(
   "MaterialCraft contributors",
@@ -439,11 +439,6 @@ credit(
   "MarkText",
   "https://github.com/marktext/marktext",
   "/store-preview/guides/typora/table-marktext.webp",
-);
-credit(
-  "Compositor",
-  "https://github.com/robbietilton/Compositor#readme",
-  "/store-preview/samples/compositor-portrait.webp",
 );
 credit(
   "T3 Tools",
@@ -2037,6 +2032,9 @@ for (const file of [
   "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
   "/store-preview/guides/figcraft/figcraft-developer.webp",
+  "/store-preview/guides/figcraft/figcraft-component-before-close.webp",
+  "/store-preview/guides/figcraft/figcraft-component-after-close.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-play-close.webp",
 ]) {
   credits.set(file, {
     prefix: "Our own build of ",

@@ -565,7 +565,7 @@ const heroDescriptions: Partial<Record<string, string>> = {
   immich: "A photo library with landscape thumbnails grouped by day",
   vectorcraft: "A neon poster with its vector objects in the Layers panel",
   designcraft: "A two-page spread with columns and layout guides",
-  lightcraft: "A black-and-white landscape with a filmstrip and tone controls",
+  lightcraft: "A black-and-white landscape with tone controls",
   clips: "The Copy chapters mod with five chapter titles and start times",
   mermaid: "Diagram source beside a server and database diagram",
   graphviz: "DOT source beside a network of connected places",
