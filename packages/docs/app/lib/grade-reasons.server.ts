@@ -89,8 +89,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have one project that the apps all open.",
-        status: "Not tested",
+          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+        status: "Not compared",
       },
     },
     EffectCraft: {
@@ -101,8 +101,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have one project that the apps all open.",
-        status: "Not tested",
+          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
@@ -2896,8 +2896,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
-        status: "Can't test yet",
+          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+        status: "Not compared",
       },
     },
     EffectCraft: {
@@ -2908,8 +2908,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We don't have a common way to time when the same layers are ready to edit or when a preview frame finishes drawing.",
-        status: "Can't test yet",
+          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+        status: "Not compared",
       },
       "User feedback": {
         sentence:
