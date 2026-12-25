@@ -388,8 +388,11 @@ it("shows a written Not graded file status beside the score", () => {
       })
       .closest("tr")
       ?.cells.item(column)?.textContent;
-  expect(file("GridCraft")).toBe("Not graded");
-  expect(file("FilmCraft")).toBe("Not graded");
+  // oracle-change: The written reason opens from the status now, so the cell holds both.
+  for (const name of ["GridCraft", "FilmCraft"])
+    expect(file(name)).toMatch(
+      /Not graded\s*We checked too few files for a grade\./,
+    );
   // oracle-change: No app is on hold any more, so an untested one says so.
   expect(file("MuseScore Studio")).toBe("Not tested");
   for (const { rank, score } of ranking(view)) {

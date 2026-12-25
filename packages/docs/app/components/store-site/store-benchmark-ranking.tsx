@@ -445,7 +445,9 @@ function NarrowGrades({
                   </span>
                 ))}
             </span>
-            <span className="sr-only">{text.all.replace("{{app}}", r.app)}</span>
+            <span className="sr-only">
+              {text.all.replace("{{app}}", r.app)}
+            </span>
             <span
               aria-hidden
               className="mt-1.5 me-1 size-2 shrink-0 rotate-45 border-e border-b border-current group-open/grades:mt-2.5 group-open/grades:rotate-[225deg]"
