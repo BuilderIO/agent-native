@@ -231,9 +231,9 @@ it("says when a grade leans on one source", () => {
 it("counts the reports of an app that has no feedback text of its own", () => {
   const row = benchmarkRows().find(({ app }) => app === "LibreCAD");
   assert(row);
-  // oracle-change: LibreCAD now has 40 reports, enough for a grade.
-  expect(row.feedback).toBe(42.5);
-  expect(row.reports).toBe(40);
+  // oracle-change: LibreCAD now has 50 reports, enough for a grade.
+  expect(row.feedback).toBe(42);
+  expect(row.reports).toBe(50);
 });
 
 it.each([
