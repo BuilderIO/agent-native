@@ -460,7 +460,7 @@ export const mods: readonly LocalWebMod[] = [
     id: "number-edges",
     name: "Number edges",
     description:
-      "Click a numbered arrow in a flowchart to jump to its line of code.",
+      "Click the number beside a flowchart arrow to jump to its line of code.",
     style:
       editorStyle +
       `

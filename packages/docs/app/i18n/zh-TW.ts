@@ -697,7 +697,7 @@ const messages = {
       "stackedit-check-anchors":
         "在預覽中右鍵點選標題連結，查找失效連結並跳轉到對應的 Markdown 程式碼。",
       "mermaid-rename-node": "重命名節點 ID 前，查看所有受影響的行。",
-      "mermaid-number-edges": "點選流程圖中帶編號的箭頭，跳至對應的程式碼行。",
+      "mermaid-number-edges": "點選流程圖中箭頭旁的編號，跳至對應的程式碼行。",
       "plannotator-check-overlaps":
         "發送反饋前，在涉及相同文字的修改之間跳轉。",
       "plannotator-check-anchors": "從無效連結直接跳到它在 Markdown 中的位置。",
@@ -996,7 +996,7 @@ const messages = {
         "從選單列逐項檢視程式碼變更，並標記已檢查的項目。",
       "openclaw-prompt-preflight": "傳送提示詞前，先查看其中危險指令的警告。",
       "openclaw-session-brief-export":
-        "將你的第一個請求和最近的回覆複製為可編輯的交接內容。",
+        "將你的第一個請求和最新訊息的摘錄複製為可編輯的交接內容。",
       "opencode-diff-bookmarks":
         "釘選 diff 區塊以便稍後查看，並追蹤整個工作區中已檢閱的檔案。",
       "zed-agent-tasks":

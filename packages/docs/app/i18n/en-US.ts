@@ -756,7 +756,7 @@ const enUS = {
       "mermaid-rename-node":
         "See every affected line before renaming a node ID.",
       "mermaid-number-edges":
-        "Click a numbered arrow in a flowchart to jump to its line of code.",
+        "Click the number beside a flowchart arrow to jump to its line of code.",
       "plannotator-check-overlaps":
         "Jump between edits that touch the same words before you send feedback.",
       "plannotator-check-anchors":
@@ -1099,7 +1099,7 @@ const enUS = {
       "openclaw-prompt-preflight":
         "Review warnings about risky commands in your prompt before you send it.",
       "openclaw-session-brief-export":
-        "Copy your first request and recent replies into an editable handoff.",
+        "Copy excerpts from your first request and latest messages into an editable handoff.",
       "opencode-diff-bookmarks":
         "Pin diff hunks to revisit and track reviewed files across your workspace.",
       "zed-agent-tasks":

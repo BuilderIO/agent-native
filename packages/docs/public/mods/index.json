@@ -1337,7 +1337,7 @@
       "id": "openclaw-session-brief-export",
       "app": "openclaw",
       "title": "Copy a handoff",
-      "summary": "Copy your first request and recent replies into an editable handoff.",
+      "summary": "Copy excerpts from your first request and latest messages into an editable handoff.",
       "url": "https://www.agent-native.com/apps/mods/openclaw-session-brief-export/",
       "status": "desktop"
     },
@@ -2345,7 +2345,7 @@
       "id": "mermaid-number-edges",
       "app": "mermaid",
       "title": "Number edges",
-      "summary": "Click a numbered arrow in a flowchart to jump to its line of code.",
+      "summary": "Click the number beside a flowchart arrow to jump to its line of code.",
       "url": "https://www.agent-native.com/apps/mods/mermaid-number-edges/",
       "status": "desktop"
     },

@@ -270,7 +270,7 @@ export const openclawMods: readonly LocalWebMod[] = [
     id: "session-brief-export",
     name: "Copy a handoff",
     description:
-      "Copy your first request and recent replies into an editable handoff.",
+      "Copy excerpts from your first request and latest messages into an editable handoff.",
     style: sessionBriefStyle,
     script: sessionBriefScript,
   },

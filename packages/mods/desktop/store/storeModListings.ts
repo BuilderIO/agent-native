@@ -164,7 +164,7 @@ export const staticEditorListings = [
     promoId: "mermaid-number-edges",
     name: msg("Number edges"),
     summary: msg(
-      "Click a numbered arrow in a flowchart to jump to its line of code.",
+      "Click the number beside a flowchart arrow to jump to its line of code.",
     ),
     search: "linkStyle edge numbers indices chain jump connector arrows",
   },
@@ -206,7 +206,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "openclaw-session-brief-export",
     name: msg("Copy a handoff"),
     summary: msg(
-      "Copy your first request and recent replies into an editable handoff.",
+      "Copy excerpts from your first request and latest messages into an editable handoff.",
     ),
   },
   {

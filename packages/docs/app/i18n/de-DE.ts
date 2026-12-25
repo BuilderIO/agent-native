@@ -757,7 +757,7 @@ const deDE = {
       "mermaid-rename-node":
         "Prüfe vor dem Umbenennen einer Knoten-ID alle betroffenen Zeilen.",
       "mermaid-number-edges":
-        "Klicke in einem Flussdiagramm auf einen nummerierten Pfeil und springe zu seiner Codezeile.",
+        "Klicke in einem Flussdiagramm auf die Nummer neben einem Pfeil und springe zu seiner Codezeile.",
       "plannotator-check-overlaps":
         "Springe vor dem Senden zwischen Änderungen, die dieselben Wörter betreffen.",
       "plannotator-check-anchors":
@@ -1113,7 +1113,7 @@ const deDE = {
       "openclaw-prompt-preflight":
         "Prüfe Warnungen zu riskanten Befehlen in deinem Prompt, bevor du ihn sendest.",
       "openclaw-session-brief-export":
-        "Kopiere deine erste Anfrage und die letzten Antworten in eine bearbeitbare Übergabe.",
+        "Kopiere Auszüge aus deiner ersten Anfrage und den neuesten Nachrichten in eine bearbeitbare Übergabe.",
       "opencode-diff-bookmarks":
         "Hefte Diff-Abschnitte an, um später darauf zurückzukommen, und behalte geprüfte Dateien im gesamten Arbeitsbereich im Blick.",
       "zed-agent-tasks":
