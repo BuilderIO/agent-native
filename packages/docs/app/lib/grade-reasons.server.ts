@@ -1139,7 +1139,7 @@ export const gradeReasons: Partial<
     "Google Sheets": {
       Compatibility: {
         sentence:
-          "We haven’t tested whether Google Sheets keeps number formatting when it reopens its own Excel exports.",
+          "We didn’t run this file test because we couldn’t verify that our test script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
       Development: {
@@ -1156,7 +1156,7 @@ export const gradeReasons: Partial<
     GridCraft: {
       Compatibility: {
         sentence:
-          "We removed our file test because of a problem with how we set up the browser, so GridCraft has no count here for now.",
+          "We didn’t run this file test because we couldn’t verify that our test script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
     },
