@@ -104,6 +104,38 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
     webMainDiff,
     /notecraft_ui_egui::portable::download_error_message/,
   );
+
+  const appDiff = patchSection(patch, "crates/ui-egui/src/app.rs");
+  assert.ok(
+    appDiff,
+    "001-web-build.patch must patch crates/ui-egui/src/app.rs",
+  );
+  assert.match(appDiff, /fn deliver_copy\(/);
+  assert.match(appDiff, /fn clipboard_now\(/);
+  assert.match(
+    appDiff,
+    /fn copy_event_delivers_in_same_frame_and_falls_back_to_plain_text/,
+  );
+  assert.match(
+    appDiff,
+    /fn failed_copy_and_cut_report_error_and_keep_page_text/,
+  );
+  assert.match(
+    appDiff,
+    /fn cut_event_delivers_with_plain_fallback_and_removes_text_in_same_frame/,
+  );
+
+  const clipDiff = patchSection(
+    patch,
+    "crates/ui-egui/src/playground_clipboard.rs",
+  );
+  assert.ok(
+    clipDiff,
+    "001-web-build.patch must create crates/ui-egui/src/playground_clipboard.rs",
+  );
+  assert.match(clipDiff, /fn install_copy_listeners\(/);
+  assert.match(clipDiff, /fn write_active_copy_event\(/);
+  assert.match(clipDiff, /pub fn take_write_failed\(\) -> bool/);
 });
 
 test("Desktop finds every NoteCraft mod on 0.0.42 by current and previous patch digests", () => {

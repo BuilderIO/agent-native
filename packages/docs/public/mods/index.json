@@ -346,7 +346,7 @@
       "recipe": [
         {
           "file": "001-web-build.patch",
-          "digest": "9b5096280efc034261b0fd4c21c7deebe945c97f9f0ba379a8312477f16acd42"
+          "digest": "2d763bbec8dd468c1c43d3339d305db53d3985b5e3bb7f835accc480357f3024"
         }
       ]
     },
