@@ -124,7 +124,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "repeated-holes",
       heading: "Can you change a repeated part everywhere at once?",
-      body: "Yes, if the parts are copies of the same block. Editing one block updated all eight holes in a circular pattern, and the changes survived reopening. The positions are separate, though, so changing the spacing means laying out the circle again.",
+      body: "**Edit the block once and every copy picks up the change.** That saves time when a part changes shape. If the spacing changes too, you’ll have to lay out the circular pattern again because each copy has its own position.",
       images: [
         {
           label: "QCAD, repeated holes",
@@ -223,7 +223,7 @@ export const qcad: AppGuide = {
     "path-arrays":
       "QCAD Community can repeat a block in rows and columns. Placing copies along a path requires QCAD Professional.",
     "reusable-blocks":
-      "Editing one block updated eight copies. QCAD reserves block attributes for Professional.",
+      "Editing the shared block updated all eight holes in a circular pattern. The change survived reopening. QCAD reserves block attributes for Professional.",
     "object-snaps":
       "You can snap to intersections in 2D. QCAD also lists endpoint, midpoint and center snaps.",
     "sheet-set-manager":

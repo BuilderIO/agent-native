@@ -113,17 +113,17 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "type-or-click",
-      heading: "Can I type or click to build a table in drawDB?",
+      heading: "Is drawDB easier to use with a mouse or with code?",
       blocks: [
         {
           text: [
-            "**Either works.** Add a table with the mouse, or switch to Code and type it in DBML. You can type the links between tables there too.",
+            "**Use the canvas to explore the design and DBML to write out relationships.** You can switch between them in the same editor, so you can check how a new link fits the rest of the diagram without drawing it twice.",
           ],
         },
         {
           images: [
             {
-              label: "drawDB web editor, typing our made-up example",
+              label: "drawDB web editor, DBML and diagram",
               src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
               alt: "Our own made-up example in drawDB’s web editor: DBML text naming links between tables beside the diagram, with a crew_members table typed at the bottom",
               width: 2880,
@@ -168,7 +168,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Some of them.** Of the 16 published designs we tried, 10 didn’t open in drawDB at all. Even in files that open, a setting can go missing. In a small example, an empty default on a text column disappeared, while a default with a value in it survived. Keep your original DBML until you’ve checked the copy.",
+            "**Keep the original DBML.** Ten of the 16 published designs we tried wouldn’t open. Even a successful import can change how a column behaves. An empty text default disappeared, while a default containing a value survived. Check defaults before generating SQL.",
           ],
         },
         {
@@ -191,7 +191,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Start with a layered layout**, which puts related tables in rows. If the link names get in the way, hide them in the View menu. You can then save a PNG without signing in.",
+            "**A layered layout makes related tables easier to follow.** Hide link names if they cover the lines. For a presentation, you can export the simpler view as a PNG without signing in.",
           ],
         },
         {
