@@ -101,10 +101,10 @@ export const excelAlternatives: AlternativesGuide = {
         good: [
           "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
           "**It’s the only free app here that can run Excel macros,** though not all of them.",
-          "**It’s less eager to make dates.** When a script entered the part number 1-2 in Calc, it stayed as text. Excel for Mac and GenOffice Sheets treated it as a date.",
+          "**It’s less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc. Excel for Mac and GenOffice Sheets treated it as a date.",
         ],
         bad: [
-          "**Check the copy in Excel.** We saved workbooks in Calc with a script. Of 20 copies, seven kept our edit and looked right in both apps.",
+          "**Check the copy in Excel.** Of 20 Excel files we edited and saved in Calc with a script, seven kept the edit and looked right in both apps.",
           "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -135,7 +135,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Do Excel macros really run in LibreOffice Calc?",
-            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. When we changed and saved a workbook in LibreOffice with a script, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
+            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. In the one workbook we changed and saved in LibreOffice with a script, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
             sources: [
               [
                 "LibreOffice on Microsoft Office files",
@@ -198,7 +198,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**Check the saved workbook in Excel.** We saved workbooks in GridCraft’s web version. Of 20 copies, six kept our edit and looked right in both GridCraft and Excel. One person saw a repair prompt for a workbook with pictures. Check your pictures and PivotTable fields.",
+          "**Check the saved workbook in Excel.** Of 20 files edited and saved in GridCraft’s web version, six kept the edit and looked right in both apps. One person saw a repair prompt for a workbook with pictures, so check yours, especially pictures and PivotTable fields.",
           "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
@@ -310,7 +310,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
-          "**Check the copy in Excel.** We saved workbooks with GenOffice’s command-line tool. Of 20 copies, eight kept our edit and looked right in both apps. Most saved copies looked right back in Excel, but only 9 of the 20 workbooks looked right in GenOffice Sheets itself. We haven’t tested saving from the app’s window.",
+          "**Check the copy in Excel.** Of 20 files edited and saved with GenOffice’s command-line tool, eight kept the edit and looked right in both apps. Most saved copies looked right back in Excel, but only 9 of the 20 workbooks looked right in GenOffice Sheets itself. We haven’t tested saving from the app’s window.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets. The colors stayed in the copies we saved with its command-line tool.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],

@@ -25,7 +25,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
   ],
   lead: "Which extensions, passwords and tabs can you take with you if you leave **Google Chrome** for **Brave** or **Zen**?",
   overview:
-    "**Choose Brave if you rely on Chrome extensions.** It uses the same store and blocks third-party ads from the start. Zen gives each project its own space, but you’ll need Firefox add-ons. Neither keeps your tabs and passwords in sync through your Google Account.",
+    "Brave uses the same extension store as Chrome and blocks third-party ads from the start. Zen gives each project its own space, but needs Firefox add-ons. Neither keeps your tabs and passwords in sync through your Google Account.",
   original: {
     intro:
       "Google’s browser keeps your bookmarks and passwords handy across devices when you sign in.",
@@ -295,4 +295,28 @@ export const googleChromeAlternatives: AlternativesGuide = {
       },
     },
   },
+  compatibility: {
+    heading: "Can you take your bookmarks and passwords with you?",
+    table: {
+      takeaway: "Both browsers import Chrome bookmarks, so check your extensions and passwords first.",
+      columns: ["Bookmarks from Chrome", "Tabs and passwords sync", "What to expect"],
+      rows: [
+        {
+          app: "Brave",
+          cells: [{ status: "verified", text: "Imports Chrome bookmarks" }, { status: "verified", text: "With Brave’s own sync" }, "Extensions come from the same Chrome Web Store. To see your tabs on your phone, you need Brave there too."],
+        },
+        {
+          app: "Zen",
+          cells: [{ status: "verified", text: "Imports bookmarks and history" }, { status: "partial", text: "With a Mozilla account" }, "Needs Firefox add-ons instead of Chrome extensions. There’s no Zen phone app. Zen’s FAQ says Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account."],
+        },
+      ],
+      caption: "These answers come from the makers’ websites and release notes.",
+    },
+    body: "**You can save your Google passwords to a file.** Anyone who opens that file can read it, so delete it once you’re done.",
+    evidence: {
+      label: "Google’s steps for exporting passwords",
+      href: "https://support.google.com/chrome/answer/95606",
+    },
+  },
+
 };

@@ -11,12 +11,12 @@ export const figcraft: AppGuide = {
   path: "/apps/reviews/figcraft/",
   title: "FigCraft review 2027: Can it replace Figma?",
   description:
-    "FigCraft suits someone designing a new project alone. Stay with Figma if your team shares a library or expects Figma files back.",
+    "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills.",
   intro:
     "Draw a screen, link it to the next one, hand it to a developer. In FigCraft your hands already know what to do, and there’s nothing to pay. So what happens when the rest of your team is still on Figma?",
   verdict: {
     intro:
-      "FigCraft is a free design app for Mac, Windows and Linux. It feels a lot like Figma, but it runs on your own computer and works offline. **It’s a great fit for a new project that you’ll design by yourself.** Think harder if your team shares a library, or if someone expects a Figma file at the end.",
+      "FigCraft is a free design app for Mac, Windows and Linux. It runs on your own computer and works offline, with tools in familiar places. A team library, plugins and a Figma file at the end are where it can fall short.",
     good: [
       "**Show a client how the screens fit together.** FigCraft’s documentation explains how to link screens into a clickable prototype and share measurements and code with a developer.",
       "**Try a new layout without losing the old one.** FigCraft’s documentation says you can name and keep earlier versions in the same file.",
@@ -42,9 +42,9 @@ export const figcraft: AppGuide = {
     },
   ],
   headline: "How does FigCraft feel next to Figma?",
-  body: "One reviewer kept finding familiar tools where Figma puts them. **The bigger change comes when you share work.** You can keep a design on your own computer, but the Agent-Native version can’t connect to a team server.",
+  body: "One reviewer kept finding familiar tools where Figma puts them. **Sharing is the bigger change.** You can keep a design on your own computer, but the Agent-Native version cannot connect to a team server.",
   result:
-    "In the web edition, we saw a local component in Libraries with a Publish button. We didn’t publish it.",
+    "In the web edition, we saw a Publish button beside a local component in Libraries. We didn’t try publishing it.",
   snag: "FigCraft’s documentation says exported prototypes leave out scrolling and overlays.",
   comparison: "Features",
   tradeoff:
@@ -80,7 +80,26 @@ export const figcraft: AppGuide = {
   },
   compatibility: {
     heading: "Can you send your work back to Figma?",
-    body: "FigCraft can save a Figma file. **Keep the .figcraft original** if your team needs comments, developer notes, measurements or pattern fills. FigCraft’s own notes say those are left out of the Figma copy.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Keep the .figcraft original beside any Figma copy you send.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Figma .fig file in",
+          cells: [{ status: "partial", text: "19 of 21 imported" }, "FigCraft crashed while importing the other two. We could judge the first view for only 6 of the 19, and all six showed differences."],
+        },
+        {
+          app: "Figma design edited in FigCraft and saved as .fig",
+          cells: [{ status: "partial", text: "5 of 19 matched apart from our edit" }, "All 19 copies opened in Figma with our heading edit exact. The match covers only the views we checked. FigCraft’s notes say comments, developer notes, measurements and pattern fills are left out."],
+        },
+        {
+          app: "Exported prototype (web page)",
+          cells: [{ status: "partial", text: "Listed in FigCraft’s guide" }, "The guide says scrolling and overlays are left out of the exported version. We haven’t tried it."],
+        },
+      ],
+    },
+    body: "**Open the .fig copy in Figma before you send it.**",
     evidence: {
       label: "What FigCraft keeps in a Figma file",
       href: fc + "docs/file-format-parity.md",
@@ -103,7 +122,7 @@ export const figcraft: AppGuide = {
       "FigCraft’s Features grade fell from B to C because we now give half credit for its desktop assistant and connecting your own AI account.",
     ],
     [
-      "In FigCraft 0.20.0, the web edition Get installs, we saw the Share options and a local component with library and Publish controls. We didn’t start a session or publish anything.",
+      "The web edition (FigCraft 0.20.0) shows Share options and a local component with library and Publish controls. The Agent-Native version blocks outside server connections. We didn’t start a session or publish anything.",
     ],
     [
       "Our descriptions of prototypes, comments, developer tools, auto layout, the desktop Agent tab, plugins and version history come from ",

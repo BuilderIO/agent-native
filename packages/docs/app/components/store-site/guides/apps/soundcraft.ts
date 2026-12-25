@@ -8,7 +8,7 @@ export const soundcraft: AppGuide = {
   title:
     "SoundCraft review: A free mixing studio compared with Audition in 2027",
   description:
-    "SoundCraft suits mixing voices that are already clean with music. Keep Audition if you rescue noisy recordings or share sessions with a team.",
+    "SoundCraft is a free, open-source mixing studio for finishing a show from clean voices and music. Rescuing noisy recordings and shared team sessions are where Audition differs.",
   edition: "December 2026 · SoundCraft 0.21.0 · Get installs the web edition",
   choice:
     "A free, open-source mixing studio for people whose recordings are already clean",
@@ -30,16 +30,39 @@ export const soundcraft: AppGuide = {
     },
   ],
   headline: "Can SoundCraft replace Audition?",
-  body: "**For mixing a podcast with music, yes, if you check your work.** SoundCraft is laid out like Pro Tools, with a timeline for arranging and a separate mixer for balancing. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
+  body: "**SoundCraft fits mixing a podcast with music, provided you check your work.** It is laid out like Pro Tools, with a timeline for arranging and a separate mixer for balancing. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
   result:
-    "On a Mac, we used the maximizer to raise the episode from −21.5 to −16 LUFS. Check the loudness after export to see if you need another adjustment.",
+    "On a Mac, we used the maximizer to raise our episode from −21.5 to −16 LUFS. Check the loudness after export to see if you need another adjustment.",
   snag: "On the Mac, SoundCraft cut about 22 minutes from our 115-minute recording when converting from 44.1 to 48 kHz. At 44.1 kHz it kept the full recording. Check the length before editing.",
   comparison: "Features",
   tradeoff:
     "SoundCraft mixes better than it repairs. **It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.** The Agent-Native version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
   compatibility: {
     heading: "Can I bring in my Audition sessions?",
-    body: "**Keep your Audition session for future edits.** To move the audio, export each track as a WAV from the same starting point and check the timing in SoundCraft. We haven’t tested that transfer. SoundCraft opens MP3 and saves WAV, AIFF or FLAC, so you’ll need another app for the final MP3.\n\nIn the other direction, **all 20 short mono WAV recordings we edited in SoundCraft opened in Audition with the edits intact.** SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Keep the Audition session and originals; check timing and length after every move.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Audition session into SoundCraft",
+          cells: [{ status: "unknown", text: "Transfer untested" }, "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. We haven’t tested that transfer."],
+        },
+        {
+          app: "SoundCraft edits out to Audition (WAV)",
+          cells: [{ status: "verified", text: "20 of 20 intact" }, "All 20 short mono WAV recordings we edited in SoundCraft opened in Audition with edits intact. SoundCraft saves 16-bit recordings as 24-bit files, so copies are larger."],
+        },
+        {
+          app: "Final MP3 out",
+          cells: [{ status: "missing", text: "Can’t save MP3" }, "SoundCraft opens MP3 and saves WAV, AIFF or FLAC. Another app makes the final MP3."],
+        },
+        {
+          app: "Long recording, 44.1 kHz source into a 48 kHz session",
+          cells: [{ status: "partial", text: "Last ~22 min cut on the Mac" }, "This was our 115-minute recording. In a 44.1 kHz session it kept its full length, so match the session to the recording."],
+        },
+      ],
+    },
+    body: "",
     evidence: {
       label: "See which files SoundCraft opens and saves",
       href: "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
@@ -74,7 +97,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "music-under-voice",
       heading: "Can SoundCraft fade music under a voice?",
-      body: "**Yes, and you can see every fade in the show at once.** The white lines are the music’s volume, and moving a dot moves the fade. Clear the selection before exporting the whole show. On the Mac, leaving one clip selected gave us just 20 seconds of a four-minute episode.",
+      body: "**Yes, and you can see every fade in the show at once.** The white lines are the music’s volume, and moving a dot moves the fade. Clear the selection before exporting the whole show. Leaving one clip selected on the Mac exports just that clip: 20 seconds of a four-minute episode in our try.",
       images: [
         {
           label: "SoundCraft",

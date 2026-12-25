@@ -8,12 +8,12 @@ export const stackedit: AppGuide = {
   title:
     "StackEdit review: is it still a good free Typora alternative in 2027?",
   description:
-    "StackEdit suits short Markdown notes and equations in a browser. Keep Typora for long documents or pictures you store beside your writing.",
+    "StackEdit is a free Markdown editor in your browser, with your text and finished page side by side. Long documents and pictures stored beside your writing are where Typora differs.",
   intro:
     "StackEdit is a free Markdown editor that runs in your browser. Unlike Typora, it shows the writing pane and the finished page side by side.",
   verdict: {
     intro:
-      "StackEdit suits short notes, blog posts and pages of math. **Keep a copy outside your browser.** StackEdit’s code limits a document to 250,000 characters.",
+      "StackEdit works for short notes, blog posts and pages of math. **Keep a copy outside your browser.** StackEdit’s code limits a document to 250,000 characters.",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
       "**There’s nothing to install, and you can start without an account.** It’s free to write in and to save as Markdown or a web page. Saving a PDF or a Word document needs a Google sign-in and a sponsorship, from $5 for three months, while Typora costs $14.99 once.",
@@ -21,7 +21,7 @@ export const stackedit: AppGuide = {
     ],
     bad: [
       "**Long files can lose their endings.** Check the last paragraph before you replace the original.",
-      "**Compare each file with the original.** This is what we saw in our test files on December 22, 2026, signed out and with StackEdit’s default settings. StackEdit kept only the first 250,000 characters of two long files. In one file, all four Mermaid diagrams appeared as code. One formula was replaced by an error message. A GitHub note box showed its raw marker. StackEdit turned (c) into © and two dots into three. Some links written in HTML looked like plain text, and one button example was missing.",
+      "**Compare each file with the original.** Two long files kept only the first 250,000 characters (signed-out test, December 22, 2026, default settings). In one file, all four Mermaid diagrams appeared as code. One formula was replaced by an error message. A GitHub note box showed its raw marker. (c) became © and two dots became three. Some HTML links looked like plain text, and one button example was missing.",
       "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026. A user reported losing notes in 2025 and another reported doubled letters and missing spaces in 2026.",
       "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy.",
     ],
@@ -30,7 +30,7 @@ export const stackedit: AppGuide = {
     "Tested December 22 and 23, 2026 · StackEdit on the web, signed out on a Mac",
   choice: "A free, open-source Markdown editor in your browser",
   reason:
-    "StackEdit suits people who want to write a page of Markdown right now, on any computer. **There’s nothing to install and no account to make.**",
+    "StackEdit opens in your browser with nothing to install and no account to make. Long manuscripts and files with pictures beside them are harder to keep there.",
   opensWithClip: true,
   slides: [],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
@@ -43,7 +43,30 @@ export const stackedit: AppGuide = {
     "StackEdit lets you write for free in a browser with a preview beside your text. Typora’s guides show how to edit tables directly and keep pictures beside the files in your own folders.",
   compatibility: {
     heading: "Can StackEdit open my Typora files?",
-    body: "**Try a copy of one page first.** In our scripted test on a Mac, StackEdit cut off two long files at 250,000 characters. Check the end of your document before you replace the original.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Try a copy of one page first, and keep your working copy outside the browser.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Long Markdown file in",
+          cells: [{ status: "partial", text: "Cut at 250,000 characters" }, "Two long files kept only the first 250,000 characters in our signed-out test (December 22, 2026, default settings). Check the end before replacing the original."],
+        },
+        {
+          app: "File with pictures stored beside it",
+          cells: [{ status: "partial", text: "Pictures do not come along" }, "StackEdit imports one Markdown file at a time. A picture in one of our test files did not show because it wasn’t supplied with the file."],
+        },
+        {
+          app: "Formulas, Mermaid and special marks",
+          cells: [{ status: "partial", text: "Several faults in test files" }, "In one test file, all four Mermaid diagrams appeared as code. We also saw one formula replaced by an error message and (c) turned into ©. Compare each file with the original."],
+        },
+        {
+          app: "Copy saved outside the browser",
+          cells: [{ status: "verified", text: "Free as Markdown or a web page" }, "PDF or Word needs a Google sign-in and a sponsorship, from $5 for three months. People have reported Google blocking Drive access, so check that backup copies open."],
+        },
+      ],
+    },
+    body: "",
     evidence: {
       label: "StackEdit’s import and export menu",
       href: "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",

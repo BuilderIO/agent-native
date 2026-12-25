@@ -7,22 +7,22 @@ export const librecad: AppGuide = {
   path: "/apps/reviews/librecad/",
   title: "LibreCAD review: Can it replace AutoCAD?",
   description:
-    "LibreCAD suits 2D plans you can exchange as DXF and export as a single PDF sheet. Keep AutoCAD for DWG files and drawings with several layouts.",
+    "LibreCAD draws 2D plans and parts you exchange as DXF and print as a scaled PDF sheet. See how its sheets, units and text survive a round trip.",
   edition: "Tested December 2026 · LibreCAD 2.2.1.6 on Linux (Debian 13.7)",
   choice: "A free, open-source AutoCAD alternative for 2D plans and parts",
   reason:
-    "LibreCAD suits **single-sheet DXF plans** you need to mark up and send as a scaled PDF. If the job arrives as a DWG, ask for a DXF copy first. None of the DWGs we tried opened, and even a readable DXF could lose its sheet layouts.",
+    "LibreCAD covers **single-sheet DXF plans** you mark up and send as a scaled PDF. A DWG needs a DXF copy first: none of the DWGs we tried opened, and even a readable DXF could lose its sheet layouts.",
   verdict: {
     intro:
-      "A plan can look fine at first glance and still need work before you send it out. In LibreCAD, we’d look at the lettering first, then count the sheets in the saved drawing.",
+      "LibreCAD handles single-sheet 2D plans you exchange as DXF and print as a scaled PDF, with keyboard commands and snaps. The tradeoffs come when you exchange files. None of the DWGs we tried opened, and sheet layouts, units and text can change in a DXF.",
     good: [
       "**Make a clean copy for printing.** We could hide furniture while working on the walls or keep an entire layer out of the print preview. Switching the furniture layer back on brought it straight back.",
       "**Update a repeated symbol once.** Adding a circle to one plant in the Block List changed all three on our plan. The new outlines were still there when we reopened it.",
-      "**Make a PDF to scale.** With the drawing in millimeters and the scale set to 1:50, a script confirmed that a known span came out at the expected length to the nearest millimeter.",
+      "**Make a PDF to scale.** With the drawing in millimeters and the scale set to 1:50, a known span came out at the expected length to the nearest millimeter.",
     ],
     bad: [
       "**Get a DXF before you start.** Even two older R14 DWGs failed to open. LibreCAD offered DXF for saving our edits, so agree on that format with whoever needs the drawing back.",
-      "**You can lose the sheets around a plan.** We saved a two-sheet drawing prepared by script, closed it and opened it again. The house was there, but a script found one empty layout in place of the two named sheets.",
+      "**You can lose the sheets around a plan.** We saved a two-sheet drawing, closed it and opened it again. The house was there, but one empty layout had replaced the two named sheets.",
       "**Proofread the part numbers.** LibreCAD displayed “Arial” inside the labels on a cutting plan. On a separate electrical drawing, Cyrillic letters appeared as diamonds on our system.",
     ],
   },
@@ -60,7 +60,26 @@ export const librecad: AppGuide = {
     "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes. Our saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   compatibility: {
     heading: "Can someone using AutoCAD pick up my drawing?",
-    body: "**Ask for a DXF and send a reference PDF with your edits.** LibreCAD warned us about incomplete DWG support. We tried each of the five DWGs at least twice. None opened. We saved our drawings as DXF 2007 and reopened them in LibreCAD.\n\nOn the three-bedroom house above, our kitchen clearance note survived. So did the room labels and door swings. On other drawings the problem was outside the drawing itself. Named sheets disappeared, even though we’d only added a note.\n\nWe tested 20 public drawings. In 12, the drawing itself looked right in both LibreCAD and AutoCAD. But none of the 20 passed our exact-copy check. AutoCAD couldn’t open one of the copies LibreCAD saved. LibreCAD had added unused line types, which are spare line styles stored in the file, to every copy it saved. It also changed the units in three of those 12 and lost page tabs in four copies.\n\nBefore committing a project, ask the recipient to check one returned copy against the PDF, including the sheet names, units, dimensions and text.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Ask for a DXF, send a reference PDF with your edits, and have the recipient check one returned copy before committing a project.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "DWG files",
+          cells: [{ status: "missing", text: "0 of 5 opened" }, "We tried each of the five DWGs at least twice. None opened, including two older R14 DWGs."],
+        },
+        {
+          app: "Edited DXF back to AutoCAD",
+          cells: [{ status: "partial", text: "0 of 20 exact copies" }, "LibreCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing looked right in both LibreCAD and AutoCAD, but no copy had only our change. LibreCAD added unused line types to every copy, changed the units in three of those 12 and lost page tabs in four copies. AutoCAD couldn’t open one copy."],
+        },
+        {
+          app: "Multi-sheet drawing reopened",
+          cells: [{ status: "partial", text: "Sheets can be lost" }, "One two-sheet drawing we made reopened with the house intact but one empty layout in place of the two named sheets."],
+        },
+      ],
+    },
+    body: "**Check the returned copy against the PDF:** sheet names, units, dimensions and text. LibreCAD warned us about incomplete DWG support.",
     evidence: {
       label: "LibreCAD’s advice on exchanging drawings",
       href: "https://dokuwiki.librecad.org/doku.php/usage:faq",

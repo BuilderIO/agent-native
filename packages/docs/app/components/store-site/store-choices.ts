@@ -31,7 +31,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
     rows: [
       [
         "PSD compatibility",
-        "**All 26 PSDs reopened in Photoshop** after we added an empty layer in PhotoCraft’s Mac app. That doesn’t test changing a mask, text or a filter. Some patterns and color adjustments looked different while we worked in PhotoCraft.",
+        "**All 26 small PSDs we tried reopened in Photoshop** after we added an empty layer in PhotoCraft’s Mac app. That check didn’t cover changing a mask, text or a filter. Some patterns and color adjustments looked different while we worked in PhotoCraft.",
         "We could **edit the city name in Photoshop** after changing it in PhotoCraft’s Mac app. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [
@@ -104,7 +104,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
       [
         "Moving an existing drawing",
         "**Keep the .excalidraw original**. A copy in tldraw won’t preserve every detail you need to edit the drawing back in Excalidraw.",
-        "Our pasted diagram kept its labels and connectors, but **three fills became the same gray**. You can download both versions below.",
+        "Our pasted diagram kept its labels and connectors, but **three fills became the same gray**.",
       ],
       [
         "Building a whiteboard into an app",

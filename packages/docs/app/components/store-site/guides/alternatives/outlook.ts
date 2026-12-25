@@ -12,7 +12,7 @@ export const outlookAlternatives: AlternativesGuide = {
   ],
   lead: "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**",
   overview:
-    "**For your own mail, download Thunderbird first, or MailCraft’s desktop app.** You can set up Gmail, Outlook.com and Microsoft 365 work accounts in Thunderbird, and it can show Google calendars. Check that a work account can send mail before you rely on it. MailCraft imports .pst files and connects to Microsoft 365 work accounts. The Agent-Native version of MailCraft opens a sample inbox, so it can’t connect your mail or import a .pst file. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
+    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too. MailCraft recreates the classic Outlook layout, and its makers say the desktop app imports old .pst archives. We haven’t tried that import. Two checks come before either switch: whether your employer lets another mail app sign in, and whether a work account can actually send, not just receive. Quick Steps have no equivalent in either one.",
   original: {
     intro:
       "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",
@@ -107,7 +107,7 @@ export const outlookAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I keep my Google Calendar in Thunderbird?",
-            a: "Yes. Sign in with your Google account, and Thunderbird can show and change your events. They stay in Google Calendar.",
+            a: "Yes. Thunderbird can show and change your Google events in its own calendar, and the events stay in Google Calendar.",
             sources: [
               [
                 "Thunderbird’s code for Google calendars",
@@ -228,6 +228,29 @@ export const outlookAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can you move your Outlook mail and archives?",
+    table: {
+      takeaway: "Keep the original .pst until the copy is checked, and test sending before you rely on a work account.",
+      columns: ["Old .pst archive", "Server mail (Microsoft 365 / Gmail)", "What to expect"],
+      rows: [
+        {
+          app: "Thunderbird",
+          cells: [{ status: "partial", text: "Only through Outlook on the same Windows PC" }, { status: "partial", text: "Several accounts in one list" }, "Your employer may still need to allow another mail app, and a work account must be able to send, not just receive."],
+        },
+        {
+          app: "MailCraft",
+          cells: [{ status: "unknown", text: "Not tested by us; makers say the desktop app imports it" }, { status: "partial", text: "Desktop app can show the same server mail (documentation)" }, "An imported .pst is a separate copy, so later changes won’t carry over. Quick Steps have no equivalent."],
+        },
+      ],
+      caption: "We haven’t tried MailCraft’s desktop .pst import. The Agent-Native version opens a sample inbox; importing your own .pst needs the desktop app.",
+    },
+    body: "**Ask your IT team first**, keep the original file, and send yourself a test message before you switch.",
+    evidence: {
+      label: "MailCraft’s documentation",
+      href: "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
     },
   },
   outside: [

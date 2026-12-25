@@ -2,7 +2,7 @@ import type { Reading } from "./store-alternative-guides";
 
 export const appsGuides: Partial<Record<string, Reading>> = {
   outlook: {
-    lead: "**Keep Outlook for sending and receiving mail.** This edition of MailCraft gives you a sample inbox where you can try the reading pane and calendar without connecting your account.",
+    lead: "This edition of MailCraft gives you a sample inbox where you can try the reading pane and calendar without connecting your account. **Keep Outlook for sending and receiving mail.**",
     options: {
       mailcraft: {
         fit: "Explore a sample mailbox offline.",
@@ -40,7 +40,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       filmcraft: {
         fit: "Cut an interview on a multitrack timeline.",
         detail:
-          "Start with a sentence of dialogue. Cover the middle with a second shot while the voice continues, lower the music under the speech and add a caption. Play the export on the delivery device and listen for a jump in the voice at either cut.",
+          "Start with a sentence of dialogue. Cover the middle with a second shot while the voice continues, lower the music under the speech and add a caption you type or import. Play the export on the delivery device and listen for a jump in the voice at either cut.",
       },
     },
     notes: [
@@ -92,7 +92,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       graphviz: {
         fit: "Turn a list of handoffs into a diagram.",
         detail:
-          "Paste the example into Graphviz Online. Both the editor and the lawyer need to sign off before publication. Delete both lines that mention Legal and see how the other boxes move. Keep the text alongside the exported image so you can revise the process later.",
+          "Paste the example into Graphviz Online. In this chart, both the editor and the lawyer sign off before publication. Delete both lines that mention Legal and see how the other boxes move. Keep the text alongside the exported image so you can revise the process later.",
         example:
           "digraph {\n  Draft -> Editor;\n  Draft -> Legal;\n  Editor -> Publish;\n  Legal -> Publish;\n}",
       },
@@ -120,7 +120,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Import from one Chrome profile", // i18n-ignore: English editorial edition only.
         detail:
-          "Open Brave in Apps & Mods (called Store in older versions). Choose Bookmarks → Import Bookmarks and Settings, then select the Chrome profile you use most. Check a nested bookmark folder, then test your password manager on a familiar site. Chrome passwords may require a separate transfer, so keep your original profile available.",
+          "Import bookmarks and settings from the Chrome profile you use most. Check a nested bookmark folder, then test your password manager on a familiar site. Chrome passwords may require a separate transfer, so keep your original profile available until logins work.",
         label: "Brave’s import instructions", // i18n-ignore: English editorial edition only.
         url: "https://support.brave.app/hc/en-us/articles/360019782291-How-do-I-import-or-export-browsing-data",
       },
@@ -269,12 +269,12 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   todoist: {
-    lead: "Super Productivity pairs a daily planner with a timer for each task. It’s a good place to find out why a morning of short tasks takes all day. If you plan on a laptop and check tasks on your phone, keep Todoist. The Agent-Native version of Super Productivity saves tasks on this device. Our task-entry trial used Quick Add. The Quick capture example below requires a separate mod.",
+    lead: "Super Productivity pairs a daily planner with a timer for each task, a good place to find out why a morning of short tasks takes all day. If you plan on a laptop and check tasks on your phone, keep Todoist. The Agent-Native version saves tasks on this device, and the Quick capture example below needs its optional mod.",
     options: {
       "super-productivity": {
         fit: "Compare the time you planned with the time you spent.",
         detail:
-          "Enable the optional Quick capture mod. Open Quick capture in the header and enter the line below, replacing Studio with an existing one-word project name. Check the project, tomorrow’s date, 1 pm and 20 min before pressing Enter. Run the timer while you review the proof and compare the result with your estimate.",
+          "With the optional Quick capture mod enabled, enter the line below, replacing Studio with an existing one-word project name. Check that the project, tomorrow’s date, 1 pm and 20 min are picked up as intended, then run the timer while you review the proof and compare the result with your estimate.",
         example: "Edit proof tomorrow 1pm 20m #Studio",
       },
     },
@@ -296,7 +296,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   pixelmator: {
-    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. Our JPEG resize test in LightCraft didn’t check layers. If you sort photos in LightCraft, try a full-size export first. LightCraft’s 0.23.0 web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. If you mainly assemble finished images into a layout, try Compositor.",
+    lead: "Keep your original Pixelmator Pro project. Export a PSD copy and open that in PhotoCraft to check the text and masks. If you sort photos in LightCraft, try a full-size export first. In our tests, LightCraft’s 0.23.0 web edition crashed in 6 of 8 batch exports that included a 42-megapixel RAW photo and every time we exported a single RAW photo of 45 megapixels or more. If you mainly assemble finished images into a layout, try Compositor.",
     options: {
       compositor: {
         fit: "Arrange finished images in layers.",
@@ -330,7 +330,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
       dbeaver: {
         fit: "Check changes across two query results.",
         detail:
-          "Run the two SQLite queries in separate tabs. With the optional Compare results mod enabled, right-click the first grid, choose Compare results and select the second grid. Choose id as the key. We found one change for order 41, from 12 to 15. Choosing amount instead made the same edit look like a removal and an addition.",
+          "Run the two SQLite queries in separate tabs and compare the grids with the optional Compare results mod, keyed by id: the change for order 41, from 12 to 15, shows as a single edit. Keying by amount instead makes the same edit look like a removal and an addition.",
         example:
           "SELECT 41 AS id, 12 AS amount UNION ALL SELECT 42, 8;\nSELECT 41 AS id, 15 AS amount UNION ALL SELECT 42, 8;",
       },
@@ -353,7 +353,7 @@ export const appsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "google-docs": {
-    lead: "WordCraft lets you review **tracked changes** in a returned file. Our export test checked a heading, so try a commented draft before moving a review out of Docs. Keep Google Docs if two people need to write in the same document at once. WordCraft 0.21.0 has no live coauthoring.",
+    lead: "WordCraft lets you review **tracked changes** in a returned file. Our export test checked only a heading, so try a commented draft before moving a review out of Docs. Keep Google Docs if two people need to write in the same document at once. WordCraft 0.21.0 has no live coauthoring.",
     options: {
       wordcraft: {
         fit: "Review one revision at a time.",

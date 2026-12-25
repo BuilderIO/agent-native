@@ -6,7 +6,7 @@ export const wordAlternatives: AlternativesGuide = {
   slug: "word",
   lead: "Can you leave Microsoft Word and still follow every edit in a contract? We compared **WordCraft**, **LibreOffice Writer**, **ONLYOFFICE** and **GenOffice Docs** on the jobs that get harder as a document grows.",
   overview:
-    "**LibreOffice Writer** lets you manage a long report from its sidebar, while **WordCraft** puts familiar tabs and styles within reach. **ONLYOFFICE** lets a team work on one shared copy online. **GenOffice Docs** can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux.",
+    "**LibreOffice Writer** lets you manage a long report from its sidebar, while **WordCraft** puts familiar tabs and styles within reach. **ONLYOFFICE** lets a team work on one shared copy online. **GenOffice Docs** can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. Moving a live document means checking tracked changes, footnotes and page breaks in the editor your readers use.",
   original: {
     intro:
       "Microsoft Word combines page layout, tracked changes and live editing in one document.",
@@ -114,7 +114,7 @@ export const wordAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "WordCraft puts the style gallery, ruler and familiar Word tabs where you’d expect them. We made PDFs with WordCraft’s command-line tool on a Mac. The edited copies we opened in Word came from the web edition, which Get installs.",
+          "WordCraft puts the style gallery, ruler and familiar Word tabs where you’d expect them. The edited copies we opened in Word came from the web edition, which Get installs. We made PDFs with WordCraft’s command-line tool on a Mac.",
         good: [
           "**The layout often stays close.** In PDFs made by the four command-line tools, WordCraft most often kept the words near their original positions. Look at line breaks as well as page numbers.",
           "**Review marks stay visible.** WordCraft shows each reviewer’s edits in a different color, with comments alongside the text. We also found tracked changes inside the files its command-line tool saved.",
@@ -172,7 +172,7 @@ export const wordAlternatives: AlternativesGuide = {
           },
           {
             q: "How can I share a document when the layout has to be exact?",
-            a: "If page breaks matter, check the final layout in the app your reader will use. To keep the pages fixed, send a PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
+            a: "If page breaks matter, check the final layout in the app your reader will use. To keep the pages fixed, send a PDF. In our test, WordCraft’s Mac app exported a short document to PDF. In the web edition, PDF export did nothing for our document, though saving as .docx worked.",
             sources: [
               [
                 "WordCraft’s documentation",
@@ -266,7 +266,7 @@ export const wordAlternatives: AlternativesGuide = {
           },
           {
             q: "Is LibreOffice the same as OpenOffice?",
-            a: "No, though they share a family tree. LibreOffice grew out of the OpenOffice code and has its own makers. It’s the one we tested.",
+            a: "No, though they share a family tree. LibreOffice grew out of the OpenOffice code and has its own makers. It’s the one compared here.",
             sources: [
               [
                 "LibreOffice’s license page",
@@ -430,6 +430,37 @@ export const wordAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can I bring my Word documents?",
+    table: {
+      takeaway: "Open one edited copy in Word and check breaks, footnotes and first pages before you rely on it.",
+      columns: ["Came back right in Word", "Kept the page count in a PDF", "What to expect"],
+      rows: [
+        {
+          app: "WordCraft",
+          cells: [{ status: "partial", text: "9 of 12" }, { status: "partial", text: "18 of 22" }, "In one document, a table lost its black shading, so white headings came back black on white."],
+        },
+        {
+          app: "LibreOffice Writer",
+          cells: [{ status: "partial", text: "3 of 12" }, { status: "partial", text: "15 of 22" }, "Most documents looked different in Word. In one, the footnotes started at 8 instead of 1."],
+        },
+        {
+          app: "ONLYOFFICE",
+          cells: [{ status: "partial", text: "9 of 12" }, { status: "partial", text: "18 of 22" }, "In some other files saved from its desktop window, hidden comments lost their links to the page and words ran together in picture captions."],
+        },
+        {
+          app: "GenOffice Docs",
+          cells: [{ status: "partial", text: "11 of 12" }, { status: "partial", text: "18 of 21" }, "In a separate document with tracking on, a new edit was saved as ordinary text. Several United Nations PDFs lost their letterhead."],
+        },
+      ],
+      caption: "For the Word files, a script made one small edit in WordCraft’s web edition, Writer without a window, ONLYOFFICE’s own window and GenOffice’s command-line tool. The PDFs all came from command-line tools, and GenOffice finished 21 of the 22.",
+    },
+    body: "**Keep a copy of your documents on your computer before you cancel Microsoft 365.** Word for the web is free with an account, and all four editors here can open Word files.",
+    evidence: {
+      label: "WordCraft’s list of what it can’t do yet",
+      href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
     },
   },
   outside: [

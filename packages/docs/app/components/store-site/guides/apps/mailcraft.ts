@@ -7,14 +7,14 @@ export const mailcraft: AppGuide = {
   path: "/apps/reviews/mailcraft/",
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
-    "MailCraft brings back classic Outlook’s layout. Try the sample inbox in Apps & Mods (called Store in older versions). For Microsoft 365 work mail or .pst files, use MailCraft’s desktop app.",
+    "MailCraft brings back classic Outlook's layout for mail and calendar. The sample inbox here lets you try the layout. The desktop app handles .pst files and Microsoft 365 accounts.",
   edition: "Reviewed December 2026 · Agent-Native version 0.17.1",
   choice: "A free mail and calendar app that looks like classic Outlook",
   reason:
-    "**Try the classic Outlook layout in Apps & Mods.** To open a .pst file or connect your Microsoft 365 work account, download MailCraft’s desktop app. Keep Outlook installed while you check that you can sign in and send mail.",
+    "**Try the classic Outlook layout in Apps & Mods.** To open a .pst file or connect your Microsoft 365 work account, download MailCraft’s desktop app and check that you can sign in and send mail.",
   verdict: {
     intro:
-      "MailCraft is a free, open-source mail app for Windows, Mac and Linux. **The desktop app imports .pst files and connects to Microsoft 365 work accounts.** The Agent-Native version does neither. It opens a sample mailbox so you can try the layout.",
+      "MailCraft is a free, open-source mail app for Windows, Mac and Linux. **The desktop app imports .pst files and connects to Microsoft 365 work accounts.** The Agent-Native version does neither; it opens a sample mailbox so you can try the layout.",
     good: [
       "**The layout is familiar if you use classic Outlook.** MailCraft’s guide says you can shrink the ribbon to one row to leave more room for your mail.",
       "**The desktop app can bring your old mail with you.** MailCraft says it imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept, but there’s no screen to read them in yet. If you go back to Outlook, MailCraft can’t save a .pst for you.",
@@ -51,7 +51,26 @@ export const mailcraft: AppGuide = {
     "MailCraft’s desktop app supports rules, .pst imports and one list for all your inboxes. You can’t yet open or save attachments from an encrypted message. **It’s weaker when other people are involved.** MailCraft can’t show you meeting rooms or email invitations from a Gmail account yet, and it has no iPhone app. MailCraft’s clearest win is its own Linux app.",
   compatibility: {
     heading: "Does MailCraft work with Gmail and Outlook.com?",
-    body: "MailCraft says the desktop app supports parts of both services. **With a Microsoft 365 work account, you get mail, a calendar and invitations.** Outlook.com brings in mail and your calendar, but many newer accounts can’t send, and meeting invitations and replies may never arrive. Gmail brings in mail, but not your contacts, and a draft you start in MailCraft stays on that computer. You can look at a Google calendar through a web link, but you can’t change it there. iCloud, Fastmail and Nextcloud calendars can be shown but not changed. MailCraft can’t email meeting invitations from a Gmail account yet. Whatever you connect, send a friend a message before you rely on it. With Microsoft 365, test an invitation with a colleague too. With anything else, keep your meetings in the app you use now.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Start with one account in the desktop app, send yourself a message, and keep Outlook installed while you check.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: ".pst file (desktop app)",
+          cells: [{ status: "unknown", text: "Import described by its makers" }, "MailCraft says the desktop app imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept with no screen to read them yet, and MailCraft can’t save a .pst back out."],
+        },
+        {
+          app: "Microsoft 365 work account (desktop app)",
+          cells: [{ status: "unknown", text: "Described by its makers" }, "MailCraft says you get mail, a calendar and invitations. You can check when colleagues are free, add a Teams link, track replies and suggest another time. Your employer may need to allow outside apps first; try an invitation with a colleague."],
+        },
+        {
+          app: "Outlook.com and Gmail accounts",
+          cells: [{ status: "partial", text: "Partial by account" }, "MailCraft says Outlook.com brings in mail and your calendar, but many newer accounts can’t send, and invitations may never arrive. Gmail brings in mail, but not your contacts. Drafts stay on that computer, and MailCraft can’t email invitations from a Gmail account yet. You can look at a Google calendar through a web link, but not change it."],
+        },
+      ],
+    },
+    body: "**With Microsoft 365, test an invitation before you rely on it.** With anything else, keep your meetings in the app you use now. MailCraft says iCloud, Fastmail and Nextcloud calendars can be shown but not changed.",
     evidence: {
       label: "MailCraft’s own list of what’s missing",
       href: "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",

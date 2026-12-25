@@ -8,7 +8,7 @@ export const zen: AppGuide = {
   path: "/apps/reviews/zen/",
   title: "Zen review 2027: Is it the new Arc?",
   description:
-    "Zen suits Arc users who want their spaces and pinned tabs back. Choose another browser if you watch Netflix on a Mac or Windows PC, or need a phone app.",
+    "Zen is a free, open-source browser built on Firefox with Arc’s spaces, folders and pinned tabs in the sidebar. Moving your Arc setup over skips unpinned tabs, and Zen says protected video won’t play in the Mac and Windows release we reviewed.",
   intro:
     "If you used Arc, Zen’s sidebar will look familiar right down to the folders of pinned tabs. Can you bring your old spaces with you, and what will you miss when you switch to a browser built on Firefox?",
   performance: browserPerformance.summary,
@@ -45,7 +45,26 @@ export const zen: AppGuide = {
     "Zen covers spaces, folders, split view and link previews. You’ll need Firefox add-ons in place of Chrome extensions, and Zen says protected video won’t play in the Mac and Windows release we reviewed.",
   compatibility: {
     heading: "Bringing your things from Arc or Chrome",
-    body: "Keep Arc installed. Zen’s release notes and code describe an import for spaces, pinned tabs and folders. We didn’t have Arc installed to try the import. Choose “All profiles” if you used more than one. The import skips unpinned tabs, so save the list of links from Arc’s signed-out screen too. Check your spaces and sign-ins before removing Arc. From Chrome, Zen says it imports bookmarks and history. Look for Firefox versions of your extensions.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Zen’s import covers pinned tabs, so save your unpinned links separately.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Arc spaces, folders and pinned tabs",
+          cells: [{ status: "unknown", text: "Documented, not tried here" }, "Zen’s release notes and code describe this import. We didn’t have Arc installed to try it. Choose “All profiles” if you used more than one."],
+        },
+        {
+          app: "Unpinned Arc tabs",
+          cells: [{ status: "missing", text: "Skipped by the import" }, "Save the list of links from Arc’s signed-out screen too, and check you can sign in to the sites you need."],
+        },
+        {
+          app: "Chrome bookmarks and history",
+          cells: [{ status: "unknown", text: "Documented, not tried here" }, "Zen says it imports bookmarks and history from Chrome. Chrome extensions don’t carry over, so look for Firefox versions."],
+        },
+      ],
+    },
+    body: "**Keep Arc installed until you’ve checked your spaces and sign-ins in Zen.**",
     evidence: {
       label: "Zen’s release notes",
       href: "https://zen-browser.app/release-notes/",
@@ -232,7 +251,7 @@ export const zen: AppGuide = {
   ],
   verdict: {
     intro:
-      "Zen puts the tabs for one project at a time in a slim sidebar. **If you still have Arc installed, keep it until you’ve checked your spaces in Zen and saved a separate list of links.** The biggest adjustment is giving up Chrome extensions for Firefox add-ons.",
+      "Zen puts the tabs for one project at a time in a slim sidebar, much as Arc did. **Zen’s release notes and code describe an import for spaces, folders and pinned tabs, but it skips unpinned tabs.** We haven’t tried it. You’ll need Firefox add-ons in place of Chrome extensions, and Zen says protected video won’t play in the Mac and Windows release we reviewed.",
     good: [
       "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Give each space its own container to keep work and personal sign-ins separate.",
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut.",

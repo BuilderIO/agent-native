@@ -8,12 +8,12 @@ export const wordcraft: AppGuide = {
   path: "/apps/reviews/wordcraft/",
   title: "WordCraft review: Can it replace Microsoft Word or Google Docs?",
   description:
-    "WordCraft suits people who write ordinary documents on their own. Keep Microsoft Word if you run macros or if colleagues edit alongside you.",
+    "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues.",
   edition:
     "Reviewed December 2026 · WordCraft 0.21.0 on a Mac · With reports, contracts and published Word files",
   choice: "A free word processor with familiar Word tabs",
   reason:
-    "WordCraft puts Word’s tabs, styles and review tools in a free app. It suits a solo writer who can check page breaks before sharing a finished draft. Keep Word for macros and Google Docs for writing together.",
+    "WordCraft puts Word’s tabs, styles and review tools in a free app. **It suits a solo writer who can check page breaks before sharing a finished draft.**",
   window: {
     src: "/store-preview/guides/word/wordcraft-report-clip.webp",
     width: 1280,
@@ -32,7 +32,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "If you know where to find Track Changes in Word, you’ll find it in WordCraft too. **It suits a letter or report you write on your own.** We made PDFs with WordCraft’s command-line tool on a Mac. The edited copies we opened in Word came from the web edition, which Get installs.",
+      "If you know where to find Track Changes in Word, you’ll find it in WordCraft too. **It suits a letter or report you write on your own, but check the page breaks.** A paragraph can move without adding a page, and one long budget gained nine pages in our PDF test. Word macros don’t run, and you can’t edit live with other people.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
       "**Most documents kept their page count.** We compared PDFs made by WordCraft’s command-line tool with the authors’ PDFs from Word. Check line breaks too, because a paragraph can move without adding a page.",
@@ -54,7 +54,26 @@ export const wordcraft: AppGuide = {
     "WordCraft shows tracked edits and comments beside your draft. Its documentation says the desktop app works offline and can compare two drafts. **Keep Word if you edit together or run Word macros.** In WordCraft you pass copies around. Its makers say WordCraft can record its own macros and preserve Word’s, but it can’t run Word’s macros. Save a copy before a big edit because there’s no version history.",
   compatibility: {
     heading: "What does WordCraft keep when you save a Word file?",
-    body: "**We found the text, comments, footnotes, tables and tracked changes inside the files saved by WordCraft’s command-line tool.** The layout can still change. In one document we saved with the web edition, a table lost its black shading, so white headings came back to Word black on white. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.\n\nComing from Google Docs? Download a Word copy first. Sharing links and version history stay with the original in Google Docs.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Check the page breaks before you print or share a WordCraft-saved file.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Word file saved by WordCraft, reopened in Word",
+          cells: [{ status: "partial", text: "9 of 12 came back right" }, "We made one small edit in each of 12 GOV.UK documents with the web edition. Nine came back right in Word. In one that didn’t, a table lost its black shading, so white headings came back to Word black on white."],
+        },
+        {
+          app: "Google Docs document",
+          cells: [{ status: "partial", text: "Via a downloaded Word copy" }, "Download a Word copy first. Sharing links and version history stay with the original in Google Docs."],
+        },
+        {
+          app: "Long, table-heavy document (our PDF test)",
+          cells: [{ status: "partial", text: "44 pages became 53" }, "WordCraft’s command-line tool turned a 44-page United Nations budget into a 53-page PDF. Check the page numbers in your contents list."],
+        },
+      ],
+    },
+    body: "**We found the text, comments, footnotes, tables and tracked changes inside the files saved by WordCraft’s command-line tool.** The layout can still change. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
     evidence: {
       label: "WordCraft’s own list of what it can’t do yet",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -63,7 +82,7 @@ export const wordcraft: AppGuide = {
   takeaway:
     "**Switch to WordCraft if you mostly write and edit ordinary documents on your own** and want Word’s layout without the subscription. WordCraft also has a Linux edition. **Stay with Microsoft Word if a page number in the wrong place has consequences**, if you run macros, or if colleagues edit alongside you. **Stay with Google Docs if you write with other people most days.** You can try WordCraft without giving anything up: open copies of your own files in it for a week, then decide.",
   feedback:
-    "We leave bug trackers and support forums out of the user feedback grade because people usually go there to report problems. WordCraft’s user feedback comes from Hacker News and Linux app store reviews.",
+    "We don’t count bug trackers or support forums here, because people usually go there to report problems. WordCraft’s user feedback comes from Hacker News and Linux app store reviews.",
   original: "word",
   method: [
     [

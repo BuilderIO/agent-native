@@ -14,7 +14,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   ],
   lead: "Google Sheets lets a team edit one spreadsheet from a single link. What happens to your formulas and the people you share with if you move to a file on your computer in **GridCraft**, or build **Univer Sheets** into your own app?",
   overview:
-    "**Neither replaces Google Sheets for a team that edits together.** GridCraft suits the spreadsheets only you use. Univer Sheets is for developers who want a spreadsheet inside their own app.",
+    "GridCraft suits spreadsheets only you use, kept as Excel files on your computer. Univer Sheets is for developers who want a spreadsheet inside their own app. Editing together from one link is what keeps a team on Google Sheets.",
   original: {
     intro:
       "The spreadsheet from Google that **a whole team can open from one link**.",
@@ -99,7 +99,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   apps: {
     gridcraft: {
       intro:
-        "Get installs **GridCraft’s web version**, but we checked the PivotTable in its Mac app and formulas with its command-line tool.",
+        "Get installs **GridCraft’s web version**. Its PivotTable totals matched Excel’s in the Mac app, and simple formulas recalculated correctly through its command-line tool.",
       slides: [
         clipSlide(gridcraftEdit),
         {
@@ -147,7 +147,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens to QUERY and IMPORTRANGE formulas in GridCraft?",
-            a: "GridCraft’s command-line tool kept the old QUERY result in our sample workbook. GridCraft’s documentation says to expect the same for IMPORTRANGE. Rewrite any formulas that need to update. **Check FILTER and SORT too.** In the same tool, filtering on two conditions gave the wrong total and sorting from high to low gave an error.",
+            a: "GridCraft’s command-line tool left the old QUERY result in place in our sample workbook. GridCraft’s documentation says to expect the same for IMPORTRANGE. Rewrite any formulas that need to update. **Check FILTER and SORT too.** In the same tool, filtering on two conditions gave the wrong total, and sorting from high to low gave an error.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -249,4 +249,28 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       },
     },
   },
+  compatibility: {
+    heading: "What happens to a Google Sheet you download?",
+    table: {
+      takeaway: "Check the copy's totals before deleting the Google original.",
+      columns: ["Excel download", "Live sharing", "What to expect"],
+      rows: [
+        {
+          app: "GridCraft",
+          cells: [{ status: "partial", text: "Opens, some formulas frozen" }, { status: "missing", text: "No live editing" }, "QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed, a two-condition FILTER gave a wrong total with no warning, and SORT from high to low errored. Rewrite formulas that must update."],
+        },
+        {
+          app: "Univer Sheets",
+          cells: [{ status: "missing", text: "Not in the free edition" }, { status: "partial", text: "Paid version only" }, "Opening and saving Excel files is a paid feature. The free edition suits sheets you start from scratch."],
+        },
+      ],
+      caption: "The formula results come from small workbooks we made to match a Google Sheets download, opened with GridCraft’s command-line tool. Get installs its web edition.",
+    },
+    body: "**The link stays behind.** Sharing, version history and Apps Script macros stay with the Google original, because the Excel download is only a copy.",
+    evidence: {
+      label: "Google on downloading a sheet",
+      href: "https://support.google.com/docs/answer/9331167?hl=en",
+    },
+  },
+
 };

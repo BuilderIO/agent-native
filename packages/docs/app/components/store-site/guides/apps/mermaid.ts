@@ -7,14 +7,14 @@ export const mermaid: AppGuide = {
   path: "/apps/reviews/mermaid/",
   title: "Mermaid Live Editor review: Can it replace Lucidchart?",
   description:
-    "Mermaid Live Editor suits diagrams that change often, because you edit them as text. Keep Lucidchart to arrange shapes by hand or draw together.",
+    "Mermaid Live Editor turns text into sequence diagrams, flowcharts and database diagrams that rearrange themselves as you type. See where manual layout still wins.",
   edition: "December 2026 · Mermaid Live Editor in a browser",
   choice: "A free, open-source page that turns text into diagrams",
   reason:
-    "Mermaid Live Editor is for diagrams that keep changing. **Edit a line of text and the whole picture rearranges itself.** Lucidchart is better when the layout itself matters, because you place every shape.",
+    "For diagrams that keep changing, **edit a line of text and the whole picture rearranges itself.** Save the text with your documentation so the next person can update it.",
   verdict: {
     intro:
-      "When a flight runs late, who checks the crew’s hours and who tells the passengers? In Mermaid Live Editor you type each message in order and the browser lays out the diagram. **Add a step halfway through and everything moves to make room.**",
+      "When a flight runs late, who checks the crew’s hours and who tells the passengers? Type each message in order and Mermaid Live Editor lays out the diagram. Add a step and everything moves to make room. The tradeoff is placement: you can’t drag a box, and a shared link is a snapshot.",
     good: [
       "**It’s at its best showing who does what, and when.** List the messages in order and the layout takes care of itself. Numbered steps, notes and “either this or that” boxes take a short line each.",
       "**Start with a working diagram.** Load a sample from the sidebar and replace its labels with your own. The picture changes as you type.",
@@ -61,7 +61,26 @@ export const mermaid: AppGuide = {
     "**Choose Mermaid Live Editor when the order of the steps matters more than the position of each box.** Lucidchart lists live collaboration, manual layout and PDF export, all useful if several people need to prepare a diagram for print.",
   compatibility: {
     heading: "Can I move diagrams between Mermaid Live Editor and Lucidchart?",
-    body: "**Save the Mermaid text as well as the picture.** Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s list of supported types. We haven’t tried importing the text or turning it into shapes in Lucidchart. Going back is harder because Lucidchart’s export menu doesn’t list Mermaid.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Keep the Mermaid text with your project, and send a new link after every change.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Mermaid text into Lucidchart",
+          cells: [{ status: "unknown", text: "Documented, not tested here" }, "Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s supported list. We haven’t tested this, because we don’t have a separate Lucidchart test account."],
+        },
+        {
+          app: "Lucidchart diagrams back to Mermaid",
+          cells: [{ status: "missing", text: "No Mermaid export listed" }, "Lucidchart’s export menu doesn’t list Mermaid. Lucid describes converting diagrams with an AI assistant, but we haven’t verified what survives the move."],
+        },
+        {
+          app: "Shared Mermaid link",
+          cells: [{ status: "partial", text: "Snapshot at share time" }, "The editor’s sharing notes say a link holds the diagram as it was when you shared it."],
+        },
+      ],
+    },
+    body: "**Save the Mermaid text as well as the picture**, so the next person can update it. There’s no PDF export; send a PNG if a colleague can’t open the SVG.",
     evidence: {
       label: "How Lucidchart handles Mermaid text",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",

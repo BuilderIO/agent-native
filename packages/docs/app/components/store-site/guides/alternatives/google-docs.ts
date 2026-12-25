@@ -316,7 +316,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "ONLYOFFICE is the tidy one. The tabs are short, the style samples are big enough to read, and most of the window is your page. Spreadsheets, slides and PDFs open in the same window, each in its own tab.",
         good: [
           "**You can still write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
-          "**Most documents kept their page count.** We compared PDFs from ONLYOFFICE’s command-line tool with the authors’ PDFs from Word. A separate test of 1,000 files by the maker of a competing tool ranked ONLYOFFICE’s server edition first among these four.",
+          "**Most documents kept their page count.** We compared PDFs from ONLYOFFICE’s command-line tool with the authors’ PDFs from Word. A separate 1,000-file test by the maker of a competing tool ranked ONLYOFFICE’s server edition first among these four.",
           "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
@@ -405,7 +405,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check the first page.** Several United Nations documents lost their letterhead or special first page in PDFs made with GenOffice’s command-line tool.",
-          "**Check new edits before you share.** In a document with tracking on, GenOffice’s command-line tool saved our new edit as ordinary text. A reviewer could miss it.",
+          "**Check new edits before you share.** With tracking on, a new edit saved through GenOffice’s command-line tool came back as ordinary text. A reviewer could miss it.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -439,6 +439,37 @@ export const googleDocsAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can a draft move to a file on your computer?",
+    table: {
+      takeaway: "Download the document as a Word file and check the copy before deleting the Google original.",
+      columns: ["Word file (.docx)", "Tracked changes", "What to expect"],
+      rows: [
+        {
+          app: "WordCraft",
+          cells: [{ status: "verified", text: "Opens .docx" }, { status: "verified", text: "Accept or reject each one" }, "The web edition didn’t export to PDF in our test, though saving as .docx worked."],
+        },
+        {
+          app: "LibreOffice Writer",
+          cells: [{ status: "verified", text: "Opens .docx" }, { status: "verified", text: "Accept or reject each one" }, "You pass copies back and forth. Two people can’t type in one document at once."],
+        },
+        {
+          app: "ONLYOFFICE Document Editor",
+          cells: [{ status: "verified", text: "Opens .docx" }, { status: "verified", text: "Accept or reject each one" }, "Typing together needs its cloud service or your own server."],
+        },
+        {
+          app: "GenOffice Docs",
+          cells: [{ status: "verified", text: "Opens .docx" }, { status: "partial", text: "Can miss new edits" }, "You can accept or reject tracked changes. But with tracking on, a new edit saved with its command-line tool came back as ordinary text."],
+        },
+      ],
+      caption: "We ran 22 published Word files through each app’s command-line tool. GenOffice Docs finished 21, and the others finished all 22. Get installs WordCraft’s web edition, which we haven’t put through that check.",
+    },
+    body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
+    evidence: {
+      label: "Google on downloading a document",
+      href: "https://support.google.com/docs/answer/49114",
     },
   },
   outside: [

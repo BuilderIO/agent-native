@@ -9,7 +9,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       text: "Open Slide picture: This is Open Slide’s Agent-Native version, in our own screenshot.",
     },
   ],
-  lead: "Is your next presentation a new talk or an update to last year’s slides? We compared **DeckCraft** and **Open Slide** with **PowerPoint** to see how much work each would save you.",
+  lead: "Is your next presentation a new talk or an update to last year’s slides? **DeckCraft** opens and saves PowerPoint files. **Open Slide** suits a new talk, but we found no way to open your old ones in it.",
   overview:
     "**DeckCraft opens and saves PPTX files.** Its Mac app puts the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex.",
   original: {
@@ -200,7 +200,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. It gets a D overall because we found no way to open PowerPoint files in it.",
+        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. We found no way to open PowerPoint files in it.",
       slides: [
         clipSlide(openslideDeck),
         clipSlide(openslideNotes),
@@ -220,11 +220,11 @@ export const powerpointAlternatives: AlternativesGuide = {
           "The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
         good: [
           "**You can ask for several edits at once.** Open Slide’s documentation says that in the terminal version you can pin notes to slides and have your agent work through them together.",
-          "**Keep your notes in view.** Open Slide’s 2.6.0 source code shows how the presenter window displays speaker notes.",
+          "**Keep your notes in view.** Open Slide’s presenter window shows your speaker notes while you present.",
           "**A finished deck can be a web page.** Put it on any web host and send a link, so nobody needs PowerPoint to see it.",
         ],
         bad: [
-          "**Keep your old decks handy.** We found no PowerPoint importer in Open Slide’s 2.6.0 source code. We dropped one PowerPoint file on Home and into an open deck. Chrome downloaded an identical copy each time. No slides were added.",
+          "**Keep your old decks handy.** We found no PowerPoint importer in Open Slide. When we dropped in one PowerPoint file, no slides were added.",
           "**Leave time for edits after export.** Two users report lost animations, and another says tables are hard to edit.",
           "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge and nobody notices until you present.",
         ],
@@ -289,6 +289,29 @@ export const powerpointAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Will your PowerPoint decks open?",
+    table: {
+      takeaway: "Keep your PowerPoint originals until DeckCraft’s copy has been opened and checked.",
+      columns: ["PowerPoint file (.pptx)", "Old .ppt file", "What to expect"],
+      rows: [
+        {
+          app: "DeckCraft",
+          cells: [{ status: "partial", text: "12 of 19 passed" }, { status: "partial", text: "Opens, with losses" }, "The count is from the web edition (version 0.20.0): 12 of 19 files came through right, all 19 opened in PowerPoint with our edit, and 18 of the 19 copies looked right there. Old .ppt files lose animations, sound and video in DeckCraft."],
+        },
+        {
+          app: "Open Slide",
+          cells: [{ status: "missing", text: "No way found" }, { status: "unknown", text: "Not tested" }, "Start those talks again, or keep them in PowerPoint or DeckCraft."],
+        },
+      ],
+      caption: "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check with its command-line tool, words matched in 25 of 26 decks and notes in all 26. All 1,108 animations were still there, though some had changed inside in five decks.",
+    },
+    body: "**Use the desktop app when a company font matters.** If a heading no longer fits in the web edition, try the desktop app with the original font installed. Save old .ppt files as PPTX in PowerPoint first if you can.",
+    evidence: {
+      label: "DeckCraft’s documentation",
+      href: "https://github.com/storytold/deckcraft#readme",
     },
   },
 };

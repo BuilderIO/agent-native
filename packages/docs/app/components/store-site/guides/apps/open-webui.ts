@@ -12,7 +12,7 @@ export const openWebui: AppGuide = {
     "Open WebUI lets you choose the model behind your chats. Its guide shows how to connect a model on your computer or use one hosted by a provider.",
   verdict: {
     intro:
-      "Open WebUI’s guide shows how to ask two models the same question and pick the answer you want to follow up on. **The app is free, but someone has to look after it.**",
+      "Open WebUI’s guides show how to chat with local or hosted models, compare two answers side by side and work offline with a local model. **The app is free, but you supply the models and look after the setup** instead of relying on OpenAI to run everything.",
     good: [
       "**You can switch models mid-chat.** Open WebUI’s guide shows how to use the /model command to change which model answers next.",
       "**You can chat offline.** Open WebUI’s guide explains how to run the app and model without an internet connection. With a hosted model, your messages go to its provider.",
@@ -31,7 +31,7 @@ export const openWebui: AppGuide = {
   slides: [],
   originalLead: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
   headline: "What happens when you ask two models at once?",
-  body: "Open WebUI’s guide shows how to choose Compare, pick two models and send one question to both. **Choose the reply you want to build on** before you ask a follow-up.",
+  body: "Open WebUI’s guide shows how to send one question to two models side by side, then **pick the reply you want to build on** before asking a follow-up.",
   result:
     "The next message continues from the selected reply. Both models get that answer as context.",
   snag: "An administrator can turn off the option to use several models in a chat.",
@@ -46,7 +46,7 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "Open WebUI’s chat guide explains how to ask for a new reply and use the arrows to switch between versions. **The Overview map shows where the conversation branched.**",
+            "Open WebUI’s chat guide shows how to regenerate a reply and step between versions, while **the Overview map shows where the conversation branched.**",
           ],
         },
         {
@@ -107,7 +107,36 @@ export const openWebui: AppGuide = {
   ],
   compatibility: {
     heading: "Can you bring your ChatGPT history to Open WebUI?",
-    body: "On a personal ChatGPT plan, request a data export and keep the whole download. Open WebUI’s guide explains how to import conversations.json from the ZIP file under Settings, then Data Controls. **Edited messages and regenerated replies become branches.** Keep pictures and attachments separately. ChatGPT Business and Enterprise accounts can’t export their own chats.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Save pictures and attachments separately before you move your personal ChatGPT chats.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Personal ChatGPT export (ZIP)",
+          cells: [
+            { status: "unknown", text: "Documented, untested" },
+            "Open WebUI’s guide explains how to import conversations.json from the ZIP file. Edited messages and regenerated replies become branches.",
+          ],
+        },
+        {
+          app: "ChatGPT Business & Enterprise history",
+          cells: [
+            { status: "missing", text: "Can’t export" },
+            "ChatGPT Business and Enterprise accounts can’t export their own chats.",
+          ],
+        },
+        {
+          app: "Moving chats back to ChatGPT",
+          cells: [
+            { status: "unknown", text: "No documented import" },
+            "Open WebUI exports every message to a file, but ChatGPT has no documented way to import it.",
+          ],
+        },
+      ],
+    },
+    body: "Request a data export from ChatGPT and keep the whole download. In Open WebUI, the import is under Settings, then Data Controls. Another copy of Open WebUI can read an Open WebUI export.",
     evidence: {
       label: "Open WebUI’s guide to importing chats",
       href: "https://docs.openwebui.com/features/chat/files-import-export/",

@@ -5,7 +5,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
   lead: "VS Code is already free, so what would you gain by switching? Its core is open source, but the app you download from Microsoft adds Microsoft’s own extras and has its own license. **VS Code (OSS)** is built from the open code and gets its extensions from Open VSX, an open alternative to Microsoft’s marketplace. We compared both with **Zed** to see which extensions and shortcuts you could keep.",
   overview:
-    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native. **Zed gives more of the window to your code** and shows several changed files in one scrolling view.",
+    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native. **Zed gives more of the window to your code** and shows several changed files in one scrolling view. Settings and shortcuts can be copied to VS Code (OSS); Zed imports font, tab and formatting choices, but extensions and custom shortcuts do not come along.",
   original: {
     intro:
       "**Microsoft’s free editor** has a catalog that includes tools you won’t find in either alternative, such as Pylance for Python.",
@@ -260,6 +260,29 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can I bring my VS Code setup?",
+    table: {
+      takeaway: "Copy the setup across, then check your extensions in the new marketplace.",
+      columns: ["Settings and shortcuts", "Extensions", "What to expect"],
+      rows: [
+        {
+          app: "VS Code (OSS)",
+          cells: [{ status: "verified", text: "Copyable" }, { status: "partial", text: "From Open VSX" }, "Coder’s guide explains how to copy your VS Code settings and keyboard shortcuts. Python and Jupyter are in Open VSX."],
+        },
+        {
+          app: "Zed",
+          cells: [{ status: "partial", text: "Imports the basics" }, { status: "missing", text: "Do not come along" }, "Zed imports font, tab size and formatting choices at setup. Extensions and customized shortcuts do not come along."],
+        },
+      ],
+      caption: "Pylance, Live Share and Microsoft’s C# and C++ tools were missing from Open VSX when we checked.",
+    },
+    body: "**Check your extensions first.** We found Python and Jupyter in Open VSX, but the Microsoft-only tools above were not there.",
+    evidence: {
+      label: "code-server guide",
+      href: "https://coder.com/docs/code-server/guide",
     },
   },
 };

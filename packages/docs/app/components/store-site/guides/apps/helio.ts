@@ -7,11 +7,11 @@ export const helio: AppGuide = {
   path: "/apps/reviews/helio/",
   title: "Helio review: A free, calm place to write music in 2027",
   description:
-    "Helio suits people who think in melodies and chords and want a quiet place to work them out. Keep Ableton Live to record, perform or mix.",
+    "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app.",
   edition: "Tested December 2026 · Helio 3.18 for Mac",
   choice: "A free, quiet app for writing melodies and chords",
   reason:
-    "Helio puts the melody and bass on the same grid, with the notes of your scale lit up. Keep Live for vocals and guitar recordings.",
+    "Helio puts the melody and bass on the same grid, with the notes of your scale lit up. Vocals and guitar recordings happen elsewhere.",
   window: {
     src: "/store-preview/guides/helio/main-helio.webp",
     width: 2560,
@@ -40,16 +40,35 @@ export const helio: AppGuide = {
     ],
   },
   headline: "Can Helio replace Ableton Live?",
-  body: "**For writing, yes. For recording, performing or mixing, no.** Helio is mostly one big grid of notes. Every part of the piece sits on it together, each in its own color, so you can see how the melody moves against the bass. Tools stay small at the edges and most of them have a keyboard shortcut. If Ableton Live’s panels pull your attention away from the tune, this is a relief.",
+  body: "**Helio is for the writing. You’ll still need another app to record, perform or mix.** Helio is mostly one big grid of notes. Every part of the piece sits on it together, each in its own color, so you can see how the melody moves against the bass. Tools stay small at the edges and most of them have a keyboard shortcut. If Ableton Live’s panels pull your attention away from the tune, this is a relief.",
   result:
-    "In a short MIDI exercise on the Mac, we moved a note up and to the right. The exported melody kept the edited pitches, start times and lengths. Helio lowered the velocity of each note from 96 to 95. Check how your instrument responds if the accents matter.",
+    "In a short MIDI exercise on the Mac, we moved a note up and to the right. The exported melody kept the edited pitches, start times and lengths. Helio lowered the velocity of each note from 96 to 95, so check how your instrument responds if the accents matter.",
   snag: "The same note can have different names in two editors. Helio labeled the highest note in our melody C5. If you’re comparing it with another editor, use its MIDI number, 72, to check the octave before you transpose anything.",
   comparison: "Features",
   tradeoff:
     "**Helio can repeat a passage while you work on it.** Live lets you launch different groups of clips as you play. If you’re trying a new ending at your desk, Helio’s version history lets you keep the old one too.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in Helio?",
-    body: "**Helio can open a MIDI file. We haven’t confirmed whether it can open a Live Set.** Export a melody from Live as MIDI if you want to work on its notes in Helio. Keep the Live Set for the recordings, instruments and effects. Our earlier Mac exercise used a separate MIDI file.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Move notes as MIDI, and keep the Live Set for everything recorded.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Live melody exported as MIDI, into Helio",
+          cells: [{ status: "unknown", text: "Not tried with a file from Live" }, "Helio can open a MIDI file, so export the clip from Live as MIDI. Our Mac exercise used a separate MIDI file."],
+        },
+        {
+          app: "Ableton Live Set (.als)",
+          cells: [{ status: "unknown", text: "Unconfirmed" }, "We haven’t confirmed whether Helio can open one. Keep it for your recordings, instruments and effects."],
+        },
+        {
+          app: "Edited melody out as MIDI",
+          cells: [{ status: "partial", text: "Pitches carry; velocity shifts" }, "That’s what we saw in our Mac exercise. Each note’s velocity went from 96 to 95."],
+        },
+      ],
+    },
+    body: "",
     evidence: {
       label: "The separate MIDI exercise in Helio for Mac",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#editing-a-midi-note-in-opendaw-and-helio",

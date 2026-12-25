@@ -53,7 +53,7 @@ export const openpencil: AppGuide = {
   snag: "There’s no full inspect view like Figma’s Dev Mode.",
   comparison: "Features",
   tradeoff:
-    "OpenPencil’s documentation covers auto layout, components and variables. **You can’t link one screen to another yet.** If you present flows to clients, that settles it. The Agent-Native version also leaves out live rooms and hosted libraries.",
+    "OpenPencil’s documentation covers auto layout, components and variables, **but you can’t link one screen to another for clickable flows yet.** The Agent-Native version also leaves out live rooms and hosted libraries.",
   notes: {
     prototypes:
       "OpenPencil can’t link one screen to another yet, though a single component, such as a switch, can respond.",
@@ -84,7 +84,36 @@ export const openpencil: AppGuide = {
   },
   compatibility: {
     heading: "Can a teammate pick up the file in Figma?",
-    body: "Yes, you can save a Figma file. **Use Save As and check the copy in Figma** before sending it. OpenPencil’s guide warns that colors, text and parts of components can change in complex designs.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Use Save As and check any complex .fig file back in Figma before sending it to a teammate.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Local Figma files (.fig, command-line check)",
+          cells: [
+            { status: "partial", text: "19 of 20 matched in Figma" },
+            "With OpenPencil 0.18.0’s command-line tool, Figma opened all 20 returned copies. Apart from our edit, 19 matched the original in the views we checked. We could judge the first view in OpenPencil for only 11, and all 11 showed differences. One more design timed out.",
+          ],
+        },
+        {
+          app: "Styles & Figma team libraries",
+          cells: [
+            { status: "partial", text: "Styles stay, libraries don’t connect" },
+            "OpenPencil’s guide says existing file styles keep working, but you can’t create or edit styles yet and Figma team libraries don’t connect.",
+          ],
+        },
+        {
+          app: "Figma plugins",
+          cells: [
+            { status: "missing", text: "Not supported" },
+            "You can’t install Figma’s plugins; someone who codes can run small Figma scripts instead.",
+          ],
+        },
+      ],
+    },
+    body: "OpenPencil’s guide warns that colors, text and parts of components can change in complex designs even if you didn’t edit them.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: op + "reference/file-format",
@@ -131,10 +160,10 @@ export const openpencil: AppGuide = {
       "https://samwize.com/2026/12/19/trying-openpencil-as-a-free-design-mcp-tool/",
     ],
     [
-      "Do I have to pay for the AI in OpenPencil?",
-      "**It depends what you already have.** The app is free. You can connect a key from an AI service or a model on your computer. The desktop app can also use your ChatGPT plan or a coding assistant. OpenPencil’s cloud plans include credits. We haven’t tried the chat, and you can ignore it and just design.",
-      "OpenPencil on AI services",
-      op + "user-guide/models-and-providers",
+      "Can I move our design system to OpenPencil?",
+      "**Partly.** The styles already in a file keep working, and you can use variables for new colors and sizes. You can’t make or edit a style yet, and Figma’s team libraries don’t connect. To share parts between files, you’d publish an OpenPencil library instead.",
+      "OpenPencil on coming from Figma",
+      op + "user-guide/coming-from-figma",
     ],
     [
       "Can I make a clickable prototype in OpenPencil?",
@@ -143,10 +172,10 @@ export const openpencil: AppGuide = {
       op + "reference/figma-compatibility",
     ],
     [
-      "Can I move our design system to OpenPencil?",
-      "**Partly.** The styles already in a file keep working, and you can use variables for new colors and sizes. You can’t make or edit a style yet, and Figma’s team libraries don’t connect. To share parts between files, you’d publish an OpenPencil library instead.",
-      "OpenPencil on coming from Figma",
-      op + "user-guide/coming-from-figma",
+      "Do I have to pay for the AI in OpenPencil?",
+      "**It depends what you already have.** The app is free. You can connect a key from an AI service or a model on your computer. The desktop app can also use your ChatGPT plan or a coding assistant. OpenPencil’s cloud plans include credits. We haven’t tried the chat, and you can ignore it and just design.",
+      "OpenPencil on AI services",
+      op + "user-guide/models-and-providers",
     ],
     [
       "What can I export from OpenPencil?",

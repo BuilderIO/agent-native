@@ -7,7 +7,7 @@ export const hyperframes: AppGuide = {
   path: "/apps/reviews/hyperframes/",
   title: "HyperFrames review: Making motion graphics from a web page in 2027",
   description:
-    "HyperFrames turns a web page into finished video. See when that beats After Effects, and what to check before you export.",
+    "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Compositing and .aep projects are where After Effects differs.",
   edition: "December 2026 · Based on HyperFrames documentation and source code",
   choice:
     "A free, open-source video tool for people who’d rather change a number than move a keyframe",
@@ -16,7 +16,7 @@ export const hyperframes: AppGuide = {
   opensWithClip: true,
   slides: [],
   headline: "Can HyperFrames replace After Effects?",
-  body: "**For videos you make again and again, yes. For compositing, no.** HyperFrames’ guide shows how to select a title and change its size or font on the canvas. But the web page behind it is the real project. If you know HTML, that’s freeing. If you don’t, you’ll be asking an AI agent to make the changes, and HyperFrames is built for that too.",
+  body: "**HyperFrames fits videos you make again and again.** Its guide shows how to select a title and change its size or font on the canvas, but the web page behind it is the real project. If you know HTML, that is freeing. If you do not, an AI agent can make the changes, and HyperFrames is built for that too. Compositing work stays in After Effects.",
   result:
     "HyperFrames’ rendering guide describes how to make an MP4 from the command line. We couldn’t confirm MP4 export in the HyperFrames editor Get installs.",
   snag: "For command-line exports, HyperFrames lists FFmpeg and a browser as requirements.",
@@ -25,7 +25,26 @@ export const hyperframes: AppGuide = {
     "HyperFrames animates web graphics, including 3D scenes. **It has no green-screen keyer, no After Effects expressions and no way to open an .aep**, and we found tools for hands and faces but no general motion tracker. For compositing, it’s the wrong tool.",
   compatibility: {
     heading: "Can HyperFrames open After Effects projects?",
-    body: "**HyperFrames can’t open an .aep.** An animation exported with Bodymovin is a separate file. We haven’t tested that route. Render what you want to keep from After Effects and place it in HyperFrames as footage, or rebuild the animation as a page. To let a client change the animation, send the web project along with the movie.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Render the shots you must keep, then try a short MP4 before committing to a longer project.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "After Effects project (.aep)",
+          cells: [{ status: "missing", text: "Cannot open" }, "Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page."],
+        },
+        {
+          app: "Bodymovin-exported animation",
+          cells: [{ status: "unknown", text: "Not tested" }, "A Bodymovin export is a separate file. We haven’t tested that route."],
+        },
+        {
+          app: "Project out as MP4 (command line)",
+          cells: [{ status: "partial", text: "Guide describes MP4" }, "You’ll need FFmpeg and a browser. We couldn’t confirm MP4 export in the editor Get installs."],
+        },
+      ],
+    },
+    body: "**To let a client change the animation, send the web project along with the movie.**",
     evidence: {
       label: "See how a HyperFrames project is put together",
       href: "https://hyperframes.heygen.com/concepts/compositions",
@@ -54,9 +73,9 @@ export const hyperframes: AppGuide = {
       "**You can stay on your own computer.** HeyGen says its open-source command line tool and the browser editor it opens are free to use without signing in. You’ll need an account for HyperFrames Studio, whether you use it on HeyGen’s website or download the app. You’ll also need one for HeyGen’s voices and avatars.",
     ],
     bad: [
-      "**You may still want a full editor.** One person did edit a whole video in HyperFrames, but there’s no green-screen tool.",
+      "**You may still want a full editor.** There is no green-screen tool for compositing work.",
       "**Some edits take code.** If you’re bringing over After Effects expressions such as wiggle, you’ll have to rewrite them in JavaScript.",
-      "**Trimming by hand can be a chore.** The person who edited a whole video found the timeline painfully slow on a powerful Linux computer.",
+      "**Trimming by hand can be a chore.** One person who edited a whole video found the timeline painfully slow on a powerful Linux computer.",
     ],
   },
   notes: {

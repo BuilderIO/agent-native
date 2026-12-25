@@ -356,7 +356,7 @@ export const pixelmator: GuideData = {
     ],
   ],
   gridIntro:
-    "All three cover the everyday jobs: layers, masks, text, color changes and saving a PNG. **Only Pixelmator Pro has ready-made templates** and, in the subscription version we tested, AI enlarging. PhotoCraft edits CMYK files directly and is the only one here with official Windows and Linux versions.",
+    "All three cover the everyday jobs: layers, masks, text, color changes and saving a PNG. **Only Pixelmator Pro has ready-made templates** and, in the subscription version, AI enlarging. PhotoCraft edits CMYK files directly and is the only one here with official Windows and Linux versions.",
   takeaway:
     "**Not if you already own Pixelmator Pro and it does the job.** You paid once, and neither free app has its ready-made templates. If you only want it for Warp, Compositor and PhotoCraft both list a free version.\n\n**Pick Compositor for simple posters, covers and touch-ups.** It has fewer panels to learn than PhotoCraft, but you need an Apple silicon Mac with macOS 26 or later. Keep the Compositor project, because text turns into pixels when you save a PSD.\n\n**Pick PhotoCraft if you trade Photoshop files or also use Windows or Linux.** On a poster we edited in PhotoCraft’s Mac app, the new text stayed editable in Photoshop. Check cutouts closely, too. The Mac app left background around an owl’s feathers. It's still early alpha, so keep backups.",
   method:

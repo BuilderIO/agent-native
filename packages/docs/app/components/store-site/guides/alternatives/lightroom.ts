@@ -6,7 +6,7 @@ export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
   lead: "A Lightroom library holds years of ratings, albums and edits along with the photos. **How much of that work can you take with you if you switch to darktable or LightCraft for free?**",
   overview:
-    "**Keep Lightroom if you edit on your phone or share albums online.** If you work on one computer, darktable has had years of steady work and gives you more control. LightCraft looks and works more like Lightroom. Try one on a shoot you’ve already finished. Compare skin tones and bright skies with your finished photos before you move the rest.",
+    "On one computer, darktable has had years of steady work and gives you more control, while LightCraft looks and works more like Lightroom. Neither follows you to a phone or shares albums online the way Lightroom does. Try one on a shoot you’ve already finished, and compare skin tones and bright skies with your finished photos before you move the rest.",
   original: {
     intro:
       "Adobe Lightroom is where many photographers sort, edit and store their pictures, from a quick phone fix to a whole wedding.",
@@ -156,14 +156,14 @@ export const lightroomAlternatives: AlternativesGuide = {
         intro:
           "darktable opens your own folders of photos, not a cloud library. You star and tag shots in one view, called the lighttable, and edit them in another, the darkroom. Your originals stay untouched, and every edit is saved in a small file beside them.",
         good: [
-          "**It has been maintained for years.** New versions still come out several times a year, and it reads RAW files from most modern cameras. All 20 we tried opened and exported at full size.",
+          "**It has been maintained for years.** New versions still come out several times a year, and it reads RAW files from most modern cameras. All 20 RAW photos we tried opened and exported at full size.",
           "**Your edits stay with your photos.** darktable never changes the original file. Ratings, tags and edits sit in small XMP files you can copy and back up with your photos.",
           "**It covers the everyday jobs.** Its manual covers star ratings, albums that fill themselves, comparing shots side by side, copying edits across a shoot, HDR and printing.",
         ],
         bad: [
           "**macOS can block it at first.** The Mac download isn’t signed by a developer. Its makers say to open Privacy and Security in System Settings and allow darktable there.",
           "**Plan to learn its ways.** darktable has many tools with names of their own, so the first week is slow. Try it on a finished shoot first.",
-          "**AI tools take some setup.** You can click a subject to select it, clean up noise and enlarge photos with AI, but you turn that on and download a model for each job first. There’s no Sky or Subject button.",
+          "**AI tools take some setup.** Selecting a subject, cleaning up noise and enlarging photos with AI means turning the features on and downloading a model for each job first. There’s no Sky or Subject button.",
           "**Your photos stay on one computer.** There’s no phone app and no online storage. To use a second computer, you sync the folders yourself.",
         ],
         questions: [
@@ -227,7 +227,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft is a free photo editor and organizer. **Our clips show web edition 0.22.0, and our pictures show LightCraft 0.23.0 for Mac.** In the web edition, version 0.23.0, we edited one RAW photo at a time from nine Canon, Nikon, Sony and Fujifilm cameras. All five photos up to 42 megapixels exported at full size individually. In our test, LightCraft 0.23.0 exported batches of 12 and 20 RAW photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
+        "LightCraft is a free photo editor and organizer. Our clips show web edition 0.22.0, and our pictures show LightCraft 0.23.0 for Mac. In the web edition, version 0.23.0, we tried RAW photos from nine Canon, Nikon, Sony and Fujifilm cameras, one at a time. All five photos up to 42 megapixels exported at full size. So did batches of 12 and 20 photos of up to 30 megapixels. Batches with a 42-megapixel photo crashed in 6 of 8 tries, and a single photo of 45 megapixels or more crashed every time. Our edits were still there when we opened it again. LightCraft’s Mac app, version 0.23.0, opened our Canon RAW photos. We’ve paused Get for LightCraft until the crash is fixed.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -282,7 +282,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Check the edition, the camera model and the file format.** In LightCraft’s 0.23.0 web edition, 6 of 8 batches with a 42-megapixel RAW photo crashed. So did every export of a single RAW photo of 45 megapixels or more. We exported five smaller ones, up to 42 megapixels, one at a time, and those worked. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
+            a: "**Check the edition, the camera model and the file format.** In LightCraft’s 0.23.0 web edition, 6 of 8 batches with a 42-megapixel RAW photo crashed, as did every export of a single RAW photo of 45 megapixels or more. Five smaller ones, up to 42 megapixels, exported one at a time. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
             sources: [
               [
                 "LightCraft’s camera notes",
@@ -333,6 +333,29 @@ export const lightroomAlternatives: AlternativesGuide = {
       action: "Visit darktable",
     },
   ],
+  compatibility: {
+    heading: "Will your Lightroom library open?",
+    table: {
+      takeaway: "Move a finished shoot first, and keep the Lightroom library until the copies match.",
+      columns: ["Lightroom catalog / XMP in", "RAW files", "What to expect"],
+      rows: [
+        {
+          app: "darktable",
+          cells: [{ status: "partial", text: "Reads XMP sidecars" }, { status: "verified", text: "20 of 20 opened" }, "It can’t read a Classic catalog. Ratings, color labels, tags and some edits such as exposure and crop come from XMP. The look won’t match Lightroom exactly, and photos can come out darker than the camera preview."],
+        },
+        {
+          app: "LightCraft",
+          cells: [{ status: "partial", text: "Desktop imports Classic catalogs" }, { status: "partial", text: "Large files crash the web edition" }, "Smart Collections become ordinary albums. In the 0.23.0 web edition, batches with a 42-megapixel photo crashed in 6 of 8 tries, and single photos of 45 megapixels or more crashed every time. The Mac app opened our Canon RAW photos."],
+        },
+      ],
+      caption: "Catalog and XMP reading come from the makers' documentation. The RAW results come from our tests. Some Nikon, Olympus and OM System files open only as previews in LightCraft.",
+    },
+    body: "**Export a full-size photo before you move the rest.** Compare its skin tones and bright skies with your finished version. Lightroom presets can look different in LightCraft, even at matching slider values, so check one on a familiar photo.",
+    evidence: {
+      label: "darktable's manual on importing sidecar files from other apps",
+      href: "https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar-import/",
+    },
+  },
   credits: [
     {
       text: "Heath at sunrise, two photos: Kees, CC0",

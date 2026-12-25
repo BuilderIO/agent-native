@@ -61,7 +61,7 @@ export const googleChrome: GuideData = {
         id: "profiles",
         name: "Keep people or work apart",
         values: ["verified", "unknown", "verified"],
-        note: "Chrome keeps bookmarks, history and sign-ins separate. In Zen, the second profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t confirmed all three in Brave, tested Zen sign-ins on real sites, or switched Zen profiles from a menu.",
+        note: "Chrome keeps bookmarks, history and sign-ins separate. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t confirmed all three in Brave, tested Zen sign-ins on real sites, or switched Zen profiles from a menu.",
         sources: [
           "https://taboverview.com/blog/chrome-profiles",
           "https://community.brave.com/t/move-brave-profiles-to-a-new-computer/110393",

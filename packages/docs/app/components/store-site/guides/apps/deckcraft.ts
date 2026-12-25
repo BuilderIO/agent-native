@@ -7,12 +7,12 @@ export const deckcraft: AppGuide = {
   path: "/apps/reviews/deckcraft/",
   title: "DeckCraft review: can it replace PowerPoint in 2027?",
   description:
-    "DeckCraft suits people who write and give their own talks. Keep PowerPoint if you rely on video or complex animations.",
+    "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer.",
   edition:
     "DeckCraft 0.20.0 for Mac, tested in December 2026. Get installs the web edition.",
   choice: "A free, open-source PowerPoint alternative",
   reason:
-    "DeckCraft for Mac puts the tabs and speaker notes where PowerPoint users expect them. **Check your fonts before you switch.** The web edition can’t use fonts installed on your computer.",
+    "DeckCraft for Mac puts the tabs and speaker notes where PowerPoint users expect them. **Check your fonts first.** The web edition can’t use fonts installed on your computer.",
   window: {
     src: "/store-preview/apps/deckcraft-clip.webp",
     width: 1280,
@@ -50,7 +50,36 @@ export const deckcraft: AppGuide = {
     "DeckCraft for Mac has slide layouts, tables, charts and comments. **Rehearse any slide that builds up one step at a time.** DeckCraft’s documentation lists only some of PowerPoint’s animation effects.",
   compatibility: {
     heading: "What should I check before sending a deck back?",
-    body: "**Keep a copy of the original if someone needs to update the numbers.** DeckCraft’s own tests show that editing a chart can remove the Excel workbook behind it. Ask the recipient to check that they can still edit the data.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Work on a copy, and keep the original until the recipient confirms the numbers still edit.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "PowerPoint file (.pptx)",
+          cells: [
+            { status: "partial", text: "12 of 19 files passed all steps" },
+            "In the web edition test, 12 looked right in DeckCraft, all 19 reopened in PowerPoint with our edit in place, and 18 copies looked right in PowerPoint.",
+          ],
+        },
+        {
+          app: "Chart with an embedded Excel workbook",
+          cells: [
+            { status: "partial", text: "DeckCraft’s own tests: data can be lost" },
+            "Editing the chart can remove the Excel workbook behind it, so the data stops being editable.",
+          ],
+        },
+        {
+          app: "Legacy PowerPoint file (.ppt)",
+          cells: [
+            { status: "partial", text: "Opens with losses" },
+            "Animations and links can be lost. Convert important ones in PowerPoint first.",
+          ],
+        },
+      ],
+    },
+    body: "",
     evidence: {
       label: "DeckCraft’s tests for embedded workbooks",
       href: "https://github.com/storytold/deckcraft/blob/99f845c691382f9d6e38d224cd19b617ac49096d/crates/pptx/tests/it/chart_embed.rs#L94-L144",
@@ -171,7 +200,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
       heading: "Can I copy and paste text, pictures and shapes in DeckCraft?",
-      body: "Text should paste, if you use Ctrl+V or Cmd+V. In version 0.20, the Paste button and right-click Paste don’t bring in what you copied from another app, and can erase text you had selected. If that happens, press Undo. **Pictures are less certain**: a report of copied images not arriving, on several systems, is still open, so use the Picture button on the Home tab if yours doesn’t. Slides and shapes can’t be copied between two DeckCraft windows. We haven’t tested pasting from other apps ourselves.",
+      body: "Text should paste with Ctrl+V or Cmd+V. In version 0.20, the Paste button and right-click Paste don’t bring in what you copied from another app, and can erase text you had selected. If that happens, press Undo. **Pictures are less certain**: a report of copied images not arriving, on several systems, is still open, so use the Picture button if yours doesn’t. Slides and shapes can’t be copied between two DeckCraft windows. We haven’t tested pasting from other apps ourselves.",
       images: [
         {
           label: "PowerPoint’s Home tab",

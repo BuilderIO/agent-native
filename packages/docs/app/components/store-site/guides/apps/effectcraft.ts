@@ -29,16 +29,45 @@ export const effectcraft: AppGuide = {
     },
   ],
   headline: "Can EffectCraft replace After Effects?",
-  body: "**Yes, for titles and layered graphics.** EffectCraft’s guide describes a familiar way to animate them. Put each title on a layer, set keyframes and adjust the timing in the Graph Editor.",
+  body: "**Titles and layered graphics are where it fits best.** EffectCraft’s guide describes a familiar way to animate them. Put each title on its own layer, set keyframes and adjust the timing in the Graph Editor.",
   result:
-    "EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs.",
+    "EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the web edition Get installs.",
   snag: "Rendering our one-minute 1080p film on the CPU with the command-line tool used about 8 GB of memory at its peak, so on an 8 GB laptop there is little room left for other apps. We didn’t measure the desktop app using the graphics processor.",
   comparison: "Features",
   tradeoff:
     "EffectCraft’s documentation lists tracking, keying, 3D cameras, expressions and hundreds of effects. **What it can’t do is run the plug-ins or .ffx presets you’ve collected.** If your signature look comes from one of those, you’d be rebuilding it by hand.",
   compatibility: {
     heading: "Can EffectCraft trade projects with After Effects?",
-    body: "**None of the 20 projects passed.** EffectCraft’s web edition didn’t show the videos until we chose each clip again. After saving, 8 projects had lost video layers, and After Effects showed color bars in place of the video in the other 12. In the one project we tried, the video came back when we put its clip in the same folder as the project.\n\nWe made the projects ourselves. When we changed only a title and one keyframe and left the missing videos alone, After Effects showed the videos in all 20. If you only want to change a title, leave the missing clips alone, save a copy and open it on the computer where After Effects already finds the original’s clips.\n\nEffectCraft’s web edition showed our Arial titles slightly wider than After Effects did, but the saved files kept Arial.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Leave missing clips alone for a title-only edit, and check the saved copy in After Effects first.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "After Effects project (.aep) in the web edition",
+          cells: [
+            { status: "missing", text: "0 of 20 intact" },
+            "The videos didn’t show until we chose each clip again. After we did that and saved, 8 projects had lost video layers.",
+          ],
+        },
+        {
+          app: "Saved copy reopened in After Effects",
+          cells: [
+            { status: "missing", text: "None of 12 showed its video" },
+            "These are the 12 that kept their video layers. After Effects showed color bars in place of the video.",
+          ],
+        },
+        {
+          app: "Title-only edit, missing clips left alone",
+          cells: [
+            { status: "verified", text: "Videos show in all 20" },
+            "When only a title and one keyframe changed, After Effects showed the videos in all 20 on the computer where it finds the original clips.",
+          ],
+        },
+      ],
+    },
+    body: "In the one project we tried, the video came back when we put its clip in the same folder as the project. We made the projects ourselves. Arial titles looked slightly wider in EffectCraft’s web edition than in After Effects, but the saved files kept Arial.",
     evidence: {
       label: "See what EffectCraft can read from an After Effects project",
       href: "https://github.com/storytold/effectcraft/blob/main/docs/aep-import.md",
@@ -70,12 +99,12 @@ export const effectcraft: AppGuide = {
     good: [
       "**You can shape the movement of a title.** EffectCraft’s documentation lists Easy Ease and a Graph Editor for adjusting how a layer speeds up and slows down.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",
-      "**A title can keep its transparent background.** We used the 0.27.0 Mac command-line tool to make a ProRes 4444 file and placed it over another clip with FFmpeg.",
+      "**A title can keep its transparent background.** We used the Mac command-line tool to make a ProRes 4444 file and placed it over another clip with FFmpeg.",
     ],
     bad: [
-      "**Check MP4 export before you commit.** EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs.",
+      "**Check MP4 export before you commit.** EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the web edition Get installs.",
       "**The looks you’ve paid for stay behind.** It can’t run After Effects plug-ins or load .ffx presets.",
-      "**Leave time to check memory use.** One person reported that memory use rose with every frame. When we rendered a one-minute 1080p export on the CPU with the Mac command-line tool, it used about 8 GB of memory at its peak, which is a lot on an 8 GB laptop.",
+      "**Leave time to check memory use.** One person reported that memory use rose with every frame. Our one-minute 1080p export on the CPU used about 8 GB at its peak with the Mac command-line tool, a lot on an 8 GB laptop.",
     ],
   },
   notes: {
@@ -89,7 +118,7 @@ export const effectcraft: AppGuide = {
       "EffectCraft supports JavaScript expressions such as wiggle and loopOut. Check the result on each layer.",
     cameras: "EffectCraft has cameras and lights for 3D layers.",
     keying: "EffectCraft includes a green-screen keyer.",
-    mp4: "EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the 0.26.0 web edition Get installs.",
+    mp4: "EffectCraft’s source code lists H.264 MP4 export. We couldn’t confirm it in the web edition Get installs.",
     mattes:
       "Use a track matte to control which parts of another layer show through.",
     nesting: "You can put one composition inside another.",
@@ -108,7 +137,7 @@ export const effectcraft: AppGuide = {
     ],
     [
       "Does EffectCraft work in a browser?",
-      "**Yes. Get installs the 0.26.0 web edition.** Check the formats you need before you start a longer project.",
+      "**Yes, in the browser edition Get installs.** Check the formats you need before you start a longer project.",
       "About the browser version",
       "https://github.com/storytold/effectcraft/blob/main/docs/web.md",
     ],

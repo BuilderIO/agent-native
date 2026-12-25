@@ -18,7 +18,7 @@ export const compositor: AppGuide = {
     ],
     bad: [
       "**Colors and letters can go wrong on the way in.** All 12 layers of a space photo arrived, but its green shadows turned mustard yellow. On a poster we changed the city to LYON, and both the screen and the exported picture showed LYO.",
-      "**Sending a PSD back loses the parts people edit.** Photoshop opened a poster we sent back from version 1.9.5, but the city name was now a picture, so fixing it meant setting the type again. In a separate template, Compositor turned Smart Objects into ordinary images on import. You’d have to replace a repeated logo by hand.",
+      "**Sending a PSD back loses the parts people edit.** Photoshop opened a poster we sent back from version 1.9.5, but the city name was now a picture, so fixing it meant setting the type again. In a separate template, Compositor turned Smart Objects into ordinary images on import, so you’d have to replace a repeated logo by hand.",
       "**Your Mac may be too old for it.** Compositor needs Apple silicon and macOS 26 or later, and there’s no official version for Windows or Linux. If that rules you out, PhotoCraft is free and has a web version.",
     ],
   },
@@ -53,7 +53,45 @@ export const compositor: AppGuide = {
   originalLead: "/store-preview/samples/riviera-photoshop.webp",
   compatibility: {
     heading: "Sharing files with Photoshop",
-    body: "**Check every PSD you bring in or send back.** More than half of the small samples we compared looked wrong in Compositor or after we sent them back to Photoshop. Even a file that looked right could lose a color adjustment or turn a shape into pixels.\n\nColor adjustments caused most of the misses. Compositor skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference. Before it imports most of these files, it lists what it will change or leave out. It gave no warning for one that mixes blend modes with clipping, though, and that one looked clearly different.\n\nWe tried Compositor on 22 small sample files from an open-source test set. They show whether individual Photoshop features look right, not how large real projects open. We added only an empty layer to them, so check your own edits too. Keep a Compositor project for revisions and send a PNG when the client only needs the finished design.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep a native Compositor project for revisions, send PNGs for finished graphics, and check every PSD you import or send back to Photoshop.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Photoshop templates (19 checked)",
+          cells: [
+            { status: "partial", text: "10 of 19 passed" },
+            "In Compositor 1.9.5, 10 of 19 templates looked right and returned to Photoshop with our edit intact; others lost texture or shading (7) or shifted color (2).",
+          ],
+        },
+        {
+          app: "Sample PSDs (22 compared)",
+          cells: [
+            { status: "partial", text: "10 of 22 looked right" },
+            "In 2.1.1, 10 of the 22 we compared looked right. We left out three 32-bit files it refused and one file with an artboard. Brightness/Contrast, Exposure, Invert and Threshold layers were skipped, and Curves made no visible difference.",
+          ],
+        },
+        {
+          app: "Sample PSDs sent back to Photoshop",
+          cells: [
+            { status: "partial", text: "9 of 10 looked right" },
+            "We added only an empty layer to the 10 that had looked right and saved them from 2.1.1. Five came back less editable. On a separate poster sent from 1.9.5, the text became pixels.",
+          ],
+        },
+        {
+          app: "Native Compositor project",
+          cells: [
+            { status: "verified", text: "Stays editable" },
+            "In 1.9.5, we could still edit a headline after closing and reopening a project.",
+          ],
+        },
+      ],
+      caption:
+        "Template check (19 files, below our 20-file threshold for a grade) used Compositor 1.9.5; small-sample PSD checks (22 of 26) used 2.1.1. The small samples show whether single Photoshop features look right, not how large projects open.",
+    },
+    body: "**Check every PSD warning and watch color and type.** Before importing most sample files, Compositor listed what it would skip, though one file mixing blend modes with clipping changed with no warning. Send a PNG when a client only needs the finished design.",
     evidence: {
       label: "See all 26 results",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/mac-apps/README.md",
@@ -62,7 +100,7 @@ export const compositor: AppGuide = {
   headline: "How does Compositor feel next to Photoshop?",
   body: "Compositor gives **the photo more room**. There’s a familiar strip of tools on the left and a layer stack on the right, but far fewer panels competing for space. The **options above the canvas change with the tool**, so type size and alignment are right above a selected headline.",
   result:
-    "Moving artwork around a poster feels much like working in Photoshop. It’s easy to pick out the sun in the Layers panel. Just remember to use Import for a PSD. Open Project wouldn’t let us choose one.",
+    "Moving artwork around a poster feels much like Photoshop, and layers are easy to pick out in the panel. Use Import rather than Open Project to open a PSD file.",
   snag: "In a more complex template, Compositor turned all 12 Smart Objects into ordinary image layers. It told us so first. You can reposition the artwork, but replacing a logo across a set of mockups becomes a manual job.",
   proof: "changing-a-word-in-a-saved-compositor-project",
   comparison: "Features",

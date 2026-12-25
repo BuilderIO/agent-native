@@ -5,7 +5,7 @@ export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
   lead: "Typora shows your Markdown as a finished page while you write. Can **MarkText** or **Zettlr** give you that same view for free and leave the rest of your file alone when you edit it?",
   overview:
-    "**MarkText feels closest to Typora**, but save a copy first. On Linux, changing a heading made us lose text in a table we hadn’t touched. **Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
+    "**MarkText keeps Typora’s finished-page view.** Save a copy first, though. On Linux, changing a heading in MarkText made us lose text in a table we hadn’t touched. **Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {
     intro:
       "Typora is a paid Markdown editor where your writing takes its finished shape as you type.",
@@ -229,6 +229,29 @@ export const typoraAlternatives: AlternativesGuide = {
           },
         ],
       },
+    },
+  },
+  compatibility: {
+    heading: "Can I open my Typora folder in MarkText or Zettlr?",
+    table: {
+      takeaway: "Markdown files move; themes and some table details do not come along unchanged.",
+      caption: "On Linux, 8 of 18 public Markdown files passed in MarkText and 3 of 18 in Zettlr. Typora itself got 7 of them right.",
+      columns: ["Markdown folder", "Tables", "What to expect"],
+      rows: [
+        {
+          app: "MarkText",
+          cells: [{ status: "verified", text: "Opens the folder" }, { status: "partial", text: "Extra cells at risk" }, "Choose File, then Open Folder. Typora’s themes will not come along. On Linux, the formatted view hid extra table cells and erased them when we saved. They stayed intact in source view."],
+        },
+        {
+          app: "Zettlr",
+          cells: [{ status: "verified", text: "Opens the folder" }, { status: "partial", text: "Some tables look like code" }, "On Linux, the text stayed intact when we changed a heading. Try a chapter with pictures and tables before you switch."],
+        },
+      ],
+    },
+    body: "**A Word file takes extra setup in MarkText:** install Pandoc and switch on its menu in settings, per MarkText’s guide. Work on copies first where tables are wide.",
+    evidence: {
+      label: "MarkText’s guide",
+      href: "https://marktext.me/docs/basics",
     },
   },
   outside: [

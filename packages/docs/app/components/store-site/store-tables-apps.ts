@@ -291,7 +291,7 @@ export const appsTables: Record<string, NonNullable<Reading["comparison"]>> = {
     rows: [
       [
         "Write together",
-        "Take turns editing a file in version 0.21.0",
+        "Take turns editing a file",
         "Edit the same document at the same time",
       ],
       [

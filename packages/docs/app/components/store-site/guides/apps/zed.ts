@@ -8,7 +8,7 @@ export const zed: AppGuide = {
   path: "/apps/reviews/zed/",
   title: "Zed review 2027: Can it replace VS Code or Cursor?",
   description:
-    "Zed suits people who want a free editor that works with the AI agent they choose. Keep VS Code for its extensions or Cursor for its Tab suggestions.",
+    "Zed is a free, open-source code editor that runs the AI agent you choose, or none at all. You don’t need an account to edit. Your VS Code extensions stay behind, because Zed has its own catalog.",
   edition: "Tested December 2026 · Zed 1.33.0 for Mac",
   choice:
     "A free, open-source VS Code and Cursor alternative that runs the AI agent you choose",
@@ -16,7 +16,7 @@ export const zed: AppGuide = {
     "Zed keeps code at the center and lets you choose an agent. Its guide explains how to connect Claude or Codex. You don’t need an account to edit.",
   verdict: {
     intro:
-      "Zed can put every file you’ve changed on one page and let you edit right there. **That’s handy for a fix that spans several files.** How much of your setup from VS Code or Cursor, now called Grok Build, can you bring along?",
+      "Zed can put every file you’ve changed on one page and let you edit right there. **That’s handy for a fix that spans several files. VS Code extensions stay behind (Zed has its own catalog), and notebooks and merge conflicts get basic tools.** How much of your setup from VS Code or Cursor, now called Grok Build, can you bring along?",
     good: [
       "**Eight languages have debuggers built in.** Zed’s list includes Python and TypeScript. We stepped through the same program in Zed and VS Code on a Mac.",
       "**You choose the AI, or none at all.** Zed’s guide lists Claude, Codex, Copilot and OpenCode as outside agents. Zed doesn’t charge to connect them, though your provider may. One setting hides the AI tools.",
@@ -265,7 +265,26 @@ export const zed: AppGuide = {
   performance: vsCodePerformance.summary,
   compatibility: {
     heading: "Does your VS Code setup work in Zed?",
-    body: "Partly. Zed’s documentation says it can import your VS Code settings, such as fonts, tabs, autosave and the terminal, and use VS Code’s standard shortcuts. It also reads the debug setups saved in your project. **It doesn’t bring over your extensions or your own shortcuts.** Cursor’s documentation says it does, in one click, though not every VS Code extension is in the catalog it uses. Your code needs no changes, so you can open the same folder in both editors while you decide.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Your code needs no changes, so the same folder can stay open in both editors while you decide.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "VS Code settings (fonts, tabs, autosave, terminal)",
+          cells: [{ status: "partial", text: "Documented import" }, "Zed’s documentation says it can import these settings and use VS Code’s standard shortcuts, and reads the debug setups saved in your project."],
+        },
+        {
+          app: "Extensions and your own shortcuts",
+          cells: [{ status: "missing", text: "Not brought over" }, "Zed has its own catalog, and a custom panel such as a database browser isn’t in its documented extension capabilities. Cursor’s documentation says it brings these over in one click, though not every VS Code extension is in the catalog it uses."],
+        },
+        {
+          app: "Project code (same folder)",
+          cells: [{ status: "verified", text: "No changes needed" }, "Both editors work directly on your source files, so there’s no project to convert."],
+        },
+      ],
+    },
+    body: "**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too.",
     evidence: {
       label: "Moving from VS Code to Zed",
       href: "https://zed.dev/docs/migrate/vs-code",

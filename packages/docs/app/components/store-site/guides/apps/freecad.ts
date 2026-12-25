@@ -7,21 +7,21 @@ export const freecad: AppGuide = {
   path: "/apps/reviews/freecad/",
   title: "FreeCAD review: Can it replace SOLIDWORKS?",
   description:
-    "FreeCAD suits new parts, assemblies and milling jobs. Keep SOLIDWORKS if you need to revise the original sketches in a customer’s part.",
+    "FreeCAD is a free, open-source CAD app for new parts, assemblies and milling jobs. Opening a customer’s SOLIDWORKS part is the harder side, so ask for STEP first.",
   edition: "Tested December 2026 · FreeCAD 26.3.0 on Linux (Debian 13.7)",
   choice: "A free, open-source alternative to SOLIDWORKS for mechanical design",
   reason:
     "A supplier wants the same part in three thicknesses. **FreeCAD let us change one measurement and keep the pocket and threaded holes**, but it refused the part we tried to open in SOLIDWORKS format.",
   verdict: {
     intro:
-      "Where you start matters. We took a new part from a sketch to a drawing and simulated cuts in FreeCAD. With an existing SOLIDWORKS design, the first job may be getting a copy you can open.",
+      "Where you start matters. A new part can go from a sketch to a drawing with simulated cuts in FreeCAD. With an existing SOLIDWORKS design, the first job may be getting a copy you can open.",
     good: [
       "**One part can cover several sizes.** We linked the thickness to a spreadsheet. The holes went through the plate at every size, and the recess stayed in place.",
       "**Show someone how it goes together.** We slid four pins through a bracket, then saved a view with the pins pulled clear. We could bring that view back after closing the assembly.",
       "**See where the cutter will leave material.** FreeCAD’s milling simulation left two thin pieces at the corners. That’s a reason to revisit the cut before using any stock.",
     ],
     bad: [
-      "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD reported that a motor’s shape was valid but gave it a negative volume when we reopened the STEP copy.",
+      "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
       "**Check the part as well as the number.** When we reopened a motor mount we’d changed, the new dimension was still there but a rounded edge had lost its reference. When we opened an older FreeCAD part, the conversion failed before we could edit it.",
       "**Sheet metal took extra setup.** FreeCAD’s Addon Manager couldn’t load its catalog on our machine. We had to install the free SheetMetal add-on and a Python package separately.",
     ],
@@ -61,14 +61,37 @@ export const freecad: AppGuide = {
   headline: "Where are the tools I know from SOLIDWORKS?",
   body: "The tree on the left will look familiar. Open a sketch there to change the outline, or edit the step called Pad to change how thick the part is. **The workbench you pick at the top determines which tools you see.** We used Part Design for the solid, TechDraw for the sheet and CAM for the cuts.\n\nWhat you select matters too. On our bent bracket the wall tool stayed gray when we picked the narrow face. Selecting the edge brought it to life.",
   result:
-    "For a shop drawing, start with a page template. We chose an A3 sheet, placed four views and dimensioned the edges. All four views and six dimensions appeared when we rendered the PDF from the command line.",
+    "For a shop drawing, start with a page template. We placed four views and six dimensions on an A3 sheet, and all of them appeared when we rendered the PDF from the command line.",
   snag: "The sheet looked finished before it was. We still needed to specify the hole threads and pocket depth, and the template came with example material and tolerance values.",
   comparison: "Features",
   tradeoff:
     "**FreeCAD can take a new design well beyond the sketch.** We made moving joints, drew the part and planned milling cuts. SOLIDWORKS documents basic milling with a subscription. For existing work, the bigger difference is whether you can go back to the sketch that put a hole in the wrong place.",
   compatibility: {
     heading: "Can I send an edited part back to someone using SOLIDWORKS?",
-    body: "**Agree on STEP first and keep the original.** FreeCAD refused our SLDPRT valve. We didn’t try a native SOLIDWORKS assembly. A STEP copy can give you a solid to cut or round over. We didn’t test transferring sketches or assembly mates.\n\nWe rounded edges on three STEP parts and reopened the FreeCAD copies. A motor horn lost its gold finish and a bearing insert turned gray. If color identifies a finish, include a drawing that spells it out.\n\n**Check a known dimension before sending a STEP file.** A script in FreeCAD found an invalid component in a motor assembly before we edited it. Neither attempt to cut the motor produced a valid FreeCAD model. When the script read the exported STEP copy back twice, FreeCAD reported a valid shape but returned impossible dimensions and a negative volume both times. We haven’t opened a saved copy in SOLIDWORKS.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway: "Ask for STEP, keep the SOLIDWORKS original, and check a known dimension before sending a STEP file on.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "SOLIDWORKS part (.sldprt) in",
+          cells: [{ status: "missing", text: "Refused twice" }, "FreeCAD wouldn’t open our valve. We didn’t try a native SOLIDWORKS assembly."],
+        },
+        {
+          app: "STEP part in, edited, saved, reopened",
+          cells: [{ status: "partial", text: "Editable, but colors can change" }, "We rounded edges on three STEP parts and reopened the FreeCAD copies. A motor horn lost its gold finish and a bearing insert turned gray. If color identifies a finish, include a drawing that spells it out. We didn’t test transferring sketches or assembly mates."],
+        },
+        {
+          app: "Motor assembly saved as STEP and reopened",
+          cells: [{ status: "missing", text: "Negative volume on reopen" }, "A script found an invalid component before we edited it, and neither attempt to cut the motor gave a valid model. We read the STEP copy back twice. FreeCAD called the shape valid, but its dimensions were impossible both times."],
+        },
+        {
+          app: "Sheet-metal DXF (flat pattern)",
+          cells: [{ status: "verified", text: "5 hole circles exported" }, "We exported the DXF in the app and counted the holes with a command-line check. We didn’t bend a physical part, so confirm the bend allowance with your shop."],
+        },
+      ],
+    },
+    body: "We haven’t opened a copy saved in FreeCAD in SOLIDWORKS, so ask the other person to check theirs before you rely on it.",
     evidence: {
       label: "See the file formats FreeCAD supports",
       href: "https://wiki.freecad.org/Import_Export",
