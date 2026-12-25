@@ -1,3 +1,5 @@
+import * as NodeModule from "node:module";
+
 // Compare the proposed edit with the same edit on a known file. Git can
 // reverse a patch perfectly even when it found a different copy.
 type Repo = { indexed(args: string[], input?: string): Promise<string> };
@@ -66,6 +68,7 @@ function context(
   stop: number,
   inserted: string[],
   comparing: boolean,
+  original?: ReadonlySet<string>,
 ) {
   const removed = lines.slice(start, stop);
   const first = (removed.length ? removed : inserted).find((line) =>
@@ -76,6 +79,8 @@ function context(
   for (let i = start - 1; i >= 0 && depth; i--) {
     const line = lines[i] ?? "";
     if (!line.trim() || indent(line) >= depth) continue;
+    // A new line above an existing block is not its enclosing declaration.
+    if (original && !original.has(line)) continue;
     ancestors.push(i);
     depth = indent(line);
   }
@@ -139,6 +144,7 @@ async function editsOf(
   before: string,
   after: string,
   comparing = false,
+  original?: ReadonlySet<string>,
 ) {
   // Retain the line terminators. Dropping a final newline is an edit too.
   const fromLines = (await textOf(repo, before)).split(/(?<=\n)/);
@@ -173,6 +179,7 @@ async function editsOf(
         start + Number(n),
         toLines.slice(at, at + Number(m)),
         comparing,
+        original,
       ),
     );
   }
@@ -226,6 +233,12 @@ function samePlace(expected: Edit, actual: Edit) {
       (inOrder(expected.above, actual.above) &&
         inOrder(expected.below, actual.below))
     );
+  if (
+    !expected.removed.length &&
+    inOrder(expected.above, actual.above) &&
+    inOrder(expected.below, actual.below)
+  )
+    return true;
   // Outside an indented region the unchanged neighbours locate the edit.
   // Extra lines before or after the file don't change those neighbours.
   if (expected.above.length) {
@@ -281,15 +294,202 @@ export async function doesOnly(
     const expected = change.edits;
     if (!expected || !now || !next || now.split(" ")[0] !== next.split(" ")[0])
       return false;
-    const actual = await editsOf(repo, from, to, path, now, next, true);
-    if (
-      actual.length !== expected.length ||
-      actual.some((edit, i) => {
+    const matches = (edits: Edit[]) =>
+      edits.length === expected.length &&
+      edits.every((edit, i) => {
         const prior = expected[i];
-        return !prior || !samePlace(prior, edit);
-      })
+        return prior && samePlace(prior, edit);
+      });
+    if (matches(await editsOf(repo, from, to, path, now, next, true))) continue;
+    if (!change.before) return false;
+    const original = new Set(
+      (await textOf(repo, change.before)).split(/(?<=\n)/),
+    );
+    if (
+      !matches(await editsOf(repo, from, to, path, now, next, true, original))
     )
       return false;
   }
   return true;
+}
+
+// A no-op can mean the draft already has the requested change. A moved
+// contribution, however, must not survive a successful removal.
+export async function alreadyApplied(
+  repo: Repo,
+  saved: string,
+  target: string,
+  draft: string,
+) {
+  for (const change of await changesBetween(repo, saved, target)) {
+    const kept = await fileId(repo, draft, change.path);
+    if (kept === change.after) continue;
+    if (!change.edits || !kept || !change.after) return false;
+    const lines = async (id: string) =>
+      new Set((await textOf(repo, id)).split("\n").map((line) => line.trim()));
+    const wanted = await lines(change.after);
+    const actual = await lines(kept);
+    for (const { removed } of change.edits)
+      if (
+        removed.some(
+          (line) =>
+            line.trim() && !wanted.has(line.trim()) && actual.has(line.trim()),
+        )
+      )
+        return false;
+  }
+  return true;
+}
+
+// Check syntax without evaluating the source. Only reject newly introduced
+// errors. A draft may already be incomplete, or use syntax Node can't read.
+export async function preservesSyntax(
+  repo: Repo,
+  before: string,
+  after: string,
+) {
+  for (const path of await changedPaths(repo, before, after)) {
+    if (!/\.(?:[cm]?[jt]s|json)$/.test(path)) continue;
+    const next = await fileId(repo, after, path);
+    if (!next || !next.includes(" blob ")) continue;
+    const parses = async (id: string) => {
+      const text = await textOf(repo, id);
+      try {
+        if (path.endsWith(".json")) JSON.parse(text);
+        else NodeModule.stripTypeScriptTypes(text, { mode: "transform" });
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    if (await parses(next)) continue;
+    const prior = await fileId(repo, before, path);
+    if (!prior || (await parses(prior))) return false;
+  }
+  return true;
+}
+
+// Git can reject even adjacent edits. For small independent changes, project
+// both sets of ranges onto their common input. Do not guess where a repeated
+// block came from, or place a personal edit inside a removed range.
+export async function separateLines(
+  repo: Repo & { tree(): Promise<string> },
+  installed: string,
+  current: string,
+  target: string,
+) {
+  const ranges = async (path: string, tree: string) =>
+    [
+      ...(
+        await diff(repo, installed, tree, "-U0 --no-indent-heuristic", path)
+      ).matchAll(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm),
+    ].map(([, a, n = "1", b, m = "1"]) => ({
+      start: Number(a) - Number(n !== "0"),
+      size: Number(n),
+      at: Number(b) - Number(m !== "0"),
+      count: Number(m),
+    }));
+  await repo.indexed(["read-tree", current]);
+  for (const path of await changedPaths(repo, installed, target)) {
+    const old = await fileId(repo, installed, path);
+    const now = await fileId(repo, current, path);
+    const next = await fileId(repo, target, path);
+    if (
+      !old ||
+      !now ||
+      !next ||
+      !old.startsWith("100644 ") ||
+      !now.startsWith("100644 ") ||
+      !next.startsWith("100644 ")
+    )
+      return;
+    const read = async (id: string) =>
+      (await textOf(repo, id)).split(/(?<=\n)/);
+    const original = await read(old);
+    let source = await read(now);
+    const result = await read(next);
+    const mine = await ranges(path, current);
+    const incoming = await ranges(path, target);
+    if (
+      !incoming.length ||
+      original
+        .concat(source, result)
+        .some((line) => line.includes("\0") || line.includes("\uFFFD"))
+    )
+      return;
+    // Only the lines being removed and the surrounding anchors need to
+    // distinguish this contribution. Common lines elsewhere may be repeated.
+    const known = new Set(
+      incoming.flatMap(({ start, size }) =>
+        original
+          .slice(Math.max(0, start - 1), start + size + 1)
+          .map((line) => line.trim()),
+      ),
+    );
+    // A moved line has two possible origins. Never treat it as an
+    // independent insertion simply because it moved across the mod.
+    for (const edit of mine)
+      if (edit.size) known.add(original[edit.start]?.trim() ?? "");
+    for (const edit of mine) {
+      if (
+        edit.size > 1 ||
+        edit.count > 1 ||
+        (edit.count && known.has(source[edit.at]?.trim() ?? ""))
+      )
+        return;
+    }
+    for (const change of incoming.reverse()) {
+      let start = change.start;
+      const inside: string[] = [];
+      for (const edit of mine) {
+        const touches =
+          edit.start + edit.size === change.start ||
+          edit.start === change.start + change.size;
+        // A line at the edge of a replacement can belong on either side
+        // of the restored text. Repeated boundary lines can also slide.
+        if (
+          touches &&
+          ((change.count && !edit.size) ||
+            (mine.length > 1 && !edit.size) ||
+            original[edit.start - 1] === original[edit.start] ||
+            original[edit.start] === original[edit.start + 1])
+        )
+          return;
+        if (edit.start + edit.size <= change.start)
+          start += edit.count - edit.size;
+        else if (edit.start < change.start + change.size) {
+          if (edit.size || change.count) return;
+          inside.push(...source.slice(edit.at, edit.at + edit.count));
+        }
+      }
+      if (
+        !equal(
+          source
+            .slice(start, start + change.size + inside.length)
+            .filter((line) => !inside.includes(line)),
+          original.slice(change.start, change.start + change.size),
+        )
+      )
+        return;
+      source = source
+        .slice(0, start)
+        .concat(
+          result.slice(change.at, change.at + change.count),
+          inside,
+          source.slice(start + change.size + inside.length),
+        );
+    }
+    const blob = (
+      await repo.indexed(["hash-object", "-w", "--stdin"], source.join(""))
+    ).trim();
+    await repo.indexed([
+      "update-index",
+      "--add",
+      "--cacheinfo",
+      "100644",
+      blob,
+      path,
+    ]);
+  }
+  return repo.tree();
 }
