@@ -396,7 +396,10 @@ function PerformancePanel({
   );
   const original = timed.find(({ id }) => !id);
   const other = timed.find((item) => item !== original);
-  const group = trials.find((trial) => trial.fullGroup);
+  // Four names don’t fit in the panel, so it then shows this app and the original.
+  const group = trials.find(
+    (trial) => trial.fullGroup && trial.runs.length < 4,
+  );
   const columns = group
     ? group.runs.map(({ app }) => ({
         name: app,
