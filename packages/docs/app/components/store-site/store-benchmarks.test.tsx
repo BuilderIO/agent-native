@@ -795,10 +795,7 @@ const blocked = (view: ReturnType<typeof show>, name: string) =>
   view.getByRole("button", { name }).getAttribute("aria-disabled") === "true";
 /** Turns the table back, then on, until the link’s row shows. */
 const turnTo = (view: ReturnType<typeof show>, link: HTMLElement) => {
-  for (const name of [
-    "Previous page of the table",
-    "Next page of the table",
-  ])
+  for (const name of ["Previous page of the table", "Next page of the table"])
     while (link.closest("tr")?.hidden && !blocked(view, name))
       press(view, name);
   expect(link.closest("tr")?.hidden).not.toBe(true);
