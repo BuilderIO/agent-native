@@ -15,9 +15,9 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
-  lead: "In Ableton Live you can try a dozen bass lines against the same drum loop before you decide which one belongs in the song. **How much of that freedom do you get for free** with openDAW in a browser or Helio on a grid of notes?",
+  lead: "**Ableton Live is still the studio to keep if you piece vocals together from multiple takes or rely on VST instruments on stage.** For free beat-making or sketching melodies, **openDAW** and **Helio** each replace part of it, though openDAW can’t open a Live Set and we haven’t confirmed whether Helio can.",
   overview:
-    "openDAW builds beats with the instruments it comes with, in a browser. Helio writes melodies on a grid of notes, with the notes in your scale lit up. openDAW can’t open a Live Set, and we haven’t confirmed whether Helio can, so plan to export the parts you want to keep. **Live is the one for piecing a vocal together from several takes** or playing a set built around VST plug-ins.",
+    "**openDAW** puts a timeline, mixer and loop launcher in a browser tab with built-in instruments. **Helio** focuses on writing melodies and chords on a scale-lit grid. Moving parts out of a Live Set means exporting audio clips for openDAW or MIDI notes to rewrite in Helio.",
   original: {
     intro:
       "Ableton Live is a music studio for Mac and Windows that doubles as a stage instrument. **Its famous trick is Session View**, a grid of loops you can fire off in any order without ever stopping the beat.",
@@ -36,15 +36,15 @@ export const abletonLiveAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Live gives you two ways to look at a song. One is the usual timeline. The other is a grid of short clips you can start in any order, so you can hear which ideas belong together before you decide how long the song is.",
+        "Live combines a timeline and a loop grid with recording and VST plug-ins in one studio you can buy outright, rather than rent.",
       good: [
-        "**Try a different chorus without stopping the beat.** In Session View you can start a new bass line while the drums keep playing. One group says they leave the order of the song until mixdown.",
-        "**You can keep the best line from each take.** Ableton’s edition guide lists the tools for piecing a performance together from several recordings.",
-        "**You can keep your VST instruments.** That matters if the sound of the song depends on a synth you already own.",
+        "**Arrangement can wait until the parts click.** In Session View you can fire off a new bass line while the drums keep playing, and one group says they leave the song’s order until mixdown.",
+        "**Take comping is built in.** Ableton’s edition guide lists tools for piecing a vocal or performance together from several recordings.",
+        "**Your VST instruments come along.** Unlike openDAW, Live hosts standard VST synths and effects you already own.",
       ],
       bad: [
-        "**The entry edition has a ceiling.** Live Intro limits you to 16 tracks. If you want to mix each drum and voice separately, count them before you buy.",
-        "**Check your setup before a show.** One guitarist heard enough delay through Live to go back to pedals. Try your own interface and effects together.",
+        "**The entry edition has a low track limit.** Live Intro stops at 16 tracks, which fills up fast if you mix drums and voices separately.",
+        "**Live latency can catch performers out.** One guitarist heard enough delay through Live to go back to pedals, so test your interface before a show.",
       ],
       quotes: [
         {
@@ -99,7 +99,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   apps: {
     opendaw: {
       intro:
-        "openDAW puts a timeline, mixer and instruments in a browser tab. **You can launch a group of clips together.** Recording a microphone or a MIDI keyboard needs the website version; the Agent-Native version blocks both. It can’t open Ableton Live Sets, so export the parts you want to keep as audio.",
+        "openDAW puts a timeline, mixer, loop launcher and built-in instruments in a browser tab.",
       unique:
         "**Two people can work on the same song.** The openDAW manual describes live rooms on the website. The Agent-Native version keeps projects on your computer and leaves out live rooms.",
       good: "openDAW gives you a proper timeline, a mixer, a generous set of instruments and effects, loop launching and automation that reaches even the tempo. You can **save a finished mix as audio**.",
@@ -107,16 +107,16 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "You can write a drum pattern one note at a time in openDAW, or play it on a MIDI keyboard in the website version; the Agent-Native version blocks MIDI keyboards.",
+          "openDAW is the closer free match to Live’s beat-making and mixing workflow, though the Agent-Native version leaves out microphones, MIDI keyboards and live rooms that the website version offers.",
         good: [
-          "**You can start with the built-in instruments.** Try a drum pattern and a bass line before you go looking for extra sounds.",
-          "**You can work with a friend.** The openDAW manual describes live rooms where two people can edit the same song on the website.",
-          "**You can change the pace of a song.** Use tempo automation to speed up the last chorus or slow down the ending.",
+          "**Its built-in sounds are a real starting point.** One user praised its instruments, especially the physical modelling synthesis, so you can build a drum pattern and bass line without hunting for extras.",
+          "**Two people can edit one song on the website.** openDAW’s manual describes live rooms for collaborating in the browser.",
+          "**Tempo isn’t locked.** Its manual covers tempo automation to speed up a chorus or slow down an ending.",
         ],
         bad: [
-          "**The two editions save songs separately.** The Agent-Native Mac app can’t save a song as a project bundle (.odb) yet.",
-          "**Recording needs the website.** The Agent-Native version blocks microphones and MIDI keyboards. It also leaves out live rooms.",
-          "**Your VST synths stay in Live.** openDAW uses WebCLAP plug-ins for browsers. Save an audio copy of any part whose sound you want to keep.",
+          "**The website and Agent-Native editions don’t share project bundles yet.** The Agent-Native Mac app can’t save a song as an .odb bundle yet, and blocks microphones, MIDI keyboards and live rooms.",
+          "**Your VST synths stay in Live.** openDAW uses browser WebCLAP plug-ins instead of VSTs, so parts that depend on a VST need exporting as audio first.",
+          "**Heavy modulation gets cluttered.** One contributor noted that its global modulation page becomes hard to sort through once you have 20 modulators.",
         ],
         quotes: [
           {
@@ -178,15 +178,16 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Helio gives each part its own color on the same grid. Change the scale halfway through a piece and you can see which notes the next passage has in common with the last.",
+          "Helio is a focused MIDI sketchpad for writing melodies and chords, not a full recording studio.",
         good: [
-          "**You can try a bold idea and take it back.** Its documentation describes a version history. Save the chorus you have, write a different one, and return to the first if it was better.",
-          "**It’s ready when an idea turns up.** One musician likes sketching on the go. Save the notes as MIDI to work on them at your desk.",
-          "**A chord can become a pattern.** The Arpeggio patterns mod turns a selected chord of at least three notes into five arpeggio choices in Helio’s Arpeggiate menu.",
+          "**Trying a risky chorus is painless.** Its documentation describes built-in version history, so you can save a section, try another ending and go back if the first was better.",
+          "**Ideas can start away from your desk.** One musician likes sketching on the go, and you can export the notes as MIDI to finish in another studio.",
+          "**Chords can become patterns quickly.** The Arpeggio patterns mod turns a selected chord of at least three notes into five arpeggio choices in Helio’s Arpeggiate menu.",
         ],
         bad: [
-          "**You’ll need another app for vocals.** Helio records notes from a MIDI keyboard, but it has no audio tracks for a singer or a guitar.",
-          "**Plug-ins can crash it.** One musician reported that opening the VST version of the Vital synth crashed Helio.",
+          "**There are no audio tracks.** Helio records MIDI notes, not a singer or guitar, and it can’t launch groups of clips like Live.",
+          "**The layout takes getting used to.** Even fans say the controls aren’t self-explanatory at first, and musicians who read standard notation won’t find a staff.",
+          "**VST plug-ins can be shaky.** One musician reported that opening the VST version of the Vital synth crashed Helio.",
         ],
         quotes: [
           {
