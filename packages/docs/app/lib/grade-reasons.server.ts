@@ -1023,7 +1023,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not tested",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these editors against Google Docs.",
@@ -1039,7 +1039,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       Development: {
         sentence:
@@ -1056,7 +1056,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not tested",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these editors against Google Docs.",
@@ -1067,7 +1067,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not tested",
+        status: "Not graded",
       },
       Performance: {
         sentence: "We haven’t timed these editors against Google Docs.",
@@ -1078,7 +1078,7 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
-        status: "Not tested",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -1139,7 +1139,7 @@ export const gradeReasons: Partial<
     "Google Sheets": {
       Compatibility: {
         sentence:
-          "We didn’t run this file test because we couldn’t verify that our test script would remove only our own files from Google Drive.",
+          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
       Development: {
@@ -1156,7 +1156,7 @@ export const gradeReasons: Partial<
     GridCraft: {
       Compatibility: {
         sentence:
-          "We didn’t run this file test because we couldn’t verify that our test script would remove only our own files from Google Drive.",
+          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
     },
