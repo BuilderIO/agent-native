@@ -121,6 +121,80 @@ export const audacity: AppGuide = {
       ],
     },
     {
+      kind: "story",
+      id: "steady-noise",
+      heading: "Can Audacity clean up a noisy recording?",
+      blocks: [
+        {
+          text: [
+            "Yes, if the noise is steady, like a fan or a hum. Select a few seconds where nobody is talking, so Audacity can learn what the noise sounds like. Then apply the filter to the rest. **Listen to what it’s about to remove.** If you can hear speech in there, turn the strength down.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Audacity",
+              detail: "Version 4.0.2 for Mac",
+              src: "/store-preview/guides/audacity/audacity-noise-reduction.webp",
+              alt: "The Noise reduction window in Audacity, with a button to learn the noise and sliders for how much to take out",
+              width: 1440,
+              height: 900,
+            },
+          ],
+        },
+        {
+          text: [
+            "Audition works the same way. The steps here come from Audacity’s guide. We haven’t compared how clean the two apps sound.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "how noise reduction works in Audacity",
+          href: "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction/",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "beep",
+      heading: "Can you pick out one beep in a recording?",
+      blocks: [
+        {
+          text: [
+            "You can select it. Switch a track to the spectrogram, a picture of the sound with low notes at the bottom, and a beep shows up as a bright bar. **We selected one by time and pitch in both Audacity and Audition.** This test file has five beeps, and the third is selected.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Audacity",
+              detail: "Version 4.0.2 for Mac",
+              src: "/store-preview/guides/audacity/audacity-spectrogram.webp",
+              alt: "Five beeps shown as bright bars in Audacity’s spectrogram, with the third one selected",
+              width: 1440,
+              height: 900,
+            },
+          ],
+        },
+        {
+          text: [
+            "Audacity’s guide describes a Spectral Delete tool for taking the sound out. We haven’t tried that step. If a beep covers part of a word at the same pitch, you may lose some of the word too.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "Spectral Delete in Audacity",
+          href: "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",
+        },
+        ".",
+      ],
+    },
+    {
       kind: "images",
       id: "sibilance",
       heading: "Can Audacity soften harsh S sounds?",
@@ -156,12 +230,6 @@ export const audacity: AppGuide = {
   },
   studies: {},
   questions: [
-    [
-      "Can Audacity remove background noise?",
-      "Yes, for steady fan noise or hum. Sample a quiet stretch of just the noise, preview what the filter removes and dial back the strength if you hear speech in the preview.",
-      "How noise reduction works in Audacity",
-      "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction/",
-    ],
     [
       "Can Audacity record from a microphone or an old tape?",
       "Yes. Audacity records from any microphone your computer recognizes, and you can digitize tapes through your computer’s audio input or a USB audio adapter. Get Audacity from its own site for recording; we haven’t checked microphone recording in the Agent-Native version.",
