@@ -22,7 +22,7 @@ export const solidworks: GuideData = {
         id: "solidworks-files",
         name: "Part files (.SLDPRT)",
         values: ["verified", "missing", "missing"],
-        note: "SolidCraft couldn’t open our part without a plug-in. FreeCAD on Linux rejected our SLDPRT part. We didn’t try SLDASM in FreeCAD. Ask for STEP.",
+        note: "SolidCraft’s documentation rules out native SOLIDWORKS files. FreeCAD on Linux rejected our SLDPRT part. We didn’t try SLDASM in FreeCAD. Ask for STEP.",
         sources: [
           "https://help.solidworks.com/2026/english/solidworks/acadhelp/c_moving2d3d_types_files.htm",
           "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/step-import.md",
@@ -309,7 +309,7 @@ export const solidworks: GuideData = {
   questions: [
     [
       "Can SolidCraft or FreeCAD open SLDPRT and SLDASM files?",
-      "SolidCraft has no built-in reader listed for either format. We needed a plug-in for our part. See the file comparison for the limits. FreeCAD on Linux rejected our SLDPRT part, and its format list doesn’t include SLDASM. We didn’t try opening an SLDASM assembly in FreeCAD. Ask for a STEP copy while you still have access to SOLIDWORKS.",
+      "SolidCraft’s documentation excludes both. FreeCAD on Linux rejected our SLDPRT part, and its format list doesn’t include SLDASM. We didn’t try opening an SLDASM assembly in FreeCAD. Ask for a STEP copy while you still have access to SOLIDWORKS.",
       "FreeCAD’s file formats",
       "https://wiki.freecad.org/Import_Export",
     ],

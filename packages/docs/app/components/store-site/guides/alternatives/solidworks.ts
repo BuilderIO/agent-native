@@ -110,7 +110,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           "**You can connect your own AI assistant.** The chat panel needs the desktop app, and one user modeled a part with Codex and SolidCraft through MCP.",
         ],
         bad: [
-          "**Keep the original sketches and mates.** SolidCraft couldn’t open our part on its own, and a STEP copy leaves that design history behind.",
+          "**You can’t open the original SOLIDWORKS part.** You can work with a STEP copy, but it won’t include the sketches or mates.",
           "**Check for open surfaces before checking for collisions.** Its interference check skips open surfaces.",
           "**You’ll need another tool for milling.** SolidCraft lists machining on its roadmap.",
         ],
@@ -284,9 +284,9 @@ export const solidworksAlternatives: AlternativesGuide = {
         {
           app: "SolidCraft",
           cells: [
-            { status: "partial", text: "STEP or a plug-in for our part" },
-            { status: "partial", text: "Partial history with the plug-in" },
-            "SolidCraft desktop 0.71.0 refused our valve part (.sldprt) on its own. With raykholo’s Dutchman 0.6.2 plug-in, it opened as two solids. The Workshop marked the plug-in “Unverified” on December 24, 2026.",
+            { status: "partial", text: "STEP shape only" },
+            { status: "partial", text: "Own timeline, rigid imports" },
+            "Its file guide lists no native SOLIDWORKS reader. Imported assemblies start rigid until you unlock them and add joints.",
           ],
         },
         {
@@ -299,7 +299,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Check the import before you start work.** The importer reported rebuilding 7 of 14 features and dropping 207 colors or appearances. The first history step said “Imported body: nothing to edit.” We saw one side of the valve and didn’t compare it with the original in SOLIDWORKS. We didn’t try an assembly.\n\nFreeCAD on a Mac showed the named parts of a robotic hand, but Open CASCADE wrote that STEP file, so it doesn’t tell you how a SOLIDWORKS export will open. In FreeCAD on Linux, two other STEP parts lost colors when their edges were rounded.",
+    body: "**Check the import before you start work.** FreeCAD on a Mac showed the named parts of a robotic hand, but Open CASCADE wrote that STEP file, so it doesn’t tell you how a SOLIDWORKS export will open. In FreeCAD on Linux, two other STEP parts lost colors when their edges were rounded.",
     evidence: {
       label: "What SolidCraft keeps from a STEP file",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",

@@ -22,7 +22,7 @@ export const solidcraft: AppGuide = {
       "**You can bring your own AI assistant.** SolidCraft’s documentation says its desktop chat works with tools such as Claude Code or Codex. Users report making parts with AI in SolidCraft.",
     ],
     bad: [
-      "**Keep a STEP copy handy.** SolidCraft couldn’t open our SOLIDWORKS part on its own. A STEP export leaves the original sketches and mates behind.",
+      "**You’ll need a STEP copy.** SolidCraft’s file guide lists no way to open native SOLIDWORKS parts or assemblies. A STEP export leaves the original sketches and mates behind.",
       "**Check which edition you need.** SolidCraft’s documentation reserves AI chat and sending parts straight to a slicer on your computer for the desktop app.",
       "**You’ll need another tool for milling.** SolidCraft lists machining on its roadmap. SOLIDWORKS includes basic milling with a subscription.",
     ],
@@ -48,8 +48,8 @@ export const solidcraft: AppGuide = {
         {
           app: "Native SOLIDWORKS part or assembly in",
           cells: [
-            { status: "partial", text: "One part opened with a plug-in" },
-            "SolidCraft desktop 0.71.0 refused our valve part (.sldprt) on its own. With raykholo’s Dutchman 0.6.2 plug-in, it opened as two solids. The Workshop marked the plug-in “Unverified” on December 24, 2026.",
+            { status: "missing", text: "No native reader listed" },
+            "SolidCraft’s file guide lists no way to open .sldprt or .sldasm files. Save a STEP copy while you still have SOLIDWORKS.",
           ],
         },
         {
@@ -75,7 +75,7 @@ export const solidcraft: AppGuide = {
         },
       ],
     },
-    body: "The importer reported rebuilding 7 of 14 features and dropping 207 colors or appearances. The first history step said “Imported body: nothing to edit.” We saw one side of the valve and didn’t compare it with the original in SOLIDWORKS. We didn’t try an assembly.\n\n**Check imported parts for open surfaces.** SolidCraft says its interference checks skip them.",
+    body: "**Check imported parts for open surfaces.** SolidCraft says its interference checks skip them.",
     evidence: {
       label: "See which files SolidCraft can import and export",
       href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
