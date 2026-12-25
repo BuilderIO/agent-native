@@ -81,6 +81,8 @@ test("SVG-Edit mods mount main-menu entries with elix-menu-item instead of se-me
   for (const mod of svgeditMods) {
     assert.ok(mod.script, `${mod.id} should define a script`);
     assert.match(mod.script, /createElement\("elix-menu-item"\)/);
+    assert.match(mod.script, /display:flex;align-items:center;/);
+    assert.match(mod.script, /querySelector\("#checkmark"\)/);
     assert.match(
       mod.script,
       /querySelector\("elix-menu-button"\)\?\.close\(\)/,

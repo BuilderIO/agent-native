@@ -238,24 +238,57 @@ const SHARED_RUNTIME = String.raw`
     clearTimeout(el._t);
     el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
   }
-  function mountMainMenuItem(id, text, onActivate) {
+  function mountMainMenuItem(id, text, iconName, onActivate) {
     const mainMenu = document.getElementById("main_button");
     if (!mainMenu || document.getElementById(id)) return;
     // <se-menu-item> reads its nested <elix-menu-item>'s shadowRoot synchronously
     // during construction (throwing on dynamic mounts and aborting upgrade) and
-    // routes label through i18next.t(). Mount <elix-menu-item> directly so the
-    // visible label and accessible menuitem name survive upgrade.
+    // routes label through i18next.t(). Mount <elix-menu-item> directly with the
+    // same flex wrapper, 24px decorative icon slot, 7px label margin, and hidden
+    // #checkmark so alignment, row height, and accessible name match native rows.
     const item = document.createElement("elix-menu-item");
     item.id = id;
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;align-items:center;";
+    const imgPath = (window.svgEditor && window.svgEditor.configObj && window.svgEditor.configObj.curConfig && window.svgEditor.configObj.curConfig.imgPath) || "./images";
+    if (iconName) {
+      const img = document.createElement("img");
+      img.src = imgPath.replace(/\/$/, "") + "/" + iconName;
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
+      img.width = 24;
+      img.style.cssText = "width:24px;height:24px;object-fit:contain;flex-shrink:0;";
+      row.append(img);
+    } else {
+      const spacer = document.createElement("span");
+      spacer.setAttribute("aria-hidden", "true");
+      spacer.style.cssText = "display:inline-block;width:24px;height:24px;flex-shrink:0;";
+      row.append(spacer);
+    }
     const label = document.createElement("span");
     label.style.marginLeft = "7px";
     label.textContent = text;
-    item.append(label);
+    row.append(label);
+    item.append(row);
+    const hideCheckmark = () => {
+      const mark = item.shadowRoot?.querySelector("#checkmark");
+      if (mark) mark.style.display = "none";
+      return Boolean(mark);
+    };
     item.addEventListener("click", async () => {
       await mainMenu.shadowRoot?.querySelector("elix-menu-button")?.close();
       onActivate();
     });
     mainMenu.append(item);
+    if (!hideCheckmark()) {
+      queueMicrotask(hideCheckmark);
+      if (window.customElements?.whenDefined) {
+        window.customElements.whenDefined("elix-menu-item").then(() => {
+          hideCheckmark();
+          requestAnimationFrame(hideCheckmark);
+        });
+      }
+    }
   }
 `;
 
@@ -378,7 +411,7 @@ const SELECT_MATCHING_PAINT_SCRIPT = String.raw`(() => {
         }
       }
     }
-    mountMainMenuItem("an_tool_select_matching_paint", "Select matching paint", triggerSelectMatchingPaint);
+    mountMainMenuItem("an_tool_select_matching_paint", "Select matching paint", "eye_dropper.svg", triggerSelectMatchingPaint);
   }
 
   function onKeyDown(e) {
@@ -591,7 +624,7 @@ const MERGE_SHADES_SCRIPT = String.raw`(() => {
   window.__anMergeShades = openMergeShadesDialog;
 
   function mount() {
-    mountMainMenuItem("an_tool_merge_shades", "Merge shades", openMergeShadesDialog);
+    mountMainMenuItem("an_tool_merge_shades", "Merge shades", "fill.svg", openMergeShadesDialog);
   }
 
   mount();
