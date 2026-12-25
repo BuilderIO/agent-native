@@ -61,7 +61,7 @@ test("Store messages keep their source text regardless of the installed apps", (
   assert.equal(patch?.name, "Create patch");
   assert.equal(
     patch?.summary,
-    "Open Tools to generate and export an RFC 6902 JSON Patch edit list against pasted JSON.",
+    "Compare two versions of your JSON and copy or download the changes as a patch.",
   );
   assert.equal(hasLocalWebListings("jsoncrack"), true);
   assert.equal(hasLocalWebListings("unknown"), false);

@@ -759,7 +759,7 @@ const frFR = {
       "mermaid-rename-node":
         "Vérifiez les lignes concernées avant de renommer un identifiant de nœud.",
       "mermaid-number-edges":
-        "Cliquez sur une flèche numérotée d’un organigramme pour aller à sa ligne de code.",
+        "Cliquez sur le numéro à côté d’une flèche d’un organigramme pour aller à sa ligne de code.",
       "plannotator-check-overlaps":
         "Passez d’une modification à l’autre quand elles touchent les mêmes mots, avant d’envoyer vos commentaires.",
       "plannotator-check-anchors":
@@ -1118,7 +1118,7 @@ const frFR = {
       "openclaw-prompt-preflight":
         "Vérifiez les avertissements sur les commandes risquées de votre prompt avant de l’envoyer.",
       "openclaw-session-brief-export":
-        "Copiez votre première demande et les réponses récentes dans une note de passation modifiable.",
+        "Copiez des extraits de votre première demande et des derniers messages dans une note de passation modifiable.",
       "opencode-diff-bookmarks":
         "Épinglez des extraits de diff pour y revenir et suivez les fichiers vérifiés dans tout votre espace de travail.",
       "zed-agent-tasks":
