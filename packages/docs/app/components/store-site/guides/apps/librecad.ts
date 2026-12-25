@@ -188,7 +188,11 @@ export const librecad: AppGuide = {
       "https://docs.librecad.org/en/latest/appx/fonts.html",
     ],
   ],
-  method: [["Pictures: The plan drawing is by us, CC0."]],
+  credits: [
+    {
+      text: "Pictures: The plan drawing is by us, CC0.",
+    },
+  ],
   notes: {
     "dwg-files":
       "LibreCAD has a basic DWG importer, but all five files we tried failed to open. We tried each at least twice.",
