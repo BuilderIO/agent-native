@@ -173,10 +173,10 @@ index 0000000..c1d7f50
 +</html>
 diff --git a/apps/notecraft-web/src/main.rs b/apps/notecraft-web/src/main.rs
 new file mode 100644
-index 0000000..749dbca
+index 0000000..8a83d38
 --- /dev/null
 +++ b/apps/notecraft-web/src/main.rs
-@@ -0,0 +1,656 @@
+@@ -0,0 +1,657 @@
 +// SPDX-License-Identifier: MIT OR Apache-2.0
 +//! NoteCraft in the browser, for Playground (patches/onenote.yaml in github.com/daijro/openplayground): the desktop
 +//! window (crates/ui-egui) on the page's canvas.
@@ -636,6 +636,7 @@ index 0000000..749dbca
 +                    let error = error.as_string().unwrap_or_else(|| format!("{error:?}"));
 +                    if file.mime == "application/zip" {
 +                        let message = notecraft_ui_egui::portable::download_error_message(&error);
++                        self.app.export_download_failed(&message);
 +                        self.app.alert("export-download", notecraft_ui_egui::i18n::t_id("ui.file_share_and_export"), &message);
 +                    } else {
 +                        let message = notecraft_ui_egui::i18n::format_message_id("ui.cannot_write_the_picture_error", &[("error", &error)]);
@@ -867,7 +868,7 @@ index d87995a..fa16668 100644
 +// Playground's browser build: the clock (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use crate::playground::std;
 diff --git a/crates/model/src/lib.rs b/crates/model/src/lib.rs
-index 276ea4f..df1695a 100644
+index 276ea4f..ccb9411 100644
 --- a/crates/model/src/lib.rs
 +++ b/crates/model/src/lib.rs
 @@ -29,3 +29,6 @@ pub use kind::NodeKind;
@@ -876,7 +877,7 @@ index 276ea4f..df1695a 100644
  pub use text::{Dir, direction, direction_in};
 +
 +// Playground's browser build (patches/onenote.yaml): files and the clock in the browser.
-+#[cfg(any(target_arch = "wasm32", test))] #[doc(hidden)] pub mod playground;
++#[doc(hidden)] pub mod playground;
 diff --git a/crates/model/src/playground.rs b/crates/model/src/playground.rs
 new file mode 100644
 index 0000000..ba6a68d
@@ -1309,7 +1310,7 @@ index c90ef26..dd4dc81 100644
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
 diff --git a/crates/store/src/export.rs b/crates/store/src/export.rs
-index d9acdb1..778201c 100644
+index d9acdb1..3b0aef9 100644
 --- a/crates/store/src/export.rs
 +++ b/crates/store/src/export.rs
 @@ -137,7 +137,7 @@ impl Prepared {
@@ -1330,7 +1331,16 @@ index d9acdb1..778201c 100644
                      if !exportable_relative(&target, &self.notebook) {
                          return Err(StoreError::invalid("a local reference leaves the exportable notebook content"));
                      }
-@@ -566,4 +566,62 @@ mod tests {
+@@ -345,7 +345,7 @@ mod tests {
+         fs::write(nb.join(".git/config"), "not content").expect("config");
+         let file = page.join("index.html");
+         let original = fs::read(&file).expect("source");
+-        let permissions = fs::metadata(&file).expect("metadata").permissions();
++        let permissions = ::std::fs::metadata(&file).expect("metadata").permissions();
+         let mut readonly = permissions.clone();
+         readonly.set_readonly(true);
+         fs::set_permissions(&file, readonly).expect("read only");
+@@ -566,4 +566,147 @@ mod tests {
          assert_eq!(fs::read(&file).expect("unchanged"), b"keep");
          assert!(!nb.join("book-export").exists());
      }
@@ -1389,10 +1399,95 @@ index d9acdb1..778201c 100644
 +        let files: BTreeMap<_, _> = prepared.entries().collect();
 +        assert_eq!(files.get(Path::new("field-notes/trip-log/assets/map.png")).copied(), Some(&b"\x89PNG\r\n\x1a\nmap-bytes"[..]));
 +    }
++
++    #[cfg(not(target_arch = "wasm32"))]
++    #[test]
++    fn virtual_fs_exports_page_with_picture_and_path_based_notecraft_link() {
++        let virtual_root = PathBuf::from("/NoteCraft-virtual-export-test");
++        assert!(!virtual_root.exists(), "virtual root must not exist on the real OS disk");
++        let nb = virtual_root.join("field-book");
++        let section = nb.join("00-section");
++        let page = section.join("main-page");
++        let target = section.join("linked-target");
++        let out_parent = PathBuf::from("/NoteCraft-virtual-export-out");
++        let picture = b"\x89PNG\r\n\x1a\nvirtual-picture-bytes";
++
++        crate::test_std::fs::with_playground(|| {
++            let _ = fs::remove_dir_all(&virtual_root);
++            let _ = fs::remove_dir_all(&out_parent);
++            fs::create_dir_all(page.join("assets")).expect("page assets");
++            fs::create_dir_all(target.join("assets")).expect("target assets");
++            fs::create_dir_all(&out_parent).expect("out parent");
++            fs::write(nb.join("_node.toml"), "kind = \"notebook\"\ntitle = \"Field Book\"\nid = \"nb-vfs\"\n").expect("nb node");
++            fs::write(section.join("_node.toml"), "kind = \"section\"\ntitle = \"Notes\"\nid = \"sec-vfs\"\norder = 1\n")
++                .expect("section node");
++            fs::write(page.join("assets/photo.png"), picture).expect("picture");
++            fs::write(
++                target.join("index.html"),
++                "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>Linked Target</title>\n<meta name=\"notecraft:id\" content=\"pg-target\">\n</head><body><p>Target body.</p></body></html>\n",
++            )
++            .expect("target page");
++            fs::write(
++                page.join("index.html"),
++                "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>Main Page</title>\n<meta name=\"notecraft:id\" content=\"pg-main\">\n</head><body><p>Virtual note with <a href=\"notecraft:field-book/00-section/linked-target\">Linked Target</a> and <a href=\"notecraft:field-book/00-section/main-page/assets/photo.png\">Photo</a>.</p><p><img src=\"assets/photo.png\" alt=\"photo\"></p></body></html>\n",
++            )
++            .expect("main page");
++
++            // Path-based notecraft: links (without ?id=) must resolve through the in-memory FS,
++            // both for node folders (links.rs:207) and attached files (links.rs:210).
++            assert_eq!(
++                links::resolve_in(std::slice::from_ref(&virtual_root), &page, "notecraft:field-book/00-section/linked-target"),
++                links::Link::Node(target.clone())
++            );
++            assert_eq!(
++                links::resolve_in(
++                    std::slice::from_ref(&virtual_root),
++                    &page,
++                    "notecraft:field-book/00-section/main-page/assets/photo.png"
++                ),
++                links::Link::File(page.join("assets/photo.png"))
++            );
++
++            // Real export::prepare through playground::std::fs must succeed and include text,
++            // picture bytes, and the transitively linked target page.
++            let prepared = prepare(&page, None).expect("virtual fs export::prepare");
++            let entries: BTreeMap<_, _> = prepared.entries().collect();
++            assert!(
++                entries
++                    .get(Path::new("00-section/main-page/index.html"))
++                    .is_some_and(|raw| String::from_utf8_lossy(raw).contains("Virtual note with")),
++                "main page HTML missing"
++            );
++            assert_eq!(
++                entries.get(Path::new("00-section/main-page/assets/photo.png")).copied(),
++                Some(&picture[..]),
++                "picture bytes missing"
++            );
++            assert!(
++                entries
++                    .get(Path::new("00-section/linked-target/index.html"))
++                    .is_some_and(|raw| String::from_utf8_lossy(raw).contains("Target body.")),
++                "linked target page missing"
++            );
++
++            // Writing the prepared export into a virtual folder must also succeed completely.
++            let written = prepared.write(&out_parent).expect("virtual fs export::write");
++            assert_eq!(fs::read(written.join("00-section/main-page/assets/photo.png")).expect("written picture"), picture);
++            assert!(
++                fs::read_to_string(written.join("00-section/linked-target/index.html"))
++                    .expect("written target")
++                    .contains("Target body.")
++            );
++
++            let _ = fs::remove_dir_all(&virtual_root);
++            let _ = fs::remove_dir_all(&out_parent);
++        });
++    }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
 diff --git a/crates/store/src/fingerprint.rs b/crates/store/src/fingerprint.rs
 index 5858204..107688c 100644
 --- a/crates/store/src/fingerprint.rs
@@ -1404,8 +1499,22 @@ index 5858204..107688c 100644
 +
 +// Playground's browser build: files and the clock (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/lib.rs b/crates/store/src/lib.rs
+index 2a72d5d..aa964f2 100644
+--- a/crates/store/src/lib.rs
++++ b/crates/store/src/lib.rs
+@@ -11,6 +11,9 @@
+ //! settings, search, and a checker for the folder rules. It does not know about any
+ //! user interface. The layout is described in `docs/folder-format.md`.
+ 
++#[cfg(all(not(target_arch = "wasm32"), test))]
++pub(crate) mod test_std;
++
+ pub mod assets;
+ pub mod authors;
+ pub mod backup;
 diff --git a/crates/store/src/links.rs b/crates/store/src/links.rs
-index 6391b01..e56e5b1 100644
+index 6391b01..66f1bfe 100644
 --- a/crates/store/src/links.rs
 +++ b/crates/store/src/links.rs
 @@ -178,9 +178,9 @@ fn resolve_target(roots: &[PathBuf], page_dir: &Path, href: &str, find_page_ids:
@@ -1420,15 +1529,29 @@ index 6391b01..e56e5b1 100644
          Link::File(full)
      } else {
          Link::Missing(full)
-@@ -553,3 +553,6 @@ mod tests {
+@@ -204,10 +204,10 @@ fn resolve_scheme_path(roots: &[PathBuf], decoded: &str) -> Link {
+                 // A link that climbs out of this notebook; it may still be in another.
+                 continue;
+             }
+-            if full.is_dir() {
++            if std::fs::metadata(&full).is_ok_and(|m| m.is_dir()) {
+                 return if read_node(&full).is_some() { Link::Node(full) } else { Link::File(full) };
+             }
+-            if full.is_file() {
++            if std::fs::metadata(&full).is_ok_and(|m| m.is_file()) {
+                 return Link::File(full);
+             }
+             inside_somewhere.get_or_insert(full);
+@@ -553,3 +553,7 @@ mod tests {
          assert_eq!(percent_decode("%FF"), "%FF", "not UTF-8: kept as written");
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
 diff --git a/crates/store/src/ops.rs b/crates/store/src/ops.rs
-index f247588..0e0e049 100644
+index f247588..d039a03 100644
 --- a/crates/store/src/ops.rs
 +++ b/crates/store/src/ops.rs
 @@ -604,7 +604,7 @@ pub fn save_copy(node: &Path, folder: &Path) -> Result<PathBuf> {
@@ -1440,13 +1563,14 @@ index f247588..0e0e049 100644
              let name = entry.file_name();
              if name == ".notecraft" {
                  fs::remove_dir_all(entry.path())?;
-@@ -1681,3 +1681,6 @@ mod tests {
+@@ -1681,3 +1681,7 @@ mod tests {
          assert_eq!(read_node(&book).expect("node").title, "Work");
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
 diff --git a/crates/store/src/page.rs b/crates/store/src/page.rs
 index 4f65d30..e5b3e53 100644
 --- a/crates/store/src/page.rs
@@ -1469,8 +1593,284 @@ index 19e351f..d8148c1 100644
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/store/src/test_std.rs b/crates/store/src/test_std.rs
+new file mode 100644
+index 0000000..8d6273f
+--- /dev/null
++++ b/crates/store/src/test_std.rs
+@@ -0,0 +1,270 @@
++//! Test-only filesystem switch so native `cargo test` can run real `export`, `links`, `tree`,
++//! and `ops` code directly through `notecraft_model::playground::std::fs`.
++
++pub use ::std::*;
++
++#[allow(dead_code)]
++pub mod fs {
++    pub use ::std::fs::{OpenOptions, read_link, set_permissions};
++    use ::std::{
++        cell::Cell,
++        ffi::OsString,
++        io,
++        path::{Path, PathBuf},
++        time::SystemTime,
++    };
++    use notecraft_model::playground::std::fs as vfs;
++
++    thread_local! {
++        static USE_PLAYGROUND: Cell<bool> = const { Cell::new(false) };
++    }
++
++    fn active() -> bool {
++        USE_PLAYGROUND.with(Cell::get)
++    }
++
++    pub(crate) fn with_playground<T>(f: impl FnOnce() -> T) -> T {
++        struct Reset(bool);
++        impl Drop for Reset {
++            fn drop(&mut self) {
++                USE_PLAYGROUND.with(|flag| flag.set(self.0));
++            }
++        }
++        let prev = USE_PLAYGROUND.with(|flag| {
++            let prev = flag.get();
++            flag.set(true);
++            prev
++        });
++        let _reset = Reset(prev);
++        f()
++    }
++
++    pub enum File {
++        Real(::std::fs::File),
++        Virtual(vfs::File),
++    }
++
++    impl File {
++        pub fn open<P: AsRef<Path>>(path: P) -> io::Result<Self> {
++            if active() {
++                vfs::File::open(path).map(Self::Virtual)
++            } else {
++                ::std::fs::File::open(path).map(Self::Real)
++            }
++        }
++    }
++
++    impl io::Read for File {
++        fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
++            match self {
++                Self::Real(f) => f.read(buf),
++                Self::Virtual(f) => f.read(buf),
++            }
++        }
++    }
++
++    impl io::Seek for File {
++        fn seek(&mut self, pos: io::SeekFrom) -> io::Result<u64> {
++            match self {
++                Self::Real(f) => f.seek(pos),
++                Self::Virtual(f) => f.seek(pos),
++            }
++        }
++    }
++
++    pub enum FileType {
++        Real(::std::fs::FileType),
++        Virtual(vfs::Metadata),
++    }
++
++    impl FileType {
++        pub fn is_file(&self) -> bool {
++            match self {
++                Self::Real(t) => t.is_file(),
++                Self::Virtual(m) => m.is_file(),
++            }
++        }
++
++        pub fn is_dir(&self) -> bool {
++            match self {
++                Self::Real(t) => t.is_dir(),
++                Self::Virtual(m) => m.is_dir(),
++            }
++        }
++
++        pub fn is_symlink(&self) -> bool {
++            match self {
++                Self::Real(t) => t.is_symlink(),
++                Self::Virtual(m) => m.is_symlink(),
++            }
++        }
++    }
++
++    pub enum Metadata {
++        Real(::std::fs::Metadata),
++        Virtual(vfs::Metadata),
++    }
++
++    impl Metadata {
++        pub fn len(&self) -> u64 {
++            match self {
++                Self::Real(m) => m.len(),
++                Self::Virtual(m) => m.len(),
++            }
++        }
++
++        pub fn is_file(&self) -> bool {
++            match self {
++                Self::Real(m) => m.is_file(),
++                Self::Virtual(m) => m.is_file(),
++            }
++        }
++
++        pub fn is_dir(&self) -> bool {
++            match self {
++                Self::Real(m) => m.is_dir(),
++                Self::Virtual(m) => m.is_dir(),
++            }
++        }
++
++        pub fn is_symlink(&self) -> bool {
++            match self {
++                Self::Real(m) => m.is_symlink(),
++                Self::Virtual(m) => m.is_symlink(),
++            }
++        }
++
++        pub fn file_type(&self) -> FileType {
++            match self {
++                Self::Real(m) => FileType::Real(m.file_type()),
++                Self::Virtual(m) => FileType::Virtual(m.file_type()),
++            }
++        }
++
++        pub fn modified(&self) -> io::Result<SystemTime> {
++            match self {
++                Self::Real(m) => m.modified(),
++                Self::Virtual(_) => Ok(SystemTime::UNIX_EPOCH),
++            }
++        }
++    }
++
++    pub enum DirEntry {
++        Real(::std::fs::DirEntry),
++        Virtual(vfs::DirEntry),
++    }
++
++    impl DirEntry {
++        pub fn path(&self) -> PathBuf {
++            match self {
++                Self::Real(e) => e.path(),
++                Self::Virtual(e) => e.path(),
++            }
++        }
++
++        pub fn file_name(&self) -> OsString {
++            match self {
++                Self::Real(e) => e.file_name(),
++                Self::Virtual(e) => e.file_name(),
++            }
++        }
++
++        pub fn metadata(&self) -> io::Result<Metadata> {
++            match self {
++                Self::Real(e) => e.metadata().map(Metadata::Real),
++                Self::Virtual(e) => e.metadata().map(Metadata::Virtual),
++            }
++        }
++
++        pub fn file_type(&self) -> io::Result<FileType> {
++            match self {
++                Self::Real(e) => e.file_type().map(FileType::Real),
++                Self::Virtual(e) => e.file_type().map(FileType::Virtual),
++            }
++        }
++    }
++
++    pub enum ReadDir {
++        Real(::std::fs::ReadDir),
++        Virtual(::std::vec::IntoIter<io::Result<vfs::DirEntry>>),
++    }
++
++    impl Iterator for ReadDir {
++        type Item = io::Result<DirEntry>;
++
++        fn next(&mut self) -> Option<Self::Item> {
++            match self {
++                Self::Real(it) => it.next().map(|res| res.map(DirEntry::Real)),
++                Self::Virtual(it) => it.next().map(|res| res.map(DirEntry::Virtual)),
++            }
++        }
++    }
++
++    pub fn metadata<P: AsRef<Path>>(path: P) -> io::Result<Metadata> {
++        if active() {
++            vfs::metadata(path).map(Metadata::Virtual)
++        } else {
++            ::std::fs::metadata(path).map(Metadata::Real)
++        }
++    }
++
++    pub fn symlink_metadata<P: AsRef<Path>>(path: P) -> io::Result<Metadata> {
++        if active() {
++            vfs::symlink_metadata(path).map(Metadata::Virtual)
++        } else {
++            ::std::fs::symlink_metadata(path).map(Metadata::Real)
++        }
++    }
++
++    pub fn read_dir<P: AsRef<Path>>(path: P) -> io::Result<ReadDir> {
++        if active() {
++            vfs::read_dir(path).map(ReadDir::Virtual)
++        } else {
++            ::std::fs::read_dir(path).map(ReadDir::Real)
++        }
++    }
++
++    pub fn read<P: AsRef<Path>>(path: P) -> io::Result<Vec<u8>> {
++        if active() { vfs::read(path) } else { ::std::fs::read(path) }
++    }
++
++    pub fn read_to_string<P: AsRef<Path>>(path: P) -> io::Result<String> {
++        if active() { vfs::read_to_string(path) } else { ::std::fs::read_to_string(path) }
++    }
++
++    pub fn write<P: AsRef<Path>, C: AsRef<[u8]>>(path: P, contents: C) -> io::Result<()> {
++        if active() { vfs::write(path, contents) } else { ::std::fs::write(path, contents) }
++    }
++
++    pub fn create_dir<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::create_dir(path) } else { ::std::fs::create_dir(path) }
++    }
++
++    pub fn create_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::create_dir_all(path) } else { ::std::fs::create_dir_all(path) }
++    }
++
++    pub fn remove_dir<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::remove_dir(path) } else { ::std::fs::remove_dir(path) }
++    }
++
++    pub fn remove_dir_all<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::remove_dir_all(path) } else { ::std::fs::remove_dir_all(path) }
++    }
++
++    pub fn remove_file<P: AsRef<Path>>(path: P) -> io::Result<()> {
++        if active() { vfs::remove_file(path) } else { ::std::fs::remove_file(path) }
++    }
++
++    pub fn rename<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<()> {
++        if active() { vfs::rename(from, to) } else { ::std::fs::rename(from, to) }
++    }
++
++    pub fn canonicalize<P: AsRef<Path>>(path: P) -> io::Result<PathBuf> {
++        if active() { vfs::canonicalize(path) } else { ::std::fs::canonicalize(path) }
++    }
++
++    pub fn copy<P: AsRef<Path>, Q: AsRef<Path>>(from: P, to: Q) -> io::Result<u64> {
++        if active() { vfs::copy(from, to) } else { ::std::fs::copy(from, to) }
++    }
++}
 diff --git a/crates/store/src/tree.rs b/crates/store/src/tree.rs
-index c8529d7..79a4b42 100644
+index c8529d7..b2f75a5 100644
 --- a/crates/store/src/tree.rs
 +++ b/crates/store/src/tree.rs
 @@ -88,7 +88,7 @@ pub(crate) fn raw_title(format: PageFormat, text: &str) -> Option<String> {
@@ -1491,13 +1891,14 @@ index c8529d7..79a4b42 100644
              .map(|p| (folder_name(&p), p))
              .filter(|(n, _)| n != "assets" && !n.starts_with('.'))
              .map(|(n, p)| (read_node(&p).map(|i| i.order).unwrap_or(0), n, p))
-@@ -310,3 +310,6 @@ mod tests {
+@@ -310,3 +310,7 @@ mod tests {
          assert_eq!(branches.len(), 11);
      }
  }
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
++#[cfg(all(not(target_arch = "wasm32"), test))] use crate::test_std as std;
 diff --git a/crates/text/src/lib.rs b/crates/text/src/lib.rs
 index 7956a2e..a1a383a 100644
 --- a/crates/text/src/lib.rs
@@ -1539,7 +1940,7 @@ index e977ae0..6384640 100644
 +js-sys = "0.3"
 +getrandom = { version = "0.3", features = ["wasm_js"] }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 24b226d..22ef1b7 100644
+index 24b226d..35f5529 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
 @@ -3315,7 +3315,7 @@ impl NoteCraftApp {
@@ -1551,7 +1952,21 @@ index 24b226d..22ef1b7 100644
              return;
          }
          // NoteCraft closed while this page was being shown, last time: opening it again would
-@@ -8971,7 +8971,7 @@ impl NoteCraftApp {
+@@ -4789,6 +4789,13 @@ impl NoteCraftApp {
+     /// Tells the user about a problem. The status line always says it. A box says it too, unless
+     /// the user has asked not to see alerts with this `key` again this session; a box that is
+     /// already open is not replaced, the next alert waits its turn in a queue.
++    /// Clears the "handed to your browser for download" notice and records the error inline when
++    /// the browser rejects an export download.
++    pub fn export_download_failed(&mut self, message: &str) {
++        self.portable.downloaded = false;
++        self.portable.selection.result = Some(Err(message.to_string()));
++    }
++
+     pub fn alert(&mut self, key: &str, title: &str, message: &str) {
+         self.status = message.to_string();
+         self.status_is_error = true;
+@@ -8971,7 +8978,7 @@ impl NoteCraftApp {
                  }
                  backstage::Act::ExportTelemetry(session) => {
                      if let Some(id) = session.file_name()
@@ -1560,7 +1975,7 @@ index 24b226d..22ef1b7 100644
                              .set_title(crate::tl_id!("ui.export_telemetry_zip"))
                              .set_file_name(format!("notecraft-{}-telemetry.zip", id.to_string_lossy()))
                              .save_file()
-@@ -9271,7 +9271,7 @@ impl NoteCraftApp {
+@@ -9271,7 +9278,7 @@ impl NoteCraftApp {
              return;
          }
          let Some(picked) =
@@ -1569,7 +1984,7 @@ index 24b226d..22ef1b7 100644
          else {
              return;
          };
-@@ -9380,7 +9380,7 @@ impl NoteCraftApp {
+@@ -9380,7 +9387,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_onenote_notebook_folder"), crate::browse::Want::Folder, None, Picked::Import);
              return;
          }
@@ -1578,7 +1993,7 @@ index 24b226d..22ef1b7 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9393,7 +9393,7 @@ impl NoteCraftApp {
+@@ -9393,7 +9400,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_a_file_to_import"), crate::browse::Want::File(Vec::new()), None, Picked::Import);
              return;
          }
@@ -1587,7 +2002,7 @@ index 24b226d..22ef1b7 100644
          if let Some(backup) = notecraft_import::discover::default_source() {
              dialog = dialog.set_directory(backup);
          }
-@@ -9454,7 +9454,7 @@ impl NoteCraftApp {
+@@ -9454,7 +9461,7 @@ impl NoteCraftApp {
              self.browse(crate::tl_id!("ui.choose_an_obsidian_vault_folder"), crate::browse::Want::Folder, None, Picked::ImportObsidian);
              return;
          }
@@ -1596,7 +2011,7 @@ index 24b226d..22ef1b7 100644
          let Some(source) = dialog.pick_folder() else { return };
          self.import_obsidian_source(source);
      }
-@@ -10446,7 +10446,7 @@ impl NoteCraftApp {
+@@ -10446,7 +10453,7 @@ impl NoteCraftApp {
                      self.browse(crate::tl_id!("ui.choose_a_pdf_or_office_document_to_print_out"), want, None, Picked::Printout { dir });
                      return;
                  }
@@ -1605,7 +2020,7 @@ index 24b226d..22ef1b7 100644
                      crate::tl_id!("ui.pdf_and_office_documents"),
                      &["pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "odt", "odp", "ods", "rtf"],
                  );
-@@ -10469,7 +10469,7 @@ impl NoteCraftApp {
+@@ -10469,7 +10476,7 @@ impl NoteCraftApp {
                      self.browse(title, want, None, Picked::Attach { dir });
                      return;
                  }
@@ -1614,7 +2029,7 @@ index 24b226d..22ef1b7 100644
                      crate::tl_id!("ui.choose_a_picture")
                  } else {
                      crate::tl_id!("ui.choose_a_file_to_attach")
-@@ -10704,7 +10704,7 @@ impl NoteCraftApp {
+@@ -10704,7 +10711,7 @@ impl NoteCraftApp {
                  self.status_is_error = false;
              }
              ribbon::Act::Tag(tag) => self.apply_tag(tag),
@@ -1623,7 +2038,7 @@ index 24b226d..22ef1b7 100644
              ribbon::Act::Paste => self.paste_here(),
              ribbon::Act::PastePlain => self.paste_plain(),
              ribbon::Act::PasteMerge => self.paste_merged(),
-@@ -11080,6 +11080,7 @@ impl NoteCraftApp {
+@@ -11080,6 +11087,7 @@ impl NoteCraftApp {
      /// clipper never arrived and Ctrl+V did nothing at all. The clipboard is read here
      /// directly instead.
      fn paste_here(&mut self) {
@@ -1631,7 +2046,7 @@ index 24b226d..22ef1b7 100644
          let Some(dir) = self.editor.as_ref().map(|e| e.dir.clone()) else {
              self.say(crate::tl_id!("ui.open_a_page_first"));
              return;
-@@ -14214,7 +14215,7 @@ impl NoteCraftApp {
+@@ -14214,7 +14222,7 @@ impl NoteCraftApp {
                          && !matches!(e, egui::Event::Key { key: Key::C | Key::X, modifiers, .. } if modifiers.command || modifiers.ctrl)
                  })
              });
@@ -1640,7 +2055,7 @@ index 24b226d..22ef1b7 100644
              if !(paste || all) {
                  return;
              }
-@@ -14240,10 +14241,10 @@ impl NoteCraftApp {
+@@ -14240,10 +14248,10 @@ impl NoteCraftApp {
          }
          let ours = self.words_are_ours();
          if copy && ours && !handled_page_clipboard {
@@ -1653,7 +2068,7 @@ index 24b226d..22ef1b7 100644
          }
          // A screenshot has no text for egui's text widget to consume. Route every Ctrl+V
          // through the same paste path; it reads the image clipboard exactly once. Probing
-@@ -14460,8 +14461,27 @@ impl NoteCraftApp {
+@@ -14460,8 +14468,28 @@ impl NoteCraftApp {
          self.say(crate::tl_id!("ui.paragraph_selected"));
      }
  
@@ -1668,6 +2083,7 @@ index 24b226d..22ef1b7 100644
 +        self.clipboard.set_text(text).is_ok()
 +    }
 +
++    #[cfg(test)]
      fn clipboard(&mut self, which: &str) {
 -        let Some(ed) = self.editor.as_mut() else { return };
 +        self.clipboard_with_delivery(which, false);
@@ -1682,7 +2098,7 @@ index 24b226d..22ef1b7 100644
          let cut = which == "cut" && ed.writable && !ed.locked;
          // A selection that runs across blocks is not any one block's, so it is taken from
          // the blocks themselves. Cut takes the words out and joins what is left.
-@@ -14472,9 +14492,21 @@ impl NoteCraftApp {
+@@ -14472,9 +14500,21 @@ impl NoteCraftApp {
                  return;
              }
              let Some(copied) = pageedit::copied_span(&ed.blocks, open) else { return };
@@ -1706,7 +2122,7 @@ index 24b226d..22ef1b7 100644
                  // The page before the cut is a step of its own, widths and justification with
                  // it, so Undo puts them back with the paragraphs.
                  Self::remember_step(ed);
-@@ -14506,9 +14538,21 @@ impl NoteCraftApp {
+@@ -14506,9 +14546,21 @@ impl NoteCraftApp {
              return;
          }
          let Some(copied) = ed.blocks.get(caret.block).and_then(|block| caret.copied_blocks(block)) else { return };
@@ -1730,21 +2146,43 @@ index 24b226d..22ef1b7 100644
              Self::remember_step(ed);
              let Some(caret) = ed.caret.as_mut() else { return };
              let (text, at) = pageedit::insert_at_caret(&caret.text, caret.selection, "");
-@@ -17672,9 +17716,12 @@ impl NoteCraftApp {
+@@ -17229,6 +17281,7 @@ impl NoteCraftApp {
+         let mut code = std::mem::take(&mut self.code);
+         let mut save_cols: Option<(String, String)> = None;
+         let mut save_justified: Option<(String, String)> = None;
++        let mut box_copy: Option<(String, String)> = None;
+         // A link clicked in the page this frame, followed once the page's borrow is over.
+         let mut follow: Option<String> = None;
+         // The drawing on this page is lent to the block that holds it, and written back
+@@ -17671,10 +17724,8 @@ impl NoteCraftApp {
+                             if let Some(pad) = pad.as_mut() {
                                  widen_to_groups(ui.ctx(), &ed.dir, &ed.boxes, !ink_owns_canvas && ed.caret.is_some(), pad);
                              }
-                             if let Some((html, text)) = moved.copy.take()
+-                            if let Some((html, text)) = moved.copy.take()
 -                                && self.clipboard.set_html(&html, &text).is_err()
-+                                && !self.deliver_copy(Some(&html), &text)
-                             {
-+                                #[cfg(not(target_arch = "wasm32"))]
-                                 ui.ctx().copy_text(text);
-+                                #[cfg(target_arch = "wasm32")]
-+                                self.complain("Could not copy to the clipboard.");
+-                            {
+-                                ui.ctx().copy_text(text);
++                            if let Some(copied) = moved.copy.take() {
++                                box_copy = Some(copied);
                              }
                              // The ink of a page sits over its words, anywhere on it, the
                              // way a pen on paper does. It goes on after them so a press
-@@ -17949,7 +17996,7 @@ impl NoteCraftApp {
+@@ -17902,6 +17953,14 @@ impl NoteCraftApp {
+             }
+         }
+         self.cursor = cursor;
++        if let Some((html, text)) = box_copy
++            && !self.deliver_copy(Some(&html), &text)
++        {
++            #[cfg(not(target_arch = "wasm32"))]
++            ui.ctx().copy_text(text);
++            #[cfg(target_arch = "wasm32")]
++            self.complain("Could not copy to the clipboard.");
++        }
+         if let Some((path, line)) = save_cols {
+             self.run("page.columns", &params(&[("path", &path), ("widths", &line)]));
+         }
+@@ -17949,7 +18008,7 @@ impl NoteCraftApp {
                      {
                          self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
                      } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
@@ -1753,7 +2191,7 @@ index 24b226d..22ef1b7 100644
                      {
                          self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
                      }
-@@ -21756,13 +21803,15 @@ impl NoteCraftApp {
+@@ -21756,13 +21815,15 @@ impl NoteCraftApp {
              self.dock_pending = false;
              self.toggle_dock(ctx);
          }
@@ -1774,7 +2212,7 @@ index 24b226d..22ef1b7 100644
              }
          }
          // A search result's page opened from a synced folder: its words are found once it is in.
-@@ -25223,6 +25272,149 @@ mod literal_formatting_tests {
+@@ -25223,6 +25284,173 @@ mod literal_formatting_tests {
          );
      }
  
@@ -1830,14 +2268,17 @@ index 24b226d..22ef1b7 100644
 +            html: std::sync::Arc::clone(&html),
 +            text: std::sync::Arc::clone(&text),
 +        }));
++        app.dialog = None;
 +        let ed = app.editor.as_mut().expect("editor");
 +        let source = pageedit::caret_text(&ed.blocks[0]);
 +        ed.caret = Some(pageedit::Caret { selection: (0, source.chars().count()), text: source, ..Default::default() });
 +
 +        let ctx = egui::Context::default();
-+        let _ = ctx.run_ui(egui::RawInput { events: vec![egui::Event::Copy], ..Default::default() }, |ui| {
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Copy], ..Default::default() }, |ui| {
 +            app.clipboard_keys(ui.ctx());
-+        });
++        })
++        .textures_delta
++        .clear();
 +
 +        assert!(app.pending_copy.is_none(), "copy must deliver within the same copy event");
 +        assert!(html.lock().expect("html").is_empty());
@@ -1861,20 +2302,25 @@ index 24b226d..22ef1b7 100644
 +            html: std::sync::Arc::clone(&html),
 +            text: std::sync::Arc::clone(&text),
 +        }));
++        app.dialog = None;
 +        let ed = app.editor.as_mut().expect("editor");
 +        let source = pageedit::caret_text(&ed.blocks[0]);
 +        ed.caret = Some(pageedit::Caret { selection: (0, 4), text: source, ..Default::default() });
 +
 +        let ctx = egui::Context::default();
-+        let _ = ctx.run_ui(egui::RawInput { events: vec![egui::Event::Copy], ..Default::default() }, |ui| {
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Copy], ..Default::default() }, |ui| {
 +            app.clipboard_keys(ui.ctx());
-+        });
++        })
++        .textures_delta
++        .clear();
 +        assert!(app.status_is_error);
 +        assert_ne!(app.status, crate::tl_id!("ui.copied"));
 +
-+        let _ = ctx.run_ui(egui::RawInput { events: vec![egui::Event::Cut], ..Default::default() }, |ui| {
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Cut], ..Default::default() }, |ui| {
 +            app.clipboard_keys(ui.ctx());
-+        });
++        })
++        .textures_delta
++        .clear();
 +        let ed = app.editor.as_ref().expect("editor");
 +        assert_eq!(ed.blocks, blocks, "single-block cut must not delete text when copy failed");
 +        assert!(ed.dirty_since.is_none());
@@ -1883,9 +2329,11 @@ index 24b226d..22ef1b7 100644
 +
 +        let ed = app.editor.as_mut().expect("editor");
 +        ed.across = Some(pageedit::Across { from: (0, 0), to: (1, 13) });
-+        let _ = ctx.run_ui(egui::RawInput { events: vec![egui::Event::Cut], ..Default::default() }, |ui| {
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Cut], ..Default::default() }, |ui| {
 +            app.clipboard_keys(ui.ctx());
-+        });
++        })
++        .textures_delta
++        .clear();
 +        let ed = app.editor.as_ref().expect("editor");
 +        assert_eq!(ed.blocks, blocks, "multi-block cut must not delete text when copy failed");
 +        assert!(ed.dirty_since.is_none());
@@ -1905,14 +2353,17 @@ index 24b226d..22ef1b7 100644
 +            html: std::sync::Arc::clone(&html),
 +            text: std::sync::Arc::clone(&text),
 +        }));
++        app.dialog = None;
 +        let ed = app.editor.as_mut().expect("editor");
 +        let source = pageedit::caret_text(&ed.blocks[0]);
 +        ed.caret = Some(pageedit::Caret { selection: (0, 6), text: source, ..Default::default() });
 +
 +        let ctx = egui::Context::default();
-+        let _ = ctx.run_ui(egui::RawInput { events: vec![egui::Event::Cut], ..Default::default() }, |ui| {
++        ctx.run_ui(egui::RawInput { events: vec![egui::Event::Cut], ..Default::default() }, |ui| {
 +            app.clipboard_keys(ui.ctx());
-+        });
++        })
++        .textures_delta
++        .clear();
 +
 +        assert!(app.pending_copy.is_none());
 +        assert_eq!(text.lock().expect("text").as_slice(), ["Hello "]);
@@ -1921,10 +2372,21 @@ index 24b226d..22ef1b7 100644
 +        assert_eq!(app.status, crate::tl_id!("ui.cut"));
 +    }
 +
++    #[test]
++    fn export_download_failed_clears_downloaded_flag_and_records_error() {
++        let blocks = vec![Block::Paragraph(vec![Span { text: "Export test".into(), ..Default::default() }], Vec::new())];
++        let (_temp, mut app, _path) = opened_literal_page(&blocks, notecraft_model::PageFormat::Html);
++        app.portable.downloaded = true;
++        let message = crate::portable::download_error_message("download blocked");
++        app.export_download_failed(&message);
++        assert!(!app.portable.downloaded, "failed download must clear the handed-to-browser notice");
++        assert_eq!(app.portable.selection.result, Some(Err(message)));
++    }
++
      #[test]
      fn editor_review_fixes_unchanged_link_label_ending_in_backslash() {
          let words = r"C:\Temp\";
-@@ -27521,3 +27713,24 @@ impl NoteCraftApp {
+@@ -27521,3 +27749,24 @@ impl NoteCraftApp {
          Value::Null
      }
  }

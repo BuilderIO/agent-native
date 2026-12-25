@@ -410,7 +410,7 @@ new file mode 100644
 index 0000000..09d8a88
 --- /dev/null
 +++ b/crates/ui-egui/src/app/broken_links.rs
-@@ -0,0 +1,196 @@
+@@ -0,0 +1,214 @@
 +//! Right-side Broken links panel: lists unresolved local link targets across open notebooks
 +//! (or the current search scope) without creating any new pages.
 +
@@ -467,6 +467,7 @@ index 0000000..09d8a88
 +        self.broken_links.scope_label = label;
 +        self.broken_links.scope_dir = dir;
 +        self.broken_links.scan = None;
++        self.prefer_navigation = false;
 +        self.broken_links.open = true;
 +    }
 +
@@ -605,5 +606,22 @@ index 0000000..09d8a88
 +                }
 +            }
 +        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn open_broken_links_for_scope_clears_prefer_navigation() {
++        let temp = notecraft_store::testing::TempDir::new("broken-links-narrow-window");
++        let settings = notecraft_store::Settings::at(temp.path().join("settings.toml"));
++        let session = notecraft_engine::Session::new(temp.path(), settings).expect("session");
++        let mut app = NoteCraftApp::new(session);
++        app.prefer_navigation = true;
++        app.open_broken_links_for_scope();
++        assert!(!app.prefer_navigation, "opening Broken links in a narrow window must clear prefer_navigation");
++        assert!(app.broken_links.open);
 +    }
 +}

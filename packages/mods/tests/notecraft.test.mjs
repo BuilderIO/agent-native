@@ -73,6 +73,24 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
     exportDiff,
     /fn notebook_written_by_0_0_34_opens_and_exports_with_all_its_text/,
   );
+  assert.match(
+    exportDiff,
+    /fn virtual_fs_exports_page_with_picture_and_path_based_notecraft_link/,
+  );
+
+  const linksDiff = patchSection(patch, "crates/store/src/links.rs");
+  assert.ok(
+    linksDiff,
+    "001-web-build.patch must patch crates/store/src/links.rs",
+  );
+  assert.match(
+    linksDiff,
+    /\+            if std::fs::metadata\(&full\)\.is_ok_and\(\|m\| m\.is_dir\(\)\)/,
+  );
+  assert.match(
+    linksDiff,
+    /\+            if std::fs::metadata\(&full\)\.is_ok_and\(\|m\| m\.is_file\(\)\)/,
+  );
 
   const playgroundDiff = patchSection(patch, "crates/model/src/playground.rs");
   assert.ok(
@@ -104,11 +122,17 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
     webMainDiff,
     /notecraft_ui_egui::portable::download_error_message/,
   );
+  assert.match(webMainDiff, /self\.app\.export_download_failed\(&message\)/);
 
   const appDiff = patchSection(patch, "crates/ui-egui/src/app.rs");
   assert.ok(
     appDiff,
     "001-web-build.patch must patch crates/ui-egui/src/app.rs",
+  );
+  assert.match(appDiff, /pub fn export_download_failed\(/);
+  assert.match(
+    appDiff,
+    /fn export_download_failed_clears_downloaded_flag_and_records_error/,
   );
   assert.match(appDiff, /fn deliver_copy\(/);
   assert.match(appDiff, /fn clipboard_now\(/);
@@ -242,6 +266,15 @@ test("NoteCraft mods apply and reverse cleanly in either order on 0.0.42", (t) =
     execFileSync("git", ["apply", "--no-index", ...flags, "-"], { cwd, input });
   const backlinks = storeLibHunk("notecraft-show-backlinks");
   const broken = storeLibHunk("notecraft-find-broken-links");
+  const brokenFull = readFileSync(
+    "../../mods/notecraft/notecraft-find-broken-links/changes.patch",
+    "utf8",
+  );
+  assert.match(brokenFull, /\+        self\.prefer_navigation = false;/);
+  assert.match(
+    brokenFull,
+    /fn open_broken_links_for_scope_clears_prefer_navigation/,
+  );
 
   for (const [first, second] of [
     [backlinks, broken],
