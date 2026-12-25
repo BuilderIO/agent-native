@@ -46,7 +46,7 @@ export const memos: AppGuide = {
     ],
   },
   headline: "How does Memos feel next to Apple Notes?",
-  body: "Apple Notes groups notes in folders. **Memos lets you use several tags on one note.** A recipe tagged #dinner and #vegetarian belongs in both searches.",
+  body: "**Memos sorts with tags instead of folders.** Apple Notes has both. In Memos, your notes run in one stream, and a recipe tagged #dinner and #vegetarian turns up under either tag.",
   result:
     "Add a word with a # in front, and Memos turns it into a tag in the sidebar.",
   snag: "If your notes are long documents that you return to and rework, the Memos stream can feel like a pile.",
@@ -88,6 +88,59 @@ export const memos: AppGuide = {
   feedback:
     "Memos’ public list of bug reports is never scored, because people go there when something breaks.",
   original: "apple-notes",
+  stories: [
+    {
+      kind: "story",
+      id: "find-a-note",
+      heading: "Is Memos good for finding an old note?",
+      blocks: [
+        {
+          text: [
+            "**Yes, if you remember to tag things.** One note can carry several tags, so you can search for an ingredient within #dinner. Apple Notes has tags too, so this alone isn’t a reason to switch.",
+          ],
+        },
+        {
+          text: [
+            "Memos suits short notes you look up now and then. If you return to the same long documents and rework them, a stream of notes can feel like a pile, and Apple Notes’ folders are easier to live with.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "share-a-list",
+      heading: "Can you share a list with your family?",
+      blocks: [
+        {
+          text: [
+            "**Keep that one in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items, which defeats the point of a shopping list.",
+          ],
+        },
+        {
+          text: [
+            "Sharing a note to read is a better fit. You can make a link that stops working after a day, a week or a month.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "look-after-memos",
+      heading: "How much work is it to run Memos?",
+      blocks: [
+        {
+          text: [
+            "**More than Apple Notes, which asks nothing of you.** You need a computer that stays on, and your phone can’t reach your notes when it’s off. Back up the database and attachments before each update, because the export leaves out accounts and settings. One person couldn’t open Memos after skipping a version it required.",
+          ],
+        },
+        {
+          text: [
+            "The Agent-Native version avoids the setup, but it keeps your notes on one Mac.",
+          ],
+        },
+      ],
+    },
+  ],
   studies: {},
   questions: [
     [

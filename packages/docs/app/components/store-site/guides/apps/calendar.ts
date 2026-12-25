@@ -60,7 +60,7 @@ export const calendar: AppGuide = {
       kind: "images",
       id: "bookings",
       heading: "Do I need another app to let people book me?",
-      body: "Maybe not. A free personal Google account can make one booking page: you set your hours, share the link and people choose a time. **Some paid plans add the extras.** With those plans, you can check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe. Agent-Native Calendar lists bookable hours for guests, though we haven’t tested its booking page.",
+      body: "**Probably not, because Google Calendar already does it.** A free personal account can make one booking page: you set your hours, share the link and people choose a time. Agent-Native Calendar lists bookable hours for guests too, but we haven’t tested its booking page, so don’t send clients there first.\n\n**You’d pay Google for the extras.** Some paid plans check several calendars at once, so a dentist appointment on your personal one blocks a work call. They can also remind guests by email, and some take payment through Stripe.",
       images: [
         {
           label: "Google Calendar, on a paid plan",

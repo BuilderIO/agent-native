@@ -200,7 +200,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "You can both edit a file, but you may have to put the changes together yourself.",
+            "**Syncthing is a poor choice for working on one document together.** You can both edit a file, but you may have to put the changes together yourself.",
           ],
         },
         {
@@ -222,7 +222,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "Syncthing’s versioning guide says a device can save an older copy when it receives a change from another device. **Turn on versioning before you need it.** It’s off by default, and you choose it separately for each folder on each device.",
+            "**Only if you turned on versioning beforehand.** Syncthing’s versioning guide says a device can save an older copy when it receives a change from another device. It’s off by default, and you choose it separately for each folder on each device.",
           ],
         },
         {
@@ -244,7 +244,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Syncthing’s guide to folder types describes a **receive-only folder**. It gets changes from other devices without sending its own edits back.",
+            "**Yes, which is useful for a copy nobody should change.** Syncthing’s guide to folder types describes a receive-only folder. It gets changes from other devices without sending its own edits back.",
           ],
         },
         {

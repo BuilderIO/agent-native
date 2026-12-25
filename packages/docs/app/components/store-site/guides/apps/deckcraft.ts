@@ -28,7 +28,7 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
   verdict: {
     intro:
-      "Writing a talk in DeckCraft for Mac feels familiar from the first slide. Giving it takes more preparation, especially if you’re playing video or sharing your screen.",
+      "**DeckCraft for Mac suits a talk you write and present yourself.** If a colleague sends you slides to update, the biggest risk may be a chart that still looks finished. DeckCraft’s own tests show that editing it can remove the Excel workbook behind it.",
     good: [
       "**Everyday edits take little searching.** In the Mac app, you can edit headings in place and rearrange slides in the sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
@@ -41,10 +41,10 @@ export const deckcraft: AppGuide = {
     ],
   },
   headline: "What is DeckCraft like if you know PowerPoint?",
-  body: "**Editing a talk feels familiar if you know PowerPoint.** The bigger differences show up when you present it.",
+  body: "**You can work on the whole talk or one slide at a time.** In DeckCraft for Mac, use the slide sorter to put the argument in order, then click a heading on a slide to rewrite it.",
   result:
-    "Most decks also survive the trip. Of the 19 PowerPoint files we tried in the web edition, 12 looked right in DeckCraft, and all 19 reopened in PowerPoint with our edit in place.",
-  snag: "In DeckCraft for Mac, press Save often. It can recover work after a crash, but it doesn’t save as you go.",
+    "When you’re cutting a talk for time, you can hide a slide without deleting it. Keep the longer explanation in the notes below the slide.",
+  snag: "Check an imported deck in the edition you’ll present from. In the web edition, only 12 of 19 decks looked right on the slides we checked, even though all 19 reopened in PowerPoint with our edit intact.",
   comparison: "Features",
   tradeoff:
     "DeckCraft for Mac has slide layouts, tables, charts and comments. **Rehearse any slide that builds up one step at a time.** DeckCraft’s documentation lists only some of PowerPoint’s animation effects.",
@@ -53,7 +53,7 @@ export const deckcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Work on a copy, and keep the original until the recipient confirms the numbers still edit.",
+        "Before you send the deck back, make sure the next person can still edit the chart data. Keep the original until they confirm.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -89,7 +89,7 @@ export const deckcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Choose DeckCraft if you write and give your own talks** and can rehearse on the computer you’ll use. Keep PowerPoint for talks that depend on video or complex animations. If your slides use a company font, use DeckCraft’s desktop app with that font installed.",
+    "**Choose DeckCraft if you write your own talks** and can rehearse on the computer you’ll use. For a company typeface, use the desktop app with the font installed.\n\n**Keep PowerPoint for video, complex animations or charts a colleague needs to update.** A rehearsal can tell you whether the video plays. It won’t tell you whether the spreadsheet behind a chart is still there.",
   feedback:
     "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks.",
   method: [
@@ -203,7 +203,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
       heading: "Can I copy and paste text, pictures and shapes in DeckCraft?",
-      body: "Text should paste with Ctrl+V or Cmd+V. In version 0.20, the Paste button and right-click Paste don’t bring in what you copied from another app, and can erase text you had selected. If that happens, press Undo. **Pictures are less certain**: a report of copied images not arriving, on several systems, is still open, so use the Picture button if yours doesn’t. Slides and shapes can’t be copied between two DeckCraft windows. We haven’t tested pasting from other apps ourselves.",
+      body: "**Use the keyboard, and don’t trust the Paste button.** In version 0.20, the Paste button and right-click Paste don’t bring in what you copied from another app, and can erase text you had selected. Text should paste with Ctrl+V or Cmd+V. If something disappears, press Undo.\n\n**Building a talk from old decks is slow.** Slides and shapes can’t be copied between two DeckCraft windows. A report of copied pictures not arriving, on several systems, is still open too, so use the Picture button if yours doesn’t. We haven’t tested pasting from other apps ourselves.",
       images: [
         {
           label: "PowerPoint’s Home tab",

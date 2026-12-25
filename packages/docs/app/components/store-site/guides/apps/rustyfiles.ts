@@ -143,12 +143,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Turn on the second pane and the window splits into two folders, each with its own place. Drag a file across, or send it to the other side from the menu. Copy the wrong thing and Undo takes it back.",
-          ],
-        },
-        {
-          text: [
-            "What works well: **You can see where a file is going before you move it.**",
+            "**Yes, and it’s the best reason to add it to a Mac.** Turn on the second pane and you can see where a file is going before you move it, without lining up two Finder windows. Drag it across, or send it to the other side from the menu. If you copy the wrong thing, Undo takes it back.",
           ],
         },
       ],
@@ -173,17 +168,12 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Double-click a ZIP and look around. RustyFiles’ public code shows it can also copy out a single file.",
+            "**Yes, so you can check a big download before you unpack it.** Double-click a ZIP and look around as if it were a folder. RustyFiles’ public code shows it can also copy out a single file.",
           ],
         },
         {
           text: [
-            "What works well: You can browse a big download without making a second copy of everything inside.",
-          ],
-        },
-        {
-          text: [
-            "What doesn’t: **A ZIP made in RustyFiles on our Mac left out a linked file.** A program in the same ZIP wouldn’t run after unpacking. Check any app or code project before you hand it off.",
+            "**Don’t use it to pack up an app or a code project.** A ZIP we made in RustyFiles on our Mac left out a linked file, and a program inside wouldn’t run after unpacking. Whatever you use, unpack a copy and run it before you hand it off.",
           ],
         },
       ],
@@ -208,16 +198,13 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Replace a word, add a number, change the case or put something in front of every name. New names appear beside the old ones as you type.",
+            "**Yes, and it’s hard to get wrong.** New names appear beside the old ones as you type, and one undo puts them all back. You can replace a word, add a number, change the case or put something in front of every name.",
           ],
         },
         {
           text: [
-            "What works well: **You see every new name before you commit, and one undo puts them all back.**",
+            "It works in one folder at a time, so a shoot spread over several folders takes several rounds.",
           ],
-        },
-        {
-          text: ["What doesn’t: Names change in only one folder at a time."],
         },
       ],
       credit: ["Photographs: NASA"],
@@ -241,17 +228,12 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "Yes. Choose a folder and RustyFiles draws its contents as blocks. Bigger blocks take up more space.",
+            "**Yes, for finding one big folder quickly.** RustyFiles draws a folder’s contents as blocks, and the biggest block takes up the most space.",
           ],
         },
         {
           text: [
-            "What works well: **The biggest folder is the first thing you see.**",
-          ],
-        },
-        {
-          text: [
-            "What doesn’t: RustyFiles’ public code shows it skips folders it can’t open. Check the count of skipped folders before trusting the total.",
+            "**Don’t trust the total straight away.** RustyFiles’ public code shows it skips folders it can’t open, so check the count of skipped folders before you decide what to delete.",
           ],
         },
       ],

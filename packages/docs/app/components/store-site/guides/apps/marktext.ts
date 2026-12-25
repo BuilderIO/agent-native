@@ -98,7 +98,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "tables-in-marktext",
       heading: "Can MarkText edit tables without the symbols?",
-      body: "Yes. **You pick how many rows and columns you want, then type in the cells.** The Tab key moves you along, and you can add rows later. Its guide says you can also drag rows and columns into a new order. Pasting is weaker. When we pasted two rows of plain text with tabs between the values, everything landed in one cell. Typora’s table guide also shows how to pick a size and type in the cells.",
+      body: "**Yes for tables you make yourself, less so for ones you paste.** Pick how many rows and columns you want, then type in the cells. The Tab key moves you along, and its guide says you can drag rows and columns into a new order. When we pasted two rows of plain text with tabs between the values, everything landed in one cell. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
       images: [
         {
           label: "Typora, a table of prints",
@@ -138,7 +138,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "Yes to both. **MarkText’s export guide lists three styles for PDFs and web pages.** Its settings guide explains how to turn on the menu for Pandoc, the free helper you need for Word documents. Check the pictures before you put a web page online. One we exported linked to a picture on our own computer. MarkText’s guide shows how to set the paper size, margins, header and footer. Its request for page numbers is still open. Typora’s export guide shows how to add them. We didn’t try Word files. Typora’s guide says it needs Pandoc for those too.",
+      body: "**A PDF is easy. Word takes some setup.** MarkText’s export guide lists three styles for PDFs and web pages, and shows how to set the paper size, margins, header and footer. For Word documents, both MarkText and Typora need a free helper called Pandoc. We didn’t try Word files.\n\n**Typora is better for anything with page numbers.** Its export guide shows how to add them, while MarkText’s request for them is still open. Check the pictures before you put a web page online, because one we exported linked to a picture on our own computer.",
       images: [],
       credit: [
         {

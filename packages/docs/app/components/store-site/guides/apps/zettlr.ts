@@ -104,7 +104,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "citations-in-zettlr",
       heading: "Does Zettlr work with Zotero?",
-      body: "Yes. **Zettlr’s guide shows how to save your Zotero library to a file and get suggestions as you type.** Zettlr lists the books you’ve cited beside your page. Its guide says the finished list appears when you export. A free Zotero add-on, Better BibTeX, can keep that file up to date if you choose “Keep updated” when you save it. Type @ and part of a name to bring up a book, then press Tab to add it. We tried that on Linux with a small file of books, not with Zotero itself. While you write, citations always look the same. Zettlr’s guide says the style your school or journal wants is applied when you export. Typora has no Zotero link of its own. People have made add-ons for that, which we haven’t tried.",
+      body: "**Yes, and it’s a strong reason to choose Zettlr for a thesis.** Type @ and part of a name to bring up a book, then press Tab to add it. The books you’ve cited are listed beside your page, and Zettlr’s guide says the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”. We tried the suggestions on Linux with a small file of books, not with Zotero itself. While you write, citations always look the same, so export a page early to check the style.",
       images: [
         {
           label: "Zettlr on Linux, two books cited in a chapter",
@@ -127,7 +127,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "Yes. **Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document.** You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. People have asked for this in Typora, and the request is still open.",
+      body: "**Yes, and Typora has nothing like it.** Turn a folder into a project, choose the files and their order, and Zettlr exports them as one document. You can keep notes and drafts in the same folder and leave them out. If you add or rename a chapter later, you have to update the list yourself. People have asked for this in Typora, and the request is still open.",
       images: [
         {
           label: "A chapter open in Preview in Zettlr 4.11.1 on Linux",
@@ -148,7 +148,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "notes-in-zettlr",
       heading: "Can I link and search my notes in Zettlr?",
-      body: "Yes. **One search covers a whole folder and shows the words around each match.** Typora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]]. Its guide also describes a map of how notes connect, in the window called More statistics. Check those links when you export, though. Zettlr’s code shows that its default settings remove them completely, so a sentence that uses a note’s name can end up with a gap. The import and export settings also have a choice called “Unlink internal links”. The code says it removes only the brackets, but we haven’t tried it. Zettlr’s guide explains how to open an Obsidian folder. Close a file in Zettlr before you change it anywhere else. When we changed an open file in another program on Linux, its tab showed the new title but the page kept the old text until we opened it again. One person says Zettlr is “always crashing” when that happens.",
+      body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match. Typora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], and its guide describes a map of how notes connect. The guide also explains how to open an Obsidian folder.\n\n**Check linked names when you export.** Zettlr’s code shows that its default settings remove them completely, so a sentence that uses a note’s name can end up with a gap. A choice called “Unlink internal links” removes only the brackets, according to the code. We haven’t tried it.\n\n**Close a file before you change it anywhere else.** When we changed an open file in another program on Linux, the page kept the old text until we opened it again. One person says Zettlr is “always crashing” when that happens.",
       images: [
         {
           label: "Zettlr, one search across four chapters",

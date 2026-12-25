@@ -77,7 +77,7 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "funnels",
       heading: "Can PostHog show me where people give up?",
-      body: "**A funnel shows where people drop off**, such as moving from product view to cart to checkout, with session recordings linked directly to the users who left.\n\nWhen rebuilding an Amplitude funnel, check date windows: PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts Saturday drops out of a chart ending Friday unless you extend the range.",
+      body: "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. That saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday. Check the date range before anyone reports a fall in signups.",
       images: [
         {
           label: "Amplitude",
@@ -98,7 +98,7 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "session-replay",
       heading: "Can PostHog show me what went wrong?",
-      body: "**A recording shows what happened between two events**, pairing playback with a timed event list.\n\nBoth tools mask form inputs by default, while other text on the page can still appear. Inspect a test recording with made-up data before enabling replay for customers.",
+      body: "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear. Try it on a test page with made-up data first.",
       images: [
         {
           label: "Amplitude",
@@ -122,7 +122,7 @@ export const posthog: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Use a feature flag to show a change to just some visitors.** ",
+            "**Yes, and PostHog’s free plan is the easier place to start.** A feature flag shows a change to just some visitors, and ",
             {
               text: "PostHog’s experiment guide",
               href: "https://posthog.com/docs/experiments/analyzing-results",

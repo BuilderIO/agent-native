@@ -101,6 +101,23 @@ export const materialcraft: AppGuide = {
       ],
       credit: [],
     },
+    {
+      kind: "story",
+      id: "share-a-material",
+      heading: "Can someone else adjust your material later?",
+      blocks: [
+        {
+          text: [
+            "**Only if they use MaterialCraft too.** You can turn settings into sliders, and anyone can open your project in a browser without an account. That works well for a small team that agrees on one app.",
+          ],
+        },
+        {
+          text: [
+            "It won’t reach people working in Painter or a game engine. Designer’s SBSAR files carry the sliders into those apps, and MaterialCraft can’t make one. They’d get finished images, so every change comes back to you.",
+          ],
+        },
+      ],
+    },
   ],
   takeaway:
     "**Switch if you make your own materials and only need the finished images.** MaterialCraft suits game projects, 3D scenes and anyone learning how materials are built. If you already have Designer projects, open copies of the ones you care about most before you cancel anything.\n\n**Stay with Designer if other people adjust your materials.** The same goes if you sell them, or if a deadline depends on a detailed one. When MaterialCraft stops on a block, you’ll have to simplify it or make the material smaller, and even that doesn’t always help.",

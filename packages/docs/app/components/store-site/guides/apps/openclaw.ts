@@ -118,7 +118,7 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "It can, according to its documentation. One example compares the cost of visiting two cities, then tracks the fares. **If you need to present your research**, Manus’s guide shows how to edit slides in the app.",
+            "**It can gather the facts, but Manus is better for presenting them.** One example in OpenClaw’s documentation compares the cost of visiting two cities, then tracks the fares. Manus’s guide shows how to edit slides in the app, and we couldn’t find an editor like that in OpenClaw’s guide.",
           ],
         },
         {
@@ -250,7 +250,7 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "Skills store reusable task instructions in SKILL.md, a format both makers document. Simple instructions carry over, while skills calling Manus-only tools need editing.",
+            "**Yes, if you’re happy to edit a text file.** OpenClaw keeps reusable instructions in a file called SKILL.md, a format Manus documents too. Simple ones carry over between the two, while skills that call Manus-only tools need editing.",
           ],
         },
         {
@@ -266,7 +266,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "Skills are plain SKILL.md text files you can inspect and edit directly.",
+            "With Manus, you can also build one by describing it, which is easier if you’ve never written instructions like these.",
           ],
         },
         {
