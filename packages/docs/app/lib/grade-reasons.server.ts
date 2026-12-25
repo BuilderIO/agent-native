@@ -1239,8 +1239,9 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed Lightroom Classic and RawTherapee.",
-        status: "Not tested",
+        sentence:
+          "We couldn’t finish a fair speed test of Lightroom Classic and RawTherapee.",
+        status: "Not graded",
       },
     },
     LightCraft: {
