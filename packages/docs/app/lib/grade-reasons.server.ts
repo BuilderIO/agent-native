@@ -1264,8 +1264,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We added darktable on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
+          "We couldn’t grade darktable’s speed because we couldn’t rule out that our own checks slowed it down.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
