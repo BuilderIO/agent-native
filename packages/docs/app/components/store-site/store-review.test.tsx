@@ -189,6 +189,7 @@ it.each(reviews)(
     );
     const quotes = highlightsFor(review.id);
     expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
+    // oracle-change: The “In their words” heading is gone, so there is nothing left to count.
     expect(prose).not.toContain("**");
     for (const { text, url } of quotes) {
       expect(prose).toContain(text);
