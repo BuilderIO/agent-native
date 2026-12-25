@@ -364,6 +364,106 @@ describe("History before snapshot adoption", () => {
     }
   }
 
+  it("ignores the recovered draft when undoing a later change", async () => {
+    const { default: undo } = await import("./undo-document-change.js");
+    const { recordDocumentHistoryTransition } =
+      await import("../server/lib/document-history.js");
+    const documentId = DOCUMENT_ID;
+    const input = await outsideEdit(await typeInEditor(UNSAVED));
+    const before = { title: "Page", content: "Outside edit." };
+    const after = { title: "Page", content: "Later change." };
+    await getDb()
+      .insert(schema.documentVersions)
+      .values({
+        ...before,
+        id: crypto.randomUUID(),
+        documentId,
+        ownerEmail: OWNER,
+        checkpointKind: "after",
+        createdAt: "2020-01-01T00:00:00.000Z",
+      });
+    expect((await adopt(input)).status).toBe("adopted");
+
+    // A later edit with no separate before checkpoint looks back to the last saved state.
+    await getDb()
+      .update(schema.documents)
+      .set(after)
+      .where(eq(schema.documents.id, documentId));
+    const { groupId } = await recordDocumentHistoryTransition({
+      db: getDb(),
+      ownerEmail: OWNER,
+      documentId,
+      before,
+      after,
+      cause: { operation: "update-document", skipBeforeCheckpoint: true },
+      now: new Date().toISOString(),
+    });
+    const result = await runWithRequestContext({ userEmail: OWNER }, () =>
+      undo.run(
+        { documentId, groupId, idempotencyKey: crypto.randomUUID() },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(result.outcome).toBe("undone");
+    expect((await savedPage()).content).toBe(before.content);
+  });
+
+  it.each(["proposal", "saved page", "recent History"])(
+    "keeps a lossy copy even if the words match the %s",
+    async (source) => {
+      const live = await unsupportedBlock(UNSAVED);
+      if (source === "recent History") await checkpoint(UNSAVED);
+      const input = await outsideEdit(
+        live,
+        source === "saved page" ? UNSAVED : "Outside edit.",
+        source === "proposal" ? UNSAVED : "Changed block.",
+      );
+      expect((await adopt(input)).status).toBe("adopted");
+      await recoverBackup();
+    },
+  );
+
+  it("accepts unchanged unreadable XML without a recovery entry", async () => {
+    const live = await unsupportedBlock();
+    const proposal = new Y.Doc();
+    try {
+      Y.applyUpdate(proposal, live);
+      const fragment = proposal.getXmlFragment("default");
+      fragment.delete(0, 1);
+      fragment.insert(0, [new Y.XmlElement("unsupportedBlock")]);
+      const result = await adopt({
+        revision: await currentRevision(),
+        adoptionUpdateBase64: uint8ArrayToBase64(
+          Y.encodeStateAsUpdate(proposal),
+        ),
+      });
+      expect(result.status).toBe("adopted");
+      expect(await versions()).toEqual([]);
+    } finally {
+      proposal.destroy();
+    }
+  });
+
+  it.each(["ECONNREFUSED", "CONNECT_TIMEOUT"])(
+    "logs only the driver code for a failed History insert (%s)",
+    async (code) => {
+      const input = await outsideEdit(await typeInEditor(UNSAVED));
+      const log = vi.spyOn(console, "error");
+      const insert = vi.spyOn(getDb(), "insert").mockImplementationOnce(() => {
+        throw Object.assign(new Error(UNSAVED), { cause: { code } });
+      });
+      try {
+        await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
+        expect(log.mock.calls).toEqual([
+          [`[content-adopt-snapshot] History backup failed (${code})`],
+        ]);
+      } finally {
+        insert.mockRestore();
+        log.mockRestore();
+      }
+    },
+  );
+
   it("restores the words from a block the editor schema cannot read", async () => {
     const live = await unsupportedBlock(UNSAVED);
     const result = await adopt(await outsideEdit(live));
@@ -414,6 +514,7 @@ describe("History before snapshot adoption", () => {
       { userEmail: OWNER },
       () => open.run({ documentId, versionId }),
     );
+    expect(opened.checkpointKind).toBe("recovery");
     expect(opened.content).toBe(UNSAVED);
     await restore(versionId);
     expect((await savedPage()).content).toBe(UNSAVED);

@@ -22,18 +22,20 @@ import { resolveDocumentAccess } from "./_document-access.js";
 
 // Materialization can discard nodes the schema rejects. Work on a copy
 // and keep the original text as a fallback for older editor schemas.
-function snapshotBody(state: Uint8Array): string | null {
+function snapshotBody(state: Uint8Array) {
   const doc = new Y.Doc();
   try {
     Y.applyUpdate(doc, state);
-    const text = extractTextFromYXml(doc.getXmlFragment("default"));
+    const fragment = doc.getXmlFragment("default");
+    const text = extractTextFromYXml(fragment);
+    const xml = fragment.toString();
     const live = materializeLiveBody(doc);
-    if (live.kind === "uninitialized") return "";
-    if (live.kind === "lossy") return text.trim() ? text : null;
+    if (live.kind === "uninitialized") return { content: "" };
+    if (live.kind === "lossy") return { content: text, lossyXml: xml };
     const blank = live.root.content.content.every(
       (block) => block.type.name === "paragraph" && block.childCount === 0,
     );
-    return blank ? "" : live.markdown;
+    return { content: blank ? "" : live.markdown };
   } finally {
     doc.destroy();
   }
@@ -48,7 +50,7 @@ function historyFailureKind(error: unknown): string {
     cause?: { code?: unknown };
   } | null;
   const code = dbError?.cause?.code ?? dbError?.code;
-  if (typeof code === "string" && /^[0-9A-Z]{5}$/.test(code)) return code;
+  if (typeof code === "string" && /^[A-Z0-9_]{5,40}$/.test(code)) return code;
   return error instanceof Error ? error.constructor.name : "UnknownError";
 }
 
@@ -59,26 +61,33 @@ async function preserveLiveTextBeforeAdopt(
   currentState: Uint8Array,
   proposal: Uint8Array,
 ) {
-  const content = snapshotBody(currentState);
-  if (content === null) throw new UnreadableLiveBodyError();
-  if (!content.trim() || content === snapshotBody(proposal)) return;
+  const { content, lossyXml } = snapshotBody(currentState);
+  if (lossyXml !== undefined) {
+    // Matching words alone cannot account for blocks the schema discarded.
+    if (lossyXml === snapshotBody(proposal).lossyXml) return;
+    if (!content.trim()) throw new UnreadableLiveBodyError();
+  } else if (!content.trim() || content === snapshotBody(proposal).content)
+    return;
   const canonical = canonicalizeNfm(content);
-  if (canonical === canonicalizeNfm(page.content ?? "")) return;
 
   const db = getDb();
   const versions = schema.documentVersions;
-  const recent = await db
-    .select({ content: versions.content })
-    .from(versions)
-    .where(
-      and(
-        eq(versions.ownerEmail, page.ownerEmail),
-        eq(versions.documentId, documentId),
-      ),
-    )
-    .orderBy(desc(versions.createdAt), desc(versions.id))
-    .limit(4);
-  if (recent.some((row) => canonicalizeNfm(row.content) === canonical)) return;
+  if (lossyXml === undefined) {
+    if (canonical === canonicalizeNfm(page.content ?? "")) return;
+    const recent = await db
+      .select({ content: versions.content })
+      .from(versions)
+      .where(
+        and(
+          eq(versions.ownerEmail, page.ownerEmail),
+          eq(versions.documentId, documentId),
+        ),
+      )
+      .orderBy(desc(versions.createdAt), desc(versions.id))
+      .limit(4);
+    if (recent.some((row) => canonicalizeNfm(row.content) === canonical))
+      return;
+  }
 
   // The doc lock is per process. Two servers can race before either
   // commits the proposal, so use the same checkpoint id on both.
@@ -100,7 +109,7 @@ async function preserveLiveTextBeforeAdopt(
       actorKind: "system",
       origin: "collab",
       operation: "collab-before-adopt",
-      checkpointKind: "before",
+      checkpointKind: "recovery",
       createdAt: now,
       updatedAt: now,
     })
