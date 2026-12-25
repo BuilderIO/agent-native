@@ -2,6 +2,7 @@ import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   effectcraftIntro,
   excalidrawPlan,
+  graphvizEdit,
   hyperframesFilm,
   solidcraftPlate,
   squooshColors,
@@ -55,6 +56,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "FilmCraft editor: dragging the playhead turns the ocean sunset in the Program monitor into an aurora, then back to the sunset.",
   },
+  graphviz: graphvizEdit,
   hyperframes: hyperframesFilm,
   lightcraft: {
     src: "/store-preview/apps/lightcraft-clip.mp4?v=de748f05ca",

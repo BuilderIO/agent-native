@@ -1,4 +1,4 @@
-import { clipSlide, excalidrawPlan } from "../clips";
+import { clipSlide, excalidrawPlan, graphvizEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -198,6 +198,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
       intro:
         "Graphviz Online is a free page that turns a list of connections into a finished map.",
       slides: [
+        clipSlide(graphvizEdit),
         {
           src: "/store-preview/guides/omnigraffle-alternatives/circle-graphviz.webp",
           alt: "Eighteen airports placed in a circle in Graphviz Online, with lines for the airline routes between them",

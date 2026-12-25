@@ -1063,6 +1063,31 @@ credits.set("/store-preview/apps/dbeaver.webp?v=0d06dbc19cd9", {
   suffix: ", MIT",
 });
 
+for (const file of [
+  "/store-preview/apps/graphviz-clip.mp4",
+  "/store-preview/apps/graphviz-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded on ",
+    maker: "Graphviz Online",
+    href: "https://dreampuf.github.io/GraphvizOnline/",
+    suffix:
+      " (BSD 3-Clause), using its built-in cluster sample from Graphviz (Eclipse Public License).",
+  });
+}
+for (const file of [
+  "/store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4",
+  "/store-preview/guides/filmcraft/filmcraft-desktop-clip.webp",
+]) {
+  credits.set(file, {
+    prefix:
+      "Recorded in the FilmCraft 0.21.1 Mac app using its built-in Demo Project (by the ",
+    maker: "FilmCraft contributors",
+    href: "https://github.com/storytold/filmcraft",
+    suffix: ", MIT or Apache-2.0).",
+  });
+}
+
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
   credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));

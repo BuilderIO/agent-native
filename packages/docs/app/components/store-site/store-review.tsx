@@ -53,9 +53,9 @@ const words = {
   verdict: "Would we switch?", // i18n-ignore: English review routes only.
 };
 
-// Reviews don't link to the app page, which credits every clip. These two show
+// Reviews don't link to the app page, which credits every clip. These show
 // their opening clip's credit further down, under a picture or another clip.
-const creditedBelow = new Set(["lightcraft", "vectorcraft"]);
+const creditedBelow = new Set(["graphviz", "lightcraft", "vectorcraft"]);
 
 export function StoreReview({
   review,

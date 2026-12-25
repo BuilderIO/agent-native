@@ -146,7 +146,8 @@ it("lists the credits its pictures need under the reviews, by app", () => {
   }
   expect(text("LibreCAD")).toContain("floorplan-suite contributors");
   expect(text("DBeaver")).toContain("Postgres Professional");
-  expect(text("Graphviz Online")).toContain("Postgres Professional");
+  // oracle-change: Graphviz Online's card plays a clip of its own sample diagram.
+  expect(text("Graphviz Online")).toContain("Eclipse Public License");
   expect(text("Immich")).toContain(
     "Our own test server; some dates are made up.",
   );

@@ -1,3 +1,4 @@
+import { clipSlide, filmcraftDesktop } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -424,18 +425,9 @@ export const capcutAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft uses panels much like Premiere Pro’s. Get installs the web edition. The pictures here show FilmCraft 0.21.1 for Mac.",
+        "FilmCraft uses panels much like Premiere Pro’s. Get installs the web edition. The clip and pictures here show FilmCraft 0.21.1 for Mac.",
       slides: [
-        {
-          src: "/store-preview/guides/capcut/main-filmcraft.webp",
-          alt: "FilmCraft open with the Arctic Norway travel film",
-          caption: "FilmCraft for Mac.",
-          credit: {
-            text: "Footage by anotherview, CC BY 3.0",
-            href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
-            license: "https://creativecommons.org/licenses/by/3.0/",
-          },
-        },
+        clipSlide(filmcraftDesktop),
         {
           src: "/store-preview/guides/capcut/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",
@@ -560,7 +552,7 @@ export const capcutAlternatives: AlternativesGuide = {
       text: "Scripts trimmed, color corrected and titled the clips for this comparison.",
     },
     {
-      text: "FilmCraft pictures: FilmCraft for Mac.",
+      text: "FilmCraft clip and pictures: FilmCraft for Mac.",
     },
   ],
 };

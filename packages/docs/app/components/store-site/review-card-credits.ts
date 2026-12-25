@@ -76,15 +76,6 @@ export const reviewCardCredits: Partial<
       },
     ],
   },
-  "/store-preview/guides/graphviz-review/circle-graphviz.webp": {
-    credits: [
-      {
-        text: "Routes from the Airlines demo database by Postgres Professional",
-        href: "https://postgrespro.com/community/demodb",
-        license: "MIT",
-      },
-    ],
-  },
   "/store-preview/guides/musescore/score-musescore.webp": {
     credits: [
       {
