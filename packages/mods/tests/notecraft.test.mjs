@@ -251,6 +251,18 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
   assert.match(containersDiff, /pub cut_container: Option<ContainerCut>/);
 });
 
+test("mods/build.sh supports NoteCraft 0.0.42 web builds with notices", () => {
+  execFileSync("bash", ["-n", "../../mods/build.sh"]);
+  const buildSh = readFileSync("../../mods/build.sh", "utf8");
+  assert.match(buildSh, /^\s*notecraft\)$/m);
+  assert.match(buildSh, /repo=AlienTechSoftware\/notecraft/);
+  assert.match(buildSh, new RegExp(`rev=${NOTECRAFT_0_0_42}`));
+  assert.match(buildSh, /TRUNK_TOOLS_WASM_BINDGEN=0\.2\.129/);
+  assert.match(buildSh, /id="notecraft_canvas"/);
+  assert.match(buildSh, /OFL-NotoSansCJKsc\.txt/);
+  assert.match(buildSh, /licenses\/PDF-RENDERING-NOTICES\.txt/);
+});
+
 test("Desktop finds every NoteCraft mod on 0.0.42 by current and previous patch digests", () => {
   const mods = Object.entries(sourcePackages).filter(
     ([, mod]) => mod.manifest.app === "notecraft",
