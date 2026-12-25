@@ -1194,7 +1194,7 @@ for (const file of [
     maker: "WordCraft 0.21.0",
     href: "https://github.com/storytold/wordcraft",
     suffix:
-      " (MIT, Agent-Native web edition) using its built-in handbook template. We added the pointer and smoothed the playback.",
+      " (MIT or Apache-2.0, Agent-Native web edition) using its built-in handbook template. We added the pointer and smoothed the playback.",
   });
 }
 for (const file of [
