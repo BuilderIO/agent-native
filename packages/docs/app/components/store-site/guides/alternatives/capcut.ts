@@ -529,9 +529,9 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           app: "Concat",
           cells: [
-            { status: "partial", text: "Opens unencrypted projects" },
+            { status: "partial", text: "Opens some projects" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. A title edit survived reopening in our test. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
+            "Choose Open project and select the project folder itself. On a Mac, a CapCut 10.0.0 project opened with its three clips in order. In a separate Linux test with a project made by a script, an edited title survived reopening. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
           ],
         },
         {
@@ -560,7 +560,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Our Concat test used an unencrypted project made outside CapCut and never opened there; encrypted projects have not been tried. We tried one MP4 from Concat in CapCut with captions supplied separately, too little to give a grade.",
+        "We opened one project from CapCut 10.0.0 on a Mac. The Linux project was unencrypted, made outside CapCut and never opened there. We haven’t tried encrypted projects. We tried one MP4 from Concat in CapCut with captions supplied separately, too little to give a grade.",
     },
     body: "**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out.\n\n**Check the license before reusing music from CapCut.** Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with its cuts and media links intact. The titles were empty and the color adjustments were missing, and three transitions became crossfades.",
     evidence: {

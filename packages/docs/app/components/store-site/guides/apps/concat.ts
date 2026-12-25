@@ -221,7 +221,7 @@ export const concat: AppGuide = {
           app: "CapCut project",
           cells: [
             { status: "partial", text: "One-way import" },
-            "On Linux, five shots, two sound clips and six text blocks carried over. An edited title survived reopening. We used one unencrypted project made by a script and never opened it in CapCut.",
+            "On a Mac, three clips from a CapCut 10.0.0 project appeared in order. In a separate Linux test, a project made by a script kept its five shots, two sound clips and six text blocks, and an edited title survived reopening.",
           ],
         },
         {
@@ -242,7 +242,7 @@ export const concat: AppGuide = {
       caption:
         "We didn’t grade the MP4 exchange or test encrypted or complex CapCut projects, real vertical phone footage, 4K camera footage or HDR.",
     },
-    body: "**Keep the original CapCut project.** Concat’s import code skips effects, filters, transitions, stickers, keyframes and masks. Select the folder containing draft_content.json. The parent folder gave us an error.",
+    body: "**Keep the original CapCut project.** Concat’s import code skips effects, filters, transitions, stickers, keyframes and masks.\n\nWe opened a CapCut 10.0.0 project folder in Concat 0.2.14 on a Mac. All three clips appeared in order, with cuts at 6 and 12 seconds. We deleted the middle clip and saved. That left a six-second gap in the 18-second timeline. We didn’t reopen it after the edit or test sending it back to CapCut.\n\n**Select the individual project folder.** Our Mac project contained draft_info.json. The separate Linux test used draft_content.json, and choosing its parent folder gave us an error.",
     evidence: {
       label: "What Concat leaves out on import",
       href: "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",
@@ -322,7 +322,7 @@ export const concat: AppGuide = {
     watermark:
       "CapCut says a free 4K web export may carry a watermark. We saw none at the start, middle or end of a film exported from Concat on a Mac with the default settings. We didn’t check a 4K export for one.",
     exchange:
-      "Concat opened one unencrypted CapCut-format project made by a script and never opened in CapCut. A title edit survived reopening in Concat. We found no way to send an editable timeline back to CapCut.",
+      "On a Mac, a CapCut 10.0.0 project opened with its three clips in order. In a separate Linux test with a project made by a script, an edited title survived reopening. We found no way to send an editable timeline back to CapCut.",
     srt: "CapCut documents SRT import on desktop and web. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",
     vertical:
       "Concat switches between vertical, square and wide layouts and exports vertical video; check framing shot by shot.",
