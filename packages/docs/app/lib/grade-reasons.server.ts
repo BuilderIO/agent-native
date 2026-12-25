@@ -782,15 +782,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed enough shared jobs in these apps for a speed grade yet.",
-        status: "Not tested",
+          "FilmCraft gets no speed grade. Its web edition stopped working twice with 4K files while we prepared the test.",
+        status: "Not graded",
       },
     },
     "Final Cut Pro": {
       Performance: {
         sentence:
-          "We haven’t timed enough shared jobs in these apps for a speed grade yet.",
-        status: "Not tested",
+          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24, so we haven’t graded its speed.",
+        status: "Not graded",
       },
     },
     Kdenlive: {
@@ -801,8 +801,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed enough shared jobs in these apps for a speed grade yet.",
-        status: "Not tested",
+          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24, so we haven’t graded its speed.",
+        status: "Not graded",
       },
     },
     Shotcut: {
@@ -3169,8 +3169,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t finished timing these video editors on the same project.",
-        status: "Not tested",
+          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24, so we haven’t graded its speed.",
+        status: "Not graded",
       },
     },
     "Premiere Pro": {
