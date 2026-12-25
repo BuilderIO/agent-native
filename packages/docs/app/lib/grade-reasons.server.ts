@@ -2750,7 +2750,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence: "We haven’t timed Concat against CapCut.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
     },
     Concat: {
@@ -2761,7 +2761,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence: "We haven’t timed Concat against CapCut.",
-        status: "Can't test yet",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
