@@ -1,4 +1,3 @@
-import { normalizeQaTargetRoute } from "./qa-history-navigation.ts";
 import { resolveReadOnlyQaPath } from "./qa-read-only.ts";
 
 type SharedTarget = {
@@ -52,8 +51,7 @@ export function qaAppUrl(
   path = "/",
 ): string {
   const { app } = target;
-  const route = normalizeQaTargetRoute(app, path);
-  const rooted = route.startsWith("/") ? route : `/${route}`;
+  const rooted = path.startsWith("/") ? path : `/${path}`;
   const prefix = `/${app}`;
   const rest = rooted.slice(prefix.length);
   const isAppPrefixed =

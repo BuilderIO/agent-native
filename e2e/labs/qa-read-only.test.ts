@@ -5,7 +5,6 @@ import { shouldPrepareCalendarQaFixture } from "./qa-calendar-fixture.ts";
 import { expectQaText } from "./qa-fixture-title.ts";
 import {
   matchesQaUrlExpectation,
-  normalizeQaTargetRoute,
   waitForQaUrl,
 } from "./qa-history-navigation.ts";
 import {
@@ -48,66 +47,6 @@ await test("passes the app-relative matcher to Playwright's URL wait", async () 
   );
 });
 
-await test("normalizes the legacy Mail Writing target to the current route", async () => {
-  let predicate: ((url: URL) => boolean) | undefined;
-  const page = {
-    waitForURL: (matcher: string | RegExp | ((url: URL) => boolean)) => {
-      predicate = matcher as (url: URL) => boolean;
-      return Promise.resolve();
-    },
-  } as unknown as Parameters<typeof waitForQaUrl>[0];
-
-  assert.equal(
-    normalizeQaTargetRoute("mail-2", "/settings/mail-settings-writing"),
-    "/settings/app/drafting",
-  );
-  const expectation = normalizeQaTargetRoute(
-    "mail-2",
-    "/mail-2/settings/mail-settings-writing",
-  );
-  assert.equal(expectation, "/mail-2/settings/app/drafting");
-  await waitForQaUrl(page, "mail-2", expectation);
-  assert.equal(
-    predicate?.(
-      new URL("https://labs.agent-native.com/mail-2/settings/app/drafting"),
-    ),
-    true,
-  );
-  for (const [input, expected] of [
-    [
-      "^/mail-2/settings/mail-settings-writing$",
-      "^/mail-2/settings/app/drafting$",
-    ],
-    ["settings/mail-settings-writing", "settings/app/drafting"],
-    ["mail-settings-writing", "app/drafting"],
-    [
-      "/settings/mail-settings-writing?tab=writing",
-      "/settings/app/drafting?tab=writing",
-    ],
-    ["/settings/mail-settings-writing#draft", "/settings/app/drafting#draft"],
-  ] as const) {
-    assert.equal(normalizeQaTargetRoute("mail-2", input), expected);
-  }
-  assert.equal(
-    normalizeQaTargetRoute(
-      "mail-2",
-      String.raw`^/settings/mail-settings-writing(\?|$)`,
-    ),
-    String.raw`^/settings/app/drafting(\?|$)`,
-  );
-  assert.equal(
-    normalizeQaTargetRoute("calendar-2", "/settings/mail-settings-writing"),
-    "/settings/mail-settings-writing",
-  );
-  assert.equal(
-    normalizeQaTargetRoute(
-      "mail-2",
-      "/settings/mail-settings-writing-assistant",
-    ),
-    "/settings/mail-settings-writing-assistant",
-  );
-});
-
 await test("matches anchored app-relative route patterns", () => {
   for (const href of [
     "https://labs.agent-native.com/mail-2/settings/mail-settings-reminders",
@@ -141,8 +80,8 @@ await test("normalizes app-prefixed settings expectations before waiting for a U
   } as unknown as Parameters<typeof waitForQaUrl>[0];
   const settings = [
     {
-      expectation: "/mail-2/settings/app/drafting",
-      href: "https://labs.agent-native.com/mail-2/settings/app/drafting",
+      expectation: "/mail-2/settings/mail-settings-writing",
+      href: "https://labs.agent-native.com/mail-2/settings/mail-settings-writing",
     },
     {
       expectation: "/mail-2/settings/mail-settings-snippets",
@@ -150,7 +89,8 @@ await test("normalizes app-prefixed settings expectations before waiting for a U
     },
   ];
   const writingSetting = settings.find(
-    ({ expectation }) => expectation === "/mail-2/settings/app/drafting",
+    ({ expectation }) =>
+      expectation === "/mail-2/settings/mail-settings-writing",
   );
   assert.ok(writingSetting);
   const writing = new URL(writingSetting.href);
@@ -192,16 +132,13 @@ await test("normalizes app-prefixed settings expectations before waiting for a U
   await waitForQaUrl(
     page,
     "mail-2",
-    normalizeQaTargetRoute(
-      "mail-2",
-      "^/mail-2/settings/mail-settings-writing$",
-    ),
+    "^/mail-2/settings/mail-settings-writing$",
   );
   assert.equal(predicate?.(writing), true);
   assert.equal(
     predicate?.(
       new URL(
-        "https://labs.agent-native.com/mail-2/settings/app/drafting-archive",
+        "https://labs.agent-native.com/mail-2/settings/mail-settings-writing-archive",
       ),
     ),
     false,
@@ -418,7 +355,7 @@ await test("QA app URLs do not duplicate an app-prefixed route", () => {
   assert.equal(qaAppUrl("/mail-2", mail, "/mail-2/"), "/mail-2/home?sample=1");
   assert.equal(
     qaAppUrl("/mail-2", mail, "/mail-2/settings/mail-settings-writing"),
-    "/mail-2/settings/app/drafting",
+    "/mail-2/settings/mail-settings-writing",
   );
   assert.equal(appUrl("/content-2"), `${appBase}/`);
   assert.equal(appUrl("/content-2/"), `${appBase}/`);
