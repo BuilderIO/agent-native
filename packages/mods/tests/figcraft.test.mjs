@@ -154,21 +154,31 @@ test("a pinned read returns only opaque solid colours on the original page", asy
       requests++;
       assert.equal(command, "document.inspect");
       assert.equal(options.fields.includes("fills"), !options.allPages);
-      return { pages: [{ id: 42, children }, { id: 69, children: [{ name: "elsewhere" }] }] };
+      return {
+        pages: [
+          { id: 42, children },
+          { id: 69, children: [{ name: "elsewhere" }] },
+        ],
+      };
     },
   };
   async function read(pinned, address = target) {
-    send({ type: "readElements", id: 1, target: address, expires: Date.now() + 10000, pinned });
+    send({
+      type: "readElements",
+      id: 1,
+      target: address,
+      expires: Date.now() + 10000,
+      pinned,
+    });
     await new Promise((resolve) => setImmediate(resolve));
     return events.at(-1);
   }
   const pinned = await read(true);
   assert.equal(pinned.ok, true);
-  assert.deepEqual(Array.from(pinned.data.elements, (n) => n.fill ?? null), [
-    "#ABCD01",
-    "#ABCD01",
-    ...Array(9).fill(null),
-  ]);
+  assert.deepEqual(
+    Array.from(pinned.data.elements, (n) => n.fill ?? null),
+    ["#ABCD01", "#ABCD01", ...Array(9).fill(null)],
+  );
   assert.doesNotMatch(JSON.stringify(pinned), /private|elsewhere/);
   assert.ok((await read(false)).data.elements.every((n) => !("fill" in n)));
   assert.equal((await read(true, "stale")).ok, false);
@@ -181,7 +191,10 @@ test("a follow-up needs a local tag on this pin and Stop drops late answers", as
   const write = (name, owner = "me", doc = "1", page = "2") =>
     api.comment(name, doc, "3", "Make it green", page, 1, 2, owner, 0);
   const answer = () => JSON.parse(api.response("1", "3", "2", "me"));
-  send({ type: "assistants", assistants: [{ handle: "local", name: "Local" }] });
+  send({
+    type: "assistants",
+    assistants: [{ handle: "local", name: "Local" }],
+  });
   write("");
   assert.equal(mentions().length, 0);
   write("Local");
@@ -205,9 +218,16 @@ test("a follow-up needs a local tag on this pin and Stop drops late answers", as
   assert.equal(second.mention.handle, "local");
   send({ type: "result", id: second.id, ok: true });
   window.figcraft = {
-    request: async () => ({ comments: [{ id: 3, text: "Make it green", replies: [] }] }),
+    request: async () => ({
+      comments: [{ id: 3, text: "Make it green", replies: [] }],
+    }),
   };
-  await send({ type: "reply", deliveryId: second.mention.deliveryId, edited: true, text: "Changed" });
+  await send({
+    type: "reply",
+    deliveryId: second.mention.deliveryId,
+    edited: true,
+    text: "Changed",
+  });
   assert.equal(answer()[1].text, "Changed");
   assert.equal(answer()[1].working, false);
   assert.deepEqual(JSON.parse(api.response("1", "3", "2", "other")), []);
