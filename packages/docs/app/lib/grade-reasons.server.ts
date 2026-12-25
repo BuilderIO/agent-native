@@ -1776,13 +1776,13 @@ export const gradeReasons: Partial<
   "alternatives/photoshop": {
     "Adobe Photoshop": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
     Compositor: {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1793,7 +1793,7 @@ export const gradeReasons: Partial<
     },
     PhotoCraft: {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2711,13 +2711,13 @@ export const gradeReasons: Partial<
   "reviews/compositor": {
     "Adobe Photoshop": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
     Compositor: {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -3727,13 +3727,13 @@ export const gradeReasons: Partial<
   "reviews/photocraft": {
     "Adobe Photoshop": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
     PhotoCraft: {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
