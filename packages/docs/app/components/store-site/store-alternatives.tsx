@@ -105,7 +105,7 @@ import {
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { modIntro } from "./store-mod-ideas";
-import { ModPreview, ModPreviewLink, ModRows } from "./store-mods";
+import { AppModList, ModPreview, ModPreviewLink, ModRows } from "./store-mods";
 import { modImage } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
@@ -1744,6 +1744,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             ? tasks.filter((t) => modImage(t.mod)).slice(0, 2)
             : [];
         const compact = tasks.filter((t) => !promos.includes(t));
+        const summaries = Object.fromEntries(
+          tasks.map((task) => [task.mod.id, task.summary]),
+        );
         const prompt = app === primary && page.choice?.prompt;
         return tasks.length ? (
           <Shelf
@@ -1806,57 +1809,66 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 )}
               </p>
             )}
-            {promos.length > 0 && (
-              <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-                {promos.map(({ mod, summary }) => (
-                  <ModPreviewLink
-                    mod={mod}
-                    label={modName(mod.id)}
-                    key={mod.id}
-                    to={modHref(path, mod)}
-                    className="group flex min-w-0 scroll-mt-36 items-center gap-4 rounded-xl text-[var(--b-text-primary)] no-underline! sm:gap-6"
-                  >
-                    <span className="relative w-[42%] shrink-0 rounded-lg sm:w-[48%]">
-                      <ModPreview mod={mod} sizes={promoSizes}>
-                        <StoreScreenshot
-                          hero={false}
-                          sizes={promoSizes}
-                          src={modImage(mod)}
-                          {...("width" in mod
-                            ? { width: mod.width, height: mod.height }
-                            : {})}
-                          className="block w-full rounded-lg border border-[var(--b-border-subtle)]"
-                          alt=""
-                        />
-                      </ModPreview>
-                      <span className="absolute -bottom-1 start-1 rounded-lg bg-[var(--b-bg-page)] p-0.5 shadow-sm">
-                        <EvenIcon src={appIcon(app)} size={28} />
-                      </span>
-                    </span>
-                    <span className="flex min-w-0 flex-col items-start gap-1.5 [overflow-wrap:anywhere]">
-                      <span className="text-base leading-snug font-medium tracking-tight sm:text-lg">
-                        {modName(mod.id)}
-                      </span>
-                      <span className="text-sm leading-snug text-[var(--b-text-secondary)]">
-                        {summary}
-                      </span>
-                      <span className="mt-1 text-sm underline underline-offset-4 group-hover:decoration-2">
-                        {t("store.viewMod")}
-                      </span>
-                    </span>
-                  </ModPreviewLink>
-                ))}
-              </div>
-            )}
-            {compact.length > 0 && (
-              <ModRows
-                thumbnails
-                list={compact.map((task) => task.mod)}
-                summaries={Object.fromEntries(
-                  tasks.map((task) => [task.mod.id, task.summary]),
-                )}
-              />
-            )}
+            <AppModList
+              list={tasks.map((task) => task.mod)}
+              summaries={summaries}
+              few={
+                <>
+                  {promos.length > 0 && (
+                    <div
+                      data-mods="large"
+                      className="grid gap-6 lg:grid-cols-2 lg:gap-8"
+                    >
+                      {promos.map(({ mod, summary }) => (
+                        <ModPreviewLink
+                          mod={mod}
+                          label={modName(mod.id)}
+                          key={mod.id}
+                          to={modHref(path, mod)}
+                          className="group flex min-w-0 scroll-mt-36 items-center gap-4 rounded-xl text-[var(--b-text-primary)] no-underline! sm:gap-6"
+                        >
+                          <span className="relative w-[42%] shrink-0 rounded-lg sm:w-[48%]">
+                            <ModPreview mod={mod} sizes={promoSizes}>
+                              <StoreScreenshot
+                                hero={false}
+                                sizes={promoSizes}
+                                src={modImage(mod)}
+                                {...("width" in mod
+                                  ? { width: mod.width, height: mod.height }
+                                  : {})}
+                                className="block w-full rounded-lg border border-[var(--b-border-subtle)]"
+                                alt=""
+                              />
+                            </ModPreview>
+                            <span className="absolute -bottom-1 start-1 rounded-lg bg-[var(--b-bg-page)] p-0.5 shadow-sm">
+                              <EvenIcon src={appIcon(app)} size={28} />
+                            </span>
+                          </span>
+                          <span className="flex min-w-0 flex-col items-start gap-1.5 [overflow-wrap:anywhere]">
+                            <span className="text-base leading-snug font-medium tracking-tight sm:text-lg">
+                              {modName(mod.id)}
+                            </span>
+                            <span className="text-sm leading-snug text-[var(--b-text-secondary)]">
+                              {summary}
+                            </span>
+                            <span className="mt-1 text-sm underline underline-offset-4 group-hover:decoration-2">
+                              {t("store.viewMod")}
+                            </span>
+                          </span>
+                        </ModPreviewLink>
+                      ))}
+                    </div>
+                  )}
+                  {compact.length > 0 && (
+                    <ModRows
+                      thumbnails
+                      list={compact.map((task) => task.mod)}
+                      summaries={summaries}
+                    />
+                  )}
+                </>
+              }
+            />
             {!decision && prompt && (
               <div className="max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
                 <p className="m-0">{modGuide.example}</p>
