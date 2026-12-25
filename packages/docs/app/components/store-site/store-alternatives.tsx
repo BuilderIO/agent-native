@@ -41,10 +41,10 @@ import {
   listingCopies,
   appGroups,
   canPromote,
+  englishTextExplainsPause,
   groupForApp,
   isListed,
   isPaused,
-  isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -1159,8 +1159,7 @@ function AppSections({
             : undefined;
         const actions = (
           <>
-            {/* The English text already says why Get is paused. */}
-            {app && (!english || isReleased(app.id)) && (
+            {app && !(english && englishTextExplainsPause(app.id)) && (
               <StoreActions type="app" id={app.id} />
             )}
             {found && (

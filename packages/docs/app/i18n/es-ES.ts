@@ -1149,6 +1149,8 @@ const esES = {
     terminalInstall: "Instalar desde el terminal",
     getPaused:
       "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
+    getPausedSaving:
+      "La descarga está en pausa mientras corregimos el guardado en la app para Mac.",
     excalidrawIntro:
       "Dibuja un diagrama de flujo en una pizarra compartida. Añade Tidy diagram para alinear las formas conectadas o pega celdas de una hoja de cálculo como tabla editable.",
     otherAlternatives: "Otras alternativas a {{product}}",

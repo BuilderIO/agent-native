@@ -1156,8 +1156,14 @@ const unreleased = new Set([
 ]);
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
 // stay. Remove an ID once a Desktop release installs the fixed version.
-const paused = new Set(["lightcraft"]);
+const paused = new Map([
+  ["lightcraft", "store.getPaused"],
+  ["svgedit", "store.getPausedSaving"],
+]);
 export const isPaused = (id: string) => paused.has(id);
+export const pauseReason = (id: string) => paused.get(id);
+export const englishTextExplainsPause = (id: string) =>
+  id === "lightcraft" && isPaused(id);
 export const isListed = (id: string) => !unreleased.has(id);
 export const isReleased = (id: string) => isListed(id) && !paused.has(id);
 

@@ -52,13 +52,14 @@ afterEach(() => {
   localStorage.clear();
 });
 it.each([
-  ["app", "lightcraft"],
-  ["mod", "lightcraft-focus-peaking"],
-] as const)("says why Get is paused on the %s page", (type, id) => {
+  ["app", "lightcraft", "a crash with RAW photos"],
+  ["mod", "lightcraft-focus-peaking", "a crash with RAW photos"],
+  ["app", "svgedit", "saving in the Mac app"],
+  ["mod", "svgedit-merge-shades", "saving in the Mac app"],
+  ["mod", "svgedit-select-matching-paint", "saving in the Mac app"],
+] as const)("says why Get is paused on the %s page of %s", (type, id, fix) => {
   show("Macintosh; Intel Mac OS X", id, type);
-  expect(
-    screen.getByText("Get is paused while we fix a crash with RAW photos."),
-  ).toBeTruthy();
+  expect(screen.getByText(`Get is paused while we fix ${fix}.`)).toBeTruthy();
   expect(screen.queryByRole("link")).toBeNull();
 });
 // oracle-change: the Get dialog now names Agent-Native before download and opens the selected listing after installation.
@@ -437,7 +438,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    mod: 158,
+    // oracle-change: Get is paused for the two SVG-Edit mods.
+    mod: 156,
     app: 27,
     search: 6,
     terminal: terminal.length,
