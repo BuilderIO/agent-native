@@ -1,9 +1,15 @@
 // @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { expect, it, onTestFinished, vi } from "vitest";
+import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
@@ -15,6 +21,8 @@ import { AppReview } from "./store-app-review";
 import { development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
 import { QuestionColumns } from "./store-question-columns";
+
+afterEach(cleanup);
 
 const quote = (kind: ReviewQuote["kind"], text: string): ReviewQuote => ({
   kind,
