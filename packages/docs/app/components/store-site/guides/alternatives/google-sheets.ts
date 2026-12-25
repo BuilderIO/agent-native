@@ -1,3 +1,4 @@
+import { clipSlide, gridcraftEdit } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -100,6 +101,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       intro:
         "Get installs **GridCraft’s web version**, but we checked the PivotTable in its Mac app and formulas with its command-line tool.",
       slides: [
+        clipSlide(gridcraftEdit),
         {
           src: "/store-preview/interfaces/local-gridcraft.webp",
           alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",

@@ -1278,6 +1278,53 @@ for (const [id, desc] of [
   }
 }
 
+for (const file of [
+  "/store-preview/apps/gridcraft-clip.mp4",
+  "/store-preview/apps/gridcraft-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "GridCraft 0.20.0",
+    href: "https://github.com/storytold/gridcraft",
+    suffix:
+      " (MIT or Apache-2.0, Agent-Native web edition) on a sample table we made. We added the pointer and trimmed pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4",
+  "/store-preview/guides/super-productivity/super-productivity-priority-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded signed out in ",
+    maker: "Super Productivity",
+    href: "https://github.com/super-productivity/super-productivity",
+    suffix:
+      " (MIT, app.super-productivity.com) on a sample task list we made. We added the pointer dot.",
+  });
+}
+for (const [id, desc] of [
+  [
+    "univer-formula-auditor",
+    "Audit formulas mod on a sample price sheet we made. We added the pointer and trimmed pauses between clicks.",
+  ],
+  [
+    "univer-quick-pivot",
+    "Quick pivot mod on a sample warehouse sheet we made. We added the pointer and trimmed pauses between clicks.",
+  ],
+]) {
+  for (const file of [
+    `/store-preview/mods/${id}.mp4`,
+    `/store-preview/mods/${id}-result.webp`,
+  ]) {
+    credits.set(file, {
+      prefix: "Recorded in ",
+      maker: "Univer Sheets",
+      href: "https://github.com/dream-num/univer",
+      suffix: ` (Apache-2.0) with our ${desc}`,
+    });
+  }
+}
+
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
   credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));

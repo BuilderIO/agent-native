@@ -705,7 +705,8 @@ it("keeps an app’s three screenshots in one horizontal Store rail", () => {
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  const gallery = screen.getByAltText("GridCraft 1/3").closest("ul");
+  // oracle-change: GridCraft’s first picture is now its clip, so the stills start at 2/3.
+  const gallery = screen.getByAltText("GridCraft 2/3").closest("ul");
   expect(gallery?.classList.contains("snap-x")).toBe(true);
   expect(gallery?.querySelectorAll("li img")).toHaveLength(3);
   expect(gallery?.classList.contains("grid-rows-1")).toBe(true);
