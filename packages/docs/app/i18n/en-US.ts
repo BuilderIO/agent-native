@@ -279,8 +279,8 @@ const enUS = {
       "lightcraft-focus-peaking": {
         task: "Check which details came out sharp",
         workflow:
-          "Open a photo in the Loupe and choose View → Loupe Overlay → Focus Peaking. In this Teton scene, amber traces the peaks, cloud rims and riverbank. Press Z to zoom in, and again to zoom back out. The marks follow your pan and zoom. Press Esc to turn them off. Your photo and its edits stay unchanged.",
-        alt: "A black and white photo of the Teton range under heavy clouds, with thin amber marks along peaks, ridges, cloud edges and the river.",
+          "Open a photo in the Loupe and choose View → Loupe Overlay → Focus Peaking. Amber marks trace the sharpest tree edges and water reflections while softer areas stay plain. Press Esc to turn them off. Your photo and its edits stay unchanged.",
+        alt: "A landscape photo of evergreen trees reflected in a lake in LightCraft, with amber focus-peaking marks along the tree edges and across the reflections in the water.",
       },
       "lightcraft-blink-compare": {
         task: "Flip between two versions of a mountain photo",

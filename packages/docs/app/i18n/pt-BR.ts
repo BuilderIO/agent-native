@@ -277,8 +277,8 @@ const ptBR = {
       "lightcraft-focus-peaking": {
         task: "Veja quais detalhes saíram nítidos",
         workflow:
-          "Abra uma foto no Loupe e escolha View → Loupe Overlay → Focus Peaking. Nesta paisagem dos Teton, o âmbar contorna os picos, as bordas das nuvens e a margem do rio. Pressione Z para ampliar e pressione de novo para voltar. As marcas acompanham o deslocamento e o zoom. Pressione Esc para desativá-las. A foto e as edições continuam iguais.",
-        alt: "Uma foto em preto e branco da cordilheira Teton sob nuvens carregadas, com finas marcas âmbar nos picos, nas cristas, nas bordas das nuvens e no rio.",
+          "Abra uma foto no Loupe e escolha View → Loupe Overlay → Focus Peaking. Marcas âmbar contornam as bordas mais nítidas das árvores e os reflexos na água, enquanto as áreas mais suaves ficam sem marcas. Pressione Esc para desativá-las. A foto e as edições continuam iguais.",
+        alt: "Uma foto de paisagem no LightCraft com árvores perenes refletidas em um lago e marcas de foco âmbar nas bordas das árvores e nos reflexos da água.",
       },
       "lightcraft-blink-compare": {
         task: "Alterne entre duas versões da foto de uma montanha",
