@@ -23,8 +23,9 @@ const pill =
 export function StoreScreenshot({
   hero,
   sizes = pictureSizes,
+  decoding = "async",
   ...props
-}: Omit<ComponentProps<"img">, "loading" | "decoding" | "srcSet"> & {
+}: Omit<ComponentProps<"img">, "loading" | "srcSet"> & {
   alt: string;
   hero: boolean;
 }) {
@@ -36,7 +37,7 @@ export function StoreScreenshot({
       srcSet={srcSet}
       sizes={srcSet && sizes}
       loading={hero ? "eager" : "lazy"}
-      decoding="async"
+      decoding={decoding}
     />
   );
 }

@@ -59,6 +59,7 @@ export function StoreVideo({
   still = false,
   posterWidth = width,
   sizes = pictureSizes,
+  decoding = "async",
 }: {
   clip: StoreClip;
   poster: string;
@@ -75,6 +76,8 @@ export function StoreVideo({
   posterWidth?: number | undefined;
   /** How wide the still is on the page. */
   sizes?: string | undefined;
+  /** "sync" swaps in a sharper still without a blank frame. */
+  decoding?: "async" | "sync";
 }) {
   const t = useT();
   const video = useRef<HTMLVideoElement>(null);
@@ -128,7 +131,7 @@ export function StoreVideo({
       alt={alt}
       loading={hero ? "eager" : "lazy"}
       fetchPriority={hero && !still ? "high" : undefined}
-      decoding="async"
+      decoding={decoding}
       className={`absolute inset-0 size-full rounded-[inherit] object-cover ${crop} ${covered ? "group-has-data-playing/clip:opacity-0" : ""}`}
     />
   );

@@ -46,7 +46,12 @@ describe("docs image loading", () => {
             !storeVideoPoster &&
             !filmPoster &&
             !image.includes('loading="lazy"')) ||
-          !image.includes('decoding="async"')
+          !(
+            image.includes('decoding="async"') ||
+            // oracle-change: The heading's windows decode a sharper copy before showing it.
+            ((storeScreenshot || storeVideoPoster) &&
+              image.includes("decoding={decoding}"))
+          )
         ) {
           violations.push(
             `${path.relative(appDir, file)}:${source.slice(0, match.index).split("\n").length}`,

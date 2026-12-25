@@ -214,8 +214,11 @@ it("plays the front window’s clip and keeps the switch and other stills", () =
   expect(container.querySelector(`img[src="${clip.poster}"]`)).not.toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "One" }));
   expect(video()).not.toBeNull();
-  // The same picture stays in place, so a window never opens empty.
+  // The same picture stays in place, and a sharper copy is decoded before it
+  // shows, so a window never opens empty.
   expect(picture()).toBe(first);
+  for (const image of container.querySelectorAll(".aspect-\\[8\\/5\\] img"))
+    expect(image.getAttribute("decoding")).toBe("sync");
 });
 
 it("hides the still only while a playing clip covers it", () => {

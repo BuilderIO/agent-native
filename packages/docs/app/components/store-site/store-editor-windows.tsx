@@ -36,7 +36,8 @@ export function EditorWindows({
 }) {
   const [active, setActive] = useState(0);
   // Only the edges of a window behind show, so a small copy does until it has
-  // been in front.
+  // been in front. The sharper one is decoded before it takes over, so the
+  // window never flashes empty.
   const [opened, setOpened] = useState([0]);
   const step = 13 / Math.max(1, windows.length - 1);
   const offset = (windows.length - 1) * step;
@@ -82,6 +83,7 @@ export function EditorWindows({
                 zoom
                 still={depth !== 0}
                 sizes={sizes}
+                decoding="sync"
                 clip={clip}
                 poster={picture.src}
                 alt={alt}
@@ -96,6 +98,7 @@ export function EditorWindows({
                 hero
                 fetchPriority={i === 0 ? "high" : undefined}
                 sizes={sizes}
+                decoding="sync"
                 alt={alt}
                 className={
                   "h-full w-full rounded-lg object-contain" +
