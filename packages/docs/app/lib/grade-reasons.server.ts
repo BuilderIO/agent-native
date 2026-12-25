@@ -308,8 +308,7 @@ export const gradeReasons: Partial<
   "alternatives/autocad": {
     CADCraft: {
       Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -334,8 +333,7 @@ export const gradeReasons: Partial<
     },
     AutoCAD: {
       Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2543,8 +2541,7 @@ export const gradeReasons: Partial<
   "reviews/cadcraft": {
     CADCraft: {
       Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2555,8 +2552,7 @@ export const gradeReasons: Partial<
     },
     AutoCAD: {
       Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
