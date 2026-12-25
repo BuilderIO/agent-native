@@ -203,14 +203,14 @@ const koKR = {
       "figcraft-swatch-pinning": {
         task: "브랜드 색상을 클릭 한 번으로 쓰기",
         workflow:
-          "레이어를 선택하고 Fill 색상 선택기를 엽니다. 색상 견본을 마우스 오른쪽 버튼으로 클릭하고 Pin swatch를 선택합니다. 고정한 견본은 맨 앞으로 이동하고, 클립의 회색 견본처럼 윤곽선이 생깁니다. 견본을 클릭하면 적용됩니다. 고정을 해제하려면 견본을 마우스 오른쪽 버튼으로 클릭하고 Unpin swatch를 선택합니다.",
+          "레이어를 선택하고 Fill 색상 선택기를 엽니다. 색상 견본을 마우스 오른쪽 버튼으로 클릭하고 Pin swatch를 선택합니다. 고정한 견본은 맨 앞으로 이동하고, 여기의 청록색, 남색, 빨간색처럼 윤곽선이 생깁니다. 견본을 클릭하면 적용됩니다. 고정을 해제하려면 견본을 마우스 오른쪽 버튼으로 클릭하고 Unpin swatch를 선택합니다.",
         alt: "색상 선택기의 격자 맨 앞에 윤곽선이 있는 고정 견본 세 개가 있고, Pin swatch 메뉴가 열려 있습니다.",
       },
       "figcraft-export-presets": {
-        task: "Presets 메뉴 하나에서 내보내기 형식 추가하기",
+        task: "포스터를 세 가지 PNG 크기로 내보내기",
         workflow:
-          "레이어를 선택하고 Export 옆의 +를 클릭하면 PNG 1x가 추가됩니다. Presets를 열고 SVG처럼 더 필요한 형식을 선택합니다. 선택한 형식이 Export 섹션에 반영됩니다. Escape를 누르면 메뉴가 닫히고, Undo를 사용하면 내보내기 설정이 제거됩니다.",
-        alt: "FigCraft에서 회색 예시 사각형이 선택되어 있고, Export의 Presets 메뉴에 PNG 1x와 SVG가 켜져 있습니다.",
+          "Festival poster를 선택하고 Export 옆의 +를 클릭합니다. Presets를 열고 PNG 1x, 2x, 3x를 선택합니다. 행 세 개가 생기고, 큰 크기에는 @2x와 @3x 접미사가 붙습니다. Export Festival poster를 클릭합니다. 이 세트를 빼려면 체크된 항목을 다시 선택하거나 마지막 선택을 실행 취소합니다.",
+        alt: "Festival poster가 선택되어 있고, 닫힌 Presets 버튼 아래에 1x, 2x, 3x PNG 내보내기 행이 있습니다.",
       },
       "code-server-modern-workbench": {
         task: "편집기를 벗어나지 않고 함수에 대해 질문하기",
@@ -367,14 +367,14 @@ const koKR = {
       "figcraft-compare-gaps": {
         task: "카드 사이 간격 측정하기",
         workflow:
-          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 레이어 사이 거리를 읽습니다. 클립에서는 마지막 간격이 40픽셀이고 나머지는 24픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
+          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 카드 사이 거리를 읽습니다. 마지막 간격은 36픽셀이고 나머지는 24픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
         alt: "간격이 24픽셀, 24픽셀, 36픽셀인 상품 카드 네 장과 빨간색으로 표시된 마지막 거리.",
       },
       "figcraft-merge-shades": {
         task: "비슷한 색상 통합하기",
         workflow:
           "정리할 프레임을 선택하고 Edit → Merge shades를 선택합니다. FigCraft가 비슷한 색상을 그룹화하고 각 그룹에서 가장 흔한 색상을 제안합니다. 디자인 시스템이 지정한 색상이 있으면 다른 견본을 선택하고 병합 전에 그룹을 검토합니다.",
-        alt: "FigCraft에서 파란색 예시 사각형 세 개가 선택되어 있고, Merge shades 패널에 비슷한 색상 2개(#2563EB 선택됨)가 표시되며 더 밝은 파란색은 제외되어 있습니다.",
+        alt: "Merge shades 패널에 비슷한 회색과 보라색과 녹색 견본 그룹이 보이는 금융 대시보드.",
         link: "비슷한 색상을 다루는 방법에 대해 이야기하는 Figma 디자이너",
       },
       "figcraft-explode-layers": {
@@ -689,6 +689,10 @@ const koKR = {
           "2": "개요 검토",
         },
       },
+      lightcraft: {
+        overview:
+          "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 사진을 함께 확대하거나 선택 사항인 ‘깜박임 비교’ 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 고른 사진은 파일 이름이 있는 PDF 밀착 인화지로 저장해 바로 인쇄할 수 있습니다.\n\nRAW 파일이나 Lightroom Classic 카탈로그에는 독립 실행형 LightCraft를 사용하세요. 스마트 컬렉션은 더 이상 자동으로 업데이트되지 않는 일반 앨범이 됩니다. 큰 RAW 파일을 내보낼 때 웹 버전이 반복해서 충돌하여 받기를 일시 중지했습니다.",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "다이어그램 실행",
@@ -786,9 +790,9 @@ const koKR = {
       "drawdb-find-unindexed-keys":
         "일치하는 인덱스가 없는 외래 키를 찾으세요.",
       "actual-budget-check-balances":
-        "YNAB 파일을 가져오기 전에 잔액과 거래 합계를 비교하세요.",
+        "가져오기 전에 YNAB 전체 JSON 내보내기 파일의 계좌 잔액과 거래 합계를 비교하세요.",
       "actual-budget-find-repeats":
-        "계좌, 거래처, 날짜, 금액이 같은 거래를 모아 보세요.",
+        "계좌, 거래처, 날짜, 금액을 기준으로 중복일 수 있는 출금과 입금을 찾아보세요.",
       "stackedit-paste-table":
         "스프레드시트의 셀 범위를 편집기에 붙여넣어 마크다운 표를 만드세요.",
       "stackedit-check-anchors":
@@ -859,9 +863,9 @@ const koKR = {
       "designcraft-weigh-copies":
         "한 부 또는 전체 인쇄 부수에 쓰이는 종이 무게를 추정합니다.",
       "cadcraft-total-paths":
-        "레이어별 경로 길이를 더하고 절단 견적용 합계를 복사합니다.",
+        "절단 견적용으로 선, 호, 원, 경량 폴리선의 길이를 레이어별로 더합니다. 블록은 제외됩니다.",
       "cadcraft-group-circles":
-        "원의 지름을 비교하고 레이어별로 중심 좌표를 복사합니다.",
+        "독립된 원을 지름별로 비교하고 레이어별로 중심 좌표를 복사합니다.",
       "filmcraft-copy-chapters":
         "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
       "filmcraft-zoom-clicks":
@@ -879,9 +883,9 @@ const koKR = {
       "materialcraft-trace-impact":
         "선택한 노드에서 영향을 받는 각 출력까지의 최단 경로를 표시합니다.",
       "effectcraft-find-gaps":
-        "활성화된 비디오나 이미지 레이어가 없는 타임라인 구간으로 이동하세요.",
+        "작업 영역에서 활성화된 시각 레이어가 없는 공백을 찾으세요.",
       "effectcraft-find-busy-frames":
-        "타임라인에서 레이어가 가장 많이 겹치는 구간으로 이동하세요.",
+        "작업 영역에서 시각 레이어가 가장 많이 겹치는 구간으로 이동하세요.",
       "notecraft-show-backlinks":
         "현재 페이지로 연결되는 다른 페이지의 문단으로 이동하세요.",
       "notecraft-find-broken-links":
@@ -906,7 +910,7 @@ const koKR = {
       "texturecraft-check-seams":
         "텍스처를 반복할 때 이음새가 보일 수 있는 어긋난 가장자리를 찾으세요.",
       "texturecraft-budget-maps":
-        "전체 해상도와 절반 해상도에서 텍스처에 필요한 그래픽 메모리를 비교하세요.",
+        "전체 해상도와 절반 해상도에서 텍스처의 예상 그래픽 메모리 사용량을 비교하세요.",
       "photocraft-keep-the-warp":
         "스마트 오브젝트에 Replace Contents를 사용할 때 4 × 2, 2 × 4, 4 × 4 뒤틀기를 유지합니다.",
       "photocraft-check-fringes":
@@ -926,7 +930,7 @@ const koKR = {
       "pireel-correct-all":
         "자막 시간을 바꾸지 않고 각 자막 안에서 반복되는 텍스트를 바꿉니다.",
       "musescore-find-parallels":
-        "선택한 두 성부 사이의 병행 5도와 병행 8도를 차례로 확인하세요.",
+        "두 성부가 동시에 시작하는 단음을 연주하는 곳에서 병행 5도와 병행 8도를 찾으세요.",
       "musescore-check-page-turns":
         "연주자가 악보를 넘길 시간이 부족한 곳을 찾으세요.",
       "audacity-detect-plosives":
@@ -1000,7 +1004,7 @@ const koKR = {
       "univer-quick-pivot":
         "매출을 지역과 월별로 묶는 방식을 정하고 합계를 새 시트에 넣으세요.",
       "posthog-pin-baseline":
-        "대시보드의 숫자를 고정하고 새로 고침 후 각 숫자가 얼마나 변하는지 확인합니다.",
+        "불러온 숫자 타일의 값을 고정하고 대시보드를 새로 고칠 때 무엇이 변하는지 확인합니다.",
       "univer-keep-latest":
         "각 ID의 가장 최신 행을 유지하고 오래된 행은 참조용으로 저장합니다.",
       "design-check-tap-zones": "작거나 겹치는 터치 대상을 강조 표시합니다.",

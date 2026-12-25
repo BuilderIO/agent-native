@@ -44,7 +44,7 @@ export const onlyoffice: AppGuide = {
   ],
   originalLead: "/store-preview/guides/word/comments-microsoft-word.webp",
   headline: "What is ONLYOFFICE like if you know Word?",
-  body: "Easy to settle into. Home, Insert, Layout and References are where you’d expect, and tracked changes are under Collaboration. **The tabs we compared with Microsoft’s pictures have fewer buttons than Word’s**, which may make the app feel less crowded. Several documents can sit in one window as tabs, like pages in a browser.",
+  body: "**Several documents can share a window**, each in its own tab. The ribbon looked less crowded than Word’s in Microsoft’s pictures. Tracked changes live under Collaboration.",
   result:
     "You get a free app that opens a Word file and saves it as a Word file, without an account. The same download also has spreadsheets and slides.",
   snag: "After a year of use, one person preferred ONLYOFFICE to LibreOffice but found few settings to adjust.",

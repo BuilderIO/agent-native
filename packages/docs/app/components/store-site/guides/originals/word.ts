@@ -78,5 +78,31 @@ export const word: OriginalGuide = {
         ", whose author also makes a competing tool",
       ],
     },
+    {
+      kind: "images",
+      id: "wordcraft-pictures-and-tables",
+      heading: "What should you check in a WordCraft table?",
+      body: "WordCraft can repeat a heading on each page, merge cells and sort rows. **Check the column widths before sending a report.** People have reported widths shifting and trouble changing table styles.",
+      images: [
+        {
+          label: "WordCraft",
+          src: "/store-preview/guides/wordcraft/table-wordcraft.webp",
+          alt: "A table of travel dates in WordCraft, with the table tools open above it.",
+        },
+      ],
+      credit: [
+        "The Yosemite photo is by Carol M. Highsmith, Library of Congress. The table problems are open reports: ",
+        {
+          text: "table styles",
+          href: "https://github.com/storytold/wordcraft/issues/10933",
+        },
+        " and ",
+        {
+          text: "column widths",
+          href: "https://github.com/storytold/wordcraft/issues/11402",
+        },
+        ".",
+      ],
+    },
   ],
 };

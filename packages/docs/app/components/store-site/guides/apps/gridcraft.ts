@@ -34,7 +34,7 @@ export const gridcraft: AppGuide = {
   },
   slides: [clipSlide(gridcraftFill)],
   headline: "How much of your Excel habit carries over to GridCraft?",
-  body: "Most of it. If you know where Conditional Formatting lives in Excel, **you know where it is in GridCraft**. You won’t find Copilot or OneDrive here. Files stay on your computer.",
+  body: "**Conditional Formatting is right where Excel users expect it.** Files stay on your computer, and there’s no Copilot or OneDrive.",
   result:
     "For a simple sales summary, the steps will feel familiar too. In GridCraft’s Mac app, we picked the fields for a PivotTable and got the same totals by region and month as in Excel.",
   snag: "Fonts are the first thing you may notice. GridCraft often shows a substitute, so text gets wider and a narrow column can fill with # signs. Try widening the column before you change the value. The font list can also miss fonts you’ve installed.",
@@ -249,7 +249,7 @@ export const gridcraft: AppGuide = {
   launch:
     "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
   performance:
-    "**GridCraft’s Mac app sorted a large workbook much faster than Excel** but took longer to open it. Both Mac apps used the same 120,000-row workbook. Sorting took 2.7 seconds in GridCraft and 9.6 in Excel. Starting up and opening the workbook took 6.4 seconds in GridCraft and 4.9 in Excel. Each app used its own window size for that, so it doesn’t count toward the speed grade. Recalculating, filtering and refreshing a PivotTable took GridCraft’s Mac app **1.7 to 1.9 seconds each**. Excel’s middle time for each of those was under 0.6 seconds. The speed grades also count LibreOffice Calc, which we timed on the same workbook. These times don’t cover the web version you get from Apps & Mods.",
+    "**GridCraft’s Mac app sorted the workbook in under three seconds, compared with nearly ten in Excel.** Excel took less time to open it, recalculate, filter and refresh a PivotTable. These results don’t cover GridCraft’s web edition.",
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
     table: {

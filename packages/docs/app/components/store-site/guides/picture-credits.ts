@@ -1500,15 +1500,15 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/mods/figcraft-compare-gaps.mp4",
-  "/store-preview/mods/figcraft-compare-gaps-result.webp",
+  "/store-preview/mods/openslide-speaker-teleprompter.mp4",
+  "/store-preview/mods/openslide-speaker-teleprompter-result.webp",
 ]) {
   credits.set(file, {
-    prefix: "Recorded in the ",
-    maker: "FigCraft",
-    href: "https://github.com/storytold/figcraft",
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
     suffix:
-      " web edition (MIT or Apache-2.0) with our Compare gaps mod on four sample squares. We added the pointer.",
+      " (MIT), Agent-Native web edition, with our Speaker teleprompter mod, using the starter Product Launch Brief deck and a made-up speaker note. We trimmed pauses and added the pointer.",
   });
 }
 for (const file of [
@@ -1521,18 +1521,6 @@ for (const file of [
     href: "https://github.com/actualbudget/actual",
     suffix:
       " (MIT) with our Check balances mod using a made-up YNAB export file read locally with nothing imported. We added the pointer.",
-  });
-}
-for (const file of [
-  "/store-preview/mods/figcraft-swatch-pinning.mp4",
-  "/store-preview/mods/figcraft-swatch-pinning-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in the ",
-    maker: "FigCraft",
-    href: "https://github.com/storytold/figcraft",
-    suffix:
-      " web edition (MIT or Apache-2.0) with our Pinned Swatches mod on a sample rectangle. We added the pointer.",
   });
 }
 for (const file of [
@@ -1572,18 +1560,6 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/mods/figcraft-export-presets.mp4",
-  "/store-preview/mods/figcraft-export-presets-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in a local ",
-    maker: "FigCraft",
-    href: "https://github.com/storytold/figcraft",
-    suffix:
-      " web build (MIT or Apache-2.0) with our Export sets mod. We drew the sample shape, trimmed pauses, and added the pointer.",
-  });
-}
-for (const file of [
   "/store-preview/mods/pireel-import-captions.mp4",
   "/store-preview/mods/pireel-import-captions-result.webp",
 ]) {
@@ -1605,18 +1581,6 @@ for (const file of [
     href: "https://github.com/storytold/pdfcraft",
     suffix:
       " (MIT or Apache-2.0), Agent-Native web edition. We made the two-page sample PDF, trimmed pauses, and added the pointer.",
-  });
-}
-for (const file of [
-  "/store-preview/mods/figcraft-merge-shades.mp4",
-  "/store-preview/mods/figcraft-merge-shades-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in a local ",
-    maker: "FigCraft",
-    href: "https://github.com/storytold/figcraft",
-    suffix:
-      " web build (MIT or Apache-2.0) with our Merge shades mod. We drew the sample rectangles, trimmed pauses, and added the pointer.",
   });
 }
 for (const file of [
@@ -1848,6 +1812,42 @@ for (const file of [
   });
 }
 
+for (const file of [
+  "/store-preview/mods/openslide-skip-slides.mp4",
+  "/store-preview/mods/openslide-skip-slides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Skip slides mod, using the starter Product Launch Brief deck. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/syncthing-test-ignores.mp4",
+  "/store-preview/mods/syncthing-test-ignores-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Syncthing 2.2.0",
+    href: "https://github.com/syncthing/syncthing",
+    suffix:
+      " (MPL-2.0), with our Test ignores mod, using a made-up Harbor notes folder. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/materialcraft-trace-impact.mp4",
+  "/store-preview/mods/materialcraft-trace-impact-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MaterialCraft 0.5.0",
+    href: "https://github.com/storytold/materialcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Trace impact mod, using the built-in Atomic sample. We trimmed pauses and added the pointer.",
+  });
+}
 for (const file of [
   "/store-preview/mods/soundcraft-select-alternates.mp4",
   "/store-preview/mods/soundcraft-select-alternates-result.webp",

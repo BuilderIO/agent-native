@@ -45,7 +45,7 @@ export const notecraft: AppGuide = {
     ],
   },
   headline: "How does NoteCraft feel next to OneNote?",
-  body: "**NoteCraft puts notebooks, sections and pages down the side, with pens, tags and checklists in the ribbon.** You can place movable labels beside pictures and start without a NoteCraft account.",
+  body: "**You can put a label beside a picture and move it later.** NoteCraft organizes pages into notebook sections and lets you start without an account.",
   result:
     "NoteCraft’s own Mac app keeps each page in a folder with its pictures.",
   snag: "In our Desktop test with NoteCraft 0.0.34, opening File stopped the app from responding. The menu worked in web version 0.0.42. We also couldn’t export a notebook from that Desktop version, so keep a second copy of anything important. In our tests with NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099, deleting a notebook worked, while deleting a page or section gave a recycle bin error.",

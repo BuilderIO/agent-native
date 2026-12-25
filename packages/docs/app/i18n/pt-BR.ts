@@ -214,14 +214,14 @@ const ptBR = {
       "figcraft-swatch-pinning": {
         task: "Deixe as cores da sua marca a um clique",
         workflow:
-          "Selecione uma camada e abra o seletor de cor de Fill. Clique com o botão direito em uma amostra e escolha Pin swatch. As amostras fixadas vão para o início e ganham um contorno, como a cinza do clipe. Clique em qualquer amostra para aplicá-la. Para soltar uma, clique nela com o botão direito e escolha Unpin swatch.",
+          "Selecione uma camada e abra o seletor de cor de Fill. Clique com o botão direito em uma amostra e escolha Pin swatch. As amostras fixadas vão para o início e ganham um contorno, como as de cor azul-petróleo, índigo e vermelha daqui. Clique em qualquer amostra para aplicá-la. Para soltar uma, clique nela com o botão direito e escolha Unpin swatch.",
         alt: "Um seletor de cor com três amostras fixadas e contornadas no início da grade e o menu Pin swatch aberto.",
       },
       "figcraft-export-presets": {
-        task: "Adicione formatos de exportação em um só menu Presets",
+        task: "Exporte um pôster em três tamanhos PNG",
         workflow:
-          "Selecione uma camada e clique em + ao lado de Export para adicionar PNG 1x. Abra Presets e escolha os outros formatos que quiser, como SVG. A seção Export é atualizada com os formatos escolhidos. Pressione Escape para fechar o menu, ou use Undo para remover as configurações de exportação.",
-        alt: "Um retângulo cinza de exemplo selecionado no FigCraft, com PNG 1x e SVG ativados no menu Presets de Export.",
+          "Selecione Festival poster e clique em + ao lado de Export. Abra Presets e escolha PNG 1x, 2x, 3x. Você recebe três linhas, com os sufixos @2x e @3x nos tamanhos maiores. Clique em Export Festival poster. Para retirar o conjunto, escolha de novo a opção marcada, ou desfaça sua última escolha.",
+        alt: "Um pôster de festival selecionado, com linhas de exportação PNG em 1x, 2x e 3x abaixo de um botão Presets fechado.",
       },
       "code-server-modern-workbench": {
         task: "Pergunte sobre uma função sem sair dela",
@@ -377,14 +377,14 @@ const ptBR = {
       "figcraft-compare-gaps": {
         task: "Meça os espaços entre os cartões",
         workflow:
-          "Selecione uma linha de camadas irmãs ou a moldura ao redor delas e escolha View → Compare gaps. Leia as distâncias entre camadas vizinhas. No clipe, o último espaço tem 40 pixels enquanto os outros têm 24, então você vê exatamente onde a linha perde o ritmo.",
+          "Selecione uma linha de camadas irmãs ou a moldura ao redor delas e escolha View → Compare gaps. Leia as distâncias entre cartões vizinhos. Aqui o último espaço tem 36 pixels enquanto os outros têm 24, então você vê exatamente onde a linha perde o ritmo.",
         alt: "Quatro cartões de produto com espaços de 24, 24 e 36 pixels e a última distância marcada em vermelho.",
       },
       "figcraft-merge-shades": {
         task: "Consolide cores quase idênticas",
         workflow:
           "Selecione a moldura que você quer limpar e escolha Edit → Merge shades. O FigCraft agrupa cores semelhantes e sugere o tom mais comum em cada grupo. Escolha outra amostra se o seu sistema de design especificar uma e revise os grupos antes de mesclar.",
-        alt: "Três retângulos azuis de exemplo selecionados no FigCraft, com o painel Merge shades mostrando 2 tons semelhantes (#2563EB marcado) e deixando de fora o azul mais claro.",
+        alt: "Um painel financeiro com grupos de amostras cinzentas, roxas e verdes semelhantes no painel Merge shades.",
         link: "Como designers do Figma lidam com cores quase idênticas",
       },
       "figcraft-explode-layers": {
@@ -701,6 +701,10 @@ const ptBR = {
           "2": "Revisar a estrutura",
         },
       },
+      lightcraft: {
+        overview:
+          "O LightCraft é uma alternativa gratuita e de código aberto ao Lightroom para organizar um ensaio e editar fotos sem alterar os originais. Amplie duas fotos ao mesmo tempo ou alterne entre elas com o mod opcional Comparação intermitente para ver qual está mais nítida. Você pode salvar suas escolhidas em uma folha de contato em PDF com os nomes dos arquivos, pronta para imprimir.\n\nPara arquivos RAW ou um catálogo do Lightroom Classic, use a versão independente do LightCraft. As coleções inteligentes viram álbuns comuns que não se atualizam mais automaticamente. Pausamos o download depois que a edição web falhou várias vezes ao exportar arquivos RAW grandes.",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "Executar diagrama",
@@ -798,9 +802,9 @@ const ptBR = {
       "drawdb-find-unindexed-keys":
         "Encontre chaves estrangeiras sem um índice correspondente.",
       "actual-budget-check-balances":
-        "Compare os saldos de um arquivo do YNAB com as transações antes de importar.",
+        "Compare os saldos das contas com as transações em uma exportação JSON completa do YNAB antes de importar.",
       "actual-budget-find-repeats":
-        "Veja transações com a mesma conta, favorecido, data e valor.",
+        "Encontre possíveis pagamentos e depósitos repetidos por conta, favorecido, data e valor.",
       "stackedit-paste-table":
         "Cole um intervalo de células no editor para criar uma tabela Markdown.",
       "stackedit-check-anchors":
@@ -872,9 +876,9 @@ const ptBR = {
       "designcraft-weigh-copies":
         "Estime o peso do papel de um exemplar ou da tiragem inteira.",
       "cadcraft-total-paths":
-        "Some os comprimentos dos caminhos por camada e copie os totais para um orçamento de corte.",
+        "Some os comprimentos de linhas, arcos, círculos e polilinhas leves por camada para um orçamento de corte. Blocos são ignorados.",
       "cadcraft-group-circles":
-        "Compare os diâmetros dos círculos e copie as coordenadas dos centros por camada.",
+        "Compare os círculos avulsos por diâmetro e copie as coordenadas dos centros por camada.",
       "filmcraft-copy-chapters":
         "Visualize os marcadores da linha do tempo como capítulos do YouTube e copie os tempos.",
       "filmcraft-zoom-clicks":
@@ -892,9 +896,9 @@ const ptBR = {
       "materialcraft-trace-impact":
         "Veja o caminho mais curto do nó selecionado até cada saída afetada.",
       "effectcraft-find-gaps":
-        "Vá para os trechos da linha do tempo sem nenhuma camada ativa de vídeo ou imagem.",
+        "Encontre lacunas na área de trabalho em que nenhuma camada visual está ativa.",
       "effectcraft-find-busy-frames":
-        "Vá para os trechos da linha do tempo em que mais camadas se sobrepõem.",
+        "Vá para as partes da área de trabalho em que mais camadas visuais se sobrepõem.",
       "notecraft-show-backlinks":
         "Vá para os parágrafos de outras páginas que têm link para a página atual.",
       "notecraft-find-broken-links":
@@ -920,7 +924,7 @@ const ptBR = {
       "texturecraft-check-seams":
         "Encontre bordas desencontradas que podem deixar emendas visíveis quando a textura se repete.",
       "texturecraft-budget-maps":
-        "Compare quanta memória gráfica suas texturas precisam em resolução total e pela metade.",
+        "Compare o uso estimado de memória gráfica das suas texturas em resolução total e pela metade.",
       "photocraft-keep-the-warp":
         "Mantenha uma distorção de 4 × 2, 2 × 4 ou 4 × 4 ao usar Replace Contents em um objeto inteligente.",
       "photocraft-check-fringes":
@@ -940,7 +944,7 @@ const ptBR = {
       "pireel-correct-all":
         "Substitua o texto repetido dentro de cada legenda sem alterar os tempos.",
       "musescore-find-parallels":
-        "Percorra as quintas e oitavas paralelas entre duas partes selecionadas.",
+        "Encontre quintas e oitavas paralelas onde duas partes tocam notas simples que começam juntas.",
       "musescore-check-page-turns":
         "Encontre viradas de página em que o músico tem pouco tempo para virar a folha.",
       "audacity-detect-plosives":
@@ -1014,7 +1018,7 @@ const ptBR = {
       "univer-quick-pivot":
         "Escolha como agrupar as vendas por região e mês e coloque os totais em uma nova planilha.",
       "posthog-pin-baseline":
-        "Fixe os números de um painel e veja quanto cada um muda após uma atualização.",
+        "Fixe os valores dos blocos numéricos carregados e veja o que muda ao atualizar o painel.",
       "univer-keep-latest":
         "Mantenha a linha mais recente de cada ID e salve as mais antigas como referência.",
       "design-check-tap-zones":
@@ -1220,7 +1224,7 @@ const ptBR = {
     photocraftIntro:
       "Edite fotos com camadas e máscaras. No Agent-Native, adicione ao PhotoCraft uma divisória que você pode arrastar para comparar suas edições com uma versão anterior.",
     modDetail: {
-      about: "Mais sobre {{app}}",
+      about: "Sobre {{app}}",
       more: "Mais mods para {{app}}",
       alternativeInfo:
         "{{app}} é uma alternativa de código aberto ao {{product}}. Baixe de graça e personalize com o Agent-Native.",

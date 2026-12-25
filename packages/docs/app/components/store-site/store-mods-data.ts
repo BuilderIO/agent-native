@@ -270,26 +270,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "An Everyday account in Actual Budget 26.12.0 with two made-up Harbor Market rows for 42.50. Choosing Find possible duplicates from the account menu adds the Possible duplicates filter chip and shows Filtered balance: -85.00, then closing the chip restores the unfiltered register.",
     },
   },
-  "figcraft-swatch-pinning": {
-    src: "/store-preview/mods/figcraft-swatch-pinning.mp4?v=2a8e75fcb8",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/figcraft-swatch-pinning-result.webp?v=1fa09a0af6",
-      alt: "A gray sample rectangle in FigCraft with the Fill color picker open. Right-clicking the gray swatch and choosing Pin swatch adds a blue pinned outline around it, then right-clicking and choosing Unpin swatch removes the outline.",
-    },
-  },
-  "figcraft-export-presets": {
-    src: "/store-preview/mods/figcraft-export-presets.mp4?v=d4e479d17f",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/figcraft-export-presets-result.webp?v=bfb0267cc4",
-      alt: "A gray sample rectangle selected in FigCraft. Clicking the plus beside Export adds PNG 1x, and choosing SVG in the Presets menu adds that too. Undoing both leaves the Export section empty again.",
-    },
-  },
   "pireel-import-captions": {
     src: "/store-preview/mods/pireel-import-captions.mp4?v=16c033bded",
     width: 1280,
@@ -300,24 +280,14 @@ const siteClips: Record<string, ModClip> = {
       alt: "A test-bars video on the timeline in Pireel 0.1.0. Clicking Import SRT brings in three made-up captions from a SubRip file, which appear in the transcript, preview and timeline. Undo removes them all together.",
     },
   },
-  "figcraft-compare-gaps": {
-    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
+  "openslide-speaker-teleprompter": {
+    src: "/store-preview/mods/openslide-speaker-teleprompter.mp4?v=296e463c71",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
-      alt: "Four gray sample squares in a row in FigCraft, spaced 24, 24, and 40 pixels apart. Selecting all four and pressing Alt+Shift+R shows both 24s in gray and the 40 in red with a pink band, then Escape clears the measurements and clicking the canvas deselects the squares.",
-    },
-  },
-  "figcraft-merge-shades": {
-    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=119a3b5d21",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/figcraft-merge-shades-result.webp?v=569b6c4d4d",
-      alt: "Three blue sample rectangles selected in FigCraft. Choosing Edit and Merge shades opens the panel with 2 similar shades and #2563EB checked, and leaves the lighter blue out. Clicking Merge shades keeps #2563EB for both dark blues.",
+        "/store-preview/mods/openslide-speaker-teleprompter-result.webp?v=1c17c9b3b1",
+      alt: "OpenSlide’s starter Product Launch Brief deck with a made-up speaker note. Choosing Speaker teleprompter from the Present menu shows the current slide, the next one and a timer beside the note. The note scrolls by itself at 2×, then the text grows from 36 to 40 px. Exit returns to the editor.",
     },
   },
   "openpencil-export-sets": {
@@ -585,6 +555,36 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/vscode-agent-workbench-result.webp?v=b03cecc2b5",
       alt: "Agent Workbench: a finished agent session opens, then the changes it made to a file, in one dark window. Then the first session opens again.",
+    },
+  },
+  "openslide-skip-slides": {
+    src: "/store-preview/mods/openslide-skip-slides.mp4?v=9024365138",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openslide-skip-slides-result.webp?v=cd69284cee",
+      alt: "The Product Launch Brief deck in OpenSlide. Right-clicking slide 2 and choosing Skip slide dims its thumbnail and adds a crossed-eye badge, then Unskip slide brings it back.",
+    },
+  },
+  "syncthing-test-ignores": {
+    src: "/store-preview/mods/syncthing-test-ignores.mp4?v=cf67765dc9",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/syncthing-test-ignores-result.webp?v=b6ff0d1e98",
+      alt: "The Ignore Patterns tab of a Harbor notes folder in Syncthing. After typing three patterns and four test paths, a table shows which paths are ignored or included and the first matching rule.",
+    },
+  },
+  "materialcraft-trace-impact": {
+    src: "/store-preview/mods/materialcraft-trace-impact.mp4?v=cf4031ed6e",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/materialcraft-trace-impact-result.webp?v=1cf9573467",
+      alt: "A sample material graph in MaterialCraft with a 3D cube preview. Trace impact lists the two outputs the selected node affects, then highlights the path to Height.",
     },
   },
 };

@@ -68,7 +68,7 @@ export const pdfcraft: AppGuide = {
     ],
   },
   headline: "How does PdfCraft feel next to Acrobat?",
-  body: "In PdfCraft for Mac and Acrobat Pro, **All tools, Edit, Convert and E-Sign sit across the top.** Bookmarks open on the right, leaving the document in view.",
+  body: "**You can browse bookmarks without losing sight of the document.** PdfCraft for Mac puts editing, conversion and signing tools along the top, much like Acrobat Pro.",
   result:
     "You can see two pages side by side in either app, handy when a map or photo crosses the fold.",
   snag: "PdfCraft for Mac labels some tools “Ready” and grays out others. A familiar button doesn’t always mean the feature is available.",
@@ -106,7 +106,7 @@ export const pdfcraft: AppGuide = {
         },
       ],
     },
-    body: "The count of 23 covers page changes only. Three files were already PDFs, and we saved the other 20 as PDFs from published presentations.",
+    body: "**These results cover page changes only.** Of the 23 PDFs, three started as PDFs and 20 came from published presentations.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",

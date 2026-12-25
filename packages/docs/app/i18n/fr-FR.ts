@@ -218,14 +218,14 @@ const frFR = {
       "figcraft-swatch-pinning": {
         task: "Garde les couleurs de ta marque à portée de clic",
         workflow:
-          "Sélectionne un calque et ouvre son sélecteur de couleur Fill. Fais un clic droit sur une pastille et choisis Pin swatch. Les pastilles épinglées passent en tête et gagnent un contour, comme la grise dans le clip. Clique sur n’importe quelle pastille pour appliquer sa couleur. Pour retirer une épingle, fais un clic droit sur la pastille et choisis Unpin swatch.",
+          "Sélectionne un calque et ouvre son sélecteur de couleur Fill. Fais un clic droit sur une pastille et choisis Pin swatch. Les pastilles épinglées passent en tête et gagnent un contour, comme ici celles en bleu canard, indigo et rouge. Clique sur n’importe quelle pastille pour appliquer sa couleur. Pour retirer une épingle, fais un clic droit sur la pastille et choisis Unpin swatch.",
         alt: "Un sélecteur de couleur avec trois pastilles épinglées et entourées au début de la grille, et un menu Pin swatch ouvert.",
       },
       "figcraft-export-presets": {
-        task: "Ajoute des formats d’export depuis un seul menu Presets",
+        task: "Exporte une affiche en trois tailles PNG",
         workflow:
-          "Sélectionne un calque et clique sur + à côté d’Export pour ajouter PNG 1x. Ouvre Presets et choisis les autres formats que tu veux, comme SVG. La section Export se met à jour avec les formats choisis. Appuie sur Escape pour fermer le menu, ou utilise Undo pour retirer les réglages d’export.",
-        alt: "Un rectangle gris d’exemple sélectionné dans FigCraft, avec PNG 1x et SVG activés dans le menu Presets d’Export.",
+          "Sélectionne Festival poster et clique sur + à côté d’Export. Ouvre Presets et choisis PNG 1x, 2x, 3x. Tu obtiens trois lignes, avec les suffixes @2x et @3x pour les plus grandes tailles. Clique sur Export Festival poster. Pour retirer le lot, choisis de nouveau son entrée cochée, ou annule ton dernier choix avec Undo.",
+        alt: "Une affiche de festival sélectionnée, avec des lignes d’export PNG en 1x, 2x et 3x sous un bouton Presets fermé.",
       },
       "code-server-modern-workbench": {
         task: "Pose une question sur une fonction sans la quitter",
@@ -382,14 +382,14 @@ const frFR = {
       "figcraft-compare-gaps": {
         task: "Mesure les espaces entre les cartes",
         workflow:
-          "Sélectionne une rangée de calques voisins ou le cadre qui les entoure et choisis View → Compare gaps. Lis les distances entre les calques voisins. Dans le clip, le dernier espace fait 40 pixels alors que les autres font 24, tu vois exactement où la rangée perd son rythme.",
+          "Sélectionne une rangée de calques voisins ou le cadre qui les entoure et choisis View → Compare gaps. Lis les distances entre les cartes voisines. Ici le dernier espace fait 36 pixels alors que les autres font 24, tu vois exactement où la rangée perd son rythme.",
         alt: "Quatre cartes de produits avec des espaces de 24, 24 et 36 pixels et la dernière distance marquée en rouge.",
       },
       "figcraft-merge-shades": {
         task: "Regroupe les couleurs presque identiques",
         workflow:
           "Sélectionne le cadre à nettoyer et choisis Edit → Merge shades. FigCraft regroupe les couleurs similaires et propose la teinte la plus courante dans chaque groupe. Choisis un autre échantillon si ton système de design en impose un, puis vérifie les groupes avant de fusionner.",
-        alt: "Trois rectangles bleus d’exemple sélectionnés dans FigCraft. Le panneau Merge shades affiche 2 teintes similaires (#2563EB cochée) et laisse de côté le bleu plus clair.",
+        alt: "Un tableau financier avec des groupes d'échantillons gris, violets et verts similaires dans le panneau Merge shades.",
         link: "Comment les designers Figma gèrent les couleurs presque identiques",
       },
       "figcraft-explode-layers": {
@@ -706,6 +706,10 @@ const frFR = {
           "2": "Vérifier le plan",
         },
       },
+      lightcraft: {
+        overview:
+          "LightCraft est une alternative gratuite et open source à Lightroom pour trier une séance et retoucher des photos sans modifier les originaux. Zoomez sur deux prises de vue à la fois ou alternez entre elles avec le mod facultatif Comparaison clignotante pour voir laquelle est la plus nette. Vous pouvez enregistrer votre sélection dans une planche-contact PDF avec les noms de fichiers, prête à imprimer.\n\nPour des fichiers RAW ou un catalogue Lightroom Classic, utilisez la version autonome de LightCraft. Les collections dynamiques deviennent des albums ordinaires qui ne se mettent plus à jour automatiquement. Nous avons suspendu le téléchargement après des plantages répétés de l’édition web lors de l’export de gros fichiers RAW.",
+      },
     },
     modNames: {
       "excalidraw-run-diagram": "Lire le diagramme",
@@ -804,9 +808,9 @@ const frFR = {
       "drawdb-find-unindexed-keys":
         "Trouvez les clés étrangères sans index correspondant.",
       "actual-budget-check-balances":
-        "Comparez les soldes d’un fichier YNAB avec ses opérations avant de l’importer.",
+        "Comparez les soldes des comptes avec les opérations dans un export JSON complet de YNAB avant de l’importer.",
       "actual-budget-find-repeats":
-        "Affichez les opérations ayant le même compte, le même bénéficiaire, la même date et le même montant.",
+        "Repérez d’éventuels paiements et dépôts en double selon le compte, le bénéficiaire, la date et le montant.",
       "stackedit-paste-table":
         "Collez une plage de cellules dans l’éditeur pour créer un tableau Markdown.",
       "stackedit-check-anchors":
@@ -878,9 +882,9 @@ const frFR = {
       "designcraft-weigh-copies":
         "Estimez le poids du papier pour un exemplaire ou tout le tirage.",
       "cadcraft-total-paths":
-        "Additionnez les longueurs des tracés par calque et copiez les totaux pour un devis de découpe.",
+        "Additionnez les longueurs des lignes, arcs, cercles et polylignes légères par calque pour un devis de découpe. Les blocs sont ignorés.",
       "cadcraft-group-circles":
-        "Comparez les diamètres des cercles et copiez les coordonnées de leurs centres par calque.",
+        "Comparez les cercles isolés par diamètre et copiez les coordonnées de leurs centres par calque.",
       "filmcraft-copy-chapters":
         "Affichez les marqueurs de la timeline sous forme de chapitres YouTube et copiez les horodatages.",
       "filmcraft-zoom-clicks":
@@ -898,9 +902,9 @@ const frFR = {
       "materialcraft-trace-impact":
         "Affichez le chemin le plus court du nœud sélectionné à chaque sortie concernée.",
       "effectcraft-find-gaps":
-        "Allez directement aux passages de la timeline sans calque vidéo ou image actif.",
+        "Trouvez les vides de la zone de travail où aucun calque visuel n’est actif.",
       "effectcraft-find-busy-frames":
-        "Allez directement aux passages où le plus de calques se superposent sur la timeline.",
+        "Allez directement aux passages de la zone de travail où le plus de calques visuels se superposent.",
       "notecraft-show-backlinks":
         "Allez directement aux paragraphes d’autres pages qui renvoient à la page actuelle.",
       "notecraft-find-broken-links":
@@ -926,7 +930,7 @@ const frFR = {
       "texturecraft-check-seams":
         "Trouvez les bords mal raccordés qui pourraient laisser des coutures visibles quand une texture se répète.",
       "texturecraft-budget-maps":
-        "Comparez la mémoire graphique nécessaire à vos textures en pleine résolution et en demi-résolution.",
+        "Comparez la mémoire graphique estimée de vos textures en pleine résolution et en demi-résolution.",
       "photocraft-keep-the-warp":
         "Gardez une déformation 4 × 2, 2 × 4 ou 4 × 4 quand vous utilisez Replace Contents sur un objet dynamique.",
       "photocraft-check-fringes":
@@ -947,7 +951,7 @@ const frFR = {
       "pireel-correct-all":
         "Remplacez le texte répété dans chaque sous-titre sans modifier le minutage.",
       "musescore-find-parallels":
-        "Parcourez les quintes et octaves parallèles entre deux parties sélectionnées.",
+        "Trouvez les quintes et octaves parallèles là où deux parties jouent des notes seules qui commencent ensemble.",
       "musescore-check-page-turns":
         "Trouvez les tournes de page qui laissent trop peu de temps au musicien.",
       "audacity-detect-plosives":
@@ -1022,7 +1026,7 @@ const frFR = {
       "univer-quick-pivot":
         "Choisissez comment regrouper les ventes par région et par mois, puis placez les totaux dans une nouvelle feuille.",
       "posthog-pin-baseline":
-        "Épinglez les chiffres d’un tableau de bord et voyez de combien chacun évolue après une actualisation.",
+        "Épinglez les valeurs des tuiles de chiffres chargées et voyez ce qui change quand vous actualisez le tableau de bord.",
       "univer-keep-latest":
         "Gardez la ligne la plus récente de chaque ID et enregistrez les plus anciennes comme référence.",
       "design-check-tap-zones":
@@ -1230,7 +1234,7 @@ const frFR = {
     photocraftIntro:
       "Retouchez vos photos à l’aide de calques et de masques. Dans Agent-Native, ajoutez à PhotoCraft un séparateur à faire glisser pour comparer vos retouches à une version antérieure.",
     modDetail: {
-      about: "En savoir plus sur {{app}}",
+      about: "À propos de {{app}}",
       more: "Autres mods pour {{app}}",
       alternativeInfo:
         "{{app}} est une alternative open source à {{product}}. Téléchargez-la gratuitement et personnalisez-la avec Agent-Native.",

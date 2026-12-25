@@ -923,9 +923,8 @@ it("ends the T3 Code overview with its detailed comparison", () => {
     </MemoryRouter>,
   );
   const link = screen.getByRole("link", { name: "store.fullComparison" });
-  expect(link.closest("section")?.textContent).toContain(
-    "store.modDetail.about",
-  );
+  const about = screen.getByRole("region", { name: "store.modDetail.about" });
+  expect(about.lastElementChild).toBe(link);
   expect(link.getAttribute("href")).toBe("/fr-fr/apps/alternatives/conductor/");
   expect(
     container.querySelectorAll('a[href$="/apps/alternatives/conductor/"]'),
