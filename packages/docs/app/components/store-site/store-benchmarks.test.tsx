@@ -166,8 +166,8 @@ it("counts only the apps with a score at the chosen weights", () => {
   expect(ranked.length).toBeGreaterThan(12);
   // An app outside the Store, on two pages, ranked against its fixed original.
   expect(ranked.find(({ id }) => id === "dbgate")?.slug).toBe("datagrip");
-  // oracle-change: The chart shows 14 apps at a time and turns through the rest.
-  expect(text()).toContain(`Showing 1 to 14 of ${ranked.length} apps`);
+  // oracle-change: The chart shows 12 apps at a time and turns through the rest.
+  expect(text()).toContain(`Showing 1 to 12 of ${ranked.length} apps`);
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
   expect(chart(view)).toEqual([]);
@@ -501,8 +501,8 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     expect(chart(view)).toEqual(
       rows
         .filter(({ rank }) => rank !== "—")
-        // oracle-change: The chart has room for 14 apps now.
-        .slice(0, 14)
+        // oracle-change: The chart starts with the top 12 and turns to the others.
+        .slice(0, 12)
         .map(({ app }) => app),
     );
     seen.push(...names);
@@ -997,7 +997,8 @@ it("shows fewer bars where their names would not fit", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const all = ranking(view).map(({ app }) => app);
   press(view, "Next apps in the chart");
-  expect(chart(view)).toEqual(all.slice(10, 20));
+  // oracle-change: Longer names were cut off with 10 bars, so there are 9.
+  expect(chart(view)).toEqual(all.slice(9, 18));
 });
 
 it("starts the chart over after another filter or weight", () => {
@@ -1005,7 +1006,8 @@ it("starts the chart over after another filter or weight", () => {
   const top = () =>
     ranking(view)
       .filter(({ rank }) => rank !== "—")
-      .slice(0, 14)
+      // oracle-change: Longer names were cut off with 14 bars, so there are 12.
+      .slice(0, 12)
       .map(({ app }) => app);
   press(view, "Next apps in the chart");
   expect(chart(view)).not.toEqual(top());

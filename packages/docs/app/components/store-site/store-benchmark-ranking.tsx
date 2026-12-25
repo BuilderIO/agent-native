@@ -89,7 +89,7 @@ function useCharted() {
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
-  return narrow ? 10 : 14;
+  return narrow ? 9 : 12;
 }
 /** How many apps the table shows until you ask for all of them. */
 const tabled = 20;
