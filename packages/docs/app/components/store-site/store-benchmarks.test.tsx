@@ -597,6 +597,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ),
   ).toEqual([
     // oracle-change: Codex CLI joined the December 25 test and all three grades were worked out again. OpenCode stayed a D at 48.53, shown rounded.
+    // oracle-change: VectorCraft and SVG-Edit were timed on one map in Chrome on December 24. With a tenth of a second of leeway per job, SVG-Edit is a B at 80.895, shown rounded.
+    ["SVG-Edit", "80.9"],
+    ["VectorCraft", "100.0"],
     ["OpenCode", "48.5"],
     // oracle-change: The December 24 test timed VS Code (OSS) for the first time and Zed again.
     ["VS Code (OSS)", "15.7"],
