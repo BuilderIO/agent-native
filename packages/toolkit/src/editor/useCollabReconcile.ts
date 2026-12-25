@@ -66,14 +66,6 @@ const PEER_SETTLE_MS = 2500;
 // converged the doc by then (it never refetched), adopt it rather than keep a
 // Yjs doc that disagrees with SQL until the next reload drops unsaved text.
 const LEAD_FAILOVER_MS = PEER_SETTLE_MS * 2;
-/**
- * How long a saved body that only brings back text deleted here waits for the
- * editor that knows of the deletion. That editor needs both the live deletion
- * and word of this wait, which a polled connection can bring over ten seconds
- * late.
- */
-const DELETED_TEXT_WAIT_MS = 30_000;
-const DELETED_TEXT_CHECK_MS = 500;
 const CATCH_UP_ATTEMPTS = 3;
 const CATCH_UP_RETRY_MS = 2000;
 const ADOPTION_RETRY_MS = 1000;
@@ -230,15 +222,6 @@ export interface UseCollabReconcileOptions {
    * `lastAppliedSerialized` cannot stand in, because local emits update it.
    */
   isEditorClean?: (liveMarkdown: string) => boolean;
-  /**
-   * Guards non-base-aware snapshot adoption (such as on reload) so an older or
-   * incomplete saved body cannot overwrite live text while the browser journal
-   * still holds unconfirmed changes.
-   */
-  canAdoptServerSnapshot?: (
-    liveMarkdown: string,
-    serverMarkdown: string,
-  ) => boolean;
   setContent?: (
     editor: Editor,
     value: string,
@@ -306,15 +289,6 @@ function defaultIsEditorFocused(editor: Editor): boolean {
   return editor.isFocused;
 }
 
-/** Whether `after` can be made from `before` by only putting text in. */
-function onlyInserts(before: string, after: string): boolean {
-  if (after.length <= before.length) return false;
-  let kept = 0;
-  for (let at = 0; at < after.length && kept < before.length; at += 1)
-    if (after[at] === before[kept]) kept += 1;
-  return kept === before.length;
-}
-
 export function useCollabReconcile({
   editor,
   ydoc = null,
@@ -342,7 +316,6 @@ export function useCollabReconcile({
   isEditorFocused = defaultIsEditorFocused,
   getMarkdown = getEditorMarkdown,
   isEditorClean,
-  canAdoptServerSnapshot,
   setContent = defaultSetContent,
   parseValue,
   normalizeValue = (v) => v,
@@ -360,12 +333,6 @@ export function useCollabReconcile({
   // The saved body each registered text was written on. A newer one can become
   // the base while the save of that text is still out.
   const emittedOnRef = useRef(new Map<string, string>());
-  // What this editor showed, typed here or by others: the text before each
-  // deletion, and the latest.
-  const shownLiveRef = useRef<{ ydoc: YDoc | null; texts: string[] }>({
-    ydoc: null,
-    texts: [],
-  });
   const lastTypedAtRef = useRef(0);
   const lastAppliedValueRef = useRef<string | null>(null);
   const lastAppliedSerializedRef = useRef<string | null>(null);
@@ -390,7 +357,6 @@ export function useCollabReconcile({
     normalizeValue,
     isEditorFocused,
     isEditorClean,
-    canAdoptServerSnapshot,
     onBaseAwareReconcile,
     onBaseAwareMerge,
     serverHoldsLiveChanges,
@@ -403,7 +369,6 @@ export function useCollabReconcile({
     normalizeValue,
     isEditorFocused,
     isEditorClean,
-    canAdoptServerSnapshot,
     onBaseAwareReconcile,
     onBaseAwareMerge,
     serverHoldsLiveChanges,
@@ -729,7 +694,6 @@ export function useCollabReconcile({
     editable: boolean;
     deadline: number | null;
     leadDeadline: number | null;
-    deletedTextDeadline: number | null;
     catchUpFailures: number;
   } | null>(null);
 
@@ -762,7 +726,6 @@ export function useCollabReconcile({
         editable,
         deadline: null,
         leadDeadline: null,
-        deletedTextDeadline: null,
         catchUpFailures: 0,
       };
     }
@@ -830,101 +793,6 @@ export function useCollabReconcile({
       return recentEmittedRef.current.includes(save.sent)
         ? { sent: save.sent, writtenOn, deletedSince: true }
         : null;
-    };
-    // Whether a newer body only brings text this editor showed and no longer
-    // has. Someone may have deleted it since, or put it back on purpose before
-    // that arrived live, and this editor can't tell which.
-    const bringsBackShown = (): boolean => {
-      const base = authoritativeBaseRef.current;
-      const {
-        serverHoldsLiveChanges: holds,
-        getMarkdown: read,
-        normalizeValue: normalize,
-      } = reconcileCallbacksRef.current;
-      const shown = shownLiveRef.current;
-      if (
-        !base ||
-        !holds ||
-        !contentRevision ||
-        contentRevision === base.revision ||
-        shown.ydoc !== ydoc ||
-        !onlyInserts(normalize(base.value), normalize(value))
-      )
-        return false;
-      const live = read(editor);
-      return (
-        !holds(base.value, live, value) &&
-        shown.texts.some(
-          (text) => holds(base.value, text, value) || holds(live, text, value),
-        )
-      );
-    };
-    // Whether that body answers this editor's own save, sent without the text.
-    // The server then merged the text in from the body just before it.
-    const answersSaveWithout = (): boolean => {
-      const save = mergedLocalSaveRef.current;
-      const { serverHoldsLiveChanges: holds, getMarkdown: read } =
-        reconcileCallbacksRef.current;
-      return (
-        !!save &&
-        !!holds &&
-        save.revision === contentRevision &&
-        save.value === value &&
-        !holds(read(editor), save.sent, value)
-      );
-    };
-    // Tells the peers which body this editor waits to hear of. An editor whose
-    // person put the text back has it, so it doesn't wait.
-    const tellMissingText = (revision: string | null) => {
-      const told = awareness?.getLocalState()?.missingTextOf ?? null;
-      if (told !== revision)
-        awareness?.setLocalStateField("missingTextOf", revision);
-    };
-    const peerMissesText = (): boolean =>
-      [...(awareness?.getStates() ?? [])].some(
-        ([client, state]) =>
-          client !== ydoc?.clientID && state.missingTextOf === contentRevision,
-      );
-    // Whether this body directly follows this editor's base. With a save in
-    // between, someone may have put deleted text back in that one.
-    const followsBase = (): boolean => {
-      const base = authoritativeBaseRef.current;
-      return (
-        !!base &&
-        !!contentRevision &&
-        compareContentRevisions?.(contentRevision, base.revision) === 1
-      );
-    };
-    // Whether the live doc lacks text that both this body and its base have:
-    // that text was deleted since the base.
-    const lacksBaseText = (): boolean => {
-      const base = authoritativeBaseRef.current;
-      const {
-        serverHoldsLiveChanges: holds,
-        getMarkdown: read,
-        normalizeValue: normalize,
-      } = reconcileCallbacksRef.current;
-      if (
-        !base ||
-        !holds ||
-        !contentRevision ||
-        contentRevision === base.revision
-      )
-        return false;
-      const before = normalize(base.value);
-      const live = read(editor);
-      return (
-        live !== before &&
-        !onlyInserts(before, live) &&
-        onlyInserts(before, normalize(value))
-      );
-    };
-    // And has everything this body adds to the base.
-    const holdsRest = (): boolean => {
-      const base = authoritativeBaseRef.current;
-      const { serverHoldsLiveChanges: holds, getMarkdown: read } =
-        reconcileCallbacksRef.current;
-      return !!base && !!holds && holds(base.value, read(editor), value);
     };
     const apply = (deferred = false) => {
       if (cancelled || editor.isDestroyed) return;
@@ -1192,30 +1060,6 @@ export function useCollabReconcile({
       const deletedSinceSave =
         !!requestSnapshotAdoption && !!answeredSave()?.deletedSince;
 
-      if (
-        collab &&
-        externalNewer &&
-        !!requestSnapshotAdoption &&
-        !deletedSinceSave &&
-        peerCountRef.current > 0 &&
-        bringsBackShown()
-      ) {
-        peerWait.deletedTextDeadline ??= Date.now() + DELETED_TEXT_WAIT_MS;
-        const remaining = peerWait.deletedTextDeadline - Date.now();
-        if (remaining > 0) {
-          tellMissingText(
-            answersSaveWithout() ? (contentRevision ?? null) : null,
-          );
-          // The answer to this editor's own save can end the wait.
-          retry = setTimeout(
-            () => apply(deferred),
-            Math.min(remaining, DELETED_TEXT_CHECK_MS),
-          );
-          return;
-        }
-      }
-      tellMissingText(null);
-
       if (collab && !isLeadClient && !deletedSinceSave) {
         peerWait.deadline = null;
         if (!externalNewer) {
@@ -1226,8 +1070,6 @@ export function useCollabReconcile({
           return;
         }
         peerWait.leadDeadline ??= Date.now() + LEAD_FAILOVER_MS;
-        const deletedForPeer =
-          peerMissesText() && followsBase() && lacksBaseText() && holdsRest();
         const leadRemaining = peerWait.leadDeadline - Date.now();
         if (leadRemaining > 0) {
           retry = setTimeout(() => apply(deferred), leadRemaining);
@@ -1236,22 +1078,7 @@ export function useCollabReconcile({
         // A live doc that moved on since the last snapshot holds typing the
         // snapshot predates (a peer's save lags the Yjs state); adopting it
         // would delete that text for every peer. SQL catches up on the next save.
-        // Where a peer's own save, written without some text, came right after
-        // this editor's base, which has it, the text was deleted since, and the
-        // peer waits for this editor to say so.
-        if (
-          (!editorUnchangedSinceApply ||
-            lastAppliedSerializedRef.current === null) &&
-          !deletedForPeer
-        ) {
-          if (
-            leadRemaining > -DELETED_TEXT_WAIT_MS &&
-            followsBase() &&
-            lacksBaseText()
-          ) {
-            retry = setTimeout(() => apply(deferred), DELETED_TEXT_CHECK_MS);
-            return;
-          }
+        if (!editorUnchangedSinceApply) {
           peerWait.leadDeadline = null;
           return;
         }
@@ -1831,9 +1658,6 @@ export function useCollabReconcile({
           return;
         }
         const settleApplied = () => {
-          // The snapshot replaced the doc, so what is missing from it now was
-          // not deleted by anyone.
-          shownLiveRef.current.texts = [];
           const serialized = scheduledCallbacks.getMarkdown(editor);
           lastEmittedRef.current = serialized;
           pushEmittedRing(recentEmittedRef.current, serialized);
@@ -1869,31 +1693,6 @@ export function useCollabReconcile({
           isSettingContentRef.current = false;
           settleApplied();
         };
-        // A newly opened tab joining live collaborators must not replace their
-        // shared live text with an older or diverged saved snapshot.
-        if (
-          collab &&
-          lastAppliedSerializedRef.current === null &&
-          peerCountRef.current > 0
-        ) {
-          lastAppliedValueRef.current = value;
-          lastAppliedSerializedRef.current = beforeMarkdown;
-          if (contentRevision) {
-            authoritativeBaseRef.current = { value, revision: contentRevision };
-            reportedConflictRevisionRef.current = null;
-          }
-          if (contentUpdatedAt) {
-            lastAppliedUpdatedAtRef.current = contentUpdatedAt;
-          }
-          return;
-        }
-        if (
-          scheduledCallbacks.canAdoptServerSnapshot &&
-          !scheduledCallbacks.canAdoptServerSnapshot(beforeMarkdown, normalized)
-        ) {
-          retry = setTimeout(() => apply(deferred), 700);
-          return;
-        }
         const parsedDoc = adoptSnapshot
           ? (parse?.(editor, value) ?? null)
           : null;
@@ -1924,7 +1723,6 @@ export function useCollabReconcile({
       if (retry) clearTimeout(retry);
       for (const abandon of [...backoffs]) abandon();
       setAsideReplanRef.current = null;
-      tellMissingText(null);
     };
   }, [
     contentUpdatedAt,
@@ -1933,7 +1731,6 @@ export function useCollabReconcile({
     acknowledgedLocalSnapshot,
     editor,
     ydoc,
-    awareness,
     editable,
     value,
     collab,
@@ -1973,19 +1770,6 @@ export function useCollabReconcile({
     return false;
   };
 
-  const recordShown = (markdown: string): void => {
-    if (!serverHoldsLiveChanges) return;
-    if (shownLiveRef.current.ydoc !== ydoc)
-      shownLiveRef.current = { ydoc, texts: [] };
-    const { texts } = shownLiveRef.current;
-    // A text that only grew makes the shorter one needless, so that typing
-    // doesn't push older texts out.
-    const last: string | undefined =
-      texts.length > 0 ? texts[texts.length - 1] : undefined;
-    if (last !== undefined && onlyInserts(last, markdown)) texts.pop();
-    pushEmittedRing(texts, markdown);
-  };
-
   const reportRemoteUpdate = (transaction: Transaction): void => {
     if (
       !collab ||
@@ -2000,17 +1784,13 @@ export function useCollabReconcile({
     ) {
       return;
     }
-    if (!onRemoteSnapshotChange && !serverHoldsLiveChanges) return;
-    const markdown = getMarkdown(editor);
-    recordShown(markdown);
-    onRemoteSnapshotChange?.(markdown);
+    onRemoteSnapshotChange?.(getMarkdown(editor));
   };
 
   const registerEmitted = (markdown: string): boolean => {
     if (collab && !markdown.trim()) return false;
     lastEmittedRef.current = markdown;
     pushEmittedRing(recentEmittedRef.current, markdown);
-    recordShown(markdown);
     const writtenOn = authoritativeBaseRef.current?.value;
     const emittedOn = emittedOnRef.current;
     if (writtenOn !== undefined) emittedOn.set(markdown, writtenOn);

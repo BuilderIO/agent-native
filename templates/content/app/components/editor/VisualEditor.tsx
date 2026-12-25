@@ -2001,10 +2001,6 @@ interface VisualEditorProps {
   }) => void;
   onRemoteSnapshotChange?: (markdown: string) => void;
   isEditorClean?: (liveMarkdown: string) => boolean;
-  canAdoptServerSnapshot?: (
-    liveMarkdown: string,
-    serverMarkdown: string,
-  ) => boolean;
   onChange: (markdown: string) => void;
   onSaveContent?: (
     markdown: string,
@@ -4076,7 +4072,6 @@ export function VisualEditor({
   onBaseAwareReconcile,
   onRemoteSnapshotChange,
   isEditorClean,
-  canAdoptServerSnapshot,
   onChange,
   onSaveContent,
   onEscape,
@@ -6020,7 +6015,6 @@ export function VisualEditor({
       ? reportRemoteSnapshot
       : undefined,
     isEditorClean,
-    canAdoptServerSnapshot,
     requestInitialSeed:
       ydoc && editable && documentId ? requestInitialSeed : undefined,
     requestSnapshotAdoption:

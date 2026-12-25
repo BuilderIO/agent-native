@@ -1784,7 +1784,10 @@ describe("Blocks field edit merge", () => {
       const ext = extensions[Math.floor(rng() * extensions.length)] ?? "alog";
       const rep =
         replacements[Math.floor(rng() * replacements.length)] ?? "wolf";
-      const tail = tails[Math.floor(rng() * tails.length)] ?? " two";
+      const tail =
+        seed % 5 === 0
+          ? ` ${w}`
+          : (tails[Math.floor(rng() * tails.length)] ?? " two");
       const sharedReplacement = seed % 2 === 0;
       const prior = `${base} ${w}`;
       const current = sharedReplacement

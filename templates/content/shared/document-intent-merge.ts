@@ -295,7 +295,12 @@ function slidRange(
 // body made since then. The holder is then the merge, with nothing lost. Its
 // edits must stay clear of the other body's changes, except for typing into
 // or right after text the other body added without replacing anything.
-function holdsChanges(base: string, holder: string, other: string): boolean {
+function holdsChanges(
+  base: string,
+  holder: string,
+  other: string,
+  allowLeftEdgeInsertion = false,
+): boolean {
   const changes = textHunks(other, base).map((hunk) => ({
     ...slidRange(other, hunk),
     added: !hunk.insert,
@@ -307,7 +312,10 @@ function holdsChanges(base: string, holder: string, other: string): boolean {
       (change) =>
         edit.to < change.from ||
         edit.from > change.to ||
-        (typed && change.added && edit.from > change.lastFrom),
+        (typed &&
+          change.added &&
+          (edit.from > change.lastFrom ||
+            (allowLeftEdgeInsertion && edit.from <= change.from))),
     );
   });
 }
@@ -338,6 +346,36 @@ export function bodyHoldsChanges(
     holderText !== null &&
     otherText !== null &&
     holdsChanges(baseText, holderText, otherText)
+  );
+}
+
+/**
+ * Whether the editor's current `live` text already holds every change the
+ * server merged into `sentContent` to produce `saved`. Pure insertions added
+ * by the server may appear right after newer live typing (e.g. a peer retyping
+ * a deleted word before a trailing character), while any server deletion,
+ * replacement, or unheld insertion returns false so unseen agent edits are
+ * never overwritten.
+ */
+export function liveHoldsServerMergedChanges(
+  sentContent: string,
+  live: string,
+  saved: string,
+): boolean {
+  if (saved === sentContent || live === saved) return true;
+  const comparable = (content: string | null): string | null => {
+    if (content === null) return null;
+    const blocks = parseStableBlocks(content);
+    return blocks ? comparableText(content, blocks) : null;
+  };
+  const sentText = comparable(parsedForm(sentContent));
+  const liveText = comparable(live);
+  const savedText = comparable(parsedForm(saved));
+  return (
+    sentText !== null &&
+    liveText !== null &&
+    savedText !== null &&
+    holdsChanges(sentText, liveText, savedText, true)
   );
 }
 
@@ -687,18 +725,34 @@ function mergePlainParagraphFromPrior(
     const overlaps = currentHunks.filter((other) =>
       textHunksOverlap(hunk, other),
     );
-    const held =
-      overlaps.length === 1 && overlaps[0]
-        ? heldSameSpanChange(before, hunk, overlaps[0])
-        : null;
-    if (held && overlaps[0]) {
-      agreedCurrent.add(overlaps[0]);
+    const edgeAgreed =
+      overlaps.length === 0 && hunk.from === hunk.to
+        ? currentHunks.filter(
+            (other) =>
+              (hunk.from === other.from ||
+                hunk.from === other.to ||
+                (hunk.from === other.from - 1 &&
+                  before.slice(hunk.from, other.from) === " ")) &&
+              heldSameSpanChange(before, hunk, other) !== null,
+          )
+        : [];
+    const agreedTarget =
+      overlaps.length === 1
+        ? overlaps[0]
+        : edgeAgreed.length === 1
+          ? edgeAgreed[0]
+          : undefined;
+    const held = agreedTarget
+      ? heldSameSpanChange(before, hunk, agreedTarget)
+      : null;
+    if (held && agreedTarget) {
+      agreedCurrent.add(agreedTarget);
       const rightText =
-        before.slice(held.from, overlaps[0].from) +
-        overlaps[0].insert +
-        before.slice(overlaps[0].to, held.to);
+        before.slice(held.from, agreedTarget.from) +
+        agreedTarget.insert +
+        before.slice(agreedTarget.to, held.to);
       if (held.insert !== rightText) {
-        acceptedCurrent.delete(overlaps[0]);
+        acceptedCurrent.delete(agreedTarget);
         acceptedIncoming.push(held);
       }
     } else if (!overlaps.length) {

@@ -223,7 +223,10 @@ import { startupAnchor } from "@/lib/startup-timing";
 import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
-import { createAuthoredContentBase } from "./authored-content-base";
+import {
+  createAuthoredContentBase,
+  type AuthoredContentBase,
+} from "./authored-content-base";
 import { commentRailThreads } from "./block-field-comment-threads";
 import {
   BlockFieldCommentsProvider,
@@ -257,6 +260,10 @@ import {
   type ClipCommentHost,
 } from "./clip-embed/clip-comments";
 import { flushBeforeSave } from "./collab-flush-before-save";
+import {
+  buildFollowUpConvergedContent,
+  rebaseDivergedPeerEdit,
+} from "./collab-save-rebase";
 import {
   isCommentAiWorkingOn,
   missingCommentAiReplyIds,
@@ -2732,6 +2739,7 @@ type DocumentSaveOptions = {
   contentAuthoredAfterRevision?: string;
   authoredContentIntent?: AuthoredContentIntent;
   authoredLocalOrigin?: string;
+  preRebaseAuthoredBase?: AuthoredContentBase;
   contentObservationEpoch?: number;
   saveAttemptId?: string;
   equivalentSaveAttemptIds?: string[];
@@ -4240,6 +4248,10 @@ function PageEditorSessionBody({
   );
   const peerObservedBaseRef = useRef<string | null>(null);
   const localEditOriginRef = useRef<string | null>(null);
+  const lastFollowUpConvergenceRef = useRef<{
+    revision: string;
+    live: string;
+  } | null>(null);
   const authoredContentBaseRef = useRef(createAuthoredContentBase());
   const authoredContentBase = useCallback(
     () => authoredContentBaseRef.current.base(lastSavedContentRef.current),
@@ -4805,6 +4817,7 @@ function PageEditorSessionBody({
       lastAcceptedAuthoredIntentRef.current = null;
       peerObservedBaseRef.current = null;
       localEditOriginRef.current = null;
+      lastFollowUpConvergenceRef.current = null;
       unansweredTitleRef.current = null;
       prevDocIdRef.current = documentId;
       isInitializedRef.current = false;
@@ -5803,86 +5816,26 @@ function PageEditorSessionBody({
           if (fetched && "content" in fetched) {
             freshDoc = fetched;
           }
-          if (
-            freshDoc?.revision &&
-            freshDoc.revision === effectiveContentBase.revision
-          ) {
-            const peerBlocks = new Set(
-              changedBlocksBetween(effectiveContentBase.content, localOrigin),
-            );
-            const localBlocks = changedBlocksBetween(
-              localOrigin,
-              effectiveContent,
-            );
-            const overlapsUnsavedPeerEdit = localBlocks.some((idx) =>
-              peerBlocks.has(idx),
-            );
-            if (overlapsUnsavedPeerEdit) {
-              for (let waitTry = 0; waitTry < 2; waitTry += 1) {
-                await new Promise((resolve) => setTimeout(resolve, 600));
-                if (
-                  options.requireActiveEditorSession &&
-                  !editorSessionActiveRef.current
-                ) {
-                  return { contentPersisted: false, outcome: "abandoned" };
-                }
-                const nextFetched = await callAction<Document | undefined>(
-                  "get-document",
-                  { id: documentId },
-                  { method: "GET" },
-                );
-                if (nextFetched && "content" in nextFetched) {
-                  freshDoc = nextFetched;
-                }
-                if (
-                  freshDoc?.revision &&
-                  freshDoc.revision !== effectiveContentBase.revision
-                ) {
-                  break;
-                }
-              }
-            }
-          }
         } catch {
           return { contentPersisted: false };
         }
         if (freshDoc?.revision) {
-          let rebasedContent: string | null = null;
-          if (freshDoc.content === localOrigin) {
-            rebasedContent = effectiveContent;
-          } else {
-            const merged = mergeDocumentBodyIntents({
-              authoredBaseContent: localOrigin,
-              authoredCandidateContent: effectiveContent,
-              currentContent: freshDoc.content,
-              currentRevision: 1,
-              incoming: {
-                writerId: `browser:local:${options.editorSessionId ?? "editor"}`,
-                operationId: `local:${editorEditGeneration}`,
-                authoredBaseRevision: 0,
-                generation: editorEditGeneration,
-              },
-              priorIntents: [
-                {
-                  writerId: "peer:sync",
-                  operationId: "peer:sync:1",
-                  authoredBaseRevision: 0,
-                  committedRevision: 1,
-                  affectedBlockIndexes: changedBlocksBetween(
-                    localOrigin,
-                    freshDoc.content,
-                  ),
-                  canonicalChanged: true,
-                },
-              ],
-            });
-            if (merged.status === "resolved" && !merged.displaced) {
-              rebasedContent = merged.content;
-            }
-          }
-          if (rebasedContent === null) {
+          const rebased = rebaseDivergedPeerEdit({
+            knownBase: effectiveContentBase.content,
+            knownBaseRevision: effectiveContentBase.revision,
+            localOrigin,
+            candidate: effectiveContent,
+            freshContent: freshDoc.content,
+            freshRevision: freshDoc.revision,
+            writerId: `browser:local:${options.editorSessionId ?? "editor"}`,
+            operationId: `local:${editorEditGeneration}`,
+            generation: editorEditGeneration,
+          });
+          if (rebased.status !== "rebased") {
             return { contentPersisted: false };
           }
+          const rebasedContent = rebased.content;
+          const preRebaseContentBase = effectiveContentBase;
           effectiveContent = rebasedContent;
           updates.content = rebasedContent;
           effectiveContentBase = {
@@ -5907,7 +5860,21 @@ function PageEditorSessionBody({
             ...options,
             contentBase: effectiveContentBase,
             authoredContentIntent: rebasedIntent,
-            editorSnapshotContent: rebasedContent,
+            // Keep `editorSnapshotContent` as the text the editor actually
+            // holds (`content`), never the rebased server merge, so an unseen
+            // external/agent edit in `rebasedContent` stays protected until
+            // the editor receives it.
+            editorSnapshotContent: content,
+            ...(rebasedContent !== content
+              ? {
+                  preRebaseAuthoredBase: {
+                    ...(preRebaseContentBase.revision !== undefined
+                      ? { revision: preRebaseContentBase.revision }
+                      : {}),
+                    content: preRebaseContentBase.content,
+                  },
+                }
+              : {}),
             saveAttemptId: mintedAttemptId,
             ...(nextEquivalentAttemptIds !== undefined
               ? { equivalentSaveAttemptIds: nextEquivalentAttemptIds }
@@ -5916,7 +5883,9 @@ function PageEditorSessionBody({
           if (
             contentEditVersionRef.current === contentEditVersion &&
             contentObservationEpochRef.current === contentObservationEpoch &&
-            editorEditGenerationRef.current === editorEditGeneration
+            editorEditGenerationRef.current === editorEditGeneration &&
+            (rebasedContent === content ||
+              bodyHoldsChanges(localOrigin, rebasedContent, content))
           ) {
             journalCurrentDraft(title, rebasedContent, editorEditGeneration, {
               saveAttemptId: mintedAttemptId,
@@ -6192,6 +6161,16 @@ function PageEditorSessionBody({
         effectiveOrigin !== undefined &&
         saved.content !== effectiveContent &&
         !bodyHoldsChanges(effectiveOrigin, saved.content, effectiveContent);
+      const currentLive = liveMarkdownRef.current;
+      const followUpConverge =
+        "content" in updates && !adoptedDisplacedWinner && saved.revision
+          ? buildFollowUpConvergedContent({
+              sentContent: options.editorSnapshotContent,
+              savedContent: saved.content,
+              liveContent: currentLive,
+            })
+          : null;
+      const canFollowUpConverge = followUpConverge !== null;
       if (updates.content !== undefined) {
         const order = compareBodyRevisionTokens(
           saved.revision,
@@ -6224,23 +6203,107 @@ function PageEditorSessionBody({
               };
             }
           }
-          if (typedWordsMissing && saved.revision) {
+          if (followUpConverge?.liveHoldsAllSavedChanges && saved.revision) {
             authoredContentBaseRef.current.merged(saved.revision);
           } else {
             authoredContentBaseRef.current.saved({
               saved,
               sentContent: options.editorSnapshotContent,
-              authoredOn: sentIntent
-                ? {
-                    ...(sentIntent.baseRevision !== undefined
-                      ? { revision: sentIntent.baseRevision }
-                      : {}),
-                    content: sentIntent.baseContent,
-                  }
-                : null,
+              authoredOn:
+                options.preRebaseAuthoredBase ??
+                (sentIntent
+                  ? {
+                      ...(sentIntent.baseRevision !== undefined
+                        ? { revision: sentIntent.baseRevision }
+                        : {}),
+                      content: sentIntent.baseContent,
+                    }
+                  : null),
             });
           }
         }
+      }
+      if (
+        canFollowUpConverge &&
+        saved.revision &&
+        currentLive !== null &&
+        canEditRef.current &&
+        !reconcileRecoveryStateRef.current &&
+        !saveTimeoutRef.current &&
+        activeContentSavesRef.current === 0 &&
+        (lastFollowUpConvergenceRef.current?.revision !== saved.revision ||
+          lastFollowUpConvergenceRef.current.live !== followUpConverge.content)
+      ) {
+        const targetRevision = saved.revision;
+        const targetSavedContent = saved.content;
+        const targetUpdatedAt = savedAt;
+        const targetContent = followUpConverge.content;
+        const targetLiveHoldsAll = followUpConverge.liveHoldsAllSavedChanges;
+        const heldAuthoredBase = authoredContentBaseRef.current.base(
+          lastSavedContentRef.current,
+        );
+        lastFollowUpConvergenceRef.current = {
+          revision: targetRevision,
+          live: targetContent,
+        };
+        localEditOriginRef.current = null;
+        peerObservedBaseRef.current = null;
+        queueMicrotask(() => {
+          if (
+            !editorSessionActiveRef.current ||
+            bodyWritesThroughLiveCopyRef.current ||
+            !canEditRef.current ||
+            reconcileRecoveryStateRef.current ||
+            saveTimeoutRef.current ||
+            activeContentSavesRef.current > 0
+          ) {
+            return;
+          }
+          if (targetLiveHoldsAll) {
+            const latestLive = liveMarkdownRef.current;
+            if (
+              latestLive === null ||
+              canonicalizeNfm(latestLive) ===
+                canonicalizeNfm(lastSavedContentRef.current.content)
+            ) {
+              return;
+            }
+            saveLiveContentRef.current(latestLive);
+            return;
+          }
+          // Another block in `saved` held an unseen external/agent edit that
+          // we preserved in `targetContent`. Send `targetContent` directly on
+          // `targetRevision` while keeping `editorSnapshotContent` as the live
+          // editor text and `preRebaseAuthoredBase` as the held base so the
+          // agent's block stays protected until the editor receives it.
+          if (lastSavedContentRef.current.revision !== targetRevision) {
+            return;
+          }
+          editorEditGenerationRef.current += 1;
+          const nextGen = editorEditGenerationRef.current;
+          void queueDocumentSave(localTitleRef.current, targetContent, {
+            historySessionId: historySessionRef.current.activity(documentId),
+            ...(editorSessionIdRef.current
+              ? { editorSessionId: editorSessionIdRef.current }
+              : {}),
+            contentEditVersion: contentEditVersionRef.current,
+            editGeneration: nextGen,
+            contentBase: {
+              content: targetSavedContent,
+              updatedAt: targetUpdatedAt,
+              revision: targetRevision,
+            },
+            authoredContentIntent: {
+              editGeneration: nextGen,
+              baseRevision: targetRevision,
+              baseContent: targetSavedContent,
+              candidateContent: targetContent,
+            },
+            editorSnapshotContent: liveMarkdownRef.current ?? currentLive,
+            preRebaseAuthoredBase: heldAuthoredBase,
+            saveAttemptId: crypto.randomUUID(),
+          });
+        });
       }
       if (typedWordsMissing) {
         // The server's answer lacks words this tab typed and still shows. Keep
@@ -7383,9 +7446,9 @@ function PageEditorSessionBody({
             pending.authoredContentIntent.candidateContent,
           );
         const hasPriorAuthoredFields =
-          includeAuthoredIntent &&
-          (pending.authoredContentIntent.priorCandidateContent !== undefined ||
-            pending.authoredContentIntent.priorEditGeneration !== undefined);
+          Boolean(includeAuthoredIntent) &&
+          (pending.authoredContentIntent?.priorCandidateContent !== undefined ||
+            pending.authoredContentIntent?.priorEditGeneration !== undefined);
         const baseKeepalivePayload = {
           id: documentId,
           historySessionId: pending.historySessionId,
@@ -9742,24 +9805,21 @@ function PageEditorSessionBody({
             freshDoc.revision &&
             freshDoc.revision !== lastSavedContentRef.current.revision
           ) {
-            // A peer just saved a newer revision to SQL. Advance our watermark
-            // and wait one settle window so Yjs and SQL finish converging instead
-            // of saving a stale peer snapshot over their save.
+            // A peer or agent just saved a newer revision to SQL. Adopt it
+            // without calling merged() so an unseen agent edit stays protected
+            // in the authored base while Yjs and SQL finish converging.
+            const previousSaved = lastSavedContentRef.current;
             lastSavedContentRef.current = {
               content: freshDoc.content,
-              updatedAt:
-                freshDoc.updatedAt || lastSavedContentRef.current.updatedAt,
+              updatedAt: freshDoc.updatedAt || previousSaved.updatedAt,
               revision: freshDoc.revision,
             };
-            authoredContentBaseRef.current.merged(freshDoc.revision);
+            authoredContentBaseRef.current.adopted(freshDoc, previousSaved);
             remoteSaveTimerRef.current = setTimeout(
               () => saveConvergedRemoteContentRef.current(),
               REMOTE_SAVE_SETTLE_MS,
             );
             return;
-          }
-          if (freshDoc.revision) {
-            authoredContentBaseRef.current.merged(freshDoc.revision);
           }
         }
         convergedSaveAttemptRef.current = live;
@@ -9811,28 +9871,6 @@ function PageEditorSessionBody({
       });
     },
     [isSuggesting, journalScope],
-  );
-
-  const canAdoptServerSnapshot = useCallback(
-    (_liveMarkdown: string, serverMarkdown: string) => {
-      const scope = journalScope();
-      if (!scope) return false;
-      try {
-        const { writerId: _writerId, ...documentScope } = scope;
-        const entries = listPageDraftJournal(documentScope).filter(
-          (entry) => entry.recoveryStatus !== "retained_in_history",
-        );
-        if (!entries.length) return true;
-        const normalizedServer = canonicalizeNfm(serverMarkdown);
-        return entries.every(
-          (entry) =>
-            canonicalizeNfm(entry.snapshot.content) === normalizedServer,
-        );
-      } catch {
-        return false;
-      }
-    },
-    [journalScope],
   );
 
   const handleRemoteSnapshotChange = useCallback(
@@ -13932,7 +13970,6 @@ function PageEditorSessionBody({
                                     : undefined
                                 }
                                 isEditorClean={isEditorClean}
-                                canAdoptServerSnapshot={canAdoptServerSnapshot}
                                 collabContentRevision={
                                   isLocalFileDocument || isSuggesting
                                     ? null

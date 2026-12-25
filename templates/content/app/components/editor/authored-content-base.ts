@@ -60,45 +60,20 @@ export function createAuthoredContentBase() {
       const { saved, sentContent, authoredOn } = args;
       if (!saved.revision) return;
       const shown = editorContent === null ? seen : [...seen, editorContent];
-      // Only hold `authoredOn` while waiting for another writer's text if the
-      // server's confirmed body actually preserves what this save sent, and we
-      // are not re-pinning the same already-held stale base across another save.
-      const holdsSent =
-        authoredOn !== null &&
-        sentContent !== undefined &&
-        (saved.content === sentContent ||
-          holds(saved.content, { content: sentContent }, authoredOn));
-      const alreadyHeldSameBase =
-        unheld !== null &&
-        authoredOn !== null &&
-        unheld.base.revision !== undefined &&
-        unheld.base.revision === authoredOn.revision;
+      // Keep `authoredOn` held across as many consecutive acknowledgements as
+      // needed until this editor's own text actually holds the saved body; a
+      // count of acknowledgements must never release an unseen external edit.
       const keepHeld =
         authoredOn !== null &&
         saved.content !== sentContent &&
-        holdsSent &&
-        !alreadyHeldSameBase &&
         !shown.some((content) => holds(content, saved, authoredOn));
-      acknowledged =
-        authoredOn && (saved.content === sentContent || keepHeld)
-          ? { saved, base: authoredOn }
-          : null;
+      acknowledged = authoredOn ? { saved, base: authoredOn } : null;
       unheld = keepHeld ? { revision: saved.revision, base: authoredOn } : null;
     },
     /** A newer SQL snapshot is not an authored base until the editor holds it. */
     adopted(saved: AuthoredContentBase, authoredOn: AuthoredContentBase) {
       if (!saved.revision) return;
       const shown = editorContent === null ? seen : [...seen, editorContent];
-      const alreadyHeldSameBase =
-        unheld !== null &&
-        unheld.revision !== saved.revision &&
-        unheld.base.revision !== undefined &&
-        unheld.base.revision === authoredOn.revision;
-      if (alreadyHeldSameBase) {
-        acknowledged = null;
-        unheld = null;
-        return;
-      }
       acknowledged = { saved, base: authoredOn };
       unheld = shown.some((content) => holds(content, saved, authoredOn))
         ? null
@@ -125,11 +100,13 @@ export function createAuthoredContentBase() {
         acknowledgedRevision !== undefined &&
         acknowledgedRevision === saved.revision
       ) {
-        // In Yjs a peer's stale snapshot can never un-delete text; if `content`
-        // keeps all of `ack.saved` and only adds text (such as a peer retyping
-        // a deleted word), do not roll the authored base backwards to `ack.base`.
-        if (onlyInsertsText(ack.saved.content, content)) {
-          unheld = null;
+        // When this editor already held `ack.saved` (`unheld === null`), a
+        // live Yjs observation that keeps every character of `ack.saved` and
+        // only inserts text (such as a peer retyping a deleted word) must not
+        // roll the authored base back to `ack.base`. When `unheld` is still
+        // set (e.g. an unseen external deletion in SQL), never release it via
+        // pure-insertion matching.
+        if (unheld === null && onlyInsertsText(ack.saved.content, content)) {
           return;
         }
         unheld = holds(content, ack.saved, ack.base)
