@@ -26,17 +26,29 @@ export const inlineMarkdown = (parts: Inline[]) =>
     )
     .join("");
 
-export function fileTableMarkdown({ columns, rows, caption }: FileResults) {
+export function fileTableMarkdown({
+  rowLabel = "App",
+  takeaway,
+  columns,
+  rows,
+  caption,
+}: FileResults) {
   const row = (cells: (string | number)[]) => "| " + cells.join(" | ") + " |";
   const table = [
-    row(["App", ...columns]),
-    row(["App", ...columns].map(() => "---")),
+    row([rowLabel, ...columns]),
+    row([rowLabel, ...columns].map(() => "---")),
     ...rows.map(({ app, cells = [], note }) => {
       const shown = note ? [note] : cells;
-      return row([app, ...columns.map((_, i) => shown.at(i) ?? "")]);
+      return row([
+        app,
+        ...columns.map((_, i) => {
+          const cell = shown.at(i) ?? "";
+          return typeof cell === "object" ? cell.text : cell;
+        }),
+      ]);
     }),
   ].join("\n");
-  return caption ? table + "\n\n" + caption : table;
+  return [takeaway, table, caption].filter(Boolean).join("\n\n");
 }
 
 /** The good and bad points, on a review and on an alternatives page. */

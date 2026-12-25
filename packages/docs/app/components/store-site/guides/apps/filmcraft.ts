@@ -109,7 +109,36 @@ export const filmcraft: AppGuide = {
     "FilmCraft’s documentation covers multicam editing, nested sequences and mixing. **Bring your own captions and check your plug-ins.** The makers say version 0.21.1 can’t transcribe speech or load VST3, Audio Units or OpenFX plug-ins.",
   compatibility: {
     heading: "Can I bring my Premiere Pro projects with me?",
-    body: "**An exported timeline can open with the footage missing.** We found no documented way to open a native Premiere project (.prproj) in FilmCraft 0.21.1. Its web edition opened all 12 timelines we exported from Premiere but couldn’t link the clips in any of them. Replacing shots by hand can change where they start. One replacement played from the beginning instead of 16 seconds in. FilmCraft’s Match Frame command got the shots right once we set each position.\n\n**Save a reference movie alongside the original footage.** FilmCraft lists Final Cut Pro 7 XML, AAF and OpenTimelineIO for moving edits. Even with FilmCraft’s own command-line tool, a title disappeared when we exported and reopened an edit as XML or AAF. XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Watch the transitions if you’re coming from Kdenlive.** FilmCraft’s command-line tool turned three unfamiliar transitions into crossfades. The footage and music came through, but the titles were missing and Kdenlive had already left out the color adjustments.",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "A Premiere timeline opens in FilmCraft, but **its footage doesn’t come with it**.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Premiere project (.prproj)",
+          cells: [
+            { status: "unknown", text: "No documented import" },
+            "We didn’t try opening one directly. Export a timeline from Premiere instead.",
+          ],
+        },
+        {
+          app: "Exported timeline",
+          cells: [
+            { status: "missing", text: "0 of 12 intact" },
+            "The web edition opened all 12 but couldn’t link the clips. You can replace the shots by hand, one at a time.",
+          ],
+        },
+        {
+          app: "Subtitles (.srt)",
+          cells: [
+            { status: "verified", text: "Works" },
+            "Import them, correct the words and save a new file.",
+          ],
+        },
+      ],
+    },
+    body: "**Check where each replacement shot starts.** One of ours played from the beginning instead of 16 seconds in. FilmCraft’s Match Frame command got the shots right once we set each position.\n\n**Save a reference movie alongside the original footage.** FilmCraft lists Final Cut Pro 7 XML, AAF and OpenTimelineIO for moving edits. Even with FilmCraft’s own command-line tool, a title disappeared when we exported and reopened an edit as XML or AAF. XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Watch the transitions if you’re coming from Kdenlive.** FilmCraft’s command-line tool turned three unfamiliar transitions into crossfades. The footage and music came through, but the titles were missing and Kdenlive had already left out the color adjustments.",
     evidence: {
       label: "FilmCraft’s timeline formats",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",

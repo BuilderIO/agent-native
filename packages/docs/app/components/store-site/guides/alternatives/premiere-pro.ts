@@ -476,7 +476,42 @@ export const premiereProAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Premiere projects open?",
-    body: "**A Premiere project and an exported timeline are different files.** We found no documented way to open a native .prproj file in the current releases of these three. Save a reference movie and the original media so you can spot missing titles, changes in framing and clips that start in the wrong place.\n\n**Kdenlive** can import an OpenTimelineIO sequence. Most of ours already looked wrong when they opened. Even the ones that looked right came back to Premiere with smaller pictures after a minor edit.\n\n**FilmCraft** lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. Its web edition opened our Premiere timeline exports but couldn’t link the footage. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.\n\n**Shotcut** can trim a finished movie. To work on individual shots again, plan to rebuild the edit from your source footage.",
+    table: {
+      takeaway:
+        "None of the three brought a Premiere edit across intact. **Expect to repair it in Kdenlive or FilmCraft and rebuild it in Shotcut.**",
+      columns: [
+        "Premiere project (.prproj)",
+        "Exported timeline",
+        "What to expect",
+      ],
+      rows: [
+        {
+          app: "Kdenlive",
+          cells: [
+            { status: "unknown", text: "No documented import" },
+            { status: "missing", text: "0 of 12 intact" },
+            "Nine looked wrong when they opened. The other three came back to Premiere with smaller shots.",
+          ],
+        },
+        {
+          app: "FilmCraft",
+          cells: [
+            { status: "unknown", text: "No documented import" },
+            { status: "missing", text: "0 of 12 intact" },
+            "The web edition opened all 12 but couldn’t link the clips.",
+          ],
+        },
+        {
+          app: "Shotcut",
+          cells: [
+            { status: "missing", text: "0 of 3 opened" },
+            { status: "missing", text: "No import found" },
+            "You can trim a finished movie. To change individual shots, start from the original footage.",
+          ],
+        },
+      ],
+    },
+    body: "**A Premiere project and an exported timeline are different files.** We found no documented way to open a native .prproj file in the current releases of these three. Save a reference movie and the original media so you can spot missing titles, changes in framing and clips that start in the wrong place.\n\n**Check your titles in FilmCraft.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",

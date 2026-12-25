@@ -8,10 +8,13 @@ import { reviews } from "./guides";
 import type { Compatibility, Credit } from "./guides/types";
 import { feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
+import { storeApps } from "./store-content";
+import { storeDestination } from "./store-destination";
 import { FileTable } from "./store-file-table";
 import { Grade } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
+import { StoreActions } from "./store-open";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 
@@ -329,6 +332,10 @@ export function Prices({
         {names.map((name) => {
           const price = editorPrice(name);
           const review = reviews.find((item) => item.name === name);
+          const app = storeApps.find(
+            (item) => item.id === review?.id || item.name === name,
+          );
+          const free = price.label === "Free";
           return (
             <div
               className="grid grid-cols-[1fr_auto] gap-2 border-b border-[var(--b-border-subtle)] py-3"
@@ -343,13 +350,20 @@ export function Prices({
                   name
                 )}
               </dt>
-              <dd className="m-0">
-                <a
-                  className="text-sm font-medium underline! underline-offset-4"
-                  href={price.url}
-                >
-                  {price.label}
-                </a>
+              <dd className="m-0 flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm font-medium">
+                {free ? (
+                  price.label
+                ) : (
+                  <a
+                    className="underline! underline-offset-4"
+                    href={price.url}
+                  >
+                    {price.label}
+                  </a>
+                )}
+                {free && app && storeDestination({ type: "app", id: app.id }) && (
+                  <StoreActions type="app" id={app.id} hidePublisherLink />
+                )}
               </dd>
               {english && (
                 <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">
@@ -374,7 +388,7 @@ export function FileCompatibility({
     <section id="file-compatibility" className={"grid gap-4 " + section}>
       <h2 className={heading}>{title}</h2>
       {table && <FileTable {...table} />}
-      {body.split("\n\n").map((paragraph) => (
+      {(body ? body.split("\n\n") : []).map((paragraph) => (
         <p
           key={paragraph}
           className="m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]"

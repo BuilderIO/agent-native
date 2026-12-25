@@ -276,13 +276,13 @@ export function buildReviewPages(
             .join(" · ") +
           (item.note ? "\n\n" + item.note : ""),
       ),
-      ...reviewSections(review).map(studyMarkdown),
       "## " + review.compatibility.heading,
       ...(review.compatibility.table
         ? [fileTableMarkdown(review.compatibility.table)]
         : []),
-      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`,
+      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`.trim(),
       ...(review.compatibility.samples ? [psdNote] : []),
+      ...reviewSections(review).map(studyMarkdown),
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [
         t.scope,

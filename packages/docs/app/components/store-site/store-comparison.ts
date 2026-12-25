@@ -24,14 +24,8 @@ import { modsHub, modsIntroId } from "./store-pages";
 
 // Shared copy for the English comparison guides and their Markdown editions.
 export const modGuide = {
-  name: "Mods",
+  name: "What are mods?",
   about: { path: modsHub.path, hash: "#" + modsIntroId },
-  lead: " change how an app looks or works.",
-  intro: " Install one below or ",
-  action: "make your own",
-  end: " by describing the change you want.",
-  path: "/docs/mods",
-  hash: "#make-your-own-mod",
   example: "For example, try",
 };
 
