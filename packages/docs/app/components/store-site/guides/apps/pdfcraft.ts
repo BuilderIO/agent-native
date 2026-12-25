@@ -6,7 +6,7 @@ export const pdfcraft: AppGuide = {
   id: "pdfcraft",
   name: "PdfCraft",
   path: "/apps/reviews/pdfcraft/",
-  title: "PdfCraft review: can you cancel Acrobat in 2027?",
+  title: "PdfCraft review: Can you cancel Acrobat in 2027?",
   description:
     "PdfCraft reads, combines, rearranges and fills PDFs offline for free, with tradeoffs in text-edit layout shifts, printing in Agent-Native Desktop and redaction gaps.",
   edition:

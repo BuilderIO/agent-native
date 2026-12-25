@@ -128,7 +128,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A total can look right and still be wrong.** In our sample files, GridCraft’s command-line tool kept old results for QUERY, ARRAYFORMULA and SPLIT after a value changed. A FILTER with two conditions ignored the second and returned the wrong total without a warning.",
-          "**You can’t edit together live.** If two people change separate copies, someone has to combine their edits.",
+          "**You can’t edit together live.** Save downloads a copy, so anyone using the original Google Sheets link won’t see your changes. If two people change separate copies, someone has to combine their edits.",
           "**You lose Google’s version history.** Save a copy before making big changes so you have a way back.",
         ],
         quotes: [

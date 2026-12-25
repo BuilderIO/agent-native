@@ -1911,6 +1911,30 @@ for (const file of [
   });
 }
 for (const file of [
+  "/store-preview/mods/hyperframes-zoom-clicks.mp4",
+  "/store-preview/mods/hyperframes-zoom-clicks-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "HyperFrames Studio 0.10.42",
+    href: "https://github.com/heygen-com/hyperframes",
+    suffix:
+      " (Apache-2.0), web edition, with our Zoom clicks mod, using a made-up Harbor Ferries screen recording and click log. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/svgedit-clip.mp4",
+  "/store-preview/apps/svgedit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SVG-Edit 7.5.0",
+    href: "https://github.com/SVG-Edit/svgedit",
+    suffix:
+      " (MIT), editing and saving a harbor drawing we made up. We trimmed static pauses and added the pointer.",
+  });
+}
+for (const file of [
   "/store-preview/mods/svgedit-merge-shades.mp4",
   "/store-preview/mods/svgedit-merge-shades-result.webp",
 ]) {
@@ -2012,6 +2036,7 @@ for (const file of [
   "/store-preview/guides/figcraft/figcraft-component-after.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
   "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
+  "/store-preview/guides/figcraft/figcraft-developer.webp",
 ]) {
   credits.set(file, {
     prefix: "Our own build of ",

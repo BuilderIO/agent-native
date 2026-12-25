@@ -6,8 +6,7 @@ export const soundcraft: AppGuide = {
   id: "soundcraft",
   name: "SoundCraft",
   path: "/apps/reviews/soundcraft/",
-  title:
-    "SoundCraft review: A free mixing studio compared with Audition in 2027",
+  title: "SoundCraft review: Can it replace Audition in 2027?",
   description:
     "SoundCraft is a free, open-source mixing studio for finishing a show from clean voices and music. Rescuing noisy recordings and shared team sessions are where Audition differs.",
   edition: "December 2026 · SoundCraft 0.21.0 · Get installs the web edition",

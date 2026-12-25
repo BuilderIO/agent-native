@@ -137,6 +137,13 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "A Sonoran Studio hero page in OpenDesign with the Hero inspector open. The hero photo slides down and right behind the text, then back.",
   },
+  svgedit: {
+    src: "/store-preview/apps/svgedit-clip.mp4?v=342675d95f",
+    poster: "/store-preview/apps/svgedit-clip.webp?v=83c3f16210",
+    width: 1280,
+    height: 800,
+    alt: "A made-up drawing of a sailboat in SVG-Edit. The yellow sun is selected and turned orange, and Save SVG is chosen from the main menu. Then undo makes the sun yellow again.",
+  },
   univer: {
     src: "/store-preview/mods/univer-split-rows.mp4?v=b61c3b32d5",
     poster: "/store-preview/apps/univer-clip.webp?v=16afe460c4",

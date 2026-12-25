@@ -5,7 +5,7 @@ export const openclaw: AppGuide = {
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
-  title: "OpenClaw review: should you run your own assistant in 2027?",
+  title: "OpenClaw review: Should you run your own assistant in 2027?",
   description:
     "OpenClaw suits people who want to set up recurring jobs on a computer they manage. Manus hosts the assistant for you.",
   edition: "Documentation reviewed December 2026",

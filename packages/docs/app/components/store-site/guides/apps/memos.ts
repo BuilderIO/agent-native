@@ -6,7 +6,7 @@ export const memos: AppGuide = {
   name: "Memos",
   path: "/apps/reviews/memos/",
   opensWithClip: true,
-  title: "Memos review: can a private feed replace Apple Notes in 2027?",
+  title: "Memos review: Can a private feed replace Apple Notes in 2027?",
   description:
     "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves.",
   edition:

@@ -5,7 +5,7 @@ export const hyperframes: AppGuide = {
   id: "hyperframes",
   name: "HyperFrames",
   path: "/apps/reviews/hyperframes/",
-  title: "HyperFrames review: Making motion graphics from a web page in 2027",
+  title: "HyperFrames review: Can it replace After Effects in 2027?",
   description:
     "HyperFrames turns a web page into finished video, so the same animated template can be re-rendered with new words or numbers. Compositing and .aep projects are where After Effects differs.",
   edition: "December 2026 · Based on HyperFrames documentation and source code",
