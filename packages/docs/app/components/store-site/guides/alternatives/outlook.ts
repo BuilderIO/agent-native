@@ -12,7 +12,7 @@ export const outlookAlternatives: AlternativesGuide = {
   ],
   lead: "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**",
   overview:
-    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too. MailCraft recreates the classic Outlook layout, and its makers say the desktop app imports old .pst archives. We haven’t tried that import. Two checks come before either switch: whether your employer lets another mail app sign in, and whether a work account can actually send, not just receive. Quick Steps have no equivalent in either one.",
+    "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too. MailCraft recreates the classic Outlook layout, and its makers say the desktop app imports old .pst archives. ",
   original: {
     intro:
       "Outlook is Microsoft’s mail and calendar app, with contacts and tasks in the same place.",
@@ -28,11 +28,11 @@ export const outlookAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Rules can sort incoming mail, and Quick Steps let you run several actions with one click.",
+        "**Outlook is hard to beat if your day runs on meeting invitations, but its search and syncing draw complaints.**",
       good: [
         "**Mail and calendar live together.** An invitation arrives, you see what else is on that day, and you answer it. One person moved their phone over for just that reason and wouldn’t go back.",
-        "**You can separate important mail from the rest.** Focused Inbox puts messages in two groups, Focused and Other. Check both while you get used to the split.",
-        "**One click can do several jobs.** Outlook’s Quick Steps let you group actions you repeat. MailCraft and Thunderbird don’t have a one-click version of that.",
+        "**You can separate important mail from the rest.** Focused Inbox puts messages in two groups, Focused and Other.",
+        "**One click can do several jobs.** Outlook’s Quick Steps let you group actions you repeat.",
       ],
       bad: [
         "**Important mail can be out of sight.** If you use Focused Inbox and can’t find a message, look in Other before you assume it never arrived.",
@@ -49,22 +49,22 @@ export const outlookAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "Can I try MailCraft without giving it access to Outlook?",
-          a: "Yes. The Agent-Native version opens a sample mailbox. You can explore the folders and reading pane there without connecting your account.",
-          sources: [
-            [
-              "MailCraft in Apps & Mods",
-              "https://www.agent-native.com/apps/store/mailcraft/",
-            ],
-          ],
-        },
-        {
-          q: "Will my Outlook Quick Steps work in MailCraft?",
-          a: "No. MailCraft doesn’t have Quick Steps. If you use one to run several actions at once, try doing those jobs separately before you switch.",
+          q: "What do you give up by leaving Outlook?",
+          a: "**Mostly the shortcuts that save clicks.** MailCraft has no Quick Steps, so a job you run with one click becomes several, and we found no one-click equivalent in Thunderbird either. MailCraft has no automatic Focused Inbox, and Thunderbird relies on filters you set yourself. Try those jobs by hand for a few days before you switch.",
           sources: [
             [
               "MailCraft’s list of missing features",
               "https://github.com/UCSLabs/mailcraft/blob/b7136c823e071d14ec82e07ce69a17a5c9c366a6/docs/gaps.md#L35",
+            ],
+          ],
+        },
+        {
+          q: "Can you keep Outlook while you try something else?",
+          a: "**Yes, and that’s the safest way to switch.** Mail kept on a server, as it is with Microsoft 365 and Gmail, shows up in Outlook and in MailCraft’s desktop app at the same time. Run both for a while before you decide.",
+          sources: [
+            [
+              "MailCraft’s documentation",
+              "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",
             ],
           ],
         },
@@ -92,7 +92,8 @@ export const outlookAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro: "",
+        intro:
+          "**Thunderbird suits anyone who juggles several accounts and a Google calendar, but it won’t sort your mail for you.**",
         good: [
           "**One list can hold several accounts.** Unified Folders can show every inbox in one list, including Gmail and work mail.",
           "**Calendar invitations work by email.** Thunderbird can email guests when you make an event, and save invitations people send you to a synced calendar.",
@@ -105,8 +106,8 @@ export const outlookAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can I keep my Google Calendar in Thunderbird?",
-            a: "Yes. Thunderbird can show and change your Google events in its own calendar, and the events stay in Google Calendar.",
+            q: "How well does Thunderbird handle your calendar?",
+            a: "**It’s a good fit if you use Google Calendar.** Thunderbird can show and change your Google events in its own calendar, and they stay in Google Calendar. For invitations, it can email guests when you make an event.",
             sources: [
               [
                 "Thunderbird’s code for Google calendars",
@@ -115,12 +116,12 @@ export const outlookAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Do I need a Thunderbird account?",
-            a: "No. The desktop app works without one. The makers’ Appointment service, which makes booking pages, does ask you to sign in.",
+            q: "Will Thunderbird work with your work account?",
+            a: "**Yes, if your employer allows another mail app.** Thunderbird can set up Microsoft 365 work accounts and show them in one list beside Gmail and Outlook.com. Receiving mail doesn’t prove that sending works, so send a test message before you rely on it.",
             sources: [
               [
-                "Thunderbird Appointment",
-                "https://github.com/thunderbird/appointment/blob/9b8db54306ae63fd7c094e958f59db4f6b3db216/README.md",
+                "Thunderbird account setup for Microsoft 365",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/accountcreation/accountHub.ftl",
               ],
             ],
           },
@@ -152,9 +153,10 @@ export const outlookAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro: "",
+        intro:
+          "**MailCraft is for people who miss classic Outlook, and the real test is whether your workplace lets it sign in.**",
         good: [
-          "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file. Keep the original. We haven’t tried the desktop import.",
+          "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file.",
           "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations, see when colleagues are free and add a Teams link.",
           "**It’s an escape from the new Outlook.** It keeps the classic layout, costs nothing and runs on Windows, Mac and Linux.",
         ],
@@ -191,8 +193,8 @@ export const outlookAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can I use MailCraft and Outlook at the same time?",
-            a: "Yes. MailCraft’s desktop app and Outlook can both show mail kept on a server, as it is with Microsoft 365 and Gmail. A .pst file imported into the desktop app is a separate copy. Later changes won’t carry over.",
+            q: "Is MailCraft a good home for old Outlook archives?",
+            a: "**Possibly, but treat it as a one-way move.** MailCraft’s makers say the desktop app imports .pst files, though we haven’t tried it. The import is a separate copy, so later changes in Outlook won’t carry over, and MailCraft can’t save your mail back out as a .pst. Keep the original file.",
             sources: [
               [
                 "MailCraft’s documentation",
@@ -201,23 +203,13 @@ export const outlookAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Is there a MailCraft app for my phone?",
-            a: "It depends on the phone. There’s one for Android, and it only takes Microsoft accounts. There isn’t one for iPhone, so you’d use the Mail app already on it.",
+            q: "How well does MailCraft work away from your desk?",
+            a: "**Not as well as Outlook.** There’s an Android app that only takes Microsoft accounts, and nothing for iPhone, where you’d use the built-in Mail app. On a computer, meeting alerts only appear while MailCraft is running, though a setting keeps it going in the background when you close the window. If you can’t miss a meeting, keep your phone’s calendar alerts on.",
             sources: [
               [
                 "MailCraft on Google Play",
                 "https://play.google.com/store/apps/details?id=work.mailcraft.android",
               ],
-              [
-                "MailCraft’s documentation",
-                "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
-              ],
-            ],
-          },
-          {
-            q: "Will MailCraft remind me about meetings when it’s closed?",
-            a: "No, not on a computer. Alerts only appear while it’s running. There’s a setting that keeps it going in the background when you close the window. If you can’t miss a meeting, keep your phone’s calendar alerts on too.",
-            sources: [
               [
                 "MailCraft’s documentation",
                 "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
@@ -268,7 +260,7 @@ export const outlookAlternatives: AlternativesGuide = {
       caption:
         "We haven’t tried MailCraft’s desktop .pst import. The Agent-Native version opens a sample inbox; importing your own .pst needs the desktop app.",
     },
-    body: "**Ask your IT team first**, keep the original file, and send yourself a test message before you switch.",
+    body: "**Mail on a server moves itself.** When you connect a Microsoft 365 or Gmail account, that mail comes down on its own, so a .pst file only matters for mail stored on your computer.",
     evidence: {
       label: "MailCraft’s documentation",
       href: "https://github.com/UCSLabs/mailcraft/blob/v0.17.1/README.md?plain=1#L43-L98",

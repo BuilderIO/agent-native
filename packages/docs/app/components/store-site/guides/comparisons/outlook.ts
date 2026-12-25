@@ -233,7 +233,7 @@ export const outlook: GuideData = {
     ],
     [
       "Can I bring my old Outlook mail to MailCraft?",
-      "**Yes, in the desktop app.** It imports .pst files. Mail that’s still on the server comes down when you connect the account, so you only need the file for mail stored on your computer.",
+      "**Yes, in the desktop app.** Its makers say it imports .pst files. We haven’t tried it.",
       "What MailCraft can import",
       "https://github.com/UCSLabs/mailcraft",
     ],
@@ -251,7 +251,7 @@ export const outlook: GuideData = {
     ],
     [
       "Can I use Thunderbird instead of Outlook?",
-      "**Yes, for mail and synced calendars.** You can set up Gmail, Outlook.com and Microsoft 365 work accounts, and one list can show several of them. Check that a work account can send mail before you rely on it. An old .pst file still needs Outlook itself on Windows to import, so keep that file until your mail checks out.",
+      "**Yes, for mail and synced calendars.** You can set up Gmail, Outlook.com and Microsoft 365 work accounts in one app. An old .pst file still needs Outlook itself on Windows to import.",
       "Thunderbird account setup for Microsoft 365",
       "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/accountcreation/accountHub.ftl",
     ],
