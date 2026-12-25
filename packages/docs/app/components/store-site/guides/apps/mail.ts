@@ -24,23 +24,23 @@ export const mail: AppGuide = {
     ],
   },
   window: {
-    src: "/store-preview/mods/mail-priority-inbox.webp",
-    width: 1440,
-    height: 900,
-    alt: "Agent-Native Mail with tabs for All, Important, Other and Project Updates above a short list of invented messages",
+    src: "/store-preview/mods/mail-priority-inbox.webp?v=68e33e8f51",
+    width: 992,
+    height: 620,
+    alt: "Agent-Native Mail with tabs for All, Important, Other and Studio above invented messages sorted into High, Medium and Low",
   },
   slides: [
     {
-      src: "/store-preview/guides/mail/unanswered-questions-agent-native-mail.webp",
+      src: "/store-preview/guides/mail/mail-unanswered-questions-close.webp",
       alt: "A reply in Agent-Native Mail, with a list showing that one of three questions hasn’t been answered",
       caption:
-        "The Unanswered questions mod compares your reply with what you were asked. Email addresses are removed.",
+        "The Unanswered questions mod compares your reply with what you were asked.",
     },
   ],
   originalLead:
     "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
   headline: "What does Agent-Native Mail look like?",
-  body: "It’s less crowded than Gmail. In the picture at the top of this page, tabs run above the messages, one line per conversation fills the page, and a few icons sit at the side. **There’s very little in the inbox besides your messages.** The Priority Inbox mod is added there, which is meant to put important conversations first.",
+  body: "It’s less crowded than Gmail. In the picture at the top of this page, tabs run above the messages, and each conversation takes one line. **There’s very little in the inbox besides your messages.** The Priority Inbox mod is added there, which is meant to put important conversations first.",
   result:
     "Connecting your Google account gives the app access to your mail. If it belongs to an employer or school, check whether they allow outside apps to read it.",
   snag: "Agent-Native Mail is still in alpha. Keep Gmail on your phone and check there first if a message seems to be missing.",
@@ -58,7 +58,7 @@ export const mail: AppGuide = {
   takeaway:
     "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here. Stay, too, if you have mail you wouldn’t want another company to have access to. If AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. The pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages.",
+    "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. The pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail.",
   original: "gmail",
   studies: {},
   stories: [
@@ -66,12 +66,12 @@ export const mail: AppGuide = {
       kind: "images",
       id: "less-noise",
       heading: "What’s the quickest way to a quieter inbox?",
-      body: "**Start in Gmail, because you already have it.** Turn on the Promotions and Social tabs, and make a filter for any sender you’re tired of. If the list still feels crowded after that, a different view may help. In this picture, Agent-Native Mail’s inbox is split into tabs such as Important and Other. The Priority Inbox mod is meant to put important conversations first, but we haven’t seen how well it chooses them with real mail.",
+      body: "**Start in Gmail, because you already have it.** Turn on the Promotions and Social tabs, and make a filter for any sender you’re tired of. If the list still feels crowded after that, a different view may help. In this picture, Agent-Native Mail’s inbox has tabs such as Important and Other, and the Priority Inbox mod sorts the messages into High, Medium and Low. It’s meant to put important conversations first, but we haven’t seen how well it chooses them with real mail.",
       images: [
         {
           label: "Agent-Native Mail with the Priority Inbox mod",
-          src: "/store-preview/mods/mail-priority-inbox.webp",
-          alt: "Agent-Native Mail’s Important tab with eleven invented conversations, one line each",
+          src: "/store-preview/mods/mail-priority-inbox.webp?v=68e33e8f51",
+          alt: "Agent-Native Mail’s inbox with invented conversations in three groups: High, Medium and Low",
         },
       ],
       credit: ["Our own published picture, with an invented mailbox."],
@@ -84,13 +84,13 @@ export const mail: AppGuide = {
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",
-          src: "/store-preview/guides/mail/unanswered-questions-agent-native-mail.webp",
+          src: "/store-preview/guides/mail/mail-unanswered-questions-full.webp",
           alt: "A reply in Agent-Native Mail, with a list showing that one of three questions hasn’t been answered",
+          width: 1440,
+          height: 900,
         },
       ],
-      credit: [
-        "Our own published picture, with invented people. Email addresses are removed.",
-      ],
+      credit: ["Our own published picture, with invented people."],
     },
     {
       kind: "images",
@@ -166,7 +166,7 @@ export const mail: AppGuide = {
       "Gmail is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
     ],
     [
-      "Pictures: The Unanswered questions mod compares your reply with what you were asked. Email addresses are removed.",
+      "Pictures: The Unanswered questions mod compares your reply with what you were asked.",
     ],
   ],
 };
