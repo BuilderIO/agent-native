@@ -124,6 +124,7 @@ export function comparePatchVsMain(args: {
   target: string;
   peerEdit: (peer: Y.Doc) => Uint8Array;
   matcherOnly?: boolean;
+  compareLeaves?: boolean;
 }): { main: string[]; patch: string[]; mainMd: string; patchMd: string } {
   const runOne = (usePatch: boolean) => {
     const server = new Y.Doc();
@@ -158,7 +159,9 @@ export function comparePatchVsMain(args: {
         `Peer and server diverged:\nserver=${md}\npeer=${peerMd}`,
       );
     }
-    const paras = paragraphTexts(server);
+    const paras = args.compareLeaves
+      ? leafTextNodes(server).map((node) => node.toString())
+      : paragraphTexts(server);
     server.destroy();
     peer.destroy();
     return { paras, md };
@@ -1568,4 +1571,167 @@ export function compareConcurrentProse(language: "en" | "zh", split: boolean) {
     }
   }
   return stats;
+}
+
+// A full rewrite can recycle a phrase without preserving the identity of the
+// old words. The oracle uses the intended rewrite, including every space.
+export function compareRewriteDeletions(seed: number, rounds: number) {
+  const rng = makeRng(seed);
+  function pick(options: string[]) {
+    return must(
+      itemAt(options, Math.floor(rng() * options.length)),
+      "rewrite choice",
+    );
+  }
+  const counts = () => ({ cases: 0, main: 0, patch: 0, worse: 0 });
+  const results = { prose: counts(), boundary: counts(), chinese: counts() };
+  function check(
+    group: keyof typeof results,
+    initial: string,
+    target: string,
+    prefix = "",
+    suffix = "",
+  ) {
+    const words = Array.from(
+      initial.matchAll(group === "chinese" ? /\p{Script=Han}/gu : /[a-z]+/gi),
+    );
+    for (const [i, word] of words.entries()) {
+      for (const last of words.slice(i, i + 4)) {
+        const start = word.index;
+        const end = last.index + last[0].length;
+        // Only a shared beginning and end are carried over in these rewrites.
+        const suffixAt = initial.length - suffix.length;
+        const expected =
+          prefix.slice(0, start) +
+          prefix.slice(end) +
+          target.slice(prefix.length, target.length - suffix.length) +
+          suffix.slice(0, Math.max(0, start - suffixAt)) +
+          suffix.slice(Math.max(0, end - suffixAt));
+        const { main, patch } = comparePatchVsMain({
+          initial,
+          target,
+          peerEdit: (doc) => spliceParagraph(doc, 0, start, end, ""),
+        });
+        const tally = results[group];
+        tally.cases++;
+        const a = itemAt(main, 0) !== expected;
+        const b = itemAt(patch, 0) !== expected;
+        if (a) tally.main++;
+        if (b) tally.patch++;
+        if (!a && b) tally.worse++;
+      }
+    }
+  }
+  for (const { before, after, language } of PROSE)
+    check(language === "zh" ? "chinese" : "prose", before, after);
+  check(
+    "chinese",
+    "今天的会议要讨论明天的计划。",
+    "明天的发布会需要大家参加。",
+  );
+  for (let i = 0; i < rounds; i++) {
+    const phrase = pick([
+      "in the morning",
+      "on the way home",
+      "the end of the day",
+      "the same time",
+      "at the end of",
+    ]);
+    const subject = pick(["neighbours", "teachers", "parents", "friends"]);
+    check(
+      "prose",
+      `Our ${subject} met ${phrase} to talk about the plan.`,
+      `Several ${subject} will leave ${phrase} to see the show.`,
+    );
+    check(
+      "chinese",
+      `今天的${pick(["会议", "课程", "报告"])}主要讨论下个星期的工作安排。`,
+      "明天主要讨论下个星期的工作安排和预算。",
+    );
+    const end = pick(["house", "station", "shop", "hotel"]);
+    check(
+      "boundary",
+      `We ${pick(["like", "remember", "visited"])} the old ${end}.`,
+      `We ${pick(["found", "sold", "bought"])} the new ${end}.`,
+      "We ",
+      ` ${end}.`,
+    );
+    check(
+      "boundary",
+      `They sang at the end of the long ${end}.`,
+      `They waited at the end of the narrow ${end}.`,
+      "They ",
+      ` ${end}.`,
+    );
+  }
+  return results;
+}
+
+// Probe both languages in a split and an extra paragraph that competes
+// for the same source words. Compare exact first-piece edits against main.
+export function compareSplitDestinations(seed: number, rounds: number) {
+  const random = makeRng(seed);
+  const result = {
+    mixed: { runs: 0, wrong: 0, worse: 0 },
+    similar: { runs: 0, wrong: 0, worse: 0 },
+  };
+  function pick(values: string[]) {
+    return must(
+      itemAt(values, Math.floor(random() * values.length)),
+      "split choice",
+    );
+  }
+  for (let i = 0; i < rounds; i++) {
+    const first = pick(["ship", "house", "road", "river", "gate"]);
+    const second = pick(["blue", "green", "small", "stone"]);
+    const left = first + " " + second;
+    const marker = pick(["", "- "]);
+    const prose = pick([
+      "你好世界，今天天气很好。",
+      "東京から東京まで歩く。",
+      "今天的会议要讨论明天的计划。",
+    ]);
+    for (const kind of ["mixed", "similar"] as const) {
+      const right = kind === "mixed" ? prose : "stone river blue small";
+      const pieces =
+        kind === "mixed"
+          ? [left, right]
+          : [left, first + " cloud stone", right];
+      const target = pieces.map((piece) => marker + piece).join("\n");
+      for (const action of ["insert", "delete", "retype"] as const) {
+        const insertion = action === "insert";
+        const at = insertion ? first.length : first.length + 1;
+        const replacement = insertion
+          ? " TYPED"
+          : action === "delete"
+            ? ""
+            : second;
+        const { main, patch } = comparePatchVsMain({
+          initial: marker + left + " " + right,
+          target,
+          compareLeaves: true,
+          peerEdit: (doc) => {
+            const vector = Y.encodeStateVector(doc);
+            const text = must(itemAt(leafTextNodes(doc), 0), "split leaf");
+            if (!insertion) text.delete(at, second.length);
+            if (replacement) text.insert(at, replacement);
+            return Y.encodeStateAsUpdate(doc, vector);
+          },
+        });
+        const expected = [
+          insertion ? first + " TYPED " + second : first + " " + replacement,
+          ...pieces.slice(1),
+        ];
+        const correct = (value: string[]) =>
+          JSON.stringify(value) === JSON.stringify(expected);
+        const tally = result[kind];
+        tally.runs++;
+        if (!correct(patch)) {
+          tally.wrong++;
+          if (correct(main)) tally.worse++;
+        }
+      }
+    }
+  }
+  return result;
 }

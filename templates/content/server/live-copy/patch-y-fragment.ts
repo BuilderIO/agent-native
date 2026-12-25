@@ -7,30 +7,16 @@ import {
   updateYFragment,
 } from "@tiptap/y-tiptap";
 import DiffMatchPatch, {
-  DIFF_DELETE,
   DIFF_EQUAL,
+  DIFF_DELETE,
   DIFF_INSERT,
-  type Diff,
 } from "diff-match-patch";
 import * as Y from "yjs";
 
 import { LIVE_BODY_FIELD } from "../../shared/live-body.js";
 
-// Two-pass granular Yjs patching for live-copy writes:
-// 1. Pass 1 aligns existing and target children in order (exact matches by key,
-//    changed same-kind blocks by monotonic text similarity, then leftover
-//    same-kind blocks between anchors), patches text and format hunks one by
-//    one in place, deletes unpaired live children, and inserts empty
-//    placeholders at unpaired target positions.
-// 2. Pass 2 runs `@tiptap/y-tiptap`'s `updateYFragment` with fresh metadata.
-//    Children already have equal lengths in the right order, so Pass 2 only
-//    fills empty placeholders, syncs element attributes, and updates any text
-//    Pass 1 skipped (non-string embeds or oversized text nodes).
-
-type Attrs = Record<string, unknown>;
-type TextOp = { insert: string; attrs: Attrs };
-
-const MAX_GRANULAR_TEXT_CHARS = 10_000;
+// Align blocks first. Leave text, marks and attributes to the standard
+// writer. A shared phrase inside a rewrite need not be an authored range.
 const MAX_ALIGN_CELLS = 40_000;
 // Each cell looks up every distinct word of its live block. Limit the
 // product before scoring, even for a gap that fits in the alignment table.
@@ -41,17 +27,13 @@ class UseStandardPlan extends Error {}
 // Charge before diffing so even an abandoned scratch edit stays bounded.
 function editBudget() {
   return {
-    characters: 32_000,
-    tokenPairs: 1_100_000,
+    inputSize: 128_000,
+    blocks: 2_048,
     wordLookups: MAX_WORD_LOOKUPS,
     cells: MAX_ALIGN_CELLS,
   };
 }
 export type EditBudget = ReturnType<typeof editBudget>;
-
-let totalOversizedTextFallbacks = 0;
-
-type PatchStats = { oversizedTextFallbacks: number };
 
 function itemAt<T>(items: ArrayLike<T>, index: number): T | undefined {
   return index >= 0 && index < items.length ? items[index] : undefined;
@@ -65,86 +47,45 @@ function cellAt(arr: Float64Array | Uint8Array, index: number): number {
   return value;
 }
 
-function cleanAttrs(raw: unknown): Attrs {
-  const out: Attrs = {};
-  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return out;
-  for (const [k, v] of Object.entries(raw as Attrs)) {
-    if (k !== "ychange" && v !== null && v !== undefined) out[k] = v;
-  }
-  return out;
-}
-
 function stableJson(value: unknown): string {
   if (typeof value !== "object" || value === null) return JSON.stringify(value);
   if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
-  const entries = Object.entries(value as Attrs)
+  const entries = Object.entries(value as Record<string, unknown>)
     .filter(([k, v]) => k !== "ychange" && v !== null && v !== undefined)
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
   return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${stableJson(v)}`).join(",")}}`;
 }
 
-function parseDelta(ytext: Y.XmlText): TextOp[] | null {
-  const ops: TextOp[] = [];
-  for (const item of ytext.toDelta() as unknown[]) {
-    if (
-      typeof item !== "object" ||
-      item === null ||
-      typeof (item as { insert?: unknown }).insert !== "string"
-    ) {
-      return null;
-    }
-    ops.push({
-      insert: (item as { insert: string }).insert,
-      attrs: cleanAttrs((item as { attributes?: unknown }).attributes),
-    });
-  }
-  return ops;
-}
-
-function sliceOps(
-  ops: readonly TextOp[],
-  from: number,
-  to: number,
-): Array<{ text: string; attrs: Attrs }> {
-  const out: Array<{ text: string; attrs: Attrs }> = [];
-  let off = 0;
-  for (const op of ops) {
-    const end = off + op.insert.length;
-    if (end > from && off < to) {
-      const s = Math.max(from, off);
-      const e = Math.min(to, end);
-      out.push({ text: op.insert.slice(s - off, e - off), attrs: op.attrs });
-    }
-    off = end;
-    if (off >= to) break;
-  }
-  return out;
-}
-
-function attrDiff(fromAttrs: Attrs, toAttrs: Attrs): Attrs | null {
-  const diff: Attrs = {};
-  let changed = false;
-  for (const [k, v] of Object.entries(toAttrs)) {
-    if (stableJson(fromAttrs[k]) !== stableJson(v)) {
-      diff[k] = v;
-      changed = true;
-    }
-  }
-  for (const k of Object.keys(fromAttrs)) {
-    if (!(k in toAttrs)) {
-      diff[k] = null;
-      changed = true;
-    }
-  }
-  return changed ? diff : null;
-}
-
-// Segment only graphemes, never locale-dependent dictionary words. Keep
-// marks, variation selectors and joined emoji on their base character.
 const graphemes = new Intl.Segmenter("en", { granularity: "grapheme" });
 const unspaced =
   /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
-const MAX_TEXT_TOKENS = 1024;
+// Check raw sizes before serializing, indexing or segmenting either document.
+// ProseMirror caches its subtree size. Yjs stores lengths on individual leaves.
+function chargeInputs(
+  live: Y.XmlFragment | Y.XmlElement,
+  target: PMNode,
+  budget: EditBudget,
+) {
+  budget.inputSize -= target.content.size;
+  if (budget.inputSize < 0) return false;
+  target.descendants((node) => {
+    if (node.isBlock) budget.blocks--;
+    return budget.blocks >= 0;
+  });
+  function visit(node: Y.XmlFragment | Y.XmlElement): boolean {
+    if (node.length > budget.blocks) return false;
+    for (const child of node.toArray()) {
+      if (child instanceof Y.XmlText) budget.inputSize -= child.length;
+      else if (child instanceof Y.XmlElement) {
+        budget.blocks--;
+        if (!visit(child)) return false;
+      }
+      if (budget.inputSize < 0) return false;
+    }
+    return budget.blocks >= 0;
+  }
+  return budget.blocks >= 0 && visit(live);
+}
 
 function textTokens(text: string): string[] {
   const tokens: string[] = [];
@@ -160,176 +101,9 @@ function textTokens(text: string): string[] {
     if (word || isSpace) run += segment;
     else tokens.push(segment);
     space = isSpace;
-    if (tokens.length > MAX_TEXT_TOKENS) throw new UseStandardPlan();
   }
   if (run) tokens.push(run);
-  if (tokens.length > MAX_TEXT_TOKENS) throw new UseStandardPlan();
   return tokens;
-}
-
-// Diff one code unit per token. Expanding the edits before applying them
-// keeps all Yjs offsets and mark boundaries in the original UTF-16 units.
-function textDiff(before: string, after: string, budget: EditBudget): Diff[] {
-  const codes = new Map<string, string>();
-  const dictionary: string[] = [];
-  function encode(text: string) {
-    return textTokens(text)
-      .map((token) => {
-        let code = codes.get(token);
-        if (code === undefined) {
-          code = String.fromCharCode(dictionary.length);
-          dictionary.push(token);
-          codes.set(token, code);
-        }
-        return code;
-      })
-      .join("");
-  }
-  const left = encode(before);
-  const right = encode(after);
-  budget.tokenPairs -= left.length * right.length;
-  if (budget.tokenPairs < 0) throw new UseStandardPlan();
-  const changes = makeDmp().diff_main(left, right, false);
-  // An isolated character with both neighbours rewritten may now be part
-  // of a different word (回家 → 大家). Treat both replacements as one.
-  for (let i = changes.length - 3; i >= 2; i--) {
-    const equal = itemAt(changes, i);
-    const oldLeft = itemAt(changes, i - 2);
-    const newLeft = itemAt(changes, i - 1);
-    const oldRight = itemAt(changes, i + 1);
-    const newRight = itemAt(changes, i + 2);
-    if (
-      equal?.[0] !== DIFF_EQUAL ||
-      equal[1].length !== 1 ||
-      oldLeft?.[0] !== DIFF_DELETE ||
-      newLeft?.[0] !== DIFF_INSERT ||
-      oldRight?.[0] !== DIFF_DELETE ||
-      newRight?.[0] !== DIFF_INSERT
-    )
-      continue;
-    const token = itemAt(dictionary, equal[1].charCodeAt(0));
-    if (token && unspaced.test(token)) {
-      oldLeft[1] += equal[1] + oldRight[1];
-      newLeft[1] += equal[1] + newRight[1];
-      changes.splice(i, 3);
-    }
-  }
-  return changes.map(([op, keys]) => {
-    const text = Array.from(keys, (key) => {
-      const token = itemAt(dictionary, key.charCodeAt(0));
-      if (token === undefined) throw new RangeError("Missing text token");
-      return token;
-    }).join("");
-    return [op, text];
-  });
-}
-
-function makeDmp(): DiffMatchPatch {
-  const dmp = new DiffMatchPatch();
-  // Deterministic: never vary output with machine load.
-  dmp.Diff_Timeout = 0;
-  return dmp;
-}
-
-function patchYText(
-  liveText: Y.XmlText,
-  targetText: Y.XmlText,
-  stats: PatchStats,
-  budget: EditBudget,
-): void {
-  const oldOps = parseDelta(liveText);
-  const newOps = parseDelta(targetText);
-  if (!oldOps || !newOps) return;
-  if (stableJson(oldOps) === stableJson(newOps)) return;
-
-  const oldStr = oldOps.map((o) => o.insert).join("");
-  const newStr = newOps.map((o) => o.insert).join("");
-  budget.characters -= oldStr.length + newStr.length;
-  if (budget.characters < 0) throw new UseStandardPlan();
-  if (oldStr.length + newStr.length > MAX_GRANULAR_TEXT_CHARS) {
-    stats.oversizedTextFallbacks += 1;
-    return;
-  }
-
-  const diffs = textDiff(oldStr, newStr, budget);
-  let pos = 0;
-  let oldOff = 0;
-  let newOff = 0;
-  let leftAttrs: Attrs = {};
-
-  const insertText = (text: string) => {
-    for (const piece of sliceOps(newOps, newOff, newOff + text.length)) {
-      const attrs: Attrs = {};
-      for (const k of Object.keys(leftAttrs)) {
-        if (!(k in piece.attrs)) attrs[k] = null;
-      }
-      Object.assign(attrs, piece.attrs);
-      if (Object.keys(attrs).length > 0) {
-        liveText.insert(pos, piece.text, attrs);
-      } else {
-        liveText.insert(pos, piece.text);
-      }
-      pos += piece.text.length;
-      leftAttrs = piece.attrs;
-    }
-    newOff += text.length;
-  };
-
-  for (let di = 0; di < diffs.length; di += 1) {
-    const entry = itemAt(diffs, di);
-    if (entry === undefined) break;
-    const [op, text] = entry;
-    if (op === DIFF_DELETE) {
-      const next = itemAt(diffs, di + 1);
-      if (next !== undefined && next[0] === DIFF_INSERT) {
-        // Insert before deleting the replaced range so concurrent typing right
-        // after the replaced word stays after the replacement regardless of
-        // Yjs clientID ordering.
-        insertText(next[1]);
-        liveText.delete(pos, text.length);
-        oldOff += text.length;
-        di += 1;
-        continue;
-      }
-      liveText.delete(pos, text.length);
-      oldOff += text.length;
-      continue;
-    }
-    if (op === DIFF_INSERT) {
-      insertText(text);
-      continue;
-    }
-    const oldSlices = sliceOps(oldOps, oldOff, oldOff + text.length);
-    const newSlices = sliceOps(newOps, newOff, newOff + text.length);
-    let oi = 0;
-    let ni = 0;
-    let oRem = itemAt(oldSlices, 0)?.text.length ?? 0;
-    let nRem = itemAt(newSlices, 0)?.text.length ?? 0;
-    let subOff = 0;
-    while (oi < oldSlices.length && ni < newSlices.length) {
-      const oSlice = itemAt(oldSlices, oi);
-      const nSlice = itemAt(newSlices, ni);
-      if (oSlice === undefined || nSlice === undefined) break;
-      const step = Math.min(oRem, nRem);
-      const delta = attrDiff(oSlice.attrs, nSlice.attrs);
-      if (delta) liveText.format(pos + subOff, step, delta);
-      leftAttrs = nSlice.attrs;
-      subOff += step;
-      oRem -= step;
-      nRem -= step;
-      if (oRem === 0) {
-        oi += 1;
-        oRem = itemAt(oldSlices, oi)?.text.length ?? 0;
-      }
-      if (nRem === 0) {
-        ni += 1;
-        nRem = itemAt(newSlices, ni)?.text.length ?? 0;
-      }
-    }
-    pos += text.length;
-    oldOff += text.length;
-    newOff += text.length;
-  }
 }
 
 function childKey(node: unknown): string {
@@ -366,9 +140,9 @@ function hasSingleText(node: unknown): boolean {
   return node instanceof Y.XmlText;
 }
 
-function indexText(text: string) {
+function indexText(text: string, byToken: boolean) {
   const counts = new Map<string, number>();
-  const words = unspaced.test(text)
+  const words = byToken
     ? textTokens(text).filter((token) => token.trim())
     : text.trim().split(/\s+/).filter(Boolean);
   for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1);
@@ -419,18 +193,25 @@ function alignGapIndices(
   budget.cells -= m * n;
   if (budget.cells < 0) throw new UseStandardPlan();
 
-  const liveTexts = Array.from({ length: m }, (_, i) =>
-    indexText(plainText(itemAt(liveKids, lStart + i))),
+  const live = Array.from({ length: m }, (_, i) =>
+    plainText(itemAt(liveKids, lStart + i)),
   );
+  const target = Array.from({ length: n }, (_, j) =>
+    plainText(itemAt(targetKids, tStart + j)),
+  );
+  // One split can have English on one side and Han characters on the other.
+  // Use the same tokenizer for both sides of this alignment gap.
+  const byToken =
+    live.some((text) => unspaced.test(text)) ||
+    target.some((text) => unspaced.test(text));
+  const liveTexts = live.map((text) => indexText(text, byToken));
   const lookups = liveTexts.reduce(
     (sum, block) => sum + block.counts.size * n,
     0,
   );
   budget.wordLookups -= lookups;
   if (budget.wordLookups < 0) throw new UseStandardPlan();
-  const targetTexts = Array.from({ length: n }, (_, j) =>
-    indexText(plainText(itemAt(targetKids, tStart + j))),
-  );
+  const targetTexts = target.map((text) => indexText(text, byToken));
 
   const dp = new Float64Array((m + 1) * (n + 1));
   const choice = new Uint8Array((m + 1) * (n + 1));
@@ -518,8 +299,12 @@ function alignGapIndices(
       }
     }
     // Two replacements can share words without partitioning the old text.
-    if (!includesMatch || first === tj || sharedWords > source.length) continue;
-    if (!ordered || !sameKind(node, itemAt(targetKids, first)))
+    if (!includesMatch || first === tj) continue;
+    if (
+      sharedWords > source.length ||
+      !ordered ||
+      !sameKind(node, itemAt(targetKids, first))
+    )
       throw new UseStandardPlan();
     anchor[1] = first;
   }
@@ -550,12 +335,18 @@ function alignGapIndices(
 function patchAlignedChildren(
   liveParent: Y.XmlFragment | Y.XmlElement,
   targetParent: Y.XmlFragment | Y.XmlElement,
-  stats: PatchStats,
   budget: EditBudget,
 ): void {
   const liveKids = liveParent.toArray();
   const targetKids = targetParent.toArray();
   if (liveKids.length === 0) return;
+  if (
+    liveKids.length === 1 &&
+    targetKids.length === 1 &&
+    liveKids[0] instanceof Y.XmlText &&
+    targetKids[0] instanceof Y.XmlText
+  )
+    return;
 
   if (liveKids.length === 1 && targetKids.length === 0) {
     const only = itemAt(liveKids, 0);
@@ -629,7 +420,9 @@ function patchAlignedChildren(
     let gapLStart = prefix;
     let gapTStart = prefix;
     let inGap = false;
-    for (const [op, chunk] of makeDmp().diff_main(encLive, encTarget, false)) {
+    const diff = new DiffMatchPatch();
+    diff.Diff_Timeout = 0;
+    for (const [op, chunk] of diff.diff_main(encLive, encTarget, false)) {
       if (op === DIFF_EQUAL) {
         if (inGap) {
           pairs.push(
@@ -688,13 +481,8 @@ function patchAlignedChildren(
     if (itemAt(liveKeys, li) === itemAt(targetKeys, ti)) continue;
     const lChild = itemAt(liveKids, li);
     const tChild = itemAt(targetKids, ti);
-    if (lChild instanceof Y.XmlText && tChild instanceof Y.XmlText) {
-      patchYText(lChild, tChild, stats, budget);
-    } else if (
-      lChild instanceof Y.XmlElement &&
-      tChild instanceof Y.XmlElement
-    ) {
-      patchAlignedChildren(lChild, tChild, stats, budget);
+    if (lChild instanceof Y.XmlElement && tChild instanceof Y.XmlElement) {
+      patchAlignedChildren(lChild, tChild, budget);
     }
   }
 
@@ -716,45 +504,25 @@ function patchAlignedChildren(
   }
 }
 
-/**
- * Updates `liveContainer` to match `targetNode` in two passes:
- * 1. Aligns matching children in order (exact by key, changed same-kind by
- *    monotonic text similarity, then leftover same-kind siblings), patches
- *    text/format hunks in place, removes unpaired live children, and inserts
- *    empty placeholders for newly added target children.
- * 2. Runs `updateYFragment` with fresh metadata to fill placeholders, sync
- *    element attributes, and handle any text skipped in Pass 1.
- */
 export function patchScratchFragment(
   doc: Y.Doc,
   liveContainer: Y.XmlFragment | Y.XmlElement,
   targetNode: PMNode,
   budget = editBudget(),
-): PatchStats {
-  const stats: PatchStats = { oversizedTextFallbacks: 0 };
+): void {
+  if (!chargeInputs(liveContainer, targetNode, budget))
+    throw new UseStandardPlan();
   const scratch = new Y.Doc();
   try {
     const targetFragment = scratch.getXmlFragment("target");
     prosemirrorToYXmlFragment(targetNode, targetFragment);
     doc.transact(() => {
-      patchAlignedChildren(liveContainer, targetFragment, stats, budget);
+      patchAlignedChildren(liveContainer, targetFragment, budget);
       updateYFragment(doc, liveContainer, targetNode, {
         mapping: new Map(),
         isOMark: new Map(),
       });
     });
-    if (stats.oversizedTextFallbacks > 0) {
-      totalOversizedTextFallbacks += stats.oversizedTextFallbacks;
-      console.info(
-        `[content.live-body-writer] ${JSON.stringify({
-          event: "patch_y_fragment_oversized_fallback",
-          oversizedBlocks: stats.oversizedTextFallbacks,
-          totalOversizedFallbacks: totalOversizedTextFallbacks,
-          maxCombinedChars: MAX_GRANULAR_TEXT_CHARS,
-        })}`,
-      );
-    }
-    return stats;
   } finally {
     scratch.destroy();
   }
@@ -841,16 +609,21 @@ export function applyLiveEditPlan<T>(
 }
 
 export function patchYFragment(doc: Y.Doc, target: PMNode) {
-  let stats: PatchStats = { oversizedTextFallbacks: 0 };
+  const live = doc.getXmlFragment(LIVE_BODY_FIELD);
+  if (!chargeInputs(live, target, editBudget())) {
+    const { meta } = initProseMirrorDoc(live, target.type.schema);
+    updateYFragment(doc, live, target, meta);
+    return { standard: true };
+  }
   const { standard } = applyLiveEditPlan(doc, (scratch, plan, budget) => {
     const fragment = scratch.getXmlFragment(LIVE_BODY_FIELD);
     if (plan === "standard") {
       const { meta } = initProseMirrorDoc(fragment, target.type.schema);
       updateYFragment(scratch, fragment, target, meta);
     } else {
-      stats = patchScratchFragment(scratch, fragment, target, budget);
+      patchScratchFragment(scratch, fragment, target, budget);
     }
     return undefined;
   });
-  return { ...stats, standard };
+  return { standard };
 }

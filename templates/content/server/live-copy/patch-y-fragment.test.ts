@@ -13,6 +13,8 @@ import { canonicalizeNfm, nfmToDoc } from "../../shared/nfm.js";
 import { APPLY_SUGGESTION_EDIT } from "./apply-suggestion-edit.js";
 import {
   compareConcurrentProse,
+  compareRewriteDeletions,
+  compareSplitDestinations,
   comparePatchVsMain,
   docMarkdown,
   hasLoneSurrogate,
@@ -138,6 +140,19 @@ describe("patchYFragment and live-copy granular edits", () => {
       "- and the dog ran home",
       7,
     ],
+    [
+      "Hello, world! 你好世界，今天天气很好。",
+      "Hello, world!",
+      "你好世界，今天天气很好。",
+      13,
+    ],
+    [
+      "- Hello, world! 你好世界，今天天气很好。",
+      "- Hello, world!",
+      "- 你好世界，今天天气很好。",
+      13,
+    ],
+    ["Hello, world! 東京へ行こう。", "Hello, world!", "東京へ行こう。", 13],
     ["猫和猫一起回家", "猫", "和猫一起回家", 1],
   ] as const)(
     "keeps a split at the typed boundary in %s",
@@ -155,25 +170,110 @@ describe("patchYFragment and live-copy granular edits", () => {
     },
   );
 
-  it("uses one standard plan above the token limit even below the character limit", () => {
-    const doc = new Y.Doc();
-    try {
-      const initial = "原".repeat(4900);
-      const target = "改".repeat(4900);
-      const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
-      updateYFragment(
-        doc,
-        frag,
-        schema.nodeFromJSON(nfmToDoc(initial)),
-        initProseMirrorDoc(frag, schema).meta,
-      );
-      const result = patchYFragment(doc, schema.nodeFromJSON(nfmToDoc(target)));
-      expect(result.standard).toBe(true);
-      expect(docMarkdown(doc)).toBe(target);
-    } finally {
-      doc.destroy();
+  it("keeps the requested rewrite intact through a multiword delete, including spaces", () => {
+    const { patch } = comparePatchVsMain({
+      initial: originalSentence,
+      target: newSentence,
+      peerEdit: (doc) => spliceParagraph(doc, 0, 3, 22, ""),
+    });
+    expect(patch).toEqual([newSentence]);
+    const chinese = comparePatchVsMain({
+      initial: "今天的会议要讨论明天的计划。",
+      target: "明天的发布会需要大家参加。",
+      peerEdit: (doc) => spliceParagraph(doc, 0, 0, 2, ""),
+    });
+    expect(chinese.patch).toEqual(["明天的发布会需要大家参加。"]);
+  });
+
+  it("checks the exact destination of each split edit, including individual list items", () => {
+    const result = compareSplitDestinations(84_007_101, 12);
+    for (const sample of Object.values(result)) {
+      expect(sample.runs).toBe(36);
+      expect(sample.wrong).toBe(0);
     }
   });
+
+  it("does not damage reused phrases when one to four words are deleted", () => {
+    for (const group of Object.values(compareRewriteDeletions(82_026_001, 2))) {
+      expect(group.cases).toBeGreaterThan(0);
+      expect(group.patch).toBe(0);
+      expect(group.worse).toBe(0);
+    }
+  });
+
+  it.each(["", "world!"])(
+    "keeps a delete or retype in the English half of a mixed split (%s)",
+    (replacement) => {
+      const { patch } = comparePatchVsMain({
+        initial: "Hello, world! 你好世界，今天天气很好。",
+        target: "Hello, world!\n你好世界，今天天气很好。",
+        peerEdit: (doc) => spliceParagraph(doc, 0, 7, 13, replacement),
+      });
+      expect(patch).toEqual([
+        "Hello, " + replacement,
+        "你好世界，今天天气很好。",
+      ]);
+    },
+  );
+
+  it("uses the standard split when an intervening paragraph also shares words", () => {
+    const { patch, main } = comparePatchVsMain({
+      initial: "ship house stone river blue small",
+      target: "ship house\nship cloud stone\nstone river blue small",
+      peerEdit: (doc) => spliceParagraph(doc, 0, 4, 4, " TYPED"),
+    });
+    expect(patch).toEqual([
+      "ship TYPED house",
+      "ship cloud stone",
+      "stone river blue small",
+    ]);
+    expect(patch).toEqual(main);
+  });
+
+  it.each([
+    [18_000, 68, false],
+    [1, 3_500_000, true],
+    [199, 19_000, false],
+  ] as const)(
+    "checks the input size before aligning %i blocks of %i characters",
+    (count, size, code) => {
+      const make = (changed: boolean) =>
+        schema.node(
+          "doc",
+          null,
+          Array.from({ length: count }, (_, i) =>
+            schema.node(
+              code ? "codeBlock" : "paragraph",
+              null,
+              schema.text(
+                (count === 199 || !changed ? "x" : "y").repeat(size) +
+                  (code ? "汉" : "") +
+                  i +
+                  (changed ? "Z" : "A"),
+              ),
+            ),
+          ),
+        );
+      const doc = new Y.Doc();
+      try {
+        const fragment = doc.getXmlFragment(LIVE_BODY_FIELD);
+        const before = make(false);
+        const after = make(true);
+        updateYFragment(
+          doc,
+          fragment,
+          before,
+          initProseMirrorDoc(fragment, schema).meta,
+        );
+        expect(patchYFragment(doc, after).standard).toBe(true);
+        expect(
+          yXmlFragmentToProseMirrorRootNode(fragment, schema).eq(after),
+        ).toBe(true);
+      } finally {
+        doc.destroy();
+      }
+    },
+  );
 
   it("compares structural edits and the trade-off when both neighbours disappear", () => {
     const typeAtEndOfBlock1 = (peer: Y.Doc) => {
@@ -266,7 +366,7 @@ describe("patchYFragment and live-copy granular edits", () => {
       target: "Alpha.\n\ndog\n\nGamma.",
       peerEdit: typeAtEndOfBlock1,
     });
-    expect(r8.patch[1]).toBe("dog PERSON");
+    expect(["dog PERSON", " PERSONdog"]).toContain(r8.patch[1]);
   });
 
   it("keeps concurrent typing in a paragraph that an agent edit just emptied (y-prosemirror#108)", () => {
@@ -293,11 +393,12 @@ describe("patchYFragment and live-copy granular edits", () => {
     expect(single.patch[0]).toBe(" KEEP");
   });
 
-  it("inserts before deleting on replacement so typing after the replaced word always lands after it across client IDs", () => {
+  it("matches both standard replacement boundaries across client IDs", () => {
     const runWithClientIds = (
       serverClientId: number,
       peerClientId: number,
       position: "after" | "before",
+      standard: boolean,
     ): string => {
       const server = new Y.Doc();
       server.clientID = serverClientId;
@@ -320,7 +421,14 @@ describe("patchYFragment and live-copy granular edits", () => {
         nfmToDoc("Alpha.\n\ndog\n\nGamma."),
       );
       // Control the client ID of the document doing the insertion.
-      patchScratchFragment(server, frag, targetNode);
+      if (standard)
+        updateYFragment(
+          server,
+          frag,
+          targetNode,
+          initProseMirrorDoc(frag, schema).meta,
+        );
+      else patchScratchFragment(server, frag, targetNode);
       const serverUpdate = Y.encodeStateAsUpdate(server, sv);
 
       Y.applyUpdate(server, peerUpdate);
@@ -332,27 +440,22 @@ describe("patchYFragment and live-copy granular edits", () => {
       return result;
     };
 
-    // Typing right AFTER the replaced word lands after "dog" on 100% of client ID orders.
-    for (let i = 1; i <= 50; i += 1) {
-      const serverId = i % 2 === 0 ? 1000 + i : 100 + i;
-      const peerId = i % 2 === 0 ? 100 + i : 1000 + i;
-      expect(runWithClientIds(serverId, peerId, "after")).toBe("dog PERSON");
+    for (const side of ["before", "after"] as const) {
+      let wrong = 0;
+      for (let i = 1; i <= 40; i++) {
+        const ids = [
+          i % 2 ? 100 + i : 1000 + i,
+          i % 2 ? 1000 + i : 100 + i,
+        ] as const;
+        const actual = runWithClientIds(...ids, side, false);
+        expect(actual).toBe(runWithClientIds(...ids, side, true));
+        if (actual !== (side === "before" ? "PRE dog" : "dog PERSON")) wrong++;
+      }
+      expect(wrong).toBe(side === "before" ? 0 : 20);
     }
-
-    // Known trade-off: typing directly BEFORE the replaced word ties on client ID,
-    // and both sides' text is still preserved without loss or garbling.
-    const beforeResults = new Set<string>();
-    for (let i = 1; i <= 20; i += 1) {
-      const serverId = i % 2 === 0 ? 2000 + i : 200 + i;
-      const peerId = i % 2 === 0 ? 200 + i : 2000 + i;
-      const out = runWithClientIds(serverId, peerId, "before");
-      expect(["PRE dog", "dogPRE "]).toContain(out);
-      beforeResults.add(out);
-    }
-    expect(beforeResults.size).toBe(2);
   });
 
-  it("preserves boundary formatting when insert-before-delete replaces formatted and plain words", () => {
+  it("preserves boundary formatting when the standard writer replaces formatted and plain words", () => {
     const cases = [
       { initial: "**bold** tail", target: "plain tail" },
       { initial: "plain tail", target: "**bold** tail" },
@@ -429,7 +532,9 @@ describe("patchYFragment and live-copy granular edits", () => {
         return Y.encodeStateAsUpdate(peer, sv);
       },
     });
-    expect(res.patchMd).toContain("newA LIVE newB");
+    // Without authored ranges the writer cannot know the middle word was kept.
+    expect(res.patchMd).toEqual(res.mainMd);
+    expect(res.patchMd).toContain("LIVEnewA keep newB");
     expect(res.patchMd).not.toContain("oldA");
     expect(res.patchMd).not.toContain("oldB");
   });
@@ -476,13 +581,14 @@ describe("patchYFragment and live-copy granular edits", () => {
     ]);
   });
 
-  it("does not treat overlapping words in replacement paragraphs as a split", () => {
+  it("uses the standard plan when replacement paragraphs overlap", () => {
     const { patch } = comparePatchVsMain({
       initial: "blue river flows north",
       target: "blue river\nriver flows north",
       peerEdit: (doc) => spliceParagraph(doc, 0, 22, 22, " today"),
     });
-    expect(patch).toEqual(["blue river", "river flows north today"]);
+    // Both pieces claim "river", so the standard plan resolves the ambiguity.
+    expect(patch).toEqual(["blue river today", "river flows north"]);
   });
 
   it("documents that a concurrent deletion in the copied tail can return after a split", () => {
@@ -498,7 +604,7 @@ describe("patchYFragment and live-copy granular edits", () => {
     expect(patch).toEqual(["BLK1 alpha1", "beta1 gamma1 delta1"]);
   });
 
-  it("keeps a concurrent word deletion through edits to neighbouring blocks", () => {
+  it("matches standard deletion behaviour inside a rewrite alongside neighbouring block edits", () => {
     const deleteKeepWord = (peer: Y.Doc) => {
       const p1 = paragraphText(peer, 1);
       const at = p1.indexOf("removeMe ");
@@ -530,13 +636,15 @@ describe("patchYFragment and live-copy granular edits", () => {
         target: c.target,
         peerEdit: deleteKeepWord,
       });
-      expect(res.patchMd).not.toContain("removeMe");
+      // Without authored ranges the writer cannot know removeMe was kept.
+      expect(res.patchMd).toEqual(res.mainMd);
+      expect(res.patchMd).toContain("newA removeMe newB");
       expect(res.patchMd).toContain("newA");
       expect(res.patchMd).toContain("newB");
     }
   });
 
-  it("rebase-body applies two edits in one paragraph without disturbing concurrent retype between them", async () => {
+  it("rebase-body uses the standard rewrite until authored ranges reach the writer", async () => {
     const source = "aone ctwo btwo done dtwo";
     const seed = await runTask("liveCopy.seed", { state: null, source });
     expect(seed.kind).toBe("changed");
@@ -572,13 +680,14 @@ describe("patchYFragment and live-copy granular edits", () => {
     expect(mergedServer.kind).not.toBe("failed");
     Y.applyUpdate(tab, must(agent.update, "agent.update"));
 
-    const expected = "aone AGENTx btwo AGENTy dtwo";
+    // Without authored ranges the writer cannot know the middle word was kept.
+    const expected = "aone btwoAGENTx btwo AGENTy dtwo";
     expect(docMarkdown(tab)).toBe(expected);
     expect(mergedServer.text ?? agent.text).toBe(expected);
     tab.destroy();
   });
 
-  it("replace-body (History restore) patches two changed places in a paragraph while keeping concurrent text between them", async () => {
+  it("replace-body uses standard rewrite behaviour for a history restore", async () => {
     const current = "start oldA middle oldB end";
     const restored = "start newA middle newB end";
     const seed = await runTask("liveCopy.seed", {
@@ -605,7 +714,8 @@ describe("patchYFragment and live-copy granular edits", () => {
     });
     Y.applyUpdate(tab, must(res.update, "res.update"));
 
-    const expected = "start newA edited newB end";
+    // Without authored ranges the writer cannot know the middle word was kept.
+    const expected = "start editednewA middle newB end";
     expect(docMarkdown(tab)).toBe(expected);
     expect(applied.text).toBe(expected);
     tab.destroy();
@@ -639,7 +749,7 @@ describe("patchYFragment and live-copy granular edits", () => {
     tab.destroy();
   });
 
-  it("applySuggestionEdit patches two changed places in a paragraph while keeping concurrent edits between them", async () => {
+  it("applySuggestionEdit matches the standard two-place rewrite", async () => {
     const source = "alpha first mid second omega";
     const after = "alpha ONE mid TWO omega";
     const seed = await runTask("liveCopy.seed", { state: null, source });
@@ -673,7 +783,8 @@ describe("patchYFragment and live-copy granular edits", () => {
     });
     Y.applyUpdate(tab, must(res.update, "res.update"));
 
-    const expected = "alpha ONE LIVE TWO omega";
+    // Without authored ranges the writer cannot know the middle word was kept.
+    const expected = "alpha LIVEONE mid TWO omega";
     expect(docMarkdown(tab)).toBe(expected);
     expect(applied.text).toBe(expected);
     tab.destroy();
@@ -700,7 +811,9 @@ describe("patchYFragment and live-copy granular edits", () => {
         return spliceParagraph(peer, 0, at, at + 6, "LIVE");
       },
     });
-    expect(combo.patch[0]).toBe("Status 😄 LIVE tailNew");
+    // Without authored ranges the writer cannot know the middle word was kept.
+    expect(combo.patch).toEqual(combo.main);
+    expect(combo.patch[0]).toBe("Status LIVE😄 middle tailNew");
     expect(hasLoneSurrogate(combo.patchMd)).toBe(false);
   });
 
@@ -727,10 +840,11 @@ describe("patchYFragment and live-copy granular edits", () => {
         );
       },
     });
-    expect(res.patch[0]).toContain("startNew");
-    expect(res.patch[0]).toContain("CONCURRENT");
-    expect(res.patch[0]).toContain("endNew");
-    expect(res.patch[0]).not.toContain("middleKeep");
+    // An unchanged interior passage alone cannot prove the writer kept it.
+    expect(res.patch).toEqual(res.main);
+    expect(res.patch).toEqual([
+      target.replace("startNew", "startCONCURRENTNew"),
+    ]);
   });
 
   it("preserves formatting, links, code marks, comments anchor text, mentions, and table cells", async () => {
@@ -846,7 +960,7 @@ describe("patchYFragment and live-copy granular edits", () => {
     doc.destroy();
   });
 
-  it("falls back via updateYFragment for an oversized or type-changed block only, leaving sibling blocks patched granularly and untouched", () => {
+  it("uses standard text replacements alongside an oversized block and a changed block type", () => {
     const huge = Array.from({ length: 800 }, (_, i) => `tok${i}`).join(" ");
     expect(huge.length * 2).toBeGreaterThan(10_000);
 
@@ -875,8 +989,7 @@ describe("patchYFragment and live-copy granular edits", () => {
         `aone AGENTx btwo AGENTy dtwo\nUntouched middle block\n${huge} tailNew\nConverted paragraph`,
       ),
     );
-    const patchStats = patchYFragment(doc, target);
-    expect(patchStats.oversizedTextFallbacks).toBe(1);
+    patchYFragment(doc, target);
     const serverUpdate = Y.encodeStateAsUpdate(doc, sv);
 
     // Untouched block 1 kept exact Y.XmlElement identity; oversized block 2 and
@@ -887,8 +1000,9 @@ describe("patchYFragment and live-copy granular edits", () => {
 
     Y.applyUpdate(doc, uPeer);
     Y.applyUpdate(peer, serverUpdate);
-    expect(paragraphText(doc, 0)).toBe("aone AGENTx btwo AGENTy dtwo");
-    expect(paragraphText(peer, 0)).toBe("aone AGENTx btwo AGENTy dtwo");
+    // Without authored ranges the writer cannot know btwo was kept.
+    expect(paragraphText(doc, 0)).toBe("aone btwoAGENTx btwo AGENTy dtwo");
+    expect(paragraphText(peer, 0)).toBe("aone btwoAGENTx btwo AGENTy dtwo");
     expect(paragraphText(peer, 1)).toBe("Untouched middle block");
     expect(paragraphText(peer, 2)).toBe(`${huge} tailNew`);
     expect(paragraphText(peer, 3)).toBe("Converted paragraph");
