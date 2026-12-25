@@ -619,10 +619,10 @@ const esES = {
       "univer-unpivot-columns": {
         task: "Traslada columnas mensuales a filas",
         workflow:
-          "Selecciona la tabla de ventas y elige Unpivot columns en el menú contextual. Mantén Customer y Region como identificadores. Nombra las dos columnas nuevas Date y Sales y comprueba la vista previa antes de crear la hoja. Cada mes tiene ahora su propia fila con el cliente aún adjunto.",
-        alt: "En la nueva hoja de ventas, cada cliente tiene una fila por mes.",
+          "Selecciona la tabla y elige Unpivot columns en el menú contextual. Mantén Item como identificador, comprueba la vista previa en directo y haz clic en Create sheet. Cada mes tiene ahora su propia fila con Item, Date y Value en una hoja nueva, y la original no cambia.",
+        alt: "En la hoja nueva, cada artículo tiene una fila por mes con las columnas Item, Date y Value.",
         beforeAlt:
-          "Columnas mensuales de ventas junto a una vista previa de los campos Customer, Region, Date y Sales.",
+          "Columnas mensuales junto al panel Unpivot columns con su vista previa.",
         link: "Un debate de Excel sobre convertir informes mensuales en filas",
       },
       "zed-compare-syntax": {

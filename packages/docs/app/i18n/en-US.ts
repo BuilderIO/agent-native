@@ -619,10 +619,10 @@ const enUS = {
       "univer-unpivot-columns": {
         task: "Unpivot monthly columns into rows",
         workflow:
-          "Select the sales table and choose Unpivot columns from the context menu. Keep Customer and Region as identifiers. Name the two new columns Date and Sales, then check the preview before creating the sheet. Each month now has its own row with the customer still attached.",
-        alt: "Each customer has one row per month in the new sales sheet.",
+          "Select the table and choose Unpivot columns from the context menu. Keep Item as the identifier, check the live preview and click Create sheet. Each month now has its own row with Item, Date and Value on a new sheet, and the original stays unchanged.",
+        alt: "Each item has one row per month in the new sheet, with Item, Date and Value columns.",
         beforeAlt:
-          "Monthly sales columns beside a preview of the Customer, Region, Date and Sales fields.",
+          "Monthly columns beside the Unpivot columns panel with its preview.",
         link: "An Excel discussion about turning monthly reports into rows",
       },
       "zed-compare-syntax": {

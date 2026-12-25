@@ -1691,6 +1691,54 @@ for (const file of [
       " (AGPL-3.0-only), Agent-Native web edition (with our Import captions and Find and replace mod buttons visible in the left sidebar), using made-up sample text. We trimmed pauses and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/mods/univer-unpivot-columns.mp4",
+  "/store-preview/mods/univer-unpivot-columns-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Univer Sheets 1.6.3",
+    href: "https://github.com/dream-num/univer",
+    suffix:
+      " (Apache-2.0), Agent-Native web edition, with our Unpivot columns mod (other Agent-Native Univer mod items also appear in the right-click menu in this build), using made-up sample table data. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/graphviz-trace-branch.mp4",
+  "/store-preview/mods/graphviz-trace-branch-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Graphviz Online 2026.12.18",
+    href: "https://github.com/dreampuf/GraphvizOnline",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Trace branch mod, using the built-in Graphviz cluster sample (EPL-1.0). We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/graphviz-shortest-route.mp4",
+  "/store-preview/mods/graphviz-shortest-route-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Graphviz Online 2026.12.18",
+    href: "https://github.com/dreampuf/GraphvizOnline",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Shortest route mod, using the built-in Graphviz cluster sample (EPL-1.0). We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openslide-speaker-notes.mp4",
+  "/store-preview/mods/openslide-speaker-notes-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Rehearse slide timing mod, using the built-in Product Launch Brief starter deck. We trimmed pauses and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

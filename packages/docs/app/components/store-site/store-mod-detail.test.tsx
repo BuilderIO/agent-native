@@ -621,32 +621,31 @@ it.each(aloneMods.map((mod) => mod.id))(
   },
 );
 
-it.each([
-  "ghostty-toggle-tabs",
-  "univer-match-names",
-  "univer-unpivot-columns",
-])("shows the verified pair for %s at its natural dimensions", (id) => {
-  const mod = findMod(id);
-  const detail = modDetail(mod);
-  if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
-  render(
-    <MemoryRouter>
-      <StoreModDetail mod={mod} />
-    </MemoryRouter>,
-  );
-  for (const [step, frame] of [
-    ["before", detail.before],
-    ["after", detail],
-  ] as const) {
-    const image = screen.getByAltText(frame.alt);
-    expect(
-      image.closest("figure")?.querySelector("figcaption")?.textContent,
-    ).toBe("store.modDetail." + step);
-    expect(image.getAttribute("src")).toBe(frame.screenshot);
-    expect(image.getAttribute("width")).toBe(String(frame.width));
-    expect(image.getAttribute("height")).toBe(String(frame.height));
-  }
-});
+it.each(["ghostty-toggle-tabs", "univer-match-names"])(
+  "shows the verified pair for %s at its natural dimensions",
+  (id) => {
+    const mod = findMod(id);
+    const detail = modDetail(mod);
+    if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
+    render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    for (const [step, frame] of [
+      ["before", detail.before],
+      ["after", detail],
+    ] as const) {
+      const image = screen.getByAltText(frame.alt);
+      expect(
+        image.closest("figure")?.querySelector("figcaption")?.textContent,
+      ).toBe("store.modDetail." + step);
+      expect(image.getAttribute("src")).toBe(frame.screenshot);
+      expect(image.getAttribute("width")).toBe(String(frame.width));
+      expect(image.getAttribute("height")).toBe(String(frame.height));
+    }
+  },
+);
 
 it.each([
   "Paste table",
