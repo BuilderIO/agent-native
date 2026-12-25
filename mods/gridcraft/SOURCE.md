@@ -34,12 +34,12 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   in place below the smaller table (a user-typed cell whose text or formula
   matches the table's own generated total is removed too, and Undo restores it
   in one step). Changing one column's total function only touches that column's
-  cell. Resizing a table with a Total Row moves its own total cells to the new
-  bottom row when the total row is untouched and the destination row is visible
-  and empty, rewrites structured references across the workbook when a resize
-  renames a kept column without copying totals onto newly added columns, and
-  refuses without mutating if the destination row is hidden, occupied, or
-  merged, or if the total row has custom typed/edited content.
+  cell. Resizing a table with a Total Row refuses without mutating if the
+  resize would change the bottom row ("Turn off the total row first, then
+  resize the table."). Same-row horizontal resizes never delete or overwrite
+  existing content inside or outside the table, start newly added columns with
+  no total settings, and rewrite structured references across the workbook when
+  a kept column is renamed.
 - Updates the About dialog description line so the modified build says it is
   based on the open-source GridCraft project rather than "Part of ArtCraft",
   while keeping the makers' names, licenses, and links.
