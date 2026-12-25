@@ -2,7 +2,7 @@
 
 December 25, 2026. We timed three jobs in a terminal with scripted replies in Claude Code 2.1.355 and OpenCode 2.6.7, one after the other on the same Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI was not timed yet.
 
-Each app read and edited 40 files from VS Code, read 200 others, and searched Git’s source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. Three rounds per app, no round thrown out, [all 18 counted times in milliseconds](runs.csv). Times below are after subtracting the scripted reply waits. The clock ran from pressing Return to the end of the last reply. We checked the files after the clock stopped.
+Each app read and edited 40 files from VS Code, read 200 others, and searched Git’s source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. Three rounds per app, no round thrown out, [all 18 counted times in milliseconds](runs.csv). Times below are after subtracting the scripted reply waits. The clock ran from pressing Return to the end of the last reply. We checked the files after the clock stopped.
 
 Median times:
 
@@ -24,4 +24,4 @@ Our test tools and other programs each used under two percent of the Mac’s pro
 | Read 200 files         |                   0.459 |                0.345 |                       0.799 |                    0.634 |
 | Search for 100 phrases |                   0.195 |                0.259 |                       1.674 |                    0.651 |
 
-Faults in our own checking tools (a version check and one bad sample in the blind reading) changed no result.
+Faults in our own checking tools (a version check, and one bad example given to the reader who checked the screens without seeing the times) changed no result.

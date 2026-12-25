@@ -37,9 +37,9 @@ export const claudeCode: OriginalGuide = {
     scope:
       "The apps’ own time on three scripted terminal jobs, three rounds each. No AI model ran.",
     method:
-      "On December 25, 2026, we ran Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal, one after the other. A small server on the same Mac gave both the same scripted replies. We timed from pressing Return to the end of the last reply, then took out the waiting time for those replies. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that.",
+      "On December 25, 2026, we ran Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal, one after the other on the same Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Each app read and edited 40 files from VS Code, read 200 others, and searched Git’s source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A small server on the same Mac sent scripted replies, and we took their waiting time off. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that.",
     limits:
-      "These times say nothing about how good the code is or how fast a model answers. We didn’t time starting the apps or typing the prompt.",
+      "We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies, so the difference will feel smaller. This test says nothing about how fast or how good a model’s answers are. The speed grades compare Claude Code and OpenCode only. We haven’t timed Codex CLI yet. When we do, we’ll work out all the scores again.",
     evidence: "How we timed it, and every run",
     shortLabels: {
       "Read and edit 40 files": "Change 40 files",
