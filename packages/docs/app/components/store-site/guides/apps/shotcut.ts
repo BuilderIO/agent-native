@@ -83,8 +83,8 @@ export const shotcut: AppGuide = {
         {
           app: "Premiere Pro project",
           cells: [
-            { status: "missing", text: "0 of 3 opened on Linux" },
-            "Shotcut’s code has no importer for them. The three projects weren’t ours. They came from a public test collection, whose records say they were saved in Premiere Pro 26.5 and changed slightly afterward.",
+            { status: "missing", text: "Not supported on Linux" },
+            "Shotcut’s code has no importer for them, and the public sample projects we tried didn’t open.",
           ],
         },
         {

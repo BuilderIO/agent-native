@@ -61,7 +61,7 @@
       "Shotcut": 0
     },
     "instead": {
-      "FilmCraft": "FilmCraft’s web edition (0.21.1) can’t open Premiere Pro projects. It rejected all three public projects we tried",
+      "FilmCraft": "FilmCraft’s web edition (0.21.1) doesn’t support Premiere Pro projects (.prproj)",
       "Shotcut": "No way to open Premiere Pro projects"
     },
     "counts": {

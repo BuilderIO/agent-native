@@ -118,8 +118,8 @@ export const filmcraft: AppGuide = {
         {
           app: "Premiere project (.prproj)",
           cells: [
-            { status: "missing", text: "0 of 3 opened" },
-            "FilmCraft web 0.21.1 rejected all three projects as an unrecognized format. Its makers describe partial support in a later test build we haven’t tried.",
+            { status: "missing", text: "Not supported" },
+            "FilmCraft web 0.21.1 says it doesn’t recognize the format. Its makers describe partial support in a later test build we haven’t tried.",
           ],
         },
         {

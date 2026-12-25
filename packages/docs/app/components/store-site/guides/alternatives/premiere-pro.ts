@@ -330,7 +330,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can FilmCraft import just part of a Premiere project?",
-            a: "FilmCraft web 0.21.1 rejected all three .prproj files we tried. The makers describe partial import in a later test build, with captions and some effects left out. We haven’t tried it.",
+            a: "FilmCraft web 0.21.1 doesn’t support .prproj files. The makers describe partial import in a later test build, with captions and some effects left out. We haven’t tried it.",
             sources: [
               [
                 "FilmCraft 0.21.1",
@@ -496,7 +496,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           app: "FilmCraft",
           cells: [
-            { status: "missing", text: "0 of 3 opened" },
+            { status: "missing", text: "Not supported" },
             { status: "missing", text: "0 of 12 intact" },
             "FilmCraft web 0.21.1 didn’t recognize the project format. It opened the exported timelines but couldn’t link the footage.",
           ],
@@ -504,14 +504,14 @@ export const premiereProAlternatives: AlternativesGuide = {
         {
           app: "Shotcut",
           cells: [
-            { status: "missing", text: "0 of 3 opened on Linux" },
+            { status: "missing", text: "Not supported on Linux" },
             { status: "missing", text: "Didn’t open as an edit on Linux" },
             "You can trim a finished movie. To change individual shots, plan to rebuild the edit.",
           ],
         },
       ],
       caption:
-        "We tried three public Premiere projects in FilmCraft and Shotcut. We made the 12 exported timelines ourselves, so those results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
+        "We made the 12 exported timelines ourselves, so those results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
     body: "**Compare the result with your reference movie.** Look for missing titles, changes in framing and clips that start in the wrong place.\n\n**Check your titles in FilmCraft.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {

@@ -173,7 +173,7 @@ export const premierePro: GuideData = {
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L55",
           "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
         ],
-        note: "FilmCraft web 0.21.1 rejected all three Premiere projects as an unrecognized format. Shotcut on Linux also opened none of the three and has no importer for them. We found no documented way to open them in Kdenlive. FilmCraft’s makers describe partial import in a later test build we haven’t tried.",
+        note: "FilmCraft web 0.21.1 says it doesn’t recognize the format. Shotcut has no importer for Premiere projects, and none opened on Linux. We found no documented way to open them in Kdenlive. FilmCraft’s makers describe partial import in a later test build we haven’t tried.",
       },
       {
         id: "linux",
