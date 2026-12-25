@@ -221,4 +221,42 @@ describe("authored content base", () => {
     });
     expect(tracker.base(merged)).toEqual(authoredOn);
   });
+
+  it("does not roll the authored base back when a peer retypes a deleted word in Yjs", () => {
+    const tracker = createAuthoredContentBase();
+    const beforeDelete = {
+      revision: "body:6",
+      content: "Delta paragraph. B6x",
+    };
+    const afterDelete = { revision: "body:7", content: "Delta paragraph." };
+    tracker.edited(afterDelete.content);
+    tracker.saved({
+      saved: afterDelete,
+      sentContent: afterDelete.content,
+      authoredOn: beforeDelete,
+    });
+    // Tab B retyped B6x via Yjs after seeing Tab A's deletion.
+    tracker.observed("Delta paragraph. B6x", afterDelete);
+    expect(tracker.base(afterDelete)).toEqual(afterDelete);
+  });
+
+  it("does not chain a stale held base across a second save or when the server dropped sent text", () => {
+    const tracker = createAuthoredContentBase();
+    const body6 = { revision: "body:6", content: "Delta paragraph. B6x" };
+    const body8 = { revision: "body:8", content: "Delta paragraph. B8x" };
+    const body9 = { revision: "body:9", content: "Delta paragraph. B8x B8x" };
+    tracker.edited("Delta paragraph. B6x B8x");
+    tracker.saved({
+      saved: body8,
+      sentContent: "Delta paragraph. B6x B8x",
+      authoredOn: body6,
+    });
+    // Even if body:8 held body:6, a second save on body:6 must advance to body:9.
+    tracker.saved({
+      saved: body9,
+      sentContent: "Delta paragraph. B6x B8x",
+      authoredOn: body6,
+    });
+    expect(tracker.base(body9)).toEqual(body9);
+  });
 });

@@ -1494,9 +1494,9 @@ describe("Blocks field edit merge", () => {
       "🎊",
       "你好",
       "世界",
-    ];
-    const pick = <T>(rng: () => number, items: readonly T[]): T =>
-      items[Math.floor(rng() * items.length)]!;
+    ] as const;
+    const pick = (rng: () => number, items: readonly [string, ...string[]]) =>
+      items[Math.floor(rng() * items.length)] ?? items[0];
 
     let mainDoubled = 0;
     let headDoubled = 0;
@@ -1554,7 +1554,7 @@ describe("Blocks field edit merge", () => {
         let last: { content: string; generation: number } | null = null;
         let doubled = false;
         for (let i = 0; i < saves.length; i += 1) {
-          const cand = saves[i]!;
+          const cand = saves[i] ?? "";
           const gen = i + 1;
           const incoming = {
             writerId: "browser:user@example.test:tab-1",
@@ -1626,6 +1626,258 @@ describe("Blocks field edit merge", () => {
 
     expect(mainDoubled).toBeGreaterThan(0);
     expect(headDoubled).toBe(0);
+    expect(headWorseThanMain).toBe(0);
+  });
+
+  it("reports displacement instead of producing 'dogalog' when another writer extends a prior word at its edge", () => {
+    const base = "red fox over the sunny hill";
+    const prior = "red fox over the sunny hill cat";
+    const current = "red dog over the sunny hill catalog";
+    const candidate = "red fox over the sunny hill dog";
+    const priorHash = "h:prior-cat";
+    const priorIntents: PriorDocumentBodyIntent[] = [
+      {
+        writerId: "mcp:edit-document",
+        operationId: "agent:1",
+        authoredBaseRevision: 0,
+        committedRevision: 1,
+        affectedBlockIndexes: [0],
+        canonicalChanged: true,
+      },
+      {
+        writerId: "browser:user@example.test:tab-1",
+        operationId: "tab-1:1",
+        generation: 1,
+        authoredBaseRevision: 0,
+        committedRevision: 2,
+        affectedBlockIndexes: [0],
+        canonicalChanged: true,
+        candidateHash: priorHash,
+        displacedCheckpointId: null,
+      },
+      {
+        writerId: "mcp:edit-document",
+        operationId: "agent:2",
+        authoredBaseRevision: 2,
+        committedRevision: 3,
+        affectedBlockIndexes: [0],
+        canonicalChanged: true,
+      },
+    ];
+    const incoming = {
+      writerId: "browser:user@example.test:tab-1",
+      operationId: "tab-1:2",
+      generation: 2,
+      authoredBaseRevision: 0,
+    };
+    const verified = verifyPriorSameWriterCandidate({
+      priorIntents,
+      incoming,
+      currentRevision: 3,
+      priorCandidateContent: prior,
+      priorCandidateHash: priorHash,
+      priorEditGeneration: 1,
+    });
+    expect(verified).toBeDefined();
+    const res = mergeDocumentBodyIntents({
+      authoredBaseContent: base,
+      authoredCandidateContent: candidate,
+      currentContent: current,
+      currentRevision: 3,
+      incoming,
+      priorIntents,
+      ...(verified ? { priorSameWriterCandidate: verified } : {}),
+    });
+    expect(res).toEqual({
+      status: "resolved",
+      content: "red dog over the sunny hill catalog",
+      changedBlockIndexes: [],
+      displaced: true,
+    });
+  });
+
+  it("factors out an agreed replacement of a prior word and merges the remainder cleanly", () => {
+    const base = "red fox over the sunny hill";
+    const prior = "red fox over the sunny hill pony";
+    const current = "red dog over the sunny hill wolf";
+    const candidate = "red fox over the sunny hill wolf two";
+    const priorHash = "h:prior-pony";
+    const priorIntents: PriorDocumentBodyIntent[] = [
+      {
+        writerId: "mcp:edit-document",
+        operationId: "agent:1",
+        authoredBaseRevision: 0,
+        committedRevision: 1,
+        affectedBlockIndexes: [0],
+        canonicalChanged: true,
+      },
+      {
+        writerId: "browser:user@example.test:tab-1",
+        operationId: "tab-1:1",
+        generation: 1,
+        authoredBaseRevision: 0,
+        committedRevision: 2,
+        affectedBlockIndexes: [0],
+        canonicalChanged: true,
+        candidateHash: priorHash,
+        displacedCheckpointId: null,
+      },
+      {
+        writerId: "mcp:edit-document",
+        operationId: "agent:2",
+        authoredBaseRevision: 2,
+        committedRevision: 3,
+        affectedBlockIndexes: [0],
+        canonicalChanged: true,
+      },
+    ];
+    const incoming = {
+      writerId: "browser:user@example.test:tab-1",
+      operationId: "tab-1:2",
+      generation: 2,
+      authoredBaseRevision: 0,
+    };
+    const verified = verifyPriorSameWriterCandidate({
+      priorIntents,
+      incoming,
+      currentRevision: 3,
+      priorCandidateContent: prior,
+      priorCandidateHash: priorHash,
+      priorEditGeneration: 1,
+    });
+    expect(verified).toBeDefined();
+    const res = mergeDocumentBodyIntents({
+      authoredBaseContent: base,
+      authoredCandidateContent: candidate,
+      currentContent: current,
+      currentRevision: 3,
+      incoming,
+      priorIntents,
+      ...(verified ? { priorSameWriterCandidate: verified } : {}),
+    });
+    expect(res).toEqual({
+      status: "resolved",
+      content: "red dog over the sunny hill wolf two",
+      changedBlockIndexes: [0],
+      displaced: false,
+    });
+  });
+
+  it("never falls behind main across fixed-seed edge-extension and shared-replacement probes", () => {
+    const createRng = (seed: number) => {
+      let s = seed >>> 0;
+      return () => {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 0x100000000;
+      };
+    };
+    const base = "red fox over the sunny hill";
+    const priorWords = ["cat", "pony", "plan", "draft", "你好", "🎉"];
+    const extensions = ["alog", "s", "ner", "ing", "世界", "🎊"];
+    const replacements = ["dog", "wolf", "note", "final", "朋友", "🚀"];
+    const tails = ["", " two", " more", " ok", " 很好"];
+    let headWorseThanMain = 0;
+
+    for (let seed = 1; seed <= 120; seed += 1) {
+      const rng = createRng(seed * 6151);
+      const w = priorWords[Math.floor(rng() * priorWords.length)] ?? "cat";
+      const ext = extensions[Math.floor(rng() * extensions.length)] ?? "alog";
+      const rep =
+        replacements[Math.floor(rng() * replacements.length)] ?? "wolf";
+      const tail = tails[Math.floor(rng() * tails.length)] ?? " two";
+      const sharedReplacement = seed % 2 === 0;
+      const prior = `${base} ${w}`;
+      const current = sharedReplacement
+        ? `red dog over the sunny hill ${rep}`
+        : `red dog over the sunny hill ${w}${ext}`;
+      const candidate = sharedReplacement
+        ? `${base} ${rep}${tail}`
+        : `${base} ${rep}`;
+      const priorHash = `h:${seed}`;
+      const priorIntents: PriorDocumentBodyIntent[] = [
+        {
+          writerId: "mcp:edit-document",
+          operationId: "agent:1",
+          authoredBaseRevision: 0,
+          committedRevision: 1,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+        },
+        {
+          writerId: "browser:user@example.test:tab-1",
+          operationId: "tab-1:1",
+          generation: 1,
+          authoredBaseRevision: 0,
+          committedRevision: 2,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+          candidateHash: priorHash,
+          displacedCheckpointId: null,
+        },
+        {
+          writerId: "mcp:edit-document",
+          operationId: "agent:2",
+          authoredBaseRevision: 2,
+          committedRevision: 3,
+          affectedBlockIndexes: [0],
+          canonicalChanged: true,
+        },
+      ];
+      const incoming = {
+        writerId: "browser:user@example.test:tab-1",
+        operationId: "tab-1:2",
+        generation: 2,
+        authoredBaseRevision: 0,
+      };
+      const verified = verifyPriorSameWriterCandidate({
+        priorIntents,
+        incoming,
+        currentRevision: 3,
+        priorCandidateContent: prior,
+        priorCandidateHash: priorHash,
+        priorEditGeneration: 1,
+      });
+      const mainRes = mergeDocumentBodyIntents({
+        authoredBaseContent: base,
+        authoredCandidateContent: candidate,
+        currentContent: current,
+        currentRevision: 3,
+        incoming,
+        priorIntents,
+      });
+      const headRes = mergeDocumentBodyIntents({
+        authoredBaseContent: base,
+        authoredCandidateContent: candidate,
+        currentContent: current,
+        currentRevision: 3,
+        incoming,
+        priorIntents,
+        ...(verified ? { priorSameWriterCandidate: verified } : {}),
+      });
+      const expected = sharedReplacement
+        ? {
+            status: "resolved",
+            content: `red dog over the sunny hill ${rep}${tail}`,
+            changedBlockIndexes: tail ? [0] : [],
+            displaced: false,
+          }
+        : {
+            status: "resolved",
+            content: current,
+            changedBlockIndexes: [],
+            displaced: true,
+          };
+      expect(headRes).toEqual(expected);
+      if (
+        sharedReplacement &&
+        mainRes.status === "resolved" &&
+        headRes.status === "resolved" &&
+        !mainRes.displaced &&
+        headRes.displaced
+      ) {
+        headWorseThanMain += 1;
+      }
+    }
     expect(headWorseThanMain).toBe(0);
   });
 

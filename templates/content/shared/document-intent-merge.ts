@@ -73,10 +73,10 @@ export function verifyPriorSameWriterCandidate(args: {
   ) {
     return undefined;
   }
-  let latest = sameWriter[0];
-  if (!latest) return undefined;
+  let latest: PriorDocumentBodyIntent | undefined;
   for (const intent of sameWriter) {
     if (
+      !latest ||
       intent.committedRevision > latest.committedRevision ||
       (intent.committedRevision === latest.committedRevision &&
         (intent.generation ?? -1) > (latest.generation ?? -1))
@@ -84,7 +84,7 @@ export function verifyPriorSameWriterCandidate(args: {
       latest = intent;
     }
   }
-  if (latest.generation === undefined) return undefined;
+  if (!latest || latest.generation === undefined) return undefined;
   if (
     sameWriter.some(
       (intent) => (intent.generation ?? -1) > (latest.generation ?? -1),
@@ -626,6 +626,37 @@ function mergePlainParagraph(
   };
 }
 
+// Like `heldInsertion`, plus agreed replacements on overlapping spans:
+// when both writers replaced the same prior span with the same replacement
+// (or one continued typing after it), normalize both hunks onto their union
+// span on `before` so diff_cleanupSemantic boundary shifts never split them.
+function heldSameSpanChange(
+  before: string,
+  left: TextHunk,
+  right: TextHunk,
+): TextHunk | null {
+  if (left.from === left.to && right.from === right.to) {
+    if (left.from !== right.from) return null;
+    if (left.insert.startsWith(right.insert)) return left;
+    if (right.insert.startsWith(left.insert)) return right;
+    return null;
+  }
+  const from = Math.min(left.from, right.from);
+  const to = Math.max(left.to, right.to);
+  const leftText =
+    before.slice(from, left.from) + left.insert + before.slice(left.to, to);
+  const rightText =
+    before.slice(from, right.from) + right.insert + before.slice(right.to, to);
+  if (leftText === rightText) return { from, to, insert: leftText };
+  if (rightText.length > 0 && leftText.startsWith(rightText)) {
+    return { from, to, insert: leftText };
+  }
+  if (leftText.length > 0 && rightText.startsWith(leftText)) {
+    return { from, to, insert: rightText };
+  }
+  return null;
+}
+
 function mergePlainParagraphFromPrior(
   base: PMNode,
   prior: PMNode,
@@ -650,6 +681,7 @@ function mergePlainParagraphFromPrior(
   const currentHunks = textHunks(before, existing);
   let displaced = false;
   const acceptedCurrent = new Set(currentHunks);
+  const agreedCurrent = new Set<TextHunk>();
   const acceptedIncoming: TextHunk[] = [];
   for (const hunk of incomingHunks) {
     const overlaps = currentHunks.filter((other) =>
@@ -657,23 +689,37 @@ function mergePlainParagraphFromPrior(
     );
     const held =
       overlaps.length === 1 && overlaps[0]
-        ? heldInsertion(hunk, overlaps[0])
+        ? heldSameSpanChange(before, hunk, overlaps[0])
         : null;
-    if (held) {
-      if (held === hunk && overlaps[0]) {
+    if (held && overlaps[0]) {
+      agreedCurrent.add(overlaps[0]);
+      const rightText =
+        before.slice(held.from, overlaps[0].from) +
+        overlaps[0].insert +
+        before.slice(overlaps[0].to, held.to);
+      if (held.insert !== rightText) {
         acceptedCurrent.delete(overlaps[0]);
-        acceptedIncoming.push(hunk);
+        acceptedIncoming.push(held);
       }
     } else if (!overlaps.length) {
-      // If another writer modified or deleted a span that this tab typed in
-      // its previous save, and this new edit touches or extends that same
-      // span, treat it as a real conflict rather than silently attaching text
-      // to their rewrite.
+      // If another writer modified, deleted, or extended a span that this tab
+      // typed in its previous save (including an insertion right at its edge,
+      // such as turning "cat" into "catalog"), and this new edit touches or
+      // replaces that same span, treat it as a real conflict rather than
+      // silently attaching text to their rewrite.
       const touchesModifiedPriorEdit = priorEditsInPrior.some(
         (priorEdit) =>
           priorEdit.from <= hunk.to &&
           hunk.from <= priorEdit.to &&
-          currentHunks.some((other) => textHunksOverlap(other, priorEdit)),
+          currentHunks.some(
+            (other) =>
+              !agreedCurrent.has(other) &&
+              (textHunksOverlap(other, priorEdit) ||
+                (other.from === other.to &&
+                  (other.from === priorEdit.to ||
+                    (other.from === priorEdit.from &&
+                      hunk.from === priorEdit.from)))),
+          ),
       );
       if (touchesModifiedPriorEdit) {
         displaced = true;
@@ -803,10 +849,10 @@ export function mergeDocumentBodyIntents(args: {
     ) {
       return null;
     }
-    let latest = sameWriter[0];
-    if (!latest) return null;
+    let latest: PriorDocumentBodyIntent | undefined;
     for (const intent of sameWriter) {
       if (
+        !latest ||
         intent.committedRevision > latest.committedRevision ||
         (intent.committedRevision === latest.committedRevision &&
           (intent.generation ?? -1) > (latest.generation ?? -1))
@@ -815,6 +861,7 @@ export function mergeDocumentBodyIntents(args: {
       }
     }
     if (
+      !latest ||
       latest.generation !== prior.generation ||
       latest.committedRevision !== prior.committedRevision ||
       latest.authoredBaseRevision !== args.incoming.authoredBaseRevision ||
@@ -922,10 +969,11 @@ export function mergeDocumentBodyIntents(args: {
   for (const index of changed) {
     if (eligiblePriorBlocks) {
       const priorKey = eligiblePriorBlocks.keys[index];
-      const priorBlock = eligiblePriorBlocks.blocks[index];
-      const baseBlock = base[index];
-      const candidateBlock = candidate[index];
-      const currentBlock = current[index];
+      const priorBlock: PMNode | undefined = eligiblePriorBlocks.blocks[index];
+      const baseBlock: PMNode | undefined = base[index];
+      const candidateBlock: PMNode | undefined = candidate[index];
+      const currentBlock: PMNode | undefined = current[index];
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- required for guard:compiler-strictness noUncheckedIndexedAccess
       if (!priorBlock || !baseBlock || !candidateBlock || !currentBlock) {
         return { status: "preservation-required", reason: "structure" };
       }

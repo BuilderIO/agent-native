@@ -53,6 +53,11 @@ import type { CommentAiRequest } from "@shared/comment-ai";
 import { commentPropertyTarget } from "@shared/comment-property-target";
 import { DOCUMENT_FLUSH_PROTOCOL } from "@shared/document-flush-protocol";
 import {
+  bodyHoldsChanges,
+  changedBlocksBetween,
+  mergeDocumentBodyIntents,
+} from "@shared/document-intent-merge";
+import {
   claimedEditorSave,
   editorSaveState,
   publishesEditorSaveState,
@@ -2696,6 +2701,7 @@ type PendingDocumentSave = {
   editGeneration: number;
   contentAuthoredAfterRevision?: string;
   authoredContentIntent?: AuthoredContentIntent;
+  authoredLocalOrigin?: string;
   contentBase: DocumentContentBase;
   titleBase: string;
   contentObservationEpoch: number;
@@ -2725,6 +2731,7 @@ type DocumentSaveOptions = {
   editGeneration?: number;
   contentAuthoredAfterRevision?: string;
   authoredContentIntent?: AuthoredContentIntent;
+  authoredLocalOrigin?: string;
   contentObservationEpoch?: number;
   saveAttemptId?: string;
   equivalentSaveAttemptIds?: string[];
@@ -4231,6 +4238,8 @@ function PageEditorSessionBody({
   const lastAcceptedAuthoredIntentRef = useRef<AcceptedAuthoredIntent | null>(
     null,
   );
+  const peerObservedBaseRef = useRef<string | null>(null);
+  const localEditOriginRef = useRef<string | null>(null);
   const authoredContentBaseRef = useRef(createAuthoredContentBase());
   const authoredContentBase = useCallback(
     () => authoredContentBaseRef.current.base(lastSavedContentRef.current),
@@ -4794,6 +4803,8 @@ function PageEditorSessionBody({
       ownContentSaveLineageRef.current.clear();
       authoredContentBaseRef.current.reset();
       lastAcceptedAuthoredIntentRef.current = null;
+      peerObservedBaseRef.current = null;
+      localEditOriginRef.current = null;
       unansweredTitleRef.current = null;
       prevDocIdRef.current = documentId;
       isInitializedRef.current = false;
@@ -4886,7 +4897,7 @@ function PageEditorSessionBody({
     if (adopt) {
       authoredContentBaseRef.current.adopted(
         { revision: document.revision, content: serverContent },
-        authoredContentBase(),
+        lastSaved,
       );
       if (saveTimeoutRef.current) {
         clearTimeout(saveTimeoutRef.current);
@@ -5730,7 +5741,10 @@ function PageEditorSessionBody({
       const updates: Record<string, string> = {};
       if (title !== lastSavedTitleRef.current.title && !titleIsStale)
         updates.title = title;
-      const contentChanged = content !== contentBase.content;
+      const contentChanged =
+        content !== contentBase.content ||
+        (options.authoredLocalOrigin !== undefined &&
+          options.authoredLocalOrigin !== contentBase.content);
       if (
         shouldSubmitDocumentContent({
           changed: contentChanged,
@@ -5769,6 +5783,154 @@ function PageEditorSessionBody({
         return { contentPersisted: !contentChanged };
       }
 
+      let effectiveContent = content;
+      let effectiveContentBase = contentBase;
+      if (
+        "content" in updates &&
+        !isLinkedLocalSourceDocument &&
+        !isLocalFileDocument &&
+        options.authoredLocalOrigin !== undefined &&
+        options.authoredLocalOrigin !== effectiveContentBase.content
+      ) {
+        const localOrigin = options.authoredLocalOrigin;
+        let freshDoc: Document | undefined;
+        try {
+          const fetched = await callAction<Document | undefined>(
+            "get-document",
+            { id: documentId },
+            { method: "GET" },
+          );
+          if (fetched && "content" in fetched) {
+            freshDoc = fetched;
+          }
+          if (
+            freshDoc?.revision &&
+            freshDoc.revision === effectiveContentBase.revision
+          ) {
+            const peerBlocks = new Set(
+              changedBlocksBetween(effectiveContentBase.content, localOrigin),
+            );
+            const localBlocks = changedBlocksBetween(
+              localOrigin,
+              effectiveContent,
+            );
+            const overlapsUnsavedPeerEdit = localBlocks.some((idx) =>
+              peerBlocks.has(idx),
+            );
+            if (overlapsUnsavedPeerEdit) {
+              for (let waitTry = 0; waitTry < 2; waitTry += 1) {
+                await new Promise((resolve) => setTimeout(resolve, 600));
+                if (
+                  options.requireActiveEditorSession &&
+                  !editorSessionActiveRef.current
+                ) {
+                  return { contentPersisted: false, outcome: "abandoned" };
+                }
+                const nextFetched = await callAction<Document | undefined>(
+                  "get-document",
+                  { id: documentId },
+                  { method: "GET" },
+                );
+                if (nextFetched && "content" in nextFetched) {
+                  freshDoc = nextFetched;
+                }
+                if (
+                  freshDoc?.revision &&
+                  freshDoc.revision !== effectiveContentBase.revision
+                ) {
+                  break;
+                }
+              }
+            }
+          }
+        } catch {
+          return { contentPersisted: false };
+        }
+        if (freshDoc?.revision) {
+          let rebasedContent: string | null = null;
+          if (freshDoc.content === localOrigin) {
+            rebasedContent = effectiveContent;
+          } else {
+            const merged = mergeDocumentBodyIntents({
+              authoredBaseContent: localOrigin,
+              authoredCandidateContent: effectiveContent,
+              currentContent: freshDoc.content,
+              currentRevision: 1,
+              incoming: {
+                writerId: `browser:local:${options.editorSessionId ?? "editor"}`,
+                operationId: `local:${editorEditGeneration}`,
+                authoredBaseRevision: 0,
+                generation: editorEditGeneration,
+              },
+              priorIntents: [
+                {
+                  writerId: "peer:sync",
+                  operationId: "peer:sync:1",
+                  authoredBaseRevision: 0,
+                  committedRevision: 1,
+                  affectedBlockIndexes: changedBlocksBetween(
+                    localOrigin,
+                    freshDoc.content,
+                  ),
+                  canonicalChanged: true,
+                },
+              ],
+            });
+            if (merged.status === "resolved" && !merged.displaced) {
+              rebasedContent = merged.content;
+            }
+          }
+          if (rebasedContent === null) {
+            return { contentPersisted: false };
+          }
+          effectiveContent = rebasedContent;
+          updates.content = rebasedContent;
+          effectiveContentBase = {
+            content: freshDoc.content,
+            updatedAt: freshDoc.updatedAt || effectiveContentBase.updatedAt,
+            revision: freshDoc.revision,
+          };
+          const mintedAttemptId = crypto.randomUUID();
+          const rebasedIntent: AuthoredContentIntent = {
+            editGeneration: editorEditGeneration,
+            baseRevision: freshDoc.revision,
+            baseContent: freshDoc.content,
+            candidateContent: rebasedContent,
+          };
+          const nextEquivalentAttemptIds = options.saveAttemptId
+            ? [
+                options.saveAttemptId,
+                ...(options.equivalentSaveAttemptIds ?? []),
+              ]
+            : options.equivalentSaveAttemptIds;
+          options = {
+            ...options,
+            contentBase: effectiveContentBase,
+            authoredContentIntent: rebasedIntent,
+            editorSnapshotContent: rebasedContent,
+            saveAttemptId: mintedAttemptId,
+            ...(nextEquivalentAttemptIds !== undefined
+              ? { equivalentSaveAttemptIds: nextEquivalentAttemptIds }
+              : {}),
+          };
+          if (
+            contentEditVersionRef.current === contentEditVersion &&
+            contentObservationEpochRef.current === contentObservationEpoch &&
+            editorEditGenerationRef.current === editorEditGeneration
+          ) {
+            journalCurrentDraft(title, rebasedContent, editorEditGeneration, {
+              saveAttemptId: mintedAttemptId,
+              ...(nextEquivalentAttemptIds !== undefined
+                ? { equivalentSaveAttemptIds: nextEquivalentAttemptIds }
+                : {}),
+              contentBase: effectiveContentBase,
+              titleBase: options.titleBase ?? lastSavedTitleRef.current.title,
+              authoredContentIntent: rebasedIntent,
+            });
+          }
+        }
+      }
+
       let saved: Document | DocumentUpdateResult;
       let adoptedDisplacedWinner = false;
       if (
@@ -5802,16 +5964,16 @@ function PageEditorSessionBody({
               outcome: "pending_collaboration_flush",
               recoveryDraft: {
                 title,
-                content,
-                baseContent: contentBase.content,
-                baseUpdatedAt: contentBase.updatedAt,
-                baseRevision: contentBase.revision,
+                content: effectiveContent,
+                baseContent: effectiveContentBase.content,
+                baseUpdatedAt: effectiveContentBase.updatedAt,
+                baseRevision: effectiveContentBase.revision,
               },
             };
           }
           result = await saveDocumentWithRebase({
-            base: { ...contentBase },
-            content,
+            base: { ...effectiveContentBase },
+            content: effectiveContent,
             owner: {
               version: contentEditVersion,
               observationEpoch: contentObservationEpoch,
@@ -6013,14 +6175,23 @@ function PageEditorSessionBody({
       if (
         updates.content !== undefined &&
         saved.revision &&
-        contentBase.revision &&
+        effectiveContentBase.revision &&
         saved.content === options.editorSnapshotContent
       ) {
         recordOwnContentSave(ownContentSaveLineageRef.current, saved.revision, {
-          baseRevision: contentBase.revision,
+          baseRevision: effectiveContentBase.revision,
           editGeneration: editorEditGeneration,
         });
       }
+      const effectiveOrigin =
+        options.authoredLocalOrigin ??
+        options.authoredContentIntent?.baseContent;
+      const typedWordsMissing =
+        "content" in updates &&
+        !adoptedDisplacedWinner &&
+        effectiveOrigin !== undefined &&
+        saved.content !== effectiveContent &&
+        !bodyHoldsChanges(effectiveOrigin, saved.content, effectiveContent);
       if (updates.content !== undefined) {
         const order = compareBodyRevisionTokens(
           saved.revision,
@@ -6034,6 +6205,7 @@ function PageEditorSessionBody({
           };
           if (
             !adoptedDisplacedWinner &&
+            !typedWordsMissing &&
             sentIntent?.baseRevision &&
             savedMeta.browserSaveAttempt?.bodySave?.status !== "live_copy" &&
             (savedMeta.bodyIntentOutcome?.status === "applied" ||
@@ -6052,18 +6224,34 @@ function PageEditorSessionBody({
               };
             }
           }
-          authoredContentBaseRef.current.saved({
-            saved,
-            sentContent: options.editorSnapshotContent,
-            authoredOn: sentIntent
-              ? {
-                  ...(sentIntent.baseRevision !== undefined
-                    ? { revision: sentIntent.baseRevision }
-                    : {}),
-                  content: sentIntent.baseContent,
-                }
-              : null,
-          });
+          if (typedWordsMissing && saved.revision) {
+            authoredContentBaseRef.current.merged(saved.revision);
+          } else {
+            authoredContentBaseRef.current.saved({
+              saved,
+              sentContent: options.editorSnapshotContent,
+              authoredOn: sentIntent
+                ? {
+                    ...(sentIntent.baseRevision !== undefined
+                      ? { revision: sentIntent.baseRevision }
+                      : {}),
+                    content: sentIntent.baseContent,
+                  }
+                : null,
+            });
+          }
+        }
+      }
+      if (typedWordsMissing) {
+        // The server's answer lacks words this tab typed and still shows. Keep
+        // the journal entry unconfirmed and let retry re-save cleanly on top of
+        // the confirmed server revision instead of reporting "saved".
+        return { contentPersisted: false };
+      }
+      if (contentEditVersionRef.current === contentEditVersion) {
+        localEditOriginRef.current = null;
+        if (liveMarkdownRef.current === saved.content) {
+          peerObservedBaseRef.current = null;
         }
       }
       settleConfirmedEdit();
@@ -6789,6 +6977,9 @@ function PageEditorSessionBody({
         contentObservationEpoch: snapshot.contentObservationEpoch,
         contentAuthoredAfterRevision: pending.contentAuthoredAfterRevision,
         authoredContentIntent: pending.authoredContentIntent,
+        ...(pending.authoredLocalOrigin !== undefined
+          ? { authoredLocalOrigin: pending.authoredLocalOrigin }
+          : {}),
         editorSessionId: pending.editorSessionId,
         editGeneration: pending.editGeneration,
         requireActiveEditorSession: true,
@@ -6823,6 +7014,9 @@ function PageEditorSessionBody({
           editGeneration: pending.editGeneration,
           contentAuthoredAfterRevision: pending.contentAuthoredAfterRevision,
           authoredContentIntent: pending.authoredContentIntent,
+          ...(pending.authoredLocalOrigin !== undefined
+            ? { authoredLocalOrigin: pending.authoredLocalOrigin }
+            : {}),
           contentBase: pending.contentBase,
           titleBase: pending.titleBase,
           contentObservationEpoch: pending.contentObservationEpoch,
@@ -7042,6 +7236,9 @@ function PageEditorSessionBody({
           editorEditGenerationRef.current
             ? authoredContentIntentRef.current
             : undefined,
+        ...(localEditOriginRef.current !== null
+          ? { authoredLocalOrigin: localEditOriginRef.current }
+          : {}),
         contentBase: { ...lastSavedContentRef.current },
         titleBase: lastSavedTitleRef.current.title,
         contentObservationEpoch: contentObservationEpochRef.current,
@@ -7178,67 +7375,93 @@ function PageEditorSessionBody({
           pending.contentBase,
           documentUpdatedAtRef.current,
         );
-        const attempt = tryCallActionKeepalive(
+        const includeAuthoredIntent =
+          "content" in updates &&
+          pending.authoredContentIntent &&
+          authoredCandidateMatchesContent(
+            updates.content,
+            pending.authoredContentIntent.candidateContent,
+          );
+        const hasPriorAuthoredFields =
+          includeAuthoredIntent &&
+          (pending.authoredContentIntent.priorCandidateContent !== undefined ||
+            pending.authoredContentIntent.priorEditGeneration !== undefined);
+        const baseKeepalivePayload = {
+          id: documentId,
+          historySessionId: pending.historySessionId,
+          ...(liveCopyBody
+            ? {}
+            : {
+                editorSessionId: pending.editorSessionId,
+                editorEditGeneration: pending.editGeneration,
+                browserSaveAttemptId: pending.saveAttemptId,
+                editorSnapshotTitle: pending.title,
+                editorSnapshotTitleBase: pending.titleBase,
+                editorSnapshotContent: pending.content,
+              }),
+          ...(includeAuthoredIntent && pending.authoredContentIntent
+            ? {
+                authoredBaseRevision:
+                  pending.authoredContentIntent.baseRevision,
+                authoredBaseContent: pending.authoredContentIntent.baseContent,
+                authoredCandidateContent:
+                  pending.authoredContentIntent.candidateContent,
+              }
+            : {}),
+          ...updates,
+          ...(loadedContentWasEmpty !== undefined
+            ? { loadedContentWasEmpty }
+            : {}),
+          ...(loadedUpdatedAt !== undefined ? { loadedUpdatedAt } : {}),
+          ...(baseUpdatedAt !== undefined ? { baseUpdatedAt } : {}),
+          ...(baseRevision !== undefined ? { baseRevision } : {}),
+          ...("title" in updates ? { baseTitle: pending.titleBase } : {}),
+        };
+        const fullKeepalivePayload = hasPriorAuthoredFields
+          ? {
+              ...baseKeepalivePayload,
+              ...(pending.authoredContentIntent?.priorCandidateContent !==
+              undefined
+                ? {
+                    priorAuthoredCandidateContent:
+                      pending.authoredContentIntent.priorCandidateContent,
+                  }
+                : {}),
+              ...(pending.authoredContentIntent?.priorEditGeneration !==
+              undefined
+                ? {
+                    priorAuthoredEditGeneration:
+                      pending.authoredContentIntent.priorEditGeneration,
+                  }
+                : {}),
+            }
+          : baseKeepalivePayload;
+        const keepaliveHeaders = {
+          headers: {
+            "X-Agent-Native-Frontend": "1",
+          },
+        };
+        let attempt = tryCallActionKeepalive(
           "update-document",
-          {
-            id: documentId,
-            historySessionId: pending.historySessionId,
-            ...(liveCopyBody
-              ? {}
-              : {
-                  editorSessionId: pending.editorSessionId,
-                  editorEditGeneration: pending.editGeneration,
-                  browserSaveAttemptId: pending.saveAttemptId,
-                  editorSnapshotTitle: pending.title,
-                  editorSnapshotTitleBase: pending.titleBase,
-                  editorSnapshotContent: pending.content,
-                }),
-            ...(updates.content !== undefined &&
-            pending.authoredContentIntent &&
-            authoredCandidateMatchesContent(
-              updates.content,
-              pending.authoredContentIntent?.candidateContent,
-            )
-              ? {
-                  authoredBaseRevision:
-                    pending.authoredContentIntent.baseRevision,
-                  authoredBaseContent:
-                    pending.authoredContentIntent.baseContent,
-                  authoredCandidateContent:
-                    pending.authoredContentIntent.candidateContent,
-                  ...(pending.authoredContentIntent.priorCandidateContent !==
-                  undefined
-                    ? {
-                        priorAuthoredCandidateContent:
-                          pending.authoredContentIntent.priorCandidateContent,
-                      }
-                    : {}),
-                  ...(pending.authoredContentIntent.priorEditGeneration !==
-                  undefined
-                    ? {
-                        priorAuthoredEditGeneration:
-                          pending.authoredContentIntent.priorEditGeneration,
-                      }
-                    : {}),
-                }
-              : {}),
-            ...updates,
-            ...(loadedContentWasEmpty !== undefined
-              ? { loadedContentWasEmpty }
-              : {}),
-            ...(loadedUpdatedAt !== undefined ? { loadedUpdatedAt } : {}),
-            ...(baseUpdatedAt !== undefined ? { baseUpdatedAt } : {}),
-            ...(baseRevision !== undefined ? { baseRevision } : {}),
-            ...(updates.title !== undefined
-              ? { baseTitle: pending.titleBase }
-              : {}),
-          },
-          {
-            headers: {
-              "X-Agent-Native-Frontend": "1",
-            },
-          },
+          fullKeepalivePayload,
+          keepaliveHeaders,
         );
+        // When adding the prior candidate pushes the keepalive body over the
+        // 48 KB action keepalive budget, fall back to the payload without the
+        // prior fields under a fresh attempt ID (so a later normal flush with
+        // pending.saveAttemptId cannot hit 409 BROWSER_SAVE_ATTEMPT_REUSED).
+        if (!attempt.accepted && hasPriorAuthoredFields) {
+          attempt = tryCallActionKeepalive(
+            "update-document",
+            {
+              ...baseKeepalivePayload,
+              ...(liveCopyBody
+                ? {}
+                : { browserSaveAttemptId: crypto.randomUUID() }),
+            },
+            keepaliveHeaders,
+          );
+        }
         if (!attempt.accepted) return false;
         void attempt.completion.catch(() => {
           /* Page is going away; nothing more we can do. */
@@ -9432,8 +9655,18 @@ function PageEditorSessionBody({
   const handleContentChange = useCallback(
     (newContent: string) => {
       if (!editorCanEdit) return;
+      const previousLive = liveMarkdownRef.current;
       liveMarkdownRef.current = newContent;
       authoredContentBaseRef.current.edited(newContent);
+      if (
+        newContent !== localContentRef.current &&
+        localEditOriginRef.current === null &&
+        peerObservedBaseRef.current !== null &&
+        previousLive !== null &&
+        peerObservedBaseRef.current !== lastSavedContentRef.current.content
+      ) {
+        localEditOriginRef.current = previousLive;
+      }
       if (newContent === localContentRef.current) return;
       queueEditorContentSave(newContent);
     },
@@ -9481,8 +9714,60 @@ function PageEditorSessionBody({
     ) {
       return;
     }
-    convergedSaveAttemptRef.current = live;
-    saveLiveContent(live);
+    void (async () => {
+      try {
+        const freshDoc = await callAction<Document | undefined>(
+          "get-document",
+          { id: documentId },
+          { method: "GET" },
+        );
+        if (!editorSessionActiveRef.current) return;
+        if (liveMarkdownRef.current !== live) return;
+        if (saveTimeoutRef.current || activeContentSavesRef.current > 0) return;
+        if (freshDoc && "content" in freshDoc) {
+          if (freshDoc.content === live) {
+            if (freshDoc.revision) {
+              lastSavedContentRef.current = {
+                content: freshDoc.content,
+                updatedAt:
+                  freshDoc.updatedAt || lastSavedContentRef.current.updatedAt,
+                revision: freshDoc.revision,
+              };
+              authoredContentBaseRef.current.merged(freshDoc.revision);
+            }
+            peerObservedBaseRef.current = null;
+            return;
+          }
+          if (
+            freshDoc.revision &&
+            freshDoc.revision !== lastSavedContentRef.current.revision
+          ) {
+            // A peer just saved a newer revision to SQL. Advance our watermark
+            // and wait one settle window so Yjs and SQL finish converging instead
+            // of saving a stale peer snapshot over their save.
+            lastSavedContentRef.current = {
+              content: freshDoc.content,
+              updatedAt:
+                freshDoc.updatedAt || lastSavedContentRef.current.updatedAt,
+              revision: freshDoc.revision,
+            };
+            authoredContentBaseRef.current.merged(freshDoc.revision);
+            remoteSaveTimerRef.current = setTimeout(
+              () => saveConvergedRemoteContentRef.current(),
+              REMOTE_SAVE_SETTLE_MS,
+            );
+            return;
+          }
+          if (freshDoc.revision) {
+            authoredContentBaseRef.current.merged(freshDoc.revision);
+          }
+        }
+        convergedSaveAttemptRef.current = live;
+        saveLiveContent(live);
+      } catch {
+        // Network error — keep existing retry / next poll path.
+      }
+    })();
   };
   const saveConvergedRemoteContentRef = useRef(saveConvergedRemoteContent);
   saveConvergedRemoteContentRef.current = saveConvergedRemoteContent;
@@ -9528,9 +9813,68 @@ function PageEditorSessionBody({
     [isSuggesting, journalScope],
   );
 
+  const canAdoptServerSnapshot = useCallback(
+    (_liveMarkdown: string, serverMarkdown: string) => {
+      const scope = journalScope();
+      if (!scope) return false;
+      try {
+        const { writerId: _writerId, ...documentScope } = scope;
+        const entries = listPageDraftJournal(documentScope).filter(
+          (entry) => entry.recoveryStatus !== "retained_in_history",
+        );
+        if (!entries.length) return true;
+        const normalizedServer = canonicalizeNfm(serverMarkdown);
+        return entries.every(
+          (entry) =>
+            canonicalizeNfm(entry.snapshot.content) === normalizedServer,
+        );
+      } catch {
+        return false;
+      }
+    },
+    [journalScope],
+  );
+
   const handleRemoteSnapshotChange = useCallback(
     (content: string) => {
+      const previousLive = liveMarkdownRef.current;
       liveMarkdownRef.current = content;
+      if (content !== lastSavedContentRef.current.content) {
+        if (localEditOriginRef.current === null) {
+          peerObservedBaseRef.current = content;
+        } else if (previousLive !== null && previousLive !== content) {
+          const shifted = mergeDocumentBodyIntents({
+            authoredBaseContent: previousLive,
+            authoredCandidateContent: content,
+            currentContent: localEditOriginRef.current,
+            currentRevision: 1,
+            incoming: {
+              writerId: "peer:yjs",
+              operationId: "peer:yjs:1",
+              authoredBaseRevision: 0,
+              generation: 1,
+            },
+            priorIntents: [
+              {
+                writerId: "local:pending",
+                operationId: "local:pending:1",
+                authoredBaseRevision: 0,
+                committedRevision: 1,
+                affectedBlockIndexes: changedBlocksBetween(
+                  previousLive,
+                  localEditOriginRef.current,
+                ),
+                canonicalChanged: true,
+              },
+            ],
+          });
+          if (shifted.status === "resolved" && !shifted.displaced) {
+            localEditOriginRef.current = shifted.content;
+          }
+        }
+      } else if (localEditOriginRef.current === null) {
+        peerObservedBaseRef.current = null;
+      }
       // A page opened from this browser's saved copy catching up with the
       // server is no one's change; whoever typed what it brings saves it.
       if (!collabFromLocalCopyRef.current) {
@@ -9633,6 +9977,8 @@ function PageEditorSessionBody({
           result.content,
           lastSavedContentRef.current,
         );
+        peerObservedBaseRef.current = null;
+        localEditOriginRef.current = null;
         if (documentContentRef.current === result.serverContent) {
           void resolveReconcileAutomatically(
             {
@@ -13586,6 +13932,7 @@ function PageEditorSessionBody({
                                     : undefined
                                 }
                                 isEditorClean={isEditorClean}
+                                canAdoptServerSnapshot={canAdoptServerSnapshot}
                                 collabContentRevision={
                                   isLocalFileDocument || isSuggesting
                                     ? null

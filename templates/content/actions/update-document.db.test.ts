@@ -4754,6 +4754,89 @@ describe("update-document save outcome counts", () => {
     expect(save6.content).not.toContain("beta");
   });
 
+  it("replays a retry carrying priorAuthored fields when an older server accepted the original attempt without them", async () => {
+    const id = await createDocument({
+      title: "Mixed server retry",
+      content: "Alpha paragraph.",
+    });
+    const initial = await runWithRequestContext({ userEmail: OWNER }, () =>
+      getDocumentAction.run({ id }, { caller: "frontend", userEmail: OWNER }),
+    );
+    const rev0 = initial.revision;
+    const sessionId = nextId("session-mixed");
+    const attemptId = nextId("attempt-mixed");
+    const cand1 = "Alpha paragraph. one";
+    const cand2 = "Alpha paragraph. one two";
+
+    // Older server accepted attemptId after stripping the two new optional fields.
+    const acceptedOnOldServer = await runWithRequestContext(
+      { userEmail: OWNER },
+      () =>
+        updateDocumentAction.run(
+          {
+            id,
+            content: cand2,
+            baseRevision: rev0,
+            authoredBaseRevision: rev0,
+            authoredBaseContent: "Alpha paragraph.",
+            authoredCandidateContent: cand2,
+            editorSessionId: sessionId,
+            editorEditGeneration: 2,
+            browserSaveAttemptId: attemptId,
+          },
+          { caller: "frontend", userEmail: OWNER },
+        ),
+    );
+    expect(acceptedOnOldServer.content).toBe(cand2);
+
+    // Identical retry from a newer browser arrives at the new server with prior fields.
+    const replayed = await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocumentAction.run(
+        {
+          id,
+          content: cand2,
+          baseRevision: rev0,
+          authoredBaseRevision: rev0,
+          authoredBaseContent: "Alpha paragraph.",
+          authoredCandidateContent: cand2,
+          priorAuthoredCandidateContent: cand1,
+          priorAuthoredEditGeneration: 1,
+          editorSessionId: sessionId,
+          editorEditGeneration: 2,
+          browserSaveAttemptId: attemptId,
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(replayed.browserSaveAttempt?.result).toBe("replayed");
+    expect(replayed.content).toBe(cand2);
+
+    // A genuinely different payload reusing attemptId still returns 409.
+    await expect(
+      runWithRequestContext({ userEmail: OWNER }, () =>
+        updateDocumentAction.run(
+          {
+            id,
+            content: "Alpha paragraph. tampered",
+            baseRevision: rev0,
+            authoredBaseRevision: rev0,
+            authoredBaseContent: "Alpha paragraph.",
+            authoredCandidateContent: "Alpha paragraph. tampered",
+            priorAuthoredCandidateContent: cand1,
+            priorAuthoredEditGeneration: 1,
+            editorSessionId: sessionId,
+            editorEditGeneration: 2,
+            browserSaveAttemptId: attemptId,
+          },
+          { caller: "frontend", userEmail: OWNER },
+        ),
+      ),
+    ).rejects.toMatchObject({
+      errorCode: "BROWSER_SAVE_ATTEMPT_REUSED",
+      statusCode: 409,
+    });
+  });
+
   it.each(["throws", "rejects", "never settles"])(
     "preserves real save results and ordering when telemetry %s",
     async (failure) => {

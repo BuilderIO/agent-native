@@ -1009,6 +1009,22 @@ const updateDocumentAction = defineAction({
       const browserSavePayload = args.browserSaveAttemptId
         ? browserSavePayloadDigest({ ...args, editorBlockIds: undefined })
         : undefined;
+      const legacyBrowserSavePayload =
+        args.browserSaveAttemptId &&
+        (args.priorAuthoredCandidateContent !== undefined ||
+          args.priorAuthoredEditGeneration !== undefined)
+          ? browserSavePayloadDigest({
+              ...args,
+              editorBlockIds: undefined,
+              priorAuthoredCandidateContent: undefined,
+              priorAuthoredEditGeneration: undefined,
+            })
+          : undefined;
+      const acceptedBrowserSavePayloads = browserSavePayload
+        ? legacyBrowserSavePayload
+          ? [browserSavePayload, legacyBrowserSavePayload]
+          : [browserSavePayload]
+        : undefined;
       const authoredMetadataHash = authoredBase
         ? browserSavePayloadDigest({
             title: args.title,
@@ -1029,7 +1045,10 @@ const updateDocumentAction = defineAction({
         });
         if (stored) {
           measurement.outcome = "replayed";
-          const receipt = readBrowserSaveAttempt(stored, browserSavePayload);
+          const receipt = readBrowserSaveAttempt(
+            stored,
+            acceptedBrowserSavePayloads,
+          );
           const currentAccess = await resolveDocumentAccessForMutation(
             id,
             "id",
@@ -1313,7 +1332,7 @@ const updateDocumentAction = defineAction({
               measurement.outcome = "replayed";
               const receipt = readBrowserSaveAttempt(
                 stored,
-                browserSavePayload,
+                acceptedBrowserSavePayloads,
               );
               if ("kind" in receipt) {
                 preservationRequired = {
@@ -2058,7 +2077,10 @@ const updateDocumentAction = defineAction({
               attemptId: args.browserSaveAttemptId,
             });
             if (!stored) throw error;
-            const receipt = readBrowserSaveAttempt(stored, browserSavePayload);
+            const receipt = readBrowserSaveAttempt(
+              stored,
+              acceptedBrowserSavePayloads,
+            );
             measurement.outcome = "replayed";
             measurement.history_effect = "none";
             measurement.stale_base = "unknown";
