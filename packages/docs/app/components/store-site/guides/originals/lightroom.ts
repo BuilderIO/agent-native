@@ -71,7 +71,7 @@ export const lightroom: OriginalGuide = {
       kind: "images",
       id: "lightcraft-darken-the-sky",
       heading: "Can you darken the sky without touching the flowers?",
-      body: "**A gradient lets the adjustment fade out above the flowers.** The red overlay in LightCraft for Mac shows where the sky will darken. We placed a similar gradient by hand in Lightroom, so the two masks cover slightly different areas.",
+      body: "**A gradient lets the adjustment fade out above the flowers.** The red overlay in LightCraft for Mac shows where the sky will darken.",
       images: [
         {
           label: "LightCraft for Mac",

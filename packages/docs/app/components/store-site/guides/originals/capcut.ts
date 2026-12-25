@@ -58,43 +58,12 @@ export const capcut: OriginalGuide = {
       kind: "images",
       id: "concat-correct-captions",
       heading: "Do caption fixes survive reopening?",
-      body: "In Concat on Linux, Replace all fixed both mistakes. We enlarged one line and put a translucent background behind it. **Both changes were still there when we reopened the project.** A separate SRT export carries the corrected words and timing.",
+      body: "Concat misheard two words, and Replace all fixed both. We enlarged one line and put a translucent background behind it. **Both changes were still there when we reopened the project.** A separate SRT export carries the corrected words and timing.",
       images: [
         {
           label: "Concat on Linux, after reopening",
           src: "/store-preview/guides/concat-review/restyle-concat.webp",
           alt: "The corrected word “universe” in larger type on a dark translucent strip across the rocket",
-        },
-      ],
-      credit: [
-        "Beyond the Cape, made on Linux from public domain photos by ",
-        {
-          text: "SpaceX",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/rocket.jpg",
-        },
-        " and ",
-        {
-          text: "NASA",
-          href: "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.22.0/skimage/data/hubble_deep_field.jpg",
-        },
-        ". We used FFmpeg to animate the photos and generate the voice, then added our own music.",
-      ],
-    },
-    {
-      kind: "images",
-      id: "concat-speed-curves",
-      heading: "What happens at the next cut when you change speed?",
-      body: "**Check the gap before the next shot.** Concat’s Montage curve shortened the video but left the closing photo in place. With the Hero curve on a voiceover, the captions moved with the shorter narration. We couldn’t check the sync by ear on that Linux machine.",
-      images: [
-        {
-          label: "Concat on Linux, voiceover",
-          src: "/store-preview/guides/concat-review/curve-concat.webp",
-          alt: "The Hero speed curve dips in the middle beside a highlighted caption over the launch pad",
-        },
-        {
-          label: "Concat on Linux, gap after the video",
-          src: "/store-preview/guides/concat-review/restored-concat.webp",
-          alt: "The selected blue video ends before the final purple photo starts, with the Montage curve open at right",
         },
       ],
       credit: [

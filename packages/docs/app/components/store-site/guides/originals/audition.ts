@@ -37,7 +37,7 @@ export const audition: OriginalGuide = {
       kind: "images",
       id: "soundcraft-music-under-voice",
       heading: "How do you keep music below a voiceover?",
-      body: "The white lines show where the music gets quieter under the narration. Move a dot in SoundCraft to adjust a fade. **Clear the selection before exporting the episode.** With one clip selected on the Mac, we got just 20 seconds of a four-minute show.",
+      body: "The white lines show where the music gets quieter under the narration. **Move a dot in SoundCraft to adjust a fade.**",
       images: [
         {
           label: "SoundCraft",

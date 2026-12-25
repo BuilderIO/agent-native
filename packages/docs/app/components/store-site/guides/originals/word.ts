@@ -81,7 +81,7 @@ export const word: OriginalGuide = {
     {
       kind: "images",
       id: "wordcraft-pictures-and-tables",
-      heading: "Will a long table stay readable across pages?",
+      heading: "What should you check in a WordCraft table?",
       body: "WordCraft can repeat a heading on each page, merge cells and sort rows. **Check the column widths before sending a report.** People have reported widths shifting and trouble changing table styles.",
       images: [
         {
