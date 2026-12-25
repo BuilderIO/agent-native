@@ -162,6 +162,46 @@ const siteClips: Record<string, ModClip> = {
       alt: "In VectorCraft, an orange band marks the wide gap between two of six selected trail badges, labelled 48 pixels against a typical 24.",
     },
   },
+  "filmcraft-zoom-clicks": {
+    src: "/store-preview/mods/filmcraft-zoom-clicks.mp4?v=63abed0330",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/filmcraft-zoom-clicks-result.webp?v=63e534c1de",
+      alt: "In FilmCraft, Zoom clicks turns three pasted click positions into Position and Scale keyframes on a sunset clip. Then one undo takes them away again.",
+    },
+  },
+  "cadcraft-group-circles": {
+    src: "/store-preview/mods/cadcraft-group-circles.mp4?v=0cc1bdba14",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/cadcraft-group-circles-result.webp?v=f289c1e9af",
+      alt: "Three circles in a CADCraft drawing. Group circles in the Tools menu counts two of one diameter and one of another, with center coordinates. Then the window closes.",
+    },
+  },
+  "cadcraft-total-paths": {
+    src: "/store-preview/mods/cadcraft-total-paths.mp4?v=c0ee0a77ce",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/cadcraft-total-paths-result.webp?v=5c959d8aaa",
+      alt: "Three circles in a CADCraft drawing. Total paths in the Tools menu adds up their lengths to 24.515 drawing units and shows the total by layer. Then the window closes.",
+    },
+  },
+  "openpencil-stress-test-text": {
+    src: "/store-preview/mods/openpencil-stress-test-text.mp4?v=f79d914db8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-stress-test-text-result.webp?v=c82b5c0b5c",
+      alt: "A board with three trip cards in OpenPencil. Stress test text puts a copy beside it with longer words, so you can compare how they fit. Then the copy is dismissed.",
+    },
+  },
   "squoosh-batch-compression": {
     src: "/store-preview/mods/squoosh-batch-compression.mp4?v=73abc4e07a",
     width: 1280,
