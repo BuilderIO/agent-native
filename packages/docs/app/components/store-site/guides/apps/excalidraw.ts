@@ -119,9 +119,7 @@ export const excalidraw: AppGuide = {
       heading: "Can you turn a written plan into an editable diagram?",
       blocks: [
         {
-          text: [
-            "Yes, if the plan is a simple flowchart in Mermaid format.",
-          ],
+          text: ["Yes, if the plan is a simple flowchart in Mermaid format."],
         },
         {
           text: [
