@@ -2579,6 +2579,18 @@ Still for the clip on the Univer Sheets app page, the first frame of /store-prev
   /store-preview/apps/univer-clip.webp
   Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.
 
+Pictures in the FigCraft review of a shared button and a linked prototype
+  /store-preview/guides/figcraft/figcraft-component-before.webp, figcraft-component-after.webp, figcraft-prototype-link.webp, figcraft-prototype-play.webp
+  Our own build of FigCraft web 0.20.0 (MIT or Apache-2.0, https://github.com/storytold/figcraft) with mods in it. We made the sample design. Photos: Cleveland Museum of Art, CC0.
+
+Pictures in the HyperFrames review
+  /store-preview/guides/hyperframes-review/hyperframes-chart-2025.webp, hyperframes-chart-2026.webp, hyperframes-title.webp
+  Our own build of HyperFrames 0.10.42 (Apache-2.0, https://github.com/heygen-com/hyperframes) with mods in it. The project is made up.
+
+Pictures in the EffectCraft review
+  /store-preview/guides/effectcraft-review/effectcraft-title.webp, effectcraft-3d.webp
+  Our own build of EffectCraft 0.26.0 (MIT or Apache-2.0, https://github.com/storytold/effectcraft) with mods in it. The title is over a harbor clip we drew. The 3D scene is the app's own demo project.
+
 Clip of Graphviz Online, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/graphviz-clip.mp4, graphviz-clip.webp, graphviz-clip-640.webp, graphviz-clip-960.webp
   Recorded on Graphviz Online (https://dreampuf.github.io/GraphvizOnline/, BSD 3-Clause), using its built-in cluster sample from Graphviz (Eclipse Public License).
