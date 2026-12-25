@@ -1,0 +1,426 @@
+diff --git a/apps/effectcraft-web/src/app.rs b/apps/effectcraft-web/src/app.rs
+index 444b8c0..d99359c 100644
+--- a/apps/effectcraft-web/src/app.rs
++++ b/apps/effectcraft-web/src/app.rs
+@@ -1,6 +1,7 @@
+ //! The app: startup (storage, session restore, hooks), the eframe app and the page glue.
+ 
+-use std::cell::RefCell;
++use std::cell::{Cell, RefCell};
++use std::rc::Rc;
+ use std::sync::Arc;
+ use std::sync::atomic::{AtomicBool, Ordering};
+ 
+@@ -9,7 +10,9 @@ use effectcraft_engine::Session;
+ use crate::startup::Startup;
+ use crate::{api, audio, browse, config_file, diskcache, files, frames, persist, storage, worker};
+ use effectcraft_ui_egui::EffectcraftApp;
++use effectcraft_ui_egui::panels::unsaved::{SaveWaitOutcome, finish_pending_save};
+ use serde_json::json;
++use wasm_bindgen::JsCast;
+ use wasm_bindgen::prelude::*;
+ 
+ #[wasm_bindgen(module = "/js/host.js")]
+@@ -21,7 +24,7 @@ extern "C" {
+ }
+ 
+ /// Work for the UI thread with access to the app (posted by async tasks: picked files…).
+-type Action = Box<dyn FnOnce(&mut EffectcraftApp)>;
++type Action = Box<dyn FnOnce(&mut EffectcraftApp, &egui::Context)>;
+ 
+ static WORKER: AtomicBool = AtomicBool::new(false);
+ 
+@@ -48,6 +51,11 @@ thread_local! {
+ 
+ /// Run `f` on the UI thread at the next frame.
+ pub fn post(f: impl FnOnce(&mut EffectcraftApp) + 'static) {
++    post_with_ctx(move |app, _ctx| f(app));
++}
++
++/// Run `f` on the UI thread with access to the egui context at the next frame.
++pub fn post_with_ctx(f: impl FnOnce(&mut EffectcraftApp, &egui::Context) + 'static) {
+     ACTIONS.with(|a| a.borrow_mut().push(Box::new(f)));
+     repaint();
+ }
+@@ -118,7 +126,7 @@ impl eframe::App for WebApp {
+     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+         let actions = ACTIONS.with(|a| std::mem::take(&mut *a.borrow_mut()));
+         for f in actions {
+-            f(&mut self.app);
++            f(&mut self.app, ctx);
+         }
+         self.app.tick(ctx, frame);
+         // eframe on the web ignores `ViewportCommand::Title`: the tab title follows the open document here.
+@@ -234,6 +242,90 @@ fn install_hooks(app: &mut EffectcraftApp) {
+     }));
+     app.hooks.audio_device = Some(Box::new(audio::open));
+     app.hooks.audio_devices = Some(Box::new(|| vec!["Browser default output".into()]));
++    // In Agent-Native Desktop, the save bridge synchronously marks `data-agent-native-not-saved`
++    // during `a.click()` and later dispatches `agentNative.download` once the native save sheet
++    // closes. In plain browsers the attribute is absent, so we return `false` immediately.
++    app.hooks.await_save_result = Some(Box::new(|generation: u64| {
++        let Some(expected_url) = files::take_last_project_download_url() else {
++            return false;
++        };
++        let Some(window) = web_sys::window() else {
++            return false;
++        };
++        let host_managed = window
++            .document()
++            .and_then(|d| d.document_element())
++            .is_some_and(|el| el.has_attribute("data-agent-native-not-saved"));
++        if !host_managed {
++            return false;
++        }
++        let settled = Rc::new(Cell::new(false));
++        let listener_slot: Rc<RefCell<Option<Closure<dyn FnMut(web_sys::Event)>>>> = Rc::new(RefCell::new(None));
++        let timeout_slot: Rc<RefCell<Option<Closure<dyn FnMut()>>>> = Rc::new(RefCell::new(None));
++        let timer_id: Rc<Cell<Option<i32>>> = Rc::new(Cell::new(None));
++
++        let complete = {
++            let settled = Rc::clone(&settled);
++            let listener_slot = Rc::clone(&listener_slot);
++            let timeout_slot = Rc::clone(&timeout_slot);
++            let timer_id = Rc::clone(&timer_id);
++            move |outcome: SaveWaitOutcome| {
++                if settled.replace(true) {
++                    return;
++                }
++                if let Some(id) = timer_id.take()
++                    && let Some(w) = web_sys::window()
++                {
++                    w.clear_timeout_with_handle(id);
++                }
++                let listener = listener_slot.borrow_mut().take();
++                if let Some(cb) = listener.as_ref()
++                    && let Some(w) = web_sys::window()
++                {
++                    let _ = w.remove_event_listener_with_callback("agentNative.download", cb.as_ref().unchecked_ref());
++                }
++                let timeout = timeout_slot.borrow_mut().take();
++                // Drop both closures on the next UI frame, safely outside the active JS callback.
++                post_with_ctx(move |app, ctx| {
++                    drop(listener);
++                    drop(timeout);
++                    finish_pending_save(app, ctx, generation, outcome);
++                });
++            }
++        };
++
++        let on_event = {
++            let complete = complete.clone();
++            Closure::<dyn FnMut(web_sys::Event)>::new(move |event: web_sys::Event| {
++                let Ok(detail) = js_sys::Reflect::get(&event, &JsValue::from_str("detail")) else {
++                    return;
++                };
++                let url = js_sys::Reflect::get(&detail, &JsValue::from_str("url")).ok().and_then(|v| v.as_string());
++                if url.as_deref() != Some(expected_url.as_str()) {
++                    return;
++                }
++                let state = js_sys::Reflect::get(&detail, &JsValue::from_str("state")).ok().and_then(|v| v.as_string());
++                let outcome = if state.as_deref() == Some("completed") {
++                    SaveWaitOutcome::Completed
++                } else {
++                    SaveWaitOutcome::Cancelled
++                };
++                complete(outcome);
++            })
++        };
++        if window.add_event_listener_with_callback("agentNative.download", on_event.as_ref().unchecked_ref()).is_err() {
++            return false;
++        }
++        *listener_slot.borrow_mut() = Some(on_event);
++
++        // Safety cap so a missing host answer can never leave the pending command hung forever.
++        let on_timeout = Closure::<dyn FnMut()>::new(move || complete(SaveWaitOutcome::TimedOut));
++        if let Ok(id) = window.set_timeout_with_callback_and_timeout_and_arguments_0(on_timeout.as_ref().unchecked_ref(), 120_000) {
++            timer_id.set(Some(id));
++            *timeout_slot.borrow_mut() = Some(on_timeout);
++        }
++        true
++    }));
+ }
+ 
+ /// Entry point (called by the page's bootstrap script once the wasm module is instantiated).
+diff --git a/apps/effectcraft-web/src/files.rs b/apps/effectcraft-web/src/files.rs
+index d33db65..781e158 100644
+--- a/apps/effectcraft-web/src/files.rs
++++ b/apps/effectcraft-web/src/files.rs
+@@ -25,6 +25,13 @@ pub static STORE: LazyLock<Arc<Store>> = LazyLock::new(|| {
+ static OUTPUTS: Mutex<Vec<String>> = Mutex::new(Vec::new());
+ /// Saves that write to browser storage only (no download): `api.saveToBrowser`.
+ static QUIET: Mutex<Vec<String>> = Mutex::new(Vec::new());
++/// The blob URL of the most recent project download, consumed by the desktop save-wait hook.
++static LAST_PROJECT_DOWNLOAD_URL: Mutex<Option<String>> = Mutex::new(None);
++
++/// Returns and clears the blob URL of the last project download, if any.
++pub fn take_last_project_download_url() -> Option<String> {
++    LAST_PROJECT_DOWNLOAD_URL.lock().unwrap_or_else(std::sync::PoisonError::into_inner).take()
++}
+ 
+ /// Store a file in the table (persisted).
+ pub fn put(path: &str, data: Arc<[u8]>) {
+@@ -95,6 +102,9 @@ pub fn download(name: &str, data: &[u8]) -> Result<(), JsValue> {
+     a.set_download(name);
+     a.style().set_property("display", "none")?;
+     doc.body().ok_or("no body")?.append_child(&a)?;
++    if name.to_ascii_lowercase().ends_with(".ecproj") || name.to_ascii_lowercase().ends_with(".ecprojx") {
++        *LAST_PROJECT_DOWNLOAD_URL.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(url.clone());
++    }
+     a.click();
+     a.remove();
+     // Revoke once the browser has started the download.
+diff --git a/crates/ui-egui/src/hooks.rs b/crates/ui-egui/src/hooks.rs
+index 177084a..aed39c1 100644
+--- a/crates/ui-egui/src/hooks.rs
++++ b/crates/ui-egui/src/hooks.rs
+@@ -86,6 +86,11 @@ pub struct Hooks {
+     /// it to look at the interface while the compositor is still being prepared, or make it
+     /// panic to check that a failing build never reaches the UI thread.
+     pub before_gpu_build: Option<Box<dyn FnOnce() + Send>>,
++    /// Called right after `file.save` succeeds inside the Unsaved Changes prompt. Returns `true`
++    /// when the host reports the real save outcome asynchronously via
++    /// [`crate::panels::unsaved::finish_pending_save`] for `generation`, so the prompt waits
++    /// before running its follow-up command. Returns `false` when the save already finished.
++    pub await_save_result: Option<Box<dyn Fn(u64) -> bool>>,
+ }
+ 
+ impl Hooks {
+diff --git a/crates/ui-egui/src/panels/unsaved.rs b/crates/ui-egui/src/panels/unsaved.rs
+index 881f866..950bee4 100644
+--- a/crates/ui-egui/src/panels/unsaved.rs
++++ b/crates/ui-egui/src/panels/unsaved.rs
+@@ -27,6 +27,22 @@ const CLOSING: &[&str] = &[
+     "file.runShutdownScripts",
+ ];
+ 
++/// Outcome of a host-managed asynchronous save started from the Unsaved Changes prompt.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum SaveWaitOutcome {
++    Completed,
++    Cancelled,
++    TimedOut,
++}
++
++/// A closing command held while a host save sheet is open.
++#[derive(Clone, Debug)]
++pub struct PendingSave {
++    pub generation: u64,
++    pub command: (String, Value),
++    pub revision: u64,
++}
++
+ /// The command waiting on the prompt, and whether the user already answered it.
+ #[derive(Clone, Debug, Default)]
+ pub struct Pending {
+@@ -35,6 +51,10 @@ pub struct Pending {
+     pub answered: bool,
+     /// The window closes without asking (the user answered the Quit prompt).
+     pub quitting: bool,
++    /// A closing command waiting for the host's native save sheet to finish.
++    pub waiting_save: Option<PendingSave>,
++    /// Monotonic counter so a stale save callback cannot trigger a later command.
++    pub save_generation: u64,
+ }
+ 
+ /// Whether `id` needs the prompt first. When it does, the prompt opens holding the command and
+@@ -50,6 +70,7 @@ fn ask(app: &mut EffectcraftApp, id: &str, params: &Value) -> bool {
+     if !app.session.is_dirty() {
+         return false;
+     }
++    app.dialog_state.unsaved.waiting_save = None;
+     app.dialog_state.unsaved.command = Some((id.to_string(), params.clone()));
+     app.dialog = Some(Dialog::UnsavedChanges);
+     true
+@@ -171,12 +192,58 @@ pub fn show(app: &mut EffectcraftApp, ctx: &egui::Context, t: &Tokens) {
+     }
+ }
+ 
++fn continue_command(app: &mut EffectcraftApp, ctx: &egui::Context, id: String, params: Value) {
++    if id == "app.quit" {
++        app.dialog_state.unsaved.quitting = true;
++        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
++        return;
++    }
++    app.dialog_state.unsaved.answered = true;
++    let before = (app.session.path.clone(), app.session.revision);
++    if let Err(e) = crate::menus::invoke(app, ctx, &id, params) {
++        app.ui.status = e;
++    }
++    // Leave Home once something opened from it (not when its file dialog was cancelled).
++    if (app.session.path.clone(), app.session.revision) != before {
++        app.ui.start_screen = false;
++    }
++}
++
++/// Completes or cancels a command held by [`crate::Hooks::await_save_result`].
++pub fn finish_pending_save(app: &mut EffectcraftApp, ctx: &egui::Context, generation: u64, outcome: SaveWaitOutcome) {
++    let matches = app.dialog_state.unsaved.waiting_save.as_ref().is_some_and(|pending| pending.generation == generation);
++    if !matches {
++        return;
++    }
++    let Some(pending) = app.dialog_state.unsaved.waiting_save.take() else { return };
++    match outcome {
++        SaveWaitOutcome::Completed => {
++            if app.session.revision != pending.revision {
++                // Keep newer edits made while the save sheet was open; do not discard them.
++                app.ui.status = "Project changed during save.".into();
++                return;
++            }
++            app.session.mark_saved();
++            app.ui.status = format!("Saved {}", project_name(app));
++            continue_command(app, ctx, pending.command.0, pending.command.1);
++        }
++        SaveWaitOutcome::Cancelled => {
++            app.ui.status = "Save cancelled.".into();
++        }
++        SaveWaitOutcome::TimedOut => {
++            app.ui.status = "Save timed out.".into();
++        }
++    }
++}
++
+ fn answer_with(app: &mut EffectcraftApp, ctx: &egui::Context, a: Answer) {
+     app.dialog = None;
+     let Some((id, params)) = app.dialog_state.unsaved.command.take() else { return };
+     match a {
+         Answer::Cancel => return,
+         Answer::Save => {
++            let prev_saved_revision = app.session.saved_revision;
++            let prev_saved_project = app.session.saved_project.clone();
+             // An untitled project asks for a path; cancelling that dialog cancels the command.
+             if let Err(e) = crate::menus::invoke(app, ctx, "file.save", json!({})) {
+                 app.ui.status = e;
+@@ -185,23 +252,25 @@ fn answer_with(app: &mut EffectcraftApp, ctx: &egui::Context, a: Answer) {
+             if app.session.is_dirty() {
+                 return;
+             }
++            app.dialog_state.unsaved.save_generation = app.dialog_state.unsaved.save_generation.wrapping_add(1);
++            let generation = app.dialog_state.unsaved.save_generation;
++            let waiting = app.hooks.await_save_result.as_ref().is_some_and(|hook| hook(generation));
++            if waiting {
++                // Keep the project dirty until the host confirms the native save sheet completed.
++                app.session.saved_revision = prev_saved_revision;
++                app.session.saved_project = prev_saved_project;
++                app.dialog_state.unsaved.waiting_save = Some(PendingSave {
++                    generation,
++                    command: (id, params),
++                    revision: app.session.revision,
++                });
++                app.ui.status = "Saving…".into();
++                return;
++            }
+         }
+         Answer::Discard => {}
+     }
+-    if id == "app.quit" {
+-        app.dialog_state.unsaved.quitting = true;
+-        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+-        return;
+-    }
+-    app.dialog_state.unsaved.answered = true;
+-    let before = (app.session.path.clone(), app.session.revision);
+-    if let Err(e) = crate::menus::invoke(app, ctx, &id, params) {
+-        app.ui.status = e;
+-    }
+-    // Leave Home once something opened from it (not when its file dialog was cancelled).
+-    if (app.session.path.clone(), app.session.revision) != before {
+-        app.ui.start_screen = false;
+-    }
++    continue_command(app, ctx, id, params);
+ }
+ 
+ #[cfg(test)]
+@@ -470,4 +539,92 @@ mod tests {
+         assert_eq!(canceled(&out), cfg!(target_os = "macos"), "logic quits through the platform on macOS");
+         assert!(app.dialog.is_none(), "nothing to ask");
+     }
++
++    #[test]
++    fn await_save_result_returning_false_runs_immediately_like_plain_browser() {
++        let (mut app, ctx) = app();
++        let dir = std::env::temp_dir().join(format!("ec-unsaved-plain-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        let path = dir.join("Plain.ecproj");
++        modified(&mut app);
++        app.session.execute("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
++        app.session.execute("layer.newNull", json!({})).unwrap();
++        app.hooks.await_save_result = Some(Box::new(|_| false));
++
++        crate::menus::invoke(&mut app, &ctx, "file.closeProject", json!({})).unwrap();
++        answer_with(&mut app, &ctx, Answer::Save);
++        assert!(app.dialog_state.unsaved.waiting_save.is_none());
++        assert_eq!(app.session.project.comps().count(), 0, "closed immediately without waiting");
++        let _ = std::fs::remove_dir_all(dir);
++    }
++
++    #[test]
++    fn await_save_result_holds_command_until_completed_and_keeps_dirty_on_cancel() {
++        let (mut app, ctx) = app();
++        let dir = std::env::temp_dir().join(format!("ec-unsaved-await-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        let path = dir.join("Held.ecproj");
++        modified(&mut app);
++        app.session.execute("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
++        app.session.execute("layer.newNull", json!({})).unwrap();
++        let last_gen = std::rc::Rc::new(std::cell::Cell::new(0u64));
++        let seen = last_gen.clone();
++        app.hooks.await_save_result = Some(Box::new(move |generation| {
++            seen.set(generation);
++            true
++        }));
++
++        // First Save -> cancelled in host save sheet: project stays open and dirty.
++        crate::menus::invoke(&mut app, &ctx, "file.closeProject", json!({})).unwrap();
++        answer_with(&mut app, &ctx, Answer::Save);
++        assert!(app.session.is_dirty(), "stays dirty while save sheet is open");
++        assert_eq!(app.session.project.comps().count(), 1, "command held until save finishes");
++        let first_gen = last_gen.get();
++        finish_pending_save(&mut app, &ctx, first_gen, SaveWaitOutcome::Cancelled);
++        assert!(app.dialog_state.unsaved.waiting_save.is_none());
++        assert!(app.session.is_dirty(), "stays dirty after cancel");
++        assert_eq!(app.session.project.comps().count(), 1, "cancel does not run held command");
++
++        // Second Save -> completed: marks saved and runs held command.
++        crate::menus::invoke(&mut app, &ctx, "file.closeProject", json!({})).unwrap();
++        answer_with(&mut app, &ctx, Answer::Save);
++        let second_gen = last_gen.get();
++        assert_ne!(second_gen, first_gen);
++        // A stale completion for the earlier save is ignored.
++        finish_pending_save(&mut app, &ctx, first_gen, SaveWaitOutcome::Completed);
++        assert_eq!(app.session.project.comps().count(), 1, "stale generation ignored");
++        finish_pending_save(&mut app, &ctx, second_gen, SaveWaitOutcome::Completed);
++        assert!(app.dialog_state.unsaved.waiting_save.is_none());
++        assert_eq!(app.session.project.comps().count(), 0, "held command ran after completed save");
++        let _ = std::fs::remove_dir_all(dir);
++    }
++
++    #[test]
++    fn await_save_result_timeout_clears_wait_without_hanging() {
++        let (mut app, ctx) = app();
++        let dir = std::env::temp_dir().join(format!("ec-unsaved-timeout-{}", std::process::id()));
++        std::fs::create_dir_all(&dir).unwrap();
++        let path = dir.join("Timed.ecproj");
++        modified(&mut app);
++        app.session.execute("file.saveAs", json!({"path": path.to_string_lossy()})).unwrap();
++        app.session.execute("layer.newNull", json!({})).unwrap();
++        let last_gen = std::rc::Rc::new(std::cell::Cell::new(0u64));
++        let seen = last_gen.clone();
++        app.hooks.await_save_result = Some(Box::new(move |generation| {
++            seen.set(generation);
++            true
++        }));
++
++        crate::menus::invoke(&mut app, &ctx, "file.closeProject", json!({})).unwrap();
++        answer_with(&mut app, &ctx, Answer::Save);
++        let generation = last_gen.get();
++        finish_pending_save(&mut app, &ctx, generation, SaveWaitOutcome::TimedOut);
++        assert!(app.dialog_state.unsaved.waiting_save.is_none());
++        assert!(app.session.is_dirty());
++        assert_eq!(app.session.project.comps().count(), 1);
++        // Late answer after timeout must not close the project unexpectedly.
++        finish_pending_save(&mut app, &ctx, generation, SaveWaitOutcome::Completed);
++        assert_eq!(app.session.project.comps().count(), 1);
++        let _ = std::fs::remove_dir_all(dir);
++    }
+ }

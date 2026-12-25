@@ -273,7 +273,16 @@
       "name": "EffectCraft",
       "repo": "storytold/effectcraft",
       "base": "c9339144c4ed1c5fc58292273b1c2c81c6116b58",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-wasm-h264.patch",
+          "digest": "170e508ed32e8df26e6ec347780f39078d356328a0e1c5a514ececf432492262"
+        },
+        {
+          "file": "002-await-save-before-open.patch",
+          "digest": "181ae2c5047c35b9133c6b5514ebe5a04199b95cf4e0608b31cb4779904ebe56"
+        }
+      ]
     },
     {
       "id": "designcraft",
