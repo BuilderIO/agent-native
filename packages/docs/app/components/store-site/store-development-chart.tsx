@@ -48,7 +48,7 @@ export function chartPeak(items: readonly Charted[]) {
 
 function chartNote(charts: readonly Charted[]) {
   const lines = charts.filter(hasLine).length;
-  const [first] = charts;
+  const first = charts.at(0);
   if (first && charts.length === 1)
     return lines ? text.one + first.changes.period + "." : text.month;
   if (lines === charts.length) return text.scale + activityPeriod + text.shared;
