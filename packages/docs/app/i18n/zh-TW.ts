@@ -168,14 +168,14 @@ const messages = {
       "figcraft-swatch-pinning": {
         task: "讓品牌色一點就能套用",
         workflow:
-          "選取一個圖層，開啟它的 Fill 檢色器。在色票上按右鍵，選擇 Pin swatch。釘選的色票會移到最前面並加上外框，就像片段中的灰色色票。點選任一色票即可套用。若要取消釘選，在它上面按右鍵並選擇 Unpin swatch。",
+          "選取一個圖層，開啟它的 Fill 檢色器。在色票上按右鍵，選擇 Pin swatch。釘選的色票會移到最前面並加上外框，就像這裡的藍綠色、靛藍色和紅色。點選任一色票即可套用。若要取消釘選，在它上面按右鍵並選擇 Unpin swatch。",
         alt: "檢色器的色票格開頭有三個加了外框的釘選色票，並開啟了 Pin swatch 選單。",
       },
       "figcraft-export-presets": {
-        task: "從一個 Presets 選單加入匯出格式",
+        task: "以三種 PNG 尺寸匯出海報",
         workflow:
-          "選取一個圖層，按一下 Export 旁的 + 加入 PNG 1x。開啟 Presets，選擇你還需要的其他格式，例如 SVG。Export 區段會隨所選格式更新。按 Escape 關閉選單，或用 Undo 移除匯出設定。",
-        alt: "FigCraft 中選取的灰色範例矩形，Export 的 Presets 選單中已啟用 PNG 1x 和 SVG。",
+          "選取 Festival poster，按一下 Export 旁的 +。開啟 Presets，選擇 PNG 1x, 2x, 3x。會得到三列設定，較大的兩個尺寸帶有 @2x 和 @3x 後綴。點選 Export Festival poster。若要移除這組設定，再次選擇已勾選的項目，或復原上一次的選擇。",
+        alt: "選取的節慶海報，收合的 Presets 按鈕下方有 1x、2x 和 3x 三列 PNG 匯出設定。",
       },
       "code-server-modern-workbench": {
         task: "不離開程式碼就能詢問一個函式",
@@ -331,14 +331,14 @@ const messages = {
       "figcraft-compare-gaps": {
         task: "測量卡片之間的間隙",
         workflow:
-          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰圖層之間的距離。在片段中，最後一個間隙是 40 像素，其他是 24 像素，所以能準確看出這一行節奏在哪裡斷了。",
+          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。最後一個間隙是 36 像素，其他是 24 像素，所以能準確看出這一行節奏在哪裡斷了。",
         alt: "四張商品卡片，間隙分別為 24、24 和 36 像素，紅色標出最後一段距離。",
       },
       "figcraft-merge-shades": {
         task: "合併幾乎相同的顏色",
         workflow:
           "選擇要整理的框架，選擇 Edit → Merge shades。FigCraft 會把相似顏色分組，並為每組推薦最常用色。設計系統有指定色就選別的色票，合併前先檢查分組。",
-        alt: "FigCraft 中選取了三個藍色範例矩形，Merge shades 面板顯示 2 個相似色（已勾選 #2563EB），較淺的藍色不在其中。",
+        alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
         link: "談論如何處理幾乎相同顏色的 Figma 設計師",
       },
       "figcraft-explode-layers": {
