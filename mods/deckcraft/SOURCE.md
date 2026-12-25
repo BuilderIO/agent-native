@@ -19,9 +19,10 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 
 ## What `001-hidden-unsaved-presentation-notice.patch` changes
 
-- When opening or creating a presentation (Open, New, starter templates, or
-  dropped files) leaves an unsaved presentation open in the session behind the
-  newly shown presentation, displays a persistent dismissible bar directly
+- When opening or creating a presentation (Open, New, starter templates,
+  dropped files, or keyboard shortcuts such as canvas-focused `Cmd+N` and the
+  File tab shortcut) leaves an unsaved presentation open in the session behind
+  the newly shown presentation, displays a persistent dismissible bar directly
   below the ribbon noting the hidden unsaved presentation (and any additional
   unsaved presentations behind it) with a **Show** button that switches back to
   it via `Session::set_active`.
@@ -32,7 +33,8 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   ribbon tab so any open presentation (including one whose notice bar was
   dismissed) stays reachable with one click.
 - Leaves untouched blank and clean presentations unchanged.
-- Includes unit tests covering Open, New, templates, dropped files, multiple
-  hidden unsaved presentations, long filenames at 420 px width (including
-  clicking **Show**), untouched blank presentations, dismissal, and switching
-  back to hidden presentations.
+- Includes unit tests covering Open, New, templates, dropped files, real
+  keyboard events (`Cmd+N` with the canvas focused and the File tab shortcut),
+  multiple hidden unsaved presentations, long filenames at 420 px width
+  (including clicking **Show**), untouched blank presentations, dismissal, and
+  switching back to hidden presentations.

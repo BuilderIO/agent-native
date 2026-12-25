@@ -1,12 +1,21 @@
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 845f591..a46830c 100644
+index 845f591..845b5e0 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -60,6 +60,7 @@ impl SlideApp {
+@@ -41,6 +41,7 @@ impl SlideApp {
+     /// synthetic input, and timing fields.
+     pub fn new(session: Session, mut services: Services) -> Self {
+         let audio_out = services.audio_out.take();
++        let initial_doc = session.active().map(|d| d.uid);
+         SlideApp {
+             last_fill: serde_json::json!("accent1"),
+             last_outline: serde_json::json!("tx1"),
+@@ -60,6 +61,8 @@ impl SlideApp {
              status: None,
              opening: None,
              toast: None,
 +            hidden_unsaved_notice: None,
++            last_active_doc: initial_doc,
              fonts_noted: Default::default(),
              perf: Perf { frame_ms: 0.0, render_ms: 0.0, fps: 0.0 },
              synthetic: vec![],
@@ -33,7 +42,7 @@ index e5c43af..41c5e27 100644
      }
  
 diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
-index 5d2d49d..ef94758 100644
+index 5d2d49d..808e1e7 100644
 --- a/crates/ui-egui/src/app/files.rs
 +++ b/crates/ui-egui/src/app/files.rs
 @@ -310,8 +310,10 @@ impl SlideApp {
@@ -71,7 +80,7 @@ index 5d2d49d..ef94758 100644
          let result = if cmd == "file.openBytes" || self.viewing_target(&req.target) {
              self.session.execute(cmd, &params).map(|_| ()).map_err(|e| e.to_string())
          } else {
-@@ -716,11 +721,85 @@ impl SlideApp {
+@@ -716,11 +721,98 @@ impl SlideApp {
          match result {
              Err(e) if cmd == "file.openBytes" => self.notify(e),
              Err(e) => self.set_status(e),
@@ -88,6 +97,7 @@ index 5d2d49d..ef94758 100644
 +    /// Record the persistent notice when opening or creating a presentation hides an unsaved one.
 +    pub(crate) fn note_hidden_unsaved_presentation(&mut self, prev_doc: Option<u64>) {
 +        let active_doc = self.session.active().map(|d| d.uid);
++        self.last_active_doc = active_doc;
 +        if let Some(prev_uid) = prev_doc
 +            && active_doc != Some(prev_uid)
 +            && self.session.documents().iter().any(|d| d.uid == prev_uid && d.is_dirty())
@@ -96,6 +106,17 @@ index 5d2d49d..ef94758 100644
 +            return;
 +        }
 +        self.sync_hidden_unsaved_notice();
++    }
++
++    /// Catch-all reconciliation whenever the active document changed through any route.
++    pub(crate) fn reconcile_active_doc_notice(&mut self) {
++        let prev = self.last_active_doc;
++        let active = self.session.active().map(|d| d.uid);
++        if prev != active {
++            self.note_hidden_unsaved_presentation(prev);
++        } else {
++            self.sync_hidden_unsaved_notice();
++        }
 +    }
 +
 +    /// Keep the hidden-unsaved notice consistent after switching, saving, or closing a deck.
@@ -150,6 +171,7 @@ index 5d2d49d..ef94758 100644
 +    pub fn switch_presentation(&mut self, index: usize) {
 +        if index < self.session.documents().len() {
 +            self.session.set_active(index);
++            self.last_active_doc = self.session.active().map(|d| d.uid);
 +            self.backstage = None;
 +            self.sync_hidden_unsaved_notice();
 +        }
@@ -158,7 +180,7 @@ index 5d2d49d..ef94758 100644
      /// Run `cmd` on the document and slide captured for the request, then put the view back
      /// if the user has since moved. A missing document or slide cancels the file.
      fn execute_on_target(&mut self, target: &FileTarget, name: &str, cmd: &str, params: &Value) -> Result<(), String> {
-@@ -872,3 +951,177 @@ mod print_preview_tests {
+@@ -872,3 +964,218 @@ mod print_preview_tests {
          std::fs::remove_dir(base).unwrap();
      }
  }
@@ -335,17 +357,111 @@ index 5d2d49d..ef94758 100644
 +        assert_eq!(app.session.active().unwrap().uid, long_uid);
 +        assert!(app.hidden_unsaved_notice.is_none());
 +    }
++
++    #[test]
++    fn canvas_cmd_n_and_file_tab_shortcut_key_events_show_hidden_unsaved_bar() {
++        let (mut app, _) = test_app();
++        dirty_active(&mut app);
++        let p1_uid = app.session.active().unwrap().uid;
++        let p1_title = app.session.active().unwrap().title();
++
++        let ctx = egui::Context::default();
++        let send_key = |app: &mut SlideApp, key: egui::Key, modifiers: Modifiers| {
++            let mut raw = raw_with_width(1200.0);
++            raw.events.push(Event::Key { key, physical_key: Some(key), pressed: true, repeat: false, modifiers });
++            ui_pass(&ctx, raw, |ui| {
++                let c = ui.ctx().clone();
++                app.sync_backstage();
++                app.keyboard(&c);
++                app.sync_backstage();
++            });
++        };
++
++        // 1. Canvas focused: Cmd+N goes through Session::key and must show the hidden-unsaved bar.
++        send_key(&mut app, egui::Key::N, Modifiers::COMMAND);
++        let p2_uid = app.session.active().unwrap().uid;
++        assert_ne!(p2_uid, p1_uid, "Cmd+N on canvas must open a new presentation");
++        let n1 = app.hidden_unsaved_notice.as_ref().expect("Cmd+N on canvas must show hidden-unsaved bar");
++        assert_eq!(n1.target_doc, p1_uid);
++        assert_eq!(n1.text, format!("{p1_title} is still open and has unsaved changes."));
++
++        // 2. Dirty Presentation 2, open the File tab via Alt+F, then press Cmd+N on the File tab.
++        dirty_active(&mut app);
++        let p2_title = app.session.active().unwrap().title();
++        send_key(&mut app, egui::Key::F, Modifiers::ALT);
++        assert!(app.backstage.is_some(), "Alt+F must open the File tab");
++        send_key(&mut app, egui::Key::N, Modifiers::COMMAND);
++        let p3_uid = app.session.active().unwrap().uid;
++        assert_ne!(p3_uid, p2_uid, "Cmd+N on File tab must open a new presentation");
++        assert!(app.backstage.is_none(), "opening a presentation closes Backstage");
++        let n2 = app.hidden_unsaved_notice.as_ref().expect("Cmd+N on File tab must show hidden-unsaved bar");
++        assert_eq!(n2.target_doc, p2_uid);
++        assert_eq!(n2.text, format!("{p2_title} and 1 other presentation are still open with unsaved changes."));
++    }
 +}
+diff --git a/crates/ui-egui/src/app/keys.rs b/crates/ui-egui/src/app/keys.rs
+index 4c2769e..bbc135d 100644
+--- a/crates/ui-egui/src/app/keys.rs
++++ b/crates/ui-egui/src/app/keys.rs
+@@ -25,6 +25,7 @@ impl SlideApp {
+         let start_screen = self.session.active().is_none();
+         for e in events {
+             if let egui::Event::Key { key, pressed: true, modifiers, .. } = e {
++                let prev_doc = self.session.active().map(|d| d.uid);
+                 let mods = Mods { shift: modifiers.shift, alt: modifiers.alt, cmd: modifiers.command || modifiers.ctrl };
+                 let handled = backstage::key(self, key, mods)
+                     // With no presentation the File home only owns the shortcuts that create or
+@@ -34,16 +35,14 @@ impl SlideApp {
+                     || (mods.cmd || mods.alt)
+                         && (!start_screen || Self::start_screen_shortcut(key, mods))
+                         && menus::ui_shortcut(self, key, mods);
+-                if handled {
+-                    continue;
+-                }
+-                // Engine shortcuts that don't touch the hidden slide (Ctrl+N).
+-                if mods.cmd
++                if !handled
++                    && mods.cmd
+                     && matches!(key, egui::Key::N)
+                     && let Err(e) = self.session.key(key_name(key), mods)
+                 {
+                     self.set_status(e.to_string());
+                 }
++                self.note_hidden_unsaved_presentation(prev_doc);
+             }
+         }
+     }
+@@ -174,8 +173,10 @@ impl SlideApp {
+                         self.anim_preview = None;
+                         continue;
+                     }
++                    let prev_doc = self.session.active().map(|d| d.uid);
+                     let mods = Mods { shift: modifiers.shift, alt: modifiers.alt, cmd: modifiers.command || modifiers.ctrl };
+                     if !self.session.tool.drawing_freeform() && menus::ui_shortcut(self, key, mods) {
++                        self.note_hidden_unsaved_presentation(prev_doc);
+                         continue;
+                     }
+                     let name = key_name(key);
+@@ -187,6 +188,7 @@ impl SlideApp {
+                     if self.session.active().map(|d| d.revision) != revision {
+                         self.note_application_edit(ctx);
+                     }
++                    self.note_hidden_unsaved_presentation(prev_doc);
+                 }
+                 _ => {}
+             }
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index f866144..4ac31aa 100644
+index f866144..87c3af7 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -246,6 +246,8 @@ pub struct SlideApp {
+@@ -246,6 +246,10 @@ pub struct SlideApp {
      pub opening: Option<opening::Opening>,
      /// A brief notice over the bottom of the window (missing fonts on opening a file).
      pub toast: Option<toast::Toast>,
 +    /// Persistent bar when opening/creating a presentation leaves an unsaved one open behind it.
 +    pub hidden_unsaved_notice: Option<toast::HiddenUnsavedNotice>,
++    /// Last active document uid observed, so any route that switches active docs updates the bar.
++    last_active_doc: Option<u64>,
      /// Documents (by uid) whose missing fonts have been mentioned.
      fonts_noted: std::collections::HashSet<u64>,
      pub perf: Perf,
@@ -370,13 +486,14 @@ index e40b8e0..c951036 100644
                  }
              }
 diff --git a/crates/ui-egui/src/ribbon.rs b/crates/ui-egui/src/ribbon.rs
-index 90a3869..a6e1c88 100644
+index 90a3869..a63d0e9 100644
 --- a/crates/ui-egui/src/ribbon.rs
 +++ b/crates/ui-egui/src/ribbon.rs
-@@ -280,6 +280,7 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
+@@ -280,6 +280,8 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
              ui.ctx().request_repaint();
          }
      });
++    app.reconcile_active_doc_notice();
 +    crate::toast::hidden_unsaved_notice_bar(app, ui);
  }
  
@@ -420,7 +537,7 @@ index c67f1c8..cdd5b99 100644
      group(ui, |ui| {
          let gs = app.ui.grayscale;
 diff --git a/crates/ui-egui/src/toast.rs b/crates/ui-egui/src/toast.rs
-index 896f904..d33acd6 100644
+index 896f904..5d8473f 100644
 --- a/crates/ui-egui/src/toast.rs
 +++ b/crates/ui-egui/src/toast.rs
 @@ -1,7 +1,7 @@
