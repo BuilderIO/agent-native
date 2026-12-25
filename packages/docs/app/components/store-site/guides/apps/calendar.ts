@@ -4,8 +4,7 @@ export const calendar: AppGuide = {
   id: "calendar",
   name: "Agent-Native Calendar",
   path: "/apps/reviews/calendar/",
-  title:
-    "Agent-Native Calendar review 2027: Is it worth adding to Google Calendar?",
+  title: "Agent-Native Calendar review 2027: Worth adding to Google Calendar?",
   description:
     "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job.",
   edition: "Reviewed December 2026 · Alpha · Web version",

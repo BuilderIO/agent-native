@@ -7,7 +7,7 @@ export const openslide: AppGuide = {
   name: "Open Slide",
   path: "/apps/reviews/openslide/",
   opensWithClip: true,
-  title: "Open Slide review: can AI build your slides in 2027?",
+  title: "Open Slide review: Can it replace PowerPoint in 2027?",
   description:
     "Open Slide builds new widescreen decks either by hand in Agent-Native or via Claude Code and Codex in a terminal, without importing existing PowerPoint (.pptx) files.",
   edition: "December 2026 · Open Slide 2.6.0",

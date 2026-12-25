@@ -5,8 +5,7 @@ export const vikunja: AppGuide = {
   id: "vikunja",
   name: "Vikunja",
   path: "/apps/reviews/vikunja/",
-  title:
-    "Vikunja review: is it a good Todoist alternative for sharing tasks in 2027?",
+  title: "Vikunja review: Is it a good Todoist alternative in 2027?",
   description:
     "Vikunja is an open-source to-do app you run on your own server or pay to have hosted, with shared projects as a list, board, table or timeline. Its phone apps aren’t finished, and repeating dates are simpler than Todoist’s.",
   intro:
