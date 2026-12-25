@@ -13,6 +13,7 @@ import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
 import { Ranking } from "./store-benchmark-ranking";
 import { StoreBenchmarks } from "./store-benchmarks";
+import { countedReports } from "./store-community-data";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
@@ -308,6 +309,33 @@ it("ranks the apps whose scores were on hold", () => {
   );
 });
 
+it("shows speed, feedback and report counts on narrow screens, with the reason for a missing grade", () => {
+  const rows = benchmarkRows().map(guideScore);
+  const view = show(
+    <Ranking rows={rows} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const below = (name: string) =>
+    view
+      .getByRole("rowheader", {
+        name: (label) => label.startsWith(name + " Compared with"),
+      })
+      .closest("tr")
+      ?.nextElementSibling?.querySelector("details");
+  const zed = rows.find(({ app }) => app === "Zed");
+  const line = below("Zed")?.querySelector("summary")?.textContent;
+  expect(line).toContain("Performance " + letterGrade(zed?.performance ?? 0));
+  expect(line).toContain(zed?.reports + " reports");
+  const few = rows.find(
+    ({ feedback, reports }) => feedback === null && reports > 1,
+  );
+  if (!few) throw new Error("Every counted app has a feedback grade");
+  const details = below(few.app)?.textContent;
+  expect(details).toContain("Too few reports");
+  expect(details).toContain(countedReports(few.reports));
+});
+
 it("shows a written Not graded file status beside the score", () => {
   const rows = benchmarkRows()
     .filter(({ app }) =>
@@ -380,6 +408,8 @@ function ranking(view: ReturnType<typeof show>) {
   return within(view.getByRole("table"))
     .getAllByRole("row")
     .slice(1)
+    // oracle-change: Below each app, narrow screens get a second row with the grades that have no column.
+    .filter((row) => within(row).queryByRole("rowheader"))
     .map((row) => {
       const cells = within(row).getAllByRole("cell");
       const rank = cells.at(0);

@@ -2,10 +2,10 @@ import { Fragment, useState } from "react";
 
 import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
+import { fewReports } from "./store-community-data";
 import { storeApps } from "./store-content";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
-import { fewReports } from "./store-community-data";
 import { missingReason } from "./store-grade-reasons";
 import { GuideQuestion } from "./store-question-columns";
 import {
@@ -349,10 +349,7 @@ const head = "pb-3 align-bottom font-medium";
 const box = rule + " py-3";
 
 /** One grade in the table, or the reason there is none. */
-function gradeCell(
-  r: Listed,
-  { field, i }: (typeof everyColumn)[number],
-) {
+function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
   const value = r.values[i] ?? null;
   const files = field === "Compatibility" ? r.compatibility : undefined;
   const reason =
@@ -423,7 +420,11 @@ function NarrowGrades({
     ...gradeCell(r, column),
   }));
   const shown = ({ field, value, status }: (typeof grades)[number]) =>
-    value === null ? <span>{status}</span> : <Grade value={value} field={field} />;
+    value === null ? (
+      <span>{status}</span>
+    ) : (
+      <Grade value={value} field={field} />
+    );
   if (!grades.length) return null;
   return (
     <tr className="lg:hidden">
