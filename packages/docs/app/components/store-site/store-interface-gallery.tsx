@@ -126,6 +126,62 @@ export const visibleCaptions = new Set([
   "wiring-solidworks",
   "office-univer",
   "working-together-google-docs",
+  "audition-spectral",
+  "board-affine",
+  "butterfly-pixelmator",
+  "campground-selection-svgedit",
+  "chat-jan",
+  "curves-pixelmator-5",
+  "dash-excel",
+  "dash-genoffice",
+  "dash-libreoffice",
+  "design",
+  "design-2",
+  "designcraft-sun-clip",
+  "designcraft-text-wrap-clip",
+  "document-acrobat",
+  "drawdb-clip",
+  "edit-onlyoffice",
+  "excalidraw-clip",
+  "files-nextcloud",
+  "flowchart-graphviz",
+  "garden-town-midjourney",
+  "genoffice-dashboard",
+  "helio-main",
+  "import-appflowy",
+  "layers-pixelmator-5",
+  "library",
+  "lightcraft-grid-clip",
+  "lightcraft-light-clip",
+  "lightcraft-nightfall-clip",
+  "lightcraft-temp-clip",
+  "medieval-wall-material-maker",
+  "memos-notes",
+  "models-jan",
+  "musescore-main",
+  "owl-pixelmator-5",
+  "photocraft-black-white-clip",
+  "photocraft-blend-clip",
+  "photocraft-brush",
+  "photocraft-cutout",
+  "photocraft-hue-clip",
+  "photoshop-brush",
+  "plan",
+  "plan-dbgate",
+  "riviera-photoshop",
+  "rustyfiles-dual",
+  "rustyfiles-gallery",
+  "sheet",
+  "super-productivity",
+  "super-productivity-2",
+  "syncthing-dec23-ignore",
+  "syncthing-dec23-receive-only",
+  "syncthing-dec23-recent",
+  "syncthing-dec23-versions",
+  "twin-vent",
+  "type-pixelmator-5",
+  "typing-drawdb",
+  "zen",
 ]);
 
 export function captionBasename(src: string) {
@@ -299,14 +355,11 @@ export function InterfaceGallery({
           (name ? " text-sm" : "")
         }
       >
-        {name &&
-          (side ? (
-            <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
-              {name}
-            </span>
-          ) : (
-            <span className="sr-only">{name}</span>
-          ))}
+        {name && (
+          <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
+            {name}
+          </span>
+        )}
         {slide.caption &&
           (side || visibleCaptions.has(captionBasename(slide.src) ?? "") ? (
             <Highlights text={slide.caption} />

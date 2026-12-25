@@ -32,12 +32,12 @@ export const zed: AppGuide = {
     src: "/store-preview/guides/vs-code/d-zed-main.webp",
     width: 1600,
     height: 1000,
-    alt: "Zed with the same project open.",
+    alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
   },
   slides: [
     {
       src: "/store-preview/guides/vs-code/d-zed-main.webp",
-      alt: "Zed with the same project open.",
+      alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
       width: 1600,
       height: 1000,
     },
