@@ -145,8 +145,7 @@ it("lists the credits its pictures need under the reviews, by app", () => {
     expect(links(name)).toContain(license);
   }
   expect(text("LibreCAD")).toContain("floorplan-suite contributors");
-  // oracle-change: DBeaver's card plays a clip of an invented database, so its credit is the clip's own.
-  expect(text("DBeaver")).toContain("Recorded in DBeaver Community");
+  expect(text("DBeaver")).toContain("Postgres Professional");
   // oracle-change: Graphviz Online's card plays a clip of its own sample diagram.
   expect(text("Graphviz Online")).toContain("Eclipse Public License");
   expect(text("Immich")).toContain(

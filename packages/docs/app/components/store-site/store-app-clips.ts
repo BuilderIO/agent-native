@@ -2,7 +2,6 @@ import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   actualBudgetRegister,
   codeServerEdit,
-  dbeaverSelect,
   effectcraftIntro,
   excalidrawPlan,
   ghosttySplit,
@@ -42,7 +41,6 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Compositor with a photo of Heceta Head Lighthouse. The rectangle in the small Navigator is dragged to the right, and the view moves from the lighthouse to a red-roofed house, then back to the lighthouse.",
   },
-  dbeaver: dbeaverSelect,
   deckcraft: {
     src: "/store-preview/apps/deckcraft-clip.mp4?v=5935673234",
     poster: "/store-preview/apps/deckcraft-clip.webp?v=d690a2e8b6",

@@ -807,6 +807,10 @@ credits.set("/store-preview/mods/vscode-agent-workbench.mp4", {
   maker:
     "Agent Workbench in VS Code’s Agents window. The project is made up, and the conversation was prepared for this clip.",
 });
+credits.set("/store-preview/mods/vectorcraft-compare-gaps.mp4", {
+  prefix: "",
+  maker: "Icons by Phosphor Icons, MIT License. Arrangement by us.",
+});
 credits.set("/store-preview/apps/opendesign-clip.mp4", {
   prefix: "Hero photo: ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
@@ -2106,18 +2110,6 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/mods/excalidraw-insert-equation.mp4",
-  "/store-preview/mods/excalidraw-insert-equation-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "Excalidraw",
-    href: "https://github.com/excalidraw/excalidraw",
-    suffix:
-      " (MIT, local web build) with Insert equation mod, using an invented standard-deviation board and LaTeX formula; trimmed static pauses and added the pointer dot.",
-  });
-}
-for (const file of [
   "/store-preview/mods/openpencil-stress-test-text.mp4",
   "/store-preview/mods/openpencil-stress-test-text-result.webp",
 ]) {
@@ -2127,18 +2119,6 @@ for (const file of [
     href: "https://github.com/open-pencil/open-pencil",
     suffix:
       " (MIT, local web build) with Stress test text mod (Export sets button also visible in the Export panel), using an invented Harbor trips board; trimmed static pauses and added the pointer overlay.",
-  });
-}
-for (const file of [
-  "/store-preview/mods/vectorcraft-compare-gaps.mp4",
-  "/store-preview/mods/vectorcraft-compare-gaps-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "VectorCraft 0.25.3",
-    href: "https://github.com/storytold/vectorcraft",
-    suffix:
-      " (MIT or Apache-2.0) web edition with Compare gaps mod, using an invented six-tile sample row; trimmed static pauses and added the pointer overlay.",
   });
 }
 for (const file of [
@@ -2163,18 +2143,6 @@ for (const file of [
     href: "https://github.com/musescore/MuseScore",
     suffix:
       " (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.",
-  });
-}
-for (const file of [
-  "/store-preview/apps/dbeaver-clip.mp4",
-  "/store-preview/apps/dbeaver-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "DBeaver Community 26.3.1",
-    href: "https://github.com/dbeaver/dbeaver",
-    suffix:
-      " (Apache-2.0) querying an invented local SQLite Harbor ferries database; trimmed static pauses.",
   });
 }
 

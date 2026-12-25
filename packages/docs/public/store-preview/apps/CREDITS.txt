@@ -2746,9 +2746,3 @@ musescore-clip.webp
 musescore-clip-640.webp
 musescore-clip-960.webp
   Recorded in MuseScore Studio 4.7.8 (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.
-
-dbeaver-clip.mp4
-dbeaver-clip.webp
-dbeaver-clip-640.webp
-dbeaver-clip-960.webp
-  Recorded in DBeaver Community 26.3.1 (Apache-2.0) querying an invented local SQLite Harbor ferries database; trimmed static pauses.

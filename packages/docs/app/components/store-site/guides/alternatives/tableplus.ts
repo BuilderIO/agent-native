@@ -120,7 +120,6 @@ export const tableplusAlternatives: AlternativesGuide = {
   },
   apps: {
     dbeaver: {
-      keepsWindow: true,
       intro:
         "DBeaver Community is an open source database app you can use at work for free.",
       slides: [

@@ -400,12 +400,3 @@ export const musescorePlay: StudyClip = {
   alt: "A piano score called Harbor Prelude Study in MuseScore Studio. A blue line moves through the first bars as it plays, then playback goes back to the start.",
   caption: "The piano study is made up.",
 };
-
-export const dbeaverSelect: StudyClip = {
-  src: "/store-preview/apps/dbeaver-clip.mp4?v=2272985422",
-  poster: "/store-preview/apps/dbeaver-clip.webp?v=3b3bab0457",
-  width: 1280,
-  height: 800,
-  alt: "A query on a table of ferries in DBeaver, with its results below. Dragging down the route column selects one row after another, then the selection goes back to the first.",
-  caption: "The ferry timetable is made up.",
-};

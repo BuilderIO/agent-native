@@ -210,6 +210,11 @@ photocraft-check-fringes-result.webp
   https://www.loc.gov/item/2011630340/
   The clip is shown slightly faster than recorded.
 
+vectorcraft-compare-gaps.mp4
+vectorcraft-compare-gaps-result.webp
+  VectorCraft with Compare gaps on six trail badges. The poster is the finished result from the clip.
+  Icons by Phosphor Icons, MIT License. Arrangement by us.
+
 squoosh-limit-size.mp4
 squoosh-limit-size-result.webp
 squoosh-limit-size-result-800.webp
@@ -679,17 +684,7 @@ cadcraft-total-paths-result.webp
 cadcraft-total-paths-result-800.webp
   Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition with Total paths mod (Group circles command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.
 
-excalidraw-insert-equation.mp4
-excalidraw-insert-equation-result.webp
-excalidraw-insert-equation-result-800.webp
-  Recorded in Excalidraw (MIT, local web build) with Insert equation mod, using an invented standard-deviation board and LaTeX formula; trimmed static pauses and added the pointer dot.
-
 openpencil-stress-test-text.mp4
 openpencil-stress-test-text-result.webp
 openpencil-stress-test-text-result-800.webp
   Recorded in OpenPencil (MIT, local web build) with Stress test text mod (Export sets button also visible in the Export panel), using an invented Harbor trips board; trimmed static pauses and added the pointer overlay.
-
-vectorcraft-compare-gaps.mp4
-vectorcraft-compare-gaps-result.webp
-vectorcraft-compare-gaps-result-800.webp
-  Recorded in VectorCraft 0.25.3 (MIT or Apache-2.0) web edition with Compare gaps mod, using an invented six-tile sample row; trimmed static pauses and added the pointer overlay.
