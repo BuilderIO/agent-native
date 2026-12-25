@@ -1414,11 +1414,6 @@ for (const file of [
   });
 }
 
-/** A credit filed for one `?v=` version wins over the one for the file. */
-export const pictureCredit = (src: string) =>
-  credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));
-
-/** Whether a clip's license asks for a credit. Public domain and our own work don't. */
 for (const file of [
   "/store-preview/guides/audition/soundcraft-zoom-clip.mp4",
   "/store-preview/guides/audition/soundcraft-zoom-clip.webp",
@@ -1468,6 +1463,11 @@ for (const file of [
   });
 }
 
+/** A credit filed for one `?v=` version wins over the one for the file. */
+export const pictureCredit = (src: string) =>
+  credits.get(src) ?? credits.get(src.replace(/\?.*$/, ""));
+
+/** Whether a clip's license asks for a credit. Public domain and our own work don't. */
 export function needsCredit(src: string) {
   const credit = pictureCredit(src);
   if (!credit) return false;

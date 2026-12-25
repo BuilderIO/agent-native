@@ -276,7 +276,7 @@ export const soundcraftZoom: StudyClip = {
     "/store-preview/guides/audition/soundcraft-zoom-clip.webp?v=3f62a2b33e",
   width: 1280,
   height: 800,
-  alt: "SoundCraft 0.21.0 with the Midnight Groove session and a made-up harbor-arpeggio.wav track. Zooming in around 0:10.41 on the timeline shows the sine wave of the new track, then zooming back out returns to the wider view.",
+  alt: "SoundCraft 0.21.0 with the Midnight Groove session and a made-up harbor-arpeggio.wav track. Zooming in around 0:10.41 on the timeline shows the new track’s sound as a smooth wave, then zooming back out returns to the wider view.",
 };
 
 export const figcraftRadius: StudyClip = {
@@ -302,5 +302,5 @@ export const openpencilBadge: StudyClip = {
   poster: "/store-preview/apps/openpencil-badge-clip.webp?v=299aee0d81",
   width: 1280,
   height: 800,
-  alt: "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a grey fill that covers the orange. Undo in the Edit menu brings the orange back.",
+  alt: "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a gray fill that covers the orange. Undo in the Edit menu brings the orange back.",
 };
