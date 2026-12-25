@@ -948,7 +948,7 @@ const zhCN = {
         "在设计评论中提及 @Claude 或 @ChatGPT，让其编辑文本或布局。",
       "openpencil-remap-fonts": "更换字体，并为缺失的字重选择替代。",
       "openpencil-spacing-guides":
-        "在移动任何元素前，以像素为单位测量定价卡之间的间距。",
+        "在移动任何元素前，以像素为单位测量图形之间的间距。",
       "openpencil-stress-test-text":
         "在画框的副本上预览更长且带重音符号的标签，在翻译前发现被截断的文本。",
       "openslide-agent-mentions":

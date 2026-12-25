@@ -1037,7 +1037,7 @@ const jaJP = {
       "openpencil-remap-fonts":
         "書体を変更し、足りないウェイトの代わりを選べます。",
       "openpencil-spacing-guides":
-        "何かを動かす前に、料金カードの間隔をピクセル単位で測ります。",
+        "何かを動かす前に、図形の間隔をピクセル単位で測ります。",
       "openpencil-stress-test-text":
         "フレームのコピーで、アクセント記号付きの長めのラベルをプレビューし、翻訳前に文字切れを見つけます。",
       "openslide-agent-mentions":

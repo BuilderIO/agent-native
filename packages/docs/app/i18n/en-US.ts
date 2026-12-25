@@ -1046,7 +1046,7 @@ const enUS = {
       "openpencil-remap-fonts":
         "Change a typeface and choose replacements for missing font weights.",
       "openpencil-spacing-guides":
-        "Measure the space between pricing cards in pixels before moving anything.",
+        "Measure the space between shapes in pixels before moving anything.",
       "openpencil-stress-test-text":
         "Preview longer, accented labels on a copy of your frame to catch clipped text before translation.",
       "openslide-agent-mentions":

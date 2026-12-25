@@ -1034,7 +1034,7 @@ const koKR = {
       "openpencil-remap-fonts":
         "서체를 바꾸고 없는 글꼴 굵기를 대신할 글꼴을 선택하세요.",
       "openpencil-spacing-guides":
-        "요소를 옮기기 전에 가격 카드 사이의 간격을 픽셀 단위로 측정하세요.",
+        "요소를 옮기기 전에 도형 사이의 간격을 픽셀 단위로 측정하세요.",
       "openpencil-stress-test-text":
         "프레임 사본에서 악센트 부호가 붙은 더 긴 레이블을 미리 보고, 번역 전에 잘리는 텍스트를 찾아내세요.",
       "openslide-agent-mentions":

@@ -436,7 +436,7 @@ const siteClips: Record<string, ModClip> = {
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/mailcraft-split-inbox-result.webp?v=7b9fb1f894",
+        "/store-preview/mods/mailcraft-split-inbox-result.webp?v=0a6166b02f",
       alt: "MailCraft’s built-in sample inbox. Choosing Split inbox from the By Date menu adds two tabs, Direct with 11 messages and Lists with 2. Lists shows a bill and a bookshop’s new arrivals, then the full inbox comes back.",
     },
   },
@@ -466,7 +466,7 @@ const siteClips: Record<string, ModClip> = {
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/svgedit-merge-shades-result.webp?v=05c68b525d",
+        "/store-preview/mods/svgedit-merge-shades-result.webp?v=37ecbcf912",
       alt: "A made-up drawing in SVG-Edit with five shapes in three close blues and a red circle. Choosing Merge shades from the menu previews one blue for all five, and Merge applies it. Then undo brings back the original shades.",
     },
   },

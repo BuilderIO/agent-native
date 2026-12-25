@@ -957,7 +957,7 @@ const messages = {
         "在設計留言中標記 @Claude 或 @ChatGPT，請它編輯文字或版面。",
       "openpencil-remap-fonts": "更換字型，並為缺少的字重選擇替代。",
       "openpencil-spacing-guides":
-        "在搬動任何元素前，以像素為單位測量定價卡之間的間距。",
+        "在搬動任何元素前，以像素為單位測量圖形之間的間距。",
       "openpencil-stress-test-text":
         "在畫框的副本上預覽更長且帶重音符號的標籤，在翻譯前發現被截斷的文字。",
       "openslide-agent-mentions":

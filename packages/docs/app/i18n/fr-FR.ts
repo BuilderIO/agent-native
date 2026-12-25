@@ -1060,7 +1060,7 @@ const frFR = {
       "openpencil-remap-fonts":
         "Changez de police et choisissez des remplaçants pour les graisses manquantes.",
       "openpencil-spacing-guides":
-        "Mesurez l’espace entre les cartes tarifaires en pixels avant de déplacer quoi que ce soit.",
+        "Mesurez l’espace entre les formes en pixels avant de déplacer quoi que ce soit.",
       "openpencil-stress-test-text":
         "Prévisualisez des libellés plus longs et accentués sur une copie de votre cadre pour repérer le texte tronqué avant la traduction.",
       "openslide-agent-mentions":
