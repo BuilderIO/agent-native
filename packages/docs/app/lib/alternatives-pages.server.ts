@@ -355,7 +355,6 @@ export function buildAlternativesPages(
       const method = guideData(slug)?.method ?? report?.originalScores.standard;
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;
-      const overview = words?.overview ?? decision?.overview;
       const trial = slug ? comparisonTrial(slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
@@ -515,174 +514,6 @@ export function buildAlternativesPages(
                 ) +
                   " · " +
                   link(benchmarkIndex.title, url(benchmarkIndex.path)),
-                "",
-              ]
-            : []),
-          ...(slug && overview ? [overview, ""] : []),
-          ...(slug
-            ? [
-                ...featureReportMarkdown(slug, grid),
-                ...(tracker && names.includes(tracker.app)
-                  ? [
-                      "### Additional features",
-                      "",
-                      ...tracker.rows.map(
-                        (r) =>
-                          "- " +
-                          link(r.feature, r.originalUrl) +
-                          " · " +
-                          link(tracker.app + " · " + labels[r.status], r.url) +
-                          " · " +
-                          r.note,
-                      ),
-                      "",
-                    ]
-                  : []),
-                ...(comparison
-                  ? [
-                      "### Where they differ",
-                      "",
-                      ...(decision ? [decision.summary, ""] : []),
-                      ...comparison.rows.flatMap(([key, ...cells]) => [
-                        "**" + key + "**",
-                        "",
-                        ...cells.map(
-                          (cell, i) =>
-                            "- " + comparison.columns[i] + " · " + cell,
-                        ),
-                        "",
-                      ]),
-                    ]
-                  : []),
-                ...(reading?.perspective
-                  ? [
-                      "### " + reading.perspective.heading,
-                      "",
-                      reading.perspective.text,
-                      "",
-                      ...(reading.perspective.source
-                        ? [
-                            link(
-                              reading.perspective.source.label,
-                              reading.perspective.source.url,
-                            ),
-                            "",
-                          ]
-                        : []),
-                    ]
-                  : []),
-                ...(reading?.notes.map(
-                  (note) => "- " + link(note.label, note.url),
-                ) ?? []),
-                "",
-                ...(trial && !finding && !guideData(slug)
-                  ? [
-                      "### Sample files",
-                      "",
-                      "**" + trial.heading + "**",
-                      "",
-                      trial.instructions,
-                      "",
-                      trial.check,
-                      "",
-                      ...(trial.caption ? [trial.caption, ""] : []),
-                      ...trial.samples.map(
-                        ([label, file]) => "- " + sample(label, file),
-                      ),
-                      "",
-                    ]
-                  : []),
-              ]
-            : []),
-          ...(guide &&
-          locale !== "en-US" &&
-          localizedGrid &&
-          localizedRows.featureNames
-            ? [
-                ...featureReportMarkdown(
-                  guide.slug,
-                  localizedGrid,
-                  localizedRows.featureNames,
-                ),
-              ]
-            : []),
-          ...(guide?.slug === "tldraw" && !guideData(slug)
-            ? [
-                "## " + (slug ? "File compatibility" : diagram.test),
-                "",
-                diagram.steps,
-                "",
-                sample(diagram.original, drawings[0]),
-                sample(diagram.imported, drawings[1]),
-                "",
-                ...(!slug ? ["## " + diagram.colors, ""] : []),
-                diagram.fix,
-                palettes[0]
-                  .map((color, i) => color + " → " + palettes[1][i])
-                  .join(" · "),
-                "",
-                sample(drawings[2], drawings[2]),
-                sample(drawings[3], drawings[3]),
-                "",
-                ...(reverse ? [reverse, ""] : []),
-                ...(slug ? ["### Methodology", ""] : []),
-                diagram.method,
-                "",
-              ]
-            : []),
-          ...(switching
-            ? switchingMarkdown(switching).flatMap((part) => [part, ""])
-            : []),
-          ...(!finding && !switching && words?.compatibility
-            ? [
-                "## " + words.compatibility.heading,
-                "",
-                ...(words.compatibility.table
-                  ? [fileTableMarkdown(words.compatibility.table), ""]
-                  : []),
-                words.compatibility.body,
-                "",
-                link(
-                  words.compatibility.evidence.label,
-                  new URL(words.compatibility.evidence.href, url("/")).href,
-                ),
-                "",
-              ]
-            : []),
-          ...(finding
-            ? [
-                (switching ? "### " : "## ") + "File compatibility",
-                "",
-                finding,
-                "",
-                ...(slug === "photoshop"
-                  ? [
-                      sampleFindings.poster,
-                      sample("Photoshop", "riviera-photoshop.webp"),
-                      sample("Compositor", "riviera-compositor.webp"),
-                      link(
-                        "Poster results",
-                        evidenceUrl.replace(
-                          "/README.md",
-                          "/fieldwork/visual/template-edits.md#riviera-travel-poster",
-                        ),
-                      ),
-                      "",
-                      "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
-                      link(
-                        "Results in both Mac apps",
-                        evidence("psd-import/mac-apps"),
-                      ),
-                    ]
-                  : []),
-                "",
-              ]
-            : []),
-          ...(trial && finding
-            ? [
-                ...trial.samples.map(
-                  ([label, file]) => "- " + sample(label, file),
-                ),
                 "",
               ]
             : []),
@@ -881,6 +712,173 @@ export function buildAlternativesPages(
                   "",
                 ]),
                 dataDate("sentiment"),
+                "",
+              ]
+            : []),
+          ...(slug
+            ? [
+                ...featureReportMarkdown(slug, grid),
+                ...(tracker && names.includes(tracker.app)
+                  ? [
+                      "### Additional features",
+                      "",
+                      ...tracker.rows.map(
+                        (r) =>
+                          "- " +
+                          link(r.feature, r.originalUrl) +
+                          " · " +
+                          link(tracker.app + " · " + labels[r.status], r.url) +
+                          " · " +
+                          r.note,
+                      ),
+                      "",
+                    ]
+                  : []),
+                ...(comparison
+                  ? [
+                      "### Where they differ",
+                      "",
+                      ...(decision ? [decision.summary, ""] : []),
+                      ...comparison.rows.flatMap(([key, ...cells]) => [
+                        "**" + key + "**",
+                        "",
+                        ...cells.map(
+                          (cell, i) =>
+                            "- " + comparison.columns[i] + " · " + cell,
+                        ),
+                        "",
+                      ]),
+                    ]
+                  : []),
+                ...(reading?.perspective
+                  ? [
+                      "### " + reading.perspective.heading,
+                      "",
+                      reading.perspective.text,
+                      "",
+                      ...(reading.perspective.source
+                        ? [
+                            link(
+                              reading.perspective.source.label,
+                              reading.perspective.source.url,
+                            ),
+                            "",
+                          ]
+                        : []),
+                    ]
+                  : []),
+                ...(reading?.notes.map(
+                  (note) => "- " + link(note.label, note.url),
+                ) ?? []),
+                "",
+                ...(trial && !finding && !guideData(slug)
+                  ? [
+                      "### Sample files",
+                      "",
+                      "**" + trial.heading + "**",
+                      "",
+                      trial.instructions,
+                      "",
+                      trial.check,
+                      "",
+                      ...(trial.caption ? [trial.caption, ""] : []),
+                      ...trial.samples.map(
+                        ([label, file]) => "- " + sample(label, file),
+                      ),
+                      "",
+                    ]
+                  : []),
+              ]
+            : []),
+          ...(guide &&
+          locale !== "en-US" &&
+          localizedGrid &&
+          localizedRows.featureNames
+            ? [
+                ...featureReportMarkdown(
+                  guide.slug,
+                  localizedGrid,
+                  localizedRows.featureNames,
+                ),
+              ]
+            : []),
+          ...(guide?.slug === "tldraw" && !guideData(slug)
+            ? [
+                "## " + (slug ? "File compatibility" : diagram.test),
+                "",
+                diagram.steps,
+                "",
+                sample(diagram.original, drawings[0]),
+                sample(diagram.imported, drawings[1]),
+                "",
+                ...(!slug ? ["## " + diagram.colors, ""] : []),
+                diagram.fix,
+                palettes[0]
+                  .map((color, i) => color + " → " + palettes[1][i])
+                  .join(" · "),
+                "",
+                sample(drawings[2], drawings[2]),
+                sample(drawings[3], drawings[3]),
+                "",
+                ...(reverse ? [reverse, ""] : []),
+                ...(slug ? ["### Methodology", ""] : []),
+                diagram.method,
+                "",
+              ]
+            : []),
+          ...(switching
+            ? switchingMarkdown(switching).flatMap((part) => [part, ""])
+            : []),
+          ...(!finding && !switching && words?.compatibility
+            ? [
+                "## " + words.compatibility.heading,
+                "",
+                ...(words.compatibility.table
+                  ? [fileTableMarkdown(words.compatibility.table), ""]
+                  : []),
+                words.compatibility.body,
+                "",
+                link(
+                  words.compatibility.evidence.label,
+                  new URL(words.compatibility.evidence.href, url("/")).href,
+                ),
+                "",
+              ]
+            : []),
+          ...(finding
+            ? [
+                (switching ? "### " : "## ") + "File compatibility",
+                "",
+                finding,
+                "",
+                ...(slug === "photoshop"
+                  ? [
+                      sampleFindings.poster,
+                      sample("Photoshop", "riviera-photoshop.webp"),
+                      sample("Compositor", "riviera-compositor.webp"),
+                      link(
+                        "Poster results",
+                        evidenceUrl.replace(
+                          "/README.md",
+                          "/fieldwork/visual/template-edits.md#riviera-travel-poster",
+                        ),
+                      ),
+                      "",
+                      "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
+                      link(
+                        "Results in both Mac apps",
+                        evidence("psd-import/mac-apps"),
+                      ),
+                    ]
+                  : []),
+                "",
+              ]
+            : []),
+          ...(trial && finding
+            ? [
+                ...trial.samples.map(
+                  ([label, file]) => "- " + sample(label, file),
+                ),
                 "",
               ]
             : []),

@@ -1379,8 +1379,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const switching = english
     ? switchingFor(guide.slug, apps, sharing)
     : undefined;
-  const overview =
-    words?.overview ?? (english ? decision?.overview : undefined);
   const studies = english ? (original?.studies ?? []) : [];
   const graded = originalGrades(
     guide.name,
@@ -1520,11 +1518,14 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           }
         />
       )}
-      {overview && (
-        <p className={body + " m-0"}>
-          <Highlights text={overview} />
-        </p>
-      )}
+      <AppSections
+        guide={guide}
+        apps={apps}
+        page={page}
+        screens={screens}
+        grades={products}
+        grid={scoreGrid}
+      />
       {page.locale === "en-US" ? (
         <FeatureReport
           slug={guide.slug}
@@ -1588,14 +1589,6 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         !(page.locale === "en-US" && guideData(guide.slug)) && (
           <DiagramTrial reverse={page.reverse} />
         )}
-      <AppSections
-        guide={guide}
-        apps={apps}
-        page={page}
-        screens={screens}
-        grades={products}
-        grid={scoreGrid}
-      />
       {desktopEditors && <EditorTiming />}
       {original?.performance &&
       page.locale === "en-US" &&

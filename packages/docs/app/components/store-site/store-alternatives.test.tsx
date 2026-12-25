@@ -716,10 +716,10 @@ it.each(["capcut", "google-photos"])(
       slug === "capcut" ? "CapCut" : "Google Photos",
     );
     const table = html.indexOf('id="matrix"');
-    // oracle-change: Features come first now, then the apps with their pictures. The verdict comes after feedback.
+    // oracle-change: The apps with their pictures come first now, then Features. The verdict comes after feedback.
     const gallery = html.indexOf('id="interface"');
-    expect(table).toBeGreaterThan(firstAction);
-    expect(gallery).toBeGreaterThan(table);
+    expect(gallery).toBeGreaterThan(firstAction);
+    expect(table).toBeGreaterThan(gallery);
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
@@ -756,9 +756,9 @@ it.each(["capcut", "google-photos"])(
     for (const src of hidden) expect(above).not.toContain(src);
     const hero = bare ? firstAction : html.indexOf('src="' + heroSrc);
     expect(bare || firstAction < hero).toBe(true);
-    // oracle-change: The pictures follow the feature table.
-    expect(bare || hero > table).toBe(true);
-    expect(html.slice(table)).not.toContain("optional Zoom clicks mod");
+    // oracle-change: The pictures come before the feature table.
+    expect(bare || hero < table).toBe(true);
+    expect(html.slice(gallery)).not.toContain("optional Zoom clicks mod");
     // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
@@ -952,11 +952,21 @@ it("gives every English comparison a table and sourced questions that start clos
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
-    // oracle-change: Features lead, and User feedback stays inside each app's section after them.
+    // oracle-change: The first app follows the grades and the page navigation, with nothing in between.
+    expect(html).toMatch(
+      /<\/nav><section id="interface"[^>]*><h2 [^>]*>[^<]*<\/h2><section id="option-/,
+    );
+    // oracle-change: The apps lead, and User feedback stays inside each app's section. Features and Compatibility follow the last one.
+    expect(html.indexOf('id="matrix"')).toBeGreaterThan(
+      html.lastIndexOf(' id="option-'),
+    );
     const ids = [
-      "matrix",
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
+      "matrix",
+      ...(html.includes('id="file-compatibility"')
+        ? ["file-compatibility"]
+        : []),
       // oracle-change: The recorded workflows share one section.
       ...(html.includes('id="workflows"') ? ["workflows"] : []),
       // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
