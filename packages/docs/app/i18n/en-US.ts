@@ -225,10 +225,10 @@ const enUS = {
         alt: "A gray sample rectangle selected in FigCraft, with PNG 1x and SVG turned on in the Export Presets menu.",
       },
       "code-server-modern-workbench": {
-        task: "Ask about a loop without leaving it",
+        task: "Ask about a function without leaving it",
         workflow:
-          "Highlight lines 22–28 of route.ts and press Cmd+K, or Ctrl+K on Windows and Linux. Type your question, check the @route.ts:22-28 label, then press Return. The Agents panel opens with your question filled in, ready for you to send. Esc closes the box.",
-        alt: "A question box over a highlighted loop, labeled @route.ts:22-28, asking to guard against zero-length segments.",
+          "Highlight lines 24–27 of welcome.ts and press Cmd+K, or Ctrl+K on Windows and Linux. Type your question, check the @welcome.ts:24-27 label, then press Return. The Agents panel opens with your question filled in, ready for you to send. Esc closes the box.",
+        alt: "A question box above a highlighted function, labeled @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
         task: "Recolor one stop on a road trip flowchart",
@@ -662,10 +662,10 @@ const enUS = {
       "code-server-vertical-tabs": {
         task: "Find an open editor in a vertical tab list",
         workflow:
-          "Open the Tabs view in the sidebar and type part of a filename into Filter open tabs. Results stay grouped by editor, so two files named index.ts can be distinguished by the group they belong to. Select the entry to return to the file.",
+          "Open the Tabs view in the sidebar and type part of a filename, such as .test, into Filter open tabs. Only matching files like cart.test.ts and tax.test.ts stay in the list. Select an entry to switch to that file.",
         detailAlt:
           "The vertical Tabs sidebar groups six files by editor pane, with orbit.ts and planets.ts open side by side.",
-        alt: "A vertical list of open TypeScript files split into two editor groups beside the active file.",
+        alt: "A vertical list of open TypeScript files, filtered to cart.test.ts and tax.test.ts, beside the active file.",
       },
       "excalidraw-export-grid": {
         task: "Keep the grid when exporting a drawing",

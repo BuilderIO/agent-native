@@ -216,10 +216,10 @@ const jaJP = {
         alt: "FigCraft でグレーのサンプルの長方形が選択され、Export の Presets メニューで PNG 1x と SVG がオンになっています。",
       },
       "code-server-modern-workbench": {
-        task: "エディターを離れずにループについて質問する",
+        task: "エディターを離れずに関数について質問する",
         workflow:
-          "route.ts の 22〜28 行目を選択して Cmd+K（Windows と Linux では Ctrl+K）を押します。質問を入力し、@route.ts:22-28 のラベルを確認してから Return を押します。質問が入力された状態で Agents パネルが開くので、そのまま送信できます。Esc を押すと入力欄が閉じます。",
-        alt: "ハイライトされたループの上に質問の入力欄があり、@route.ts:22-28 のラベルが付いています。長さがゼロの線分への対策を依頼する内容です。",
+          "welcome.ts の 24〜27 行目を選択して Cmd+K（Windows と Linux では Ctrl+K）を押します。質問を入力し、@welcome.ts:24-27 のラベルを確認してから Return を押します。質問が入力された状態で Agents パネルが開くので、そのまま送信できます。Esc を押すと入力欄が閉じます。",
+        alt: "ハイライトされた関数の上に質問の入力欄があり、@welcome.ts:24-27 のラベルが付いています。",
       },
       "excalidraw-select-branch": {
         task: "ロードトリップのフローチャートで立ち寄り先の 1 つの色を変える",
@@ -651,10 +651,10 @@ const jaJP = {
       "code-server-vertical-tabs": {
         task: "縦タブ一覧で開いているエディターを見つける",
         workflow:
-          "サイドバーの Tabs ビューを開き、Filter open tabs にファイル名の一部と入力します。結果はエディターごとにまとまるので、index.ts という2ファイルを所属グループで区別できます。項目を選ぶとファイルに戻ります。",
+          "サイドバーの Tabs ビューを開き、Filter open tabs に .test などファイル名の一部を入力します。一覧には cart.test.ts や tax.test.ts など、一致するファイルだけが残ります。項目を選ぶとそのファイルに切り替わります。",
         detailAlt:
           "縦型の Tabs サイドバーでは 6 ファイルがエディターのペイン別に整理され、orbit.ts と planets.ts が左右に並んで開いています。",
-        alt: "アクティブファイルの横で2つのエディターグループに分かれた開いている TypeScript ファイルの縦一覧。",
+        alt: "アクティブファイルの横にある、開いている TypeScript ファイルの縦一覧。cart.test.ts と tax.test.ts に絞り込まれています。",
       },
       "excalidraw-export-grid": {
         task: "グリッドを残して図を書き出す",

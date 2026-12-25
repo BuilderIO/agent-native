@@ -225,10 +225,10 @@ const esES = {
         alt: "Un rectángulo gris de muestra seleccionado en FigCraft, con PNG 1x y SVG activados en el menú Presets de Export.",
       },
       "code-server-modern-workbench": {
-        task: "Pregunta por un bucle sin salir de él",
+        task: "Pregunta por una función sin salir de ella",
         workflow:
-          "Resalta las líneas 22–28 de route.ts y pulsa Cmd+K, o Ctrl+K en Windows y Linux. Escribe tu pregunta, comprueba la etiqueta @route.ts:22-28 y pulsa Return. El panel Agents se abre con tu pregunta ya escrita, lista para que la envíes. Esc cierra el cuadro.",
-        alt: "Un cuadro de preguntas sobre un bucle resaltado, con la etiqueta @route.ts:22-28, que pide protegerse contra segmentos de longitud cero.",
+          "Resalta las líneas 24–27 de welcome.ts y pulsa Cmd+K, o Ctrl+K en Windows y Linux. Escribe tu pregunta, comprueba la etiqueta @welcome.ts:24-27 y pulsa Return. El panel Agents se abre con tu pregunta ya escrita, lista para que la envíes. Esc cierra el cuadro.",
+        alt: "Un cuadro de preguntas sobre una función resaltada, con la etiqueta @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
         task: "Cambia el color de una parada en el diagrama de un viaje por carretera",
@@ -662,8 +662,8 @@ const esES = {
       "code-server-vertical-tabs": {
         task: "Encuentra un editor abierto en una lista vertical de pestañas",
         workflow:
-          "Abre la vista Tabs en la barra lateral y escribe parte de un nombre de archivo en Filter open tabs. Los resultados permanecen agrupados por editor, así que dos archivos llamados index.ts se distinguen por el grupo al que pertenecen. Selecciona la entrada para volver al archivo.",
-        alt: "Una lista vertical de archivos de TypeScript abiertos dividida en dos grupos de editor junto al archivo activo.",
+          "Abre la vista Tabs en la barra lateral y escribe parte de un nombre de archivo, como .test, en Filter open tabs. En la lista solo quedan los archivos que coinciden, como cart.test.ts y tax.test.ts. Selecciona una entrada para ir a ese archivo.",
+        alt: "Una lista vertical de archivos de TypeScript abiertos, filtrada a cart.test.ts y tax.test.ts, junto al archivo activo.",
         detailAlt:
           "La barra lateral «Tabs» agrupa seis archivos por panel del editor. Los archivos orbit.ts y planets.ts están abiertos uno junto al otro.",
       },

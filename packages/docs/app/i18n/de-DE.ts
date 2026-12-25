@@ -224,10 +224,10 @@ const deDE = {
         alt: "Ein ausgewähltes graues Beispielrechteck in FigCraft, im Menü Presets unter Export sind PNG 1x und SVG aktiviert.",
       },
       "code-server-modern-workbench": {
-        task: "Eine Frage zu einer Schleife stellen, ohne sie zu verlassen",
+        task: "Eine Frage zu einer Funktion stellen, ohne sie zu verlassen",
         workflow:
-          "Markiere die Zeilen 22–28 von route.ts und drücke Cmd+K, unter Windows und Linux Ctrl+K. Tippe deine Frage ein, prüfe die Angabe @route.ts:22-28 und drücke dann Return. Das Panel Agents öffnet sich mit deiner bereits eingetragenen Frage, die du nur noch abschicken musst. Escape schließt das Feld.",
-        alt: "Ein Fragefeld über einer markierten Schleife, beschriftet mit @route.ts:22-28, mit der Bitte, Segmente der Länge null abzufangen.",
+          "Markiere die Zeilen 24–27 von welcome.ts und drücke Cmd+K, unter Windows und Linux Ctrl+K. Tippe deine Frage ein, prüfe die Angabe @welcome.ts:24-27 und drücke dann Return. Das Panel Agents öffnet sich mit deiner bereits eingetragenen Frage, die du nur noch abschicken musst. Escape schließt das Feld.",
+        alt: "Ein Fragefeld über einer markierten Funktion, beschriftet mit @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
         task: "Eine Station in einem Roadtrip-Flussdiagramm umfärben",
@@ -661,8 +661,8 @@ const deDE = {
       "code-server-vertical-tabs": {
         task: "Einen offenen Editor in einer vertikalen Tabliste finden",
         workflow:
-          "Öffne die Tabs-Ansicht in der Seitenleiste und tippe einen Teil eines Dateinamens in Filter open tabs. Die Ergebnisse bleiben nach Editor gruppiert, sodass du zwei Dateien namens index.ts anhand ihrer Gruppe unterscheiden kannst. Wähle den Eintrag, um zur Datei zurückzukehren.",
-        alt: "Eine vertikale Liste offener TypeScript-Dateien, geteilt in zwei Editorgruppen neben der aktiven Datei.",
+          "Öffne die Tabs-Ansicht in der Seitenleiste und tippe einen Teil eines Dateinamens, etwa .test, in Filter open tabs. In der Liste bleiben nur passende Dateien wie cart.test.ts und tax.test.ts. Wähle einen Eintrag, um zu dieser Datei zu wechseln.",
+        alt: "Eine vertikale Liste offener TypeScript-Dateien, gefiltert auf cart.test.ts und tax.test.ts, neben der aktiven Datei.",
         detailAlt:
           "Die Seitenleiste „Tabs“ gruppiert sechs Dateien nach Editorbereich. orbit.ts und planets.ts sind nebeneinander geöffnet.",
       },

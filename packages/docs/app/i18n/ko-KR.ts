@@ -213,10 +213,10 @@ const koKR = {
         alt: "FigCraft에서 회색 예시 사각형이 선택되어 있고, Export의 Presets 메뉴에 PNG 1x와 SVG가 켜져 있습니다.",
       },
       "code-server-modern-workbench": {
-        task: "편집기를 벗어나지 않고 반복문에 대해 질문하기",
+        task: "편집기를 벗어나지 않고 함수에 대해 질문하기",
         workflow:
-          "route.ts의 22–28행을 선택하고 Cmd+K를 누릅니다(Windows와 Linux에서는 Ctrl+K). 질문을 입력하고 @route.ts:22-28 라벨을 확인한 뒤 Return을 누릅니다. 질문이 채워진 상태로 Agents 패널이 열리며, 바로 보낼 수 있습니다. Esc를 누르면 입력 상자가 닫힙니다.",
-        alt: "강조 표시된 반복문 위에 @route.ts:22-28 라벨이 붙은 질문 상자가 있으며, 길이가 0인 선분에 대한 방어 처리를 요청하는 내용입니다.",
+          "welcome.ts의 24–27행을 선택하고 Cmd+K를 누릅니다(Windows와 Linux에서는 Ctrl+K). 질문을 입력하고 @welcome.ts:24-27 라벨을 확인한 뒤 Return을 누릅니다. 질문이 채워진 상태로 Agents 패널이 열리며, 바로 보낼 수 있습니다. Esc를 누르면 입력 상자가 닫힙니다.",
+        alt: "강조 표시된 함수 위에 @welcome.ts:24-27 라벨이 붙은 질문 상자가 있습니다.",
       },
       "excalidraw-select-branch": {
         task: "자동차 여행 순서도에서 경유지 하나의 색 바꾸기",
@@ -648,10 +648,10 @@ const koKR = {
       "code-server-vertical-tabs": {
         task: "수직 탭 목록에서 열린 편집기 찾기",
         workflow:
-          "사이드바의 Tabs 보기를 열고 Filter open tabs에 파일 이름 일부를 입력합니다. 결과는 편집기별로 그룹화되므로 index.ts라는 두 파일을 소속 그룹으로 구분할 수 있습니다. 항목을 선택하면 파일로 돌아갑니다.",
+          "사이드바의 Tabs 보기를 열고 Filter open tabs에 .test처럼 파일 이름 일부를 입력합니다. 목록에는 cart.test.ts와 tax.test.ts처럼 일치하는 파일만 남습니다. 항목을 선택하면 해당 파일로 전환됩니다.",
         detailAlt:
           "세로형 Tabs 사이드바에 파일 6개가 편집기 창별로 묶여 있고, orbit.ts와 planets.ts가 나란히 열려 있습니다.",
-        alt: "활성 파일 옆에 편집기 그룹 두 개로 나뉜 열린 TypeScript 파일의 수직 목록.",
+        alt: "활성 파일 옆에 열린 TypeScript 파일의 수직 목록이 있으며, cart.test.ts와 tax.test.ts만 보이도록 필터링되어 있습니다.",
       },
       "excalidraw-export-grid": {
         task: "격자를 포함해 그림 내보내기",
