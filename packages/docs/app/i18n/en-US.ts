@@ -468,6 +468,16 @@ const enUS = {
           "Press Command-I to open chat. Select code and press Command-L to attach it. Press Command-E to switch between the editor and the Agents window. The project shown is made up.",
         alt: "The editor in a compact dark layout with a made-up project called tide-clock. Files are on the left, tide.ts is in the middle and an empty chat is on the right.",
       },
+      "vscode-code-move": {
+        intro:
+          "Code that moved to another file looks like a big deletion and a big addition. Watch it slide to its new place, then read only what really changed.",
+        requires:
+          "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
+        task: "Review code that moved between files",
+        workflow:
+          "Open a diff with several files and press Option-F7. The moved lines fold into a row in both files. Click a file name to go to the other end. Lines that were also edited stay visible.",
+        alt: "A VS Code comparison where a class moved to its own file. The block slides from the old file to the new one and folds into a row that says where it came from. Then the lines come back.",
+      },
       "vscode-canvas": {
         requires:
           "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.",
@@ -685,6 +695,7 @@ const enUS = {
       "jspaint-mirror-brush": "Mirror brush",
       "jspaint-tile-preview": "Tile preview",
       "deckcraft-estimate-pacing": "Estimate pacing",
+      "vscode-code-move": "Watch Code Move",
       "vscode-canvas": "Canvas",
       "deckcraft-flag-overflow": "Flag overflow",
       "wordcraft-find-repeats": "Find repeats",
@@ -797,6 +808,8 @@ const enUS = {
         "Preview seamless patterns in a live 3x3 grid while painting the center tile.",
       "deckcraft-estimate-pacing":
         "Find slides whose notes take longer to read aloud than the slide allows.",
+      "vscode-code-move":
+        "Watch moved code travel to its new file, then read only the edits.",
       "vscode-canvas": "Edit open files on cards connected by their imports.",
       "deckcraft-flag-overflow":
         "Jump to text boxes that still spill past their edges after auto-fit.",
