@@ -73,7 +73,10 @@ export function useAppShelves(discover: boolean) {
     const { picks, rows } = shelfItems(
       seed,
       group,
-      group.filter((app) => eligibleApp(app) && !featured.picks.includes(app)),
+      group.filter(
+        (app) =>
+          eligibleApp(app) && (!discover || !featured.picks.includes(app)),
+      ),
       discover,
       group.find(categoryLead),
     );
