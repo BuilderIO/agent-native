@@ -29,7 +29,7 @@ export const opencode: AppGuide = {
   choice:
     "A free, open-source Claude Code alternative with a choice of model providers",
   reason:
-    "Supports both hosted and local models, and **you can test free models on a public project before paying**.",
+    "OpenCode works with hosted and local models, and **you can test free models on a public project before paying**.",
   window: {
     src: "/store-preview/guides/claude-code/opencode-session.webp",
     width: 3200,

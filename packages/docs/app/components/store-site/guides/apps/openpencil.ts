@@ -24,7 +24,7 @@ export const openpencil: AppGuide = {
     ],
     bad: [
       "**Clients can’t click through multi-screen flows.** Screen-to-screen prototype links aren’t supported yet. Single components like menus or switches can respond in preview and slides can present, but neither replaces a clickable prototype like Figma or FigCraft.",
-      "**Complex designs can shift on save.** OpenPencil’s guide warns that text, colors and parts of components can change even when untouched.",
+      "**A design may not look right while you work on it.** All 11 Figma files we could judge looked different when we opened them in OpenPencil’s command-line tool. The copies held up better: 19 of 20 matched the original back in Figma, apart from our edit. OpenPencil’s guide still warns that text, colors and parts of components can change even when untouched.",
       "**Building a design system takes extra work.** You can’t search and replace text across a design or create new text and color styles. Shared Figma libraries don’t connect either.",
     ],
   },
@@ -32,7 +32,7 @@ export const openpencil: AppGuide = {
   choice:
     "A free, open-source Figma alternative for reviewing and editing Figma files",
   reason:
-    "OpenPencil edits local Figma files directly with no conversion step (use Save As to protect originals) and supports optional bring-your-own AI models.",
+    "OpenPencil is handy when someone sends you a Figma file to check or tweak. Keep the original, because a design can look different in OpenPencil. You’ll still want Figma for clickable prototypes and shared libraries.",
   slides: [
     clipSlide(openpencilBadge),
     {
