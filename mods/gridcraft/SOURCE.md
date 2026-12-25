@@ -18,6 +18,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
 - Base patches:
   - `001-total-row-refuse-occupied.patch`
   - `002-hidden-unsaved-workbook-notice.patch`
+  - `003-web-save-clear-dirty-and-title.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -69,3 +70,22 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   hidden unsaved workbooks (singular and plural sentences), long filenames in
   narrow panes, untouched blank workbooks, coexistence with open-time warnings,
   dismissal, and quit checks.
+
+## What `003-web-save-clear-dirty-and-title.patch` changes
+
+- Clears the unsaved-changes dot and updates the displayed title in the web
+  build only after a Save or Save As actually completes (reported by Desktop's
+  `agentNative.download` completion event or by `showSaveFilePicker`), and only
+  when the workbook is still the exact snapshot that was saved
+  (`Arc::ptr_eq`).
+- Uses the same full-fidelity format rule as native `file.save`
+  (`FileKind::Xlsx | FileKind::Json`): exports and copies (`CSV`, `HTML`,
+  `PDF`) never clear the dirty flag or change the title.
+- Ignores cancelled or interrupted downloads and rejects any saved name
+  containing path separators or control characters. When an older host reports
+  completion without a file name, clears the dirty dot while keeping the
+  existing title.
+- Leaves host mode (`?host=parent` / `data-host="page"`) unchanged.
+- Includes unit tests covering completed saves with and without a chosen file
+  name, edits made while the save dialog is open, exports, rejected path-like
+  names, and saves completing after switching to another workbook.
