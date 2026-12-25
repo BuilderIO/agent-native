@@ -2421,6 +2421,10 @@
         "english": "Open RAW photos from your camera",
         "name": "Abrir fotos RAW de tu cámara"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "Importar fotos de una carpeta o tarjeta de memoria"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "Iluminar u oscurecer una zona a mano"
@@ -2448,6 +2452,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "Álbumes y álbumes inteligentes"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "Encontrar fotos por fecha o palabra clave"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
@@ -7463,6 +7471,10 @@
         "english": "Open RAW photos from your camera",
         "name": "Ouvrir des photos RAW de votre appareil"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "Importer des photos d’un dossier ou d’une carte mémoire"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "Éclaircir ou assombrir une zone à la main"
@@ -7490,6 +7502,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "Albums et albums intelligents"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "Retrouver des photos par date ou mot-clé"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
@@ -12565,6 +12581,10 @@
         "english": "Open RAW photos from your camera",
         "name": "RAW-Fotos Ihrer Kamera öffnen"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "Fotos aus einem Ordner oder von einer Speicherkarte importieren"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "Einen Bereich von Hand aufhellen/abdunkeln"
@@ -12592,6 +12612,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "Alben und Smart-Alben"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "Fotos nach Datum oder Stichwort finden"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
@@ -17663,6 +17687,10 @@
         "english": "Open RAW photos from your camera",
         "name": "Abrir fotos RAW da sua câmera"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "Importar fotos de uma pasta ou cartão de memória"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "Clarear ou escurecer uma área à mão"
@@ -17690,6 +17718,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "Álbuns e álbuns inteligentes"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "Encontrar fotos por data ou palavra-chave"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
@@ -22701,6 +22733,10 @@
         "english": "Open RAW photos from your camera",
         "name": "打开相机 RAW 照片"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "从文件夹或存储卡导入照片"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "手动提亮或压暗局部"
@@ -22728,6 +22764,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "相册和智能相册"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "按日期或关键字查找照片"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
@@ -27787,6 +27827,10 @@
         "english": "Open RAW photos from your camera",
         "name": "開啟相機 RAW 照片"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "從資料夾或記憶卡匯入照片"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "手動調整單一區域的明暗"
@@ -27814,6 +27858,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "相簿與智慧型相簿"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "依日期或關鍵字尋找照片"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
@@ -32817,6 +32865,10 @@
         "english": "Open RAW photos from your camera",
         "name": "カメラのRAW写真を開く"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "フォルダーやメモリーカードから写真を読み込む"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "一部の領域を手動で明るく/暗く"
@@ -32844,6 +32896,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "アルバムとスマートアルバム"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "日付やキーワードで写真を検索"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
@@ -37855,6 +37911,10 @@
         "english": "Open RAW photos from your camera",
         "name": "카메라 RAW 사진 열기"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "폴더나 메모리 카드에서 사진 가져오기"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "한 영역을 손으로 밝히거나 어둡게 하기"
@@ -37882,6 +37942,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "앨범과 스마트 앨범"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "날짜나 키워드로 사진 찾기"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
@@ -42897,6 +42961,10 @@
         "english": "Open RAW photos from your camera",
         "name": "अपने कैमरे से RAW फ़ोटो खोलना"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "फ़ोल्डर या मेमोरी कार्ड से फ़ोटो इंपोर्ट करना"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "हाथ से एक क्षेत्र उजला या गहरा करना"
@@ -42924,6 +42992,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "एल्बम और स्मार्ट एल्बम"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "तारीख या कीवर्ड से फ़ोटो खोजना"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
@@ -47999,6 +48071,10 @@
         "english": "Open RAW photos from your camera",
         "name": "فتح صور RAW من الكاميرا الخاصة بك"
       },
+      "import-photos": {
+        "english": "Import photos from a folder or memory card",
+        "name": "استيراد الصور من مجلد أو بطاقة ذاكرة"
+      },
       "hand-drawn-masks": {
         "english": "Brighten or darken one area by hand",
         "name": "تفتيح منطقة واحدة أو تغميقها يدويًا"
@@ -48026,6 +48102,10 @@
       "albums": {
         "english": "Albums and smart albums",
         "name": "الألبومات والألبومات الذكية"
+      },
+      "find-by-date-or-keyword": {
+        "english": "Find photos by date or keyword",
+        "name": "العثور على الصور حسب التاريخ أو الكلمة المفتاحية"
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
