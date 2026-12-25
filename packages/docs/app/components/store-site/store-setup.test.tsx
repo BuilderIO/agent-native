@@ -388,11 +388,12 @@ it.each([
 
 it("gives every released mod the way into Desktop that fits it", () => {
   vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+  const terminal: string[] = [];
   const kinds: Record<string, string[]> = {
     mod: [],
     app: [],
     search: [],
-    terminal: [],
+    terminal,
     none: [],
   };
   for (const mod of mods.filter(isReleasedMod)) {
@@ -422,11 +423,26 @@ it("gives every released mod the way into Desktop that fits it", () => {
     (kinds[kind] ??= []).push(mod.id);
     cleanup();
   }
+  // oracle-change: named by app, so a new VS Code mod needs no new count here.
+  expect(terminal.sort()).toEqual(
+    [
+      ...mods
+        .filter((mod) => mod.app === "vscode" && isReleasedMod(mod))
+        .map((mod) => mod.id),
+      "ghostty-tag-agent",
+    ].sort(),
+  );
   expect(
     Object.fromEntries(
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
-  ).toEqual({ mod: 158, app: 27, search: 6, terminal: 4, none: 4 });
+  ).toEqual({
+    mod: 158,
+    app: 27,
+    search: 6,
+    terminal: terminal.length,
+    none: 4,
+  });
 });
 
 it("puts the terminal icon before a right-aligned Get and after a left-aligned one", () => {
