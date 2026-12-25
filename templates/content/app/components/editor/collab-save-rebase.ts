@@ -1,79 +1,34 @@
-import {
-  bodyHoldsChanges,
-  changedBlocksBetween,
-  liveHoldsServerMergedChanges,
-  mergeDocumentBodyIntents,
-} from "@shared/document-intent-merge";
+import { liveHoldsServerMergedChanges } from "@shared/document-intent-merge";
 import { canonicalizeNfm, docToNfm, nfmToDoc } from "@shared/nfm";
 
 export type RebaseDivergedPeerEditResult =
   | { status: "rebased"; content: string }
   | { status: "conflict" };
 
-function selectRebaseBase(
-  knownBase: string,
-  localOrigin: string,
-  candidate: string,
-  freshContent: string,
-): string {
-  if (freshContent === localOrigin) return localOrigin;
-  if (freshContent === knownBase) return knownBase;
-  const knownBlocks = nfmToDoc(knownBase).content;
-  const originBlocks = nfmToDoc(localOrigin).content;
-  const candidateBlocks = nfmToDoc(candidate).content;
-  const freshBlocks = nfmToDoc(freshContent).content;
-  if (
-    knownBlocks.length === originBlocks.length &&
-    knownBlocks.length === candidateBlocks.length &&
-    knownBlocks.length === freshBlocks.length &&
-    knownBlocks.length > 0
-  ) {
-    const selected = knownBlocks.map((knownBlock, index) => {
-      const originBlock = originBlocks[index];
-      const candidateBlock = candidateBlocks[index];
-      const freshBlock = freshBlocks[index];
-      const knownText = docToNfm({ type: "doc", content: [knownBlock] });
-      const originText = docToNfm({ type: "doc", content: [originBlock] });
-      const candidateText = docToNfm({
-        type: "doc",
-        content: [candidateBlock],
-      });
-      const freshText = docToNfm({ type: "doc", content: [freshBlock] });
-      // If this tab's local edit did not touch this block at all, keep
-      // `originBlock` as the rebase base so `mergeDocumentBodyIntents` emits
-      // zero incoming hunks on this block and preserves `freshBlock` untouched.
-      if (candidateText === originText) {
-        return originBlock;
-      }
-      if (
-        originText === knownText ||
-        freshText === originText ||
-        bodyHoldsChanges(knownText, freshText, originText)
-      ) {
-        return originBlock;
-      }
-      return knownBlock;
-    });
-    const combined = docToNfm({ type: "doc", content: selected });
-    if (nfmToDoc(combined).content.length === knownBlocks.length) {
-      return combined;
-    }
+function onlyInsertsText(before: string, after: string): boolean {
+  if (after.length < before.length) return false;
+  let kept = 0;
+  for (let at = 0; at < after.length && kept < before.length; at += 1) {
+    if (after[at] === before[kept]) kept += 1;
   }
-  return bodyHoldsChanges(knownBase, freshContent, localOrigin)
-    ? localOrigin
-    : knownBase;
+  return kept === before.length;
 }
 
 /**
- * Rebases a local edit authored on top of a live peer Yjs snapshot
- * (`localOrigin`) onto the server's latest fetched document (`freshContent`)
- * without any waiting timers.
+ * Checks whether a local edit authored on top of a live peer Yjs snapshot
+ * (`localOrigin`) can be sent directly against the server's latest fetched
+ * document (`freshContent`) without fabricating a synthetic merged body.
  *
- * When SQL has not moved past `knownBase` (or on any block where SQL still
- * equals `knownBase`), the difference between `freshContent` and `localOrigin`
- * is an unsaved live peer edit — never a competing server insertion. The
- * returned text is guaranteed to hold the local user's typed change from
- * `localOrigin` to `candidate`.
+ * Only two cases are exact and lossless:
+ * 1. `freshContent === localOrigin`: the peer's Yjs edit already landed on SQL
+ *    with no unseen external changes.
+ * 2. `freshContent === knownBase` (or `freshRevision === knownBaseRevision`):
+ *    SQL has not moved past `knownBase`, so any difference from `localOrigin`
+ *    is strictly an unsaved live peer edit, not a competing server write.
+ *
+ * In every other case (an unseen agent or third writer changed SQL), returns
+ * `conflict` so the caller falls through to the standard server-side merge on
+ * `knownBase` (identical to live/main, never fabricating a client merge).
  */
 export function rebaseDivergedPeerEdit(args: {
   knownBase: string;
@@ -82,9 +37,6 @@ export function rebaseDivergedPeerEdit(args: {
   candidate: string;
   freshContent: string;
   freshRevision?: string | undefined;
-  writerId: string;
-  operationId: string;
-  generation: number;
 }): RebaseDivergedPeerEditResult {
   const {
     knownBase,
@@ -93,15 +45,8 @@ export function rebaseDivergedPeerEdit(args: {
     candidate,
     freshContent,
     freshRevision,
-    writerId,
-    operationId,
-    generation,
   } = args;
 
-  // SQL has not moved since before the peer's Yjs edit, or already matches
-  // the peer's Yjs snapshot exactly: send the live candidate directly on top
-  // of `freshContent` instead of misreading an unsaved deletion as a server
-  // insertion.
   if (
     freshContent === localOrigin ||
     freshContent === knownBase ||
@@ -112,144 +57,81 @@ export function rebaseDivergedPeerEdit(args: {
     return { status: "rebased", content: candidate };
   }
 
-  const rebaseBase = selectRebaseBase(
-    knownBase,
-    localOrigin,
-    candidate,
-    freshContent,
-  );
-  if (freshContent === rebaseBase) {
-    return { status: "rebased", content: candidate };
-  }
-
-  const merged = mergeDocumentBodyIntents({
-    authoredBaseContent: rebaseBase,
-    authoredCandidateContent: candidate,
-    currentContent: freshContent,
-    currentRevision: 1,
-    incoming: {
-      writerId,
-      operationId,
-      authoredBaseRevision: 0,
-      generation,
-    },
-    priorIntents: [
-      {
-        writerId: "peer:sync",
-        operationId: "peer:sync:1",
-        authoredBaseRevision: 0,
-        committedRevision: 1,
-        affectedBlockIndexes: changedBlocksBetween(rebaseBase, freshContent),
-        canonicalChanged: true,
-      },
-    ],
-  });
-
-  if (merged.status !== "resolved" || merged.displaced) {
-    return { status: "conflict" };
-  }
-
-  // Never accept a rebased text that drops the user's own change from
-  // `localOrigin` to `candidate` (e.g. if `heldInsertion` picked an older
-  // longer word over what the user actually typed).
-  if (
-    merged.content !== candidate &&
-    !bodyHoldsChanges(localOrigin, merged.content, candidate)
-  ) {
-    return { status: "conflict" };
-  }
-
-  return { status: "rebased", content: merged.content };
+  return { status: "conflict" };
 }
-
-export type FollowUpConvergedContent = {
-  /** Content to save on top of the fresh server revision. */
-  content: string;
-  /**
-   * True when `content` matches `liveContent` (no unseen external/agent edit
-   * remains outside the editor, so the authored base may advance to the fresh
-   * server revision). False when another block in `savedContent` carried an
-   * unseen agent edit that was preserved in `content` and must stay protected.
-   */
-  liveHoldsAllSavedChanges: boolean;
-};
 
 /**
- * Computes a safe follow-up save right after a save is answered with
- * `savedContent` while the connected tabs' live text (`liveContent`) differs
- * from `savedContent`.
+ * Whether, right after a confirmed save is answered with `savedContent`, the
+ * tab's real current live Yjs text (`liveContent`) differs from `savedContent`
+ * AND can be safely saved once more on top of the confirmed revision:
  *
- * Block-by-block:
- * - On any block where `live` already holds every change the server merged
- *   into `sentContent -> savedContent`, take `live`'s block (repairing e.g.
- *   a stale delayed deletion that merged over a peer's retype).
- * - On any block where `live` did not change from `sentContent` or where
- *   `savedContent` holds an unseen external/agent change, keep `savedContent`'s
- *   block untouched so an unseen agent edit is never overwritten.
+ * 1. Whole-document `liveHoldsServerMergedChanges(sent, live, saved)` must hold
+ *    (so no unseen agent edit, replacement, or deletion is ever overwritten).
+ * 2. Block count must be identical and every differing block must be a pure
+ *    insertion on top of `saved[i]` (e.g. a peer's retyped word `"red!" ->
+ *    "red fox!"` or `"Delta W" -> "Delta fox W"`) OR, when `sent[i] ===
+ *    saved[i]` (zero server merges on that block), a pure deletion (e.g. a
+ *    peer's Backspace `"A3xq" -> "A3x"`). Reordered, swapped, added, or
+ *    deleted blocks never trigger a follow-up save.
  */
-export function buildFollowUpConvergedContent(args: {
-  sentContent: string | undefined;
-  savedContent: string;
-  liveContent: string | null;
-}): FollowUpConvergedContent | null {
-  const { sentContent, savedContent, liveContent } = args;
-  if (sentContent === undefined || liveContent === null) return null;
-  if (liveContent === savedContent) return null;
-  if (canonicalizeNfm(liveContent) === canonicalizeNfm(savedContent)) {
-    return null;
-  }
-  if (liveHoldsServerMergedChanges(sentContent, liveContent, savedContent)) {
-    return { content: liveContent, liveHoldsAllSavedChanges: true };
-  }
-
-  const sentBlocks = nfmToDoc(sentContent).content;
-  const savedBlocks = nfmToDoc(savedContent).content;
-  const liveBlocks = nfmToDoc(liveContent).content;
-  if (
-    sentBlocks.length === 0 ||
-    sentBlocks.length !== savedBlocks.length ||
-    sentBlocks.length !== liveBlocks.length
-  ) {
-    return null;
-  }
-
-  let repairedCount = 0;
-  let unseenExternalCount = 0;
-  const combinedBlocks = savedBlocks.map((savedBlock, index) => {
-    const sentBlock = sentBlocks[index];
-    const liveBlock = liveBlocks[index];
-    const sentText = docToNfm({ type: "doc", content: [sentBlock] });
-    const savedText = docToNfm({ type: "doc", content: [savedBlock] });
-    const liveText = docToNfm({ type: "doc", content: [liveBlock] });
-    if (liveText === savedText) return savedBlock;
-    if (liveText === sentText) {
-      unseenExternalCount += 1;
-      return savedBlock;
-    }
-    if (liveHoldsServerMergedChanges(sentText, liveText, savedText)) {
-      repairedCount += 1;
-      return liveBlock;
-    }
-    unseenExternalCount += 1;
-    return savedBlock;
-  });
-
-  if (repairedCount === 0) return null;
-  const combined = docToNfm({ type: "doc", content: combinedBlocks });
-  if (canonicalizeNfm(combined) === canonicalizeNfm(savedContent)) {
-    return null;
-  }
-  return {
-    content: combined,
-    liveHoldsAllSavedChanges: unseenExternalCount === 0,
-  };
-}
-
 export function shouldSaveConvergedLiveAfterSave(args: {
+  authoredBaseContent?: string | undefined;
   sentContent: string | undefined;
   savedContent: string;
   liveContent: string | null;
 }): boolean {
-  const followUp = buildFollowUpConvergedContent(args);
-  return followUp !== null && followUp.liveHoldsAllSavedChanges;
+  const { authoredBaseContent, sentContent, savedContent, liveContent } = args;
+  if (sentContent === undefined || liveContent === null) return false;
+  if (liveContent === savedContent) return false;
+  if (canonicalizeNfm(liveContent) === canonicalizeNfm(savedContent)) {
+    return false;
+  }
+  if (!liveHoldsServerMergedChanges(sentContent, liveContent, savedContent)) {
+    return false;
+  }
+  const sentBlocks = nfmToDoc(sentContent).content;
+  const savedBlocks = nfmToDoc(savedContent).content;
+  const liveBlocks = nfmToDoc(liveContent).content;
+  const baseBlocks =
+    authoredBaseContent !== undefined
+      ? nfmToDoc(authoredBaseContent).content
+      : null;
+  if (
+    sentBlocks.length === 0 ||
+    sentBlocks.length !== savedBlocks.length ||
+    sentBlocks.length !== liveBlocks.length ||
+    (baseBlocks !== null && baseBlocks.length !== savedBlocks.length)
+  ) {
+    return false;
+  }
+  let touchesOwnEditedBlock = false;
+  for (let i = 0; i < savedBlocks.length; i += 1) {
+    const sentBlock = sentBlocks[i];
+    const savedBlock = savedBlocks[i];
+    const liveBlock = liveBlocks[i];
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- guard:compiler-strictness enables noUncheckedIndexedAccess
+    if (!sentBlock || !savedBlock || !liveBlock) return false;
+    const sentText = docToNfm({ type: "doc", content: [sentBlock] });
+    const savedText = docToNfm({ type: "doc", content: [savedBlock] });
+    const liveText = docToNfm({ type: "doc", content: [liveBlock] });
+    if (liveText === savedText) continue;
+    const isPureInsertOverSaved = onlyInsertsText(savedText, liveText);
+    const isPureDeleteFromUnmergedSent =
+      sentText === savedText && onlyInsertsText(liveText, savedText);
+    if (!isPureInsertOverSaved && !isPureDeleteFromUnmergedSent) {
+      return false;
+    }
+    if (baseBlocks !== null) {
+      const baseBlock = baseBlocks[i];
+      // oxlint-disable-next-line typescript/no-unnecessary-condition -- guard:compiler-strictness enables noUncheckedIndexedAccess
+      if (!baseBlock) return false;
+      const baseText = docToNfm({ type: "doc", content: [baseBlock] });
+      if (sentText !== baseText) {
+        touchesOwnEditedBlock = true;
+      }
+    } else {
+      touchesOwnEditedBlock = true;
+    }
+  }
+  return touchesOwnEditedBlock;
 }

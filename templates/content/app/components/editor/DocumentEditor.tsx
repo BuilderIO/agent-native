@@ -5827,7 +5827,9 @@ function PageEditorSessionBody({
             freshDoc = fetched;
           }
         } catch {
-          return { contentPersisted: false };
+          // If the pre-save read fails, fall through to the normal save path
+          // on `effectiveContentBase` (same behavior as live/main).
+          freshDoc = undefined;
         }
         if (freshDoc?.revision) {
           const rebased = applyPeerRebaseOnFreshDoc({
@@ -5843,59 +5845,62 @@ function PageEditorSessionBody({
             operationId: `local:${editorEditGeneration}`,
             generation: editorEditGeneration,
           });
-          if (rebased.status !== "rebased") {
-            return { contentPersisted: false };
+          if (rebased.status === "rebased") {
+            effectiveContent = rebased.effectiveContent;
+            updates.content = rebased.effectiveContent;
+            effectiveContentBase = rebased.effectiveContentBase;
+            const mintedAttemptId = crypto.randomUUID();
+            const rebasedIntent: AuthoredContentIntent = {
+              editGeneration: editorEditGeneration,
+              baseRevision: freshDoc.revision,
+              baseContent: freshDoc.content,
+              candidateContent: rebased.effectiveContent,
+            };
+            const nextEquivalentAttemptIds = options.saveAttemptId
+              ? [
+                  options.saveAttemptId,
+                  ...(options.equivalentSaveAttemptIds ?? []),
+                ]
+              : options.equivalentSaveAttemptIds;
+            options = {
+              ...options,
+              contentBase: effectiveContentBase,
+              authoredContentIntent: rebasedIntent,
+              editorSnapshotContent: rebased.editorSnapshotContent,
+              ...(rebased.preRebaseAuthoredBase
+                ? { preRebaseAuthoredBase: rebased.preRebaseAuthoredBase }
+                : {}),
+              saveAttemptId: mintedAttemptId,
+              ...(nextEquivalentAttemptIds !== undefined
+                ? { equivalentSaveAttemptIds: nextEquivalentAttemptIds }
+                : {}),
+            };
+            if (
+              contentEditVersionRef.current === contentEditVersion &&
+              contentObservationEpochRef.current === contentObservationEpoch &&
+              editorEditGenerationRef.current === editorEditGeneration &&
+              rebased.shouldUpdateJournal
+            ) {
+              journalCurrentDraft(
+                title,
+                rebased.effectiveContent,
+                editorEditGeneration,
+                {
+                  saveAttemptId: mintedAttemptId,
+                  ...(nextEquivalentAttemptIds !== undefined
+                    ? { equivalentSaveAttemptIds: nextEquivalentAttemptIds }
+                    : {}),
+                  contentBase: effectiveContentBase,
+                  titleBase:
+                    options.titleBase ?? lastSavedTitleRef.current.title,
+                  authoredContentIntent: rebasedIntent,
+                },
+              );
+            }
           }
-          effectiveContent = rebased.effectiveContent;
-          updates.content = rebased.effectiveContent;
-          effectiveContentBase = rebased.effectiveContentBase;
-          const mintedAttemptId = crypto.randomUUID();
-          const rebasedIntent: AuthoredContentIntent = {
-            editGeneration: editorEditGeneration,
-            baseRevision: freshDoc.revision,
-            baseContent: freshDoc.content,
-            candidateContent: rebased.effectiveContent,
-          };
-          const nextEquivalentAttemptIds = options.saveAttemptId
-            ? [
-                options.saveAttemptId,
-                ...(options.equivalentSaveAttemptIds ?? []),
-              ]
-            : options.equivalentSaveAttemptIds;
-          options = {
-            ...options,
-            contentBase: effectiveContentBase,
-            authoredContentIntent: rebasedIntent,
-            editorSnapshotContent: rebased.editorSnapshotContent,
-            ...(rebased.preRebaseAuthoredBase
-              ? { preRebaseAuthoredBase: rebased.preRebaseAuthoredBase }
-              : {}),
-            saveAttemptId: mintedAttemptId,
-            ...(nextEquivalentAttemptIds !== undefined
-              ? { equivalentSaveAttemptIds: nextEquivalentAttemptIds }
-              : {}),
-          };
-          if (
-            contentEditVersionRef.current === contentEditVersion &&
-            contentObservationEpochRef.current === contentObservationEpoch &&
-            editorEditGenerationRef.current === editorEditGeneration &&
-            rebased.shouldUpdateJournal
-          ) {
-            journalCurrentDraft(
-              title,
-              rebased.effectiveContent,
-              editorEditGeneration,
-              {
-                saveAttemptId: mintedAttemptId,
-                ...(nextEquivalentAttemptIds !== undefined
-                  ? { equivalentSaveAttemptIds: nextEquivalentAttemptIds }
-                  : {}),
-                contentBase: effectiveContentBase,
-                titleBase: options.titleBase ?? lastSavedTitleRef.current.title,
-                authoredContentIntent: rebasedIntent,
-              },
-            );
-          }
+          // If rebase reports a conflict (e.g. structural change + concurrent
+          // agent edit), fall through to the normal save path so the server's
+          // standard preservation/displacement flow handles it cleanly.
         }
       }
 
@@ -6208,11 +6213,8 @@ function PageEditorSessionBody({
           authoredOn: settlement.baseTrackerAction.authoredOn,
         });
       }
-      if (settlement.followUpAction.kind !== "none") {
+      if (settlement.followUpAction.kind === "live") {
         const action = settlement.followUpAction;
-        const heldAuthoredBase = authoredContentBaseRef.current.base(
-          lastSavedContentRef.current,
-        );
         lastFollowUpConvergenceRef.current = {
           revision: action.revision,
           live: action.content,
@@ -6230,46 +6232,15 @@ function PageEditorSessionBody({
           ) {
             return;
           }
-          if (action.kind === "live") {
-            const latestLive = liveMarkdownRef.current;
-            if (
-              latestLive === null ||
-              canonicalizeNfm(latestLive) ===
-                canonicalizeNfm(lastSavedContentRef.current.content)
-            ) {
-              return;
-            }
-            saveLiveContentRef.current(latestLive);
+          const latestLive = liveMarkdownRef.current;
+          if (
+            latestLive === null ||
+            canonicalizeNfm(latestLive) ===
+              canonicalizeNfm(lastSavedContentRef.current.content)
+          ) {
             return;
           }
-          if (lastSavedContentRef.current.revision !== action.revision) {
-            return;
-          }
-          editorEditGenerationRef.current += 1;
-          const nextGen = editorEditGenerationRef.current;
-          void queueDocumentSave(localTitleRef.current, action.content, {
-            historySessionId: historySessionRef.current.activity(documentId),
-            ...(editorSessionIdRef.current
-              ? { editorSessionId: editorSessionIdRef.current }
-              : {}),
-            contentEditVersion: contentEditVersionRef.current,
-            editGeneration: nextGen,
-            contentBase: {
-              content: action.savedContent,
-              updatedAt: action.updatedAt,
-              revision: action.revision,
-            },
-            authoredContentIntent: {
-              editGeneration: nextGen,
-              baseRevision: action.revision,
-              baseContent: action.savedContent,
-              candidateContent: action.content,
-            },
-            editorSnapshotContent:
-              liveMarkdownRef.current ?? currentLive ?? action.content,
-            preRebaseAuthoredBase: heldAuthoredBase,
-            saveAttemptId: crypto.randomUUID(),
-          });
+          saveLiveContentRef.current(latestLive);
         });
       }
       if (typedWordsMissing) {

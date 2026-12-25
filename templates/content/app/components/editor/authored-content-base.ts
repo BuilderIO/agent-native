@@ -73,11 +73,19 @@ export function createAuthoredContentBase() {
     /** A newer SQL snapshot is not an authored base until the editor holds it. */
     adopted(saved: AuthoredContentBase, authoredOn: AuthoredContentBase) {
       if (!saved.revision) return;
+      const effectiveAuthoredOn =
+        unheld !== null &&
+        authoredOn.revision !== undefined &&
+        unheld.revision === authoredOn.revision
+          ? unheld.base
+          : authoredOn;
       const shown = editorContent === null ? seen : [...seen, editorContent];
-      acknowledged = { saved, base: authoredOn };
-      unheld = shown.some((content) => holds(content, saved, authoredOn))
+      acknowledged = { saved, base: effectiveAuthoredOn };
+      unheld = shown.some((content) =>
+        holds(content, saved, effectiveAuthoredOn),
+      )
         ? null
-        : { revision: saved.revision, base: authoredOn };
+        : { revision: saved.revision, base: effectiveAuthoredOn };
     },
     /** The editor reported its text after an edit here. */
     edited(content: string) {

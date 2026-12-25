@@ -6,8 +6,8 @@ import {
 
 import type { AuthoredContentBase } from "./authored-content-base";
 import {
-  buildFollowUpConvergedContent,
   rebaseDivergedPeerEdit,
+  shouldSaveConvergedLiveAfterSave,
 } from "./collab-save-rebase";
 
 export type SavedContentWatermark = {
@@ -59,14 +59,7 @@ export type ConfirmedSaveSettlement = {
       };
   followUpAction:
     | { kind: "none" }
-    | { kind: "live"; revision: string; content: string }
-    | {
-        kind: "rebuilt";
-        revision: string;
-        savedContent: string;
-        updatedAt: string;
-        content: string;
-      };
+    | { kind: "live"; revision: string; content: string };
 };
 
 export type ConvergedRemoteSaveDecision =
@@ -80,18 +73,25 @@ export type ConvergedRemoteSaveDecision =
 
 /**
  * Decides the `editorSnapshotContent` recorded on save options when
- * `saveDocumentImmediately` starts.
+ * `saveDocumentImmediately` starts. Always preserves an explicit caller
+ * snapshot (the text the editor actually holds) rather than overwriting it
+ * with a rebased or merged payload.
  */
 export function resolveEditorSnapshotContentForSave(
   sentContent: string,
-  _callerSnapshotContent?: string,
+  callerSnapshotContent?: string,
 ): string {
-  return sentContent;
+  return callerSnapshotContent ?? sentContent;
 }
 
 /**
  * Decides whether a save authored on top of a remote Yjs peer snapshot should
  * fetch `get-document` and run `rebaseDivergedPeerEdit`.
+ *
+ * When `authoredContentBase` is currently holding an older base because the
+ * editor has not yet received an external/agent edit in `effectiveContentBase`,
+ * skip peer rebase so the save proceeds directly on the held authored base and
+ * never bypasses or deletes the unseen external edit.
  */
 export function shouldAttemptPeerRebase(args: {
   hasContentUpdate: boolean;
@@ -101,13 +101,20 @@ export function shouldAttemptPeerRebase(args: {
   effectiveContentBase: SavedContentWatermark;
   currentAuthoredBase: AuthoredContentBase;
 }): boolean {
-  return (
-    args.hasContentUpdate &&
-    !args.isLinkedLocalSourceDocument &&
-    !args.isLocalFileDocument &&
-    args.authoredLocalOrigin !== undefined &&
-    args.authoredLocalOrigin !== args.effectiveContentBase.content
-  );
+  if (
+    !args.hasContentUpdate ||
+    args.isLinkedLocalSourceDocument ||
+    args.isLocalFileDocument ||
+    args.authoredLocalOrigin === undefined ||
+    args.authoredLocalOrigin === args.effectiveContentBase.content
+  ) {
+    return false;
+  }
+  const hasHeldExternalBase =
+    args.effectiveContentBase.revision !== undefined &&
+    args.currentAuthoredBase.revision !== undefined &&
+    args.currentAuthoredBase.revision !== args.effectiveContentBase.revision;
+  return !hasHeldExternalBase;
 }
 
 /**
@@ -133,9 +140,6 @@ export function applyPeerRebaseOnFreshDoc(args: {
     candidate: args.content,
     freshContent: args.freshDoc.content,
     freshRevision: args.freshDoc.revision,
-    writerId: args.writerId,
-    operationId: args.operationId,
-    generation: args.generation,
   });
   if (rebased.status !== "rebased") {
     return { status: "conflict" };
@@ -170,19 +174,26 @@ export function applyPeerRebaseOnFreshDoc(args: {
 
 /**
  * Chooses the `authoredOn` base passed to `authoredContentBase.adopted(...)`
- * when a poll or converged-save fetch brings a newer server revision.
+ * when a poll or converged-save fetch brings a newer server revision. Always
+ * keeps the already-held authored base so repeated polling cannot advance the
+ * base past an unseen external/agent edit.
  */
 export function computePollAdoptionAuthoredOn(args: {
   lastSaved: AuthoredContentBase;
   currentAuthoredBase: AuthoredContentBase;
 }): AuthoredContentBase {
-  return args.lastSaved;
+  return args.currentAuthoredBase;
 }
 
 /**
  * Decides how to settle a confirmed server save response: base-tracker update,
- * accepted-intent tracking, `typedWordsMissing`, and whether a follow-up
- * convergence save should run.
+ * accepted-intent tracking, `typedWordsMissing`, and whether a whole-document
+ * follow-up save of the editor's real live text should run.
+ *
+ * Never fabricates or sends a synthetic cross-block body that the editor does
+ * not hold. Only triggers a follow-up when `liveContent` already holds every
+ * server-merged change from `editorSnapshotContent -> savedContent` across the
+ * entire document (and the save did not rebase over an unseen external edit).
  */
 export function settleConfirmedSaveDecision(args: {
   hasContentUpdate: boolean;
@@ -215,14 +226,18 @@ export function settleConfirmedSaveDecision(args: {
       args.effectiveContent,
     );
 
-  const followUpConverge =
-    args.hasContentUpdate && !args.adoptedDisplacedWinner && args.savedRevision
-      ? buildFollowUpConvergedContent({
-          sentContent: args.editorSnapshotContent,
-          savedContent: args.savedContent,
-          liveContent: args.liveContent,
-        })
-      : null;
+  const canFollowUpLive =
+    args.hasContentUpdate &&
+    args.isNewerOrEqualOrder &&
+    !args.adoptedDisplacedWinner &&
+    Boolean(args.savedRevision) &&
+    args.preRebaseAuthoredBase === undefined &&
+    shouldSaveConvergedLiveAfterSave({
+      authoredBaseContent: args.sentIntent?.baseContent,
+      sentContent: args.editorSnapshotContent,
+      savedContent: args.savedContent,
+      liveContent: args.liveContent,
+    });
 
   let nextAcceptedIntent: AcceptedAuthoredIntentRecord | null | "keep" = "keep";
   let baseTrackerAction: ConfirmedSaveSettlement["baseTrackerAction"] = {
@@ -234,6 +249,7 @@ export function settleConfirmedSaveDecision(args: {
     if (
       !args.adoptedDisplacedWinner &&
       !typedWordsMissing &&
+      args.preRebaseAuthoredBase === undefined &&
       sentIntent?.baseRevision &&
       !args.isLiveCopyBodySave &&
       (args.bodyIntentOutcomeStatus === "applied" ||
@@ -253,7 +269,7 @@ export function settleConfirmedSaveDecision(args: {
       }
     }
 
-    if (followUpConverge?.liveHoldsAllSavedChanges && args.savedRevision) {
+    if (canFollowUpLive && args.savedRevision) {
       baseTrackerAction = { kind: "merged", revision: args.savedRevision };
     } else {
       baseTrackerAction = {
@@ -283,28 +299,18 @@ export function settleConfirmedSaveDecision(args: {
     kind: "none",
   };
   if (
-    followUpConverge &&
+    canFollowUpLive &&
     args.savedRevision &&
     args.liveContent !== null &&
     args.canTriggerFollowUp &&
     (args.lastFollowUp?.revision !== args.savedRevision ||
-      args.lastFollowUp.live !== followUpConverge.content)
+      args.lastFollowUp.live !== args.liveContent)
   ) {
-    if (followUpConverge.liveHoldsAllSavedChanges) {
-      followUpAction = {
-        kind: "live",
-        revision: args.savedRevision,
-        content: followUpConverge.content,
-      };
-    } else {
-      followUpAction = {
-        kind: "rebuilt",
-        revision: args.savedRevision,
-        savedContent: args.savedContent,
-        updatedAt: args.savedUpdatedAt,
-        content: followUpConverge.content,
-      };
-    }
+    followUpAction = {
+      kind: "live",
+      revision: args.savedRevision,
+      content: args.liveContent,
+    };
   }
 
   return {

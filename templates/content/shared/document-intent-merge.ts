@@ -695,6 +695,32 @@ function heldSameSpanChange(
   return null;
 }
 
+function applyTextHunksToSpan(
+  before: string,
+  from: number,
+  to: number,
+  hunks: TextHunk[],
+): string {
+  const sorted = [...hunks].sort(
+    (left, right) => right.from - left.from || right.to - left.to,
+  );
+  let slice = before.slice(from, to);
+  for (const hunk of sorted) {
+    const relFrom = hunk.from - from;
+    const relTo = hunk.to - from;
+    slice = `${slice.slice(0, relFrom)}${hunk.insert}${slice.slice(relTo)}`;
+  }
+  return slice;
+}
+
+function hunkTouchesPriorEdit(hunk: TextHunk, priorEdit: TextHunk): boolean {
+  return (
+    textHunksOverlap(hunk, priorEdit) ||
+    (hunk.from === hunk.to &&
+      (hunk.from === priorEdit.to || hunk.from === priorEdit.from))
+  );
+}
+
 function mergePlainParagraphFromPrior(
   base: PMNode,
   prior: PMNode,
@@ -720,39 +746,105 @@ function mergePlainParagraphFromPrior(
   let displaced = false;
   const acceptedCurrent = new Set(currentHunks);
   const agreedCurrent = new Set<TextHunk>();
+  const handledIncoming = new Set<TextHunk>();
   const acceptedIncoming: TextHunk[] = [];
+
+  // First, check each span this tab typed in its previous save (`priorEdit`)
+  // that both `current` and `incoming` touched. Normalizing onto the union
+  // span catches agreed replacements even when diff_match_patch factors out
+  // shared characters (e.g. "to" -> "the" vs "the to"), while rejecting true
+  // conflicts such as "cat" -> "catalog" vs "dog".
+  for (const priorEdit of priorEditsInPrior) {
+    const incomingTouching = incomingHunks.filter(
+      (hunk) =>
+        !handledIncoming.has(hunk) &&
+        priorEdit.from <= hunk.to &&
+        hunk.from <= priorEdit.to,
+    );
+    if (!incomingTouching.length) continue;
+    const currentTouching = currentHunks.filter(
+      (other) =>
+        !agreedCurrent.has(other) && hunkTouchesPriorEdit(other, priorEdit),
+    );
+    if (!currentTouching.length) continue;
+
+    // Exclude pure edge-only incoming insertions that don't actually touch an
+    // overlapping current hunk unless the current hunk modified `priorEdit`.
+    const uFrom = Math.min(
+      priorEdit.from,
+      ...incomingTouching.map((h) => h.from),
+      ...currentTouching.map((h) => h.from),
+    );
+    const uTo = Math.max(
+      priorEdit.to,
+      ...incomingTouching.map((h) => h.to),
+      ...currentTouching.map((h) => h.to),
+    );
+    // Ensure no other untouched hunk falls strictly inside [uFrom, uTo].
+    const otherInside =
+      incomingHunks.some(
+        (h) =>
+          !incomingTouching.includes(h) &&
+          !handledIncoming.has(h) &&
+          h.from < uTo &&
+          h.to > uFrom,
+      ) ||
+      currentHunks.some(
+        (h) =>
+          !currentTouching.includes(h) &&
+          !agreedCurrent.has(h) &&
+          h.from < uTo &&
+          h.to > uFrom,
+      );
+    if (otherInside) continue;
+
+    const incomingSpan = applyTextHunksToSpan(
+      before,
+      uFrom,
+      uTo,
+      incomingTouching,
+    );
+    const currentSpan = applyTextHunksToSpan(
+      before,
+      uFrom,
+      uTo,
+      currentTouching,
+    );
+    if (
+      incomingSpan === currentSpan ||
+      (currentSpan.length > 0 && incomingSpan.startsWith(currentSpan)) ||
+      (incomingSpan.length > 0 && currentSpan.startsWith(incomingSpan))
+    ) {
+      for (const h of incomingTouching) handledIncoming.add(h);
+      for (const o of currentTouching) agreedCurrent.add(o);
+      if (
+        incomingSpan !== currentSpan &&
+        currentSpan.length > 0 &&
+        incomingSpan.startsWith(currentSpan)
+      ) {
+        for (const o of currentTouching) acceptedCurrent.delete(o);
+        acceptedIncoming.push({ from: uFrom, to: uTo, insert: incomingSpan });
+      }
+    }
+  }
+
   for (const hunk of incomingHunks) {
+    if (handledIncoming.has(hunk)) continue;
     const overlaps = currentHunks.filter((other) =>
       textHunksOverlap(hunk, other),
     );
-    const edgeAgreed =
-      overlaps.length === 0 && hunk.from === hunk.to
-        ? currentHunks.filter(
-            (other) =>
-              (hunk.from === other.from ||
-                hunk.from === other.to ||
-                (hunk.from === other.from - 1 &&
-                  before.slice(hunk.from, other.from) === " ")) &&
-              heldSameSpanChange(before, hunk, other) !== null,
-          )
-        : [];
-    const agreedTarget =
-      overlaps.length === 1
-        ? overlaps[0]
-        : edgeAgreed.length === 1
-          ? edgeAgreed[0]
-          : undefined;
-    const held = agreedTarget
-      ? heldSameSpanChange(before, hunk, agreedTarget)
-      : null;
-    if (held && agreedTarget) {
-      agreedCurrent.add(agreedTarget);
+    const held =
+      overlaps.length === 1 && overlaps[0]
+        ? heldSameSpanChange(before, hunk, overlaps[0])
+        : null;
+    if (held && overlaps[0]) {
+      agreedCurrent.add(overlaps[0]);
       const rightText =
-        before.slice(held.from, agreedTarget.from) +
-        agreedTarget.insert +
-        before.slice(agreedTarget.to, held.to);
+        before.slice(held.from, overlaps[0].from) +
+        overlaps[0].insert +
+        before.slice(overlaps[0].to, held.to);
       if (held.insert !== rightText) {
-        acceptedCurrent.delete(agreedTarget);
+        acceptedCurrent.delete(overlaps[0]);
         acceptedIncoming.push(held);
       }
     } else if (!overlaps.length) {

@@ -291,4 +291,25 @@ describe("authored content base", () => {
     tracker.observed("red", agentDeleted);
     expect(tracker.base(agentDeleted)).toEqual(agentDeleted);
   });
+
+  it("keeps the original held base across repeated poll adoptions before the editor holds the agent edits", () => {
+    const tracker = createAuthoredContentBase();
+    const base1 = { revision: "body:1", content: "Red\nGreen\nBlue" };
+    const agent1 = { revision: "body:2", content: "Red\nGreen AGENT1\nBlue" };
+    const agent2 = {
+      revision: "body:3",
+      content: "Red\nGreen AGENT1\nBlue AGENT2",
+    };
+    tracker.edited(base1.content);
+    tracker.adopted(agent1, base1);
+    expect(tracker.base(agent1)).toEqual(base1);
+
+    // Even if a second poll passes `agent1` (lastSaved) instead of `base1`,
+    // the tracker preserves `base1` until the editor holds the agent edits.
+    tracker.adopted(agent2, agent1);
+    expect(tracker.base(agent2)).toEqual(base1);
+
+    tracker.observed(agent2.content, agent2);
+    expect(tracker.base(agent2)).toEqual(agent2);
+  });
 });
