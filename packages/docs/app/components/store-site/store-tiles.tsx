@@ -212,7 +212,9 @@ export function FeatureCard({
             {headingBlock}
           </div>
         </div>
-        <span className="max-w-full shrink-0 rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold">
+        <span
+          className={`max-w-full shrink-0 rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "" : "@min-[480px]:max-w-1/2 @min-[480px]:text-center"}`}
+        >
           {action}
         </span>
       </div>
