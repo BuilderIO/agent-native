@@ -401,16 +401,15 @@ it("A draft can move a whole function but cannot substitute a commented copy", a
   const { base, save, indexed } = await editor(t, { "a.ts": original });
   const tree = (text) => save({ "a.ts": text });
   const repo = { indexed };
-  const changes = await changesBetween(
-    repo,
-    base,
-    await tree(modified),
-    "draft",
-  );
+  const changes = await changesBetween(repo, base, await tree(modified));
   for (const [wrap, expected] of [
     [(text) => text + list("menu", ["mine"]), false],
     [
-      (text) => "if (ok) /`/.test(value);\nconst example = `\n" + text + "`;\n",
+      (text) =>
+        "if (ok) /`/.test(value);\nconst example = `\n" +
+        text +
+        "`;\n" +
+        list("menu", ["edited"]),
       false,
     ],
     [(text) => "// moved\n" + text, true],
@@ -428,6 +427,22 @@ it("A draft can move a whole function but cannot substitute a commented copy", a
       expected,
     );
   }
+});
+
+it("Remove keeps both comment marks around the only copy and all personal lines", async (t) => {
+  const body = (values) => list("menu", values);
+  const text = (values) => functions(body(values));
+  const commented = (values) => functions("/*\n" + body(values) + "*/\n");
+  const fixture = await editor(t, { "a.ts": text(items) });
+  const mod = {
+    id: "zoom",
+    name: "Zoom",
+    patch: await fixture.patch(text(items), text(added)),
+  };
+  const installed = await fixture.run({}, "install", mod);
+  const edited = await fixture.edit(installed, { "a.ts": commented(added) });
+  const result = await fixture.run(edited, "remove", mod);
+  assert.equal(await fixture.read(result), commented(items));
 });
 
 it("Update separates the agent's change from earlier edits, or refuses an old receipt", async (t) => {
@@ -533,5 +548,34 @@ it("compares the enclosing lines and their original counts in any text", async (
         header,
       );
     }
+  }
+});
+
+it("uses the unchanged neighbours when a line has no indentation", async (t) => {
+  const { changesBetween, doesOnly } = await import("../desktop/place.ts");
+  const fixture = await editor(t, {});
+  const tree = (line, more = "") =>
+    fixture.save({
+      "notes.txt":
+        "heading\none\ntwo\nthree\n" + line + "\nfour\nfive\nsix\n" + more,
+    });
+  const changes = await changesBetween(
+    fixture,
+    await tree("old"),
+    await tree("new"),
+  );
+  for (const [more, ok] of [
+    ["Don't / <br />\n", true],
+    ["heading\none\ntwo\nthree\nmy own\nfour\nfive\nsix\n", false],
+  ]) {
+    assert.equal(
+      await doesOnly(
+        fixture,
+        await tree("old", more),
+        await tree("new", more),
+        changes,
+      ),
+      ok,
+    );
   }
 });

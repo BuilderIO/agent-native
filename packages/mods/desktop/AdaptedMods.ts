@@ -320,7 +320,7 @@ export function createModComposer<App extends string>({
                 repo,
                 without,
                 after,
-                await changesBetween(repo, base, replacement, "draft"),
+                await changesBetween(repo, base, replacement),
               );
             }
             const others = mods.filter((mod) => mod !== old).map(publishedOf);
@@ -329,6 +329,16 @@ export function createModComposer<App extends string>({
             // depends on where the old version was.
             const whole = updating && !addition;
             if (whole && (await only(before, after, all, [...others, source])))
+              return true;
+            // Older editions stored a full-index build patch and a separate
+            // live draft patch. An exact match proves the saved files are
+            // unchanged. Desktop still checks the live reversal on its own.
+            if (
+              removing &&
+              old?.draftPatch &&
+              !old.removal &&
+              old.patch === (await repo.patch(without, before))
+            )
               return true;
             const out =
               (old?.removal &&
@@ -398,7 +408,6 @@ export function createModComposer<App extends string>({
                       repo,
                       after,
                       await applyTo(repo, after, addition.draftPatch, true),
-                      "draft",
                     ),
                   }
                 : {}),
@@ -421,12 +430,7 @@ export function createModComposer<App extends string>({
         patchMismatch(cause);
         throw conflict({
           modId: id,
-          ...(removing || updating
-            ? {
-                message: unclearPlace(name, removing ? "remove" : "update"),
-                unclearPlace: true,
-              }
-            : { message: `${name} conflicts with existing changes.` }),
+          message: `${name} conflicts with existing changes.`,
           cause,
         });
       }
