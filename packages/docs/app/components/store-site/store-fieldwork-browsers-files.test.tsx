@@ -13,7 +13,6 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
-import { gradeText } from "./store-scoring";
 
 afterEach(cleanup);
 
