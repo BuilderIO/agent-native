@@ -466,6 +466,17 @@ https://unsplash.com/photos/a-modern-floor-lamp-beside-an-orange-armchair-BUj4Gr
 Zed is by Zed Industries and contributors, GPL-3.0-or-later.
 https://github.com/zed-industries/zed/blob/3b41dc26161f439597e42a189131869c46775d8c/LICENSE-GPL
 
+photocraft-smooth-brush.webp
+photocraft-smooth-brush-before.webp
+  PhotoCraft with Smooth brush: a black cursive flourish drawn quickly with a
+  small brush across the sky of the photo. The before picture is the same
+  stroke without the mod, showing corners where straight segments meet.
+  The lead picture shows the smoother curve with the mod.
+  Photo: Montara Lighthouse, California. Carol M. Highsmith Archive, Library
+  of Congress, Prints and Photographs Division. "No known restrictions on
+  publication."
+  https://www.loc.gov/item/2011630359/
+
 univer-split-rows.mp4
 univer-split-rows-result.webp
 univer-split-rows-result-800.webp
