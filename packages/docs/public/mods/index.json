@@ -312,7 +312,11 @@
       "recipe": [
         {
           "file": "001-web-save-and-export.patch",
-          "digest": "ce8fa4e158afb2477777052fabd1df53a65c3b6cfee62b6ea391b8211e0ce17b"
+          "digest": "097626ab16e92be9340cdffaf0ddc5bd3c4acff5294a73aac196a0aa73971eb0"
+        },
+        {
+          "file": "002-hidden-unsaved-document-bar.patch",
+          "digest": "eed3422bbc938118f5cc8011d867cc701a1bce11acfe67bcc26f62122620b51d"
         }
       ]
     },
