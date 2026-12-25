@@ -6554,7 +6554,7 @@ const reports: Partial<Record<string, Report>> = {
       summary:
         "SolidCraft kept **all nine features** in the editable project. The STL contained 14,828 triangles. Keep the project if you’ll need to change a hole or fillet later.",
       method:
-        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. We didn’t check print readiness, desktop SolidCraft or SOLIDWORKS.",
+        "December 19, 2026 · In SolidCraft 0.62.0 for the web, the first attempt saved only the Sample Plate project. The next three produced identical STL files spanning 80 × 50 × 22 coordinate units. That December 19 check was the web version only. We didn’t check whether the STL prints, and we didn’t check desktop SolidCraft or SOLIDWORKS.",
       source: "cad/README.md",
       runs: [],
       images: [

@@ -146,7 +146,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           },
           {
             q: "Can SolidCraft send a part straight to my slicer?",
-            a: "SolidCraft’s documentation reserves that shortcut for the desktop app. In the web version, save an STL or 3MF and open it in your slicer. EasyPrint uploads your model and requires a Printables sign-in.",
+            a: "SolidCraft’s documentation reserves that shortcut for the desktop app. In the web version, export an STL or 3MF and open it in your slicer. EasyPrint uploads your model and requires a Printables sign-in.",
             sources: [
               [
                 "SolidCraft’s printing options",
