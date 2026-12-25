@@ -154,7 +154,7 @@ const deadOnTranslatedPages = new Set([
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
 const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
 // The third column runs past the edge of a phone, so “Can’t test yet” takes two lines there.
-const besideEdge = " min-[360px]:max-[460px]:max-w-15";
+const besideEdge = " min-[360px]:max-[460px]:max-w-12";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
@@ -431,7 +431,9 @@ function Row({
           const grade =
             value == null ? (
               <span
-                className={plain + (column === "Features" ? besideEdge : "")}
+                className={
+                  plain + (english && column === "Features" ? besideEdge : "")
+                }
               >
                 {text}
               </span>

@@ -118,7 +118,7 @@ export function GradedHeading({
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <div className="flex items-baseline justify-between gap-3">
       <h2 id={id} className="m-0 text-2xl font-medium tracking-tight">
         {children}
       </h2>
