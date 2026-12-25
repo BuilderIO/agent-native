@@ -1,0 +1,196 @@
+name: Temp SF-02 (3x on/off + unswitched + traces) & 60k splitDouble Gate
+
+on:
+  push:
+    branches:
+      - steve8708/tmp-lc-sf02-verify
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: tmp-lc-sf02-verify
+  cancel-in-progress: true
+
+env:
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+
+jobs:
+  fuzz-60k-split-double-gate:
+    name: 60k Patch vs Main + splitDouble Gate (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 10,000 chains on patch and main side by side (shard ${{ matrix.shard }}/6)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/fuzz60k-cmp"
+          cat <<'EOF' > .tmp-run-fuzz-cmp.mts
+          import { writeFileSync } from "node:fs";
+          import { runGeneratedLiveCopyChains } from "./server/live-copy/patch-y-fragment.generated-chains.ts";
+          const shard = Number(process.env.SHARD);
+          const patch = await runGeneratedLiveCopyChains(10000, shard, "patch");
+          const main = await runGeneratedLiveCopyChains(10000, shard, "main");
+          writeFileSync(process.env.OUT_FILE ?? "", JSON.stringify({ shard, patch, main }, null, 2));
+          const compact = (s: typeof patch) => {
+            const { failureSamples: _fs, firstFailure: _ff, ...totals } = s;
+            return totals;
+          };
+          console.log("FUZZ_60K_SIDE_BY_SIDE", shard, JSON.stringify({ patch: compact(patch), main: compact(main) }));
+          console.log(
+            `SPLIT_DOUBLE_COMPARE | shard=${shard} | patch.splitDouble=${patch.splitDouble} | main.splitDouble=${main.splitDouble} | patch.failures=${patch.failures} | main.failures=${main.failures}`,
+          );
+          if (
+            patch.failures > 0 ||
+            patch.structuralApplied === 0 ||
+            patch.splitDouble > main.splitDouble
+          ) {
+            process.exit(1);
+          }
+          EOF
+          pnpm exec tsx .tmp-run-fuzz-cmp.mts
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/fuzz60k-cmp/shard-${{ matrix.shard }}.json
+
+      - name: Upload 60k side-by-side shard report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-sf02-fuzz60k-cmp-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/fuzz60k-cmp/
+          retention-days: 7
+
+  sf02-e2e:
+    name: SF-02 metadata-save-newer-body 3x (${{ matrix.label }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: sf02-on
+            gate: "on"
+          - label: sf02-off
+            gate: "off"
+    services:
+      postgres:
+        image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          POSTGRES_DB: content_migration_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d content_migration_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Restore Playwright browser cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
+
+      - name: Install Playwright Chromium
+        run: |
+          pnpm exec playwright install --only-shell chromium
+          sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium
+
+      - name: Build Content and migrate throwaway DB
+        run: |
+          docker exec "${{ job.services.postgres.id }}" createdb -U postgres content_convergence
+          pnpm --filter content build
+          pnpm --filter content migrate:production
+        env:
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
+
+      - name: Run SF-02 metadata-save-newer-body (3 repeats)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/e2e-out"
+          if [ "${{ matrix.gate }}" = "on" ]; then
+            export CONTENT_E2E_EMAIL=e2e+autoz-live-body-gate@content.test
+            export AGENT_NATIVE_FEATURE_FLAG_ADMIN_EMAILS="e2e+autoz-live-body-gate@content.test,e2e+autoz-live-body-gate-landing@content.test"
+          fi
+          BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm exec playwright test \
+            -c e2e/playwright.config.ts e2e/stored-form/metadata-save-newer-body.spec.ts \
+            --workers=1 --repeat-each=3 --reporter=line,json
+        env:
+          CONTENT_E2E_SERVE_BUILD: "1"
+          CONTENT_BASE_URL: http://127.0.0.1:8090
+          CONTENT_LIVE_BODY_GATE: ${{ matrix.gate }}
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/e2e-out/${{ matrix.label }}.json
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
+
+      - name: Print per-test PASS/FAIL summary
+        if: ${{ always() }}
+        run: |
+          FILE="${{ runner.temp }}/e2e-out/${{ matrix.label }}.json"
+          if [ -f "$FILE" ]; then
+            node -e '
+              const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+              const walk = (suites, prefix = []) => {
+                for (const s of suites || []) {
+                  const p = s.title ? [...prefix, s.title] : prefix;
+                  for (const sp of s.specs || []) {
+                    for (const [idx, test] of (sp.tests || []).entries()) {
+                      const res = test?.results?.[test.results.length - 1];
+                      const st = res?.status || test?.status || "unknown";
+                      const err = (res?.error?.message || "").replace(/\s+/g, " ").slice(0, 180);
+                      console.log("TEST_RESULT | " + st.toUpperCase() + " | run=" + (idx + 1) + " | " + sp.file + ":" + sp.line + " | " + [...p, sp.title].join(" > ") + (err ? " | ERR: " + err : ""));
+                    }
+                  }
+                  walk(s.suites, p);
+                }
+              };
+              walk(r.suites);
+            ' "$FILE"
+          else
+            echo "NO JSON REPORT FOUND"
+          fi
+
+      - name: Upload E2E report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-sf02-report-${{ matrix.label }}
+          path: ${{ runner.temp }}/e2e-out/
+          retention-days: 7
+
+      - name: Upload Playwright traces on failure
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-sf02-traces-${{ matrix.label }}
+          path: templates/content/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
