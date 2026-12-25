@@ -1783,8 +1783,7 @@ for (const file of [
     prefix: "Recorded in ",
     maker: "Ghostty 1.4.0",
     href: "https://github.com/ghostty-org/ghostty",
-    suffix:
-      " (MIT) on macOS, using made-up sample files. We trimmed pauses.",
+    suffix: " (MIT) on macOS, using made-up sample files. We trimmed pauses.",
   });
 }
 for (const file of [
