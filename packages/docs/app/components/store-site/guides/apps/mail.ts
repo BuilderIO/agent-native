@@ -31,10 +31,10 @@ export const mail: AppGuide = {
   },
   slides: [
     {
-      src: "/store-preview/guides/mail/unanswered-questions-agent-native-mail.webp",
+      src: "/store-preview/guides/mail/mail-unanswered-questions-close.webp",
       alt: "A reply in Agent-Native Mail, with a list showing that one of three questions hasn’t been answered",
       caption:
-        "The Unanswered questions mod compares your reply with what you were asked. Email addresses are removed.",
+        "The Unanswered questions mod compares your reply with what you were asked.",
     },
   ],
   originalLead:
@@ -58,7 +58,7 @@ export const mail: AppGuide = {
   takeaway:
     "**Try Agent-Native Mail if you have one Gmail account, find Gmail’s page too busy and enjoy testing new tools.** Start with a spare Gmail account if you have one, and keep Gmail open beside it while you decide.\n\n**Stay with Gmail if you need several accounts together on your phone, offline mail or a phone app.** We haven’t confirmed any of those here. Stay, too, if you have mail you wouldn’t want another company to have access to. If AI in Gmail is what bothers you, try turning it off in Gmail’s settings before you switch anything.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. The pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages.",
+    "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet. The pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail.",
   original: "gmail",
   studies: {},
   stories: [
@@ -84,13 +84,13 @@ export const mail: AppGuide = {
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",
-          src: "/store-preview/guides/mail/unanswered-questions-agent-native-mail.webp",
+          src: "/store-preview/guides/mail/mail-unanswered-questions-full.webp",
           alt: "A reply in Agent-Native Mail, with a list showing that one of three questions hasn’t been answered",
+          width: 1440,
+          height: 900,
         },
       ],
-      credit: [
-        "Our own published picture, with invented people. Email addresses are removed.",
-      ],
+      credit: ["Our own published picture, with invented people."],
     },
     {
       kind: "images",

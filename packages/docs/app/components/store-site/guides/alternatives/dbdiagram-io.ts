@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
+  credits: [
+    {
+      text: "drawDB pictures: The database is made up.",
+    },
+  ],
   lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **drawDB** lets you keep typing the text format you know, and **ChartDB** starts from your SQL.",
   overview:
     "**Choose drawDB if you design on your own by typing.** It reads DBML, the text format dbdiagram.io uses, redraws as you type, and lets you save a picture without signing in. **Choose ChartDB if you already have SQL files or a live database.** It turns them into a diagram and writes SQL again, without an account. Check your copy after an import. In a test with 24 published designs, we left out 8 that dbdiagram.io couldn’t open, and only 2 of the other 16 came back complete from drawDB after a rename. In a separate test with 20 database designs from our own apps, 5 didn’t open in the drawDB edition Get installs and 7 didn’t open in ChartDB. Only 1 came back complete, the same one in both apps. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",

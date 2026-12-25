@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
+  credits: [
+    {
+      text: "Hermes Agent pictures: The suppliers are made up, and a file in the folder described the summary we wanted. We made up this routine and never ran it.",
+    },
+    {
+      text: "OpenClaw pictures: This is OpenClaw’s own example.",
+    },
+  ],
   lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on.",
   overview:
     "**Manus shows how to edit slides** before downloading a presentation. **Hermes Agent’s guide covers schedules, chat apps and skills** in the version you install yourself, and **OpenClaw’s guide explains how to schedule recurring work** on a computer you manage. The published version of Hermes Agent already includes schedules and chat apps. The Agent-Native version of OpenClaw leaves out schedules and chat apps.",

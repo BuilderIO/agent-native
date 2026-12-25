@@ -4,6 +4,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tinypngAlternatives: AlternativesGuide = {
   slug: "tinypng",
+  credits: [
+    {
+      text: "Squoosh clip: we cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality.",
+    },
+  ],
   lead: "TinyPNG shrinks a whole batch of pictures in one go. **MAZANOKE does that in your browser, on your own device**, with no account and nothing to upload. **Squoosh lets you see what you’re giving up for a smaller file**, one picture at a time.",
   overview:
     "TinyPNG chooses the settings for you. **MAZANOKE applies one set of settings to a batch** and shows the old and new sizes for each finished picture. **Squoosh lets you adjust the quality** and compare your original with the smaller copy.",

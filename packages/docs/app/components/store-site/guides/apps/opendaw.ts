@@ -50,6 +50,11 @@ export const opendaw: AppGuide = {
     [
       "Ableton Live sets the standard for its own files, so we didn’t measure its A for compatibility.",
     ],
+    [
+      "Picture: ",
+      { text: "Ableton", href: "https://www.ableton.com/en/press/" },
+      ". Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+    ],
   ],
   original: "ableton-live",
   stories: [

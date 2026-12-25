@@ -361,5 +361,8 @@ export const lightroomAlternatives: AlternativesGuide = {
       href: "https://esahubble.org/images/heic0407a/",
       license: "https://creativecommons.org/licenses/by/4.0/",
     },
+    {
+      text: "LightCraft pictures: LightCraft for Mac in the comparison picture; the temp and nightfall clips are LightCraft’s web edition.",
+    },
   ],
 };

@@ -90,6 +90,11 @@ export const lightcraft: AppGuide = {
     "We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. In LightCraft’s web edition, we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
   original: "lightroom",
   studies: {},
+  method: [
+    [
+      "Pictures: LightCraft for Mac in the comparison picture; the light, grid and nightfall clips are LightCraft’s web edition.",
+    ],
+  ],
   stories: [
     {
       kind: "story",

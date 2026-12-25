@@ -386,21 +386,17 @@ it("shows the drawDB credit line once, with or without a caption", () => {
   expect(offstage).toContain("The database is made up.");
 });
 
-// oracle-change: Switching pictures swaps the visible required line and
-// credit with the selected picture; the previous picture's line clears.
-it("shows each switched picture's required line and credit", () => {
+// oracle-change: Captions stay offstage; switching pictures swaps the
+// visible credit and attribution with the selected picture.
+it("shows each switched picture's credit while captions stay offstage", () => {
   const view = render(
     <InterfaceGallery
       slides={[
         {
-          src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
-          alt: "Document",
+          src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
+          alt: "Session View",
           caption:
-            "PdfCraft for Mac. The pages come from NASA’s Earth at Night.",
-          credit: {
-            text: "“Earth at Night”, NASA",
-            href: "https://www.nasa.gov/ebooks/earth-at-night/",
-          },
+            "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
         },
         {
           src: "/store-preview/guides/word/wordcraft-report-clip.webp",
@@ -414,20 +410,17 @@ it("shows each switched picture's required line and credit", () => {
     [...view.container.querySelectorAll("figcaption .sr-only")].map(
       (element) => element.textContent,
     );
-  expect(view.container.textContent).toContain("PdfCraft for Mac.");
-  expect(offstage().join(" ")).not.toContain("PdfCraft for Mac.");
-  expect(
-    view.getByRole("link", { name: "“Earth at Night”, NASA" }),
-  ).toBeTruthy();
+  expect(offstage().join(" ")).toContain("trademarks of Ableton AG");
+  expect(view.getByRole("link", { name: "Ableton" })).toBeTruthy();
   fireEvent.click(view.getByRole("button", { name: "Report" }));
   expect(view.container.textContent).toContain(
     "Carol M. Highsmith Archive, Library of Congress",
   );
-  expect(view.container.textContent).not.toContain("Earth at Night");
-  expect(view.container.textContent).not.toContain("PdfCraft for Mac.");
+  expect(view.queryByRole("link", { name: "Ableton" })).toBeNull();
+  expect(offstage().join(" ")).not.toContain("trademarks of Ableton AG");
   expect(offstage().join(" ")).toContain("Made up report.");
-  fireEvent.click(view.getByRole("button", { name: "Document" }));
-  expect(view.container.textContent).toContain("PdfCraft for Mac.");
+  fireEvent.click(view.getByRole("button", { name: "Session View" }));
+  expect(view.getByRole("link", { name: "Ableton" })).toBeTruthy();
   expect(view.container.textContent).not.toContain(
     "Carol M. Highsmith Archive, Library of Congress",
   );

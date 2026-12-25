@@ -275,5 +275,11 @@ export const solidworksAlternatives: AlternativesGuide = {
       href: "https://www.schutawill.com/en/library/",
       license: "https://creativecommons.org/licenses/by/4.0/",
     },
+    {
+      text: "SolidWorks picture: This needs the Premium plan, $4,716 a year.",
+    },
+    {
+      text: "FreeCAD picture: This uses the free SheetMetal add-on.",
+    },
   ],
 };

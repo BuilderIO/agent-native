@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
+  credits: [
+    {
+      text: "Audition spectral-editing picture: Narration: Farthest North, LibriVox, public domain.",
+    },
+    {
+      text: "Audacity picture: Tame sibilance is our mod. It doesn’t come with Audacity.",
+    },
+  ],
   lead: "Audition lets you clean up a voice and mix it with music in the same app. Audacity has tools for steady background noise and SoundCraft has a full mixer, but **can either take an episode from a noisy recording to a finished show?**",
   overview:
     "Choose Audacity if you record and clean up voices. Choose SoundCraft if your recordings are already clean and you want to balance them against music. **Stay with Audition if you rescue difficult recordings for a living or trade projects with a team that uses Adobe’s apps.**",
@@ -25,6 +33,9 @@ export const auditionAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/audition/audition-spectral.webp",
         alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
         caption: "Narration: Farthest North, LibriVox, public domain.",
+        credit: {
+          text: "Narration: Farthest North, LibriVox, public domain.",
+        },
       },
       {
         src: "/store-preview/guides/audition/audition-mixer.webp",

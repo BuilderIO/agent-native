@@ -315,5 +315,14 @@ export const figmaAlternatives: AlternativesGuide = {
       href: wallet,
       license: "https://creativecommons.org/licenses/by/4.0/",
     },
+    {
+      text: "Design pictures: This is our own product picture.",
+    },
+    {
+      text: "FigCraft sun picture: This is our own build with mods in it, not an untouched download.",
+    },
+    {
+      text: "OpenPencil Mountain Weather picture: This is our own build with our mods in it, not an untouched download. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button.",
+    },
   ],
 };

@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
+  credits: [
+    {
+      text: "Open Slide picture: This is Open Slide’s Agent-Native version, in our own screenshot.",
+    },
+  ],
   lead: "Is your next presentation a new talk or an update to last year’s slides? We compared **DeckCraft** and **Open Slide** with **PowerPoint** to see how much work each would save you.",
   overview:
     "**DeckCraft opens and saves PPTX files.** Its Mac app puts the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex.",

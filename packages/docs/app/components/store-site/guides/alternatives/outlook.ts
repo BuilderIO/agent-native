@@ -2,6 +2,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const outlookAlternatives: AlternativesGuide = {
   slug: "outlook",
+  credits: [
+    {
+      text: "Thunderbird pictures: The studio and its mail are made up, and the events are made up.",
+    },
+    {
+      text: "MailCraft pictures: MailCraft’s sample inbox and sample calendar. MailCraft’s makers show the import options for a sample .pst file; to import your own, use the desktop app.",
+    },
+  ],
   lead: "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**",
   overview:
     "**For your own mail, download Thunderbird first, or MailCraft’s desktop app.** You can set up Gmail, Outlook.com and Microsoft 365 work accounts in Thunderbird, and it can show Google calendars. Check that a work account can send mail before you rely on it. MailCraft imports .pst files and connects to Microsoft 365 work accounts. The Agent-Native version of MailCraft opens a sample inbox, so it can’t connect your mail or import a .pst file. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
