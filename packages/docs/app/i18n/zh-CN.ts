@@ -631,10 +631,10 @@ const zhCN = {
       },
       pireel: {
         overview:
-          "在时间线上修剪和排列片段，设置字幕样式并导出 MP4。此版本不提供云端 AI 或转录功能。",
+          "在时间线上修剪和排列片段，为第一个视频片段手动添加字幕，并导出 MP4。此版本不提供云端 AI 或自动转录功能。",
         features: {
           "0": "导入视频片段",
-          "1": "设置字幕样式",
+          "1": "编辑字幕文字",
           "2": "导出 MP4 文件",
         },
       },
@@ -842,7 +842,7 @@ const zhCN = {
         "找出不吻合的边缘，避免纹理重复时出现明显接缝。",
       "texturecraft-budget-maps":
         "比较纹理在全分辨率和半分辨率下分别需要多少显存。",
-      "photocraft-keep-the-warp": "在替换弯曲的智能对象图片时保持弯曲。",
+      "photocraft-keep-the-warp": "对智能对象使用 Replace Contents 时，保留 4 × 2、2 × 4 或 4 × 4 的变形。",
       "photocraft-check-fringes":
         "找出抠图周围的亮边或暗边，并在 Select and Mask 中逐一跳转。",
       "photocraft-smooth-brush": "让快速画笔笔触更圆润，折角更少。",
@@ -853,7 +853,7 @@ const zhCN = {
       "presenton-comments": "让 @Claude 优化单页幻灯片。",
       "presenton-flag-overflow": "跳转到文字被裁切的幻灯片。",
       "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
-      "pireel-correct-all": "批量更正字幕中的名称或短语，保留原有时间。",
+      "pireel-correct-all": "替换每条字幕中重复出现的文字，不改变时间。",
       "musescore-find-parallels":
         "逐一查看两个所选声部之间的平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻页时间不足的位置。",

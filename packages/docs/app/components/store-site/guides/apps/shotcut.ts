@@ -118,7 +118,7 @@ export const shotcut: AppGuide = {
       "Premiere Pro sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed once while panels were being moved. That was separate from the 13 crashes when we quit. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
+      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
       {
         text: "Shotcut’s code accepts only its own kind of XML",
         href: "https://github.com/mltframework/shotcut/blob/a95318e778bb1552118c0e7087012b24cae7bddc/src/mltxmlchecker.cpp#L131-L166",
@@ -163,7 +163,7 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Try a short project first.** Shotcut crashed once while we moved panels on a Mac. We haven’t edited a full film by hand in it. One reviewer reported stuttering when playing a clip with text or an effect.",
+            "**Try a short project first.** We haven’t edited a full film by hand in it. One reviewer reported stuttering when playing a clip with text or an effect.",
           ],
         },
         {

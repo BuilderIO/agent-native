@@ -1936,7 +1936,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We left Shotcut out of a separate speed test after it quit twice during setup while opening the second project.",
+          "We haven’t finished a fair speed test of Shotcut for this comparison.",
         status: "Not graded",
       },
     },
@@ -3806,7 +3806,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "We left Shotcut out of a separate speed test after it quit twice during setup while opening the second project.",
+          "We haven’t finished a fair speed test of Shotcut for this comparison.",
         status: "Not graded",
       },
     },
