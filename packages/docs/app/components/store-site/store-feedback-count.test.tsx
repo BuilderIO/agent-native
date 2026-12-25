@@ -204,15 +204,18 @@ it("says when a grade leans on one source", () => {
     "31 of the 60 reports are posts on X. Without them, there wouldn’t be enough for a grade.",
   );
   expect(note("manus", "Hermes Agent")).toBe(
-    // oracle-change: Hermes Agent now has 54 reports.
-    "29 of the 54 reports are posts on X from December 21, 2026. Without them, there wouldn’t be enough for a grade.",
+    // oracle-change: Hermes Agent now has 138 reports, from more than one day.
+    "113 of the 138 reports are posts on X. Without them, there wouldn’t be enough for a grade.",
   );
   expect(note("claude-code", "Codex CLI")).toBe(
     "16 of the 41 reports are posts on X from December 20 and 21, 2026. Without them, there wouldn’t be enough for a grade.",
   );
-  // oracle-change: RustyFiles now has 48 reports and a grade.
+  // oracle-change: RustyFiles now has 92 reports, so one YouTube video no longer decides whether it has a grade.
   expect(note("finder", "RustyFiles")).toBe(
-    "27 of the 48 reports came from one YouTube video. Without it, only 21 reports would remain, below the 40 needed for a grade.",
+    "55 of the 92 reports are posts on X. Without them, there wouldn’t be enough for a grade.",
+  );
+  expect(note("word", "WordCraft")).toBe(
+    "Without the 44 reports from X, WordCraft would score 54.9 (C) from 41 reports.",
   );
   expect(note("gmail", "Thunderbird")).toBe(
     "Without the 17 reports from Talk Photography, Thunderbird would score 47.1 (D) from 68 reports.",
@@ -228,8 +231,9 @@ it("says when a grade leans on one source", () => {
 it("counts the reports of an app that has no feedback text of its own", () => {
   const row = benchmarkRows().find(({ app }) => app === "LibreCAD");
   assert(row);
-  expect(row.feedback).toBeNull();
-  expect(row.feedbackCount).toBeGreaterThan(0);
+  // oracle-change: LibreCAD now has 40 reports, enough for a grade.
+  expect(row.feedback).toBe(42.5);
+  expect(row.reports).toBe(40);
 });
 
 it.each([

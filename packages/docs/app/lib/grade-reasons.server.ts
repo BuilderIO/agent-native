@@ -721,11 +721,6 @@ export const gradeReasons: Partial<
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FigCraft.",
-        status: "Too few reports",
-      },
     },
     Figma: {
       Performance: {
@@ -744,11 +739,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -1411,11 +1401,6 @@ export const gradeReasons: Partial<
         sentence:
           "Manus and Hermes Agent can take different steps each time they tackle a task. How long they take also depends on the AI models they use.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Hermes Agent.",
-        status: "Too few reports",
       },
     },
   },
@@ -2873,11 +2858,6 @@ export const gradeReasons: Partial<
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FigCraft.",
-        status: "Too few reports",
-      },
     },
     Figma: {
       Performance: {
@@ -3570,11 +3550,6 @@ export const gradeReasons: Partial<
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/openslide": {
@@ -3818,11 +3793,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for StackEdit.",
-        status: "Too few reports",
       },
     },
     Typora: {
