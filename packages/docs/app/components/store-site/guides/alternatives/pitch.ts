@@ -9,7 +9,7 @@ export const pitchAlternatives: AlternativesGuide = {
       text: "Open Slide picture: This is Open Slide’s Agent-Native version.",
     },
   ],
-  lead: "**Pitch** can tell you which slide a client lingered on. For a free replacement, **DeckCraft** opens PowerPoint files on your own computer, while **Open Slide** saves the talk as files you can publish on your own site. Neither shows you who viewed it.",
+  lead: "**Pitch** can tell you which slide a client lingered on. For a free replacement, **DeckCraft** opens PowerPoint files on your own computer, while **Open Slide** saves the talk as files you can publish on your own site. DeckCraft sends a file, and we couldn’t confirm visit tracking in Open Slide.",
   overview:
     "Pitch hosts your deck and tracks visits. **DeckCraft opens and saves PowerPoint files.** Open Slide lets you publish the deck on your own site, and its documentation explains how to export the talk as a web page. Moving an existing Pitch deck means exporting it first, and animations and uploaded videos won’t survive that trip.",
   original: {
@@ -211,7 +211,7 @@ export const pitchAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Plan to rebuild old talks.** We found no PowerPoint importer in Open Slide. That matters even if your Pitch plan lets you export PowerPoint files.",
-          "**There’s no visit history.** If you follow up with investors based on who opened what, you’ll miss Pitch on the first day.",
+          "**We couldn’t confirm visit tracking.** If you publish the slides on your own site, you can add your own analytics.",
           "**Reviewing as a team is harder.** One user of the self-hosted version found it hard to tell who left each comment.",
           "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge unnoticed. Pitch’s templates make that harder to do.",
         ],

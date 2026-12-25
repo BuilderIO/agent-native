@@ -108,7 +108,7 @@ export const svgedit: AppGuide = {
         {
           app: "Exported SVGs edited and returned to Illustrator",
           cells: [
-            { status: "partial", text: "Some came back wrong" },
+            { status: "partial", text: "13 of 20 passed" },
             "In our test on exported SVGs, most failures were wrong colors or shading. One drawing had already failed before we edited it.",
           ],
         },

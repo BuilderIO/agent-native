@@ -285,8 +285,8 @@ export const warpAlternatives: AlternativesGuide = {
     },
     body: "**To show someone an error, copy the output.** In Ghostty you can also save it to a file.",
     evidence: {
-      label: "Ghostty on settings",
-      href: "https://ghostty.org/docs/config",
+      label: "Ghostty 1.4’s scrollback limit",
+      href: "https://ghostty.org/docs/install/release-notes/1-4-0",
     },
   },
   outside: [

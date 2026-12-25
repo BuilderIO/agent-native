@@ -50,6 +50,13 @@ export const stackedit: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
+          app: "Markdown files",
+          cells: [
+            { status: "partial", text: "11 of 20 passed" },
+            "We made a small edit, exported each file as Markdown and reopened it in StackEdit.",
+          ],
+        },
+        {
           app: "Long Markdown file in",
           cells: [
             { status: "partial", text: "Cut at 250,000 characters" },

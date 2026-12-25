@@ -118,7 +118,7 @@ export const pitch: GuideData = {
         id: "viewer-analytics",
         name: "See who viewed a deck",
         values: ["partial", "missing", "missing"],
-        note: "Pitch includes detailed tracking on Team and above. With DeckCraft you send a file, so it can’t tell you who opened it.",
+        note: "Pitch includes detailed tracking on Team and above. With DeckCraft you send a file, so it can’t tell you who opened it. We couldn’t confirm visit tracking in Open Slide.",
         sources: [
           "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
           "https://github.com/open-slide/open-slide/blob/94bd950352398dff9066ef6962dc7b26428fdf9b/packages/core/src/app/lib/export-html.ts#L273-L351",
@@ -254,7 +254,7 @@ export const pitch: GuideData = {
     ],
     [
       "Can either free option show who viewed my deck?",
-      "**Open Slide can’t, and neither can DeckCraft.** With Open Slide you could publish the deck as a website and add your own analytics. With DeckCraft you send a file.",
+      "**DeckCraft can’t, because you send a file.** We couldn’t confirm visit tracking in Open Slide. You could publish its slides on your own site and add your own analytics.",
       "How Pitch’s tracking works",
       "https://help.pitch.com/en/articles/5592127-view-presentation-analytics",
     ],

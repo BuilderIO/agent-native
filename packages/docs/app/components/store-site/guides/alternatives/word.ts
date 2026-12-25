@@ -481,8 +481,8 @@ export const wordAlternatives: AlternativesGuide = {
     },
     body: "**Keep a copy of your documents on your computer before you cancel Microsoft 365.** Word for the web is free with an account, and all four editors here can open Word files.",
     evidence: {
-      label: "WordCraft’s list of what it can’t do yet",
-      href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
+      label: "How we checked the Word files and PDFs",
+      href: "#scoring",
     },
   },
   outside: [

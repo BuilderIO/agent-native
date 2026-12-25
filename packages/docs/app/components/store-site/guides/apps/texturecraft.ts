@@ -101,7 +101,7 @@ export const texturecraft: AppGuide = {
           app: "Painter project (.spp)",
           cells: [
             { status: "missing", text: "No SPP reader" },
-            "TextureCraft’s roadmap, last reviewed on November 25, 2026 for version 0.6.1, says the app has no SPP reader and can’t save to SPP.",
+            "The roadmap entry for 0.6.1, last reviewed on November 25, 2026, says the app has no SPP reader and can’t save to SPP.",
           ],
         },
         {
@@ -122,7 +122,7 @@ export const texturecraft: AppGuide = {
     },
     body: "**If you only need the finished surface**, export the texture maps from Painter and keep the model with its original UV layout.",
     evidence: {
-      label: "TextureCraft 0.7.3 roadmap",
+      label: "TextureCraft’s roadmap at the 0.7.3 release",
       href: "https://github.com/storytold/texturecraft/blob/v0.7.3/ROADMAP.md?plain=1#L17-L21",
     },
   },
