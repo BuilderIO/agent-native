@@ -240,6 +240,15 @@ const siteClips: Record<string, ModClip> = {
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
     },
   },
+  "univer-split-rows": {
+    src: "/store-preview/mods/univer-split-rows.mp4?v=b61c3b32d5",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/univer-split-rows-result.webp?v=0ff2fc2add",
+      alt: "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
+    },
+  },
   "vscode-agent-workbench": {
     src: "/store-preview/mods/vscode-agent-workbench.mp4?v=4d29896a09",
     width: 1280,

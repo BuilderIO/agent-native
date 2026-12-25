@@ -117,7 +117,4 @@ export const reviewCardCredits: Partial<
   "/store-preview/mods/mail-priority-inbox.webp": {
     note: "Shown with our priority inbox mod.",
   },
-  "/store-preview/workflows/office-univer.webp": {
-    note: "In our own test page.",
-  },
 };

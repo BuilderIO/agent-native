@@ -465,3 +465,8 @@ Robert | Visual Diary, Unsplash License.
 https://unsplash.com/photos/a-modern-floor-lamp-beside-an-orange-armchair-BUj4Gr_eakM
 Zed is by Zed Industries and contributors, GPL-3.0-or-later.
 https://github.com/zed-industries/zed/blob/3b41dc26161f439597e42a189131869c46775d8c/LICENSE-GPL
+
+univer-split-rows.mp4
+univer-split-rows-result.webp
+univer-split-rows-result-800.webp
+  Univer Sheets with our Split rows mod (both Apache-2.0). The events and guests are made up. The pointer was drawn in and follows the real mouse.
