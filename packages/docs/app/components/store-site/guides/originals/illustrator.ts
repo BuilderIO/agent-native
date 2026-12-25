@@ -18,7 +18,7 @@ export const illustrator: OriginalGuide = {
   guideLink: "Compare all the free Illustrator alternatives",
   performance: {
     summary:
-      "**VectorCraft was faster at opening the map and at saving it. Changing the shapes took similar times.** Opening the map took VectorCraft 3.5 seconds and SVG-Edit 4.6. Turning one island black took VectorCraft 1.1 seconds and SVG-Edit 1.3. Saving it as an SVG took 1.7 and 2.3 seconds. Both ran in Chrome.",
+      "**VectorCraft was faster at opening the map and at saving it. Turning one island black took similar times.** Opening the map took VectorCraft 3.5 seconds and SVG-Edit 4.6. Turning one island black took VectorCraft 1.1 seconds and SVG-Edit 1.3. Saving the map as an SVG took 1.7 and 2.3 seconds. Both ran in Chrome.",
     scope:
       "Median times for three jobs on one map, five rounds each. Both ran in Chrome from a small server on the same Mac.",
     method:

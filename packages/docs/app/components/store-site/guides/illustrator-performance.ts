@@ -2,6 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const illustratorTrial: Trial = {
+  fullGroup: true,
   summary:
     "We timed three jobs on one map in Chrome. Median times, VectorCraft against SVG-Edit: 3.5 and 4.6 seconds to open the map, 1.1 and 1.3 seconds to turn one island black, and 1.7 and 2.3 seconds to save the map as an SVG.",
   method:

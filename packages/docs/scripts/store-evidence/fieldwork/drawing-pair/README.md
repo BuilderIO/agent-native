@@ -6,12 +6,12 @@ We timed three separate jobs on a 35 MB map, each on a fresh copy: opening it, t
 
 Median times:
 
-| Job                          | VectorCraft | SVG-Edit    |
-| ---------------------------- | ----------- | ----------- |
-| Open a 35 MB map | 3.5 seconds | 4.6 seconds |
-| Turn one island black         | 1.1 seconds | 1.3 seconds |
-| Save the map as an SVG        | 1.7 seconds | 2.3 seconds |
+| Job                    | VectorCraft | SVG-Edit    |
+| ---------------------- | ----------- | ----------- |
+| Open a 35 MB map       | 3.5 seconds | 4.6 seconds |
+| Turn one island black  | 1.1 seconds | 1.3 seconds |
+| Save the map as an SVG | 1.7 seconds | 2.3 seconds |
 
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results.
 
-Scores: VectorCraft A (100), SVG-Edit B (80.895, shown rounded). SVG-Edit’s B is a close call. Leave out one of VectorCraft’s three slower rounds and it drops to a C. We give every job a tenth of a second of leeway. Counted for each click instead, SVG-Edit would get an A (90). The letters compare these two apps only. VectorCraft was faster at opening and at saving; We couldn’t tell which app was faster at turning the island black.
+Scores: VectorCraft A (100), SVG-Edit B (80.895, shown rounded). SVG-Edit’s B is a close call. Leave out one of VectorCraft’s three slower rounds and it drops to a C. We give every job a tenth of a second of leeway. Counted for each click instead, SVG-Edit would get an A (90). The letters compare these two apps only. VectorCraft was faster at opening and at saving. We couldn’t tell which app was faster at turning the island black.

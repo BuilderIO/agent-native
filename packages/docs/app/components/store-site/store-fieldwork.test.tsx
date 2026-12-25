@@ -470,7 +470,7 @@ it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungrad
   const timed = rows.filter((row) => row.performance !== null);
   expect(timed.map((row) => row.app)).toEqual(["VectorCraft", "SVG-Edit"]);
   expect(timed[0]?.performance).toBe(100);
-  expect(timed[1]?.performance).toBeCloseTo(90.37, 2);
+  expect(timed[1]?.performance).toBeCloseTo(80.895, 2);
 });
 
 // oracle-change: These guides now bring their own checked page file, which has no timings.
