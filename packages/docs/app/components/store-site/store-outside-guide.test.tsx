@@ -90,10 +90,14 @@ it("prints each app’s review in the Markdown edition", () => {
   const words = alternativesGuide("typora");
   assert.isDefined(page);
   assert.isDefined(words);
-  for (const { review } of [words.original, ...Object.values(words.apps)]) {
+  // oracle-change: Each app keeps one opening sentence, its own intro.
+  for (const { intro, review } of [
+    words.original,
+    ...Object.values(words.apps),
+  ]) {
     assert.isDefined(review);
     for (const line of [
-      review.intro,
+      intro ?? "",
       ...review.good,
       ...review.bad,
       ...(review.quotes ?? []).map(({ text }) => text),

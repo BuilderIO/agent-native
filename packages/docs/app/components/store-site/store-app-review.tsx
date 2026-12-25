@@ -300,7 +300,7 @@ export function AppReview({
     </div>
   );
   const actionsBlock = (
-    <div className="order-last flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 lg:mt-6">
+    <div className="order-last flex min-w-0 flex-wrap items-center justify-between gap-x-5 gap-y-3 lg:mt-6">
       {actions}
     </div>
   );

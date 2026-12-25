@@ -645,7 +645,8 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(intro.split("<h1")[0]).toContain("/store-preview/brands/miro.png");
   // oracle-change: The checked guide opens the Excalidraw section with its own words.
   const words =
-    alternativesGuide("miro")?.apps.excalidraw?.review?.intro.split("**")[0];
+    // oracle-change: The app’s own sentence is the only one above the good points.
+    alternativesGuide("miro")?.apps.excalidraw?.intro;
   assert.isDefined(words);
   expect(decodeHtml(intro)).not.toContain(words);
   expect(decodeHtml(html)).toContain(words);

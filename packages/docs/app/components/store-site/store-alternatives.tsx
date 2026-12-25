@@ -7,7 +7,6 @@ import {
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
-import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex } from "./benchmark-pages";
 import {
@@ -1011,10 +1010,8 @@ function originalSection(
     : [];
 }
 
-const outlined = buttonClassName({
-  variant: "secondary",
-  className: "max-w-full whitespace-normal! text-center",
-});
+const actionLinks =
+  "flex min-w-0 flex-wrap items-center gap-x-5 gap-y-3 empty:hidden";
 
 /** Fallback picture column: sticks only while its measured height fits. */
 function StickyMedia({ children }: { children: ReactNode }) {
@@ -1152,53 +1149,58 @@ function AppSections({
           english && id === "original"
             ? originalGuide(guide.slug)?.interfaceLink
             : undefined;
+        // Reading on is on the left, getting the app on the right.
         const actions = (
           <>
-            {app && !(english && englishTextExplainsPause(app.id)) && (
-              <StoreActions type="app" id={app.id} outline />
-            )}
-            {found && (
-              <Link to={found.path} className={outlined}>
-                {reviewLinkLabel(name)}
-                <IconArrowRight size={16} aria-hidden />
-              </Link>
-            )}
-            {item && !found && !text?.review && (
-              <Link className={link} to={path(item.path)}>
-                {t("store.modDetail.about", { app: name })}
-                <IconArrowRight size={15} aria-hidden />
-              </Link>
-            )}
-            {english && highlight && app?.id === highlight.app && (
-              <Link className={link} to={modHref(path, highlight)}>
-                {modName(highlight.id)} mod
-                <IconArrowRight size={16} aria-hidden />
-              </Link>
-            )}
-            {outside && (
-              <a href={outside.href} className={text?.review ? outlined : link}>
-                {outside.action}
-                <IconArrowUpRight size={16} aria-hidden />
-              </a>
-            )}
-            {text?.review?.link && (
-              <a href={text.review.link[1]} className={outlined}>
-                {text.review.link[0]}
-                <IconArrowUpRight size={16} aria-hidden />
-              </a>
-            )}
-            {!listed && decision && (
-              <a href={decision.reference.url} className={link}>
-                {decision.reference.label}
-                <IconArrowUpRight size={16} aria-hidden />
-              </a>
-            )}
-            {!listed && reference && (
-              <a href={reference} className={link}>
-                {article.view + guide.name + article.workspace}
-                <IconArrowUpRight size={15} aria-hidden />
-              </a>
-            )}
+            <div className={actionLinks}>
+              {found && (
+                <Link to={found.path} className={link}>
+                  {reviewLinkLabel(name)}
+                  <IconArrowRight size={16} aria-hidden />
+                </Link>
+              )}
+              {item && !found && !text?.review && (
+                <Link className={link} to={path(item.path)}>
+                  {t("store.modDetail.about", { app: name })}
+                  <IconArrowRight size={15} aria-hidden />
+                </Link>
+              )}
+              {english && highlight && app?.id === highlight.app && (
+                <Link className={link} to={modHref(path, highlight)}>
+                  {modName(highlight.id)} mod
+                  <IconArrowRight size={16} aria-hidden />
+                </Link>
+              )}
+              {!listed && decision && (
+                <a href={decision.reference.url} className={link}>
+                  {decision.reference.label}
+                  <IconArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+              {!listed && reference && (
+                <a href={reference} className={link}>
+                  {article.view + guide.name + article.workspace}
+                  <IconArrowUpRight size={15} aria-hidden />
+                </a>
+              )}
+            </div>
+            <div className={actionLinks + " ms-auto"}>
+              {app && !(english && englishTextExplainsPause(app.id)) && (
+                <StoreActions type="app" id={app.id} link />
+              )}
+              {outside && (
+                <a href={outside.href} className={link}>
+                  {outside.action}
+                  <IconArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+              {text?.review?.link && (
+                <a href={text.review.link[1]} className={link}>
+                  {text.review.link[0]}
+                  <IconArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+            </div>
           </>
         );
         const gradeRow = graded && <Grades product={graded} shown={shown} />;
@@ -1227,7 +1229,7 @@ function AppSections({
                 <span className="inline-flex items-center gap-3">{label}</span>
               )}
             </h3>
-            {text?.intro && (
+            {text?.intro && !text.review && (
               <p className={body + " mt-3 mb-0"}>
                 <Highlights text={text.intro} />
               </p>
@@ -1243,7 +1245,7 @@ function AppSections({
             )}
             {text?.review ? (
               <AppReview
-                text={text.review}
+                text={{ ...text.review, intro: text.intro ?? "" }}
                 slides={slides}
                 grades={
                   own && (
@@ -1327,7 +1329,7 @@ function AppSections({
                   )}
                   {option?.example && <ExampleCode text={option.example} />}
                   {gradeRow}
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <div className="flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-3">
                     {actions}
                   </div>
                 </div>

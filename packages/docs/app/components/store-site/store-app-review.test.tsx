@@ -9,7 +9,7 @@ import {
 } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { afterEach, expect, it, onTestFinished, vi } from "vitest";
+import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
@@ -17,6 +17,7 @@ import { loader } from "../../routes/apps.alternatives.$slug";
 import { alternativesGuide, reviewFor } from "./guides";
 import type { AppReviewText, ReviewQuote } from "./guides/types";
 import { StoreAlternatives } from "./store-alternatives";
+import { alternatives } from "./store-alternatives-data";
 import { AppReview } from "./store-app-review";
 import { development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
@@ -68,6 +69,26 @@ const servedPage = async (slug: string) => {
   );
   return root;
 };
+
+it("puts one sentence above the good points and Get after the review link", async () => {
+  for (const { slug } of alternatives) {
+    const words = alternativesGuide(slug);
+    const root = await servedPage(slug);
+    for (const section of root.querySelectorAll('[id^="option-"]')) {
+      const id = section.id.replace("option-", "");
+      const app = id === "original" ? words?.original : words?.apps[id];
+      const intro = app?.intro?.replaceAll("**", "");
+      assert.isDefined(intro);
+      expect(section.textContent).toContain(intro + "The good");
+      const links = [...section.querySelectorAll("a")].map((a) =>
+        a.textContent.trim(),
+      );
+      const review = links.findIndex((text) => text.startsWith("Read our "));
+      const get = links.findIndex((text) => text.startsWith("Get "));
+      if (review >= 0 && get >= 0) expect(get).toBeGreaterThan(review);
+    }
+  }
+}, 60_000);
 
 it("draws an app's icon the same way everywhere on a guide", async () => {
   const root = await servedPage("excel");
