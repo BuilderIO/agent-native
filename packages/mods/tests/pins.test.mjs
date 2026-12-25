@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import {
   mkdirSync,
   mkdtempSync,
@@ -13,6 +14,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 
 import { readModPackage } from "../desktop/modPackage.ts";
+import { packageForPatch, sourcePackages } from "../desktop/sourcePackages.ts";
 
 test("every source pin matches its package, including the README and artwork", () => {
   const root = resolve("../../mods");
@@ -23,6 +25,29 @@ test("every source pin matches its package, including the README and artwork", (
       digest,
       mod + " changed. Run node packages/mods/scripts/pinSourcePackages.ts",
     );
+});
+
+await test("Desktop finds Smooth brush by the patch it ships", () => {
+  const root = resolve("../../mods");
+  const digest = createHash("sha256")
+    .update(
+      readFileSync(
+        join(root, "photocraft/photocraft-smooth-brush/changes.patch"),
+      ),
+    )
+    .digest("hex");
+  const mod = sourcePackages["photocraft-smooth-brush"];
+  assert.ok(mod, "photocraft-smooth-brush is not registered");
+  assert.equal(
+    mod.patchId,
+    digest,
+    "photocraft-smooth-brush has an outdated patchId",
+  );
+  assert.equal(
+    packageForPatch("photocraft", digest)?.manifest.id,
+    "photocraft-smooth-brush",
+  );
+  assert.equal(packageForPatch("figcraft", digest), undefined);
 });
 
 test("every base editor patch starts with diff --git so Desktop accepts it", () => {

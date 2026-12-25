@@ -192,6 +192,8 @@ const comparisons: Partial<
     height: 1400,
     verifiedInApp: true,
   },
+  // Unverified until the released Desktop build has it, so search skips the page.
+  "photocraft-smooth-brush": { step: "before", width: 1600, height: 1000 },
 };
 
 const detailSizes: Partial<Record<GuideId, [number, number]>> = {

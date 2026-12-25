@@ -253,6 +253,14 @@ const ptBR = {
           "No painel Edit, clique em Crop. Arraste os cantos e as bordas da moldura para ajustá-la à crista, ou arraste por dentro para movê-la. Arrastar por fora desenha uma nova moldura. Acompanhe o tamanho exibido abaixo, como 640 × 440 px. Clique em Apply para recortar os dois lados ou pressione Escape para deixar a foto como estava. Para recuperar a foto inteira, clique em Crop de novo e depois em Reset e Apply.",
         alt: "A foto de uma montanha no Squoosh, recortada até uma parte da crista, com 640 × 440 ao lado de Crop no painel Edit.",
       },
+      "photocraft-smooth-brush": {
+        task: "Desenhe curvas rápidas com menos cantos visíveis",
+        workflow:
+          "Escolha um pincel duro pequeno e defina Suavização como 10%. Desenhe um laço rápido na foto: a curva fica mais arredondada e apresenta menos ângulos visíveis. Desenhe um canto vivo ou uma linha com Shift+clique para conferir as partes retas: os segmentos retos ficam retos, e um canto vivo pode ser um pouco mais arredondado do que sem o mod. Depois desfaça o traço. A curva também vale quando a Suavização está em 0%. Linhas de lápis não são curvadas. Se você desativar o espaçamento ou ativar o acúmulo, o PhotoCraft manterá os traços habituais.",
+        alt: "No PhotoCraft, um floreio cursivo preto desenhado rapidamente com um pincel pequeno no céu da foto do farol de Montara. Com o Smooth brush, a curva fica mais arredondada.",
+        beforeAlt:
+          "No PhotoCraft sem o Smooth brush, o mesmo floreio preto mostra cantos onde as posições do mouse se encontram.",
+      },
       "photocraft-check-fringes": {
         task: "Encontre halos em volta de um recorte",
         workflow:
@@ -754,6 +762,7 @@ const ptBR = {
       "texturecraft-check-seams": "Verificar emendas",
       "texturecraft-budget-maps": "Orçamento de mapas",
       "photocraft-check-fringes": "Verificar halos",
+      "photocraft-smooth-brush": "Pincel suave",
       "posthog-rotate-dashboards": "Alternar painéis",
       "opendesign-comments": "Feedback de design",
       "opendesign-check-tap-targets": "Verificar áreas de toque",
@@ -906,6 +915,8 @@ const ptBR = {
         "Compare quanta memória gráfica suas texturas precisam em resolução total e pela metade.",
       "photocraft-check-fringes":
         "Encontre halos claros ou escuros em volta de um recorte e vá para cada um no Select and Mask.",
+      "photocraft-smooth-brush":
+        "Deixe os traços rápidos mais redondos e menos serrilhados.",
       "posthog-rotate-dashboards":
         "Escolha quais painéis se alternam em uma tela compartilhada e com que frequência.",
       "opendesign-comments":

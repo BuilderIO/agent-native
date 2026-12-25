@@ -32,7 +32,15 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source design app for Mac, Windows and Linux",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
-  slides: [clipSlide(figcraftResize)],
+  slides: [
+    clipSlide(figcraftResize),
+    {
+      src: "/store-preview/guides/figma-alternatives/figcraft-dev.webp",
+      width: 1440,
+      height: 900,
+      alt: "FigCraft 0.20.0 in developer view with a Trail Pass Card component, a 28 px spacing guide on the canvas, and Layout sizes, Fills and CSS code in the right panel",
+    },
+  ],
   headline: "How does FigCraft feel next to Figma?",
   body: "One reviewer kept finding familiar tools where Figma puts them. **The bigger change comes when you share work.** You can keep a design on your own computer, but the Agent-Native version can’t connect to a team server.",
   result:
@@ -106,6 +114,9 @@ export const figcraft: AppGuide = {
   credits: [
     {
       text: "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.",
+    },
+    {
+      text: "FigCraft developer-view picture: FigCraft 0.20.0, developer view with spacing guides and CSS code on our own card design.",
     },
   ],
   original: "figma",

@@ -443,7 +443,7 @@ it("gives every released mod the way into Desktop that fits it", () => {
     ),
   ).toEqual({
     // oracle-change: Get is paused for the openDAW and SVG-Edit mods, two each.
-    mod: 154,
+    mod: 155,
     app: 27,
     search: 6,
     terminal: terminal.length,

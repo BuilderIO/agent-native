@@ -8,7 +8,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
       text: "AFFiNE board and page pictures: The launch plan is made up, and the catalogue plan including the suppliers and prices is made up.",
     },
     {
-      text: "Memos picture: Memos 26.11.3 with a made-up note.",
+      text: "Memos pictures: Made-up notes in Memos 26.11.3 (first picture) and in the Agent-Native version of Memos (second picture).",
     },
   ],
   lead: "Apple Notes can hold a shopping list, a sketch and a scan of your receipt. Can **Memos** or **AFFiNE** take its place if you want to keep notes on your own server?",
@@ -148,6 +148,12 @@ export const appleNotesAlternatives: AlternativesGuide = {
           caption: "Memos 26.11.3 with a made-up note.",
           width: 2880,
           height: 1800,
+        },
+        {
+          src: "/store-preview/guides/memos/memos-search.webp",
+          alt: "Memos inside Agent-Native filtered to “notebook”, showing matching stationery-shop notes with the term highlighted and tags in the sidebar",
+          width: 1572,
+          height: 1012,
         },
       ],
       review: {

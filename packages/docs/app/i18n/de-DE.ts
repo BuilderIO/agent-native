@@ -253,6 +253,14 @@ const deDE = {
           "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Grat passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 640 × 440 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Um das ganze Foto zurückzuholen, klicke noch einmal auf Crop, dann auf Reset und Apply.",
         alt: "Ein Bergfoto in Squoosh, auf einen Abschnitt des Grats zugeschnitten. Im Panel Edit steht 640 × 440 neben Crop.",
       },
+      "photocraft-smooth-brush": {
+        task: "Schnelle Kurven mit weniger sichtbaren Ecken zeichnen",
+        workflow:
+          "Nimm einen kleinen harten Pinsel und stelle Glätten auf 10 %. Zeichne eine schnelle Schleife auf dem Foto: Die Kurve wird runder und zeigt weniger Ecken. Zeichne eine scharfe Ecke oder eine Linie mit Umschalt-Klick, um die geraden Teile zu prüfen: Gerade Abschnitte bleiben gerade, und eine scharfe Ecke kann etwas runder sein als ohne die Mod. Mache den Strich dann rückgängig. Die Kurve gilt auch, wenn Glätten auf 0 % steht. Bleistiftlinien werden nicht gekrümmt. Wenn du den Abstand ausschaltest oder den Farbaufbau einschaltest, malt PhotoCraft wie gewohnt.",
+        alt: "In PhotoCraft ein schwarzer, kursiver Schwung, der schnell mit einem kleinen Pinsel über den Himmel des Montara-Leuchtturmfotos gezeichnet wurde. Mit Smooth brush wird die Kurve runder.",
+        beforeAlt:
+          "In PhotoCraft ohne Smooth brush zeigt derselbe schwarze Schwung Ecken an den Verbindungsstellen der Mauspositionen.",
+      },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
         workflow:
@@ -755,6 +763,7 @@ const deDE = {
       "texturecraft-check-seams": "Nähte prüfen",
       "texturecraft-budget-maps": "Map-Budget",
       "photocraft-check-fringes": "Randsäume prüfen",
+      "photocraft-smooth-brush": "Glatter Pinsel",
       "posthog-rotate-dashboards": "Dashboards rotieren",
       "opendesign-comments": "Design-Feedback",
       "opendesign-check-tap-targets": "Tippflächen prüfen",
@@ -908,6 +917,8 @@ const deDE = {
         "Vergleiche, wie viel Grafikspeicher deine Texturen in voller und halber Auflösung brauchen.",
       "photocraft-check-fringes":
         "Finde helle oder dunkle Säume um einen Freisteller und springe in Select and Mask zu jedem.",
+      "photocraft-smooth-brush":
+        "Macht schnelle Pinselstriche runder und weniger gezackt.",
       "posthog-rotate-dashboards":
         "Wähle, welche Dashboards auf einem gemeinsamen Bildschirm wechseln und wie oft.",
       "opendesign-comments":
