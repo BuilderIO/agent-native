@@ -101,6 +101,9 @@ export const openpencil: AppGuide = {
       "We checked files with OpenPencil’s command-line tool. We tried 21 Figma designs in OpenPencil. One attempt timed out, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. We can’t say how often a design looked right both ways.",
     ],
     [
+      "We checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next.",
+    ],
+    [
       "We based the feature ratings on ",
       {
         text: "OpenPencil’s documentation",
