@@ -44,7 +44,7 @@ export const zed: AppGuide = {
   ],
   originalLead: "/store-preview/guides/vs-code/d-vs-main.webp",
   headline: "What is Zed like next to VS Code?",
-  body: "In our Mac project, Zed put the files on the right and gave most of the window to the code. VS Code kept its column of tools on the left. **The biggest difference comes when a change spans several files.** Zed lets you work through them in one view.",
+  body: "**Zed lets you work through changes across several files in one view.** In our Mac project, most of the window was left for code.",
   result:
     "Zed’s guide shows how to edit search results too. When a name changes in several files, you can check the surrounding lines and fix each occurrence without opening a row of tabs.",
   snag: "For a big change, one long list can be hard to follow. One developer preferred checking each file separately, especially after an agent had changed several at once.",

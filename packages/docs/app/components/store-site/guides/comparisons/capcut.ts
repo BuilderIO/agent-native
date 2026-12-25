@@ -373,5 +373,5 @@ export const capcut: GuideData = {
   ],
   slug: "capcut",
   gridIntro:
-    "Get installs FilmCraft’s web edition. Our pictures show FilmCraft 0.21.1 for Mac. We also used its command-line tool. For captioned shorts, check whether you want the editor to transcribe speech or just read a subtitle file. For a recurring series, check whether you can reuse a whole edit or only a title.",
+    "**Concat can turn speech into captions you can correct on your device.** FilmCraft 0.21.1 needs you to supply the words, for example in an SRT file. If you start with templates, CapCut’s full gallery is on phones.",
 };

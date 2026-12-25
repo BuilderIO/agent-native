@@ -87,7 +87,7 @@ export const dbeaver: AppGuide = {
         },
       ],
     },
-    body: "**To bring in a DataGrip project**, choose File, then Import, and select the project folder.",
+    body: "DBeaver can import a DataGrip project from its project folder.",
     evidence: {
       label: "How DBeaver imports connections",
       href: "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",

@@ -43,13 +43,13 @@ export const figcraft: AppGuide = {
     },
   ],
   headline: "How does FigCraft feel next to Figma?",
-  body: "One reviewer kept finding familiar tools where Figma puts them. **Sharing is the bigger change.** You can keep a design on your own computer, but the Agent-Native version cannot connect to a team server.",
+  body: "Figma users may recognize where the tools sit. **Sharing is the bigger change.** Designs can stay on your computer, but the Agent-Native edition can’t connect to a team server.",
   result:
     "In the web edition, we saw a Publish button beside a local component in Libraries. We didn’t try publishing it.",
   snag: "FigCraft’s documentation says exported prototypes leave out scrolling and overlays.",
   comparison: "Features",
   tradeoff:
-    "**Get installs FigCraft’s web edition.** You’ll see sharing and library controls, but the Agent-Native version blocks connections to outside servers. You’ll need the desktop app for the Agent tab.",
+    "**The sharing and library buttons are visible, but outside servers are blocked** in the web edition installed by Agent-Native. The Agent tab requires the desktop app.",
   notes: {
     prototypes:
       "FigCraft’s guide describes linking screens and playing a prototype. The exported version leaves out scrolling and overlays.",

@@ -185,7 +185,7 @@ export const googlePhotos: GuideData = {
     ],
   },
   gridIntro:
-    "Google Photos covers most of these features in full. Ente Photos covers every feature at least in part. Immich covers fewer in full, and some are missing or unconfirmed.",
+    "**Searching for a face or a phrase like “red car” depends on the edition.** Both features are turned off in the Agent-Native version of Immich. Ente Photos offers both in its phone and desktop apps once recognition is enabled, and Google Photos limits face grouping in some regions.",
   feedback: [
     {
       name: "Google Photos",

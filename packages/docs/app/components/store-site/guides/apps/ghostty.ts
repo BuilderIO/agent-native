@@ -44,7 +44,7 @@ export const ghostty: AppGuide = {
     },
   ],
   headline: "How does Ghostty feel next to Warp?",
-  body: "**If you’ve used the Terminal app on a Mac, you already know how to use it.** Warp moves your typing into a text box, keeps each command and its result together as a block, and has an AI agent close by.",
+  body: "Ghostty feels familiar if you use Terminal on a Mac. **Warp groups each command with its output** and puts an AI agent beside the box where you type.",
   result:
     "What you get is quiet: open Ghostty and the prompt is waiting, with no agent beside it unless you run one yourself.",
   snag: "Expect to look things up when you want to change something. Ghostty’s settings are a text file, so even a new font starts with finding the option’s name.",
@@ -236,7 +236,7 @@ export const ghostty: AppGuide = {
   takeaway:
     "**Switch to Ghostty if you keep turning off Warp’s extras.** It suits people who know their shell, work mostly on a Mac and are happy to run a coding agent such as Claude Code in a plain window. If you use Linux, weigh how often you reopen a window full of panes.\n\n**Stay with Warp if you rely on its text box**, share results with teammates or use Windows.",
   activity:
-    "**Ghostty shipped stable releases in March and October 2026.** Those were the only two release months in the year through November, which explains the low Development grade. Its public code changed every month from June through November, but those changes don’t count until they ship.",
+    "**Ghostty’s code changed every month from June through November 2026.** Stable updates reached users in just two months of the year through November, March and October.",
   method: [
     [
       "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves. The other Ghostty features, everything about Linux and everything about Warp except its speed come from each maker’s documentation and from people who use them. We timed both terminals on a rented Mac.",

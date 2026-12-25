@@ -52,7 +52,7 @@ export const wordcraft: AppGuide = {
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",
-  body: "Home, Insert, Layout, References, Mailings and Review are all there. **Styles sit along the top, comments in the margin and headings down the side.** If you’re coming from Google Docs, expect more buttons and a separate file for each draft.",
+  body: "Word users will recognize the margin comments and heading list. **Coming from Google Docs, expect more buttons and a separate file for each draft.**",
   result:
     "You can open Word documents directly. WordCraft’s makers say the desktop app works offline and keeps files on your computer.",
   snag: "Switching is harder if your team shares a single draft. In WordCraft, you’ll have to combine everyone’s edits yourself.",

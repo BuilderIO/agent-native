@@ -94,14 +94,14 @@ export const photocraft: AppGuide = {
     samples: "psd",
   },
   headline: "How much Photoshop muscle memory carries over?",
-  body: "Enough that you can get straight to work. The toolbar runs down the left, the layer stack sits on the right, and **familiar shortcuts for the brush and move tools** carry over, with each image and its mask side by side in the Layers panel.",
+  body: "**Your Photoshop shortcuts for the brush and move tools carry over.** In Layers, each image sits beside its mask, so you can see which one you’re editing.",
   result:
     "In the Mac app, we could still paint on a mask after reopening a PhotoCraft project. If you cut away too much hair today, you can bring it back tomorrow without starting over.",
   snag: "In the Mac app, the canvas still showed the cutout after we disabled the mask. The exported picture was right, and reopening the project refreshed the view.",
   proof: "painting-on-a-saved-photocraft-mask",
   comparison: "Features",
   tradeoff:
-    "Curves, masks and blend modes cover most everyday color work, **while automation is where the gap widens.** Photoshop plug-ins won’t load and actions can stop on unsupported commands, which matters most if your week depends on retouching panels or batch actions.",
+    "Curves, masks and blend modes cover everyday color work. **Batch retouching is harder to move.** Photoshop plug-ins won’t load, and actions can stop at a command PhotoCraft doesn’t support.",
   takeaway:
     "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft can also be a second editor for PSDs. Keep the original and check how each one looks first.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object in PhotoCraft’s Mac app, the new picture came out flat. A free editor gets expensive quickly if you have to redo that work by hand.",
   method: [

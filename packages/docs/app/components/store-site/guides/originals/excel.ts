@@ -26,7 +26,7 @@ export const excel: OriginalGuide = {
   guideLink: "Compare Excel alternatives",
   performance: {
     summary:
-      "**LibreOffice Calc has the best speed score.** It was fastest at recalculating, filtering and sorting. Excel was fastest at saving the workbook and refreshing a PivotTable. The biggest difference in seconds was sorting by three columns: 2.6 in LibreOffice Calc, 2.7 in GridCraft and 9.6 in Excel. GridCraft’s Mac app needed 1.7 to 1.9 seconds each to recalculate, filter and refresh the PivotTable. The fastest time for each of those three jobs was under a quarter of a second.",
+      "LibreOffice Calc led on recalculating, filtering and sorting. Excel saved the workbook and refreshed a PivotTable fastest. Sorting took nearly ten seconds in Excel and under three in both Calc and GridCraft for Mac.",
     scope:
       "Graded on recalculating, filtering, sorting, refreshing a PivotTable and saving one large workbook, in the Mac apps on one M4 Max. We timed Excel, LibreOffice Calc and GridCraft’s Mac app. Agent-Native installs GridCraft’s web version.",
     method:

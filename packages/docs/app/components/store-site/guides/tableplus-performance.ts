@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =
-  "TablePlus loaded 50,000 rows in 0.6 seconds and DBeaver in 20.9. Exporting 2,000,000 rows took TablePlus 29.1 seconds and DBeaver 7.2. The join took TablePlus 3.3 seconds and DBeaver 3.6, and listing 5,000 tables 1.1 and 1.2.";
+  "On MySQL, TablePlus loaded 50,000 rows in under a second while DBeaver took about 21 seconds. For a two-million-row CSV export, DBeaver saved about 22 seconds.";
 // These go right at the result.
 const tested =
   "We timed four jobs on the same MySQL 8.4.9 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases.";
@@ -76,9 +76,9 @@ export const tableplusTrial: Trial = {
 };
 
 export const tableplusPerformance = {
-  summary: times + " " + tested,
+  summary: times,
   scope: "Four jobs, three rounds each on one Mac.",
-  method: "December 24, 2026 · " + method,
+  method: "December 24, 2026 · " + tested + " " + method,
   limits,
   evidence: "See all timings",
   shortLabels: {
