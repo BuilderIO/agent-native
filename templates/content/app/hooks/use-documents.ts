@@ -359,6 +359,8 @@ export type DocumentUpdateRequestWithCas = DocumentUpdateRequest & {
   authoredBaseRevision?: string;
   authoredBaseContent?: string;
   authoredCandidateContent?: string;
+  priorAuthoredCandidateContent?: string;
+  priorAuthoredEditGeneration?: number;
   editorSnapshotTitle?: string;
   editorSnapshotTitleBase?: string;
   editorSnapshotContent?: string;
