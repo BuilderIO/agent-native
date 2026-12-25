@@ -430,6 +430,66 @@ const siteClips: Record<string, ModClip> = {
       alt: "Five made-up TypeScript files open in VS Code (OSS). Typing .test in the Tabs sidebar narrows the list to cart.test.ts and tax.test.ts. With the filter cleared, clicking cart.test.ts opens that file, then the file explorer comes back.",
     },
   },
+  "mailcraft-split-inbox": {
+    src: "/store-preview/mods/mailcraft-split-inbox.mp4?v=a263fa8d75",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/mailcraft-split-inbox-result.webp?v=0a6166b02f",
+      alt: "MailCraft’s built-in sample inbox. Choosing Split inbox from the By Date menu adds two tabs, Direct with 11 messages and Lists with 2. Lists shows a bill and a bookshop’s new arrivals, then the full inbox comes back.",
+    },
+  },
+  "deckcraft-estimate-pacing": {
+    src: "/store-preview/mods/deckcraft-estimate-pacing.mp4?v=84cab7e6ad",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/deckcraft-estimate-pacing-result.webp?v=77f74d3815",
+      alt: "DeckCraft’s built-in Northern Lights deck with made-up speaker notes. Estimate pacing in the Slide Show tab lists slides 2 and 3, each 33 seconds over its one minute. Stepping through the list opens each slide, then the panel closes.",
+    },
+  },
+  "effectcraft-find-busy-frames": {
+    src: "/store-preview/mods/effectcraft-find-busy-frames.mp4?v=393fa68395",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/effectcraft-find-busy-frames-result.webp?v=5069de4b61",
+      alt: "EffectCraft’s built-in sample composition. Choosing Find busy frames from the timeline’s context menu lists three stretches by how many layers overlap. Clicking the busiest, frames 150 to 284 with 7 layers, moves the playhead to its start.",
+    },
+  },
+  "svgedit-merge-shades": {
+    src: "/store-preview/mods/svgedit-merge-shades.mp4?v=b11a34e8a4",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/svgedit-merge-shades-result.webp?v=37ecbcf912",
+      alt: "A made-up drawing in SVG-Edit with five shapes in three close blues and a red circle. Choosing Merge shades from the menu previews one blue for all five, and Merge applies it. Then undo brings back the original shades.",
+    },
+  },
+  "openpencil-spacing-guides": {
+    src: "/store-preview/mods/openpencil-spacing-guides.mp4?v=95161d9481",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-spacing-guides-result.webp?v=a29a17396c",
+      alt: "Four colored squares in a row in OpenPencil. With all four selected, Compare gaps shows two gray labels of 24 pixels and a red one of 40 where the gap is wider. Then the labels are hidden and the squares are deselected.",
+    },
+  },
+  "deckcraft-flag-overflow": {
+    src: "/store-preview/mods/deckcraft-flag-overflow.mp4?v=be56bc0fe0",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/deckcraft-flag-overflow-result.webp?v=07b1a5afba",
+      alt: "DeckCraft’s built-in Northern Lights deck in the Slide Sorter. Flag overflow lists one text box that is too tall, on slide 1. Clicking it opens the slide with that subtitle selected, its second line below the box. Then the slides come back.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

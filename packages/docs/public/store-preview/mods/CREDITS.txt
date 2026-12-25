@@ -617,3 +617,33 @@ code-server-vertical-tabs.mp4
 code-server-vertical-tabs-result.webp
 code-server-vertical-tabs-result-800.webp
   Recorded in code-server 4.150.0 (MIT) with our Vertical Tabs mod, using made-up TypeScript sample files. We trimmed pauses and added the pointer.
+
+mailcraft-split-inbox.mp4
+mailcraft-split-inbox-result.webp
+mailcraft-split-inbox-result-800.webp
+  Recorded in MailCraft 0.17.1 (MIT or Apache-2.0), Agent-Native web edition, with our Split inbox mod, using MailCraft's built-in demo mailbox. We trimmed pauses and added the pointer.
+
+deckcraft-estimate-pacing.mp4
+deckcraft-estimate-pacing-result.webp
+deckcraft-estimate-pacing-result-800.webp
+  Recorded in DeckCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition, with our Estimate pacing mod, using DeckCraft's built-in Northern Lights deck with made-up speaker notes. We trimmed pauses and added the pointer.
+
+effectcraft-find-busy-frames.mp4
+effectcraft-find-busy-frames-result.webp
+effectcraft-find-busy-frames-result-800.webp
+  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0), Agent-Native web edition, with our Find busy frames mod (our Find gaps item also appears in the context menu in this build), using EffectCraft's built-in sample composition. We trimmed pauses and added the pointer.
+
+svgedit-merge-shades.mp4
+svgedit-merge-shades-result.webp
+svgedit-merge-shades-result-800.webp
+  Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Merge shades mod, using a made-up sample drawing. We trimmed pauses and added the pointer.
+
+openpencil-spacing-guides.mp4
+openpencil-spacing-guides-result.webp
+openpencil-spacing-guides-result-800.webp
+  Recorded in OpenPencil 0.19.0-beta.1 (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.
+
+deckcraft-flag-overflow.mp4
+deckcraft-flag-overflow-result.webp
+deckcraft-flag-overflow-result-800.webp
+  Recorded in DeckCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition, with our Flag overflow mod, using the starter Northern Lights deck. We trimmed pauses and added the pointer.

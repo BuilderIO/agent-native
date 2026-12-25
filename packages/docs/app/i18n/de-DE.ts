@@ -525,10 +525,10 @@ const deDE = {
         alt: "In VS Code liegen drei Leuchtturm-Poster und drei Codedateien auf einer Arbeitsfläche. Linien verbinden index.html mit den beiden Dateien, die sie lädt. Die Ansicht zoomt auf das Poster von Heceta Head und wieder heraus.",
       },
       "openpencil-spacing-guides": {
-        task: "Abstände zwischen Preistarifen prüfen",
+        task: "Abstände zwischen Formen in einer Reihe messen",
         workflow:
-          "Wähle die Preis-Karten gemeinsam aus und wähle View → Compare gaps oder drücke Alt+Shift+R. Lies die Pixelabstände zwischen benachbarten Karten ab. Stimmen die meisten überein, fällt die Ausnahme auf. Vergleiche die Abstände auf beiden Seiten des hervorgehobenen Tarifs vor dem Verschieben.",
-        alt: "Eine Reihe von vier gemeinsam ausgewählten Preis-Karten mit betontem Pro plan.",
+          "Wähle die Formen gemeinsam aus und wähle View → Compare gaps oder drücke Alt+Shift+R. Lies die Pixelabstände zwischen benachbarten Formen ab. Gleiche Abstände sind grau beschriftet, ein abweichender rot. Prüfe vor dem Verschieben, welche Form nicht richtig sitzt.",
+        alt: "Vier farbige Quadrate, in einer Reihe ausgewählt, mit grauen Beschriftungen an zwei Abständen von 24 Pixeln und einer roten an einem Abstand von 40 Pixeln.",
       },
       "openpencil-stress-test-text": {
         task: "Überlauf in einem übersetzten Layout erkennen",
@@ -576,7 +576,7 @@ const deDE = {
         task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
         workflow:
           "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
-        alt: "Der Dialog „Merge shades“ in SVG-Edit fasst ähnliche Farbtöne eines May-Milton-Plakats zusammen.",
+        alt: "Der Dialog „Merge shades“ in SVG-Edit fasst fünf Formen in drei ähnlichen Blautönen zusammen.",
       },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 50 KB komprimieren",
@@ -1054,7 +1054,7 @@ const deDE = {
       "openpencil-remap-fonts":
         "Wechsle die Schriftart und wähle Ersatz für fehlende Schriftschnitte.",
       "openpencil-spacing-guides":
-        "Miss den Abstand zwischen Preiskarten in Pixeln, bevor du etwas verschiebst.",
+        "Miss den Abstand zwischen Formen in Pixeln, bevor du etwas verschiebst.",
       "openpencil-stress-test-text":
         "Sieh dir auf einer Kopie deines Frames längere Beschriftungen mit Akzentzeichen an, um abgeschnittenen Text vor der Übersetzung zu erkennen.",
       "openslide-agent-mentions":
