@@ -333,7 +333,7 @@ it("shows each credited Store picture's credit in the credits list", () => {
     const pictures = appPictures(app);
     const expected = pictures.flatMap((picture) => {
       const filed = pictureCredit(
-        picture.clip?.src.split("?")[0] ?? picture.src,
+        picture.clip?.src.split("?").at(0) ?? picture.src,
       );
       const makers = [
         picture.credit?.text,
