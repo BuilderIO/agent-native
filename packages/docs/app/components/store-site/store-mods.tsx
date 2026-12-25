@@ -31,6 +31,7 @@ import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
 import { modIntro } from "./store-mod-ideas";
+import { largeModCount, modsInOrder, rankPromos } from "./store-mod-order";
 import { ModOutline } from "./store-mod-outline";
 import { useModCopy } from "./store-mods-copy";
 import {
@@ -48,7 +49,6 @@ import {
   modsInGroup,
   offersMods,
   publicMods,
-  mods,
 } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
@@ -149,27 +149,6 @@ export function isPromoMod(mod: Mod) {
   );
 }
 
-// Lead with visually distinct tools on hosts that have many illustrated mods.
-const detailPicks = new Set([
-  "excalidraw-tidy-diagram",
-  "excalidraw-paste-table",
-  "excalidraw-export-grid",
-  "excalidraw-code-window",
-  "openpencil-remap-fonts",
-  "openpencil-spacing-guides",
-  "openpencil-preview-breakpoints",
-  "openpencil-simulate-colorblindness",
-  "figcraft-explode-layers",
-  "figcraft-merge-shades",
-  "figcraft-classic-tools",
-  "figcraft-check-tap-zones",
-  "figcraft-stress-test-text",
-  "photocraft-history-wipe",
-  "photocraft-darkroom",
-  "photocraft-separate-texture",
-  "photocraft-check-fringes",
-]);
-
 const hasManyMods = (appId: string) => modsForApp(appId).length >= 4;
 
 /** The large cards for an app's mods. One alone would leave half the row empty. */
@@ -180,21 +159,6 @@ function leadMods(list: readonly Mod[], limit: number) {
     list.filter(large ? (mod) => modImage(mod) : isPromoMod),
   ).slice(0, limit);
   return picks.slice(0, picks.length - (picks.length % 2));
-}
-
-/** Clips come first, then mods people can get, then the picks above. */
-function rankPromos(list: readonly Mod[]) {
-  const checks: ((mod: Mod) => boolean)[] = [
-    (mod) => !!modVideo(mod),
-    isReleasedMod,
-    (mod) => everydayMods.includes(mod),
-    (mod) => detailPicks.has(mod.id),
-    (mod) => !!modDetail(mod),
-  ];
-  return [...list].sort((a, b) => {
-    const decisive = checks.find((check) => check(a) !== check(b));
-    return decisive ? Number(decisive(b)) - Number(decisive(a)) : 0;
-  });
 }
 
 export function ModPromoGrid({ list }: { list: readonly Mod[] }) {
@@ -732,8 +696,6 @@ function ModIcons({
   );
 }
 
-const largeModCount = 4;
-
 /**
  * One app's mods, on every page that lists them: the four strongest large, the
  * others as icons. `few` is a page's own layout for an app with four or fewer.
@@ -749,11 +711,7 @@ export function AppModList({
 }) {
   if (list.length <= largeModCount)
     return few ?? <LargeMods list={list} summaries={summaries} />;
-  const pictured = (mod: Mod) => Number(!!modImage(mod));
-  // Start from the catalog's order, so every page picks the same four.
-  const ranked = rankPromos(mods.filter((mod) => list.includes(mod))).sort(
-    (a, b) => pictured(b) - pictured(a),
-  );
+  const ranked = modsInOrder(list);
   return (
     <div className="flex flex-col gap-8">
       <LargeMods list={ranked.slice(0, largeModCount)} summaries={summaries} />

@@ -7,6 +7,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader as loadGuide } from "../../routes/apps.alternatives.$slug";
 import { loader as loadReview } from "../../routes/apps.reviews.$slug";
 import { reviews } from "./guides";
@@ -16,6 +17,8 @@ import { AppDetail } from "./store-apps";
 import { storeApps } from "./store-content";
 import { ModHost } from "./store-mods";
 import { type Mod, modsForApp, publicMods } from "./store-mods-data";
+import { modName } from "./store-mods-text";
+import { buildStorePages } from "./store-pages";
 import { StoreReview } from "./store-review";
 
 const siteUrl = "https://www.agent-native.com";
@@ -50,6 +53,33 @@ function expectFourLarge(page: ParentNode, list: readonly Mod[]) {
   }
 }
 
+const markdownPages = [
+  ...buildStorePages(undefined),
+  ...buildAlternativesPages(undefined),
+];
+
+/** The Markdown copy lists the large mods first, then the icons. */
+function expectSameOrder(
+  page: ParentNode,
+  list: readonly Mod[],
+  path: string,
+  heading: string,
+) {
+  const names = [...page.querySelectorAll("[data-mods] > *")].flatMap((item) =>
+    list
+      .filter((mod) => item.id === "mod-" + mod.id)
+      .map(({ id }) => modName(id)),
+  );
+  const markdown = markdownPages.find((entry) => entry.path === path)?.markdown;
+  const bullets = markdown
+    ?.split("\n## " + heading + "\n")[1]
+    ?.split("\n")
+    .filter((line) => line.startsWith("- "))
+    .slice(0, list.length)
+    .map((line) => line.replace(/^- \[?/, "").split(/\]\(| · /)[0]);
+  expect(bullets).toEqual(names);
+}
+
 const mostMods = (id: string) => modsForApp(id).length > 4;
 
 it("has apps on both sides of the limit", () => {
@@ -60,7 +90,11 @@ it("has apps on both sides of the limit", () => {
 });
 
 it.each(storeApps)("shows up to four large mods on $id's page", (app) => {
-  expectFourLarge(show(<AppDetail app={app} />), modsForApp(app.id));
+  const container = show(<AppDetail app={app} />);
+  const list = modsForApp(app.id);
+  expectFourLarge(container, list);
+  if (mostMods(app.id))
+    expectSameOrder(container, list, `/apps/store/${app.id}/`, "Mods");
 });
 
 it.each(reviews)("shows up to four large mods in the $id review", (review) => {
@@ -97,6 +131,8 @@ it.each(alternatives)(
         fireEvent.click(button);
       }
       expectFourLarge(container, list);
+      if (list.length > 4)
+        expectSameOrder(container, list, path, "Mods for " + name);
     }
   },
 );
