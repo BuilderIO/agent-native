@@ -4522,7 +4522,7 @@ const frFR = {
     matrix: "Fonctionnalités",
     fileCompatibility: "Compatibilité",
     performance: "Performance",
-    workflows: "Que vaut-elle à l’usage ?",
+    workflows: "Qu’en est-il à l’usage ?",
     prices: "Prix",
     reports: "Avis des utilisateurs",
     development: "Développement",

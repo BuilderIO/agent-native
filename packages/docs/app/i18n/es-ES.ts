@@ -4496,7 +4496,7 @@ const esES = {
     matrix: "Funciones",
     fileCompatibility: "Compatibilidad",
     performance: "Rendimiento",
-    workflows: "¿Qué tal es usarla?",
+    workflows: "¿Qué tal es en la práctica?",
     prices: "Precio",
     reports: "Opiniones de los usuarios",
     development: "Desarrollo",

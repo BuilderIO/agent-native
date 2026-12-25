@@ -4208,7 +4208,7 @@ const zhCN = {
     interface: "各应用",
     editorMods: "模组",
     mods: "模组",
-    recommendation: "您该换用吗？",
+    recommendation: "你该切换吗？",
     questions: "常见问题",
     matrix: "功能",
     fileCompatibility: "兼容性",

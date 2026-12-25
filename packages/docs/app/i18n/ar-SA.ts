@@ -1467,7 +1467,7 @@ const arSA = {
     countedOne:
       "تعليق واحد حتى الآن. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     countedMany:
-      "{{count}} من التعليقات المباشرة حتى الآن. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
+      "{{count}} من التعليقات عن تجربة فعلية حتى الآن. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     reportsCount: "{{total}} من التعليقات",
     reportsCountOne: "{{total}} تعليق",
     noReports: "لم تُحتسب أي تعليقات في هذه العيّنة.",
