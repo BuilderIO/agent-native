@@ -1739,6 +1739,42 @@ for (const file of [
       " (MIT), Agent-Native web edition, with our Rehearse slide timing mod, using the built-in Product Launch Brief starter deck. We trimmed pauses and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/mods/code-server-ask-selection.mp4",
+  "/store-preview/mods/code-server-ask-selection-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with our Ask about selected code mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/code-server-modern-workbench.mp4",
+  "/store-preview/mods/code-server-modern-workbench-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with our Modern Workbench mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/code-server-vertical-tabs.mp4",
+  "/store-preview/mods/code-server-vertical-tabs-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with our Vertical Tabs mod, using made-up TypeScript sample files. We trimmed pauses and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

@@ -228,10 +228,10 @@ const frFR = {
         alt: "Un rectangle gris d’exemple sélectionné dans FigCraft, avec PNG 1x et SVG activés dans le menu Presets d’Export.",
       },
       "code-server-modern-workbench": {
-        task: "Pose une question sur une boucle sans la quitter",
+        task: "Pose une question sur une fonction sans la quitter",
         workflow:
-          "Surligne les lignes 22–28 de route.ts et appuie sur Cmd+K, ou Ctrl+K sous Windows et Linux. Tape ta question, vérifie l’étiquette @route.ts:22-28, puis appuie sur Return. Le panneau Agents s’ouvre avec ta question déjà saisie, prête à être envoyée. Échap ferme la boîte.",
-        alt: "Une boîte de question au-dessus d’une boucle surlignée, étiquetée @route.ts:22-28, qui demande de se protéger contre les segments de longueur nulle.",
+          "Surligne les lignes 24–27 de welcome.ts et appuie sur Cmd+K, ou Ctrl+K sous Windows et Linux. Tape ta question, vérifie l’étiquette @welcome.ts:24-27, puis appuie sur Return. Le panneau Agents s’ouvre avec ta question déjà saisie, prête à être envoyée. Échap ferme la boîte.",
+        alt: "Une boîte de question au-dessus d’une fonction surlignée, étiquetée @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
         task: "Recolore une étape d’un organigramme de road trip",
@@ -665,8 +665,8 @@ const frFR = {
       "code-server-vertical-tabs": {
         task: "Trouve un éditeur ouvert dans une liste verticale d'onglets",
         workflow:
-          "Ouvre la vue Tabs dans le panneau latéral et tape une partie d'un nom de fichier dans Filter open tabs. Les résultats restent regroupés par éditeur, donc deux fichiers nommés index.ts se distinguent par le groupe auquel ils appartiennent. Sélectionne l'entrée pour revenir au fichier.",
-        alt: "Une liste verticale de fichiers TypeScript ouverts divisée en deux groupes d'éditeurs à côté du fichier actif.",
+          "Ouvre la vue Tabs dans le panneau latéral et tape une partie d’un nom de fichier, comme .test, dans Filter open tabs. Seuls les fichiers correspondants, comme cart.test.ts et tax.test.ts, restent dans la liste. Sélectionne une entrée pour passer à ce fichier.",
+        alt: "Une liste verticale de fichiers TypeScript ouverts, filtrée sur cart.test.ts et tax.test.ts, à côté du fichier actif.",
         detailAlt:
           "Le volet latéral « Tabs » regroupe six fichiers par zone d’édition. Les fichiers orbit.ts et planets.ts sont ouverts côte à côte.",
       },
