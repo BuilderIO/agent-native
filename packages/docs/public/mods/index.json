@@ -304,7 +304,12 @@
       "name": "WordCraft",
       "repo": "storytold/wordcraft",
       "base": "261c6192c03d90fe6de6ca2ccd4beae37f865159",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-web-save-and-export.patch",
+          "digest": "ce8fa4e158afb2477777052fabd1df53a65c3b6cfee62b6ea391b8211e0ce17b"
+        }
+      ]
     },
     {
       "id": "soundcraft",
@@ -345,6 +350,10 @@
         {
           "file": "002-hidden-unsaved-workbook-notice.patch",
           "digest": "bb7303a6f5b07b04dcc3f3f8705b382407a36a8ab3281712727539ce8e7a2e9a"
+        },
+        {
+          "file": "003-web-save-clear-dirty-and-title.patch",
+          "digest": "6867802bdb6063698d3a746c027beff6eb98a2ebd5b5c0ed7ddd6deb220bd0a6"
         }
       ]
     },
