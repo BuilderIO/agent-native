@@ -1,3 +1,4 @@
+import { clipSlide, wordcraftItalic } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -20,6 +21,7 @@ export const wordcraft: AppGuide = {
     alt: "A report about Yosemite in WordCraft, with the Design tab open and a valley photo above the heading",
   },
   slides: [
+    clipSlide(wordcraftItalic),
     {
       src: "/store-preview/guides/wordcraft/letter-wordcraft.webp",
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",

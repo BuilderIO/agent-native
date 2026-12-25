@@ -1,5 +1,6 @@
 import {
   clipSlide,
+  drawdbEdit,
   drawdbSchema,
   excalidrawPlan,
   excalidrawStroke,
@@ -270,6 +271,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       intro: "drawDB is a free editor for database diagrams.",
       slides: [
         clipSlide(drawdbSchema),
+        clipSlide(drawdbEdit),
         {
           src: "/store-preview/apps/drawdb-clip.webp",
           alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",

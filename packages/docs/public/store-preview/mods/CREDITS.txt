@@ -512,3 +512,18 @@ univer-quick-pivot.mp4
 univer-quick-pivot-result.webp
 univer-quick-pivot-result-800.webp
   Recorded in Univer Sheets (Apache-2.0) with our Quick pivot mod on a sample warehouse sheet we made. We added the pointer and trimmed pauses between clicks.
+
+univer-compare-sheets.mp4
+univer-compare-sheets-result.webp
+univer-compare-sheets-result-800.webp
+  Recorded in Univer Sheets (Apache-2.0) with our Compare sheets mod on sample stock sheets we made. We added the pointer and trimmed pauses between clicks.
+
+openslide-loop-slides.mp4
+openslide-loop-slides-result.webp
+openslide-loop-slides-result-800.webp
+  Recorded in Open Slide (MIT), Agent-Native version, with our Loop slides mod. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.
+
+squoosh-choose-background.mp4
+squoosh-choose-background-result.webp
+squoosh-choose-background-result-800.webp
+  Recorded in Squoosh (Apache-2.0) with our Choose background mod and a sample logo we made. We added the pointer and trimmed pauses between clicks.

@@ -1129,10 +1129,22 @@ for (const file of [
   "/store-preview/guides/drawdb/drawdb-schema-clip.webp",
 ]) {
   credits.set(file, {
-    prefix: "Recorded in ",
+    prefix: "Table-moving clip recorded in ",
     maker: "drawDB",
     href: "https://github.com/drawdb-io/drawdb",
     suffix: " (AGPL-3.0) using its built-in Airbnb database schema example.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/drawdb/drawdb-edit-clip.mp4",
+  "/store-preview/guides/drawdb/drawdb-edit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Add-column clip recorded in ",
+    maker: "drawDB 0.20.0",
+    href: "https://github.com/drawdb-io/drawdb",
+    suffix:
+      " (AGPL-3.0), Agent-Native version, with a botanic garden database we made up. We added the pointer and smoothed the playback.",
   });
 }
 
@@ -1166,10 +1178,35 @@ for (const file of [
   "/store-preview/apps/code-server-clip.webp",
 ]) {
   credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "code-server 4.151.0",
+    prefix: "Search-and-edit clip recorded in ",
+    maker: "code-server 4.150.0",
     href: "https://github.com/coder/code-server",
-    suffix: " (MIT) with a made-up sample file. We added the pointer.",
+    suffix:
+      " (MIT) on a sample TypeScript file we made. We added the pointer and trimmed pauses between edits.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/code-server-fold-clip.mp4",
+  "/store-preview/apps/code-server-fold-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Code-folding clip recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) on a sample TypeScript file we made. We added the pointer and trimmed pauses between actions.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/word/wordcraft-italic-clip.mp4",
+  "/store-preview/guides/word/wordcraft-italic-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Italic-formatting clip recorded in ",
+    maker: "WordCraft 0.21.0",
+    href: "https://github.com/storytold/wordcraft",
+    suffix:
+      " (MIT or Apache-2.0, Agent-Native web edition) using its built-in handbook template. We added the pointer and smoothed the playback.",
   });
 }
 for (const file of [
@@ -1190,11 +1227,35 @@ for (const file of [
   "/store-preview/apps/openslide-clip.webp",
 ]) {
   credits.set(file, {
-    prefix: "Recorded in ",
+    prefix: "Slide-switching clip recorded in ",
     maker: "Open Slide",
     href: "https://github.com/open-slide/open-slide",
     suffix:
       " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/openslide-notes-clip.mp4",
+  "/store-preview/apps/openslide-notes-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Speaker-notes clip recorded in ",
+    maker: "Open Slide",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/syncthing-clip.mp4",
+  "/store-preview/apps/syncthing-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Syncthing 2.2.0",
+    href: "https://github.com/syncthing/syncthing",
+    suffix:
+      " (MPL-2.0) with a made-up Harbor notes folder, in a separate setup from our two-copy test. We added the pointer.",
   });
 }
 for (const file of [
@@ -1311,6 +1372,10 @@ for (const [id, desc] of [
     "univer-quick-pivot",
     "Quick pivot mod on a sample warehouse sheet we made. We added the pointer and trimmed pauses between clicks.",
   ],
+  [
+    "univer-compare-sheets",
+    "Compare sheets mod on sample stock sheets we made. We added the pointer and trimmed pauses between clicks.",
+  ],
 ]) {
   for (const file of [
     `/store-preview/mods/${id}.mp4`,
@@ -1323,6 +1388,30 @@ for (const [id, desc] of [
       suffix: ` (Apache-2.0) with our ${desc}`,
     });
   }
+}
+for (const file of [
+  "/store-preview/mods/openslide-loop-slides.mp4",
+  "/store-preview/mods/openslide-loop-slides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Open Slide",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native version, with our Loop slides mod. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/squoosh-choose-background.mp4",
+  "/store-preview/mods/squoosh-choose-background-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Squoosh",
+    href: "https://github.com/GoogleChromeLabs/squoosh",
+    suffix:
+      " (Apache-2.0) with our Choose background mod and a sample logo we made. We added the pointer and trimmed pauses between clicks.",
+  });
 }
 
 /** A credit filed for one `?v=` version wins over the one for the file. */

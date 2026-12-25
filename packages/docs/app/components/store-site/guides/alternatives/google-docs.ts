@@ -1,4 +1,4 @@
-import { clipSlide, wordcraftReport } from "../clips";
+import { clipSlide, wordcraftItalic, wordcraftReport } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -117,6 +117,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         "WordCraft is a free, open-source word processor for your computer, written from scratch to look and work like Word.",
       slides: [
         clipSlide(wordcraftReport),
+        clipSlide(wordcraftItalic),
         {
           src: "/store-preview/guides/word/contract-wordcraft.webp",
           alt: "A photography contract with tracked changes and comments in WordCraft",
