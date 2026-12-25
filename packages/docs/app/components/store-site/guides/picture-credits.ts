@@ -607,8 +607,7 @@ for (const file of [
         prefix: "",
         maker: "Pablo Garcia Saldaña, Wikimedia Commons",
         href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
-        suffix:
-          ", CC0. We trimmed static pauses and added the pointer.",
+        suffix: ", CC0. We trimmed static pauses and added the pointer.",
       },
     ],
   });

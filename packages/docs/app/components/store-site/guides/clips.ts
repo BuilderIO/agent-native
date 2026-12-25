@@ -110,8 +110,7 @@ export const graphvizLayout: StudyClip = {
 
 export const kdenlivePlay: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
-  poster:
-    "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
+  poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
   width: 1280,
   height: 800,
   alt: "Kdenlive on a Mac with a sunset clip and a lighthouse clip on two video tracks. The playhead runs along the timeline while the lighthouse beam turns in the preview, stops, then goes back to where it started.",
