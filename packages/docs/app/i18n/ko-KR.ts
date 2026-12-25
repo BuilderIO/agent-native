@@ -4348,7 +4348,7 @@ const koKR = {
   },
   speed: {
     separateTests:
-      "두 가지 비교에 {{shared}} 앱이 포함됩니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
+      "{{shared}} 앱은 두 가지 비교에 포함됩니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
   },
   grades: {
     app: "앱",
