@@ -315,14 +315,12 @@ export function buildReviewPages(
       ...(review.credits
         ? [
             "## Credits",
-            "",
             ...review.credits.map(
               ({ text, href, license }) =>
                 "- " +
                 (href ? `[${text}](${href})` : text) +
                 (license ? ` · [License](${license})` : ""),
             ),
-            "",
           ]
         : []),
       ...(project

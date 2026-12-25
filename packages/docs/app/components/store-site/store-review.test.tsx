@@ -458,6 +458,7 @@ it("shows a review's credits outside Sources and grading, and none when it has n
   expect(credits).toContain(line);
   const scoring = figcraft.split('id="scoring"')[1]?.split('id="credits"')[0];
   assert.isDefined(scoring);
+  expect(scoring).toContain("</details>");
   expect(scoring).not.toContain(line);
   const bare = reviews.find((entry) => !entry.credits);
   assert.isDefined(bare);
