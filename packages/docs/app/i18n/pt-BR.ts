@@ -524,10 +524,10 @@ const ptBR = {
         alt: "No VS Code, três pôsteres de faróis e três arquivos de código ficam em uma única tela. Linhas ligam index.html aos dois arquivos que ele carrega. A visualização se aproxima do pôster de Heceta Head e depois se afasta.",
       },
       "openpencil-spacing-guides": {
-        task: "Verifique o espaçamento entre planos de preços",
+        task: "Meça os espaços entre as formas de uma linha",
         workflow:
-          "Selecione juntos os cartões de preços e escolha View → Compare gaps ou pressione Alt+Shift+R. Leia as distâncias em pixels entre cartões adjacentes. Se a maioria coincidir, a exceção se destaca. Compare os espaços dos dois lados do plano em destaque antes de movê-lo.",
-        alt: "Uma linha de quatro cartões de preços selecionados juntos com o plano Pro em destaque.",
+          "Selecione juntas as formas e escolha View → Compare gaps ou pressione Alt+Shift+R. Leia as distâncias em pixels entre formas vizinhas. Os espaços iguais têm rótulos cinza, e o que é diferente tem um vermelho. Confira qual forma está fora do lugar antes de movê-la.",
+        alt: "Quatro quadrados coloridos selecionados em uma linha, com rótulos cinza em dois espaços de 24 pixels e um vermelho em um espaço de 40 pixels.",
       },
       "openpencil-stress-test-text": {
         task: "Encontre texto que estoura um layout traduzido",
@@ -575,7 +575,7 @@ const ptBR = {
         task: "Unificar cores de preenchimento quase idênticas em um SVG",
         workflow:
           "Escolha Merge shades no menu do SVG-Edit. Confira a prévia e desmarque os preenchimentos sólidos que deseja manter separados. Clique em Merge para aplicar os grupos marcados ou pressione Esc para cancelar. Desfazer restaura todos os tons de uma vez.",
-        alt: "A janela Merge shades do SVG-Edit agrupa cores semelhantes de um cartaz de May Milton.",
+        alt: "A janela Merge shades do SVG-Edit agrupa cinco formas em três azuis parecidos.",
       },
       "squoosh-limit-size": {
         task: "Comprima um JPEG para caber em um limite de 50 KB",

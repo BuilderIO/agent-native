@@ -526,10 +526,10 @@ const esES = {
         alt: "En VS Code, tres carteles de faros y tres archivos de código comparten un lienzo. Unas líneas unen index.html con los dos archivos que carga. La vista se acerca al cartel de Heceta Head y vuelve a alejarse.",
       },
       "openpencil-spacing-guides": {
-        task: "Comprueba el espaciado entre planes de precios",
+        task: "Mide los espacios entre las formas de una fila",
         workflow:
-          "Selecciona juntas las tarjetas de precios y elige View → Compare gaps o pulsa Alt+Shift+R. Lee las distancias en píxeles entre tarjetas adyacentes. Si la mayoría coincide, la excepción destaca. Compara los espacios a ambos lados del plan destacado antes de moverlo.",
-        alt: "Una fila de cuatro tarjetas de precios seleccionadas juntas con el plan Pro destacado.",
+          "Selecciona juntas las formas y elige View → Compare gaps o pulsa Alt+Shift+R. Lee las distancias en píxeles entre formas contiguas. Los espacios iguales llevan etiquetas grises y el que es distinto, una roja. Comprueba qué forma está fuera de lugar antes de moverla.",
+        alt: "Cuatro cuadrados de colores seleccionados en fila, con etiquetas grises en dos espacios de 24 píxeles y una roja en uno de 40 píxeles.",
       },
       "openpencil-stress-test-text": {
         task: "Encuentra texto que desborda un diseño traducido",
@@ -577,7 +577,7 @@ const esES = {
         task: "Unificar colores de relleno casi idénticos en un SVG",
         workflow:
           "Elige Merge shades en el menú de SVG-Edit. Revisa la vista previa y desmarca los rellenos sólidos que quieras mantener separados. Pulsa Merge para aplicar los grupos marcados o Esc para cancelar. Con Deshacer recuperas todos los tonos en un paso.",
-        alt: "El cuadro Merge shades de SVG-Edit agrupa los colores similares de un cartel de May Milton.",
+        alt: "El cuadro Merge shades de SVG-Edit agrupa cinco formas de tres azules parecidos.",
       },
       "squoosh-limit-size": {
         task: "Comprime un JPEG para ajustarlo a un límite de 50 KB",

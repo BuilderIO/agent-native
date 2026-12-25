@@ -476,10 +476,10 @@ const zhCN = {
         alt: "在 VS Code 中，三张灯塔海报和三个代码文件排列在同一块画布上。连线将 index.html 与它加载的两个文件连在一起。画面放大到 Heceta Head 海报，然后再缩小。",
       },
       "openpencil-spacing-guides": {
-        task: "检查定价方案的间距",
+        task: "测量一排图形之间的间距",
         workflow:
-          "把定价卡片一起选中，选择 View → Compare gaps，或按 Alt+Shift+R。读取相邻卡片之间的像素距离。大多数一致时例外会很显眼。移动前比较特价方案两边的间距。",
-        alt: "四张定价卡片选在一起，其中 Pro 方案被突出显示。",
+          "把图形一起选中，选择 View → Compare gaps，或按 Alt+Shift+R。读取相邻图形之间的像素距离。相同的间距显示灰色标签，不同的间距显示红色标签。移动前先看清哪个图形的位置不对。",
+        alt: "一排选中的四个彩色正方形，两处 24 像素的间距带灰色标签，一处 40 像素的间距带红色标签。",
       },
       "openpencil-stress-test-text": {
         task: "查找翻译版式中溢出的文字",
@@ -526,7 +526,7 @@ const zhCN = {
         task: "合并 SVG 中几乎相同的填充色",
         workflow:
           "在 SVG-Edit 菜单中选择 Merge shades。查看预览，取消勾选想要分开保留的纯色填充。点击 Merge 应用选中的组，或按 Esc 取消。撤销一次即可恢复所有原色。",
-        alt: "SVG-Edit 的 Merge shades 对话框将 May Milton 海报中相近的颜色归为一组。",
+        alt: "SVG-Edit 的 Merge shades 对话框将三种相近蓝色的五个图形归为一组。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 压缩到 50 KB 限制内",

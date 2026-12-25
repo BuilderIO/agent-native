@@ -526,10 +526,10 @@ const enUS = {
         alt: "In VS Code, three lighthouse posters and three code files sit on one canvas. Lines join index.html to the two files it loads. The view zooms in on the Heceta Head poster and back out.",
       },
       "openpencil-spacing-guides": {
-        task: "Measure the gaps between pricing cards",
+        task: "Measure the gaps between shapes in a row",
         workflow:
-          "Select the pricing cards together and choose View → Compare gaps, or press Alt+Shift+R. Read the pixel distances between adjacent cards. Compare the gaps on either side of the Pro plan. If they differ, check which card is out of place before moving it.",
-        alt: "A row of four pricing cards selected together with the Pro plan emphasized.",
+          "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Read the pixel distances between neighboring shapes. Matching gaps have gray labels, and one that differs is red. Check which shape is out of place before moving it.",
+        alt: "Four colored squares selected in a row, with gray labels on two 24-pixel gaps and a red one on a 40-pixel gap.",
       },
       "openpencil-stress-test-text": {
         task: "Find text that overflows a translated layout",
@@ -577,7 +577,7 @@ const enUS = {
         task: "Merge near-identical fill colors in an SVG",
         workflow:
           "Choose Merge shades from the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
-        alt: "The Merge shades dialog in SVG-Edit groups similar colors in a May Milton poster.",
+        alt: "The Merge shades dialog in SVG-Edit groups five shapes in three close blues.",
       },
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 50 KB limit",

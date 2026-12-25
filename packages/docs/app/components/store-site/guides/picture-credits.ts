@@ -1775,6 +1775,78 @@ for (const file of [
       " (MIT) with our Vertical Tabs mod, using made-up TypeScript sample files. We trimmed pauses and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/apps/ghostty-clip.mp4",
+  "/store-preview/apps/ghostty-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Ghostty 1.4.0",
+    href: "https://github.com/ghostty-org/ghostty",
+    suffix:
+      " (MIT) on macOS, using made-up sample files. We trimmed pauses.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/mailcraft-split-inbox.mp4",
+  "/store-preview/mods/mailcraft-split-inbox-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MailCraft 0.17.1",
+    href: "https://github.com/UCSLabs/mailcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Split inbox mod, using MailCraft’s built-in demo mailbox. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/deckcraft-estimate-pacing.mp4",
+  "/store-preview/mods/deckcraft-estimate-pacing-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "DeckCraft 0.20.0",
+    href: "https://github.com/storytold/deckcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Estimate pacing mod, using DeckCraft’s built-in Northern Lights deck with made-up speaker notes. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/effectcraft-find-busy-frames.mp4",
+  "/store-preview/mods/effectcraft-find-busy-frames-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "EffectCraft 0.26.0",
+    href: "https://github.com/storytold/effectcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Find busy frames mod (our Find gaps item also appears in the context menu in this build), using EffectCraft’s built-in sample composition. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/svgedit-merge-shades.mp4",
+  "/store-preview/mods/svgedit-merge-shades-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SVG-Edit 7.5.0",
+    href: "https://github.com/SVG-Edit/svgedit",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Merge shades mod, using a made-up sample drawing. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-spacing-guides.mp4",
+  "/store-preview/mods/openpencil-spacing-guides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenPencil 0.19.0-beta.1",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

@@ -529,10 +529,10 @@ const frFR = {
         alt: "Dans VS Code, trois affiches de phares et trois fichiers de code sont réunis sur un même canevas. Des traits relient index.html aux deux fichiers qu’il charge. La vue zoome sur l’affiche de Heceta Head, puis revient en arrière.",
       },
       "openpencil-spacing-guides": {
-        task: "Vérifie l'espacement entre les offres tarifaires",
+        task: "Mesure les espaces entre les formes d’une rangée",
         workflow:
-          "Sélectionne ensemble les cartes tarifaires et choisis View → Compare gaps, ou appuie sur Alt+Shift+R. Lis les distances en pixels entre les cartes adjacentes. Si la plupart correspondent, l'exception se voit. Compare les espaces des deux côtés de l'offre mise en avant avant de la déplacer.",
-        alt: "Une rangée de quatre cartes tarifaires sélectionnées ensemble avec l'offre Pro mise en avant.",
+          "Sélectionne les formes ensemble et choisis View → Compare gaps, ou appuie sur Alt+Shift+R. Lis les distances en pixels entre les formes voisines. Les espaces égaux ont une étiquette grise, et celui qui diffère une rouge. Vérifie quelle forme est mal placée avant de la déplacer.",
+        alt: "Quatre carrés de couleur sélectionnés dans une rangée, avec une étiquette grise sur deux espaces de 24 pixels et une rouge sur un espace de 40 pixels.",
       },
       "openpencil-stress-test-text": {
         task: "Trouve le texte qui déborde d'une mise en page traduite",
@@ -580,7 +580,7 @@ const frFR = {
         task: "Regrouper les couleurs de remplissage presque identiques d’un SVG",
         workflow:
           "Dans le menu de SVG-Edit, choisissez Merge shades. Vérifiez l’aperçu et décochez les aplats à garder distincts. Cliquez sur Merge pour appliquer les groupes cochés ou appuyez sur Échap pour quitter sans modification. Annuler restaure toutes les nuances en une fois.",
-        alt: "La fenêtre Merge shades de SVG-Edit regroupe les couleurs proches d’une affiche de May Milton.",
+        alt: "La fenêtre Merge shades de SVG-Edit regroupe cinq formes de trois bleus proches.",
       },
       "squoosh-limit-size": {
         task: "Compresse un JPEG pour tenir dans une limite de 50 KB",
