@@ -271,6 +271,10 @@
         {
           "file": "001-export-memory.patch",
           "digest": "f721583d6a7a44d55ec4fbb329e5c51bc1671f50615856cb861a7cff09c74d39"
+        },
+        {
+          "file": "002-toast-contrast.patch",
+          "digest": "3ce393007b774a7018993b2ef16471c01a2070dda50213aac2b9e652e8a23d76"
         }
       ]
     },
