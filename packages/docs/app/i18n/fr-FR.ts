@@ -882,7 +882,7 @@ const frFR = {
       "photocraft-check-fringes":
         "Trouvez les halos clairs ou sombres autour d’un détourage et accédez à chacun dans Select and Mask.",
       "photocraft-smooth-brush":
-        "Tracez des courbes fluides même quand vous déplacez le pinceau rapidement.",
+        "Tracez des courbes plus fluides même quand vous déplacez le pinceau rapidement.",
       "posthog-rotate-dashboards":
         "Choisissez les tableaux de bord à faire défiler sur un écran partagé et la fréquence de changement.",
       "opendesign-comments":
