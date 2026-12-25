@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
+  credits: [
+    {
+      text: "Open WebUI chat picture: a sample chat we wrote in Open WebUI 0.14.0. It isn’t an answer from a model.",
+    },
+    {
+      text: "Jan pictures: Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off. “Fits” is Jan’s own mark for our Mac with 16 GB of memory.",
+    },
+  ],
   lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, but you have to set up a server and connect a model. **Jan** is the easy start, a normal app you download and open.",
   overview:
     "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI’s guide walks you through setting up both and shows how to **compare two models’ answers** side by side. Jan’s guide covers web search, projects and a default model that downloads on first launch.",
@@ -189,7 +197,7 @@ export const chatgptAlternatives: AlternativesGuide = {
             "Jan’s own model writes a packing list on a Mac mini, with its thinking step turned off.",
         },
         {
-          src: "/store-preview/guides/chatgpt/models-jan.webp",
+          src: "/store-preview/guides/chatgpt/models-jan.webp?v=73ffce97ed",
           width: 1552,
           height: 1012,
           alt: "Jan’s Hub with three of its own models to download, their sizes, and one of them opened out to more versions",

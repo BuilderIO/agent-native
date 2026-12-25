@@ -3,6 +3,8 @@ import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { i18nCatalog } from "../../../app/i18n";
+import enUS from "../../../app/i18n/en-US";
 import { completionActionCopy } from "../i18n/completion-en-US";
 import { RECORDER_MIC_TRACK_ENDED_EVENT } from "../lib/recorder-events";
 
@@ -151,10 +153,25 @@ describe("completion card actions", () => {
     vi.spyOn(window, "open").mockReturnValue(window);
     host = document.createElement("div");
     document.body.append(host);
-    root = createRoot(host);
-    const { RecordingPill } = await import("./record-pill");
-    await act(async () => root.render(<RecordingPill />));
+    await renderPill();
   });
+
+  async function renderPill() {
+    root = createRoot(host);
+    const { AgentNativeI18nProvider } =
+      await import("@agent-native/core/client/i18n");
+    const { RecordingPill } = await import("./record-pill");
+    await act(async () =>
+      root.render(
+        <AgentNativeI18nProvider
+          catalog={i18nCatalog}
+          persistPreference={false}
+        >
+          <RecordingPill />
+        </AgentNativeI18nProvider>,
+      ),
+    );
+  }
 
   afterEach(async () => {
     await act(async () => root.unmount());
@@ -197,9 +214,7 @@ describe("completion card actions", () => {
       value: {},
     });
     vi.resetModules();
-    const { RecordingPill } = await import("./record-pill");
-    root = createRoot(host);
-    await act(async () => root.render(<RecordingPill />));
+    await renderPill();
   }
 
   it.each([false, true])(
@@ -372,7 +387,7 @@ describe("completion card actions", () => {
 
     expect(lookback.requestedIds[lookback.requestedIds.length - 1]).toBeNull();
     expect(host.textContent).not.toContain("earlier screen time");
-    expect(host.textContent).not.toContain("Unreadable");
+    expect(host.textContent).not.toContain(enUS.lookbackContext.unreadable);
     expect(button("Copy")).toBeDefined();
     expect(button("Open")).toBeDefined();
   });
@@ -394,7 +409,7 @@ describe("completion card actions", () => {
     expect(lookback.requestedIds[lookback.requestedIds.length - 1]).toBe(
       "example-clip",
     );
-    expect(host.textContent).toContain("Unreadable");
+    expect(host.textContent).toContain(enUS.lookbackContext.unreadable);
     expect(button("Copy")).toBeDefined();
     expect(button("Open")).toBeDefined();
   });
@@ -455,6 +470,27 @@ describe("completion card actions", () => {
     expect(audioWarning()).toBeNull();
 
     await act(async () => vi.advanceTimersByTimeAsync(5_001));
+
+    expect(audioWarning()).not.toBeNull();
+  });
+
+  it("warns for startup silence while only a transcription run hears the mic", async () => {
+    await renderTauriPill();
+    await act(async () => {
+      await tauriEvents.emit("clips:toolbar-enabled", true);
+      await tauriEvents.emit("clips:recorder-session", {
+        recordingId: "transcribed",
+        microphoneEnabled: true,
+      });
+      for (let i = 0; i < 6; i += 1) {
+        await tauriEvents.emit("voice:audio-level", {
+          source: "mic",
+          level: 0.1,
+          runId: 7,
+        });
+        await vi.advanceTimersByTimeAsync(1_000);
+      }
+    });
 
     expect(audioWarning()).not.toBeNull();
   });

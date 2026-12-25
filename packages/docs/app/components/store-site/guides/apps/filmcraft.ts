@@ -205,6 +205,11 @@ export const filmcraft: AppGuide = {
       "Premiere Pro sets the standard for its own project format. We didn’t measure its Compatibility grade. The command-line examples show what survived in FilmCraft itself.",
     ],
   ],
+  credits: [
+    {
+      text: "Pictures: FilmCraft for Mac.",
+    },
+  ],
   questions: [
     [
       "Is FilmCraft free?",

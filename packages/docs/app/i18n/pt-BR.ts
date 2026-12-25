@@ -161,9 +161,12 @@ const ptBR = {
     cliSetup: "Ver o guia da habilidade e da CLI",
     cliTerminal: "Terminal",
     cliSkills: "Habilidades do agente",
-    macApp: "Este é o {{app}} para Mac. A loja instala a versão web.",
-    ownBuild:
-      "Esta é a nossa própria versão do {{app}} com mods, não um download sem alterações.",
+    macApp: "App para Mac.",
+    ownBuild: "Nossa própria compilação com mods.",
+    ownBuildPointer:
+      "Nossa própria compilação com mods. O ponteiro do clipe foi desenhado depois e segue o movimento do mouse real.",
+    testServer:
+      "O servidor completo do Immich, configurado por nós para testes. Algumas datas são inventadas.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
       "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",
@@ -377,12 +380,12 @@ const ptBR = {
         alt: "O mesmo quadro inclinado em 3D com espaço entre as camadas.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Verifique se as cores do gráfico continuam distinguíveis",
+        task: "Verificar se há cores que se confundem em uma página",
         workflow:
-          "Abra View → Color vision e escolha Deuteranopia. Compare os quatro painéis. Se eles parecerem muito semelhantes, adicione um padrão ou um rótulo direto. Volte para Normal para verificar a paleta original.",
-        alt: "Um gráfico de receita diária sob a pré-visualização Deuteranopia, em que as barras verdes parecem cinzas.",
+          "Abra View → Color vision e escolha Deuteranopia. Compare o botão e as fotos com o original. Se algo só se destaca pela cor, adicione um rótulo ou um ícone. Volte para Normal para conferir a paleta original.",
+        alt: "Uma página de viagens na prévia de Deuteranopia, com o botão vermelho e as flores vermelhas em tom oliva.",
         beforeAlt:
-          "O gráfico original de receita diária no modo Normal, com barras cinzas antes e verdes depois.",
+          "A mesma página de viagens no modo Normal, com um botão vermelho, um céu rosa no deserto e flores vermelhas e amarelas.",
         link: "Ferramentas de visão de cores usadas por designers do Figma",
       },
       "figcraft-stress-test-text": {
@@ -467,11 +470,21 @@ const ptBR = {
           "Pressione Command-I para abrir o chat. Selecione um trecho de código e pressione Command-L para anexá-lo. Pressione Command-E para alternar entre o editor e a janela Agents. O projeto mostrado é fictício.",
         alt: "O editor em um layout escuro e compacto com um projeto fictício chamado tide-clock. Os arquivos ficam à esquerda, tide.ts no centro e um chat vazio à direita.",
       },
+      "vscode-code-move": {
+        intro:
+          "Código que foi para outro arquivo parece uma grande exclusão e uma grande adição. Veja o bloco deslizar até o novo lugar e depois leia o que sobrou.",
+        requires:
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
+        task: "Revisar código que mudou de arquivo",
+        workflow:
+          "Abra um diff com vários arquivos e pressione Option-F7. As linhas movidas se recolhem em uma linha nos dois arquivos. Clique no nome de um arquivo para ir à outra ponta. Linhas que também foram editadas continuam visíveis.",
+        alt: "Uma comparação no VS Code em que uma classe foi para um arquivo próprio. O bloco desliza do arquivo antigo para o novo e se recolhe em uma linha que diz de onde veio. Depois as linhas voltam.",
+      },
       "vscode-pr-map": {
         intro:
           "Abra um pull request e veja cada arquivo alterado como um bloco, agrupado por pasta. Quanto maior a mudança, maior o bloco.",
         requires:
-          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, e Git. A instalação dos dois mods de revisão levou 5 minutos. A compilação ocupou 5,8 GiB além do código-fonte e dos downloads. Pull requests privados não abrem pelo endereço. Nesse caso, compare os branches no seu Mac.",
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, e Git. Pull requests privados não abrem pelo endereço. Nesse caso, compare os branches no seu Mac.",
         task: "Se localizar em um pull request grande",
         workflow:
           "Escolha Pull Request Map: Open Comparison na paleta de comandos e cole o endereço de um pull request público. Pressione Control-Command-M para ver o mapa. Clique em um bloco para abrir o diff e pressione Option-Command-R para marcar o arquivo como revisado.",
@@ -481,7 +494,7 @@ const ptBR = {
         intro:
           "Veja uma pilha de pull requests como um só diff e depois o que cada um mudou sozinho.",
         requires:
-          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, e Git. A instalação dos dois mods de revisão levou 5 minutos. A compilação ocupou 5,8 GiB além do código-fonte e dos downloads. Pull requests privados não abrem pelo endereço. Nesse caso, compare os branches no seu Mac.",
+          "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, e Git. Pull requests privados não abrem pelo endereço. Nesse caso, compare os branches no seu Mac.",
         task: "Revisar pull requests que dependem uns dos outros",
         workflow:
           "Escolha Git: Peel the Stack na paleta de comandos e cole o endereço de um pull request público da pilha. Pressione Enter para ver o diff combinado. Puxe um número para a direita e arraste para baixo para percorrer os pull requests um por vez.",
@@ -704,6 +717,7 @@ const ptBR = {
       "jspaint-mirror-brush": "Pincel espelhado",
       "jspaint-tile-preview": "Prévia em mosaico",
       "deckcraft-estimate-pacing": "Estimar duração",
+      "vscode-code-move": "Ver o código se mover",
       "vscode-canvas": "Tela de edição",
       "deckcraft-flag-overflow": "Sinalizar excesso",
       "wordcraft-find-repeats": "Encontrar repetições",
@@ -777,7 +791,7 @@ const ptBR = {
       "mermaid-rename-node":
         "Veja todas as linhas afetadas antes de alterar o ID de um nó.",
       "mermaid-number-edges":
-        "Clique em uma seta numerada do fluxograma para ir à linha de código dela.",
+        "Clique no número ao lado de uma seta do fluxograma para ir à linha de código dela.",
       "plannotator-check-overlaps":
         "Alterne entre edições que afetam as mesmas palavras antes de enviar o feedback.",
       "plannotator-check-anchors":
@@ -818,6 +832,8 @@ const ptBR = {
         "Visualize padrões contínuos em uma grade 3x3 ao vivo enquanto pinta o bloco central.",
       "deckcraft-estimate-pacing":
         "Encontre slides cujas anotações levam mais tempo para ler em voz alta do que o tempo do slide.",
+      "vscode-code-move":
+        "Veja o código movido ir até o novo arquivo e depois leia o que sobrou.",
       "vscode-canvas":
         "Edite arquivos abertos em cartões ligados pelas importações.",
       "deckcraft-flag-overflow":
@@ -1108,7 +1124,8 @@ const ptBR = {
       "mail-priority-inbox": "Mostre as conversas importantes primeiro.",
       "calendar-conflict-preview":
         "Veja quais eventos se sobrepõem e teste até dois outros horários antes de salvar.",
-      "mail-split-pane": "Leia seus e-mails ao lado da caixa de entrada.",
+      "mail-split-pane":
+        "Mantenha a caixa de entrada à esquerda e leia a conversa selecionada à direita.",
       inbox:
         "Veja quais chats precisam de uma resposta, da revisão de um plano ou de uma aprovação.",
       "calendar-focus-blocks":
@@ -1135,7 +1152,7 @@ const ptBR = {
       "openclaw-prompt-preflight":
         "Revise os avisos sobre comandos arriscados no prompt antes de enviar.",
       "openclaw-session-brief-export":
-        "Copie seu primeiro pedido e as respostas recentes para uma nota de transição editável.",
+        "Copie trechos do seu primeiro pedido e das mensagens mais recentes para uma nota de transição editável.",
       "opencode-diff-bookmarks":
         "Fixe trechos de diff para revisitar e acompanhe os arquivos revisados em todo o seu espaço de trabalho.",
       "zed-agent-tasks":
@@ -1170,6 +1187,8 @@ const ptBR = {
     terminalInstall: "Instalar pelo terminal",
     getPaused:
       "O download está pausado enquanto corrigimos uma falha com fotos RAW.",
+    getPausedSaving:
+      "O download está pausado enquanto corrigimos o salvamento no app para Mac.",
     excalidrawIntro:
       "Esboce um fluxograma em um quadro branco compartilhado. Adicione o Tidy diagram para alinhar as formas conectadas ou cole células de uma planilha como uma tabela editável.",
     otherAlternatives: "Outras alternativas ao {{product}}",
@@ -1328,7 +1347,7 @@ const ptBR = {
       stackedit: "Escreva Markdown com prévia ao vivo.",
       svgedit: "Desenhe ícones e edite SVG.",
       jspaint: "Pinte com pincéis clássicos de pixels.",
-      graphviz: "Renderize grafos DOT e exporte diagramas.",
+      graphviz: "Renderize grafos DOT e veja o diagrama enquanto digita.",
       memos: "Faça anotações rápidas em um caderno privado.",
       "open-webui":
         "Converse com os modelos de IA que você conectar, em um espaço privado.",
@@ -4417,6 +4436,7 @@ const ptBR = {
   status: {
     notTested: "Não testado",
     notGraded: "Sem nota",
+    notCompared: "Não comparado",
     cantTestYet: "Ainda não dá para testar",
     tooFewReports: "Poucos relatos",
     new: "Novo",

@@ -44,16 +44,28 @@ export default defineAction({
     });
     if (!stored) return { found: false as const };
     const receipt = readBrowserSaveAttempt(stored);
-    return "kind" in receipt
-      ? {
-          found: true as const,
-          preservationRequired: {
-            reason: receipt.reason,
-            checkpointId: receipt.checkpointId,
-            revision: receipt.revision,
-            updatedAt: receipt.updatedAt,
-          },
-        }
-      : { found: true as const, browserSaveAttempt: receipt };
+    if ("kind" in receipt) {
+      return {
+        found: true as const,
+        preservationRequired: {
+          reason: receipt.reason,
+          checkpointId: receipt.checkpointId,
+          revision: receipt.revision,
+          updatedAt: receipt.updatedAt,
+        },
+      };
+    }
+    if (receipt.result === "displaced-preserved") {
+      return {
+        found: true as const,
+        displacedPreserved: {
+          checkpointId: receipt.displacedCheckpointId,
+          revision: receipt.revision,
+          updatedAt: receipt.updatedAt,
+        },
+        browserSaveAttempt: receipt,
+      };
+    }
+    return { found: true as const, browserSaveAttempt: receipt };
   },
 });

@@ -129,6 +129,11 @@ export const univer: AppGuide = {
       "Univer Sheets’ features grade went from a D to a C because we now give half a point for features its maker sells in the paid commercial version. The free version didn’t change.",
     ],
   ],
+  credits: [
+    {
+      text: "Excel picture: This is Microsoft’s own Project Planner template.",
+    },
+  ],
   original: "excel",
   studies: {},
   notes: {

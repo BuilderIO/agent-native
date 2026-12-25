@@ -3,6 +3,18 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const acrobatAlternatives: AlternativesGuide = {
   slug: "acrobat",
+  credits: [
+    {
+      text: "PdfCraft pictures: PdfCraft for Mac.",
+    },
+    {
+      text: "ONLYOFFICE form picture: The answers here are invented.",
+    },
+    {
+      text: "Earth at Night pictures: “Earth at Night”, NASA.",
+      href: "https://www.nasa.gov/ebooks/earth-at-night/",
+    },
+  ],
   lead: "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** and **ONLYOFFICE** offer both for free. Which one suits your PDFs, and what happens to the rest of the page when you remove a name?",
   overview:
     "In Acrobat Pro and PdfCraft for Mac, the tools sit on the left and bookmarks open on the right. **Organize pages gives you a thumbnail of each page** so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files, with page thumbnails on the left. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
@@ -125,6 +137,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         good: [
           "**Long documents are easy to navigate.** When we combined two PDFs with PdfCraft’s command-line tool on a Mac, each got its own bookmark.",
           "**You can work offline.** PdfCraft’s desktop app doesn’t require an upload or an account.",
+          "**Save made a copy in our Mac test.** We ran PdfCraft’s web edition (0.23.2) in Agent-Native 0.2.2099 on a Mac. Save wrote new copies to Downloads and left the originals unchanged. Both copies kept our page deletion, including the PDF that PdfCraft had repaired.",
           "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac were still there when we opened the forms in another reader.",
         ],
         bad: [

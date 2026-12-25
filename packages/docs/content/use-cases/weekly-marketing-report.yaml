@@ -98,4 +98,4 @@ faqs:
     - q: Can I trust the numbers?
       a: The agent runs a live query on your data before it gives you a number, and labels a figure "Unverified" when no query ran. Still, compare the first week's report with Google Analytics and HubSpot before you send it to the team.
     - q: How is Agent-Native Analytics different from GA4 and HubSpot reports?
-      a: "Google Analytics and HubSpot each report on their own data. Agent-Native Analytics answers one question across both, in plain words, and keeps the answers as one dashboard you can refine by asking. That's an [agentic app](https://www.agent-native.com/articles/what-is-an-agent-native-app/): the brains of an agent, the intuitiveness of an app."
+      a: "Google Analytics and HubSpot each report on their own data. Agent-Native Analytics answers one question across both, in plain words, and keeps the answers as one dashboard you can refine by asking. That's an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/): the brains of an agent, the intuitiveness of an app."

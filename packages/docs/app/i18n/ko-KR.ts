@@ -151,9 +151,12 @@ const koKR = {
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
-    macApp: "Mac용 {{app}} 화면입니다. 스토어에서는 웹 버전이 설치됩니다.",
-    ownBuild:
-      "모드를 추가해 직접 빌드한 {{app}}이며, 배포판 그대로가 아닙니다.",
+    macApp: "Mac 앱입니다.",
+    ownBuild: "모드를 추가한 자체 빌드입니다.",
+    ownBuildPointer:
+      "모드를 추가한 자체 빌드입니다. 클립 속 포인터는 나중에 그려 넣은 것이며 실제 마우스를 따라 움직입니다.",
+    testServer:
+      "테스트용으로 직접 설정한 전체 버전 Immich 서버입니다. 일부 날짜는 임의로 지정했습니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
       "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",
@@ -366,12 +369,12 @@ const koKR = {
         alt: "같은 프레임이 3D로 기울어져 레이어 사이에 틈이 보입니다.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "차트 색상을 여전히 구분할 수 있는지 확인하기",
+        task: "페이지에서 헷갈리기 쉬운 색 확인하기",
         workflow:
-          "View → Color vision을 열고 Deuteranopia를 선택합니다. 네 패널을 비교합니다. 너무 비슷해 보이면 무늬나 직접 라벨을 추가합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
-        alt: "Deuteranopia 미리보기에서 초록색 막대가 회색으로 보이는 일일 매출 차트.",
+          "View → Color vision을 열고 Deuteranopia를 선택하세요. 버튼과 사진을 원본과 비교하세요. 색으로만 구분되는 부분이 있으면 레이블이나 아이콘을 추가하세요. Normal로 돌아가면 원래 색을 확인할 수 있습니다.",
+        alt: "Deuteranopia 미리보기의 여행 페이지. 빨간 버튼과 빨간 꽃이 올리브색으로 보입니다.",
         beforeAlt:
-          "Normal 모드의 원래 일일 매출 차트. 앞쪽은 회색 막대, 뒤쪽은 초록색 막대입니다.",
+          "Normal 모드의 같은 여행 페이지. 빨간 버튼, 분홍빛 사막 하늘, 빨갛고 노란 꽃이 보입니다.",
         link: "Figma 디자이너가 사용하는 색각 도구",
       },
       "figcraft-stress-test-text": {
@@ -455,11 +458,21 @@ const koKR = {
           "Command-I를 눌러 채팅을 여세요. 코드를 선택하고 Command-L을 누르면 채팅에 첨부됩니다. Command-E를 누르면 편집기와 Agents 창 사이를 전환합니다. 화면에 보이는 프로젝트는 가상의 예시입니다.",
         alt: "어둡고 간결한 레이아웃의 편집기에 tide-clock이라는 가상의 프로젝트가 열려 있습니다. 왼쪽에 파일 목록, 가운데에 tide.ts, 오른쪽에 빈 채팅이 있습니다.",
       },
+      "vscode-code-move": {
+        intro:
+          "다른 파일로 옮긴 코드는 큰 삭제와 큰 추가처럼 보입니다. 새 자리로 미끄러지듯 이동하는 모습을 본 다음 남은 부분을 읽으세요.",
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
+        task: "다른 파일로 옮겨진 코드 검토하기",
+        workflow:
+          "여러 파일이 있는 변경 내용을 열고 Option-F7을 누르세요. 옮겨진 줄은 두 파일에서 각각 한 줄로 접힙니다. 파일 이름을 클릭하면 반대쪽으로 이동합니다. 함께 수정된 줄은 계속 보입니다.",
+        alt: "클래스가 별도 파일로 옮겨진 VS Code 비교 화면입니다. 코드 블록이 이전 파일에서 새 파일로 미끄러지듯 이동하고, 어디에서 왔는지 알려 주는 한 줄로 접힙니다. 그런 다음 줄들이 돌아옵니다.",
+      },
       "vscode-pr-map": {
         intro:
           "풀 리퀘스트를 열면 변경된 모든 파일이 폴더별 타일로 표시됩니다. 변경이 클수록 타일도 커집니다.",
         requires:
-          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git이 필요합니다. 리뷰용 모드 두 개를 설치하는 데 5분이 걸렸습니다. 빌드에는 소스와 다운로드 파일 외에 5.8 GiB가 사용됐습니다. 비공개 풀 리퀘스트는 주소로 열 수 없습니다. 이 경우 Mac에서 브랜치를 비교하세요.",
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git이 필요합니다. 비공개 풀 리퀘스트는 주소로 열 수 없습니다. 이 경우 Mac에서 브랜치를 비교하세요.",
         task: "큰 풀 리퀘스트 한눈에 파악하기",
         workflow:
           "명령 팔레트에서 Pull Request Map: Open Comparison을 선택하고 공개 풀 리퀘스트의 주소를 붙여 넣으세요. Control-Command-M을 누르면 지도가 나타납니다. 타일을 클릭하면 변경 내용이 열리고, Option-Command-R을 누르면 파일이 검토됨으로 표시됩니다.",
@@ -469,7 +482,7 @@ const koKR = {
         intro:
           "쌓인 풀 리퀘스트를 하나의 변경 내용으로 보고, 각각 무엇을 바꿨는지도 따로 살펴보세요.",
         requires:
-          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git이 필요합니다. 리뷰용 모드 두 개를 설치하는 데 5분이 걸렸습니다. 빌드에는 소스와 다운로드 파일 외에 5.8 GiB가 사용됐습니다. 비공개 풀 리퀘스트는 주소로 열 수 없습니다. 이 경우 Mac에서 브랜치를 비교하세요.",
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git이 필요합니다. 비공개 풀 리퀘스트는 주소로 열 수 없습니다. 이 경우 Mac에서 브랜치를 비교하세요.",
         task: "서로 이어지는 풀 리퀘스트 검토하기",
         workflow:
           "명령 팔레트에서 Git: Peel the Stack을 선택하고 스택에 속한 공개 풀 리퀘스트의 주소를 붙여 넣으세요. Enter를 누르면 합쳐진 변경 내용이 나타납니다. 번호를 오른쪽으로 당긴 뒤 아래로 드래그하면 풀 리퀘스트를 하나씩 볼 수 있습니다.",
@@ -691,6 +704,7 @@ const koKR = {
       "jspaint-mirror-brush": "미러 브러시",
       "jspaint-tile-preview": "타일 미리보기",
       "deckcraft-estimate-pacing": "발표 시간 예상",
+      "vscode-code-move": "코드 이동 보기",
       "vscode-canvas": "캔버스",
       "deckcraft-flag-overflow": "넘친 텍스트 표시",
       "wordcraft-find-repeats": "중복 단락 찾기",
@@ -764,7 +778,7 @@ const koKR = {
       "mermaid-rename-node":
         "노드 ID를 바꾸기 전에 변경될 모든 줄을 확인하세요.",
       "mermaid-number-edges":
-        "순서도에서 번호가 붙은 화살표를 클릭해 해당 코드 줄로 이동하세요.",
+        "순서도에서 화살표 옆의 번호를 클릭해 해당 코드 줄로 이동하세요.",
       "plannotator-check-overlaps":
         "피드백을 보내기 전에 같은 단어를 건드리는 수정 사이를 오갑니다.",
       "plannotator-check-anchors":
@@ -805,6 +819,8 @@ const koKR = {
         "가운데 타일을 그리면서 매끄러운 패턴을 실시간 3x3 그리드로 미리 봅니다.",
       "deckcraft-estimate-pacing":
         "노트를 소리 내어 읽는 시간이 슬라이드에 정해진 시간보다 긴 슬라이드를 찾으세요.",
+      "vscode-code-move":
+        "옮겨진 코드가 새 파일로 이동하는 모습을 본 다음 남은 부분을 읽으세요.",
       "vscode-canvas":
         "열린 파일을 카드에서 편집하고 가져오기 관계를 연결선으로 확인하세요.",
       "deckcraft-flag-overflow":
@@ -1089,7 +1105,8 @@ const koKR = {
       "mail-priority-inbox": "중요한 대화를 먼저 표시하세요.",
       "calendar-conflict-preview":
         "겹치는 일정을 확인하고 저장하기 전에 다른 시간을 최대 두 개까지 시험해 보세요.",
-      "mail-split-pane": "받은 편지함 옆에서 메일을 읽으세요.",
+      "mail-split-pane":
+        "왼쪽에 받은 편지함을 두고 오른쪽에서 선택한 대화를 읽으세요.",
       inbox: "답변, 계획 검토 또는 승인이 필요한 채팅을 확인하세요.",
       "calendar-focus-blocks":
         "집중할 시간을 정하고 캘린더에서 비어 있는 시간을 찾으세요.",
@@ -1114,7 +1131,7 @@ const koKR = {
       "openclaw-prompt-preflight":
         "프롬프트를 보내기 전에 위험한 명령에 대한 경고를 확인하세요.",
       "openclaw-session-brief-export":
-        "첫 요청과 최근 답변을 수정할 수 있는 인계 메모로 복사하세요.",
+        "첫 요청과 최신 메시지의 일부를 수정할 수 있는 인계 메모로 복사하세요.",
       "opencode-diff-bookmarks":
         "나중에 다시 볼 diff 조각을 고정하고 워크스페이스 전체에서 검토한 파일을 추적하세요.",
       "zed-agent-tasks":
@@ -1148,6 +1165,8 @@ const koKR = {
     terminalInstall: "터미널에서 설치",
     getPaused:
       "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
+    getPausedSaving:
+      "Mac 앱의 저장 문제를 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
@@ -1301,7 +1320,7 @@ const koKR = {
       stackedit: "실시간 미리보기로 Markdown 작성.",
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",
-      graphviz: "DOT 그래프 렌더링 및 내보내기.",
+      graphviz: "DOT 그래프를 렌더링하고 입력하면서 다이어그램을 확인하세요.",
       memos: "비공개 노트에 빠르게 메모하세요.",
       "open-webui": "연결한 AI 모델과 비공개 워크스페이스에서 대화하세요.",
       zen: "워크스페이스와 분할 보기를 갖춘 Firefox 기반 브라우저입니다.",
@@ -3601,7 +3620,7 @@ const koKR = {
     backHere: "그런 다음 여기로 돌아오세요.",
     chooseInstaller: "설치 프로그램 선택",
     openInstaller: "Agent-Native 설치",
-    continueApp: "{{app}} 앱으로 계속하기",
+    continueApp: "{{app}} 계속하기",
     returnHere: "{{app}} 페이지에서 받기를 선택해 설치하세요.",
     openApp: "Agent-Native에서 {{app}} 열기",
     otherDownloads: "기타 다운로드",
@@ -4337,6 +4356,7 @@ const koKR = {
   status: {
     notTested: "테스트하지 않음",
     notGraded: "등급 없음",
+    notCompared: "비교하지 않음",
     cantTestYet: "아직 테스트할 수 없음",
     tooFewReports: "후기가 너무 적음",
     new: "신규",

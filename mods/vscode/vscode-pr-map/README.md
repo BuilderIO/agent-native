@@ -7,7 +7,7 @@ Open a pull request and see every changed file as a tile, grouped by folder. Big
 
 ## Install on macOS
 
-Installing both review mods together took **5 minutes** on a GitHub-hosted Mac. The build used **5.8 GiB** in addition to the source and downloads. The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed. The build also downloads files from GitHub. If it reports GitHub's hourly download limit, wait an hour or set `GITHUB_TOKEN`, then run the command again.
+The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed. The build also downloads files from GitHub. If it reports GitHub's hourly download limit, wait an hour or set `GITHUB_TOKEN`, then run the command again.
 
 ```sh
 npx an-mod@latest vscode vscode-pr-map
@@ -33,7 +33,7 @@ The changes open as one long diff. Press **Control-Command-M** on Mac or **Ctrl+
 - Press **⌥⌘R** to mark a file reviewed. **⌥]** and **⌥[** go to the next and previous file you haven't reviewed.
 - Click beside a line to write a note. Choose **Save Local Note** before you switch files, or the draft is lost.
 
-If the newer side of a local comparison is checked out, its file has no uncommitted changes and you trust the folder, you can edit the real file in the diff. Everything else is read-only. The pencil opens an editable copy that you can save where you like.
+If the newer side of a local comparison is checked out, its file has no uncommitted changes and you trust the folder, you can edit the real file in the diff. The map checks the file path when you open it. If you replace a folder or file with a symbolic link afterward, the editor can save through that link. Everything else is read-only. The pencil opens an editable copy that you can save where you like.
 
 Reviewed marks and notes stay in the editor on your Mac, for that folder and that pair of commits. Open a folder first if you want to find them again after a restart. Nothing is posted to GitHub. After a restart, run **Open Comparison** again to continue.
 

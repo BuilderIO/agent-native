@@ -1,9 +1,15 @@
 // @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { expect, it, onTestFinished, vi } from "vitest";
+import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
@@ -15,6 +21,8 @@ import { AppReview } from "./store-app-review";
 import { development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
 import { QuestionColumns } from "./store-question-columns";
+
+afterEach(cleanup);
 
 const quote = (kind: ReviewQuote["kind"], text: string): ReviewQuote => ({
   kind,
@@ -271,4 +279,81 @@ it.each([
   );
   expect([...stacks].map((stack) => stack?.children.length)).toEqual(columns);
   expect(container.textContent).toBe("0123".slice(0, count));
+});
+
+// oracle-change: With no picture the section keeps the old two-column layout;
+// only sections with a gallery move grades and quote beside the words.
+it("keeps grades and quote on the left when there is no picture", () => {
+  const view = render(
+    <AppReview
+      text={text([quote("good", "Nice work.")])}
+      slides={[]}
+      feedbackId="reports-app"
+      grades={<div>Grades here</div>}
+      actions={null}
+    />,
+  );
+  expect(view.container.querySelector("figure")).toBeNull();
+  expect(screen.getByText("Grades here").parentElement?.className).toContain(
+    "lg:col-start-1",
+  );
+  expect(view.container.querySelector("#reports-app")?.className).toContain(
+    "lg:col-start-1",
+  );
+  expect(view.container.firstElementChild?.className).toContain(
+    "lg:grid-rows-[auto_1fr]",
+  );
+  expect(
+    [...view.container.querySelectorAll("div")].some((div) =>
+      div.className.includes("lg:row-span-2"),
+    ),
+  ).toBe(true);
+});
+
+// oracle-change: The measured-fit ref is a callback ref, so a gallery that
+// mounts after the first render is still observed and can stick.
+it("sticks a gallery that mounts late", () => {
+  const view = render(
+    <AppReview
+      text={text([])}
+      slides={[]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  view.rerender(
+    <AppReview
+      text={text([])}
+      slides={[{ src: "/late.webp", alt: "Late picture" }]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  const figure = view.container.querySelector("figure");
+  expect(figure?.querySelector("img")?.getAttribute("src")).toBe("/late.webp");
+  const sticky = figure?.parentElement;
+  expect(sticky?.className).toContain("lg:sticky");
+});
+
+// oracle-change: A smaller window recomputes the fit and returns the gallery
+// to normal scrolling instead of staying stuck.
+it("unsticks when a smaller window no longer fits the gallery", () => {
+  const view = render(
+    <AppReview
+      text={text([])}
+      slides={[{ src: "/late.webp", alt: "Late picture" }]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  const sticky = view.container.querySelector("figure")?.parentElement;
+  expect(sticky?.className).toContain("lg:sticky");
+  if (!sticky) throw new Error("Missing sticky gallery");
+  Object.defineProperty(sticky, "scrollHeight", {
+    configurable: true,
+    value: 100000,
+  });
+  fireEvent(window, new Event("resize"));
+  expect(sticky.className).not.toContain("lg:sticky");
+  delete (sticky as { scrollHeight?: number }).scrollHeight;
 });

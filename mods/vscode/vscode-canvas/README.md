@@ -33,7 +33,7 @@ Some map extensions show their own copies of your files. Canvas moves VS Code’
 
 Lines connect open files using relative JavaScript and TypeScript imports, exports and `require` calls, local HTML links, CSS imports, quoted C/C++ includes and simple relative Python imports. Aliases and package names may have no line. Canvas skips files over 1,048,576 characters. Matching text in comments can produce extra lines.
 
-You can install Canvas together with Pull Request Map. The shortcut then opens the map on a comparison and Canvas on other tabs.
+Install Canvas only once. You can use Canvas with Pull Request Map. The Agents mod already includes Canvas, so install only one of the two.
 
 ## Remove
 

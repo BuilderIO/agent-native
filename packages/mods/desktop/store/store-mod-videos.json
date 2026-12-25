@@ -41,10 +41,22 @@
     "width": 1280,
     "height": 800
   },
+  "vscode-code-move": {
+    "id": "vscode-code-move",
+    "src": "/store-preview/mods/vscode-code-move.mp4?v=1f5a65a21c",
+    "width": 1280,
+    "height": 800
+  },
   "vscode-live-component": {
     "id": "vscode-live-component",
     "src": "/store-preview/mods/vscode-live-component.mp4?v=e269f38df8",
     "width": 844,
+    "height": 800
+  },
+  "vscode-pr-map": {
+    "id": "vscode-pr-map",
+    "src": "/store-preview/mods/vscode-pr-map.mp4?v=d75d9023bf",
+    "width": 1280,
     "height": 800
   },
   "vscode-peel-stack": {
@@ -52,12 +64,6 @@
     "src": "/store-preview/mods/vscode-peel-stack.mp4?v=22585fad53",
     "width": 1280,
     "height": 766
-  },
-  "vscode-pr-map": {
-    "id": "vscode-pr-map",
-    "src": "/store-preview/mods/vscode-pr-map.mp4?v=d75d9023bf",
-    "width": 1280,
-    "height": 800
   },
   "zed-test-screenshot": {
     "id": "zed-test-screenshot",

@@ -67,9 +67,10 @@ The first build takes about 5 minutes. Each command fetches the pinned Code - OS
 ```sh
 npx an-mod@latest vscode vscode-agent-workbench
 npx an-mod@latest vscode vscode-canvas
+npx an-mod@latest vscode vscode-code-move
 npx an-mod@latest vscode vscode-live-component
-npx an-mod@latest vscode vscode-peel-stack
 npx an-mod@latest vscode vscode-pr-map
+npx an-mod@latest vscode vscode-peel-stack
 ```
 
 [Agent Workbench](../../mods/vscode/vscode-agent-workbench/README.md) puts chat beside the code in a compact dark layout. Press **Command+E** to switch between the editor and Agents windows. Turn off `workbench.agentWorkbench` to go back to VS Code's standard look.
@@ -77,6 +78,8 @@ npx an-mod@latest vscode vscode-pr-map
 [Live Component](../../mods/vscode/vscode-live-component/README.md) renders React components inside the editor. Paste the server command printed by the installer into a terminal at the root of a trusted Vite project. Open a JSX or TSX file, run **Toggle Live Component**, then Command-drag a number to update the preview.
 
 [Canvas](../../mods/vscode/vscode-canvas/README.md) turns tabs into editable cards. Press **Control-Command-M** on Mac or **Ctrl+Alt+Space** elsewhere to open or close the map.
+
+[Watch Code Move](../../mods/vscode/vscode-code-move/README.md) shows moved code traveling to its new file and folds the lines that didn't change. Press **Option+F7** in a diff with several files.
 
 [Pull Request Map](../../mods/vscode/vscode-pr-map/README.md) shows every changed file as a tile. Choose **Pull Request Map: Open Comparison** and enter the address of a public GitHub pull request or two revisions such as `main..HEAD`.
 

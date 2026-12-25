@@ -26,6 +26,7 @@
   "vscode-canvas",
   "vscode-live-component",
   "vscode-agent-workbench",
+  "vscode-code-move",
   "vscode-pr-map",
   "vscode-peel-stack",
   "figcraft-explode-layers",

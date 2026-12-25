@@ -211,6 +211,7 @@ export type AppGuide = {
   feedback?: string;
   /** More paragraphs for How we grade. */
   method?: Inline[][];
+  credits?: Credit[];
   /** What the monthly changes mean. Shows them as bars. */
   activity?: string;
   /** The original this review leads with. */

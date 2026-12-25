@@ -280,9 +280,10 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const trial = fieldwork?.trial;
   // Use the complete timed group even on a page comparing only some of it.
   const participants = trial?.fullGroup ? trialNames(fieldwork) : grid.apps;
-  const speeds = speedGraded.has(guide.slug)
-    ? speedScores(participants, trial, fieldwork?.additionalTrials)
-    : [];
+  const speeds =
+    speedGraded.has(guide.slug) && !(review && trial?.pairedGradeNotice)
+      ? speedScores(participants, trial, fieldwork?.additionalTrials)
+      : [];
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
     const shared = sharedSpeed(guide.slug, name);

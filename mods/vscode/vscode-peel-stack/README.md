@@ -7,7 +7,7 @@ See a stack of pull requests as one diff. Then pull a number out of the strip to
 
 ## Install on macOS
 
-Installing both review mods together took **5 minutes** on a GitHub-hosted Mac. The build used **5.8 GiB** in addition to the source and downloads. The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed. The build also downloads files from GitHub. If it reports GitHub's hourly download limit, wait an hour or set `GITHUB_TOKEN`, then run the command again.
+The CLI compiles [Code - OSS 1.151.1](https://github.com/microsoft/vscode/tree/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d) from source under its MIT license. You need internet access, Git with an author identity, Node.js 22.18 or newer, npm and Xcode Command Line Tools. The build uses Node 24 and pnpm 12.26.0, which the CLI caches through npm if needed. The build also downloads files from GitHub. If it reports GitHub's hourly download limit, wait an hour or set `GITHUB_TOKEN`, then run the command again.
 
 ```sh
 npx an-mod@latest vscode vscode-peel-stack
@@ -69,6 +69,6 @@ Each review copy is a plain text file named for the repository, ordered commits,
 
 The editor uses `.writes.sqlite` to coordinate saves and `.pending` while writing. A crash releases the lock automatically. The next save clears any unfinished write. Leave both files in place while the editor is running.
 
-If the editor reports that the save database is damaged, use **Save As** to keep your text. Close all editor windows, then delete only the `.writes.sqlite` file at the full path shown in the error. Your saved review copies are separate. Keep the rest of `peel-edits/` intact.
+If the editor reports that the save database is damaged, copy your unsaved text into a new file. Save that file and check that it contains your changes. Close all editor windows, then delete only the `.writes.sqlite` file at the full path shown in the error. Your saved review copies are separate. Keep the rest of `peel-edits/` intact.
 
 To remove the entire install, save any work you want to keep, sign out of extensions, and quit My Code. Delete the managed `vscode` folder above and only the registration file with that matching `root`. If you chose another install directory, use its actual path. Keep separately managed source repositories. Delete `~/.my-code-dev/` only after removing your last My Code build. Leave shared caches in place if other apps use them. Removing the files does not erase saved keychain entries.

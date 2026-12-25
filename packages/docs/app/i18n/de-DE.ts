@@ -161,9 +161,12 @@ const deDE = {
     cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
-    macApp: "Das ist {{app}} für Mac. Der Store installiert die Web-Version.",
-    ownBuild:
-      "Das ist unsere eigene Version von {{app}} mit Mods, kein unveränderter Download.",
+    macApp: "Mac-App.",
+    ownBuild: "Unser eigener Build mit Mods.",
+    ownBuildPointer:
+      "Unser eigener Build mit Mods. Der Mauszeiger im Clip wurde nachträglich eingezeichnet und folgt der echten Maus.",
+    testServer:
+      "Der vollständige Immich-Server, von uns zum Testen eingerichtet. Einige Datumsangaben sind erfunden.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",
@@ -378,12 +381,12 @@ const deDE = {
         alt: "Der gekippte Frame mit Abstand zwischen den Ebenen in 3D.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Prüfen, ob Diagrammfarben unterscheidbar bleiben",
+        task: "Eine Seite auf verwechselbare Farben prüfen",
         workflow:
-          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die vier Diagrammfelder. Wenn sie sich zu ähnlich sehen, ergänze ein Muster oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
-        alt: "Ein Diagramm mit Tagesumsätzen in der Deuteranopia-Vorschau, in der die grünen Balken grau wirken.",
+          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die Schaltfläche und die Fotos mit dem Original. Wenn etwas nur durch seine Farbe auffällt, ergänze eine Beschriftung oder ein Symbol. Schalte mit Normal zurück zur Originalpalette.",
+        alt: "Eine Reiseseite in der Deuteranopia-Vorschau, in der die rote Schaltfläche und die roten Blumen oliv wirken.",
         beforeAlt:
-          "Das ursprüngliche Diagramm mit Tagesumsätzen im Modus Normal, mit grauen Balken vorher und grünen Balken nachher.",
+          "Dieselbe Reiseseite im Modus Normal, mit roter Schaltfläche, rosa Wüstenhimmel und roten und gelben Blumen.",
         link: "Werkzeuge zur Farbwahrnehmung, die Figma-Designer nutzen",
       },
       "figcraft-stress-test-text": {
@@ -468,11 +471,21 @@ const deDE = {
           "Öffne den Chat mit Command-I. Markiere Code und hänge ihn mit Command-L an. Mit Command-E wechselst du zwischen dem Editor und dem Fenster „Agents“. Das gezeigte Projekt ist erfunden.",
         alt: "Der Editor im kompakten dunklen Layout mit einem erfundenen Projekt namens tide-clock. Links stehen die Dateien, in der Mitte tide.ts und rechts ein leerer Chat.",
       },
+      "vscode-code-move": {
+        intro:
+          "Code, der in eine andere Datei gewandert ist, sieht wie eine große Löschung und eine große Ergänzung aus. Sieh zu, wie er an seinen neuen Platz gleitet, und lies dann, was übrig bleibt.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
+        task: "Code prüfen, der in eine andere Datei gewandert ist",
+        workflow:
+          "Öffne einen Diff mit mehreren Dateien und drücke Option-F7. Die verschobenen Zeilen klappen in beiden Dateien zu einer Zeile zusammen. Klicke auf einen Dateinamen, um zum anderen Ende zu springen. Zeilen, die zusätzlich bearbeitet wurden, bleiben sichtbar.",
+        alt: "Ein Vergleich in VS Code, bei dem eine Klasse in eine eigene Datei gewandert ist. Der Block gleitet von der alten in die neue Datei und klappt zu einer Zeile zusammen, die seine Herkunft nennt. Danach erscheinen die Zeilen wieder.",
+      },
       "vscode-pr-map": {
         intro:
           "Öffne einen Pull Request und sieh jede geänderte Datei als Kachel, nach Ordnern gruppiert. Größere Änderungen bekommen größere Kacheln.",
         requires:
-          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Die Installation beider Review-Mods dauerte 5 Minuten. Der Build belegte zusätzlich zu Quellcode und Downloads 5,8 GiB. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
         task: "Dich in einem großen Pull Request zurechtfinden",
         workflow:
           "Wähle in der Befehlspalette „Pull Request Map: Open Comparison“ und füge die Adresse eines öffentlichen Pull Requests ein. Mit Control-Command-M siehst du die Karte. Klicke auf eine Kachel, um ihren Diff zu öffnen, und markiere die Datei mit Option-Command-R als geprüft.",
@@ -482,7 +495,7 @@ const deDE = {
         intro:
           "Sieh einen Stapel von Pull Requests als einen einzigen Diff und dann, was jeder für sich geändert hat.",
         requires:
-          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Die Installation beider Review-Mods dauerte 5 Minuten. Der Build belegte zusätzlich zu Quellcode und Downloads 5,8 GiB. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
         task: "Pull Requests prüfen, die aufeinander aufbauen",
         workflow:
           "Wähle in der Befehlspalette „Git: Peel the Stack“ und füge die Adresse eines öffentlichen Pull Requests aus dem Stapel ein. Mit der Eingabetaste öffnest du den gemeinsamen Diff. Zieh eine Nummer nach rechts und dann nach unten, um die Pull Requests einzeln durchzugehen.",
@@ -705,6 +718,7 @@ const deDE = {
       "jspaint-mirror-brush": "Spiegelpinsel",
       "jspaint-tile-preview": "Kachelvorschau",
       "deckcraft-estimate-pacing": "Redezeit schätzen",
+      "vscode-code-move": "Code beim Umzug zusehen",
       "vscode-canvas": "Arbeitsfläche",
       "deckcraft-flag-overflow": "Textüberlauf markieren",
       "wordcraft-find-repeats": "Wiederholungen finden",
@@ -779,7 +793,7 @@ const deDE = {
       "mermaid-rename-node":
         "Prüfe vor dem Umbenennen einer Knoten-ID alle betroffenen Zeilen.",
       "mermaid-number-edges":
-        "Klicke in einem Flussdiagramm auf einen nummerierten Pfeil und springe zu seiner Codezeile.",
+        "Klicke in einem Flussdiagramm auf die Nummer neben einem Pfeil und springe zu seiner Codezeile.",
       "plannotator-check-overlaps":
         "Springe vor dem Senden zwischen Änderungen, die dieselben Wörter betreffen.",
       "plannotator-check-anchors":
@@ -820,6 +834,8 @@ const deDE = {
         "Prüfe nahtlose Muster live in einem 3x3-Raster, während du die mittlere Kachel bemalst.",
       "deckcraft-estimate-pacing":
         "Finde Folien, bei denen das Vorlesen der Notizen länger dauert als die vorgesehene Anzeigezeit.",
+      "vscode-code-move":
+        "Sieh verschobenem Code auf dem Weg in seine neue Datei zu und lies dann, was übrig bleibt.",
       "vscode-canvas":
         "Bearbeite offene Dateien auf Karten, die über ihre Importe verbunden sind.",
       "deckcraft-flag-overflow":
@@ -1111,7 +1127,8 @@ const deDE = {
       "mail-priority-inbox": "Zeige wichtige Unterhaltungen zuerst an.",
       "calendar-conflict-preview":
         "Sieh, welche Termine sich überschneiden, und probiere vor dem Speichern bis zu zwei andere Zeiten aus.",
-      "mail-split-pane": "Lies E-Mails neben deinem Posteingang.",
+      "mail-split-pane":
+        "Behalte links deinen Posteingang im Blick und lies rechts die ausgewählte Unterhaltung.",
       inbox:
         "Sieh, welche Chats auf eine Antwort, eine Planprüfung oder eine Freigabe warten.",
       "calendar-focus-blocks":
@@ -1139,7 +1156,7 @@ const deDE = {
       "openclaw-prompt-preflight":
         "Prüfe Warnungen zu riskanten Befehlen in deinem Prompt, bevor du ihn sendest.",
       "openclaw-session-brief-export":
-        "Kopiere deine erste Anfrage und die letzten Antworten in eine bearbeitbare Übergabe.",
+        "Kopiere Auszüge aus deiner ersten Anfrage und den neuesten Nachrichten in eine bearbeitbare Übergabe.",
       "opencode-diff-bookmarks":
         "Hefte Diff-Abschnitte an, um später darauf zurückzukommen, und behalte geprüfte Dateien im gesamten Arbeitsbereich im Blick.",
       "zed-agent-tasks":
@@ -1175,6 +1192,8 @@ const deDE = {
     terminalInstall: "Über das Terminal installieren",
     getPaused:
       "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
+    getPausedSaving:
+      "Der Download ist pausiert, bis wir das Speichern in der Mac-App repariert haben.",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",
@@ -1335,7 +1354,8 @@ const deDE = {
       stackedit: "Schreibe Markdown mit Live-Vorschau.",
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",
-      graphviz: "Visualisiere DOT-Graphen und exportiere Diagramme.",
+      graphviz:
+        "Visualisiere DOT-Graphen und sieh das Diagramm schon beim Tippen.",
       memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
       "open-webui":
         "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",
@@ -4441,6 +4461,7 @@ const deDE = {
   status: {
     notTested: "Nicht getestet",
     notGraded: "Nicht bewertet",
+    notCompared: "Nicht verglichen",
     cantTestYet: "Noch nicht testbar",
     tooFewReports: "Zu wenige Berichte",
     new: "Neu",

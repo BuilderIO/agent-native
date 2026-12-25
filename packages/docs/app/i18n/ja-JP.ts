@@ -153,10 +153,12 @@ const jaJP = {
     cliSetup: "スキルと CLI のガイドを読む",
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
-    macApp:
-      "これは Mac 版の {{app}} です。ストアからインストールされるのはウェブ版です。",
-    ownBuild:
-      "これは Mod を加えた当社独自ビルドの {{app}} で、配布されているそのままのものではありません。",
+    macApp: "Mac版アプリ。",
+    ownBuild: "MODを加えた独自ビルドです。",
+    ownBuildPointer:
+      "MODを加えた独自ビルドです。クリップ内のポインターは後から描き加えたもので、実際のマウスの動きに沿っています。",
+    testServer:
+      "テスト用に用意した、全機能版のImmichサーバーです。日付の一部は架空のものです。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
@@ -370,12 +372,12 @@ const jaJP = {
         alt: "同じフレームが 3D で傾き、レイヤーの間に隙間ができています。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "グラフの色が区別できるか確認する",
+        task: "見分けにくい色がないかページを確認する",
         workflow:
-          "View → Color vision を開いて Deuteranopia を選びます。4つのパネルを比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
-        alt: "Deuteranopia プレビューで緑の棒が灰色に見える日別売上グラフ。",
+          "View → Color vision を開いて Deuteranopia を選びます。ボタンと写真を元の表示と比べます。色だけで目立たせている部分があれば、ラベルかアイコンを加えます。元の配色を確認するには Normal に戻します。",
+        alt: "Deuteranopia プレビューの旅行ページ。赤いボタンと赤い花がオリーブ色に見えます。",
         beforeAlt:
-          "Normal モードの元の日別売上グラフ。前半は灰色、後半は緑の棒です。",
+          "Normal モードの同じ旅行ページ。赤いボタン、ピンク色の砂漠の空、赤と黄色の花が見えます。",
         link: "Figma デザイナーが使う色覚ツール",
       },
       "figcraft-stress-test-text": {
@@ -460,11 +462,21 @@ const jaJP = {
           "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。表示されているのは架空のプロジェクトです。",
         alt: "コンパクトなダーク表示のエディターで、tide-clockという架空のプロジェクトを開いています。左にファイル一覧、中央にtide.ts、右に空のチャットがあります。",
       },
+      "vscode-code-move": {
+        intro:
+          "別のファイルに移したコードは、大きな削除と大きな追加に見えます。新しい場所へ滑るように動く様子を見てから、残った部分を読めます。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
+        task: "別のファイルに移動したコードをレビューする",
+        workflow:
+          "複数のファイルを含む差分を開き、Option＋F7 を押します。移動した行は、両方のファイルで1行に折りたたまれます。ファイル名をクリックすると、もう一方の場所へ移動します。編集も加えられた行は表示されたままです。",
+        alt: "クラスが専用のファイルに移されたVS Codeの比較画面です。コードのまとまりが元のファイルから新しいファイルへ滑り、移動元を示す1行に折りたたまれます。その後、行が元に戻ります。",
+      },
       "vscode-pr-map": {
         intro:
           "プルリクエストを開くと、変更されたファイルがフォルダーごとのタイルで並びます。変更が大きいほど、タイルも大きくなります。",
         requires:
-          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。レビュー用の2つのModのインストールには5分かかりました。ビルドにはソースとダウンロード分に加えて5.8 GiBを使用しました。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
         task: "大きなプルリクエストの全体をつかむ",
         workflow:
           "コマンドパレットで Pull Request Map: Open Comparison を選び、公開プルリクエストのアドレスを貼り付けます。Control＋Command＋M を押すとマップが表示されます。タイルをクリックすると差分が開きます。Option＋Command＋R を押すと、そのファイルを確認済みにできます。",
@@ -474,7 +486,7 @@ const jaJP = {
         intro:
           "積み重なったプルリクエストを1つの差分として表示し、それぞれが何を変えたかも個別に確認できます。",
         requires:
-          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。レビュー用の2つのModのインストールには5分かかりました。ビルドにはソースとダウンロード分に加えて5.8 GiBを使用しました。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
         task: "積み重なったプルリクエストをレビューする",
         workflow:
           "コマンドパレットで Git: Peel the Stack を選び、スタックに含まれる公開プルリクエストのアドレスを貼り付けます。Enter を押すと、まとめた差分が表示されます。番号を右に引き出して下へドラッグすると、プルリクエストを1つずつ確認できます。",
@@ -697,6 +709,7 @@ const jaJP = {
       "jspaint-mirror-brush": "ミラーブラシ",
       "jspaint-tile-preview": "タイルプレビュー",
       "deckcraft-estimate-pacing": "発表時間を見積もる",
+      "vscode-code-move": "コードの移動を見る",
       "vscode-canvas": "キャンバス",
       "deckcraft-flag-overflow": "はみ出しを検出",
       "wordcraft-find-repeats": "重複を検索",
@@ -770,7 +783,7 @@ const jaJP = {
       "mermaid-rename-node":
         "ノード ID を変更する前に、影響するすべての行を確認できます。",
       "mermaid-number-edges":
-        "フローチャートの番号付きの矢印をクリックすると、対応するコードの行へ移動できます。",
+        "フローチャートの矢印の横にある番号をクリックすると、対応するコードの行へ移動できます。",
       "plannotator-check-overlaps":
         "フィードバックを送る前に、同じ語句に対する編集どうしを行き来できます。",
       "plannotator-check-anchors":
@@ -811,6 +824,8 @@ const jaJP = {
         "中央のタイルを描きながら、つなぎ目のないパターンを3x3グリッドでリアルタイムに確認します。",
       "deckcraft-estimate-pacing":
         "ノートを読み上げる時間が、スライドの表示時間より長くなるスライドを見つけられます。",
+      "vscode-code-move":
+        "移動したコードが新しいファイルへ動く様子を見てから、残った部分を読めます。",
       "vscode-canvas":
         "開いているファイルを、インポート関係を線で結んだカード上で編集できます。",
       "deckcraft-flag-overflow":
@@ -1096,7 +1111,8 @@ const jaJP = {
       "mail-priority-inbox": "重要な会話を先に表示します。",
       "calendar-conflict-preview":
         "重なっている予定を確認し、保存する前に別の時間を2つまで試せます。",
-      "mail-split-pane": "受信トレイの横でメールを読めます。",
+      "mail-split-pane":
+        "左に受信トレイを表示したまま、選んだ会話を右側で読めます。",
       inbox: "返答、プランの確認、承認が必要なチャットを確認できます。",
       "calendar-focus-blocks":
         "集中したい時間の長さを選び、カレンダーの空き時間を見つけられます。",
@@ -1120,7 +1136,7 @@ const jaJP = {
       "openclaw-prompt-preflight":
         "プロンプトを送る前に、危険なコマンドに関する警告を確認できます。",
       "openclaw-session-brief-export":
-        "最初の依頼と最近の返信を、編集できる引き継ぎメモとしてコピーできます。",
+        "最初の依頼と最新のメッセージの抜粋を、編集できる引き継ぎメモとしてコピーできます。",
       "opencode-diff-bookmarks":
         "後で見返したい diff ハンクを固定し、ワークスペース全体でレビュー済みのファイルを把握できます。",
       "zed-agent-tasks":
@@ -1154,6 +1170,8 @@ const jaJP = {
     terminalInstall: "ターミナルからインストール",
     getPaused:
       "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
+    getPausedSaving:
+      "Mac版アプリの保存の問題を修正しているため、入手を一時停止しています。",
     excalidrawIntro:
       "共有ホワイトボードにフローチャートを描けます。「Tidy diagram」を追加してつながった図形を整列させたり、スプレッドシートのセルを編集可能な表として貼り付けたりできます。",
     otherAlternatives: "{{product}} に代わるその他のアプリ",
@@ -1310,7 +1328,7 @@ const jaJP = {
       stackedit: "プレビューしながらMarkdownを執筆。",
       svgedit: "アイコンを描いてSVGを編集。",
       jspaint: "昔ながらのドット絵を描画。",
-      graphviz: "DOTグラフを描画して出力。",
+      graphviz: "DOTグラフを描画し、入力しながら図を確認。",
       memos: "プライベートなノートにすばやくメモ。",
       "open-webui":
         "接続したAIモデルと、プライベートなワークスペースでチャット。",
@@ -4382,6 +4400,7 @@ const jaJP = {
   status: {
     notTested: "未テスト",
     notGraded: "未評価",
+    notCompared: "未比較",
     cantTestYet: "まだテストできません",
     tooFewReports: "レポート数が不足",
     new: "リリース直後",

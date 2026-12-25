@@ -26,7 +26,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F78b97b8d077644f28c627377157f1331
         alt: Primer plano de Stripe en la página Data Sources, marcado como Connected, con su clave secreta configurada y «Connection successful» tras probar la conexión.
     - title: Describe el panel que quieres
-      body: Haz clic en **Nuevo panel** y describe las [métricas SaaS que sigues](https://www.agent-native.com/articles/what-should-a-saas-metrics-dashboard-include/), por ejemplo «MRR y churn de Stripe, nuevos registros y activación de PostHog, mes a mes». Puede que el agente pregunte antes; después crea cada gráfico y abre el panel.
+      body: Haz clic en **Nuevo panel** y describe las métricas SaaS que sigues, por ejemplo «MRR y churn de Stripe, nuevos registros y activación de PostHog, mes a mes». Puede que el agente pregunte antes; después crea cada gráfico y abre el panel.
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fca8b7f3746ca419383e042cc0c142271
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fb167e98f0ac049fa8ad4b169e8f77ec9
@@ -101,4 +101,4 @@ faqs:
     - q: ¿Quién puede ver mi panel de KPI?
       a: Solo tú, hasta que lo compartas. Puedes [compartir un panel](https://www.agent-native.com/docs/sharing/) con un compañero o con toda tu organización como lector, editor o administrador. Los filtros que cambies solo se aplican a ti; guarda una vista o envía el enlace para compartirlos.
     - q: ¿En qué se diferencia Analytics de la IA de mi herramienta de analítica?
-      a: "Un asistente de IA dentro de una herramienta de analítica trabaja con los datos de esa herramienta. Analytics trabaja con Stripe, tu CRM y tus datos de producto, y su agente crea y edita el panel que consultas, así que sus respuestas se convierten en gráficos que conservas. Eso es lo que hace de Analytics una [aplicación agéntica](https://www.agent-native.com/articles/what-is-an-agent-native-app/): la inteligencia de un agente, la intuición de una aplicación."
+      a: "Un asistente de IA dentro de una herramienta de analítica trabaja con los datos de esa herramienta. Analytics trabaja con Stripe, tu CRM y tus datos de producto, y su agente crea y edita el panel que consultas, así que sus respuestas se convierten en gráficos que conservas. Eso es lo que hace de Analytics una [aplicación agéntica](https://www.agent-native.com/docs/what-is-agent-native/): la inteligencia de un agente, la intuición de una aplicación."

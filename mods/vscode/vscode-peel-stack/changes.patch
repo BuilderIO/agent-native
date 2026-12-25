@@ -50,7 +50,7 @@ index a5c2ceb4cc6c3f62ec1a20a81bebde7ca5d2a9b8..a51d071a604f86fab7c55ea2fbb2a027
  	const onRepository = () => commands.executeCommand('setContext', 'gitOpenRepositoryCount', `${model.repositories.length}`);
 diff --git a/extensions/git/src/peelEdits.ts b/extensions/git/src/peelEdits.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..bedebd642874c9189f589d9b5993111afc332f62
+index 0000000000000000000000000000000000000000..ee681cf659bf1eb1a6859dcc526226d5fb5aec5b
 --- /dev/null
 +++ b/extensions/git/src/peelEdits.ts
 @@ -0,0 +1,122 @@
@@ -123,7 +123,7 @@ index 0000000000000000000000000000000000000000..bedebd642874c9189f589d9b5993111a
 +				// Extended SQLite errors carry the primary result in the low byte.
 +				const code = error.code === 'ERR_SQLITE_ERROR' ? error.errcode & 0xff : undefined;
 +				if (code === 11 /* SQLITE_CORRUPT */ || code === 26 /* SQLITE_NOTADB */) {
-+					throw new Error(l10n.t('The review save database is damaged. Use Save As to keep your text, close all editor windows, then delete only this file:\n{0}\nYour saved review copies are separate.', database));
++					throw new Error(l10n.t('The review save database is damaged. Copy your text into a new file before you close this. Close all editor windows, then delete only this file:\n{0}\nYour saved review copies are separate.', database));
 +				}
 +				throw error;
 +			}
@@ -819,7 +819,7 @@ index 0000000000000000000000000000000000000000..47036f7ff93987d76daf0e44750572e2
 +}
 diff --git a/extensions/git/src/peelStack.ts b/extensions/git/src/peelStack.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..a35c896f6523c946572270aec048357b88a1c8e4
+index 0000000000000000000000000000000000000000..3378d5f391dbeea372c3b81b62f6ef973ac7ac25
 --- /dev/null
 +++ b/extensions/git/src/peelStack.ts
 @@ -0,0 +1,277 @@
@@ -959,7 +959,7 @@ index 0000000000000000000000000000000000000000..a35c896f6523c946572270aec048357b
 +				throw FileSystemError.Unavailable(l10n.t('Another window is saving this review copy. Try saving again.'));
 +			}
 +			if (result !== 'saved') {
-+				throw FileSystemError.Unavailable(l10n.t('Your changes are still unsaved. Save again to compare with the latest review copy, or use Save As to keep a separate file.'));
++				throw FileSystemError.Unavailable(l10n.t('Your changes are still unsaved. Copy your text into a new file before you close this.'));
 +			}
 +			bases.set(uri.query, { version: version(data), missing: false });
 +			changes.fire([{ type: FileChangeType.Changed, uri }]);
@@ -1102,7 +1102,7 @@ index 0000000000000000000000000000000000000000..a35c896f6523c946572270aec048357b
 +}
 diff --git a/extensions/git/src/test/peelEdits.test.ts b/extensions/git/src/test/peelEdits.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..b275c7b662b5b601881cf09692e361da37c31ee1
+index 0000000000000000000000000000000000000000..4fd258565a7bea73561cd9ad473e7d188c6f45fd
 --- /dev/null
 +++ b/extensions/git/src/test/peelEdits.test.ts
 @@ -0,0 +1,85 @@
@@ -1172,7 +1172,7 @@ index 0000000000000000000000000000000000000000..b275c7b662b5b601881cf09692e361da
 +			await fs.writeFile(database, damaged);
 +			await assert.rejects(storeEdit(path, Buffer.from('unsaved draft'), { version: version(saved), missing: false }), (error: Error) => {
 +				assert.ok(error.message.includes(database));
-+				assert.match(error.message, /Save As.*close all editor windows.*delete only.*saved review copies.*separate/is);
++				assert.match(error.message, /The review save database is damaged\. Copy your text into a new file before you close this\. Close all editor windows.*delete only.*saved review copies.*separate/s);
 +				return true;
 +			});
 +			assert.deepStrictEqual(await fs.readFile(path), saved);

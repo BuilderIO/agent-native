@@ -3,13 +3,18 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
+  credits: [
+    {
+      text: "drawDB pictures: The database is made up.",
+    },
+  ],
   lead: "If you design databases in **dbdiagram.io**, can you keep what you have? **drawDB** lets you keep typing the text format you know, and **ChartDB** starts from your SQL.",
   overview:
-    "**Choose drawDB if you design on your own by typing.** It reads DBML, the text format dbdiagram.io uses, redraws as you type, and lets you save a picture without signing in. **Choose ChartDB if you already have SQL files or a live database.** It turns them into a diagram and writes SQL again, without an account. Check your copy after an import. In a test with 24 published designs, we left out 8 that dbdiagram.io couldn’t open, and only 2 of the other 16 came back complete from drawDB after a rename. In a separate test with 12 diagrams from our own apps, 4 didn’t open in the drawDB edition Get installs and 6 didn’t open in ChartDB, and none came back complete from either app. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
+    "**Choose drawDB if you design on your own by typing.** It reads DBML, the text format dbdiagram.io uses, redraws as you type, and lets you save a picture without signing in. **Choose ChartDB if you already have SQL files or a live database.** It turns them into a diagram and writes SQL again, without an account. Check your copy after an import. In a test with 24 published designs, we left out 8 that dbdiagram.io couldn’t open, and only 2 of the other 16 came back complete from drawDB after a rename. In a separate test with 20 database designs from our own apps, 5 didn’t open in the drawDB edition Get installs and 7 didn’t open in ChartDB. Only 1 came back complete, the same one in both apps. Keep dbdiagram.io if several people edit the same diagram. It says a Personal Pro subscriber can invite up to four free editors to a diagram.",
   compatibility: {
     heading:
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
-    body: "**Keep a copy of your original DBML.** In a test with 24 published designs, 19 in SQL and 5 in DBML, we left out 8 that dbdiagram.io couldn’t open and used the DBML from its editor for the other 16. drawDB couldn’t open 10 of those 16. Of the 6 exports it made after a column rename, 3 wouldn’t reopen in either editor and 1 came back without its named composite key definitions, so only 2 of the 16 came back complete. In two exports, an index still referred to the column’s old name. Separately, with 12 diagrams from our own apps, we tried to rename a column in drawDB and none came back complete. Four didn’t open in the drawDB edition Get installs. drawDB couldn’t reopen its own copy of two more. The other six lost a setting that starts some text fields empty. We made those files from our own apps’ database designs. drawDB’s export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes. We tried the same 12 diagrams in ChartDB, and none came back complete there either. Six didn’t open. The other six lost the same setting for empty text fields.",
+    body: "**Keep a copy of your original DBML.** In a test with 24 published designs, 19 in SQL and 5 in DBML, we left out 8 that dbdiagram.io couldn’t open and used the DBML from its editor for the other 16. drawDB couldn’t open 10 of those 16. Of the 6 exports it made after a column rename, 3 wouldn’t reopen in either editor and 1 came back without its named composite key definitions, so only 2 of the 16 came back complete. In two exports, an index still referred to the column’s old name. Separately, we tried to rename a column in 20 database designs from our own apps, and only 1 came back complete from drawDB. Five didn’t open in the drawDB edition Get installs, drawDB couldn’t reopen its own copy of 2 more, and 12 lost a setting that starts some text fields empty. drawDB’s export code includes notes attached to tables and columns in the DBML file, while leaving out areas and sticky notes. We tried the same 20 designs in ChartDB, and again only 1 came back complete. Seven didn’t open, and 12 lost the same setting for empty text fields. Only 4 of the 20 had links between tables and neither app opened those, so this test doesn’t show whether links survive.",
     evidence: {
       label: "How we check file compatibility",
       href: "/oss-benchmarks/methodology/#scoring",
@@ -89,11 +94,11 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       intro: "drawDB is a free, open source editor for database diagrams.",
       slides: [
         {
-          src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
-          alt: "Ten linked tables of a made-up database in drawDB, with a list of the tables on the left and the diagram on the right",
+          src: "/store-preview/apps/drawdb-clip.webp",
+          alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",
           caption: "The database is made up.",
-          width: 2880,
-          height: 1800,
+          width: 1280,
+          height: 800,
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",

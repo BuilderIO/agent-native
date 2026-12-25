@@ -94,20 +94,13 @@ it.each(mods.filter((mod) => modDetail(mod) && !needsTerminal(mod)))(
         ?.querySelector('img[src^="/store-preview/icons/"]')
         ?.getAttribute("alt"),
     ).toBe("");
-    // oracle-change: a mod the Desktop release doesn't include yet has no Open link.
+    // oracle-change: Desktop links live in the Get dialog, which store-setup.test.tsx checks for every mod.
+    expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
     expect(
       screen
-        .queryByRole("link", {
-          name: "openApp" in mod ? "store.open" : "store.openInAgentNative",
-        })
+        .queryByRole("link", { name: "store.modDetail.get" })
         ?.getAttribute("href"),
-    ).toBe(
-      !isReleasedMod(mod)
-        ? undefined
-        : "openApp" in mod
-          ? "agentnative-app://store/app/" + mod.app
-          : "agentnative-app://store/mod/" + mod.id,
-    );
+    ).toBe(isReleasedMod(mod) ? "/download/#store=mod/" + mod.id : undefined);
     // oracle-change: The note about simulated audio is gone. The new pictures show the whole editor with narration files that play.
     const narration = ["", "-after"].map((step) =>
       modPicture(`hyperframes-linked-narration${step}`),
@@ -178,9 +171,11 @@ function openTerminal(id: string) {
       </MemoryRouter>
     </SnackbarProvider>,
   );
-  fireEvent.click(
-    screen.getByRole("button", { name: "store.terminalInstall" }),
-  );
+  const [open] = screen.getAllByRole("button", {
+    name: "store.terminalInstall",
+  });
+  assert(open);
+  fireEvent.click(open);
   return { ...view, text: screen.getByRole("dialog").textContent };
 }
 
@@ -189,7 +184,8 @@ it("says what a mod needs with its command and nothing when it has no such line"
     "Mac only. Needs Xcode Command Line Tools, Node.js 22.18 or newer, Git and 12 GB free. The first install takes about 5 minutes.";
   for (const [id, needs] of [
     ["vscode-canvas", line],
-    ["vscode-pr-map", "The build used 5.8 GiB"],
+    ["vscode-code-move", line],
+    ["vscode-pr-map", "Private pull requests don’t open from their address."],
     ["vscode-peel-stack", "Compare the branches on your Mac instead."],
     [
       "vscode-live-component",
@@ -380,11 +376,12 @@ it("compares the selected mod and hands its public ID to Desktop", () => {
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
     "Classic UI",
   );
+  // oracle-change: Get carries the public ID, and its dialog holds the Desktop link.
   expect(
     screen
-      .getByRole("link", { name: "store.openInAgentNative" })
+      .getByRole("link", { name: "store.modDetail.get" })
       .getAttribute("href"),
-  ).toBe("agentnative-app://store/mod/figcraft-classic-tools");
+  ).toBe("/download/#store=mod/figcraft-classic-tools");
   expect(screen.getByText(/View → Panels/)).toBeTruthy();
   const shots = () =>
     screen.getAllByRole("img").map((img) => img.getAttribute("src"));
@@ -508,6 +505,39 @@ it.each([
   );
   const credit = container.querySelector("bdi");
   expect(credit?.textContent).toBe(text);
+});
+
+it.each(["mail-split-pane", "mailcraft-split-inbox"])(
+  "outlines what %s adds and links to the clean picture",
+  (id) => {
+    const { container } = render(
+      <MemoryRouter>
+        <StoreModDetail mod={findMod(id)} />
+      </MemoryRouter>,
+    );
+    const outline = container.querySelector("[data-mod-outline]");
+    expect(outline?.closest("a")?.getAttribute("href")).toBe(
+      modImage(findMod(id)),
+    );
+    expect(outline?.getAttribute("aria-hidden")).toBe("true");
+  },
+);
+
+it("outlines a still tile and leaves a clip alone", () => {
+  const { container } = render(
+    <MemoryRouter>
+      <ModRows
+        thumbnails
+        list={[
+          findMod("mail-split-pane"),
+          findMod("figcraft-stress-test-text"),
+        ]}
+      />
+    </MemoryRouter>,
+  );
+  const outlines = container.querySelectorAll("[data-mod-outline]");
+  expect(outlines).toHaveLength(1);
+  expect(outlines[0]?.closest("#mod-mail-split-pane")).not.toBeNull();
 });
 
 it("credits the photo under the excalidraw-dark clip", () => {

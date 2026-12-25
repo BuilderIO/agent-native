@@ -14,6 +14,7 @@ import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router";
 
 import {
+  releasesPage,
   useDesktopRelease,
   withInstallerVersion,
   useMacInstaller,
@@ -651,7 +652,7 @@ function DesktopDownload({
               <span key={option.kind}>{installHelpFor(option, "primary")}</span>
             ))}
 
-            <div className="flex items-center font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
+            <div className="flex flex-wrap items-center justify-center font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
               {releaseStatus && <span role="status">{releaseStatus}</span>}
               {manifestError &&
                 !mountResolutionError &&
@@ -664,6 +665,17 @@ function DesktopDownload({
                     {t("downloadPage.retry")}
                   </Button>
                 )}
+              {manifestError && !mountResolutionError && (
+                <Button
+                  variant="tertiary"
+                  className="text-[var(--b-text-primary)]! underline! underline-offset-4"
+                  href={releasesPage(channel)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("downloadPage.otherDownloads")}
+                </Button>
+              )}
             </div>
           </div>
           {children}
