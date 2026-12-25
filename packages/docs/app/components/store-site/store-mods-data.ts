@@ -259,7 +259,7 @@ export function modVideo(mod: Mod): ModClip | undefined {
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
-  { id: "mail-priority-inbox", app: "mail", width: 1440, height: 900 },
+  { id: "mail-priority-inbox", app: "mail", width: 992, height: 620 },
   { id: "figcraft-classic-tools", app: "figcraft", width: 2880, height: 1800 },
   {
     id: "calendar-conflict-preview",
@@ -268,7 +268,7 @@ export const mods = [
     height: 900,
   },
   { id: "browser-element-picker", app: "t3", width: 1440, height: 900 },
-  { id: "mail-split-pane", app: "mail", width: 1440, height: 900 },
+  { id: "mail-split-pane", app: "mail", width: 1248, height: 780 },
   {
     id: "excalidraw-code-window",
     app: "excalidraw",
@@ -1110,6 +1110,8 @@ export const pictureRevisions: Record<string, string> = {
   "hyperframes-zoom-clicks": "8fe4df8a83",
   "jspaint-mirror-brush": "aa5f44a7a7",
   "jspaint-tile-preview": "8847d6c6ca",
+  "mail-priority-inbox": "68e33e8f51",
+  "mail-split-pane": "2b8bf469e3",
   "mailcraft-check-audience": "55138ccc9a",
   "mailcraft-split-inbox": "f5195da7dd",
   "mailcraft-split-inbox-detail": "71559e1d96",

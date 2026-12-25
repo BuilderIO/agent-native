@@ -1063,7 +1063,8 @@ const koKR = {
       "mail-priority-inbox": "중요한 대화를 먼저 표시하세요.",
       "calendar-conflict-preview":
         "겹치는 일정을 확인하고 저장하기 전에 다른 시간을 최대 두 개까지 시험해 보세요.",
-      "mail-split-pane": "받은 편지함 옆에서 메일을 읽으세요.",
+      "mail-split-pane":
+        "왼쪽에 받은 편지함을 두고 오른쪽에서 선택한 대화를 읽으세요.",
       inbox: "답변, 계획 검토 또는 승인이 필요한 채팅을 확인하세요.",
       "calendar-focus-blocks":
         "집중할 시간을 정하고 캘린더에서 비어 있는 시간을 찾으세요.",

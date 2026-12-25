@@ -28,6 +28,7 @@ import {
 import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
+import { ModOutline } from "./store-mod-outline";
 import { useModCopy } from "./store-mods-copy";
 import {
   type Mod,
@@ -676,6 +677,7 @@ export function ReviewMods({ appId }: { appId: string }) {
                   />
                 )}
               </ModPreview>
+              {!modVideo(mod) && <ModOutline src={modImage(mod)} />}
               <CornerBadge>
                 <AppBadge app={mod.app} size={36} />
               </CornerBadge>

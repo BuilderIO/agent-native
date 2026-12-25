@@ -1082,7 +1082,8 @@ const ptBR = {
       "mail-priority-inbox": "Mostre as conversas importantes primeiro.",
       "calendar-conflict-preview":
         "Veja quais eventos se sobrepõem e teste até dois outros horários antes de salvar.",
-      "mail-split-pane": "Leia seus e-mails ao lado da caixa de entrada.",
+      "mail-split-pane":
+        "Mantenha a caixa de entrada à esquerda e leia a conversa selecionada à direita.",
       inbox:
         "Veja quais chats precisam de uma resposta, da revisão de um plano ou de uma aprovação.",
       "calendar-focus-blocks":

@@ -601,7 +601,7 @@ const heroMods: Partial<Record<string, { mod: string; alt: string }>> = {
   },
   gmail: {
     mod: "mail-split-pane",
-    alt: "Agent-Native Mail showing a planning conversation alongside the inbox and contact details",
+    alt: "Agent-Native Mail with the inbox on the left and a conversation about a gallery opening on the right",
   },
 };
 

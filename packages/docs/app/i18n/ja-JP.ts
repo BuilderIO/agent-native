@@ -1070,7 +1070,8 @@ const jaJP = {
       "mail-priority-inbox": "重要な会話を先に表示します。",
       "calendar-conflict-preview":
         "重なっている予定を確認し、保存する前に別の時間を2つまで試せます。",
-      "mail-split-pane": "受信トレイの横でメールを読めます。",
+      "mail-split-pane":
+        "左に受信トレイを表示したまま、選んだ会話を右側で読めます。",
       inbox: "返答、プランの確認、承認が必要なチャットを確認できます。",
       "calendar-focus-blocks":
         "集中したい時間の長さを選び、カレンダーの空き時間を見つけられます。",
