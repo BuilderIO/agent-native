@@ -1051,7 +1051,7 @@ const ptBR = {
       "openpencil-remap-fonts":
         "Troque a fonte e escolha substitutos para os pesos que faltam.",
       "openpencil-spacing-guides":
-        "Meça o espaço entre cartões de preços em pixels antes de mover qualquer coisa.",
+        "Meça o espaço entre formas em pixels antes de mover qualquer coisa.",
       "openpencil-stress-test-text":
         "Visualize rótulos mais longos e com acentos em uma cópia do seu quadro para detectar texto cortado antes da tradução.",
       "openslide-agent-mentions":

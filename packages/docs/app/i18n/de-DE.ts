@@ -1054,7 +1054,7 @@ const deDE = {
       "openpencil-remap-fonts":
         "Wechsle die Schriftart und wähle Ersatz für fehlende Schriftschnitte.",
       "openpencil-spacing-guides":
-        "Miss den Abstand zwischen Preiskarten in Pixeln, bevor du etwas verschiebst.",
+        "Miss den Abstand zwischen Formen in Pixeln, bevor du etwas verschiebst.",
       "openpencil-stress-test-text":
         "Sieh dir auf einer Kopie deines Frames längere Beschriftungen mit Akzentzeichen an, um abgeschnittenen Text vor der Übersetzung zu erkennen.",
       "openslide-agent-mentions":

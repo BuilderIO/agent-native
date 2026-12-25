@@ -1055,7 +1055,7 @@ const esES = {
       "openpencil-remap-fonts":
         "Cambia de tipografía y elige sustitutos para los grosores que faltan.",
       "openpencil-spacing-guides":
-        "Mide el espacio entre tarjetas de precios en píxeles antes de mover nada.",
+        "Mide el espacio entre formas en píxeles antes de mover nada.",
       "openpencil-stress-test-text":
         "Previsualiza etiquetas más largas y con acentos en una copia de tu marco para detectar texto cortado antes de traducir.",
       "openslide-agent-mentions":
