@@ -36,6 +36,21 @@
         "label": "ZimaSpace Community",
         "counts": [1, 0, 0],
         "href": "https://community.zimaspace.com/"
+      },
+      {
+        "label": "Open Source Design",
+        "counts": [1, 0, 0],
+        "href": "https://discourse.opensourcedesign.net/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [3, 2, 11],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [1, 0, 0],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -202,6 +217,11 @@
         "label": "Lift Gamma Gain",
         "counts": [1, 0, 0],
         "href": "https://www.liftgammagain.com/forum/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [3, 0, 1],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -383,6 +403,11 @@
   "Amplitude": {
     "finalCheck": true,
     "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [6, 2, 2],
+        "href": "https://news.ycombinator.com/"
+      },
       {
         "label": "Mac Power Users",
         "counts": [0, 0, 1],
@@ -707,7 +732,18 @@
   },
   "CADCraft": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 1],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "OSArch Community",
+        "counts": [0, 1, 0],
+        "href": "https://community.osarch.org/"
+      }
+    ],
     "bugReports": {
       "GitHub": 45
     }
@@ -774,6 +810,11 @@
         "label": "iXBT Forum",
         "counts": [0, 0, 1],
         "href": "https://forum.ixbt.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [2, 0, 5],
+        "href": "https://www.youtube.com/"
       }
     ]
   },
@@ -1461,7 +1502,18 @@
   },
   "DeckCraft": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [2, 0, 0],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 0],
+        "href": "https://www.youtube.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 82
     }
@@ -1469,6 +1521,11 @@
   "DesignCraft": {
     "finalCheck": true,
     "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [2, 0, 0],
+        "href": "https://news.ycombinator.com/"
+      },
       {
         "label": "PrintPlanet",
         "counts": [1, 0, 0],
@@ -1598,7 +1655,18 @@
   },
   "FigCraft": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [2, 0, 3],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [2, 0, 0],
+        "href": "https://x.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 41
     }
@@ -1650,6 +1718,11 @@
         "label": "Hacker News",
         "counts": [2, 0, 1],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "X",
+        "counts": [2, 1, 2],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -2292,6 +2365,16 @@
         "label": "Cameraderie",
         "counts": [1, 0, 0],
         "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [0, 1, 4],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [1, 2, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -2300,7 +2383,18 @@
   },
   "Helio": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 2],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "LinuxMusicians",
+        "counts": [0, 0, 1],
+        "href": "https://linuxmusicians.com/index.php"
+      }
+    ],
     "bugReports": {
       "GitHub": 72
     }
@@ -2312,6 +2406,11 @@
         "label": "Hacker News",
         "counts": [1, 1, 1],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 1],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -2513,6 +2612,11 @@
         "label": "Usinages",
         "counts": [1, 0, 0],
         "href": "https://www.usinages.com/forums/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [2, 1, 1],
+        "href": "https://www.youtube.com/"
       }
     ]
   },
@@ -2648,6 +2752,16 @@
         "label": "Kameralaukku",
         "counts": [1, 0, 0],
         "href": "https://foorumi.kameralaukku.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [9, 2, 9],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [1, 0, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -2686,7 +2800,13 @@
   },
   "MailCraft": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 66
     }
@@ -2728,6 +2848,11 @@
         "label": "Sublime Forum",
         "counts": [0, 0, 1],
         "href": "https://forum.sublimetext.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [13, 7, 21],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -2769,14 +2894,26 @@
   },
   "Memos": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [10, 1, 0],
+        "href": "https://news.ycombinator.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 60
     }
   },
   "Mermaid Live Editor": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [7, 0, 2],
+        "href": "https://news.ycombinator.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 60
     }
@@ -3287,12 +3424,27 @@
         "label": "Q4OS Forum",
         "counts": [0, 1, 0],
         "href": "https://q4os.org/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [12, 2, 7],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [3, 0, 0],
+        "href": "https://x.com/"
       }
     ]
   },
   "ONLYOFFICE Spreadsheet Editor": {
     "finalCheck": true,
     "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/"
+      },
       {
         "label": "LowEndTalk",
         "counts": [0, 0, 1],
@@ -3302,6 +3454,11 @@
         "label": "Mac Power Users",
         "counts": [0, 0, 1],
         "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [2, 0, 0],
+        "href": "https://forum.level1techs.com/"
       }
     ],
     "bugReports": {
@@ -3460,7 +3617,23 @@
   },
   "OpenPencil": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Open Source Design",
+        "counts": [0, 0, 1],
+        "href": "https://discourse.opensourcedesign.net/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 0],
+        "href": "https://www.youtube.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 55
     }
@@ -3492,6 +3665,16 @@
         "label": "PrintPlanet",
         "counts": [1, 0, 0],
         "href": "https://printplanet.com/forums/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [6, 0, 3],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [4, 0, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -3901,6 +4084,11 @@
         "label": "LinuxCNC Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.linuxcnc.org/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [2, 0, 5],
+        "href": "https://www.youtube.com/"
       }
     ]
   },
@@ -4065,6 +4253,16 @@
         "label": "HomeRecording",
         "counts": [0, 1, 0],
         "href": "https://homerecording.com/bbs/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [2, 0, 1],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [0, 1, 2],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -4106,7 +4304,18 @@
   },
   "SoundCraft": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [0, 0, 1],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [4, 2, 10],
+        "href": "https://www.youtube.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 49
     }
@@ -4123,6 +4332,11 @@
         "label": "Blocs Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.blocsapp.com/"
+      },
+      {
+        "label": "X",
+        "counts": [1, 0, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -4131,7 +4345,13 @@
   },
   "StackEdit": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [3, 0, 1],
+        "href": "https://news.ycombinator.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 50
     }
@@ -4161,7 +4381,7 @@
       },
       {
         "label": "FSDeveloper",
-        "counts": [3, 0, 2],
+        "counts": [4, 1, 2],
         "href": "https://www.fsdeveloper.com/forum/"
       },
       {
@@ -4173,6 +4393,16 @@
         "label": "GIANTS Software Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.giants-software.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [3, 0, 2],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [2, 3, 1],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -4209,13 +4439,23 @@
       },
       {
         "label": "Mac Power Users",
-        "counts": [2, 1, 1],
+        "counts": [3, 1, 1],
         "href": "https://talk.macpowerusers.com/"
       },
       {
         "label": "Fibery Community",
         "counts": [1, 0, 0],
         "href": "https://community.fibery.io/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 5],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [2, 0, 1],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -4404,7 +4644,13 @@
   },
   "Univer Sheets": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [0, 1, 1],
+        "href": "https://news.ycombinator.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 67
     }
@@ -4569,6 +4815,11 @@
         "label": "Open OnDemand Discourse",
         "counts": [1, 0, 0],
         "href": "https://discourse.openondemand.org/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 1],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -4587,6 +4838,16 @@
         "label": "Linux app store reviews",
         "counts": [2, 1, 0],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.vectorcraft"
+      },
+      {
+        "label": "YouTube",
+        "counts": [0, 2, 1],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [1, 0, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -4610,6 +4871,16 @@
         "label": "LowEndTalk",
         "counts": [3, 0, 0],
         "href": "https://lowendtalk.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [1, 1, 0],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [0, 1, 1],
+        "href": "https://www.youtube.com/"
       }
     ]
   },
@@ -4660,6 +4931,16 @@
         "label": "Cameraderie",
         "counts": [1, 0, 0],
         "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [3, 1, 2],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [1, 0, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -4791,21 +5072,39 @@
   },
   "dbdiagram.io": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [3, 0, 2],
+        "href": "https://news.ycombinator.com/"
+      }
+    ],
     "bugReports": {
       "dbdiagram Community": 30
     }
   },
   "drawDB": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [2, 0, 0],
+        "href": "https://news.ycombinator.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 62
     }
   },
   "openDAW": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [0, 0, 1],
+        "href": "https://news.ycombinator.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 35
     }
@@ -4827,6 +5126,16 @@
         "label": "TabNews",
         "counts": [1, 0, 0],
         "href": "https://www.tabnews.com.br/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 0],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [2, 0, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
