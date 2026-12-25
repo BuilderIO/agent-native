@@ -7,6 +7,11 @@ on:
 
 permissions:
   contents: read
+  packages: read
+
+concurrency:
+  group: tmp-zz-normal-measure
+  cancel-in-progress: true
 
 env:
   SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
