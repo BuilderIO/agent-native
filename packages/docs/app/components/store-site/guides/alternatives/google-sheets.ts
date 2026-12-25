@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleSheetsAlternatives: AlternativesGuide = {
   slug: "google-sheets",
+  credits: [
+    {
+      text: "Univer Sheets picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+    },
+    {
+      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft’s Mac app; our Store installs the web version, and the sales list is made up.",
+    },
+  ],
   lead: "Google Sheets lets a team edit one spreadsheet from a single link. What happens to your formulas and the people you share with if you move to a file on your computer in **GridCraft**, or build **Univer Sheets** into your own app?",
   overview:
     "**Neither replaces Google Sheets for a team that edits together.** GridCraft suits the spreadsheets only you use. Univer Sheets is for developers who want a spreadsheet inside their own app.",
