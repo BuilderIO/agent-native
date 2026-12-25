@@ -223,9 +223,10 @@ it("says what a Development grade measures under the ranking", () => {
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
   expect(line("Helio")).toContain("No dated releases");
-  // OpenCode has 39 reports and no stored reason.
-  expect(line("OpenCode")).toContain("Too few reports");
-  expect(line("OpenCode")).not.toContain("Not graded");
+  // oracle-change: OpenCode now has 58 reports and a grade. Vikunja has 24 and no stored reason.
+  expect(line("OpenCode")).toContain("C57.8");
+  expect(line("Vikunja")).toContain("Too few reports");
+  expect(line("Vikunja")).not.toContain("Not graded");
 });
 
 it("explains a borderline speed grade and an ungraded report count when you select them", () => {
@@ -579,15 +580,15 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: Report counts come from the counts file, so check the rule instead of each number.
   for (const { feedback, reports } of rows)
     expect(feedback === null || reports >= 40).toBe(true);
-  // oracle-change: Only one DBeaver report remains without Hacker News.
+  // oracle-change: DBeaver has two more reports from a third source.
   expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
-    feedback: 61.25,
-    feedbackSource: "Most of these reports come from Hacker News.",
-    reports: 80,
+    feedback: (100 * (47 + 6 / 2)) / 82,
+    feedbackSource: undefined,
+    reports: 82,
   });
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
-    // oracle-change: OpenCode has 39 reports after a second reading, one short of a grade.
-    expect.arrayContaining(["Immich", "Brave"]),
+    // oracle-change: OpenCode has a grade again with 58 reports.
+    expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
   );
   // oracle-change: Brave and Zen now share the three-browser test, even on the Arc page.
   expect(
