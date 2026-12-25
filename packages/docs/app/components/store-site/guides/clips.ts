@@ -254,6 +254,15 @@ export const syncthingFolder: StudyClip = {
   alt: "Syncthing 2.2.0 on Studio Mac with no folders yet. Adding a made-up Harbor notes folder at /tmp/harbor-notes shows the new folder card, expands its details, then removes it to return to the start.",
 };
 
+export const syncthingVersioning: StudyClip = {
+  src: "/store-preview/guides/dropbox/syncthing-versioning-clip.mp4?v=2327d2b0f1",
+  poster:
+    "/store-preview/guides/dropbox/syncthing-versioning-clip.webp?v=45f4ef2ede",
+  width: 1280,
+  height: 800,
+  alt: "Syncthing 2.2.0 on Studio Mac with a made-up Harbor notes folder. Expanding the folder, opening Edit and File Versioning, choosing Simple File Versioning to show its fields, switching back to No File Versioning, and clicking Save returns to the start.",
+};
+
 export const drawdbEdit: StudyClip = {
   src: "/store-preview/guides/drawdb/drawdb-edit-clip.mp4?v=1cf077bccc",
   poster: "/store-preview/guides/drawdb/drawdb-edit-clip.webp?v=dcf2868a61",

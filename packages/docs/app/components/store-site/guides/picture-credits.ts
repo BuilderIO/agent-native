@@ -1499,6 +1499,42 @@ for (const file of [
       " (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.",
   });
 }
+for (const file of [
+  "/store-preview/mods/figcraft-compare-gaps.mp4",
+  "/store-preview/mods/figcraft-compare-gaps-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in the ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " web edition (MIT or Apache-2.0) with our Compare gaps mod on four sample squares. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/actual-budget-check-balances.mp4",
+  "/store-preview/mods/actual-budget-check-balances-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Actual Budget 26.12.0",
+    href: "https://github.com/actualbudget/actual",
+    suffix:
+      " (MIT) with our Check balances mod using a made-up YNAB export file read locally with nothing imported. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/dropbox/syncthing-versioning-clip.mp4",
+  "/store-preview/guides/dropbox/syncthing-versioning-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "File-versioning clip recorded in ",
+    maker: "Syncthing 2.2.0",
+    href: "https://github.com/syncthing/syncthing",
+    suffix:
+      " (MPL-2.0) on a Mac with a made-up Harbor notes sample folder, in a separate setup from our two-copy test. We added the pointer and trimmed static pauses for smooth playback.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

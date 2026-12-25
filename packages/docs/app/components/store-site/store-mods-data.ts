@@ -250,6 +250,26 @@ const siteClips: Record<string, ModClip> = {
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
     },
   },
+  "actual-budget-check-balances": {
+    src: "/store-preview/mods/actual-budget-check-balances.mp4?v=a2e81c828f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/actual-budget-check-balances-result.webp?v=07266d9db2",
+      alt: "Actual Budget 26.12.0 on the Import From dialog. Choosing nYNAB and Check balances without importing reads a made-up YNAB export locally, listing Savings Jar as Different (Reported 50.00, Transactions 48.00) and Harbor Checking as Matches (125.00 and 125.00), then closing returns to the start.",
+    },
+  },
+  "figcraft-compare-gaps": {
+    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
+      alt: "Four grey sample squares in a row in FigCraft, spaced 24, 24, and 40 pixels apart. Selecting all four and pressing Alt+Shift+R shows 24 and 24 in neutral and 40 in red with a pink band, then Escape clears the measurements and clicking the canvas deselects the squares.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

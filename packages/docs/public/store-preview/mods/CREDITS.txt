@@ -527,3 +527,13 @@ squoosh-choose-background.mp4
 squoosh-choose-background-result.webp
 squoosh-choose-background-result-800.webp
   Recorded in Squoosh (Apache-2.0) with our Choose background mod and a sample logo we made. We added the pointer and trimmed pauses between clicks.
+
+figcraft-compare-gaps.mp4
+figcraft-compare-gaps-result.webp
+figcraft-compare-gaps-result-800.webp
+  Recorded in the FigCraft web edition (MIT or Apache-2.0) with our Compare gaps mod on four sample squares. We added the pointer.
+
+actual-budget-check-balances.mp4
+actual-budget-check-balances-result.webp
+actual-budget-check-balances-result-800.webp
+  Recorded in Actual Budget 26.12.0 (MIT) with our Check balances mod using a made-up YNAB export file read locally with nothing imported. We added the pointer.
