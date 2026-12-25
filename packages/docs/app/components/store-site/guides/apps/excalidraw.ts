@@ -1,3 +1,4 @@
+import { clipSlide, excalidrawStroke } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -30,7 +31,7 @@ export const excalidraw: AppGuide = {
       "**Keep your Miro originals.** If you still need to change a board, keep it in Miro and start your next sketch in Excalidraw.",
     ],
   },
-  slides: [],
+  slides: [clipSlide(excalidrawStroke)],
   headline: "How does Excalidraw feel next to Miro?",
   body: "**Select a box and its color, line and font controls appear.** Click away and the space goes back to the drawing. Miro lists tables and documents among its board tools. In Excalidraw you’ll need another place to track tasks after the meeting.",
   result:

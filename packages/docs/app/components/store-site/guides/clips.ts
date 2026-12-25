@@ -156,3 +156,57 @@ export const squooshQuality: StudyClip = {
   height: 800,
   alt: "Heceta Head Lighthouse open in Squoosh. Dragging the MozJPEG Quality slider from 75 down to 11 makes the right side blocky and cuts the file from 374 kB to 48.8 kB. Dragging it back to 75 restores the picture.",
 };
+
+export const openslideDeck: StudyClip = {
+  src: "/store-preview/apps/openslide-clip.mp4?v=79d9a6eda7",
+  poster: "/store-preview/apps/openslide-clip.webp?v=a19f1692a3",
+  width: 1280,
+  height: 800,
+  alt: "Open Slide with a made-up Product Launch Brief deck. Clicking slide two opens the traction slide, then clicking slide one returns to the cover.",
+  caption:
+    "Agent-Native version of Open Slide. The deck and its numbers are made up.",
+};
+
+export const memosExplore: StudyClip = {
+  src: "/store-preview/apps/memos-clip.mp4?v=161b520157",
+  poster: "/store-preview/apps/memos-clip.webp?v=50d1c5e2eb",
+  width: 1280,
+  height: 800,
+  alt: "Memos’ public demo timeline with tags and a calendar on the left. The feed scrolls down to a Point Reyes sunset sketch note and a quote note, then scrolls back to the top.",
+};
+
+export const openpencilCard: StudyClip = {
+  src: "/store-preview/apps/openpencil-clip.mp4?v=3aa80ade7c",
+  poster: "/store-preview/apps/openpencil-clip.webp?v=6342b06744",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Weekend ferry card in OpenPencil. The orange Boarding badge turns blue and undoes back to orange, then the badge and its label are dragged to the right and back.",
+  caption: "The card is made up.",
+};
+
+export const markmapTree: StudyClip = {
+  src: "/store-preview/apps/markmap-clip.mp4?v=38b8ba0299",
+  poster: "/store-preview/apps/markmap-clip.webp?v=43a14205b9",
+  width: 1280,
+  height: 800,
+  alt: "Markmap with a made-up weekend plan in Markdown on the left and a branching mind map on the right. Pack layers becomes Pack layers and gloves, a new Sunset swim branch takes over the three items from Beach picnic, and Trail snacks becomes Trail snacks and maps. The count goes from 18 to 19 nodes. Deleting the edits brings back the first map.",
+};
+
+export const excalidrawStroke: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4?v=bd1772dde1",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-stroke-clip.webp?v=05984557d1",
+  width: 1280,
+  height: 800,
+  alt: "Two selected rounded boxes in Excalidraw. Clicking the blue stroke swatch turns both outlines blue, then clicking black turns them back.",
+};
+
+export const pdfcraftRotate: StudyClip = {
+  src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
+  poster:
+    "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.webp?v=c2134c6301",
+  width: 1280,
+  height: 800,
+  alt: "PdfCraft’s Organize pages view with a made-up three-page PDF. Clicking the rotate button under page two turns it clockwise through four quarter turns back to upright.",
+  caption: "PdfCraft web edition with a made-up three-page PDF.",
+};

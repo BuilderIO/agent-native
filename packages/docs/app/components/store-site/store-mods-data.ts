@@ -240,6 +240,25 @@ const siteClips: Record<string, ModClip> = {
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
     },
   },
+  "univer-highlight-duplicates": {
+    src: "/store-preview/mods/univer-highlight-duplicates.mp4?v=9d254b4d58",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/univer-highlight-duplicates-result.webp?v=d31c2fe830",
+      alt: "Univer Sheets with a made-up guest list and the Highlight duplicates panel open. Selecting A1:E10 outlines twelve repeated values in orange, then clearing returns the sheet to the start.",
+    },
+  },
+  "univer-keep-latest": {
+    src: "/store-preview/mods/univer-keep-latest.mp4?v=21621044ce",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/univer-keep-latest-result.webp?v=5e39495358",
+      alt: "Univer Sheets with a made-up inventory table containing repeated SKUs. Switching to the Latest records tab shows five rows (L-101 to L-105) with the newest date for each SKU, then Sheet1 comes back.",
+    },
+  },
   "univer-split-rows": {
     src: "/store-preview/mods/univer-split-rows.mp4?v=b61c3b32d5",
     width: 1280,

@@ -1,4 +1,4 @@
-import { clipSlide } from "../clips";
+import { clipSlide, openpencilCard } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -204,6 +204,7 @@ export const figmaAlternatives: AlternativesGuide = {
             license: "https://creativecommons.org/publicdomain/zero/1.0/",
           },
         },
+        clipSlide(openpencilCard),
       ],
       review: {
         intro:

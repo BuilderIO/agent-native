@@ -1,3 +1,4 @@
+import { clipSlide, openslideDeck } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -201,6 +202,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       intro:
         "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. It gets a D overall because we found no way to open PowerPoint files in it.",
       slides: [
+        clipSlide(openslideDeck),
         {
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",

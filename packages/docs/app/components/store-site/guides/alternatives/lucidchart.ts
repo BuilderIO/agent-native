@@ -1,4 +1,9 @@
-import { clipSlide, drawdbSchema, excalidrawPlan } from "../clips";
+import {
+  clipSlide,
+  drawdbSchema,
+  excalidrawPlan,
+  excalidrawStroke,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -9,7 +14,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       text: "drawDB pictures: We made up the botanic garden and flights databases. The clip of the hosts table shows drawDB’s own sample.",
     },
     {
-      text: "Excalidraw clip: The launch plan is made up.",
+      text: "Excalidraw launch-plan clip: The launch plan is made up.",
     },
   ],
   lead: "A flowchart for a meeting, a diagram in a manual and a database plan all fit in Lucidchart. What happens to each when you move to **Excalidraw**, **Mermaid Live Editor** or **drawDB**?",
@@ -97,7 +102,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard for sketching a process together.",
-      slides: [clipSlide(excalidrawPlan)],
+      slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro:
           "Excalidraw opens to a blank canvas with a short row of tools. **You decide where every step goes.** Select a box to change its color, lines or font.",

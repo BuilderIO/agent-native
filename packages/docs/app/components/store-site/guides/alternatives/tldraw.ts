@@ -1,4 +1,4 @@
-import { clipSlide, excalidrawPlan } from "../clips";
+import { clipSlide, excalidrawPlan, excalidrawStroke } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -9,7 +9,7 @@ export const tldrawAlternatives: AlternativesGuide = {
       text: "AFFiNE board picture: The launch plan is made up.",
     },
     {
-      text: "Excalidraw clip: The launch plan is made up.",
+      text: "Excalidraw launch-plan clip: The launch plan is made up.",
     },
   ],
   lead: "Open **tldraw** or **Excalidraw** in a browser and you can start sketching for free. **AFFiNE** keeps the board in a workspace with your docs. What changes when you invite someone in or come back to the board next week?",
@@ -109,7 +109,7 @@ export const tldrawAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard that opens without an account. It gets a C overall, held back because it can’t open tldraw files.",
-      slides: [clipSlide(excalidrawPlan)],
+      slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro:
           "Excalidraw puts the tools at the top. **Select a box to change its look.** We turned one box blue, straightened its edges and switched to a plain font.",
