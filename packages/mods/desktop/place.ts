@@ -132,8 +132,24 @@ async function editsOf(
   for (const [, a, n = "1", b, m = "1"] of patch.matchAll(
     /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm,
   )) {
-    const start = Number(a) - (n === "0" ? 0 : 1);
-    const at = Number(b) - (m === "0" ? 0 : 1);
+    let start = Number(a) - (n === "0" ? 0 : 1);
+    let at = Number(b) - (m === "0" ? 0 : 1);
+    // Git can put an identical closing line at either edge of a pure
+    // insertion or deletion. Compare the same rightmost equivalent range.
+    const lines = n === "0" ? toLines : fromLines;
+    const size = Number(n === "0" ? m : n);
+    let pos = n === "0" ? at : start;
+    if ((n === "0" || m === "0") && size) {
+      while (
+        pos + size < lines.length &&
+        lines[pos] === lines[pos + size] &&
+        fromLines[start] === toLines[at]
+      ) {
+        pos++;
+        start++;
+        at++;
+      }
+    }
     edits.push(
       context(
         fromLines,
