@@ -1941,7 +1941,6 @@ index e977ae0..6384640 100644
 +js-sys = "0.3"
 +getrandom = { version = "0.3", features = ["wasm_js"] }
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 24b226d..0b73de4 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
 @@ -1341,6 +1341,7 @@ struct PendingFormat {
@@ -2661,7 +2660,20 @@ index 24b226d..0b73de4 100644
          // A link clicked in the page this frame, followed once the page's borrow is over.
          let mut follow: Option<String> = None;
          // The drawing on this page is lent to the block that holds it, and written back
-@@ -17671,10 +18096,11 @@ impl NoteCraftApp {
+@@ -17529,6 +17954,12 @@
+                                     self.page_scroll_strip,
+                                 )
+                             };
++                            #[cfg(target_arch = "wasm32")]
++                            if !ink_owns_canvas && moved.changed.caret && ui.input(|i| i.pointer.primary_clicked())
++                                && let Some(caret) = ed.caret.as_ref().filter(|c| c.focus)
++                            {
++                                pageedit::clicked_caret(ui.ctx(), caret);
++                            }
+                             moved.changed.columns |= group_columns;
+                             moved.justified |= group_justified;
+                             moved.changed.blocks |= group_deleted;
+@@ -17671,10 +18102,11 @@ impl NoteCraftApp {
                              if let Some(pad) = pad.as_mut() {
                                  widen_to_groups(ui.ctx(), &ed.dir, &ed.boxes, !ink_owns_canvas && ed.caret.is_some(), pad);
                              }
@@ -2677,7 +2689,7 @@ index 24b226d..0b73de4 100644
                              }
                              // The ink of a page sits over its words, anywhere on it, the
                              // way a pen on paper does. It goes on after them so a press
-@@ -17902,6 +18328,53 @@ impl NoteCraftApp {
+@@ -17902,6 +18334,53 @@ impl NoteCraftApp {
              }
          }
          self.cursor = cursor;
@@ -2731,7 +2743,7 @@ index 24b226d..0b73de4 100644
          if let Some((path, line)) = save_cols {
              self.run("page.columns", &params(&[("path", &path), ("widths", &line)]));
          }
-@@ -17949,7 +18422,7 @@ impl NoteCraftApp {
+@@ -17949,7 +18428,7 @@ impl NoteCraftApp {
                      {
                          self.browse(crate::tl_id!("ui.add_file_to_this_page"), crate::browse::Want::File(Vec::new()), None, Picked::Attach { dir });
                      } else if let Some(dir) = self.editor.as_ref().map(|ed| ed.dir.clone())
@@ -2740,7 +2752,7 @@ index 24b226d..0b73de4 100644
                      {
                          self.dialog = Some(Dialog::FileOptions { dir, files: vec![file] });
                      }
-@@ -21756,13 +22229,23 @@ impl NoteCraftApp {
+@@ -21756,13 +22235,23 @@ impl NoteCraftApp {
              self.dock_pending = false;
              self.toggle_dock(ctx);
          }
@@ -2768,7 +2780,7 @@ index 24b226d..0b73de4 100644
              }
          }
          // A search result's page opened from a synced folder: its words are found once it is in.
-@@ -21862,7 +22345,7 @@ impl NoteCraftApp {
+@@ -21862,7 +22351,7 @@ impl NoteCraftApp {
          // Taken before any widget sees them: a text box has an undo of its own that
          // knows only about the letters in that one box, and the page's undo has to be the
          // one that answers, or Ctrl+Z would mean two different things on one page.
@@ -2777,7 +2789,7 @@ index 24b226d..0b73de4 100644
          // Not while a dialog is open: it owns the keyboard, and the page behind it must not
          // change unseen (issue #262: Ctrl+Z undid and saved an edit behind Insert symbol). A
          // text box in the dialog keeps its own undo.
-@@ -25223,6 +25706,835 @@ mod literal_formatting_tests {
+@@ -25223,6 +25712,835 @@ mod literal_formatting_tests {
          );
      }
  
@@ -3613,7 +3625,7 @@ index 24b226d..0b73de4 100644
      #[test]
      fn editor_review_fixes_unchanged_link_label_ending_in_backslash() {
          let words = r"C:\Temp\";
-@@ -27521,3 +28833,24 @@ impl NoteCraftApp {
+@@ -27521,3 +28839,24 @@ impl NoteCraftApp {
          Value::Null
      }
  }
@@ -3961,22 +3973,86 @@ index 669ba05..9dabcee 100644
 +
 +// Playground's browser build: files (patches/onenote.yaml).
 +#[cfg(target_arch = "wasm32")] use notecraft_model::playground::std;
+diff --git a/crates/ui-egui/src/pageedit.rs b/crates/ui-egui/src/pageedit.rs
+--- a/crates/ui-egui/src/pageedit.rs
++++ b/crates/ui-egui/src/pageedit.rs
+@@ -1845,6 +1845,8 @@
+                                 let Some(caret) = caret.as_mut() else { return };
+                                 caret.ensure_inline(block);
+                                 let id = ui.make_persistent_id(("table-cell", i, r, c));
++                                #[cfg(target_arch = "wasm32")]
++                                focus_clicked(ui.ctx(), id, caret);
+                                 changed.mark = formatting_key(ui, id);
+                                 // The cell's words are drawn with their formatting, the way
+                                 // the finished cell beside them is; the buffer stays the
+@@ -2184,6 +2186,40 @@
+     ctx.data(|d| d.get_temp::<egui::Id>(key))
+ }
+ 
++#[cfg(target_arch = "wasm32")]
++pub(crate) fn clicked_caret(ctx: &egui::Context, caret: &Caret) {
++    // The click replaced a label with an editor. Mount it during pointer-up so
++    // the browser can deliver composition events before the next animation frame.
++    let key = egui::Id::new(("page-click", ctx.viewport_id()));
++    let next = (ctx.cumulative_pass_nr() + 1, caret.block, caret.cell);
++    ctx.data_mut(|d| d.insert_temp(key, next));
++    ctx.request_discard("Focus the clicked text box");
++}
++
++#[cfg(target_arch = "wasm32")]
++fn focus_clicked(ctx: &egui::Context, id: egui::Id, caret: &mut Caret) {
++    if !caret.focus {
++        return;
++    }
++    let key = egui::Id::new(("page-click", ctx.viewport_id()));
++    let here = (ctx.cumulative_pass_nr(), caret.block, caret.cell);
++    if !ctx.data(|d| d.get_temp(key) == Some(here)) {
++        return;
++    }
++    // TextEdit reads the entire batch in show(). Placing the cursor afterwards
++    // would also move it back over any letters just inserted.
++    if caret.cell.is_none() {
++        let len = caret.text.chars().count();
++        let at = caret.place.take().unwrap_or(len).min(len);
++        let mut state = egui::TextEdit::load_state(ctx, id).unwrap_or_default();
++        state.cursor.set_char_range(Some(egui::text::CCursorRange::one(CCursor::new(at))));
++        state.store(ctx, id);
++        caret.selection = (at, at);
++    }
++    ctx.memory_mut(|m| m.request_focus(id));
++    caret.focus = false;
++}
++
+ /// egui blinks a text cursor from the last time the field itself was clicked or typed in. A field
+ /// NoteCraft puts the caret in (a click on open paper starting a box, an arrow from the line
+ /// above) has no such time, so its cursor could stay dark for up to half a blink after the click,
+@@ -3547,6 +3583,8 @@
+                             let restore = restore_selection_id(ui.ctx());
+                             ui.data_mut(|d| d.insert_temp(restore, (i, c.selection.0, c.selection.1)));
+                         }
++                        #[cfg(target_arch = "wasm32")]
++                        focus_clicked(ui.ctx(), id, c);
+                         let at = (i, c.text.clone(), c.selection);
+                         note_caret_widget(ui.ctx(), id);
+                         steady_blink(ui, (at.0, &at.1, at.2), |ui| {
 diff --git a/crates/ui-egui/src/playground_clipboard.rs b/crates/ui-egui/src/playground_clipboard.rs
 new file mode 100644
 index 0000000..de4ac38
 --- /dev/null
 +++ b/crates/ui-egui/src/playground_clipboard.rs
-@@ -0,0 +1,349 @@
+@@ -0,0 +1,350 @@
 +// SPDX-License-Identifier: MIT OR Apache-2.0
 +//! NoteCraft's browser build in Playground (patches/onenote.yaml in github.com/daijro/openplayground): the `arboard`
 +//! that crates/ui-egui/src/clipboard.rs reads (`mod arboard` there on wasm), answered from the browser's clipboard.
 +//! arboard itself has no browser clipboard, so the web build leaves it out.
 +//!
-+//! The browser hands its clipboard over asynchronously (navigator.clipboard.read, which may ask the person first), so
-+//! the ribbon's Paste asks for it ([`ask`], first thing in `paste_here`) and runs again once it has arrived
-+//! ([`arrived`], first thing in the window's frame): that run reads it here, picture or words, as the desktop reads
-+//! arboard. Copy and Cut write synchronously into `event.clipboardData` while a browser `copy`/`cut` event is
-+//! actively dispatching (`eventPhase != 0`), and fall back to async `navigator.clipboard` for ribbon/menu clicks.
++//! The browser hands its clipboard over asynchronously (navigator.clipboard.read, which may ask the person first).
++//! Keyboard Paste (Ctrl+V / Cmd+V), the ribbon's Paste, and clipboard picture checks all read `arboard` here;
++//! `paste_here` asks for an async read ([`ask`]) and runs again once it has arrived ([`arrived`], first thing in the
++//! window's frame) so that run reads it here, picture or words, as the desktop reads arboard. `Error::Unavailable` is
++//! returned whenever nothing is ready so `clipboard::image_on_board` never treats it as `ClipboardOccupied` and calls
++//! `std::thread::sleep` on wasm. Copy and Cut write synchronously into `event.clipboardData` while a browser `copy`/`cut`
++//! event is actively dispatching (`eventPhase != 0`), and fall back to async `navigator.clipboard` for ribbon/menu clicks.
 +
 +use crate::clipboard::{ActiveCopyEvent, ClipboardWriteTracker, WriteOutcome, WriteResult};
 +use js_sys::Promise;
@@ -3987,11 +4063,10 @@ index 0000000..de4ac38
 +
 +/// Nothing to hand over: no read has arrived for this Paste, or the clipboard has no such thing.
 +#[derive(Clone, Copy, PartialEq, Eq)]
-+pub struct Error;
-+
-+impl Error {
-+    #[allow(non_upper_case_globals)]
-+    pub const ClipboardOccupied: Self = Self;
++pub enum Error {
++    Unavailable,
++    #[allow(dead_code)]
++    ClipboardOccupied,
 +}
 +
 +impl std::fmt::Display for Error {
@@ -4035,7 +4110,7 @@ index 0000000..de4ac38
 +    pub fn html(self) -> Result<String, Error> {
 +        STATE.with_borrow(|s| match s {
 +            State::Serving(Some((_, Some(html), _))) => Ok(html.clone()),
-+            _ => Err(Error),
++            _ => Err(Error::Unavailable),
 +        })
 +    }
 +}
@@ -4046,7 +4121,7 @@ index 0000000..de4ac38
 +    pub fn html(self, html: String, alt: Option<String>) -> Result<(), Error> {
 +        match write_copy(Some(&html), alt.as_deref().unwrap_or("")) {
 +            WriteOutcome::Written | WriteOutcome::Pending(_) => Ok(()),
-+            WriteOutcome::Failed => Err(Error),
++            WriteOutcome::Failed => Err(Error::Unavailable),
 +        }
 +    }
 +}
@@ -4059,21 +4134,21 @@ index 0000000..de4ac38
 +    pub fn get_image(&mut self) -> Result<ImageData<'static>, Error> {
 +        STATE.with_borrow(|s| match s {
 +            State::Serving(Some((_, _, Some((width, height, rgba))))) => Ok(ImageData { width: *width, height: *height, bytes: Cow::Owned(rgba.clone()) }),
-+            _ => Err(Error),
++            _ => Err(Error::Unavailable),
 +        })
 +    }
 +
 +    pub fn set_text(&mut self, text: String) -> Result<(), Error> {
 +        match write_copy(None, &text) {
 +            WriteOutcome::Written | WriteOutcome::Pending(_) => Ok(()),
-+            WriteOutcome::Failed => Err(Error),
++            WriteOutcome::Failed => Err(Error::Unavailable),
 +        }
 +    }
 +
 +    pub fn get_text(&mut self) -> Result<String, Error> {
 +        STATE.with_borrow(|s| match s {
 +            State::Serving(Some((Some(text), _, _))) => Ok(text.clone()),
-+            _ => Err(Error),
++            _ => Err(Error::Unavailable),
 +        })
 +    }
 +
