@@ -31,6 +31,7 @@ export const stackedit: AppGuide = {
   choice: "A free, open-source Markdown editor in your browser",
   reason:
     "StackEdit suits people who want to write a page of Markdown right now, on any computer. **There’s nothing to install and no account to make.**",
+  opensWithClip: true,
   slides: [],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "How does StackEdit feel next to Typora?",

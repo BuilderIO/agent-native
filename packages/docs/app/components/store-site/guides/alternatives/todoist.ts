@@ -1,3 +1,4 @@
+import { clipSlide, superProductivityTasks } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,7 +6,7 @@ export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
   credits: [
     {
-      text: "Super Productivity pictures: The tasks in these pictures of Super Productivity 20.3.2 are made up.",
+      text: "Super Productivity pictures: The tasks are made up. The still pictures show version 20.3.2.",
     },
   ],
   lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
@@ -85,6 +86,7 @@ export const todoistAlternatives: AlternativesGuide = {
       intro:
         "Super Productivity is a free task list with a timer on every task and a plan for each day.",
       slides: [
+        clipSlide(superProductivityTasks),
         {
           src: "/store-preview/apps/super-productivity.webp",
           alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",

@@ -1,11 +1,15 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
+  codeServerEdit,
   effectcraftIntro,
   excalidrawPlan,
   graphvizEdit,
   hyperframesFilm,
+  readestReader,
   solidcraftPlate,
+  stackeditNotes,
   squooshColors,
+  superProductivityTasks,
   wordcraftReport,
 } from "./guides/clips";
 import type { AppGuide, GuideWindow } from "./guides/types";
@@ -19,6 +23,7 @@ import type { App } from "./store-content";
 export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
+  "code-server": codeServerEdit,
   compositor: {
     src: "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",
     poster: "/store-preview/apps/compositor-clip.webp?v=447c8645c4",
@@ -79,6 +84,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
   },
+  readest: readestReader,
   solidcraft: solidcraftPlate,
   soundcraft: {
     src: "/store-preview/apps/soundcraft-clip.mp4?v=ce4bbe5ca6",
@@ -88,6 +94,8 @@ const clips: Record<string, AppClip> = {
     alt: "SoundCraft audio editor with six waveform tracks playing; the playhead moves across the tracks and returns to the beginning. Cropped.",
   },
   squoosh: squooshColors,
+  "super-productivity": superProductivityTasks,
+  stackedit: stackeditNotes,
   vectorcraft: {
     src: "/store-preview/apps/vectorcraft-clip.mp4?v=8b81ab9565",
     poster: "/store-preview/apps/vectorcraft-clip.webp?v=89019d21a9",

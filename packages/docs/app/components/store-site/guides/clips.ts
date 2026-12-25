@@ -107,3 +107,52 @@ export const filmcraftDesktop: StudyClip = {
   alt: "FilmCraft 0.21.1 for Mac with its built-in Demo Project. Dragging the playhead moves the preview from an ocean sunset to an aurora, then back to the sunset.",
   caption: "FilmCraft for Mac.",
 };
+
+export const stackeditNotes: StudyClip = {
+  src: "/store-preview/apps/stackedit-clip.mp4?v=6e43c3dc7a",
+  poster: "/store-preview/apps/stackedit-clip.webp?v=e5ca5be137",
+  width: 1280,
+  height: 800,
+  alt: "StackEdit with Markdown notes on the left and the formatted page on the right. Both sides scroll to a checklist, where an item gets more text and a check mark. Then the edits are undone and the page scrolls back to the top.",
+};
+
+export const readestReader: StudyClip = {
+  src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
+  poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",
+  width: 1280,
+  height: 800,
+  alt: "Readest Web showing Chapter 1 of The Scarlet Letter in two columns. The table of contents sidebar on the left scrolls down through the chapters and back to Chapter 1.",
+};
+
+export const drawdbSchema: StudyClip = {
+  src: "/store-preview/guides/drawdb/drawdb-schema-clip.mp4?v=845c7dc5ff",
+  poster: "/store-preview/guides/drawdb/drawdb-schema-clip.webp?v=093ce5cdc5",
+  width: 1280,
+  height: 800,
+  alt: "drawDB with its built-in twelve-table database schema. The hosts table card is dragged down and left while its relationship lines redraw live, then dragged back to its starting spot.",
+};
+
+export const superProductivityTasks: StudyClip = {
+  src: "/store-preview/apps/super-productivity-clip.mp4?v=333589501d",
+  poster: "/store-preview/apps/super-productivity-clip.webp?v=8efe7e8306",
+  width: 1280,
+  height: 800,
+  alt: "Today’s list in Super Productivity with three made-up tasks. The pointer checks off the first task so it moves into Completed Tasks, then unchecks it so it returns to Today.",
+};
+
+export const codeServerEdit: StudyClip = {
+  src: "/store-preview/apps/code-server-clip.mp4?v=f12cc11e6c",
+  poster: "/store-preview/apps/code-server-clip.webp?v=d94766fc9f",
+  width: 1280,
+  height: 800,
+  alt: "A TypeScript file open in VS Code (OSS). Searching for the word morning highlights it on lines 1 and 4. A comment is typed at the bottom, then deleted, and the file is back to how it started.",
+};
+
+export const squooshQuality: StudyClip = {
+  src: "/store-preview/guides/squoosh/squoosh-quality-clip.mp4?v=cd3612a30a",
+  poster:
+    "/store-preview/guides/squoosh/squoosh-quality-clip.webp?v=2c21240ed7",
+  width: 1280,
+  height: 800,
+  alt: "Heceta Head Lighthouse open in Squoosh. Dragging the MozJPEG Quality slider from 75 down to 11 makes the right side blocky and cuts the file from 374 kB to 48.8 kB. Dragging it back to 75 restores the picture.",
+};

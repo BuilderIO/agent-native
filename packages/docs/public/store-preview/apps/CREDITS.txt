@@ -2571,3 +2571,27 @@ Clip of Graphviz Online, recorded by us on Dec 25, 2026. The poster is the clip'
 Clip of FilmCraft 0.21.1 for Mac, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4, filmcraft-desktop-clip.webp
   Recorded in the FilmCraft 0.21.1 Mac app using its built-in Demo Project (by the FilmCraft contributors, MIT or Apache-2.0, https://github.com/storytold/filmcraft).
+
+Clip of StackEdit, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/apps/stackedit-clip.mp4, stackedit-clip.webp, stackedit-clip-640.webp, stackedit-clip-960.webp
+  Recorded in StackEdit (Apache-2.0, https://github.com/benweet/stackedit) with our own made-up notes.
+
+Clip of Readest Web, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/apps/readest-clip.mp4, readest-clip.webp, readest-clip-640.webp, readest-clip-960.webp
+  Recorded in Readest Web (AGPL-3.0, https://github.com/readest/readest) showing Nathaniel Hawthorne's The Scarlet Letter (1850, public domain) from Readest's built-in sample library.
+
+Second clip of drawDB, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/guides/drawdb/drawdb-schema-clip.mp4, drawdb-schema-clip.webp
+  Recorded in drawDB (AGPL-3.0, https://github.com/drawdb-io/drawdb) using its built-in Airbnb database schema example.
+
+Clip of Super Productivity, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/apps/super-productivity-clip.mp4, super-productivity-clip.webp, super-productivity-clip-640.webp, super-productivity-clip-960.webp
+  Recorded in Super Productivity (MIT, https://github.com/super-productivity/super-productivity) with made-up tasks. We added the pointer and sped up the clip a little.
+
+Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/apps/code-server-clip.mp4, code-server-clip.webp, code-server-clip-640.webp, code-server-clip-960.webp
+  Recorded in code-server 4.151.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer.
+
+Second clip of Squoosh, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/guides/squoosh/squoosh-quality-clip.mp4, squoosh-quality-clip.webp
+  Recorded in Squoosh (Apache-2.0, squoosh.app). Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (https://www.loc.gov/item/2011630340/).

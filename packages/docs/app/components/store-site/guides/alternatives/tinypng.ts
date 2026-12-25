@@ -1,4 +1,4 @@
-import { clipSlide, squooshColors } from "../clips";
+import { clipSlide, squooshColors, squooshQuality } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -6,7 +6,7 @@ export const tinypngAlternatives: AlternativesGuide = {
   slug: "tinypng",
   credits: [
     {
-      text: "Squoosh clip: we cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality.",
+      text: "Squoosh butterfly clip: We cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality. In the lighthouse clip, we only changed the Quality setting.",
     },
   ],
   lead: "TinyPNG shrinks a whole batch of pictures in one go. **MAZANOKE does that in your browser, on your own device**, with no account and nothing to upload. **Squoosh lets you see what you’re giving up for a smaller file**, one picture at a time.",
@@ -142,7 +142,7 @@ export const tinypngAlternatives: AlternativesGuide = {
     squoosh: {
       intro:
         "A free web app that shrinks one picture on your own computer while you compare before and after.",
-      slides: [clipSlide(squooshColors)],
+      slides: [clipSlide(squooshColors), clipSlide(squooshQuality)],
       review: {
         intro:
           "Squoosh lets you **compare two versions of a picture** before you save. Try a lower quality setting and look closely at fine details.",
