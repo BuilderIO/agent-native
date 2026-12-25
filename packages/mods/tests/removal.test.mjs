@@ -408,6 +408,11 @@ it("A draft can move a whole function but cannot substitute a commented copy", a
     "draft",
   );
   for (const [wrap, expected] of [
+    [(text) => text + list("menu", ["mine"]), false],
+    [
+      (text) => "if (ok) /`/.test(value);\nconst example = `\n" + text + "`;\n",
+      false,
+    ],
     [(text) => "// moved\n" + text, true],
     [(text) => "/*\n" + text + "*/\n" + list("menu", ["mine"]), false],
     [(text) => text + "/*\n" + original + "*/\n", false],
@@ -423,4 +428,33 @@ it("A draft can move a whole function but cannot substitute a commented copy", a
       expected,
     );
   }
+});
+
+it("Update separates the agent's change from earlier edits, or refuses an old receipt", async (t) => {
+  const text = (values) => functions(list("menu", values));
+  const mine = "const personal = true;\n";
+  const { patch, read, run } = await editor(t, { "a.ts": text(items) });
+  const mod = {
+    id: "zoom",
+    name: "Zoom",
+    patch: await patch(text(items), text(added)),
+  };
+  const state = await run({}, "install", mod, {
+    adapted: {
+      ...mod,
+      patch: await patch(text(items), text(added) + mine),
+      draftPatch: await patch(text(items) + mine, text(added) + mine),
+    },
+  });
+  const update = {
+    ...mod,
+    replacement: { id: mod.id, patch: await patch(text(items), text(updated)) },
+  };
+  const legacy = structuredClone(state);
+  delete legacy.saved.mods[0].draftRemoval;
+  await assert.rejects(run(legacy, "update", update), { unclearPlace: true });
+  assert.equal(
+    await read(await run(state, "update", update)),
+    text(updated) + mine,
+  );
 });
