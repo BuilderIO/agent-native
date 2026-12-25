@@ -381,7 +381,7 @@ it("A mod an agent placed elsewhere comes off after more edits", async (t) => {
     name: "Zoom",
     patch: await patch(original, functions(list("menu", added))),
   };
-  const mine = (now) => functions(list("other", ["x"]), list("mine", now));
+  const mine = (now) => functions(list("menu", ["x"]), list("mine", now));
   const before = {
     saved: { tree: "", mods: [] },
   };
@@ -389,6 +389,9 @@ it("A mod an agent placed elsewhere comes off after more edits", async (t) => {
   const adapted = { id: "zoom", patch: await patch(mine(items), mine(added)) };
   let state = await run(start, "install", mod, { adapted });
   assert.equal(await read(state), mine(added));
+  const legacy = structuredClone(state);
+  delete legacy.saved.mods[0].removal;
+  assert.equal(await read(await run(legacy, "remove", mod)), mine(items));
   state = await edit(state, { "a.ts": "import mine;\n" + mine(added) });
   state = await run(state, "remove", mod);
   assert.equal(await read(state), "import mine;\n" + mine(items));
@@ -608,4 +611,52 @@ it("compares the same deletion when Git shifts a repeated closing line", async (
     ),
     true,
   );
+});
+
+it("separates combined receipts in either order, including before removal records existed", async (t) => {
+  const text = (value) => `const menu = "${value}";\n` + lines(10, "pad");
+  const third = "const grid = true;\n";
+  const fixture = await editor(t, {
+    "a.ts": text("stock"),
+  });
+  const { run, read, base, treeOf } = fixture;
+  const mod = async (id) => ({
+    id,
+    name: id,
+    patch: await fixture.patch(text("stock"), text(id)),
+  });
+  const a = await mod("classic");
+  const b = await mod("tools");
+  const c = {
+    id: "grid",
+    name: "Grid",
+    patch: await fixture.patch(text("stock"), text("stock") + third),
+  };
+  const combined = await run(await run({}, "install", a), "install", b, {
+    adapted: {
+      id: b.id,
+      patch: await fixture.patch(text(a.id), text("classic + tools")),
+    },
+  });
+  const legacy = structuredClone(combined);
+  for (const entry of legacy.saved.mods) delete entry.removal;
+  for (const saved of [combined, legacy]) {
+    for (const extra of [false, true]) {
+      const start = extra ? await run(saved, "install", c) : saved;
+      for (const [first, second] of [
+        [a, b],
+        [b, a],
+      ]) {
+        const one = await run(start, "remove", first);
+        assert.equal(await read(one), text(second.id) + (extra ? third : ""));
+        const none = await run(one, "remove", second);
+        assert.equal(await read(none), text("stock") + (extra ? third : ""));
+        assert.equal(treeOf(extra ? await run(none, "remove", c) : none), base);
+      }
+    }
+    await assert.rejects(
+      run(saved, "update", { ...a, replacement: await mod("new") }),
+      (error) => !error.unclearPlace && /conflicts/.test(error.message),
+    );
+  }
 });

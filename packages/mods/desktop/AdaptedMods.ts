@@ -205,6 +205,26 @@ async function onBase(
   return mergeChange(repo, base, current, await applyTo(repo, base, patch));
 }
 
+// After a collision the earlier receipt describes how to take that mod out of
+// the combination. Replay its standalone version first, then the actual change
+// made by the agent. Only a byte-identical tree proves there are no other edits.
+async function replayReceipts(
+  repo: Index,
+  base: string,
+  mods: readonly AdaptedMod[],
+) {
+  let tree = base;
+  for (const mod of mods) {
+    if (mod.draftPatch) return;
+    const next = await applyTo(repo, tree, mod.patch).catch(patchMismatch);
+    if (next) tree = next;
+    else if (mod.standalone)
+      tree = await onBase(repo, base, tree, mod.standalone);
+    else return;
+  }
+  return tree;
+}
+
 // Each receipt describes the difference between this edition with and without
 // one mod. Rebase those differences whenever another mod changes their context.
 export function adaptationId(target: SourceModPackage) {
@@ -264,15 +284,33 @@ export function createModComposer<App extends string>({
         // entire patch when constructing the replacement edition.
         const contribution = updating && old?.draftPatch;
         if (contribution && !old.draftRemoval) throw uncertain();
+        const combined =
+          (removing || updating) &&
+          old &&
+          mods.length > 1 &&
+          mods.some((mod) => mod.standalone) &&
+          (await replayReceipts(repo, base, mods).catch(patchMismatch)) ===
+            before;
+        // The earlier mod's inverse can leave fragments of the combination.
+        // Reinstall the remaining mods from stock in their original order.
+        const remaining =
+          combined && removing
+            ? await replayReceipts(
+                repo,
+                base,
+                mods.filter((mod) => mod !== old),
+              ).catch(patchMismatch)
+            : undefined;
         const without =
-          removing || updating
+          remaining ??
+          (removing || updating
             ? await applyTo(
                 repo,
                 before,
                 contribution || (old?.patch ?? item.patch),
                 true,
               )
-            : before;
+            : before);
         const after = removing
           ? without
           : addition
@@ -330,12 +368,12 @@ export function createModComposer<App extends string>({
             const whole = updating && !addition;
             if (whole && (await only(before, after, all, [...others, source])))
               return true;
-            // Older editions stored a full-index build patch and a separate
-            // live draft patch. An exact match proves the saved files are
-            // unchanged. Desktop still checks the live reversal on its own.
+            // Older receipts lack removal context. Compare the full-index diff
+            // including the original and resulting blob IDs for every touched
+            // file. Desktop still checks any live draft reversal separately.
             if (
               removing &&
-              old?.draftPatch &&
+              (old?.draftPatch || old?.standalone) &&
               !old.removal &&
               old.patch === (await repo.patch(without, before))
             )
@@ -347,7 +385,7 @@ export function createModComposer<App extends string>({
             if (!out || !whole) return out;
             return only(without, after, others, [...others, source]);
           };
-          if (!(await certain())) throw uncertain();
+          if (!combined && !(await certain())) throw uncertain();
         }
         for (const [index, mod] of mods.entries()) {
           if (
