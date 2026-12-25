@@ -15,8 +15,7 @@ import { agentNativeSocialImageUrl } from "../../seo";
 import { canonicalPathForPath } from "../docs-seo";
 import { SnackbarProvider } from "../website-redesign/ds/snackbar";
 import commandMods from "./store-command-mods.json" with { type: "json" };
-import { storeApps } from "./store-content";
-import { storeDestination } from "./store-destination";
+import { isReleased, storeApps } from "./store-content";
 import { storeModMeta } from "./store-meta";
 import * as eligibility from "./store-mod-details";
 import { installCommand, needsTerminal, publicHost } from "./store-mod-hosts";
@@ -78,37 +77,23 @@ async function openMod(id: string) {
     heading: await screen.findByRole("heading", { level: 1 }),
   };
 }
-function installLinks(mod: (typeof mods)[number]) {
-  return {
-    link: screen.queryByRole("link", {
-      name:
-        "openApp" in mod
-          ? /^(store\.open|downloadPage\.findApp)$/
-          : "store.openInAgentNative",
-    }),
-    primary: screen.queryByRole("link", { name: "store.modDetail.get" }),
-  };
-}
-
 // oracle-change: the command opens from a button beside Get, or on its own where Desktop can't install the mod.
 it.each(published)(
   "offers $id only the ways it can be installed",
   async (mod) => {
     await openMod(mod.id);
-    const { link, primary } = installLinks(mod);
-    const terminal = screen.queryByRole("button", {
-      name: "store.terminalInstall",
-    });
-    expect(!!terminal).toBe(!!installCommand(mod));
+    const primary = screen.queryByRole("link", { name: "store.modDetail.get" });
     const desktop = isReleasedMod(mod) && !needsTerminal(mod);
     expect(primary?.getAttribute("href")).toBe(
       desktop ? "/download/#store=mod/" + mod.id : undefined,
     );
-    expect(link?.getAttribute("href")).toBe(
-      !desktop
-        ? undefined
-        : storeDestination({ type: "mod", id: mod.id })?.desktop,
-    );
+    // oracle-change: beside Get, one icon shows left of it at sm and one right of it below that.
+    const icons = !installCommand(mod) ? 0 : desktop ? 2 : 1;
+    expect(
+      screen.queryAllByRole("button", { name: "store.terminalInstall" }),
+    ).toHaveLength(icons);
+    // oracle-change: the link into Desktop is inside the Get dialog.
+    expect(document.querySelector('a[href^="agentnative-app:"]')).toBeNull();
     expect(document.querySelector("header code")).toBeNull();
   },
 );
@@ -482,7 +467,7 @@ it("indexes each pinned source mod once and routes unlisted packages to GitHub",
   }
 });
 
-it("leaves NoteCraft's download links out of every plain-text page", () => {
+it("links to NoteCraft's download and leaves held apps out of every plain-text page", () => {
   const text = [
     ...buildStorePages(undefined),
     ...buildAlternativesPages("true"),
@@ -490,5 +475,10 @@ it("leaves NoteCraft's download links out of every plain-text page", () => {
     .map((page) => page.markdown)
     .join("\n");
   expect(text).toContain("#store=app/appflowy");
-  expect(text).not.toMatch(/#store=(app|mod)\/notecraft/);
+  // oracle-change: NoteCraft can be installed again, so its links are back.
+  expect(text).toContain("#store=app/notecraft");
+  expect(text).not.toContain("#store=mod/notecraft");
+  expect(text).not.toContain("an-mod@latest notecraft");
+  for (const { id } of storeApps.filter((app) => !isReleased(app.id)))
+    expect(text).not.toMatch(new RegExp("#store=(app|mod)/" + id));
 });

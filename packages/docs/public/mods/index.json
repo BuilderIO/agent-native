@@ -273,7 +273,12 @@
       "name": "EffectCraft",
       "repo": "storytold/effectcraft",
       "base": "c9339144c4ed1c5fc58292273b1c2c81c6116b58",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-wasm-h264.patch",
+          "digest": "170e508ed32e8df26e6ec347780f39078d356328a0e1c5a514ececf432492262"
+        }
+      ]
     },
     {
       "id": "designcraft",
@@ -315,7 +320,12 @@
       "name": "GridCraft",
       "repo": "storytold/gridcraft",
       "base": "fc9fd456b70041e7beced6d295085b83349c3ea3",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-total-row-refuse-occupied.patch",
+          "digest": "cd050f3c57a39d7bc67abda358dfa158bb401535bd515f71f61cec9b610a677d"
+        }
+      ]
     },
     {
       "id": "texturecraft",
@@ -342,11 +352,11 @@
       "id": "notecraft",
       "name": "NoteCraft",
       "repo": "AlienTechSoftware/notecraft",
-      "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
+      "base": "54e9c1ff76c9c4844569d90e18003cf6104edfe5",
       "recipe": [
         {
           "file": "001-web-build.patch",
-          "digest": "6188f10360ddae3f92e00216f4218751ce45111f88b560f7fa118497b6f4317e"
+          "digest": "d75d188dc9b0826d61c700256dc95fa0f94f5703d436d007aa8362ab90b487f2"
         }
       ]
     },
@@ -652,7 +662,7 @@
       "id": "mail-split-pane",
       "app": "mail",
       "title": "Split Reading Pane",
-      "summary": "Read mail beside your inbox.",
+      "summary": "Keep your inbox on the left and read the selected conversation on the right.",
       "url": "https://www.agent-native.com/apps/mods/mail-split-pane/",
       "status": "desktop"
     },
@@ -1174,11 +1184,11 @@
       "status": "source",
       "source": {
         "id": "vscode-agent-workbench",
-        "version": 2,
+        "version": 3,
         "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
-        "manifest": "df70a36d04e259261f5a11ad5c09ce94da706978ead0548c6e58bb3003c9adad",
-        "patch": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
-        "identity": "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9"
+        "manifest": "7120b719bc770387f358aaf69f664c86f46800ff500f24cb79b374fc333a1751",
+        "patch": "c206de86997373d9835a622150ead6dfbdca0f1129995e615e774d5e324e8f8a",
+        "identity": "c206de86997373d9835a622150ead6dfbdca0f1129995e615e774d5e324e8f8a"
       }
     },
     {
@@ -1337,7 +1347,7 @@
       "id": "openclaw-session-brief-export",
       "app": "openclaw",
       "title": "Copy a handoff",
-      "summary": "Copy your first request and recent replies into an editable handoff.",
+      "summary": "Copy excerpts from your first request and latest messages into an editable handoff.",
       "url": "https://www.agent-native.com/apps/mods/openclaw-session-brief-export/",
       "status": "desktop"
     },
@@ -2345,7 +2355,7 @@
       "id": "mermaid-number-edges",
       "app": "mermaid",
       "title": "Number edges",
-      "summary": "Click a numbered arrow in a flowchart to jump to its line of code.",
+      "summary": "Click the number beside a flowchart arrow to jump to its line of code.",
       "url": "https://www.agent-native.com/apps/mods/mermaid-number-edges/",
       "status": "desktop"
     },
@@ -2830,11 +2840,11 @@
       "status": "source",
       "source": {
         "id": "notecraft-show-backlinks",
-        "version": 1,
-        "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
-        "manifest": "a3b252f7e5338a9a50690ae80e1fdf3e9b0ecdf9e1a31946ba2542902dfea965",
-        "patch": "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
-        "identity": "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f"
+        "version": 2,
+        "base": "54e9c1ff76c9c4844569d90e18003cf6104edfe5",
+        "manifest": "71e6e6e6d9d5ca81be006bc959ef9de1e546ce9bbfff87f4c451098ab1c90526",
+        "patch": "8223783ca366d60939604841e97b9c201a37d1b6edf4795e801eea486c1d24d0",
+        "identity": "8223783ca366d60939604841e97b9c201a37d1b6edf4795e801eea486c1d24d0"
       }
     },
     {
@@ -2846,11 +2856,11 @@
       "status": "source",
       "source": {
         "id": "notecraft-find-broken-links",
-        "version": 2,
-        "base": "f3b267d4c2e13ea82058001ad140839b9d851b0e",
-        "manifest": "3bb4825645e6e197dcbd313e1cdff6f7cded38eab6cc31fb00383c6d3109dcd6",
-        "patch": "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
-        "identity": "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96"
+        "version": 3,
+        "base": "54e9c1ff76c9c4844569d90e18003cf6104edfe5",
+        "manifest": "cce214c111d952dd4622f5176196a93b26d4ba88f364970420d8166d7cc3d42b",
+        "patch": "17c5302056bb994eb1ed1c8afb05b27eea2593852ea3a5857c8fa2c89069eb07",
+        "identity": "17c5302056bb994eb1ed1c8afb05b27eea2593852ea3a5857c8fa2c89069eb07"
       }
     },
     {

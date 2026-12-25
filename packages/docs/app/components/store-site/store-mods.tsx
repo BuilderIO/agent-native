@@ -28,6 +28,7 @@ import {
 import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
+import { ModOutline } from "./store-mod-outline";
 import { useModCopy } from "./store-mods-copy";
 import {
   type Mod,
@@ -42,6 +43,7 @@ import {
   modIcon,
   modsForApp,
   modsInGroup,
+  offersMods,
   publicMods,
 } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
@@ -249,7 +251,10 @@ export function ModPreview({
   return clip && poster ? (
     <StoreVideo clip={clip} poster={poster} alt="" />
   ) : (
-    children
+    <span className="relative block">
+      {children}
+      <ModOutline src={modImage(mod)} />
+    </span>
   );
 }
 
@@ -629,7 +634,7 @@ export function ReviewMods({ appId }: { appId: string }) {
       </div>
       <p className="mt-4 mb-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
         <span className="text-[var(--b-text-primary)]">{reviewMods.lead}</span>
-        {isReleased(appId) ? (
+        {offersMods(appId) ? (
           <>
             {reviewMods.get}
             <Link className={link} to="/docs/mods/#make-your-own-mod">

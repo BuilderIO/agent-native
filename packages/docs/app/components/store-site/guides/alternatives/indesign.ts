@@ -4,6 +4,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const indesignAlternatives: AlternativesGuide = {
   slug: "indesign",
+  credits: [
+    {
+      text: "Scribus picture: This is Scribus 1.6.3, not the newest version.",
+    },
+    {
+      text: "DesignCraft picture: This is DesignCraft 0.22.0 on the web.",
+    },
+  ],
   lead: "Your menu needs a new price, but your InDesign subscription has expired. **Scribus** and **DesignCraft** are both free. Which one can open your old layout, and can either still send the job to the printer?",
   overview:
     "**Scribus suits new print work.** Its makers recommend the stable version for almost all production work, while DesignCraft’s makers still call theirs pre-alpha. Scribus can’t open .indd files. In version 1.6.3, 19 of the 20 layouts we tried in InDesign’s exchange format arrived with mistakes or empty. **DesignCraft suits a menu or newsletter you already made.** It can open InDesign files, but a heading can disappear if the original font is missing. Keep InDesign if a client needs an editable .indd file back.",

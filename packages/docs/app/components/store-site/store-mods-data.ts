@@ -78,23 +78,23 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-simulate-colorblindness": {
-    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=20cb5a65cb",
+    src: "/store-preview/mods/figcraft-simulate-colorblindness.mp4?v=a3ab796ee7",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=4f7d946655",
-      alt: "Weekly sales chart with four panels: Online, Pickup, Delivery and Wholesale. With deuteranopia simulated, the red, green and orange panels all turn similar olive tones.",
+        "/store-preview/mods/figcraft-simulate-colorblindness-result.webp?v=087620944b",
+      alt: "FigCraft with a travel page called Where to next? and deuteranopia simulated. The red button and the red flowers look olive, and the pink desert sky looks yellow and gray.",
     },
   },
   "figcraft-stress-test-text": {
-    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=19b2e1c3d9",
+    src: "/store-preview/mods/figcraft-stress-test-text.mp4?v=2416aeeed8",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=7101d1413b",
-      alt: "FigCraft canvas: a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
+        "/store-preview/mods/figcraft-stress-test-text-result.webp?v=2727b9d3d1",
+      alt: "FigCraft with a coffee item screen beside its stressed copy, where longer accented text runs into the price and past the edge.",
     },
   },
   "opendaw-strip-silence": {
@@ -259,7 +259,7 @@ export function modVideo(mod: Mod): ModClip | undefined {
 
 export const mods = [
   { id: "simple-sidebar", app: "t3", width: 960, height: 600 },
-  { id: "mail-priority-inbox", app: "mail", width: 1440, height: 900 },
+  { id: "mail-priority-inbox", app: "mail", width: 992, height: 620 },
   { id: "figcraft-classic-tools", app: "figcraft", width: 2880, height: 1800 },
   {
     id: "calendar-conflict-preview",
@@ -268,7 +268,7 @@ export const mods = [
     height: 900,
   },
   { id: "browser-element-picker", app: "t3", width: 1440, height: 900 },
-  { id: "mail-split-pane", app: "mail", width: 1440, height: 900 },
+  { id: "mail-split-pane", app: "mail", width: 1248, height: 780 },
   {
     id: "excalidraw-code-window",
     app: "excalidraw",
@@ -284,7 +284,7 @@ export const mods = [
   },
   { id: "calendar-focus-blocks", app: "calendar", width: 1860, height: 1215 },
   { id: "mail-compose-dock", app: "mail", width: 1440, height: 900 },
-  { id: "mail-unanswered-questions", app: "mail", width: 1440, height: 900 },
+  { id: "mail-unanswered-questions", app: "mail", width: 912, height: 570 },
   { id: "calendar-meeting-briefs", app: "calendar" },
   { id: "pdfcraft-compare-ocr", app: "pdfcraft", width: 1280, height: 800 },
   {
@@ -500,12 +500,7 @@ export const mods = [
     openApp: true,
   },
   { id: "opencode-diff-bookmarks", app: "opencode", width: 1920, height: 1200 },
-  {
-    id: "opendaw-select-alternates",
-    app: "opendaw",
-    width: 2560,
-    height: 1600,
-  },
+  { id: "opendaw-select-alternates", app: "opendaw", width: 1248, height: 780 },
   { id: "opendaw-strip-silence", app: "opendaw", width: 2880, height: 1800 },
   {
     id: "openpencil-agent-mentions",
@@ -741,8 +736,8 @@ export const mods = [
   {
     id: "hyperframes-copy-chapters",
     app: "hyperframes",
-    width: 2880,
-    height: 1800,
+    width: 2400,
+    height: 1500,
   },
   {
     id: "mailspring-split-inbox",
@@ -867,29 +862,29 @@ export const mods = [
   {
     id: "hyperframes-zoom-clicks",
     app: "hyperframes",
-    width: 2880,
-    height: 1800,
+    width: 2400,
+    height: 1500,
   },
   {
     id: "pdfcraft-interleave-scans",
     app: "pdfcraft",
-    width: 2560,
-    height: 1600,
+    width: 1472,
+    height: 920,
   },
-  { id: "pdfcraft-split-spreads", app: "pdfcraft", width: 2560, height: 1600 },
+  { id: "pdfcraft-split-spreads", app: "pdfcraft", width: 1696, height: 1060 },
   { id: "jspaint-mirror-brush", app: "jspaint", width: 2880, height: 1800 },
   { id: "jspaint-tile-preview", app: "jspaint", width: 1920, height: 1200 },
   {
     id: "deckcraft-estimate-pacing",
     app: "deckcraft",
-    width: 2208,
-    height: 1380,
+    width: 2376,
+    height: 1462,
   },
   {
     id: "deckcraft-flag-overflow",
     app: "deckcraft",
-    width: 2208,
-    height: 1380,
+    width: 2272,
+    height: 1420,
   },
   { id: "wordcraft-find-repeats", app: "wordcraft", width: 2720, height: 1700 },
   {
@@ -913,12 +908,12 @@ export const mods = [
   { id: "cadcraft-total-paths", app: "cadcraft", width: 2144, height: 1340 },
   { id: "cadcraft-group-circles", app: "cadcraft", width: 2144, height: 1340 },
   { id: "filmcraft-copy-chapters", app: "filmcraft", width: 992, height: 620 },
-  { id: "filmcraft-zoom-clicks", app: "filmcraft", width: 2560, height: 1600 },
+  { id: "filmcraft-zoom-clicks", app: "filmcraft", width: 2080, height: 1300 },
   {
     id: "soundcraft-select-alternates",
     app: "soundcraft",
-    width: 2560,
-    height: 1600,
+    width: 1280,
+    height: 800,
   },
   {
     id: "soundcraft-strum-chords",
@@ -1078,12 +1073,17 @@ export type Mod = (typeof mods)[number];
 
 export const isReleasedMod = (mod: Mod) =>
   isReleased(mod.id) && isReleased(mod.app);
+/** False while every mod of an app waits for its release. */
+export const offersMods = (appId: string) =>
+  mods.some((mod) => mod.app === appId && isReleasedMod(mod));
 export type ModAppId = Mod["app"];
 
 // Replaced pictures keep their paths. The start of the file hash refreshes caches.
 export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
+  "deckcraft-estimate-pacing": "45db7bc406",
+  "deckcraft-flag-overflow": "3f81a5e2ab",
   "excalidraw-code-window": "2b126e2582",
   "excalidraw-dark": "54384f867c",
   "excalidraw-export-grid": "10dedf9868",
@@ -1093,34 +1093,41 @@ export const pictureRevisions: Record<string, string> = {
   "excalidraw-slides": "12e18accae",
   "excalidraw-tidy-diagram": "a6ab39d893",
   "excalidraw-tidy-diagram-before": "b835285028",
-  "figcraft-check-tap-zones": "e41b92ecad",
-  "figcraft-classic-tools": "b55497cfde",
-  "figcraft-compare-gaps": "36da55f0eb",
-  "figcraft-simulate-colorblindness": "aec3ab0e8c",
-  "figcraft-simulate-colorblindness-before": "6631c4d747",
-  "figcraft-stress-test-text": "884ce6fec4",
+  "figcraft-check-tap-zones": "19cca8bb2b",
+  "figcraft-classic-tools": "b8749bea50",
+  "figcraft-classic-tools-before": "e71921e8f0",
+  "figcraft-compare-gaps": "10e6374f8d",
+  "figcraft-simulate-colorblindness": "9c503d217a",
+  "figcraft-simulate-colorblindness-before": "bda6d28962",
+  "figcraft-stress-test-text": "d4b046e2ca",
+  "filmcraft-zoom-clicks": "1900173228",
   "graphviz-shortest-route": "3edcc9c64f",
   "graphviz-trace-branch": "7d65edc257",
-  "hyperframes-copy-chapters": "7ac7d81b6a",
+  "hyperframes-copy-chapters": "b03e8883d9",
   "hyperframes-linked-narration": "43edf933a8",
   "hyperframes-linked-narration-after": "f433b257c5",
-  "hyperframes-zoom-clicks": "8fe4df8a83",
+  "hyperframes-zoom-clicks": "2e78ae8389",
   "jspaint-mirror-brush": "aa5f44a7a7",
   "jspaint-tile-preview": "8847d6c6ca",
+  "mail-priority-inbox": "68e33e8f51",
+  "mail-split-pane": "2b8bf469e3",
   "mailcraft-check-audience": "55138ccc9a",
   "mailcraft-split-inbox": "f5195da7dd",
   "mailcraft-split-inbox-detail": "71559e1d96",
   "mermaid-number-edges": "20d32fe235",
   "mermaid-rename-node": "e0632d44ee",
   "musescore-check-page-turns": "3eb62763dd",
+  "opendaw-select-alternates": "ae9572e193",
   "opendaw-strip-silence": "409be65642",
   "openslide-loop-slides": "cec0c91b7b",
   "openslide-print-handouts": "b93e83da6b",
   "openslide-print-handouts-detail": "931acd1141",
   "openslide-speaker-teleprompter": "6ce9462039",
   "pdfcraft-find-blanks": "9b53f249a6",
+  "pdfcraft-interleave-scans": "9c5edbf8a7",
+  "pdfcraft-split-spreads": "ed4ba29f65",
   "pireel-import-captions": "d456ab5dc8",
-  "soundcraft-select-alternates": "b63d1911f2",
+  "soundcraft-select-alternates": "82c5a4f90a",
   "squoosh-choose-background": "acb10bcec8",
   "stackedit-check-anchors": "f7a121b7fb",
   "stackedit-paste-table": "8cb6250f3c",
@@ -1155,7 +1162,11 @@ export function modImage(mod: Mod) {
     mod.id === "storybook-viewport-bar"
   )
     return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
-  if (mod.id === "mail-compose-dock" || mod.id === "calendar-conflict-preview")
+  if (
+    mod.id === "mail-compose-dock" ||
+    mod.id === "mail-unanswered-questions" ||
+    mod.id === "calendar-conflict-preview"
+  )
     return "/store-preview/mods/" + mod.id + "-2.webp";
   return "width" in mod ? modPicture(mod.id) : undefined;
 }

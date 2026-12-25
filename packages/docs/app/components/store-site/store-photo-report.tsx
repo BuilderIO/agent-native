@@ -234,7 +234,7 @@ export function FeatureReport({
                 >
                   {english ? "Feature" : t("features.feature")}
                 </th>
-                {apps.map((name, i) => {
+                {apps.map((name) => {
                   const app = guide?.apps.find(
                     (a) => a.name === name || a.name === name + " Browser",
                   );
@@ -243,8 +243,8 @@ export function FeatureReport({
                   const review = reviewFor(listed?.id);
                   const href =
                     (review?.original === slug ? review.path : undefined) ??
-                    (pair && i === 2
-                      ? "/apps/store/" + name.toLowerCase() + "/"
+                    (pair && app
+                      ? "/apps/store/" + app.id + "/"
                       : listed && !pair && !grid
                         ? "#option-" + listed.id
                         : undefined);

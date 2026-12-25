@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
+  credits: [
+    {
+      text: "iTerm2 picture: This needs shell integration.",
+    },
+  ],
   lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output, so you will copy the output or save it to a file instead.",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. Its Share button sends a link that runs the command elsewhere, so your output isn’t in it.",
@@ -251,7 +256,7 @@ export const warpAlternatives: AlternativesGuide = {
     {
       id: "iterm2",
       name: "iTerm2",
-      icon: "iterm2.png",
+      icon: "iterm2.png?v=5d0ce1c0ec",
       href: "https://iterm2.com/",
       action: "Visit iTerm2",
     },

@@ -54,7 +54,7 @@ const frFR = {
       "google-chrome":
         "Testez la connexion et le paiement avec le blocage des traqueurs activé.",
       onenote:
-        "Les modifications de NoteCraft disparaissent à la fermeture de l’onglet.",
+        "NoteCraft garde vos notes dans l’application, sur votre ordinateur.",
       "google-sheets":
         "Recréez une feuille avec formules et filtres. Cette version d’Univer ne lit ni n’exporte les fichiers Excel.",
       "vs-code":
@@ -164,9 +164,12 @@ const frFR = {
     cliSetup: "Consulter le guide de la compétence et de la CLI",
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
-    macApp: "Il s’agit de {{app}} pour Mac. Le Store installe la version web.",
-    ownBuild:
-      "Il s’agit de notre propre version de {{app}} avec des mods, et non du téléchargement d’origine.",
+    macApp: "App Mac.",
+    ownBuild: "Notre propre version, avec des mods.",
+    ownBuildPointer:
+      "Notre propre version, avec des mods. Le pointeur du clip a été dessiné après coup et suit les mouvements de la vraie souris.",
+    testServer:
+      "Le serveur Immich complet, installé par nos soins pour des tests. Certaines dates sont inventées.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",
@@ -381,12 +384,12 @@ const frFR = {
         alt: "Le même cadre incliné en 3D avec un espace entre les calques.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Vérifie si les couleurs du graphique restent distinctes",
+        task: "Repérer les couleurs qui se confondent sur une page",
         workflow:
-          "Ouvre View → Color vision et choisis Deuteranopia. Compare les quatre panneaux. S'ils se ressemblent trop, ajoute un motif ou une étiquette directe. Reviens à Normal pour vérifier la palette d'origine.",
-        alt: "Un graphique du chiffre d'affaires quotidien sous l'aperçu Deuteranopia, où les barres vertes paraissent grises.",
+          "Ouvrez View → Color vision et choisissez Deuteranopia. Comparez le bouton et les photos avec l’original. Si un élément ne se distingue que par sa couleur, ajoutez un libellé ou une icône. Revenez à Normal pour vérifier la palette d’origine.",
+        alt: "Une page de voyage dans l’aperçu Deuteranopia, où le bouton rouge et les fleurs rouges deviennent olive.",
         beforeAlt:
-          "Le graphique d'origine du chiffre d'affaires quotidien en mode Normal, avec des barres grises avant et vertes après.",
+          "La même page de voyage en mode Normal, avec un bouton rouge, un ciel rose sur le désert et des fleurs rouges et jaunes.",
         link: "Outils de vision des couleurs utilisés par les designers Figma",
       },
       "figcraft-stress-test-text": {
@@ -760,7 +763,7 @@ const frFR = {
       "mermaid-rename-node":
         "Vérifiez les lignes concernées avant de renommer un identifiant de nœud.",
       "mermaid-number-edges":
-        "Cliquez sur une flèche numérotée d’un organigramme pour aller à sa ligne de code.",
+        "Cliquez sur le numéro à côté d’une flèche d’un organigramme pour aller à sa ligne de code.",
       "plannotator-check-overlaps":
         "Passez d’une modification à l’autre quand elles touchent les mêmes mots, avant d’envoyer vos commentaires.",
       "plannotator-check-anchors":
@@ -1091,7 +1094,7 @@ const frFR = {
       "calendar-conflict-preview":
         "Voyez quels événements se chevauchent et essayez jusqu’à deux autres horaires avant d’enregistrer.",
       "mail-split-pane":
-        "Lisez vos e-mails à côté de votre boîte de réception.",
+        "Gardez votre boîte de réception à gauche et lisez la conversation sélectionnée à droite.",
       inbox:
         "Voyez quels chats attendent une réponse, la relecture d’un plan ou une approbation.",
       "calendar-focus-blocks":
@@ -1119,7 +1122,7 @@ const frFR = {
       "openclaw-prompt-preflight":
         "Vérifiez les avertissements sur les commandes risquées de votre prompt avant de l’envoyer.",
       "openclaw-session-brief-export":
-        "Copiez votre première demande et les réponses récentes dans une note de passation modifiable.",
+        "Copiez des extraits de votre première demande et des derniers messages dans une note de passation modifiable.",
       "opencode-diff-bookmarks":
         "Épinglez des extraits de diff pour y revenir et suivez les fichiers vérifiés dans tout votre espace de travail.",
       "zed-agent-tasks":
@@ -1154,6 +1157,8 @@ const frFR = {
     terminalInstall: "Installer depuis le terminal",
     getPaused:
       "Le téléchargement est suspendu le temps de corriger un plantage avec les photos RAW.",
+    getPausedSaving:
+      "Le téléchargement est suspendu le temps de corriger l’enregistrement dans l’app Mac.",
     excalidrawIntro:
       "Esquissez un organigramme sur un tableau blanc partagé. Ajoutez Tidy diagram pour aligner les formes reliées ou collez des cellules d’une feuille de calcul sous forme de tableau modifiable.",
     otherAlternatives: "Autres alternatives à {{product}}",
@@ -1222,7 +1227,7 @@ const frFR = {
       "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
     download: "Télécharger pour macOS",
     apps: "Applications",
-    reviews: "Critiques",
+    reviews: "Tests",
     intro:
       "Découvrez des applications gratuites et open source dont vous pouvez personnaliser chaque partie.",
     search: "Rechercher une application",
@@ -1297,7 +1302,7 @@ const frFR = {
       materialcraft: "Créez des matériaux procéduraux en 3D.",
       solidcraft: "Modélisez des pièces 3D paramétriques.",
       notecraft:
-        "Écrivez et dessinez vos notes. Fermer l’onglet efface les modifications.",
+        "Écrivez et dessinez vos notes. Vos pages restent dans l’application.",
       mailcraft:
         "Explorez hors ligne une messagerie, des agendas et des contacts de démonstration.",
       artcraft: "Créez des images et des vidéos par IA.",
@@ -1318,7 +1323,8 @@ const frFR = {
       stackedit: "Rédigez en Markdown avec aperçu en direct.",
       svgedit: "Dessinez des icônes et modifiez des SVG.",
       jspaint: "Peignez avec des pinceaux pixel classiques.",
-      graphviz: "Visualisez des graphes DOT et exportez des diagrammes.",
+      graphviz:
+        "Visualisez des graphes DOT et voyez le diagramme à mesure que vous tapez.",
       memos: "Prenez des notes rapides dans un carnet privé.",
       "open-webui":
         "Discutez avec les modèles d'IA que vous connectez, dans un espace privé.",
@@ -1454,19 +1460,19 @@ const frFR = {
     label: "Donner mon avis",
     placeholder: "Dites-nous comment améliorer cette documentation.",
     title: "Ce que l’on dit de {{name}}",
-    quotes: "Dans leurs mots",
+    quotes: "Avec leurs mots",
     from: "Sources : {{sources}}",
     sourcesMethod: "Méthodologie et sources",
-    evidence: "Lire les rapports",
+    evidence: "Lire les avis",
     barPositive: "positif",
     barMixed: "mitigé",
     barNegative: "négatif",
     love: "Ce que les utilisateurs adorent",
     miss: "Ce que les utilisateurs regrettent",
     countedOne:
-      "Nous avons pris en compte l’avis d’une personne. Une note nécessite {{reportsNeeded}}.",
+      "Nous avons pris en compte l’avis d’une personne. Une note nécessite {{reportsNeeded}} avis.",
     countedMany:
-      "Nous avons pris en compte les avis de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
+      "Nous avons pris en compte les avis de {{count}} personnes. Une note nécessite {{reportsNeeded}} avis.",
     reportsCount: "{{total}} avis",
     reportsCountOne: "{{total}} avis",
     noReports:
@@ -4421,9 +4427,9 @@ const frFR = {
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",
-    setsTheStandard: "Définit la norme",
+    setsTheStandard: "Fait référence",
     borderline: "limite",
-    roundOmitted: "avec une manche omise",
+    roundOmitted: "avec une série exclue",
     rangeTo: "à",
   },
   col: {
@@ -4437,8 +4443,9 @@ const frFR = {
   status: {
     notTested: "Non testé",
     notGraded: "Non noté",
+    notCompared: "Non comparé",
     cantTestYet: "Test impossible pour l’instant",
-    tooFewReports: "Trop peu de rapports",
+    tooFewReports: "Trop peu d’avis",
     new: "Nouveau",
     noDatedReleases: "Aucune version datée",
     couldntCheck: "Vérification impossible",
@@ -4465,8 +4472,8 @@ const frFR = {
     heading: "Combien ça coûte ?",
   },
   features: {
-    showAllFeatures: "Afficher toutes les {{count}} fonctionnalités",
-    showAllTasks: "Afficher toutes les {{count}} tâches",
+    showAllFeatures: "Afficher les {{count}} fonctionnalités",
+    showAllTasks: "Afficher les {{count}} tâches",
     heading: "Comparatif des fonctionnalités",
     feature: "Fonctionnalité",
     supported: "Pris en charge",

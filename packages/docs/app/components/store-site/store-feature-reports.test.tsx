@@ -103,6 +103,17 @@ it("links the Miro report to Tidy diagram", () => {
     view.getByRole("link", { name: /Tidy diagram/ }).getAttribute("href"),
   ).toBe("/apps/mods/excalidraw-tidy-diagram/");
 });
+it.each([
+  ["figma", "Agent-Native Design", "/apps/store/design/"],
+  ["figma", "FigCraft", "/apps/reviews/figcraft/"],
+  ["photoshop", "Compositor", "/apps/reviews/compositor/"],
+])("links the %s table's %s column to its page", (slug, name, href) => {
+  const guide = alternatives.find((x) => x.slug === slug);
+  ok(guide);
+  const view = render(<FeatureReport slug={slug} guide={guide} />);
+  const heading = view.getByRole("columnheader", { name });
+  expect(within(heading).getByRole("link").getAttribute("href")).toBe(href);
+});
 it.each(["figma", "photoshop"])(
   "opens every %s note and collapses one without losing the others",
   (slug) => {
@@ -781,7 +792,7 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
 );
 // oracle-change: The picture-only .fig test is gone, because it says nothing about what stays editable. Nobody but Figma has a grade for .fig files.
 it.each(["FigCraft", "OpenPencil"])(
-  "leaves %s’s Compatibility ungraded until its .fig files are tested",
+  "leaves %s’s Compatibility ungraded after its .fig files were tried",
   async (name) => {
     const { benchmarkRows, guideScores } =
       await import("../../lib/store-report.server");
@@ -796,8 +807,8 @@ it.each(["FigCraft", "OpenPencil"])(
     for (const row of rows) {
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
-      // oracle-change: File tests have a specific status until there is a result.
-      expect(gradeText(cell)).toMatch(/^(Not tested|Can’t test yet)$/);
+      // oracle-change: The .fig files have now been tried, with too few first views to grade, so the status is Not graded.
+      expect(gradeText(cell)).toMatch(/^(Not graded)$/);
     }
   },
 );

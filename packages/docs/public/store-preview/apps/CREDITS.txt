@@ -71,6 +71,21 @@ Clip on the FigCraft app page, recorded by us on Dec 24, 2026, in our own build 
   Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630476/
 
+Second clip on the FigCraft app page, recorded by us on Dec 24, 2026, in our own build with mods in it. The poster is the clip's first frame.
+  /store-preview/guides/figcraft/figcraft-cards-clip.mp4, figcraft-cards-clip.webp
+  Photo: Point Arena Lighthouse in California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2013632217/
+  Photo: Hydrangeas in Vermont. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2017882357/
+  Photo: Sunset over the desert, Yuma County, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2018701505/
+  Photo: The Conservatory of Flowers, San Francisco, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2013630075/
+  Photo: butterfly at the Sophia M. Sachs Butterfly House, Chesterfield, Missouri. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2020742760/
+  Photo: Horses at the Cannon Quarter Horse Ranch near Venus, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
+  https://www.loc.gov/item/2015630916/
+
 Clip on the HyperFrames app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/apps/hyperframes-clip.mp4, hyperframes-clip.webp
   Footage: "Aerial imagery of fjords and rivers in Arctic Norway" by anotherview, CC BY 3.0. Shortened, darkened, with titles and a chart added by us.
@@ -2319,7 +2334,7 @@ Unofficial local build from upstream AGPL-3.0-or-later source; not made or endor
 The GNU Affero General Public License v3 text appears above under "Readest and drawDB".
 
 Immich, https://immich.app/
-Immich gallery and mod screenshots show the local v3.4.3 web app with generated sample images.
+Immich mod screenshots show the local v3.4.3 web app with generated sample images.
 The app and mod icons are original Agent-Native artwork.
 
 MuseScore Studio 4.7.8, https://github.com/musescore/MuseScore (GPL-3.0-only)
@@ -2523,3 +2538,16 @@ https://raw.githubusercontent.com/immich-app/immich/main/LICENSE
 jspaint.webp shows a public-domain print by Katsushika Hokusai, South Wind,
 Clear Sky, early 1830s. The Cleveland Museum of Art, CC0,
 https://clevelandart.org/art/1930.189
+
+Immich 4.0.1 on our own test server, with a sample library (our own pictures, Dec 24, 2026).
+Resized only. Some dates are made up.
+  /store-preview/apps/immich.webp, immich-640.webp, immich-960.webp, immich-1400.webp
+  Photos: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  Old bus: Pablo Garcia Saldaña, CC0 1.0.
+  https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg
+  /store-preview/apps/immich-2.webp
+  Photos: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  /store-preview/apps/immich-3.webp
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2011630340/
+  Credits for all 30 photos are in immich-photo-credits.txt.

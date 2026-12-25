@@ -30,16 +30,12 @@ export const marktext: AppGuide = {
   reason:
     "MarkText suits people who want Typora’s single, clean page without paying for it. **It’s free, open source and being updated again.**",
   window: {
-    src: "/store-preview/guides/marktext/coast-marktext.webp",
+    src: "/store-preview/guides/marktext/search-marktext.webp",
     width: 1920,
     height: 1200,
-    alt: "MarkText with a short report about a stretch of coast, with a painted picture, headings and a short list",
+    alt: "MarkText with a folder search open. It lists matches for the word light in four files, beside the open page",
   },
   slides: [
-    {
-      src: "/store-preview/guides/marktext/nord-marktext.webp",
-      alt: "MarkText in a dark blue theme, with an outline beside the page",
-    },
     {
       src: "/store-preview/guides/marktext/equations-marktext.webp",
       alt: "MarkText showing two equations in a chapter about how far light can travel",
@@ -76,11 +72,6 @@ export const marktext: AppGuide = {
       body: "Yes. **You pick how many rows and columns you want, then type in the cells.** We made one that way, filled it with the Tab key and added a row. Its guide says you can also drag rows and columns into a new order. Pasting is weaker. When we pasted rows of plain text with tabs between the values, they all landed in one cell. Typora’s table guide also shows how to pick a size and type in the cells.",
       images: [
         {
-          label: "MarkText on Linux, tables of water depths and currents",
-          src: "/store-preview/guides/marktext/ctable-marktext.webp",
-          alt: "MarkText with a table of water depths at four places and another of tidal currents. One cell is being edited",
-        },
-        {
           label: "Typora, a table of prints",
           src: "/store-preview/guides/typora/table-typora.webp",
           alt: "Typora with a table of prints and no symbols showing",
@@ -102,13 +93,7 @@ export const marktext: AppGuide = {
       id: "folders-in-marktext",
       heading: "Can I keep a whole folder of notes in MarkText?",
       body: "Yes. **Open a folder and its files sit beside your page, ready to search all at once.** Our search for one word found eight matches in four files, and clicking one opened that file. Files open in tabs, and the newest version lets you add more than one folder to a window. Like Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years. For notes that link to each other, look at Zettlr.",
-      images: [
-        {
-          label: "MarkText on Linux, one word found in four files",
-          src: "/store-preview/guides/marktext/search-marktext.webp",
-          alt: "MarkText with a folder search open. It lists matches for the word light in four files, beside the open page",
-        },
-      ],
+      images: [],
       credit: [
         {
           text: "How folders work",
@@ -180,14 +165,15 @@ export const marktext: AppGuide = {
     [
       "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",
     ],
-    [
-      "The report about the coast is made up, and so is its picture. The exhibition is a sample plan. The prints are real works by Katsushika Hokusai, from ",
-      {
-        text: "The Met’s Open Access collection",
-        href: "https://www.metmuseum.org/art/collection/search/45434",
-      },
-      ".",
-    ],
+  ],
+  credits: [
+    {
+      text: "The exhibition is a sample plan. The prints are real works by Katsushika Hokusai.",
+    },
+    {
+      text: "Prints: The Met’s Open Access collection",
+      href: "https://www.metmuseum.org/art/collection/search/45434",
+    },
   ],
   questions: [
     [

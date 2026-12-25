@@ -4,7 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState, type ComponentProps } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -41,10 +41,10 @@ import {
   listingCopies,
   appGroups,
   canPromote,
+  englishTextExplainsPause,
   groupForApp,
   isListed,
   isPaused,
-  isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -93,6 +93,7 @@ import { Highlights, Recommendation } from "./store-highlights";
 import {
   InterfaceGallery,
   publisherScreenshot,
+  useMeasuredFit,
 } from "./store-interface-gallery";
 import {
   publisherScreens,
@@ -101,7 +102,7 @@ import {
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModPreview, ModPreviewLink, ModRows } from "./store-mods";
-import { modImage } from "./store-mods-data";
+import { modImage, offersMods } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
@@ -601,7 +602,7 @@ const heroMods: Partial<Record<string, { mod: string; alt: string }>> = {
   },
   gmail: {
     mod: "mail-split-pane",
-    alt: "Agent-Native Mail showing a planning conversation alongside the inbox and contact details",
+    alt: "Agent-Native Mail with the inbox on the left and a conversation about a gallery opening on the right",
   },
 };
 
@@ -637,11 +638,6 @@ function heroImage(
     return {
       shot: shots[2],
       alt: "Open Slide presenter view with a timer, next slide and speaker notes",
-    };
-  if (app.id === "musescore" && shots[1])
-    return {
-      shot: shots[1],
-      alt: "MuseScore Studio displaying a short score in standard notation",
     };
   const modExample =
     slug === "capcut"
@@ -1015,6 +1011,21 @@ function originalSection(
 const outlined =
   "inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]";
 
+/** Fallback picture column: sticks only while its measured height fits. */
+function StickyMedia({ children }: { children: ReactNode }) {
+  const { ref, fits } = useMeasuredFit<HTMLDivElement>();
+  return (
+    <div
+      ref={ref}
+      className={
+        "min-w-0 lg:self-start" + (fits ? " lg:sticky lg:top-[130px]" : "")
+      }
+    >
+      {children}
+    </div>
+  );
+}
+
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
   guide,
@@ -1143,8 +1154,7 @@ function AppSections({
             : undefined;
         const actions = (
           <>
-            {/* The English text already says why Get is paused. */}
-            {app && (!english || isReleased(app.id)) && (
+            {app && !(english && englishTextExplainsPause(app.id)) && (
               <StoreActions type="app" id={app.id} />
             )}
             {found && (
@@ -1267,12 +1277,12 @@ function AppSections({
                 }
               >
                 {gallery.length > 0 ? (
-                  <div className="min-w-0">
-                    <InterfaceGallery slides={gallery} />
-                  </div>
+                  <StickyMedia>
+                    <InterfaceGallery slides={gallery} largeThumbs />
+                  </StickyMedia>
                 ) : (
                   illustration && (
-                    <div className="min-w-0">
+                    <StickyMedia>
                       <StoreScreenshot
                         {...illustration}
                         hero={false}
@@ -1283,7 +1293,7 @@ function AppSections({
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
-                    </div>
+                    </StickyMedia>
                   )
                 )}
                 <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
@@ -1792,7 +1802,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   {modGuide.name}
                 </Link>
                 {modGuide.lead}
-                {isReleased(app.id) && (
+                {offersMods(app.id) && (
                   <>
                     {modGuide.intro}
                     <Link

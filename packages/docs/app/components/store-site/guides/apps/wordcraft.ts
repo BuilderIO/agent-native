@@ -14,16 +14,18 @@ export const wordcraft: AppGuide = {
   reason:
     "WordCraft puts Word’s tabs, styles and review tools in a free app. It suits a solo writer who can check page breaks before sharing a finished draft. Keep Word for macros and Google Docs for writing together.",
   window: {
-    src: "/store-preview/guides/wordcraft/contents-wordcraft.webp",
-    width: 2000,
-    height: 1289,
-    alt: "A report about Yosemite in WordCraft, with its headings on the left, a chart in the middle and a comment on the right.",
+    src: "/store-preview/guides/word/wordcraft-report-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "A report about Yosemite in WordCraft, with the Design tab open and a valley photo above the heading",
   },
   slides: [
     {
       src: "/store-preview/guides/wordcraft/letter-wordcraft.webp",
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",
-      caption: "Photo by NASA, ESA, CSA and STScI.",
+      credit: {
+        text: "Photo by NASA, ESA, CSA and STScI.",
+      },
     },
   ],
   verdict: {

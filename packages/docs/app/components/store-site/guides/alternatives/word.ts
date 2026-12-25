@@ -103,10 +103,6 @@ export const wordAlternatives: AlternativesGuide = {
           alt: "A photography contract with tracked changes and comments in WordCraft",
         },
         {
-          src: "/store-preview/guides/word/contents-wordcraft.webp",
-          alt: "The contents list and visitor chart of the same report in WordCraft",
-        },
-        {
           src: "/store-preview/guides/word/paper-wordcraft.webp",
           alt: "A research paper with equations in WordCraft",
         },

@@ -28,7 +28,7 @@ import {
 } from "../components/store-site/store-community-data";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { editorPrice } from "../components/store-site/store-comparison-sources";
-import { storeApps } from "../components/store-site/store-content";
+import { isPaused, storeApps } from "../components/store-site/store-content";
 import { dataDate } from "../components/store-site/store-data-date";
 import { developmentMarkdown } from "../components/store-site/store-development";
 import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
@@ -312,6 +312,17 @@ export function buildReviewPages(
       ]),
       review.feedback,
       ...(review.method ?? []).map(inlineMarkdown),
+      ...(review.credits
+        ? [
+            "## Credits",
+            ...review.credits.map(
+              ({ text, href, license }) =>
+                "- " +
+                (href ? `[${text}](${new URL(href, canonical).href})` : text) +
+                (license ? ` · [License](${license})` : ""),
+            ),
+          ]
+        : []),
       ...(project
         ? [
             "## Development",
@@ -331,7 +342,7 @@ export function buildReviewPages(
       ),
       outside
         ? `[${outside.action}](${outside.href})`
-        : "[Get " + review.name + "](/apps/store/" + review.id + "/)",
+        : `[${isPaused(review.id) ? "View" : "Get"} ${review.name}](/apps/store/${review.id}/)`,
       "## " + reviewCopy.related,
       ...related.map(
         ({ name, path }) => `- [${name}](${new URL(path, canonical).href})`,

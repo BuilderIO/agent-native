@@ -3,7 +3,7 @@
  * page’s usual title, by path. The page itself doesn’t show them.
  */
 export const searchTitles: Partial<Record<string, string>> = {
-  "/apps/alternatives/finder/": "Free Finder alternatives for Mac",
+  "/apps/alternatives/finder/": "Free Finder alternatives for Mac in 2027",
   "/apps/store/actual-budget/":
     "Actual Budget - Monthly budgeting on your own computer",
   "/apps/store/appflowy/": "AppFlowy - Notes, databases and project plans",
@@ -60,6 +60,40 @@ export const searchTitles: Partial<Record<string, string>> = {
     "Univer Sheets - Edit spreadsheets with an open-source engine",
   "/apps/store/zed/": "Zed - Open-source multiplayer code editor",
   "/apps/store/zen/": "Zen Browser - Make it your own with mods",
+  "/apps/reviews/appflowy/":
+    "AppFlowy review 2027: Can you have Notion without the cloud?",
+  "/apps/reviews/cadcraft/":
+    "CADCraft review: A free 2D AutoCAD alternative in 2027",
+  "/apps/reviews/compositor/":
+    "Compositor review 2027: A free Mac photo editor vs Photoshop",
+  "/apps/reviews/dbeaver/":
+    "DBeaver review: Can it replace DataGrip or TablePlus in 2027?",
+  "/apps/reviews/drawdb/":
+    "drawDB review: Can it replace dbdiagram.io in 2027?",
   "/apps/reviews/figcraft/":
-    "FigCraft review - Is the free Figma alternative worth it?",
+    "FigCraft review 2027 - Is the free Figma alternative worth it?",
+  "/apps/reviews/freecad/":
+    "FreeCAD review: Can it replace SOLIDWORKS in 2027?",
+  "/apps/reviews/graphviz/":
+    "Graphviz Online review: Can it replace OmniGraffle in 2027?",
+  "/apps/reviews/librecad/": "LibreCAD review 2027: Can it replace AutoCAD?",
+  "/apps/reviews/materialcraft/":
+    "MaterialCraft review 2027: A free Substance 3D Designer alternative",
+  "/apps/reviews/mermaid/":
+    "Mermaid Live Editor review: Can it replace Lucidchart in 2027?",
+  "/apps/reviews/notecraft/": "NoteCraft review 2027: Can it replace OneNote?",
+  "/apps/reviews/onlyoffice/":
+    "ONLYOFFICE review 2027: Can it replace Microsoft Word for free?",
+  "/apps/reviews/posthog/": "PostHog review: Can it replace Amplitude in 2027?",
+  "/apps/reviews/qcad/": "QCAD Community review 2027: Can it replace AutoCAD?",
+  "/apps/reviews/solidcraft/":
+    "SolidCraft review 2027: A free 3D design app vs SOLIDWORKS",
+  "/apps/reviews/super-productivity/":
+    "Super Productivity review: A free Todoist alternative in 2027",
+  "/apps/reviews/texturecraft/":
+    "TextureCraft review: A free Substance 3D Painter alternative in 2027",
+  "/apps/reviews/univer/":
+    "Univer Sheets review 2027: A free spreadsheet for your own app",
+  "/apps/reviews/wordcraft/":
+    "WordCraft review 2027: Can it replace Word or Google Docs?",
 };

@@ -14,10 +14,10 @@ export const pdfcraft: AppGuide = {
   reason:
     "PdfCraft lets you combine PDFs and rearrange pages for free. Check the result carefully if you change text or remove private details.",
   window: {
-    src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
-    width: 2000,
-    height: 1250,
-    alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
+    src: "/store-preview/apps/pdfcraft-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "Travel guide pages in PdfCraft, with tools on the left and one page selected among thumbnails in the middle",
   },
   slides: [
     {
@@ -86,7 +86,7 @@ export const pdfcraft: AppGuide = {
       "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same.",
     ],
     [
-      "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. The clip at the top shows PdfCraft’s web edition. The screenshots show the desktop apps. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
+      "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
     ],
     [
       "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. We give a letter only when at least 20 files have a clear result. Here 16 did. The A came off because we gave it for tests with PdfCraft’s command-line tool, and we now test the web edition. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Acrobat’s A is for setting the PDF standard, because Adobe created PDF. We didn’t measure it.",
@@ -94,6 +94,14 @@ export const pdfcraft: AppGuide = {
     [
       "For the scan check, PdfCraft’s command-line tool on a Mac read ten English pages converted to pictures. We counted matching words regardless of order. We didn’t test handwriting or a scanner.",
     ],
+  ],
+  credits: [
+    {
+      text: "Pictures: PdfCraft for Mac. The clip at the top shows PdfCraft’s web edition. The screenshots show the desktop apps.",
+    },
+    {
+      text: "Acrobat picture: The page comes from NASA’s Earth at Night.",
+    },
   ],
   activity:
     "PdfCraft first came out in October 2026. Its makers still describe the desktop editor as an alpha version.",

@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dDesignerAlternatives: AlternativesGuide = {
   slug: "substance-3d-designer",
+  credits: [
+    {
+      text: "Material Maker picture: This is one of the sample materials that come with Material Maker 1.8.",
+    },
+    {
+      text: "MaterialCraft pictures: This is MaterialCraft 0.5.0 on Mac, rendered with MaterialCraft’s command-line tool on a Mac.",
+    },
+  ],
   lead: "Substance 3D Designer lets you build a brick wall from math, then change your mind about the bricks. That freedom comes from its huge set of ready-made parts, and the free apps have libraries of their own.",
   overview:
     "Material Maker has the longer track record, with public versions since 2018. MaterialCraft looks more like Designer, but **it first came out in November 2026, and some detailed materials stop with an error**.",
@@ -135,7 +143,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels with MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
       slides: [
         {
-          src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
+          src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
           alt: "A glazed green tile in MaterialCraft, with its connected blocks at the top, the tile on a rounded cube and one of its images below",
           caption: "This is MaterialCraft 0.5.0 on Mac.",
         },

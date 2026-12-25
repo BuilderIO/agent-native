@@ -37,7 +37,9 @@ export const onlyoffice: AppGuide = {
     {
       src: "/store-preview/guides/onlyoffice/letter-onlyoffice.webp",
       alt: "A newsletter with a wide nebula photo in ONLYOFFICE.",
-      caption: "Photo by NASA, ESA, CSA and STScI.",
+      credit: {
+        text: "Photo by NASA, ESA, CSA and STScI.",
+      },
     },
   ],
   originalLead: "/store-preview/guides/word/comments-microsoft-word.webp",

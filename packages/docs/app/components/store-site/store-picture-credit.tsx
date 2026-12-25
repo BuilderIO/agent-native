@@ -29,7 +29,14 @@ function SourceLink({ maker, href }: { maker: string; href?: string }) {
   );
 }
 
-export function PictureCredit({ src }: { src: string }) {
+export function PictureCredit({
+  src,
+  prefixed = true,
+}: {
+  src: string;
+  /** Off where a heading already says these are image credits. */
+  prefixed?: boolean;
+}) {
   const locale = useOptionalLocale()?.locale;
   const t = useT();
   const credit = pictureCredit(src);
@@ -42,7 +49,9 @@ export function PictureCredit({ src }: { src: string }) {
   // The English part keeps its own direction on right-to-left pages.
   return (
     <span className="text-sm font-normal">
-      {translated && t("templateLanding.assets.imageCredits") + " · "}
+      {translated &&
+        prefixed &&
+        t("templateLanding.assets.imageCredits") + " · "}
       <bdi>
         {!translated && credit.prefix}
         <SourceLink {...credit} />

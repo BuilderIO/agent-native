@@ -837,8 +837,9 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1280, 800],
   ],
   immich: [
-    [960, 600],
-    [1180, 737],
+    [2880, 1800, "fa76fa589052"],
+    [2880, 1800, "4cdb1fadf4fc"],
+    [2880, 1800, "ceb7399d2be9"],
   ],
   jsoncrack: [
     [2880, 1800],
@@ -860,7 +861,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1920, 1080],
   ],
   mail: [
-    [1440, 900, "priority"],
+    [992, 620, "priority"],
     [1440, 900, "questions"],
   ],
   mailcraft: [
@@ -1150,13 +1151,21 @@ export function supportsLargeCards(appId: string) {
 const unreleased = new Set([
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
-  "notecraft",
+  "notecraft-find-broken-links",
+  "notecraft-show-backlinks",
   "zed-test-screenshot",
 ]);
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
 // stay. Remove an ID once a Desktop release installs the fixed version.
-const paused = new Set(["lightcraft"]);
+const paused = new Map([
+  ["lightcraft", "store.getPaused"],
+  ["opendaw", "store.getPausedSaving"],
+  ["svgedit", "store.getPausedSaving"],
+]);
 export const isPaused = (id: string) => paused.has(id);
+export const pauseReason = (id: string) => paused.get(id);
+export const englishTextExplainsPause = (id: string) =>
+  id === "lightcraft" && isPaused(id);
 export const isListed = (id: string) => !unreleased.has(id);
 export const isReleased = (id: string) => isListed(id) && !paused.has(id);
 

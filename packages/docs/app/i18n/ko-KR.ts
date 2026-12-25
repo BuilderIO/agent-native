@@ -47,7 +47,7 @@ const koKR = {
       typora: "마크다운 표와 코드 블록을 편집하면서 미리보기를 확인하세요.",
       "google-chrome":
         "추적기 차단을 켠 상태에서 로그인과 결제 화면을 확인하세요.",
-      onenote: "NoteCraft에서 편집한 내용은 탭을 닫으면 사라집니다.",
+      onenote: "NoteCraft는 노트를 컴퓨터의 앱 안에 보관합니다.",
       "google-sheets":
         "수식과 필터를 시험하세요. 이 버전의 Univer는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
       "vs-code":
@@ -151,9 +151,12 @@ const koKR = {
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
-    macApp: "Mac용 {{app}} 화면입니다. 스토어에서는 웹 버전이 설치됩니다.",
-    ownBuild:
-      "모드를 추가해 직접 빌드한 {{app}}이며, 배포판 그대로가 아닙니다.",
+    macApp: "Mac 앱입니다.",
+    ownBuild: "모드를 추가한 자체 빌드입니다.",
+    ownBuildPointer:
+      "모드를 추가한 자체 빌드입니다. 클립 속 포인터는 나중에 그려 넣은 것이며 실제 마우스를 따라 움직입니다.",
+    testServer:
+      "테스트용으로 직접 설정한 전체 버전 Immich 서버입니다. 일부 날짜는 임의로 지정했습니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:
       "모드로 기능을 추가하거나 앱의 디자인과 작동 방식을 바꿀 수 있습니다.",
@@ -366,12 +369,12 @@ const koKR = {
         alt: "같은 프레임이 3D로 기울어져 레이어 사이에 틈이 보입니다.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "차트 색상을 여전히 구분할 수 있는지 확인하기",
+        task: "페이지에서 헷갈리기 쉬운 색 확인하기",
         workflow:
-          "View → Color vision을 열고 Deuteranopia를 선택합니다. 네 패널을 비교합니다. 너무 비슷해 보이면 무늬나 직접 라벨을 추가합니다. 원래 팔레트를 확인하려면 Normal로 돌아갑니다.",
-        alt: "Deuteranopia 미리보기에서 초록색 막대가 회색으로 보이는 일일 매출 차트.",
+          "View → Color vision을 열고 Deuteranopia를 선택하세요. 버튼과 사진을 원본과 비교하세요. 색으로만 구분되는 부분이 있으면 레이블이나 아이콘을 추가하세요. Normal로 돌아가면 원래 색을 확인할 수 있습니다.",
+        alt: "Deuteranopia 미리보기의 여행 페이지. 빨간 버튼과 빨간 꽃이 올리브색으로 보입니다.",
         beforeAlt:
-          "Normal 모드의 원래 일일 매출 차트. 앞쪽은 회색 막대, 뒤쪽은 초록색 막대입니다.",
+          "Normal 모드의 같은 여행 페이지. 빨간 버튼, 분홍빛 사막 하늘, 빨갛고 노란 꽃이 보입니다.",
         link: "Figma 디자이너가 사용하는 색각 도구",
       },
       "figcraft-stress-test-text": {
@@ -742,7 +745,7 @@ const koKR = {
       "mermaid-rename-node":
         "노드 ID를 바꾸기 전에 변경될 모든 줄을 확인하세요.",
       "mermaid-number-edges":
-        "순서도에서 번호가 붙은 화살표를 클릭해 해당 코드 줄로 이동하세요.",
+        "순서도에서 화살표 옆의 번호를 클릭해 해당 코드 줄로 이동하세요.",
       "plannotator-check-overlaps":
         "피드백을 보내기 전에 같은 단어를 건드리는 수정 사이를 오갑니다.",
       "plannotator-check-anchors":
@@ -1063,7 +1066,8 @@ const koKR = {
       "mail-priority-inbox": "중요한 대화를 먼저 표시하세요.",
       "calendar-conflict-preview":
         "겹치는 일정을 확인하고 저장하기 전에 다른 시간을 최대 두 개까지 시험해 보세요.",
-      "mail-split-pane": "받은 편지함 옆에서 메일을 읽으세요.",
+      "mail-split-pane":
+        "왼쪽에 받은 편지함을 두고 오른쪽에서 선택한 대화를 읽으세요.",
       inbox: "답변, 계획 검토 또는 승인이 필요한 채팅을 확인하세요.",
       "calendar-focus-blocks":
         "집중할 시간을 정하고 캘린더에서 비어 있는 시간을 찾으세요.",
@@ -1088,7 +1092,7 @@ const koKR = {
       "openclaw-prompt-preflight":
         "프롬프트를 보내기 전에 위험한 명령에 대한 경고를 확인하세요.",
       "openclaw-session-brief-export":
-        "첫 요청과 최근 답변을 수정할 수 있는 인계 메모로 복사하세요.",
+        "첫 요청과 최신 메시지의 일부를 수정할 수 있는 인계 메모로 복사하세요.",
       "opencode-diff-bookmarks":
         "나중에 다시 볼 diff 조각을 고정하고 워크스페이스 전체에서 검토한 파일을 추적하세요.",
       "zed-agent-tasks":
@@ -1122,6 +1126,8 @@ const koKR = {
     terminalInstall: "터미널에서 설치",
     getPaused:
       "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
+    getPausedSaving:
+      "Mac 앱의 저장 문제를 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
@@ -1258,8 +1264,7 @@ const koKR = {
       texturecraft: "3D 모델에 텍스처 그리기.",
       materialcraft: "절차적 3D 재질 제작.",
       solidcraft: "파라메트릭 3D 부품 설계.",
-      notecraft:
-        "노트를 쓰고 스케치하세요. 탭을 닫으면 변경 사항이 사라집니다.",
+      notecraft: "노트를 쓰고 스케치하세요. 페이지는 앱 안에 남습니다.",
       mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
       artcraft: "AI로 이미지와 동영상 생성.",
       anicraft: "2D 벡터 애니메이션 제작.",
@@ -1276,7 +1281,7 @@ const koKR = {
       stackedit: "실시간 미리보기로 Markdown 작성.",
       svgedit: "아이콘 그리기와 SVG 편집.",
       jspaint: "클래식 픽셀 브러시로 그리기.",
-      graphviz: "DOT 그래프 렌더링 및 내보내기.",
+      graphviz: "DOT 그래프를 렌더링하고 입력하면서 다이어그램을 확인하세요.",
       memos: "비공개 노트에 빠르게 메모하세요.",
       "open-webui": "연결한 AI 모델과 비공개 워크스페이스에서 대화하세요.",
       zen: "워크스페이스와 분할 보기를 갖춘 Firefox 기반 브라우저입니다.",
@@ -1391,13 +1396,13 @@ const koKR = {
     label: "피드백",
     placeholder: "이 문서를 더 좋게 만들 방법을 알려주세요.",
     barPositive: "긍정적",
-    barMixed: "혼합",
+    barMixed: "복합적",
     barNegative: "부정적",
     title: "{{name}}에 대해 사용자가 말하는 것",
     quotes: "사용자들의 말",
     from: "출처: {{sources}}",
     sourcesMethod: "방법론 및 출처",
-    evidence: "보고서 읽기",
+    evidence: "후기 읽기",
     love: "사용자가 좋아하는 점",
     miss: "사용자가 아쉬워하는 점",
     countedOne:
@@ -3576,7 +3581,7 @@ const koKR = {
     backHere: "그런 다음 여기로 돌아오세요.",
     chooseInstaller: "설치 프로그램 선택",
     openInstaller: "Agent-Native 설치",
-    continueApp: "{{app}} 앱으로 계속하기",
+    continueApp: "{{app}} 계속하기",
     returnHere: "{{app}} 페이지에서 받기를 선택해 설치하세요.",
     openApp: "Agent-Native에서 {{app}} 열기",
     otherDownloads: "기타 다운로드",
@@ -4312,8 +4317,9 @@ const koKR = {
   status: {
     notTested: "테스트하지 않음",
     notGraded: "등급 없음",
+    notCompared: "비교하지 않음",
     cantTestYet: "아직 테스트할 수 없음",
-    tooFewReports: "보고서가 너무 적음",
+    tooFewReports: "후기가 너무 적음",
     new: "신규",
     noDatedReleases: "날짜가 있는 릴리스 없음",
     couldntCheck: "확인할 수 없음",
@@ -4330,9 +4336,9 @@ const koKR = {
     reports: "사용자 피드백",
     development: "개발",
     customization: "맞춤화",
-    editorMods: "Mods",
-    mods: "Mods",
-    recommendation: "전환할까요?",
+    editorMods: "모드",
+    mods: "모드",
+    recommendation: "우리라면 전환할까요?",
     questions: "자주 묻는 질문",
     scoring: "등급 산정 방식",
   },

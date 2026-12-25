@@ -130,7 +130,10 @@ function destination(link: HTMLAnchorElement) {
       : /^#store=/.test(link.hash || location.hash)
         ? (link.hash || location.hash).slice(7)
         : "";
-  const mod = mods.find((m) => route === "mod/" + m.id);
+  const id =
+    link.closest<HTMLElement>("[data-store-mod]")?.dataset.storeMod ??
+    (route.startsWith("mod/") ? route.slice(4) : undefined);
+  const mod = mods.find((m) => m.id === id);
   const app =
     mod?.app ??
     link.closest<HTMLElement>("[data-store-app]")?.dataset.storeApp ??

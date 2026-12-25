@@ -4,6 +4,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleDocsAlternatives: AlternativesGuide = {
   slug: "google-docs",
+  credits: [
+    {
+      text: "Google Docs picture: Some paid plans add video calls beside the page.",
+    },
+  ],
   lead: "In Google Docs, you can watch a co-author edit the paragraph you just wrote. Which free editors let you keep writing together, and what do you gain by moving a draft to your computer?",
   overview:
     "**ONLYOFFICE** offers live editing through a shared online service. For solo work, **LibreOffice Writer** can organize a thesis, **WordCraft** has familiar Word tabs and **GenOffice Docs** offers an AI assistant. All four work without a Google Account.",
@@ -115,10 +120,6 @@ export const googleDocsAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/word/contract-wordcraft.webp",
           alt: "A photography contract with tracked changes and comments in WordCraft",
-        },
-        {
-          src: "/store-preview/guides/word/contents-wordcraft.webp",
-          alt: "The contents list and visitor chart of the same report in WordCraft",
         },
         {
           src: "/store-preview/guides/word/paper-wordcraft.webp",

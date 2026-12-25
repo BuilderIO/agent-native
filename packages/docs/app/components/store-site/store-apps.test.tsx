@@ -572,14 +572,16 @@ it.each([
       "/apps/mods/" + mod + "/",
     );
     const { container } = openMod(mod);
+    const host = container.querySelector("header a")?.getAttribute("href");
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/mod/" + mod);
-    expect(container.querySelector("header a")?.getAttribute("href")).toBe(
-      "/fr-fr/apps/store/" + app + "/",
-    );
+    expect(host).toBe("/fr-fr/apps/store/" + app + "/");
   },
 );
 
@@ -739,6 +741,9 @@ it.each([
   "opens the Desktop host for mods chosen inside their app (%s)",
   (mod, path) => {
     openMod(mod);
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", {
@@ -757,7 +762,7 @@ it("resolves an incoming search without offering a Desktop action", () => {
   );
   expect(screen.getByRole("searchbox").getAttribute("value")).toBe("T3 Code");
   expect(
-    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
   // oracle-change: matching mods now name T3 Code too, so look for the app row.
@@ -776,7 +781,7 @@ it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
     );
     expect(screen.getByRole("searchbox").getAttribute("value")).toBe(query);
     expect(
-      screen.queryByRole("link", { name: "store.openInAgentNative" }),
+      screen.queryByRole("link", { name: "store.modDetail.get" }),
     ).toBeNull();
   },
 );
@@ -788,7 +793,7 @@ it("never forwards an unrecognized mod or invokes an action", () => {
   HTMLElement.prototype.scrollIntoView = vi.fn();
   render(<StorePages at={"/apps/?tab=mods&mod=..%2Finstall&app=t3&run=yes"} />);
   expect(
-    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
 });

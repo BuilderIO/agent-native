@@ -297,5 +297,11 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
       license: "https://creativecommons.org/licenses/by/2.0/",
     },
+    {
+      text: "Pixelmator pictures: This is Pixelmator Pro 5.0, from Apple Creator Studio.",
+    },
+    {
+      text: "PhotoCraft pictures: We drew a box around the owl in PhotoCraft’s Mac app; some background stayed behind its head and between its ear tufts. The black-and-white clip is PhotoCraft’s web edition.",
+    },
   ],
 };

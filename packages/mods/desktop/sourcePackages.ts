@@ -133,7 +133,7 @@ export const sourcePackages = {
   },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
-    patchId: "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
+    patchId: "c206de86997373d9835a622150ead6dfbdca0f1129995e615e774d5e324e8f8a",
   },
   "vscode-canvas": {
     manifest: vscodeCanvas,
@@ -514,12 +514,16 @@ export const sourcePackages = {
   },
   "notecraft-show-backlinks": {
     manifest: notecraftShowBacklinks,
-    patchId: "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
+    patchId: "8223783ca366d60939604841e97b9c201a37d1b6edf4795e801eea486c1d24d0",
+    previousPatchIds: [
+      "62e4d21ea55fb05a1c07c34b884d2d1232b49c37595cb99890cb9220412bf15f",
+    ],
   },
   "notecraft-find-broken-links": {
     manifest: notecraftFindBrokenLinks,
-    patchId: "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
+    patchId: "17c5302056bb994eb1ed1c8afb05b27eea2593852ea3a5857c8fa2c89069eb07",
     previousPatchIds: [
+      "da18e42578d9ef948815b5ff86c71341b59e4f6dfc9e06644e74543f2d7b4f96",
       "4916df6043c5dc2fc48c6898e540caabbedd4cb9d950f838310078ba67d0cf75",
     ],
   },

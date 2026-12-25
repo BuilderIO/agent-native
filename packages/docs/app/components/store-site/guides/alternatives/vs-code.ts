@@ -184,7 +184,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
       slides: [
         {
           src: "/store-preview/guides/vs-code/d-zed-main.webp",
-          alt: "Zed with the same project open.",
+          alt: "Zed open on the scheduling project, with round-robin.ts code in the middle and the project files on the right",
         },
         {
           src: "/store-preview/guides/vs-code/d-zed-git.webp",

@@ -84,8 +84,13 @@ export const rustyfiles: AppGuide = {
         text: "issue 4021",
         href: "https://github.com/gelenmedya/rustyfiles/issues/4021",
       },
-      ". Reports include older versions. The photographs in RustyFiles’ pictures are NASA’s.",
+      ". Reports include older versions.",
     ],
+  ],
+  credits: [
+    {
+      text: "The photographs in RustyFiles’ pictures are NASA’s.",
+    },
   ],
   stories: [
     {

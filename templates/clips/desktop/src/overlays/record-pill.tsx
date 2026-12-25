@@ -981,10 +981,11 @@ export function RecordingPill() {
       }),
     );
     track(
-      safeListen<{ level?: number; source?: "mic" | "system" }>(
+      safeListen<{ level?: number; source?: "mic" | "system"; runId?: number }>(
         "voice:audio-level",
         (payload) => {
           if (payload?.source === "system") return;
+          if (typeof payload.runId === "number") return;
           const incoming = Number(payload?.level);
           if (!Number.isFinite(incoming)) return;
           const level = Math.max(0, Math.min(1, incoming));
@@ -1369,9 +1370,15 @@ export function RecordingPill() {
 
   const micWarningLabel =
     micWarning === "muted"
-      ? "Microphone is off"
+      ? t("recordingToolbar.microphoneOff")
       : micWarning === "silent"
-        ? "No microphone audio detected"
+        ? t("recordingToolbar.microphoneSilent")
+        : null;
+  const micWarningShort =
+    micWarning === "muted"
+      ? t("recordingToolbar.microphoneOffShort")
+      : micWarning === "silent"
+        ? t("recordingToolbar.microphoneSilentShort")
         : null;
   useEffect(() => {
     if (micWarningLabel) setAnnouncement(micWarningLabel);
@@ -1583,7 +1590,12 @@ export function RecordingPill() {
                 aria-label={micWarningLabel}
                 title={micWarningLabel}
               >
-                <IconExclamationMark size={15} stroke={3} aria-hidden />
+                <span className="record-pill-audio-warning__icon">
+                  <IconExclamationMark size={13} stroke={3} aria-hidden />
+                </span>
+                <span className="record-pill-audio-warning__text">
+                  {micWarningShort}
+                </span>
               </span>
             ) : (
               <LiveWaveform

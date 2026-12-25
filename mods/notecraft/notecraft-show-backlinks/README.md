@@ -9,4 +9,4 @@ Open referring paragraphs from other pages in your notebooks that link to the cu
 
 ## Source and verification
 
-Apply `changes.patch` on top of the NoteCraft `v0.0.34` web build (`f3b267d4c2e13ea82058001ad140839b9d851b0e`). Open a notebook with pages linking to a shared plan page and an external web URL, run **Show backlinks**, confirm only local referring paragraphs appear, click a result to jump directly to the referring block, and press **Esc** to restore the stock workspace.
+Apply `changes.patch` on top of the NoteCraft `v0.0.42` web build (`54e9c1ff76c9c4844569d90e18003cf6104edfe5`). Open a notebook with pages linking to a shared plan page and an external web URL, run **Show backlinks**, confirm only local referring paragraphs appear, click a result to jump directly to the referring block, and press **Esc** to restore the stock workspace.

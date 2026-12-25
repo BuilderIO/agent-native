@@ -106,12 +106,12 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use OneNote for a shared notebook. NoteCraft’s own Mac app kept our local text pages after we quit. If you’re sketching in the browser demo, save a copy before closing the tab.",
+    lead: "Use OneNote for a shared notebook. NoteCraft’s own Mac app kept our local text pages after we quit. The Agent-Native version kept our typed text and pen lines too.",
     options: {
       notecraft: {
         fit: "Sketch beside a paragraph during a call.",
         detail:
-          "In the NoteCraft browser editor, try File → Print → Save as PDF. Open the saved file and check that the text and pen marks appear together. If the download fails or anything is missing, take a screenshot before closing the tab. Draw directly in OneNote if you need to edit the strokes later.",
+          "The Agent-Native version keeps the page on your Mac, so you can draw more on it later. Take a screenshot if someone else needs to see the sketch. Draw directly in OneNote if other people need to edit it.",
       },
     },
     notes: [
@@ -175,7 +175,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",
         detail:
-          "Export the vocal and drums from Live as separate WAV files with the same start time. Drop both together at bar one in an empty openDAW arrangement. Check the first beat against your original mix, then export an .odb bundle to keep a portable copy.",
+          "Export the vocal and drums from Live as separate WAV files with the same start time. Drop both together at bar one in an empty openDAW arrangement. Check the first beat against your original mix.",
       },
       helio: {
         fit: "Write melodies against a scale on an Apple silicon Mac.",

@@ -51,8 +51,7 @@ const deDE = {
         "Prüfe die Vorschau einer Markdown-Tabelle und eines Codeblocks beim Bearbeiten.",
       "google-chrome":
         "Teste Anmeldung und Bezahlung mit aktiviertem Trackerschutz.",
-      onenote:
-        "Änderungen in NoteCraft gehen beim Schließen des Tabs verloren.",
+      onenote: "NoteCraft behält deine Notizen in der App auf deinem Computer.",
       "google-sheets":
         "Teste Formeln und Filter. Diese Univer-Version kann Excel-Dateien weder importieren noch exportieren.",
       "vs-code":
@@ -162,9 +161,12 @@ const deDE = {
     cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
-    macApp: "Das ist {{app}} für Mac. Der Store installiert die Web-Version.",
-    ownBuild:
-      "Das ist unsere eigene Version von {{app}} mit Mods, kein unveränderter Download.",
+    macApp: "Mac-App.",
+    ownBuild: "Unser eigener Build mit Mods.",
+    ownBuildPointer:
+      "Unser eigener Build mit Mods. Der Mauszeiger im Clip wurde nachträglich eingezeichnet und folgt der echten Maus.",
+    testServer:
+      "Der vollständige Immich-Server, von uns zum Testen eingerichtet. Einige Datumsangaben sind erfunden.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",
@@ -379,12 +381,12 @@ const deDE = {
         alt: "Der gekippte Frame mit Abstand zwischen den Ebenen in 3D.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Prüfen, ob Diagrammfarben unterscheidbar bleiben",
+        task: "Eine Seite auf verwechselbare Farben prüfen",
         workflow:
-          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die vier Diagrammfelder. Wenn sie sich zu ähnlich sehen, ergänze ein Muster oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
-        alt: "Ein Diagramm mit Tagesumsätzen in der Deuteranopia-Vorschau, in der die grünen Balken grau wirken.",
+          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die Schaltfläche und die Fotos mit dem Original. Wenn etwas nur durch seine Farbe auffällt, ergänze eine Beschriftung oder ein Symbol. Schalte mit Normal zurück zur Originalpalette.",
+        alt: "Eine Reiseseite in der Deuteranopia-Vorschau, in der die rote Schaltfläche und die roten Blumen oliv wirken.",
         beforeAlt:
-          "Das ursprüngliche Diagramm mit Tagesumsätzen im Modus Normal, mit grauen Balken vorher und grünen Balken nachher.",
+          "Dieselbe Reiseseite im Modus Normal, mit roter Schaltfläche, rosa Wüstenhimmel und roten und gelben Blumen.",
         link: "Werkzeuge zur Farbwahrnehmung, die Figma-Designer nutzen",
       },
       "figcraft-stress-test-text": {
@@ -758,7 +760,7 @@ const deDE = {
       "mermaid-rename-node":
         "Prüfe vor dem Umbenennen einer Knoten-ID alle betroffenen Zeilen.",
       "mermaid-number-edges":
-        "Klicke in einem Flussdiagramm auf einen nummerierten Pfeil und springe zu seiner Codezeile.",
+        "Klicke in einem Flussdiagramm auf die Nummer neben einem Pfeil und springe zu seiner Codezeile.",
       "plannotator-check-overlaps":
         "Springe vor dem Senden zwischen Änderungen, die dieselben Wörter betreffen.",
       "plannotator-check-anchors":
@@ -1086,7 +1088,8 @@ const deDE = {
       "mail-priority-inbox": "Zeige wichtige Unterhaltungen zuerst an.",
       "calendar-conflict-preview":
         "Sieh, welche Termine sich überschneiden, und probiere vor dem Speichern bis zu zwei andere Zeiten aus.",
-      "mail-split-pane": "Lies E-Mails neben deinem Posteingang.",
+      "mail-split-pane":
+        "Behalte links deinen Posteingang im Blick und lies rechts die ausgewählte Unterhaltung.",
       inbox:
         "Sieh, welche Chats auf eine Antwort, eine Planprüfung oder eine Freigabe warten.",
       "calendar-focus-blocks":
@@ -1114,7 +1117,7 @@ const deDE = {
       "openclaw-prompt-preflight":
         "Prüfe Warnungen zu riskanten Befehlen in deinem Prompt, bevor du ihn sendest.",
       "openclaw-session-brief-export":
-        "Kopiere deine erste Anfrage und die letzten Antworten in eine bearbeitbare Übergabe.",
+        "Kopiere Auszüge aus deiner ersten Anfrage und den neuesten Nachrichten in eine bearbeitbare Übergabe.",
       "opencode-diff-bookmarks":
         "Hefte Diff-Abschnitte an, um später darauf zurückzukommen, und behalte geprüfte Dateien im gesamten Arbeitsbereich im Blick.",
       "zed-agent-tasks":
@@ -1150,6 +1153,8 @@ const deDE = {
     terminalInstall: "Über das Terminal installieren",
     getPaused:
       "Der Download ist pausiert, bis wir einen Absturz bei RAW-Fotos behoben haben.",
+    getPausedSaving:
+      "Der Download ist pausiert, bis wir das Speichern in der Mac-App repariert haben.",
     excalidrawIntro:
       "Skizziere ein Flussdiagramm auf einem gemeinsamen Whiteboard. Füge Tidy diagram hinzu, um verbundene Formen auszurichten, oder füge Zellen aus einer Tabellenkalkulation als bearbeitbare Tabelle ein.",
     otherAlternatives: "Weitere Alternativen zu {{product}}",
@@ -1291,7 +1296,7 @@ const deDE = {
       materialcraft: "Erstelle prozedurale 3D-Materialien.",
       solidcraft: "Modelliere parametrische 3D-Bauteile.",
       notecraft:
-        "Schreibe und skizziere Notizen. Beim Schließen des Tabs gehen Änderungen verloren.",
+        "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
       mailcraft: "Erkunde Beispielpostfach, Kalender und Kontakte offline.",
       artcraft: "Erstelle Bilder und Videos mit KI.",
       anicraft: "Animiere 2D-Vektorgrafiken.",
@@ -1310,7 +1315,8 @@ const deDE = {
       stackedit: "Schreibe Markdown mit Live-Vorschau.",
       svgedit: "Zeichne Symbole und bearbeite SVGs.",
       jspaint: "Male mit klassischen Pixelpinseln.",
-      graphviz: "Visualisiere DOT-Graphen und exportiere Diagramme.",
+      graphviz:
+        "Visualisiere DOT-Graphen und sieh das Diagramm schon beim Tippen.",
       memos: "Halte schnelle Notizen in einem privaten Notizbuch fest.",
       "open-webui":
         "Chatte mit KI-Modellen, die du verbindest, in einem privaten Arbeitsbereich.",
@@ -1440,7 +1446,7 @@ const deDE = {
   feedback: {
     label: "Rückmeldung",
     placeholder: "Sag uns, wie diese Dokumentation besser werden kann.",
-    title: "Was Nutzer über {{name}}",
+    title: "Was Nutzer über {{name}} sagen",
     quotes: "In ihren Worten",
     from: "Von {{sources}}",
     sourcesMethod: "Methodik und Quellen",
@@ -1459,7 +1465,7 @@ const deDE = {
     noReports:
       "In den öffentlichen Foren, die wir geprüft haben, fanden wir keine Nutzerberichte, die wir zählen konnten.",
     fewReports:
-      "Für eine Benotung werden {{reportsNeeded}} Nutzerberichte benötigt.",
+      "Für eine Bewertung werden {{reportsNeeded}} Nutzerberichte benötigt.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native Demo für visuelle Planung",
@@ -4416,6 +4422,7 @@ const deDE = {
   status: {
     notTested: "Nicht getestet",
     notGraded: "Nicht bewertet",
+    notCompared: "Nicht verglichen",
     cantTestYet: "Noch nicht testbar",
     tooFewReports: "Zu wenige Berichte",
     new: "Neu",

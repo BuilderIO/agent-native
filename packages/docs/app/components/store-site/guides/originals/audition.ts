@@ -12,19 +12,24 @@ export const audition: OriginalGuide = {
     {
       src: "/store-preview/guides/audition/audition-main.webp",
       alt: "A narrated episode in Audition’s Multitrack view, with voice clips on one track and music on three others",
-      caption:
-        "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+      credit: {
+        text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+      },
     },
     {
       src: "/store-preview/guides/audition/audition-spectral.webp",
       alt: "Audition’s spectral view of a voice recording, with one of two bright bars selected",
       caption: "Narration: Farthest North, LibriVox, public domain.",
+      credit: {
+        text: "Narration: Farthest North, LibriVox, public domain.",
+      },
     },
     {
       src: "/store-preview/guides/audition/audition-mixer.webp",
       alt: "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower",
-      caption:
-        "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+      credit: {
+        text: "Narration: Farthest North, LibriVox, public domain. Music: Frost Waltz, Reawakening and Ascending the Vale by Kevin MacLeod (incompetech.com), CC BY 4.0.",
+      },
     },
   ],
   studies: [],

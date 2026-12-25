@@ -4,14 +4,14 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
-import { needsCredit } from "./guides/picture-credits";
+import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
 import { appClip, openingWindow } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
 import { FeedbackMethod, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { ComparisonQuestions } from "./store-comparison-questions";
-import { isReleased, storeApps } from "./store-content";
+import { englishTextExplainsPause, storeApps } from "./store-content";
 import { Customization } from "./store-customization";
 import { development } from "./store-development";
 import { Development } from "./store-development-chart";
@@ -24,6 +24,7 @@ import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
+  Credits,
   FileCompatibility,
   HowWeGrade,
   Prices,
@@ -137,7 +138,11 @@ export function StoreReview({
         : undefined;
     const clip = name === app.name ? appClip(app) : undefined;
     const creditsClip =
-      clip && needsCredit(clip.src) && !creditedBelow.has(app.id);
+      clip &&
+      !creditedBelow.has(app.id) &&
+      (needsCredit(clip.src) ||
+        (!slides.length &&
+          !!pictureCredit(clip.src.split("?").at(0) ?? clip.src)));
     const alt = clip?.alt ?? shot.alt;
     const caption = clip ? undefined : shot.caption;
     return [
@@ -188,8 +193,7 @@ export function StoreReview({
               </p>
 
               <div className="flex flex-wrap items-center gap-5">
-                {/* The review already says why Get is paused. */}
-                {listed && isReleased(listed.id) && (
+                {listed && !englishTextExplainsPause(listed.id) && (
                   <StoreActions type="app" id={listed.id} />
                 )}
                 {outside && (
@@ -362,6 +366,7 @@ export function StoreReview({
               </a>
             )}
           </HowWeGrade>
+          {review.credits && <Credits items={review.credits} />}
         </GridInner>
       </PageSection>
       <StoreDisclaimer />
