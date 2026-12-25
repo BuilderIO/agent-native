@@ -77,6 +77,7 @@ import pdfcraftOcr from "../../../mods/pdfcraft/pdfcraft-ocr/mod.json" with { ty
 import pdfcraftSplitSpreads from "../../../mods/pdfcraft/pdfcraft-split-spreads/mod.json" with { type: "json" };
 import photocraftCheckFringes from "../../../mods/photocraft/photocraft-check-fringes/mod.json" with { type: "json" };
 import photocraftHistory from "../../../mods/photocraft/photocraft-history/mod.json" with { type: "json" };
+import photocraftKeepTheWarp from "../../../mods/photocraft/photocraft-keep-the-warp/mod.json" with { type: "json" };
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
 import photocraftSeparateTexture from "../../../mods/photocraft/photocraft-separate-texture/mod.json" with { type: "json" };
 import photocraftSmoothBrush from "../../../mods/photocraft/photocraft-smooth-brush/mod.json" with { type: "json" };
@@ -416,6 +417,10 @@ export const sourcePackages = {
   "photocraft-check-fringes": {
     manifest: photocraftCheckFringes,
     patchId: "8ae23052d0b8cf0c868434cefa316cd102882e02135ab7cd1e1ae17baa1299e1",
+  },
+  "photocraft-keep-the-warp": {
+    manifest: photocraftKeepTheWarp,
+    patchId: "e0e849e365e67882613b121b72f3b0d67779252ea57936e66f7f3c3ac6998440",
   },
   "photocraft-smooth-brush": {
     manifest: photocraftSmoothBrush,

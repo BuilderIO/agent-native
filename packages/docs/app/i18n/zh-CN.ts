@@ -207,6 +207,13 @@ const zhCN = {
           "在 Edit 面板中点击 Crop。拖动裁剪框的角和边，让它框住山脊，或在框内拖动以移动它。在框外拖动会画出一个新框。留意下方的尺寸，例如 640 × 440 px。点击 Apply 裁剪两侧画面，或按 Escape 键保持照片原样。要恢复整张照片，请再次点击 Crop，然后依次点击 Reset 和 Apply。",
         alt: "Squoosh 中一张裁剪到山脊局部的山峰照片，Edit 面板的 Crop 旁显示 640 × 440。",
       },
+      "photocraft-keep-the-warp": {
+        task: "替换弯曲图片并保持其弯曲",
+        workflow:
+          "打开 PSD，选择弯曲的智能对象，然后选择替换内容。选择新图片，它会沿着同一条曲线。撤销可恢复旧图片，重做可恢复新图片。保存并重新打开 PSD，弯曲仍在。图中的波浪效果使用了 4×2 变形网格。",
+        alt: "Sheet — 在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
+        beforeAlt: "未安装模组时，Sheet 图层中替换后的星云是平的。",
+      },
       "photocraft-smooth-brush": {
         task: "画出拐角不明显的快速曲线",
         workflow:
@@ -703,6 +710,7 @@ const zhCN = {
       "solidcraft-compare-blanks": "比较毛坯",
       "texturecraft-check-seams": "检查接缝",
       "texturecraft-budget-maps": "贴图内存预算",
+      "photocraft-keep-the-warp": "保持弯曲",
       "photocraft-check-fringes": "检查杂边",
       "photocraft-smooth-brush": "平滑画笔",
       "posthog-rotate-dashboards": "轮播仪表盘",
@@ -834,6 +842,7 @@ const zhCN = {
         "找出不吻合的边缘，避免纹理重复时出现明显接缝。",
       "texturecraft-budget-maps":
         "比较纹理在全分辨率和半分辨率下分别需要多少显存。",
+      "photocraft-keep-the-warp": "在替换弯曲的智能对象图片时保持弯曲。",
       "photocraft-check-fringes":
         "找出抠图周围的亮边或暗边，并在 Select and Mask 中逐一跳转。",
       "photocraft-smooth-brush": "让快速画笔笔触更圆润，折角更少。",

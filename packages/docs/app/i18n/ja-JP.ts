@@ -245,6 +245,13 @@ const jaJP = {
           "Edit パネルで Crop をクリックします。枠の角や辺をドラッグして尾根に合わせるか、枠の内側をドラッグして移動します。枠の外側でドラッグすると、新しい枠が描かれます。下に表示されるサイズ（例: 640 × 440 px）を確認します。Apply をクリックすると左右の両方が切り抜かれます。Esc を押すと写真は元のままになります。写真全体に戻すには、もう一度 Crop をクリックし、続けて Reset、Apply の順にクリックします。",
         alt: "Squoosh で尾根の一部に切り抜かれた山の写真。Edit パネルの Crop の横に 640 × 440 と表示されています。",
       },
+      "photocraft-keep-the-warp": {
+        task: "ゆがんだ画像を置き換えて曲がりを保つ",
+        workflow:
+          "PSD を開き、ゆがんだスマートオブジェクトを選択して「コンテンツを置き換え」を選びます。新しい画像を選ぶと同じカーブに沿います。元に戻すと前の画像に戻り、やり直すと新しい画像に戻ります。PSD を保存して開き直しても曲がりは残ります。この例の波形には 4×2 のワープメッシュを使っています。",
+        alt: "Sheet — PhotoCraft で、ゆがんだスマートオブジェクトの「コンテンツを置き換え」後も、緑と金の星雲が同じ波に沿います。",
+        beforeAlt: "Mod なしでは、Sheet レイヤーの新しい星雲は平らになります。",
+      },
       "photocraft-smooth-brush": {
         task: "目立つ角の少ない素早い曲線を描く",
         workflow:
@@ -753,6 +760,7 @@ const jaJP = {
       "solidcraft-compare-blanks": "素材ブランク比較",
       "texturecraft-check-seams": "シーム確認",
       "texturecraft-budget-maps": "マップメモリ見積り",
+      "photocraft-keep-the-warp": "ゆがみを保持",
       "photocraft-check-fringes": "フリンジを確認",
       "photocraft-smooth-brush": "スムーズブラシ",
       "posthog-rotate-dashboards": "ダッシュボードを自動切り替え",
@@ -903,6 +911,8 @@ const jaJP = {
         "テクスチャを繰り返したときに継ぎ目が見えそうな、合っていない端を見つけられます。",
       "texturecraft-budget-maps":
         "テクスチャが必要とするグラフィックスメモリを、フル解像度と半分の解像度で比べられます。",
+      "photocraft-keep-the-warp":
+        "ゆがんだスマートオブジェクトで画像を置き換えても曲がりを保持します。",
       "photocraft-check-fringes":
         "切り抜きの周りの明るいフチや暗いフチを見つけ、Select and Maskで1つずつ移動できます。",
       "photocraft-smooth-brush":

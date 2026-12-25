@@ -207,6 +207,13 @@ const messages = {
           "在 Edit 面板中點選 Crop。拖曳裁切框的角和邊，讓它框住山脊，或在框內拖曳來移動它。在框外拖曳會畫出新的框。留意下方的尺寸，例如 640 × 440 px。點選 Apply 裁切兩側畫面，或按 Escape 鍵讓照片維持原狀。要恢復整張照片，請再次點選 Crop，然後依序點選 Reset 和 Apply。",
         alt: "Squoosh 中一張裁切到山脊局部的山峰照片，Edit 面板的 Crop 旁顯示 640 × 440。",
       },
+      "photocraft-keep-the-warp": {
+        task: "替換彎曲圖片並保持其彎曲",
+        workflow:
+          "開啟 PSD，選擇彎曲的智能物件，然後選擇替換內容。選擇新圖片，它會沿著同一條曲線。復原可回復舊圖片，重做可回復新圖片。儲存並重新開啟 PSD，彎曲仍在。圖中的波浪效果使用了 4×2 變形網格。",
+        alt: "Sheet — 在 PhotoCraft 中，對彎曲的智能物件執行替換內容後，綠色與金色的星雲沿著同一波形彎曲。",
+        beforeAlt: "未安裝模組時，Sheet 圖層中替換後的星雲是平的。",
+      },
       "photocraft-smooth-brush": {
         task: "畫出轉角不明顯的快速曲線",
         workflow:
@@ -707,6 +714,7 @@ const messages = {
       "solidcraft-compare-blanks": "比較毛坯",
       "texturecraft-check-seams": "檢查接縫",
       "texturecraft-budget-maps": "貼圖記憶體預算",
+      "photocraft-keep-the-warp": "保持彎曲",
       "photocraft-check-fringes": "檢查雜邊",
       "photocraft-smooth-brush": "平滑畫筆",
       "posthog-rotate-dashboards": "輪播儀錶盤",
@@ -840,6 +848,7 @@ const messages = {
         "找出不吻合的邊緣，避免材質重複時出現明顯接縫。",
       "texturecraft-budget-maps":
         "比較材質在全解析度和半解析度下分別需要多少顯示記憶體。",
+      "photocraft-keep-the-warp": "在替換彎曲的智能物件圖片時保持彎曲。",
       "photocraft-check-fringes":
         "找出去背影像周圍的亮邊或暗邊，並在 Select and Mask 中逐一跳到這些位置。",
       "photocraft-smooth-brush": "讓快速畫筆筆觸更圓潤，轉角更少。",

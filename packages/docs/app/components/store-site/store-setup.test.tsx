@@ -437,13 +437,20 @@ it("gives every released mod the way into Desktop that fits it", () => {
       "ghostty-tag-agent",
     ].sort(),
   );
+  // oracle-change: Both PhotoCraft guides open their own Desktop mod page.
+  expect(kinds.mod).toEqual(
+    expect.arrayContaining([
+      "photocraft-keep-the-warp",
+      "photocraft-smooth-brush",
+    ]),
+  );
   expect(
     Object.fromEntries(
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    // oracle-change: Get is paused for the openDAW and SVG-Edit mods, two each.
-    mod: 155,
+    // oracle-change: Keep the warp adds one direct mod link alongside Smooth brush.
+    mod: 156,
     app: 27,
     search: 6,
     terminal: terminal.length,

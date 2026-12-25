@@ -257,6 +257,14 @@ const frFR = {
           "Dans le panneau Edit, clique sur Crop. Fais glisser les coins et les bords du cadre pour l’ajuster à l’arête, ou fais glisser à l’intérieur pour le déplacer. Un glissement à l’extérieur trace un nouveau cadre. Surveille la taille affichée en dessous, par exemple 640 × 440 px. Clique sur Apply pour recadrer les deux côtés, ou appuie sur Échap pour laisser la photo telle qu’elle était. Pour retrouver la photo entière, clique de nouveau sur Crop, puis sur Reset et Apply.",
         alt: "Une photo de montagne dans Squoosh, recadrée sur une partie de son arête, avec 640 × 440 à côté de Crop dans le panneau Edit.",
       },
+      "photocraft-keep-the-warp": {
+        task: "Remplacer une image déformée en gardant sa courbure",
+        workflow:
+          "Ouvrez le PSD, sélectionnez l'objet dynamique déformé et choisissez Remplacer le contenu. Choisissez la nouvelle image : elle suit la même courbe. Annuler ramène l'ancienne image, Rétablir la nouvelle. Enregistrez le PSD et rouvrez-le : la courbure est toujours là. La vague illustrée ici utilise un maillage de déformation de 4×2.",
+        alt: "Sheet — Dans PhotoCraft, une nébuleuse verte et dorée suit la même vague après Remplacer le contenu sur un objet dynamique déformé.",
+        beforeAlt:
+          "Sans le mod, la nouvelle nébuleuse du calque Sheet reste plate.",
+      },
       "photocraft-smooth-brush": {
         task: "Tracez des courbes rapides avec moins d’angles visibles",
         workflow:
@@ -765,6 +773,7 @@ const frFR = {
       "solidcraft-compare-blanks": "Comparer les bruts",
       "texturecraft-check-seams": "Vérifier les coutures",
       "texturecraft-budget-maps": "Budget des textures",
+      "photocraft-keep-the-warp": "Garder la courbure",
       "photocraft-check-fringes": "Vérifier les franges",
       "photocraft-smooth-brush": "Pinceau lisse",
       "posthog-rotate-dashboards": "Faire défiler les tableaux de bord",
@@ -918,6 +927,8 @@ const frFR = {
         "Trouvez les bords mal raccordés qui pourraient laisser des coutures visibles quand une texture se répète.",
       "texturecraft-budget-maps":
         "Comparez la mémoire graphique nécessaire à vos textures en pleine résolution et en demi-résolution.",
+      "photocraft-keep-the-warp":
+        "Garder la courbure lors du remplacement d'une image dans un objet dynamique déformé.",
       "photocraft-check-fringes":
         "Trouvez les halos clairs ou sombres autour d’un détourage et accédez à chacun dans Select and Mask.",
       "photocraft-smooth-brush":

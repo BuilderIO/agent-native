@@ -253,6 +253,13 @@ const deDE = {
           "Klicke im Panel Edit auf Crop. Ziehe die Ecken und Kanten des Rahmens, bis er zum Grat passt, oder ziehe innerhalb des Rahmens, um ihn zu verschieben. Wenn du außerhalb ziehst, entsteht ein neuer Rahmen. Achte auf die Größe darunter, etwa 640 × 440 px. Klicke auf Apply, um beide Seiten zuzuschneiden, oder drücke Escape, um das Foto zu lassen, wie es war. Um das ganze Foto zurückzuholen, klicke noch einmal auf Crop, dann auf Reset und Apply.",
         alt: "Ein Bergfoto in Squoosh, auf einen Abschnitt des Grats zugeschnitten. Im Panel Edit steht 640 × 440 neben Crop.",
       },
+      "photocraft-keep-the-warp": {
+        task: "Ein gekrümmtes Bild ersetzen und seine Biegung behalten",
+        workflow:
+          "Öffne die PSD, wähle das gekrümmte Smart-Objekt und wähle Inhalte ersetzen. Wähle das neue Bild, und es folgt derselben Kurve. Rückgängig bringt das alte Bild zurück, Wiederholen das neue. Speichere die PSD und öffne sie erneut, und die Biegung ist noch da. Die abgebildete Welle verwendet ein 4×2-Verzerrungsgitter.",
+        alt: "Sheet — In PhotoCraft folgt ein grün-goldener Nebel nach Inhalte ersetzen bei einem gekrümmten Smart-Objekt derselben Welle.",
+        beforeAlt: "Ohne Mod ist der neue Nebel auf der Ebene „Sheet“ flach.",
+      },
       "photocraft-smooth-brush": {
         task: "Schnelle Kurven mit weniger sichtbaren Ecken zeichnen",
         workflow:
@@ -762,6 +769,7 @@ const deDE = {
       "solidcraft-compare-blanks": "Rohlinge vergleichen",
       "texturecraft-check-seams": "Nähte prüfen",
       "texturecraft-budget-maps": "Map-Budget",
+      "photocraft-keep-the-warp": "Die Krümmung behalten",
       "photocraft-check-fringes": "Randsäume prüfen",
       "photocraft-smooth-brush": "Glatter Pinsel",
       "posthog-rotate-dashboards": "Dashboards rotieren",
@@ -915,6 +923,8 @@ const deDE = {
         "Finde Kanten, die nicht zusammenpassen und beim Kacheln einer Textur sichtbare Nähte hinterlassen könnten.",
       "texturecraft-budget-maps":
         "Vergleiche, wie viel Grafikspeicher deine Texturen in voller und halber Auflösung brauchen.",
+      "photocraft-keep-the-warp":
+        "Die Biegung beim Austauschen von Bildern in einem gekrümmten Smart-Objekt behalten.",
       "photocraft-check-fringes":
         "Finde helle oder dunkle Säume um einen Freisteller und springe in Select and Mask zu jedem.",
       "photocraft-smooth-brush":

@@ -254,6 +254,14 @@ const enUS = {
           "In the Edit panel, click Crop. Drag the corners and edges of the frame to fit the ridge, or drag inside it to move it. A drag outside it draws a new frame. Watch the size below, such as 640 × 440 px. Click Apply to crop both sides, or press Escape to leave the photo as it was. To bring back the whole photo, click Crop again, then Reset and Apply.",
         alt: "A mountain photo in Squoosh cropped to a section of its ridge, with 640 × 440 beside Crop in the Edit panel.",
       },
+      "photocraft-keep-the-warp": {
+        task: "Replace a warped picture and keep its bend",
+        workflow:
+          "Open the PSD, select the warped smart object and choose Replace Contents. Pick the new picture and it follows the same curve. Undo brings the old picture back, redo returns the new one. Save and reopen the PSD and the bend is still there. The wave shown here uses a 4×2 warp mesh.",
+        alt: "Sheet — In PhotoCraft, a green and gold nebula follows the same wave after Replace Contents on a warped smart object.",
+        beforeAlt:
+          "Without the mod, the replacement nebula on the Sheet layer is flat.",
+      },
       "photocraft-smooth-brush": {
         task: "Draw quick curves with fewer visible corners",
         workflow:
@@ -762,6 +770,7 @@ const enUS = {
       "solidcraft-compare-blanks": "Compare blanks",
       "texturecraft-check-seams": "Check seams",
       "texturecraft-budget-maps": "Budget maps",
+      "photocraft-keep-the-warp": "Keep the warp",
       "photocraft-check-fringes": "Check fringes",
       "photocraft-smooth-brush": "Smooth brush",
       "posthog-rotate-dashboards": "Rotate dashboards",
@@ -912,6 +921,8 @@ const enUS = {
         "Find mismatched edges that could leave visible seams when a texture repeats.",
       "texturecraft-budget-maps":
         "Compare how much graphics memory your textures need at full and half resolution.",
+      "photocraft-keep-the-warp":
+        "Keep the bend when swapping pictures in a warped smart object.",
       "photocraft-check-fringes":
         "Find light or dark halos around a cutout and jump to each one in Select and Mask.",
       "photocraft-smooth-brush":

@@ -253,6 +253,13 @@ const ptBR = {
           "No painel Edit, clique em Crop. Arraste os cantos e as bordas da moldura para ajustá-la à crista, ou arraste por dentro para movê-la. Arrastar por fora desenha uma nova moldura. Acompanhe o tamanho exibido abaixo, como 640 × 440 px. Clique em Apply para recortar os dois lados ou pressione Escape para deixar a foto como estava. Para recuperar a foto inteira, clique em Crop de novo e depois em Reset e Apply.",
         alt: "A foto de uma montanha no Squoosh, recortada até uma parte da crista, com 640 × 440 ao lado de Crop no painel Edit.",
       },
+      "photocraft-keep-the-warp": {
+        task: "Substituir uma imagem deformada mantendo sua curva",
+        workflow:
+          "Abra o PSD, selecione o objeto inteligente deformado e escolha Substituir conteúdo. Escolha a nova imagem e ela seguirá a mesma curva. Desfazer traz a imagem antiga de volta, Refazer traz a nova. Salve o PSD e abra-o de novo: a curva continua lá. A onda deste exemplo usa uma malha de distorção de 4×2.",
+        alt: "Sheet — No PhotoCraft, uma nebulosa verde e dourada segue a mesma onda após Substituir conteúdo em um objeto inteligente deformado.",
+        beforeAlt: "Sem o mod, a nova nebulosa na camada Sheet fica plana.",
+      },
       "photocraft-smooth-brush": {
         task: "Desenhe curvas rápidas com menos cantos visíveis",
         workflow:
@@ -761,6 +768,7 @@ const ptBR = {
       "solidcraft-compare-blanks": "Comparar blocos",
       "texturecraft-check-seams": "Verificar emendas",
       "texturecraft-budget-maps": "Orçamento de mapas",
+      "photocraft-keep-the-warp": "Manter a curvatura",
       "photocraft-check-fringes": "Verificar halos",
       "photocraft-smooth-brush": "Pincel suave",
       "posthog-rotate-dashboards": "Alternar painéis",
@@ -913,6 +921,8 @@ const ptBR = {
         "Encontre bordas desencontradas que podem deixar emendas visíveis quando a textura se repete.",
       "texturecraft-budget-maps":
         "Compare quanta memória gráfica suas texturas precisam em resolução total e pela metade.",
+      "photocraft-keep-the-warp":
+        "Manter a curva ao trocar a imagem em um objeto inteligente deformado.",
       "photocraft-check-fringes":
         "Encontre halos claros ou escuros em volta de um recorte e vá para cada um no Select and Mask.",
       "photocraft-smooth-brush":

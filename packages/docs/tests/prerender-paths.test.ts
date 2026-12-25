@@ -83,9 +83,11 @@ describe("buildPrerenderPaths", () => {
       );
       for (const id of Object.keys(enUS.store.modGuides)) {
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);
-        // oracle-change: Both comparisons await verification in released Desktop.
+        // oracle-change: These comparisons await verification in released Desktop.
         expect(rendered.has(path)).toBe(
-          id !== "svgedit-merge-shades" && id !== "photocraft-smooth-brush",
+          id !== "svgedit-merge-shades" &&
+            id !== "photocraft-keep-the-warp" &&
+            id !== "photocraft-smooth-brush",
         );
       }
     }

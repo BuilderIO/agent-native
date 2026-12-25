@@ -132,6 +132,8 @@ const comparisons: Partial<
     }
   >
 > = {
+  // Keep this comparison out of search until verified in released Desktop.
+  "photocraft-keep-the-warp": { step: "before", width: 1600, height: 1000 },
   "excalidraw-tidy-diagram": {
     step: "before",
     width: 2880,

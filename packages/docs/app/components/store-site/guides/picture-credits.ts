@@ -716,6 +716,31 @@ credits.set("/store-preview/apps/vectorcraft-clip.mp4", {
   href: "https://github.com/storytold/vectorcraft",
   suffix: ", MIT OR Apache-2.0.",
 });
+// The two Sheet pictures appear together. Credit both once under the result.
+for (const file of [
+  "photocraft-keep-the-warp.mp4",
+  "photocraft-keep-the-warp.webp",
+]) {
+  credits.set("/store-preview/mods/" + file, {
+    prefix: "Sheet layer. Bug Nebula (NGC 6302), edited, by ",
+    maker: "ESA/NASA and Albert Zijlstra",
+    href: "https://esahubble.org/images/heic0407a/",
+    more: [
+      {
+        prefix: ". Messier 17, warped in the modded result, by ",
+        maker:
+          "European Space Agency, NASA, and J. Hester (Arizona State University)",
+        href: "https://esahubble.org/images/heic0305a/",
+      },
+      {
+        prefix: ". Both images licensed under ",
+        maker: "CC BY 4.0",
+        href: "https://creativecommons.org/licenses/by/4.0/",
+        suffix: ".",
+      },
+    ],
+  });
+}
 credits.set("/store-preview/mods/photocraft-check-fringes.mp4", {
   prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
