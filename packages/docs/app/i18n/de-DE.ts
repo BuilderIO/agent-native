@@ -161,9 +161,8 @@ const deDE = {
     cliSetup: "Anleitung zu Skill und CLI lesen",
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
-    macApp: "Das ist {{app}} für Mac. Der Store installiert die Web-Version.",
-    ownBuild:
-      "Das ist unsere eigene Version von {{app}} mit Mods, kein unveränderter Download.",
+    macApp: "Mac-App.",
+    ownBuild: "Unser eigener Build mit Mods.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",

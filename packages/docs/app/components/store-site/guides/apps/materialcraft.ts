@@ -29,8 +29,8 @@ export const materialcraft: AppGuide = {
   },
   window: {
     src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp",
-    width: 2400,
-    height: 1500,
+    width: 1628,
+    height: 1350,
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
   slides: [

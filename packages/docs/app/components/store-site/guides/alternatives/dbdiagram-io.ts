@@ -89,11 +89,11 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       intro: "drawDB is a free, open source editor for database diagrams.",
       slides: [
         {
-          src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
-          alt: "Ten linked tables of a made-up database in drawDB, with a list of the tables on the left and the diagram on the right",
+          src: "/store-preview/apps/drawdb-clip.webp",
+          alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",
           caption: "The database is made up.",
-          width: 2880,
-          height: 1800,
+          width: 1280,
+          height: 800,
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",

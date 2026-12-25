@@ -176,7 +176,9 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/lucidchart-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          caption: "The data is Postgres Professional’s Airlines demo.",
+          credit: {
+            text: "Airlines demo database by Postgres Professional, MIT",
+          },
         },
         {
           src: "/store-preview/guides/lucidchart-alternatives/export-mermaid.webp",
@@ -255,11 +257,11 @@ export const lucidchartAlternatives: AlternativesGuide = {
       intro: "drawDB is a free editor for database diagrams.",
       slides: [
         {
-          src: "/store-preview/guides/drawdb-review/window-drawdb.webp",
-          alt: "Ten linked tables of a made-up database in drawDB, with a list of the tables on the left and the diagram on the right",
+          src: "/store-preview/apps/drawdb-clip.webp",
+          alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",
           caption: "The database is made up.",
-          width: 2880,
-          height: 1800,
+          width: 1280,
+          height: 800,
         },
         {
           src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",

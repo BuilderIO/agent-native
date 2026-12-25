@@ -14,10 +14,10 @@ export const pdfcraft: AppGuide = {
   reason:
     "PdfCraft lets you combine PDFs and rearrange pages for free. Check the result carefully if you change text or remove private details.",
   window: {
-    src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
-    width: 2000,
-    height: 1250,
-    alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
+    src: "/store-preview/apps/pdfcraft-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "Travel guide pages in PdfCraft, with tools on the left and one page selected among thumbnails in the middle",
   },
   slides: [
     {

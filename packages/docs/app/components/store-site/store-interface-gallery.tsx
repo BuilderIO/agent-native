@@ -46,6 +46,150 @@ export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
   return { ref: setEl, fits };
 }
 
+/**
+ * Captions that must stay visible beside their picture: edition or build
+ * lines, misleading-without-a-line pictures, demo-data lines, trademark
+ * sentences and the altered-picture line (gallery audit, 2026-12-24).
+ * Licence lines that lived only in a caption now live in `credit` instead.
+ * Every other caption leaves the visible page and stays offstage below.
+ */
+export const visibleCaptions = new Set([
+  "ableton-live-main",
+  "agent-openslide",
+  "audio-filmcraft",
+  "bear-midjourney",
+  "calendar-focus-blocks-agent-native-calendar",
+  "calendar-thunderbird",
+  "camera-baking-texturecraft",
+  "camera-render-texturecraft",
+  "camera-texturecraft",
+  "cap-editor",
+  "captions-filmcraft",
+  "castle-midjourney",
+  "chart-tableplus",
+  "clips-copy-chapters",
+  "clips-loop-selection",
+  "clips-recording",
+  "code-server-vertical-tabs-detail",
+  "codex-change",
+  "codex-session",
+  "coast-walk-comment",
+  "color-filmcraft",
+  "comfyui-butterfly-2",
+  "compare-lightcraft",
+  "cover-pdfcraft",
+  "dashboard-posthog",
+  "dashboard-umami",
+  "document-pdfcraft",
+  "dropbox-files",
+  "edit-pdfcraft",
+  "emdash-tasks",
+  "figcraft-resize-clip",
+  "figcraft-sun-clip",
+  "form-onlyoffice",
+  "funnel-posthog",
+  "funnel-umami",
+  "google-calendar-conflict-check-by-google",
+  "hermes-agent-routine",
+  "hermes-agent-suppliers",
+  "iterm2-command",
+  "kettle-invokeai",
+  "local-gridcraft",
+  "mail-priority-inbox",
+  "mail-thunderbird",
+  "mail-unanswered-questions",
+  "mailcraft-calendar-week",
+  "mailcraft-import-pst",
+  "mailcraft-inbox",
+  "main-filmcraft",
+  "mountain-weather-openpencil",
+  "musescore-page-turns",
+  "open-webui",
+  "openclaw-chat",
+  "openclaw-trip",
+  "organize-pdfcraft",
+  "page-affine",
+  "page-scribus",
+  "page-turns-musescore",
+  "photocraft-cutout-box",
+  "pivot-gridcraft",
+  "share-nextcloud",
+  "sheet-freecad",
+  "sibelius-ultimate-main",
+  "sources-umami",
+  "squoosh-clip",
+  "tame-sibilance-audacity",
+  "tile-graph-materialcraft",
+  "tile-render-materialcraft",
+  "unanswered-questions-agent-native-mail",
+  "vertical-filmcraft",
+  "wiring-solidworks",
+  "office-univer",
+  "working-together-google-docs",
+  "audition-spectral",
+  "board-affine",
+  "butterfly-pixelmator",
+  "campground-selection-svgedit",
+  "chat-jan",
+  "curves-pixelmator-5",
+  "dash-excel",
+  "dash-genoffice",
+  "dash-libreoffice",
+  "design",
+  "design-2",
+  "designcraft-sun-clip",
+  "designcraft-text-wrap-clip",
+  "document-acrobat",
+  "edit-onlyoffice",
+  "excalidraw-clip",
+  "files-nextcloud",
+  "flowchart-graphviz",
+  "garden-town-midjourney",
+  "genoffice-dashboard",
+  "helio-main",
+  "import-appflowy",
+  "layers-pixelmator-5",
+  "library",
+  "lightcraft-grid-clip",
+  "lightcraft-light-clip",
+  "lightcraft-nightfall-clip",
+  "lightcraft-temp-clip",
+  "medieval-wall-material-maker",
+  "memos-notes",
+  "models-jan",
+  "musescore-main",
+  "owl-pixelmator-5",
+  "photocraft-black-white-clip",
+  "photocraft-blend-clip",
+  "photocraft-brush",
+  "photocraft-cutout",
+  "photocraft-hue-clip",
+  "photoshop-brush",
+  "plan",
+  "plan-dbgate",
+  "riviera-photoshop",
+  "rustyfiles-dual",
+  "rustyfiles-gallery",
+  "sheet",
+  "super-productivity",
+  "super-productivity-2",
+  "syncthing-dec23-ignore",
+  "syncthing-dec23-receive-only",
+  "syncthing-dec23-recent",
+  "syncthing-dec23-versions",
+  "twin-vent",
+  "type-pixelmator-5",
+  "typing-drawdb",
+  "zen",
+]);
+
+export function captionBasename(src: string) {
+  return src
+    .replace(/\?.*$/, "")
+    .replace(/^.*\//, "")
+    .replace(/\.(webp|png|jpe?g|mp4)$/, "");
+}
+
 export function InterfaceGallery({
   slides,
   name,
@@ -77,7 +221,7 @@ export function InterfaceGallery({
   if (!slide) return null;
   const { clip } = slide;
   // A clip's credit is filed under its MP4 without the `?v=` version.
-  const credited = clip?.src.split("?")[0] ?? slide.src;
+  const credited = clip?.src.split("?").at(0) ?? slide.src;
   const attribution = pictureCredit(credited);
   const { width, height, border } = pictureFrame(slide);
   // Four or more previews get narrower, so the column ends near the bottom of an 8:5 picture.
@@ -170,7 +314,7 @@ export function InterfaceGallery({
               onClick={() => setSelected(i)}
               className={
                 (side
-                  ? "w-[calc((100%-1rem)/3)] max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
+                  ? "w-[calc((100%-1rem)/3)] max-w-24 sm:max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
                   : "opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 ") +
                 "min-w-0 cursor-pointer rounded-md aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]" +
                 (item.clip ? " relative" : "") +
@@ -202,40 +346,56 @@ export function InterfaceGallery({
           ))}
         </div>
       )}
-      <figcaption
-        aria-live="polite"
-        className={
-          "mt-3 leading-relaxed text-[var(--b-text-secondary)] empty:hidden" +
-          (name ? " text-sm" : "")
-        }
-      >
-        {name && (
-          <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
-            {name}
-          </span>
-        )}
-        {slide.caption && <Highlights text={slide.caption} />}
-        {slide.credit && (
-          <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
-            <CreditLine {...slide.credit} />
-          </span>
-        )}
-        {attribution && attribution.href !== slide.credit?.href ? (
-          <span className="mt-1 block">
-            <PictureCredit src={credited} />
-          </span>
-        ) : (
-          slide.source &&
-          !slide.credit && (
-            <>
-              {" "}
-              <a className="underline! underline-offset-4" href={slide.source}>
-                {publisherScreenshot}
-              </a>
-            </>
-          )
-        )}
-      </figcaption>
+      {!side && (
+        <figcaption
+          aria-live="polite"
+          className={
+            "mt-3 leading-relaxed text-[var(--b-text-secondary)] empty:hidden" +
+            (name ? " text-sm" : "")
+          }
+        >
+          {name && (
+            <span className="mb-1 block font-medium text-[var(--b-text-primary)]">
+              {name}
+            </span>
+          )}
+          {slide.caption &&
+            (visibleCaptions.has(captionBasename(slide.src)) ? (
+              <Highlights text={slide.caption} />
+            ) : (
+              <span className="sr-only">
+                <Highlights text={slide.caption} />
+              </span>
+            ))}
+          {slide.credit && (
+            <span className="mt-1 block text-sm [&_a]:underline! [&_a]:underline-offset-4">
+              <CreditLine {...slide.credit} />
+            </span>
+          )}
+          {attribution &&
+          (!slide.credit ||
+            (attribution.href
+              ? attribution.href !== slide.credit.href
+              : attribution.maker !== slide.credit.text)) ? (
+            <span className="mt-1 block">
+              <PictureCredit src={credited} />
+            </span>
+          ) : (
+            slide.source &&
+            !slide.credit && (
+              <>
+                {" "}
+                <a
+                  className="underline! underline-offset-4"
+                  href={slide.source}
+                >
+                  {publisherScreenshot}
+                </a>
+              </>
+            )
+          )}
+        </figcaption>
+      )}
     </figure>
   );
   return side ? <div className="@container">{figure}</div> : figure;

@@ -153,7 +153,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/google-calendar-alternatives/calendar-focus-blocks-agent-native-calendar.webp",
           alt: "A working week in Agent-Native Calendar with three suggested focus blocks listed along the bottom",
           caption:
-            "Our published picture of Agent-Native Calendar shows the Focus Blocks mod suggesting three free slots. We haven’t tried the mod.",
+            "Our published picture of Agent-Native Calendar shows the Focus Blocks mod suggesting three free slots, with invented events. We haven’t tried the mod.",
         },
       ],
       review: {

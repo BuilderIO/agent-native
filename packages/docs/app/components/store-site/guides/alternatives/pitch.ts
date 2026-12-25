@@ -91,8 +91,8 @@ export const pitchAlternatives: AlternativesGuide = {
         "DeckCraft is a free slide editor that opens PowerPoint files, looks like PowerPoint and saves back to the same format. You don’t need an account.",
       slides: [
         {
-          src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
-          alt: "The same galaxy slide open in DeckCraft, with tabs across the top and thumbnails on the left.",
+          src: "/store-preview/apps/deckcraft-clip.webp",
+          alt: "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle.",
         },
         {
           src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",

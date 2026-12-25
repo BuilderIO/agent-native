@@ -18,10 +18,10 @@ export const designcraft: AppGuide = {
   reason:
     "DesignCraft can open an old .indd layout without a subscription. It suits projects you can check page by page and deliver as a PDF.",
   window: {
-    src: "/store-preview/guides/designcraft/coastal-light.png",
-    width: 1440,
-    height: 900,
-    alt: "A lighthouse photo on the left page of Coastal light and two columns of text on the right, with one text frame selected in DesignCraft",
+    src: "/store-preview/guides/designcraft/designcraft-text-wrap-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "A magazine page called Ripe at last in DesignCraft, with a still life painting and columns of text wrapped around it",
   },
   verdict: {
     intro:

@@ -10,15 +10,24 @@ import type { ReactNode } from "react";
 import { afterEach, assert, expect, it } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
-import { alternativesGuide } from "./guides";
+import { alternativesGuide, originalGuide, reviews } from "./guides";
 import {
   fileTableMarkdown,
   galleryMarkdown,
   studyMarkdown,
 } from "./guides/markdown";
 import { omnigraffle } from "./guides/originals/omnigraffle";
+import { pictureCredit } from "./guides/picture-credits";
+import { alternatives } from "./store-alternatives-data";
+import { AppCredits } from "./store-app-credits";
+import { appPictures } from "./store-app-pictures";
+import { apps } from "./store-content";
 import { Credits, FileCompatibility } from "./store-guide-parts";
-import { InterfaceGallery } from "./store-interface-gallery";
+import {
+  captionBasename,
+  InterfaceGallery,
+  visibleCaptions,
+} from "./store-interface-gallery";
 import { PictureCredit } from "./store-picture-credit";
 
 afterEach(cleanup);
@@ -283,4 +292,143 @@ it("shows how each app did with the test files, before the text", () => {
     "",
     "Out of 20.",
   ]);
+});
+
+// A caption that carries a licence must not disappear with the caption:
+// the licence has to show in the slide's own credit, in the shared picture
+// credits, or the caption itself stays visible (see visibleCaptions).
+// oracle-change: Gallery captions go offstage except the audited keep-visible set.
+it("keeps every caption-carried licence visible somewhere on the page", () => {
+  const licence =
+    /(CC BY|\bMIT\b|\bGPL\b|Apache|Footage by|Music:|Photo by|Photos:)/;
+  const slides = [
+    ...alternatives.flatMap(({ slug }) => {
+      const guide = alternativesGuide(slug);
+      return guide
+        ? [guide.original, ...Object.values(guide.apps)].flatMap(
+            (product) => product.slides ?? [],
+          )
+        : [];
+    }),
+    ...alternatives.flatMap(({ slug }) => originalGuide(slug)?.slides ?? []),
+    ...reviews.flatMap((review) => review.slides),
+  ];
+  const uncredited = slides
+    .filter((slide) => slide.caption && licence.test(slide.caption))
+    .filter(
+      (slide) =>
+        !slide.credit?.text &&
+        !pictureCredit(slide.src) &&
+        !visibleCaptions.has(captionBasename(slide.src)),
+    )
+    .map((slide) => slide.src);
+  expect(uncredited).toEqual([]);
+});
+
+// oracle-change: Store galleries show no text; every credited Store
+// picture's credit is in the page's bottom credits list instead.
+it("shows each credited Store picture's credit in the credits list", () => {
+  const credited: string[] = [];
+  for (const app of apps) {
+    const pictures = appPictures(app);
+    const expected = pictures.flatMap((picture) => {
+      const filed = pictureCredit(
+        picture.clip?.src.split("?").at(0) ?? picture.src,
+      );
+      const makers = [
+        picture.credit?.text,
+        filed &&
+        (!picture.credit ||
+          (filed.href
+            ? filed.href !== picture.credit.href
+            : filed.maker !== picture.credit.text))
+          ? filed.maker
+          : undefined,
+      ];
+      return makers.filter((maker) => maker !== undefined);
+    });
+    if (!expected.length) continue;
+    const view = render(<AppCredits pictures={pictures} />);
+    for (const maker of expected)
+      expect(view.container.textContent).toContain(maker);
+    view.unmount();
+    credited.push(...expected);
+  }
+  expect(credited.length).toBeGreaterThan(0);
+});
+
+// oracle-change: The drawDB clip's credit line carries the made-up fact, so
+// its caption stays offstage and the credit shows exactly once either way.
+it("shows the drawDB credit line once, with or without a caption", () => {
+  const slide = {
+    src: "/store-preview/apps/drawdb-clip.webp",
+    alt: "Database diagram",
+  };
+  const noCaption = render(<InterfaceGallery slides={[slide]} />);
+  expect(noCaption.container.textContent).toContain(
+    "Sample database made up by us.",
+  );
+  noCaption.unmount();
+  const withCaption = render(
+    <InterfaceGallery
+      slides={[{ ...slide, caption: "The database is made up." }]}
+    />,
+  );
+  const occurrences = withCaption.container.textContent.split(
+    "Sample database made up by us.",
+  ).length;
+  expect(occurrences).toBe(2);
+  const offstage = [
+    ...withCaption.container.querySelectorAll("figcaption .sr-only"),
+  ]
+    .map((element) => element.textContent)
+    .join(" ");
+  expect(offstage).toContain("The database is made up.");
+});
+
+// oracle-change: Switching pictures swaps the visible required line and
+// credit with the selected picture; the previous picture's line clears.
+it("shows each switched picture's required line and credit", () => {
+  const view = render(
+    <InterfaceGallery
+      slides={[
+        {
+          src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
+          alt: "Document",
+          caption:
+            "PdfCraft for Mac. The pages come from NASA’s Earth at Night.",
+          credit: {
+            text: "“Earth at Night”, NASA",
+            href: "https://www.nasa.gov/ebooks/earth-at-night/",
+          },
+        },
+        {
+          src: "/store-preview/guides/word/wordcraft-report-clip.webp",
+          alt: "Report",
+          caption: "Made up report.",
+        },
+      ]}
+    />,
+  );
+  const offstage = () =>
+    [...view.container.querySelectorAll("figcaption .sr-only")].map(
+      (element) => element.textContent,
+    );
+  expect(view.container.textContent).toContain("PdfCraft for Mac.");
+  expect(offstage().join(" ")).not.toContain("PdfCraft for Mac.");
+  expect(
+    view.getByRole("link", { name: "“Earth at Night”, NASA" }),
+  ).toBeTruthy();
+  fireEvent.click(view.getByRole("button", { name: "Report" }));
+  expect(view.container.textContent).toContain(
+    "Carol M. Highsmith Archive, Library of Congress",
+  );
+  expect(view.container.textContent).not.toContain("Earth at Night");
+  expect(view.container.textContent).not.toContain("PdfCraft for Mac.");
+  expect(offstage().join(" ")).toContain("Made up report.");
+  fireEvent.click(view.getByRole("button", { name: "Document" }));
+  expect(view.container.textContent).toContain("PdfCraft for Mac.");
+  expect(view.container.textContent).not.toContain(
+    "Carol M. Highsmith Archive, Library of Congress",
+  );
 });

@@ -4,7 +4,7 @@ import type { reviewReport } from "../../lib/store-review.server";
 import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
-import { needsCredit } from "./guides/picture-credits";
+import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
 import { appClip, openingWindow } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
@@ -137,7 +137,11 @@ export function StoreReview({
         : undefined;
     const clip = name === app.name ? appClip(app) : undefined;
     const creditsClip =
-      clip && needsCredit(clip.src) && !creditedBelow.has(app.id);
+      clip &&
+      !creditedBelow.has(app.id) &&
+      (needsCredit(clip.src) ||
+        (!slides.length &&
+          !!pictureCredit(clip.src.split("?").at(0) ?? clip.src)));
     const alt = clip?.alt ?? shot.alt;
     const caption = clip ? undefined : shot.caption;
     return [
