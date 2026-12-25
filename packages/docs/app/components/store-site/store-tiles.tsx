@@ -103,7 +103,7 @@ export function FeatureCard({
   image?: string | undefined;
   /** Shown at its own size on a neutral background when there is no picture. */
   icon?: ReactNode;
-  /** App icon in the text region, bottom-left beside title and summary. */
+  /** App icon in the text region, level with title and summary. */
   textIcon?: ReactNode;
   imageAlt?: string | undefined;
   video?: StoreClip | undefined;
@@ -202,10 +202,10 @@ export function FeatureCard({
         )}
       </div>
       <div
-        className={`store-poster flex flex-col items-start gap-2.5 ${hero ? "store-hero-text flex-1 @min-[1100px]:flex-row @min-[1100px]:items-center" : "rounded-b-2xl border-t-0! p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4"}`}
+        className={`store-poster flex flex-col items-start gap-2.5 ${hero ? "store-hero-text flex-1 @min-[1185px]:flex-row @min-[1185px]:items-center" : "rounded-b-2xl border-t-0! p-5 pt-6 @min-[480px]:flex-row @min-[480px]:items-center @min-[480px]:gap-4"}`}
       >
         <div
-          className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading @min-[1100px]:flex-1" : "@min-[480px]:flex-1"}`}
+          className={`flex min-w-0 items-center gap-3 self-stretch ${hero ? "store-hero-heading @min-[1185px]:flex-1" : "@min-[480px]:flex-1"}`}
         >
           {textIcon}
           <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
@@ -221,8 +221,7 @@ export function FeatureCard({
     </div>
   );
   const card =
-    "group @container relative self-start rounded-2xl text-inherit no-underline hover:no-underline " +
-    (hero ? "grid items-center" : "block");
+    "group @container relative block self-start rounded-2xl text-inherit no-underline hover:no-underline";
   return covered ? (
     <div className={card}>{content}</div>
   ) : (
