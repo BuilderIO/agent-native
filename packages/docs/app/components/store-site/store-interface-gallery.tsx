@@ -1,5 +1,5 @@
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 import { pictureCredit } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
@@ -11,6 +11,32 @@ import { StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
 export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
+
+/**
+ * True only while the measured box, plus the 64px header, 54px section bar
+ * and a gap below them, fits the window height. Re-measures on resize and on
+ * box size changes (wrapped previews, switched slides), so a gallery that
+ * grows too tall goes back to normal flow instead of sticking clipped.
+ */
+export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
+  const ref = useRef<T | null>(null);
+  const [fits, setFits] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () =>
+      setFits(el.offsetHeight + offset <= window.innerHeight);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [offset]);
+  return { ref, fits };
+}
 
 /**
  * Captions that must stay visible beside their picture: edition or build
