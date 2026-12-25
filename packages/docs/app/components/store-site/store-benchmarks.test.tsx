@@ -111,9 +111,9 @@ it.each([390, 1440])(
       ],
     ] as const) {
       for (const name of bar ? [bar, row] : [row]) {
-        // oracle-change: The row can be on a later page of the table.
+        // oracle-change: The row can be below the ones the table shows first.
         const link = view.getByRole("link", { name, hidden: true });
-        turnTo(view, link);
+        if (link.closest("tr")?.hidden) press(view, /^Show all/);
         clicks.length = 0;
         expect(link.getAttribute("href")).toBe(href);
         expect(link.tabIndex).toBe(0);
@@ -218,7 +218,7 @@ it("says what a Development grade measures under the ranking", () => {
   const view = show(<StoreBenchmarks rows={rows} />);
   const line = (app: string) =>
     view
-      // oracle-change: This app can be on a later page of the table.
+      // oracle-change: This app can be below the ones the table shows first.
       .getByRole("link", {
         hidden: true,
         name: new RegExp("^" + app + " Compared"),
@@ -277,7 +277,7 @@ it("says a file count without a letter is not part of the Overall", () => {
   const line = (app: string) =>
     view
       .getByRole("rowheader", {
-        // oracle-change: This app can be on a later page of the table.
+        // oracle-change: This app can be below the ones the table shows first.
         hidden: true,
         name: (label) => label.startsWith(app + " Compared with"),
       })
@@ -333,7 +333,7 @@ it("shows speed, feedback and report counts on narrow screens, with the reason f
   const below = (name: string) =>
     view
       .getByRole("rowheader", {
-        // oracle-change: This app can be on a later page of the table.
+        // oracle-change: This app can be below the ones the table shows first.
         hidden: true,
         name: (label) => label.startsWith(name + " Compared with"),
       })
@@ -394,7 +394,7 @@ it("shows a written Not graded file status beside the score", () => {
   const file = (name: string) =>
     view
       .getByRole("rowheader", {
-        // oracle-change: This app can be on a later page of the table.
+        // oracle-change: This app can be below the ones the table shows first.
         hidden: true,
         name: (label) => label.startsWith(name + " Compared with"),
       })
@@ -438,11 +438,11 @@ it("links from the methodology directly to each merged study and the evidence se
     expect(view.getByRole("link", { name }).getAttribute("href")).toBe(href);
 });
 
-/** The table’s rows on every page: rank, app and score. */
+/** The table’s rows, hidden ones too: rank, app and score. */
 function ranking(view: ReturnType<typeof show>) {
   return (
     within(view.getByRole("table"))
-      // oracle-change: The table shows 12 apps at a time and keeps the others hidden.
+      // oracle-change: The table shows 20 apps first and keeps the others hidden.
       .getAllByRole("row", { hidden: true })
       .slice(1)
       // oracle-change: Below each app, narrow screens get a second row with the grades that have no column.
@@ -641,7 +641,7 @@ it("ranks every open source app once, with unfinished scores marked", () => {
   expect(listed.length + result.ungraded.length).toBe(rows.length);
   for (const name of result.ungraded) expect(text).toContain(name);
   // After the rank, a missing grade says why in words.
-  // oracle-change: Hidden pages of the table count too.
+  // oracle-change: The rows that wait for “Show all” count too.
   for (const row of view.getAllByRole("row", { hidden: true }))
     for (const cell of [...row.querySelectorAll("td")].slice(1))
       expect(cell.textContent).not.toContain("—");
@@ -659,7 +659,7 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     expect(row.score).toContain(letterGrade(score ?? 0) + display(score));
     expect(row.score).not.toContain("so far");
     const link = view.getByRole("link", {
-      // oracle-change: This app can be on a later page of the table.
+      // oracle-change: This app can be below the ones the table shows first.
       hidden: true,
       name: (name) => name.startsWith(app + " Score"),
     });
@@ -680,7 +680,7 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     .getAllByRole("columnheader")
     .findIndex((header) => header.textContent === "Compatibility");
   const files = view
-    // oracle-change: Hidden pages of the table count too.
+    // oracle-change: The rows that wait for “Show all” count too.
     .getAllByRole("rowheader", { hidden: true })
     .map(
       (header) => header.closest("tr")?.cells.item(column)?.textContent ?? "",
@@ -884,66 +884,110 @@ it("switches AppFlowy screenshots and full-size links together, with no words th
   );
 });
 
-/** The apps on the open page of the table, with their places. */
-const page = (view: ReturnType<typeof show>) => {
+/** The apps the table shows, with their places. */
+const shown = (view: ReturnType<typeof show>) => {
   const open = view
     .getAllByRole("rowheader")
     .map((header) => header.querySelector("a img + span > span")?.textContent);
-  return ranking(view)
-    .filter(({ app }) => open.includes(app))
-    .map(({ rank, app }) => ({ rank, app }));
+  return ranking(view).filter(({ app }) => open.includes(app));
 };
-const press = (view: ReturnType<typeof show>, name: string) =>
+const press = (view: ReturnType<typeof show>, name: string | RegExp) =>
   fireEvent.click(view.getByRole("button", { name }));
 const blocked = (view: ReturnType<typeof show>, name: string) =>
   view.getByRole("button", { name }).getAttribute("aria-disabled") === "true";
-/** Turns the table back, then on, until the link’s row shows. */
-const turnTo = (view: ReturnType<typeof show>, link: HTMLElement) => {
-  for (const name of ["Previous page of the table", "Next page of the table"])
-    while (link.closest("tr")?.hidden && !blocked(view, name))
-      press(view, name);
-  expect(link.closest("tr")?.hidden).not.toBe(true);
-};
 
-it("turns the pages of the table and keeps each app’s place in the whole ranking", () => {
+it("shows 20 apps first, then all of them in place", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
-  const all = ranking(view).map(({ rank, app }) => ({ rank, app }));
-  const last = Math.ceil(all.length / 12);
-  const next = view.getByRole("button", { name: "Next page of the table" });
-  expect(blocked(view, "Previous page of the table")).toBe(true);
-  expect(page(view)).toEqual(all.slice(0, 12));
-  const open = view.container.querySelector("details");
-  if (!open) throw new Error("No row opens");
-  open.open = true;
-  next.focus();
-  press(view, "Next page of the table");
-  expect(open.open).toBe(false);
-  expect(page(view)).toEqual(all.slice(12, 24));
-  expect(page(view)[0]?.rank).toBe("13");
-  expect(view.getByText(`Page 2 of ${last}`)).toBeTruthy();
+  const all = ranking(view);
+  expect(all.length).toBeGreaterThan(20);
+  expect(shown(view)).toEqual(all.slice(0, 20));
+  // The others are in the page all along, with their links.
   expect(
-    view.getAllByRole("status").map((status) => status.textContent),
-  ).toContain(`Showing 13 to 24 of ${all.length} apps`);
-  for (let i = 2; i < last; i++) press(view, "Next page of the table");
-  expect(page(view)).toEqual(all.slice((last - 1) * 12));
-  expect(blocked(view, "Next page of the table")).toBe(true);
-  expect(document.activeElement).toBe(next);
-  // Another press at the end changes nothing.
-  press(view, "Next page of the table");
-  expect(page(view)).toEqual(all.slice((last - 1) * 12));
+    view.container.querySelectorAll("tbody tr[hidden] th a[href]"),
+  ).toHaveLength(all.length - 20);
+  const focus = vi.spyOn(HTMLElement.prototype, "focus");
+  press(view, `Show all ${all.length} apps`);
+  expect(shown(view)).toEqual(all);
+  expect(view.queryByRole("button", { name: /^Show all/ })).toBeNull();
+  // The first new app takes the focus, and the page doesn’t scroll to it.
+  expect(focus.mock.calls).toEqual([[{ preventScroll: true }]]);
+  expect(
+    document.activeElement?.closest("tr")?.cells.item(0)?.textContent,
+  ).toBe("21");
+  focus.mockRestore();
+  // Another weight changes the order and keeps every app in view.
+  fireEvent.change(view.getByRole("slider", { name: "Development" }), {
+    target: { value: "100" },
+  });
+  expect(shown(view)).toHaveLength(all.length);
+  expect(shown(view)).not.toEqual(all);
+});
+
+it("counts the apps the filters leave, and shows short lists whole", () => {
+  const view = showAt("/oss-benchmarks/");
+  const button = () => view.queryByRole("button", { name: /^Show all/ });
+  press(view, /^Show all/);
+  let longer = 0;
+  for (const tab of [
+    "Creative",
+    "Coding tools",
+    "Office",
+    "Data, diagrams & web",
+  ]) {
+    press(view, tab);
+    const all = ranking(view);
+    if (all.length > 20) longer++;
+    expect(button()?.textContent).toBe(
+      all.length > 20 ? `Show all ${all.length} apps` : undefined,
+    );
+    expect(shown(view)).toEqual(all.slice(0, 20));
+    // The place among all apps stays beside the place in this list.
+    for (const { place } of all) expect(place).toMatch(/^#\d+ overall$/);
+  }
+  expect(longer).toBeGreaterThan(0);
+});
+
+it("needs no button for 20 apps, and has none without apps", () => {
+  const { ranked } = rankApps(benchmarkRows().map(guideScore));
+  for (const [count, buttons] of [
+    [21, 1],
+    [20, 0],
+    [0, 0],
+  ] as const) {
+    const view = show(
+      <Ranking rows={ranked.slice(0, count)} notes={[]}>
+        {null}
+      </Ranking>,
+    );
+    expect(view.queryAllByRole("button", { name: /^Show all/ })).toHaveLength(
+      buttons,
+    );
+    expect(view.queryAllByRole("rowheader")).toHaveLength(Math.min(count, 20));
+    expect(view.queryAllByRole("button", { name: /chart/ })).toHaveLength(
+      count ? 2 : 0,
+    );
+    view.unmount();
+  }
 });
 
 it("turns the chart through every app with a score, apart from the table", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
   const all = ranking(view).map(({ app }) => app);
+  const next = view.getByRole("button", { name: "Next apps in the chart" });
   expect(blocked(view, "Previous apps in the chart")).toBe(true);
+  next.focus();
   const seen = chart(view);
   while (!blocked(view, "Next apps in the chart")) {
     press(view, "Next apps in the chart");
     seen.push(...chart(view));
   }
   expect(seen).toEqual(all);
-  expect(page(view).map(({ app }) => app)).toEqual(all.slice(0, 12));
+  expect(document.activeElement).toBe(next);
+  // Another press at the end changes nothing.
+  const last = chart(view);
+  press(view, "Next apps in the chart");
+  expect(chart(view)).toEqual(last);
+  expect(shown(view).map(({ app }) => app)).toEqual(all.slice(0, 20));
   press(view, "Previous apps in the chart");
   expect(blocked(view, "Next apps in the chart")).toBe(false);
 });
@@ -956,51 +1000,24 @@ it("shows fewer bars where their names would not fit", () => {
   expect(chart(view)).toEqual(all.slice(10, 20));
 });
 
-it("starts both lists over after another filter or weight", () => {
+it("starts the chart over after another filter or weight", () => {
   const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
-  const starts = () => {
-    const all = ranking(view).map(({ rank, app }) => ({ rank, app }));
-    expect(page(view)).toEqual(all.slice(0, 12));
-    expect(chart(view)).toEqual(
-      all
-        .filter(({ rank }) => rank !== "—")
-        .slice(0, 14)
-        .map(({ app }) => app),
-    );
-    return all.map(({ app }) => app);
-  };
-  const turnBoth = () => {
-    press(view, "Next page of the table");
-    press(view, "Next apps in the chart");
-  };
-  const before = starts();
-  turnBoth();
-  fireEvent.click(view.getByRole("button", { name: "Creative" }));
-  // The filter looks through every app, not only the open page.
-  expect(starts().length).toBeLessThan(before.length);
-  fireEvent.click(view.getByRole("button", { name: "All" }));
-  turnBoth();
+  const top = () =>
+    ranking(view)
+      .filter(({ rank }) => rank !== "—")
+      .slice(0, 14)
+      .map(({ app }) => app);
+  press(view, "Next apps in the chart");
+  expect(chart(view)).not.toEqual(top());
+  press(view, "Creative");
+  expect(chart(view)).toEqual(top());
+  press(view, "All");
+  press(view, "Next apps in the chart");
   fireEvent.change(view.getByRole("slider", { name: "Development" }), {
     target: { value: "100" },
   });
-  expect(starts()).not.toEqual(before);
-  press(view, "Next page of the table");
-  fireEvent.click(view.getByRole("button", { name: "Reset" }));
-  expect(starts()).toEqual(before);
-});
-
-it("has no page buttons when everything fits or nothing is left", () => {
-  const rows = benchmarkRows().map(guideScore);
-  for (const count of [12, 0]) {
-    const few = rankApps(rows).ranked.slice(0, count);
-    const view = show(
-      <Ranking rows={few} notes={[]}>
-        {null}
-      </Ranking>,
-    );
-    expect(view.queryAllByRole("rowheader")).toHaveLength(count);
-    expect(view.queryByRole("button", { name: /table|chart/ })).toBeNull();
-    expect(view.container.textContent).not.toContain("Page 1");
-    view.unmount();
-  }
+  expect(chart(view)).toEqual(top());
+  press(view, "Next apps in the chart");
+  press(view, "Reset");
+  expect(chart(view)).toEqual(top());
 });
