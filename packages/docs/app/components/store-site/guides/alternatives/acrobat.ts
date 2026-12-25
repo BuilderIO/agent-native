@@ -137,7 +137,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         good: [
           "**Long documents are easy to navigate.** When we combined two PDFs with PdfCraft’s command-line tool on a Mac, each got its own bookmark.",
           "**You can work offline.** PdfCraft’s desktop app doesn’t require an upload or an account.",
-          "**Saving in the Mac app keeps your original.** In PdfCraft 0.23.2 in Agent-Native 0.2.2099, Save wrote a new copy in Downloads and left the file we opened unchanged. A deleted page stayed out and our new title persisted, in a clean PDF and in one the app had repaired.",
+          "**Save made a copy in our Mac test.** We ran PdfCraft’s web edition (0.23.2) in Agent-Native 0.2.2099 on a Mac. Save wrote new copies to Downloads and left the originals unchanged. Both copies kept our new title and page deletion, including the PDF that PdfCraft had repaired.",
           "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac were still there when we opened the forms in another reader.",
         ],
         bad: [
