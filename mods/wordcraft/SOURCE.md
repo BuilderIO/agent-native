@@ -33,16 +33,23 @@ retaining upstream `LICENSE-MIT`, `LICENSE-APACHE`, `NOTICE`,
   - **File > Print > Save these pages as PDF…** (`print_pdf_dialog`) and the
     `file.printPdf` command on the web, reading the active Print page settings
     (`self.print.settings`) rather than the stale `self.ui.print` default.
-  - **File > Save As > Browse…** (`save_as`) and **File > Save As > Save as Word
-    Template…** (`save_as_template_dialog`), plus direct `file.saveTemplate` on
-    the web.
+  - **File > Save As > Browse…** (`save_as`), **File > Save As > Save as Word
+    Template…** (`save_as_template_dialog`, saved as a `.dotx` copy so the open
+    document keeps its unsaved mark, name, and path, with a web-accurate
+    tooltip), plus direct `file.saveTemplate` on the web.
+- Tracks confirmed browser save revisions per document and preserves the
+  original dirty flag and save stamps across overlapping saves so consecutive
+  failed or cancelled saves cannot leave an edited document marked clean.
 - Surfaces save and export failures (both synchronous errors and asynchronous
   `Picked::Failed` / `Picked::Unavailable` answers) as a visible notice on the
-  active Backstage page (Save As, Export, or right below **Save these pages as
-  PDF…** on Print) instead of only in the status bar hidden behind Backstage.
+  active Backstage page for the document that started the save (Save As, Export,
+  or right below **Save these pages as PDF…** on Print) instead of only in the
+  status bar hidden behind Backstage.
 - Updates the About dialog description line so the modified build says it is
   based on the open-source WordCraft project rather than "Part of the Crafting
   Apps from the ArtCraft team.", while keeping the makers' names, licenses, and
   links.
 - Adds unit and Backstage UI tests proving all web save/export paths use
-  `Files::save` and render plain on-page notices when a save cannot complete.
+  `Files::save`, template saves preserve document identity/dirty state,
+  overlapping failed/cancelled saves keep edited documents dirty, native Print
+  PDF uses active print settings, and failures render plain on-page notices.
