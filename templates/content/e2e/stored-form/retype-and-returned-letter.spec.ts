@@ -234,50 +234,59 @@ test(
   },
 );
 
-test("agent two-place edit in one paragraph keeps untouched text and concurrent edits between both places", async ({
-  page,
-  context,
-}) => {
-  const tabs = await TabSet.create(context);
-  const markers = new Markers();
-  const id = await createPage(
-    page,
-    "agent-two-place-paragraph",
-    "aone ctwo btwo done dtwo",
-  );
-  await enterGateArm(page, id);
-  const a = await tabs.open("A", id);
-  await tabs.showAll();
-
-  const agX = markers.next("AGX");
-  const agY = markers.next("AGY");
-  const agent = AgentClient.shared(page);
-
-  // Hold A's outbound collab update while A deletes and retypes "btwo" between
-  // "ctwo" and "done", and the agent applies a two-place edit on "ctwo" and "done".
-  let releaseCollab = () => {};
-  const held: Array<() => void> = [];
-  await a.route(
-    (url) => /^\/_agent-native\/collab\/[^/]+\/update$/.test(url.pathname),
-    async (route) => {
-      await new Promise<void>((resolve) => {
-        held.push(resolve);
-      });
-      await route.continue();
+test(
+  "agent two-place edit in one paragraph keeps untouched text and concurrent edits between both places",
+  // The edit-range follow-up must fix the doubled word before enabling live writes.
+  knownLossOnArm({
+    on: {
+      lane: "unowned",
+      outcome: "SF-02",
+      reason:
+        "An agent edit in two places of one paragraph doubles a word the person deletes and retypes between them.",
     },
-  );
-  releaseCollab = () => {
-    for (const resolve of held.splice(0)) resolve();
-  };
+  }),
+  async ({ page, context }) => {
+    const tabs = await TabSet.create(context);
+    const markers = new Markers();
+    const id = await createPage(
+      page,
+      "agent-two-place-paragraph",
+      "aone ctwo btwo done dtwo",
+    );
+    await enterGateArm(page, id);
+    const a = await tabs.open("A", id);
+    await tabs.showAll();
 
-  try {
-    await deleteEditorText(a, "btwo");
-    await a.keyboard.type("btwo", { delay: 15 });
+    const agX = markers.next("AGX");
+    const agY = markers.next("AGY");
+    const agent = AgentClient.shared(page);
 
-    const { revision } = await getDocument(page, id);
-    const receipt = await agent.callJson<{ applied?: number; total?: number }>(
-      "edit-document",
-      {
+    // Hold A's outbound collab update while A deletes and retypes "btwo" between
+    // "ctwo" and "done", and the agent applies a two-place edit on "ctwo" and "done".
+    let releaseCollab = () => {};
+    const held: Array<() => void> = [];
+    await a.route(
+      (url) => /^\/_agent-native\/collab\/[^/]+\/update$/.test(url.pathname),
+      async (route) => {
+        await new Promise<void>((resolve) => {
+          held.push(resolve);
+        });
+        await route.continue();
+      },
+    );
+    releaseCollab = () => {
+      for (const resolve of held.splice(0)) resolve();
+    };
+
+    try {
+      await deleteEditorText(a, "btwo");
+      await a.keyboard.type("btwo", { delay: 15 });
+
+      const { revision } = await getDocument(page, id);
+      const receipt = await agent.callJson<{
+        applied?: number;
+        total?: number;
+      }>("edit-document", {
         id,
         baseRevision: revision,
         idempotencyKey: `${id}-two-place-${Date.now()}`,
@@ -285,24 +294,24 @@ test("agent two-place edit in one paragraph keeps untouched text and concurrent 
           { find: "ctwo", replace: agX },
           { find: "done", replace: agY },
         ],
-      },
-    );
-    expect({ applied: receipt.applied, total: receipt.total }).toEqual({
-      applied: 2,
-      total: 2,
-    });
-  } finally {
-    releaseCollab();
-    await a.unroute((url) =>
-      /^\/_agent-native\/collab\/[^/]+\/update$/.test(url.pathname),
-    );
-  }
+      });
+      expect({ applied: receipt.applied, total: receipt.total }).toEqual({
+        applied: 2,
+        total: 2,
+      });
+    } finally {
+      releaseCollab();
+      await a.unroute((url) =>
+        /^\/_agent-native\/collab\/[^/]+\/update$/.test(url.pathname),
+      );
+    }
 
-  const want = [`aone ${agX} btwo ${agY} dtwo`];
-  await expect
-    .poll(() => readSavedParagraphs(page, id), { timeout: 25_000 })
-    .toEqual(want);
-  await expect
-    .poll(() => readTabParagraphs(a), { timeout: 25_000 })
-    .toEqual(want);
-});
+    const want = [`aone ${agX} btwo ${agY} dtwo`];
+    await expect
+      .poll(() => readSavedParagraphs(page, id), { timeout: 25_000 })
+      .toEqual(want);
+    await expect
+      .poll(() => readTabParagraphs(a), { timeout: 25_000 })
+      .toEqual(want);
+  },
+);

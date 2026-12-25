@@ -125,15 +125,18 @@ export function comparePatchVsMain(args: {
   peerEdit: (peer: Y.Doc) => Uint8Array;
   matcherOnly?: boolean;
   compareLeaves?: boolean;
+  clientIds?: [number, number];
 }): { main: string[]; patch: string[]; mainMd: string; patchMd: string } {
   const runOne = (usePatch: boolean) => {
     const server = new Y.Doc();
+    if (args.clientIds) server.clientID = args.clientIds[0];
     const frag = server.getXmlFragment(LIVE_BODY_FIELD);
     const initNode = schema.nodeFromJSON(nfmToDoc(args.initial));
     const { meta: initMeta } = initProseMirrorDoc(frag, schema);
     updateYFragment(server, frag, initNode, initMeta);
 
     const peer = new Y.Doc();
+    if (args.clientIds) peer.clientID = args.clientIds[1];
     Y.applyUpdate(peer, Y.encodeStateAsUpdate(server));
 
     const peerUpdate = args.peerEdit(peer);
@@ -1734,4 +1737,44 @@ export function compareSplitDestinations(seed: number, rounds: number) {
     }
   }
   return result;
+}
+
+// Pin both writer IDs so a Yjs insertion tie cannot masquerade as a change
+// in the way inline children were matched.
+export function compareInlineEdits(seed: number, rounds: number) {
+  const random = makeRng(seed);
+  const stats = { runs: 0, different: 0 };
+  for (let i = 0; i < rounds; i++) {
+    const words = ["Ask", "Dana", "about", "the", "next", "release", "today"];
+    const cut = 1 + Math.floor(random() * (words.length - 2));
+    const prefix = words.slice(0, cut).join(" ");
+    const tail = words.slice(cut + 1).join(" ");
+    const word = must(itemAt(words, cut), "middle word");
+    const initial = words.join(" ");
+    for (const inline of [
+      "<br>",
+      '<mention-user url="user://dana@example.com">Dana</mention-user>',
+      "$x+1$",
+    ]) {
+      const target = prefix + " " + inline + " " + tail;
+      const at = Math.floor(random() * (initial.length - 1));
+      for (const [start, end, insert] of [
+        [0, 0, "Please "],
+        [at, at + 1, ""],
+        [at, at + 1, initial.slice(at, at + 1)],
+        [prefix.length + 1, prefix.length + 1 + word.length, word],
+      ] as const) {
+        const { mainMd, patchMd } = comparePatchVsMain({
+          initial,
+          target,
+          matcherOnly: true,
+          clientIds: i % 2 ? [30, 40] : [40, 30],
+          peerEdit: (doc) => spliceParagraph(doc, 0, start, end, insert),
+        });
+        stats.runs++;
+        if (mainMd !== patchMd) stats.different++;
+      }
+    }
+  }
+  return stats;
 }

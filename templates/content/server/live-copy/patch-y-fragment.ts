@@ -340,23 +340,10 @@ function patchAlignedChildren(
   const liveKids = liveParent.toArray();
   const targetKids = targetParent.toArray();
   if (liveKids.length === 0) return;
-  if (
-    liveKids.length === 1 &&
-    targetKids.length === 1 &&
-    liveKids[0] instanceof Y.XmlText &&
-    targetKids[0] instanceof Y.XmlText
-  )
-    return;
-
-  if (liveKids.length === 1 && targetKids.length === 0) {
-    const only = itemAt(liveKids, 0);
-    if (only instanceof Y.XmlText) {
-      // Match y-prosemirror issue 108: empty the Y.XmlText in place rather than
-      // deleting the node so concurrent typing into the emptied block survives.
-      if (only.length > 0) only.delete(0, only.length);
-      return;
-    }
-  }
+  // Text and inline siblings (breaks, mentions and equations) belong to
+  // the standard writer on both sides, including when a block is emptied.
+  const isText = (child: unknown) => child instanceof Y.XmlText;
+  if (liveKids.some(isText) || targetKids.some(isText)) return;
 
   const liveKeys = liveKids.map(childKey);
   const targetKeys = targetKids.map(childKey);
@@ -496,9 +483,7 @@ function patchAlignedChildren(
   for (let ti = 0; ti < targetKids.length; ti += 1) {
     if (pairedTarget.has(ti)) continue;
     const tChild = itemAt(targetKids, ti);
-    if (tChild instanceof Y.XmlText) {
-      liveParent.insert(ti, [new Y.XmlText()]);
-    } else if (tChild instanceof Y.XmlElement) {
+    if (tChild instanceof Y.XmlElement) {
       liveParent.insert(ti, [new Y.XmlElement(tChild.nodeName)]);
     }
   }

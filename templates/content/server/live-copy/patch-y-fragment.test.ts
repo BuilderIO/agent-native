@@ -3,7 +3,7 @@ import {
   updateYFragment,
   yXmlFragmentToProseMirrorRootNode,
 } from "@tiptap/y-tiptap";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import * as Y from "yjs";
 
 import { commentAnchorTextOf } from "../../shared/comment-reanchor.js";
@@ -13,6 +13,7 @@ import { canonicalizeNfm, nfmToDoc } from "../../shared/nfm.js";
 import { APPLY_SUGGESTION_EDIT } from "./apply-suggestion-edit.js";
 import {
   compareConcurrentProse,
+  compareInlineEdits,
   compareRewriteDeletions,
   compareSplitDestinations,
   comparePatchVsMain,
@@ -170,6 +171,51 @@ describe("patchYFragment and live-copy granular edits", () => {
     },
   );
 
+  it.each([
+    [
+      "Hello, world! 你好世界，今天天气很好。",
+      "Hello, world!<br>你好世界，今天天气很好。",
+      7,
+      13,
+      "",
+      "Hello, <br>你好世界，今天天气很好。",
+    ],
+    [
+      "ship house stone river blue small",
+      "ship house<br>stone river blue small",
+      5,
+      10,
+      "house",
+      "ship house<br>stone river blue small",
+    ],
+    [
+      "Ask Dana about the next release today.",
+      'Ask <mention-user url="user://dana@example.com">Dana</mention-user> about the next release today.',
+      0,
+      0,
+      "Please ",
+      'Please Ask <mention-user url="user://dana@example.com">Dana</mention-user> about the next release today.',
+    ],
+  ] as const)(
+    "leaves inline content to the standard writer in %s",
+    (initial, target, start, end, insert, expected) => {
+      const { mainMd, patchMd } = comparePatchVsMain({
+        initial,
+        target,
+        peerEdit: (doc) => spliceParagraph(doc, 0, start, end, insert),
+      });
+      expect(mainMd).toBe(expected);
+      expect(patchMd).toBe(expected);
+    },
+  );
+
+  it("matches standard edits around line breaks, mentions and inline equations", () => {
+    expect(compareInlineEdits(9_401_001, 20)).toEqual({
+      runs: 240,
+      different: 0,
+    });
+  });
+
   it("keeps the requested rewrite intact through a multiword delete, including spaces", () => {
     const { patch } = comparePatchVsMain({
       initial: originalSentence,
@@ -265,7 +311,16 @@ describe("patchYFragment and live-copy granular edits", () => {
           before,
           initProseMirrorDoc(fragment, schema).meta,
         );
-        expect(patchYFragment(doc, after).standard).toBe(true);
+        // A late fallback also reports standard. Check that the matcher never
+        // materialized the target Yjs tree before deciding to skip the work.
+        const fragments = vi.spyOn(Y.Doc.prototype, "getXmlFragment");
+        try {
+          expect(patchYFragment(doc, after).standard).toBe(true);
+          expect(fragments).not.toHaveBeenCalledWith("target");
+        } finally {
+          fragments.mockRestore();
+        }
+
         expect(
           yXmlFragmentToProseMirrorRootNode(fragment, schema).eq(after),
         ).toBe(true);
