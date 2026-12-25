@@ -56,11 +56,10 @@ export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
 export const visibleCaptions = new Set<string>();
 
 export function captionBasename(src: string) {
-  return src
-    .split("?")[0]
-    .split("/")
-    .at(-1)
-    ?.replace(/\.(webp|png|jpe?g|mp4)$/, "");
+  return (src.split("?")[0].split("/").at(-1) ?? "").replace(
+    /\.(webp|png|jpe?g|mp4)$/,
+    "",
+  );
 }
 
 export function InterfaceGallery({
@@ -233,7 +232,7 @@ export function InterfaceGallery({
             </span>
           )}
           {slide.caption &&
-            (visibleCaptions.has(captionBasename(slide.src) ?? "") ? (
+            (visibleCaptions.has(captionBasename(slide.src)) ? (
               <Highlights text={slide.caption} />
             ) : (
               <span className="sr-only">

@@ -311,7 +311,7 @@ it("keeps every caption-carried licence visible somewhere on the page", () => {
         : [];
     }),
     ...alternatives.flatMap(({ slug }) => originalGuide(slug)?.slides ?? []),
-    ...reviews.flatMap((review) => review.slides ?? []),
+    ...reviews.flatMap((review) => review.slides),
   ];
   const uncredited = slides
     .filter((slide) => slide.caption && licence.test(slide.caption))
@@ -319,7 +319,7 @@ it("keeps every caption-carried licence visible somewhere on the page", () => {
       (slide) =>
         !slide.credit?.text &&
         !pictureCredit(slide.src) &&
-        !visibleCaptions.has(captionBasename(slide.src) ?? ""),
+        !visibleCaptions.has(captionBasename(slide.src)),
     )
     .map((slide) => slide.src);
   expect(uncredited).toEqual([]);
@@ -374,14 +374,14 @@ it("shows the drawDB credit line once, with or without a caption", () => {
       slides={[{ ...slide, caption: "The database is made up." }]}
     />,
   );
-  const occurrences = withCaption.container.textContent?.split(
+  const occurrences = withCaption.container.textContent.split(
     "Sample database made up by us.",
   ).length;
   expect(occurrences).toBe(2);
   const offstage = [
     ...withCaption.container.querySelectorAll("figcaption .sr-only"),
   ]
-    .map((element) => element.textContent ?? "")
+    .map((element) => element.textContent)
     .join(" ");
   expect(offstage).toContain("The database is made up.");
 });
@@ -408,7 +408,7 @@ it("shows each switched picture's credit while captions stay offstage", () => {
   );
   const offstage = () =>
     [...view.container.querySelectorAll("figcaption .sr-only")].map(
-      (element) => element.textContent ?? "",
+      (element) => element.textContent,
     );
   expect(offstage().join(" ")).toContain("trademarks of Ableton AG");
   expect(view.getByRole("link", { name: "Ableton" })).toBeTruthy();
