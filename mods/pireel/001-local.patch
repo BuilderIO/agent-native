@@ -392,7 +392,7 @@ index 4fcaa51..c289a0e 100644
      if (!edit.ok || !edit.assetId) {
        if (newlyOwnedObjectUrl) URL.revokeObjectURL(url);
 diff --git a/packages/studio-ui/src/use-draft-persist.test.ts b/packages/studio-ui/src/use-draft-persist.test.ts
-index da11097..c9dd633 100644
+index da11097..726e073 100644
 --- a/packages/studio-ui/src/use-draft-persist.test.ts
 +++ b/packages/studio-ui/src/use-draft-persist.test.ts
 @@ -7,27 +7,146 @@ configureHttpHost(() => {
@@ -573,7 +573,7 @@ index da11097..c9dd633 100644
  
      expect(result).toMatchObject({ status: 'saved', version: 8, applied: ['tx_0000000000000001'], baseVersion: 7, documentHash: 'h', project: { version: 8 } });
    });
-@@ -118,4 +242,174 @@ describe('local project document persistence', () => {
+@@ -118,4 +242,367 @@ describe('local project document persistence', () => {
      vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: 'need_full' }), { status: 422 })));
      expect(await serverSaveProject('p1', { documentSchemaVersion: 2, knownVersion: 1, contextPatch: [], contextHash: 'x' })).toBe('need-full');
    });
@@ -747,12 +747,205 @@ index da11097..c9dd633 100644
 +    );
 +    expect(upgraded[0]?.label).toBe('interview.mp4');
 +  });
++
++  it('keeps B blocked and unable to write on AbortError while A holds the lock, then acquires on retry', async () => {
++    const locks = new MockLockManager();
++    const winA = new MockWindow(storage);
++    const winB = new MockWindow(storage);
++    const a = createDraftPersistence({ storage, window: winA, locks: locks.forClient('A') });
++    a.acquireProjectLock('local');
++    await flushMicrotasks();
++
++    const realB = locks.forClient('B');
++    let failFirst = true;
++    const flakyB: ProjectEditLockManager = {
++      request(name, options, callback) {
++        if (failFirst) {
++          failFirst = false;
++          const err = new Error('aborted');
++          err.name = 'AbortError';
++          return Promise.reject(err);
++        }
++        return realB.request(name, options, callback);
++      },
++    };
++    const b = createDraftPersistence({ storage, window: winB, locks: flakyB, lockRetryMs: 1000 });
++    b.acquireProjectLock('local');
++    await flushMicrotasks();
++
++    expect(b.canWrite('local')).toBe(false);
++    expect(b.scheduleDraft({ projectId: 'local', document: docWithBlock('local', 'b-write').document, videoSig: null })).toBe(false);
++    expect(storage.writes).toBe(0);
++
++    a.dispose();
++    winB.dispatch('focus');
++    await flushMicrotasks();
++    expect(b.canWrite('local')).toBe(true);
++    b.dispose();
++  });
++
++  it('falls back to writable when Web Locks throws SecurityError or NotSupportedError', async () => {
++    for (const errName of ['SecurityError', 'NotSupportedError']) {
++      const unsupported: ProjectEditLockManager = {
++        request() {
++          const err = new Error(errName);
++          err.name = errName;
++          return Promise.reject(err);
++        },
++      };
++      const p = createDraftPersistence({ storage, window: new MockWindow(storage), locks: unsupported });
++      p.acquireProjectLock('local');
++      await flushMicrotasks();
++      expect(p.canWrite('local')).toBe(true);
++      const edit = docWithBlock('local', `ok-${errName}`);
++      expect(p.scheduleDraft({ projectId: 'local', document: edit.document, videoSig: null })).toBe(true);
++      expect(p.flushProject('local')).toBe(true);
++      p.dispose();
++    }
++  });
++
++  it('retries takeover on focus/pageshow after a rejected takeover request without pending drafts', async () => {
++    const locks = new MockLockManager();
++    const winA = new MockWindow(storage);
++    const winB = new MockWindow(storage);
++    const a = createDraftPersistence({ storage, window: winA, locks: locks.forClient('A') });
++    a.acquireProjectLock('local');
++    await flushMicrotasks();
++
++    const realB = locks.forClient('B');
++    let failTakeover = true;
++    let openRequests = 0;
++    let maxOpenRequests = 0;
++    const flakyB: ProjectEditLockManager = {
++      request(name, options, callback) {
++        if (!options.ifAvailable && failTakeover) {
++          failTakeover = false;
++          const err = new Error('takeover aborted');
++          err.name = 'AbortError';
++          return Promise.reject(err);
++        }
++        openRequests += 1;
++        maxOpenRequests = Math.max(maxOpenRequests, openRequests);
++        return realB.request(name, options, callback).finally(() => {
++          openRequests -= 1;
++        });
++      },
++    };
++    const seenB: ProjectEditLockSnapshot[] = [];
++    const b = createDraftPersistence({ storage, window: winB, locks: flakyB, lockRetryMs: 60_000 });
++    b.acquireProjectLock('local');
++    b.subscribeProjectLock('local', (snap) => seenB.push(snap));
++    await flushMicrotasks();
++
++    expect(b.hasPendingDrafts()).toBe(false);
++    expect(b.canWrite('local')).toBe(false);
++    expect(winB.listeners.get('focus')?.size).toBe(1);
++    expect(winB.listeners.get('pageshow')?.size).toBe(1);
++
++    a.dispose();
++    await flushMicrotasks();
++    winB.dispatch('focus');
++    winB.dispatch('pageshow');
++    await flushMicrotasks();
++
++    expect(b.canWrite('local')).toBe(true);
++    expect(seenB.at(-1)).toEqual({ status: 'acquired', generation: 1 });
++    expect(maxOpenRequests).toBe(1);
++    b.dispose();
++  });
++
++  it('does not overwrite a newer draft saved by B on automatic retry when Web Locks are absent', () => {
++    vi.useFakeTimers();
++    const winA = new MockWindow(storage);
++    const winB = new MockWindow(storage);
++    const warningsA: number[] = [];
++    const a = createDraftPersistence({
++      storage,
++      window: winA,
++      locks: null,
++      debounceMs: 1000,
++      onStorageError: () => warningsA.push(1),
++    });
++    const b = createDraftPersistence({ storage, window: winB, locks: null, debounceMs: 1000 });
++
++    // Seed initial draft.
++    const initial = docWithBlock('local', 'v0');
++    a.scheduleDraft({ projectId: 'local', document: initial.document, videoSig: null });
++    expect(a.flushProject('local')).toBe(true);
++
++    // A's edit fails on quota.
++    storage.quotaFull = true;
++    const editA = docWithBlock('local', 'stale-a');
++    a.scheduleDraft({ projectId: 'local', document: editA.document, videoSig: null });
++    vi.advanceTimersByTime(1000);
++    expect(warningsA).toHaveLength(1);
++    expect(a.hasPendingDrafts()).toBe(true);
++
++    // Space frees up and B saves a newer draft.
++    storage.quotaFull = false;
++    const editB = docWithBlock('local', 'newer-b');
++    b.scheduleDraft({ projectId: 'local', document: editB.document, videoSig: null });
++    expect(b.flushProject('local')).toBe(true);
++
++    // A gets focus: automatic retry sees storage changed, keeps B's draft, keeps pending entry, and warns.
++    winA.dispatch('focus');
++    expect(b.rawDraft('local')?.comp.blocks.map((block) => block.id)).toEqual(['newer-b']);
++    expect(a.hasPendingDrafts()).toBe(true);
++    expect(warningsA).toHaveLength(2);
++
++    // A new user edit in A still saves as today.
++    const newerA = docWithBlock('local', 'fresh-edit-a');
++    a.scheduleDraft({ projectId: 'local', document: newerA.document, videoSig: null });
++    vi.advanceTimersByTime(1000);
++    expect(b.rawDraft('local')?.comp.blocks.map((block) => block.id)).toEqual(['fresh-edit-a']);
++    a.dispose();
++    b.dispose();
++  });
++
++  it('does not resurrect a draft cleared by B on automatic retry when Web Locks are absent', () => {
++    vi.useFakeTimers();
++    const winA = new MockWindow(storage);
++    const winB = new MockWindow(storage);
++    const warningsA: number[] = [];
++    const a = createDraftPersistence({
++      storage,
++      window: winA,
++      locks: null,
++      debounceMs: 1000,
++      onStorageError: () => warningsA.push(1),
++    });
++    const b = createDraftPersistence({ storage, window: winB, locks: null, debounceMs: 1000 });
++
++    const initial = docWithBlock('local', 'v0');
++    a.scheduleDraft({ projectId: 'local', document: initial.document, videoSig: null });
++    expect(a.flushProject('local')).toBe(true);
++
++    // A's edit fails on quota.
++    storage.quotaFull = true;
++    const editA = docWithBlock('local', 'stale-a');
++    a.scheduleDraft({ projectId: 'local', document: editA.document, videoSig: null });
++    vi.advanceTimersByTime(1000);
++    expect(warningsA).toHaveLength(1);
++
++    // Space frees up and B clears the draft.
++    storage.quotaFull = false;
++    b.clearDraft('local');
++    expect(storage.getItem('studio:draft:local')).toBeNull();
++
++    // A gets focus: storage changed from v0 to null, so B's clear stays, A keeps pending entry and warns.
++    winA.dispatch('focus');
++    expect(storage.getItem('studio:draft:local')).toBeNull();
++    expect(a.hasPendingDrafts()).toBe(true);
++    expect(warningsA).toHaveLength(2);
++    a.dispose();
++    b.dispose();
++  });
  });
 diff --git a/packages/studio-ui/src/use-draft-persist.ts b/packages/studio-ui/src/use-draft-persist.ts
-index 1010ea2..cdea5c4 100644
+index 1010ea2..e6435d1 100644
 --- a/packages/studio-ui/src/use-draft-persist.ts
 +++ b/packages/studio-ui/src/use-draft-persist.ts
-@@ -36,14 +36,26 @@ import type {
+@@ -36,14 +36,32 @@ import type {
    StudioProjectMeta,
  } from '@pireel/studio-engine/project-dto';
  import { t } from '@pireel/studio-ui/i18n';
@@ -765,9 +958,15 @@ index 1010ea2..cdea5c4 100644
  const LEGACY_CHAT_KEY = 'studio:chat:v1';
  const LEGACY_CHAT_PREFIX = 'studio:chat:v1:';
 +const AUTOSAVE_DEBOUNCE_MS = 1000;
++const LOCK_RETRY_MS = 1000;
  
  const keyFor = (id: string) => `${PREFIX}${id}`;
 +const lockKeyFor = (id: string) => `${LOCK_PREFIX}${id}`;
++
++function isLockUnsupportedError(error: unknown): boolean {
++  const name = (error as { name?: unknown } | null)?.name;
++  return name === 'SecurityError' || name === 'NotSupportedError';
++}
 +
 +function warnStorageUnavailable(): void {
 +  try {
@@ -779,7 +978,7 @@ index 1010ea2..cdea5c4 100644
  
  export interface StudioDraft {
    /** Project id (= draft id, stable across saves). */
-@@ -65,44 +77,474 @@ export interface StudioDraft {
+@@ -65,44 +83,615 @@ export interface StudioDraft {
  
  type StoredStudioDraft = Omit<StudioDraft, 'comp'>;
  
@@ -821,6 +1020,7 @@ index 1010ea2..cdea5c4 100644
 +  locks?: ProjectEditLockManager | null;
 +  window?: PersistenceWindow | null;
 +  debounceMs?: number;
++  lockRetryMs?: number;
 +  now?: () => number;
 +  onStorageError?: () => void;
 +}
@@ -828,6 +1028,10 @@ index 1010ea2..cdea5c4 100644
 +interface ProjectLockEntry {
 +  status: ProjectEditLockStatus;
 +  generation: number;
++  lockHeld: boolean;
++  requestInFlight: boolean;
++  needsRetry: boolean;
++  retryTimer: ReturnType<typeof setTimeout> | null;
 +  release: (() => void) | null;
 +  listeners: Set<(snapshot: ProjectEditLockSnapshot) => void>;
 +  disposed: boolean;
@@ -846,10 +1050,14 @@ index 1010ea2..cdea5c4 100644
 +  timer: ReturnType<typeof setTimeout> | null;
 +  failed: boolean;
 +  storageWarned: boolean;
++  hasExpectedRawOnRetry: boolean;
++  expectedRawOnRetry: string | null;
++  conflictWarned: boolean;
 +}
 +
 +export function createDraftPersistence(env: DraftPersistenceEnv = {}) {
 +  const debounceMs = env.debounceMs ?? AUTOSAVE_DEBOUNCE_MS;
++  const lockRetryMs = env.lockRetryMs ?? LOCK_RETRY_MS;
 +  const now = env.now ?? (() => Date.now());
 +  const defaultStorageError = env.onStorageError ?? warnStorageUnavailable;
 +  const lockEntries = new Map<string, ProjectLockEntry>();
@@ -890,6 +1098,131 @@ index 1010ea2..cdea5c4 100644
 +    for (const listener of [...entry.listeners]) listener(snapshot);
 +  };
 +
++  const hasBlockedLock = (): boolean => {
++    for (const entry of lockEntries.values()) {
++      if (!entry.disposed && entry.status !== 'acquired') return true;
++    }
++    return false;
++  };
++
++  const holdsLock = (projectId: string): boolean => lockEntries.get(projectId)?.lockHeld === true;
++
++  const scheduleLockRetry = (projectId: string, entry: ProjectLockEntry): void => {
++    if (entry.disposed || entry.status === 'acquired') return;
++    entry.needsRetry = true;
++    syncWindowListeners();
++    if (entry.retryTimer === null) {
++      entry.retryTimer = scheduleTimer(() => {
++        entry.retryTimer = null;
++        requestProjectLock(projectId, entry);
++      }, lockRetryMs);
++    }
++  };
++
++  const requestProjectLock = (projectId: string, entry: ProjectLockEntry): void => {
++    if (entry.disposed || entry.status === 'acquired' || entry.requestInFlight) return;
++    const locks = getLocks();
++    if (!locks) {
++      entry.lockHeld = false;
++      entry.status = 'acquired';
++      syncWindowListeners();
++      notifyLock(entry);
++      return;
++    }
++    if (entry.retryTimer !== null) {
++      cancelTimer(entry.retryTimer);
++      entry.retryTimer = null;
++    }
++    entry.requestInFlight = true;
++    entry.needsRetry = false;
++
++    const waitForTakeover = () => {
++      try {
++        void locks.request(lockKeyFor(projectId), { mode: 'exclusive' }, (taken) => {
++          entry.requestInFlight = false;
++          if (entry.disposed) return;
++          if (!taken) {
++            scheduleLockRetry(projectId, entry);
++            return;
++          }
++          entry.lockHeld = true;
++          entry.status = 'acquired';
++          entry.generation += 1;
++          syncWindowListeners();
++          notifyLock(entry);
++          return new Promise<void>((resolve) => {
++            entry.release = resolve;
++          });
++        }).catch(() => {
++          entry.requestInFlight = false;
++          if (entry.disposed || entry.status === 'acquired') return;
++          scheduleLockRetry(projectId, entry);
++        });
++      } catch {
++        entry.requestInFlight = false;
++        if (entry.disposed || entry.status === 'acquired') return;
++        scheduleLockRetry(projectId, entry);
++      }
++    };
++
++    const onProbeFailure = (error: unknown) => {
++      entry.requestInFlight = false;
++      if (entry.disposed || entry.status === 'acquired') return;
++      if (isLockUnsupportedError(error)) {
++        entry.lockHeld = false;
++        entry.status = 'acquired';
++        syncWindowListeners();
++        notifyLock(entry);
++        return;
++      }
++      entry.status = 'blocked';
++      notifyLock(entry);
++      scheduleLockRetry(projectId, entry);
++    };
++
++    let gotLock = false;
++    try {
++      void locks
++        .request(lockKeyFor(projectId), { mode: 'exclusive', ifAvailable: true }, (lock) => {
++          if (entry.disposed) {
++            entry.requestInFlight = false;
++            return;
++          }
++          if (lock) {
++            gotLock = true;
++            const wasBlocked = entry.status === 'blocked';
++            entry.requestInFlight = false;
++            entry.lockHeld = true;
++            if (wasBlocked) entry.generation += 1;
++            entry.status = 'acquired';
++            syncWindowListeners();
++            notifyLock(entry);
++            return new Promise<void>((resolve) => {
++              entry.release = resolve;
++            });
++          }
++          entry.status = 'blocked';
++          syncWindowListeners();
++          notifyLock(entry);
++        })
++        .then(() => {
++          if (!gotLock && !entry.disposed && entry.status !== 'acquired') {
++            waitForTakeover();
++          }
++        }, onProbeFailure);
++    } catch (error) {
++      onProbeFailure(error);
++    }
++  };
++
++  const retryBlockedLocks = (): void => {
++    for (const [projectId, entry] of lockEntries.entries()) {
++      if (!entry.disposed && entry.status !== 'acquired' && entry.needsRetry && !entry.requestInFlight) {
++        requestProjectLock(projectId, entry);
++      }
++    }
++  };
++
 +  const acquireProjectLock = (projectId: string): ProjectEditLockSnapshot => {
 +    if (!projectId) return { status: 'acquired', generation: 0 };
 +    const locks = getLocks();
@@ -900,55 +1233,16 @@ index 1010ea2..cdea5c4 100644
 +    const entry: ProjectLockEntry = {
 +      status: 'checking',
 +      generation: 0,
++      lockHeld: false,
++      requestInFlight: false,
++      needsRetry: false,
++      retryTimer: null,
 +      release: null,
 +      listeners: new Set(),
 +      disposed: false,
 +    };
 +    lockEntries.set(projectId, entry);
-+
-+    const waitForTakeover = () => {
-+      try {
-+        void locks.request(lockKeyFor(projectId), { mode: 'exclusive' }, (lock) => {
-+          if (entry.disposed || !lock) return;
-+          entry.status = 'acquired';
-+          entry.generation += 1;
-+          notifyLock(entry);
-+          return new Promise<void>((resolve) => {
-+            entry.release = resolve;
-+          });
-+        }).catch(() => {
-+          /* keep blocked if takeover wait fails while another window holds the lock */
-+        });
-+      } catch {
-+        /* keep blocked if takeover wait throws while another window holds the lock */
-+      }
-+    };
-+
-+    try {
-+      void locks.request(lockKeyFor(projectId), { mode: 'exclusive', ifAvailable: true }, (lock) => {
-+        if (entry.disposed) return;
-+        if (lock) {
-+          entry.status = 'acquired';
-+          notifyLock(entry);
-+          return new Promise<void>((resolve) => {
-+            entry.release = resolve;
-+          });
-+        }
-+        entry.status = 'blocked';
-+        notifyLock(entry);
-+        waitForTakeover();
-+      }).catch(() => {
-+        if (entry.disposed || entry.status === 'acquired') return;
-+        entry.status = 'acquired';
-+        notifyLock(entry);
-+      });
-+    } catch {
-+      if (!entry.disposed && entry.status !== 'acquired') {
-+        entry.status = 'acquired';
-+        notifyLock(entry);
-+      }
-+    }
-+
++    requestProjectLock(projectId, entry);
 +    return { status: entry.status, generation: entry.generation };
 +  };
 +
@@ -977,6 +1271,14 @@ index 1010ea2..cdea5c4 100644
 +    if (!storage) throw new Error('localStorage unavailable');
 +    const { comp: _projection, ...stored } = draft;
 +    storage.setItem(keyFor(draft.id), JSON.stringify(stored));
++  };
++
++  const readRawString = (id: string): string | null => {
++    try {
++      return getStorage()?.getItem(keyFor(id)) ?? null;
++    } catch {
++      return null;
++    }
 +  };
 +
 +  const readRawDraft = (id: string): StudioDraft | null => {
@@ -1022,13 +1324,26 @@ index 1010ea2..cdea5c4 100644
 +
 +  const onBeforeUnload = (event: BeforeUnloadEvent): void => {
 +    if (pendingByProject.size === 0) return;
-+    if (!flushAllPending()) {
++    let ok = true;
++    for (const [projectId, entry] of [...pendingByProject.entries()]) {
++      if (!flushProject(projectId, entry.failed)) ok = false;
++    }
++    if (!ok) {
 +      event.preventDefault();
 +      event.returnValue = '';
 +    }
 +  };
 +
-+  const onRetryFailed = (): void => {
++  const onFocus = (): void => {
++    retryBlockedLocks();
++    flushFailedPending();
++  };
++
++  const onPageShow = (): void => {
++    retryBlockedLocks();
++  };
++
++  const onStorage = (): void => {
 +    flushFailedPending();
 +  };
 +
@@ -1038,13 +1353,14 @@ index 1010ea2..cdea5c4 100644
 +      return;
 +    }
 +    attachedWindow.removeEventListener('beforeunload', onBeforeUnload);
-+    attachedWindow.removeEventListener('focus', onRetryFailed);
-+    attachedWindow.removeEventListener('storage', onRetryFailed);
++    attachedWindow.removeEventListener('focus', onFocus);
++    attachedWindow.removeEventListener('pageshow', onPageShow);
++    attachedWindow.removeEventListener('storage', onStorage);
 +    attachedWindow = null;
 +  };
 +
 +  const syncWindowListeners = (): void => {
-+    if (pendingByProject.size === 0) {
++    if (pendingByProject.size === 0 && !hasBlockedLock()) {
 +      detachWindowListeners();
 +      return;
 +    }
@@ -1053,12 +1369,13 @@ index 1010ea2..cdea5c4 100644
 +    if (attachedWindow === win) return;
 +    detachWindowListeners();
 +    win.addEventListener('beforeunload', onBeforeUnload);
-+    win.addEventListener('focus', onRetryFailed);
-+    win.addEventListener('storage', onRetryFailed);
++    win.addEventListener('focus', onFocus);
++    win.addEventListener('pageshow', onPageShow);
++    win.addEventListener('storage', onStorage);
 +    attachedWindow = win;
 +  };
 +
-+  const flushProject = (projectId: string): boolean => {
++  const flushProject = (projectId: string, autoRetry = false): boolean => {
 +    const entry = pendingByProject.get(projectId);
 +    if (!entry) return true;
 +    if (entry.timer !== null) {
@@ -1066,6 +1383,18 @@ index 1010ea2..cdea5c4 100644
 +      entry.timer = null;
 +    }
 +    if (!canWrite(projectId)) return false;
++    if (autoRetry && entry.hasExpectedRawOnRetry && !holdsLock(projectId)) {
++      const currentRaw = readRawString(projectId);
++      if (currentRaw !== entry.expectedRawOnRetry) {
++        entry.failed = true;
++        if (!entry.conflictWarned) {
++          entry.conflictWarned = true;
++          (entry.onStorageError ?? defaultStorageError)();
++        }
++        syncWindowListeners();
++        return false;
++      }
++    }
 +    try {
 +      const draft = buildDraftFromEntry(entry);
 +      writeDraftToStorage(draft);
@@ -1075,6 +1404,10 @@ index 1010ea2..cdea5c4 100644
 +      return true;
 +    } catch {
 +      entry.failed = true;
++      if (!holdsLock(projectId) && !entry.hasExpectedRawOnRetry) {
++        entry.hasExpectedRawOnRetry = true;
++        entry.expectedRawOnRetry = readRawString(projectId);
++      }
 +      if (!entry.storageWarned) {
 +        entry.storageWarned = true;
 +        (entry.onStorageError ?? defaultStorageError)();
@@ -1086,8 +1419,8 @@ index 1010ea2..cdea5c4 100644
 +
 +  const flushAllPending = (): boolean => {
 +    let ok = true;
-+    for (const projectId of [...pendingByProject.keys()]) {
-+      if (!flushProject(projectId)) ok = false;
++    for (const [projectId, entry] of [...pendingByProject.entries()]) {
++      if (!flushProject(projectId, entry.failed)) ok = false;
 +    }
 +    return ok;
 +  };
@@ -1095,7 +1428,7 @@ index 1010ea2..cdea5c4 100644
 +  const flushFailedPending = (): boolean => {
 +    let ok = true;
 +    for (const [projectId, entry] of [...pendingByProject.entries()]) {
-+      if (entry.failed && !flushProject(projectId)) ok = false;
++      if (entry.failed && !flushProject(projectId, true)) ok = false;
 +    }
 +    return ok;
 +  };
@@ -1117,6 +1450,9 @@ index 1010ea2..cdea5c4 100644
 +      timer: null,
 +      failed: false,
 +      storageWarned: prev?.storageWarned ?? false,
++      hasExpectedRawOnRetry: false,
++      expectedRawOnRetry: null,
++      conflictWarned: false,
 +    };
 +    pendingByProject.set(input.projectId, entry);
 +    syncWindowListeners();
@@ -1131,7 +1467,7 @@ index 1010ea2..cdea5c4 100644
 +    const entry = pendingByProject.get(projectId);
 +    if (!entry) return true;
 +    entry.onSaved = onSaved;
-+    return flushProject(projectId);
++    return flushProject(projectId, entry.failed);
 +  };
 +
 +  const detachProjectMount = (projectId: string, onSaved?: (savedAt: number) => void): boolean => {
@@ -1144,13 +1480,13 @@ index 1010ea2..cdea5c4 100644
 +    if (!onSaved || entry.onSaved === onSaved) {
 +      entry.onSaved = undefined;
 +    }
-+    return flushProject(projectId);
++    return flushProject(projectId, entry.failed);
 +  };
 +
 +  const loadProjectDraft = (id: string): StudioDraft | null => {
 +    const pending = pendingByProject.get(id);
 +    if (pending) {
-+      if (!flushProject(id)) {
++      if (!flushProject(id, pending.failed)) {
 +        const draft = buildDraftFromEntry(pending);
 +        if (!hasTimelineContent(draft.comp) && !draft.context?.outputs?.inactive.length) return null;
 +        return draft;
@@ -1187,6 +1523,10 @@ index 1010ea2..cdea5c4 100644
 +    detachWindowListeners();
 +    for (const entry of lockEntries.values()) {
 +      entry.disposed = true;
++      if (entry.retryTimer !== null) {
++        cancelTimer(entry.retryTimer);
++        entry.retryTimer = null;
++      }
 +      entry.listeners.clear();
 +      entry.release?.();
 +      entry.release = null;
@@ -1280,7 +1620,7 @@ index 1010ea2..cdea5c4 100644
  }
  
  /* ============================ Project layer ============================ */
-@@ -144,21 +586,23 @@ export function listProjects(): ProjectMeta[] {
+@@ -144,21 +733,23 @@ export function listProjects(): ProjectMeta[] {
  }
  
  /** New project: write an empty-shell draft first (otherwise an unsaved new project vanishes from the list). */
@@ -1307,7 +1647,7 @@ index 1010ea2..cdea5c4 100644
    const d = rawDraft(id);
    if (!d) return;
    try {
-@@ -173,12 +617,13 @@ export function saveCoverThumb(id: string, thumb: string | null) {
+@@ -173,12 +764,13 @@ export function saveCoverThumb(id: string, thumb: string | null) {
  }
  
  export function renameProject(id: string, title: string) {
@@ -1322,7 +1662,7 @@ index 1010ea2..cdea5c4 100644
    }
  }
  
-@@ -340,49 +785,32 @@ export function useDraftAutosave(
+@@ -340,49 +932,32 @@ export function useDraftAutosave(
    contextOf?: () => StudioDraft['context'],
    contextRevision?: unknown,
  ) {
