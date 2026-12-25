@@ -166,6 +166,8 @@ const frFR = {
     cliSkills: "Compétences de l’agent",
     macApp: "App Mac.",
     ownBuild: "Notre propre version, avec des mods.",
+    ownBuildPointer:
+      "Notre propre version, avec des mods. Le pointeur du clip a été dessiné après coup et suit les mouvements de la vraie souris.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
       "Les mods permettent d’ajouter des fonctionnalités ou de modifier l’apparence et le fonctionnement de l’application.",

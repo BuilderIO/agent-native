@@ -165,6 +165,8 @@ const enUS = {
     cliSkills: "Agent Skills",
     macApp: "Mac app.",
     ownBuild: "Our own build with mods in it.",
+    ownBuildPointer:
+      "Our own build with mods in it. The pointer in the clip was drawn in and follows the real mouse.",
     fullComparison: "Read the full comparison",
     modsIntro:
       "Mods let you add features or change how the app looks and works.",

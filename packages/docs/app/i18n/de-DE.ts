@@ -163,6 +163,8 @@ const deDE = {
     cliSkills: "Agenten-Skills",
     macApp: "Mac-App.",
     ownBuild: "Unser eigener Build mit Mods.",
+    ownBuildPointer:
+      "Unser eigener Build mit Mods. Der Mauszeiger im Clip wurde nachträglich eingezeichnet und folgt der echten Maus.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:
       "Mit Mods kannst du Funktionen hinzufügen oder das Aussehen und Verhalten der App ändern.",

@@ -155,6 +155,8 @@ const jaJP = {
     cliSkills: "エージェントスキル",
     macApp: "Mac版アプリ。",
     ownBuild: "MODを加えた独自ビルドです。",
+    ownBuildPointer:
+      "MODを加えた独自ビルドです。クリップ内のポインターは後から描き加えたもので、実際のマウスの動きに沿っています。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
       "Mod を使うと、機能を追加したり、アプリの見た目や動作を変えたりできます。",
