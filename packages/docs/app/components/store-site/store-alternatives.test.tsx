@@ -6,7 +6,11 @@ import { assert, expect, it } from "vitest";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
-import { DOCS_LOCALES } from "../docs-locale";
+import {
+  DOCS_LOCALES,
+  sitePathForLocale,
+  type DocsLocale,
+} from "../docs-locale";
 import { alternativesGuide, withoutPictures } from "./guides";
 import { excalidrawPlan } from "./guides/clips";
 import { guideData } from "./guides/comparisons";
@@ -760,6 +764,74 @@ it.each(["capcut", "google-photos"])(
     ).toHaveLength(3);
   },
 );
+
+it("keeps the CapCut and Shotcut speed grades together with the explanation in HTML and Markdown", async () => {
+  const pages = buildAlternativesPages(undefined);
+  const renderGuide = async (locale: DocsLocale) => {
+    const path = sitePathForLocale("/apps/alternatives/capcut/", locale);
+    const page = await loader({
+      request: new Request(siteUrl + path),
+      params: { slug: "capcut", locale },
+    });
+    if (!("title" in page)) throw new Error(path);
+    const messages = await loadDocsMessages(locale);
+    assert(messages);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={locale}
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const markdown = pages.find((entry) => entry.path === path)?.markdown;
+    assert(markdown);
+    const headers = decodeHtml(
+      html.match(/<thead>[\s\S]*?<\/thead>/)?.at(0) ?? "",
+    ).replace(/<[^>]+>/g, " ");
+    expect(headers).toContain(messages.col.features);
+    return { html, markdown, headers, performance: messages.col.performance };
+  };
+  const hub = await loader({
+    params: {},
+    request: new Request(siteUrl + "/apps/alternatives/"),
+  });
+  if (!("title" in hub)) throw new Error("Missing comparisons");
+  const cards = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={hub} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(cards).toContain("/apps/alternatives/capcut/");
+  expect(cards).not.toMatch(
+    /We timed opening|4\.94 seconds in Shotcut|CapCut · Performance/,
+  );
+  const en = await renderGuide("en-US");
+  expect(en.headers).toContain("Performance");
+  expect(en.markdown).toContain("Performance · A");
+  expect(en.markdown).toContain("Performance · D");
+  expect(en.markdown).toContain("Shotcut includes the “Opening” message");
+  const introduction = en.html
+    .slice(en.html.indexOf("</table>"), en.html.indexOf('id="interface"'))
+    .replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, "");
+  for (const text of [introduction, en.markdown])
+    expect(text).toContain("B for CapCut and C for Shotcut");
+  for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
+    const { html, markdown, headers, performance } = await renderGuide(locale);
+    expect(headers).not.toContain(performance);
+    expect(markdown).not.toContain("## Grades");
+    expect(markdown).not.toContain(performance + " ·");
+    for (const text of [html, markdown])
+      expect(text).not.toMatch(
+        /#performance|id="performance"|We timed opening|4\.94 s|43\.23|Performance · A/,
+      );
+  }
+});
 
 it("keeps English editorial perspectives out of localized comparison guides", () => {
   const pages = buildAlternativesPages(undefined);

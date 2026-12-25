@@ -421,6 +421,16 @@ const messages = {
           "按 Command-I 開啟聊天。選取程式碼後按 Command-L，即可附加到聊天中。按 Command-E 可在編輯器和 Agents 視窗之間切換。畫面中的專案是虛構的。",
         alt: "編輯器採用精簡的深色配置，開啟了名為 tide-clock 的虛構專案。左側是檔案清單，中間是 tide.ts，右側是空白聊天。",
       },
+      "vscode-code-move": {
+        intro:
+          "移到另一個檔案的程式碼看起來像一大段刪除和一大段新增。看著它滑到新位置，然後查看剩下的部分。",
+        requires:
+          "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
+        task: "審查在檔案之間移動的程式碼",
+        workflow:
+          "開啟包含多個檔案的差異，然後按 Option-F7。移動的程式碼行會在兩個檔案中各摺疊成一列。點按檔案名稱可跳到另一端。同時經過修改的行保持可見。",
+        alt: "VS Code 中的一個比較，其中一個類別移到了獨立的檔案。程式碼區塊從舊檔案滑到新檔案，並摺疊成一列，標明它來自哪裡。接著這些行恢復顯示。",
+      },
       "vscode-canvas": {
         requires:
           "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
@@ -633,6 +643,7 @@ const messages = {
       "jspaint-mirror-brush": "鏡像畫筆",
       "jspaint-tile-preview": "平鋪預覽",
       "deckcraft-estimate-pacing": "估算講解時間",
+      "vscode-code-move": "觀看程式碼移動",
       "vscode-canvas": "畫布",
       "deckcraft-flag-overflow": "標記溢出",
       "wordcraft-find-repeats": "查找重復段落",
@@ -738,6 +749,7 @@ const messages = {
         "在繪制中心圖塊的同時，在實時 3x3 網格中預覽無縫圖案。",
       "deckcraft-estimate-pacing":
         "找出備忘稿朗讀時間超過投影片預定時長的頁面。",
+      "vscode-code-move": "觀看程式碼移到新檔案的過程，然後查看剩下的部分。",
       "vscode-canvas":
         "在卡片上編輯已開啟的檔案，透過連線查看檔案間的匯入關係。",
       "deckcraft-flag-overflow": "跳轉到自動調整後文字仍超出邊框的文字框。",
