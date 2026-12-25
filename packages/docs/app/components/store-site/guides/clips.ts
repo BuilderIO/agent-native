@@ -153,7 +153,7 @@ export const codeServerFold: StudyClip = {
   poster: "/store-preview/apps/code-server-fold-clip.webp?v=22b7e57942",
   width: 1280,
   height: 800,
-  alt: "A TypeScript file open in VS Code (OSS). Moving to the plan function on line 6 and folding it collapses the function body on line 7, then unfolding restores line 7 and returns the cursor to line 1.",
+  alt: "A TypeScript file open in VS Code (OSS). Moving to the plan function on line 6 and folding it collapses the function body on line 7. Unfolding restores line 7, then the cursor returns to line 1.",
 };
 
 export const wordcraftItalic: StudyClip = {

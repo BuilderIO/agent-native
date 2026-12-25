@@ -247,7 +247,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/openslide-loop-slides-result.webp?v=cb14de601e",
-      alt: "Open Slide with a made-up Product Launch Brief deck. Opening the Present menu and turning on Loop slides reveals Loop from (Slide 1) and Advance every (5 sec), then turning it off closes the menu.",
+      alt: "Open Slide with a made-up Product Launch Brief deck. Opening the Present menu and turning on Loop slides reveals Loop from (Slide 1) and Advance every (5 sec). Turning it off hides both settings, then the menu closes.",
     },
   },
   "univer-compare-sheets": {
@@ -257,7 +257,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/univer-compare-sheets-result.webp?v=03f53e51e3",
-      alt: "Univer Sheets with made-up week 1 and week 2 stock tables. Switching to the Comparison tab shows each item’s change (Rope 14 to 21, Diff 7; Brass cleat 9 to 4, Diff -5; Deck brush 17 to 19, Diff 2), then Sheet1 comes back.",
+      alt: "Univer Sheets with a made-up stock table on Sheet1. Switching to the Comparison tab shows the three items whose case counts differ on Sheet2 (Rope 14 to 21, Difference 7; Brass cleat 9 to 4, Difference -5; Deck brush 17 to 19, Difference 2), then Sheet1 comes back.",
     },
   },
   "univer-formula-auditor": {
