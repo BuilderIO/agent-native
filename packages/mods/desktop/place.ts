@@ -246,6 +246,11 @@ function blocksOf(
   const from = before.split("\n");
   const to = after.split("\n");
   const outside = outerLines(path, before);
+  // An unindented statement inside a function is still part of that function.
+  // Use nesting for its boundary, but match the original bytes below.
+  const boundaries = draft
+    ? from.map((line, i) => (!outside[i] && !closes(line) ? " " + line : line))
+    : from;
   const ranges: { start: number; stop: number; at: number; end: number }[] = [];
   for (const [, a, aCount = "1", b, bCount = "1"] of edits.matchAll(
     /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/gm,
@@ -273,7 +278,7 @@ function blocksOf(
         (partsOf(from.slice(start, stop)) &&
           (at === end || partsOf(to.slice(at, end)))));
     if (!alone) {
-      const block = blockAround(from, start, stop);
+      const block = blockAround(boundaries, start, stop);
       if (!block || !outside[block.start]) return;
       at -= start - block.start;
       end += block.stop - stop;
