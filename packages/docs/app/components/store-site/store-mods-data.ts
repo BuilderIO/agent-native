@@ -400,6 +400,36 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up table in Univer Sheets with items and monthly columns. Right-clicking the selection and choosing Unpivot columns opens a preview, and Create sheet adds Unpivoted Sheet1 with 12 rows of Item, Date and Value. Then the new sheet is removed and the original table is unchanged.",
     },
   },
+  "code-server-ask-selection": {
+    src: "/store-preview/mods/code-server-ask-selection.mp4?v=584101a6ed",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/code-server-ask-selection-result.webp?v=2a15226077",
+      alt: "A made-up TypeScript file open in VS Code (OSS). Lines 16 to 18 are selected and Ask about selected code is run from the Command Palette. The status bar says the selection is copied and ready to paste in chat, then the selection is cleared.",
+    },
+  },
+  "code-server-modern-workbench": {
+    src: "/store-preview/mods/code-server-modern-workbench.mp4?v=0248b91b3b",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/code-server-modern-workbench-result.webp?v=8585bd00f7",
+      alt: "A made-up TypeScript file open in VS Code (OSS). Selecting lines 24 to 27 and pressing Ctrl+K opens a question box labeled @welcome.ts:24-27 above the highlighted function, then Escape closes it.",
+    },
+  },
+  "code-server-vertical-tabs": {
+    src: "/store-preview/mods/code-server-vertical-tabs.mp4?v=1a3735ecd8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/code-server-vertical-tabs-result.webp?v=be5a12baf1",
+      alt: "Five made-up TypeScript files open in VS Code (OSS). Typing .test in the Tabs sidebar narrows the list to cart.test.ts and tax.test.ts. With the filter cleared, clicking cart.test.ts opens that file, then the file explorer comes back.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

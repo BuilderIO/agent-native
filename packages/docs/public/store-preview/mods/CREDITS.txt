@@ -602,3 +602,18 @@ openslide-speaker-notes.mp4
 openslide-speaker-notes-result.webp
 openslide-speaker-notes-result-800.webp
   Recorded in OpenSlide 2.6.0 (MIT), Agent-Native web edition, with our Rehearse slide timing mod, using the built-in Product Launch Brief starter deck. We trimmed pauses and added the pointer.
+
+code-server-ask-selection.mp4
+code-server-ask-selection-result.webp
+code-server-ask-selection-result-800.webp
+  Recorded in code-server 4.150.0 (MIT) with our Ask about selected code mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.
+
+code-server-modern-workbench.mp4
+code-server-modern-workbench-result.webp
+code-server-modern-workbench-result-800.webp
+  Recorded in code-server 4.150.0 (MIT) with our Modern Workbench mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.
+
+code-server-vertical-tabs.mp4
+code-server-vertical-tabs-result.webp
+code-server-vertical-tabs-result-800.webp
+  Recorded in code-server 4.150.0 (MIT) with our Vertical Tabs mod, using made-up TypeScript sample files. We trimmed pauses and added the pointer.
