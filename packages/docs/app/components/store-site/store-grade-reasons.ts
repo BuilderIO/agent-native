@@ -6,6 +6,7 @@ export type GradeReason = {
   status:
     | "Not tested"
     | "Not graded"
+    | "Not compared"
     | "Can't test yet"
     | "Doesn't apply"
     | "Too few reports"
