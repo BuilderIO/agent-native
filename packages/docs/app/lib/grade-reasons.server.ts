@@ -366,8 +366,8 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We haven’t checked how videos and captions exported from Concat look in CapCut.",
-        status: "Not tested",
+          "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -2775,8 +2775,8 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We haven’t checked how videos and captions exported from Concat look in CapCut.",
-        status: "Not tested",
+          "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
