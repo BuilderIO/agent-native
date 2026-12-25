@@ -124,12 +124,6 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: [
-        {
-          text: "StackEdit’s diagram extension",
-          href: "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/extensions/mermaidExtension.js",
-        },
-      ],
     },
     {
       kind: "story",
@@ -140,16 +134,6 @@ export const stackedit: AppGuide = {
           text: [
             "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text. In one of our files an error message appeared where a formula belonged. One user also reported that a shortcut defined in one equation didn’t work in the next.",
           ],
-        },
-      ],
-      credit: [
-        {
-          text: "StackEdit’s math extension",
-          href: "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/extensions/katexExtension.js#L9-L23",
-        },
-        {
-          text: "How shortcuts in formulas work",
-          href: "https://github.com/benweet/stackedit/issues/1371",
         },
       ],
     },
@@ -164,12 +148,6 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: [
-        {
-          text: "StackEdit’s sync menu",
-          href: "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/components/menus/SyncMenu.vue",
-        },
-      ],
     },
     {
       kind: "story",
@@ -180,12 +158,6 @@ export const stackedit: AppGuide = {
           text: [
             "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, exactly where two of our exported files ended. Check the last paragraph against the original before replacing it.\n\nStackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers.",
           ],
-        },
-      ],
-      credit: [
-        {
-          text: "The limit in StackEdit’s code",
-          href: "https://github.com/benweet/stackedit/blob/6dce2a5e36b755a0c244522b48a06c91a2df0f59/src/data/constants.js#L25",
         },
       ],
     },

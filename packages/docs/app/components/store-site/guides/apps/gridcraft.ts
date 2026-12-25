@@ -364,6 +364,12 @@ export const gridcraft: AppGuide = {
       "https://github.com/storytold/gridcraft/issues/2074",
     ],
     [
+      "Can I print a spreadsheet in GridCraft?",
+      "**Print depends on the edition.** When we pressed Print in Agent-Native Desktop, nothing happened. The same web edition opened the print window in Chrome.",
+      "Our print test",
+      "#scoring",
+    ],
+    [
       "Can two people use the same GridCraft file?",
       "**Only by taking turns.** GridCraft doesn’t lock a file on a shared drive, so the last person to save can wipe out someone else’s changes. Agree who has it open, or keep it in Excel.",
       "The report on shared files",
@@ -380,7 +386,7 @@ export const gridcraft: AppGuide = {
     {
       name: "GridCraft",
       love: "**It handles everyday spreadsheets.** One reviewer opened a workbook with formulas but no saved results and saw GridCraft calculate them correctly.",
-      miss: "**Finding fonts and printing can be tricky.** One person saw only a few installed fonts. Another couldn’t find a way to print, though GridCraft’s documentation lists printing and PDF export. When we pressed Print in Agent-Native Desktop, nothing happened. The same web edition opened the print window in Chrome.",
+      miss: "**Finding fonts and printing can be tricky.** One person saw only a few installed fonts. Another couldn’t find a way to print, though GridCraft’s documentation lists printing and PDF export.",
       quotes: [
         {
           text: "I used gridcraft and it worked incredibly well for my needs.",

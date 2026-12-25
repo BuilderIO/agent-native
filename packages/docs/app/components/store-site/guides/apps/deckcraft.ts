@@ -91,7 +91,7 @@ export const deckcraft: AppGuide = {
   takeaway:
     "**Choose DeckCraft if you write your own talks** and can rehearse on the computer you’ll use. For a company typeface, use the desktop app with the font installed.\n\n**Keep PowerPoint for video, complex animations or charts a colleague needs to update.** A rehearsal can tell you whether the video plays. It won’t tell you whether the spreadsheet behind a chart is still there.",
   feedback:
-    "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks.",
+    "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks. GitHub issue quotes (#1595, #2377) sit outside the user-report count (3/0/0). Wave 8 reports come separately.",
   method: [
     [
       "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",

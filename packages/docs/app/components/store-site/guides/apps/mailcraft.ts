@@ -42,7 +42,7 @@ export const mailcraft: AppGuide = {
   ],
   originalLead: "/store-preview/interfaces/notesui-outlook.webp",
   headline: "Does MailCraft feel like Outlook?",
-  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** You can read a message while keeping the rest of the inbox in sight.",
+  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** In their desktop picture, you can read a message while keeping the rest of the inbox in sight.",
   result:
     "MailCraft is free. MailCraft for Business adds paid deployment, support and features for organizations. You keep your address and your mail provider, so any charges for your mailbox continue.",
   snag: "The Agent-Native version opens a sample mailbox. To use your own account, download the desktop app from MailCraft.",
@@ -89,7 +89,7 @@ export const mailcraft: AppGuide = {
   takeaway:
     "**Try MailCraft if you miss classic Outlook or want a desktop mail app on Linux.** In MailCraft’s desktop app, start with one account and send yourself a message. If you use Microsoft 365, answer a meeting invitation too. Keep Outlook installed while you check that your account works.\n\n**Stay with Outlook if you depend on Quick Steps or your employer won’t approve another mail app.**",
   feedback:
-    "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. Our information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. We removed Outlook’s Features grade because we couldn’t confirm enough of its features to give a fair grade. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it.",
+    "We used MailCraft’s documentation, release notes and list of known gaps, along with reports from people who use it. In the Agent-Native version, 0.17.1, we chose the .pst import command. MailCraft said the browser couldn’t import the file. We didn’t select a file or connect an account. Our information about the desktop app comes from MailCraft’s documentation. We used Microsoft pages recorded by December 21, 2026, for Outlook. We removed Outlook’s Features grade because we couldn’t confirm enough of its features to give a fair grade. Reports in MailCraft’s own problem tracker don’t count toward a grade, because people go there when something breaks. MailCraft’s makers are independent of us, but we made the two mods for it. GitHub issue quotes (#2902, #2874) sit outside the user-report count (1/0/0). Wave 8 reports come separately.",
   original: "outlook",
   questions: [
     [
