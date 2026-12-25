@@ -247,7 +247,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/univer-formula-auditor-result.webp?v=6647ec7799",
-      alt: "Univer Sheets with a made-up price list. Opening Formulas and Audit formulas opens the sidebar, and clicking cell D3 shows =B3*C3 (50) while highlighting precedent cells B3 and C3 in green, then the sidebar closes and the Start tab is opened again.",
+      alt: "Univer Sheets with a made-up price list. Opening Formulas and Audit formulas opens the sidebar, and selecting cell D3 shows =B3*C3 (50) while highlighting precedent cells B3 and C3 in green, then the sidebar closes and the Start tab is opened again.",
     },
   },
   "univer-highlight-duplicates": {

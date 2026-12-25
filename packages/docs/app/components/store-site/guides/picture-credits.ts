@@ -1297,7 +1297,7 @@ for (const file of [
   credits.set(file, {
     prefix: "Recorded signed out in ",
     maker: "Super Productivity",
-    href: "https://github.com/johannesjo/super-productivity",
+    href: "https://github.com/super-productivity/super-productivity",
     suffix:
       " (MIT, app.super-productivity.com) on a sample task list we made. We added the pointer dot.",
   });
@@ -1305,7 +1305,7 @@ for (const file of [
 for (const [id, desc] of [
   [
     "univer-formula-auditor",
-    "Formula auditor mod on a sample price sheet we made. We added the pointer and trimmed pauses between clicks.",
+    "Audit formulas mod on a sample price sheet we made. We added the pointer and trimmed pauses between clicks.",
   ],
   [
     "univer-quick-pivot",

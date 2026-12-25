@@ -506,7 +506,7 @@ univer-keep-latest-result-800.webp
 univer-formula-auditor.mp4
 univer-formula-auditor-result.webp
 univer-formula-auditor-result-800.webp
-  Recorded in Univer Sheets (Apache-2.0) with our Formula auditor mod on a sample price sheet we made. We added the pointer and trimmed pauses between clicks.
+  Recorded in Univer Sheets (Apache-2.0) with our Audit formulas mod on a sample price sheet we made. We added the pointer and trimmed pauses between clicks.
 
 univer-quick-pivot.mp4
 univer-quick-pivot-result.webp
