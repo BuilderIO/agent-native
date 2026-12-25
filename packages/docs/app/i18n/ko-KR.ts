@@ -741,7 +741,7 @@ const koKR = {
       "mermaid-rename-node":
         "노드 ID를 바꾸기 전에 변경될 모든 줄을 확인하세요.",
       "mermaid-number-edges":
-        "순서도에서 번호가 붙은 화살표를 클릭해 해당 코드 줄로 이동하세요.",
+        "순서도에서 화살표 옆의 번호를 클릭해 해당 코드 줄로 이동하세요.",
       "plannotator-check-overlaps":
         "피드백을 보내기 전에 같은 단어를 건드리는 수정 사이를 오갑니다.",
       "plannotator-check-anchors":
@@ -1087,7 +1087,7 @@ const koKR = {
       "openclaw-prompt-preflight":
         "프롬프트를 보내기 전에 위험한 명령에 대한 경고를 확인하세요.",
       "openclaw-session-brief-export":
-        "첫 요청과 최근 답변을 수정할 수 있는 인계 메모로 복사하세요.",
+        "첫 요청과 최신 메시지의 일부를 수정할 수 있는 인계 메모로 복사하세요.",
       "opencode-diff-bookmarks":
         "나중에 다시 볼 diff 조각을 고정하고 워크스페이스 전체에서 검토한 파일을 추적하세요.",
       "zed-agent-tasks":

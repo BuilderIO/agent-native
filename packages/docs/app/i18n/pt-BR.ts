@@ -754,7 +754,7 @@ const ptBR = {
       "mermaid-rename-node":
         "Veja todas as linhas afetadas antes de alterar o ID de um nó.",
       "mermaid-number-edges":
-        "Clique em uma seta numerada do fluxograma para ir à linha de código dela.",
+        "Clique no número ao lado de uma seta do fluxograma para ir à linha de código dela.",
       "plannotator-check-overlaps":
         "Alterne entre edições que afetam as mesmas palavras antes de enviar o feedback.",
       "plannotator-check-anchors":
@@ -1108,7 +1108,7 @@ const ptBR = {
       "openclaw-prompt-preflight":
         "Revise os avisos sobre comandos arriscados no prompt antes de enviar.",
       "openclaw-session-brief-export":
-        "Copie seu primeiro pedido e as respostas recentes para uma nota de transição editável.",
+        "Copie trechos do seu primeiro pedido e das mensagens mais recentes para uma nota de transição editável.",
       "opencode-diff-bookmarks":
         "Fixe trechos de diff para revisitar e acompanhe os arquivos revisados em todo o seu espaço de trabalho.",
       "zed-agent-tasks":

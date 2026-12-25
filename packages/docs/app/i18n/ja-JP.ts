@@ -746,7 +746,7 @@ const jaJP = {
       "mermaid-rename-node":
         "ノード ID を変更する前に、影響するすべての行を確認できます。",
       "mermaid-number-edges":
-        "フローチャートの番号付きの矢印をクリックすると、対応するコードの行へ移動できます。",
+        "フローチャートの矢印の横にある番号をクリックすると、対応するコードの行へ移動できます。",
       "plannotator-check-overlaps":
         "フィードバックを送る前に、同じ語句に対する編集どうしを行き来できます。",
       "plannotator-check-anchors":
@@ -1092,7 +1092,7 @@ const jaJP = {
       "openclaw-prompt-preflight":
         "プロンプトを送る前に、危険なコマンドに関する警告を確認できます。",
       "openclaw-session-brief-export":
-        "最初の依頼と最近の返信を、編集できる引き継ぎメモとしてコピーできます。",
+        "最初の依頼と最新のメッセージの抜粋を、編集できる引き継ぎメモとしてコピーできます。",
       "opencode-diff-bookmarks":
         "後で見返したい diff ハンクを固定し、ワークスペース全体でレビュー済みのファイルを把握できます。",
       "zed-agent-tasks":

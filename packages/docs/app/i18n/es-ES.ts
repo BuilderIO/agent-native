@@ -755,7 +755,7 @@ const esES = {
       "mermaid-rename-node":
         "Revisa todas las líneas afectadas antes de cambiar el ID de un nodo.",
       "mermaid-number-edges":
-        "Haz clic en una flecha numerada de un diagrama de flujo para ir a su línea de código.",
+        "Haz clic en el número junto a una flecha de un diagrama de flujo para ir a su línea de código.",
       "plannotator-check-overlaps":
         "Salta entre ediciones que afectan a las mismas palabras antes de enviar tus comentarios.",
       "plannotator-check-anchors":
@@ -1111,7 +1111,7 @@ const esES = {
       "openclaw-prompt-preflight":
         "Revisa los avisos sobre comandos arriesgados en tu prompt antes de enviarlo.",
       "openclaw-session-brief-export":
-        "Copia tu primera petición y las respuestas recientes en una nota de traspaso editable.",
+        "Copia fragmentos de tu primera petición y de los últimos mensajes en una nota de traspaso editable.",
       "opencode-diff-bookmarks":
         "Fija fragmentos de diff para volver a ellos y lleva la cuenta de los archivos revisados en todo tu espacio de trabajo.",
       "zed-agent-tasks":
