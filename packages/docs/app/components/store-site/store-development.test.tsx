@@ -4,6 +4,7 @@ import { afterEach, expect, it } from "vitest";
 
 import projects from "../../../scripts/store-evidence/activity/repos.json";
 import {
+  activityPeriod,
   development,
   developmentMarkdown,
   months,
@@ -138,6 +139,39 @@ it("starts each chart in the month the project began and keeps later zeros", () 
     <Development names={["MaterialCraft", "GridCraft", "Univer Sheets"]} />,
   );
   expect(view.getByText(/All line charts use the same scale/)).toBeTruthy();
+});
+
+it("names only the months a lone project has, and the shared months for several", () => {
+  const lone = "October to November 2026";
+  const names = ["Microsoft Excel", "GridCraft"];
+  const view = render(<Development names={names} />);
+  expect(
+    view.getByText(`Changes to its public code per month, ${lone}.`),
+  ).toBeTruthy();
+  // A chart of its own fills the width.
+  const points = () =>
+    view
+      .getAllByRole("img")
+      .at(0)
+      ?.querySelector("polyline")
+      ?.getAttribute("points");
+  expect(points()).toMatch(/^2\.0,.* 198\.0,/);
+  expect(developmentMarkdown(names)).toContain(
+    `Changes to public code per month, ${lone}:`,
+  );
+
+  const several = [...names, "Univer Sheets"];
+  view.rerender(<Development names={several} />);
+  expect(
+    view.getByText(
+      `Changes to each project’s public code per month, ${activityPeriod}, all on the same scale.`,
+    ),
+  ).toBeTruthy();
+  expect(points()).not.toMatch(/^2\.0,/);
+  expect(developmentMarkdown(several)).toContain(
+    `Changes to public code per month, ${activityPeriod}:`,
+  );
+  expect(activityPeriod).toBe("June to November 2026");
 });
 
 it("draws public projects on one scale and leaves out private code", () => {

@@ -48,8 +48,9 @@ export function chartPeak(items: readonly Charted[]) {
 
 function chartNote(charts: readonly Charted[]) {
   const lines = charts.filter(hasLine).length;
-  if (charts.length === 1)
-    return lines ? text.one + activityPeriod + "." : text.month;
+  const [first] = charts;
+  if (first && charts.length === 1)
+    return lines ? text.one + first.changes.period + "." : text.month;
   if (lines === charts.length) return text.scale + activityPeriod + text.shared;
   return text.mixed + (lines > 1 ? text.lines : "");
 }
@@ -199,7 +200,11 @@ export function Development({
                   </a>
                   <Grade value={item.score} />
                 </div>
-                <ChangesLine item={item} peak={peak} />
+                <ChangesLine
+                  item={item}
+                  peak={peak}
+                  alone={charts.length === 1}
+                />
               </li>
             ))}
           </ul>

@@ -212,6 +212,7 @@ export function GradeTable({
         aria-label={t("grades.tableLabel")}
         tabIndex={0}
         className="overflow-x-auto rounded-xl border border-[var(--b-border-subtle)]"
+        style={{ background: moreColumns }}
       >
         <table
           className="my-0 w-full border-separate border-spacing-0 text-sm min-[360px]:max-[400px]:[--narrower:40px]"
@@ -287,6 +288,18 @@ export function GradeTable({
     </div>
   );
 }
+
+// A shadow at each side that has more columns. The covers scroll with the table
+// and hide the shadow where it ends.
+const cover = "var(--b-bg-page) 40%, transparent) ";
+const shade =
+  "color-mix(in srgb, var(--b-text-primary) 22%, transparent), transparent) ";
+const moreColumns = [
+  `linear-gradient(to left, ${cover}right / 48px 100% no-repeat local`,
+  `linear-gradient(to right, ${cover}left / 48px 100% no-repeat local`,
+  `linear-gradient(to left, ${shade}right / 16px 100% no-repeat scroll`,
+  `linear-gradient(to right, ${shade}left / 16px 100% no-repeat scroll`,
+].join(", ");
 
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
 // From 360px to 400px the app column and the table are 40px narrower, so the widest grades fit beside it.
