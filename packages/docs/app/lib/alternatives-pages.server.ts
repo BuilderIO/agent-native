@@ -123,6 +123,7 @@ import {
 import { localizedFeatureRows } from "./feature-rows.server";
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores, pageOrders } from "./store-report.server";
+import { loadGuideI18n } from "./guides-i18n.server";
 
 export { guideScore };
 
@@ -350,6 +351,11 @@ export function buildAlternativesPages(
       ];
       const coverage = gradeCoverage(products);
       const slug = locale === "en-US" ? guide?.slug : undefined;
+      // Stage 2 loader (PR 0: load-only, keyed by guide slug; markdown unchanged).
+      const i18nBundle = guide
+        ? loadGuideI18n(locale, "comparison", guide.slug)
+        : null;
+      void i18nBundle;
       const method = guideData(slug)?.method ?? report?.originalScores.standard;
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;

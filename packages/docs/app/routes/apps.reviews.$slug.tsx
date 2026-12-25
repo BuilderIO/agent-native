@@ -11,6 +11,8 @@ import { searchTitles } from "../components/store-site/search-titles";
 import { StoreReview } from "../components/store-site/store-review";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { socialCard } from "../lib/social-card.server";
+import type { DocsLocale } from "../components/docs-locale";
+import { loadGuideI18n } from "../lib/guides-i18n.server";
 import { reviewReport } from "../lib/store-review.server";
 import {
   DEFAULT_SOCIAL_IMAGE,
@@ -26,6 +28,13 @@ export function loader({
   const review = reviewFor(params.slug);
   if (!review || !storeRequestEnabled(request))
     return data(null, { status: 404 });
+  // Stage 2 loader (PR 0: load-only; this route has no locale segment yet).
+  const i18nBundle = loadGuideI18n(
+    (params.locale as DocsLocale | undefined) ?? "en-US",
+    "review",
+    params.slug,
+  );
+  void i18nBundle;
   return { ...reviewReport(review), card: socialCard(review.path) };
 }
 
