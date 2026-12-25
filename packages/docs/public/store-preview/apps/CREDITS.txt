@@ -2550,4 +2550,4 @@ Resized only. Some dates are made up.
   /store-preview/apps/immich-3.webp
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
   https://www.loc.gov/item/2011630340/
-  A link to every photo is in immich-photo-credits.txt.
+  Credits for all 30 photos are in immich-photo-credits.txt.

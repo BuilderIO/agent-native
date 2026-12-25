@@ -21,11 +21,10 @@ export const reviewCardPictures: Partial<Record<string, CardPicture>> = {
     height: 920,
   },
   immich: {
-    src: "/store-preview/guides/immich/phone-backup-immich.webp",
-    width: 1929,
-    height: 1430,
-    alt: "Three of Immich’s phone screens: the photo timeline, one photo and the backup page",
-    note: { text: "Picture: Immich", href: "https://immich.app/" },
+    src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+    width: 2880,
+    height: 1800,
+    alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
   },
   "open-webui": {
     src: "/store-preview/apps/open-webui.webp",

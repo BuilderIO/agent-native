@@ -26,7 +26,26 @@ export const immich: AppGuide = {
       "**Editing is limited.** The web editor has crop, rotate and flip controls. Google Photos also lets you adjust light and color.",
     ],
   },
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/apps/immich.webp?v=fa76fa589052",
+      width: 2880,
+      height: 1800,
+      alt: "Immich with landscape photos grouped by day, and albums, favorites and the archive in the sidebar",
+    },
+    {
+      src: "/store-preview/apps/immich-2.webp?v=4cdb1fadf4fc",
+      width: 2880,
+      height: 1800,
+      alt: "A Travel highlights album in Immich with lighthouse and desert photos grouped by day",
+    },
+    {
+      src: "/store-preview/apps/immich-3.webp?v=ceb7399d2be9",
+      width: 2880,
+      height: 1800,
+      alt: "A lighthouse on a wooded headland open in Immich’s photo viewer",
+    },
+  ],
   headline: "What do you need to run Immich?",
   body: "**The full version of Immich runs on a server you manage.** The Agent-Native version is for browsing copies of your pictures on one Linux computer.",
   result:
@@ -46,7 +65,7 @@ export const immich: AppGuide = {
   takeaway:
     "**Choose Immich if you have a big library, a computer to run it on and a plan for backups.** Stay with Google Photos if you never want to think about any of that. Running both for a few months is a sensible way to find out.",
   feedback:
-    "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich.",
+    "This review draws on Immich’s guides, release notes and user reports. The phone, face and shared album pictures come from Immich. We took the three pictures at the top on our own test server.",
   method: [
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Photos.",
@@ -54,6 +73,15 @@ export const immich: AppGuide = {
     [
       "Google Photos is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
     ],
+  ],
+  credits: [
+    {
+      text: "Immich pictures: These show the full Immich 4.0.1 server, which we set up for testing with a sample library. The dates beside the photos (“Sun, Sep 20”, “Sun, Sep 6”) and the end of the album’s date range (“Sep 20, 2026”) are made up. “Not backed up” and the storage numbers are what Immich shows for this test server.",
+    },
+    {
+      text: "Immich pictures: Full photo list",
+      href: "/store-preview/apps/immich-photo-credits.txt",
+    },
   ],
   original: "google-photos",
   studies: {},
