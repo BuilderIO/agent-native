@@ -223,8 +223,8 @@ it("says what a Development grade measures under the ranking", () => {
   expect(line("RustyFiles")).toContain("New");
   expect(line("MaterialCraft")).toContain("New");
   expect(line("Helio")).toContain("No dated releases");
-  // oracle-change: OpenCode now has 59 reports and a grade. Vikunja has 24 and no stored reason.
-  expect(line("OpenCode")).toContain("C56.8");
+  // oracle-change: OpenCode now has 58 reports and a grade. Vikunja has 24 and no stored reason.
+  expect(line("OpenCode")).toContain("C57.8");
   expect(line("Vikunja")).toContain("Too few reports");
   expect(line("Vikunja")).not.toContain("Not graded");
 });
@@ -587,7 +587,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     reports: 82,
   });
   expect(rows.filter((r) => r.feedback !== null).map((r) => r.app)).toEqual(
-    // oracle-change: OpenCode has a grade again with 59 reports.
+    // oracle-change: OpenCode has a grade again with 58 reports.
     expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
   );
   // oracle-change: Brave and Zen now share the three-browser test, even on the Arc page.

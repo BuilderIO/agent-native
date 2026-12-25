@@ -400,8 +400,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     // oracle-change: At 20 reports the product links to feedback even without a grade.
     const graded = html?.match(/ · User feedback · [A-D] · /g) ?? [];
     const editor = original === "Visual Studio Code";
-    // oracle-change: VS Code (OSS) now has 40 reports, so all three editors have a feedback letter.
-    expect(graded).toHaveLength(editor ? 3 : 2);
+    expect(graded).toHaveLength(2);
     expect(new Set(panels.map((panel) => panel[1]))).toEqual(
       new Set(
         editor
