@@ -563,11 +563,6 @@ figcraft-merge-shades-result.webp
 figcraft-merge-shades-result-800.webp
   Recorded in a local FigCraft web build (MIT or Apache-2.0) with our Merge shades mod. We drew the sample rectangles, trimmed pauses, and added the pointer.
 
-filmcraft-copy-chapters.mp4
-filmcraft-copy-chapters-result.webp
-filmcraft-copy-chapters-result-800.webp
-  Recorded in FilmCraft 0.21.0 (MIT or Apache-2.0), Agent-Native web edition, with our Copy chapters mod, using the built-in Demo Project. We trimmed pauses and added the pointer.
-
 openpencil-merge-shades.mp4
 openpencil-merge-shades-result.webp
 openpencil-merge-shades-result-800.webp
