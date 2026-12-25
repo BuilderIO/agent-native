@@ -407,7 +407,7 @@ new file mode 100644
 +    job.apply(&mut s, &crop.image).unwrap();
 +    assert_eq!(s.documents()[other].doc.layers.len(), other_layers);
 +    let (next, _) = Pending::start(&s, "").unwrap().unwrap();
-+    s.active_mut().unwrap().doc.selection = None;
++    s.edit("Deselect", |d, _| { d.selection = None; Ok(()) }).unwrap();
 +    assert!(!next.current(&s));
 +    s.set_active(other);
 +    let (closed, _) = Pending::start(&s, "").unwrap().unwrap();
