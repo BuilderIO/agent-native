@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
 import type { Compatibility, Credit } from "./guides/types";
+import { BesideTable } from "./store-beside-table";
 import { directory, feedbackMeaning } from "./store-community-data";
 import { editorPrice } from "./store-comparison-sources";
 import { storeApps } from "./store-content";
@@ -390,10 +391,8 @@ export function FileCompatibility({
   body,
   evidence,
 }: Omit<Compatibility, "samples">) {
-  return (
-    <section id="file-compatibility" className={"grid gap-4 " + section}>
-      <h2 className={heading}>{title}</h2>
-      {table && <FileTable {...table} />}
+  const text = (
+    <>
       {(body ? body.split("\n\n") : []).map((paragraph) => (
         <p
           key={paragraph}
@@ -408,6 +407,28 @@ export function FileCompatibility({
       >
         {evidence.label}
       </a>
+    </>
+  );
+  return (
+    <section id="file-compatibility" className={"grid gap-4 " + section}>
+      <h2 className={heading}>{title}</h2>
+      {table ? (
+        <BesideTable
+          fits={table.columns.length < 4}
+          lead={
+            table.takeaway && (
+              <p className="m-0 max-w-[72ch] text-base leading-relaxed">
+                <Highlights text={table.takeaway} />
+              </p>
+            )
+          }
+          rest={text}
+        >
+          <FileTable {...table} />
+        </BesideTable>
+      ) : (
+        text
+      )}
     </section>
   );
 }

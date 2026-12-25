@@ -150,8 +150,8 @@ const deadOnTranslatedPages = new Set([
   "extension-catalog",
   "file-compatibility",
 ]);
-const cell =
-  "flex min-h-14 items-center px-3 py-2 no-underline! hover:bg-[var(--b-bg-raised)]";
+const unlinked = "flex min-h-14 items-center px-3 py-2 ";
+const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 
@@ -432,16 +432,12 @@ function Row({
                   {grade}
                 </GradeLink>
               ) : value == null ? (
-                <span
-                  className={"flex min-h-14 items-center px-3 py-2 " + plain}
-                >
-                  {text}
-                </span>
+                <span className={unlinked + plain}>{text}</span>
               ) : !english &&
                 !item.performanceHref &&
                 deadOnTranslatedPages.has(href) &&
                 !(href === "matrix" && matrixLive) ? (
-                <span className={cell}>{grade}</span>
+                <span className={unlinked}>{grade}</span>
               ) : (
                 <a
                   href={item.performanceHref ?? "#" + href}
@@ -456,9 +452,10 @@ function Row({
         },
       )}
       {extras.map(([text, target, grade]) => {
+        // “Free” says it all. Other prices link to their details.
+        const linked = target === "#prices" ? price?.label !== "Free" : english;
         const cls =
-          cell +
-          " " +
+          (linked ? cell + " " : unlinked) +
           (grade
             ? "text-sm leading-snug font-medium whitespace-normal wrap-anywhere " +
               gradeColors[grade]
@@ -466,17 +463,15 @@ function Row({
         return (
           <td key={target} className={"p-0" + above + line}>
             {text ? (
-              !english && target === "#customization" ? (
-                <span className={cls}>{text}</span>
-              ) : (
+              linked ? (
                 <a href={target} className={cls}>
                   {text}
                 </a>
+              ) : (
+                <span className={cls}>{text}</span>
               )
             ) : (
-              <span className={"flex min-h-14 items-center px-3 py-2 " + plain}>
-                {unverified}
-              </span>
+              <span className={unlinked + plain}>{unverified}</span>
             )}
           </td>
         );

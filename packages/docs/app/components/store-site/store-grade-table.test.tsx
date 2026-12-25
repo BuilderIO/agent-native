@@ -171,16 +171,20 @@ it("colors every price by one rule, and customization beside it", () => {
     />,
   );
   const classes = (name: string) =>
-    ["#prices", "#customization"].map(
-      (href) =>
-        view
-          .getByRole("rowheader", { name })
-          .closest("tr")
-          ?.querySelector(`a[href="${href}"]`)
-          ?.className.match(/emerald|amber|rose/)?.[0],
-    );
+    [...(view.getByRole("rowheader", { name }).closest("tr")?.children ?? [])]
+      .slice(-2)
+      .map(
+        (cell) =>
+          cell.firstElementChild?.className.match(/emerald|amber|rose/)?.[0],
+      );
   expect(classes("Adobe Lightroom")).toEqual(["amber", "amber"]);
   expect(classes("LightCraft")).toEqual(["emerald", "emerald"]);
+  // oracle-change: “Free” is plain text. Other prices still lead to the price section.
+  expect(
+    [...view.container.querySelectorAll('a[href="#prices"]')].map(
+      (link) => link.closest("tr")?.querySelector("th")?.textContent,
+    ),
+  ).toEqual(["Adobe Lightroom"]);
 });
 
 it("knows when every category that counts is graded", () => {

@@ -6,6 +6,7 @@ import { storeApps } from "./store-content";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
 import { missingReason } from "./store-grade-reasons";
+import { GuideQuestion } from "./store-question-columns";
 import {
   benchmarkFields,
   borderlineNote,
@@ -34,6 +35,7 @@ export {
 // i18n-ignore: English research edition.
 const text = {
   heading: "Rankings",
+  about: "About these grades",
   untested: "Not tested",
   blocked: "Can’t test yet",
   counted: "Not graded",
@@ -117,7 +119,6 @@ export function Ranking({
   const [weights, setWeights] = useState(defaults);
   const path = useStorePath();
   const result = rankApps(rows, weights);
-  const unranked = [unrankedNote(result), ...notes].filter(Boolean).join(" ");
   const listed = <T extends RankedApp>(row: T) => {
     const icon =
       storeApps.find((app) => app.id === row.id) ?? outsideApp(row.app);
@@ -127,6 +128,15 @@ export function Ranking({
   const ranked = result.ranked.map(listed);
   const fields = rankingFields(result);
   const columns = everyColumn.filter(({ field }) => fields.includes(field));
+  const about = [
+    columns.length > 0 && ranked.length > 0
+      ? text.months + " " + notCountedText(columns.map(({ field }) => field))
+      : "",
+    ranked.some(({ compatibility }) => compatibility?.note)
+      ? text.files + " " + missingFileNote
+      : "",
+    [unrankedNote(result), ...notes].filter(Boolean).join(" "),
+  ].filter(Boolean);
   const scored = ranked.filter(({ rank }) => rank !== null);
   const compared = scored.filter((row) => row.compares);
   const missing = compared.filter((row) => row.values[1] == null).length;
@@ -307,34 +317,19 @@ export function Ranking({
           </tbody>
         </table>
       )}
-      {columns.length > 0 && ranked.length > 0 && (
-        <p
-          className={
-            rule +
-            " mt-0 mb-0 hidden py-4 text-sm leading-relaxed lg:block " +
-            muted
-          }
-        >
-          {text.months} {notCountedText(columns.map(({ field }) => field))}
-        </p>
-      )}
-      {ranked.some(({ compatibility }) => compatibility?.note) && (
-        <p
-          className={
-            rule +
-            " mt-0 mb-0 hidden py-4 text-sm leading-relaxed lg:block " +
-            muted
-          }
-        >
-          {text.files + " " + missingFileNote}
-        </p>
-      )}
-      {unranked && (
-        <p
-          className={rule + " mt-0 mb-0 pt-4 text-sm leading-relaxed " + muted}
-        >
-          {unranked}
-        </p>
+      {about.length > 0 && (
+        <GuideQuestion question={text.about}>
+          <div className="space-y-3 pb-6">
+            {about.map((line) => (
+              <p
+                key={line}
+                className={"m-0 max-w-[88ch] text-sm leading-relaxed " + muted}
+              >
+                {line}
+              </p>
+            ))}
+          </div>
+        </GuideQuestion>
       )}
     </section>
   );

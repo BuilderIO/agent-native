@@ -156,7 +156,7 @@ export function FeatureReport({
       </div>
       {intro ??
         (english && showIntro && summary && (
-          <div className="mt-3 mb-5 grid gap-3 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
+          <div className="mt-3 grid gap-3 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
             {summary.split("\n\n").map((paragraph) => (
               <p key={paragraph} className="m-0">
                 <Highlights text={paragraph} />
@@ -164,7 +164,7 @@ export function FeatureReport({
             ))}
           </div>
         ))}
-      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 pb-3">
         <ul className="m-0 flex flex-wrap gap-x-5 gap-y-2 p-0 text-sm text-[var(--b-text-secondary)]">
           {legend
             .filter((status) => rows.some((row) => row.values.includes(status)))
