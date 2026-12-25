@@ -1,0 +1,230 @@
+name: Temp Final Verify #12004 (61b80a7c)
+
+on:
+  push:
+    branches:
+      - steve8708/tmp-zz-final-verify
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: tmp-zz-final-verify
+  cancel-in-progress: true
+
+jobs:
+  final-normal-60:
+    name: Final #12004 normal 60 (s${{ matrix.shard }}/10)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    services:
+      postgres:
+        image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          POSTGRES_DB: content_migration_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d content_migration_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: steve8708/tmp-zz-final-merge
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verify exact final commit and tree
+        run: |
+          HEAD_SHA="$(git rev-parse HEAD)"
+          TREE_SHA="$(git rev-parse HEAD^{tree})"
+          MAIN_PARENT="$(git rev-parse HEAD^1)"
+          PR_PARENT="$(git rev-parse HEAD^2)"
+          echo "HEAD=$HEAD_SHA TREE=$TREE_SHA MAIN_PARENT=$MAIN_PARENT PR_PARENT=$PR_PARENT"
+          test "$HEAD_SHA" = "4f4f22ad79e0b8d946cb5e4af4924637879c15a3"
+          test "$TREE_SHA" = "8f4111dc3b41da1e39554d6e14f1683ce9e64640"
+          test "$MAIN_PARENT" = "8910916ab801341ee0a72198f477876010691ceb"
+          test "$PR_PARENT" = "61b80a7cd794df906dc1635977dd2e1d9f29ef76"
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Restore Playwright browser cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
+
+      - name: Install Playwright Chromium
+        run: |
+          pnpm exec playwright install --only-shell chromium
+          sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium
+
+      - name: Build Content and migrate
+        run: |
+          docker exec "${{ job.services.postgres.id }}" createdb -U postgres content_convergence
+          pnpm --filter content build
+          pnpm --filter content migrate:production
+        env:
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
+
+      - name: Write verification spec
+        run: |
+          mkdir -p templates/content/e2e/m5
+          printf '%s' 'Ly8gVGVtcG9yYXJ5IEdyb3VwIEIgdmVyaWZpY2F0aW9uIHNwZWMgKDYwIHJ1bnMsIGFsbCBwcm9iZXMgaW4gZXZlcnkgcnVuLCA1MTcwODE3MDkyMiBzY2hlbWEpLgppbXBvcnQgeyBhcHBlbmRGaWxlU3luYywgbWtkaXJTeW5jIH0gZnJvbSAibm9kZTpmcyI7CmltcG9ydCBwYXRoIGZyb20gIm5vZGU6cGF0aCI7CmltcG9ydCB7IGV4cGVjdCwgdGVzdCwgdHlwZSBQYWdlIH0gZnJvbSAiQHBsYXl3cmlnaHQvdGVzdCI7CmltcG9ydCB7IEFVVEhfRklMRVMgfSBmcm9tICIuLi9hdXRoLWZpbGVzIjsKaW1wb3J0IHsKICBBQ1RJVkVfRURJVE9SLAogIGNyZWF0ZVBhZ2UsCiAgZGVsZXRlRWRpdG9yVGV4dCwKICBnZXREb2N1bWVudCwKICBnb3RvRWRpdG9yLAogIE1hcmtlcnMsCiAgVGFiU2V0LAogIHR5cGVBdFBhcmFncmFwaEVuZCwKfSBmcm9tICIuLi9oZWxwZXJzIjsKaW1wb3J0IHsgZW50ZXJHYXRlQXJtIH0gZnJvbSAiLi4vbGl2ZS1ib2R5LWdhdGUiOwoKdGVzdC5kZXNjcmliZS5jb25maWd1cmUoeyByZXRyaWVzOiAwLCB0aW1lb3V0OiAyNDBfMDAwIH0pOwoKY29uc3QgUkVTVUxUX0ZJTEUgPSBwcm9jZXNzLmVudi5aWl9SRVNVTFRfRklMRSB8fCAiIjsKY29uc3QgVEFSR0VUX0xBQkVMID0gcHJvY2Vzcy5lbnYuWlpfVEFSR0VUX0xBQkVMIHx8ICJncm91cC1iLW1lcmdlIjsKY29uc3QgVEFSR0VUX1NIQSA9IHByb2Nlc3MuZW52LlpaX1RBUkdFVF9TSEEgfHwgInVua25vd24iOwoKY29uc3Qgc3RyaXBDdXJzb3IgPSAobGluZXM6IHN0cmluZ1tdKSA9PgogIGxpbmVzCiAgICAubWFwKCh0KSA9PiB0LnJlcGxhY2UoL1xuP2UyZVwrW1x3Li1dKy9nLCAiIikudHJpbSgpKQogICAgLmZpbHRlcihCb29sZWFuKTsKCmNvbnN0IHNwbGl0U2F2ZWQgPSAoY29udGVudDogc3RyaW5nIHwgbnVsbCB8IHVuZGVmaW5lZCkgPT4KICAoY29udGVudCA/PyAiIikKICAgIC5zcGxpdCgvXG4rLykKICAgIC5tYXAoKHQpID0+IHQudHJpbSgpKQogICAgLmZpbHRlcihCb29sZWFuKTsKCmNvbnN0IGVxQXJyID0gKGE6IHN0cmluZ1tdLCBiOiBzdHJpbmdbXSkgPT4gSlNPTi5zdHJpbmdpZnkoYSkgPT09IEpTT04uc3RyaW5naWZ5KGIpOwoKdGVzdCgibm9ybWFsLWZ1bGwtcHJvYmVzIiwgYXN5bmMgKHsgcGFnZSwgY29udGV4dCwgYnJvd3NlciB9LCB0ZXN0SW5mbykgPT4gewogIGNvbnN0IHQwID0gRGF0ZS5ub3coKTsKICBsZXQgcGhhc2UgPSAic2V0dXAiOwogIGxldCBzZXEgPSAwOwogIGNvbnN0IHBhZ2VMYWJlbHMgPSBuZXcgV2Vha01hcDxQYWdlLCBzdHJpbmc+KCk7CiAgY29uc3Qgc2F2ZXM6IEFycmF5PFJlY29yZDxzdHJpbmcsIHVua25vd24+PiA9IFtdOwogIGNvbnN0IHJlcU1hcCA9IG5ldyBXZWFrTWFwPG9iamVjdCwgUmVjb3JkPHN0cmluZywgdW5rbm93bj4+KCk7CgogIGNvbnRleHQub24oInJlcXVlc3QiLCAocmVxdWVzdCkgPT4gewogICAgaWYgKHJlcXVlc3QubWV0aG9kKCkgIT09ICJQT1NUIikgcmV0dXJuOwogICAgbGV0IHBhdGhuYW1lID0gIiI7CiAgICB0cnkgewogICAgICBwYXRobmFtZSA9IG5ldyBVUkwocmVxdWVzdC51cmwoKSkucGF0aG5hbWU7CiAgICB9IGNhdGNoIHsKICAgICAgcmV0dXJuOwogICAgfQogICAgaWYgKHBhdGhuYW1lICE9PSAiL19hZ2VudC1uYXRpdmUvYWN0aW9ucy91cGRhdGUtZG9jdW1lbnQiKSByZXR1cm47CiAgICBsZXQgdGFiTGFiZWwgPSAiPyI7CiAgICB0cnkgewogICAgICBjb25zdCBwID0gcmVxdWVzdC5mcmFtZSgpPy5wYWdlKCk7CiAgICAgIGlmIChwKSB0YWJMYWJlbCA9IHBhZ2VMYWJlbHMuZ2V0KHApID8/ICI/IjsKICAgIH0gY2F0Y2gge30KICAgIGxldCBib2R5OiBSZWNvcmQ8c3RyaW5nLCBhbnk+ID0ge307CiAgICB0cnkgewogICAgICBib2R5ID0gKHJlcXVlc3QucG9zdERhdGFKU09OKCkgPz8ge30pIGFzIFJlY29yZDxzdHJpbmcsIGFueT47CiAgICB9IGNhdGNoIHt9CiAgICBjb25zdCBlbnRyeTogUmVjb3JkPHN0cmluZywgdW5rbm93bj4gPSB7CiAgICAgIHNlcTogKytzZXEsCiAgICAgIHRhYjogdGFiTGFiZWwsCiAgICAgIHBoYXNlLAogICAgICBzZW50TXM6IERhdGUubm93KCkgLSB0MCwKICAgICAgZ2VuOiBib2R5LmVkaXRvckVkaXRHZW5lcmF0aW9uLAogICAgICBwcmlvckdlbjogYm9keS5wcmlvckF1dGhvcmVkRWRpdEdlbmVyYXRpb24sCiAgICAgIGJhc2VSZXY6IGJvZHkuYmFzZVJldmlzaW9uLAogICAgICBhdXRoQmFzZVJldjogYm9keS5hdXRob3JlZEJhc2VSZXZpc2lvbiwKICAgICAgYmFzZTogYm9keS5hdXRob3JlZEJhc2VDb250ZW50LAogICAgICBjYW5kaWRhdGU6IGJvZHkuYXV0aG9yZWRDYW5kaWRhdGVDb250ZW50ID8/IGJvZHkuY29udGVudCwKICAgIH07CiAgICBzYXZlcy5wdXNoKGVudHJ5KTsKICAgIHJlcU1hcC5zZXQocmVxdWVzdCwgZW50cnkpOwogIH0pOwoKICBjb250ZXh0Lm9uKCJyZXNwb25zZSIsIGFzeW5jIChyZXNwb25zZSkgPT4gewogICAgY29uc3QgZW50cnkgPSByZXFNYXAuZ2V0KHJlc3BvbnNlLnJlcXVlc3QoKSk7CiAgICBpZiAoIWVudHJ5KSByZXR1cm47CiAgICBlbnRyeS5yZWN2TXMgPSBEYXRlLm5vdygpIC0gdDA7CiAgICBlbnRyeS5zdGF0dXMgPSByZXNwb25zZS5zdGF0dXMoKTsKICAgIHRyeSB7CiAgICAgIGNvbnN0IHJlcyA9IEpTT04ucGFyc2UoYXdhaXQgcmVzcG9uc2UudGV4dCgpKSBhcyBSZWNvcmQ8c3RyaW5nLCBhbnk+OwogICAgICBlbnRyeS5yZXYgPSByZXMucmV2aXNpb247CiAgICAgIGVudHJ5Lm91dGNvbWUgPSByZXMuYm9keUludGVudE91dGNvbWU/LnN0YXR1cyA/PyByZXMuYnJvd3NlclNhdmVBdHRlbXB0Py5yZXN1bHQ7CiAgICAgIGVudHJ5LnJlc3VsdENvbnRlbnQgPSByZXMuY29udGVudDsKICAgIH0gY2F0Y2gge30KICB9KTsKCiAgbGV0IHJlY29yZDogUmVjb3JkPHN0cmluZywgdW5rbm93bj4gPSB7CiAgICB0YXJnZXQ6IFRBUkdFVF9MQUJFTCwKICAgIHNoYTogVEFSR0VUX1NIQSwKICAgIHJlcGVhdEluZGV4OiB0ZXN0SW5mby5yZXBlYXRFYWNoSW5kZXgsCiAgfTsKICB0cnkgewogICAgY29uc3QgdGFicyA9IGF3YWl0IFRhYlNldC5jcmVhdGUoY29udGV4dCk7CiAgICBjb25zdCBtID0gbmV3IE1hcmtlcnMoKTsKICAgIGNvbnN0IGlkID0gYXdhaXQgY3JlYXRlUGFnZSgKICAgICAgcGFnZSwKICAgICAgIm5vcm1hbCIsCiAgICAgIFsiQWxwaGEiLCAiQnJhdm8iLCAiQ2hhcmxpZSIsICJEZWx0YSJdLm1hcCgobikgPT4gYCR7bn0gcGFyYWdyYXBoLmApLmpvaW4oIlxuXG4iKSwKICAgICk7CiAgICBhd2FpdCBlbnRlckdhdGVBcm0ocGFnZSwgaWQpOwogICAgY29uc3QgYSA9IGF3YWl0IHRhYnMub3BlbigiQSIsIGlkKTsKICAgIHBhZ2VMYWJlbHMuc2V0KGEsICJBIik7CiAgICBjb25zdCBiID0gYXdhaXQgdGFicy5vcGVuKCJCIiwgaWQpOwogICAgcGFnZUxhYmVscy5zZXQoYiwgIkIiKTsKICAgIGF3YWl0IHRhYnMuc2hvd0FsbCgpOwoKICAgIHBoYXNlID0gInR5cGluZyI7CiAgICBjb25zdCBbYTEsIGEyLCBhMywgYTQsIGIxLCBiMiwgYjMsIGI0XSA9IFsiQSIsICJBIiwgIkEiLCAiQSIsICJCIiwgIkIiLCAiQiIsICJCIl0ubWFwKCh3KSA9PgogICAgICBtLm5leHQodyksCiAgICApIGFzIFtzdHJpbmcsIHN0cmluZywgc3RyaW5nLCBzdHJpbmcsIHN0cmluZywgc3RyaW5nLCBzdHJpbmcsIHN0cmluZ107CiAgICBjb25zdCByZXN0ID0gKG1heDogbnVtYmVyKSA9PiBuZXcgUHJvbWlzZSgocikgPT4gc2V0VGltZW91dChyLCBNYXRoLnJhbmRvbSgpICogbWF4KSk7CiAgICBjb25zdCB0eXBvID0gYXN5bmMgKHRhYjogdHlwZW9mIGEsIHN0YXJ0OiBzdHJpbmcsIHdvcmQ6IHN0cmluZykgPT4gewogICAgICBhd2FpdCB0eXBlQXRQYXJhZ3JhcGhFbmQodGFiLCBzdGFydCwgYCAke3dvcmR9cXFgKTsKICAgICAgYXdhaXQgdGFiLmtleWJvYXJkLnByZXNzKCJCYWNrc3BhY2UiKTsKICAgICAgYXdhaXQgcmVzdCgyMDApOwogICAgICBhd2FpdCB0YWIua2V5Ym9hcmQucHJlc3MoIkJhY2tzcGFjZSIpOwogICAgICBhd2FpdCByZXN0KDE1MDApOwogICAgfTsKICAgIGF3YWl0IFByb21pc2UuYWxsKFsKICAgICAgKGFzeW5jICgpID0+IHsKICAgICAgICBhd2FpdCB0eXBvKGEsICJBbHBoYSBwYXJhZ3JhcGgiLCBhMSk7CiAgICAgICAgYXdhaXQgdHlwbyhhLCAiQ2hhcmxpZSBwYXJhZ3JhcGgiLCBhMik7CiAgICAgIH0pKCksCiAgICAgIChhc3luYyAoKSA9PiB7CiAgICAgICAgYXdhaXQgcmVzdCgxNTAwKTsKICAgICAgICBhd2FpdCB0eXBvKGIsICJCcmF2byBwYXJhZ3JhcGgiLCBiMSk7CiAgICAgICAgYXdhaXQgdHlwbyhiLCAiRGVsdGEgcGFyYWdyYXBoIiwgYjIpOwogICAgICB9KSgpLAogICAgXSk7CiAgICBhd2FpdCB0YWJzLndhaXRGb3JUZXh0KGEsIGIyKTsKICAgIGF3YWl0IHRhYnMud2FpdEZvclRleHQoYiwgYTIpOwogICAgYXdhaXQgUHJvbWlzZS5hbGwoWwogICAgICAoYXN5bmMgKCkgPT4gewogICAgICAgIGF3YWl0IHJlc3QoMjAwMCk7CiAgICAgICAgYXdhaXQgdHlwbyhhLCAiQnJhdm8gcGFyYWdyYXBoIiwgYTMpOwogICAgICB9KSgpLAogICAgICAoYXN5bmMgKCkgPT4gewogICAgICAgIGF3YWl0IHJlc3QoMjAwMCk7CiAgICAgICAgYXdhaXQgdHlwbyhiLCAiQWxwaGEgcGFyYWdyYXBoIiwgYjMpOwogICAgICB9KSgpLAogICAgXSk7CiAgICBhd2FpdCB0YWJzLndhaXRGb3JUZXh0KGEsIGIzKTsKICAgIGF3YWl0IHRhYnMud2FpdEZvclRleHQoYiwgYTMpOwogICAgYXdhaXQgcmVzdCgzMDAwKTsKICAgIGF3YWl0IGRlbGV0ZUVkaXRvclRleHQoYSwgYCAke2IyfWApOwogICAgYXdhaXQgUHJvbWlzZS5hbGwoWwogICAgICAoYXN5bmMgKCkgPT4gewogICAgICAgIGF3YWl0IHJlc3QoMTUwMCk7CiAgICAgICAgYXdhaXQgdHlwZUF0UGFyYWdyYXBoRW5kKGEsICJDaGFybGllIHBhcmFncmFwaCIsIGAgJHthNH1gKTsKICAgICAgfSkoKSwKICAgICAgKGFzeW5jICgpID0+IHsKICAgICAgICBhd2FpdCBleHBlY3QoYi5sb2NhdG9yKEFDVElWRV9FRElUT1IpKS5ub3QudG9Db250YWluVGV4dChiMiwgeyB0aW1lb3V0OiAxNV8wMDAgfSk7CiAgICAgICAgYXdhaXQgcmVzdCgyNTAwKTsKICAgICAgICBhd2FpdCB0eXBlQXRQYXJhZ3JhcGhFbmQoYiwgIkRlbHRhIHBhcmFncmFwaCIsIGAgJHtiMn1gKTsKICAgICAgICBhd2FpdCByZXN0KDEwMDApOwogICAgICAgIGF3YWl0IHR5cGVBdFBhcmFncmFwaEVuZChiLCAiRGVsdGEgcGFyYWdyYXBoIiwgYCAke2I0fWApOwogICAgICB9KSgpLAogICAgXSk7CgogICAgY29uc3Qgd2FudCA9IFsKICAgICAgYEFscGhhIHBhcmFncmFwaC4gJHthMX0gJHtiM31gLAogICAgICBgQnJhdm8gcGFyYWdyYXBoLiAke2IxfSAke2EzfWAsCiAgICAgIGBDaGFybGllIHBhcmFncmFwaC4gJHthMn0gJHthNH1gLAogICAgICBgRGVsdGEgcGFyYWdyYXBoLiAke2IyfSAke2I0fWAsCiAgICBdOwogICAgY29uc3Qgc2hvd24gPSBhc3luYyAodGFiOiBQYWdlKSA9PgogICAgICBzdHJpcEN1cnNvcigKICAgICAgICAoYXdhaXQgdGFiLmxvY2F0b3IoYCR7QUNUSVZFX0VESVRPUn0gPiBwYCkuYWxsSW5uZXJUZXh0cygpKS5tYXAoKHQpID0+CiAgICAgICAgICB0LnJlcGxhY2VBbGwoIlx1MDBhMCIsICIgIikudHJpbSgpLAogICAgICAgICksCiAgICAgICk7CiAgICBjb25zdCByZWFkU2F2ZWQgPSBhc3luYyAoKSA9PiBzcGxpdFNhdmVkKChhd2FpdCBnZXREb2N1bWVudChwYWdlLCBpZCkpLmNvbnRlbnQpOwoKICAgIHBoYXNlID0gIndhaXQxNCI7CiAgICBhd2FpdCBiLndhaXRGb3JUaW1lb3V0KDE0XzAwMCk7CiAgICBjb25zdCBhdDE0ID0geyBhOiBhd2FpdCBzaG93bihhKSwgYjogYXdhaXQgc2hvd24oYiksIHNhdmVkOiBhd2FpdCByZWFkU2F2ZWQoKSB9OwogICAgY29uc3QgZ29vZDE0ID0gZXFBcnIoYXQxNC5hLCB3YW50KSAmJiBlcUFycihhdDE0LmIsIHdhbnQpICYmIGVxQXJyKGF0MTQuc2F2ZWQsIHdhbnQpOwoKICAgIHBoYXNlID0gIndhaXQ3NCI7CiAgICBhd2FpdCBiLndhaXRGb3JUaW1lb3V0KDYwXzAwMCk7CiAgICBjb25zdCBhNzQgPSBhd2FpdCBzaG93bihhKTsKICAgIGNvbnN0IGI3NCA9IGF3YWl0IHNob3duKGIpOwogICAgY29uc3Qgc2F2ZWQ3NCA9IGF3YWl0IHJlYWRTYXZlZCgpOwogICAgY29uc3Qgb2s3NCA9IGVxQXJyKGE3NCwgd2FudCkgJiYgZXFBcnIoYjc0LCB3YW50KSAmJiBlcUFycihzYXZlZDc0LCB3YW50KTsKCiAgICBwaGFzZSA9ICJmcmVzaFZpZXdlciI7CiAgICBjb25zdCBiYXNlVVJMID0gcHJvY2Vzcy5lbnYuQ09OVEVOVF9CQVNFX1VSTCB8fCAiaHR0cDovLzEyNy4wLjAuMTo4MDkwIjsKICAgIGxldCBmcmVzaFZpZXdlcjogUmVjb3JkPHN0cmluZywgdW5rbm93bj4gPSB7fTsKICAgIGxldCBva0ZyZXNoID0gZmFsc2U7CiAgICBjb25zdCBmcmVzaEN0eCA9IGF3YWl0IGJyb3dzZXIubmV3Q29udGV4dCh7IHN0b3JhZ2VTdGF0ZTogQVVUSF9GSUxFUy5zdGF0ZSwgYmFzZVVSTCB9KTsKICAgIHRyeSB7CiAgICAgIGF3YWl0IGZyZXNoQ3R4LnJvdXRlKAogICAgICAgICh1cmwpID0+IHVybC5wYXRobmFtZSA9PT0gIi9fYWdlbnQtbmF0aXZlL2V2ZW50cyIsCiAgICAgICAgKHJvdXRlKSA9PiByb3V0ZS5mdWxmaWxsKHsgc3RhdHVzOiA0MDQsIGJvZHk6ICJkaXNhYmxlZCIgfSksCiAgICAgICk7CiAgICAgIGNvbnN0IGNGcmVzaCA9IGF3YWl0IGZyZXNoQ3R4Lm5ld1BhZ2UoKTsKICAgICAgYXdhaXQgZ290b0VkaXRvcihjRnJlc2gsIGlkKTsKICAgICAgY29uc3QgaW1tZWRpYXRlID0gYXdhaXQgc2hvd24oY0ZyZXNoKTsKICAgICAgYXdhaXQgY0ZyZXNoLndhaXRGb3JUaW1lb3V0KDRfNTAwKTsKICAgICAgY29uc3QgYWZ0ZXI0cyA9IGF3YWl0IHNob3duKGNGcmVzaCk7CiAgICAgIGNvbnN0IGFBZnRlciA9IGF3YWl0IHNob3duKGEpOwogICAgICBjb25zdCBiQWZ0ZXIgPSBhd2FpdCBzaG93bihiKTsKICAgICAgY29uc3Qgc2F2ZWRBZnRlckZyZXNoID0gYXdhaXQgcmVhZFNhdmVkKCk7CiAgICAgIG9rRnJlc2ggPQogICAgICAgIGVxQXJyKGltbWVkaWF0ZSwgd2FudCkgJiYKICAgICAgICBlcUFycihhZnRlcjRzLCB3YW50KSAmJgogICAgICAgIGVxQXJyKGFBZnRlciwgd2FudCkgJiYKICAgICAgICBlcUFycihiQWZ0ZXIsIHdhbnQpICYmCiAgICAgICAgZXFBcnIoc2F2ZWRBZnRlckZyZXNoLCB3YW50KTsKICAgICAgZnJlc2hWaWV3ZXIgPSB7CiAgICAgICAgaW1tZWRpYXRlLAogICAgICAgIGFmdGVyNHMsCiAgICAgICAgYUFmdGVyLAogICAgICAgIGJBZnRlciwKICAgICAgICBzYXZlZEFmdGVyRnJlc2gsCiAgICAgICAgaW1tZWRpYXRlTWF0Y2hlc1dhbnQ6IGVxQXJyKGltbWVkaWF0ZSwgd2FudCksCiAgICAgICAgYWZ0ZXI0c01hdGNoZXNXYW50OiBlcUFycihhZnRlcjRzLCB3YW50KSwKICAgICAgfTsKICAgIH0gZmluYWxseSB7CiAgICAgIGF3YWl0IGZyZXNoQ3R4LmNsb3NlKCk7CiAgICB9CgogICAgcGhhc2UgPSAiYWZ0ZXJMZXR0ZXIiOwogICAgYXdhaXQgdHlwZUF0UGFyYWdyYXBoRW5kKGEsICJBbHBoYSBwYXJhZ3JhcGgiLCAieiIpOwogICAgYXdhaXQgYS53YWl0Rm9yVGltZW91dCg2XzAwMCk7CiAgICBjb25zdCB3YW50QWZ0ZXJMZXR0ZXIgPSBbCiAgICAgIGBBbHBoYSBwYXJhZ3JhcGguICR7YTF9ICR7YjN9emAsCiAgICAgIGBCcmF2byBwYXJhZ3JhcGguICR7YjF9ICR7YTN9YCwKICAgICAgYENoYXJsaWUgcGFyYWdyYXBoLiAke2EyfSAke2E0fWAsCiAgICAgIGBEZWx0YSBwYXJhZ3JhcGguICR7YjJ9ICR7YjR9YCwKICAgIF07CiAgICBjb25zdCBhZnRlckFBbHBoYSA9IHsgYTogYXdhaXQgc2hvd24oYSksIGI6IGF3YWl0IHNob3duKGIpLCBzYXZlZDogYXdhaXQgcmVhZFNhdmVkKCkgfTsKICAgIGNvbnN0IG9rTGV0dGVyID0KICAgICAgZXFBcnIoYWZ0ZXJBQWxwaGEuYSwgd2FudEFmdGVyTGV0dGVyKSAmJgogICAgICBlcUFycihhZnRlckFBbHBoYS5iLCB3YW50QWZ0ZXJMZXR0ZXIpICYmCiAgICAgIGVxQXJyKGFmdGVyQUFscGhhLnNhdmVkLCB3YW50QWZ0ZXJMZXR0ZXIpOwoKICAgIHBoYXNlID0gImFmdGVyUmVsb2FkIjsKICAgIGF3YWl0IGEucmVsb2FkKHsgd2FpdFVudGlsOiAiZG9tY29udGVudGxvYWRlZCIgfSk7CiAgICBhd2FpdCBleHBlY3QoYS5sb2NhdG9yKEFDVElWRV9FRElUT1IpKS50b0hhdmVBdHRyaWJ1dGUoImNvbnRlbnRlZGl0YWJsZSIsICJ0cnVlIiwgeyB0aW1lb3V0OiAzMF8wMDAgfSk7CiAgICBhd2FpdCBhLndhaXRGb3JUaW1lb3V0KDRfMDAwKTsKICAgIGF3YWl0IGIucmVsb2FkKHsgd2FpdFVudGlsOiAiZG9tY29udGVudGxvYWRlZCIgfSk7CiAgICBhd2FpdCBleHBlY3QoYi5sb2NhdG9yKEFDVElWRV9FRElUT1IpKS50b0hhdmVBdHRyaWJ1dGUoImNvbnRlbnRlZGl0YWJsZSIsICJ0cnVlIiwgeyB0aW1lb3V0OiAzMF8wMDAgfSk7CiAgICBhd2FpdCBiLndhaXRGb3JUaW1lb3V0KDRfMDAwKTsKICAgIGNvbnN0IGFmdGVyUmVsb2FkQUIgPSB7IGE6IGF3YWl0IHNob3duKGEpLCBiOiBhd2FpdCBzaG93bihiKSwgc2F2ZWQ6IGF3YWl0IHJlYWRTYXZlZCgpIH07CiAgICBjb25zdCBva1JlbG9hZCA9CiAgICAgIGVxQXJyKGFmdGVyUmVsb2FkQUIuYSwgd2FudEFmdGVyTGV0dGVyKSAmJgogICAgICBlcUFycihhZnRlclJlbG9hZEFCLmIsIHdhbnRBZnRlckxldHRlcikgJiYKICAgICAgZXFBcnIoYWZ0ZXJSZWxvYWRBQi5zYXZlZCwgd2FudEFmdGVyTGV0dGVyKTsKCiAgICBjb25zdCBhbGxHb29kID0gZ29vZDE0ICYmIG9rNzQgJiYgb2tGcmVzaCAmJiBva0xldHRlciAmJiBva1JlbG9hZDsKICAgIHJlY29yZCA9IHsKICAgICAgdGFyZ2V0OiBUQVJHRVRfTEFCRUwsCiAgICAgIHNoYTogVEFSR0VUX1NIQSwKICAgICAgcmVwZWF0SW5kZXg6IHRlc3RJbmZvLnJlcGVhdEVhY2hJbmRleCwKICAgICAgZG9jSWQ6IGlkLAogICAgICBtYXJrZXJzOiB7IGExLCBhMiwgYTMsIGE0LCBiMSwgYjIsIGIzLCBiNCB9LAogICAgICB3YW50LAogICAgICB3YW50QWZ0ZXJMZXR0ZXIsCiAgICAgIGdvb2QxNCwKICAgICAgYWxsR29vZCwKICAgICAgYXQxNCwKICAgICAgcHJvYmVzOiB7CiAgICAgICAgYWZ0ZXI2MHM6IHsgYTogYTc0LCBiOiBiNzQsIHNhdmVkOiBzYXZlZDc0LCBzYXZlZE1hdGNoZXNXYW50OiBvazc0IH0sCiAgICAgICAgZnJlc2hWaWV3ZXIsCiAgICAgICAgbmV4dExldHRlcjogeyBhZnRlckFBbHBoYSwgbWF0Y2hlc1dhbnQ6IG9rTGV0dGVyIH0sCiAgICAgICAgcmVsb2FkOiB7IGFmdGVyUmVsb2FkQUI6IHsgLi4uYWZ0ZXJSZWxvYWRBQiwgc2F2ZWRNYXRjaGVzV2FudDogb2tSZWxvYWQgfSB9LAogICAgICB9LAogICAgICAuLi4oYWxsR29vZCA/IHt9IDogeyBzYXZlcyB9KSwKICAgIH07CiAgICBjb25zb2xlLmxvZygKICAgICAgYE5PUk1BTCAke2FsbEdvb2QgPyAiZ29vZCIgOiAiQkFEIn0gdGFyZ2V0PSR7VEFSR0VUX0xBQkVMfSBpZHg9JHt0ZXN0SW5mby5yZXBlYXRFYWNoSW5kZXh9IGdvb2QxND0ke2dvb2QxNH0gb2s3ND0ke29rNzR9IG9rRnJlc2g9JHtva0ZyZXNofSBva0xldHRlcj0ke29rTGV0dGVyfSBva1JlbG9hZD0ke29rUmVsb2FkfSAke2FsbEdvb2QgPyAiIiA6IEpTT04uc3RyaW5naWZ5KHsgd2FudCwgYXQxNCwgcHJvYmVzOiByZWNvcmQucHJvYmVzIH0pfWAsCiAgICApOwogIH0gY2F0Y2ggKGVycikgewogICAgcmVjb3JkID0geyAuLi5yZWNvcmQsIGdvb2QxNDogZmFsc2UsIGFsbEdvb2Q6IGZhbHNlLCB0ZWNobmljYWxFcnJvcjogU3RyaW5nKGVyciksIHNhdmVzIH07CiAgICBjb25zb2xlLmxvZyhgTk9STUFMIEVSUk9SIHRhcmdldD0ke1RBUkdFVF9MQUJFTH0gaWR4PSR7dGVzdEluZm8ucmVwZWF0RWFjaEluZGV4fSAke1N0cmluZyhlcnIpfWApOwogIH0gZmluYWxseSB7CiAgICBpZiAoUkVTVUxUX0ZJTEUpIHsKICAgICAgbWtkaXJTeW5jKHBhdGguZGlybmFtZShSRVNVTFRfRklMRSksIHsgcmVjdXJzaXZlOiB0cnVlIH0pOwogICAgICBhcHBlbmRGaWxlU3luYyhSRVNVTFRfRklMRSwgSlNPTi5zdHJpbmdpZnkocmVjb3JkKSArICJcbiIpOwogICAgfQogIH0KfSk7Cg==' | base64 -d > templates/content/e2e/m5/zz-normal-final.spec.ts
+
+      - name: Run 6 full-probe normal runs
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/zz-results"
+          BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm exec playwright test \
+            -c e2e/playwright.config.ts e2e/m5/zz-normal-final.spec.ts \
+            --workers=1 --repeat-each=6 --reporter=line
+        env:
+          CONTENT_E2E_SERVE_BUILD: "1"
+          CONTENT_BASE_URL: http://127.0.0.1:8090
+          CONTENT_LIVE_BODY_GATE: "off"
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
+          ZZ_RESULT_FILE: ${{ runner.temp }}/zz-results/final-12004-s${{ matrix.shard }}.jsonl
+          ZZ_TARGET_LABEL: final-12004-merge
+          ZZ_TARGET_SHA: 4f4f22ad79e0b8d946cb5e4af4924637879c15a3
+
+      - name: Summarize shard
+        if: ${{ always() }}
+        run: |
+          FILE="${{ runner.temp }}/zz-results/final-12004-s${{ matrix.shard }}.jsonl"
+          if [ -f "$FILE" ]; then
+            node -e '
+              const lines = require("fs").readFileSync(process.argv[1], "utf8").trim().split("\n").filter(Boolean).map(l => JSON.parse(l));
+              const bad = lines.filter(l => !l.allGood);
+              console.log("SHARD SUMMARY:", process.argv[2], "total=" + lines.length, "good=" + (lines.length - bad.length), "bad=" + bad.length);
+            ' "$FILE" "final-12004-s${{ matrix.shard }}"
+          else
+            echo "NO RESULT FILE"
+          fi
+
+      - name: Upload shard results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: zz-final-12004-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/zz-results/
+          if-no-files-found: warn
+          retention-days: 7
+
+  final-forced-24:
+    name: Final #12004 forced deleted-word 24 (s${{ matrix.shard }}/2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    services:
+      postgres:
+        image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          POSTGRES_DB: content_migration_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d content_migration_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: steve8708/tmp-zz-final-merge
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Verify exact final commit and tree
+        run: |
+          test "$(git rev-parse HEAD)" = "4f4f22ad79e0b8d946cb5e4af4924637879c15a3"
+          test "$(git rev-parse HEAD^{tree})" = "8f4111dc3b41da1e39554d6e14f1683ce9e64640"
+          test "$(git rev-parse HEAD^1)" = "8910916ab801341ee0a72198f477876010691ceb"
+          test "$(git rev-parse HEAD^2)" = "61b80a7cd794df906dc1635977dd2e1d9f29ef76"
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Restore Playwright browser cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
+
+      - name: Install Playwright Chromium
+        run: |
+          pnpm exec playwright install --only-shell chromium
+          sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium
+
+      - name: Build Content and migrate
+        run: |
+          docker exec "${{ job.services.postgres.id }}" createdb -U postgres content_convergence
+          pnpm --filter content build
+          pnpm --filter content migrate:production
+        env:
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
+
+      - name: Write forced trace spec
+        run: |
+          mkdir -p templates/content/e2e/m5
+          printf '%s' 'Ly8gVGVtcG9yYXJ5IDI0LXJ1biBmb3JjZWQgZGVsZXRlZC13b3JkLWNvbWVzLWJhY2sgdmVyaWZpY2F0aW9uIG9uIEdyb3VwIEIgbWVyZ2UuCmltcG9ydCB7IGFwcGVuZEZpbGVTeW5jLCBta2RpclN5bmMgfSBmcm9tICJub2RlOmZzIjsKaW1wb3J0IHBhdGggZnJvbSAibm9kZTpwYXRoIjsKaW1wb3J0IHsgdGVzdCB9IGZyb20gIkBwbGF5d3JpZ2h0L3Rlc3QiOwppbXBvcnQgewogIEFDVElWRV9FRElUT1IsCiAgY3JlYXRlUGFnZSwKICBkZWxldGVFZGl0b3JUZXh0LAogIGdldERvY3VtZW50LAogIE1hcmtlcnMsCiAgVGFiU2V0LAogIHR5cGVBdFBhcmFncmFwaEVuZCwKfSBmcm9tICIuLi9oZWxwZXJzIjsKaW1wb3J0IHsgZW50ZXJHYXRlQXJtIH0gZnJvbSAiLi4vbGl2ZS1ib2R5LWdhdGUiOwoKdGVzdC5kZXNjcmliZS5jb25maWd1cmUoeyByZXRyaWVzOiAwLCB0aW1lb3V0OiAxNTBfMDAwIH0pOwoKY29uc3QgUkVTVUxUX0ZJTEUgPSBwcm9jZXNzLmVudi5aWl9SRVNVTFRfRklMRSB8fCAiIjsKCnRlc3QoInRyYWNlLWZvcmNlZCIsIGFzeW5jICh7IHBhZ2UsIGNvbnRleHQgfSwgdGVzdEluZm8pID0+IHsKICBsZXQgcmVjOiBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPiA9IHsgcmVwZWF0SW5kZXg6IHRlc3RJbmZvLnJlcGVhdEVhY2hJbmRleCB9OwogIHRyeSB7CiAgICBjb25zdCB0YWJzID0gYXdhaXQgVGFiU2V0LmNyZWF0ZShjb250ZXh0KTsKICAgIGNvbnN0IG1hcmtlcnMgPSBuZXcgTWFya2VycygpOwogICAgY29uc3QgaWQgPSBhd2FpdCBjcmVhdGVQYWdlKAogICAgICBwYWdlLAogICAgICAidHJhY2UiLAogICAgICBbIkFscGhhIiwgIkJyYXZvIiwgIkNoYXJsaWUiLCAiRGVsdGEiXS5tYXAoKG4pID0+IGAke259IHBhcmFncmFwaC5gKS5qb2luKCJcblxuIiksCiAgICApOwogICAgYXdhaXQgZW50ZXJHYXRlQXJtKHBhZ2UsIGlkKTsKICAgIGNvbnN0IGEgPSBhd2FpdCB0YWJzLm9wZW4oIkEiLCBpZCk7CiAgICBjb25zdCBiID0gYXdhaXQgdGFicy5vcGVuKCJCIiwgaWQpOwogICAgYXdhaXQgdGFicy5zaG93QWxsKCk7CiAgICBjb25zdCB3b3JkID0gbWFya2Vycy5uZXh0KCJCIik7CiAgICBjb25zdCBrZXB0ID0gbWFya2Vycy5uZXh0KCJBIik7CiAgICBjb25zdCBoYXMgPSAodDogdW5rbm93bikgPT4KICAgICAgdHlwZW9mIHQgPT09ICJzdHJpbmciID8gYCR7dC5pbmNsdWRlcyh3b3JkKSA/ICJXIiA6ICItIn0ke3QuaW5jbHVkZXMoa2VwdCkgPyAiSyIgOiAiLSJ9YCA6ICI/IjsKCiAgICBhd2FpdCB0eXBlQXRQYXJhZ3JhcGhFbmQoYiwgIkFscGhhIHBhcmFncmFwaCIsIGAgJHt3b3JkfWApOwogICAgYXdhaXQgdGFicy53YWl0Rm9yVGV4dChhLCB3b3JkKTsKICAgIGZvciAobGV0IGkgPSAwOyBpIDwgMzAwICYmICEoYXdhaXQgZ2V0RG9jdW1lbnQocGFnZSwgaWQpKS5jb250ZW50Py5pbmNsdWRlcyh3b3JkKTsgaSArPSAxKQogICAgICBhd2FpdCBwYWdlLndhaXRGb3JUaW1lb3V0KDEwMCk7CiAgICBhd2FpdCBkZWxldGVFZGl0b3JUZXh0KGEsIGAgJHt3b3JkfWApOwogICAgYXdhaXQgdHlwZUF0UGFyYWdyYXBoRW5kKGEsICJDaGFybGllIHBhcmFncmFwaCIsIGAgJHtrZXB0fWApOwogICAgYXdhaXQgcGFnZS53YWl0Rm9yVGltZW91dCgyMF8wMDApOwoKICAgIGNvbnN0IHNxbCA9IGhhcygoYXdhaXQgZ2V0RG9jdW1lbnQocGFnZSwgaWQpKS5jb250ZW50ID8/ICIiKTsKICAgIGNvbnN0IGFTdGF0ZSA9IGhhcyhhd2FpdCBhLmxvY2F0b3IoQUNUSVZFX0VESVRPUikuaW5uZXJUZXh0KCkpOwogICAgY29uc3QgYlN0YXRlID0gaGFzKGF3YWl0IGIubG9jYXRvcihBQ1RJVkVfRURJVE9SKS5pbm5lclRleHQoKSk7CiAgICBjb25zdCBmaW5hbCA9IHsgc3FsLCBBOiBhU3RhdGUsIEI6IGJTdGF0ZSB9OwogICAgY29uc3QgZ29vZCA9IE9iamVjdC52YWx1ZXMoZmluYWwpLmV2ZXJ5KCh2KSA9PiB2ID09PSAiLUsiKTsKICAgIHJlYyA9IHsgcmVwZWF0SW5kZXg6IHRlc3RJbmZvLnJlcGVhdEVhY2hJbmRleCwgd29yZCwga2VwdCwgZ29vZCwgZmluYWwgfTsKICAgIGNvbnNvbGUubG9nKGBUUkFDRSAke2dvb2QgPyAiZ29vZCIgOiAiQkFEIn0gaWR4PSR7dGVzdEluZm8ucmVwZWF0RWFjaEluZGV4fSAke0pTT04uc3RyaW5naWZ5KGZpbmFsKX1gKTsKICB9IGNhdGNoIChlcnIpIHsKICAgIHJlYyA9IHsgLi4ucmVjLCBnb29kOiBmYWxzZSwgdGVjaG5pY2FsRXJyb3I6IFN0cmluZyhlcnIpIH07CiAgICBjb25zb2xlLmxvZyhgVFJBQ0UgRVJST1IgaWR4PSR7dGVzdEluZm8ucmVwZWF0RWFjaEluZGV4fSAke1N0cmluZyhlcnIpfWApOwogIH0gZmluYWxseSB7CiAgICBpZiAoUkVTVUxUX0ZJTEUpIHsKICAgICAgbWtkaXJTeW5jKHBhdGguZGlybmFtZShSRVNVTFRfRklMRSksIHsgcmVjdXJzaXZlOiB0cnVlIH0pOwogICAgICBhcHBlbmRGaWxlU3luYyhSRVNVTFRfRklMRSwgSlNPTi5zdHJpbmdpZnkocmVjKSArICJcbiIpOwogICAgfQogIH0KfSk7Cg==' | base64 -d > templates/content/e2e/m5/zz-trace-final.spec.ts
+
+      - name: Run 12 forced runs
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/zz-trace"
+          BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm exec playwright test \
+            -c e2e/playwright.config.ts e2e/m5/zz-trace-final.spec.ts \
+            --workers=1 --repeat-each=12 --reporter=line
+        env:
+          CONTENT_E2E_SERVE_BUILD: "1"
+          CONTENT_BASE_URL: http://127.0.0.1:8090
+          CONTENT_LIVE_BODY_GATE: "off"
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
+          ZZ_RESULT_FILE: ${{ runner.temp }}/zz-trace/final-trace-s${{ matrix.shard }}.jsonl
+
+      - name: Summarize forced shard
+        if: ${{ always() }}
+        run: |
+          FILE="${{ runner.temp }}/zz-trace/final-trace-s${{ matrix.shard }}.jsonl"
+          if [ -f "$FILE" ]; then
+            node -e '
+              const lines = require("fs").readFileSync(process.argv[1], "utf8").trim().split("\n").filter(Boolean).map(l => JSON.parse(l));
+              const bad = lines.filter(l => !l.good);
+              console.log("TRACE SHARD SUMMARY:", process.argv[2], "total=" + lines.length, "good=" + (lines.length - bad.length), "bad=" + bad.length);
+            ' "$FILE" "final-trace-s${{ matrix.shard }}"
+          else
+            echo "NO RESULT FILE"
+          fi
+
+      - name: Upload forced shard results
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: zz-trace-final-12004-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/zz-trace/
+          if-no-files-found: warn
+          retention-days: 7
