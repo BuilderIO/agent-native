@@ -126,7 +126,8 @@ it("adds StackEdit to the Typora guide’s rows and scores Typora the same on bo
     ...shared.originalScores,
     reasons: undefined,
   });
-  expect(shared.rows.map(({ app }) => app)).toEqual(["MarkText", "Zettlr"]);
+  // oracle-change: Zettlr has a score now, and it’s higher than MarkText’s.
+  expect(shared.rows.map(({ app }) => app)).toEqual(["Zettlr", "MarkText"]);
 });
 
 it("still rejects a guide with no alternatives at all", async () => {

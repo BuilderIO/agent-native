@@ -48,7 +48,7 @@ export function ClipFigure({ clip }: { clip: StudyClip }) {
       <div className="rounded-lg">
         <StoreVideo clip={clip} poster={clip.poster} alt={clip.alt} />
       </div>
-      <figcaption className="leading-relaxed text-[var(--b-text-secondary)]">
+      <figcaption className="leading-relaxed text-[var(--b-text-secondary)] empty:hidden">
         {clip.caption}
         <ClipCredit src={clip.src} className="mt-1" />
       </figcaption>

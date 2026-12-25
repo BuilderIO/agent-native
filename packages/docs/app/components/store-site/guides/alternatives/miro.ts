@@ -1,8 +1,14 @@
+import { clipSlide, excalidrawPlan } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
+  credits: [
+    {
+      text: "Excalidraw clip: The launch plan is made up.",
+    },
+  ],
   lead: "How much of a Miro workshop can you run for free? **Excalidraw** lets everyone sketch on the same board, while **Mermaid Live Editor** turns the steps you agree on into a diagram.",
   overview:
     "**Excalidraw is the closer match for a brainstorm.** Excalidraw lists live collaboration in its free editor. A Mermaid Live Editor link gives each person a separate copy. If you need a timer and a vote, Miro lists both from Starter up.",
@@ -101,7 +107,7 @@ export const miroAlternatives: AlternativesGuide = {
     excalidraw: {
       intro:
         "Excalidraw is a free browser whiteboard where you can start drawing without signing up.",
-      slides: [],
+      slides: [clipSlide(excalidrawPlan)],
       review: {
         intro:
           "Excalidraw opens with a short row of tools and room to draw. **You can move one step without redrawing the plan.** In our three-box flowchart, both arrows followed the middle box.",
@@ -180,25 +186,21 @@ export const miroAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/miro-alternatives/sequence-mermaid.webp",
           alt: "A Mermaid Live Editor diagram of who tells whom when a flight is late, in order",
-          caption:
-            "Mermaid Live Editor is at its best when things happen in order.",
         },
         {
           src: "/store-preview/guides/miro-alternatives/board-mermaid.webp",
           alt: "The late flight plan in Mermaid Live Editor, with its text on the left and a lane each for operations, crew and passengers on the right",
-          caption:
-            "Mermaid Live Editor gives each team a lane when you ask for one.",
         },
         {
           src: "/store-preview/guides/miro-alternatives/database-mermaid.webp",
           alt: "The tables of an airline database and their links in Mermaid Live Editor",
-          caption:
-            "Mermaid Live Editor also draws database tables. These come from Postgres Professional’s Airlines demo.",
+          credit: {
+            text: "Airlines demo database by Postgres Professional, MIT",
+          },
         },
         {
           src: "/store-preview/guides/miro-alternatives/export-mermaid.webp",
           alt: "Mermaid Live Editor’s buttons for saving a diagram as a picture or text",
-          caption: "The export menu lists PNG, SVG and Mermaid text.",
         },
       ],
       review: {

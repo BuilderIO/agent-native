@@ -7,7 +7,9 @@ import {
   benchmarkFeedback,
   countedReports,
   directory,
+  evidenceLink,
   feedbackSummary,
+  reportsNeeded,
   type Reports,
 } from "./store-community-data";
 import { DataDate } from "./store-data-date";
@@ -16,28 +18,45 @@ import { Highlights } from "./store-highlights";
 
 const colors = ["bg-emerald-300", "bg-amber-200", "bg-rose-300"];
 
-function FeedbackBar({
-  counts,
-  text,
-  plus,
-  phoneNote,
-}: ReturnType<typeof feedbackSummary>) {
+/** How many reports there are of each kind, and where they come from. */
+export function FeedbackCounts({ reports }: { reports: Reports }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const english = locale === "en-US";
-  const barLabels = [
+  const { sources, href, searched } = reports;
+  const { counts, text, plus, phoneNote } = feedbackSummary(reports);
+  const { count } = benchmarkFeedback(sources);
+  const total = counts?.reduce((sum, n) => sum + n, 0) ?? 0;
+  const kinds = [
     t("feedback.barPositive"),
     t("feedback.barMixed"),
     t("feedback.barNegative"),
   ];
-  const notes = english ? [phoneNote, plus] : [];
+  const summary = english
+    ? text
+    : total
+      ? t(total === 1 ? "feedback.reportsCountOne" : "feedback.reportsCount", {
+          total,
+        })
+      : searched
+        ? t("feedback.noReports")
+        : t("feedback.fewReports", { reportsNeeded });
+  const needed =
+    count &&
+    (english
+      ? countedReports(count)
+      : t(count === 1 ? "feedback.countedOne" : "feedback.countedMany", {
+          count,
+          reportsNeeded,
+        }));
+  const note = "mt-2 mb-0 text-[var(--b-text-secondary)]";
   return (
     <div className="text-sm">
       <div className="flex items-center gap-3">
         {counts && (
           <div
             role="img"
-            aria-label={counts.map((n, i) => n + " " + barLabels[i]).join(", ")}
+            aria-label={counts.map((n, i) => n + " " + kinds[i]).join(", ")}
             className="flex h-2.5 min-w-0 flex-1 gap-px overflow-hidden rounded-sm"
           >
             {counts.map((n, i) =>
@@ -47,15 +66,54 @@ function FeedbackBar({
             )}
           </div>
         )}
-        <span className="shrink-0 tabular-nums">{text}</span>
+        <span className={counts ? "shrink-0 tabular-nums" : ""}>{summary}</span>
       </div>
-      {notes.map(
-        (note) =>
-          note && (
-            <p key={note} className="mt-2 mb-0 text-[var(--b-text-secondary)]">
-              {note}
+      {counts && (
+        <ul
+          aria-hidden
+          className="mt-2 mb-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 tabular-nums"
+        >
+          {counts.map((n, i) => (
+            <li key={i} className="flex items-center gap-1.5">
+              <span className={"size-2.5 rounded-sm " + colors[i]} />
+              {n + " " + kinds[i]}
+            </li>
+          ))}
+        </ul>
+      )}
+      {(english ? [phoneNote, plus] : []).map(
+        (text) =>
+          text && (
+            <p key={text} className={note}>
+              {text}
             </p>
           ),
+      )}
+      {needed && <p className={note}>{needed}</p>}
+      {counts && sources.length > 0 && (
+        <p className={note}>
+          {t("feedback.from", { sources: "" }).replace(/\s+$/, "") + " "}
+          {sources.map(({ label, href }, i) => (
+            <Fragment key={label}>
+              {i > 0 && ", "}
+              {evidenceLink(href) ? (
+                <a href={href} className="underline underline-offset-4">
+                  {label}
+                </a>
+              ) : (
+                label
+              )}
+            </Fragment>
+          ))}
+        </p>
+      )}
+      {evidenceLink(href) && (
+        <a
+          href={href}
+          className="mt-3 inline-block underline underline-offset-4"
+        >
+          {t("feedback.evidence")}
+        </a>
       )}
     </div>
   );
@@ -79,18 +137,10 @@ export function UserFeedback({
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const english = locale === "en-US";
-  const { sources, love, miss, takeaway, quotes = [], href } = reports;
-  const { score, count } = benchmarkFeedback(sources);
+  const { sources, love, miss, takeaway, quotes = [] } = reports;
+  const { score } = benchmarkFeedback(sources);
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
-  const summary = feedbackSummary(reports);
-  const barText = english
-    ? summary.text
-    : summary.counts
-      ? t("feedback.reportsCount", {
-          total: summary.counts.reduce((sum, n) => sum + n, 0),
-        })
-      : t("feedback.fewReports", { reportsNeeded: 40 });
   const Label = Heading === "h3" ? "h4" : "h5";
   const label = "mt-0 mb-1.5 text-base font-medium";
   const body = "m-0 leading-relaxed text-[var(--b-text-secondary)]";
@@ -116,44 +166,7 @@ export function UserFeedback({
           {t("feedback.title", { name })}
           <Grade value={score} />
         </Heading>
-        {(summary.counts || !count) && (
-          <FeedbackBar {...summary} text={barText} />
-        )}
-        {count && (
-          <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {english
-              ? countedReports(count)
-              : t(
-                  count === 1 ? "feedback.countedOne" : "feedback.countedMany",
-                  { count, reportsNeeded: 40 },
-                )}
-          </p>
-        )}
-        {summary.counts && sources.length > 0 && (
-          <p className="mt-2 mb-0 text-sm text-[var(--b-text-secondary)]">
-            {t("feedback.from", { sources: "" }).replace(/\s+$/, "") + " "}
-            {sources.map(({ label, href }, i) => (
-              <Fragment key={label}>
-                {i > 0 && ", "}
-                {href ? (
-                  <a href={href} className="underline underline-offset-4">
-                    {label}
-                  </a>
-                ) : (
-                  label
-                )}
-              </Fragment>
-            ))}
-          </p>
-        )}
-        {href && (
-          <a
-            href={href}
-            className="mt-3 inline-block text-sm underline underline-offset-4"
-          >
-            {t("feedback.evidence")}
-          </a>
-        )}
+        <FeedbackCounts reports={reports} />
       </div>
       {english && (
         <div className="grid min-w-0 content-start gap-4">

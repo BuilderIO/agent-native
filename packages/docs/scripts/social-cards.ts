@@ -6,6 +6,7 @@ import {
   benchmarkMethodology,
 } from "../app/components/store-site/benchmark-pages";
 import { outsideApp, reviews } from "../app/components/store-site/guides";
+import { reviewsDirectory } from "../app/components/store-site/reviews-directory";
 import {
   alternatives,
   alternativesPath,
@@ -27,7 +28,6 @@ import {
   storeAppPage,
   storeModPage,
 } from "../app/components/store-site/store-pages";
-import { byApp } from "../app/components/store-site/store-palettes";
 import en from "../app/i18n/en-US";
 
 // Remove a key when its replacement screenshots are published.
@@ -142,7 +142,6 @@ export interface SocialCard {
   pictures: string[] | null;
   /** An earlier finished card, relative to the public folder. */
   kept?: string | undefined;
-  glow?: string | undefined;
 }
 
 function appSubtitle(id: string) {
@@ -170,7 +169,6 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       subtitle: appSubtitle(app.id),
       icon: appIcon(app),
       pictures: textOnlyKeys.has("apps/" + app.id) ? null : [picture(app.id)],
-      glow: byApp[app.id]?.style["--night-c"],
     };
   }
   for (const mod of mods) {
@@ -186,7 +184,6 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       subtitle: "A mod for " + app.name,
       icon: appIcon(app),
       pictures: src === null ? null : [src],
-      glow: byApp[app.id]?.style["--night-c"],
     };
   }
   for (const review of reviews) {
@@ -216,9 +213,24 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
             : review.window
               ? [review.window.src]
               : null,
-      glow: byApp[review.id]?.style["--night-c"],
     };
   }
+  const directoryCover = reviews.find(
+    (review) =>
+      storeApps.some((app) => app.id === review.id) &&
+      !textOnlyKeys.has("apps/" + review.id),
+  );
+  yield {
+    path: reviewsDirectory.path,
+    key: "reviews/index",
+    title: reviewsDirectory.title,
+    subtitle:
+      reviews
+        .slice(0, 2)
+        .map((review) => review.name)
+        .join(", ") + " and more",
+    pictures: directoryCover ? [picture(directoryCover.id)] : null,
+  };
   for (const guide of [undefined, ...alternatives]) {
     const candidates = guide
       ? [guide.cover, ...guide.apps]
@@ -253,7 +265,6 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
       icon: icon && existsSync(join(publicDir, icon)) ? icon : undefined,
       pictures: cover ? [picture(cover.id)] : null,
       kept,
-      glow: cover ? byApp[cover.id]?.style["--night-c"] : undefined,
     };
   }
   for (const page of [benchmarkIndex, benchmarkMethodology]) {
@@ -277,7 +288,7 @@ export function socialCardPaths(pages: readonly { path: string }[]) {
   return pages
     .map((page) => page.path)
     .filter((path) =>
-      /^\/(?:apps\/(?:(?:mods|store|reviews)\/[^/]+|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
+      /^\/(?:apps\/(?:(?:mods|store)\/[^/]+|reviews(?:\/[^/]+)?|alternatives(?:\/[^/]+)?)|oss-benchmarks(?:\/methodology)?|framework)\/$/.test(
         path,
       ),
     );

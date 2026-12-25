@@ -10,6 +10,7 @@ import {
   benchmarkMethodology,
   benchmarkMeta,
 } from "./benchmark-pages";
+import { searchTitles } from "./search-titles";
 import { alternatives } from "./store-alternatives-data";
 import { mods } from "./store-mods-data";
 
@@ -117,7 +118,8 @@ it("shares the right large card without duplicating the root canonical or Open G
       location: { pathname, search, hash: "", state: null, key: "share" },
     });
     if (!head) throw new Error("Missing metadata for " + pathname);
-    // oracle-change: Search titles match the H1. Only the ending may differ.
+    // oracle-change: A page in searchTitles shares that title. Others share the H1.
+    const sharedTitle = searchTitles[pathname] ?? page.title;
     const documentTitle = head.find((tag) => "title" in tag);
     if (!documentTitle || !("title" in documentTitle))
       throw new Error(pathname);
@@ -160,7 +162,7 @@ it("shares the right large card without duplicating the root canonical or Open G
     }
     expect(Object.fromEntries(values)).toMatchObject({
       "og:type": slug ? "article" : "website",
-      "og:title": page.title,
+      "og:title": sharedTitle,
       "og:description": page.searchDescription,
       "og:locale": locale ? "fr_FR" : "en_US",
       "og:image": image,
@@ -175,7 +177,7 @@ it("shares the right large card without duplicating the root canonical or Open G
       "twitter:card": "summary_large_image",
       "twitter:image": image,
       "twitter:image:alt": values.get("og:image:alt"),
-      "twitter:title": page.title,
+      "twitter:title": sharedTitle,
       "twitter:description": page.searchDescription,
     });
     expect(head).toContainEqual({
@@ -204,6 +206,13 @@ it("shares the right large card without duplicating the root canonical or Open G
       /free .+ alternative/i,
     );
   }
+  // oracle-change: Finder’s title has its year again.
+  expect(titles.get("/apps/alternatives/finder/")).toBe(
+    "Free Finder alternatives for Mac in 2027",
+  );
+  expect(titles.get("/apps/alternatives/tableplus/")).toBe(
+    "Best free TablePlus alternatives in 2027 | Agent-Native",
+  );
   expect(titles.get("/fr-fr/apps/alternatives/miro/")).toMatch(
     / \| Agent-Native$/,
   );

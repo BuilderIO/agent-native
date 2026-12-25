@@ -19,6 +19,7 @@ import {
   sharedEntry,
 } from "../components/store-site/guides/comparisons";
 import {
+  captioned,
   clipMarkdown,
   creditText,
   fileTableMarkdown,
@@ -33,7 +34,7 @@ import {
   communitySample,
   feedbackMarkdown,
   feedbackMeaning,
-  minimumVisibleReports,
+  feedbackFor,
   pilotIds,
 } from "../components/store-site/store-community-data";
 import {
@@ -62,6 +63,7 @@ import {
   hasGuideTimings,
   trialNames,
   matchedTasks,
+  separateTests,
   type Feedback,
   type Trial,
 } from "../components/store-site/store-fieldwork";
@@ -77,6 +79,7 @@ import {
 } from "../components/store-site/store-interface-sources";
 import { isModIndexable } from "../components/store-site/store-mod-details";
 import { modName } from "../components/store-site/store-mods-copy";
+import { offersMods } from "../components/store-site/store-mods-data";
 import { storeModPath } from "../components/store-site/store-pages";
 import {
   medianMs,
@@ -96,7 +99,10 @@ import {
   labels,
 } from "../components/store-site/store-photo-report-data";
 import { recommendationFor } from "../components/store-site/store-recommendations";
-import { reviewCopy } from "../components/store-site/store-review-data";
+import {
+  reviewCopy,
+  reviewLinkLabel,
+} from "../components/store-site/store-review-data";
 import {
   appValues,
   featuresText,
@@ -110,6 +116,7 @@ import {
   drawings,
   palettes,
 } from "../components/store-site/store-trial-data";
+import { localizedFeatureRows } from "./feature-rows.server";
 import { storeMessages as messages } from "./store-messages.server";
 import { guideScores, pageOrders } from "./store-report.server";
 
@@ -177,7 +184,16 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
         "",
       );
     lines.push(...separate);
-    const missing = missingTimings(names, trial);
+    const timedInGradedExtras = new Set(
+      alternatives.flatMap((guide) =>
+        (guideData(guide.slug)?.additionalTrials ?? [])
+          .filter((t) => t.graded)
+          .flatMap((t) => t.runs.map((r) => r.app)),
+      ),
+    );
+    const missing = missingTimings(names, trial).filter(
+      (name) => !timedInGradedExtras.has(name),
+    );
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
     methods.push(
@@ -338,8 +354,32 @@ export function buildAlternativesPages(
         `[${label}](https://www.agent-native.com/store-preview/samples/${file})`;
       const faq = slug ? questionsFor(slug) : undefined;
       const grid = fieldwork?.grid ?? (slug ? featureReport(slug) : undefined);
+      const localizedGrid =
+        guide && locale !== "en-US"
+          ? (guideScores(guide).fieldwork?.grid ?? featureReport(guide.slug))
+          : undefined;
+      const localizedRows =
+        guide && locale !== "en-US"
+          ? localizedFeatureRows(locale, guide.slug, localizedGrid)
+          : {};
       const names = grid?.apps ?? [];
-      const feedback = fieldwork?.feedback ?? pilotFeedback(names);
+      const written = fieldwork?.feedback ?? pilotFeedback(names);
+      // The page also shows the counts of apps without a text of their own.
+      const feedback = [
+        ...written,
+        ...names.flatMap((name) => {
+          const known = [
+            name,
+            name + " Browser",
+            "Adobe " + name,
+            "Microsoft " + name,
+          ];
+          const counted = written.some((item) => known.includes(item.name))
+            ? undefined
+            : feedbackFor(undefined, ...known);
+          return counted ? [{ period: "", ...counted }] : [];
+        }),
+      ];
       const reviewQuotes = words
         ? [words.original, ...Object.values(words.apps)].flatMap(
             ({ review }) => review?.quotes ?? [],
@@ -434,13 +474,22 @@ export function buildAlternativesPages(
                               : ""),
                         ]
                       : []),
-                    ...(row.reports >= minimumVisibleReports
+                    ...(row.reports > 0
                       ? ["- Scored reports · " + row.reports]
                       : []),
                     "",
                   ];
                 }),
                 gradeNotesMarkdown(coverage),
+                ...(() => {
+                  const found = fieldwork?.trial
+                    ? separateTests(
+                        fieldwork.trial,
+                        fieldwork.additionalTrials ?? [],
+                      )
+                    : null;
+                  return found ? [found.sentence, ""] : [];
+                })(),
                 "",
                 link(
                   benchmarkMethodology.title,
@@ -500,6 +549,9 @@ export function buildAlternativesPages(
                       ]
                     : []),
                   ...(text?.review ? reviewMarkdown(text.review) : []),
+                  ...(review
+                    ? [link(reviewLinkLabel(review.name), url(review.path)), ""]
+                    : []),
                 ];
               })
             : []),
@@ -552,30 +604,40 @@ export function buildAlternativesPages(
                       "",
                       ...(shot
                         ? [
-                            capture(
+                            captioned(
+                              capture(
+                                decision.galleryPair?.app.alt ?? decision.alt,
+                                decision.galleryPair?.app.src ?? shot.src,
+                              ),
                               decision.canvas,
-                              decision.galleryPair?.app.src ?? shot.src,
                             ),
                             "",
                           ]
                         : []),
-                      capture(
+                      captioned(
+                        capture(
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .alt,
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .src,
+                        ),
                         decision.originalCanvas,
-                        decision.galleryPair?.original.src ??
-                          decision.editor.src,
                       ),
                       "",
                       link(decision.reference.name, decision.reference.url) +
                         " · " +
-                        decision.reference.caption,
+                        decision.reference.alt,
                       "",
                     ]
                   : [
                       ...(publisher
                         ? [
-                            capture(
-                              publisher.app + " · " + publisher.caption,
-                              publisher.src,
+                            captioned(
+                              capture(
+                                publisher.app + " · " + publisher.alt,
+                                publisher.src,
+                              ),
+                              publisher.caption,
                             ),
                             "",
                           ]
@@ -588,7 +650,10 @@ export function buildAlternativesPages(
                           (image) => image.app && image.app !== "PDF output",
                         )
                         .flatMap((image) => [
-                          capture(image.app + " · " + image.caption, image.src),
+                          captioned(
+                            capture(image.app + " · " + image.alt, image.src),
+                            image.caption,
+                          ),
                           "",
                         ]) ?? []),
                       ...items
@@ -600,9 +665,10 @@ export function buildAlternativesPages(
                             ),
                         )
                         .flatMap((item) => [
-                          capture(item.name, item.image) +
-                            " · " +
-                            item.description,
+                          capture(
+                            item.name + " · " + item.description,
+                            item.image,
+                          ),
                           "",
                         ]),
                     ]),
@@ -707,6 +773,18 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
+              ]
+            : []),
+          ...(guide &&
+          locale !== "en-US" &&
+          localizedGrid &&
+          localizedRows.featureNames
+            ? [
+                ...featureReportMarkdown(
+                  guide.slug,
+                  localizedGrid,
+                  localizedRows.featureNames,
+                ),
               ]
             : []),
           ...(guide?.slug === "tldraw" && !guideData(slug)
@@ -876,7 +954,7 @@ export function buildAlternativesPages(
                   ) +
                     modGuide.lead +
                     (tasks.some(
-                      (t) => t.host === host && !isReleased(t.mod.app),
+                      (t) => t.host === host && !offersMods(t.mod.app),
                     )
                       ? ""
                       : modGuide.intro +
@@ -949,6 +1027,11 @@ export function buildAlternativesPages(
             : []),
           ...(slug && results.length && method
             ? ["## " + reviewCopy.methodology, "", method, ""]
+            : []),
+          ...(slug
+            ? (guideData(slug)?.links ?? []).map(
+                ({ label, href }) => "- " + link(label, href),
+              )
             : []),
           ...(words?.credits
             ? [

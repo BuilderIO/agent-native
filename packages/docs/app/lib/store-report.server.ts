@@ -20,10 +20,7 @@ import {
   benchmarkFeedback,
   currentReports,
 } from "../components/store-site/store-community-data";
-import {
-  firstPartyNames,
-  storeApps,
-} from "../components/store-site/store-content";
+import { storeApps } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
 import {
   type Feedback,
@@ -213,10 +210,6 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 
 /** Why a grade isn’t coming, for the apps where we know. */
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
-// Guides where the unfinished file test can’t change an app’s Overall much, or doesn’t count at all.
-const holdLifted = new Map<string, string[]>(
-  Object.entries(ranking.fileHoldLifted),
-);
 
 function feedbackSource(
   { score, singleSource, swayingSource }: ReturnType<typeof benchmarkFeedback>,
@@ -254,6 +247,11 @@ function sharedSpeed(slug: string, name: string) {
   // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
   if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
     return { source: "datagrip" };
+  if (slug === "tableplus" && name === "DbGate")
+    return {
+      source: "datagrip",
+      note: "DbGate got its speed letter in our test with DataGrip. TablePlus wasn’t in that test.",
+    };
 }
 
 function sourceSpeed(slug: string, name: string) {
@@ -333,10 +331,6 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         feedbackSource: feedbackSource(feedback, sources),
         feedbackCount: feedback.count,
         reports: feedback.total,
-        own: Object.hasOwn(firstPartyNames, id),
-        testing:
-          ranking.fileTestInProgress.includes(id) &&
-          !holdLifted.get(guide.slug)?.includes(id),
         whyMissing: {
           Compatibility: noFileTest.get(id),
         },

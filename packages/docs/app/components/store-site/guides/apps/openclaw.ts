@@ -36,8 +36,7 @@ export const openclaw: AppGuide = {
     {
       src: "/store-preview/guides/manus/openclaw-chat.webp",
       alt: "OpenClaw with a chat about overdue invoices on the left and a dashboard with a chart and customer list on the right",
-      caption:
-        "OpenClaw’s own example, sending reminders about late invoices and building a page to track them.",
+      caption: "This is OpenClaw’s own example.",
       source: "https://openclaw.ai/",
       width: 1728,
       height: 980,
@@ -75,6 +74,7 @@ export const openclaw: AppGuide = {
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer assistants that compete with OpenClaw and Manus.",
     ],
+    ["Pictures: This is OpenClaw’s own example."],
   ],
   original: "manus",
   stories: [

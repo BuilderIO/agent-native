@@ -14,17 +14,16 @@ export const pdfcraft: AppGuide = {
   reason:
     "PdfCraft lets you combine PDFs and rearrange pages for free. Check the result carefully if you change text or remove private details.",
   window: {
-    src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
-    width: 2000,
-    height: 1250,
-    alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
+    src: "/store-preview/apps/pdfcraft-clip.webp",
+    width: 1280,
+    height: 800,
+    alt: "Travel guide pages in PdfCraft, with tools on the left and one page selected among thumbnails in the middle",
   },
   slides: [
     {
       src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
       alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
-      caption:
-        "PdfCraft for Mac shows the Naples spread in NASA’s Earth at Night beside the book’s bookmarks.",
+      caption: "PdfCraft for Mac. The pages come from NASA’s Earth at Night.",
       credit: {
         text: "“Earth at Night”, NASA",
         href: "https://www.nasa.gov/ebooks/earth-at-night/",
@@ -33,7 +32,7 @@ export const pdfcraft: AppGuide = {
     {
       src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
       alt: "Page thumbnails in PdfCraft for Mac with a page about Mount Etna selected.",
-      caption: "In PdfCraft for Mac, pick a page to rotate or remove it.",
+      caption: "PdfCraft for Mac.",
       credit: {
         text: "“Earth at Night”, NASA",
         href: "https://www.nasa.gov/ebooks/earth-at-night/",
@@ -42,8 +41,7 @@ export const pdfcraft: AppGuide = {
     {
       src: "/store-preview/guides/pdfcraft-review/edit-pdfcraft.webp",
       alt: "PdfCraft for Mac with a paragraph selected above a photo of Mount Etna.",
-      caption:
-        "PdfCraft for Mac draws a box around the paragraph you can edit.",
+      caption: "PdfCraft for Mac.",
       credit: {
         text: "“Earth at Night”, NASA",
         href: "https://www.nasa.gov/ebooks/earth-at-night/",
@@ -96,6 +94,8 @@ export const pdfcraft: AppGuide = {
     [
       "For the scan check, PdfCraft’s command-line tool on a Mac read ten English pages converted to pictures. We counted matching words regardless of order. We didn’t test handwriting or a scanner.",
     ],
+    ["Pictures: PdfCraft for Mac."],
+    ["Acrobat picture: The page comes from NASA’s Earth at Night."],
   ],
   activity:
     "PdfCraft first came out in October 2026. Its makers still describe the desktop editor as an alpha version.",

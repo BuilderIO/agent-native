@@ -38,8 +38,7 @@ export const texturecraft: AppGuide = {
     {
       src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
       alt: "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
-      caption:
-        "A camera in TextureCraft on Mac, with its flat texture beside it and its layers on the right.",
+      caption: "This is TextureCraft 0.7.4 on Mac.",
       credit: {
         text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
         href: "https://polyhaven.com/a/Camera_01",
@@ -51,8 +50,9 @@ export const texturecraft: AppGuide = {
       width: 1600,
       height: 1000,
       alt: "A portable TV in TextureCraft, with its flat texture beside it and crayon layers on the right",
-      caption:
-        "An old TV in TextureCraft. The crayon flower has its own layers and shows up on the model and on the flat texture beside it. This early version is shown under the MIT license.",
+      credit: {
+        text: "This early version is shown under the MIT license.",
+      },
       source:
         "https://github.com/storytold/texturecraft/tree/v0.7.4/docs/images",
     },
@@ -61,8 +61,7 @@ export const texturecraft: AppGuide = {
       width: 1600,
       height: 1000,
       alt: "A vintage camera with black leather, satin metal and a tan strap, rendered in TextureCraft",
-      caption:
-        "The camera rendered with TextureCraft’s command-line tool, with a brown leather strap, black enamel and worn metal.",
+      caption: "Rendered with TextureCraft’s command-line tool.",
       credit: {
         text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
         href: "https://polyhaven.com/a/Camera_01",
@@ -72,8 +71,7 @@ export const texturecraft: AppGuide = {
     {
       src: "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
       alt: "The camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
-      caption:
-        "A gray camera in TextureCraft on Mac, with options for adding surface details on the left.",
+      caption: "This is TextureCraft on Mac.",
       credit: {
         text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
         href: "https://polyhaven.com/a/Camera_01",
@@ -218,6 +216,9 @@ export const texturecraft: AppGuide = {
         text: "Designer material parameters",
         href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/manage-parameters/parameter-presets",
       },
+    ],
+    [
+      "Pictures: This is TextureCraft 0.7.4 on Mac; the other Mac pictures are rendered and baked with its command-line tool.",
     ],
   ],
   original: "substance-3d-painter",

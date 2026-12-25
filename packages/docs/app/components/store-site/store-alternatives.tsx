@@ -4,7 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState, type ComponentProps } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -31,19 +31,20 @@ import { appClip, openingWindow } from "./store-app-clips";
 import { AppReview } from "./store-app-review";
 import type { RankingRows } from "./store-benchmark-ranking";
 import { editorChoice } from "./store-choices";
-import { UserFeedback } from "./store-community";
+import { FeedbackCounts, UserFeedback } from "./store-community";
 import { feedbackFor } from "./store-community-data";
 import { modGuide, guideTitle, type comparisonPage } from "./store-comparison";
 import { ComparisonQuestions } from "./store-comparison-questions";
 import { desktopSuites, prices } from "./store-comparison-sources";
 import {
   appScreenshots,
+  listingCopies,
   appGroups,
   canPromote,
+  englishTextExplainsPause,
   groupForApp,
   isListed,
   isPaused,
-  isReleased,
 } from "./store-content";
 import { Customization } from "./store-customization";
 import { compositorSlides } from "./store-design-comparisons";
@@ -92,6 +93,7 @@ import { Highlights, Recommendation } from "./store-highlights";
 import {
   InterfaceGallery,
   publisherScreenshot,
+  useMeasuredFit,
 } from "./store-interface-gallery";
 import {
   publisherScreens,
@@ -100,17 +102,16 @@ import {
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModPreview, ModPreviewLink, ModRows } from "./store-mods";
-import { modImage } from "./store-mods-data";
+import { modImage, offersMods } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
-import { themedTiles } from "./store-palettes";
 import { StoreDisclaimer } from "./store-parts";
 import { FeatureReport } from "./store-photo-report";
 import { type FeatureGrid, featureReport } from "./store-photo-report-data";
 import { PictureCredit } from "./store-picture-credit";
 import { recommendationFor } from "./store-recommendations";
-import { reviewCopy } from "./store-review-data";
+import { reviewCopy, reviewLinkLabel } from "./store-review-data";
 import {
   gradeColumns,
   gradeCoverage,
@@ -130,6 +131,12 @@ type Page = ReturnType<typeof comparisonPage> & {
   fieldwork?: Fieldwork | undefined;
   scores?: RankingRows | undefined;
   originalScores?: OriginalScores | undefined;
+  featureNames?: string[] | undefined;
+  appendixNames?: string[] | undefined;
+  separateTests?:
+    | { shared: string; other: string; extra: string; sentence: string }
+    | null
+    | undefined;
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -243,17 +250,15 @@ function GuideCards({
   const t = useT();
   const titleFor = useGuideTitle();
   const { locale } = useLocale();
-  const promos = list.map((guide) => ({ id: guide.cover.id, ...guide }));
   return (
     <div className="grid gap-5 md:grid-cols-2">
-      {themedTiles(promos).map(({ item, theme }) => {
+      {list.map((item) => {
         const clip = appClip(item.cover);
         return (
           <FeatureCard
             key={item.slug}
             name={titleFor(item)}
             badge={<GuideIcon guide={item} />}
-            theme={theme}
             action={t("alternatives.compare")}
             image={clip?.poster ?? item.shot.src}
             video={clip}
@@ -597,7 +602,7 @@ const heroMods: Partial<Record<string, { mod: string; alt: string }>> = {
   },
   gmail: {
     mod: "mail-split-pane",
-    alt: "Agent-Native Mail showing a planning conversation alongside the inbox and contact details",
+    alt: "Agent-Native Mail with the inbox on the left and a conversation about a gallery opening on the right",
   },
 };
 
@@ -633,11 +638,6 @@ function heroImage(
     return {
       shot: shots[2],
       alt: "Open Slide presenter view with a timer, next slide and speaker notes",
-    };
-  if (app.id === "musescore" && shots[1])
-    return {
-      shot: shots[1],
-      alt: "MuseScore Studio displaying a short score in standard notation",
     };
   const modExample =
     slug === "capcut"
@@ -745,6 +745,7 @@ function heroWindows({
           icon: appIcon(app),
           clip: loop(app) ?? slide?.clip,
           slide: opening ?? slide,
+          caption: opening?.caption,
         };
       }),
       {
@@ -752,15 +753,19 @@ function heroWindows({
         icon: brandIcon(slug),
         clip: undefined,
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
+        caption: undefined,
       },
     ];
     return {
       note: words.heroNote,
-      windows: tour.flatMap(({ slide, ...item }) =>
+      windows: tour.flatMap(({ slide, caption, ...item }) =>
         slide
           ? [
               {
                 ...item,
+                // A caption describes the still, so a clip leaves it out.
+                caption: item.clip ? undefined : caption,
+                creditsClip: item.clip && needsCredit(item.clip.src),
                 shot: { width: 1600, height: 1000, ...slide },
                 alt: item.clip?.alt ?? slide.alt,
               },
@@ -809,7 +814,7 @@ function heroWindows({
         width: reference.width,
         height: reference.height,
       },
-      alt: reference.caption,
+      alt: reference.alt,
     });
   }
   return { windows, note: words?.heroNote };
@@ -822,7 +827,7 @@ export function guideScreens(
 ) {
   const captures = new Map<
     string,
-    { src: string; alt: string; caption: string }[]
+    { src: string; alt: string; caption?: string | undefined }[]
   >();
   const { decision } = page;
   const primary = apps.find(({ id }) => id === page.primaryId);
@@ -878,7 +883,7 @@ export function guideScreens(
     captures.set(publisher.app, [
       {
         src: publisher.src,
-        alt: publisher.caption,
+        alt: publisher.alt,
         caption: publisher.caption,
       },
     ]);
@@ -893,7 +898,7 @@ export function guideScreens(
     if (roster.length && !roster.includes(name)) continue;
     const slides = captures.get(name) ?? [];
     if (slides.some((item) => item.src === shot.src)) continue;
-    slides.push({ src: shot.src, alt: shot.caption, caption: shot.caption });
+    slides.push({ src: shot.src, alt: shot.alt, caption: shot.caption });
     captures.set(name, slides);
   }
   if (guide.slug === "figma" && page.locale === "en-US")
@@ -908,13 +913,19 @@ export function guideScreens(
       continue;
     }
     const shot = appScreenshots(app).at(0);
-    if (shot && !slides.some((item) => item.src === shot.src)) {
-      const caption =
+    const copy = listingCopies[app.id];
+    if (
+      shot &&
+      !slides.some(
+        ({ src }) => src === shot.src || (copy && src.endsWith("/" + copy)),
+      )
+    ) {
+      const description =
         heroDescriptions[app.id] ??
         page.reading?.options[app.id]?.fit ??
         page.items.find((item) => item.name === app.name)?.description ??
         app.name;
-      slides.push({ src: shot.src, alt: app.name + " · " + caption, caption });
+      slides.push({ src: shot.src, alt: app.name + " · " + description });
     }
     if (slides.length) captures.set(name, slides);
   }
@@ -933,7 +944,6 @@ const sectionCopy = {
   unique: "What’s unique about ",
   good: "The good",
   bad: "The bad",
-  full: "See our full {{app}} breakdown",
   further: "Further reading",
 };
 
@@ -1000,6 +1010,21 @@ function originalSection(
 
 const outlined =
   "inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]";
+
+/** Fallback picture column: sticks only while its measured height fits. */
+function StickyMedia({ children }: { children: ReactNode }) {
+  const { ref, fits } = useMeasuredFit<HTMLDivElement>();
+  return (
+    <div
+      ref={ref}
+      className={
+        "min-w-0 lg:self-start" + (fits ? " lg:sticky lg:top-[130px]" : "")
+      }
+    >
+      {children}
+    </div>
+  );
+}
 
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
@@ -1129,13 +1154,12 @@ function AppSections({
             : undefined;
         const actions = (
           <>
-            {/* The English text already says why Get is paused. */}
-            {app && (!english || isReleased(app.id)) && (
+            {app && !(english && englishTextExplainsPause(app.id)) && (
               <StoreActions type="app" id={app.id} />
             )}
             {found && (
               <Link to={found.path} className={outlined}>
-                {sectionCopy.full.replace("{{app}}", name)}
+                {reviewLinkLabel(name)}
                 <IconArrowRight size={16} aria-hidden />
               </Link>
             )}
@@ -1222,18 +1246,23 @@ function AppSections({
                 text={text.review}
                 slides={slides}
                 grades={
-                  own && (
-                    <PreviewGrades
-                      product={own}
-                      products={grades}
-                      grid={grid}
-                      trials={trials}
-                      reports={reports}
-                      results={page.scores}
-                      taskLabels={
-                        originalGuide(guide.slug)?.performance?.shortLabels
-                      }
-                    />
+                  (own || reports) && (
+                    <div className="grid gap-5">
+                      {own && (
+                        <PreviewGrades
+                          product={own}
+                          products={grades}
+                          grid={grid}
+                          trials={trials}
+                          reports={reports}
+                          results={page.scores}
+                          taskLabels={
+                            originalGuide(guide.slug)?.performance?.shortLabels
+                          }
+                        />
+                      )}
+                      {reports && <FeedbackCounts reports={reports} />}
+                    </div>
                   )
                 }
                 feedbackId={"reports-" + id}
@@ -1248,12 +1277,12 @@ function AppSections({
                 }
               >
                 {gallery.length > 0 ? (
-                  <div className="min-w-0">
-                    <InterfaceGallery slides={gallery} />
-                  </div>
+                  <StickyMedia>
+                    <InterfaceGallery slides={gallery} largeThumbs />
+                  </StickyMedia>
                 ) : (
                   illustration && (
-                    <div className="min-w-0">
+                    <StickyMedia>
                       <StoreScreenshot
                         {...illustration}
                         hero={false}
@@ -1264,7 +1293,7 @@ function AppSections({
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
-                    </div>
+                    </StickyMedia>
                   )
                 )}
                 <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
@@ -1455,7 +1484,21 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <EditorWindows key={guide.slug} {...hero} />
         )}
       </div>
-      {scores.length > 0 && <GradeTable products={products} />}
+      {scores.length > 0 && (
+        <GradeTable
+          products={products}
+          {...(page.featureNames ? { matrixLive: true } : {})}
+        />
+      )}
+      {page.separateTests && (
+        <p className="mt-4 max-w-[74ch] text-sm font-medium">
+          {t("speed.separateTests", {
+            shared: page.separateTests.shared,
+            other: page.separateTests.other,
+            extra: page.separateTests.extra,
+          })}
+        </p>
+      )}
       {(english || scores.length > 0) && (
         <SectionNav
           apps={[...options, graded]}
@@ -1473,7 +1516,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 }
               : {
                   interface: true,
-                  matrix: false,
+                  matrix: Boolean(page.featureNames),
                   [files ?? "file-compatibility"]: Boolean(files),
                   performance: false,
                   prices: Boolean(scoreGrid),
@@ -1495,7 +1538,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         grid={scoreGrid}
       />
 
-      {page.locale === "en-US" && (
+      {page.locale === "en-US" ? (
         <FeatureReport
           slug={guide.slug}
           guide={guide}
@@ -1504,6 +1547,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             : {})}
           {...(page.fieldwork?.grid ? { grid: page.fieldwork.grid } : {})}
         />
+      ) : (
+        page.featureNames && (
+          <FeatureReport
+            slug={guide.slug}
+            guide={guide}
+            resolvedNames={page.featureNames}
+            appendixNames={page.appendixNames}
+            {...(page.fieldwork?.grid ? { grid: page.fieldwork.grid } : {})}
+          />
+        )
       )}
       {!original && page.choice && (
         <Differences
@@ -1749,7 +1802,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   {modGuide.name}
                 </Link>
                 {modGuide.lead}
-                {isReleased(app.id) && (
+                {offersMods(app.id) && (
                   <>
                     {modGuide.intro}
                     <Link
@@ -1906,6 +1959,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 {t("downloadPage.findApp", { app: app.name })}
               </Link>
             ))}
+            {english &&
+              (guideData(guide.slug)?.links ?? []).map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.label}
+                </a>
+              ))}
           </nav>
           {english &&
             (guideData(guide.slug)?.method ?? page.originalScores?.standard)

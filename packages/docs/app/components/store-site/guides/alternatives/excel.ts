@@ -3,6 +3,23 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
+  credits: [
+    {
+      text: "Univer Sheets picture: Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+    },
+    {
+      text: "GridCraft pictures: the bird-counts table is GridCraft in Chrome and the counts are made up. The PivotTable picture is GridCraft’s Mac app; our Store installs the web version, and the sales list is made up.",
+    },
+    {
+      text: "Excel dashboard picture: This is Microsoft’s own Project Planner template.",
+    },
+    {
+      text: "LibreOffice Calc picture: The same Excel file opened in LibreOffice Calc. The bars and numbers carry over, under a different set of toolbars. Striped bars are filled in solid here too.",
+    },
+    {
+      text: "GenOffice Sheets pictures: The same Excel file opened in GenOffice Sheets. The plan’s numbers are there, but the colored bars are missing and the box that sets the highlighted period is solid black. The colors and charts come through; the small trend lines in the last column are drawn flat.",
+    },
+  ],
   lead: "Excel is the spreadsheet everyone knows, and for most people the desktop app means another subscription. We compared it with **GridCraft**, **LibreOffice Calc**, **GenOffice Sheets** and **Univer Sheets** to find out which free one could take over the workbook you open every week.",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
@@ -13,14 +30,11 @@ export const excelAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/excel/dash-excel.webp",
         alt: "Microsoft’s Project Planner template open in Microsoft Excel",
-        caption:
-          "Microsoft’s own Project Planner template in **Excel**. The colored bars are drawn by rules that follow the plan’s numbers.",
+        caption: "This is Microsoft’s own Project Planner template.",
       },
       {
         src: "/store-preview/guides/excel/excel-dashboard.webp",
         alt: "A sales dashboard with three charts and data bars open in Microsoft Excel",
-        caption:
-          "A sales dashboard in **Excel**, with charts, data bars, growth arrows and small trend lines on one sheet.",
       },
     ],
     review: {
@@ -158,7 +172,23 @@ export const excelAlternatives: AlternativesGuide = {
     gridcraft: {
       intro:
         "A free, open-source spreadsheet that looks **so much like Excel you may check the title bar**.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/interfaces/local-gridcraft.webp",
+          alt: "GridCraft with a table of bird counts for eight places, with a total for each place at the end of its row",
+          caption: "GridCraft in Chrome. The bird counts are made up.",
+          width: 1440,
+          height: 920,
+        },
+        {
+          src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp",
+          alt: "A PivotTable in GridCraft adding up sales by region and month, with the list of fields beside it",
+          caption:
+            "This is GridCraft’s Mac app. Our Store installs the web version. The sales list is made up.",
+          width: 2660,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "**GridCraft puts the ribbon above the formula bar and the sheet tabs at the bottom**, just like Excel. Agent-Native installs the web version, which runs on your computer. We timed the separate Mac app.",
@@ -268,7 +298,7 @@ export const excelAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/excel/genoffice-dashboard.webp",
           alt: "A sales dashboard with charts and data bars open in GenOffice Sheets",
           caption:
-            "A sales dashboard in **GenOffice Sheets**, where the colors and charts come through. The small trend lines in the last column are drawn flat.",
+            "The colors and charts come through. The small trend lines in the last column are drawn flat.",
         },
       ],
       review: {
@@ -338,7 +368,16 @@ export const excelAlternatives: AlternativesGuide = {
     univer: {
       intro:
         "A free spreadsheet for the browser that **developers can put inside their own web apps**.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/workflows/office-univer.webp",
+          alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
+          caption:
+            "Univer Sheets 1.6.3 in a plain test page of ours. The version from our Store looks a little different. The bird counts are made up.",
+          width: 1440,
+          height: 915,
+        },
+      ],
       review: {
         intro:
           "Univer Sheets is **mostly a building block for developers**, who can fit its code into their own product. The Agent-Native version runs as an app of its own.",

@@ -13,17 +13,16 @@ export const comfyui: AppGuide = {
   reason:
     "If your shop gets a new batch of product photos every week, it’s worth setting up the edit once and keeping the recipe.",
   window: {
-    src: "/store-preview/apps/comfyui-butterfly.webp",
+    src: "/store-preview/apps/comfyui-butterfly-2.webp",
     width: 2880,
     height: 1800,
-    alt: "ComfyUI connects a butterfly photo to a resize step and a preview",
+    alt: "ComfyUI’s resize step beside the smaller butterfly photo",
   },
   slides: [
     {
       src: "/store-preview/apps/comfyui-butterfly-2.webp",
       alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-      caption:
-        "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+      caption: "No AI model is used here.",
       width: 2880,
       height: 1800,
     },
@@ -57,6 +56,10 @@ export const comfyui: AppGuide = {
     ],
     [
       "We didn’t buy a Midjourney plan or test how closely either app follows a prompt or a reference picture.",
+    ],
+    ["Pictures: No AI model is used here."],
+    [
+      "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4.",
     ],
   ],
   original: "midjourney",

@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finderAlternatives: AlternativesGuide = {
   slug: "finder",
+  credits: [
+    {
+      text: "RustyFiles pictures: Photos by NASA.",
+    },
+  ],
   lead: "When you’re sorting photos in Finder, you can switch tabs or line up two windows to see what’s already in the other folder. **RustyFiles and muCommander both put two folders in one window.** Which one fits your work?",
   overview:
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
@@ -17,7 +22,6 @@ export const finderAlternatives: AlternativesGuide = {
         alt: "Finder in list view with Sample1 and Sample1 copy in the Run1 folder",
         width: 1620,
         height: 800,
-        caption: "Finder lists the copy below the original folder.",
         credit: {
           text: "Our screenshot of Finder 26.4 on a Mac.",
         },
@@ -99,28 +103,24 @@ export const finderAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/finder/rustyfiles-dual.webp",
           alt: "RustyFiles, a folder of photographs beside the whole project",
-          caption:
-            "RustyFiles shows the photographs on the left and the project folders on the right. Photos by NASA.",
+          caption: "Photos by NASA.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-zip.webp",
           alt: "RustyFiles, looking inside a ZIP without unpacking it",
-          caption: "In RustyFiles, select the one photo you want from the ZIP.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-rename.webp",
           alt: "RustyFiles, checking new names before it changes them",
-          caption: "RustyFiles shows each old name beside its replacement.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-usage.webp",
           alt: "RustyFiles, what takes up the most space in a folder",
-          caption: "In RustyFiles, larger blocks mean more disk space.",
         },
         {
           src: "/store-preview/guides/finder/rustyfiles-gallery.webp",
           alt: "RustyFiles showing NASA photos as thumbnails",
-          caption: "RustyFiles shows the NASA photos as a grid of thumbnails.",
+          caption: "Photos by NASA.",
         },
       ],
       review: {
@@ -195,7 +195,20 @@ export const finderAlternatives: AlternativesGuide = {
     mucommander: {
       intro:
         "muCommander is a free, open-source file manager whose two panels and server connections set it apart from Finder.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/finder/mucommander-panels.webp",
+          alt: "muCommander with a folder of photographs on the left, three of them marked in red, and a delivery folder on the right",
+          width: 1200,
+          height: 720,
+        },
+        {
+          src: "/store-preview/guides/finder/mucommander-zip.webp",
+          alt: "muCommander with a folder of photographs on the left and the three photos inside Night Sky.zip on the right",
+          width: 1200,
+          height: 720,
+        },
+      ],
       review: {
         intro:
           "muCommander puts two folders side by side, each with its own tabs. It also connects to file servers. The app is free and open source.",

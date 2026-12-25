@@ -157,6 +157,12 @@ export const photocraft: AppGuide = {
     [
       "PhotoCraft’s Overall no longer has a letter. Its B for compatibility came from small sample files. A count of 19 templates replaced it, and that’s too few for a grade. The app itself didn’t get worse.",
     ],
+    [
+      "Pictures: A hard brush left corners in the loops we drew quickly; with a soft brush the stroke looked smooth. One click left much of the background around the owl; drawing a box helped, but we still had to clean up the edges. Photoshop kept the loops smooth even when we drew quickly with a small hard brush. The hue clip is PhotoCraft’s web edition.",
+    ],
+    [
+      "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
+    ],
   ],
   activity:
     "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped.",
@@ -423,8 +429,7 @@ export const photocraft: AppGuide = {
         width: 1280,
         height: 800,
         alt: "Snapdragon flowers and leaves in a photo editor; rotating hue by -90 turns orange and yellow flowers violet and pink and browns the green leaves, then returns to the original colors.",
-        caption:
-          "In PhotoCraft’s web edition, moving Hue to -90 turns the snapdragons violet and pink and the green leaves brown. Moving it back to 0 brings back the original colors.",
+        caption: "This is PhotoCraft’s web edition.",
       },
     },
     "template-test": {

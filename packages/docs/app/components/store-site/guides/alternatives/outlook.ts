@@ -2,6 +2,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const outlookAlternatives: AlternativesGuide = {
   slug: "outlook",
+  credits: [
+    {
+      text: "Thunderbird pictures: The studio and its mail are made up, and the events are made up.",
+    },
+    {
+      text: "MailCraft pictures: MailCraft’s sample inbox and sample calendar. MailCraft’s makers show the import options for a sample .pst file; to import your own, use the desktop app.",
+    },
+  ],
   lead: "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**",
   overview:
     "**For your own mail, download Thunderbird first, or MailCraft’s desktop app.** You can set up Gmail, Outlook.com and Microsoft 365 work accounts in Thunderbird, and it can show Google calendars. Check that a work account can send mail before you rely on it. MailCraft imports .pst files and connects to Microsoft 365 work accounts. The Agent-Native version of MailCraft opens a sample inbox, so it can’t connect your mail or import a .pst file. Keep Outlook if you depend on Quick Steps or your employer won’t approve another mail app.",
@@ -12,8 +20,6 @@ export const outlookAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/interfaces/notesui-outlook.webp",
         alt: "Microsoft Outlook’s Message List settings with Focused and Other selected",
-        caption:
-          "Microsoft Outlook’s Message List settings show where to split incoming mail into Focused and Other.",
         source:
           "https://support.microsoft.com/en-us/outlook/media/email-settings-focused-updated.png",
         width: 1800,
@@ -73,20 +79,16 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook/mail-thunderbird.webp",
           alt: "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right",
-          caption:
-            "Folders, messages and the open order side by side in Thunderbird on Linux. The studio and its mail are made up.",
+          caption: "The studio and its mail are made up.",
         },
         {
           src: "/store-preview/guides/outlook/calendar-thunderbird.webp",
           alt: "A working week in Thunderbird’s calendar with events from three calendars in three colors",
-          caption:
-            "Three calendars share one week, each in its own color. The events are made up.",
+          caption: "The events are made up.",
         },
         {
           src: "/store-preview/guides/outlook/filter-thunderbird.webp",
           alt: "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them",
-          caption:
-            "Thunderbird can file mail for you. This rule moves messages with “order” in the subject to a folder and tags them.",
         },
       ],
       review: {
@@ -133,7 +135,7 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-inbox.webp",
           alt: "MailCraft’s sample inbox with the ribbon across the top, folders on the left and a message open on the right",
-          caption: "MailCraft’s sample inbox with the full ribbon open.",
+          caption: "This is MailCraft’s sample inbox.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
         {
@@ -146,7 +148,7 @@ export const outlookAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
           alt: "A week of invented meetings in MailCraft’s calendar",
-          caption: "A week in MailCraft’s sample calendar.",
+          caption: "This is MailCraft’s sample calendar.",
           source: "https://github.com/UCSLabs/mailcraft",
         },
       ],

@@ -3,6 +3,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
+  credits: [
+    {
+      text: "Dropbox picture: The profile photos are covered.",
+    },
+    {
+      text: "Nextcloud pictures: Your files are on a server you choose, not with Nextcloud. We made up this folder on a test server; the password and end date weren’t saved yet.",
+    },
+  ],
   lead: "Save a photo to Dropbox and you can open it on a borrowed computer or send a client a link. **Nextcloud** does that too, but you run the server yourself or pay a company to run it. If all you need is the same folder on your own laptop and desktop, **Syncthing** does that for free without a server.",
   overview:
     "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing’s documentation says your devices exchange files with each other, so another device needs a copy before you shut down.",
@@ -15,8 +23,7 @@ export const dropboxAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/dropbox/dropbox-files.webp",
         alt: "A Dropbox folder in a web browser, with a team folder, a photo of a pink hibiscus and a PDF",
-        caption:
-          "Dropbox on the web shows the photo and PDF side by side. The profile photos are covered.",
+        caption: "The profile photos are covered.",
         source:
           "https://learn.dropbox.com/video-library/add-dropbox-to-file-explorer",
         width: 1920,
@@ -25,8 +32,6 @@ export const dropboxAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/dropbox/dropbox-online-only.webp",
         alt: "Dropbox on a Mac, moving a folder online to free up space",
-        caption:
-          "Choose Make online-only in Dropbox on a Mac to free up space on your drive.",
         source:
           "https://learn.dropbox.com/video-library/make-dropbox-files-available-offline",
         width: 1269,
@@ -35,14 +40,11 @@ export const dropboxAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/dropbox/dropbox-menu.webp",
         alt: "Dropbox, sharing from a right-click",
-        caption:
-          "Copy Dropbox Link lets you share a file from its right-click menu.",
         source: "https://www.dropbox.com/desktop",
       },
       {
         src: "/store-preview/guides/dropbox/dropbox-restore.webp",
         alt: "Dropbox, bringing back a deleted file",
-        caption: "The Restore button in Dropbox’s Deleted Files list.",
         source: "https://www.dropbox.com/features/sync",
       },
     ],
@@ -128,10 +130,22 @@ export const dropboxAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/dropbox/files-nextcloud.webp",
           alt: "A folder in Nextcloud’s web page with photos of a fox, a bus and an owl and a text file, and links to recent files, shares and deleted files on the left",
-          caption:
-            "This is Nextcloud in a browser. Your files are on a server you choose, not with Nextcloud.",
+          caption: "Your files are on a server you choose, not with Nextcloud.",
           credit: {
             text: "Eagle owl: indygnome, CC BY 2.0. Fox: Jonatan Pie. Bus: Pablo Garcia Saldaña, both CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+            license: "https://creativecommons.org/licenses/by/2.0/",
+          },
+        },
+        {
+          src: "/store-preview/guides/dropbox/share-nextcloud.webp",
+          alt: "A photo of an old bus selected in Nextcloud, with a panel on the right for sharing it by link, where a password and an end date are switched on",
+          caption:
+            "We made up this folder on a test server. The password and end date weren’t saved yet.",
+          width: 1920,
+          height: 1200,
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Fox: Jonatan Pie, CC0. Bus: Pablo Garcia Saldaña, CC0",
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
             license: "https://creativecommons.org/licenses/by/2.0/",
           },

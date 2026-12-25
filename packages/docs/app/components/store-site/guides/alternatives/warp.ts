@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
+  credits: [
+    {
+      text: "iTerm2 picture: This needs shell integration.",
+    },
+  ],
   lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output, so you will copy the output or save it to a file instead.",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. Its Share button sends a link that runs the command elsewhere, so your output isn’t in it.",
@@ -13,16 +18,12 @@ export const warpAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/warp/blocks-mac.png",
         alt: "Warp highlights the command cat bakery-notes.txt and its output beside the open block menu",
-        caption:
-          "Warp keeps the command and its output in one block. The menu offers to copy either part or share the block.",
         width: 1392,
         height: 912,
       },
       {
         src: "/store-preview/guides/warp/editor-mac.png",
         alt: "A find command wraps onto a second line in Warp’s text box below the bakery notes",
-        caption:
-          "Warp wraps a long command onto a second line so you can edit it before you run it.",
         width: 1392,
         height: 912,
       },
@@ -110,23 +111,18 @@ export const warpAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/warp/ghostty-search.webp",
           alt: "Ghostty with a search box for reftable, one of four matches picked out in orange and the rest in yellow",
-          caption:
-            "Ghostty highlights every match for a word in earlier output.",
           width: 2236,
           height: 1584,
         },
         {
           src: "/store-preview/guides/warp/ghostty-palette.webp",
           alt: "Ghostty’s command palette open over a Git log, with split typed and four matching actions",
-          caption:
-            "Ghostty’s command palette finds an action and shows its shortcut.",
           width: 2600,
           height: 1600,
         },
         {
           src: "/store-preview/guides/warp/ghostty-splits.webp",
           alt: "One Ghostty window with a Git log on the left, a list of changed files at the top right and git status below it",
-          caption: "Ghostty with three panes open in the same project.",
           width: 2600,
           height: 1600,
         },
@@ -199,16 +195,13 @@ export const warpAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/warp/iterm2-command.webp",
           alt: "iTerm2 with a finished test run picked out as one block, with a row of buttons at its top right, and the Git log above it dimmed",
-          caption:
-            "With shell integration on, one click in iTerm2 selects a command and everything it printed.",
+          caption: "This needs shell integration.",
           width: 1920,
           height: 960,
         },
         {
           src: "/store-preview/guides/warp/iterm2-split.webp",
           alt: "An iTerm2 window with two panes, a Git log and a test run on the left and the details of one commit on the right",
-          caption:
-            "iTerm2 with two panes open side by side in the same project.",
           width: 1920,
           height: 960,
         },
@@ -263,7 +256,7 @@ export const warpAlternatives: AlternativesGuide = {
     {
       id: "iterm2",
       name: "iTerm2",
-      icon: "iterm2.png",
+      icon: "iterm2.png?v=5d0ce1c0ec",
       href: "https://iterm2.com/",
       action: "Visit iTerm2",
     },

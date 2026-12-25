@@ -2,6 +2,14 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loomAlternatives: AlternativesGuide = {
   slug: "loom",
+  credits: [
+    {
+      text: "Cap picture: The market is made up.",
+    },
+    {
+      text: "Agent-Native Clips pictures: The shop and the comments are made up. The Copy chapters mod for Agent-Native Clips puts your chapter list on the clipboard.",
+    },
+  ],
   lead: "What happens when you make your 26th walkthrough? **Loom** caps its free library at 25 videos. **Cap** gives you a native recorder with a local editor, and **Agent-Native Clips** lets you connect your own storage.",
   overview:
     "**Try Cap if you want a native app with a full local editor, or Agent-Native Clips if you want free commercial use with storage you connect yourself.** Stay with Loom if you record on your phone or want someone else to look after the videos. Cap’s free plan is for personal use, so check its paid desktop license before recording work.",
@@ -69,8 +77,7 @@ export const loomAlternatives: AlternativesGuide = {
           width: 1920,
           height: 960,
           alt: "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below",
-          caption:
-            "A 51-second recording in Cap’s editor, made without signing in. The market is made up.",
+          caption: "The market is made up.",
         },
       ],
       review: {
@@ -127,8 +134,7 @@ export const loomAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/loom-alternatives/clips-recording.png",
           alt: "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it",
-          caption:
-            "A recording in Agent-Native Clips with comments and chapters. The shop and the comments are made up.",
+          caption: "The shop and the comments are made up.",
         },
         {
           src: "/store-preview/guides/loom-alternatives/clips-copy-chapters.webp",

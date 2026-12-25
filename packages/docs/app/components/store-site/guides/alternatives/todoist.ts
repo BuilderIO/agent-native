@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
+  credits: [
+    {
+      text: "Super Productivity pictures: The tasks in these pictures of Super Productivity 20.3.2 are made up.",
+    },
+  ],
   lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
   overview:
     "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja is the one to pick if you share projects with other people. Both offer Todoist importers. **Stay with Todoist if you add tasks on your phone and expect them to be waiting on your computer.**",
@@ -79,7 +84,23 @@ export const todoistAlternatives: AlternativesGuide = {
     "super-productivity": {
       intro:
         "Super Productivity is a free task list with a timer on every task and a plan for each day.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/apps/super-productivity.webp",
+          alt: "Today’s tasks in Super Productivity, each with a project and a time estimate, and the estimate for the whole day above them",
+          caption:
+            "The tasks in this picture of Super Productivity 20.3.2 are made up.",
+          width: 2880,
+          height: 1800,
+        },
+        {
+          src: "/store-preview/apps/super-productivity-2.webp",
+          alt: "Super Productivity’s planner with three days side by side and the planned and available hours for each day",
+          caption: "These tasks are made up, too.",
+          width: 2880,
+          height: 1800,
+        },
+      ],
       review: {
         intro:
           "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work. By the end of the day you have a record of where your hours went as well as a list of what’s done.",
@@ -152,22 +173,18 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/todoist/board-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as cards on a board",
-          caption: "Vikunja, the exhibition tasks on a board.",
         },
         {
           src: "/store-preview/guides/todoist/list-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as a list",
-          caption: "Vikunja, the same tasks as a list.",
         },
         {
           src: "/store-preview/guides/todoist/timeline-vikunja.webp",
           alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
-          caption: "Vikunja, the same tasks on a timeline.",
         },
         {
           src: "/store-preview/guides/todoist/table-vikunja.webp",
           alt: "Vikunja with the exhibition tasks in a table",
-          caption: "Vikunja, the same tasks in a table.",
         },
       ],
       review: {

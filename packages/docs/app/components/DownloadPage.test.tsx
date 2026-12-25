@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -8,7 +9,15 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 const { appBasePathMock, WorkspaceAppMountResolutionError } = vi.hoisted(() => {
   class WorkspaceAppMountResolutionError extends Error {}
@@ -48,6 +57,7 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
         "downloadPage.mountError":
           "The desktop download page could not find its workspace path. Ask your workspace admin to check the app mount configuration.",
         "downloadPage.retry": "Retry",
+        "downloadPage.otherDownloads": "Other downloads",
         "downloadPage.unavailable": "Installer unavailable for this platform",
         "downloadPage.allPlatforms": "All platforms",
         "downloadPage.stable": "Stable",
@@ -683,6 +693,22 @@ describe("DownloadPage", () => {
 
   const releases =
     "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+
+  it("links the releases page while the release list can't load", async () => {
+    fetchMock
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new Error("offline"));
+    render(<DownloadPage />);
+    const link = () => screen.findByRole("link", { name: "Other downloads" });
+    expect((await link()).getAttribute("href")).toBe(releases + "/latest");
+    fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    expect((await link()).getAttribute("href")).toBe(releases);
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    expect(screen.queryByRole("link", { name: "Other downloads" })).toBeNull();
+  });
+
   const bothMacManifest = {
     version: "1.2.3",
     tag: "v1.2.3",
@@ -892,6 +918,58 @@ describe("DownloadPage", () => {
     );
     expect(screen.queryByText("Saved version 1.2.3")).toBeNull();
     expect(screen.getByRole("link", { name: "Open Ghostty" })).toBeTruthy();
+  });
+
+  it("waits for the live release before linking an installer", async () => {
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    let respond!: (value: Response) => void;
+    fetchMock.mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        respond = resolve;
+      }),
+    );
+    const { result } = renderHook(() => useDesktopRelease(true));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(result.current.downloadOptions).toEqual([]);
+    respond(Response.json(productionManifest));
+    await waitFor(() => expect(result.current.downloadOptions).toHaveLength(1));
+    expect(result.current.manifestError).toBe(false);
+  });
+
+  it("offers the saved release when the live one is slow, then replaces it", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    let respond!: (value: Response) => void;
+    fetchMock.mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        respond = resolve;
+      }),
+    );
+    const { result } = renderHook(() => useDesktopRelease(true));
+    act(() => {
+      vi.advanceTimersByTime(7999);
+    });
+    expect(result.current.downloadOptions).toEqual([]);
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(result.current.downloadOptions).toHaveLength(2);
+    expect(result.current.manifestError).toBe(true);
+    await act(async () => {
+      respond(Response.json(productionManifest));
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(result.current.downloadOptions).toHaveLength(1);
+    expect(result.current.manifestError).toBe(false);
   });
 
   it("drops the Intel choice when a cached dual manifest refreshes to an ARM-only release", async () => {

@@ -25,7 +25,6 @@ export const appflowy: AppGuide = {
     {
       src: "/store-preview/guides/notion/plan-appflowy.webp",
       alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
-      caption: "One AppFlowy page can hold a picture, a checklist and a table.",
     },
     {
       src: "/store-preview/guides/notion/import-appflowy.webp",
@@ -220,6 +219,9 @@ export const appflowy: AppGuide = {
         href: "https://www.metmuseum.org/art/collection/search/45434",
       },
       ".",
+    ],
+    [
+      "Pictures: Without an account, AppFlowy imports text, Markdown and CSV files.",
     ],
   ],
 };

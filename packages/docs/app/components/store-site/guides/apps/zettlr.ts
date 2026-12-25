@@ -39,17 +39,14 @@ export const zettlr: AppGuide = {
     {
       src: "/store-preview/guides/typora/search-zettlr.webp",
       alt: "Zettlr with a search for the word mountain, showing six matches in four chapters",
-      caption: "Zettlr, one search across four chapters.",
     },
     {
       src: "/store-preview/guides/zettlr/stations-zettlr.webp",
       alt: "Zettlr with a chapter open, showing a table of water levels at five places",
-      caption: "Zettlr on Linux, with a table in a chapter.",
     },
     {
       src: "/store-preview/guides/zettlr/transect-zettlr.webp",
       alt: "Zettlr with a drawing, a diagram and a ring that shows 46 of 50 words written",
-      caption: "Zettlr on Linux, with a drawing, a diagram and a word target.",
     },
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",

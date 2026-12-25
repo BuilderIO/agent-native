@@ -3,11 +3,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
 import { alternativesGuide, withoutPictures } from "./guides";
+import { excalidrawPlan } from "./guides/clips";
 import { guideData } from "./guides/comparisons";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
@@ -23,6 +24,8 @@ import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
+import { FeatureReport } from "./store-photo-report";
+import type { FeatureGrid } from "./store-photo-report-data";
 import { appValues, originalValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
@@ -67,6 +70,66 @@ it("groups public listings by product and keeps their canonical paths", () => {
   }
 });
 
+it("shows Hands-on as plain text for a tested app without a link", async () => {
+  const grid: FeatureGrid = {
+    apps: ["Photoshop", "PhotoCraft", "Compositor"],
+    rows: [
+      {
+        id: "row-one",
+        name: "Row one",
+        values: ["verified", "verified", "verified"],
+        note: "A row note.",
+        sources: ["https://example.com/a", "", ""],
+        tested: [0, 1],
+      },
+    ],
+  };
+  const render = async (initialLocale: "en-US" | "de-DE") => {
+    const messages = await loadDocsMessages(initialLocale);
+    return renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={initialLocale}
+        initialMessages={messages}
+      >
+        <MemoryRouter>
+          <FeatureReport
+            slug="test-guide"
+            grid={grid}
+            showIntro={false}
+            resolvedNames={initialLocale === "en-US" ? undefined : ["Row one"]}
+          />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+  };
+  // The static markup renders the opened row's content; assert inside that row only.
+  const notesRow = (html: string) => {
+    const row =
+      html.split('id="matrix-row-one-notes"')[1]?.split("</tr>")[0] ?? "";
+    expect(row).not.toBe("");
+    return row;
+  };
+  const englishRow = notesRow(await render("en-US"));
+  // A tested app with a link keeps its link.
+  expect(englishRow).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Hands-on/,
+  );
+  // A tested app without a link shows plain Hands-on text, not a link.
+  expect(englishRow).toContain("PhotoCraft · Hands-on");
+  expect(englishRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  // An untested app without a link shows nothing.
+  expect(englishRow).not.toContain("Compositor ·");
+  // The opened row still carries its note.
+  expect(englishRow).toContain("A row note.");
+  const germanRow = notesRow(await render("de-DE"));
+  expect(germanRow).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Selbst getestet/,
+  );
+  expect(germanRow).toContain("PhotoCraft · Selbst getestet");
+  expect(germanRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  expect(germanRow).not.toContain("Compositor ·");
+});
 it("keeps app links and visible switching advice in the generated guides", async () => {
   const request = new Request(siteUrl + "/apps/alternatives/photoshop/");
   const page = await loader({ params: { slug: "photoshop" }, request });
@@ -210,23 +273,19 @@ it("keeps app links and visible switching advice in the generated guides", async
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
   ).toHaveLength(DOCS_LOCALES.length);
   expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
-  // oracle-change: Markdown hides report totals below 20, just like the feedback panel.
+  // oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
   const reports = (count: number) =>
     feedbackMarkdown({
       name: "Example",
       sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
     });
-  for (const n of [1, 2, 19]) {
-    // oracle-change: The text now names the 40 reports a grade needs. No other number may show.
-    expect(reports(n).replace("A grade needs 40 reports.", "")).not.toMatch(
-      /\d+ reports?/,
+  for (const n of [1, 2, 19, 20, 39])
+    expect(reports(n)).toBe(
+      `Not yet graded · ${n} report${n === 1 ? "" : "s"} · ${n} positive, 0 mixed, 0 negative · Sources: Reddit`,
     );
-    expect(reports(n)).toContain("A grade needs 40 reports.");
-    expect(reports(n)).toContain("Not yet graded");
-  }
-  expect(reports(20)).toContain(" · 20 reports · ");
+  expect(reports(40)).toContain("A (100) · 40 reports · ");
   for (const { markdown } of pages)
-    expect(markdown).not.toMatch(/Scored reports · 1?\d\b/);
+    expect(markdown).not.toMatch(/Scored reports · 0\b/);
   expect(buildAlternativesPages("false")).toEqual([]);
 });
 
@@ -377,8 +436,19 @@ it("leads the Figma guide with FigCraft, its mods and everyone’s price", async
   expect(markdown).toContain("/apps/store/figcraft/");
   for (const content of [html, markdown])
     expect(content).toContain("https://www.figma.com/pricing/");
-  for (const id of ["figcraft", "openpencil"])
+  for (const [id, name] of [
+    ["figcraft", "FigCraft"],
+    ["openpencil", "OpenPencil"],
+  ]) {
     expect(html).toContain('href="/apps/reviews/' + id + '/"');
+    expect(html).toContain("Read our " + name + " review");
+    expect(markdown).toContain(
+      `[Read our ${name} review](${siteUrl}/apps/reviews/${id}/)`,
+    );
+  }
+  // Agent-Native Design has no review, so nothing links to one.
+  expect(html).not.toContain("Read our Agent-Native Design review");
+  expect(markdown).not.toContain("Read our Agent-Native Design review");
 });
 
 it.each([
@@ -582,11 +652,13 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   expect(decodeHtml(intro)).not.toContain(words);
   expect(decodeHtml(html)).toContain(words);
   expect(intro).not.toContain("agentnative-app:");
-  // oracle-change: Only Mermaid has pictures in this guide.
+  // oracle-change: Excalidraw shows our own clip and no Store screenshot.
   const apps:
     | Partial<NonNullable<ReturnType<typeof alternativesGuide>>["apps"]>
     | undefined = alternativesGuide("miro")?.apps;
-  expect(apps?.excalidraw?.slides).toEqual([]);
+  expect(apps?.excalidraw?.slides?.map(({ src }) => src)).toEqual([
+    excalidrawPlan.poster,
+  ]);
   const first = apps?.mermaid?.slides?.at(0)?.src;
   assert.isDefined(first);
   expect(html).toContain(first);
@@ -761,12 +833,11 @@ it("gives every English comparison a table and sourced questions that start clos
             grades.some(({ cells }) => cells[i + 1]?.value != null),
           ] as const,
       ),
-      // oracle-change: User feedback shows with any app’s grade or 20 reports, the original included.
+      // oracle-change: User feedback shows only with a grade, the original’s included. The counts are further down.
       [
         "User feedback",
         [originalValues(page.originalScores), ...grades].some(
-          ({ cells }) =>
-            cells[3]?.value != null || (cells[3]?.count ?? 0) >= 20,
+          ({ cells }) => cells[3]?.value != null,
         ),
       ],
       ["Development", true],

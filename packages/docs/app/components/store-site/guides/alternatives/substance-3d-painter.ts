@@ -15,8 +15,6 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
         alt: "A green painting machine with jars of color in Substance 3D Painter, with materials on the left and layers on the right",
-        caption:
-          "A painted machine in Substance 3D Painter, with its materials and layers.",
         source:
           "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/home",
         width: 1300,
@@ -73,8 +71,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-painter/camera-texturecraft.webp",
           alt: "A vintage camera with a tan strap in TextureCraft, with materials on the left, its flat layout beside it, and layers on the right",
-          caption:
-            "The camera in TextureCraft 0.7.4 on Mac, with its materials, flat layout and layers.",
+          caption: "This is TextureCraft 0.7.4 on Mac.",
           credit: {
             text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
             href: "https://polyhaven.com/a/Camera_01",
@@ -84,8 +81,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-painter/camera-baking-texturecraft.webp",
           alt: "The camera in gray in TextureCraft’s baking mode, with a list of maps to bake on the left",
-          caption:
-            "A gray camera in TextureCraft on Mac, with options for adding surface details on the left.",
+          caption: "This is TextureCraft on Mac.",
           credit: {
             text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
             href: "https://polyhaven.com/a/Camera_01",
@@ -95,8 +91,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-painter/camera-render-texturecraft.webp",
           alt: "A vintage camera with black leather, satin metal and a tan strap, rendered in TextureCraft",
-          caption:
-            "The camera rendered with TextureCraft’s command-line tool, with a brown leather strap, black enamel and worn metal.",
+          caption: "Rendered with TextureCraft’s command-line tool.",
           credit: {
             text: "Camera 01 by Rajil Jose Macatangay, Poly Haven, CC0",
             href: "https://polyhaven.com/a/Camera_01",
@@ -157,8 +152,6 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-painter/dragon-ship-armorpaint.webp",
           alt: "A carved dragon ship holding paintbrushes in ArmorPaint, with layers and materials on the right",
-          caption:
-            "A brush holder shaped like a dragon ship in ArmorPaint, with its layers and materials.",
           source: "https://armorpaint.org/",
           width: 1920,
           height: 1080,
@@ -166,7 +159,6 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/substance-3d-painter/pilot-suit-armorpaint.webp",
           alt: "A blue pilot suit in ArmorPaint beside the connected blocks that make up its fabric",
-          caption: "A fabric in ArmorPaint, with the images that make it up.",
           source: "https://armorpaint.org/",
           width: 1586,
           height: 900,
@@ -222,7 +214,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/substance-3d-painter/medieval-wall-material-maker.webp",
           alt: "A brick and timber wall in Material Maker, with connected blocks in the middle, the pattern as a flat image and the finished wall on a cube",
           caption:
-            "A timbered brick wall in Material Maker 1.8. It’s one of the sample materials that come with the app.",
+            "This is one of the sample materials that come with Material Maker 1.8.",
         },
       ],
       review: {
@@ -308,6 +300,12 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
       text: "Camera 01 by Rajil Jose Macatangay, Poly Haven",
       href: "https://polyhaven.com/a/Camera_01",
       license: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+    {
+      text: "TextureCraft pictures: This is TextureCraft 0.7.4 on Mac, and Mac pictures rendered and baked with its command-line tool.",
+    },
+    {
+      text: "Material Maker picture: This is one of the sample materials that come with Material Maker 1.8.",
     },
   ],
 };

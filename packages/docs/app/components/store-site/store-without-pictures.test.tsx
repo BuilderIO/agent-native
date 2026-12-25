@@ -261,6 +261,21 @@ it("borrows no Store screenshot on a translated guide either", async () => {
   expect(used(await guide("typora", "fr-fr"))).not.toEqual([]);
 });
 
+it("gives a review its own search title or leaves its usual one", () => {
+  function titles(id: string) {
+    const review = published.find((entry) => entry.id === id);
+    assert.isDefined(review);
+    const { content, data } = head(review);
+    return [data.match(/"title":"([^"]*)"/)?.[1], content("og:title")];
+  }
+  // oracle-change: FigCraft’s title has its year again.
+  const figcraft =
+    "FigCraft review 2027 - Is the free Figma alternative worth it?";
+  expect(titles("figcraft")).toEqual([figcraft, [figcraft]]);
+  const openpencil = "OpenPencil review 2027: Can it replace Figma?";
+  expect(titles("openpencil")).toEqual([openpencil, [openpencil]]);
+});
+
 it("shares a review with its card, or the site’s default until the cards are built", () => {
   const none = head(bare("zettlr"));
   expect(none.content("og:image")).toEqual([DEFAULT_SOCIAL_IMAGE]);

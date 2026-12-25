@@ -3,6 +3,24 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const sibeliusAlternatives: AlternativesGuide = {
   slug: "sibelius",
+  credits: [
+    {
+      text: "MuseScore Studio picture: Score from OpenScore, free to reuse under CC0.",
+    },
+    {
+      text: "MuseScore Studio picture: The Check page turns mod flags short rests in the first violin part. Check those spots before printing so the player has time to turn the page.",
+    },
+    {
+      text: "Picture: Avid",
+      href: "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
+    },
+    {
+      text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
+    },
+    {
+      text: "Sibelius picture: This is Sibelius Ultimate, the paid edition with the most features.",
+    },
+  ],
   lead: "Sibelius, MuseScore Studio and LilyPond all turn a full score into parts for each player. **MuseScore Studio works much like Sibelius, for free. In LilyPond you type the music as text.** Can you move your score, and will the page still turn during a rest?",
   overview:
     "Choose MuseScore Studio if you teach, arrange for a school or community group, or write for more than eight staves and want to click or tap notes onto the page. Choose LilyPond with the Frescobaldi editor if you are happy to **type the music as text** and care most about how the printed page looks. **Stay with Sibelius if a publisher, copyist or ensemble expects Sibelius files**, or your parts are already approved and in rehearsal.",
@@ -14,7 +32,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",
         alt: "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools",
         caption:
-          "Two guitar parts in Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
+          "This is Sibelius Ultimate, the paid edition with the most features. Sibelius is a trademark of Avid, which has no connection to this guide.",
         source:
           "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
       },
@@ -81,14 +99,11 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-main.webp",
           alt: "The first page of Beethoven’s Grosse Fuge for string quartet open in MuseScore Studio, with palettes of symbols on the left",
-          caption:
-            "Beethoven’s Grosse Fuge in MuseScore Studio, on the page as it will print. Score from OpenScore, free to reuse under CC0.",
+          caption: "Score from OpenScore, free to reuse under CC0.",
         },
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-parts.webp",
           alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
-          caption:
-            "MuseScore Studio made all four players’ parts from the same score. Each one opens in its own tab, and this is the cello’s.",
         },
         {
           src: "/store-preview/guides/sibelius-alternatives/musescore-page-turns.webp",
@@ -158,8 +173,15 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/sibelius/score-frescobaldi.webp",
           alt: "A Bach chorale typed as text on the left in Frescobaldi, with the finished one-page score on the right",
-          caption:
-            "You type the notes as text on the left, and LilyPond draws the printed page on the right. The music is Bach’s “Aus meines Herzens Grunde”.",
+          caption: "The music is Bach’s “Aus meines Herzens Grunde”.",
+        },
+        {
+          src: "/store-preview/guides/sibelius/prelude-frescobaldi.webp",
+          alt: "Chopin’s Prelude in C minor as LilyPond text on the left in Frescobaldi, with the finished one-page piano score on the right",
+          credit: {
+            text: "Notes: Magnus Lewis-Smith, Mutopia Project, CC0",
+            href: "https://github.com/MutopiaProject/MutopiaProject",
+          },
         },
       ],
       review: {

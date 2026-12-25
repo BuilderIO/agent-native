@@ -36,8 +36,7 @@ export const mailcraft: AppGuide = {
     {
       src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
       alt: "A week of invented meetings in MailCraft’s calendar",
-      caption:
-        "A week in the sample calendar. Picture from MailCraft’s makers.",
+      caption: "This is the sample calendar. Picture from MailCraft’s makers.",
       source: "https://github.com/UCSLabs/mailcraft",
     },
   ],
@@ -126,6 +125,11 @@ export const mailcraft: AppGuide = {
     },
   ],
   studies: {},
+  method: [
+    [
+      "Pictures: This is the sample calendar, a picture from MailCraft’s makers.",
+    ],
+  ],
   stories: [
     {
       kind: "images",

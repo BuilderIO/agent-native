@@ -33,7 +33,12 @@ const details: Partial<
     key: "figcraft",
     width: 2880,
     height: 1800,
-    focus: { before: [1159, 1543], after: [0, 38], width: 620, height: 257 },
+    focus: {
+      before: [916, 1319],
+      after: [0, 38],
+      width: 1160,
+      height: 481,
+    },
     theme: "light",
     discussion: {
       url: "https://forum.figma.com/ask-the-community-7/restore-the-old-top-tool-bar-18803",
@@ -177,14 +182,14 @@ const comparisons: Partial<
   },
   "univer-match-names": {
     step: "after",
-    width: 1440,
-    height: 900,
+    width: 2240,
+    height: 1400,
     verifiedInApp: true,
   },
   "univer-unpivot-columns": {
     step: "after",
-    width: 1440,
-    height: 900,
+    width: 2240,
+    height: 1400,
     verifiedInApp: true,
   },
 };
@@ -193,6 +198,7 @@ const detailSizes: Partial<Record<GuideId, [number, number]>> = {
   "appflowy-export-markdown": [1920, 1200],
   "dbeaver-copy-mermaid": [1440, 900],
   "excalidraw-paste-table": [2048, 1280],
+  "mailcraft-split-inbox": [2240, 1400],
   "opendaw-strip-silence": [1440, 900],
   "openpencil-merge-shades": [1280, 800],
   "openslide-print-handouts": [2880, 1800],

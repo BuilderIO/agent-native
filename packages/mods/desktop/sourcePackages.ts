@@ -134,7 +134,7 @@ export const sourcePackages = {
   },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
-    patchId: "17dc4bd028d09d59363d1a5c7f19778f610562ab5f58c3ab35769c6211ef39c9",
+    patchId: "c206de86997373d9835a622150ead6dfbdca0f1129995e615e774d5e324e8f8a",
   },
   "vscode-canvas": {
     manifest: vscodeCanvas,
@@ -208,7 +208,10 @@ export const sourcePackages = {
   },
   "openpencil-remap-fonts": {
     manifest: openpencilRemapFonts,
-    patchId: "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    patchId: "d8c0531a968b1aabc245921f4b70dadfb65240f9ed4c03bdcf608d395269c1d1",
+    previousPatchIds: [
+      "14a8a52194a041e8760a868f438cb489e168a5e9a7384c4277c7a6efbedaf264",
+    ],
   },
   "openpencil-stress-test-text": {
     manifest: openpencilStressTestText,

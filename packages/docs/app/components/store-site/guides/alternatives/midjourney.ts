@@ -3,6 +3,17 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const midjourneyAlternatives: AlternativesGuide = {
   slug: "midjourney",
+  credits: [
+    {
+      text: "Midjourney pictures: Chikorita made the panorama and the cub with an older version, Midjourney 4. Dennis Sylvester Hurd shared the finished town image.",
+    },
+    {
+      text: "InvokeAI picture: We asked InvokeAI for a blue enamel kettle in soft window light. It made this picture on a Mac with the Juggernaut XL v9 model.",
+    },
+    {
+      text: "ComfyUI picture: No AI model is used here.",
+    },
+  ],
   lead: "Midjourney can turn a sentence into a picture you’d happily frame. **InvokeAI** and **ComfyUI** make pictures for free on your own computer. InvokeAI gives you a form to fill in. ComfyUI shows you every step and lets you change it. **How much do you want to set up yourself?**",
   original: {
     intro:
@@ -28,8 +39,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/midjourney/garden-town-midjourney.webp",
         alt: "Finished Midjourney image of a riverside town with glass domes and hanging gardens",
-        caption:
-          "Dennis Sylvester Hurd shared this finished Midjourney image. Look at the gardens spilling over the balconies along the river.",
+        caption: "Dennis Sylvester Hurd shared this finished Midjourney image.",
         credit: {
           text: "Dennis Sylvester Hurd, CC0",
           href: "https://commons.wikimedia.org/wiki/File:%27The_Neighbourhood%27_scifi_burough_by_AI.jpg",
@@ -134,7 +144,16 @@ export const midjourneyAlternatives: AlternativesGuide = {
         "Every picture keeps its own settings inside the file. **Recall all brings back its model, words and starting number**, ready to change one thing.",
       good: "**You start from a form, not a wiring diagram.** Pick a model, write the prompt and set the size, then press Invoke. Its Model Manager installs a starter model for you.",
       bad: "**There is still a model to download first.** Until a model that can generate is installed, InvokeAI cannot make a picture for you. A starter bundle installs in one click, but large models take a while.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/midjourney/kettle-invokeai.webp",
+          alt: "InvokeAI with a prompt and size settings on the left, a picture of a blue kettle on a wooden table in the middle and a gallery on the right",
+          caption:
+            "We asked InvokeAI for a blue enamel kettle in soft window light. It made this picture on a Mac with the Juggernaut XL v9 model.",
+          width: 1920,
+          height: 960,
+        },
+      ],
       review: {
         intro:
           "InvokeAI opens on a workbench. On the left is the Generate panel: a model picker, a prompt box and a size. In the middle, the picture grows. **It reads more like a form to fill in than a diagram to wire up.**",
@@ -207,8 +226,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/apps/comfyui-butterfly-2.webp",
           alt: "ComfyUI’s resize step beside the smaller butterfly photo",
-          caption:
-            "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+          caption: "No AI model is used here.",
           width: 2880,
           height: 1800,
         },

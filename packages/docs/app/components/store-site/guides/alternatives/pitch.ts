@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitchAlternatives: AlternativesGuide = {
   slug: "pitch",
+  credits: [
+    {
+      text: "Open Slide picture: This is Open Slide’s Agent-Native version.",
+    },
+  ],
   lead: "**Pitch** can tell you which slide a client lingered on. What would you give up for a free replacement? **DeckCraft** opens PowerPoint files on your own computer, while **Open Slide** saves the talk as files you can publish on your own site.",
   overview:
     "Pitch hosts your deck and tracks visits. **DeckCraft opens and saves PowerPoint files.** Open Slide lets you publish the deck on your own site, and its documentation explains how to export the talk as a web page.",
@@ -13,13 +18,10 @@ export const pitchAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/pitch/galaxy-pitch.webp",
         alt: "A NASA galaxy slide in Pitch for Mac, with thumbnails on the left and a few tools around the slide.",
-        caption:
-          "Pitch keeps slides on the left and a few controls around the page.",
       },
       {
         src: "/store-preview/guides/pitch/edit-pitch.webp",
         alt: "The title of the galaxy slide selected in Pitch, with a small text toolbar above it.",
-        caption: "Pitch puts a small toolbar above whatever text you click.",
       },
     ],
     review: {
@@ -94,16 +96,12 @@ export const pitchAlternatives: AlternativesGuide = {
         "DeckCraft is a free slide editor that opens PowerPoint files, looks like PowerPoint and saves back to the same format. You don’t need an account.",
       slides: [
         {
-          src: "/store-preview/guides/powerpoint/galaxy-deckcraft.webp",
-          alt: "The same galaxy slide open in DeckCraft, with tabs across the top and thumbnails on the left.",
-          caption:
-            "DeckCraft keeps thumbnails on the left and speaker notes under the slide.",
+          src: "/store-preview/apps/deckcraft-clip.webp",
+          alt: "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle.",
         },
         {
           src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
           alt: "A text box selected on a NASA slide in DeckCraft.",
-          caption:
-            "DeckCraft lets you click into a heading and change it in place.",
         },
       ],
       review: {
@@ -189,7 +187,17 @@ export const pitchAlternatives: AlternativesGuide = {
     openslide: {
       intro:
         "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. It gets a D overall because we found no way to open PowerPoint files in it.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
+          alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
+          caption: "This is Open Slide’s Agent-Native version.",
+          credit: {
+            text: "Photo: Carol M. Highsmith Archive, Library of Congress. Cropped and tinted blue.",
+            href: "https://www.loc.gov/item/2013632217/",
+          },
+        },
+      ],
       review: {
         intro:
           "The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",

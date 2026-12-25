@@ -8,6 +8,7 @@ import {
   reviews,
 } from "../components/store-site/guides";
 import { guideData } from "../components/store-site/guides/comparisons";
+import { reviewsDirectory } from "../components/store-site/reviews-directory";
 import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
@@ -41,9 +42,9 @@ it("counts each alternative separately and locates the original on either side o
   // oracle-change: Each app has its own counts, and every row in the list counts.
   expect(countsFor("figma")).toMatchObject([
     { app: "FigCraft" },
-    { app: "OpenPencil" },
-    // oracle-change: The checked Figma guide compares Agent-Native Design too.
+    // oracle-change: Agent-Native Design has a score now, so it’s in order with the others.
     { app: "Agent-Native Design" },
+    { app: "OpenPencil" },
   ]);
   // oracle-change: The checked AutoCAD guide counts CADCraft’s desktop app, which opens and saves DWG with limits. LibreCAD and QCAD Community opened none of the DWG files we tried.
   // oracle-change: QCAD sells DWG support in Professional, so the row is partial for Community.
@@ -283,10 +284,27 @@ it("prints a guide's own grading notes in its Markdown edition", () => {
 
 it("keeps every review complete, with its pictures and Markdown edition", () => {
   const pages = buildReviewPages(guideScore, "https://www.agent-native.com");
-  expect(pages.map(({ path }) => path)).toEqual(
-    reviews.map(({ path }) => path),
-  );
+  expect(pages.map(({ path }) => path)).toEqual([
+    reviewsDirectory.path,
+    ...reviews.map(({ path }) => path),
+  ]);
   expect(missingPictures(reviews)).toEqual([]);
+});
+
+it("lists every review on the directory page and its Markdown edition", () => {
+  const pages = buildReviewPages(guideScore, "https://www.agent-native.com");
+  const directory = pages.find((page) => page.path === reviewsDirectory.path);
+  assert.isDefined(directory);
+  expect(directory.title).toBe(reviewsDirectory.title);
+  expect(directory.description).toBe(reviewsDirectory.description);
+  expect(directory.markdown.startsWith("# " + reviewsDirectory.title)).toBe(
+    true,
+  );
+  for (const review of reviews) {
+    expect(directory.markdown).toContain(
+      "https://www.agent-native.com" + review.path,
+    );
+  }
 });
 
 it("reviews an app from its guide's own feature list when the original has no comparison file", () => {

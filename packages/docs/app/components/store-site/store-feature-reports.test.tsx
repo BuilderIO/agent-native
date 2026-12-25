@@ -103,6 +103,17 @@ it("links the Miro report to Tidy diagram", () => {
     view.getByRole("link", { name: /Tidy diagram/ }).getAttribute("href"),
   ).toBe("/apps/mods/excalidraw-tidy-diagram/");
 });
+it.each([
+  ["figma", "Agent-Native Design", "/apps/store/design/"],
+  ["figma", "FigCraft", "/apps/reviews/figcraft/"],
+  ["photoshop", "Compositor", "/apps/reviews/compositor/"],
+])("links the %s table's %s column to its page", (slug, name, href) => {
+  const guide = alternatives.find((x) => x.slug === slug);
+  ok(guide);
+  const view = render(<FeatureReport slug={slug} guide={guide} />);
+  const heading = view.getByRole("columnheader", { name });
+  expect(within(heading).getByRole("link").getAttribute("href")).toBe(href);
+});
 it.each(["figma", "photoshop"])(
   "opens every %s note and collapses one without losing the others",
   (slug) => {
@@ -177,30 +188,30 @@ const totalFor = (name: string) =>
     .reduce((a, b) => a + b, 0) ?? 0;
 const products = Object.keys(pilotIds);
 // oracle-change: One bar and one count replace the three counts and per-source links.
-it.each(products.filter((name) => totalFor(name) >= 20))(
+it.each(products.filter((name) => totalFor(name) > 0))(
   "shows one bar and one count for %s",
   async (name) => {
     const { container: card } = await showFeedback(name);
     expect(within(card).getByRole("img").getAttribute("aria-label")).toMatch(
       /^\d+ positive, \d+ mixed, \d+ negative$/,
     );
-    expect(within(card).getByText(totalFor(name) + " reports")).toBeTruthy();
+    const total = totalFor(name);
+    expect(
+      within(card).getByText(total + (total === 1 ? " report" : " reports")),
+    ).toBeTruthy();
     for (const { label } of feedbackFor(undefined, name)?.sources ?? [])
       expect(card.textContent).toContain(label);
   },
 );
-it.each(products.filter((name) => totalFor(name) < 20))(
+it.each(products.filter((name) => totalFor(name) === 0))(
   "shows no bar for %s",
   async (name) => {
     const { container: card } = await showFeedback(name);
     expect(within(card).queryByRole("img")).toBeNull();
     expect(
-      // oracle-change: Below 20 reports we show neither a total nor a bar.
-      // oracle-change: The card says how many people’s reports we counted, and how many a grade needs.
+      // oracle-change: Steve approved this sentence for apps without any reports.
       within(card).getByText(
-        totalFor(name)
-          ? /^We’ve counted .+ A grade needs 40\.$/
-          : "A grade needs 40 reports.",
+        "We found no user reports we could count in the public forums we checked.",
       ),
     ).toBeTruthy();
   },
@@ -358,7 +369,7 @@ it("names phone app reviews for what they are and grades every app by one rule",
     // oracle-change: One rule for every app, so no reports means too few.
     gap: "few",
   });
-  // oracle-change: Below 20 counted reports we omit unscored totals as well.
+  // oracle-change: Without counted reports we omit unscored totals as well.
   expect(feedbackCounts["GenOffice Docs"].bugReports.GitHub).toBe(46);
   expect(feedbackSummary(none).plus).toBeUndefined();
 });
@@ -781,7 +792,7 @@ it.each(["photoshop", "figma", "miro", "vs-code"])(
 );
 // oracle-change: The picture-only .fig test is gone, because it says nothing about what stays editable. Nobody but Figma has a grade for .fig files.
 it.each(["FigCraft", "OpenPencil"])(
-  "leaves %s’s Compatibility ungraded until its .fig files are tested",
+  "leaves %s’s Compatibility ungraded after its .fig files were tried",
   async (name) => {
     const { benchmarkRows, guideScores } =
       await import("../../lib/store-report.server");
@@ -796,8 +807,8 @@ it.each(["FigCraft", "OpenPencil"])(
     for (const row of rows) {
       const cell = appValues(guideScore(row)).cells[1];
       ok(cell);
-      // oracle-change: File tests have a specific status until there is a result.
-      expect(gradeText(cell)).toMatch(/^(Not tested|Can’t test yet)$/);
+      // oracle-change: The .fig files have now been tried, with too few first views to grade, so the status is Not graded.
+      expect(gradeText(cell)).toMatch(/^(Not graded)$/);
     }
   },
 );

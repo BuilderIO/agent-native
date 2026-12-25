@@ -28,6 +28,7 @@ import {
 import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
+import { ModOutline } from "./store-mod-outline";
 import { useModCopy } from "./store-mods-copy";
 import {
   type Mod,
@@ -42,11 +43,11 @@ import {
   modIcon,
   modsForApp,
   modsInGroup,
+  offersMods,
   publicMods,
 } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
-import { themedTiles, type TileTheme } from "./store-palettes";
 import { isModNameMatch, matchesSearch, useModSearch } from "./store-search";
 import { highlightMod } from "./store-section-nav";
 import { useStorePath } from "./store-site-flag";
@@ -86,7 +87,7 @@ function AppBadge({ app, size }: { app: ModAppId; size: number }) {
   return host ? <AppIcon app={host} size={size} /> : null;
 }
 
-function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
+function ModTile({ mod }: { mod: Mod }) {
   const path = useStorePath();
   const copy = useModCopy();
   const t = useT();
@@ -94,20 +95,20 @@ function ModTile({ mod, theme }: { mod: Mod; theme: TileTheme }) {
   return image ? (
     <FeatureCard
       to={modHref(path, mod)}
-      theme={theme}
       name={copy.name(mod.id)}
       summary={copy.summary(mod.id)}
       action={t("store.viewMod")}
       image={image}
       video={modVideo(mod)}
       {...("width" in mod ? { dimensions: mod } : {})}
-      badge={<AppBadge app={mod.app} size={36} />}
+      badge={<AppBadge app={mod.app} size={40} />}
+      badgeEnd
     />
   ) : null;
 }
 
 /** A short row of everyday mods for the Apps page. */
-export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
+export function DiscoverMods() {
   const ranked = rankPromos(everydayMods.filter(isPromoMod));
   const lead = ranked.at(0);
   const partner = ranked.find((mod) => mod.app !== lead?.app);
@@ -115,7 +116,7 @@ export function DiscoverMods({ previous }: { previous: readonly TileTheme[] }) {
   const rows = everydayMods.filter((mod) => !picks.includes(mod)).slice(0, 6);
   return (
     <>
-      <ModPromoGrid list={picks} previous={previous} />
+      <ModPromoGrid list={picks} />
       <ModRows list={rows} showApp />
     </>
   );
@@ -186,22 +187,16 @@ function rankPromos(list: readonly Mod[]) {
   });
 }
 
-export function ModPromoGrid({
-  list,
-  previous,
-}: {
-  list: readonly Mod[];
-  previous?: readonly TileTheme[] | undefined;
-}) {
+export function ModPromoGrid({ list }: { list: readonly Mod[] }) {
   return (
     <div className={promoGrid}>
-      {themedTiles(list, previous).map(({ item: mod, theme }) => (
+      {list.map((mod) => (
         <div
           key={mod.id}
           id={"mod-" + mod.id}
           className="scroll-mt-36 rounded-2xl outline-offset-4 data-[highlighted=true]:outline-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
         >
-          <ModTile mod={mod} theme={theme} />
+          <ModTile mod={mod} />
         </div>
       ))}
     </div>
@@ -256,7 +251,10 @@ export function ModPreview({
   return clip && poster ? (
     <StoreVideo clip={clip} poster={poster} alt="" />
   ) : (
-    children
+    <span className="relative block">
+      {children}
+      <ModOutline src={modImage(mod)} />
+    </span>
   );
 }
 
@@ -636,7 +634,7 @@ export function ReviewMods({ appId }: { appId: string }) {
       </div>
       <p className="mt-4 mb-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
         <span className="text-[var(--b-text-primary)]">{reviewMods.lead}</span>
-        {isReleased(appId) ? (
+        {offersMods(appId) ? (
           <>
             {reviewMods.get}
             <Link className={link} to="/docs/mods/#make-your-own-mod">

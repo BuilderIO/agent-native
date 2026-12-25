@@ -22,7 +22,7 @@ import { appClip, openingWindow } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
 import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
-import { isReleased, storeApps } from "./store-content";
+import { isPaused, isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
@@ -73,6 +73,9 @@ it.each(reviews)(
     // oracle-change: A held app has no download link until its fix ships.
     expect(html.includes('href="/download/#store=app/' + review.id + '"')).toBe(
       listed && isReleased(review.id),
+    );
+    expect(/Get is paused while|paused Get for/.test(shown)).toBe(
+      isPaused(review.id),
     );
     // oracle-change: A review can bring its own matched pair of windows.
     // oracle-change: A review without a window can open with its app's clip instead.
@@ -192,6 +195,10 @@ it.each(reviews)(
       expect(md).toContain(`(${url})`);
     }
     expect(md).toContain(review.result);
+    // oracle-change: While Get is paused, the Markdown page links to the app without offering it.
+    expect(
+      md?.includes(`[Get ${review.name}](/apps/store/${review.id}/)`),
+    ).toBe(listed && isReleased(review.id));
     expect(md).toContain("### " + original.name + "\n\n- ");
     expect(md?.includes("## Performance")).toBe(timed);
     const related = html
@@ -361,6 +368,7 @@ it("shows a study’s clip as a still with its caption and credit", () => {
   );
   assert(study?.kind === "images" && study.clip);
   const { clip } = study;
+  assert.isDefined(clip.caption);
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <GuideStudies studies={[study]} />
@@ -382,6 +390,7 @@ it("shows a review’s own clip under its pictures, with its caption and credit"
   const review = reviews.find(({ id }) => id === "lightcraft");
   assert(review?.clip);
   const { clip, path } = review;
+  assert.isDefined(clip.caption);
   const report = loader({
     params: { slug: review.id },
     request: new Request(siteUrl + path),
@@ -419,4 +428,43 @@ it("separates two links in a row and leaves a sentence with links alone", () => 
   expect(inlineMarkdown([cursor, zed])).toBe(
     "[Cursor](https://example.com/cursor) · [Zed](https://example.com/zed)",
   );
+});
+
+it("shows a review's credits outside Sources and grading, and none when it has none", () => {
+  const siteUrl = "https://www.agent-native.com";
+  const render = (id: string) => {
+    const found = reviews.find((entry) => entry.id === id);
+    assert.isDefined(found);
+    const report = loader({
+      params: { slug: id },
+      request: new Request(siteUrl + found.path),
+    });
+    assert("score" in report);
+    return decodeHtml(
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="en-US"
+        >
+          <MemoryRouter initialEntries={[found.path]}>
+            <StoreReview {...report} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      ),
+    );
+  };
+  const line =
+    "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.";
+  const figcraft = render("figcraft");
+  expect(figcraft.split(line)).toHaveLength(2);
+  const credits = figcraft.split('id="credits"')[1]?.split("</section>")[0];
+  assert.isDefined(credits);
+  expect(credits).toContain(line);
+  const scoring = figcraft.split('id="scoring"')[1]?.split('id="credits"')[0];
+  assert.isDefined(scoring);
+  expect(scoring).toContain("</details>");
+  expect(scoring).not.toContain(line);
+  const bare = reviews.find((entry) => !entry.credits);
+  assert.isDefined(bare);
+  expect(render(bare.id)).not.toContain('id="credits"');
 });

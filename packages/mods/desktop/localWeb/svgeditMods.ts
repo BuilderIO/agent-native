@@ -596,7 +596,7 @@ export const svgeditMods: readonly LocalWebMod[] = [
     id: "select-matching-paint",
     name: "Select matching paint",
     description:
-      "Select unlocked visible shapes with the same solid fill or stroke without touching gradients or inherited styles.",
+      "Select visible, unlocked shapes with the same fill or outline color.",
     script: SELECT_MATCHING_PAINT_SCRIPT,
   },
   {

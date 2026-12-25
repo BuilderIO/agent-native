@@ -41,18 +41,26 @@ function repository() {
     "-qm",
     "Mods",
   );
-  return { docs, output, mod, head: git("rev-parse", "HEAD") };
+  return {
+    docs,
+    output,
+    mod,
+    head: git("rev-parse", "HEAD"),
+    committedAt: Number(git("show", "-s", "--format=%ct", "HEAD")),
+  };
 }
 
-it("records the published commit and keeps the listings", () => {
-  const { docs, output, head } = repository();
+it("records the published commit with its time and keeps the listings", () => {
+  const { docs, output, head, committedAt } = repository();
   stampModsIndex(docs, output);
   stampModsIndex(docs, output);
   expect(JSON.parse(fs.readFileSync(output, "utf8"))).toEqual({
     schemaVersion: 1,
     mods: [],
     revision: head,
+    committedAt,
   });
+  expect(committedAt).toBeGreaterThan(1_700_000_000);
 });
 
 it("doesn't name a commit that lacks the local mods", () => {
@@ -60,8 +68,9 @@ it("doesn't name a commit that lacks the local mods", () => {
   const { docs, output, mod } = repository();
   fs.writeFileSync(mod, "edited");
   stampModsIndex(docs, output);
-  expect(JSON.parse(fs.readFileSync(output, "utf8"))).not.toHaveProperty(
-    "revision",
-  );
+  expect(JSON.parse(fs.readFileSync(output, "utf8"))).toEqual({
+    schemaVersion: 1,
+    mods: [],
+  });
   expect(warn).toHaveBeenCalledOnce();
 });

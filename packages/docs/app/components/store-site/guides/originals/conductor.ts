@@ -9,8 +9,6 @@ export const conductor: OriginalGuide = {
     {
       src: "/store-preview/guides/conductor/conductor-workspace.webp",
       alt: "Conductor window with a list of workspaces, a finished request in the chat and a green Ready to merge bar",
-      caption:
-        "Conductor keeps workspaces on the left, the chat in the middle and the pull request on the right.",
       source: "https://www.conductor.build/",
       width: 2798,
       height: 1344,
@@ -18,8 +16,6 @@ export const conductor: OriginalGuide = {
     {
       src: "/store-preview/guides/conductor/conductor-artifact.webp",
       alt: "A checkout design open in Conductor with a comment on one step and a panel for publishing a link",
-      caption:
-        "Conductor can open a design an agent made, so you can comment on it or share a link.",
       source: "https://www.conductor.build/changelog",
       width: 2880,
       height: 1440,

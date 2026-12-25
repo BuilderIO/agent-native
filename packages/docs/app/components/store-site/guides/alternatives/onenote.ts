@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
+  credits: [
+    {
+      text: "AFFiNE board and page pictures: The launch plan is made up, and the catalogue plan including the suppliers and prices is made up.",
+    },
+  ],
   lead: "OneNote keeps typed notes and pen marks side by side. When you move a notebook to **NoteCraft** or **AFFiNE**, will the underlines still sit beneath the right words?",
   overview:
     "**NoteCraft’s own desktop app feels closest to OneNote.** It turns notebooks into folders of files, but pen marks can shift. Keep the originals. AFFiNE suits a fresh start if you want to switch between writing on a page and sketching on a whiteboard.",
@@ -13,7 +18,6 @@ export const onenoteAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/onenote/official-onenote.webp",
         alt: "OneNote for Mac with handwritten notes around a hummingbird diagram",
-        caption: "OneNote, handwriting over a diagram.",
         source:
           "https://support.microsoft.com/en-us/onenote/media/on16-onenote2016-mac-screenshot.png",
       },
@@ -100,27 +104,23 @@ export const onenoteAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/onenote/page-notecraft.webp",
           alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
-          caption: "NoteCraft, two prints on one page with a handwritten note.",
         },
         {
           src: "/store-preview/guides/onenote/anywhere-notecraft.webp",
           alt: "NoteCraft with a new text box in an empty part of a page of prints",
-          caption: "NoteCraft, typing in an empty part of the page.",
         },
         {
           src: "/store-preview/guides/onenote/checklist-notecraft.webp",
           alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
-          caption: "NoteCraft, a checklist, a picture and a table.",
         },
         {
           src: "/store-preview/guides/onenote/search-notecraft.webp",
           alt: "NoteCraft with five search results for “mountain” beside a page",
-          caption: "NoteCraft, searching every notebook for “mountain”.",
         },
       ],
       review: {
         intro:
-          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **The Agent-Native version runs in a browser and keeps edits only while the tab is open.**",
+          "On a Mac, NoteCraft opens with a ribbon, colored sections and a page you can click anywhere to type. **In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts.** They stay inside the app, not in files you can open.",
         good: [
           "**You can bring in old notebooks.** On a Mac, NoteCraft’s import tool converted all five OneNote notebooks we tried. The tool reported missing pictures or files in two notebooks, so check the pages you rely on.",
           "**You can read your notes without NoteCraft.** NoteCraft’s own desktop app saves each page in a folder with its text and pictures.",
@@ -128,6 +128,7 @@ export const onenoteAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Handwriting can land in the wrong place.** In the notebook we opened in the Mac app, underlines and highlights sat about two lines above their words on both pages we checked.",
+          "**Don’t click File in the Agent-Native version.** It stopped the app every time we tried, and anything you type after that is lost. We couldn’t export a notebook either.",
           "**Keep a backup.** NoteCraft’s makers call it an early version. If you share a notebook, take turns editing because NoteCraft can’t merge changes.",
           "**Keep the OneNote originals.** We found a way to import OneNote sections, but no way to send an editable notebook back.",
         ],
@@ -198,7 +199,31 @@ export const onenoteAlternatives: AlternativesGuide = {
     affine: {
       intro:
         "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/tldraw/board-affine.webp",
+          width: 1920,
+          height: 959,
+          alt: "A board called Spring launch plan in AFFiNE, with three colored notes, a checklist, a photo of an old bus and three boxes joined by arrows",
+          caption: "The launch plan is made up.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+        {
+          src: "/store-preview/guides/notion/page-affine.webp",
+          width: 1300,
+          height: 959,
+          alt: "A page called Spring catalogue plan in AFFiNE, with a checklist, a small price table and a photo of an old bus",
+          caption:
+            "We made up this catalogue plan, including the suppliers and prices.",
+          credit: {
+            text: "Photo: Pablo Garcia Saldaña, CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+          },
+        },
+      ],
       review: {
         intro:
           "AFFiNE combines documents and a whiteboard. Use a page for the details and the board to sketch how they fit together.",

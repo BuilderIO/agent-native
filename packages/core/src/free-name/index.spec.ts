@@ -45,6 +45,22 @@ describe("nextFreeName", () => {
     );
   });
 
+  it("keeps numeric and mixed filename extensions by default", () => {
+    expect(nextFreeName("archive.001", new Set(["archive.001"]))).toBe(
+      "archive-2.001",
+    );
+    expect(nextFreeName("clip.mp4", new Set(["clip.mp4"]))).toBe("clip-2.mp4");
+  });
+
+  it.each(["Sales vs. Target", "Revenue v2.5", "Q4 report.", "Example.com"])(
+    "numbers the full title %s",
+    (title) => {
+      expect(nextFreeName(title, new Set([title]), { kind: "title" })).toBe(
+        `${title}-2`,
+      );
+    },
+  );
+
   it("asks a function when the taken names aren't a set", () => {
     const asked: string[] = [];
     const name = nextFreeName("x.css", (candidate) => {
@@ -89,6 +105,14 @@ describe("isFreeNameFor", () => {
     ]) {
       expect(isFreeNameFor(name, "home.html"), name).toBe(false);
     }
+  });
+
+  it("distinguishes numbered filenames from titles with the same spelling", () => {
+    expect(isFreeNameFor("archive-2.001", "archive.001")).toBe(true);
+    expect(isFreeNameFor("archive.001-2", "archive.001")).toBe(false);
+    const options = { kind: "title" } as const;
+    expect(isFreeNameFor("archive.001-2", "archive.001", options)).toBe(true);
+    expect(isFreeNameFor("archive-2.001", "archive.001", options)).toBe(false);
   });
 
   it("reads the separator the names were picked with", () => {

@@ -17,40 +17,35 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/pixelmator/layers-pixelmator-5.webp",
         alt: "The Deep Sky poster in Pixelmator Pro 5.0, from Apple Creator Studio, with seven layers listed on the left and Arrange controls on the right",
-        caption:
-          "Pixelmator Pro 5.0, from Apple Creator Studio, keeps layers on the left and the selected tool's settings on the right. **The tools themselves are a column of icons with no names.**",
+        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/owl-pixelmator-5.webp",
         alt: "An eagle owl in Pixelmator Pro 5.0 with the background removed and a checkerboard showing behind its feathers",
-        caption:
-          "An owl on a transparent background in Pixelmator Pro 5.0, from Apple Creator Studio. **The checkerboard marks the empty area.**",
+        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/curves-pixelmator-5.webp",
         alt: "The Deep Sky poster in Pixelmator Pro 5.0 with the Curves graph open under two rows of color looks",
-        caption:
-          "A contrast curve on its own layer in Pixelmator Pro 5.0, from Apple Creator Studio. **Its graph sits beside the picture.**",
+        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/type-pixelmator-5.webp",
         alt: "The Deep Sky title selected in Pixelmator Pro 5.0 with its font, size and line height on the right",
-        caption:
-          "The title selected in Pixelmator Pro 5.0, from Apple Creator Studio. **Font, size and spacing are listed on the right.**",
+        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2000,
         height: 1250,
       },
       {
         src: "/store-preview/guides/pixelmator/butterfly-pixelmator.webp",
         alt: "A butterfly photo in Pixelmator Pro 5.0 with Hue, Saturation and Vibrance controls open on the right",
-        caption:
-          "In Pixelmator Pro 5.0 from Apple Creator Studio, you can adjust hue, saturation and vibrance beside the photo. All three sliders are at zero here.",
+        caption: "This is Pixelmator Pro 5.0, from Apple Creator Studio.",
         width: 2880,
         height: 1800,
       },
@@ -123,19 +118,14 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/samples/lake-compositor.webp",
           alt: "An alpine lake photo open in Compositor with one layer listed on the right",
-          caption:
-            "Compositor gives most of the window to the photo. Tools run down the left, layers down the right.",
         },
         {
           src: "/store-preview/samples/riviera-compositor.webp",
           alt: "A Riviera travel poster in Compositor with five layers",
-          caption:
-            "The sun and hills have separate layers in Compositor’s Riviera poster.",
         },
         {
           src: "/store-preview/samples/compositor-portrait.webp",
           alt: "A dark studio portrait in Compositor with Levels and Curves above the photo in the layer list",
-          caption: "Levels and Curves sit above the portrait in Compositor.",
           source: "https://github.com/robbietilton/Compositor#readme",
           width: 2000,
           height: 1191,
@@ -247,8 +237,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
           alt: "Snapdragon flowers in PhotoCraft turn black and white with a Black & White adjustment layer, then return to color.",
-          caption:
-            "In PhotoCraft’s web edition, a Black & White adjustment layer takes the color out of the photo. Remove the layer, and the color comes back.",
+          caption: "This is PhotoCraft’s web edition.",
         },
         quotes: [
           {
@@ -307,6 +296,12 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       text: "Bubo bubo portrait (eagle owl): indygnome, CC BY 2.0, background removed",
       href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
       license: "https://creativecommons.org/licenses/by/2.0/",
+    },
+    {
+      text: "Pixelmator pictures: This is Pixelmator Pro 5.0, from Apple Creator Studio.",
+    },
+    {
+      text: "PhotoCraft pictures: We drew a box around the owl in PhotoCraft’s Mac app; some background stayed behind its head and between its ear tufts. The black-and-white clip is PhotoCraft’s web edition.",
     },
   ],
 };

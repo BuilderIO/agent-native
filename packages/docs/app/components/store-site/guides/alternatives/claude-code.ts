@@ -3,6 +3,11 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const claudeCodeAlternatives: AlternativesGuide = {
   slug: "claude-code",
+  credits: [
+    {
+      text: "Codex CLI pictures: Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up. We started Codex CLI in read-only mode, so it asks before it changes a file; one picture already says “Edited”, but we didn’t apply the change.",
+    },
+  ],
   lead: "Claude Code, OpenCode and Codex CLI can all edit your project and run its tests. If you switch to **OpenCode** for its free models, or to **Codex CLI** to use your ChatGPT plan, can you keep your project instructions and still run jobs overnight?",
   overview:
     "In the makers’ screenshots, **Claude Code puts the test it wrote beside the file you’re working on** in VS Code. **OpenCode puts the test results beside the changes** in its desktop app. Codex CLI works in a terminal, and its makers say you can also open a session in its desktop app or on Codex Cloud. You can see what changed without leaving the conversation in any of them.",
@@ -13,8 +18,6 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/claude-code/claude-code-editor.webp",
         alt: "VS Code with a TypeScript file in the middle and a Claude Code conversation on the right that has written a test file",
-        caption:
-          "Claude Code writes a test for the currency function open in VS Code.",
         source: "https://code.claude.com/docs/en/vs-code",
         width: 2440,
         height: 1236,
@@ -22,8 +25,6 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       {
         src: "/store-preview/guides/claude-code/claude-code-sessions.webp",
         alt: "Claude Code in a terminal with one session needing input, one working and two completed",
-        caption:
-          "Claude Code puts a question about a failed request above the jobs that can carry on without you.",
         source: "https://code.claude.com/docs/en/agent-view",
         width: 1872,
         height: 680,
@@ -115,16 +116,12 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/claude-code/opencode-session.webp",
           alt: "OpenCode in a terminal with added lines in green, a removed line in red and passing tests below",
-          caption:
-            "OpenCode shows the new discount calculation in green and the old one in red. The test results sit just below.",
           source:
             "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
         },
         {
           src: "/store-preview/guides/claude-code/opencode-desktop.webp",
           alt: "OpenCode desktop app with a finished dark mode request on the left and the new code on the right",
-          caption:
-            "OpenCode’s desktop app shows which files changed to add dark mode and whether the tests passed.",
           source:
             "https://github.com/anomalyco/opencode/tree/dev/services/site/public/brand/screenshots",
           width: 1540,
@@ -208,7 +205,24 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     "codex-cli": {
       intro:
         "Codex CLI is OpenAI’s open-source terminal coding agent, set apart by a local-model mode that needs no account and cloud sessions that run while your computer is off.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/claude-code/codex-session.webp",
+          alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
+          caption:
+            "Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up.",
+          width: 1920,
+          height: 948,
+        },
+        {
+          src: "/store-preview/guides/claude-code/codex-change.webp",
+          alt: "Codex CLI in a terminal with one removed and one added line in a price function, and a question with three answers about making the edit",
+          caption:
+            "We started Codex CLI in read-only mode, so it asks before it changes a file. **It already says “Edited”, but we didn’t apply the change.** A small AI model on the same Mac wrote it with help from our instructions. The shop is made up.",
+          width: 1617,
+          height: 797,
+        },
+      ],
       review: {
         intro:
           "Its makers say Codex CLI runs locally on your computer. You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer.",

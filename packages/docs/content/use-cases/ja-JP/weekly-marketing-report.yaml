@@ -98,4 +98,4 @@ faqs:
     - q: 数値は信頼できますか？
       a: エージェントは数値を示す前にデータへのライブクエリを実行し、クエリが実行されなかった数値には「Unverified」と表示します。それでも、最初の週のレポートはチームに送る前にGoogle AnalyticsやHubSpotと照らし合わせましょう。
     - q: Agent-Native AnalyticsはGA4やHubSpotのレポートと何が違いますか？
-      a: Google AnalyticsとHubSpotは、それぞれ自分のデータについてレポートします。Agent-Native Analyticsは、両方にまたがる1つの質問に普段の言葉で答え、その回答を、質問するだけで改善できる1つのダッシュボードに残します。これが[エージェント型アプリ](https://www.agent-native.com/articles/what-is-an-agent-native-app/)です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。
+      a: Google AnalyticsとHubSpotは、それぞれ自分のデータについてレポートします。Agent-Native Analyticsは、両方にまたがる1つの質問に普段の言葉で答え、その回答を、質問するだけで改善できる1つのダッシュボードに残します。これが[エージェント型アプリ](https://www.agent-native.com/docs/what-is-agent-native/)です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。

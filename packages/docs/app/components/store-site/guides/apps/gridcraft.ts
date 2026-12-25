@@ -275,6 +275,7 @@ export const gridcraft: AppGuide = {
       },
       " through an early version of GridCraft’s command-line tool, 0.5.0. Excel couldn’t open some of the saved copies. The report says version 0.6.1 fixed some of these problems. We built the same PivotTable and XLOOKUP in Excel and in GridCraft’s Mac app. We used GridCraft’s command-line tool to check whether saved files kept their macros. We haven’t used Flash Fill or Goal Seek. Problems with sorting from the filter menu and deleting filtered rows, live editing, Power Query and desktop app problems come from GridCraft’s documentation and public reports, linked beside each section. The speed test used GridCraft’s Mac app, not the web version in Apps & Mods.",
     ],
+    ["Excel picture: This is Microsoft’s own Project Planner template."],
   ],
   activity:
     "GridCraft first came out in October 2026. Check the release notes before you update in the middle of important work.",

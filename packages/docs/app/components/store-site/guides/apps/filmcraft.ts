@@ -51,7 +51,7 @@ export const filmcraft: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
       alt: "FilmCraft with its color tools beside a frozen waterfall",
-      caption: "FilmCraft for Mac. Scopes beside the waterfall shot.",
+      caption: "FilmCraft for Mac.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -63,7 +63,7 @@ export const filmcraft: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/captions-filmcraft.webp",
       alt: "FilmCraft with captions on a scene from Tears of Steel",
-      caption: "FilmCraft for Mac. The film’s own subtitles on the timeline.",
+      caption: "FilmCraft for Mac.",
       credit: {
         text: "Footage from Tears of Steel, (CC) Blender Foundation, CC BY 3.0",
         href: "https://mango.blender.org/",
@@ -75,7 +75,7 @@ export const filmcraft: AppGuide = {
     {
       src: "/store-preview/guides/premiere-pro/audio-filmcraft.webp",
       alt: "FilmCraft with its audio mixer open",
-      caption: "FilmCraft for Mac. The mixer and the sound on the timeline.",
+      caption: "FilmCraft for Mac.",
       credit: {
         text: "Footage by anotherview, CC BY 3.0. Music from Frost Waltz by Kevin MacLeod, CC BY 4.0",
         href: "https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm",
@@ -204,6 +204,7 @@ export const filmcraft: AppGuide = {
     [
       "Premiere Pro sets the standard for its own project format. We didn’t measure its Compatibility grade. The command-line examples show what survived in FilmCraft itself.",
     ],
+    ["Pictures: FilmCraft for Mac."],
   ],
   questions: [
     [

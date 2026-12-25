@@ -26,7 +26,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F78b97b8d077644f28c627377157f1331
         alt: データソースページのStripeの拡大図。「接続済み」と表示され、シークレットキーが設定済みで、接続テスト後に「接続成功」と表示されています。
     - title: 欲しいダッシュボードを説明する
-      body: "**新しいダッシュボード**をクリックし、「StripeのMRRと解約率、PostHogの新規登録数とアクティベーションを月ごとに」のように、[追っているSaaS指標](https://www.agent-native.com/articles/what-should-a-saas-metrics-dashboard-include/)を説明します。エージェントは必要なら先に質問し、各パネルを作ってダッシュボードを開きます。"
+      body: "**新しいダッシュボード**をクリックし、「StripeのMRRと解約率、PostHogの新規登録数とアクティベーションを月ごとに」のように、追っているSaaS指標を説明します。エージェントは必要なら先に質問し、各パネルを作ってダッシュボードを開きます。"
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fca8b7f3746ca419383e042cc0c142271
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fb167e98f0ac049fa8ad4b169e8f77ec9
@@ -101,4 +101,4 @@ faqs:
     - q: KPIダッシュボードは誰が見られますか？
       a: 共有するまでは自分だけです。[ダッシュボードを共有](https://www.agent-native.com/docs/sharing/)すれば、チームメンバーや組織全体が閲覧者、編集者、管理者として見られます。変更したフィルターは自分にだけ適用されます。共有したい場合は、ビューを保存するかリンクを送りましょう。
     - q: 分析ツールに付属するAIと何が違いますか？
-      a: 1つの分析ツールに組み込まれたAIアシスタントは、そのツールのデータを扱います。AnalyticsはStripe、CRM、製品データを横断し、あなたが見ているダッシュボードそのものをエージェントが作成・編集するので、回答はそのまま残るパネルになります。これがAnalyticsを[エージェント型アプリ](https://www.agent-native.com/articles/what-is-an-agent-native-app/)にしている点です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。
+      a: 1つの分析ツールに組み込まれたAIアシスタントは、そのツールのデータを扱います。AnalyticsはStripe、CRM、製品データを横断し、あなたが見ているダッシュボードそのものをエージェントが作成・編集するので、回答はそのまま残るパネルになります。これがAnalyticsを[エージェント型アプリ](https://www.agent-native.com/docs/what-is-agent-native/)にしている点です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。

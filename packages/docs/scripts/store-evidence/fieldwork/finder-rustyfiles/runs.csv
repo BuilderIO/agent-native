@@ -1,0 +1,31 @@
+app,task,round,ms
+Finder,Copy a folder,1,13330.7
+Finder,Copy a folder,2,15395.9
+Finder,Copy a folder,3,13805.1
+Finder,Copy a folder,4,12582.8
+Finder,Copy a folder,5,12335.6
+Finder,Compress it to a ZIP,1,23518.0
+Finder,Compress it to a ZIP,2,19603.4
+Finder,Compress it to a ZIP,3,21078.6
+Finder,Compress it to a ZIP,4,19704.9
+Finder,Compress it to a ZIP,5,21183.2
+Finder,Unpack a ZIP,1,12739.9
+Finder,Unpack a ZIP,2,14064.3
+Finder,Unpack a ZIP,3,10692.8
+Finder,Unpack a ZIP,4,10657.1
+Finder,Unpack a ZIP,5,10695.0
+RustyFiles,Copy a folder,1,10843.3
+RustyFiles,Copy a folder,2,12990.1
+RustyFiles,Copy a folder,3,9985.8
+RustyFiles,Copy a folder,4,9998.4
+RustyFiles,Copy a folder,5,10294.3
+RustyFiles,Compress it to a ZIP,1,3281.1
+RustyFiles,Compress it to a ZIP,2,5864.2
+RustyFiles,Compress it to a ZIP,3,2885.8
+RustyFiles,Compress it to a ZIP,4,4549.5
+RustyFiles,Compress it to a ZIP,5,2562.4
+RustyFiles,Unpack a ZIP,1,46745.2
+RustyFiles,Unpack a ZIP,2,46558.9
+RustyFiles,Unpack a ZIP,3,30782.3
+RustyFiles,Unpack a ZIP,4,30733.0
+RustyFiles,Unpack a ZIP,5,31035.9
