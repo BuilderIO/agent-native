@@ -772,6 +772,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Zen", "100.0"],
     // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
     ["GridCraft", "29.0"],
+    // oracle-change: Audacity and SoundCraft were timed on December 25.
+    ["Audacity", "96.2"],
+    ["SoundCraft", "44.4"],
     // oracle-change: The December 25 test timed Codex CLI for the first time.
     ["Codex CLI", "100.0"],
     ["LibreOffice Writer", "80.7"],
@@ -800,8 +803,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: All five grades count since December 25, 2026.
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
-  // oracle-change: The new everyday rows raised its Features grade.
-  expect(find("SoundCraft")?.score).toBe("B77.8");
+  // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
+  expect(find("SoundCraft")?.score).toBe("C69.4");
   slide("Development");
   expect(weights()).toEqual([0, 0, 0, 100, 0]);
   // oracle-change: Only apps with six full months on record can rank on Development alone.
@@ -828,8 +831,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   // oracle-change: SoundCraft’s record is too short for Development to count. Its other two grades keep their relative weights. It gained a yes for cutting clips.
-  // oracle-change: The new everyday rows raised its Features grade.
-  expect(find("SoundCraft")?.score).toBe("B77.8");
+  // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
+  expect(find("SoundCraft")?.score).toBe("C69.4");
 });
 
 it("switches AppFlowy screenshots and full-size links together, with no words that repeat the picture", async () => {
