@@ -197,7 +197,7 @@ export function FeatureCard({
   const content = (
     <div className={hero ? "store-hero" : "flex h-full flex-col"}>
       <div
-        className={`relative grid shrink-0 place-items-center bg-[var(--b-bg-raised)] ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
+        className={`relative grid shrink-0 place-items-center ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${video ? "pointer-events-none" : ""}`}
         style={{ aspectRatio: frameRatio }}
       >
         {plain}
