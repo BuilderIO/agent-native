@@ -123,13 +123,6 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           src: "/store-preview/samples/riviera-compositor.webp",
           alt: "A Riviera travel poster in Compositor with five layers",
         },
-        {
-          src: "/store-preview/samples/compositor-portrait.webp",
-          alt: "A dark studio portrait in Compositor with Levels and Curves above the photo in the layer list",
-          source: "https://github.com/robbietilton/Compositor#readme",
-          width: 2000,
-          height: 1191,
-        },
       ],
       review: {
         intro:

@@ -37,10 +37,10 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "A Riviera travel poster in Compositor with five layers",
     },
     {
-      src: "/store-preview/samples/compositor-portrait.webp",
-      width: 2000,
-      height: 1191,
-      alt: "A dark studio portrait in Compositor with Levels and Curves above the photo in the layer list",
+      src: "/store-preview/samples/lake-compositor.webp",
+      width: 1300,
+      height: 816,
+      alt: "The alpine lake photograph open in Compositor with the toolbar and Layers panel visible",
     },
   ],
   musescore: [
