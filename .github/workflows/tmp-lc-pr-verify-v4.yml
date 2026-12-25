@@ -1,0 +1,284 @@
+name: Temp Live-Copy PR Verify V4 (typecheck + guards + unit + 18k + 60k + retype + 7 known-loss on/off)
+
+on:
+  push:
+    branches:
+      - steve8708/tmp-lc-pr-verify-v4
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: tmp-lc-pr-verify-v4
+  cancel-in-progress: true
+
+env:
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+
+jobs:
+  unit-and-guards:
+    name: V4 Typecheck + Guards + Live-Copy Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Typecheck Content
+        run: pnpm --filter content typecheck
+
+      - name: Run Guards
+        if: ${{ always() }}
+        run: |
+          set +e
+          BASE_SHA="b5c2ecf30aacf8e9396bdfd3c8eb19d2eed89fde"
+          rc=0
+          run_guard() {
+            echo "=== $1 ==="
+            shift
+            "$@"
+            local s=$?
+            echo "EXIT=$s"
+            if [ "$s" -ne 0 ]; then rc=1; fi
+          }
+          run_guard "guard:strict-lint" pnpm guard:strict-lint --base "$BASE_SHA"
+          run_guard "guard:compiler-strictness" pnpm guard:compiler-strictness
+          run_guard "guard:no-new-escape-hatches" pnpm guard:no-new-escape-hatches --base "$BASE_SHA"
+          run_guard "guard:no-silent-coercion" pnpm guard:no-silent-coercion --base "$BASE_SHA"
+          run_guard "guard:e2e-harness" pnpm guard:e2e-harness --base "$BASE_SHA"
+          exit "$rc"
+
+      - name: Run live-copy unit tests
+        if: ${{ always() }}
+        working-directory: templates/content
+        run: |
+          pnpm exec vitest run \
+            server/live-copy/patch-y-fragment.test.ts \
+            server/live-copy/apply-suggestion-edit.spec.ts \
+            server/live-copy/live-copy.test.ts \
+            server/lib/accepted-suggestion-live-copy.spec.ts
+
+  comparative-18k:
+    name: V4 Comparative 18k (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 3,000 comparative chains (paragraphs, headings, lists, tables)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/cmp18k"
+          cat <<'EOF' > .tmp-run-cmp.mts
+          import { writeFileSync } from "node:fs";
+          import { runComparativePatchVsMain } from "./server/live-copy/patch-y-fragment.generated-chains.ts";
+          const shard = Number(process.env.SHARD);
+          const stats = runComparativePatchVsMain(3000, shard);
+          console.log("CMP_18K_SHARD", shard, JSON.stringify(stats));
+          writeFileSync(process.env.OUT_FILE ?? "", JSON.stringify({ shard, ...stats }, null, 2));
+          if (stats.wrongWithoutTyping > 0) process.exit(1);
+          EOF
+          pnpm exec tsx .tmp-run-cmp.mts
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/cmp18k/shard-${{ matrix.shard }}.json
+
+      - name: Upload comparative stats
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v4-cmp18k-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/cmp18k/
+          retention-days: 7
+
+  fuzz-60k:
+    name: V4 Multi-Tab 60k Chains (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 10,000 generated multi-tab chains (shard ${{ matrix.shard }}/6)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/fuzz60k"
+          cat <<'EOF' > .tmp-run-fuzz.mts
+          import { writeFileSync } from "node:fs";
+          import { runGeneratedLiveCopyChains } from "./server/live-copy/patch-y-fragment.generated-chains.ts";
+          const shard = Number(process.env.SHARD);
+          const stats = await runGeneratedLiveCopyChains(10000, shard);
+          console.log("FUZZ_60K_SHARD", shard, JSON.stringify(stats));
+          writeFileSync(process.env.OUT_FILE ?? "", JSON.stringify({ shard, ...stats }, null, 2));
+          if (stats.failures > 0) process.exit(1);
+          EOF
+          pnpm exec tsx .tmp-run-fuzz.mts
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/fuzz60k/shard-${{ matrix.shard }}.json
+
+      - name: Upload fuzz shard stats
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v4-fuzz60k-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/fuzz60k/
+          retention-days: 7
+
+  e2e:
+    name: V4 E2E (${{ matrix.label }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: retype-on
+            specs: e2e/stored-form/retype-and-returned-letter.spec.ts
+            gate: "on"
+            grep_pattern: ""
+            workers: 1
+            allow_fail: "false"
+          - label: known-loss-7-on
+            specs: "e2e/stored-form/agent-same-form.spec.ts e2e/stored-form/mcp-edit-while-open.spec.ts e2e/stored-form/metadata-save-newer-body.spec.ts e2e/stored-form/suggesting-table-cell-accept.spec.ts"
+            gate: "on"
+            grep_pattern: "create, get and edit return the stored body|a find matching only the bytes|typing in a toggle through the sync interval|typing through slow saves as the|edit once its read lands|typing while the read lands|accepts a suggestion typed into an empty cell"
+            workers: 1
+            allow_fail: "true"
+          - label: known-loss-7-off
+            specs: "e2e/stored-form/agent-same-form.spec.ts e2e/stored-form/mcp-edit-while-open.spec.ts e2e/stored-form/metadata-save-newer-body.spec.ts e2e/stored-form/suggesting-table-cell-accept.spec.ts"
+            gate: "off"
+            grep_pattern: "create, get and edit return the stored body|a find matching only the bytes|typing in a toggle through the sync interval|typing through slow saves as the|edit once its read lands|typing while the read lands|accepts a suggestion typed into an empty cell"
+            workers: 1
+            allow_fail: "true"
+    services:
+      postgres:
+        image: ghcr.io/builderio/agent-native-ci-postgres-fallback:17-alpine
+        credentials:
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          POSTGRES_DB: content_migration_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d content_migration_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Restore Playwright browser cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
+
+      - name: Install Playwright Chromium
+        run: |
+          pnpm exec playwright install --only-shell chromium
+          sudo env "PATH=$PATH" pnpm exec playwright install-deps chromium
+
+      - name: Build Content and migrate throwaway DB
+        run: |
+          docker exec "${{ job.services.postgres.id }}" createdb -U postgres content_convergence
+          pnpm --filter content build
+          pnpm --filter content migrate:production
+        env:
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
+
+      - name: Run Playwright suite
+        continue-on-error: ${{ matrix.allow_fail == 'true' }}
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/e2e-out"
+          if [ "${{ matrix.gate }}" = "on" ]; then
+            export CONTENT_E2E_EMAIL=e2e+autoz-live-body-gate@content.test
+            export AGENT_NATIVE_FEATURE_FLAG_ADMIN_EMAILS="e2e+autoz-live-body-gate@content.test,e2e+autoz-live-body-gate-landing@content.test"
+          fi
+          grep_args=()
+          if [ -n "${GREP_PATTERN:-}" ]; then
+            grep_args=(--grep "$GREP_PATTERN")
+          fi
+          BETTER_AUTH_SECRET="$(openssl rand -hex 32)" pnpm exec playwright test \
+            -c e2e/playwright.config.ts ${{ matrix.specs }} --workers="${{ matrix.workers }}" "${grep_args[@]}" \
+            --reporter=line,json
+        env:
+          CONTENT_E2E_SERVE_BUILD: "1"
+          CONTENT_BASE_URL: http://127.0.0.1:8090
+          CONTENT_LIVE_BODY_GATE: ${{ matrix.gate }}
+          GREP_PATTERN: ${{ matrix.grep_pattern }}
+          PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ runner.temp }}/e2e-out/${{ matrix.label }}.json
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/content_convergence
+
+      - name: Print per-test PASS/FAIL summary
+        if: ${{ always() }}
+        run: |
+          FILE="${{ runner.temp }}/e2e-out/${{ matrix.label }}.json"
+          if [ -f "$FILE" ]; then
+            node -e '
+              const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+              const walk = (suites, prefix = []) => {
+                for (const s of suites || []) {
+                  const p = s.title ? [...prefix, s.title] : prefix;
+                  for (const sp of s.specs || []) {
+                    const test = (sp.tests || [])[0];
+                    const res = test?.results?.[test.results.length - 1];
+                    const st = res?.status || test?.status || "unknown";
+                    const err = (res?.error?.message || "").replace(/\s+/g, " ").slice(0, 180);
+                    console.log("TEST_RESULT | " + st.toUpperCase() + " | " + sp.file + ":" + sp.line + " | " + [...p, sp.title].join(" > ") + (err ? " | ERR: " + err : ""));
+                  }
+                  walk(s.suites, p);
+                }
+              };
+              walk(r.suites);
+            ' "$FILE"
+          else
+            echo "NO JSON REPORT FOUND"
+          fi
+
+      - name: Upload E2E report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v4-e2e-${{ matrix.label }}
+          path: ${{ runner.temp }}/e2e-out/
+          retention-days: 7
