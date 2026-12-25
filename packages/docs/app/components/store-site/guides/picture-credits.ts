@@ -1137,18 +1137,6 @@ for (const file of [
 }
 
 for (const file of [
-  "/store-preview/apps/markmap-clip.mp4",
-  "/store-preview/apps/markmap-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "Markmap",
-    href: "https://github.com/markmap/markmap",
-    suffix:
-      " (MIT) with a made-up weekend plan. We cut the pauses between edits.",
-  });
-}
-for (const file of [
   "/store-preview/apps/code-server-clip.mp4",
   "/store-preview/apps/code-server-clip.webp",
 ]) {
@@ -1164,7 +1152,8 @@ for (const file of [
   "/store-preview/guides/squoosh/squoosh-quality-clip.webp",
 ]) {
   credits.set(file, {
-    prefix: "Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
+    prefix:
+      "Recorded in Squoosh (Apache-2.0). Photo: Heceta Head Lighthouse, Yachats, Oregon. ",
     maker: "Carol M. Highsmith Archive, Library of Congress",
     href: "https://www.loc.gov/item/2011630340/",
     suffix: ", Prints and Photographs Division.",

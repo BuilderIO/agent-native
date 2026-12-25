@@ -6,7 +6,7 @@ export const tinypngAlternatives: AlternativesGuide = {
   slug: "tinypng",
   credits: [
     {
-      text: "Squoosh clip: we cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality.",
+      text: "Squoosh butterfly clip: We cut the right side to eight colors on purpose. This isn’t Squoosh’s usual quality. In the lighthouse clip, we only changed the Quality setting.",
     },
   ],
   lead: "TinyPNG shrinks a whole batch of pictures in one go. **MAZANOKE does that in your browser, on your own device**, with no account and nothing to upload. **Squoosh lets you see what you’re giving up for a smaller file**, one picture at a time.",
