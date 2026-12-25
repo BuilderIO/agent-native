@@ -462,6 +462,16 @@ const jaJP = {
           "Command＋I を押してチャットを開きます。コードを選択して Command＋L を押すと、チャットに添付できます。Command＋E でエディターとAgentsウィンドウを切り替えます。表示されているのは架空のプロジェクトです。",
         alt: "コンパクトなダーク表示のエディターで、tide-clockという架空のプロジェクトを開いています。左にファイル一覧、中央にtide.ts、右に空のチャットがあります。",
       },
+      "vscode-code-move": {
+        intro:
+          "別のファイルに移したコードは、大きな削除と大きな追加に見えます。新しい場所へ滑るように動く様子を見てから、残った部分を読めます。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
+        task: "別のファイルに移動したコードをレビューする",
+        workflow:
+          "複数のファイルを含む差分を開き、Option＋F7 を押します。移動した行は、両方のファイルで1行に折りたたまれます。ファイル名をクリックすると、もう一方の場所へ移動します。編集も加えられた行は表示されたままです。",
+        alt: "クラスが専用のファイルに移されたVS Codeの比較画面です。コードのまとまりが元のファイルから新しいファイルへ滑り、移動元を示す1行に折りたたまれます。その後、行が元に戻ります。",
+      },
       "vscode-canvas": {
         requires:
           "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
@@ -679,6 +689,7 @@ const jaJP = {
       "jspaint-mirror-brush": "ミラーブラシ",
       "jspaint-tile-preview": "タイルプレビュー",
       "deckcraft-estimate-pacing": "発表時間を見積もる",
+      "vscode-code-move": "コードの移動を見る",
       "vscode-canvas": "キャンバス",
       "deckcraft-flag-overflow": "はみ出しを検出",
       "wordcraft-find-repeats": "重複を検索",
@@ -791,6 +802,8 @@ const jaJP = {
         "中央のタイルを描きながら、つなぎ目のないパターンを3x3グリッドでリアルタイムに確認します。",
       "deckcraft-estimate-pacing":
         "ノートを読み上げる時間が、スライドの表示時間より長くなるスライドを見つけられます。",
+      "vscode-code-move":
+        "移動したコードが新しいファイルへ動く様子を見てから、残った部分を読めます。",
       "vscode-canvas":
         "開いているファイルを、インポート関係を線で結んだカード上で編集できます。",
       "deckcraft-flag-overflow":

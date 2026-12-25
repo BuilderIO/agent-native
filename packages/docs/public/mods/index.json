@@ -1192,6 +1192,22 @@
       }
     },
     {
+      "id": "vscode-code-move",
+      "app": "vscode",
+      "title": "Watch Code Move",
+      "summary": "Watch moved code travel to its new file, then read what’s left.",
+      "url": "https://www.agent-native.com/apps/mods/vscode-code-move/",
+      "status": "source",
+      "source": {
+        "id": "vscode-code-move",
+        "version": 1,
+        "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+        "manifest": "2288feaedc79f4e0b4203f028c599cf631089d5111c61d23704ad3af04ede3fb",
+        "patch": "91e32edd7d49ee91b04815e6f3502dcf2ee0081e3e10251936ec919e98e9c587",
+        "identity": "91e32edd7d49ee91b04815e6f3502dcf2ee0081e3e10251936ec919e98e9c587"
+      }
+    },
+    {
       "id": "figcraft-explode-layers",
       "app": "figcraft",
       "title": "Explode layers",
