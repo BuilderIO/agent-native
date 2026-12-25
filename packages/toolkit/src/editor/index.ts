@@ -9,6 +9,7 @@ export {
   type CreateSharedEditorExtensionsOptions,
 } from "./extensions.js";
 export {
+  isRemoteCollaborativeTransaction,
   useCollabReconcile,
   getEditorMarkdown,
   RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION,

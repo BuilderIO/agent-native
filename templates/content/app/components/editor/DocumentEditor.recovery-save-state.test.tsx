@@ -449,6 +449,19 @@ vi.mock("./VisualEditor", async (original) => {
           : {}),
       };
     React.useEffect(() => {
+      if (!props.ydoc || !props.onEditorBodyObserved) return;
+      const serverSynced = Boolean(
+        props.collabSynced && !props.collabFromLocalCopy,
+      );
+      if (!serverSynced && !props.collabFromLocalCopy) return;
+      props.onEditorBodyObserved(draft.current, { synced: serverSynced });
+    }, [
+      props.ydoc,
+      props.collabSynced,
+      props.collabFromLocalCopy,
+      props.onEditorBodyObserved,
+    ]);
+    React.useEffect(() => {
       if (!props.onPersistenceControllerChange) return;
       props.onPersistenceControllerChange({
         version,

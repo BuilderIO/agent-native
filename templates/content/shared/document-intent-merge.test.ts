@@ -797,6 +797,25 @@ describe("document body intent merge", () => {
       ),
     ).toBe(held);
   });
+
+  it("rejects pre-deletion and lagging-replacement bodies", () => {
+    expect(bodyHoldsChanges("a b c d", "a X c Z", "a X")).toBe(false);
+    expect(
+      bodyHoldsChanges("Alpha v5 secret", "Alpha v8 secret", "Alpha v8"),
+    ).toBe(false);
+    expect(bodyHoldsChanges("A\nB\nC", "A\nB\nC", "A\nC")).toBe(false);
+    expect(bodyHoldsChanges("A\nB\nC", "A p\nB\nC", "A\nC")).toBe(false);
+    expect(bodyHoldsChanges("do not ship", "do not ship", "do ship")).toBe(
+      false,
+    );
+    expect(
+      bodyHoldsChanges(
+        "Alpha v5.\nBravo.",
+        "Alpha v8. p\nBravo.",
+        "Alpha v8.\nBravo.",
+      ),
+    ).toBe(true);
+  });
 });
 
 describe("Blocks field edit merge", () => {

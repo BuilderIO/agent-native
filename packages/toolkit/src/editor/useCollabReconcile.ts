@@ -82,6 +82,9 @@ function adoptedMarkerOf(doc: YDoc): {
   revision: string | null;
   body: string | null;
 } {
+  if (typeof (doc as Partial<YDoc>).getMap !== "function") {
+    return { revision: null, body: null };
+  }
   const marker = doc.getMap(SNAPSHOT_ADOPTION_MAP);
   const revision = marker.get("revision");
   const body = marker.get("body");
@@ -121,6 +124,13 @@ export interface UseCollabReconcileOptions {
   editor: Editor | null;
   ydoc?: YDoc | null;
   collabSynced?: boolean;
+  /**
+   * True while the collab doc is populated only from this browser's cached
+   * copy and has not yet been reconciled against the server's collab state.
+   * Local copy never counts as synced for seeding or stamping a saved body as
+   * applied.
+   */
+  collabFromLocalCopy?: boolean;
   awareness?: Awareness | null;
   value: string;
   contentUpdatedAt?: string | null;
@@ -170,6 +180,13 @@ export interface UseCollabReconcileOptions {
     server: string,
     live: string,
   ) => boolean;
+  /**
+   * Whether `live` already holds every change `saved` made to `base`, e.g.
+   * when normal saves and peer typing moved the live doc ahead of an older
+   * adoption marker. When true, the older adoption marker does not pull
+   * `authoritativeBase` back behind `saved`.
+   */
+  liveHoldsSnapshot?: (base: string, live: string, saved: string) => boolean;
   onRemoteSnapshotChange?: (markdown: string) => void;
   requestInitialSeed?: (editor: Editor, value: string) => Promise<Uint8Array>;
   /**
@@ -293,6 +310,7 @@ export function useCollabReconcile({
   editor,
   ydoc = null,
   collabSynced = true,
+  collabFromLocalCopy = false,
   awareness = null,
   value,
   contentUpdatedAt,
@@ -305,6 +323,7 @@ export function useCollabReconcile({
   onBaseAwareReconcile,
   onBaseAwareMerge,
   serverHoldsLiveChanges,
+  liveHoldsSnapshot,
   onRemoteSnapshotChange,
   requestInitialSeed,
   requestSnapshotAdoption,
@@ -323,6 +342,7 @@ export function useCollabReconcile({
   initialAppliedUpdatedAt,
 }: UseCollabReconcileOptions): UseCollabReconcileResult {
   const collab = !!ydoc;
+  const serverSynced = collabSynced && !collabFromLocalCopy;
   const collabBackedSnapshot = Boolean(
     collab && contentRevision && collabContentRevision === contentRevision,
   );
@@ -360,6 +380,7 @@ export function useCollabReconcile({
     onBaseAwareReconcile,
     onBaseAwareMerge,
     serverHoldsLiveChanges,
+    liveHoldsSnapshot,
     onRemoteSnapshotChange,
   });
   reconcileCallbacksRef.current = {
@@ -372,6 +393,7 @@ export function useCollabReconcile({
     onBaseAwareReconcile,
     onBaseAwareMerge,
     serverHoldsLiveChanges,
+    liveHoldsSnapshot,
     onRemoteSnapshotChange,
   };
   const acknowledgedLocalSnapshotRef = useRef<{
@@ -501,16 +523,74 @@ export function useCollabReconcile({
   useEffect(() => {
     if (!collab || !editor || editor.isDestroyed || !ydoc) return;
     if (seededRef.current) return;
-    if (!collabSynced) return;
+    if (!serverSynced) return;
     if (collabBackedSnapshot) {
       markSeeded();
       if (requestInitialSeed)
         editor.setEditable(editable, !quietSeedEditability);
       return;
     }
-    if (contentRevision) {
-      authoritativeBaseRef.current = { value, revision: contentRevision };
+    const adoptedMarker = adoptedMarkerOf(ydoc);
+    const markerOrder =
+      adoptedMarker.revision !== null && contentRevision
+        ? compareContentRevisions?.(adoptedMarker.revision, contentRevision)
+        : null;
+    const markerOlderThanSnapshot =
+      adoptedMarker.revision !== null &&
+      adoptedMarker.body !== null &&
+      !!contentRevision &&
+      adoptedMarker.revision !== contentRevision &&
+      (markerOrder === undefined || markerOrder === null || markerOrder <= 0);
+    const liveAlreadyHoldsSnapshot =
+      markerOlderThanSnapshot &&
+      adoptedMarker.body !== null &&
+      (() => {
+        const currentMarkdownAtSeed = getMarkdown(editor);
+        const normalize = reconcileCallbacksRef.current.normalizeValue;
+        if (normalize(currentMarkdownAtSeed) === normalize(value)) return true;
+        return Boolean(
+          reconcileCallbacksRef.current.liveHoldsSnapshot?.(
+            adoptedMarker.body,
+            currentMarkdownAtSeed,
+            value,
+          ),
+        );
+      })();
+    if (
+      markerOlderThanSnapshot &&
+      !liveAlreadyHoldsSnapshot &&
+      adoptedMarker.revision !== null &&
+      adoptedMarker.body !== null
+    ) {
+      authoritativeBaseRef.current = {
+        value: adoptedMarker.body,
+        revision: adoptedMarker.revision,
+      };
+      seenAdoptionRef.current = adoptedMarker.revision;
       reportedConflictRevisionRef.current = null;
+    } else if (contentRevision) {
+      const existingBase = authoritativeBaseRef.current;
+      const existingOrder = existingBase
+        ? compareContentRevisions?.(existingBase.revision, contentRevision)
+        : null;
+      const keepTypedLocalBase =
+        lastTypedAtRef.current > 0 &&
+        existingBase !== null &&
+        existingBase.revision !== contentRevision &&
+        (existingOrder === undefined ||
+          existingOrder === null ||
+          existingOrder <= 0);
+      if (!keepTypedLocalBase) {
+        authoritativeBaseRef.current = { value, revision: contentRevision };
+        reportedConflictRevisionRef.current = null;
+        if (liveAlreadyHoldsSnapshot && adoptedMarker.revision !== null) {
+          seenAdoptionRef.current = adoptedMarker.revision;
+          lastAppliedValueRef.current = value;
+          if (contentUpdatedAt) {
+            lastAppliedUpdatedAtRef.current = contentUpdatedAt;
+          }
+        }
+      }
     }
     if (!value.trim()) {
       markSeeded();
@@ -657,7 +737,8 @@ export function useCollabReconcile({
     };
   }, [
     collab,
-    collabSynced,
+    serverSynced,
+    compareContentRevisions,
     editor,
     ydoc,
     value,
@@ -711,7 +792,7 @@ export function useCollabReconcile({
       previousWait.value !== value ||
       previousWait.contentUpdatedAt !== contentUpdatedAt ||
       previousWait.contentRevision !== contentRevision ||
-      previousWait.collabSynced !== collabSynced ||
+      previousWait.collabSynced !== serverSynced ||
       previousWait.isLeadClient !== isLeadClient ||
       previousWait.editable !== editable
     ) {
@@ -721,7 +802,7 @@ export function useCollabReconcile({
         value,
         contentUpdatedAt,
         contentRevision,
-        collabSynced,
+        collabSynced: serverSynced,
         isLeadClient,
         editable,
         deadline: null,
@@ -948,7 +1029,7 @@ export function useCollabReconcile({
       ) {
         return;
       }
-      if (collab && !collabSynced) {
+      if (collab && !serverSynced) {
         retry = setTimeout(() => apply(deferred), 300);
         return;
       }
@@ -1009,7 +1090,15 @@ export function useCollabReconcile({
         // would delete what has been typed since.
         (!!contentRevision &&
           authoritativeBaseRef.current?.revision === contentRevision &&
-          value === lastAppliedValueRef.current)
+          value === lastAppliedValueRef.current) ||
+        // Typing authored on a populated local copy before the server answered
+        // must not be wiped when the server confirms the same saved body.
+        (lastTypedAtRef.current > 0 &&
+          lastRegisteredLocalEmissionRef.current !== null &&
+          currentMarkdown === lastRegisteredLocalEmissionRef.current &&
+          !!contentRevision &&
+          authoritativeBaseRef.current?.revision === contentRevision &&
+          emittedOnRef.current.get(currentMarkdown) === value)
       ) {
         peerWait.deadline = null;
         if (editorShowsValue) {
@@ -1734,7 +1823,7 @@ export function useCollabReconcile({
     editable,
     value,
     collab,
-    collabSynced,
+    serverSynced,
     isLeadClient,
     overlapPolicy,
     keepTrailingBlankLine,
@@ -1748,13 +1837,18 @@ export function useCollabReconcile({
     if (!editable || isSettingContentRef.current) return true;
     if (collab && !seededRef.current) {
       const firstSyncedEmptyUserEdit =
-        collabSynced &&
+        serverSynced &&
         !value.trim() &&
         transaction.docChanged &&
         Boolean(transaction.getMeta("uiEvent")) &&
         !isChangeOrigin(transaction);
-      if (!firstSyncedEmptyUserEdit) return true;
-      seededRef.current = true;
+      const localCopyUserEdit =
+        collabFromLocalCopy &&
+        ydoc.getXmlFragment("default").length > 0 &&
+        transaction.docChanged &&
+        !isChangeOrigin(transaction);
+      if (!firstSyncedEmptyUserEdit && !localCopyUserEdit) return true;
+      if (firstSyncedEmptyUserEdit) seededRef.current = true;
     }
     if (transaction.getMeta(RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION)) {
       return true;
@@ -1773,7 +1867,7 @@ export function useCollabReconcile({
   const reportRemoteUpdate = (transaction: Transaction): void => {
     if (
       !collab ||
-      !collabSynced ||
+      !serverSynced ||
       !seededRef.current ||
       !editor ||
       editor.isDestroyed ||

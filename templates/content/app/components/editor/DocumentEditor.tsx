@@ -40,6 +40,7 @@ import { normalizeDocumentTitle } from "@agent-native/core/shared";
 import { BlockRegistryProvider } from "@agent-native/toolkit/app/blocks";
 import { writeClipboardText } from "@agent-native/toolkit/clipboard";
 import type { TiptapComposerHandle } from "@agent-native/toolkit/composer";
+import { SNAPSHOT_ADOPTION_MAP } from "@agent-native/toolkit/editor";
 import type {
   ContentNavigationPathEntry,
   Document,
@@ -218,7 +219,10 @@ import { startupAnchor } from "@/lib/startup-timing";
 import { cn } from "@/lib/utils";
 
 import { ContentIcon } from "../icons/ContentIcon";
-import { createAuthoredContentBase } from "./authored-content-base";
+import {
+  createAuthoredContentBase,
+  type AuthoredContentBase,
+} from "./authored-content-base";
 import { commentRailThreads } from "./block-field-comment-threads";
 import {
   BlockFieldCommentsProvider,
@@ -1779,6 +1783,21 @@ function readOnPageReturn(read: () => void) {
     window.removeEventListener("focus", read);
     window.document.removeEventListener("visibilitychange", readIfShown);
   };
+}
+
+function readCollabAdoptedBase(
+  ydoc: {
+    share: Map<string, unknown>;
+    getMap: (name: string) => { get: (key: string) => unknown };
+  } | null,
+): AuthoredContentBase | null {
+  if (!ydoc || !ydoc.share.has(SNAPSHOT_ADOPTION_MAP)) return null;
+  const marker = ydoc.getMap(SNAPSHOT_ADOPTION_MAP);
+  const revision = marker.get("revision");
+  const body = marker.get("body");
+  return typeof revision === "string" && typeof body === "string"
+    ? { revision, content: body }
+    : null;
 }
 
 function compareBodyRevisionTokens(
@@ -4141,6 +4160,7 @@ function PageEditorSessionBody({
   const convergedSaveAttemptRef = useRef<string | null>(null);
   const collabAwarenessRef = useRef<Awareness | null>(null);
   const collabFromLocalCopyRef = useRef(false);
+  const ydocRef = useRef<ReturnType<typeof useCollaborativeDoc>["ydoc"]>(null);
   const collabClientIdRef = useRef<number | null>(null);
   const bodyWritesThroughLiveCopyRef = useRef(false);
   const leaveLiveCopyRef = useRef<() => void>(() => {});
@@ -4170,6 +4190,13 @@ function PageEditorSessionBody({
     updatedAt: null,
     revision: undefined,
   });
+  // Latest body reported by VisualEditor; replayed once DocumentEditor
+  // initializes lastSavedContentRef (React runs child effects before parent).
+  const lastObservedEditorBodyRef = useRef<{
+    documentId: string;
+    content: string;
+    synced: boolean;
+  } | null>(null);
   const editorBlockIdsRef = useRef<{
     markdown: string;
     ids: EditorBlockIds;
@@ -4659,6 +4686,7 @@ function PageEditorSessionBody({
   }, [bodyUpdatesRefused, t]);
   collabAwarenessRef.current = awareness;
   collabFromLocalCopyRef.current = collabFromLocalCopy;
+  ydocRef.current = ydoc;
   collabClientIdRef.current = ydoc?.clientID ?? null;
   const bodyHydrationPending = documentBodyHydrationIsPending(document);
   const bodyHydrationError =
@@ -4750,6 +4778,9 @@ function PageEditorSessionBody({
       historySessionRef.current.reset();
       ownContentSaveLineageRef.current.clear();
       authoredContentBaseRef.current.reset();
+      if (lastObservedEditorBodyRef.current?.documentId !== documentId) {
+        lastObservedEditorBodyRef.current = null;
+      }
       unansweredTitleRef.current = null;
       prevDocIdRef.current = documentId;
       isInitializedRef.current = false;
@@ -4779,6 +4810,17 @@ function PageEditorSessionBody({
         revision: document.revision,
       };
       isInitializedRef.current = true;
+      const observedBody = lastObservedEditorBodyRef.current;
+      if (observedBody && observedBody.documentId === documentId) {
+        authoredContentBaseRef.current.observed(
+          observedBody.content,
+          lastSavedContentRef.current,
+          {
+            adoptedBase: readCollabAdoptedBase(ydocRef.current),
+            synced: observedBody.synced,
+          },
+        );
+      }
       if (!document.title) {
         shouldFocusTitleRef.current = true;
       }
@@ -6957,7 +6999,11 @@ function PageEditorSessionBody({
         canEditWhenQueued: canEditRef.current,
         contentEditVersion: contentEditVersionRef.current,
         editGeneration: editorEditGenerationRef.current,
-        contentAuthoredAfterRevision: lastSavedContentRef.current.revision,
+        contentAuthoredAfterRevision:
+          authoredContentIntentRef.current?.editGeneration ===
+          editorEditGenerationRef.current
+            ? authoredContentIntentRef.current.baseRevision
+            : lastSavedContentRef.current.revision,
         authoredContentIntent:
           authoredContentIntentRef.current?.editGeneration ===
           editorEditGenerationRef.current
@@ -7115,10 +7161,10 @@ function PageEditorSessionBody({
                   editorSnapshotContent: pending.content,
                 }),
             ...(updates.content !== undefined &&
-            pending.authoredContentIntent &&
+            pending.authoredContentIntent?.baseRevision &&
             authoredCandidateMatchesContent(
               updates.content,
-              pending.authoredContentIntent?.candidateContent,
+              pending.authoredContentIntent.candidateContent,
             )
               ? {
                   authoredBaseRevision:
@@ -9252,6 +9298,7 @@ function PageEditorSessionBody({
         recovery.localDraft,
         {
           contentBase,
+          contentAuthoredAfterRevision: authoredBase.revision,
           titleBase: reconcileBase?.title,
           saveAttemptId,
           telemetryOrigin,
@@ -9437,6 +9484,10 @@ function PageEditorSessionBody({
       authoredContentBaseRef.current.observed(
         content,
         lastSavedContentRef.current,
+        {
+          adoptedBase: readCollabAdoptedBase(ydocRef.current),
+          synced: !collabFromLocalCopyRef.current,
+        },
       );
       if (content === localContentRef.current) return;
       contentObservationEpochRef.current += 1;
@@ -9457,6 +9508,21 @@ function PageEditorSessionBody({
       }
     },
     [isSuggesting, journalCurrentDraft],
+  );
+
+  const handleEditorBodyObserved = useCallback(
+    (content: string, { synced }: { synced: boolean }) => {
+      lastObservedEditorBodyRef.current = { documentId, content, synced };
+      authoredContentBaseRef.current.observed(
+        content,
+        lastSavedContentRef.current,
+        {
+          adoptedBase: readCollabAdoptedBase(ydocRef.current),
+          synced,
+        },
+      );
+    },
+    [documentId],
   );
 
   const handleImmediateContentChange = useCallback(
@@ -13476,6 +13542,11 @@ function PageEditorSessionBody({
                                 onRemoteSnapshotChange={
                                   suggestionEditorIsolation.reconcileCanonical
                                     ? handleRemoteSnapshotChange
+                                    : undefined
+                                }
+                                onEditorBodyObserved={
+                                  suggestionEditorIsolation.reconcileCanonical
+                                    ? handleEditorBodyObserved
                                     : undefined
                                 }
                                 isEditorClean={isEditorClean}

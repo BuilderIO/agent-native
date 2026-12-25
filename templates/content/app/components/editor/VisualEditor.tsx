@@ -24,6 +24,7 @@ import {
   isListItem,
   RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION,
   TaskListPasteNormalization,
+  isRemoteCollaborativeTransaction,
   useCollabReconcile,
   type UseCollabReconcileResult,
 } from "@agent-native/toolkit/editor";
@@ -2000,6 +2001,15 @@ interface VisualEditorProps {
     serverRevision: string;
   }) => void;
   onRemoteSnapshotChange?: (markdown: string) => void;
+  /**
+   * Called with the live collab doc's markdown when it mounts, syncs from the
+   * server, or receives a remote collab update, so the host never claims a
+   * newer SQL revision as its save base while the editor shows an older body.
+   */
+  onEditorBodyObserved?: (
+    markdown: string,
+    options: { synced: boolean },
+  ) => void;
   isEditorClean?: (liveMarkdown: string) => boolean;
   onChange: (markdown: string) => void;
   onSaveContent?: (
@@ -2374,6 +2384,19 @@ export function savedBodyHoldsLiveChanges(
   live: string,
 ): boolean {
   return bodyHoldsChanges(base, canonicalizeNfm(saved), live);
+}
+
+/**
+ * Whether the live collaborative editor body already holds every change in the
+ * latest saved snapshot relative to an older adoption marker (e.g. normal
+ * saves and peer typing moved the live doc ahead of the marker).
+ */
+export function liveBodyHoldsSavedSnapshot(
+  base: string,
+  live: string,
+  saved: string,
+): boolean {
+  return bodyHoldsChanges(base, live, saved);
 }
 
 export function parseNfmForCollabReconcile(
@@ -4071,6 +4094,7 @@ export function VisualEditor({
   flushCollabUpdates,
   onBaseAwareReconcile,
   onRemoteSnapshotChange,
+  onEditorBodyObserved,
   isEditorClean,
   onChange,
   onSaveContent,
@@ -4915,6 +4939,17 @@ export function VisualEditor({
     ReturnType<typeof setTimeout> | undefined
   >(undefined);
   const editableRef = useRef(editable);
+  const collabSyncedRef = useRef(collabSynced);
+  collabSyncedRef.current = collabSynced;
+  const collabFromLocalCopyRef = useRef(collabFromLocalCopy);
+  collabFromLocalCopyRef.current = collabFromLocalCopy;
+  const onEditorBodyObservedRef = useRef(onEditorBodyObserved);
+  onEditorBodyObservedRef.current = onEditorBodyObserved;
+  const hasRemoteSnapshotChangeRef = useRef(Boolean(onRemoteSnapshotChange));
+  hasRemoteSnapshotChangeRef.current = Boolean(onRemoteSnapshotChange);
+  const getCollabMarkdownRef = useRef<
+    ((editorToSerialize: CoreEditor) => string) | null
+  >(null);
   const editor = useEditor({
     onCreate: ({ editor }) => {
       if (editor.isDestroyed || !editor.view.dom.isConnected) return;
@@ -5206,6 +5241,29 @@ export function VisualEditor({
     },
     onUpdate: ({ editor, transaction }) => {
       const guards = guardsRef.current;
+      const serverSynced =
+        collabSyncedRef.current && !collabFromLocalCopyRef.current;
+      const handledByRemoteSnapshot =
+        serverSynced &&
+        Boolean(guards) &&
+        !guards?.initialSeedPending &&
+        !guards?.isSettingContentRef.current &&
+        hasRemoteSnapshotChangeRef.current;
+      if (
+        ydoc &&
+        transaction.docChanged &&
+        isRemoteCollaborativeTransaction(transaction) &&
+        (serverSynced || collabFromLocalCopyRef.current) &&
+        !(serverSynced && guards?.initialSeedPending) &&
+        !handledByRemoteSnapshot
+      ) {
+        const serialize = getCollabMarkdownRef.current;
+        if (serialize) {
+          onEditorBodyObservedRef.current?.(serialize(editor), {
+            synced: serverSynced,
+          });
+        }
+      }
       guards?.reportRemoteUpdate(transaction);
       if (!guards) return;
       const userInitiated = hasDirectUserEditEvidence({
@@ -5944,6 +6002,7 @@ export function VisualEditor({
       docToNfm(editorToSerialize.getJSON() as any),
     [],
   );
+  getCollabMarkdownRef.current = getCollabMarkdown;
   const setCollabContent = useCallback(
     (
       editorToUpdate: CoreEditor,
@@ -5989,6 +6048,7 @@ export function VisualEditor({
     editor,
     ydoc,
     collabSynced,
+    collabFromLocalCopy,
     awareness: localAwareness,
     value: propsPredateAcknowledgedRestore
       ? acknowledgedRestore!.content
@@ -6011,6 +6071,7 @@ export function VisualEditor({
       ? (outcome) => reportEditorMerge(documentId, "open_editor", outcome)
       : undefined,
     serverHoldsLiveChanges: savedBodyHoldsLiveChanges,
+    liveHoldsSnapshot: liveBodyHoldsSavedSnapshot,
     onRemoteSnapshotChange: onRemoteSnapshotChange
       ? reportRemoteSnapshot
       : undefined,
@@ -6032,6 +6093,23 @@ export function VisualEditor({
     initialAppliedUpdatedAt: null,
   });
   guardsRef.current = collabState;
+  useEffect(() => {
+    if (editor.isDestroyed || !ydoc) return;
+    const serverSynced = collabSynced && !collabFromLocalCopy;
+    if (!serverSynced && !collabFromLocalCopy) return;
+    if (serverSynced && collabState.initialSeedPending) return;
+    onEditorBodyObservedRef.current?.(getCollabMarkdown(editor), {
+      synced: serverSynced,
+    });
+  }, [
+    editor,
+    ydoc,
+    collabSynced,
+    collabFromLocalCopy,
+    collabState.initialSeedPending,
+    contentRevision,
+    getCollabMarkdown,
+  ]);
   useEffect(() => {
     if (!editor || editor.isDestroyed || !editable) return;
     if (collabState.initialSeedPending || !unseededEditRef.current) return;

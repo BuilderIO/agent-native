@@ -405,6 +405,11 @@ function makeTabs(
     loseNextAnswer: () => {
       lostAnswers += 1;
     },
+    deliverServerTo: (index: number) => {
+      const target = docs.at(index);
+      if (!target) throw new Error(`Missing tab ${index}`);
+      Y.applyUpdate(target, Y.encodeStateAsUpdate(server), "remote");
+    },
     registerTyping: () => {
       emitsTyping = true;
     },
@@ -1991,4 +1996,325 @@ describe("useCollabReconcile — adopted text reaches the host", () => {
       }
     },
   );
+});
+
+describe("useCollabReconcile — browser local copy never counts as server-synced", () => {
+  const KEPT = "Kept user body.\n\nSecond paragraph.";
+  const KEPT_REV = {
+    value: KEPT,
+    revision: "body:2:kept",
+    updatedAt: "2024-01-01T00:00:02.000Z",
+  };
+  const OLDER_REV = {
+    value: BASELINE,
+    revision: "body:1:older",
+    updatedAt: "2024-01-01T00:00:01.000Z",
+  };
+
+  it("does not stamp a local copy as applied and adopts the saved page once lagging server state flips the doc back", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: KEPT,
+    });
+    try {
+      // Tab 0 opens with a cached browser local copy that already holds KEPT
+      // (matching SQL body:2:kept) before the server's lagging state arrives.
+      tabs.setOptions({ collabFromLocalCopy: true });
+      tabs.saveRevision(KEPT_REV.revision);
+      tabs.render(KEPT_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+      expect(tabs.adoptionCalls).toHaveLength(0);
+      expect(tabs.markdown()).toEqual([KEPT]);
+
+      // Server's collab response now arrives holding the lagging body (BASELINE)
+      // stamped at body:1:older, flipping the editor back to BASELINE.
+      tabs.adoptElsewhere(BASELINE, OLDER_REV.revision);
+      await act(async () => tabs.deliverServerTo(0));
+      expect(tabs.markdown()).toEqual([BASELINE]);
+
+      tabs.setOptions({ collabFromLocalCopy: false });
+      tabs.render(KEPT_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(200));
+      expect(tabs.adoptionCalls.length).toBeGreaterThanOrEqual(1);
+      await act(async () => tabs.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(tabs.serverMarkdown()).toBe(KEPT);
+      expect(tabs.markdown()).toEqual([KEPT]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("makes no adoption call on a normal reload when local copy and server already match SQL", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: KEPT,
+    });
+    try {
+      tabs.setOptions({ collabFromLocalCopy: true });
+      tabs.saveRevision(KEPT_REV.revision);
+      tabs.render(KEPT_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(300));
+      expect(tabs.adoptionCalls).toHaveLength(0);
+
+      tabs.setOptions({ collabFromLocalCopy: false });
+      tabs.render(KEPT_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(8000));
+
+      expect(tabs.adoptionCalls).toHaveLength(0);
+      expect(tabs.markdown()).toEqual([KEPT]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("preserves typing done on a populated local copy when server sync confirms the same base", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    try {
+      tabs.registerTyping();
+      tabs.setOptions({ collabFromLocalCopy: true });
+      tabs.saveRevision(OLDER_REV.revision);
+      tabs.render(OLDER_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+
+      tabs.type(0, "Offline ");
+      expect(tabs.markdown()[0]).toBe(`Offline ${BASELINE}`);
+
+      tabs.setOptions({ collabFromLocalCopy: false });
+      tabs.push(0);
+      tabs.render(OLDER_REV);
+      await act(async () => vi.advanceTimersByTimeAsync(8000));
+
+      expect(tabs.markdown()[0]).toBe(`Offline ${BASELINE}`);
+      expect(tabs.serverMarkdown()).toBe(`Offline ${BASELINE}`);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("does not pull authoritativeBase back to an older adoption marker when live text already holds the saved body plus peer typing", async () => {
+    vi.useFakeTimers();
+    const body5 = "Alpha v5.\n\nBravo.";
+    const body8 = "Alpha v8.\n\nBravo.";
+    const body9 = "Alpha v8.\n\nBravo updated.";
+    const rev5 = {
+      value: body5,
+      revision: "body:5:r5",
+      updatedAt: "2024-01-01T00:00:05.000Z",
+    };
+    const rev8 = {
+      value: body8,
+      revision: "body:8:r8",
+      updatedAt: "2024-01-01T00:00:08.000Z",
+    };
+    const rev9 = {
+      value: body9,
+      revision: "body:9:r9",
+      updatedAt: "2024-01-01T00:00:09.000Z",
+    };
+    const tabs = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: body5,
+    });
+    try {
+      // Server doc holds adoption marker 5, then people edited it up to body 8
+      // and a peer is typing " p" right inside the paragraph changed 5 -> 8.
+      tabs.adoptElsewhere(body5, rev5.revision);
+      const peer = new CoreEditor({
+        extensions: createRichMarkdownExtensions({
+          dialect: "gfm",
+          ydoc: tabs.server,
+        }),
+      });
+      try {
+        act(() => {
+          peer.state.doc.forEach((node, at) => {
+            if (node.textContent !== "Alpha v5.") return;
+            peer.commands.insertContentAt(
+              { from: at + 1, to: at + node.nodeSize - 1 },
+              "Alpha v8. p",
+            );
+          });
+        });
+      } finally {
+        peer.destroy();
+      }
+      await act(async () => tabs.deliverServerTo(0));
+
+      tabs.setOptions({
+        compareContentRevisions: (a, b) => {
+          const num = (r: string) => Number(r.split(":")[1] ?? 0);
+          return num(a) - num(b);
+        },
+        liveHoldsSnapshot: (_base, live, saved) =>
+          live.includes("Alpha v8.") &&
+          live.includes("Bravo.") &&
+          saved === body8,
+      });
+      tabs.saveRevision(rev8.revision);
+      tabs.render(rev8);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      // Seeding must keep rev8 as authoritativeBase (not marker 5), report 0
+      // conflicts, and leave the peer's unsaved typing intact.
+      expect(tabs.reconciled).toEqual([]);
+      expect(tabs.adoptionCalls).toHaveLength(0);
+      expect(tabs.markdown()).toEqual(["Alpha v8. p\n\nBravo."]);
+
+      // A later snapshot touching paragraph 2 reconciles against rev8, not rev5,
+      // so the peer's edit in paragraph 1 stays intact with no conflict.
+      tabs.saveRevision(rev9.revision);
+      tabs.render(rev9);
+      await act(async () => vi.advanceTimersByTimeAsync(6000));
+      await act(async () => tabs.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(tabs.reconciled.some((r) => r.status === "conflict")).toBe(false);
+      expect(tabs.markdown()).toEqual(["Alpha v8. p\n\nBravo updated."]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("adopts a saved paragraph deletion when the live doc still holds the marker rev 1 body and never calls liveHoldsSnapshot without an older marker", async () => {
+    vi.useFakeTimers();
+    const body1 = "A\n\nB\n\nC";
+    const body2 = "A\n\nC";
+    const rev1 = {
+      value: body1,
+      revision: "body:1:r1",
+      updatedAt: "2024-01-01T00:00:01.000Z",
+    };
+    const rev2 = {
+      value: body2,
+      revision: "body:2:r2",
+      updatedAt: "2024-01-01T00:00:02.000Z",
+    };
+
+    // Part 1: Marker rev 1 ("A / B / C"), saved rev 2 deleted B ("A / C"),
+    // live body still "A / B / C" -> must adopt the deletion.
+    const withMarker = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: body1,
+    });
+    const markerChecks: Array<{ base: string; live: string; saved: string }> =
+      [];
+    try {
+      withMarker.adoptElsewhere(body1, rev1.revision);
+      await act(async () => withMarker.deliverServerTo(0));
+      withMarker.setOptions({
+        compareContentRevisions: (a, b) => {
+          const num = (r: string) => Number(r.split(":")[1] ?? 0);
+          return num(a) - num(b);
+        },
+        liveHoldsSnapshot: (base, live, saved) => {
+          markerChecks.push({ base, live, saved });
+          // Base-aware check: deleting B from base means live still holding B
+          // does not hold the deletion.
+          return base !== body1 && live === saved;
+        },
+      });
+      withMarker.saveRevision(rev2.revision);
+      withMarker.render(rev2);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+      expect(withMarker.adoptionCalls.length).toBeGreaterThanOrEqual(1);
+      await act(async () => withMarker.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(markerChecks).toHaveLength(1);
+      expect(markerChecks[0]?.base).toBe(body1);
+      expect(withMarker.markdown()).toEqual([body2]);
+      expect(withMarker.serverMarkdown()).toBe(body2);
+    } finally {
+      withMarker.dispose();
+    }
+
+    // Part 2: No adoption marker, saved rev 2 deleted B ("A / C"), live body
+    // still "A / B / C" -> liveHoldsSnapshot must NOT be called with value as
+    // its own base, and the deletion must be adopted.
+    const noMarker = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: body1,
+    });
+    const noMarkerChecks: Array<{ base: string; live: string; saved: string }> =
+      [];
+    try {
+      noMarker.setOptions({
+        compareContentRevisions: (a, b) => {
+          const num = (r: string) => Number(r.split(":")[1] ?? 0);
+          return num(a) - num(b);
+        },
+        liveHoldsSnapshot: (base, live, saved) => {
+          noMarkerChecks.push({ base, live, saved });
+          return true;
+        },
+      });
+      noMarker.saveRevision(rev2.revision);
+      noMarker.render(rev2);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+      expect(noMarkerChecks).toHaveLength(0);
+      expect(noMarker.adoptionCalls.length).toBeGreaterThanOrEqual(1);
+      await act(async () => noMarker.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(noMarker.markdown()).toEqual([body2]);
+      expect(noMarker.serverMarkdown()).toBe(body2);
+    } finally {
+      noMarker.dispose();
+    }
+  });
+
+  it("adopts an agent addition made while no tab was open when no adoption marker exists", async () => {
+    vi.useFakeTimers();
+    const oldBody = "Alpha paragraph.\n\nBravo paragraph.";
+    const agentBody =
+      "Alpha paragraph.\n\nBravo paragraph.\n\nAgent sentence added while closed.";
+    const rev1 = {
+      value: agentBody,
+      revision: "body:1:agent1",
+      updatedAt: "2024-01-01T00:00:01.000Z",
+    };
+    const tabs = makeTabs(1, {
+      visible: true,
+      adoption: "server",
+      seed: oldBody,
+    });
+    const checks: Array<{ base: string; live: string; saved: string }> = [];
+    try {
+      tabs.setOptions({
+        compareContentRevisions: (a, b) => {
+          const num = (r: string) => Number(r.split(":")[1] ?? 0);
+          return num(a) - num(b);
+        },
+        // Mirrors bodyHoldsChanges(base, live, saved): when base === saved there
+        // are zero base->saved changes, so it vacuously returns true.
+        liveHoldsSnapshot: (base, live, saved) => {
+          checks.push({ base, live, saved });
+          return base === saved;
+        },
+      });
+      tabs.saveRevision(rev1.revision);
+      tabs.render(rev1);
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(checks).toHaveLength(0);
+      expect(tabs.adoptionCalls.length).toBeGreaterThanOrEqual(1);
+      await act(async () => tabs.settleAdoptions());
+      await act(async () => vi.advanceTimersByTimeAsync(500));
+
+      expect(tabs.markdown()).toEqual([agentBody]);
+      expect(tabs.serverMarkdown()).toBe(agentBody);
+    } finally {
+      tabs.dispose();
+    }
+  });
 });
