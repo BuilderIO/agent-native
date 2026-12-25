@@ -165,8 +165,5 @@ export const mail: AppGuide = {
     [
       "Gmail is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
     ],
-    [
-      "Pictures: The Unanswered questions mod compares your reply with what you were asked.",
-    ],
   ],
 };
