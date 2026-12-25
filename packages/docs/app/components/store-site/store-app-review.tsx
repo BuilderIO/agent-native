@@ -309,15 +309,16 @@ export function AppReview({
   return (
     <div
       className={
-        "mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:items-start lg:gap-x-11" +
-        (hasGallery ? "" : " lg:grid-rows-[auto_1fr]")
+        "mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] " +
+        (hasGallery ? "" : "lg:grid-rows-[auto_1fr] ") +
+        "lg:items-start lg:gap-x-11"
       }
     >
       {/* On desktop only the picture sticks on the left, below the 64px
           header and 54px section bar (plus a gap), bounded by this app and
-          only on tall-enough windows; grades, words and quote scroll beside
-          it. On a phone the wrappers are contents, so the same order reads
-          picture, grades, words, quotes, button last. */}
+          only while its measured height fits the window; grades, words and
+          quote scroll beside it. On a phone the wrappers are contents, so
+          the same order reads picture, grades, words, quotes, button last. */}
       {hasGallery && (
         <div className="min-w-0 lg:col-start-1 lg:self-stretch">
           <div

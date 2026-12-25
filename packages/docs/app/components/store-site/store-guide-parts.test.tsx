@@ -7,7 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, assert, expect, it } from "vitest";
+import { afterEach, assert, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { alternativesGuide, originalGuide, reviews } from "./guides";
@@ -19,6 +19,8 @@ import {
 import { omnigraffle } from "./guides/originals/omnigraffle";
 import { pictureCredit } from "./guides/picture-credits";
 import { alternatives } from "./store-alternatives-data";
+import { appPictures } from "./store-app-pictures";
+import { apps } from "./store-content";
 import { Credits, FileCompatibility } from "./store-guide-parts";
 import {
   captionBasename,
@@ -320,4 +322,77 @@ it("keeps every caption-carried licence visible somewhere on the page", () => {
     )
     .map((slide) => slide.src);
   expect(uncredited).toEqual([]);
+});
+
+// oracle-change: Store (side) galleries render their figcaption credits, so
+// every credited Store picture shows its credit on the page.
+it("shows each credited Store picture's credit in the Store gallery", () => {
+  vi.stubGlobal("fetch", () => new Promise(() => {}));
+  try {
+    const credited: string[] = [];
+    for (const app of apps) {
+      for (const picture of appPictures(app)) {
+        const maker =
+          picture.credit?.text ??
+          pictureCredit(picture.clip?.src.split("?")[0] ?? picture.src)?.maker;
+        if (!maker) continue;
+        const view = render(
+          <InterfaceGallery side name={app.name} slides={[picture]} />,
+        );
+        expect(view.container.textContent).toContain(maker);
+        view.unmount();
+        credited.push(picture.src);
+      }
+    }
+    expect(credited.length).toBeGreaterThan(0);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+// oracle-change: Switching pictures swaps the visible required line and
+// credit with the selected picture; the previous picture's line clears.
+it("shows each switched picture's required line and credit", () => {
+  const view = render(
+    <InterfaceGallery
+      slides={[
+        {
+          src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
+          alt: "Document",
+          caption:
+            "PdfCraft for Mac. The pages come from NASA’s Earth at Night.",
+          credit: {
+            text: "“Earth at Night”, NASA",
+            href: "https://www.nasa.gov/ebooks/earth-at-night/",
+          },
+        },
+        {
+          src: "/store-preview/guides/word/wordcraft-report-clip.webp",
+          alt: "Report",
+          caption: "Made up report.",
+        },
+      ]}
+    />,
+  );
+  const offstage = () =>
+    [...view.container.querySelectorAll("figcaption .sr-only")].map(
+      (element) => element.textContent ?? "",
+    );
+  expect(view.container.textContent).toContain("PdfCraft for Mac.");
+  expect(offstage().join(" ")).not.toContain("PdfCraft for Mac.");
+  expect(
+    view.getByRole("link", { name: "“Earth at Night”, NASA" }),
+  ).toBeTruthy();
+  fireEvent.click(view.getByRole("button", { name: "Report" }));
+  expect(view.container.textContent).toContain(
+    "Carol M. Highsmith Archive, Library of Congress",
+  );
+  expect(view.container.textContent).not.toContain("Earth at Night");
+  expect(view.container.textContent).not.toContain("PdfCraft for Mac.");
+  expect(offstage().join(" ")).toContain("Made up report.");
+  fireEvent.click(view.getByRole("button", { name: "Document" }));
+  expect(view.container.textContent).toContain("PdfCraft for Mac.");
+  expect(view.container.textContent).not.toContain(
+    "Carol M. Highsmith Archive, Library of Congress",
+  );
 });
