@@ -19,6 +19,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `001-total-row-refuse-occupied.patch`
   - `002-hidden-unsaved-workbook-notice.patch`
   - `003-web-save-clear-dirty-and-title.patch`
+  - `004-warn-before-saving-without-macros.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -118,3 +119,11 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   (with time passage, timeout, late answers, and Close/Quit) verifying
   `is_dirty() == (screen != disk)`, and real `Cmd+N`, `Cmd+O`, and File-tab
   keytip (`F10, F, N`) keyboard events.
+
+## What `004-warn-before-saving-without-macros.patch` changes
+
+- Before web Save or Save As creates an `.xlsx` copy, asks whether to continue
+  if the workbook contains a VBA project. The `.xlsm` extension alone does
+  not trigger the warning.
+- Cancel leaves edits unsaved and opens no file picker. Continue uses the
+  existing save flow for this copy only. The original workbook stays intact.
