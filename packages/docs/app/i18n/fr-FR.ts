@@ -484,6 +484,16 @@ const frFR = {
           "Ouvrez un diff de plusieurs fichiers et appuyez sur Option-F7. Les lignes déplacées se replient en une ligne dans les deux fichiers. Cliquez sur un nom de fichier pour aller à l’autre bout. Les lignes qui ont aussi été modifiées restent visibles.",
         alt: "Une comparaison dans VS Code où une classe est passée dans son propre fichier. Le bloc glisse de l’ancien fichier vers le nouveau et se replie en une ligne qui indique d’où il vient. Puis les lignes reviennent.",
       },
+      "vscode-pr-map": {
+        intro:
+          "Ouvrez une pull request et voyez chaque fichier modifié sous forme de tuile, groupé par dossier. Plus la modification est importante, plus la tuile est grande.",
+        requires:
+          "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, et Git. Les pull requests privées ne s’ouvrent pas depuis leur adresse. Comparez plutôt les branches sur votre Mac.",
+        task: "Se repérer dans une grande pull request",
+        workflow:
+          "Choisissez Pull Request Map: Open Comparison dans la palette de commandes et collez l’adresse d’une pull request publique. Appuyez sur Contrôle-Commande-M pour voir la carte. Cliquez sur une tuile pour ouvrir son diff, puis appuyez sur Option-Commande-R pour marquer le fichier comme relu.",
+        alt: "Une carte des 192 fichiers modifiés dans une pull request de VS Code, groupés par dossier. Le nom throwIfCanceled est sélectionné et les fichiers qui l’utilisent restent clairs. L’un d’eux s’ouvre en diff, puis la carte revient.",
+      },
       "vscode-canvas": {
         requires:
           "Mac uniquement. Nécessite les Xcode Command Line Tools, Node.js 22.18 ou version ultérieure, Git et 12 Go d’espace libre. La première installation prend environ 5 minutes.",
@@ -708,6 +718,7 @@ const frFR = {
       "wordcraft-check-acronyms": "Vérifier les sigles",
       "vscode-live-component": "Composant en direct",
       "vscode-agent-workbench": "Espace de travail des agents",
+      "vscode-pr-map": "Carte de pull request",
       "designcraft-size-cover": "Dimensionner la couverture",
       "designcraft-weigh-copies": "Peser les exemplaires",
       "cadcraft-total-paths": "Additionner les tracés",
@@ -829,6 +840,8 @@ const frFR = {
         "Faites glisser un nombre dans le code React et observez le composant changer juste en dessous.",
       "vscode-agent-workbench":
         "Gardez le chat à côté du code et passez à la fenêtre Agents dans une présentation sombre et compacte.",
+      "vscode-pr-map":
+        "Voyez chaque fichier d’une pull request sous forme de tuile et zoomez sur son diff.",
       "designcraft-size-cover":
         "Calculez le dos, les plis et les dimensions de la couverture d’un livre à dos carré collé.",
       "designcraft-weigh-copies":

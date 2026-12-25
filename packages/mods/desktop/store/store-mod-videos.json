@@ -53,6 +53,12 @@
     "width": 844,
     "height": 800
   },
+  "vscode-pr-map": {
+    "id": "vscode-pr-map",
+    "src": "/store-preview/mods/vscode-pr-map.mp4?v=d75d9023bf",
+    "width": 1280,
+    "height": 800
+  },
   "zed-test-screenshot": {
     "id": "zed-test-screenshot",
     "src": "/store-preview/mods/zed-test-screenshot.mp4?v=41ddfe3993",

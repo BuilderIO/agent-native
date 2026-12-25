@@ -48,6 +48,11 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Say you move a long function to a new file and fix one condition in it. Press Option-F7. Runs of ten or more code lines that stayed the same fold away, and the condition is still there to read in both files.",
   },
+  "vscode-pr-map": {
+    heading: "Look over your own branch", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "Open your project folder and enter main...HEAD. Click a file on the map, fix a line in the diff and save. With no other changes to that file, you’re editing the real one.",
+  },
   "code-server-modern-workbench": {
     intro:
       "Select some code and press Cmd+K, or Ctrl+K on Windows and Linux, to ask an agent about it without leaving the editor.",

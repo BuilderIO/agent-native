@@ -481,6 +481,16 @@ const deDE = {
           "Öffne einen Diff mit mehreren Dateien und drücke Option-F7. Die verschobenen Zeilen klappen in beiden Dateien zu einer Zeile zusammen. Klicke auf einen Dateinamen, um zum anderen Ende zu springen. Zeilen, die zusätzlich bearbeitet wurden, bleiben sichtbar.",
         alt: "Ein Vergleich in VS Code, bei dem eine Klasse in eine eigene Datei gewandert ist. Der Block gleitet von der alten in die neue Datei und klappt zu einer Zeile zusammen, die seine Herkunft nennt. Danach erscheinen die Zeilen wieder.",
       },
+      "vscode-pr-map": {
+        intro:
+          "Öffne einen Pull Request und sieh jede geänderte Datei als Kachel, nach Ordnern gruppiert. Größere Änderungen bekommen größere Kacheln.",
+        requires:
+          "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
+        task: "Dich in einem großen Pull Request zurechtfinden",
+        workflow:
+          "Wähle in der Befehlspalette „Pull Request Map: Open Comparison“ und füge die Adresse eines öffentlichen Pull Requests ein. Mit Control-Command-M siehst du die Karte. Klicke auf eine Kachel, um ihren Diff zu öffnen, und markiere die Datei mit Option-Command-R als geprüft.",
+        alt: "Eine Karte der 192 geänderten Dateien eines Pull Requests von VS Code, nach Ordnern gruppiert. Der Name throwIfCanceled ist ausgewählt, und die Dateien, die ihn verwenden, bleiben hell. Eine davon öffnet sich als Diff, danach erscheint wieder die Karte.",
+      },
       "vscode-canvas": {
         requires:
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
@@ -705,6 +715,7 @@ const deDE = {
       "wordcraft-check-acronyms": "Akronyme prüfen",
       "vscode-live-component": "Live-Komponente",
       "vscode-agent-workbench": "Arbeitsbereich für Agenten",
+      "vscode-pr-map": "Pull-Request-Karte",
       "designcraft-size-cover": "Umschlag berechnen",
       "designcraft-weigh-copies": "Exemplare wiegen",
       "cadcraft-total-paths": "Pfadlängen summieren",
@@ -826,6 +837,8 @@ const deDE = {
         "Zieh an einer Zahl im React-Code und sieh direkt darunter, wie sich die Komponente verändert.",
       "vscode-agent-workbench":
         "Chatte neben deinem Code und wechsle im kompakten dunklen Layout zum eigenen Fenster „Agents“.",
+      "vscode-pr-map":
+        "Sieh jede Datei eines Pull Requests als Kachel und zoome in ihren Diff.",
       "designcraft-size-cover":
         "Berechne Rückenbreite, Falzpositionen und Umschlaggröße für ein klebegebundenes Buch.",
       "designcraft-weigh-copies":

@@ -468,6 +468,16 @@ const koKR = {
           "여러 파일이 있는 변경 내용을 열고 Option-F7을 누르세요. 옮겨진 줄은 두 파일에서 각각 한 줄로 접힙니다. 파일 이름을 클릭하면 반대쪽으로 이동합니다. 함께 수정된 줄은 계속 보입니다.",
         alt: "클래스가 별도 파일로 옮겨진 VS Code 비교 화면입니다. 코드 블록이 이전 파일에서 새 파일로 미끄러지듯 이동하고, 어디에서 왔는지 알려 주는 한 줄로 접힙니다. 그런 다음 줄들이 돌아옵니다.",
       },
+      "vscode-pr-map": {
+        intro:
+          "풀 리퀘스트를 열면 변경된 모든 파일이 폴더별 타일로 표시됩니다. 변경이 클수록 타일도 커집니다.",
+        requires:
+          "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git이 필요합니다. 비공개 풀 리퀘스트는 주소로 열 수 없습니다. 이 경우 Mac에서 브랜치를 비교하세요.",
+        task: "큰 풀 리퀘스트 한눈에 파악하기",
+        workflow:
+          "명령 팔레트에서 Pull Request Map: Open Comparison을 선택하고 공개 풀 리퀘스트의 주소를 붙여 넣으세요. Control-Command-M을 누르면 지도가 나타납니다. 타일을 클릭하면 변경 내용이 열리고, Option-Command-R을 누르면 파일이 검토됨으로 표시됩니다.",
+        alt: "VS Code 풀 리퀘스트에서 변경된 파일 192개가 폴더별로 지도에 놓여 있습니다. throwIfCanceled라는 이름이 선택되어 이를 사용하는 파일만 밝게 남습니다. 그중 하나가 변경 내용으로 열린 뒤 다시 지도로 돌아갑니다.",
+      },
       "vscode-canvas": {
         requires:
           "Mac 전용입니다. Xcode Command Line Tools, Node.js 22.18 이상, Git, 12GB의 여유 공간이 필요합니다. 첫 설치에는 약 5분이 걸립니다.",
@@ -691,6 +701,7 @@ const koKR = {
       "wordcraft-check-acronyms": "약어 확인",
       "vscode-live-component": "실시간 컴포넌트",
       "vscode-agent-workbench": "에이전트 작업 공간",
+      "vscode-pr-map": "풀 리퀘스트 지도",
       "designcraft-size-cover": "표지 크기 계산",
       "designcraft-weigh-copies": "인쇄물 무게 계산",
       "cadcraft-total-paths": "경로 길이 합산",
@@ -810,6 +821,8 @@ const koKR = {
         "React 코드에서 숫자를 드래그하면 바로 아래에서 컴포넌트가 바뀝니다.",
       "vscode-agent-workbench":
         "코드 옆에 채팅을 두고, 어둡고 간결한 레이아웃 그대로 별도의 Agents 창으로 전환하세요.",
+      "vscode-pr-map":
+        "풀 리퀘스트의 모든 파일을 타일로 보고 변경 내용을 확대하세요.",
       "designcraft-size-cover":
         "무선 제본 책의 책등 너비, 접는 위치와 표지 전체 크기를 계산합니다.",
       "designcraft-weigh-copies":

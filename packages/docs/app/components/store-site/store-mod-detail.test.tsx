@@ -185,6 +185,7 @@ it("says what a mod needs with its command and nothing when it has no such line"
   for (const [id, needs] of [
     ["vscode-canvas", line],
     ["vscode-code-move", line],
+    ["vscode-pr-map", "Private pull requests don’t open from their address."],
     [
       "vscode-live-component",
       line + " Works with React projects that use Vite.",

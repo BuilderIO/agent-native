@@ -472,6 +472,16 @@ const jaJP = {
           "複数のファイルを含む差分を開き、Option＋F7 を押します。移動した行は、両方のファイルで1行に折りたたまれます。ファイル名をクリックすると、もう一方の場所へ移動します。編集も加えられた行は表示されたままです。",
         alt: "クラスが専用のファイルに移されたVS Codeの比較画面です。コードのまとまりが元のファイルから新しいファイルへ滑り、移動元を示す1行に折りたたまれます。その後、行が元に戻ります。",
       },
+      "vscode-pr-map": {
+        intro:
+          "プルリクエストを開くと、変更されたファイルがフォルダーごとのタイルで並びます。変更が大きいほど、タイルも大きくなります。",
+        requires:
+          "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Gitが必要です。非公開のプルリクエストは、アドレスからは開けません。その場合は、Mac上でブランチを比較してください。",
+        task: "大きなプルリクエストの全体をつかむ",
+        workflow:
+          "コマンドパレットで Pull Request Map: Open Comparison を選び、公開プルリクエストのアドレスを貼り付けます。Control＋Command＋M を押すとマップが表示されます。タイルをクリックすると差分が開きます。Option＋Command＋R を押すと、そのファイルを確認済みにできます。",
+        alt: "VS Codeのプルリクエストで変更された192個のファイルが、フォルダーごとにマップに並んでいます。throwIfCanceledという名前が選ばれ、それを使うファイルだけが明るいままです。そのうちの1つが差分として開き、その後マップに戻ります。",
+      },
       "vscode-canvas": {
         requires:
           "Mac専用です。Xcode Command Line Tools、Node.js 22.18以降、Git、12 GBの空き容量が必要です。初回のインストールには約5分かかります。",
@@ -696,6 +706,7 @@ const jaJP = {
       "wordcraft-check-acronyms": "略語を確認",
       "vscode-live-component": "ライブコンポーネント",
       "vscode-agent-workbench": "エージェント用ワークスペース",
+      "vscode-pr-map": "プルリクエストマップ",
       "designcraft-size-cover": "表紙サイズを計算",
       "designcraft-weigh-copies": "用紙の重さを計算",
       "cadcraft-total-paths": "パスの長さを集計",
@@ -815,6 +826,8 @@ const jaJP = {
         "React のコード内で数値をドラッグすると、すぐ下のコンポーネントが変化します。",
       "vscode-agent-workbench":
         "コードの横でチャットし、コンパクトなダーク表示のまま専用のAgentsウィンドウに切り替えられます。",
+      "vscode-pr-map":
+        "プルリクエストの各ファイルをタイルで表示し、差分へズームします。",
       "designcraft-size-cover":
         "無線とじの本の背幅、折り位置、表紙全体のサイズを計算します。",
       "designcraft-weigh-copies":

@@ -27,6 +27,7 @@
   "vscode-live-component",
   "vscode-agent-workbench",
   "vscode-code-move",
+  "vscode-pr-map",
   "figcraft-explode-layers",
   "figcraft-stress-test-text",
   "figcraft-swatch-pinning",
