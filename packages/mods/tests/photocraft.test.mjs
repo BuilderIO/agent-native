@@ -41,7 +41,8 @@ function editor(t) {
     crypto: { randomUUID },
     ArrayBuffer,
     Event,
-    setTimeout(fn) {
+    setTimeout(fn, delay) {
+      fn.delay = delay;
       timers.add(fn);
       return fn;
     },
@@ -64,8 +65,8 @@ function editor(t) {
       window.agentNative.startFill(Uint8Array.of(1), Uint8Array.of(2), ""),
     edits: () => messages.filter((m) => m.action === "edit"),
     reply: (id, data) => receive({ type: "imageEditResult", id, ...data }),
-    expire: () => {
-      for (const fn of [...timers]) fn();
+    expire: (ms = 245000) => {
+      for (const fn of [...timers]) if (fn.delay <= ms) fn();
     },
     messages,
   };
@@ -124,6 +125,7 @@ test("cancel clears the edit without a timeout and setup has no edit deadline", 
   e.status(true, true);
   e.fill();
   e.api.cancelFill();
+  assert.equal(e.messages.at(-1).action, "cancel");
   e.expire();
   await settle();
   assert.equal(e.api.fillResult(), "");
@@ -133,4 +135,27 @@ test("cancel clears the edit without a timeout and setup has no edit deadline", 
   assert.equal(e.messages.at(-1).action, "configure");
   e.reply(id, { ok: true });
   assert.equal(await setup, true);
+});
+
+test("status alone settles setup and a missing answer allows retry", async (t) => {
+  const e = editor(t);
+  e.status(true, false);
+  const declined = e.api.imageEdit.configure();
+  e.status(true, false);
+  assert.equal(await declined, false);
+  e.api.setupFill();
+  e.expire(300000);
+  await settle();
+  assert.equal(e.api.fillResult(), "setup_timeout");
+  e.api.takeFill();
+  const connected = e.api.imageEdit.configure();
+  const { id } = e.messages.at(-1);
+  e.status(true, true);
+  assert.equal(await connected, true);
+  e.fill();
+  e.reply(id, { ok: true });
+  assert.equal(e.edits().length, 1);
+  e.reply(e.edits()[0].id, { imagePng: Uint8Array.of(9).buffer });
+  await settle();
+  assert.equal(e.api.fillResult(), "done");
 });

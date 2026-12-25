@@ -1,7 +1,7 @@
 diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-native.js
 --- a/apps/photocraft-web/agent-native.js
 +++ b/apps/photocraft-web/agent-native.js
-@@ -101,7 +101,86 @@
+@@ -101,7 +101,94 @@
        saving.state = detail.state;
      }
    });
@@ -13,6 +13,7 @@ diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-nat
 +      activeFill = answer = undefined;
 +    }
 +    fillStatus = next;
++    if (operation?.type === "configure") operation.finish(next?.ready === true);
 +    for (const listener of statusListeners) listener(imageEdit.status());
 +    wake?.();
 +  }
@@ -20,12 +21,12 @@ diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-nat
 +    if (!connection) return Promise.reject("not_connected");
 +    if (operation) return Promise.reject("busy");
 +    return new Promise((resolve, reject) => {
-+      // Connecting an account is interactive and has no edit deadline.
-+      const timer = type === "edit" ? setTimeout(() => {
++      // A lost setup reply must not occupy the single request slot forever.
++      const timer = setTimeout(() => {
 +        if (operation?.id !== id) return;
 +        operation.finish(null, "timeout");
 +        connection?.postMessage({type: "imageEdit", action: "cancel", id});
-+      }, 245000) : undefined;
++      }, type === "edit" ? 245000 : 300000);
 +      operation = { type, id, finish(value, error) {
 +        clearTimeout(timer);
 +        operation = undefined;
@@ -60,7 +61,14 @@ diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-nat
    const api = {
 +    imageEdit,
 +    fillProvider: () => fillStatus ? (fillStatus.ready ? fillStatus.provider : "local") : "",
-+    setupFill() { void imageEdit.configure().catch(() => {}); },
++    setupFill() {
++      void imageEdit.configure().catch(error => {
++        if (error === "timeout" && !activeFill) {
++          answer = {status: "setup_timeout"};
++          wake?.();
++        }
++      });
++    },
 +    startFill(image, mask, prompt) {
 +      const id = crypto.randomUUID();
 +      activeFill = id;
@@ -88,7 +96,7 @@ diff --git a/apps/photocraft-web/agent-native.js b/apps/photocraft-web/agent-nat
      // Answers the pending dirty requests with this frame's verdict. Only "clean" reports clean.
      documentState(state) {
        const ids = asked;
-@@ -269,14 +348,30 @@
+@@ -269,14 +356,30 @@
      )
        return;
      if (creation) api.finishContent(false, canvas);
@@ -134,7 +142,7 @@ diff --git a/crates/engine-core/src/selection_fill.rs b/crates/engine-core/src/s
 new file mode 100644
 --- /dev/null
 +++ b/crates/engine-core/src/selection_fill.rs
-@@ -0,0 +1,194 @@
+@@ -0,0 +1,200 @@
 +//! Selection fill for the web editor. Adapted from nickallain's PhotoCraft
 +//! #6209 (profile transforms, resampling and bounded decoding), MIT OR Apache-2.0.
 +//! See also #41 and ArchersIntel's #6054. Only the interactive shell starts a
@@ -246,25 +254,26 @@ new file mode 100644
 +    document: DocId,
 +    revision: u64,
 +    layer: Option<LayerId>,
-+    generation: u64,
++    selection: u64,
 +    area: Rect,
 +    mask: LayerMask,
 +    remove: bool,
 +}
 +
 +impl Pending {
-+    pub fn start(session: &Session, prompt: &str) -> Result<(Self, Crop)> {
++    /// None lets the existing local workspace handle unsupported crops.
++    pub fn start(session: &Session, prompt: &str) -> Result<Option<(Self, Crop)>> {
 +        let st = session.active().ok_or(EngineError::NoDocument)?;
 +        let doc = &st.doc;
 +        let selected = bounds(doc).ok_or_else(|| other("Select an area first."))?;
 +        let area = context(selected, doc.bounds());
 +        if area.width().max(area.height()) > MAX_SIDE {
-+            return Err(other("Select a smaller area or turn off AI Fill to use local fill."));
++            return Ok(None);
 +        }
 +        // The canvas can clip the expanded context to a narrow strip. Avoid
 +        // spending a generation on a shape outside the supported 2:1 range.
 +        if area.width().max(area.height()) > 2 * area.width().min(area.height()) + 1 {
-+            return Err(other("This area is too long and narrow. Select a shorter section or turn off AI Fill to use local fill."));
++            return Ok(None);
 +        }
 +        let selection = doc.selection.as_ref().ok_or_else(|| other("Select an area first."))?;
 +        let mut mask = blend(selection, area);
@@ -282,27 +291,32 @@ new file mode 100644
 +            mask: png(ChannelLayout::Gray, coverage, area)?,
 +        };
 +        if crop.image.len().max(crop.mask.len()) > MAX_BYTES {
-+            return Err(other("Select a smaller area or turn off AI Fill to use local fill."));
++            return Ok(None);
 +        }
-+        Ok((Self {
++        Ok(Some((Self {
 +            document: doc.id,
 +            revision: st.revision,
 +            layer: st.active_layer,
-+            generation: session.active_layer_changes(),
++            selection: selection.generation(),
 +            area,
 +            mask,
 +            remove: prompt.trim().is_empty(),
-+        }, crop))
++        }, crop)))
 +    }
 +
 +    pub fn current(&self, session: &Session) -> bool {
-+        session.active_layer_changes() == self.generation && session.active().is_some_and(|st| {
-+            st.doc.id == self.document && st.revision == self.revision && st.active_layer == self.layer
++        session.tracked(self.document).is_some_and(|st| {
++            st.revision == self.revision && st.active_layer == self.layer
++                && st.doc.selection.as_ref().map(Surface::generation) == Some(self.selection)
 +        })
 +    }
 +
++    pub fn active(&self, session: &Session) -> bool {
++        session.active().is_some_and(|st| st.doc.id == self.document)
++    }
++
 +    pub fn apply(self, session: &mut Session, bytes: &[u8]) -> Result<()> {
-+        if !self.current(session) || session.active_job().is_some() {
++        if !self.active(session) || !self.current(session) || session.active_job().is_some() {
 +            return Err(other("The picture changed. Fill the selection again."));
 +        }
 +        if bytes.len() > MAX_BYTES {
@@ -333,7 +347,7 @@ diff --git a/crates/engine-core/src/selection_fill/tests.rs b/crates/engine-core
 new file mode 100644
 --- /dev/null
 +++ b/crates/engine-core/src/selection_fill/tests.rs
-@@ -0,0 +1,86 @@
+@@ -0,0 +1,107 @@
 +use super::*;
 +use photocraft_geom::Size;
 +fn document() -> Document {
@@ -347,7 +361,7 @@ new file mode 100644
 +}
 +
 +#[test]
-+fn rejects_thin_canvases_before_making_a_request() {
++fn thin_canvases_use_local_fill_before_making_a_request() {
 +    for (w, h) in [(500, 50), (50, 500)] {
 +        let mut s = crate::session();
 +        let mut doc = Document::new("Strip", Size::new(w, h), ColorMode::Rgb, SampleType::U8);
@@ -355,8 +369,7 @@ new file mode 100644
 +        sel.write_region(Rect::from_xywh(0, 0, w, h), &vec![1.; (w * h) as usize]);
 +        doc.selection = Some(sel);
 +        s.add_document(doc, None);
-+        let err = Pending::start(&s, "").err().unwrap();
-+        assert!(err.to_string().contains("too long and narrow"));
++        assert!(Pending::start(&s, "").unwrap().is_none());
 +    }
 +}
 +
@@ -366,7 +379,7 @@ new file mode 100644
 +    let doc = document();
 +    let count = doc.layers.len();
 +    s.add_document(doc, None);
-+    let (job, crop) = Pending::start(&s, "red vase").unwrap();
++    let (job, crop) = Pending::start(&s, "red vase").unwrap().unwrap();
 +    assert!(job.area.width() < 300 && job.area.height() < 220);
 +    job.apply(&mut s, &crop.image).unwrap();
 +    let st = s.active().unwrap();
@@ -381,11 +394,33 @@ new file mode 100644
 +}
 +
 +#[test]
++fn navigation_preserves_the_original_target_but_close_or_selection_change_invalidates_it() {
++    let mut s = crate::session();
++    let original = s.add_document(document(), None);
++    let (job, crop) = Pending::start(&s, "").unwrap().unwrap();
++    let other = s.add_document(document(), None);
++    assert!(job.current(&s));
++    assert!(!job.active(&s));
++    let other_layers = s.active().unwrap().doc.layers.len();
++    s.set_active(original);
++    assert!(job.current(&s) && job.active(&s));
++    job.apply(&mut s, &crop.image).unwrap();
++    assert_eq!(s.documents()[other].doc.layers.len(), other_layers);
++    let (next, _) = Pending::start(&s, "").unwrap().unwrap();
++    s.active_mut().unwrap().doc.selection = None;
++    assert!(!next.current(&s));
++    s.set_active(other);
++    let (closed, _) = Pending::start(&s, "").unwrap().unwrap();
++    drop(s.close(other));
++    assert!(!closed.current(&s));
++}
++
++#[test]
 +fn changed_selection_and_wrong_size_never_insert_a_layer() {
 +    let mut s = crate::session();
 +    s.add_document(document(), None);
-+    let (job, crop) = Pending::start(&s, "").unwrap();
-+    let (other_job, _) = Pending::start(&s, "").unwrap();
++    let (job, crop) = Pending::start(&s, "").unwrap().unwrap();
++    let (other_job, _) = Pending::start(&s, "").unwrap().unwrap();
 +    let tiny = png(ChannelLayout::Rgba, vec![0; 4], Rect::from_xywh(0, 0, 1, 1)).unwrap();
 +    assert!(other_job.apply(&mut s, &tiny).is_err());
 +    s.edit("Deselect", |d, _| { d.selection = None; Ok(()) }).unwrap();
@@ -402,7 +437,7 @@ new file mode 100644
 +    doc.selection = Some(sel);
 +    let mut s = crate::session();
 +    s.add_document(doc, None);
-+    let (job, crop) = Pending::start(&s, "").unwrap();
++    let (job, crop) = Pending::start(&s, "").unwrap().unwrap();
 +    assert_eq!((job.area.x0, job.area.y0), (0, 0));
 +    let (mask, _) = decode(&crop.mask).unwrap();
 +    assert!((0.0..=0.51).contains(&mask.sample_channel(0, 0, 0)));
@@ -411,14 +446,14 @@ new file mode 100644
 +}
 +
 +#[test]
-+fn excessive_selection_rejected_before_compositing() {
++fn excessive_selection_uses_local_fill_before_compositing() {
 +    let mut doc = Document::new("Test", Size::new(MAX_SIDE + 1, 1), ColorMode::Rgb, SampleType::U8);
 +    let mut sel = Surface::new(PixelFormat::GRAY8);
 +    sel.write_region(doc.bounds(), &vec![1.; MAX_SIDE as usize + 1]);
 +    doc.selection = Some(sel);
 +    let mut s = crate::session();
 +    s.add_document(doc, None);
-+    assert!(Pending::start(&s, "").is_err());
++    assert!(Pending::start(&s, "").unwrap().is_none());
 +}
 diff --git a/crates/ui-egui/src/jobs_ui.rs b/crates/ui-egui/src/jobs_ui.rs
 --- a/crates/ui-egui/src/jobs_ui.rs
@@ -467,7 +502,7 @@ diff --git a/crates/ui-egui/src/selection_fill.rs b/crates/ui-egui/src/selection
 new file mode 100644
 --- /dev/null
 +++ b/crates/ui-egui/src/selection_fill.rs
-@@ -0,0 +1,207 @@
+@@ -0,0 +1,223 @@
 +//! The existing fill command and image task bar share one pending operation.
 +//! Only the embedding host can supply a ready, previously disclosed provider.
 +use crate::PhotocraftApp;
@@ -517,21 +552,21 @@ new file mode 100644
 +    if state.owner != Some((app.session.active_layer_changes(), st.revision)) {
 +        state.prompt.clear();
 +    }
-+    Some(Pending::start(&app.session, &state.prompt).map(|(job, crop)| {
-+        state.pending = Some(job);
-+        state.crop = Some(crop);
-+        json!({"pending": true})
-+    }).map_err(|e| e.to_string()))
++    let (job, crop) = match Pending::start(&app.session, &state.prompt) {
++        Ok(result) => result?,
++        Err(e) => return Some(Err(e.to_string())),
++    };
++    state.pending = Some(job);
++    state.crop = Some(crop);
++    Some(Ok(json!({"pending": true})))
 +}
 +
 +pub(crate) fn tick(app: &mut PhotocraftApp, ctx: &egui::Context) {
 +    let Some(job) = &app.jobs.fill.pending else { return };
-+    if !job.current(&app.session) || app.session.active_job().is_some() || app.ui.transform.is_some()
-+        || app.ui.text_edit.is_some() || app.live_stroke_busy() || crate::canvas::tools::in_gesture(app)
-+    {
++    if !job.current(&app.session) {
 +        app.jobs.fill.stop();
 +        crate::notices::error(app, tl!("The selection or document changed. AI Fill stopped.").into());
-+    } else if !app.dialog_open() && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
++    } else if job.active(&app.session) && !app.dialog_open() && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape)) {
 +        app.jobs.fill.stop();
 +    }
 +    ctx.request_repaint_after(std::time::Duration::from_millis(100));
@@ -644,17 +679,27 @@ new file mode 100644
 +        let job = state.pending.as_ref()?;
 +        if !job.current(&self.session) {
 +            state.stop();
++            crate::notices::error(self, tl!("The selection or document changed. AI Fill stopped.").into());
 +            return None;
 +        }
 +        Some((state.crop.take()?, state.prompt.trim().to_owned()))
 +    }
 +
++    pub fn can_receive_fill(&self) -> bool {
++        !self.dialog_open() && self.jobs.fill.pending.as_ref().is_none_or(|job| {
++            job.active(&self.session) && self.session.active_job().is_none()
++                && !self.live_stroke_busy() && self.ui.transform.is_none()
++                && self.ui.text_edit.is_none() && !crate::canvas::tools::in_gesture(self)
++        })
++    }
++
 +    pub fn finish_fill(&mut self, status: &str, image: &[u8]) {
++        if status == "setup_timeout" {
++            crate::notices::error(self, tl!("AI Fill setup timed out. Try again.").into());
++            return;
++        }
 +        let Some(job) = self.jobs.fill.pending.take() else { return };
 +        let message = match status {
-+            "done" if !job.current(&self.session) || self.live_stroke_busy() || self.ui.transform.is_some()
-+                || self.ui.text_edit.is_some() || crate::canvas::tools::in_gesture(self) =>
-+                tl!("The selection or document changed. AI Fill was not applied."),
 +            "done" => {
 +                match job.apply(&mut self.session, image) {
 +                    Ok(()) => self.jobs.fill.prompt.clear(),
@@ -667,8 +712,14 @@ new file mode 100644
 +            "offline" => tl!("Check your internet connection and try again."),
 +            "limit" => tl!("Your usage limit was reached. Try again later."),
 +            "refused" => tl!("Try a different selection or description."),
-+            "not_connected" | "not_allowed" => tl!("Reconnect AI or turn off AI Fill to use local fill."),
-+            "too_large" => tl!("Select a smaller area or turn off AI Fill to use local fill."),
++            "not_connected" | "not_allowed" | "too_large" => {
++                if !job.current(&self.session) || !job.active(&self.session) {
++                    crate::notices::error(self, tl!("The selection or document changed. AI Fill stopped.").into());
++                } else if let Err(e) = crate::caf_ui::open(self) {
++                    crate::notices::error(self, e);
++                }
++                return;
++            }
 +            "busy" => tl!("A fill is already in progress."),
 +            _ => tl!("Couldn’t fill this selection. Try again."),
 +        };
@@ -723,8 +774,8 @@ diff --git a/apps/photocraft-web/src/web.rs b/apps/photocraft-web/src/web.rs
 +        start_fill(&crop.image, &crop.mask, &prompt);
 +    }
 +    let status = fill_result();
-+    // Leave the result in the bridge until the dialog closes and the target can be rechecked.
-+    if !status.is_empty() && !app.dialog_open() {
++    // Leave the result in the bridge while another tab, dialog or gesture has focus.
++    if !status.is_empty() && app.can_receive_fill() {
 +        app.finish_fill(&status, &take_fill().unwrap_or_default());
 +    }
 +}
