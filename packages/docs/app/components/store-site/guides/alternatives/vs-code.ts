@@ -3,9 +3,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
-  lead: "VS Code is already free, so the question is what you keep. **VS Code (OSS)** takes extensions from Open VSX instead of Microsoft’s marketplace, and **Zed** is a different editor whose documented import covers font, tab and formatting choices. Check your shortcuts, tasks and extensions before you switch. Opening your files doesn’t tell you whether your setup will carry over.",
+  lead: "VS Code is already free. The choice is whether to keep its familiar layout or switch to a different way of reviewing changes.",
   overview:
-    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. The code-server guide describes copying settings and shortcuts. We haven’t checked which ones work after the move. **Zed gives more of the window to your code.** Its documentation lists font, tab and formatting choices for import.",
+    "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. **Zed gives more of the window to your code.**",
   original: {
     intro:
       "**Microsoft’s free editor** has a catalog that includes tools you won’t find in either alternative, such as Pylance for Python.",

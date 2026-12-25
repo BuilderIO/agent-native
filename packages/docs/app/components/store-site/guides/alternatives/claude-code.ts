@@ -8,7 +8,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       text: "Codex CLI pictures: Codex CLI wrote and ran eight tests with a small AI model on the same Mac. Earlier tries failed, and one broke the shop’s code. The shop is made up. We started Codex CLI in read-only mode, so it asks before it changes a file; one picture already says “Edited”, but we didn’t apply the change.",
     },
   ],
-  lead: "**OpenCode** offers free models and a choice of providers. **Codex CLI** can use a supported ChatGPT plan, API credit or a local model. Before you switch, check that your project instructions, connected tools and scheduled jobs still work.",
+  lead: "**OpenCode** offers free models and a choice of providers. **Codex CLI** can use a supported ChatGPT plan, API credit or a local model.",
   overview:
     "All three edit your project, run its tests and show what changed without leaving the conversation. Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud.",
   original: {

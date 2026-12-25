@@ -15,9 +15,9 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
-  lead: "**FigCraft** lets you link screens into a clickable prototype for free. **OpenPencil** edits Figma files directly. Our **Agent-Native Design** documentation describes building web pages from a prompt, which we haven’t tested.",
+  lead: "For teams sharing a design library across projects, Figma still has the edge. For solo work, the choice comes down to prototyping offline or editing .fig files directly.",
   overview:
-    "Figma has the advantage if your team shares a library across projects. OpenPencil can’t link screens together, and FigCraft’s developer handoff works offline.",
+    "If you need a working web page instead of a design file, Agent-Native Design takes a different approach.",
   original: {
     intro:
       "Figma lets a team draw, comment and try out a prototype in **one shared file**.",

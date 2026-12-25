@@ -23,7 +23,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       href: "https://www.loc.gov/item/2011630340/",
     },
   ],
-  lead: "Which extensions, passwords and tabs can you take with you if you leave **Google Chrome**? Neither **Brave** nor **Zen** syncs through your Google Account, and we haven’t checked whether installed Chrome extensions or their settings transfer to Brave.",
+  lead: "Neither Brave nor Zen syncs through your Google Account. Keep Chrome available until you’ve checked your passwords and bookmarks in the new browser.",
   overview:
     "Brave uses the same extension store as Chrome and blocks third-party ads from the start. Zen gives each project its own space, but needs Firefox add-ons. Neither keeps your tabs and passwords in sync through your Google Account.",
   original: {

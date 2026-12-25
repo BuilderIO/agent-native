@@ -13,9 +13,9 @@ export const photoshopAlternatives: AlternativesGuide = {
   ],
   heroNote:
     "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
-  lead: "**PhotoCraft** and **Compositor** both open layered PSDs for free, so the question is what stays editable and what a teammate gets back in Photoshop.",
+  lead: "Both apps open layered PSDs, but layers can look right and still lose editability.",
   overview:
-    "If you need to send an editable PSD back to Photoshop, check Smart Objects and layout before handing it over. Compositor flattened Smart Objects in the template we checked. PhotoCraft’s Mac app kept text editable in one poster. Get installs the web edition, which we didn’t check for that edit. Photoshop still leads on plug-ins, actions and clean cutouts of hair and feathers.",
+    "Compositor flattened Smart Objects in the file we checked. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections.",
   original: {
     intro:
       "Photoshop is Adobe’s subscription photo editor, built around layered PSDs, plug-ins and actions.",
