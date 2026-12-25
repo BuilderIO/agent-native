@@ -390,7 +390,7 @@ index 26f39fbc4..ee342a855 100644
 +    }
  }
 diff --git a/apps/lightcraft-web/src/web.rs b/apps/lightcraft-web/src/web.rs
-index 31169ca45..2b08e6c2d 100644
+index 31169ca45..663af1cbf 100644
 --- a/apps/lightcraft-web/src/web.rs
 +++ b/apps/lightcraft-web/src/web.rs
 @@ -258,6 +258,9 @@ fn services(
@@ -436,7 +436,7 @@ index 31169ca45..2b08e6c2d 100644
          png: Some(Box::new(|img: &lightcraft_raster::Rgba8| {
              lightcraft_codecs::encode_png(&lightcraft_codecs::EncodeImage::rgba8(img), &lightcraft_codecs::EncodeMeta::default()).unwrap_or_default()
          })),
-@@ -537,6 +563,64 @@ struct WebApp {
+@@ -537,6 +563,39 @@ struct WebApp {
      last_save: f64,
      ui_written: Vec<u8>,
      bridge: Option<crate::host::Bridge>,
@@ -446,72 +446,48 @@ index 31169ca45..2b08e6c2d 100644
 +    /// Direct (`!background`) `app.export` calls waiting (bounded) for originals to finish
 +    /// loading from browser storage before executing (shared by `lightcraft.command` and `?host=parent`).
 +    pending_direct_exports: Vec<PendingDirectExport>,
-+    /// Host bridge commands held back while a bridge direct export is waiting so `lightcraft:response`
-+    /// replies preserve strict FIFO order.
-+    deferred_host_cmds: std::collections::VecDeque<(String, String)>,
++    /// Ordered reply slots for `?host=parent` commands: every command runs immediately on arrival
++    /// (freezing its own selection/state), and responses are flushed strictly from the front as
++    /// each front slot completes.
++    bridge_reply_slots: std::collections::VecDeque<BridgeReplySlot>,
++    next_bridge_slot: u64,
 +}
 +
 +/// Bounded wait for a direct `app.export` whose original is loading from OPFS/IndexedDB.
 +const DIRECT_EXPORT_LOAD_TIMEOUT_MS: f64 = 30_000.0;
 +
++struct BridgeReplySlot {
++    slot_id: u64,
++    id: String,
++    response: Option<Outgoing>,
++}
++
 +enum DirectExportReply {
 +    Promise { resolve: js_sys::Function, reject: js_sys::Function },
-+    Bridge { bridge: crate::host::Bridge, id: String },
-+}
-+
-+impl DirectExportReply {
-+    fn is_bridge(&self) -> bool {
-+        matches!(self, Self::Bridge { .. })
-+    }
-+
-+    fn send(self, r: Result<serde_json::Value, String>) {
-+        match self {
-+            Self::Promise { resolve, reject } => {
-+                let _ = match r {
-+                    Ok(v) => resolve.call1(&JsValue::NULL, &v.to_string().into()),
-+                    Err(e) => reject.call1(&JsValue::NULL, &e.into()),
-+                };
-+            }
-+            Self::Bridge { bridge, id } => {
-+                let response = match r {
-+                    Ok(v) => Outgoing::Response { ok: true, value: v.to_string() },
-+                    Err(e) => Outgoing::Response { ok: false, value: e },
-+                };
-+                if !bridge.post(&response) {
-+                    log::warn!("lightcraft: the answer to {id} could not reach the page");
-+                }
-+            }
-+        }
-+    }
-+}
-+
-+struct DirectPhotoSnapshot {
-+    id: lightcraft_engine::catalog::PhotoId,
-+    file_name: String,
-+    develop: lightcraft_engine::catalog::PhotoDevelop,
++    BridgeSlot { slot_id: u64 },
 +}
 +
 +struct PendingDirectExport {
-+    params: serde_json::Value,
-+    paths: Vec<String>,
-+    snapshots: Vec<DirectPhotoSnapshot>,
++    prepared: lightcraft_ui_egui::PreparedDirectExport,
++    web_paths: Vec<String>,
 +    started_ms: f64,
 +    retried_after_fail: bool,
 +    reply: DirectExportReply,
  }
  
  /// The browser host's drop queues, taken only through the shared gate: a prompt or blocking
-@@ -695,6 +779,9 @@ impl WebApp {
+@@ -695,6 +754,10 @@ impl WebApp {
              last_save: 0.0,
              ui_written,
              bridge,
 +            last_active_photo: None,
 +            pending_direct_exports: Vec::new(),
-+            deferred_host_cmds: std::collections::VecDeque::new(),
++            bridge_reply_slots: std::collections::VecDeque::new(),
++            next_bridge_slot: 0,
          })
      }
  
-@@ -713,17 +800,11 @@ impl WebApp {
+@@ -713,18 +776,10 @@ impl WebApp {
                      }
                  }
                  Incoming::Cmd { id, params } => {
@@ -526,15 +502,15 @@ index 31169ca45..2b08e6c2d 100644
 -                    };
 -                    if !bridge.post(&response) {
 -                        log::warn!("lightcraft: the answer to {id} could not reach the page");
-+                    if self.has_pending_bridge_export() {
-+                        self.deferred_host_cmds.push_back((id, params));
-+                    } else {
-+                        let reply = DirectExportReply::Bridge { bridge: bridge.clone(), id: id.clone() };
-+                        self.dispatch_command(ctx, &id, &params, reply);
-                     }
+-                    }
++                    let slot_id = self.next_bridge_slot;
++                    self.next_bridge_slot += 1;
++                    self.bridge_reply_slots.push_back(BridgeReplySlot { slot_id, id: id.clone(), response: None });
++                    self.dispatch_command(ctx, &id, &params, DirectExportReply::BridgeSlot { slot_id });
                  }
              }
-@@ -782,13 +863,24 @@ impl WebApp {
+         }
+@@ -782,13 +837,24 @@ impl WebApp {
  
      /// Load originals the main thread asked for (and the active photo's, ahead of time).
      fn load_originals(&mut self, ctx: &egui::Context) {
@@ -556,11 +532,11 @@ index 31169ca45..2b08e6c2d 100644
              self.originals.prefetch(path);
          }
          let Some(b) = &self.backend else { return };
-+        let wake_on_fail = self.app.export.is_some();
++        let wake_on_fail = self.app.export.is_some() || !self.pending_direct_exports.is_empty();
          for hash in self.originals.take_wanted() {
              let (b, originals, ctx) = (b.clone(), self.originals.clone(), ctx.clone());
              wasm_bindgen_futures::spawn_local(async move {
-@@ -799,11 +891,17 @@ impl WebApp {
+@@ -799,11 +865,17 @@ impl WebApp {
                      }
                      Ok(None) => {
                          log::warn!("original {hash} is not in browser storage");
@@ -580,163 +556,102 @@ index 31169ca45..2b08e6c2d 100644
                      }
                  }
              });
-@@ -888,18 +986,239 @@ impl WebApp {
+@@ -888,18 +960,162 @@ impl WebApp {
          })
      }
  
 -    fn run_inbox(&mut self) {
-+    fn has_pending_bridge_export(&self) -> bool {
-+        self.pending_direct_exports.iter().any(|e| e.reply.is_bridge())
++    fn flush_bridge_slots(&mut self) {
++        let Some(bridge) = self.bridge.clone() else { return };
++        while self.bridge_reply_slots.front().is_some_and(|s| s.response.is_some()) {
++            let Some(slot) = self.bridge_reply_slots.pop_front() else { break };
++            if let Some(resp) = slot.response
++                && !bridge.post(&resp)
++            {
++                log::warn!("lightcraft: the answer to {} could not reach the page", slot.id);
++            }
++        }
 +    }
 +
-+    /// Resolve a direct (`!background`) `app.export` request ONCE on arrival: pin its photo ids
-+    /// (grid-ordered selection or active photo when omitted), expanded preset, target folder/path,
-+    /// and each photo's current edits so switching selection, editing, or deleting a photo while
-+    /// waiting for browser storage can never export the wrong photo or stale settings.
-+    fn resolve_direct_export(
-+        &mut self,
-+        params: &serde_json::Value,
-+    ) -> Option<(serde_json::Value, Vec<String>, Vec<DirectPhotoSnapshot>, u64)> {
-+        let mut merged = self.app.session.export_params(params).ok()?;
-+        if merged.get("background").and_then(serde_json::Value::as_bool) == Some(true) {
-+            return None;
-+        }
-+        let ids: Vec<lightcraft_engine::catalog::PhotoId> = match merged.get("ids").filter(|v| !v.is_null()) {
-+            Some(v) => v
-+                .as_array()?
-+                .iter()
-+                .map(|x| x.as_u64().map(lightcraft_engine::catalog::PhotoId))
-+                .collect::<Option<Vec<_>>>()?,
-+            None if !self.app.session.selection.ids.is_empty() => {
-+                let sel: std::collections::HashSet<_> = self.app.session.selection.ids.iter().copied().collect();
-+                let mut v: Vec<_> = self.app.session.visible().iter().copied().filter(|id| sel.contains(id)).collect();
-+                let shown: std::collections::HashSet<_> = v.iter().copied().collect();
-+                v.extend(self.app.session.selection.ids.iter().filter(|id| !shown.contains(id)));
-+                v
++    fn send_reply(&mut self, reply: DirectExportReply, r: Result<serde_json::Value, String>) {
++        match reply {
++            DirectExportReply::Promise { resolve, reject } => {
++                let _ = match r {
++                    Ok(v) => resolve.call1(&JsValue::NULL, &v.to_string().into()),
++                    Err(e) => reject.call1(&JsValue::NULL, &e.into()),
++                };
 +            }
-+            None => self.app.session.active().into_iter().collect(),
-+        };
-+        if ids.is_empty() {
-+            return None;
-+        }
-+        // Freeze resolved ids, expanded preset, and target dir/path into the replay params.
-+        if let Some(obj) = merged.as_object_mut() {
-+            obj.remove("preset");
-+            obj.insert(
-+                "ids".into(),
-+                serde_json::Value::Array(ids.iter().map(|id| serde_json::Value::from(id.0)).collect()),
-+            );
-+            let has_path = obj.get("path").and_then(serde_json::Value::as_str).is_some_and(|s| !s.trim().is_empty());
-+            let has_dir = obj.get("dir").and_then(serde_json::Value::as_str).is_some();
-+            if !has_path
-+                && !has_dir
-+                && let Some(last_dir) = self
-+                    .app
-+                    .session
-+                    .last_export
-+                    .as_ref()
-+                    .and_then(|l| l.get("dir"))
-+                    .and_then(serde_json::Value::as_str)
-+                    .map(str::trim)
-+                    .filter(|d| !d.is_empty())
-+            {
-+                obj.insert("dir".into(), serde_json::Value::from(last_dir));
-+            }
-+        }
-+        let mut paths = Vec::new();
-+        let mut snapshots = Vec::new();
-+        let mut total_bytes = 0u64;
-+        for id in ids {
-+            let photo = self.app.session.catalog.photo(id)?;
-+            if photo.deleted {
-+                return None;
-+            }
-+            snapshots.push(DirectPhotoSnapshot {
-+                id,
-+                file_name: photo.file_name.clone(),
-+                develop: photo.develop.clone(),
-+            });
-+            if let lightcraft_engine::catalog::Source::File { path } = &photo.source
-+                && crate::store::hash_of_path(path).is_some()
-+            {
-+                paths.push(path.clone());
-+                total_bytes = total_bytes.saturating_add(photo.file_size);
-+            }
-+        }
-+        (!paths.is_empty()).then_some((merged, paths, snapshots, total_bytes))
-+    }
-+
-+    fn execute_snapshotted_export(
-+        &mut self,
-+        params: serde_json::Value,
-+        snapshots: &[DirectPhotoSnapshot],
-+    ) -> Result<serde_json::Value, String> {
-+        for snap in snapshots {
-+            match self.app.session.catalog.photo(snap.id) {
-+                Some(p) if !p.deleted => {}
-+                _ => {
-+                    return Err(format!("{}: photo was deleted before export started", snap.file_name));
++            DirectExportReply::BridgeSlot { slot_id } => {
++                let response = match r {
++                    Ok(v) => Outgoing::Response { ok: true, value: v.to_string() },
++                    Err(e) => Outgoing::Response { ok: false, value: e },
++                };
++                if let Some(slot) = self.bridge_reply_slots.iter_mut().find(|s| s.slot_id == slot_id) {
++                    slot.response = Some(response);
 +                }
++                self.flush_bridge_slots();
 +            }
 +        }
-+        // Temporarily swap arrival-time edits without touching undo history or dirty state, and
-+        // always restore live edits immediately afterwards.
-+        let mut live_edits = Vec::with_capacity(snapshots.len());
-+        for snap in snapshots {
-+            if let Some(prev) = self.app.session.catalog.swap_develop_transient(snap.id, snap.develop.clone()) {
-+                live_edits.push((snap.id, prev));
-+            }
-+        }
-+        let result = self.app.run("app.export", params);
-+        for (id, prev) in live_edits {
-+            let _ = self.app.session.catalog.swap_develop_transient(id, prev);
-+        }
-+        result
 +    }
 +
 +    fn dispatch_command(&mut self, ctx: &egui::Context, id: &str, params: &str, reply: DirectExportReply) {
 +        let parsed = match crate::automation::params(params) {
 +            Err(e) => {
-+                reply.send(Err(format!("{id}: {e}")));
++                self.send_reply(reply, Err(format!("{id}: {e}")));
 +                return;
 +            }
 +            Ok(v) => v,
 +        };
 +        if id == "web.stats" {
-+            reply.send(Ok(self.web_stats()));
++            self.send_reply(reply, Ok(self.web_stats()));
 +            return;
 +        }
-+        if id == "app.export"
-+            && let Some((resolved_params, paths, snapshots, total_bytes)) = self.resolve_direct_export(&parsed)
-+            && (paths.len() == 1 || total_bytes <= crate::store::MEM_BUDGET as u64)
-+        {
-+            let (state, cleared_failure) = self.originals.ensure_for_direct(&paths, self.backend.is_some(), true);
-+            match state {
-+                crate::store::OriginalLoad::Ready => {
-+                    let r = self.app.run(id, resolved_params);
-+                    reply.send(r);
++        if id == "app.export" {
++            match lightcraft_ui_egui::prepare_direct_export(&mut self.app, &parsed) {
++                Err(err) => {
++                    self.send_reply(reply, Err(err));
 +                    return;
 +                }
-+                crate::store::OriginalLoad::Loading => {
-+                    self.pending_direct_exports.push(PendingDirectExport {
-+                        params: resolved_params,
-+                        paths,
-+                        snapshots,
-+                        started_ms: lightcraft_ui_egui::monotonic_ms(),
-+                        retried_after_fail: cleared_failure,
-+                        reply,
-+                    });
-+                    ctx.request_repaint();
-+                    return;
-+                }
-+                crate::store::OriginalLoad::Failed(err) => {
-+                    reply.send(Err(err));
++                Ok(None) => {}
++                Ok(Some(prepared)) => {
++                    let web_paths: Vec<String> =
++                        prepared.paths.iter().filter(|p| crate::store::hash_of_path(p).is_some()).cloned().collect();
++                    if !web_paths.is_empty()
++                        && (web_paths.len() == 1 || prepared.total_original_bytes <= crate::store::MEM_BUDGET as u64)
++                    {
++                        let (state, cleared_failure) =
++                            self.originals.ensure_for_direct(&web_paths, self.backend.is_some(), true);
++                        match state {
++                            crate::store::OriginalLoad::Ready => {
++                                let r = lightcraft_ui_egui::run_prepared_direct_export(&mut self.app, Some(ctx), prepared);
++                                self.send_reply(reply, r);
++                                return;
++                            }
++                            crate::store::OriginalLoad::Loading => {
++                                self.pending_direct_exports.push(PendingDirectExport {
++                                    prepared,
++                                    web_paths,
++                                    started_ms: lightcraft_ui_egui::monotonic_ms(),
++                                    retried_after_fail: cleared_failure,
++                                    reply,
++                                });
++                                ctx.request_repaint();
++                                return;
++                            }
++                            crate::store::OriginalLoad::Failed(err) => {
++                                self.send_reply(reply, Err(err));
++                                return;
++                            }
++                        }
++                    }
++                    let r = lightcraft_ui_egui::run_prepared_direct_export(&mut self.app, Some(ctx), prepared);
++                    self.send_reply(reply, r);
 +                    return;
 +                }
 +            }
 +        }
 +        let r = self.app.run(id, parsed);
-+        reply.send(r);
++        self.send_reply(reply, r);
 +    }
 +
 +    fn run_inbox(&mut self, ctx: &egui::Context) {
@@ -755,82 +670,66 @@ index 31169ca45..2b08e6c2d 100644
 +        }
 +    }
 +
-+    fn drain_deferred_host_cmds(&mut self, ctx: &egui::Context) {
-+        let Some(bridge) = self.bridge.clone() else { return };
-+        while !self.has_pending_bridge_export() {
-+            let Some((id, params)) = self.deferred_host_cmds.pop_front() else { break };
-+            let reply = DirectExportReply::Bridge { bridge: bridge.clone(), id: id.clone() };
-+            self.dispatch_command(ctx, &id, &params, reply);
-+        }
-+    }
-+
 +    fn poll_pending_direct_exports(&mut self, ctx: &egui::Context) {
 +        if self.pending_direct_exports.is_empty() {
 +            return;
 +        }
 +        let now = lightcraft_ui_egui::monotonic_ms();
 +        let pending = std::mem::take(&mut self.pending_direct_exports);
-+        let mut any_bridge_done = false;
 +        for mut entry in pending {
 +            // Fail fast if a target photo was deleted while waiting for its original.
-+            if let Some(deleted) = entry
-+                .snapshots
-+                .iter()
-+                .find(|s| !self.app.session.catalog.photo(s.id).is_some_and(|p| !p.deleted))
-+            {
-+                any_bridge_done |= entry.reply.is_bridge();
-+                entry.reply.send(Err(format!("{}: photo was deleted before export started", deleted.file_name)));
++            if let Some((_, file_name, _)) = entry.prepared.existence_checks.iter().find(|(id, _, was_live)| {
++                !self.app.session.catalog.photo(*id).is_some_and(|p| !(*was_live && p.deleted))
++            }) {
++                let err = format!("{file_name}: photo was deleted before export started");
++                self.send_reply(entry.reply, Err(err));
 +                continue;
 +            }
-+            let (state, _) = self.originals.ensure_for_direct(&entry.paths, self.backend.is_some(), false);
++            let (state, _) = self.originals.ensure_for_direct(&entry.web_paths, self.backend.is_some(), false);
 +            match state {
 +                crate::store::OriginalLoad::Ready => {
-+                    any_bridge_done |= entry.reply.is_bridge();
-+                    let r = self.execute_snapshotted_export(entry.params, &entry.snapshots);
-+                    entry.reply.send(r);
++                    let r = lightcraft_ui_egui::run_prepared_direct_export(&mut self.app, Some(ctx), entry.prepared);
++                    self.send_reply(entry.reply, r);
 +                }
 +                crate::store::OriginalLoad::Failed(err) => {
 +                    if !entry.retried_after_fail {
 +                        // A read that failed for the first time while waiting gets its one retry.
 +                        entry.retried_after_fail = true;
-+                        let (retry_state, _) = self.originals.ensure_for_direct(&entry.paths, self.backend.is_some(), true);
++                        let (retry_state, _) =
++                            self.originals.ensure_for_direct(&entry.web_paths, self.backend.is_some(), true);
 +                        match retry_state {
 +                            crate::store::OriginalLoad::Ready => {
-+                                any_bridge_done |= entry.reply.is_bridge();
-+                                let r = self.execute_snapshotted_export(entry.params, &entry.snapshots);
-+                                entry.reply.send(r);
++                                let r = lightcraft_ui_egui::run_prepared_direct_export(&mut self.app, Some(ctx), entry.prepared);
++                                self.send_reply(entry.reply, r);
 +                            }
 +                            crate::store::OriginalLoad::Loading => {
 +                                self.pending_direct_exports.push(entry);
 +                                ctx.request_repaint();
 +                            }
 +                            crate::store::OriginalLoad::Failed(err2) => {
-+                                any_bridge_done |= entry.reply.is_bridge();
-+                                entry.reply.send(Err(err2));
++                                self.send_reply(entry.reply, Err(err2));
 +                            }
 +                        }
 +                    } else {
-+                        any_bridge_done |= entry.reply.is_bridge();
-+                        entry.reply.send(Err(err));
++                        self.send_reply(entry.reply, Err(err));
 +                    }
 +                }
 +                crate::store::OriginalLoad::Loading => {
 +                    if now - entry.started_ms >= DIRECT_EXPORT_LOAD_TIMEOUT_MS {
-+                        any_bridge_done |= entry.reply.is_bridge();
-+                        entry.reply.send(Err("timed out waiting for original to load from browser storage".into()));
++                        self.send_reply(
++                            entry.reply,
++                            Err("timed out waiting for original to load from browser storage".into()),
++                        );
 +                    } else {
 +                        self.pending_direct_exports.push(entry);
 +                        ctx.request_repaint_after(std::time::Duration::from_millis(200));
 +                    }
 +                }
 +            }
-+        }
-+        if any_bridge_done {
-+            self.drain_deferred_host_cmds(ctx);
          }
      }
  }
-@@ -912,15 +1231,19 @@ impl eframe::App for WebApp {
+@@ -912,15 +1128,19 @@ impl eframe::App for WebApp {
              let now = self.app.tick_now();
              self.app.ui.toast = Some((text, now + NOTICE_SECS, None));
          }
@@ -866,35 +765,8 @@ index c1bf1dab5..cd35a1f49 100644
          write: Some(Box::new(lightcraft_engine::export::write_file)),
          write_new: Some(Box::new(lightcraft_engine::export::write_file_new)),
          png: Some(Box::new(|img: &lightcraft_raster::Rgba8| {
-diff --git a/crates/catalog/src/lib.rs b/crates/catalog/src/lib.rs
-index fc884c057..ea3984da9 100644
---- a/crates/catalog/src/lib.rs
-+++ b/crates/catalog/src/lib.rs
-@@ -512,6 +512,14 @@ impl Catalog {
-     pub fn photo(&self, id: PhotoId) -> Option<&Arc<Photo>> {
-         self.photos.get(&id)
-     }
-+
-+    /// Temporarily swap a photo's develop settings without recording a catalog op or marking the
-+    /// library dirty (used to honour arrival-time edits on a waiting direct web export).
-+    #[doc(hidden)]
-+    pub fn swap_develop_transient(&mut self, id: PhotoId, develop: PhotoDevelop) -> Option<PhotoDevelop> {
-+        let p = Arc::make_mut(self.photos.get_mut(&id)?);
-+        Some(std::mem::replace(&mut p.develop, develop))
-+    }
-     pub fn photos(&self) -> impl Iterator<Item = &Arc<Photo>> {
-         self.photos.values()
-     }
-@@ -1785,3 +1793,7 @@ mod tests_shared;
- mod tests_tally;
- #[cfg(test)]
- mod tests_torn_append;
-+
-+/// Snapshot handle for a photo's develop settings.
-+#[doc(hidden)]
-+pub type PhotoDevelop = std::sync::Arc<lightcraft_develop::DevelopSettings>;
 diff --git a/crates/engine/src/export.rs b/crates/engine/src/export.rs
-index 8d0472c24..81b846e16 100644
+index 8d0472c24..cc9c16bf0 100644
 --- a/crates/engine/src/export.rs
 +++ b/crates/engine/src/export.rs
 @@ -24,10 +24,10 @@ mod watermark;
@@ -918,7 +790,7 @@ index 8d0472c24..81b846e16 100644
 -    SUBFOLDER_NO_ALBUM_TO_ORIGINALS, export_batch, export_photo, output_size, prepare_batch, prepare_export, subfolder_album_warning,
 +    SUBFOLDER_NO_ALBUM_TO_ORIGINALS, export_batch, export_memory_bytes, export_memory_bytes_with_held, export_photo, output_size, prepare_batch,
 +    WEB_MEMORY_LIMIT_MSG, batch_eviction_needed, prepare_batch_tolerant, prepare_batch_tolerant_with_held, prepare_export,
-+    subfolder_album_warning, too_big_for_memory_limit,
++    subfolder_album_warning, too_big_for_memory_limit, total_ram_bytes,
  };
  #[cfg(test)]
  use prepare::{render_weight, too_big_for_memory};
@@ -1621,7 +1493,7 @@ index b82697b3b..9250674ba 100644
 +    }
 +}
 diff --git a/crates/engine/src/export/prepare.rs b/crates/engine/src/export/prepare.rs
-index 1fc8fb7c9..eec93e754 100644
+index 1fc8fb7c9..1ea20d59c 100644
 --- a/crates/engine/src/export/prepare.rs
 +++ b/crates/engine/src/export/prepare.rs
 @@ -1,5 +1,5 @@
@@ -1631,7 +1503,41 @@ index 1fc8fb7c9..eec93e754 100644
  use super::options::{DestinationMode, ExportFormat};
  use super::params::apple_photos_unsupported;
  use super::{ExportOptions, Metadata, OutputDepth};
-@@ -80,6 +80,9 @@ enum Work {
+@@ -53,6 +53,33 @@ pub struct PreparedExport {
+     /// Estimated working memory of [`Self::run`] (bytes), held from [`crate::memory::export_gate`]
+     /// while it runs beside other photos of a batch.
+     pub(super) weight: usize,
++    /// Original file size (bytes) frozen at preparation time, so post-wait memory headroom checks
++    /// need not re-read the catalog.
++    pub(super) file_size: u64,
++}
++
++impl PreparedExport {
++    /// Estimated working memory (bytes) computed at preparation time.
++    pub fn memory_weight(&self) -> u64 {
++        self.weight as u64
++    }
++
++    /// Original file size (bytes) frozen at preparation time.
++    pub fn original_file_size(&self) -> u64 {
++        self.file_size
++    }
++
++    /// Mark this item as failed when `held` cached originals push its working memory over `ram`.
++    pub fn fail_if_over_memory(&mut self, held: u64, ram: u64, msg: impl FnOnce() -> String) {
++        if self.weight == 0 {
++            return;
++        }
++        let extra = held.saturating_sub(self.file_size);
++        if (self.weight as u64).saturating_add(extra) > ram {
++            self.work = Work::Failed(msg());
++            self.weight = 0;
++        }
++    }
+ }
+ 
+ struct RenderWork {
+@@ -80,6 +107,9 @@ enum Work {
          label: String,
          size: (usize, usize),
      },
@@ -1641,7 +1547,7 @@ index 1fc8fb7c9..eec93e754 100644
  }
  
  /// What the Export Subfolder template's `{album}` expands to: the name of the album the library
-@@ -168,7 +171,7 @@ pub fn prepare_export(
+@@ -168,7 +198,7 @@ pub fn prepare_export(
  ) -> Result<PreparedExport, String> {
      let guard = std::sync::Arc::new(session.original_guard());
      let album_name = export_album_name(session);
@@ -1650,14 +1556,14 @@ index 1fc8fb7c9..eec93e754 100644
  }
  
  /// [`prepare_export`] for each of `ids` in order (`{seq}` = position, from 1).
-@@ -177,9 +180,58 @@ pub fn prepare_batch(session: &mut crate::Session, ids: &[lightcraft_catalog::Ph
+@@ -177,9 +207,58 @@ pub fn prepare_batch(session: &mut crate::Session, ids: &[lightcraft_catalog::Ph
      // the whole batch goes to one dated folder: the time is read once
      let now = super::place::local_now();
      let album_name = export_album_name(session);
 -    ids.iter().enumerate().map(|(i, id)| prepare_guarded(session, *id, o, i + 1, guard.clone(), now, album_name.as_deref())).collect()
 +    ids.iter().enumerate().map(|(i, id)| prepare_guarded(session, *id, o, i + 1, guard.clone(), now, album_name.as_deref(), 0)).collect()
- }
- 
++}
++
 +/// Like [`prepare_batch`], but in a batch of several photos a per-photo preparation failure (for
 +/// example, one oversized photo that does not fit memory) becomes that photo's error item instead
 +/// of aborting the rest of the batch. A single-photo export still returns the error directly.
@@ -1667,8 +1573,8 @@ index 1fc8fb7c9..eec93e754 100644
 +    o: &ExportOptions,
 +) -> Result<Vec<PreparedExport>, String> {
 +    prepare_batch_tolerant_with_held(session, ids, o, 0)
-+}
-+
+ }
+ 
 +/// Like [`prepare_batch_tolerant`], also counting `held_originals_bytes` of originals that remain
 +/// pinned in memory during the export (for example, the web originals cache when it cannot evict
 +/// other originals to browser storage).
@@ -1700,7 +1606,7 @@ index 1fc8fb7c9..eec93e754 100644
 +                    .photo(id)
 +                    .map(|p| (o.file_name_for(p, i + 1), original_folder(&p.source)))
 +                    .unwrap_or_else(|| (format!("photo {}", id.0), None));
-+                PreparedExport { photo: id, file_name, source_dir, subfolder: subfolder.clone(), work: Work::Failed(err), guard: guard.clone(), weight: 0 }
++                PreparedExport { photo: id, file_name, source_dir, subfolder: subfolder.clone(), work: Work::Failed(err), guard: guard.clone(), weight: 0, file_size: 0 }
 +            }
 +        })
 +        .collect())
@@ -1710,7 +1616,7 @@ index 1fc8fb7c9..eec93e754 100644
  fn prepare_guarded(
      session: &mut crate::Session,
      id: lightcraft_catalog::PhotoId,
-@@ -188,9 +240,10 @@ fn prepare_guarded(
+@@ -188,9 +267,10 @@ fn prepare_guarded(
      guard: std::sync::Arc<crate::originals::OriginalGuard>,
      now: Option<chrono::NaiveDateTime>,
      album: Option<&str>,
@@ -1723,7 +1629,7 @@ index 1fc8fb7c9..eec93e754 100644
      let source_dir = original_folder(&p.source);
      let subfolder = super::place::expand_subfolder(&o.subfolder, album, now);
      // HDR output only for photos edited in HDR; the rest of the batch exports as usual
-@@ -210,23 +263,33 @@ fn prepare_guarded(
+@@ -210,23 +290,33 @@ fn prepare_guarded(
      } else {
          o
      };
@@ -1764,7 +1670,7 @@ index 1fc8fb7c9..eec93e754 100644
              hdr.request.exact_size = true;
              hdr.key ^= 0x86e2_fadc_0917_b435;
              Some(hdr)
-@@ -244,14 +307,14 @@ fn prepare_guarded(
+@@ -244,20 +334,20 @@ fn prepare_guarded(
          let work = Work::File {
              path: path.clone(),
              read: session.media.file_bytes.clone(),
@@ -1782,7 +1688,14 @@ index 1fc8fb7c9..eec93e754 100644
              label: p.file_name.clone(),
              size: (p.width as usize, p.height as usize),
          };
-@@ -275,19 +338,75 @@ fn original_folder(source: &lightcraft_catalog::Source) -> Option<String> {
+         (work, weight)
+     };
+-    Ok(PreparedExport { photo: id, file_name, source_dir, subfolder, work, guard, weight })
++    Ok(PreparedExport { photo: id, file_name, source_dir, subfolder, work, guard, weight, file_size: p.file_size })
+ }
+ 
+ /// The folder a photo's original is in, for [`DestinationMode::SameAsOriginal`]. None for a demo
+@@ -275,19 +365,80 @@ fn original_folder(source: &lightcraft_catalog::Source) -> Option<String> {
  /// can't be made on a computer with `ram` bytes, given its working memory `weight`: an export
  /// enlarged past the photo's size that needs more memory than the computer has would fail to
  /// allocate, which ends the process rather than the export. Full-size and smaller exports, and
@@ -1796,6 +1709,11 @@ index 1fc8fb7c9..eec93e754 100644
 +
 +/// User-facing error when a WebAssembly export exceeds the memory LightCraft can use.
 +pub const WEB_MEMORY_LIMIT_MSG: &str = "This export needs more memory than LightCraft can use. Choose a smaller size.";
++
++/// Platform RAM / WebAssembly usable memory limit in bytes, when known.
++pub fn total_ram_bytes() -> Option<u64> {
++    crate::memory::total_ram().map(|r| r as u64)
++}
 +
 +/// How many bytes of non-target cached originals must be evicted so a direct batch export fits
 +/// within `total_ram()` (0 when everything already fits).
@@ -1862,7 +1780,7 @@ index 1fc8fb7c9..eec93e754 100644
      ))
  }
  
-@@ -295,6 +414,7 @@ pub(super) fn too_big_for_memory(out: (usize, usize), native_px: usize, weight:
+@@ -295,6 +446,7 @@ pub(super) fn too_big_for_memory(out: (usize, usize), native_px: usize, weight:
  /// `level` into `out_px` output pixels: the decoded source (linear RGB f32, 12 B/px) plus the
  /// pipeline's planes and the encoded output (~36 B per output pixel). Measured: a 24 MP export
  /// peaks at ~1.2 GB, one at 2048 px from the 2560 px preview at ~150 MB.
@@ -1870,7 +1788,7 @@ index 1fc8fb7c9..eec93e754 100644
  pub(super) fn render_weight(full_px: usize, long: usize, level: crate::media::SourceLevel, out_px: usize) -> usize {
      let edge = level.max_edge().min(long.max(1));
      let scale = edge as f64 / long.max(1) as f64;
-@@ -302,24 +422,211 @@ pub(super) fn render_weight(full_px: usize, long: usize, level: crate::media::So
+@@ -302,24 +454,211 @@ pub(super) fn render_weight(full_px: usize, long: usize, level: crate::media::So
      src_px.saturating_mul(12).saturating_add(out_px.saturating_mul(36))
  }
  
@@ -4112,88 +4030,308 @@ index 5d64b0cec..07604b81a 100644
 +  "This export needs more memory than LightCraft can use. Choose a smaller size.": "此匯出所需的記憶體超過 LightCraft 可使用的上限。請選擇較小的尺寸。"
  }
 diff --git a/crates/ui-egui/src/control.rs b/crates/ui-egui/src/control.rs
-index 5bfd0de67..81e1b69e6 100644
+index 5bfd0de67..b5c6bda5b 100644
 --- a/crates/ui-egui/src/control.rs
 +++ b/crates/ui-egui/src/control.rs
-@@ -623,7 +623,7 @@ pub fn default_export_dir() -> String {
+@@ -622,13 +622,230 @@ pub fn default_export_dir() -> String {
+ /// Export the selected photos (UI command `app.export`). Params: see
  /// [`lightcraft_engine::export::ExportOptions::from_json`], plus `dir` (output folder) or `path`
  /// (exact output file, single photo), `ids` (default: the selection, else the active photo).
- pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String> {
--    use lightcraft_engine::export::{Destination, ExportOptions, export_batch};
-+    use lightcraft_engine::export::{Destination, ExportOptions, all_failed, prepare_batch_tolerant_with_held, run_batch};
-     let p = &app.session.export_params(p)?;
-     // the format follows `path` (JPEG when it names none), and `bitDepth` is checked against it
-     let opts = ExportOptions::from_params(p).map_err(|e| e.to_string())?;
-@@ -669,16 +669,65 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
-     let to = Destination { dir: dir.clone(), exact };
-     // Add to Apple Photos: refused here, before anything is written, when it can't be done
-     let after = app.session.after_export(&opts)?;
--    let background = p.get("background").and_then(Value::as_bool).unwrap_or(false) && app.services.write_shared.is_some();
++/// A direct (`!background`) export whose complete session and catalog inputs have been frozen on
++/// command arrival (photo ids including duplicates, edits/crop/orientation, metadata, expanded
++/// subfolder and filenames, preset/options, destination, warning, and after-export action).
++/// Running it after waiting for browser storage reads nothing from the live session except
++/// confirming every target photo still exists.
++pub struct PreparedDirectExport {
++    items: Vec<lightcraft_engine::export::PreparedExport>,
++    /// Distinct catalog paths of browser-stored originals needed by this export.
++    pub paths: Vec<String>,
++    /// Sum of distinct target original sizes (bytes), used to decide whether all targets fit in
++    /// the web original cache budget simultaneously.
++    pub total_original_bytes: u64,
++    /// Distinct target photos and whether each was non-deleted when the command arrived.
++    pub existence_checks: Vec<(lightcraft_catalog::PhotoId, String, bool)>,
++    opts: lightcraft_engine::export::ExportOptions,
++    to: lightcraft_engine::export::Destination,
++    after: lightcraft_engine::export::AfterExport,
++    warning: Option<String>,
++    last_export: Value,
++}
++
++/// Resolve and freeze everything a direct (`!background`) `app.export` depends on, once on
++/// arrival. Returns `Ok(None)` when `background: true` (or a background worker/stepped export is
++/// selected) so the caller delegates to `app.run`.
++pub fn prepare_direct_export(app: &mut LightcraftApp, p: &Value) -> Result<Option<PreparedDirectExport>, String> {
++    use lightcraft_engine::export::{Destination, ExportOptions, prepare_batch_tolerant_with_held};
++    let p = app.session.export_params(p)?;
++    let opts = ExportOptions::from_params(&p).map_err(|e| e.to_string())?;
 +    let want_bg = p.get("background").and_then(Value::as_bool).unwrap_or(false);
 +    let use_worker = want_bg && app.services.write_shared.is_some();
 +    let use_stepped = !use_worker && want_bg && app.services.prepare_original.is_some() && app.services.write.is_some();
-     // `{album}` in the subfolder that comes out empty: in the result, and in what the background export says when
-     // it ends (the Export dialog, Export with Previous, Export with Preset)
-     let warning = lightcraft_engine::export::subfolder_album_warning(&app.session, &opts, Some(&to), ids.len());
--    let mut out = if background {
--        let items = lightcraft_engine::export::prepare_batch(&mut app.session, &ids, &opts)?;
-+    // On wasm32, drop cached decoded full/preview sources before preparing a rendered export so
-+    // an on-screen original is not pinned inside WebAssembly's 4 GiB address space alongside the
-+    // export pipeline (originals remain in browser storage for decoding).
++    if use_worker || use_stepped {
++        return Ok(None);
++    }
++    let ids: Vec<_> = match p.get("ids").filter(|v| !v.is_null()) {
++        Some(v) => v
++            .as_array()
++            .ok_or("app.export: `ids` must be a list of photo ids")?
++            .iter()
++            .map(|v| v.as_u64().map(lightcraft_catalog::PhotoId).ok_or("app.export: `ids` must be photo ids (whole numbers)"))
++            .collect::<Result<_, _>>()?,
++        None if !app.session.selection.ids.is_empty() => {
++            let sel: std::collections::HashSet<_> = app.session.selection.ids.iter().copied().collect();
++            let mut v: Vec<_> = app.session.visible().iter().copied().filter(|id| sel.contains(id)).collect();
++            let shown: std::collections::HashSet<_> = v.iter().copied().collect();
++            v.extend(app.session.selection.ids.iter().filter(|id| !shown.contains(id)));
++            v
++        }
++        None => app.session.active().into_iter().collect(),
++    };
++    if ids.is_empty() {
++        return Err("no photo selected".into());
++    }
++    let exact = p.get("path").and_then(Value::as_str).filter(|s| !s.trim().is_empty()).map(str::to_string);
++    let dir = match p.get("dir").and_then(Value::as_str) {
++        Some(d) => d.trim().to_string(),
++        None => {
++            let last_dir =
++                app.session.last_export.as_ref().and_then(|l| l.get("dir")).and_then(Value::as_str).map(str::trim).filter(|d| !d.is_empty());
++            last_dir.map(str::to_string).unwrap_or_else(default_export_dir)
++        }
++    };
++    let own_folders = opts.destination_mode == lightcraft_engine::export::DestinationMode::SameAsOriginal;
++    if dir.is_empty() && exact.is_none() && !own_folders {
++        return Err(NO_EXPORT_FOLDER.into());
++    }
++    let to = Destination { dir: dir.clone(), exact };
++    let after = app.session.after_export(&opts)?;
++    let warning = lightcraft_engine::export::subfolder_album_warning(&app.session, &opts, Some(&to), ids.len());
++
++    // Collect distinct target original paths and existence/non-deleted flags on arrival.
++    let mut seen_ids = std::collections::HashSet::new();
++    let mut paths = Vec::new();
++    let mut seen_paths = std::collections::HashSet::new();
++    let mut total_original_bytes = 0u64;
++    let mut existence_checks = Vec::new();
++    for &id in &ids {
++        if seen_ids.insert(id)
++            && let Some(photo) = app.session.catalog.photo(id)
++        {
++            existence_checks.push((id, photo.file_name.clone(), !photo.deleted));
++            if let lightcraft_catalog::Source::File { path } = &photo.source
++                && seen_paths.insert(path.clone())
++            {
++                paths.push(path.clone());
++                total_original_bytes = total_original_bytes.saturating_add(photo.file_size);
++            }
++        }
++    }
++
++    // On wasm32, drop cached decoded full/preview sources before preparing so `export_job` never
++    // pins a decoded source inside `PreparedExport` across a browser-storage wait.
 +    if cfg!(target_arch = "wasm32") && opts.format.is_rendered() {
 +        app.session.media.clear_sources();
 +    }
-+    let mut held_originals = app.services.held_originals.as_ref().map_or(0, |f| f(use_stepped));
-+    // On the direct (non-stepped) web export route, evict oldest non-target cached originals only
-+    // when the memory estimate actually needs the headroom, and only as much as needed.
-+    if !use_worker && !use_stepped
-+        && held_originals > 0
-+        && let Some(evict) = app.services.evict_originals_except.as_mut()
-+    {
-+        let needed = lightcraft_engine::export::batch_eviction_needed(&app.session, &ids, &opts, held_originals);
-+        if needed > 0 {
-+            let keep: Vec<String> = ids
-+                .iter()
-+                .filter_map(|id| match &app.session.catalog.photo(*id)?.source {
-+                    lightcraft_catalog::Source::File { path } => Some(path.clone()),
-+                    _ => None,
-+                })
-+                .collect();
-+            held_originals = evict(&keep, needed);
++    // Prepare with `held = 0` when non-target cached originals can be evicted right before running
++    // (otherwise use the pinned held bytes so `?store=memory` refuses up front). Any photo that
++    // cannot fit even alone is refused immediately on arrival.
++    let evictable = app.services.evict_originals_except.is_some();
++    let held_for_prepare = if evictable { 0 } else { app.services.held_originals.as_ref().map_or(0, |f| f(false)) };
++    let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_for_prepare)
++        .map_err(|e| crate::i18n::translate_export_error(&e))?;
++
++    let mut last_export = p;
++    if let Some(o) = last_export.as_object_mut() {
++        o.remove("ids");
++        o.remove("path");
++        o.insert("dir".into(), json!(dir));
++    }
++
++    Ok(Some(PreparedDirectExport {
++        items,
++        paths,
++        total_original_bytes,
++        existence_checks,
++        opts,
++        to,
++        after,
++        warning,
++        last_export,
++    }))
++}
++
++/// Execute a previously frozen [`PreparedDirectExport`]. Reads nothing from the live session
++/// except confirming every target photo still exists (and was not deleted while waiting).
++/// When `ctx` is `Some`, posts the same failure/warning toast as `export_and_warn`.
++pub fn run_prepared_direct_export(
++    app: &mut LightcraftApp,
++    ctx: Option<&egui::Context>,
++    mut prepared: PreparedDirectExport,
++) -> Result<Value, String> {
++    use lightcraft_engine::export::{all_failed, run_batch, total_ram_bytes};
++    for (id, file_name, was_live) in &prepared.existence_checks {
++        match app.session.catalog.photo(*id) {
++            Some(p) if !(*was_live && p.deleted) => {}
++            _ => return Err(format!("{file_name}: photo was deleted before export started")),
 +        }
 +    }
++    if cfg!(target_arch = "wasm32") && prepared.opts.format.is_rendered() {
++        app.session.media.clear_sources();
++    }
++    // Evict oldest non-target cached originals only when the current cache would push any item
++    // over `total_ram_bytes()`, and only as many bytes as needed.
++    if prepared.opts.format.is_rendered()
++        && let Some(ram) = total_ram_bytes()
++    {
++        let mut held = app.services.held_originals.as_ref().map_or(0, |f| f(false));
++        if held > 0 {
++            let excess_for = |items: &[lightcraft_engine::export::PreparedExport], h: u64| -> u64 {
++                items
++                    .iter()
++                    .filter(|it| it.memory_weight() > 0)
++                    .map(|it| {
++                        let extra = h.saturating_sub(it.original_file_size());
++                        it.memory_weight().saturating_add(extra).saturating_sub(ram)
++                    })
++                    .max()
++                    .unwrap_or(0)
++            };
++            let needed = excess_for(&prepared.items, held);
++            if needed > 0 {
++                if let Some(evict) = app.services.evict_originals_except.as_mut() {
++                    held = evict(&prepared.paths, needed);
++                }
++                if cfg!(target_arch = "wasm32") && excess_for(&prepared.items, held) > 0 {
++                    let msg = crate::i18n::translate_export_error(lightcraft_engine::export::WEB_MEMORY_LIMIT_MSG);
++                    for item in &mut prepared.items {
++                        let label = item.file_name.clone();
++                        item.fail_if_over_memory(held, ram, || format!("{label}: {msg}"));
++                    }
++                }
++            }
++        }
++    }
++
++    let single = prepared.items.len() == 1;
++    let w = app.services.write.as_mut().ok_or("no writer")?;
++    let files = run_batch(
++        prepared.items,
++        &prepared.opts,
++        &prepared.to,
++        &mut |path, bytes| w(path, bytes),
++        lightcraft_engine::export::Disk::native(),
++        single,
++        &mut |_, _| true,
++    )?;
++    if let Some(err) = all_failed(&files) {
++        return Err(err);
++    }
++    let mut out = json!({"files": files});
++    if let Some(photos) = prepared.after.finish(&app.session, &files) {
++        out["applePhotos"] = photos;
++    }
++    if let Some(w) = prepared.warning {
++        out["warning"] = json!(w);
++    }
++    app.session.last_export = Some(prepared.last_export);
++    let _ = app.session.save_prefs();
++    if let Some(ctx) = ctx {
++        let files = out["files"].as_array().map(Vec::as_slice).unwrap_or(&[]);
++        let has_failures = files.iter().any(|f| f.get("error").is_some());
++        let warning = out.get("warning").and_then(Value::as_str);
++        if has_failures {
++            let mut m = crate::export_task::export_summary(files, out.get("applePhotos"), files.len(), false);
++            if let Some(w) = warning {
++                m += " · ";
++                m += crate::i18n::tr(w);
++            }
++            app.toast_for(ctx, m, 15.0);
++        } else if let Some(w) = warning {
++            app.toast_for(ctx, crate::i18n::tr(w).to_string(), 15.0);
++        }
++    }
++    Ok(out)
++}
++
+ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String> {
+-    use lightcraft_engine::export::{Destination, ExportOptions, export_batch};
++    if let Some(prepared) = prepare_direct_export(app, p)? {
++        return run_prepared_direct_export(app, None, prepared);
++    }
++    use lightcraft_engine::export::{Destination, ExportOptions, prepare_batch_tolerant_with_held};
+     let p = &app.session.export_params(p)?;
+-    // the format follows `path` (JPEG when it names none), and `bitDepth` is checked against it
+     let opts = ExportOptions::from_params(p).map_err(|e| e.to_string())?;
+     let ids: Vec<_> = match p.get("ids").filter(|v| !v.is_null()) {
+-        // `ids` that aren't photo ids are an error, not "export the selection"
+         Some(v) => v
+             .as_array()
+             .ok_or("app.export: `ids` must be a list of photo ids")?
+@@ -636,7 +853,6 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
+             .map(|v| v.as_u64().map(lightcraft_catalog::PhotoId).ok_or("app.export: `ids` must be photo ids (whole numbers)"))
+             .collect::<Result<_, _>>()?,
+         None if !app.session.selection.ids.is_empty() => {
+-            // Batch order (and `{seq}`) follows the grid order.
+             let sel: std::collections::HashSet<_> = app.session.selection.ids.iter().copied().collect();
+             let mut v: Vec<_> = app.session.visible().iter().copied().filter(|id| sel.contains(id)).collect();
+             let shown: std::collections::HashSet<_> = v.iter().copied().collect();
+@@ -648,11 +864,6 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
+     if ids.is_empty() {
+         return Err("no photo selected".into());
+     }
+-    // An exact output file needs no folder. A folder given but left blank (the Export dialog's Folder
+-    // field cleared) is an error, like Lightroom refusing to export to an unspecified folder, rather
+-    // than a silent write into the working directory. No folder at all (e.g. File → Export with
+-    // Preset): the last export's, else the default. "Same folder as original photo" needs none:
+-    // each photo goes to its own folder.
+     let exact = p.get("path").and_then(Value::as_str).filter(|s| !s.trim().is_empty()).map(str::to_string);
+     let dir = match p.get("dir").and_then(Value::as_str) {
+         Some(d) => d.trim().to_string(),
+@@ -667,31 +878,27 @@ pub fn export_active(app: &mut LightcraftApp, p: &Value) -> Result<Value, String
+         return Err(NO_EXPORT_FOLDER.into());
+     }
+     let to = Destination { dir: dir.clone(), exact };
+-    // Add to Apple Photos: refused here, before anything is written, when it can't be done
+     let after = app.session.after_export(&opts)?;
+-    let background = p.get("background").and_then(Value::as_bool).unwrap_or(false) && app.services.write_shared.is_some();
+-    // `{album}` in the subfolder that comes out empty: in the result, and in what the background export says when
+-    // it ends (the Export dialog, Export with Previous, Export with Preset)
++    let want_bg = p.get("background").and_then(Value::as_bool).unwrap_or(false);
++    let use_worker = want_bg && app.services.write_shared.is_some();
++    let use_stepped = !use_worker && want_bg && app.services.prepare_original.is_some() && app.services.write.is_some();
+     let warning = lightcraft_engine::export::subfolder_album_warning(&app.session, &opts, Some(&to), ids.len());
+-    let mut out = if background {
+-        let items = lightcraft_engine::export::prepare_batch(&mut app.session, &ids, &opts)?;
++    if cfg!(target_arch = "wasm32") && opts.format.is_rendered() {
++        app.session.media.clear_sources();
++    }
++    let held_originals = app.services.held_originals.as_ref().map_or(0, |f| f(use_stepped));
 +    let mut out = if use_worker {
 +        let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_originals)
 +            .map_err(|e| crate::i18n::translate_export_error(&e))?;
          crate::export_task::start(app, items, opts, to, after, warning.clone())?
-+    } else if use_stepped {
+     } else {
+-        let w = app.services.write.as_mut().ok_or("no writer")?;
+-        let files = export_batch(&mut app.session, &ids, &opts, &to, &mut |path, bytes| w(path, bytes), lightcraft_engine::export::Disk::native())?;
+-        let mut out = json!({"files": files});
+-        // Photos may take minutes (and waits for the permission prompt): in the desktop app on a
+-        // worker, never on this (UI) thread; the app announces the outcome and
+-        // `export.photosImports` reports it. A window-less run (snapshot scripts) waits.
+-        if let Some(photos) = after.finish(&app.session, &files) {
+-            out["applePhotos"] = photos;
+-        }
+-        out
 +        let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_originals)
 +            .map_err(|e| crate::i18n::translate_export_error(&e))?;
 +        crate::export_task::start_stepped(app, items, opts, to, after, warning.clone())?
-     } else {
-+        // Adapted from upstream LightCraft MIT commit c0bd4cc1: in a multi-photo foreground
-+        // batch (including web exports), one failing photo records its error instead of ending
-+        // the rest of the batch; fail only when every photo failed.
-+        let items = prepare_batch_tolerant_with_held(&mut app.session, &ids, &opts, held_originals)
-+            .map_err(|e| crate::i18n::translate_export_error(&e))?;
-+        let single = items.len() == 1;
-         let w = app.services.write.as_mut().ok_or("no writer")?;
--        let files = export_batch(&mut app.session, &ids, &opts, &to, &mut |path, bytes| w(path, bytes), lightcraft_engine::export::Disk::native())?;
-+        let files = run_batch(
-+            items,
-+            &opts,
-+            &to,
-+            &mut |path, bytes| w(path, bytes),
-+            lightcraft_engine::export::Disk::native(),
-+            single,
-+            &mut |_, _| true,
-+        )?;
-+        if let Some(err) = all_failed(&files) {
-+            return Err(err);
-+        }
-         let mut out = json!({"files": files});
-         // Photos may take minutes (and waits for the permission prompt): in the desktop app on a
-         // worker, never on this (UI) thread; the app announces the outcome and
+     };
+     if let Some(w) = warning {
+         out["warning"] = json!(w);
+     }
+-    // remember for Export with Previous (and to prefill the dialog)
+     let mut last = p.clone();
+     if let Some(o) = last.as_object_mut() {
+         o.remove("ids");
 diff --git a/crates/ui-egui/src/export_task.rs b/crates/ui-egui/src/export_task.rs
 index f45da04ff..105bf1d21 100644
 --- a/crates/ui-egui/src/export_task.rs
@@ -4770,12 +4908,14 @@ index 60bd75138..f3315809b 100644
  /// in LightCraft's language, for the whole window: the framework reads them from the `Host` the app gives each frame
  /// (`FrameInput::host`), through craft-i18n catalogs. These are LightCraft's own catalogs, keyed by English text as
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index 61a7b64c9..825dd3e78 100644
+index 61a7b64c9..accbcf97d 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -107,8 +107,9 @@ pub use clock::{monotonic_ms, now_ms};
+@@ -106,9 +106,11 @@ use clock::AppClock;
+ pub use clock::{monotonic_ms, now_ms};
  #[cfg(target_os = "linux")]
  pub use services::OpenModelFolderFn;
++pub use control::{PreparedDirectExport, prepare_direct_export, run_prepared_direct_export};
  pub use services::{
 -    CheckEditorFn, HostAction, OpenAllWithFn, OpenUrlFn, OpenWithFn, PickFiles, PickFolder, PngEncode, RevealFn, RevealManyFn, Revealed, SaveFile,
 -    ScreenProfileFn, Services, SharedWrite, SystemReduceMotionFn, SystemThemeFn, WriteFn,
