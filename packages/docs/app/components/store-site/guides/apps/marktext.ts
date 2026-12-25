@@ -231,7 +231,7 @@ export const marktext: AppGuide = {
     ],
     [
       "Can I open MarkText on a Mac?",
-      "MarkText offers a Mac version, but its release notes say the download is unsigned. A Mac’s own command-line check rejected our copy. We left that protection on and tested MarkText on Linux.",
+      "MarkText offers a Mac version, but its release notes say the download is unsigned. A Mac’s own command-line check rejected our copy. We tested MarkText on Linux.",
       "MarkText 0.24.0 release notes",
       "https://github.com/marktext/marktext/releases/tag/v0.24.0",
     ],
