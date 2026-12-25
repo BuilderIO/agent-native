@@ -9,9 +9,9 @@ export const powerpointAlternatives: AlternativesGuide = {
       text: "Open Slide picture: This is Open Slide’s Agent-Native version, in our own screenshot.",
     },
   ],
-  lead: "Is your next presentation a new talk or an update to last year’s slides? **DeckCraft** opens and saves PowerPoint files. **Open Slide** suits a new talk, but we found no way to open your old ones in it.",
+  lead: "**If your next talk is an update to last year’s slides, DeckCraft is the free app to try.** Open Slide is for starting fresh, ideally with an AI coding agent writing the slides.",
   overview:
-    "**DeckCraft opens and saves PPTX files.** Its Mac app puts the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex.",
+    "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex.",
   original: {
     intro:
       "PowerPoint is Microsoft’s presentation app for writing, arranging and presenting slides.",
@@ -43,14 +43,15 @@ export const powerpointAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro: "",
+      intro:
+        "PowerPoint is the reference for its own files, so a deck from a colleague or client looks the way its author meant.",
       good: [
-        "**You can sketch a diagram right on the slide.** One PowerPoint user says they use it to draw business and technical diagrams quickly.",
-        "**You can see the whole talk at once.** Slide Sorter puts the slides in a grid, so it’s easy to spot a section that runs long.",
+        "**It doubles as a quick diagram tool.** One user draws business and technical diagrams right on the slide, without opening another app.",
+        "**Research talks are its home ground.** One person who has worked in computer vision labs for years calls it the best tool for research presentations.",
       ],
       bad: [
-        "**Some settings take hunting.** One user describes looking in three or four places for options like the space around text in a table.",
-        "**Check slides made by Copilot.** One user found misaligned bullets and parts of the slide running off the screen.",
+        "**Some settings take hunting.** One user describes checking three or four places for options like the space around text in a table.",
+        "**Copilot’s slides need fixing by hand.** One user found misaligned bullets and parts of the slide running off the screen.",
       ],
       quotes: [
         {
@@ -119,14 +120,14 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The pictures here show DeckCraft for Mac. Get installs the web edition, which can’t use the fonts installed on your computer. That matters if you have to match a company template.",
+          "DeckCraft is the closest free match for PowerPoint’s window, though the web edition Get installs can’t use your computer’s fonts, and the pictures here show the Mac app.",
         good: [
-          "**The controls feel familiar.** In DeckCraft for Mac, click a heading to edit it right on the slide. Your notes sit underneath.",
-          "**It’s easy to rethink the order.** On the Mac, open the slide sorter and drag a slide to its new spot.",
+          "**PowerPoint users can start right away.** In DeckCraft for Mac, you click a heading to edit it on the slide, with your notes underneath.",
+          "**Reordering a talk is quick.** On the Mac, open the slide sorter and drag a slide to its new spot.",
         ],
         bad: [
-          "**The show itself is the risky part.** People have reported video that won’t start, a space bar that stops moving the slides on, and private notes visible in a shared screen. Practice on the computer you’ll use.",
-          "**Check your company template.** If it needs a particular font, install it and use the desktop app.",
+          "**The show itself is the weak spot.** People have reported video that won’t start, a space bar that stops moving the slides on, and private notes visible in a shared screen. Rehearse on the computer you’ll present from.",
+          "**Expect to fix some slides.** When published decks failed in the web edition, the usual faults were text wrapping onto an extra line and symbols showing as empty boxes.",
         ],
         quotes: [
           {
@@ -199,7 +200,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. We found no way to open PowerPoint files in it.",
+        "Open Slide is a free browser slide editor whose terminal version lets an AI agent write the slides as code.",
       slides: [
         clipSlide(openslideDeck),
         clipSlide(openslideNotes),
@@ -216,16 +217,16 @@ export const powerpointAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
+          "Open Slide makes most sense if you already work with Claude Code or Codex, and its AI side needs the terminal version, not the one Get installs.",
         good: [
-          "**You can ask for several edits at once.** Open Slide’s documentation says that in the terminal version you can pin notes to slides and have your agent work through them together.",
-          "**Keep your notes in view.** Open Slide’s presenter window shows your speaker notes while you present.",
+          "**You can hand over a list of edits at once.** Open Slide’s documentation says that in the terminal version you pin notes to slides and your agent works through them together.",
+          "**Your notes stay in view.** The presenter window shows your speaker notes while you present.",
           "**A finished deck can be a web page.** Put it on any web host and send a link, so nobody needs PowerPoint to see it.",
         ],
         bad: [
-          "**Keep your old decks handy.** We found no PowerPoint importer in Open Slide 2.6.0. The PowerPoint deck we tried added no slides.",
-          "**Leave time for edits after export.** Two users report lost animations, and another says tables are hard to edit.",
-          "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge and nobody notices until you present.",
+          "**Your old decks stay behind.** We found no PowerPoint importer in Open Slide 2.6.0, so an existing talk has to be rebuilt or kept in PowerPoint.",
+          "**PowerPoint copies need tidying.** Two users report lost animations in its exports, and another says tables are hard to edit.",
+          "**Nothing checks the layout for you.** In the terminal version, your agent needs a browser tool to see its slides. Without one, text can run past the edge and nobody notices until you present.",
         ],
         quotes: [
           {
@@ -317,7 +318,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       caption:
         "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check with its command-line tool, words matched in 25 of 26 decks and notes in all 26. All 1,108 animations were still there, though some had changed inside in five decks.",
     },
-    body: "**Use the desktop app when a company font matters.** If a heading no longer fits in the web edition, try the desktop app with the original font installed. Save old .ppt files as PPTX in PowerPoint first if you can.",
+    body: "**DeckCraft is the only way here to keep working on the decks you have, though 7 of 19 published decks had layout or symbol faults in the web edition.** Open Slide can’t take them at all, so a library of old talks settles the choice.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",
