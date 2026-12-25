@@ -314,7 +314,12 @@
       "name": "DeckCraft",
       "repo": "storytold/deckcraft",
       "base": "99f845c691382f9d6e38d224cd19b617ac49096d",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-hidden-unsaved-presentation-notice.patch",
+          "digest": "f17a928c6e9512e18a5adbc0e95567c5ef2b1bd197f9124395f7ed252d3b2dad"
+        }
+      ]
     },
     {
       "id": "cadcraft",
@@ -332,6 +337,10 @@
         {
           "file": "001-total-row-refuse-occupied.patch",
           "digest": "cd050f3c57a39d7bc67abda358dfa158bb401535bd515f71f61cec9b610a677d"
+        },
+        {
+          "file": "002-hidden-unsaved-workbook-notice.patch",
+          "digest": "bb7303a6f5b07b04dcc3f3f8705b382407a36a8ab3281712727539ce8e7a2e9a"
         }
       ]
     },
@@ -373,7 +382,12 @@
       "name": "MailCraft",
       "repo": "UCSLabs/mailcraft",
       "base": "6fb3439400eccf50ff2627dd4f4383fc1e433c46",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-save-mailbox-web.patch",
+          "digest": "3dc743ed3e09bbc5c0e3912a7de9b1568f9d0298278932e645ead5b73dd91137"
+        }
+      ]
     },
     {
       "id": "anicraft",
