@@ -54,21 +54,21 @@ export const finalCutPro: OriginalGuide = {
   plans:
     "Apple lists Final Cut Pro for Mac at $299.99 in the U.S. Apple Creator Studio includes it for $12.99 a month or $129 a year after a 30-day free trial. Checked December 2026.",
   choices: [
-    [
-      "Concat",
-      "https://github.com/jub0t/Concat",
-      "for a magnetic timeline you can switch on, according to Concat’s makers",
-    ],
-    [
-      "Flowblade",
-      "https://github.com/jliljebl/flowblade",
-      "for a full editor on Linux",
-    ],
-    [
-      "LosslessCut",
-      "https://github.com/mifi/lossless-cut",
-      "for trimming recordings without re-encoding the video",
-    ],
+    {
+      name: "Concat",
+      href: "https://github.com/jub0t/Concat",
+      fit: "for a magnetic timeline you can switch on, according to Concat’s makers",
+    },
+    {
+      name: "Flowblade",
+      href: "https://github.com/jliljebl/flowblade",
+      fit: "for a full editor on Linux",
+    },
+    {
+      name: "LosslessCut",
+      href: "https://github.com/mifi/lossless-cut",
+      fit: "for trimming recordings without re-encoding the video",
+    },
   ],
   guideLink: "Best free Final Cut Pro alternatives in 2027",
   performance: {

@@ -25,11 +25,11 @@ export const finder: OriginalGuide = {
   ],
   plans: "Finder comes with every Mac. There’s nothing to buy.",
   choices: [
-    [
-      "ForkLift",
-      "https://binarynights.com/",
-      "for a paid Mac file manager with two panes",
-    ],
+    {
+      name: "ForkLift",
+      href: "https://binarynights.com/",
+      fit: "for a paid Mac file manager with two panes",
+    },
   ],
   guideLink: "Best Finder alternatives",
   performance: finderPerformance,

@@ -7,6 +7,8 @@ import {
 } from "../components/store-site/benchmark-pages";
 import {
   alternativesGuide,
+  choiceDetails,
+  choiceSource,
   inPageOrder,
   originalGuide,
   outsideApp,
@@ -992,8 +994,14 @@ export function buildAlternativesPages(
                 "",
                 reviewCopy.outside,
                 "",
-                ...original.choices.map(
-                  ([name, href, fit]) => "- " + link(name, href) + " " + fit,
+                ...original.choices.map((item) =>
+                  [
+                    "- " + link(item.name, item.href) + " " + item.fit,
+                    choiceDetails(item),
+                    item.source && link(choiceSource(item), item.source[1]),
+                  ]
+                    .filter(Boolean)
+                    .join(" "),
                 ),
                 "",
               ]

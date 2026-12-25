@@ -24,21 +24,21 @@ export const pitch: OriginalGuide = {
   plans:
     "Pitch is **free for up to five people**, with unlimited presentations. Plus is $13 a month for one person. Team is $19 and Business $25 a month for each person. All are paid yearly. Detailed view tracking starts at Team. Prices differ by country and were checked in December 2026.",
   choices: [
-    [
-      "Google Slides",
-      "https://workspace.google.com/products/slides/",
-      "for free live editing with anyone",
-    ],
-    [
-      "Slidev",
-      "https://sli.dev/",
-      "for developers who prefer to write slides in Markdown",
-    ],
-    [
-      "Keynote",
-      "https://www.apple.com/keynote/",
-      "for polished talks on a Mac, iPhone or iPad",
-    ],
+    {
+      name: "Google Slides",
+      href: "https://workspace.google.com/products/slides/",
+      fit: "for free live editing with anyone",
+    },
+    {
+      name: "Slidev",
+      href: "https://sli.dev/",
+      fit: "for developers who prefer to write slides in Markdown",
+    },
+    {
+      name: "Keynote",
+      href: "https://www.apple.com/keynote/",
+      fit: "for polished talks on a Mac, iPhone or iPad",
+    },
   ],
   guideLink: "Compare Pitch alternatives",
   studies: [],

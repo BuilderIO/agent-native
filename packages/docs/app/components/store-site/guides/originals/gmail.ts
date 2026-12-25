@@ -15,12 +15,16 @@ export const gmail: OriginalGuide = {
   plans:
     "Gmail is free with 15 GB of storage, shared with Google Drive and Google Photos. 100 GB costs $1.99 a month. For work, Google Workspace starts at $7 per person a month, billed yearly. US prices, checked December 2026.",
   choices: [
-    [
-      "Proton Mail",
-      "https://proton.me/mail",
-      "for encrypted mail at a new address",
-    ],
-    ["Fastmail", "https://www.fastmail.com/", "for paid mail without ads"],
+    {
+      name: "Proton Mail",
+      href: "https://proton.me/mail",
+      fit: "for encrypted mail at a new address",
+    },
+    {
+      name: "Fastmail",
+      href: "https://www.fastmail.com/",
+      fit: "for paid mail without ads",
+    },
   ],
   guideLink: "See free Gmail alternatives",
   studies: [],

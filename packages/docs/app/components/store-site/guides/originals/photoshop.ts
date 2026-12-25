@@ -26,17 +26,21 @@ export const photoshop: OriginalGuide = {
   plans:
     "Adobe’s Photography plan includes Photoshop and Lightroom for $19.99 a month on an annual US plan, billed monthly. If you keep that plan for Lightroom, switching editors saves you nothing. Prices checked in December 2026.",
   choices: [
-    [
-      "Photopea",
-      "https://www.photopea.com/",
-      "for editing in a browser without installing anything",
-    ],
-    ["Krita", "https://krita.org/en/", "for drawing and digital painting"],
-    [
-      "GIMP",
-      "https://www.gimp.org/",
-      "for photo editing on Linux, macOS or Windows",
-    ],
+    {
+      name: "Photopea",
+      href: "https://www.photopea.com/",
+      fit: "for editing in a browser without installing anything",
+    },
+    {
+      name: "Krita",
+      href: "https://krita.org/en/",
+      fit: "for drawing and digital painting",
+    },
+    {
+      name: "GIMP",
+      href: "https://www.gimp.org/",
+      fit: "for photo editing on Linux, macOS or Windows",
+    },
   ],
   guideLink: "Compare free Photoshop alternatives",
   studies: [

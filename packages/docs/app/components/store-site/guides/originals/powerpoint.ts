@@ -41,21 +41,21 @@ export const powerpoint: OriginalGuide = {
   plans:
     "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. PowerPoint on the web is free. Checked December 2026.",
   choices: [
-    [
-      "LibreOffice Impress",
-      "https://www.libreoffice.org/discover/impress/",
-      "for a full free office suite that opens PowerPoint files",
-    ],
-    [
-      "Google Slides",
-      "https://workspace.google.com/products/slides/",
-      "for editing together in a browser",
-    ],
-    [
-      "Keynote",
-      "https://www.apple.com/keynote/",
-      "for polished talks on a Mac, iPhone or iPad",
-    ],
+    {
+      name: "LibreOffice Impress",
+      href: "https://www.libreoffice.org/discover/impress/",
+      fit: "for a full free office suite that opens PowerPoint files",
+    },
+    {
+      name: "Google Slides",
+      href: "https://workspace.google.com/products/slides/",
+      fit: "for editing together in a browser",
+    },
+    {
+      name: "Keynote",
+      href: "https://www.apple.com/keynote/",
+      fit: "for polished talks on a Mac, iPhone or iPad",
+    },
   ],
   guideLink: "Compare PowerPoint alternatives",
   studies: [],

@@ -25,11 +25,11 @@ export const cursor: OriginalGuide = {
   plans:
     "Cursor has a free plan with limits. On new individual plans, cloud agents start at $30 a month with Premium. Third-party models in Cursor’s agent cost extra. Checked December 2026.",
   choices: [
-    [
-      "OpenCode",
-      "https://opencode.ai/",
-      "if you mostly want the agent, in a desktop app or your terminal",
-    ],
+    {
+      name: "OpenCode",
+      href: "https://opencode.ai/",
+      fit: "if you mostly want the agent, in a desktop app or your terminal",
+    },
   ],
   guideLink: "Compare Cursor alternatives",
   studies: [

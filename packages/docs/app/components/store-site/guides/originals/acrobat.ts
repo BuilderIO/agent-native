@@ -32,16 +32,16 @@ export const acrobat: OriginalGuide = {
   ],
   plans: "Acrobat Pro costs $19.99 a month on a yearly plan billed monthly.",
   choices: [
-    [
-      "Preview",
-      "https://support.apple.com/guide/preview/welcome/mac",
-      "for signing, marking up and combining PDFs on a Mac you already own",
-    ],
-    [
-      "Stirling PDF",
-      "https://github.com/Stirling-Tools/Stirling-PDF",
-      "for running PDF tools on your own server",
-    ],
+    {
+      name: "Preview",
+      href: "https://support.apple.com/guide/preview/welcome/mac",
+      fit: "for signing, marking up and combining PDFs on a Mac you already own",
+    },
+    {
+      name: "Stirling PDF",
+      href: "https://github.com/Stirling-Tools/Stirling-PDF",
+      fit: "for running PDF tools on your own server",
+    },
   ],
   guideLink: "Compare Acrobat alternatives",
   studies: [
