@@ -97,6 +97,13 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
   },
+  pireel: {
+    src: "/store-preview/apps/pireel-clip.mp4?v=b1785009a4",
+    poster: "/store-preview/apps/pireel-clip.webp?v=3f7f86061a",
+    width: 1280,
+    height: 800,
+    alt: "A made-up “Harbor mornings” title in Pireel. Typing “Harbor evenings” in the Content box changes the title in the preview and on the timeline, then it’s changed back to “Harbor mornings”.",
+  },
   readest: readestReader,
   solidcraft: solidcraftPlate,
   soundcraft: {
