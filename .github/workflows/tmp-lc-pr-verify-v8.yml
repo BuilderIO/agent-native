@@ -1,0 +1,199 @@
+name: Temp Live-Copy Verify V8 (lint + unit + 3-way 60k + 18k A vs B)
+
+on:
+  push:
+    branches:
+      - steve8708/tmp-lc-pr-verify-v8
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: tmp-lc-pr-verify-v8
+  cancel-in-progress: true
+
+env:
+  SEGMENT_DOWNLOAD_TIMEOUT_MINS: "1"
+
+jobs:
+  unit-and-guards:
+    name: V8 Typecheck + Guards + Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Typecheck Content
+        run: pnpm --filter content typecheck
+
+      - name: Run Guards
+        if: ${{ always() }}
+        run: |
+          set +e
+          BASE_SHA="b5c2ecf30aacf8e9396bdfd3c8eb19d2eed89fde"
+          rc=0
+          run_guard() {
+            echo "=== $1 ==="
+            shift
+            "$@"
+            local s=$?
+            echo "EXIT=$s"
+            if [ "$s" -ne 0 ]; then rc=1; fi
+          }
+          run_guard "guard:strict-lint" pnpm guard:strict-lint --base "$BASE_SHA"
+          run_guard "guard:compiler-strictness" pnpm guard:compiler-strictness
+          run_guard "guard:no-new-escape-hatches" pnpm guard:no-new-escape-hatches --base "$BASE_SHA"
+          run_guard "guard:no-silent-coercion" pnpm guard:no-silent-coercion --base "$BASE_SHA"
+          run_guard "guard:e2e-harness" pnpm guard:e2e-harness --base "$BASE_SHA"
+          exit "$rc"
+
+      - name: Run live-copy and rebase unit tests
+        if: ${{ always() }}
+        working-directory: templates/content
+        run: |
+          pnpm exec vitest run \
+            server/live-copy/patch-y-fragment.test.ts \
+            server/live-copy/apply-suggestion-edit.spec.ts \
+            server/live-copy/live-copy.test.ts \
+            server/lib/accepted-suggestion-live-copy.spec.ts \
+            shared/body-rebase.test.ts
+
+  three-way-60k:
+    name: V8 Three-Way 60k Main vs A vs B (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 10,000 symmetric 3-way chains (shard ${{ matrix.shard }}/6)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/three-way-60k"
+          cat <<'EOF' > .tmp-run-three-way.mts
+          import { writeFileSync } from "node:fs";
+          import { runThreeWayGeneratedLiveCopyChains } from "./server/live-copy/patch-y-fragment.generated-chains.ts";
+          const shard = Number(process.env.SHARD);
+          const res = await runThreeWayGeneratedLiveCopyChains(10000, shard);
+          writeFileSync(process.env.OUT_FILE ?? "", JSON.stringify({ shard, ...res }, null, 2));
+          const compact = (s: typeof res.main) => {
+            const { failureSamples: _fs, firstFailure: _ff, ...totals } = s;
+            return totals;
+          };
+          const { patchOnlySamples: _aPos, ...aSplitDouble } = res.patchAVsMain.splitDouble;
+          const { patchOnlySamples: _bPos, ...bSplitDouble } = res.patchBVsMain.splitDouble;
+          console.log(
+            "THREE_WAY_60K_SUMMARY",
+            shard,
+            JSON.stringify({
+              main: compact(res.main),
+              patchA: compact(res.patchA),
+              patchB: compact(res.patchB),
+              patchAVsMain: {
+                splitDouble: aSplitDouble,
+                splitCut: res.patchAVsMain.splitCut,
+              },
+              patchBVsMain: {
+                splitDouble: bSplitDouble,
+                splitCut: res.patchBVsMain.splitCut,
+              },
+            }),
+          );
+          if (
+            res.patchA.failures > 0 ||
+            res.patchB.failures > 0 ||
+            res.patchA.structuralApplied === 0
+          ) {
+            process.exit(1);
+          }
+          EOF
+          pnpm exec tsx .tmp-run-three-way.mts
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/three-way-60k/shard-${{ matrix.shard }}.json
+
+      - name: Upload three-way 60k report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v8-three-way-60k-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/three-way-60k/
+          retention-days: 7
+
+  comparative-18k-ab:
+    name: V8 Comparative 18k A vs B (s${{ matrix.shard }}/6)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          restore-dist-cache: "true"
+
+      - name: Run 3,000 comparative chains for Variant A and Variant B (shard ${{ matrix.shard }}/6)
+        working-directory: templates/content
+        run: |
+          mkdir -p "${{ runner.temp }}/comp18k-ab"
+          cat <<'EOF' > .tmp-run-comp-ab.mts
+          import { writeFileSync } from "node:fs";
+          import { runComparativePatchVsMain } from "./server/live-copy/patch-y-fragment.generated-chains.ts";
+          const shard = Number(process.env.SHARD);
+          const a = runComparativePatchVsMain(3000, shard);
+          const b = runComparativePatchVsMain(3000, shard, { keepFirstOnSplit: true });
+          writeFileSync(process.env.OUT_FILE ?? "", JSON.stringify({ shard, a, b }, null, 2));
+          const compact = (s: typeof a) => {
+            const { samples: _s, otherSamples: _os, ...totals } = s;
+            return totals;
+          };
+          console.log(
+            "COMP_18K_AB_SUMMARY",
+            shard,
+            JSON.stringify({ patchA: compact(a), patchB: compact(b) }),
+          );
+          if (
+            a.wrongWithoutTyping > 0 ||
+            b.wrongWithoutTyping > 0 ||
+            a.lostVsMainBreakdown.other > 0 ||
+            b.lostVsMainBreakdown.other > 0
+          ) {
+            process.exit(1);
+          }
+          EOF
+          pnpm exec tsx .tmp-run-comp-ab.mts
+        env:
+          SHARD: ${{ matrix.shard }}
+          OUT_FILE: ${{ runner.temp }}/comp18k-ab/shard-${{ matrix.shard }}.json
+
+      - name: Upload comparative 18k A vs B report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: lc-v8-comp18k-ab-s${{ matrix.shard }}
+          path: ${{ runner.temp }}/comp18k-ab/
+          retention-days: 7
