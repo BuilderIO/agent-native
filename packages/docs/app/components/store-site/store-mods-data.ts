@@ -191,6 +191,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "In Squoosh, a snapdragons photo with a 50 KB limit drops to quality 21 and 49.9 kB, then returns to its earlier settings.",
     },
   },
+  "squoosh-choose-background": {
+    src: "/store-preview/mods/squoosh-choose-background.mp4?v=c9ea03110c",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/squoosh-choose-background-result.webp?v=4e677be96b",
+      alt: "A made-up harbor-logo.png image with a transparent top band in Squoosh, rendered black on the MozJPEG side. Turning Background on with #88C8F9 fills the transparent top with light blue and brings the output from 3.56 kB to 3.45 kB, then turning Background off restores the start.",
+    },
+  },
   "squoosh-presets": {
     src: "/store-preview/mods/squoosh-presets.mp4?v=9ae3950a90",
     width: 1280,
@@ -238,6 +248,26 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/pdfcraft-find-blanks-result.webp?v=ca49042ed8",
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
+    },
+  },
+  "openslide-loop-slides": {
+    src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openslide-loop-slides-result.webp?v=cb14de601e",
+      alt: "Open Slide with a made-up Product Launch Brief deck. Opening the Present menu and turning on Loop slides reveals Loop from (Slide 1) and Advance every (5 sec). Turning it off hides both settings, then the menu closes.",
+    },
+  },
+  "univer-compare-sheets": {
+    src: "/store-preview/mods/univer-compare-sheets.mp4?v=21b152ddf1",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/univer-compare-sheets-result.webp?v=03f53e51e3",
+      alt: "Univer Sheets with a made-up stock table on Sheet1. Switching to the Comparison tab shows the three items whose case counts differ on Sheet2 (Rope 14 to 21, Difference 7; Brass cleat 9 to 4, Difference -5; Deck brush 17 to 19, Difference 2), then Sheet1 comes back.",
     },
   },
   "univer-formula-auditor": {

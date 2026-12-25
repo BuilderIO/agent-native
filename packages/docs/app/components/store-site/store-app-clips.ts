@@ -15,6 +15,7 @@ import {
   stackeditNotes,
   squooshColors,
   superProductivityTasks,
+  syncthingFolder,
   wordcraftReport,
 } from "./guides/clips";
 import type { AppGuide, GuideWindow } from "./guides/types";
@@ -134,6 +135,7 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
   },
+  syncthing: syncthingFolder,
   wordcraft: wordcraftReport,
 };
 

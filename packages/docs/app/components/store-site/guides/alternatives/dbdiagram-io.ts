@@ -1,4 +1,4 @@
-import { clipSlide, drawdbSchema } from "../clips";
+import { clipSlide, drawdbEdit, drawdbSchema } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -95,6 +95,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       intro: "drawDB is a free, open source editor for database diagrams.",
       slides: [
         clipSlide(drawdbSchema),
+        clipSlide(drawdbEdit),
         {
           src: "/store-preview/apps/drawdb-clip.webp",
           alt: "Eleven linked tables of a made-up botanic garden database in drawDB, with a list of the tables on the left and the diagram on the right",

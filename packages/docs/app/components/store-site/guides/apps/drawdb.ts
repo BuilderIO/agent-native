@@ -1,4 +1,4 @@
-import { clipSlide, drawdbSchema } from "../clips";
+import { clipSlide, drawdbEdit, drawdbSchema } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -34,7 +34,7 @@ export const drawdb: AppGuide = {
     height: 800,
     alt: "drawDB’s web editor with our own made-up botanic garden database of eleven linked tables: a list of the tables on the left and the diagram on the drawing",
   },
-  slides: [clipSlide(drawdbSchema)],
+  slides: [clipSlide(drawdbSchema), clipSlide(drawdbEdit)],
   headline: "How does drawDB feel next to dbdiagram.io?",
   body: "If you already write DBML in dbdiagram.io, you can keep typing in drawDB. **Switch between Structure and Code** to see the same design as a list of tables or as text.",
   result:

@@ -128,6 +128,10 @@ Clip on the WordCraft app page and the Word and Google Docs comparison pages, re
   Photo: Yosemite Valley, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011634720/
 
+Second clip of WordCraft, on its review and the Word and Google Docs comparison pages. The poster is the clip's first frame.
+  /store-preview/guides/word/wordcraft-italic-clip.mp4, wordcraft-italic-clip.webp, wordcraft-italic-clip-640.webp, wordcraft-italic-clip-960.webp
+  Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, Agent-Native web edition, github.com/storytold/wordcraft) using its built-in handbook template. We added the pointer and smoothed the playback.
+
 Clip on the Figma comparison page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
   /store-preview/guides/figma-alternatives/figcraft-sun-clip.mp4, figcraft-sun-clip.webp
   Artwork by us.
@@ -2582,7 +2586,7 @@ Clip of Readest Web, recorded by us on Dec 25, 2026. The poster is the clip's fi
 
 Second clip of drawDB, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/drawdb/drawdb-schema-clip.mp4, drawdb-schema-clip.webp
-  Recorded in drawDB (AGPL-3.0, https://github.com/drawdb-io/drawdb) using its built-in Airbnb database schema example.
+  Table-moving clip recorded in drawDB (AGPL-3.0, https://github.com/drawdb-io/drawdb) using its built-in Airbnb database schema example.
 
 Clip of Super Productivity, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/super-productivity-clip.mp4, super-productivity-clip.webp, super-productivity-clip-640.webp, super-productivity-clip-960.webp
@@ -2590,7 +2594,7 @@ Clip of Super Productivity, recorded by us on Dec 25, 2026. The poster is the cl
 
 Clip of code-server, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/code-server-clip.mp4, code-server-clip.webp, code-server-clip-640.webp, code-server-clip-960.webp
-  Recorded in code-server 4.151.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer.
+  Recorded in code-server 4.150.0 (MIT, github.com/coder/code-server) with a made-up sample file. We added the pointer and trimmed pauses between edits.
 
 Second clip of Squoosh, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/squoosh/squoosh-quality-clip.mp4, squoosh-quality-clip.webp
@@ -2600,7 +2604,7 @@ openslide-clip.mp4
 openslide-clip.webp
 openslide-clip-640.webp
 openslide-clip-960.webp
-  Recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.
+  Slide-switching clip recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer.
 
 memos-clip.mp4
 memos-clip.webp
@@ -2625,3 +2629,21 @@ gridcraft-clip.webp
 gridcraft-clip-640.webp
 gridcraft-clip-960.webp
   Recorded in GridCraft 0.20.0 (MIT or Apache-2.0, Agent-Native web edition) on a sample table we made. We added the pointer and trimmed pauses between edits.
+
+code-server-fold-clip.mp4
+code-server-fold-clip.webp
+code-server-fold-clip-640.webp
+code-server-fold-clip-960.webp
+  Code-folding clip recorded in code-server 4.150.0 (MIT) on a sample TypeScript file we made. We added the pointer and trimmed pauses between actions.
+
+syncthing-clip.mp4
+syncthing-clip.webp
+  Recorded in Syncthing 2.2.0 (MPL-2.0) with a made-up Harbor notes folder, in a separate setup from our two-copy test. We added the pointer.
+
+openslide-notes-clip.mp4
+openslide-notes-clip.webp
+  Speaker-notes clip recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.
+
+Clip of adding a column in drawDB. The poster is the clip's first frame.
+  /store-preview/guides/drawdb/drawdb-edit-clip.mp4, drawdb-edit-clip.webp
+  Recorded in drawDB 0.20.0 (AGPL-3.0, https://github.com/drawdb-io/drawdb), Agent-Native version, with a botanic garden database we made up. We added the pointer and smoothed the playback.
