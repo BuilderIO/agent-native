@@ -3751,13 +3751,16 @@ test("FigCraft checks Rust and Cargo before installing a Store mod", (t) => {
   writeFileSync(join(home, "cargo"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
   const rustc = join(home, "rustc");
   function expectNoInstall() {
-    assert.match(call(args, 1).error, /Rust 1\.95.*Cargo.*rustup\.rs/);
+    const message = call(args, 1).error;
+    assert.match(message, /Rust 1\.95.*Cargo.*rustup\.rs/);
     assert.equal(existsSync(join(home, ".agent-native/mods/apps")), false);
     assert.equal(existsSync(join(home, ".agent-native/apps")), false);
     assert.equal(call([...args, "--plan"]).installed, false);
+    return message;
   }
   writeFileSync(rustc, "#!/bin/sh\nexit 1\n", { mode: 0o755 });
-  expectNoInstall();
+  const first = expectNoInstall();
+  assert.equal(expectNoInstall(), first);
   writeFileSync(
     rustc,
     '#!/bin/sh\n[ "$RUSTUP_AUTO_INSTALL" = 0 ] && echo rustc 1.95.0\n',
