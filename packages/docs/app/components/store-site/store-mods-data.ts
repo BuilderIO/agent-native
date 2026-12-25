@@ -490,6 +490,56 @@ const siteClips: Record<string, ModClip> = {
       alt: "DeckCraft’s built-in Northern Lights deck in the Slide Sorter. Flag overflow lists one text box that is too tall, on slide 1. Clicking it opens the slide with that subtitle selected, its second line below the box. Then the slides come back.",
     },
   },
+  "soundcraft-select-alternates": {
+    src: "/store-preview/mods/soundcraft-select-alternates.mp4?v=d85d1c2dbe",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/soundcraft-select-alternates-result.webp?v=7a381a97d1",
+      alt: "SoundCraft’s built-in Midnight Groove project with the Keys MIDI editor open. Choosing Event and Select alternates highlights 85 alternating notes in white across the piano roll and velocity lane, then Escape clears the selection.",
+    },
+  },
+  "soundcraft-strum-chords": {
+    src: "/store-preview/mods/soundcraft-strum-chords.mp4?v=7939387cea",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/soundcraft-strum-chords-result.webp?v=20c7e25ee7",
+      alt: "SoundCraft’s built-in Midnight Groove project with the Keys MIDI editor open. Choosing Event and Strum chords opens the strum dialog and applies an upward stagger across 123 chord notes in the piano roll, then Ctrl+Z restores the original chords.",
+    },
+  },
+  "designcraft-size-cover": {
+    src: "/store-preview/mods/designcraft-size-cover.mp4?v=4428145854",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/designcraft-size-cover-result.webp?v=2111e315a2",
+      alt: "DesignCraft’s built-in Quarterly Spring Issue magazine cover. Choosing Layout and Size cover and changing paper thickness to 0.250 mm recalculates Spine 0.50 mm and full cover dimensions 438.30 x 285.40 mm, then closing restores the cover view.",
+    },
+  },
+  "designcraft-weigh-copies": {
+    src: "/store-preview/mods/designcraft-weigh-copies.mp4?v=1154541488",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/designcraft-weigh-copies-result.webp?v=6f7480824c",
+      alt: "DesignCraft’s built-in Quarterly Spring Issue magazine cover. Choosing Layout and Weigh copies and changing paper weight from 120 g/m2 to 80 g/m2 updates the print run estimate from 7.239 kg to 4.826 kg for 500 copies, then closing restores the cover view.",
+    },
+  },
+  "syncthing-test-ignores": {
+    src: "/store-preview/mods/syncthing-test-ignores.mp4?v=3dcd2bb82b",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/syncthing-test-ignores-result.webp?v=8d08bf2768",
+      alt: "Syncthing 2.2.0 with Edit Folder open to Ignore Patterns. Typing ignore rules and sample paths fills the Test ignores table showing notes.tmp, keep.tmp and build/out.o Ignored beside their matching rule and readme.md Included, then Escape closes without saving.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,
