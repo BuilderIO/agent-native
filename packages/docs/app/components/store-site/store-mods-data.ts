@@ -250,6 +250,106 @@ const siteClips: Record<string, ModClip> = {
       alt: "A PDF of landscape pictures in PdfCraft. Find blank pages in the Edit menu selects two blank pages, and page 3 gets a blue frame in the thumbnails. Then the first page is selected again.",
     },
   },
+  "actual-budget-check-balances": {
+    src: "/store-preview/mods/actual-budget-check-balances.mp4?v=a2e81c828f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/actual-budget-check-balances-result.webp?v=07266d9db2",
+      alt: "Actual Budget 26.12.0 with the Import From window open. The window closes to show the welcome screen, and Import my budget opens it again. Choosing nYNAB, then Check balances without importing, shows the results for a made-up YNAB export. Savings Jar is marked Different (Reported 50.00, Transactions 48.00) and Harbor Checking is marked Matches (125.00 and 125.00). Closing the results returns to the Import From window.",
+    },
+  },
+  "actual-budget-find-repeats": {
+    src: "/store-preview/mods/actual-budget-find-repeats.mp4?v=4247213c06",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/actual-budget-find-repeats-result.webp?v=82d3922df7",
+      alt: "An Everyday account in Actual Budget 26.12.0 with two made-up Harbor Market rows for 42.50. Choosing Find possible duplicates from the account menu adds the Possible duplicates filter chip and shows Filtered balance: -85.00, then closing the chip restores the unfiltered register.",
+    },
+  },
+  "figcraft-swatch-pinning": {
+    src: "/store-preview/mods/figcraft-swatch-pinning.mp4?v=2a8e75fcb8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-swatch-pinning-result.webp?v=1fa09a0af6",
+      alt: "A gray sample rectangle in FigCraft with the Fill color picker open. Right-clicking the gray swatch and choosing Pin swatch adds a blue pinned outline around it, then right-clicking and choosing Unpin swatch removes the outline.",
+    },
+  },
+  "figcraft-export-presets": {
+    src: "/store-preview/mods/figcraft-export-presets.mp4?v=d4e479d17f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-export-presets-result.webp?v=bfb0267cc4",
+      alt: "A gray sample rectangle selected in FigCraft. Clicking the plus beside Export adds PNG 1x, and choosing SVG in the Presets menu adds that too. Undoing both leaves the Export section empty again.",
+    },
+  },
+  "pireel-import-captions": {
+    src: "/store-preview/mods/pireel-import-captions.mp4?v=16c033bded",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pireel-import-captions-result.webp?v=7c450cda26",
+      alt: "A test-bars video on the timeline in Pireel 0.1.0. Clicking Import SRT brings in three made-up captions from a SubRip file, which appear in the transcript, preview and timeline. Undo removes them all together.",
+    },
+  },
+  "figcraft-compare-gaps": {
+    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
+      alt: "Four gray sample squares in a row in FigCraft, spaced 24, 24, and 40 pixels apart. Selecting all four and pressing Alt+Shift+R shows both 24s in gray and the 40 in red with a pink band, then Escape clears the measurements and clicking the canvas deselects the squares.",
+    },
+  },
+  "figcraft-merge-shades": {
+    src: "/store-preview/mods/figcraft-merge-shades.mp4?v=119a3b5d21",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-merge-shades-result.webp?v=569b6c4d4d",
+      alt: "Three blue sample rectangles selected in FigCraft. Choosing Edit and Merge shades opens the panel with 2 similar shades and #2563EB checked, and leaves the lighter blue out. Clicking Merge shades keeps #2563EB for both dark blues.",
+    },
+  },
+  "openpencil-export-sets": {
+    src: "/store-preview/mods/openpencil-export-sets.mp4?v=8b5adb4843",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-export-sets-result.webp?v=d8d9570a3d",
+      alt: "A made-up Weekend ferry card in OpenPencil, with one 1x PNG row under Export. Clicking the plus beside Export adds a 2x row, and the “PNG 1x · 2x · 3x + SVG” button adds the missing 3x and SVG rows. Then the changes are undone and only the 1x row is left.",
+    },
+  },
+  "openpencil-merge-shades": {
+    src: "/store-preview/mods/openpencil-merge-shades.mp4?v=2cd0ac4160",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-merge-shades-result.webp?v=f3c56f41af",
+      alt: "Three blue Harbor sample swatches selected in OpenPencil with an amber accent beside them. Choosing Edit and Merge shades unifies their mixed fills to 2563EB at 100%, then Undo restores the original shades.",
+    },
+  },
+  "excalidraw-export-grid": {
+    src: "/store-preview/mods/excalidraw-export-grid.mp4?v=d55f05fa63",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-export-grid-result.webp?v=1338ed23d3",
+      alt: "A rounded rectangle and an ellipse in Excalidraw’s Export image preview. Turning on Include grid adds light grid lines behind the shapes, then turning it off removes them.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

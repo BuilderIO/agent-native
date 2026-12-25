@@ -25,6 +25,7 @@ import {
   modPicture,
   mods,
   modsForApp,
+  modVideo,
   publicMods,
 } from "./store-mods-data";
 import {
@@ -214,8 +215,28 @@ it("publishes the flowchart result", () => {
   const flowchart = pages.find(
     (page) => page.path === "/apps/mods/excalidraw-tidy-diagram/",
   );
-  expect(flowchart?.markdown).toContain("excalidraw-tidy-diagram.webp");
+  // oracle-change: a clip that plays alone shows its own still in the markdown.
+  expect(flowchart?.markdown).toContain(
+    "excalidraw-tidy-diagram-coast-result.webp",
+  );
   expect(flowchart?.markdown).toContain("#store=mod/excalidraw-tidy-diagram");
+});
+
+it("shows only the clip's still in the markdown of mods whose clip plays alone", () => {
+  const pages = buildModPages("en-US", enUS);
+  const shown = publicMods.flatMap((mod) => {
+    const still = modVideo(mod)?.alone;
+    const page = pages.find((item) => item.path === storeModPath(mod));
+    return still && page ? [{ still, markdown: page.markdown }] : [];
+  });
+  expect(shown.length).toBeGreaterThan(0);
+  for (const { still, markdown } of shown) {
+    const pictures = markdown
+      .split("\n")
+      .filter((line) => line.startsWith("!["));
+    expect(pictures).toHaveLength(1);
+    expect(pictures[0]).toContain(`![${still.alt}](${still.poster})`);
+  }
 });
 
 it("adds the code that the translated steps mention to their markdown", () => {

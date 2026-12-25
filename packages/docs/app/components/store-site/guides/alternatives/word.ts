@@ -1,4 +1,10 @@
-import { clipSlide, wordcraftItalic, wordcraftReport } from "../clips";
+import {
+  clipSlide,
+  wordcraftAlign,
+  wordcraftItalic,
+  wordcraftList,
+  wordcraftReport,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -99,6 +105,8 @@ export const wordAlternatives: AlternativesGuide = {
       slides: [
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),
+        clipSlide(wordcraftAlign),
+        clipSlide(wordcraftList),
         {
           src: "/store-preview/guides/word/contract-wordcraft.webp",
           alt: "A photography contract with tracked changes and comments in WordCraft",

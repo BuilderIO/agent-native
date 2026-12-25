@@ -1,4 +1,4 @@
-import { clipSlide, squooshQuality } from "../clips";
+import { clipSlide, squooshQuality, squooshResize } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -27,7 +27,7 @@ export const squoosh: AppGuide = {
   choice: "A free, open-source picture shrinker that works in your browser",
   reason:
     "Squoosh shows you what you lose before you save, and your picture stays on your computer. That makes it the better choice for the pictures you care about most.",
-  slides: [clipSlide(squooshQuality)],
+  slides: [clipSlide(squooshQuality), clipSlide(squooshResize)],
   headline: "How much control do you want over file size?",
   body: "TinyPNG picks the settings for you. In Squoosh, **adjust the quality and compare the two versions** before you save. MozJPEG saves a JPEG and OxiPNG saves a PNG.",
   result:

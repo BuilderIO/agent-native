@@ -168,14 +168,14 @@ const zhCN = {
       "figcraft-swatch-pinning": {
         task: "让品牌色一点即用",
         workflow:
-          "选中一个图层，打开它的 Fill 取色器。右键点击一个色板，选择 Pin swatch。固定的色板会移到最前面并加上描边，就像这里的蓝绿色、靛蓝色和红色。点击任意色板即可应用。要取消固定，右键点击它并选择 Unpin swatch。",
+          "选中一个图层，打开它的 Fill 取色器。右键点击一个色板，选择 Pin swatch。固定的色板会移到最前面并加上描边，就像片段中的灰色色板。点击任意色板即可应用。要取消固定，右键点击它并选择 Unpin swatch。",
         alt: "取色器的色板网格开头有三个带描边的固定色板，并打开了 Pin swatch 菜单。",
       },
       "figcraft-export-presets": {
-        task: "以三种 PNG 尺寸导出海报",
+        task: "从一个 Presets 菜单添加导出格式",
         workflow:
-          "选中 Festival poster，点击 Export 旁的 +。打开 Presets，选择 PNG 1x, 2x, 3x。会得到三行设置，较大的两个尺寸带有 @2x 和 @3x 后缀。点击 Export Festival poster。要移除这组设置，再次选择已勾选的那一项，或撤销上一次选择。",
-        alt: "选中的节日海报，收起的 Presets 按钮下方有 1x、2x 和 3x 三行 PNG 导出设置。",
+          "选中一个图层，点击 Export 旁的 + 添加 PNG 1x。打开 Presets，选择你还需要的其他格式，例如 SVG。Export 区域会随所选格式更新。按 Escape 关闭菜单，或用 Undo 移除导出设置。",
+        alt: "FigCraft 中选中的灰色示例矩形，Export 的 Presets 菜单中已启用 PNG 1x 和 SVG。",
       },
       "code-server-modern-workbench": {
         task: "不离开代码就能询问一个循环",
@@ -331,14 +331,14 @@ const zhCN = {
       "figcraft-compare-gaps": {
         task: "测量卡片之间的间隙",
         workflow:
-          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻卡片之间的距离。最后一个间隙是 36 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
+          "选择一行同级图层或其外层框架，选择 View → Compare gaps。读取相邻图层之间的距离。在片段中，最后一个间隙是 40 像素，其他是 24 像素，所以能准确看出这一行节奏在哪里断了。",
         alt: "四张商品卡片，间隙分别为 24、24 和 36 像素，红色标出最后一段距离。",
       },
       "figcraft-merge-shades": {
         task: "合并几乎相同的颜色",
         workflow:
           "选择要整理的框架，选择 Edit → Merge shades。FigCraft 会把相似颜色分组，并为每组推荐最常用色。设计系统有指定色就选别的色板，合并前先检查分组。",
-        alt: "带有相似灰色和紫色和绿色色板分组的 Merge shades 面板旁的财务仪表盘。",
+        alt: "FigCraft 中选中了三个蓝色示例矩形，Merge shades 面板显示 2 个相似色（已勾选 #2563EB），较浅的蓝色不在其中。",
         link: "谈论如何处理几乎相同颜色的 Figma 设计师",
       },
       "figcraft-explode-layers": {
@@ -404,10 +404,11 @@ const zhCN = {
         link: "谈论从录音片段剪掉停顿的 Ableton 用户",
       },
       "openpencil-merge-shades": {
-        task: "在整套图标中统一颜色",
+        task: "统一所选形状中的相近颜色",
         workflow:
-          "选择图标框架，选择 Edit → Merge shades。OpenPencil 会比较可见的纯色填充和描边，用每组最常见的颜色。检查描边与背景的对比。若细微差别是有意保留的，一步就能撤销合并。",
-        detailAlt: "六个选中的导航图标，炭灰色背景配白色描边一致。",
+          "选择形状，选择 Edit → Merge shades。OpenPencil 会比较可见的纯色填充和描边，用每组最常见的颜色。若细微差别是有意保留的，一步就能撤销合并。",
+        detailAlt:
+          "OpenPencil 中选中的三个 Harbor blue 色板，已统一为同一种填充色 2563EB。",
         alt: "OpenPencil 中选中的六个图标背景都已填充为同一种灰色（#404040）。",
         link: "关于整理相似颜色的 Figma 讨论",
       },
@@ -615,8 +616,8 @@ const zhCN = {
       "excalidraw-export-grid": {
         task: "导出绘图时保留网格",
         workflow:
-          "打开 Export image，开启 Include grid。对照预览中的网格检查平面图，然后保存为 PNG 或 SVG。也可以直接将 PNG 复制到文档中。背景和深色模式可单独设置。",
-        alt: "导出预览中的平面图已启用网格。",
+          "打开 Export image，开启 Include grid。对照预览中的网格线检查图形，然后保存为 PNG 或 SVG。也可以直接将 PNG 复制到文档中。背景和深色模式可单独设置。",
+        alt: "Excalidraw 导出预览中的圆角矩形和椭圆，已启用网格。",
         link: "为什么 Excalidraw 用户希望导出时保留网格",
       },
     },

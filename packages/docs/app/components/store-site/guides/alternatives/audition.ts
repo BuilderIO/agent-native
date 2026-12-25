@@ -1,3 +1,4 @@
+import { clipSlide, soundcraftZoom } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -170,6 +171,7 @@ export const auditionAlternatives: AlternativesGuide = {
       good: "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**.",
       bad: "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. In our Linux test, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
       slides: [
+        clipSlide(soundcraftZoom),
         {
           src: "/store-preview/apps/soundcraft-clip.webp",
           alt: "Six generated music tracks in SoundCraft, with drums, bass, keys, pads, lead and arp on the timeline",

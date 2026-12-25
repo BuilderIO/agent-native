@@ -215,14 +215,14 @@ const esES = {
       "figcraft-swatch-pinning": {
         task: "Ten los colores de tu marca a un clic",
         workflow:
-          "Selecciona una capa y abre su selector de color de Fill. Haz clic derecho en una muestra y elige Pin swatch. Las muestras fijadas pasan al principio y ganan un contorno, como las de color verde azulado, índigo y rojo de aquí. Haz clic en cualquier muestra para aplicarla. Para dejar de fijar una, haz clic derecho en ella y elige Unpin swatch.",
+          "Selecciona una capa y abre su selector de color de Fill. Haz clic derecho en una muestra y elige Pin swatch. Las muestras fijadas pasan al principio y ganan un contorno, como la gris del clip. Haz clic en cualquier muestra para aplicarla. Para dejar de fijar una, haz clic derecho en ella y elige Unpin swatch.",
         alt: "Un selector de color con tres muestras fijadas y con contorno al principio de la cuadrícula, y el menú Pin swatch abierto.",
       },
       "figcraft-export-presets": {
-        task: "Exporta un póster en tres tamaños PNG",
+        task: "Añade formatos de exportación desde un solo menú Presets",
         workflow:
-          "Selecciona Festival poster y haz clic en + junto a Export. Abre Presets y elige PNG 1x, 2x, 3x. Obtienes tres filas, con los sufijos @2x y @3x en los tamaños mayores. Haz clic en Export Festival poster. Para quitar el conjunto, vuelve a elegir su entrada marcada, o deshaz tu última elección.",
-        alt: "Un póster de festival seleccionado, con filas de exportación PNG a 1x, 2x y 3x bajo un botón Presets cerrado.",
+          "Selecciona una capa y haz clic en + junto a Export para añadir PNG 1x. Abre Presets y elige los demás formatos que quieras, como SVG. La sección Export se actualiza con los formatos elegidos. Pulsa Escape para cerrar el menú, o usa Undo para quitar los ajustes de exportación.",
+        alt: "Un rectángulo gris de muestra seleccionado en FigCraft, con PNG 1x y SVG activados en el menú Presets de Export.",
       },
       "code-server-modern-workbench": {
         task: "Pregunta por un bucle sin salir de él",
@@ -379,14 +379,14 @@ const esES = {
       "figcraft-compare-gaps": {
         task: "Mide los espacios entre tarjetas",
         workflow:
-          "Selecciona una fila de capas hermanas o el marco que las rodea y elige View → Compare gaps. Lee las distancias entre tarjetas vecinas. Aquí el último espacio mide 36 píxeles mientras los demás miden 24, así ves exactamente dónde la fila pierde su ritmo.",
+          "Selecciona una fila de capas hermanas o el marco que las rodea y elige View → Compare gaps. Lee las distancias entre capas vecinas. En el clip, el último espacio mide 40 píxeles mientras los demás miden 24, así ves exactamente dónde la fila pierde su ritmo.",
         alt: "Cuatro tarjetas de producto con espacios de 24, 24 y 36 píxeles y la última distancia marcada en rojo.",
       },
       "figcraft-merge-shades": {
         task: "Unifica colores casi idénticos",
         workflow:
           "Selecciona el marco que quieres limpiar y elige Edit → Merge shades. FigCraft agrupa los colores similares y sugiere el tono más común de cada grupo. Elige otra muestra si tu sistema de diseño especifica una y revisa los grupos antes de fusionar.",
-        alt: "Un panel financiero con grupos de muestras grises, moradas y verdes similares en el panel Merge shades.",
+        alt: "Tres rectángulos azules de muestra seleccionados en FigCraft, con el panel Merge shades mostrando 2 tonos similares (#2563EB marcado) y dejando aparte el azul más claro.",
         link: "Cómo los diseñadores de Figma tratan los colores casi idénticos",
       },
       "figcraft-explode-layers": {
@@ -453,12 +453,12 @@ const esES = {
         link: "Cómo los usuarios de Ableton cortan pausas de clips grabados",
       },
       "openpencil-merge-shades": {
-        task: "Unifica los colores de un conjunto de iconos",
+        task: "Unifica tonos casi iguales en las formas seleccionadas",
         workflow:
-          "Selecciona los marcos de los iconos y elige Edit → Merge shades. OpenPencil compara los rellenos y trazos sólidos visibles y usa el tono más frecuente de cada grupo. Comprueba los contornos sobre los fondos. Si una diferencia sutil era intencional, deshaz la fusión en un paso.",
+          "Selecciona las formas y elige Edit → Merge shades. OpenPencil compara los rellenos y trazos sólidos visibles y usa el tono más frecuente de cada grupo. Si una diferencia sutil era intencional, deshaz la fusión en un paso.",
         alt: "Los seis fondos de iconos seleccionados en OpenPencil ahora tienen el mismo relleno gris (#404040).",
         detailAlt:
-          "Seis iconos de navegación seleccionados con fondos gris carbón iguales y trazos blancos.",
+          "Tres muestras Harbor blue seleccionadas en OpenPencil, unificadas en un solo relleno 2563EB.",
         link: "Un debate de Figma sobre limpiar colores similares",
       },
       "openpencil-remap-fonts": {
@@ -670,8 +670,8 @@ const esES = {
       "excalidraw-export-grid": {
         task: "Exportar un dibujo con la cuadrícula",
         workflow:
-          "Abre Export image y activa Include grid. Comprueba el plano en la vista previa y guárdalo como PNG o SVG. También puedes copiar el PNG directamente en un documento. El fondo y el modo oscuro se ajustan por separado.",
-        alt: "Vista previa de un plano con la cuadrícula activada.",
+          "Abre Export image y activa Include grid. Comprueba tus formas con las líneas de la cuadrícula en la vista previa y guarda el dibujo como PNG o SVG. También puedes copiar el PNG directamente en un documento. El fondo y el modo oscuro se ajustan por separado.",
+        alt: "Un rectángulo redondeado y una elipse en la vista previa de exportación de Excalidraw con la cuadrícula activada.",
         link: "Por qué los usuarios de Excalidraw piden exportar la cuadrícula",
       },
     },

@@ -215,14 +215,14 @@ const enUS = {
       "figcraft-swatch-pinning": {
         task: "Keep your brand colors one click away",
         workflow:
-          "Select a layer and open its Fill color picker. Right-click a swatch and choose Pin swatch. Pinned swatches move to the front and gain an outline, like the teal, indigo and red ones here. Click any swatch to apply it. To drop a pin, right-click it and choose Unpin swatch.",
+          "Select a layer and open its Fill color picker. Right-click a swatch and choose Pin swatch. Pinned swatches move to the front and gain an outline, like the gray one in the clip. Click any swatch to apply it. To drop a pin, right-click it and choose Unpin swatch.",
         alt: "A color picker with three outlined pinned swatches at the start of the grid and a Pin swatch menu open.",
       },
       "figcraft-export-presets": {
-        task: "Export a poster at three PNG sizes",
+        task: "Add export formats from one Presets menu",
         workflow:
-          "Select Festival poster and click + beside Export. Open Presets and choose PNG 1x, 2x, 3x. You get three rows, with @2x and @3x suffixes on the larger sizes. Click Export Festival poster. To take the set out, choose its checked entry again, or Undo your last choice.",
-        alt: "A festival poster selected, with 1x, 2x and 3x PNG export rows under a closed Presets button.",
+          "Select a layer and click + beside Export to add PNG 1x. Open Presets and choose any other formats you want, such as SVG. The Export section updates with your chosen formats. Press Escape to close the menu, or Undo to remove the export settings.",
+        alt: "A gray sample rectangle selected in FigCraft, with PNG 1x and SVG turned on in the Export Presets menu.",
       },
       "code-server-modern-workbench": {
         task: "Ask about a loop without leaving it",
@@ -379,14 +379,14 @@ const enUS = {
       "figcraft-compare-gaps": {
         task: "Measure the gaps between cards",
         workflow:
-          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring cards. Here the last gap is 36 pixels while the others are 24, so you can see exactly where the row loses its rhythm.",
+          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring layers. In the clip, the last gap is 40 pixels while the others are 24, so you can see exactly where the row loses its rhythm.",
         alt: "Four product cards with gaps of 24, 24 and 36 pixels and the last distance marked in red.",
       },
       "figcraft-merge-shades": {
         task: "Consolidate near-identical colors",
         workflow:
           "Select the frame you want to clean up and choose Edit → Merge shades. FigCraft groups similar colors and suggests the most common shade in each group. Pick a different swatch if your design system specifies one, then review the groups before merging.",
-        alt: "A finance dashboard with groups of similar gray, purple and green swatches in the Merge shades panel.",
+        alt: "Three blue sample rectangles selected in FigCraft, with the Merge shades panel showing 2 similar shades (#2563EB checked) and leaving the lighter blue separate.",
         link: "How Figma designers deal with near-identical colors",
       },
       "figcraft-explode-layers": {
@@ -453,11 +453,11 @@ const enUS = {
         link: "How Ableton users cut pauses from recorded clips",
       },
       "openpencil-merge-shades": {
-        task: "Unify colors across a set of icons",
+        task: "Unify near-matching shades across selected shapes",
         workflow:
-          "Select the icon frames and choose Edit → Merge shades. OpenPencil compares visible solid fills and strokes, then uses the most frequent shade in each group. Check the outlines against the backgrounds. If a subtle difference was intentional, undo the merge in one step.",
+          "Select the shapes and choose Edit → Merge shades. OpenPencil compares visible solid fills and strokes, then uses the most frequent shade in each group. If a subtle difference was intentional, undo the merge in one step.",
         detailAlt:
-          "Six selected navigation icons with matching charcoal backgrounds and white strokes.",
+          "Three selected Harbor blue swatches in OpenPencil unified to a single 2563EB fill.",
         alt: "Six selected icon backgrounds in OpenPencil now share a single gray fill, #404040.",
         link: "A Figma discussion about cleaning up similar colors",
       },
@@ -670,8 +670,8 @@ const enUS = {
       "excalidraw-export-grid": {
         task: "Keep the grid when exporting a drawing",
         workflow:
-          "Open Export image and turn on Include grid. Check the floor plan against the squares in the preview, then save a PNG or SVG. You can also copy a PNG straight into a document. Background and Dark mode work independently of the grid.",
-        alt: "A floor plan in the export preview with Include grid turned on.",
+          "Open Export image and turn on Include grid. Check your shapes against the grid lines in the preview, then save a PNG or SVG. You can also copy a PNG straight into a document. Background and Dark mode work independently of the grid.",
+        alt: "A rounded rectangle and an ellipse in Excalidraw’s export preview with Include grid turned on.",
         link: "Why Excalidraw users want the grid in exported images",
       },
     },

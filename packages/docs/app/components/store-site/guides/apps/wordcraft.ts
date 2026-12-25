@@ -1,4 +1,9 @@
-import { clipSlide, wordcraftItalic } from "../clips";
+import {
+  clipSlide,
+  wordcraftAlign,
+  wordcraftItalic,
+  wordcraftList,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -22,6 +27,8 @@ export const wordcraft: AppGuide = {
   },
   slides: [
     clipSlide(wordcraftItalic),
+    clipSlide(wordcraftAlign),
+    clipSlide(wordcraftList),
     {
       src: "/store-preview/guides/wordcraft/letter-wordcraft.webp",
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",
