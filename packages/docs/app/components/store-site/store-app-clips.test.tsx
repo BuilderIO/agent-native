@@ -163,7 +163,11 @@ it.each([false, true])(
     appClip.mockReturnValue(clip);
     const tile = renderTile(hero);
     expect(tile.querySelectorAll("video")).toHaveLength(1);
-    expect(tile.querySelectorAll("img")).toHaveLength(1);
+    // oracle-change: App promo tiles show the app's 52px icon in the text region beside the title and summary, in addition to the picture.
+    expect(tile.querySelectorAll("img")).toHaveLength(2);
+    expect(tile.querySelector('img[width="52"]')?.getAttribute("height")).toBe(
+      "52",
+    );
     expect(tile.querySelector("img")?.getAttribute("src")).toBe(clip.poster);
     // The pause button can’t sit inside a link.
     expect(tile.querySelector("a button")).toBeNull();
@@ -176,6 +180,8 @@ it.each([false, true])(
 it("keeps the Featured card of an app without a clip still", () => {
   const card = renderTile(true);
   expect(card.querySelector("video")).toBeNull();
+  // oracle-change: The app icon sits in the text region beside the title and summary.
+  expect(card.querySelector('img[width="52"]')).not.toBeNull();
   expect(card.querySelector("img")?.getAttribute("src")).toBe(
     photocraft().shots[0]?.src,
   );
