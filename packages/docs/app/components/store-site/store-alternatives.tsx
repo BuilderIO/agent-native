@@ -4,7 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from "@tabler/icons-react";
-import { useState, type ComponentProps } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
 import { GridInner, PageSection } from "../website-redesign/page-grid";
@@ -93,6 +93,7 @@ import { Highlights, Recommendation } from "./store-highlights";
 import {
   InterfaceGallery,
   publisherScreenshot,
+  useMeasuredFit,
 } from "./store-interface-gallery";
 import {
   publisherScreens,
@@ -1015,6 +1016,21 @@ function originalSection(
 const outlined =
   "inline-flex items-center gap-2 rounded-lg border border-[var(--b-border-default)] px-4 py-2 text-sm font-medium hover:border-[var(--b-text-secondary)]";
 
+/** Fallback picture column: sticks only while its measured height fits. */
+function StickyMedia({ children }: { children: ReactNode }) {
+  const { ref, fits } = useMeasuredFit<HTMLDivElement>();
+  return (
+    <div
+      ref={ref}
+      className={
+        "min-w-0 lg:self-start" + (fits ? " lg:sticky lg:top-[130px]" : "")
+      }
+    >
+      {children}
+    </div>
+  );
+}
+
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
   guide,
@@ -1267,12 +1283,12 @@ function AppSections({
                 }
               >
                 {gallery.length > 0 ? (
-                  <div className="min-w-0">
-                    <InterfaceGallery slides={gallery} />
-                  </div>
+                  <StickyMedia>
+                    <InterfaceGallery slides={gallery} largeThumbs />
+                  </StickyMedia>
                 ) : (
                   illustration && (
-                    <div className="min-w-0">
+                    <StickyMedia>
                       <StoreScreenshot
                         {...illustration}
                         hero={false}
@@ -1283,7 +1299,7 @@ function AppSections({
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
-                    </div>
+                    </StickyMedia>
                   )
                 )}
                 <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">

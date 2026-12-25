@@ -1,5 +1,5 @@
 import { IconPlayerPlayFilled } from "@tabler/icons-react";
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 
 import { pictureCredit } from "./guides/picture-credits";
 import { pictureFrame } from "./guides/picture-frames";
@@ -12,17 +12,54 @@ import { StoreVideo } from "./store-video";
 
 export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
 
+/**
+ * True only while the measured box, plus the 64px header, 54px section bar
+ * and a gap below them, fits the window height. Re-measures on resize and on
+ * box size changes (wrapped previews, switched slides), so a gallery that
+ * grows too tall goes back to normal flow instead of sticking clipped.
+ */
+export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
+  const [el, setEl] = useState<T | null>(null);
+  const [fits, setFits] = useState(false);
+  useEffect(() => {
+    if (!el) {
+      setFits(false);
+      return;
+    }
+    const measure = () => el.scrollHeight + offset <= window.innerHeight;
+    const update = () => setFits(measure());
+    // A taller slide mid-scroll must not unstick and jump the picture away:
+    // size changes only latch on, window resizes recompute.
+    const latch = () => setFits((prev) => prev || measure());
+    update();
+    let observer: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(latch);
+      observer.observe(el);
+    }
+    window.addEventListener("resize", update);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [el, offset]);
+  return { ref: setEl, fits };
+}
+
 export function InterfaceGallery({
   slides,
   name,
   hero = Boolean(name),
   side = false,
+  largeThumbs = false,
 }: {
   name?: string;
   /** The gallery opens the page, so its first picture loads at once. */
   hero?: boolean;
   /** Puts larger previews beside the picture when a 960px one leaves room for them. */
   side?: boolean;
+  /** Comparison pages only: 80px previews under the picture. Reviews and Store keep their own sizes. */
+  largeThumbs?: boolean;
   slides: {
     src: string;
     alt: string;
@@ -57,7 +94,21 @@ export function InterfaceGallery({
       }
     >
       {clip ? (
-        <div className="rounded-xl">
+        <div
+          style={
+            largeThumbs && !side && clip.width && clip.height
+              ? ({
+                  "--clip-aspect": `${clip.width / clip.height}`,
+                } as CSSProperties)
+              : undefined
+          }
+          className={
+            "rounded-xl" +
+            (largeThumbs && !side
+              ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--clip-aspect))]"
+              : "")
+          }
+        >
           <StoreVideo
             key={clip.src}
             clip={clip}
@@ -76,11 +127,22 @@ export function InterfaceGallery({
             alt={slide.alt}
             width={width}
             height={height}
+            style={
+              largeThumbs && !side
+                ? ({
+                    "--pic-aspect":
+                      width && height ? `${width / height}` : "1.6",
+                  } as CSSProperties)
+                : undefined
+            }
             className={
               "w-full rounded-xl object-contain " +
               (width ? "h-auto" : "aspect-[8/5]") +
               (border ? " border border-[var(--b-border-subtle)]" : "") +
-              (attribution?.lightBackground ? " bg-white" : "")
+              (attribution?.lightBackground ? " bg-white" : "") +
+              (largeThumbs && !side
+                ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--pic-aspect))]"
+                : "")
             }
           />
         </a>
@@ -93,9 +155,9 @@ export function InterfaceGallery({
               : undefined
           }
           className={
-            "mt-3 flex gap-2" +
+            "mt-3 flex flex-wrap gap-2" +
             (side
-              ? " flex-wrap @min-[1160px]:flex-nowrap @min-[1160px]:col-start-2 @min-[1160px]:row-span-2 @min-[1160px]:row-start-1 @min-[1160px]:mt-0 @min-[1160px]:w-(--preview) @min-[1160px]:max-w-full @min-[1160px]:flex-col @min-[1160px]:gap-3"
+              ? " @min-[1160px]:flex-nowrap @min-[1160px]:col-start-2 @min-[1160px]:row-span-2 @min-[1160px]:row-start-1 @min-[1160px]:mt-0 @min-[1160px]:w-(--preview) @min-[1160px]:max-w-full @min-[1160px]:flex-col @min-[1160px]:gap-3"
               : "")
           }
         >
@@ -111,7 +173,8 @@ export function InterfaceGallery({
                   ? "w-[calc((100%-1rem)/3)] max-w-28 @min-[1160px]:w-full @min-[1160px]:max-w-none "
                   : "opacity-65 transition-opacity hover:opacity-100 aria-pressed:opacity-100 ") +
                 "min-w-0 cursor-pointer rounded-md aria-pressed:ring-2 aria-pressed:ring-[var(--b-text-primary)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--b-bg-page)]" +
-                (item.clip ? " relative" : "")
+                (item.clip ? " relative" : "") +
+                (largeThumbs && !side ? " shrink-0" : "")
               }
             >
               <StoreScreenshot
@@ -123,7 +186,9 @@ export function InterfaceGallery({
                   "max-w-full rounded-md object-contain " +
                   (side
                     ? "aspect-[8/5] w-full border border-[var(--b-border-default)]"
-                    : "aspect-[5/3] w-16")
+                    : largeThumbs
+                      ? "aspect-[5/3] w-20 shrink-0"
+                      : "aspect-[5/3] w-16")
                 }
               />
               {item.clip && (
