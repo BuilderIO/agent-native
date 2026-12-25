@@ -168,7 +168,7 @@ export const photocraft: AppGuide = {
   ],
   credits: [
     {
-      text: "The hue clip is PhotoCraft’s web edition.",
+      text: "The hue and brightness clips are PhotoCraft’s web edition.",
     },
   ],
   activity:

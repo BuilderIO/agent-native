@@ -303,7 +303,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       text: "Pixelmator pictures: This is Pixelmator Pro 5.0, from Apple Creator Studio.",
     },
     {
-      text: "PhotoCraft pictures: We drew a box around the owl in PhotoCraft’s Mac app; some background stayed behind its head and between its ear tufts. The black-and-white clip is PhotoCraft’s web edition.",
+      text: "PhotoCraft pictures: We drew a box around the owl in PhotoCraft’s Mac app; some background stayed behind its head and between its ear tufts. The black-and-white and brightness clips are PhotoCraft’s web edition.",
     },
   ],
 };
