@@ -148,14 +148,6 @@ export const wordcraft: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "The guide is by the ",
-        {
-          text: "University of Alberta Library",
-          href: "https://zenodo.org/records/15802038",
-        },
-        ", used under CC BY 4.0.",
-      ],
     },
     {
       kind: "images",
