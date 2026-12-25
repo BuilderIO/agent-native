@@ -325,6 +325,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "If a page marked as blank has faint initials on the back, Command-click its thumbnail on Mac or Ctrl-click it on Windows to keep it. Delete the remaining blank pages together.",
   },
+  "photocraft-smooth-brush": {
+    intro:
+      "Smooth brush rounds out the bends in quick freehand strokes, especially with a small brush.",
+    heading: "Trace the curve of the coast", // i18n-ignore: English exercise, gated by modExample.
+    example:
+      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it. Draw a slower curve beside it to compare the shapes. Switch to the Pencil and try the same motion to see its straight joins.",
+  },
   "photocraft-check-fringes": {
     intro:
       "Check fringes previews a cutout on dark and light mattes and outlines edge halos, so you can inspect them before clicking OK.",

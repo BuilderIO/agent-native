@@ -15,7 +15,19 @@ export const effectcraft: AppGuide = {
   reason:
     "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
   opensWithClip: true,
-  slides: [],
+  slides: [
+    {
+      src: "/store-preview/guides/after-effects/effectcraft-graph.webp?v=e81e04fa06",
+      width: 1440,
+      height: 900,
+      alt: "EffectCraft 0.26.0 showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
+    },
+  ],
+  credits: [
+    {
+      text: "EffectCraft Speed Graph picture: EffectCraft 0.26.0, our own motion with the Speed Graph open.",
+    },
+  ],
   headline: "Can EffectCraft replace After Effects?",
   body: "**Yes, for titles and layered graphics.** EffectCraft’s guide describes a familiar way to animate them. Put each title on a layer, set keyframes and adjust the timing in the Graph Editor.",
   result:

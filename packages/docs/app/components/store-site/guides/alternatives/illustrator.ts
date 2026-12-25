@@ -5,6 +5,9 @@ export const illustratorAlternatives: AlternativesGuide = {
   slug: "illustrator",
   credits: [
     {
+      text: "VectorCraft Pathfinder picture: VectorCraft 0.25.3, our own logo with Pathfinder open.",
+    },
+    {
       text: "SVG-Edit picture: We changed the tent colors in SVG-Edit.",
     },
   ],
@@ -83,7 +86,14 @@ export const illustratorAlternatives: AlternativesGuide = {
     vectorcraft: {
       intro:
         "A free drawing app for Mac, Windows, Linux and the browser that puts Illustrator's tools where you expect them.",
-      slides: [],
+      slides: [
+        {
+          src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
+          width: 1440,
+          height: 900,
+          alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
+        },
+      ],
       review: {
         intro:
           "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
@@ -167,11 +177,11 @@ export const illustratorAlternatives: AlternativesGuide = {
           },
         },
         {
-          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp",
+          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp?v=1f28f24529",
           alt: "The green front tent of a campground icon selected in SVG-Edit 7.5.0, with the color palette along the bottom",
           caption: "We changed the tent colors in SVG-Edit.",
-          width: 2388,
-          height: 1648,
+          width: 2048,
+          height: 1280,
           credit: {
             text: "Icon: U.S. National Park Service, public domain",
             href: "https://github.com/nationalparkservice/symbol-library",

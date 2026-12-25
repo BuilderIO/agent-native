@@ -107,10 +107,10 @@ export const svgedit: AppGuide = {
       images: [
         {
           label: "SVG-Edit",
-          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp",
+          src: "/store-preview/guides/illustrator/campground-selection-svgedit.webp?v=1f28f24529",
           alt: "The green front tent selected in SVG-Edit 7.5.0 with the color palette along the bottom",
-          width: 2388,
-          height: 1648,
+          width: 2048,
+          height: 1280,
         },
       ],
       credit: [

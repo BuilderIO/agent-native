@@ -265,6 +265,14 @@ const frFR = {
         beforeAlt:
           "Sans le mod, la nouvelle nébuleuse du calque Sheet reste plate.",
       },
+      "photocraft-smooth-brush": {
+        task: "Tracez des courbes rapides avec moins d’angles visibles",
+        workflow:
+          "Choisissez un petit pinceau dur et réglez le lissage sur 10 %. Tracez rapidement une boucle sur la photo. La courbe est plus arrondie et présente moins d’angles visibles. Dessinez un angle vif ou tracez une ligne avec Maj + clic. Les segments restent droits, mais l’angle peut être un peu plus arrondi que sans le mod. Annulez ensuite le trait. Le mod arrondit les courbes même à 0 % de lissage. Les traits au crayon restent inchangés. Si vous désactivez l’espacement ou activez l’accumulation, PhotoCraft conserve ses traits habituels.",
+        alt: "Dans PhotoCraft, une fioriture cursive noire dessinée rapidement avec un petit pinceau dans le ciel de la photo du phare de Montara. Avec Smooth brush, la courbe est plus arrondie.",
+        beforeAlt:
+          "Dans PhotoCraft sans Smooth brush, la même fioriture noire montre des angles aux jonctions des positions de la souris.",
+      },
       "photocraft-check-fringes": {
         task: "Repère les franges de halo autour d’un détourage",
         workflow:
@@ -767,6 +775,7 @@ const frFR = {
       "texturecraft-budget-maps": "Budget des textures",
       "photocraft-keep-the-warp": "Garder la courbure",
       "photocraft-check-fringes": "Vérifier les franges",
+      "photocraft-smooth-brush": "Pinceau lisse",
       "posthog-rotate-dashboards": "Faire défiler les tableaux de bord",
       "opendesign-comments": "Retours sur le design",
       "opendesign-check-tap-targets": "Vérifier les zones tactiles",
@@ -922,6 +931,8 @@ const frFR = {
         "Garder la courbure lors du remplacement d'une image dans un objet dynamique déformé.",
       "photocraft-check-fringes":
         "Trouvez les halos clairs ou sombres autour d’un détourage et accédez à chacun dans Select and Mask.",
+      "photocraft-smooth-brush":
+        "Tracez des courbes plus fluides même quand vous déplacez le pinceau rapidement.",
       "posthog-rotate-dashboards":
         "Choisissez les tableaux de bord à faire défiler sur un écran partagé et la fréquence de changement.",
       "opendesign-comments":

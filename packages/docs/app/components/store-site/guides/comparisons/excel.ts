@@ -207,7 +207,7 @@ export const excel: GuideData = {
         id: "split-column",
         name: "Split a column in two",
         values: ["verified", "verified", "verified", "verified", "partial"],
-        note: "One command splits full names into two columns in every app except Univer Sheets. We found no split command in the Store edition’s menus. In Univer’s free web version 1.6.3, the TEXTSPLIT formula split a name into two cells, but we haven’t confirmed that in the Store edition.",
+        note: "One command splits full names into two columns in every app except Univer Sheets. We found no split command in the Store edition’s menus. The free Split rows mod splits lists into rows, not columns. In Univer’s free web version 1.6.3, the TEXTSPLIT formula split a name into two cells, but we haven’t confirmed that in the Store edition.",
         sources: [
           "https://ittrainingcontent.iu.edu/training/exlnnd/files/pc/splitting-cell-contents.html",
           "https://github.com/LibreOffice/help/blob/7decc199d5601038108cf04c2e265853d5c83a12/source/text/scalc/01/text2columns.xhp?plain=1#L35-L58",

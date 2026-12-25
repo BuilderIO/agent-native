@@ -214,6 +214,14 @@ const zhCN = {
         alt: "Sheet — 在 PhotoCraft 中，对弯曲的智能对象执行替换内容后，绿色和金色的星云沿着同一波形弯曲。",
         beforeAlt: "未安装模组时，Sheet 图层中替换后的星云是平的。",
       },
+      "photocraft-smooth-brush": {
+        task: "画出拐角不明显的快速曲线",
+        workflow:
+          "选择小号硬边画笔，将平滑设为 10%。在照片上快速画一个圈：曲线更圆润，明显的拐角更少。画一个尖角或 Shift 点击直线来检查直线部分：直线段保持笔直，尖角可能比未安装 Mod 时稍圆一些。然后撤销该笔触。平滑为 0% 时曲线仍然生效。铅笔线条不会变弯。关闭间距或开启累积时，PhotoCraft 会使用原有的画笔笔触。",
+        alt: "在 PhotoCraft 中，用小画笔在蒙塔拉灯塔照片的天空上快速画出一条黑色花体曲线。使用平滑画笔后，曲线更圆润。",
+        beforeAlt:
+          "未安装平滑画笔的 PhotoCraft 中，同一条黑色花体曲线在鼠标位置相接处会显示拐角。",
+      },
       "photocraft-check-fringes": {
         task: "找出抠图边缘的光晕",
         workflow:
@@ -704,6 +712,7 @@ const zhCN = {
       "texturecraft-budget-maps": "贴图内存预算",
       "photocraft-keep-the-warp": "保持弯曲",
       "photocraft-check-fringes": "检查杂边",
+      "photocraft-smooth-brush": "平滑画笔",
       "posthog-rotate-dashboards": "轮播仪表盘",
       "opendesign-comments": "设计反馈",
       "opendesign-check-tap-targets": "检查点按区域",
@@ -836,6 +845,7 @@ const zhCN = {
       "photocraft-keep-the-warp": "在替换弯曲的智能对象图片时保持弯曲。",
       "photocraft-check-fringes":
         "找出抠图周围的亮边或暗边，并在 Select and Mask 中逐一跳转。",
+      "photocraft-smooth-brush": "让快速画笔笔触更圆润，折角更少。",
       "posthog-rotate-dashboards":
         "选择在共享屏幕上轮播哪些仪表板，以及多久切换一次。",
       "opendesign-comments": "在评论中提及 @Claude，无需离开设计即可获得反馈。",

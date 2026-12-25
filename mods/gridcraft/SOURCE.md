@@ -20,6 +20,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   - `002-hidden-unsaved-workbook-notice.patch`
   - `003-web-save-clear-dirty-and-title.patch`
   - `004-warn-before-saving-without-macros.patch`
+  - `005-report-unsaved-macro-drafts.patch`
 
 ## What `001-total-row-refuse-occupied.patch` changes
 
@@ -127,3 +128,11 @@ workbook is still unsaved."`). Outcomes only apply when their request ID
   not trigger the warning.
 - Cancel leaves edits unsaved and opens no file picker. Continue uses the
   existing save flow for this copy only. The original workbook stays intact.
+
+## What `005-report-unsaved-macro-drafts.patch` changes
+
+- `window.list` reports an unsaved macro draft as an edit in every window of
+  the workbook that owns it, including hidden windows. Desktop can then ask
+  before quitting even when another workbook is in front.
+- Discarding the draft clears its warning. Applying it leaves the workbook
+  marked as edited until the workbook is saved.

@@ -371,6 +371,10 @@
         {
           "file": "004-warn-before-saving-without-macros.patch",
           "digest": "c381f107f6cc18211ed34ae445269603ac81c37b4ecaef628e5d84b6e511dc75"
+        },
+        {
+          "file": "005-report-unsaved-macro-drafts.patch",
+          "digest": "26f4038bf817dbdf12847e6823893c200bb815f12af8e8c5dc5856a73cfa8195"
         }
       ]
     },
@@ -403,7 +407,7 @@
       "recipe": [
         {
           "file": "001-web-build.patch",
-          "digest": "d75d188dc9b0826d61c700256dc95fa0f94f5703d436d007aa8362ab90b487f2"
+          "digest": "7964da447c13d869d75cce217ab0f7774f02fb376f265b30e4cb312144c7189d"
         }
       ]
     },
@@ -3153,6 +3157,22 @@
         "manifest": "41927a0913ef5d88a6b7ebdbea086c5136860a311e36aa3bea60f027105a5ef0",
         "patch": "e0e849e365e67882613b121b72f3b0d67779252ea57936e66f7f3c3ac6998440",
         "identity": "e0e849e365e67882613b121b72f3b0d67779252ea57936e66f7f3c3ac6998440"
+      }
+    },
+    {
+      "id": "photocraft-smooth-brush",
+      "app": "photocraft",
+      "title": "Smooth brush",
+      "summary": "Make fast brush strokes rounder, less jagged.",
+      "url": "https://www.agent-native.com/apps/mods/photocraft-smooth-brush/",
+      "status": "source",
+      "source": {
+        "id": "photocraft-smooth-brush",
+        "version": 1,
+        "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
+        "manifest": "92576825ba9048b89d6b9a4e7e4561370e35f64f2ed553c97bb1965f68a053f5",
+        "patch": "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb",
+        "identity": "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb"
       }
     },
     {

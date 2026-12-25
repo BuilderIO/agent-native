@@ -47,6 +47,12 @@ export const designcraft: AppGuide = {
       alt: "DesignCraft with a magazine page called Ripe at last. The pointer drags a painting of fruit from the left of the page to the right and back, and the columns of text move around it.",
       caption: "This is DesignCraft 0.22.0 on the web.",
     }),
+    {
+      src: "/store-preview/guides/indesign/designcraft-styles.webp",
+      width: 1440,
+      height: 900,
+      alt: "DesignCraft 0.22.0 showing a two-column field-notes layout with the Paragraph Styles panel open beside the page",
+    },
   ],
   headline: "How does DesignCraft feel next to InDesign?",
   body: "**How you hand off the layout matters.** If a colleague needs to edit it in InDesign, send an IDML copy and a PDF so they can check the layout.",
@@ -76,7 +82,7 @@ export const designcraft: AppGuide = {
   ],
   credits: [
     {
-      text: "Pictures: This is DesignCraft 0.22.0 on the web.",
+      text: "Pictures: DesignCraft 0.22.0 on the web, including our own layout with Paragraph Styles open.",
     },
   ],
   original: "indesign",

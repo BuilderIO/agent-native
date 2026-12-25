@@ -262,6 +262,14 @@ const enUS = {
         beforeAlt:
           "Without the mod, the replacement nebula on the Sheet layer is flat.",
       },
+      "photocraft-smooth-brush": {
+        task: "Draw quick curves with fewer visible corners",
+        workflow:
+          "Pick a small hard brush and set Smoothing to 10%. Draw a quick loop on the photo: the curve comes out rounder, with fewer visible corners where the mouse points join. Draw a sharp corner or a Shift-click line to check the straight parts: straight segments stay straight, and a sharp corner may be slightly rounder than without the mod. Then undo the stroke. The curve also applies when Smoothing is at 0%. Pencil lines are not curved. With Spacing off or Build-up on, PhotoCraft uses its usual brush strokes.",
+        alt: "In PhotoCraft, a black cursive flourish drawn quickly with a small brush across the sky of the Montara lighthouse photo. With Smooth brush the curve comes out rounder.",
+        beforeAlt:
+          "In PhotoCraft without Smooth brush, the same black flourish shows corners where the mouse points join.",
+      },
       "photocraft-check-fringes": {
         task: "Find halo fringes around a cutout",
         workflow:
@@ -764,6 +772,7 @@ const enUS = {
       "texturecraft-budget-maps": "Budget maps",
       "photocraft-keep-the-warp": "Keep the warp",
       "photocraft-check-fringes": "Check fringes",
+      "photocraft-smooth-brush": "Smooth brush",
       "posthog-rotate-dashboards": "Rotate dashboards",
       "opendesign-comments": "Design feedback",
       "opendesign-check-tap-targets": "Check tap targets",
@@ -916,6 +925,8 @@ const enUS = {
         "Keep the bend when swapping pictures in a warped smart object.",
       "photocraft-check-fringes":
         "Find light or dark halos around a cutout and jump to each one in Select and Mask.",
+      "photocraft-smooth-brush":
+        "Make fast brush strokes rounder, less jagged.",
       "posthog-rotate-dashboards":
         "Choose which dashboards to cycle through on a shared screen and how often to switch.",
       "opendesign-comments":

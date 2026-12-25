@@ -252,6 +252,14 @@ const jaJP = {
         alt: "Sheet — PhotoCraft で、ゆがんだスマートオブジェクトの「コンテンツを置き換え」後も、緑と金の星雲が同じ波に沿います。",
         beforeAlt: "Mod なしでは、Sheet レイヤーの新しい星雲は平らになります。",
       },
+      "photocraft-smooth-brush": {
+        task: "目立つ角の少ない素早い曲線を描く",
+        workflow:
+          "小さなハードブラシを選んでスムージングを 10% に設定します。写真の上で素早くループを描きます。曲線がより滑らかになり、角が目立ちにくくなります。まっすぐな部分を確認するには、鋭い角や Shift クリックのラインを描きます。まっすぐな区間はまっすぐなままになり、鋭い角は Mod なしより少し丸くなることがあります。その後ストロークを取り消します。スムージングが 0% でもカーブは適用されます。鉛筆のラインはカーブしません。「間隔」がオフ、または「ビルドアップ」がオンの場合は、PhotoCraft 本来のブラシの動作に戻ります。",
+        alt: "PhotoCraft で、小さなブラシでモンタラ灯台の写真の空に素早く描いた黒い筆記体風のカーブです。Smooth brush では曲線がより滑らかになります。",
+        beforeAlt:
+          "Smooth brush のない PhotoCraft では、同じ黒いカーブがマウス位置のつながる部分に角を示します。",
+      },
       "photocraft-check-fringes": {
         task: "切り抜きの縁に出たハローを見つける",
         workflow:
@@ -754,6 +762,7 @@ const jaJP = {
       "texturecraft-budget-maps": "マップメモリ見積り",
       "photocraft-keep-the-warp": "ゆがみを保持",
       "photocraft-check-fringes": "フリンジを確認",
+      "photocraft-smooth-brush": "スムーズブラシ",
       "posthog-rotate-dashboards": "ダッシュボードを自動切り替え",
       "opendesign-comments": "デザインフィードバック",
       "opendesign-check-tap-targets": "タップ領域を確認",
@@ -906,6 +915,8 @@ const jaJP = {
         "ゆがんだスマートオブジェクトで画像を置き換えても曲がりを保持します。",
       "photocraft-check-fringes":
         "切り抜きの周りの明るいフチや暗いフチを見つけ、Select and Maskで1つずつ移動できます。",
+      "photocraft-smooth-brush":
+        "速いブラシストロークをより丸く、ギザギザを減らします。",
       "posthog-rotate-dashboards":
         "共有画面で順に表示するダッシュボードと、切り替える間隔を選べます。",
       "opendesign-comments":

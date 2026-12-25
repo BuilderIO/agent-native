@@ -300,15 +300,17 @@ describe("docs agent web generation", () => {
     for (const locale of DOCS_LOCALES) {
       const guides = storeMessages[locale].store.modGuides;
       expect(Object.keys(guides).sort()).toEqual([...ids].sort());
-      // oracle-change: Both comparisons await verification in released Desktop.
+      // oracle-change: These comparisons await verification in released Desktop.
       const {
         "svgedit-merge-shades": shades,
         "photocraft-keep-the-warp": warp,
+        "photocraft-smooth-brush": brush,
         ...published
       } = guides;
       for (const [id, guide] of Object.entries({
         "svgedit-merge-shades": shades,
         "photocraft-keep-the-warp": warp,
+        "photocraft-smooth-brush": brush,
       })) {
         expect(guide.workflow).toBeTruthy();
         const path = sitePathForLocale("/apps/mods/" + id + "/", locale);

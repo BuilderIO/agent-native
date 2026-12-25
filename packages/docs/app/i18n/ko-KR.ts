@@ -250,6 +250,14 @@ const koKR = {
         beforeAlt:
           "모드가 없으면 Sheet 레이어의 새 성운이 평평하게 표시됩니다.",
       },
+      "photocraft-smooth-brush": {
+        task: "눈에 보이는 모서리가 적은 빠른 곡선 그리기",
+        workflow:
+          "작은 하드 브러시를 선택하고 스무딩을 10%로 설정하세요. 사진 위에 빠른 루프를 그리면 곡선이 더 둥글어지고 각진 부분이 줄어듭니다. 직선 부분을 확인하려면 날카로운 모서리나 Shift 클릭 직선을 그려보세요. 직선 구간은 직선으로 유지되고, 날카로운 모서리는 Mod가 없을 때보다 약간 더 둥글어질 수 있습니다. 그런 다음 스트로크를 실행 취소하세요. 스무딩이 0%여도 곡선은 적용됩니다. 연필 선은 곡선으로 그려지지 않습니다. 간격을 끄거나 누적을 켜면 PhotoCraft의 기본 브러시 획이 적용됩니다.",
+        alt: "PhotoCraft에서 작은 브러시로 몬타라 등대 사진의 하늘에 빠르게 그린 검은 필기체 장식 곡선입니다. Smooth brush를 사용하면 곡선이 더 둥글어집니다.",
+        beforeAlt:
+          "Smooth brush가 없는 PhotoCraft에서는 같은 검은 장식 곡선이 마우스 위치가 이어지는 지점에 모서리를 보입니다.",
+      },
       "photocraft-check-fringes": {
         task: "누끼 가장자리의 헤일로 찾기",
         workflow:
@@ -750,6 +758,7 @@ const koKR = {
       "texturecraft-budget-maps": "맵 메모리 예산",
       "photocraft-keep-the-warp": "휨 유지",
       "photocraft-check-fringes": "프린지 확인",
+      "photocraft-smooth-brush": "부드러운 브러시",
       "posthog-rotate-dashboards": "대시보드 순환 표시",
       "opendesign-comments": "디자인 피드백",
       "opendesign-check-tap-targets": "터치 영역 확인",
@@ -902,6 +911,8 @@ const koKR = {
         "휘어진 스마트 오브젝트에서 사진을 바꿔도 휘어짐을 유지합니다.",
       "photocraft-check-fringes":
         "오려낸 이미지 주변의 밝거나 어두운 테두리를 찾고 Select and Mask에서 하나씩 이동하세요.",
+      "photocraft-smooth-brush":
+        "빠른 브러시 스트로크를 더 둥글게, 울퉁불퉁함을 줄이세요.",
       "posthog-rotate-dashboards":
         "공유 화면에서 번갈아 보여줄 대시보드와 전환 간격을 선택하세요.",
       "opendesign-comments":

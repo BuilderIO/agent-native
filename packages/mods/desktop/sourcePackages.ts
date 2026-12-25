@@ -80,6 +80,7 @@ import photocraftHistory from "../../../mods/photocraft/photocraft-history/mod.j
 import photocraftKeepTheWarp from "../../../mods/photocraft/photocraft-keep-the-warp/mod.json" with { type: "json" };
 import photocraftLayerNames from "../../../mods/photocraft/photocraft-layer-names/mod.json" with { type: "json" };
 import photocraftSeparateTexture from "../../../mods/photocraft/photocraft-separate-texture/mod.json" with { type: "json" };
+import photocraftSmoothBrush from "../../../mods/photocraft/photocraft-smooth-brush/mod.json" with { type: "json" };
 import pireelCorrect from "../../../mods/pireel/pireel-correct-all/mod.json" with { type: "json" };
 import pireelImport from "../../../mods/pireel/pireel-import-captions/mod.json" with { type: "json" };
 import posthogPinBaseline from "../../../mods/posthog/posthog-pin-baseline/mod.json" with { type: "json" };
@@ -420,6 +421,10 @@ export const sourcePackages = {
   "photocraft-keep-the-warp": {
     manifest: photocraftKeepTheWarp,
     patchId: "e0e849e365e67882613b121b72f3b0d67779252ea57936e66f7f3c3ac6998440",
+  },
+  "photocraft-smooth-brush": {
+    manifest: photocraftSmoothBrush,
+    patchId: "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb",
   },
   "pdfcraft-agent-mentions": {
     manifest: pdfcraftAgentMentions,

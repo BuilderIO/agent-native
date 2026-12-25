@@ -127,6 +127,12 @@ export const figmaAlternatives: AlternativesGuide = {
             license: "https://creativecommons.org/publicdomain/zero/1.0/",
           },
         },
+        {
+          src: img + "figcraft-dev.webp",
+          width: 1440,
+          height: 900,
+          alt: "FigCraft 0.20.0 in developer view with a Trail Pass Card component, a 28 px spacing guide on the canvas, and Layout sizes, Fills and CSS code in the right panel",
+        },
       ],
       review: {
         intro:
@@ -187,7 +193,7 @@ export const figmaAlternatives: AlternativesGuide = {
         "OpenPencil is a free design app that **works in Figma’s own file format**, so there’s nothing to convert.",
       slides: [
         {
-          src: img + "mountain-weather-openpencil.webp",
+          src: img + "mountain-weather-openpencil.webp?v=695a910b36",
           width: 2880,
           height: 1800,
           alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
@@ -336,6 +342,9 @@ export const figmaAlternatives: AlternativesGuide = {
     },
     {
       text: "FigCraft Mountain Weather picture: This is our own build with mods in it, not an untouched download.",
+    },
+    {
+      text: "FigCraft developer-view picture: FigCraft 0.20.0, developer view with spacing guides and CSS code on our own card design.",
     },
   ],
 };

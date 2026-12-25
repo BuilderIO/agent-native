@@ -260,6 +260,14 @@ const deDE = {
         alt: "Sheet — In PhotoCraft folgt ein grün-goldener Nebel nach Inhalte ersetzen bei einem gekrümmten Smart-Objekt derselben Welle.",
         beforeAlt: "Ohne Mod ist der neue Nebel auf der Ebene „Sheet“ flach.",
       },
+      "photocraft-smooth-brush": {
+        task: "Schnelle Kurven mit weniger sichtbaren Ecken zeichnen",
+        workflow:
+          "Nimm einen kleinen harten Pinsel und stelle Glätten auf 10 %. Zeichne eine schnelle Schleife auf dem Foto: Die Kurve wird runder und zeigt weniger Ecken. Zeichne eine scharfe Ecke oder eine Linie mit Umschalt-Klick, um die geraden Teile zu prüfen: Gerade Abschnitte bleiben gerade, und eine scharfe Ecke kann etwas runder sein als ohne die Mod. Mache den Strich dann rückgängig. Die Kurve gilt auch, wenn Glätten auf 0 % steht. Bleistiftlinien werden nicht gekrümmt. Wenn du den Abstand ausschaltest oder den Farbaufbau einschaltest, malt PhotoCraft wie gewohnt.",
+        alt: "In PhotoCraft ein schwarzer, kursiver Schwung, der schnell mit einem kleinen Pinsel über den Himmel des Montara-Leuchtturmfotos gezeichnet wurde. Mit Smooth brush wird die Kurve runder.",
+        beforeAlt:
+          "In PhotoCraft ohne Smooth brush zeigt derselbe schwarze Schwung Ecken an den Verbindungsstellen der Mauspositionen.",
+      },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
         workflow:
@@ -763,6 +771,7 @@ const deDE = {
       "texturecraft-budget-maps": "Map-Budget",
       "photocraft-keep-the-warp": "Die Krümmung behalten",
       "photocraft-check-fringes": "Randsäume prüfen",
+      "photocraft-smooth-brush": "Glatter Pinsel",
       "posthog-rotate-dashboards": "Dashboards rotieren",
       "opendesign-comments": "Design-Feedback",
       "opendesign-check-tap-targets": "Tippflächen prüfen",
@@ -918,6 +927,8 @@ const deDE = {
         "Die Biegung beim Austauschen von Bildern in einem gekrümmten Smart-Objekt behalten.",
       "photocraft-check-fringes":
         "Finde helle oder dunkle Säume um einen Freisteller und springe in Select and Mask zu jedem.",
+      "photocraft-smooth-brush":
+        "Macht schnelle Pinselstriche runder und weniger gezackt.",
       "posthog-rotate-dashboards":
         "Wähle, welche Dashboards auf einem gemeinsamen Bildschirm wechseln und wie oft.",
       "opendesign-comments":

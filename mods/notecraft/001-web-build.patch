@@ -4657,3 +4657,16 @@ index 44dfaef..30cdfd2 100644
              });
          }
      }
+diff --git a/crates/store/src/search.rs b/crates/store/src/search.rs
+index d903ff3..295111a 100644
+--- a/crates/store/src/search.rs
++++ b/crates/store/src/search.rs
+@@ -274,4 +274,8 @@ struct Stamp(Vec<(std::ffi::OsString, u64, std::time::SystemTime)>);
+ /// future, or too recent to tell a second change from the first.
+ fn stamp_of(dir: &Path) -> Option<Stamp> {
++    // Browser files have no reliable modification times. Read the current text on every search.
++    if cfg!(target_arch = "wasm32") {
++        return None;
++    }
+     let now = std::time::SystemTime::now();
+     let mut files = Vec::new();
