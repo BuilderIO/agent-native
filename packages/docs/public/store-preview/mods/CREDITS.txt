@@ -591,12 +591,12 @@ univer-unpivot-columns-result-800.webp
 graphviz-trace-branch.mp4
 graphviz-trace-branch-result.webp
 graphviz-trace-branch-result-800.webp
-  Recorded in Graphviz Online 2026.12.18 (MIT), Agent-Native web edition, with our Trace branch mod, using the built-in Graphviz cluster sample (EPL-1.0). We trimmed pauses and added the pointer.
+  Recorded in Graphviz Online 2026.12.18 (BSD 3-Clause), Agent-Native web edition, with our Trace branch mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.
 
 graphviz-shortest-route.mp4
 graphviz-shortest-route-result.webp
 graphviz-shortest-route-result-800.webp
-  Recorded in Graphviz Online 2026.12.18 (MIT), Agent-Native web edition, with our Shortest route mod, using the built-in Graphviz cluster sample (EPL-1.0). We trimmed pauses and added the pointer.
+  Recorded in Graphviz Online 2026.12.18 (BSD 3-Clause), Agent-Native web edition, with our Shortest route mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.
 
 openslide-speaker-notes.mp4
 openslide-speaker-notes-result.webp

@@ -1712,7 +1712,7 @@ for (const file of [
     maker: "Graphviz Online 2026.12.18",
     href: "https://github.com/dreampuf/GraphvizOnline",
     suffix:
-      " (MIT), Agent-Native web edition, with our Trace branch mod, using the built-in Graphviz cluster sample (EPL-1.0). We trimmed pauses and added the pointer.",
+      " (BSD 3-Clause), Agent-Native web edition, with our Trace branch mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.",
   });
 }
 for (const file of [
@@ -1724,7 +1724,7 @@ for (const file of [
     maker: "Graphviz Online 2026.12.18",
     href: "https://github.com/dreampuf/GraphvizOnline",
     suffix:
-      " (MIT), Agent-Native web edition, with our Shortest route mod, using the built-in Graphviz cluster sample (EPL-1.0). We trimmed pauses and added the pointer.",
+      " (BSD 3-Clause), Agent-Native web edition, with our Shortest route mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.",
   });
 }
 for (const file of [
