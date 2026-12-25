@@ -22,6 +22,7 @@ import {
   rankingFields,
   rankingNote,
   unrankedNote,
+  fitScore,
   type RankedApp,
   type Weights,
 } from "./store-scoring";
@@ -53,12 +54,44 @@ const text = {
   compared: "Compared with ",
   months:
     "Development is the share of recent months with a release. Each app’s page shows its months.",
+  overall: "{{n}} overall",
+  tested: "{{n}}% tested",
+  testedMeans:
+    "“Tested” is how much of an app we’ve graded: Features is 40%, Compatibility 20%, Performance 20%, Development 10% and User feedback 10%. It doesn’t change the score.",
+  empty: "No apps match these filters.",
+  clear: "Clear filters",
   open: "See its grades",
   all: "All grades",
   files:
     "Some file grades come from small samples. Select a grade to see which files we used.",
 };
 const development = "Development";
+/** How much each grade says about how thoroughly we tested an app. Only for display, never for a score. */
+const testedWeights: Record<string, number> = {
+  Features: 40,
+  Compatibility: 20,
+  Performance: 20,
+  Development: 10,
+  "User feedback": 10,
+};
+/** The one original whose apps bring no files or setup along, so Compatibility can’t be missing. */
+const nothingToBring = "tinypng";
+/** The share of an app’s grades we have, from 0 to 100. A Development grade that’s too new to count is missing. */
+export function testedShare({
+  slug,
+  values,
+  early,
+}: Pick<ReturnType<typeof fitScore>, "slug" | "values" | "early">) {
+  let all = 0;
+  let have = 0;
+  benchmarkFields.forEach((field, i) => {
+    const weight = testedWeights[field] ?? 0;
+    if (field === "Compatibility" && slug === nothingToBring) return;
+    all += weight;
+    if (values[i] != null && !(early && field === development)) have += weight;
+  });
+  return (have * 100) / all;
+}
 /** How many apps the chart has room for. */
 const charted = 12;
 /** The grades that count come first, then the ones beside them. */
@@ -110,10 +143,16 @@ function redistribute(weights: Weights, index: number, next: number): Weights {
 export { display };
 export function Ranking({
   rows,
+  everyone,
+  onClear,
   notes,
   children,
 }: {
   rows: RankedApp[];
+  /** All ranked apps, when `rows` is only some of them. */
+  everyone?: RankedApp[] | undefined;
+  /** Shows every app again. */
+  onClear?: (() => void) | undefined;
   /** Why some other apps aren’t here. */
   notes: string[];
   children: React.ReactNode;
@@ -128,12 +167,17 @@ export function Ranking({
     return { ...row, icon, href: benchmarkHref(row, path) };
   };
   const ranked = result.ranked.map(listed);
-  const fields = rankingFields(result);
+  const whole = everyone && rankApps(everyone, weights);
+  const places =
+    whole && new Map(whole.ranked.map(({ id, rank }) => [id, rank] as const));
+  // A filter keeps the columns of the whole list.
+  const fields = rankingFields(whole ?? result);
   const columns = everyColumn.filter(({ field }) => fields.includes(field));
   const about = [
     columns.length > 0 && ranked.length > 0
       ? text.months + " " + notCountedText(columns.map(({ field }) => field))
       : "",
+    ranked.length > 0 ? text.testedMeans : "",
     ranked.some(({ compatibility }) => compatibility?.note)
       ? text.files + " " + missingFileNote
       : "",
@@ -167,7 +211,26 @@ export function Ranking({
             </h2>
             {children}
           </div>
-          {note && (
+          {everyone && (
+            <p
+              role="status"
+              className={ranked.length ? "sr-only" : "mt-6 mb-0"}
+            >
+              {ranked.length
+                ? ranked.length + (ranked.length === 1 ? " app" : " apps")
+                : text.empty}
+            </p>
+          )}
+          {!ranked.length && onClear && (
+            <button
+              type="button"
+              className="mt-2 cursor-pointer py-2 text-sm font-medium underline! underline-offset-4"
+              onClick={onClear}
+            >
+              {text.clear}
+            </button>
+          )}
+          {note && ranked.length > 0 && (
             <p className={"mt-4 mb-0 max-w-[74ch] leading-relaxed " + muted}>
               {note}
             </p>
@@ -315,7 +378,11 @@ export function Ranking({
           <tbody>
             {ranked.map((item) => (
               <Fragment key={item.id}>
-                <Row columns={columns} item={item} />
+                <Row
+                  columns={columns}
+                  item={item}
+                  overall={places?.get(item.id)}
+                />
                 <NarrowGrades columns={columns} item={item} />
               </Fragment>
             ))}
@@ -476,14 +543,28 @@ function NarrowGrades({
 /** The whole row opens the app’s page. An unfinished score says why first. */
 function Row({
   item: r,
+  overall,
   columns,
 }: {
   item: Listed;
+  /** Its place among all apps, in a filtered list. */
+  overall?: number | null | undefined;
   columns: typeof everyColumn;
 }) {
   return (
     <tr className="group relative hover:bg-black/5">
-      <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
+      <td className={box + " pe-3 " + muted}>
+        {overall == null ? (
+          (r.rank ?? "—")
+        ) : (
+          <span className="flex items-baseline gap-2 whitespace-nowrap">
+            <span className="text-[var(--b-text-primary)]">{r.rank}</span>{" "}
+            <span className="text-xs">
+              {text.overall.replace("{{n}}", "#" + overall)}
+            </span>
+          </span>
+        )}
+      </td>
       <th scope="row" className={box + " text-start font-medium"}>
         <a
           href={r.href}
@@ -525,6 +606,9 @@ function Row({
             <Grade value={r.score} />
           </GradeLink>
         )}
+        <span className={"block " + fine}>
+          {text.tested.replace("{{n}}", String(Math.round(testedShare(r))))}
+        </span>
       </td>
       {columns.map((column) => {
         const { field } = column;

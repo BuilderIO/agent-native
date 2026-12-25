@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
@@ -11,7 +11,7 @@ import { alternativesGuide } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
-import { Ranking } from "./store-benchmark-ranking";
+import { Ranking, testedShare } from "./store-benchmark-ranking";
 import { StoreBenchmarks } from "./store-benchmarks";
 import { countedReports } from "./store-community-data";
 import { development } from "./store-development";
@@ -417,11 +417,16 @@ function ranking(view: ReturnType<typeof show>) {
         const score = cells.at(1);
         if (!rank || !score) throw new Error("A ranking row has too few cells");
         return {
-          rank: rank.textContent,
+          // oracle-change: A filtered list shows the overall place beside it.
+          rank:
+            rank.querySelector("span span")?.textContent ?? rank.textContent,
+          place: rank.querySelector("span span + span")?.textContent,
           app: row.querySelector("th a img + span > span")?.textContent ?? "",
           score:
+            // oracle-change: Below the score is how much of the app we tested.
             score.querySelector("a")?.lastElementChild?.parentElement
-              ?.textContent ?? score.textContent,
+              ?.textContent ?? score.firstElementChild?.textContent,
+          tested: score.lastElementChild?.textContent,
         };
       })
   );
@@ -465,6 +470,127 @@ it("filters the ranking and the chart, and links to the methodology", () => {
   }
   // Every app is under exactly one tab.
   expect(seen.sort()).toEqual(all.sort());
+});
+
+/** Shows the address too, and can go back. */
+function Address() {
+  const { search } = useLocation();
+  const navigate = useNavigate();
+  return (
+    <button type="button" onClick={() => void navigate(-1)}>
+      {"Address" + search}
+    </button>
+  );
+}
+const showAt = (address: string) =>
+  render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[address]}>
+        <StoreBenchmarks rows={benchmarkRows()} />
+        <Address />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+
+it("keeps the filters in the address, and goes back through them", () => {
+  const view = showAt("/oss-benchmarks/?ref=mail");
+  const address = () => view.getByRole("button", { name: /^Address/ });
+  const all = ranking(view);
+  expect(all.map(({ place }) => place)).not.toContain("#1 overall");
+  expect(view.queryByRole("combobox")).toBeNull();
+  fireEvent.click(view.getByRole("button", { name: "Creative" }));
+  fireEvent.change(view.getByRole("combobox", { name: "Original app" }), {
+    target: { value: "photoshop" },
+  });
+  expect(address().textContent).toBe(
+    "Address?ref=mail&category=creative&original=photoshop",
+  );
+  expect(
+    view
+      .getByRole("link", {
+        name: "Compare the free Adobe Photoshop alternatives",
+      })
+      .getAttribute("href"),
+  ).toBe("/apps/alternatives/photoshop/");
+  const rows = ranking(view);
+  expect(rows.map(({ app }) => app)).toContain("PhotoCraft");
+  // Each app keeps the place, score and order it has among all apps.
+  expect(rows.map(({ app, score }) => [app, score])).toEqual(
+    all
+      .filter(({ app }) => rows.some((row) => row.app === app))
+      .map(({ app, score }) => [app, score]),
+  );
+  for (const { app, place } of rows)
+    expect(place).toBe(
+      "#" + all.find((row) => row.app === app)?.rank + " overall",
+    );
+  fireEvent.click(address());
+  expect(address().textContent).toBe("Address?ref=mail&category=creative");
+  fireEvent.click(view.getByRole("switch", { name: "At least 80% tested" }));
+  expect(address().textContent).toBe(
+    "Address?ref=mail&category=creative&tested=80",
+  );
+  fireEvent.click(address());
+  fireEvent.click(address());
+  expect(ranking(view)).toEqual(all);
+});
+
+it("opens a filtered address, and offers a way out when nothing matches", () => {
+  const view = showAt("/oss-benchmarks/?category=editors&tested=80");
+  expect(
+    view
+      .getByRole("switch", { name: "At least 80% tested" })
+      .getAttribute("aria-checked"),
+  ).toBe("true");
+  expect(ranking(view).map(({ app }) => app)).toEqual(
+    expect.arrayContaining(["OpenCode", "Zed"]),
+  );
+  for (const { tested } of ranking(view))
+    expect(parseInt(tested ?? "")).toBeGreaterThanOrEqual(80);
+  cleanup();
+  // An original from another category doesn’t filter anything.
+  const other = showAt("/oss-benchmarks/?category=office&original=photoshop");
+  expect(ranking(other).map(({ app }) => app)).toContain("GridCraft");
+  cleanup();
+  const none = showAt(
+    "/oss-benchmarks/?category=creative&original=photoshop&tested=80",
+  );
+  expect(none.getByRole("status").textContent).toBe(
+    "No apps match these filters.",
+  );
+  expect(none.queryByRole("table")).toBeNull();
+  fireEvent.click(none.getByRole("button", { name: "Clear filters" }));
+  expect(ranking(none).length).toBeGreaterThan(12);
+  expect(none.getByRole("button", { name: /^Address/ }).textContent).toBe(
+    "Address",
+  );
+});
+
+it("says how much of each app is tested, without touching its score", () => {
+  const share = (
+    values: (number | null)[],
+    slug = "photoshop",
+    early = false,
+  ) => testedShare({ values, slug, early });
+  expect(share([90, 100, 80, 100, 60])).toBe(100);
+  // An untested file grade is a gap, also where the score leaves it out.
+  expect(share([90, null, 80, 100, 60], "claude-code")).toBe(80);
+  expect(share([90, null, 80, 100, 60], "tinypng")).toBe(100);
+  expect(share([90, null, null, 100, null], "tinypng")).toBe(62.5);
+  // A grade of 0 is still a result, and a new app’s Development isn’t.
+  expect(share([0, 0, null, 100, null], "excel", true)).toBe(60);
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const tested = new Map(
+    ranking(view).map(({ app, tested }) => [app, tested] as const),
+  );
+  for (const [app, expected] of [
+    ["OpenCode", 80],
+    ["Zed", 80],
+    ["DBeaver", 80],
+    ["T3 Code", 60],
+    ["Zettlr", 50],
+  ] as const)
+    expect([app, tested.get(app)]).toEqual([app, expected + "% tested"]);
 });
 
 it("ranks every open source app once, with unfinished scores marked", () => {
@@ -665,7 +791,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       .map((slider) => Math.round((slider as HTMLInputElement).valueAsNumber));
   const find = (app: string) =>
     ranking(view).find((entry) => entry.app === app);
-  const value = (app: string) => Number(find(app)?.score.slice(1));
+  const value = (app: string) => Number(find(app)?.score?.slice(1));
   const slide = (name: string) =>
     fireEvent.change(view.getByRole("slider", { name }), {
       target: { value: "100" },
@@ -699,7 +825,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
   // oracle-change: Brave isn’t listed now, so PostHog stands in for it.
   for (const app of ["FigCraft", "VectorCraft", "PostHog"])
-    expect(find(app)).toEqual({ rank: "—", app, score: "No score" });
+    expect(find(app)).toMatchObject({ rank: "—", app, score: "No score" });
   // oracle-change: Compatibility alone ranks GridCraft by its Excel result.
   expect(value("GridCraft")).toBeCloseTo(30, 0);
   const ranks = ranking(view).map(({ rank }) => rank);

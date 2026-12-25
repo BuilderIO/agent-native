@@ -1,13 +1,19 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 
 import choices from "../../../scripts/store-evidence/ranking.json";
+import { Toggle } from "../website-redesign/ds/toggle";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { alternatives, alternativesPath } from "./store-alternatives-data";
-import { Ranking, type RankingRows } from "./store-benchmark-ranking";
+import {
+  Ranking,
+  testedShare,
+  type RankingRows,
+} from "./store-benchmark-ranking";
 import { guideScore } from "./store-file-results";
 import { StoreDisclaimer } from "./store-parts";
+import { rankApps } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
 type CategoryId = "all" | "creative" | "editors" | "office" | "data";
 const copy = {
@@ -19,6 +25,10 @@ const copy = {
   guides: "All comparison guides",
   methods: "Test files and scoring criteria",
   filterCategoryGroup: "Filter benchmarks by category",
+  original: "Original app",
+  anyOriginal: "All",
+  compare: "Compare the free {{name}} alternatives",
+  tested: "At least 80% tested",
   catAll: "All",
   catCreative: "Creative",
   catEditors: "Coding tools",
@@ -33,6 +43,11 @@ const categoryOptions: { id: CategoryId; textKey: keyof typeof copy }[] = [
   { id: "data", textKey: "catData" },
 ];
 
+const wellTested = 80;
+/** The filters in the address, in the order they narrow the list. */
+const filterNames = ["category", "original", "tested"] as const;
+type Filters = Partial<Record<(typeof filterNames)[number], string>>;
+
 const guides = [...alternatives].sort((a, b) =>
   a.name.localeCompare(b.name, "en"),
 );
@@ -42,13 +57,56 @@ const pillBase =
 
 export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
   const path = useStorePath();
-  const [category, setCategory] = useState<CategoryId>("all");
-  const ranked = rows
-    .filter((r) => category === "all" || category === r.category)
-    .map(guideScore);
-  const notes = choices.notRanked
-    .filter((app) => category === "all" || category === app.category)
-    .map(({ why }) => why);
+  const [params, setParams] = useSearchParams();
+  // The server sends one page for every address, so the filters start after it loads.
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => setLoaded(true), []);
+  const chosen = (name: (typeof filterNames)[number]) =>
+    loaded ? params.get(name) : null;
+  const setFilters = (filters: Filters) =>
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        for (const name of filterNames) {
+          if (!(name in filters)) continue;
+          const value = filters[name];
+          if (value) next.set(name, value);
+          else next.delete(name);
+        }
+        return next;
+      },
+      { preventScrollReset: true },
+    );
+  const category =
+    categoryOptions.find(({ id }) => id === chosen("category"))?.id ?? "all";
+  const everyone = rows.map(guideScore);
+  const inCategory = everyone.filter(
+    (app) => category === "all" || category === app.category,
+  );
+  const originals =
+    category === "all"
+      ? []
+      : [
+          ...new Map(
+            rankApps(inCategory).ranked.map(({ slug, original }) => [
+              slug,
+              original,
+            ]),
+          ),
+        ].sort(([, a], [, b]) => a.localeCompare(b, "en"));
+  const original = originals.find(([slug]) => slug === chosen("original"));
+  const tested = chosen("tested") === String(wellTested);
+  const ranked = inCategory.filter(
+    (app) =>
+      (!original || app.slug === original[0]) &&
+      (!tested || testedShare(app) >= wellTested),
+  );
+  const filtered = category !== "all" || tested;
+  const notes = original
+    ? []
+    : choices.notRanked
+        .filter((app) => category === "all" || category === app.category)
+        .map(({ why }) => why);
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -67,7 +125,14 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
               {copy.intro}
             </p>
           </header>
-          <Ranking rows={ranked} notes={notes}>
+          <Ranking
+            rows={ranked}
+            everyone={filtered ? everyone : undefined}
+            onClear={() =>
+              setFilters({ category: "", original: "", tested: "" })
+            }
+            notes={notes}
+          >
             <div
               role="group"
               aria-label={copy.filterCategoryGroup}
@@ -78,12 +143,56 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
                   type="button"
                   key={opt.id}
                   aria-pressed={category === opt.id}
-                  onClick={() => setCategory(opt.id)}
+                  onClick={() =>
+                    setFilters({
+                      category: opt.id === "all" ? "" : opt.id,
+                      original: "",
+                    })
+                  }
                   className={pillBase}
                 >
                   {copy[opt.textKey]}
                 </button>
               ))}
+            </div>
+            <div className="flex w-full flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+              {originals.length > 0 && (
+                <label className="flex items-center gap-2 max-sm:w-full">
+                  {copy.original}
+                  <select
+                    value={original?.[0] ?? ""}
+                    onChange={(event) =>
+                      setFilters({ original: event.currentTarget.value })
+                    }
+                    className="min-w-0 rounded-full border border-solid border-[var(--b-border-default)] bg-[var(--b-bg-raised)] px-3 py-2 text-sm text-[var(--b-text-primary)] max-sm:min-h-11 max-sm:flex-1"
+                  >
+                    <option value="">{copy.anyOriginal}</option>
+                    {originals.map(([slug, name]) => (
+                      <option key={slug} value={slug}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {original && (
+                <Link
+                  to={path(alternativesPath + original[0] + "/")}
+                  className="underline! underline-offset-4 max-sm:py-2"
+                >
+                  {copy.compare.replace("{{name}}", original[1])}
+                </Link>
+              )}
+              <label className="flex cursor-pointer items-center gap-2 max-sm:min-h-11 sm:ms-auto">
+                {copy.tested}
+                <Toggle
+                  label={copy.tested}
+                  checked={tested}
+                  onChange={(on) =>
+                    setFilters({ tested: on ? String(wellTested) : "" })
+                  }
+                />
+              </label>
             </div>
           </Ranking>
 
