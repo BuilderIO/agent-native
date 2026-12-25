@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 
 import { defineAction } from "@agent-native/core/action";
 import {
@@ -7,7 +7,8 @@ import {
   loadYDocUpdatedAt,
   uint8ArrayToBase64,
 } from "@agent-native/core/collab";
-import { and, desc, eq } from "drizzle-orm";
+import DiffMatchPatch, { DIFF_DELETE } from "diff-match-patch";
+import { and, asc, desc, eq } from "drizzle-orm";
 import * as Y from "yjs";
 import { z } from "zod";
 
@@ -15,13 +16,21 @@ import { getDb, schema } from "../server/db/index.js";
 import { documentRevisionToken } from "../server/lib/document-revision.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
 import { bodyHoldsChanges } from "../shared/document-intent-merge.js";
-import { compareLiveBody, materializeLiveBody } from "../shared/live-body.js";
+import {
+  compareLiveBody,
+  type LiveBody,
+  materializeLiveBody,
+} from "../shared/live-body.js";
 import { canonicalizeNfm } from "../shared/nfm.js";
 import { isSoftDeletedDatabaseDocument } from "./_database-utils.js";
 import { resolveDocumentAccess } from "./_document-access.js";
 
 const BROWSER_SAVE_CLOCK_SKEW_MS = 5_000;
 const ACTIVE_TYPING_RECENCY_MS = 10_000;
+const EXPLICIT_RESTORE_OPERATIONS = new Set([
+  "restore-document-version",
+  "undo-document-change",
+]);
 
 const adoptionCounters = {
   adopted: 0,
@@ -42,7 +51,7 @@ function recordAdoptionMetric(status: string, reason: string) {
   else if (status === "rebase") adoptionCounters.rebase += 1;
   else if (status === "stale") adoptionCounters.stale += 1;
   if (reason === "body0_nonempty_live") adoptionCounters.refusedBody0 += 1;
-  else if (reason === "empty_snapshot")
+  else if (reason === "empty_snapshot_live_active")
     adoptionCounters.refusedEmptySnapshot += 1;
   else if (reason === "browser_save_live_active")
     adoptionCounters.refusedBrowserSave += 1;
@@ -72,6 +81,176 @@ function parseTimestampMs(raw: string | null | undefined): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
+function onlyAddsText(fromMarkdown: string, toMarkdown: string): boolean {
+  const fromCanon = canonicalizeNfm(fromMarkdown);
+  const toCanon = canonicalizeNfm(toMarkdown);
+  if (fromCanon === toCanon) return true;
+  const diffs = new DiffMatchPatch().diff_main(fromCanon, toCanon);
+  return diffs.every(([op]) => op !== DIFF_DELETE);
+}
+
+function liveMatchesSaved(live: LiveBody, expected: string): boolean {
+  if (live.kind !== "body") return false;
+  const parity = compareLiveBody(live, expected);
+  return parity === "match" || parity === "equivalent";
+}
+
+function savedHoldsSomethingLiveLacks(args: {
+  liveBefore: LiveBody;
+  currentSavedBody: string;
+  adoptedBody: string | null;
+  previousSavedBody: string | null;
+  bodyRevision: number;
+}): boolean {
+  if (args.liveBefore.kind !== "body") return true;
+  if (liveMatchesSaved(args.liveBefore, args.currentSavedBody)) return false;
+  if (args.adoptedBody !== null) {
+    return !bodyHoldsChanges(
+      args.adoptedBody,
+      args.liveBefore.markdown,
+      args.currentSavedBody,
+    );
+  }
+  if (args.previousSavedBody !== null) {
+    return !bodyHoldsChanges(
+      args.previousSavedBody,
+      args.liveBefore.markdown,
+      args.currentSavedBody,
+    );
+  }
+  if (args.bodyRevision === 0 && args.currentSavedBody.trim() === "") {
+    return false;
+  }
+  return !onlyAddsText(args.currentSavedBody, args.liveBefore.markdown);
+}
+
+interface BodyCreationMetadata {
+  groupId: string | null;
+  groupKind: string | null;
+  actorKind: string | null;
+  operation: string | null;
+  createdAt: string;
+  previousSavedBody: string | null;
+}
+
+async function readBodyCreationMetadata(args: {
+  ownerEmail: string;
+  documentId: string;
+  bodyRevision: number;
+  currentSavedBody: string;
+}): Promise<BodyCreationMetadata | null> {
+  const db = getDb();
+  const creatingRows = await db
+    .select({
+      groupId: schema.documentVersions.groupId,
+      groupKind: schema.documentVersions.groupKind,
+      actorKind: schema.documentVersions.actorKind,
+      operation: schema.documentVersions.operation,
+      createdAt: schema.documentVersions.createdAt,
+    })
+    .from(schema.documentVersions)
+    .where(
+      and(
+        eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+        eq(schema.documentVersions.documentId, args.documentId),
+        eq(schema.documentVersions.bodyRevision, args.bodyRevision),
+        eq(schema.documentVersions.checkpointKind, "after"),
+      ),
+    )
+    .orderBy(
+      asc(schema.documentVersions.createdAt),
+      asc(schema.documentVersions.id),
+    )
+    .limit(1);
+
+  let creating = creatingRows.length > 0 ? creatingRows[0] : undefined;
+  if (!creating) {
+    // Legacy restores wrote after checkpoints without bodyRevision; match the
+    // newest after checkpoint whose content matches the saved body.
+    const recentAfter = await db
+      .select({
+        groupId: schema.documentVersions.groupId,
+        groupKind: schema.documentVersions.groupKind,
+        actorKind: schema.documentVersions.actorKind,
+        operation: schema.documentVersions.operation,
+        createdAt: schema.documentVersions.createdAt,
+        content: schema.documentVersions.content,
+      })
+      .from(schema.documentVersions)
+      .where(
+        and(
+          eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+          eq(schema.documentVersions.documentId, args.documentId),
+          eq(schema.documentVersions.checkpointKind, "after"),
+        ),
+      )
+      .orderBy(
+        desc(schema.documentVersions.createdAt),
+        desc(schema.documentVersions.id),
+      )
+      .limit(4);
+    const canonicalSaved = canonicalizeNfm(args.currentSavedBody);
+    creating = recentAfter.find(
+      (row) =>
+        row.content === args.currentSavedBody ||
+        canonicalizeNfm(row.content) === canonicalSaved,
+    );
+  }
+  if (!creating) return null;
+
+  let previousSavedBody: string | null = null;
+  if (creating.groupId) {
+    const beforeRows = await db
+      .select({ content: schema.documentVersions.content })
+      .from(schema.documentVersions)
+      .where(
+        and(
+          eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+          eq(schema.documentVersions.documentId, args.documentId),
+          eq(schema.documentVersions.groupId, creating.groupId),
+          eq(schema.documentVersions.checkpointKind, "before"),
+        ),
+      )
+      .orderBy(
+        desc(schema.documentVersions.createdAt),
+        desc(schema.documentVersions.id),
+      )
+      .limit(1);
+    if (beforeRows.length > 0) {
+      previousSavedBody = beforeRows[0].content;
+    }
+  }
+  if (previousSavedBody === null && args.bodyRevision > 0) {
+    const prevRevRows = await db
+      .select({ content: schema.documentVersions.content })
+      .from(schema.documentVersions)
+      .where(
+        and(
+          eq(schema.documentVersions.ownerEmail, args.ownerEmail),
+          eq(schema.documentVersions.documentId, args.documentId),
+          eq(schema.documentVersions.bodyRevision, args.bodyRevision - 1),
+        ),
+      )
+      .orderBy(
+        asc(schema.documentVersions.createdAt),
+        asc(schema.documentVersions.id),
+      )
+      .limit(1);
+    if (prevRevRows.length > 0) {
+      previousSavedBody = prevRevRows[0].content;
+    }
+  }
+
+  return {
+    groupId: creating.groupId,
+    groupKind: creating.groupKind,
+    actorKind: creating.actorKind,
+    operation: creating.operation,
+    createdAt: creating.createdAt,
+    previousSavedBody,
+  };
+}
+
 async function preserveLiveTextBeforeAdopt(args: {
   ownerEmail: string;
   documentId: string;
@@ -97,25 +276,39 @@ async function preserveLiveTextBeforeAdopt(args: {
   if (recent.some((row) => canonicalizeNfm(row.content) === canonicalLive)) {
     return false;
   }
+  const stableHash = createHash("sha256")
+    .update(
+      `collab-before-adopt:${args.ownerEmail}:${args.documentId}:${canonicalLive}`,
+    )
+    .digest("hex")
+    .slice(0, 32);
+  const backupId = `collab-before-adopt:${stableHash}`;
   const now = new Date().toISOString();
-  await db.insert(schema.documentVersions).values({
-    id: randomUUID(),
-    ownerEmail: args.ownerEmail,
-    documentId: args.documentId,
-    title: args.title,
-    content: args.liveMarkdown,
-    bodyRevision: null,
-    groupId: `collab-before-adopt:${randomUUID()}`,
-    groupKind: "operation",
-    actorKind: "system",
-    origin: "collab",
-    operation: "collab-before-adopt",
-    checkpointKind: "before",
-    createdAt: now,
-    updatedAt: now,
-  });
-  adoptionCounters.historyBackups += 1;
-  return true;
+  const inserted = await db
+    .insert(schema.documentVersions)
+    .values({
+      id: backupId,
+      ownerEmail: args.ownerEmail,
+      documentId: args.documentId,
+      title: args.title,
+      content: args.liveMarkdown,
+      bodyRevision: null,
+      groupId: backupId,
+      groupKind: "operation",
+      actorKind: "system",
+      origin: "collab",
+      operation: "collab-before-adopt",
+      checkpointKind: "before",
+      createdAt: now,
+      updatedAt: now,
+    })
+    .onConflictDoNothing()
+    .returning({ id: schema.documentVersions.id });
+  if (inserted.length > 0) {
+    adoptionCounters.historyBackups += 1;
+    return true;
+  }
+  return false;
 }
 
 export default defineAction({
@@ -205,78 +398,124 @@ export default defineAction({
             decisionReason = "revision_moved";
             return "stale";
           }
-          if (doc.bodyRevision === 0) {
-            decisionReason = "body0_nonempty_live";
-            return "stale";
-          }
+
           const liveBefore = materializeDocCopy(committed);
-          if (liveBefore.kind === "body") {
-            const beforeParity = compareLiveBody(liveBefore, currentSavedBody);
-            if (beforeParity === "match" || beforeParity === "equivalent") {
-              decisionReason = "live_already_matches";
+          const liveAfter = materializeDocCopy(proposal);
+
+          if (liveMatchesSaved(liveBefore, currentSavedBody)) {
+            decisionReason = "live_already_matches";
+            return "allow";
+          }
+
+          // Rule (a): With a known adopted base, allow immediately whenever the
+          // proposal keeps every change the live copy made since that base —
+          // regardless of author or timing.
+          if (
+            adoptedBody !== null &&
+            liveBefore.kind === "body" &&
+            liveAfter.kind === "body"
+          ) {
+            if (
+              liveMatchesSaved(liveBefore, adoptedBody) ||
+              bodyHoldsChanges(
+                adoptedBody,
+                liveAfter.markdown,
+                liveBefore.markdown,
+              )
+            ) {
+              decisionReason = "marker_proposal_preserves_live";
               return "allow";
             }
           }
-          const db = getDb();
-          const latestVersions = await db
-            .select({
-              groupKind: schema.documentVersions.groupKind,
-              actorKind: schema.documentVersions.actorKind,
-              createdAt: schema.documentVersions.createdAt,
-            })
-            .from(schema.documentVersions)
-            .where(
-              and(
-                eq(schema.documentVersions.ownerEmail, doc.ownerEmail),
-                eq(schema.documentVersions.documentId, id),
-                eq(schema.documentVersions.bodyRevision, doc.bodyRevision),
-              ),
-            )
-            .orderBy(
-              desc(schema.documentVersions.createdAt),
-              desc(schema.documentVersions.id),
-            )
-            .limit(1);
-          const latestVersion =
-            latestVersions.length > 0 ? latestVersions[0] : undefined;
+
+          // Rule (b): With no marker yet, allow immediately when going from the
+          // live copy to the proposal only adds text.
           if (
-            currentSavedBody.trim() === "" &&
-            (adoptedRevision === null ||
-              latestVersion?.groupKind === "human_session")
+            adoptedRevision === null &&
+            liveBefore.kind === "body" &&
+            liveAfter.kind === "body" &&
+            onlyAddsText(liveBefore.markdown, liveAfter.markdown)
           ) {
-            decisionReason = "empty_snapshot";
-            return "stale";
+            decisionReason = "no_marker_additive_proposal";
+            return "allow";
           }
-          const collabTime = await loadYDocUpdatedAt(id);
+
+          // Rule (c) & (d): Live text would be lost (or live/proposal cannot be
+          // read cleanly). Use the body's creating author/time to decide, and
+          // mark every refusal where the saved body holds something live lacks.
+          const [bodyMeta, collabTime] = await Promise.all([
+            readBodyCreationMetadata({
+              ownerEmail: doc.ownerEmail,
+              documentId: id,
+              bodyRevision: doc.bodyRevision,
+              currentSavedBody,
+            }),
+            loadYDocUpdatedAt(id),
+          ]);
+          const previousSavedBody = bodyMeta?.previousSavedBody ?? null;
+          const refuseDecision = (reason: string) => {
+            decisionReason = reason;
+            return savedHoldsSomethingLiveLacks({
+              liveBefore,
+              currentSavedBody,
+              adoptedBody,
+              previousSavedBody,
+              bodyRevision: doc.bodyRevision,
+            })
+              ? ("refuse-and-mark" as const)
+              : ("stale" as const);
+          };
+
+          if (doc.bodyRevision === 0) {
+            return refuseDecision("body0_nonempty_live");
+          }
+
           const collabUpdatedAtMs = parseTimestampMs(collabTime?.updatedAt);
           const dbNowMs = parseTimestampMs(collabTime?.dbNow);
           const bodySavedAtMs = parseTimestampMs(
-            latestVersion ? latestVersion.createdAt : doc.updatedAt,
+            bodyMeta ? bodyMeta.createdAt : doc.updatedAt,
           );
           const collabRecentlyEdited =
             collabUpdatedAtMs !== null &&
             dbNowMs !== null &&
             dbNowMs - collabUpdatedAtMs <= ACTIVE_TYPING_RECENCY_MS;
+          const collabYoungerThanSave =
+            collabUpdatedAtMs !== null &&
+            bodySavedAtMs !== null &&
+            collabUpdatedAtMs > bodySavedAtMs;
+          const isExplicitRestore =
+            bodyMeta !== null &&
+            bodyMeta.operation !== null &&
+            EXPLICIT_RESTORE_OPERATIONS.has(bodyMeta.operation);
 
-          if (latestVersion?.groupKind === "human_session") {
+          if (bodyMeta?.groupKind === "human_session") {
             const nearOrAfterSave =
               collabUpdatedAtMs !== null &&
               bodySavedAtMs !== null &&
               collabUpdatedAtMs >= bodySavedAtMs - BROWSER_SAVE_CLOCK_SKEW_MS;
             if (nearOrAfterSave || collabRecentlyEdited) {
-              decisionReason = "browser_save_live_active";
-              return "stale";
+              return refuseDecision("browser_save_live_active");
             }
           }
 
-          if (adoptedRevision === null) {
-            const collabYoungerThanSave =
-              collabUpdatedAtMs !== null &&
-              bodySavedAtMs !== null &&
-              collabUpdatedAtMs > bodySavedAtMs;
-            if (collabYoungerThanSave) {
-              decisionReason = "live_newer_no_marker";
-              return "refuse-and-mark";
+          // When no marker exists yet and the live copy still exactly equals
+          // the body from right before this outside edit, there is no unsaved
+          // typing to lose (including when an agent clears or deletes text).
+          if (
+            adoptedRevision === null &&
+            previousSavedBody !== null &&
+            liveMatchesSaved(liveBefore, previousSavedBody)
+          ) {
+            decisionReason = "no_marker_live_matches_previous";
+            return "allow";
+          }
+
+          if (currentSavedBody.trim() === "") {
+            if (
+              collabYoungerThanSave ||
+              (!isExplicitRestore && collabRecentlyEdited)
+            ) {
+              return refuseDecision("empty_snapshot_live_active");
             }
             if (
               liveBefore.kind === "body" &&
@@ -289,45 +528,36 @@ export default defineAction({
                 liveMarkdown: liveBefore.markdown,
               });
             }
-            decisionReason = "no_marker_outside_edit";
+            decisionReason = "empty_snapshot_outside_clear";
             return "allow";
           }
 
-          if (adoptedBody !== null && liveBefore.kind === "body") {
-            const liveMatchesAdopted =
-              compareLiveBody(liveBefore, adoptedBody) === "match" ||
-              compareLiveBody(liveBefore, adoptedBody) === "equivalent";
-            if (!liveMatchesAdopted) {
-              const liveAfter = materializeDocCopy(proposal);
-              const proposalMatchesSaved =
-                liveAfter.kind === "body" &&
-                (compareLiveBody(liveAfter, currentSavedBody) === "match" ||
-                  compareLiveBody(liveAfter, currentSavedBody) ===
-                    "equivalent");
-              const savedAlreadyHoldsLive = bodyHoldsChanges(
-                adoptedBody,
-                currentSavedBody,
-                liveBefore.markdown,
-              );
-              if (proposalMatchesSaved && !savedAlreadyHoldsLive) {
-                const collabYoungerThanSave =
-                  collabUpdatedAtMs !== null &&
-                  bodySavedAtMs !== null &&
-                  collabUpdatedAtMs > bodySavedAtMs;
-                if (collabYoungerThanSave || collabRecentlyEdited) {
-                  decisionReason = "blind_overwrite_active_live";
-                  return "refuse-and-mark";
-                }
-                await preserveLiveTextBeforeAdopt({
-                  ownerEmail: doc.ownerEmail,
-                  documentId: id,
-                  title: doc.title,
-                  liveMarkdown: liveBefore.markdown,
-                });
-              }
-            }
+          if (
+            collabYoungerThanSave ||
+            (!isExplicitRestore && collabRecentlyEdited)
+          ) {
+            return refuseDecision(
+              adoptedRevision === null
+                ? "live_newer_no_marker"
+                : "blind_overwrite_active_live",
+            );
           }
-          decisionReason = "marker_reconciled_adopt";
+
+          if (
+            liveBefore.kind === "body" &&
+            liveBefore.markdown.trim().length > 0
+          ) {
+            await preserveLiveTextBeforeAdopt({
+              ownerEmail: doc.ownerEmail,
+              documentId: id,
+              title: doc.title,
+              liveMarkdown: liveBefore.markdown,
+            });
+          }
+          decisionReason =
+            adoptedRevision === null
+              ? "no_marker_outside_edit"
+              : "marker_overwrite_with_backup";
           return "allow";
         },
       },

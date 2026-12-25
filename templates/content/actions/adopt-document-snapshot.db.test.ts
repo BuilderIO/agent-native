@@ -5,8 +5,24 @@ import { join } from "node:path";
 import { getDbExec } from "@agent-native/core/db";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { eq } from "drizzle-orm";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import * as Y from "yjs";
+
+vi.mock("@agent-native/creative-context/server", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/creative-context/server")
+  >()),
+  getGenerationCreativeContext: vi.fn(async () => null),
+  recordGenerationCreativeContext: vi.fn(async () => {}),
+}));
 
 const TEST_DB_PATH = join(
   tmpdir(),
@@ -21,8 +37,10 @@ let schema: typeof import("../server/db/schema.js");
 let adoptDocumentSnapshot: typeof import("./adopt-document-snapshot.js").default;
 let seedDocumentCollab: typeof import("./seed-document-collab.js").default;
 let updateDocument: typeof import("./update-document.js").default;
+let editDocument: typeof import("./edit-document.js").default;
 let collab: typeof import("@agent-native/core/collab");
 let documentRevisionToken: typeof import("../server/lib/document-revision.js").documentRevisionToken;
+let seedUnwrittenPage: typeof import("../server/lib/unwritten-page-seed.js").seedUnwrittenPage;
 
 beforeAll(async () => {
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
@@ -31,9 +49,12 @@ beforeAll(async () => {
     .default;
   seedDocumentCollab = (await import("./seed-document-collab.js")).default;
   updateDocument = (await import("./update-document.js")).default;
+  editDocument = (await import("./edit-document.js")).default;
   collab = await import("@agent-native/core/collab");
   ({ documentRevisionToken } =
     await import("../server/lib/document-revision.js"));
+  ({ seedUnwrittenPage } =
+    await import("../server/lib/unwritten-page-seed.js"));
   const plugin = (await import("../server/plugins/db.js")).default;
   await plugin(undefined as never);
 }, 60_000);
@@ -597,5 +618,800 @@ describe("adopt-document-snapshot", () => {
           v.content.includes("Unsaved words from closed Tab A."),
       ),
     ).toBe(true);
+  });
+
+  it("Finding 1: merged human_session save adopts immediately via Rule (a) even when live was touched milliseconds ago", async () => {
+    const baseBody = "Alpha line.\n\nBeta line.";
+    await getDb()
+      .update(schema.documents)
+      .set({ content: baseBody, bodyRevision: 1 })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const seeded = await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(10, [
+            "Alpha line.",
+            "Beta line.",
+          ]),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    expect(seeded.seeded).toBe(true);
+    const rev1 = await currentRevision();
+    const t0 = new Date(Date.now() - 500).toISOString();
+    await insertVersionRow({
+      content: baseBody,
+      bodyRevision: 1,
+      groupKind: "human_session",
+      actorKind: "human",
+      createdAt: t0,
+    });
+
+    // Tab A types unsaved A1 into Alpha while agent writes G into Beta (R2).
+    const liveWithA1 = Buffer.from(seeded.stateBase64, "base64");
+    const liveDoc = new Y.Doc();
+    liveDoc.clientID = 11;
+    Y.applyUpdate(liveDoc, liveWithA1);
+    liveDoc.transact(() => {
+      const p0 = liveDoc.getXmlFragment("default").get(0) as Y.XmlElement;
+      (p0.get(0) as Y.XmlText).insert(11, " A1");
+    });
+    const liveA1State = Y.encodeStateAsUpdate(liveDoc);
+    liveDoc.destroy();
+    await collab.applyUpdate(DOCUMENT_ID, liveA1State);
+
+    // Agent updates SQL to R2 = base + G.
+    const r2Body = "Alpha line.\n\nBeta line. G1";
+    await getDb()
+      .update(schema.documents)
+      .set({
+        content: r2Body,
+        bodyRevision: 2,
+        updatedAt: new Date().toISOString(),
+      })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    await insertVersionRow({
+      content: r2Body,
+      bodyRevision: 2,
+      groupKind: "agent_run",
+      actorKind: "agent",
+      createdAt: new Date().toISOString(),
+    });
+
+    // A's 500ms save merges into R3 = base + G1 + A1 (groupKind human_session).
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: "Alpha line. A1\n\nBeta line.",
+          baseRevision: rev1,
+          authoredBaseRevision: rev1,
+          authoredBaseContent: baseBody,
+          authoredCandidateContent: "Alpha line. A1\n\nBeta line.",
+          editorSessionId: "tab-a-f1",
+          editorEditGeneration: 1,
+          historySessionId: "hist-f1",
+          browserSaveAttemptId: "attempt-f1",
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const rev3 = await currentRevision();
+    const curLive = await collab.getState(DOCUMENT_ID);
+
+    // A proposes merged R3 keeping A1 and adding G1 -> Rule (a) allows immediately!
+    const adopted = await adopt({
+      revision: rev3,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        curLive,
+        ["Alpha line. A1", "Beta line. G1"],
+        701,
+      ),
+    });
+    expect(adopted.status).toBe("adopted");
+    expect(body(adopted.stateBase64)).toContain("A1");
+    expect(body(adopted.stateBase64)).toContain("G1");
+  });
+
+  it("Finding 2 & Rule (b): pre-deploy no-marker page stamps proven base on merged browser save so agent insert, replace, and delete all adopt", async () => {
+    for (const kind of [
+      "insert",
+      "replace",
+      "delete-word",
+      "delete-paragraph",
+    ] as const) {
+      DOCUMENT_ID = `adopt-nomarker-${kind}-${++testRun}`;
+      const baseBody = "Alpha one.\nBeta two.\nGamma three.\nDelta four.";
+      const t0 = new Date(Date.now() - 2_000).toISOString();
+      await getDb().insert(schema.documents).values({
+        id: DOCUMENT_ID,
+        ownerEmail: OWNER,
+        title: "Pre-deploy page",
+        content: baseBody,
+        bodyRevision: 1,
+        visibility: "private",
+        createdAt: t0,
+        updatedAt: t0,
+      });
+      await insertVersionRow({
+        content: baseBody,
+        bodyRevision: 1,
+        groupKind: "human_session",
+        actorKind: "human",
+        createdAt: t0,
+      });
+      const rev1 = await currentRevision();
+
+      // Raw pre-deploy live copy with NO marker, plus A's unsaved typing " A1".
+      await seedRawCollabState(
+        ["Alpha one. A1", "Beta two.", "Gamma three.", "Delta four."],
+        new Date().toISOString(),
+      );
+      expect(
+        (await collab.readSnapshotAdoptionState(DOCUMENT_ID))?.adoptedRevision,
+      ).toBeNull();
+
+      // Agent writes R2 via real edit-document as insert, replace, or delete.
+      const agentEdit =
+        kind === "insert"
+          ? { find: "Gamma three.", replace: "Gamma three. AGENT_INS" }
+          : kind === "replace"
+            ? { find: "Gamma three.", replace: "Gamma REPLACED." }
+            : kind === "delete-word"
+              ? { find: " three.", replace: "" }
+              : { find: "\nGamma three.", replace: "" };
+      await runWithRequestContext({ userEmail: OWNER }, () =>
+        editDocument.run(
+          {
+            id: DOCUMENT_ID,
+            baseRevision: rev1,
+            idempotencyKey: `f2-${kind}-${testRun}`,
+            contextModeOverride: "off",
+            edits: [agentEdit],
+          },
+          { caller: "mcp", userEmail: OWNER } as never,
+        ),
+      );
+
+      // A's merged save commits R3 -> update-document stamps proven base rev1!
+      await runWithRequestContext({ userEmail: OWNER }, () =>
+        updateDocument.run(
+          {
+            id: DOCUMENT_ID,
+            content: "Alpha one. A1\nBeta two.\nGamma three.\nDelta four.",
+            baseRevision: rev1,
+            authoredBaseRevision: rev1,
+            authoredBaseContent: baseBody,
+            authoredCandidateContent:
+              "Alpha one. A1\nBeta two.\nGamma three.\nDelta four.",
+            editorSessionId: `tab-a-t2-${kind}`,
+            editorEditGeneration: 1,
+            historySessionId: `hist-t2-${kind}`,
+            browserSaveAttemptId: `attempt-t2-${kind}`,
+          },
+          { caller: "frontend", userEmail: OWNER } as never,
+        ),
+      );
+      const afterSaveState =
+        await collab.readSnapshotAdoptionState(DOCUMENT_ID);
+      expect(afterSaveState?.adoptedRevision).toBe(rev1);
+      expect(afterSaveState?.adoptedBody).toBe(baseBody);
+
+      const rev3 = await currentRevision();
+      const curLive = await collab.getState(DOCUMENT_ID);
+      const targetParas =
+        kind === "insert"
+          ? [
+              "Alpha one. A1",
+              "Beta two.",
+              "Gamma three. AGENT_INS",
+              "Delta four.",
+            ]
+          : kind === "replace"
+            ? ["Alpha one. A1", "Beta two.", "Gamma REPLACED.", "Delta four."]
+            : kind === "delete-word"
+              ? ["Alpha one. A1", "Beta two.", "Gamma", "Delta four."]
+              : ["Alpha one. A1", "Beta two.", "Delta four."];
+      const adopted = await adopt({
+        revision: rev3,
+        adoptionUpdateBase64: buildBlindOverwriteProposal(
+          curLive,
+          targetParas,
+          710,
+        ),
+      });
+      expect(adopted.status).toBe("adopted");
+      const finalLive = body(adopted.stateBase64);
+      expect(finalLive).toContain("A1");
+      const expectedPresent =
+        kind === "insert"
+          ? "AGENT_INS"
+          : kind === "replace"
+            ? "Gamma REPLACED."
+            : "Alpha one. A1";
+      const expectedAbsent =
+        kind === "delete-word"
+          ? "three."
+          : kind === "delete-paragraph"
+            ? "Gamma three."
+            : "__NEVER_PRESENT__";
+      expect(finalLive).toContain(expectedPresent);
+      expect(finalLive).not.toContain(expectedAbsent);
+    }
+  });
+
+  it("Finding 3 & Astra C: checks save's own authoredBaseRevision against refusedRevisions list even after SQL moves on, and records fallback merge base", async () => {
+    const r1Body = "Alpha base.\nBeta base.\nGamma base.";
+    await getDb()
+      .update(schema.documents)
+      .set({ content: r1Body, bodyRevision: 1 })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const seeded = await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(20, [
+            "Alpha base.",
+            "Beta base.",
+            "Gamma base.",
+          ]),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    expect(seeded.seeded).toBe(true);
+    const rev1 = await currentRevision();
+
+    // Tab A types unsaved A1 into Alpha.
+    const liveDoc = new Y.Doc();
+    liveDoc.clientID = 21;
+    Y.applyUpdate(liveDoc, Buffer.from(seeded.stateBase64, "base64"));
+    liveDoc.transact(() => {
+      const p0 = liveDoc.getXmlFragment("default").get(0) as Y.XmlElement;
+      (p0.get(0) as Y.XmlText).insert(11, " A1");
+    });
+    await collab.applyUpdate(DOCUMENT_ID, Y.encodeStateAsUpdate(liveDoc));
+    liveDoc.destroy();
+
+    // Agent writes R2 adding G1 to Beta via real edit-document.
+    const r2Body = "Alpha base.\nBeta base. G1\nGamma base.";
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      editDocument.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: rev1,
+          idempotencyKey: `f3-agent-${testRun}`,
+          contextModeOverride: "off",
+          edits: [{ find: "Beta base.", replace: "Beta base. G1" }],
+        },
+        { caller: "mcp", userEmail: OWNER } as never,
+      ),
+    );
+    const rev2 = await currentRevision();
+
+    // B opens at R2 and proposes blind overwrite (drops A1) -> refused & R2 marked.
+    const liveBeforeR2 = await collab.getState(DOCUMENT_ID);
+    const refR2 = await adopt({
+      revision: rev2,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        liveBeforeR2,
+        ["Alpha base.", "Beta base. G1", "Gamma base."],
+        720,
+      ),
+    });
+    expect(refR2.status).toBe("stale");
+
+    // SQL moves on to R3 (A saves A1 via real update-document, merged with G1).
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: "Alpha base. A1\nBeta base.\nGamma base.",
+          baseRevision: rev1,
+          authoredBaseRevision: rev1,
+          authoredBaseContent: r1Body,
+          authoredCandidateContent: "Alpha base. A1\nBeta base.\nGamma base.",
+          editorSessionId: "tab-a-f3",
+          editorEditGeneration: 1,
+          historySessionId: "hist-a-f3",
+          browserSaveAttemptId: "attempt-a-f3",
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const rev3 = await currentRevision();
+    // A types newer unsaved A2 so B's blind R3 proposal drops A2 and is also refused;
+    // second refusal on R3 MUST NOT overwrite R2 in refusedRevisions!
+    const liveBeforeR3Base = await collab.getState(DOCUMENT_ID);
+    const liveDoc2 = new Y.Doc();
+    liveDoc2.clientID = 22;
+    Y.applyUpdate(liveDoc2, liveBeforeR3Base);
+    liveDoc2.transact(() => {
+      const p0 = liveDoc2.getXmlFragment("default").get(0) as Y.XmlElement;
+      const t0 = p0.get(0) as Y.XmlText;
+      t0.insert(t0.length, " A2");
+    });
+    await collab.applyUpdate(DOCUMENT_ID, Y.encodeStateAsUpdate(liveDoc2));
+    liveDoc2.destroy();
+    const liveBeforeR3 = await collab.getState(DOCUMENT_ID);
+    const refR3 = await adopt({
+      revision: rev3,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        liveBeforeR3,
+        ["Alpha base. A1", "Beta base. G1", "Gamma base."],
+        721,
+      ),
+    });
+    expect(refR3.status).toBe("stale");
+    const afterTwoRefusals =
+      await collab.readSnapshotAdoptionState(DOCUMENT_ID);
+    expect(afterTwoRefusals?.refusedRevisions).toContain(rev2);
+    expect(afterTwoRefusals?.refusedRevisions).toContain(rev3);
+
+    // B saves claiming authoredBaseRevision = rev2 (while SQL is at rev3!) without G1.
+    // Guard MUST fire on rev2 and fall back to adopted marker rev1, keeping G1, A1, and B1!
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: "Alpha base. A1\nBeta base.\nGamma base. B1",
+          baseRevision: rev2,
+          authoredBaseRevision: rev2,
+          authoredBaseContent: r2Body,
+          authoredCandidateContent:
+            "Alpha base. A1\nBeta base.\nGamma base. B1",
+          editorSessionId: "tab-b-f3",
+          editorEditGeneration: 1,
+          historySessionId: "hist-f3",
+          browserSaveAttemptId: "attempt-f3",
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    const [finalDoc] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    expect(finalDoc.content).toContain("G1");
+    expect(finalDoc.content).toContain("A1");
+    expect(finalDoc.content).toContain("B1");
+
+    // Astra C.4: intent row recorded fallback base revision (1), NOT refused rev 2!
+    const intents = await getDb()
+      .select()
+      .from(schema.documentBodyIntents)
+      .where(eq(schema.documentBodyIntents.documentId, DOCUMENT_ID));
+    expect(intents.some((i) => i.authoredBaseRevision === 1)).toBe(true);
+    expect(intents.some((i) => i.authoredBaseRevision === 2)).toBe(false);
+  });
+
+  it("Finding 4: title-only human_session row on same bodyRevision does not misclassify an agent edit", async () => {
+    const oldTime = new Date(Date.now() - 30_000).toISOString();
+    const agentTime = new Date(Date.now() - 15_000).toISOString();
+    const titleTime = new Date(Date.now() - 2_000).toISOString();
+    const liveOld = await seedRawCollabState(["Initial text."], oldTime);
+    await getDb()
+      .update(schema.documents)
+      .set({
+        title: "Renamed Title",
+        content: "Agent replaced text.",
+        bodyRevision: 1,
+        updatedAt: titleTime,
+      })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    await insertVersionRow({
+      content: "Agent replaced text.",
+      bodyRevision: 1,
+      groupKind: "agent_run",
+      actorKind: "agent",
+      createdAt: agentTime,
+    });
+    // Later title-only save writes a newer human_session row with the SAME bodyRevision = 1.
+    await insertVersionRow({
+      content: "Agent replaced text.",
+      bodyRevision: 1,
+      groupKind: "human_session",
+      actorKind: "human",
+      createdAt: titleTime,
+    });
+
+    const rev1 = await currentRevision();
+    const res = await adopt({
+      revision: rev1,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        liveOld,
+        ["Agent replaced text."],
+        730,
+      ),
+    });
+    expect(res.status).toBe("adopted");
+    expect(body(res.stateBase64)).toContain("Agent replaced text.");
+  });
+
+  it("T5: merged R3 + newer unsaved A2 refuses B's blind proposal (and marks R3) while adopting A's merged proposal", async () => {
+    const r1Body = "Alpha.\n\nBeta.";
+    await getDb()
+      .update(schema.documents)
+      .set({ content: r1Body, bodyRevision: 1 })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const seeded = await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(30, ["Alpha.", "Beta."]),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    expect(seeded.seeded).toBe(true);
+
+    // Live has A1 + newer unsaved A2.
+    const d = new Y.Doc();
+    d.clientID = 31;
+    Y.applyUpdate(d, Buffer.from(seeded.stateBase64, "base64"));
+    d.transact(() => {
+      const p0 = d.getXmlFragment("default").get(0) as Y.XmlElement;
+      (p0.get(0) as Y.XmlText).insert(6, " A1 A2");
+    });
+    await collab.applyUpdate(DOCUMENT_ID, Y.encodeStateAsUpdate(d));
+    d.destroy();
+
+    // SQL has merged R3 = Alpha. A1 + Beta. G1 (missing A2!).
+    const r3Body = "Alpha. A1\n\nBeta. G1";
+    await getDb()
+      .update(schema.documents)
+      .set({
+        content: r3Body,
+        bodyRevision: 3,
+        updatedAt: new Date().toISOString(),
+      })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    await insertVersionRow({
+      content: r3Body,
+      bodyRevision: 3,
+      groupKind: "human_session",
+      actorKind: "human",
+      createdAt: new Date().toISOString(),
+    });
+    const rev3 = await currentRevision();
+
+    // Tab B proposes blind R3 (drops A2) -> REFUSED & R3 marked in refusedRevisions!
+    const curLive1 = await collab.getState(DOCUMENT_ID);
+    const bBlind = await adopt({
+      revision: rev3,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        curLive1,
+        ["Alpha. A1", "Beta. G1"],
+        740,
+      ),
+    });
+    expect(bBlind.status).toBe("stale");
+    expect(
+      (await collab.readSnapshotAdoptionState(DOCUMENT_ID))?.refusedRevisions,
+    ).toContain(rev3);
+
+    // Tab A proposes merged R3 keeping A1 A2 + G1 -> ADOPTED and R3 cleared from refusedRevisions!
+    const curLive2 = await collab.getState(DOCUMENT_ID);
+    const aMerged = await adopt({
+      revision: rev3,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        curLive2,
+        ["Alpha. A1 A2", "Beta. G1"],
+        741,
+      ),
+    });
+    expect(aMerged.status).toBe("adopted");
+    expect(body(aMerged.stateBase64)).toContain("A1 A2");
+    expect(body(aMerged.stateBase64)).toContain("G1");
+    expect(
+      (await collab.readSnapshotAdoptionState(DOCUMENT_ID))?.refusedRevisions,
+    ).not.toContain(rev3);
+  });
+
+  it("Astra A: refuses blind proposal that keeps a trailing empty paragraph while dropping unsaved typing", async () => {
+    const r1Body = "Tuesday\n\nDraft";
+    await getDb()
+      .update(schema.documents)
+      .set({ content: r1Body, bodyRevision: 1 })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const seeded = await runWithRequestContext({ userEmail: OWNER }, () =>
+      seedDocumentCollab.run(
+        {
+          id: DOCUMENT_ID,
+          seedUpdateBase64: updateFromParagraphs(40, ["Tuesday", "Draft"]),
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    );
+    expect(seeded.seeded).toBe(true);
+
+    // Live has A's " finished" + trailing empty paragraph (press Enter).
+    const liveWithEnter = Buffer.from(seeded.stateBase64, "base64");
+    const d = new Y.Doc();
+    d.clientID = 41;
+    Y.applyUpdate(d, liveWithEnter);
+    d.transact(() => {
+      const frag = d.getXmlFragment("default");
+      const p1 = frag.get(1) as Y.XmlElement;
+      (p1.get(0) as Y.XmlText).insert(5, " finished");
+      frag.insert(frag.length, [new Y.XmlElement("paragraph")]);
+    });
+    await collab.applyUpdate(DOCUMENT_ID, Y.encodeStateAsUpdate(d));
+    d.destroy();
+
+    // Agent updates para 1 -> R2 = "Wednesday\n\nDraft".
+    const r2Body = "Wednesday\n\nDraft";
+    await getDb()
+      .update(schema.documents)
+      .set({
+        content: r2Body,
+        bodyRevision: 2,
+        updatedAt: new Date().toISOString(),
+      })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    await insertVersionRow({
+      content: r2Body,
+      bodyRevision: 2,
+      groupKind: "agent_run",
+      actorKind: "agent",
+      createdAt: new Date().toISOString(),
+    });
+    const rev2 = await currentRevision();
+
+    // Blind proposal drops " finished" while keeping the trailing empty paragraph
+    // so proposal != SQL, yet it MUST still be refused!
+    const curLive = await collab.getState(DOCUMENT_ID);
+    const blindWithEmpty = await adopt({
+      revision: rev2,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        curLive,
+        ["Wednesday", "Draft", ""],
+        750,
+      ),
+    });
+    expect(blindWithEmpty.status).toBe("stale");
+    expect(body(blindWithEmpty.stateBase64)).toContain("finished");
+  });
+
+  it("Astra B, D, E, F: seedUnwrittenPage stamps marker, History restore reaches open page, agent clear backs up idempotently", async () => {
+    // Astra B: server-side seedUnwrittenPage stamps marker on first load.
+    expect(
+      await runWithRequestContext({ userEmail: OWNER }, () =>
+        seedUnwrittenPage(DOCUMENT_ID),
+      ),
+    ).toBe(true);
+    const seededState = await collab.readSnapshotAdoptionState(DOCUMENT_ID);
+    expect(seededState?.adoptedRevision).toBe(await currentRevision());
+    expect(seededState?.adoptedBody).toBe("Outside paragraph.");
+
+    // Astra D: legacy restore without bodyRevision still adopts on an open page
+    // even if live was edited 2 seconds earlier, backing up live to History.
+    DOCUMENT_ID = `adopt-restore-${++testRun}`;
+    const recentTyping = new Date(Date.now() - 2_000).toISOString();
+    const restoreTime = new Date(Date.now() - 500).toISOString();
+    await getDb().insert(schema.documents).values({
+      id: DOCUMENT_ID,
+      ownerEmail: OWNER,
+      title: "Restored page",
+      content: "Restored old version.",
+      bodyRevision: 2,
+      visibility: "private",
+      createdAt: recentTyping,
+      updatedAt: restoreTime,
+    });
+    const liveBeforeRestore = await seedRawCollabState(
+      ["Live text right before restore."],
+      recentTyping,
+    );
+    await getDb()
+      .insert(schema.documentVersions)
+      .values({
+        id: `legacy-restore-${testRun}`,
+        ownerEmail: OWNER,
+        documentId: DOCUMENT_ID,
+        title: "Restored page",
+        content: "Restored old version.",
+        bodyRevision: null,
+        groupId: `restore-grp-${testRun}`,
+        groupKind: "operation",
+        actorKind: "human",
+        origin: "frontend",
+        operation: "restore-document-version",
+        checkpointKind: "after",
+        createdAt: restoreTime,
+        updatedAt: restoreTime,
+      });
+    const revRestore = await currentRevision();
+    const restored = await adopt({
+      revision: revRestore,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        liveBeforeRestore,
+        ["Restored old version."],
+        760,
+      ),
+    });
+    expect(restored.status).toBe("adopted");
+    expect(body(restored.stateBase64)).toContain("Restored old version.");
+
+    // Astra E + F: agent clears a pre-deploy (no-marker) page after idle live ->
+    // live text backed up once (stable id) and cleared cleanly.
+    DOCUMENT_ID = `adopt-clear-${++testRun}`;
+    const staleTime = new Date(Date.now() - 30_000).toISOString();
+    const clearTime = new Date(Date.now() - 1_000).toISOString();
+    await getDb().insert(schema.documents).values({
+      id: DOCUMENT_ID,
+      ownerEmail: OWNER,
+      title: "Cleared page",
+      content: "",
+      bodyRevision: 2,
+      visibility: "private",
+      createdAt: staleTime,
+      updatedAt: clearTime,
+    });
+    const liveBeforeClear = await seedRawCollabState(
+      ["Old stale live text before agent clear."],
+      staleTime,
+    );
+    await insertVersionRow({
+      content: "",
+      bodyRevision: 2,
+      groupKind: "agent_run",
+      actorKind: "agent",
+      createdAt: clearTime,
+    });
+    const revClear = await currentRevision();
+    const cleared = await adopt({
+      revision: revClear,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        liveBeforeClear,
+        [""],
+        770,
+      ),
+    });
+    expect(cleared.status).toBe("adopted");
+    const backups = (
+      await getDb()
+        .select()
+        .from(schema.documentVersions)
+        .where(eq(schema.documentVersions.documentId, DOCUMENT_ID))
+    ).filter((v) => v.operation === "collab-before-adopt");
+    expect(backups).toHaveLength(1);
+    expect(backups[0]?.id).toMatch(/^collab-before-adopt:[a-f0-9]{32}$/);
+  });
+
+  it("Rule (d): clean browser save whose text live already holds is NOT marked refused, so A's next save succeeds cleanly", async () => {
+    const r0Body = "Start paragraph.";
+    const r1Body = "Start paragraph. A1";
+    const t0 = new Date(Date.now() - 2_000).toISOString();
+    const t1 = new Date(Date.now() - 1_000).toISOString();
+    await getDb()
+      .update(schema.documents)
+      .set({ content: r1Body, bodyRevision: 1, updatedAt: t1 })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const grp = `grp-clean-${testRun}`;
+    await getDb()
+      .insert(schema.documentVersions)
+      .values([
+        {
+          id: `ver-before-${testRun}`,
+          ownerEmail: OWNER,
+          documentId: DOCUMENT_ID,
+          title: "Page",
+          content: r0Body,
+          bodyRevision: 0,
+          groupId: grp,
+          groupKind: "human_session",
+          actorKind: "human",
+          origin: "frontend",
+          operation: "update-document",
+          checkpointKind: "before",
+          createdAt: t0,
+          updatedAt: t0,
+        },
+        {
+          id: `ver-after-${testRun}`,
+          ownerEmail: OWNER,
+          documentId: DOCUMENT_ID,
+          title: "Page",
+          content: r1Body,
+          bodyRevision: 1,
+          groupId: grp,
+          groupKind: "human_session",
+          actorKind: "human",
+          origin: "frontend",
+          operation: "update-document",
+          checkpointKind: "after",
+          createdAt: t1,
+          updatedAt: t1,
+        },
+      ]);
+    // Live already holds A1 + newer unsaved A2 (no marker yet).
+    const liveA1A2 = await seedRawCollabState(
+      ["Start paragraph. A1 A2"],
+      new Date().toISOString(),
+    );
+    const rev1 = await currentRevision();
+
+    // Tab B proposes blind R1 (drops A2) -> refused, NOT marked because live holds R1!
+    const ref = await adopt({
+      revision: rev1,
+      adoptionUpdateBase64: buildBlindOverwriteProposal(
+        liveA1A2,
+        [r1Body],
+        780,
+      ),
+    });
+    expect(ref.status).toBe("stale");
+    expect(
+      (await collab.readSnapshotAdoptionState(DOCUMENT_ID))?.refusedRevisions,
+    ).toEqual([]);
+
+    // A's own next save of A2 claiming authoredBaseRevision = rev1 saves directly to page!
+    const saveRes = (await runWithRequestContext({ userEmail: OWNER }, () =>
+      updateDocument.run(
+        {
+          id: DOCUMENT_ID,
+          content: "Start paragraph. A1 A2",
+          baseRevision: rev1,
+          authoredBaseRevision: rev1,
+          authoredBaseContent: r1Body,
+          authoredCandidateContent: "Start paragraph. A1 A2",
+          editorSessionId: "tab-a-clean",
+          editorEditGeneration: 2,
+          historySessionId: "hist-clean",
+          browserSaveAttemptId: "attempt-clean",
+        },
+        { caller: "frontend", userEmail: OWNER } as never,
+      ),
+    )) as { preservationRequired?: boolean };
+    expect(saveRes.preservationRequired).toBeFalsy();
+    const [docRow] = await getDb()
+      .select()
+      .from(schema.documents)
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    expect(docRow.content).toBe("Start paragraph. A1 A2");
+  });
+
+  it("Astra C.3: fails closed into History when collab adoption state cannot be read during a frontend save", async () => {
+    const rev0 = await currentRevision();
+    const spy = vi
+      .spyOn(collab, "readSnapshotAdoptionState")
+      .mockRejectedValueOnce(new Error("collab read unavailable"));
+    try {
+      const saveRes = (await runWithRequestContext({ userEmail: OWNER }, () =>
+        updateDocument.run(
+          {
+            id: DOCUMENT_ID,
+            content: "Outside paragraph. Unprotected edit.",
+            baseRevision: rev0,
+            authoredBaseRevision: rev0,
+            authoredBaseContent: "Outside paragraph.",
+            authoredCandidateContent: "Outside paragraph. Unprotected edit.",
+            editorSessionId: "tab-c3",
+            editorEditGeneration: 1,
+            historySessionId: "hist-c3",
+            browserSaveAttemptId: "attempt-c3",
+          },
+          { caller: "frontend", userEmail: OWNER } as never,
+        ),
+      )) as { preservationRequired?: boolean };
+      expect(saveRes.preservationRequired).toBe(true);
+      const [docRow] = await getDb()
+        .select()
+        .from(schema.documents)
+        .where(eq(schema.documents.id, DOCUMENT_ID));
+      expect(docRow.content).toBe("Outside paragraph.");
+      const versions = await getDb()
+        .select()
+        .from(schema.documentVersions)
+        .where(eq(schema.documentVersions.documentId, DOCUMENT_ID));
+      expect(
+        versions.some((v) => v.content.includes("Unprotected edit.")),
+      ).toBe(true);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

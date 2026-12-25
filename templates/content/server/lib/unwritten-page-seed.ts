@@ -7,10 +7,15 @@ import * as Y from "yjs";
 import { isSoftDeletedDatabaseDocument } from "../../actions/_database-utils.js";
 import { hasSemanticCollaborationContent } from "../../shared/collab-seed.js";
 import { createContentEditorStructuralSchema } from "../../shared/content-editor-structural-schema.js";
-import { LIVE_BODY_FIELD } from "../../shared/live-body.js";
+import {
+  compareLiveBody,
+  LIVE_BODY_FIELD,
+  materializeLiveBody,
+} from "../../shared/live-body.js";
 import { getDb, schema } from "../db/index.js";
 import { contentLiveCopy } from "../live-copy/binding.js";
 import { buildEditorBody } from "../live-copy/build-body.js";
+import { documentRevisionToken } from "./document-revision.js";
 import { firstRow } from "./first-row.js";
 
 export const MAX_SERVER_SEEDED_BODY_BYTES = 256 * 1024;
@@ -140,6 +145,31 @@ export async function seedUnwrittenPage(documentId: string): Promise<boolean> {
   if (!unchanged || awaitsHydration) return false;
   await seedXmlFragmentIfEmpty(documentId, update, undefined, {
     onlyIfUnwritten: true,
+    resolveSeedMarker: async (seededDoc) => {
+      const current = await readSeedableBody(documentId);
+      if (
+        !current ||
+        current.bodyRevision !== page.bodyRevision ||
+        current.content !== page.content
+      ) {
+        return null;
+      }
+      const copy = new Y.Doc();
+      try {
+        Y.applyUpdate(copy, Y.encodeStateAsUpdate(seededDoc));
+        const parity = compareLiveBody(
+          materializeLiveBody(copy),
+          current.content,
+        );
+        if (parity !== "match" && parity !== "equivalent") return null;
+      } finally {
+        copy.destroy();
+      }
+      return {
+        revision: documentRevisionToken(current.bodyRevision, current.content),
+        body: current.content,
+      };
+    },
   });
   return true;
 }

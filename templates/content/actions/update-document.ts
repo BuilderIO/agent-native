@@ -30,7 +30,7 @@ import {
   validateGenerationCreativeContext,
 } from "@agent-native/creative-context/server";
 import type { CreativeContextReuseLabel } from "@agent-native/creative-context/types";
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import * as Y from "yjs";
 import { z } from "zod";
 
@@ -1273,20 +1273,16 @@ const updateDocumentAction = defineAction({
         const browserSaveMarkerState: {
           bodyRevision: number | null;
           cleanBrowserSave: boolean;
+          provenBaseFallback: {
+            revision: string;
+            body: string;
+            candidateContent: string;
+          } | null;
         } = {
           bodyRevision: null,
           cleanBrowserSave: false,
+          provenBaseFallback: null,
         };
-        const collabAdoptionStateBeforeSave =
-          ctx?.caller === "frontend" && content !== undefined
-            ? await readSnapshotAdoptionState(id).catch((error) => {
-                console.warn(
-                  "update-document: failed to read collab adoption state",
-                  error,
-                );
-                return null;
-              })
-            : null;
         let committedContentBefore = existing.content;
         let committedEditorSnapshot: { title: string; content: string } | null =
           null;
@@ -1648,39 +1644,125 @@ const updateDocumentAction = defineAction({
             historyBefore.bodyRevision,
             historyBefore.content,
           );
+          let collabAdoptionState: Awaited<
+            ReturnType<typeof readSnapshotAdoptionState>
+          > = null;
+          if (
+            ctx?.caller === "frontend" &&
+            !liveCopyBodySave &&
+            content !== undefined &&
+            content !== historyBefore.content
+          ) {
+            try {
+              collabAdoptionState = await readSnapshotAdoptionState(id);
+            } catch (error) {
+              console.warn(
+                "update-document: failed to read collab adoption state; preserving candidate in History",
+                error,
+              );
+              await preserveUnmergedContent(
+                authoredCandidateContent ?? content,
+                "provenance",
+              );
+              return;
+            }
+          }
           let effectiveAuthoredBase = authoredBase;
           let effectiveAuthoredBaseContent = args.authoredBaseContent;
+          const claimedBaseRevisionToken =
+            args.authoredBaseRevision ??
+            args.baseRevision ??
+            currentDocRevisionToken;
           if (
             ctx?.caller === "frontend" &&
             !liveCopyBodySave &&
             content !== undefined &&
             content !== historyBefore.content &&
-            collabAdoptionStateBeforeSave?.refusedRevision ===
-              currentDocRevisionToken &&
-            (!authoredBase ||
-              authoredBase.revision === historyBefore.bodyRevision)
+            collabAdoptionState !== null &&
+            collabAdoptionState.refusedRevisions.includes(
+              claimedBaseRevisionToken,
+            )
           ) {
+            const claimedBaseRevNum =
+              authoredBase?.revision ?? historyBefore.bodyRevision;
             const fallbackAdopted =
-              collabAdoptionStateBeforeSave.adoptedRevision &&
-              collabAdoptionStateBeforeSave.adoptedBody !== null
+              collabAdoptionState.adoptedRevision &&
+              collabAdoptionState.adoptedBody !== null
                 ? parseDocumentRevisionToken(
-                    collabAdoptionStateBeforeSave.adoptedRevision,
+                    collabAdoptionState.adoptedRevision,
                   )
                 : null;
             if (
               fallbackAdopted &&
-              fallbackAdopted.revision < historyBefore.bodyRevision &&
+              fallbackAdopted.revision < claimedBaseRevNum &&
               authoredCandidateContent !== undefined
             ) {
               effectiveAuthoredBase = fallbackAdopted;
               effectiveAuthoredBaseContent =
-                collabAdoptionStateBeforeSave.adoptedBody as string;
+                collabAdoptionState.adoptedBody as string;
             } else {
               await preserveUnmergedContent(
                 authoredCandidateContent ?? content,
                 "provenance",
               );
               return;
+            }
+          }
+          if (
+            ctx?.caller === "frontend" &&
+            !liveCopyBodySave &&
+            effectiveAuthoredBase &&
+            authoredCandidateContent !== undefined &&
+            collabAdoptionState !== null &&
+            collabAdoptionState.adoptedRevision === null &&
+            !collabAdoptionState.refusedRevisions.includes(
+              claimedBaseRevisionToken,
+            ) &&
+            effectiveAuthoredBase.revision < historyBefore.bodyRevision
+          ) {
+            const expectedBaseToken =
+              args.authoredBaseRevision ??
+              (effectiveAuthoredBaseContent !== undefined
+                ? documentRevisionToken(
+                    effectiveAuthoredBase.revision,
+                    effectiveAuthoredBaseContent,
+                  )
+                : null);
+            if (expectedBaseToken) {
+              const historyRows = await (tx as ReturnType<typeof getDb>)
+                .select({
+                  bodyRevision: schema.documentVersions.bodyRevision,
+                  content: schema.documentVersions.content,
+                })
+                .from(schema.documentVersions)
+                .where(
+                  and(
+                    eq(schema.documentVersions.ownerEmail, ownerEmail),
+                    eq(schema.documentVersions.documentId, id),
+                    eq(
+                      schema.documentVersions.bodyRevision,
+                      effectiveAuthoredBase.revision,
+                    ),
+                    inArray(schema.documentVersions.checkpointKind, [
+                      "before",
+                      "after",
+                    ]),
+                  ),
+                )
+                .limit(10);
+              const verifiedRow = historyRows.find(
+                (row) =>
+                  row.bodyRevision !== null &&
+                  documentRevisionToken(row.bodyRevision, row.content) ===
+                    expectedBaseToken,
+              );
+              if (verifiedRow) {
+                browserSaveMarkerState.provenBaseFallback = {
+                  revision: expectedBaseToken,
+                  body: verifiedRow.content,
+                  candidateContent: authoredCandidateContent,
+                };
+              }
             }
           }
           let intentMerge:
@@ -1998,12 +2080,12 @@ const updateDocumentAction = defineAction({
             });
             measurement.history_effect = "transition";
           }
-          if (intentMerge && authoredBase) {
+          if (intentMerge && effectiveAuthoredBase) {
             const intent = {
               writerId: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
               operationId: `${args.editorSessionId}:${args.editorEditGeneration}`,
               generation: args.editorEditGeneration,
-              authoredBaseRevision: authoredBase.revision,
+              authoredBaseRevision: effectiveAuthoredBase.revision,
             };
             const displacedCheckpointId = intentMerge.displaced
               ? await preserveDocumentBodyIntent({
@@ -2174,6 +2256,36 @@ const updateDocumentAction = defineAction({
           }
 
           if (preservationRequired) {
+            if (browserSaveMarkerState.provenBaseFallback) {
+              const fallback = browserSaveMarkerState.provenBaseFallback;
+              await markSnapshotAdoptedIfHeld(
+                id,
+                fallback.revision,
+                fallback.body,
+                {
+                  requireNoExistingMarker: true,
+                  holdsBody: (committedDoc) => {
+                    const copy = new Y.Doc();
+                    try {
+                      Y.applyUpdate(copy, Y.encodeStateAsUpdate(committedDoc));
+                      const live = materializeLiveBody(copy);
+                      const parity = compareLiveBody(
+                        live,
+                        fallback.candidateContent,
+                      );
+                      return parity === "match" || parity === "equivalent";
+                    } finally {
+                      copy.destroy();
+                    }
+                  },
+                },
+              ).catch((error) => {
+                console.warn(
+                  "update-document: failed to stamp proven base adoption marker",
+                  error,
+                );
+              });
+            }
             return respond(
               {
                 preservationRequired: true,
@@ -2252,6 +2364,35 @@ const updateDocumentAction = defineAction({
           }).catch((error) => {
             console.warn(
               "update-document: failed to stamp collab adoption marker",
+              error,
+            );
+          });
+        } else if (browserSaveMarkerState.provenBaseFallback) {
+          const fallback = browserSaveMarkerState.provenBaseFallback;
+          await markSnapshotAdoptedIfHeld(
+            id,
+            fallback.revision,
+            fallback.body,
+            {
+              requireNoExistingMarker: true,
+              holdsBody: (committedDoc) => {
+                const copy = new Y.Doc();
+                try {
+                  Y.applyUpdate(copy, Y.encodeStateAsUpdate(committedDoc));
+                  const live = materializeLiveBody(copy);
+                  const parity = compareLiveBody(
+                    live,
+                    fallback.candidateContent,
+                  );
+                  return parity === "match" || parity === "equivalent";
+                } finally {
+                  copy.destroy();
+                }
+              },
+            },
+          ).catch((error) => {
+            console.warn(
+              "update-document: failed to stamp proven base adoption marker",
               error,
             );
           });

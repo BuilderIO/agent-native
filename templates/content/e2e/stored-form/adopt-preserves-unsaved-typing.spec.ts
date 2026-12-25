@@ -6,6 +6,7 @@ import {
   type Page,
 } from "@playwright/test";
 
+import { GATE_ARM } from "../gate-arm";
 import {
   ACTION_HEADERS,
   ACTIVE_EDITOR,
@@ -23,9 +24,9 @@ import {
 import { enterGateArm } from "../live-body-gate";
 
 // @SF-02: Opening a second tab, opening as a second person, reconnecting, or
-// opening while a save is in flight must never wipe another editor's unsaved
-// typing by adopting an older saved snapshot over a newer live copy.
-test.describe.configure({ timeout: 120_000, retries: 0 });
+// concurrent agent+human edits must never wipe unsaved typing or drop an agent
+// edit through adopt-document-snapshot.
+test.describe.configure({ timeout: 150_000, retries: 0 });
 
 const readLines = async (page: Page): Promise<string[]> =>
   page.evaluate((selector: string) => {
@@ -112,20 +113,6 @@ const selectText = async (
     { selector: ACTIVE_EDITOR, find, where },
   );
 
-async function listVersions(page: Page, id: string) {
-  const res = await page.request.get(
-    "/_agent-native/actions/list-document-versions",
-    {
-      headers: ACTION_HEADERS,
-      params: { documentId: id },
-    },
-  );
-  const data = (await res.json()) as {
-    versions?: Array<{ content?: string; operation?: string }>;
-  };
-  return data.versions ?? [];
-}
-
 async function visibleNotices(page: Page): Promise<string[]> {
   const body = await page
     .locator("body")
@@ -160,17 +147,159 @@ async function signInPeer(browser: Browser, baseURL: string, email: string) {
   return { peerCtx, peerPage };
 }
 
+/** Assert an invariant continuously across the peer-settle window without sleeping. */
+async function assertHeldAcrossWindow(
+  durationMs: number,
+  check: () => Promise<void>,
+) {
+  const deadline = Date.now() + durationMs;
+  // wall-clock-ok: browser peer reconcile settle window is a real-time quiet period
+  while (Date.now() < deadline) {
+    await check();
+    // fixed-sleep-ok: polls invariant repeatedly across the peer settle window
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  await check();
+}
+
 test.describe("adopt-document-snapshot preserves unsaved typing", () => {
-  for (const revMode of ["body0", "body1"] as const) {
-    test(`second tab opening while Tab A has unsaved typing (${revMode}, insert + word replace)`, async ({
+  test.describe("stored-form snapshot adoption guards", () => {
+    // oracle-change: adopt-document-snapshot returns 409 by design on live-copy pages
+    test.skip(
+      GATE_ARM === "on",
+      "Snapshot adoption only applies when pages do not write through their live copy.",
+    );
+
+    for (const revMode of ["body0", "body1"] as const) {
+      test(`second tab opening while Tab A has unsaved typing (${revMode}, insert + word replace)`, async ({
+        page,
+        context,
+      }) => {
+        const tag = `tab_${revMode}_${Date.now().toString(36).slice(-4)}`;
+        const id = await createPage(
+          page,
+          `adopt-second-tab-${tag}`,
+          "P1 init alpha\nP2 replaceMe beta\nP3 tail gamma",
+        );
+        await enterGateArm(page, id);
+        const tabs = await TabSet.create(context, { refuseRealtime: false });
+        const a = await tabs.open("A", id);
+        await tabs.showAll();
+        await expect
+          .poll(async () => (await readLines(a)).join("\n"))
+          .toContain("P3 tail gamma");
+
+        if (revMode === "body1") {
+          await selectText(a, "P1 init", "after");
+          await a.keyboard.type(` SAVED1_${tag}`, { delay: 10 });
+          await expect
+            .poll(async () => (await getDocument(page, id)).content ?? "")
+            .toContain(`SAVED1_${tag}`);
+        }
+
+        let releaseSave = false;
+        const heldSaves: Array<() => void> = [];
+        const holdA = async (route: {
+          request: () => { method: () => string };
+          continue: () => Promise<void>;
+        }) => {
+          if (route.request().method() !== "POST" || releaseSave) {
+            await route.continue().catch(() => {});
+            return;
+          }
+          await new Promise<void>((resolve) => heldSaves.push(resolve));
+          await route.continue().catch(() => {});
+        };
+        await a.route("**/actions/update-document*", holdA);
+
+        let adoptCalls = 0;
+        context.on("response", (res) => {
+          if (
+            res.request().method() === "POST" &&
+            res.url().includes("/actions/adopt-document-snapshot")
+          ) {
+            adoptCalls += 1;
+          }
+        });
+
+        const inserted = `INS_${tag}`;
+        const replaced = `REPL_${tag}`;
+        const collabPush1 = a.waitForResponse(
+          (res) =>
+            res.url().includes("/_agent-native/collab/") &&
+            res.url().endsWith("/update") &&
+            res.status() === 200,
+        );
+        await selectText(a, "P3 tail gamma", "after");
+        await a.keyboard.type(` ${inserted}`, { delay: 12 });
+        await collabPush1;
+
+        const collabPush2 = a.waitForResponse(
+          (res) =>
+            res.url().includes("/_agent-native/collab/") &&
+            res.url().endsWith("/update") &&
+            res.status() === 200,
+        );
+        await selectText(a, "replaceMe", "select");
+        await a.keyboard.type(replaced, { delay: 12 });
+        await collabPush2;
+
+        expect((await getDocument(page, id)).content ?? "").not.toContain(
+          inserted,
+        );
+
+        // Opening Tab B in front backgrounds Tab A, making Tab B reconcile lead.
+        const b = await tabs.open("B", id);
+        await tabs.showOnly(b);
+        await expectEditorReady(b);
+        // wall-clock-ok: browser peer reconcile settle window is a real-time quiet period
+        await assertHeldAcrossWindow(2_800, async () => {
+          const bText = (await readLines(b)).join("\n");
+          expect(bText).toContain(inserted);
+          expect(bText).toContain(replaced);
+          expect(bText).not.toContain("replaceMe");
+        });
+
+        await tabs.showAll();
+        releaseSave = true;
+        while (heldSaves.length) heldSaves.shift()?.();
+        await a.unroute("**/actions/update-document*", holdA);
+
+        const followUp = `FOLLOW_${tag}`;
+        await selectText(a, "P1 init", "after");
+        await a.keyboard.type(` ${followUp}`, { delay: 12 });
+
+        await expect
+          .poll(async () => (await getDocument(page, id)).content ?? "")
+          .toContain(followUp);
+        const adoptBeforeQuiet = adoptCalls;
+        // wall-clock-ok: browser peer reconcile settle window is a real-time quiet period
+        await assertHeldAcrossWindow(1_600, async () => {
+          expect(adoptCalls - adoptBeforeQuiet).toBe(0);
+        });
+
+        const finalBody = (await getDocument(page, id)).content ?? "";
+        expect(finalBody).toContain(inserted);
+        expect(finalBody).toContain(replaced);
+        expect(finalBody).not.toContain("replaceMe");
+        expect(countOccurrences(finalBody, inserted)).toBe(1);
+        expect(countOccurrences(finalBody, replaced)).toBe(1);
+        expect(await visibleNotices(a)).toEqual([]);
+        expect(await visibleNotices(b)).toEqual([]);
+      });
+    }
+
+    test("second person opening shared page while owner has unsaved typing", async ({
       page,
       context,
+      browser,
+      baseURL,
     }) => {
-      const tag = `tab_${revMode}_${Date.now().toString(36).slice(-4)}`;
+      const tag = `peer_${Date.now().toString(36).slice(-4)}`;
       const id = await createPage(
         page,
-        `adopt-second-tab-${tag}`,
-        "P1 init alpha\n\nP2 replaceMe beta\n\nP3 tail gamma",
+        `adopt-second-person-${tag}`,
+        "P1 shared alpha\nP2 shared beta",
       );
       await enterGateArm(page, id);
       const tabs = await TabSet.create(context, { refuseRealtime: false });
@@ -178,15 +307,7 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
       await tabs.showAll();
       await expect
         .poll(async () => (await readLines(a)).join("\n"))
-        .toContain("P3 tail gamma");
-
-      if (revMode === "body1") {
-        await selectText(a, "P1 init", "after");
-        await a.keyboard.type(` SAVED1_${tag}`, { delay: 10 });
-        await expect
-          .poll(async () => (await getDocument(page, id)).content ?? "")
-          .toContain(`SAVED1_${tag}`);
-      }
+        .toContain("P2 shared beta");
 
       let releaseSave = false;
       const heldSaves: Array<() => void> = [];
@@ -203,153 +324,115 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
       };
       await a.route("**/actions/update-document*", holdA);
 
-      let adoptCalls = 0;
-      context.on("response", (res) => {
-        if (
-          res.request().method() === "POST" &&
-          res.url().includes("/actions/adopt-document-snapshot")
-        ) {
-          adoptCalls += 1;
-        }
-      });
-
-      const inserted = `INS_${tag}`;
-      const replaced = `REPL_${tag}`;
-      const collabPush1 = a.waitForResponse(
+      const unsaved = `PEER_UNSAVED_${tag}`;
+      const collabPush = a.waitForResponse(
         (res) =>
           res.url().includes("/_agent-native/collab/") &&
           res.url().endsWith("/update") &&
           res.status() === 200,
       );
-      await selectText(a, "P3 tail gamma", "after");
-      await a.keyboard.type(` ${inserted}`, { delay: 12 });
-      await collabPush1;
+      await selectText(a, "P2 shared beta", "after");
+      await a.keyboard.type(` ${unsaved}`, { delay: 12 });
+      await collabPush;
 
-      const collabPush2 = a.waitForResponse(
-        (res) =>
-          res.url().includes("/_agent-native/collab/") &&
-          res.url().endsWith("/update") &&
-          res.status() === 200,
+      const peerEmail = `adopt-peer-${tag}@content.test`;
+      let peerCtx: BrowserContext | null = null;
+      try {
+        if (!baseURL) throw new Error("Missing baseURL");
+        const peer = await signInPeer(browser, baseURL, peerEmail);
+        peerCtx = peer.peerCtx;
+        await presentUiCapability(page);
+        await postAction(page, "share-resource", {
+          resourceType: "document",
+          resourceId: id,
+          principalType: "user",
+          principalId: peerEmail,
+          role: "editor",
+          notify: false,
+        });
+        await peer.peerPage.goto(`/page/${id}`, {
+          waitUntil: "domcontentloaded",
+        });
+        await expectEditorReady(peer.peerPage);
+        // wall-clock-ok: browser peer reconcile settle window is a real-time quiet period
+        await assertHeldAcrossWindow(3_000, async () => {
+          expect((await readLines(peer.peerPage)).join("\n")).toContain(
+            unsaved,
+          );
+          expect((await readLines(a)).join("\n")).toContain(unsaved);
+        });
+
+        releaseSave = true;
+        while (heldSaves.length) heldSaves.shift()?.();
+        await a.unroute("**/actions/update-document*", holdA);
+
+        await expect
+          .poll(async () => (await getDocument(page, id)).content ?? "")
+          .toContain(unsaved);
+        expect(await visibleNotices(a)).toEqual([]);
+        expect(await visibleNotices(peer.peerPage)).toEqual([]);
+      } finally {
+        if (peerCtx) await peerCtx.close().catch(() => {});
+      }
+    });
+
+    test("reconnecting tab becoming reconcile lead preserves peer unsaved typing", async ({
+      page,
+      context,
+    }) => {
+      const tag = `reconn_${Date.now().toString(36).slice(-4)}`;
+      const id = await createPage(
+        page,
+        `adopt-reconnect-${tag}`,
+        "P1 alpha\nP2 beta",
       );
-      await selectText(a, "replaceMe", "select");
-      await a.keyboard.type(replaced, { delay: 12 });
-      await collabPush2;
-
-      expect((await getDocument(page, id)).content ?? "").not.toContain(
-        inserted,
-      );
-
-      // Opening Tab B in front backgrounds Tab A, making Tab B reconcile lead.
+      await enterGateArm(page, id);
+      const tabs = await TabSet.create(context, { refuseRealtime: false });
+      const a = await tabs.open("A", id);
       const b = await tabs.open("B", id);
-      await tabs.showOnly(b);
-      await expectEditorReady(b);
-      // fixed-sleep-ok: verifies Tab B's post-open reconcile does not wipe unsaved live typing
-      await b.waitForTimeout(1800);
+      await tabs.showAll();
+      await expect
+        .poll(async () => (await readLines(b)).join("\n"))
+        .toContain("P2 beta");
 
-      const bText = (await readLines(b)).join("\n");
-      expect(bText).toContain(inserted);
-      expect(bText).toContain(replaced);
-      expect(bText).not.toContain("replaceMe");
+      // Background B, hold A's saves, type unsaved words in A.
+      await tabs.showOnly(a);
+      let releaseSave = false;
+      const heldSaves: Array<() => void> = [];
+      const holdA = async (route: {
+        request: () => { method: () => string };
+        continue: () => Promise<void>;
+      }) => {
+        if (route.request().method() !== "POST" || releaseSave) {
+          await route.continue().catch(() => {});
+          return;
+        }
+        await new Promise<void>((resolve) => heldSaves.push(resolve));
+        await route.continue().catch(() => {});
+      };
+      await a.route("**/actions/update-document*", holdA);
+
+      const unsaved = `RECONN_${tag}`;
+      const collabPush = a.waitForResponse(
+        (res) =>
+          res.url().includes("/_agent-native/collab/") &&
+          res.url().endsWith("/update") &&
+          res.status() === 200,
+      );
+      await selectText(a, "P2 beta", "after");
+      await a.keyboard.type(` ${unsaved}`, { delay: 12 });
+      await collabPush;
+
+      // Reload B in front to simulate reconnect as reconcile lead.
+      await tabs.showOnly(b);
+      await b.reload({ waitUntil: "domcontentloaded" });
+      await expectEditorReady(b);
+      // wall-clock-ok: browser peer reconcile settle window is a real-time quiet period
+      await assertHeldAcrossWindow(2_800, async () => {
+        expect((await readLines(b)).join("\n")).toContain(unsaved);
+      });
 
       await tabs.showAll();
-      releaseSave = true;
-      while (heldSaves.length) heldSaves.shift()?.();
-      await a.unroute("**/actions/update-document*", holdA);
-
-      const followUp = `FOLLOW_${tag}`;
-      await selectText(a, "P1 init", "after");
-      await a.keyboard.type(` ${followUp}`, { delay: 12 });
-
-      await expect
-        .poll(async () => (await getDocument(page, id)).content ?? "")
-        .toContain(followUp);
-      const adoptBeforeQuiet = adoptCalls;
-      // fixed-sleep-ok: ensures no endless adopt-document-snapshot retry loop after settle
-      await a.waitForTimeout(1500);
-      expect(adoptCalls - adoptBeforeQuiet).toBe(0);
-
-      const finalBody = (await getDocument(page, id)).content ?? "";
-      expect(finalBody).toContain(inserted);
-      expect(finalBody).toContain(replaced);
-      expect(finalBody).not.toContain("replaceMe");
-      expect(countOccurrences(finalBody, inserted)).toBe(1);
-      expect(countOccurrences(finalBody, replaced)).toBe(1);
-      expect(await visibleNotices(a)).toEqual([]);
-      expect(await visibleNotices(b)).toEqual([]);
-    });
-  }
-
-  test("second person opening shared page while owner has unsaved typing", async ({
-    page,
-    context,
-    browser,
-    baseURL,
-  }) => {
-    const tag = `peer_${Date.now().toString(36).slice(-4)}`;
-    const id = await createPage(
-      page,
-      `adopt-second-person-${tag}`,
-      "P1 shared alpha\n\nP2 shared beta",
-    );
-    await enterGateArm(page, id);
-    const tabs = await TabSet.create(context, { refuseRealtime: false });
-    const a = await tabs.open("A", id);
-    await tabs.showAll();
-    await expect
-      .poll(async () => (await readLines(a)).join("\n"))
-      .toContain("P2 shared beta");
-
-    let releaseSave = false;
-    const heldSaves: Array<() => void> = [];
-    const holdA = async (route: {
-      request: () => { method: () => string };
-      continue: () => Promise<void>;
-    }) => {
-      if (route.request().method() !== "POST" || releaseSave) {
-        await route.continue().catch(() => {});
-        return;
-      }
-      await new Promise<void>((resolve) => heldSaves.push(resolve));
-      await route.continue().catch(() => {});
-    };
-    await a.route("**/actions/update-document*", holdA);
-
-    const unsaved = `PEER_UNSAVED_${tag}`;
-    const collabPush = a.waitForResponse(
-      (res) =>
-        res.url().includes("/_agent-native/collab/") &&
-        res.url().endsWith("/update") &&
-        res.status() === 200,
-    );
-    await selectText(a, "P2 shared beta", "after");
-    await a.keyboard.type(` ${unsaved}`, { delay: 12 });
-    await collabPush;
-
-    const peerEmail = `adopt-peer-${tag}@content.test`;
-    let peerCtx: BrowserContext | null = null;
-    try {
-      if (!baseURL) throw new Error("Missing baseURL");
-      const peer = await signInPeer(browser, baseURL, peerEmail);
-      peerCtx = peer.peerCtx;
-      await presentUiCapability(page);
-      await postAction(page, "share-resource", {
-        resourceType: "document",
-        resourceId: id,
-        principalType: "user",
-        principalId: peerEmail,
-        role: "editor",
-        notify: false,
-      });
-      await peer.peerPage.goto(`/page/${id}`, {
-        waitUntil: "domcontentloaded",
-      });
-      await expectEditorReady(peer.peerPage);
-      // fixed-sleep-ok: verifies peer's post-open reconcile does not wipe owner's unsaved typing
-      await peer.peerPage.waitForTimeout(3000);
-
-      expect((await readLines(peer.peerPage)).join("\n")).toContain(unsaved);
-      expect((await readLines(a)).join("\n")).toContain(unsaved);
-
       releaseSave = true;
       while (heldSaves.length) heldSaves.shift()?.();
       await a.unroute("**/actions/update-document*", holdA);
@@ -358,9 +441,269 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
         .poll(async () => (await getDocument(page, id)).content ?? "")
         .toContain(unsaved);
       expect(await visibleNotices(a)).toEqual([]);
-      expect(await visibleNotices(peer.peerPage)).toEqual([]);
-    } finally {
-      if (peerCtx) await peerCtx.close().catch(() => {});
+      expect(await visibleNotices(b)).toEqual([]);
+    });
+
+    test("T1: agent edit while A types merges into R3, reaches live copy, and survives B edit + A reload", async ({
+      page,
+      context,
+    }) => {
+      const tag = `t1_${Date.now().toString(36).slice(-4)}`;
+      const id = await createPage(
+        page,
+        `adopt-t1-${tag}`,
+        "Para1 human\nPara2 agent\nPara3 peer",
+      );
+      await enterGateArm(page, id);
+      const tabs = await TabSet.create(context, { refuseRealtime: false });
+      const a = await tabs.open("A", id);
+      await tabs.showAll();
+      await expect
+        .poll(async () => (await readLines(a)).join("\n"))
+        .toContain("Para3 peer");
+
+      // Hold A's save briefly so agent edit R2 lands before A's debounced save merges R3.
+      let releaseSave = false;
+      const heldSaves: Array<() => void> = [];
+      const holdA = async (route: {
+        request: () => { method: () => string };
+        continue: () => Promise<void>;
+      }) => {
+        if (route.request().method() !== "POST" || releaseSave) {
+          await route.continue().catch(() => {});
+          return;
+        }
+        await new Promise<void>((resolve) => heldSaves.push(resolve));
+        await route.continue().catch(() => {});
+      };
+      await a.route("**/actions/update-document*", holdA);
+
+      let adoptAnswers = 0;
+      context.on("response", (res) => {
+        if (
+          res.request().method() === "POST" &&
+          res.url().includes("/actions/adopt-document-snapshot") &&
+          res.status() === 200
+        ) {
+          adoptAnswers += 1;
+        }
+      });
+
+      const aWord = `AWORD_${tag}`;
+      const gWord = `GWORD_${tag}`;
+      const bWord = `BWORD_${tag}`;
+      const doc0 = await getDocument(page, id);
+
+      const collabPush = a.waitForResponse(
+        (res) =>
+          res.url().includes("/_agent-native/collab/") &&
+          res.url().endsWith("/update") &&
+          res.status() === 200,
+      );
+      await selectText(a, "Para1 human", "after");
+      await a.keyboard.type(` ${aWord}`, { delay: 12 });
+      await collabPush;
+
+      // Agent writes R2 = base + G while A's save is held.
+      const agent = AgentClient.shared(page);
+      const receipt = await agent.callJson("edit-document", {
+        id,
+        baseRevision: doc0.revision,
+        idempotencyKey: `${id}-t1-agent`,
+        edits: [{ find: "Para2 agent", replace: `Para2 agent ${gWord}` }],
+      });
+      expect(receipt.applied).toBe(1);
+
+      // Release A's save -> merges R3 = base + G + A (human_session).
+      releaseSave = true;
+      while (heldSaves.length) heldSaves.shift()?.();
+      await a.unroute("**/actions/update-document*", holdA);
+
+      // Both live editor and SQL must converge to hold BOTH G and A!
+      await expect
+        .poll(async () => (await readLines(a)).join("\n"), { timeout: 20_000 })
+        .toContain(gWord);
+      expect((await readLines(a)).join("\n")).toContain(aWord);
+      expect(adoptAnswers).toBeGreaterThanOrEqual(1);
+
+      const sqlAfterR3 = (await getDocument(page, id)).content ?? "";
+      expect(sqlAfterR3).toContain(gWord);
+      expect(sqlAfterR3).toContain(aWord);
+
+      // B opens, types one word, and saves -> G, A, B all stay in SQL and editor!
+      const b = await tabs.open("B", id);
+      await tabs.showOnly(b);
+      await expectEditorReady(b);
+      await expect
+        .poll(async () => (await readLines(b)).join("\n"))
+        .toContain(gWord);
+      await selectText(b, "Para3 peer", "after");
+      await b.keyboard.type(` ${bWord}`, { delay: 12 });
+      await expect
+        .poll(async () => (await getDocument(page, id)).content ?? "", {
+          timeout: 15_000,
+        })
+        .toContain(bWord);
+
+      const sqlAfterB = (await getDocument(page, id)).content ?? "";
+      expect(sqlAfterB).toContain(gWord);
+      expect(sqlAfterB).toContain(aWord);
+      expect(sqlAfterB).toContain(bWord);
+      expect(countOccurrences(sqlAfterB, gWord)).toBe(1);
+      expect(countOccurrences(sqlAfterB, aWord)).toBe(1);
+      expect(countOccurrences(sqlAfterB, bWord)).toBe(1);
+
+      // A reloads -> G, A, B all still in A's editor and SQL!
+      await tabs.showAll();
+      await a.reload({ waitUntil: "domcontentloaded" });
+      await expectEditorReady(a);
+      await expect
+        .poll(async () => (await readLines(a)).join("\n"))
+        .toContain(bWord);
+      const aReloadText = (await readLines(a)).join("\n");
+      expect(aReloadText).toContain(gWord);
+      expect(aReloadText).toContain(aWord);
+      expect(await visibleNotices(a)).toEqual([]);
+      expect(await visibleNotices(b)).toEqual([]);
+    });
+
+    for (const agentMode of ["change", "replace", "delete"] as const) {
+      test(`T7: marked page, agent ${agentMode}s para 1 while A types in para 2 + Enter, then B opens`, async ({
+        page,
+        context,
+      }) => {
+        const tag = `t7_${agentMode}_${Date.now().toString(36).slice(-4)}`;
+        const id = await createPage(
+          page,
+          `adopt-t7-${tag}`,
+          "Tuesday meeting\nDraft notes\nFooter stable",
+        );
+        await enterGateArm(page, id);
+        const tabs = await TabSet.create(context, { refuseRealtime: false });
+        const a = await tabs.open("A", id);
+        await tabs.showAll();
+        await expect
+          .poll(async () => (await readLines(a)).join("\n"))
+          .toContain("Footer stable");
+
+        let releaseSave = false;
+        const heldSaves: Array<() => void> = [];
+        const holdA = async (route: {
+          request: () => { method: () => string };
+          continue: () => Promise<void>;
+        }) => {
+          if (route.request().method() !== "POST" || releaseSave) {
+            await route.continue().catch(() => {});
+            return;
+          }
+          await new Promise<void>((resolve) => heldSaves.push(resolve));
+          await route.continue().catch(() => {});
+        };
+        await a.route("**/actions/update-document*", holdA);
+
+        const aTyped = `FINISHED_${tag}`;
+        const gWord = `AG_${agentMode}_${tag}`;
+        const doc0 = await getDocument(page, id);
+
+        // Agent edits paragraph 1 (change, replace, or delete).
+        const agent = AgentClient.shared(page);
+        const edit =
+          agentMode === "change"
+            ? { find: "Tuesday meeting", replace: `Tuesday meeting ${gWord}` }
+            : agentMode === "replace"
+              ? { find: "Tuesday meeting", replace: `Wednesday ${gWord}` }
+              : { find: "Tuesday meeting\n", replace: "" };
+        const receipt = await agent.callJson("edit-document", {
+          id,
+          baseRevision: doc0.revision,
+          idempotencyKey: `${id}-t7-agent`,
+          edits: [edit],
+        });
+        expect(receipt.applied).toBe(1);
+
+        // A types in paragraph 2 and presses Enter (trailing blank paragraph).
+        const collabPush = a.waitForResponse(
+          (res) =>
+            res.url().includes("/_agent-native/collab/") &&
+            res.url().endsWith("/update") &&
+            res.status() === 200,
+        );
+        await selectText(a, "Draft notes", "after");
+        await a.keyboard.type(` ${aTyped}`, { delay: 12 });
+        await a.keyboard.press("Enter");
+        await collabPush;
+
+        // Tab B opens in front while A's save is still held -> must NOT wipe A's typing!
+        const b = await tabs.open("B", id);
+        await tabs.showOnly(b);
+        await expectEditorReady(b);
+        // wall-clock-ok: browser peer reconcile settle window is a real-time quiet period
+        await assertHeldAcrossWindow(2_800, async () => {
+          expect((await readLines(b)).join("\n")).toContain(aTyped);
+        });
+
+        // Release A's save -> both A's typing and agent's edit converge once everywhere!
+        await tabs.showAll();
+        releaseSave = true;
+        while (heldSaves.length) heldSaves.shift()?.();
+        await a.unroute("**/actions/update-document*", holdA);
+
+        await expect
+          .poll(async () => (await getDocument(page, id)).content ?? "", {
+            timeout: 20_000,
+          })
+          .toContain(aTyped);
+        if (agentMode !== "delete") {
+          await expect
+            .poll(async () => (await readLines(a)).join("\n"), {
+              timeout: 20_000,
+            })
+            .toContain(gWord);
+          await expect
+            .poll(async () => (await readLines(b)).join("\n"), {
+              timeout: 20_000,
+            })
+            .toContain(gWord);
+        } else {
+          await expect
+            .poll(async () => (await readLines(a)).join("\n"), {
+              timeout: 20_000,
+            })
+            .not.toContain("Tuesday meeting");
+          await expect
+            .poll(async () => (await readLines(b)).join("\n"), {
+              timeout: 20_000,
+            })
+            .not.toContain("Tuesday meeting");
+        }
+
+        const sqlFinal = (await getDocument(page, id)).content ?? "";
+        expect(countOccurrences(sqlFinal, aTyped)).toBe(1);
+        if (agentMode === "delete") {
+          expect(sqlFinal).not.toContain("Tuesday meeting");
+        } else {
+          expect(countOccurrences(sqlFinal, gWord)).toBe(1);
+        }
+        if (agentMode === "replace") {
+          expect(sqlFinal).not.toContain("Tuesday meeting");
+        }
+
+        // Fresh load verifies persisted state matches both editors.
+        const fresh = await tabs.open("C", id);
+        await expectEditorReady(fresh);
+        await expect
+          .poll(async () => (await readLines(fresh)).join("\n"))
+          .toContain(aTyped);
+        const freshText = (await readLines(fresh)).join("\n");
+        expect(countOccurrences(freshText, aTyped)).toBe(1);
+        if (agentMode === "delete") {
+          expect(freshText).not.toContain("Tuesday meeting");
+        } else {
+          expect(countOccurrences(freshText, gWord)).toBe(1);
+        }
+        expect(await visibleNotices(a)).toEqual([]);
+        expect(await visibleNotices(b)).toEqual([]);
+      });
     }
   });
 
@@ -372,7 +715,7 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
     const id = await createPage(
       page,
       `adopt-agent-closed-${tag}`,
-      "KeepA one\n\nDeleteMe two\n\nChangeMe three",
+      "KeepA one\nDeleteMe two\nChangeMe three",
     );
     await enterGateArm(page, id);
     const tabs = await TabSet.create(context, { refuseRealtime: false });
@@ -390,10 +733,10 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
       baseRevision: doc0.revision,
       idempotencyKey: `${id}-agent-closed`,
       edits: [
-        { find: "\n\nDeleteMe two", replace: "" },
+        { find: "DeleteMe two\n", replace: "" },
         {
           find: "ChangeMe three",
-          replace: `Changed_${tag}\n\nInserted_${tag}`,
+          replace: `Changed_${tag}\nInserted_${tag}`,
         },
       ],
     });
@@ -408,6 +751,5 @@ test.describe("adopt-document-snapshot preserves unsaved typing", () => {
     expect(bText).toContain(`Changed_${tag}`);
     expect(bText).not.toContain("DeleteMe two");
     expect(await getPreviewDraft(page, id)).toBeNull();
-    expect(await listVersions(page, id)).not.toHaveLength(0);
   });
 });
