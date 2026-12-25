@@ -194,6 +194,16 @@
         "href": "https://news.ycombinator.com/"
       },
       {
+        "label": "YouTube",
+        "counts": [11, 2, 4],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [3, 1, 1],
+        "href": "https://x.com/"
+      },
+      {
         "label": "Elektronauts",
         "counts": [2, 1, 0],
         "href": "https://www.elektronauts.com/"
@@ -217,11 +227,6 @@
         "label": "Lift Gamma Gain",
         "counts": [1, 0, 0],
         "href": "https://www.liftgammagain.com/forum/"
-      },
-      {
-        "label": "YouTube",
-        "counts": [3, 0, 1],
-        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -307,14 +312,14 @@
     "finalCheck": true,
     "sources": [
       {
+        "label": "Hacker News",
+        "counts": [18, 1, 22],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
         "label": "Talk Photography",
         "counts": [22, 8, 23],
         "href": "https://www.talkphotography.co.uk/"
-      },
-      {
-        "label": "Hacker News",
-        "counts": [18, 1, 23],
-        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "Cameraderie",
@@ -489,6 +494,11 @@
         "label": "Hacker News",
         "counts": [0, 0, 2],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [2, 2, 9],
+        "href": "https://www.youtube.com/"
       }
     ]
   },
@@ -972,14 +982,14 @@
         "href": "https://linuxfr.org/"
       },
       {
-        "label": "MSX Resource Center",
-        "counts": [0, 1, 2],
-        "href": "https://www.msx.org/"
-      },
-      {
         "label": "Maestronet Forums",
         "counts": [1, 0, 2],
         "href": "https://maestronet.com/"
+      },
+      {
+        "label": "MSX Resource Center",
+        "counts": [0, 1, 2],
+        "href": "https://www.msx.org/"
       },
       {
         "label": "OSArch Community",
@@ -1030,6 +1040,11 @@
         "label": "IPCamTalk",
         "counts": [1, 0, 1],
         "href": "https://ipcamtalk.com/"
+      },
+      {
+        "label": "iXBT Forum",
+        "counts": [0, 1, 1],
+        "href": "https://forum.ixbt.com/"
       },
       {
         "label": "Joplin Forum",
@@ -1090,11 +1105,6 @@
         "label": "Zimbra Forums",
         "counts": [0, 1, 1],
         "href": "https://forums.zimbra.org/"
-      },
-      {
-        "label": "iXBT Forum",
-        "counts": [0, 1, 1],
-        "href": "https://forum.ixbt.com/"
       },
       {
         "label": "Alphashooters",
@@ -1162,19 +1172,24 @@
         "href": "https://www.linuxliteos.com/"
       },
       {
+        "label": "MajorGeeks",
+        "counts": [1, 0, 0],
+        "href": "https://forums.majorgeeks.com/"
+      },
+      {
         "label": "Model Boat Mayhem",
         "counts": [1, 0, 0],
         "href": "https://www.modelboatmayhem.co.uk/forum/"
       },
       {
-        "label": "PHCorner",
-        "counts": [0, 0, 1],
-        "href": "https://phcorner.org/"
-      },
-      {
         "label": "PhantomHelp Forum",
         "counts": [0, 0, 1],
         "href": "https://forum.phantomhelp.com/"
+      },
+      {
+        "label": "PHCorner",
+        "counts": [0, 0, 1],
+        "href": "https://phcorner.org/"
       },
       {
         "label": "Photo4U.it",
@@ -1365,6 +1380,61 @@
     "bugReports": {
       "GitHub": 32
     }
+  },
+  "Codex CLI": {
+    "finalCheck": false,
+    "sources": [
+      {
+        "label": "X",
+        "counts": [4, 1, 11],
+        "href": "https://x.com/"
+      },
+      {
+        "label": "LowEndTalk",
+        "counts": [7, 1, 2],
+        "href": "https://lowendtalk.com/"
+      },
+      {
+        "label": "TabNews",
+        "counts": [4, 0, 1],
+        "href": "https://www.tabnews.com.br/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [2, 0, 1],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Lowyat.NET",
+        "counts": [1, 0, 1],
+        "href": "https://forum.lowyat.net/"
+      },
+      {
+        "label": "Elektronauts",
+        "counts": [1, 0, 0],
+        "href": "https://www.elektronauts.com/"
+      },
+      {
+        "label": "Laracasts",
+        "counts": [1, 0, 0],
+        "href": "https://laracasts.com/discuss"
+      },
+      {
+        "label": "OCaml Discuss",
+        "counts": [0, 1, 0],
+        "href": "https://discuss.ocaml.org/"
+      },
+      {
+        "label": "Rust Users Forum",
+        "counts": [1, 0, 0],
+        "href": "https://users.rust-lang.org/"
+      },
+      {
+        "label": "Sublime Forum",
+        "counts": [1, 0, 0],
+        "href": "https://forum.sublimetext.com/"
+      }
+    ]
   },
   "ComfyUI": {
     "finalCheck": true,
@@ -1561,7 +1631,7 @@
       },
       {
         "label": "Absolute Write",
-        "counts": [2, 1, 2],
+        "counts": [2, 1, 3],
         "href": "https://absolutewrite.com/forums/"
       },
       {
@@ -1773,11 +1843,6 @@
         "label": "PianoTell",
         "counts": [1, 0, 0],
         "href": "https://forum.pianotell.com/"
-      },
-      {
-        "label": "Talk Photography",
-        "counts": [1, 0, 0],
-        "href": "https://www.talkphotography.co.uk/"
       }
     ]
   },
@@ -1969,15 +2034,15 @@
     "finalCheck": true,
     "sources": [
       {
+        "label": "Hacker News",
+        "counts": [10, 2, 27],
+        "href": "https://news.ycombinator.com/"
+      },
+      {
         "label": "SiteJabber",
         "counts": [53, 10, 23],
         "href": "https://www.sitejabber.com/reviews/gmail.com",
         "reviewYears": "2007 to 2022"
-      },
-      {
-        "label": "Hacker News",
-        "counts": [10, 2, 27],
-        "href": "https://news.ycombinator.com/"
       },
       {
         "label": "SoftwareSuggest",
@@ -1986,7 +2051,7 @@
       },
       {
         "label": "Mac Power Users",
-        "counts": [8, 1, 4],
+        "counts": [9, 1, 4],
         "href": "https://talk.macpowerusers.com/"
       },
       {
@@ -2105,11 +2170,6 @@
         "href": "https://www.linux.org/forums/"
       },
       {
-        "label": "Lowyat.NET",
-        "counts": [1, 1, 3],
-        "href": "https://forum.lowyat.net/"
-      },
-      {
         "label": "IPCamTalk",
         "counts": [2, 0, 2],
         "href": "https://ipcamtalk.com/"
@@ -2118,6 +2178,11 @@
         "label": "KaOS Forum",
         "counts": [2, 0, 2],
         "href": "https://forum.kaosx.us/"
+      },
+      {
+        "label": "Lowyat.NET",
+        "counts": [1, 1, 2],
+        "href": "https://forum.lowyat.net/"
       },
       {
         "label": "Level1Techs",
@@ -2135,6 +2200,11 @@
         "href": "https://forum.ghost.org/"
       },
       {
+        "label": "openHAB Community",
+        "counts": [0, 0, 2],
+        "href": "https://community.openhab.org/"
+      },
+      {
         "label": "Q4OS Forum",
         "counts": [0, 0, 2],
         "href": "https://q4os.org/"
@@ -2143,11 +2213,6 @@
         "label": "Talk Photography",
         "counts": [1, 0, 1],
         "href": "https://www.talkphotography.co.uk/"
-      },
-      {
-        "label": "openHAB Community",
-        "counts": [0, 0, 2],
-        "href": "https://community.openhab.org/"
       },
       {
         "label": "GhostBSD Forums",
@@ -2196,7 +2261,7 @@
       },
       {
         "label": "Absolute Write",
-        "counts": [2, 1, 8],
+        "counts": [2, 1, 9],
         "href": "https://absolutewrite.com/forums/"
       },
       {
@@ -2408,6 +2473,46 @@
     "bugReports": {
       "GitHub": 72
     }
+  },
+  "Hermes Agent": {
+    "finalCheck": false,
+    "sources": [
+      {
+        "label": "X",
+        "counts": [23, 0, 6],
+        "href": "https://x.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [2, 0, 4],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Lawrence Systems Forums",
+        "counts": [4, 0, 0],
+        "href": "https://forums.lawrencesystems.com/"
+      },
+      {
+        "label": "LowEndTalk",
+        "counts": [3, 0, 1],
+        "href": "https://lowendtalk.com/"
+      },
+      {
+        "label": "ServeTheHome",
+        "counts": [1, 0, 1],
+        "href": "https://forums.servethehome.com/"
+      },
+      {
+        "label": "Linux.org",
+        "counts": [0, 0, 1],
+        "href": "https://www.linux.org/forums/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 1, 0],
+        "href": "https://talk.macpowerusers.com/"
+      }
+    ]
   },
   "HyperFrames": {
     "finalCheck": true,
@@ -2897,6 +3002,11 @@
         "label": "Hacker News",
         "counts": [1, 0, 0],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [11, 1, 7],
+        "href": "https://www.youtube.com/"
       }
     ]
   },
@@ -2914,6 +3024,11 @@
         "label": "Hacker News",
         "counts": [10, 1, 0],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [2, 0, 0],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -2985,11 +3100,6 @@
         "label": "Linux.org",
         "counts": [1, 0, 0],
         "href": "https://www.linux.org/forums/"
-      },
-      {
-        "label": "Lowyat.NET",
-        "counts": [0, 0, 1],
-        "href": "https://forum.lowyat.net/"
       },
       {
         "label": "Mac Power Users",
@@ -3330,6 +3440,111 @@
       "GitHub": 60
     }
   },
+  "Nextcloud": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "LinuxFr.org",
+        "counts": [8, 0, 6],
+        "href": "https://linuxfr.org/"
+      },
+      {
+        "label": "LowEndTalk",
+        "counts": [5, 1, 8],
+        "href": "https://lowendtalk.com/"
+      },
+      {
+        "label": "Lawrence Systems Forums",
+        "counts": [5, 0, 6],
+        "href": "https://forums.lawrencesystems.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [3, 0, 6],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "Forum Zaclys",
+        "counts": [2, 0, 3],
+        "href": "https://forum.zaclys.com/"
+      },
+      {
+        "label": "ServeTheHome",
+        "counts": [2, 0, 3],
+        "href": "https://forums.servethehome.com/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [3, 0, 0],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "netcup Forum",
+        "counts": [2, 0, 1],
+        "href": "https://forum.netcup.de/"
+      },
+      {
+        "label": "ZimaSpace Community",
+        "counts": [2, 0, 1],
+        "href": "https://community.zimaspace.com/"
+      },
+      {
+        "label": "Forum des NAS",
+        "counts": [1, 0, 1],
+        "href": "https://www.forum-nas.fr/"
+      },
+      {
+        "label": "Linus Tech Tips Forum",
+        "counts": [2, 0, 0],
+        "href": "https://linustechtips.com/"
+      },
+      {
+        "label": "Linux Containers Forum",
+        "counts": [1, 0, 1],
+        "href": "https://discuss.linuxcontainers.org/"
+      },
+      {
+        "label": "Linux.org",
+        "counts": [1, 1, 0],
+        "href": "https://www.linux.org/forums/"
+      },
+      {
+        "label": "Armbian Forum",
+        "counts": [1, 0, 0],
+        "href": "https://forum.armbian.com/"
+      },
+      {
+        "label": "Cameraderie",
+        "counts": [1, 0, 0],
+        "href": "https://cameraderie.org/"
+      },
+      {
+        "label": "Elektronauts",
+        "counts": [0, 0, 1],
+        "href": "https://www.elektronauts.com/"
+      },
+      {
+        "label": "Enseignants du primaire",
+        "counts": [1, 0, 0],
+        "href": "https://forums-enseignants-du-primaire.com/forum/70-linformatique/"
+      },
+      {
+        "label": "Ghost Forum",
+        "counts": [0, 0, 1],
+        "href": "https://forum.ghost.org/"
+      },
+      {
+        "label": "Lowyat.NET",
+        "counts": [0, 1, 0],
+        "href": "https://forum.lowyat.net/"
+      },
+      {
+        "label": "Talk Photography",
+        "counts": [1, 0, 0],
+        "href": "https://www.talkphotography.co.uk/"
+      }
+    ]
+  },
   "NoteCraft": {
     "finalCheck": true,
     "sources": [],
@@ -3489,14 +3704,14 @@
         "href": "https://news.ycombinator.com/"
       },
       {
+        "label": "X",
+        "counts": [22, 4, 5],
+        "href": "https://x.com/"
+      },
+      {
         "label": "Mac Power Users",
         "counts": [1, 0, 0],
         "href": "https://talk.macpowerusers.com/"
-      },
-      {
-        "label": "X",
-        "counts": [7, 2, 0],
-        "href": "https://x.com/"
       }
     ]
   },
@@ -3552,7 +3767,7 @@
       },
       {
         "label": "LowEndTalk",
-        "counts": [1, 2, 4],
+        "counts": [1, 2, 5],
         "href": "https://lowendtalk.com/"
       },
       {
@@ -3566,14 +3781,14 @@
         "href": "https://talk.macpowerusers.com/"
       },
       {
+        "label": "PCBeta",
+        "counts": [1, 0, 2],
+        "href": "https://bbs.pcbeta.com/"
+      },
+      {
         "label": "Lowyat.NET",
         "counts": [1, 0, 1],
         "href": "https://forum.lowyat.net/"
-      },
-      {
-        "label": "PCBeta",
-        "counts": [1, 0, 1],
-        "href": "https://bbs.pcbeta.com/"
       },
       {
         "label": "Adrenaline",
@@ -3667,6 +3882,16 @@
         "href": "https://news.ycombinator.com/"
       },
       {
+        "label": "X",
+        "counts": [32, 6, 7],
+        "href": "https://x.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [9, 2, 4],
+        "href": "https://www.youtube.com/"
+      },
+      {
         "label": "Linux app store reviews",
         "counts": [3, 0, 0],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.pdfcraft"
@@ -3685,16 +3910,6 @@
         "label": "PrintPlanet",
         "counts": [1, 0, 0],
         "href": "https://printplanet.com/forums/"
-      },
-      {
-        "label": "YouTube",
-        "counts": [9, 2, 4],
-        "href": "https://www.youtube.com/"
-      },
-      {
-        "label": "X",
-        "counts": [5, 0, 0],
-        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -3886,6 +4101,11 @@
         "label": "Lowyat.NET",
         "counts": [1, 0, 0],
         "href": "https://forum.lowyat.net/"
+      },
+      {
+        "label": "PHCorner",
+        "counts": [0, 0, 1],
+        "href": "https://phcorner.org/"
       },
       {
         "label": "Scribus Forums",
@@ -4114,7 +4334,18 @@
   },
   "RustyFiles": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [15, 4, 9],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [7, 3, 1],
+        "href": "https://x.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 85
     }
@@ -4255,6 +4486,11 @@
         "href": "https://news.ycombinator.com/"
       },
       {
+        "label": "X",
+        "counts": [1, 5, 18],
+        "href": "https://x.com/"
+      },
+      {
         "label": "TromboneChat",
         "counts": [3, 0, 2],
         "href": "https://trombonechat.com/"
@@ -4265,6 +4501,11 @@
         "href": "https://fr.audiofanzine.com/"
       },
       {
+        "label": "YouTube",
+        "counts": [2, 0, 1],
+        "href": "https://www.youtube.com/"
+      },
+      {
         "label": "Hauptwerk Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.hauptwerk.com/"
@@ -4273,16 +4514,6 @@
         "label": "HomeRecording",
         "counts": [0, 1, 0],
         "href": "https://homerecording.com/bbs/"
-      },
-      {
-        "label": "YouTube",
-        "counts": [2, 0, 1],
-        "href": "https://www.youtube.com/"
-      },
-      {
-        "label": "X",
-        "counts": [1, 4, 11],
-        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -4400,9 +4631,19 @@
         "href": "https://news.ycombinator.com/"
       },
       {
+        "label": "X",
+        "counts": [4, 5, 7],
+        "href": "https://x.com/"
+      },
+      {
         "label": "FSDeveloper",
         "counts": [4, 1, 2],
         "href": "https://www.fsdeveloper.com/forum/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [5, 0, 2],
+        "href": "https://www.youtube.com/"
       },
       {
         "label": "3DModels Forum",
@@ -4413,16 +4654,6 @@
         "label": "GIANTS Software Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.giants-software.com/"
-      },
-      {
-        "label": "YouTube",
-        "counts": [5, 0, 2],
-        "href": "https://www.youtube.com/"
-      },
-      {
-        "label": "X",
-        "counts": [3, 4, 3],
-        "href": "https://x.com/"
       }
     ]
   },
@@ -4588,6 +4819,96 @@
     "bugReports": {
       "GitHub": 27
     }
+  },
+  "Thunderbird": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Talk Photography",
+        "counts": [15, 0, 2],
+        "href": "https://www.talkphotography.co.uk/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [11, 0, 4],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "LinuxFr.org",
+        "counts": [0, 1, 9],
+        "href": "https://linuxfr.org/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [5, 1, 3],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "Linux.org",
+        "counts": [3, 1, 4],
+        "href": "https://www.linux.org/forums/"
+      },
+      {
+        "label": "Fedora Discussion",
+        "counts": [3, 0, 2],
+        "href": "https://discussion.fedoraproject.org/"
+      },
+      {
+        "label": "Enseignants du primaire",
+        "counts": [1, 0, 2],
+        "href": "https://forums-enseignants-du-primaire.com/forum/70-linformatique/"
+      },
+      {
+        "label": "KaOS Forum",
+        "counts": [0, 0, 3],
+        "href": "https://forum.kaosx.us/"
+      },
+      {
+        "label": "Apache OpenOffice Forum",
+        "counts": [1, 0, 1],
+        "href": "https://forum.openoffice.org/"
+      },
+      {
+        "label": "Dev1Galaxy",
+        "counts": [0, 0, 2],
+        "href": "https://dev1galaxy.org/"
+      },
+      {
+        "label": "Eileen's Lounge",
+        "counts": [1, 1, 0],
+        "href": "https://www.eileenslounge.com/"
+      },
+      {
+        "label": "Fedora-Fr Forums",
+        "counts": [2, 0, 0],
+        "href": "https://forums.fedora-fr.org/"
+      },
+      {
+        "label": "Linux.fi",
+        "counts": [0, 0, 2],
+        "href": "https://foorumi.linux.fi/"
+      },
+      {
+        "label": "LowEndTalk",
+        "counts": [2, 0, 0],
+        "href": "https://lowendtalk.com/"
+      },
+      {
+        "label": "Forum Zaclys",
+        "counts": [1, 0, 0],
+        "href": "https://forum.zaclys.com/"
+      },
+      {
+        "label": "GhostBSD Forums",
+        "counts": [0, 0, 1],
+        "href": "https://forums.ghostbsd.org/"
+      },
+      {
+        "label": "GIMP Forum",
+        "counts": [0, 0, 1],
+        "href": "https://www.gimp-forum.net/"
+      }
+    ]
   },
   "TinyPNG": {
     "finalCheck": true,
@@ -5074,8 +5395,13 @@
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/com.zettlr.Zettlr"
       },
       {
+        "label": "X",
+        "counts": [6, 1, 1],
+        "href": "https://x.com/"
+      },
+      {
         "label": "Beehaw",
-        "counts": [1, 0, 0],
+        "counts": [2, 0, 0],
         "href": "https://beehaw.org/"
       },
       {
@@ -5087,11 +5413,86 @@
         "label": "Sublime Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.sublimetext.com/"
+      }
+    ]
+  },
+  "darktable": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Cameraderie",
+        "counts": [6, 2, 10],
+        "href": "https://cameraderie.org/"
       },
       {
-        "label": "X",
-        "counts": [6, 1, 1],
-        "href": "https://x.com/"
+        "label": "Talk Photography",
+        "counts": [3, 3, 2],
+        "href": "https://www.talkphotography.co.uk/"
+      },
+      {
+        "label": "The Photo Forum",
+        "counts": [3, 1, 1],
+        "href": "https://www.thephotoforum.com/"
+      },
+      {
+        "label": "Alphashooters",
+        "counts": [3, 0, 1],
+        "href": "https://www.alphashooters.com/community/"
+      },
+      {
+        "label": "Kameralaukku",
+        "counts": [2, 1, 1],
+        "href": "https://foorumi.kameralaukku.com/"
+      },
+      {
+        "label": "Drehscheibe Online",
+        "counts": [2, 0, 1],
+        "href": "https://www.drehscheibe-online.de/foren/"
+      },
+      {
+        "label": "LinuxFr.org",
+        "counts": [1, 1, 1],
+        "href": "https://linuxfr.org/"
+      },
+      {
+        "label": "Pentaxiani.it",
+        "counts": [1, 0, 2],
+        "href": "https://www.pentaxiani.it/forum/"
+      },
+      {
+        "label": "Elektronauts",
+        "counts": [1, 0, 1],
+        "href": "https://www.elektronauts.com/"
+      },
+      {
+        "label": "Level1Techs",
+        "counts": [0, 2, 0],
+        "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "Lift Gamma Gain",
+        "counts": [0, 0, 2],
+        "href": "https://www.liftgammagain.com/forum/"
+      },
+      {
+        "label": "Mac Power Users",
+        "counts": [0, 0, 2],
+        "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "Linux.org",
+        "counts": [0, 1, 0],
+        "href": "https://www.linux.org/forums/"
+      },
+      {
+        "label": "Photo4U.it",
+        "counts": [0, 1, 0],
+        "href": "https://www.photo4u.it/"
+      },
+      {
+        "label": "TidBITS Talk",
+        "counts": [0, 0, 1],
+        "href": "https://talk.tidbits.com/"
       }
     ]
   },
@@ -5115,6 +5516,11 @@
         "label": "Hacker News",
         "counts": [2, 0, 0],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [0, 2, 1],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
