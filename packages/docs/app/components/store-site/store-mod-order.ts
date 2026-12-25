@@ -51,8 +51,10 @@ export const largeModCount = 4;
 export function modsInOrder(list: readonly Mod[]) {
   if (list.length <= largeModCount) return list;
   const pictured = (mod: Mod) => Number(!!modImage(mod));
+  // A guide sends its mods to the browser as copies, so compare them by id.
+  const ids = new Set<string>(list.map(({ id }) => id));
   // Start from the catalog's order, so every page picks the same four.
-  return rankPromos(mods.filter((mod) => list.includes(mod))).sort(
+  return rankPromos(mods.filter(({ id }) => ids.has(id))).sort(
     (a, b) => pictured(b) - pictured(a),
   );
 }

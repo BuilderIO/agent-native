@@ -109,10 +109,13 @@ it.each(reviews)("shows up to four large mods in the $id review", (review) => {
 it.each(alternatives)(
   "shows up to four large mods per app in the $slug guide",
   async ({ slug, path }) => {
-    const page = await loadGuide({
-      params: { slug },
-      request: new Request(siteUrl + path),
-    });
+    // oracle-change: The browser gets copies of the page's mods, so the test uses copies too.
+    const page = structuredClone(
+      await loadGuide({
+        params: { slug },
+        request: new Request(siteUrl + path),
+      }),
+    );
     assert("tasks" in page);
     const container = show(<StoreAlternatives page={page} />);
     const hosts = [...new Set(page.tasks.map(({ mod }) => mod.app))];
