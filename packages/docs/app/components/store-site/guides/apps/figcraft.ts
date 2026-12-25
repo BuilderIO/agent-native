@@ -131,7 +131,7 @@ export const figcraft: AppGuide = {
       "The web edition (FigCraft 0.20.0) shows Share options and a local component with library and Publish controls. The Agent-Native version blocks outside server connections. We didn’t start a session or publish anything.",
     ],
     [
-      "We checked how the trip cards wrapped and inspected the Trail Pass Card in developer view. Our descriptions of prototypes, comments, the desktop Agent tab, plugins and version history come from ",
+      "We checked how the trip cards wrapped and inspected the Trail Pass Card in developer view. We also changed a main button and played a linked prototype. Our descriptions of exported prototypes, comments, the desktop Agent tab, plugins and version history come from ",
       { text: "FigCraft’s documentation", href: fc + "README.md" },
       ". We haven’t tried them.",
     ],
@@ -238,6 +238,75 @@ export const figcraft: AppGuide = {
         {
           text: [
             "**Send the measurements along with the file.** FigCraft’s export notes say a .fig copy leaves out measurements and developer notes. If a teammate only uses Figma, include a marked-up picture of the card.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "change-every-button",
+      heading: "Can you change every button at once?",
+      blocks: [
+        {
+          text: [
+            "Yes, if they’re copies of one main button. This made-up shop uses the same Add to bag button on four products. **We made the main button orange, and all four copies changed with it.**",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Before",
+              detail: "FigCraft 0.20.0",
+              src: "/store-preview/guides/figcraft/figcraft-component-before.webp",
+              alt: "Four products in FigCraft, each with a white Add to bag button, and the main button selected below them",
+              width: 2880,
+              height: 1800,
+            },
+            {
+              label: "After",
+              detail: "FigCraft 0.20.0",
+              src: "/store-preview/guides/figcraft/figcraft-component-after.webp",
+              alt: "The same four products after the main button turns orange, with all four Add to bag buttons now orange too",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "clickable-prototype",
+      heading: "Can you click through a design like a real app?",
+      blocks: [
+        {
+          text: [
+            "Yes. Draw a link from a button to the screen it should open. In this coffee app, Order leads to the item, and Add to order leads to the cart. **We played it and clicked Order, and the item screen opened.**",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Linking the screens",
+              detail: "FigCraft 0.20.0",
+              src: "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
+              alt: "Three coffee app screens in FigCraft, with arrows from the Order button to the item screen and from Add to order to the cart",
+              width: 2880,
+              height: 1800,
+            },
+            {
+              label: "Playing it",
+              detail: "FigCraft 0.20.0",
+              src: "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
+              alt: "The item screen, Pot of House Filter, open in FigCraft’s prototype player",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        {
+          text: [
+            "It’s a quick way to find a missing step before anyone writes code.",
           ],
         },
       ],

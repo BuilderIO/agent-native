@@ -118,6 +118,80 @@ export const effectcraft: AppGuide = {
         ".",
       ],
     },
+    {
+      kind: "story",
+      id: "title-over-video",
+      heading: "Can you put a title over your own video?",
+      blocks: [
+        {
+          text: [
+            "Yes. **Put the title above your clip in the timeline, and it shows on top of the video.** Here, the word EffectCraft sits over a short harbor clip.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "EffectCraft",
+              detail: "Version 0.26.0",
+              src: "/store-preview/guides/effectcraft-review/effectcraft-title.webp",
+              alt: "A white title over a drawn harbor at sunset in EffectCraft, with the title’s layer above harbor.mp4 in the timeline",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        {
+          text: [
+            "Want to add the title in another video editor instead? Save it as ProRes 4444, which keeps the background see-through. That worked with the Mac command-line tool, version 0.27.0. We haven’t tried a see-through export in the web edition Get installs.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "what EffectCraft supports",
+          href: "https://github.com/storytold/effectcraft/blob/main/README.md",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "three-d",
+      heading: "Can you build a 3D scene in EffectCraft?",
+      blocks: [
+        {
+          text: [
+            "Yes. This scene comes with EffectCraft as a sample. **The title stands on a floor among flat panels, and the lights make them all cast shadows.** The camera, the lights and each panel have their own row in the timeline.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "EffectCraft",
+              detail: "Version 0.26.0, its own sample project",
+              src: "/store-preview/guides/effectcraft-review/effectcraft-3d.webp",
+              alt: "A tilted title reading Classic 3D among colored panels on a grid floor in EffectCraft, with a camera and two lights in the timeline",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+        {
+          text: [
+            "Open the sample and move the camera before you plan a scene of your own. We haven’t built one from scratch.",
+          ],
+        },
+      ],
+      credit: [
+        "Source: ",
+        {
+          text: "what EffectCraft supports",
+          href: "https://github.com/storytold/effectcraft/blob/main/README.md",
+        },
+        ".",
+      ],
+    },
   ],
   studies: {},
   verdict: {

@@ -1929,6 +1929,47 @@ for (const file of [
       " (MIT or Apache-2.0), Agent-Native web edition, with our Strum chords mod (the Select alternates command also appears in the Event menu), using the built-in Midnight Groove demo project. We trimmed pauses and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/guides/figcraft/figcraft-component-before.webp",
+  "/store-preview/guides/figcraft/figcraft-component-after.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-link.webp",
+  "/store-preview/guides/figcraft/figcraft-prototype-play.webp",
+]) {
+  credits.set(file, {
+    prefix: "Our own build of ",
+    maker: "FigCraft web 0.20.0",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " (MIT or Apache-2.0) by the FigCraft contributors, with mods in it. We made the sample design. Photos: Cleveland Museum of Art, CC0.",
+  });
+}
+for (const file of [
+  "/store-preview/guides/hyperframes-review/hyperframes-chart-2025.webp",
+  "/store-preview/guides/hyperframes-review/hyperframes-chart-2026.webp",
+  "/store-preview/guides/hyperframes-review/hyperframes-title.webp",
+]) {
+  credits.set(file, {
+    prefix: "Our own build of ",
+    maker: "HyperFrames 0.10.42",
+    href: "https://github.com/heygen-com/hyperframes",
+    suffix:
+      " (Apache-2.0) by the HyperFrames contributors, with mods in it. The project is made up.",
+  });
+}
+credits.set("/store-preview/guides/effectcraft-review/effectcraft-title.webp", {
+  prefix: "Our own build of ",
+  maker: "EffectCraft 0.26.0",
+  href: "https://github.com/storytold/effectcraft",
+  suffix:
+    " (MIT or Apache-2.0) by the EffectCraft contributors, with mods in it. The project is made up, over a harbor clip we drew.",
+});
+credits.set("/store-preview/guides/effectcraft-review/effectcraft-3d.webp", {
+  prefix: "Our own build of ",
+  maker: "EffectCraft 0.26.0",
+  href: "https://github.com/storytold/effectcraft",
+  suffix:
+    " (MIT or Apache-2.0) by the EffectCraft contributors, with mods in it. This is the app’s own demo project.",
+});
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
