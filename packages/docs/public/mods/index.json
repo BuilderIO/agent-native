@@ -277,6 +277,10 @@
         {
           "file": "001-wasm-h264.patch",
           "digest": "170e508ed32e8df26e6ec347780f39078d356328a0e1c5a514ececf432492262"
+        },
+        {
+          "file": "002-await-save-before-open.patch",
+          "digest": "8d53cfdbfecbafa8697ef49bf22b0444da9444abdccdbba61e5de4e15f4c80ad"
         }
       ]
     },
