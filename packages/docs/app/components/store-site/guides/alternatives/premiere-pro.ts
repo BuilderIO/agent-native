@@ -6,7 +6,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
   lead: "It’s one thing to leave Premiere Pro after a final cut and another to leave halfway through a client’s revisions. How much of your edit can you take to Kdenlive, FilmCraft or Shotcut, and what will you have to rebuild?",
   overview:
-    "Kdenlive’s manual shows how to cut between camera angles as an interview plays. FilmCraft puts the source and your edit side by side, much like Premiere. Shotcut uses one viewer for both. Moving an existing cut into any of them takes more work than starting with the footage.",
+    "Kdenlive’s manual shows how to cut between camera angles as an interview plays. FilmCraft puts the source and your edit side by side, much like Premiere. Shotcut uses one viewer for both. An unfinished Premiere cut is harder to bring across. Expect to repair it in Kdenlive or FilmCraft and rebuild it in Shotcut.",
   original: {
     intro:
       "Premiere Pro is Adobe’s subscription video editor for Mac and Windows.",
@@ -476,7 +476,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   },
   compatibility: {
     heading: "Will your Premiere projects open?",
-    body: "**A Premiere project and an exported timeline are different files.** We found no documented way to open a native .prproj file in these releases. Save a reference movie and the original media so you can spot missing titles, changes in framing and clips that start in the wrong place.\n\n**Kdenlive** can import an OpenTimelineIO sequence. Some of ours already looked different when they opened. Even the ones that looked right came back to Premiere with smaller pictures after a minor edit.\n\n**FilmCraft** lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. Its web edition opened our Premiere timeline exports but couldn’t link the footage. Even a title in FilmCraft’s own edit disappeared on a round trip through XML or AAF. AAF also lost the speed change, zoom and color adjustments.\n\n**Shotcut** can trim a finished movie. To work on individual shots again, plan to rebuild the edit from your source footage.",
+    body: "**A Premiere project and an exported timeline are different files.** We found no documented way to open a native .prproj file in the current releases of these three. Save a reference movie and the original media so you can spot missing titles, changes in framing and clips that start in the wrong place.\n\n**Kdenlive** can import an OpenTimelineIO sequence. Most of ours already looked wrong when they opened. Even the ones that looked right came back to Premiere with smaller pictures after a minor edit.\n\n**FilmCraft** lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. Its web edition opened our Premiere timeline exports but couldn’t link the footage. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.\n\n**Shotcut** can trim a finished movie. To work on individual shots again, plan to rebuild the edit from your source footage.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
