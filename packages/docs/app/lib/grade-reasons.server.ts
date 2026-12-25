@@ -366,8 +366,8 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We haven’t checked how videos and captions exported from Concat look in CapCut.",
-        status: "Not tested",
+          "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:
@@ -594,11 +594,6 @@ export const gradeReasons: Partial<
         sentence:
           "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
-      },
-      Performance: {
-        sentence:
-          "We added DbGate on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2248,11 +2243,6 @@ export const gradeReasons: Partial<
           "All three apps connect to your database, so you can switch without moving it into another file format.",
         status: "Doesn't apply",
       },
-      Performance: {
-        sentence:
-          "We added DbGate on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
@@ -2785,8 +2775,8 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We haven’t checked how videos and captions exported from Concat look in CapCut.",
-        status: "Not tested",
+          "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade.",
+        status: "Not graded",
       },
       Performance: {
         sentence:

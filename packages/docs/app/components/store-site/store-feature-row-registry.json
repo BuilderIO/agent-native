@@ -47,7 +47,7 @@
       },
       "arpeggios": {
         "english": "Ready-made arpeggios",
-        "name": "Arpegios preconstruidos"
+        "name": "Arpegios predefinidos"
       },
       "browser": {
         "english": "Runs in a browser",
@@ -89,7 +89,7 @@
       },
       "searchable-scans": {
         "english": "Make scans searchable",
-        "name": "Hacer que los escaneos se puedan buscar"
+        "name": "Hacer buscable el texto de los escaneos"
       },
       "word-export": {
         "english": "Export to Word",
@@ -113,7 +113,7 @@
       },
       "permanent-redaction": {
         "english": "Permanent redaction",
-        "name": "Eliminación permanente"
+        "name": "Censura permanente"
       },
       "trusted-timestamps": {
         "english": "Trusted timestamps",
@@ -159,7 +159,7 @@
       },
       "keying": {
         "english": "Green-screen keying",
-        "name": "Keying de pantalla verde"
+        "name": "Incrustación de pantalla verde"
       },
       "cameras": {
         "english": "3D cameras",
@@ -167,7 +167,7 @@
       },
       "mattes": {
         "english": "Track mattes",
-        "name": "Máscaras de pista"
+        "name": "Mates de seguimiento"
       },
       "mp4": {
         "english": "MP4 export",
@@ -199,7 +199,7 @@
       },
       "tracker:Track mattes": {
         "english": "Track mattes",
-        "name": "Máscaras de pista"
+        "name": "Mates de seguimiento"
       },
       "tracker:Nested compositions": {
         "english": "Nested compositions",
@@ -221,7 +221,7 @@
     "amplitude": {
       "event-charts": {
         "english": "Chart what people do",
-        "name": "Graficar qué hacen las personas"
+        "name": "Representar en gráficos lo que hacen las personas"
       },
       "dashboards": {
         "english": "Dashboards",
@@ -245,7 +245,7 @@
       },
       "session-replay": {
         "english": "Session replay",
-        "name": "Repetición de sesión"
+        "name": "Reproducción de sesiones"
       },
       "feature-flags": {
         "english": "Feature flags",
@@ -257,7 +257,7 @@
       },
       "replay-masking": {
         "english": "Hide private details in replays",
-        "name": "Ocultar detalles privados en las repeticiones"
+        "name": "Ocultar detalles privados en las reproducciones"
       },
       "self-hosting": {
         "english": "Run it on your own servers",
@@ -409,7 +409,7 @@
       },
       "netflix-and-other-protected-video": {
         "english": "Netflix and other protected video",
-        "name": "Netflix y otro video protegido"
+        "name": "Netflix y otros vídeos protegidos"
       },
       "iphone-and-android-app": {
         "english": "iPhone and Android app",
@@ -525,7 +525,7 @@
       },
       "sheet-layouts": {
         "english": "Sheet layouts",
-        "name": "Diseños de hoja"
+        "name": "Presentaciones de plano"
       },
       "grid-and-circle-copies": {
         "english": "Copies in a grid or circle",
@@ -635,11 +635,11 @@
       },
       "vertical": {
         "english": "Vertical video",
-        "name": "Video vertical"
+        "name": "Vídeo vertical"
       },
       "steady": {
         "english": "Steadying shaky video",
-        "name": "Estabilizar video tembloroso"
+        "name": "Estabilizar vídeo tembloroso"
       },
       "noise": {
         "english": "Removing background noise from audio",
@@ -707,7 +707,7 @@
       },
       "tracker:Video transitions": {
         "english": "Video transitions",
-        "name": "Transiciones de video"
+        "name": "Transiciones de vídeo"
       },
       "tracker:Background noise reduction": {
         "english": "Background noise reduction",
@@ -785,7 +785,7 @@
       },
       "scheduled-prompts": {
         "english": "Run a prompt on a schedule",
-        "name": "Ejecutar un prompt con un horario"
+        "name": "Ejecutar un prompt de forma programada"
       },
       "local-model": {
         "english": "Run a model on your own computer",
@@ -1133,7 +1133,7 @@
       },
       "scheduled-tasks": {
         "english": "Run a job on a schedule",
-        "name": "Ejecutar una tarea con un horario"
+        "name": "Ejecutar una tarea de forma programada"
       },
       "ai-chat": {
         "english": "Ask AI about your database",
@@ -1175,7 +1175,7 @@
       },
       "import-database": {
         "english": "Start from a live database",
-        "name": "Empezar desde una base de datos en vivo"
+        "name": "Empezar desde una base de datos en producción"
       },
       "export-sql": {
         "english": "Export SQL",
@@ -1231,7 +1231,7 @@
       },
       "embed": {
         "english": "Put a live diagram on a page",
-        "name": "Insertar un diagrama en vivo en una página"
+        "name": "Insertar un diagrama en directo en una página"
       },
       "docs-site": {
         "english": "Documentation site",
@@ -1327,7 +1327,7 @@
       },
       "pivottables": {
         "english": "PivotTables",
-        "name": "PivotTables"
+        "name": "Tablas dinámicas"
       },
       "opens-and-saves-excel-files": {
         "english": "Opens and saves Excel files",
@@ -1355,7 +1355,7 @@
       },
       "tracker:PivotTable calculated fields": {
         "english": "PivotTable calculated fields",
-        "name": "Campos calculados de PivotTable"
+        "name": "Campos calculados de tabla dinámica"
       },
       "tracker:Table slicers": {
         "english": "Table slicers",
@@ -1416,6 +1416,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Formatear números y celdas"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Inmovilizar filas y columnas"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Trabajar con varias hojas"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorear celdas según su valor"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Imprimir una hoja"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Buscar un valor en otra lista"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Sumar solo filas coincidentes"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "Abrir un archivo CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tablas con fila de totales"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Dividir una columna en dos"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Listas desplegables en celdas"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Nombrar celdas y usar sus nombres"
       }
     },
     "figma": {
@@ -1541,7 +1589,7 @@
       },
       "tracker:Video fills": {
         "english": "Video fills",
-        "name": "Rellenos de video"
+        "name": "Rellenos de vídeo"
       },
       "tracker:Spell check": {
         "english": "Spell check",
@@ -1595,7 +1643,7 @@
       },
       "autoframe": {
         "english": "Automatic framing for vertical video",
-        "name": "Encuadre automático para video vertical"
+        "name": "Encuadre automático para vídeo vertical"
       },
       "systems": {
         "english": "Runs on Windows and Linux",
@@ -1607,7 +1655,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "Ediciones deslizantes"
+        "name": "Ediciones slip"
       },
       "tracker:Timeline markers": {
         "english": "Timeline markers",
@@ -1623,7 +1671,7 @@
       },
       "tracker:Video transitions": {
         "english": "Video transitions",
-        "name": "Transiciones de video"
+        "name": "Transiciones de vídeo"
       },
       "tracker:Blend modes": {
         "english": "Blend modes",
@@ -1635,7 +1683,7 @@
       },
       "tracker:Audio panning": {
         "english": "Audio panning",
-        "name": "Paneo de audio"
+        "name": "Panoramización de audio"
       },
       "tracker:Image sequence export": {
         "english": "Image sequence export",
@@ -1867,7 +1915,7 @@
       },
       "netflix-and-other-protected-video": {
         "english": "Netflix and other protected video",
-        "name": "Netflix y otro video protegido"
+        "name": "Netflix y otros vídeos protegidos"
       },
       "iphone-and-android-app": {
         "english": "iPhone and Android app",
@@ -1903,7 +1951,7 @@
       },
       "profiles": {
         "english": "Keep people or work apart",
-        "name": "Mantener separados el perfil personal y el laboral"
+        "name": "Separar perfiles de distintas personas o de trabajo"
       },
       "reading-list": {
         "english": "Save a page to read later",
@@ -2149,7 +2197,7 @@
       },
       "pivots": {
         "english": "PivotTables",
-        "name": "PivotTables"
+        "name": "Tablas dinámicas"
       },
       "excel-files": {
         "english": "Opens and saves Excel files",
@@ -2173,7 +2221,7 @@
       },
       "data-from-another-spreadsheet": {
         "english": "Live data from another spreadsheet",
-        "name": "Datos en vivo de otra hoja de cálculo"
+        "name": "Datos en tiempo real de otra hoja de cálculo"
       },
       "macros-and-scripts": {
         "english": "Macros and scripts",
@@ -2185,7 +2233,7 @@
       },
       "freeze-panes": {
         "english": "Freeze rows and columns",
-        "name": "Congelar filas y columnas"
+        "name": "Inmovilizar filas y columnas"
       },
       "several-sheets": {
         "english": "Work across several sheets",
@@ -2313,7 +2361,7 @@
       },
       "spelling-and-hyphenation-in-many-languages": {
         "english": "Spelling and hyphenation in many languages",
-        "name": "Ortografía y guionado en varios idiomas"
+        "name": "Ortografía y separación de sílabas en varios idiomas"
       },
       "save-indd-files": {
         "english": "Save .indd files",
@@ -2337,7 +2385,7 @@
       },
       "contents-indexes-and-multi-file-books": {
         "english": "Contents, indexes and multi-file books",
-        "name": "Contenidos, índices y libros de varios archivos"
+        "name": "Tablas de contenido, índices y libros de varios archivos"
       },
       "personalized-copies-from-a-spreadsheet": {
         "english": "Personalized copies from a spreadsheet",
@@ -2447,7 +2495,7 @@
       },
       "edit-video": {
         "english": "Trim and color video clips",
-        "name": "Recortar y dar color a clips de video"
+        "name": "Recortar y dar color a clips de vídeo"
       },
       "use-without-an-account": {
         "english": "Use it without an account",
@@ -2487,7 +2535,7 @@
       },
       "tracker:Video trimming": {
         "english": "Video trimming",
-        "name": "Recorte de video"
+        "name": "Recorte de vídeo"
       },
       "export-photo": {
         "english": "Export a finished photo",
@@ -2529,11 +2577,11 @@
       },
       "download": {
         "english": "Download a video",
-        "name": "Descargar un video"
+        "name": "Descargar un vídeo"
       },
       "join": {
         "english": "Join videos together",
-        "name": "Unir videos"
+        "name": "Unir vídeos"
       },
       "cleanup": {
         "english": "Cut silences and filler words",
@@ -2545,15 +2593,15 @@
       },
       "password": {
         "english": "Put a password on a video",
-        "name": "Proteger un video con contraseña"
+        "name": "Proteger un vídeo con contraseña"
       },
       "storage": {
         "english": "Storage for your videos",
-        "name": "Almacenamiento para tus videos"
+        "name": "Almacenamiento para tus vídeos"
       },
       "length": {
         "english": "More than 25 videos, or longer than five minutes",
-        "name": "Más de 25 videos, o más de cinco minutos"
+        "name": "Más de 25 vídeos, o más de cinco minutos"
       },
       "logs": {
         "english": "Attach browser logs to a bug report",
@@ -2685,7 +2733,7 @@
       },
       "schedules": {
         "english": "Run work on a schedule",
-        "name": "Ejecutar trabajo con un horario"
+        "name": "Ejecutar tareas de forma programada"
       },
       "chat-apps": {
         "english": "Take requests from chat apps",
@@ -2747,7 +2795,7 @@
       },
       "short-videos": {
         "english": "Short videos",
-        "name": "Videos cortos"
+        "name": "Vídeos cortos"
       },
       "learns-your-taste": {
         "english": "Learns your taste",
@@ -3345,7 +3393,7 @@
       },
       "work-with-video": {
         "english": "Trim and color a video clip",
-        "name": "Recortar y dar color a un clip de video"
+        "name": "Recortar y dar color a un clip de vídeo"
       },
       "ipad": {
         "english": "Edit on an iPad",
@@ -3361,7 +3409,7 @@
       },
       "tracker:Live drop shadows": {
         "english": "Live drop shadows",
-        "name": "Sombras paralelas en directo"
+        "name": "Sombras paralelas dinámicas"
       },
       "tracker:Geometric selections": {
         "english": "Geometric selections",
@@ -3411,7 +3459,7 @@
       },
       "print-handouts": {
         "english": "Print handouts",
-        "name": "Imprimir materiales"
+        "name": "Imprimir documentos para distribuir"
       },
       "live-editing": {
         "english": "Work on a deck together, live",
@@ -3493,7 +3541,7 @@
     "premiere-pro": {
       "trims": {
         "english": "Ripple trims",
-        "name": "Recortes en cascada"
+        "name": "Recortes de rizo"
       },
       "multicam": {
         "english": "Multicam editing",
@@ -3509,7 +3557,7 @@
       },
       "steady": {
         "english": "Steadying shaky video",
-        "name": "Estabilizar video tembloroso"
+        "name": "Estabilizar vídeo tembloroso"
       },
       "color": {
         "english": "Color wheels and scopes",
@@ -3553,7 +3601,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "Ediciones deslizantes"
+        "name": "Ediciones slip"
       },
       "tracker:Nested sequences": {
         "english": "Nested sequences",
@@ -3701,15 +3749,15 @@
       },
       "flat-pattern": {
         "english": "Sheet metal and flat patterns",
-        "name": "Chapa metálica y patrones planos"
+        "name": "Chapa metálica y chapa desplegada"
       },
       "exploded-views": {
         "english": "Exploded views",
-        "name": "Vistas explotadas"
+        "name": "Vistas explosionadas"
       },
       "lofts-and-sweeps": {
         "english": "Lofts and sweeps",
-        "name": "Lofts y barridos"
+        "name": "Recubrimientos y barridos"
       },
       "thickening": {
         "english": "Turning a surface into a solid",
@@ -3749,7 +3797,7 @@
       },
       "tracker:Lofts and sweeps": {
         "english": "Lofts and sweeps",
-        "name": "Lofts y barridos"
+        "name": "Recubrimientos y barridos"
       },
       "tracker:Surface thickening": {
         "english": "Surface thickening",
@@ -3761,7 +3809,7 @@
       },
       "tracker:Exploded views": {
         "english": "Exploded views",
-        "name": "Vistas explotadas"
+        "name": "Vistas explosionadas"
       },
       "tracker:Product rendering": {
         "english": "Product rendering",
@@ -3875,7 +3923,7 @@
       },
       "tracker:Channel shuffle": {
         "english": "Channel shuffle",
-        "name": "Mezcla de canales"
+        "name": "Reordenación de canales"
       },
       "tracker:Pixel Processor": {
         "english": "Pixel Processor",
@@ -3937,7 +3985,7 @@
       },
       "auto-unwrap": {
         "english": "Automatic unwrapping",
-        "name": "Desenvolvimiento automático"
+        "name": "Desplegado UV automático"
       },
       "warp-projection": {
         "english": "Bending an image to fit the surface",
@@ -3973,7 +4021,7 @@
       },
       "tracker:Automatic UV unwrapping": {
         "english": "Automatic UV unwrapping",
-        "name": "Desenvolvimiento UV automático"
+        "name": "Desplegado UV automático"
       },
       "tracker:UDIM tiles": {
         "english": "UDIM tiles",
@@ -4001,7 +4049,7 @@
       },
       "tracker:Path tracing": {
         "english": "Path tracing",
-        "name": "Trazado de rutas"
+        "name": "Trazado de trayectorias"
       },
       "tracker:Alembic import": {
         "english": "Alembic import",
@@ -4059,7 +4107,7 @@
       },
       "task": {
         "english": "Ask questions about your mail",
-        "name": "Preguntar por tu correo"
+        "name": "Hacer preguntas sobre tu correo"
       },
       "auto-drafts": {
         "english": "Replies drafted before you open the message",
@@ -4091,7 +4139,7 @@
       },
       "ask": {
         "english": "Ask questions about your mail",
-        "name": "Haz preguntas sobre tu correo"
+        "name": "Hacer preguntas sobre tu correo"
       }
     },
     "tableplus": {
@@ -4173,7 +4221,7 @@
       },
       "scheduled-backups": {
         "english": "Back up on a schedule",
-        "name": "Hacer copias con un horario"
+        "name": "Hacer copias de seguridad programadas"
       },
       "plugins": {
         "english": "Plug-ins",
@@ -4329,7 +4377,7 @@
       },
       "videos": {
         "english": "Add your own videos",
-        "name": "Añadir tus propios videos"
+        "name": "Añadir tus propios vídeos"
       },
       "web-embeds": {
         "english": "Show a website on the canvas",
@@ -4415,7 +4463,7 @@
       },
       "plan-day": {
         "english": "See if your day will fit",
-        "name": "Ver si tu día cabe"
+        "name": "Ver si te cabe todo en el día"
       },
       "saved-filters": {
         "english": "Save a filtered list",
@@ -4913,7 +4961,7 @@
       },
       "tracker:Embedded Smart Objects": {
         "english": "Embedded Smart Objects",
-        "name": "Embedded Smart Objects"
+        "name": "Objetos inteligentes incrustados"
       },
       "tracker:Layered TIFF files": {
         "english": "Layered TIFF files",
@@ -4937,7 +4985,7 @@
       },
       "tracker:Patch tool": {
         "english": "Patch tool",
-        "name": "Patch tool"
+        "name": "Herramienta Parche"
       },
       "tracker:Content-Aware Move": {
         "english": "Content-Aware Move",
@@ -4969,7 +5017,7 @@
       },
       "tracker:Smart Filter masks": {
         "english": "Smart Filter masks",
-        "name": "Smart Filter masks"
+        "name": "Máscaras de filtro inteligente"
       },
       "tracker:Variable fonts": {
         "english": "Variable fonts",
@@ -4985,7 +5033,7 @@
       },
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
-        "name": "Content-Aware Fill workspace"
+        "name": "Espacio de trabajo de Relleno según el contenido"
       },
       "divider": {
         "english": "Before and after slider",
@@ -5193,7 +5241,7 @@
       },
       "tracker:Track mattes": {
         "english": "Track mattes",
-        "name": "Track mattes"
+        "name": "Caches de piste"
       },
       "tracker:Nested compositions": {
         "english": "Nested compositions",
@@ -5551,7 +5599,7 @@
       },
       "sheet-set-manager": {
         "english": "Sheet Set Manager",
-        "name": "Sheet Set Manager"
+        "name": "Gestionnaire du jeu de feuilles"
       },
       "drawing-comparison": {
         "english": "Comparing two drawings",
@@ -5559,7 +5607,7 @@
       },
       "trace-overlays": {
         "english": "Trace overlays",
-        "name": "Superpositions de traçage"
+        "name": "Superpositions de calque de révision"
       },
       "linked-tables": {
         "english": "Linked tables",
@@ -5611,15 +5659,15 @@
       },
       "tracker:Sheet Set Manager": {
         "english": "Sheet Set Manager",
-        "name": "Sheet Set Manager"
+        "name": "Gestionnaire du jeu de feuilles"
       },
       "tracker:Trace overlays": {
         "english": "Trace overlays",
-        "name": "Superpositions de traçage"
+        "name": "Superpositions de calque de révision"
       },
       "tracker:Drawing packages": {
         "english": "Drawing packages",
-        "name": "Regrouper des dessins"
+        "name": "Dessin et fichiers associés dans un seul dossier"
       }
     },
     "capcut": {
@@ -5689,7 +5737,7 @@
       },
       "exchange": {
         "english": "Timelines to and from other editors",
-        "name": "Échanger des timelines avec d’autres monteurs"
+        "name": "Échanger des timelines avec d’autres logiciels de montage"
       },
       "tracker:Trim clips": {
         "english": "Trim clips",
@@ -5709,7 +5757,7 @@
       },
       "tracker:Pitch adjustment": {
         "english": "Pitch adjustment",
-        "name": "Ajustement de la hauteur"
+        "name": "Ajustement de la hauteur tonale"
       },
       "tracker:Text to speech": {
         "english": "Text to speech",
@@ -6225,7 +6273,7 @@
       },
       "embed": {
         "english": "Put a live diagram on a page",
-        "name": "Intégrer un schéma vivant à une page"
+        "name": "Intégrer un schéma interactif à une page"
       },
       "docs-site": {
         "english": "Documentation site",
@@ -6321,7 +6369,7 @@
       },
       "pivottables": {
         "english": "PivotTables",
-        "name": "PivotTables"
+        "name": "Tableaux croisés dynamiques"
       },
       "opens-and-saves-excel-files": {
         "english": "Opens and saves Excel files",
@@ -6349,7 +6397,7 @@
       },
       "tracker:PivotTable calculated fields": {
         "english": "PivotTable calculated fields",
-        "name": "Champs calculés PivotTable"
+        "name": "Champs calculés de tableau croisé dynamique"
       },
       "tracker:Table slicers": {
         "english": "Table slicers",
@@ -6410,6 +6458,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Formater nombres et cellules"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Figer lignes et colonnes"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Travailler sur plusieurs feuilles"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorer les cellules selon leur valeur"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Imprimer une feuille"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Rechercher une valeur dans une autre liste"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Totaliser uniquement les lignes correspondantes"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "Ouvrir un fichier CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tableaux avec une ligne de total"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Diviser une colonne en deux"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Listes déroulantes dans les cellules"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Nommer les cellules et utiliser les noms"
       }
     },
     "figma": {
@@ -6601,7 +6697,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "Décalages de clip"
+        "name": "Montages par coulissage"
       },
       "tracker:Timeline markers": {
         "english": "Timeline markers",
@@ -6687,7 +6783,7 @@
       },
       "smart-folders": {
         "english": "Smart Folders",
-        "name": "Smart Folders"
+        "name": "Dossiers intelligents"
       },
       "connect-to-a-server": {
         "english": "Connect to a server",
@@ -6885,7 +6981,7 @@
       },
       "the-original-ublock-origin": {
         "english": "The original uBlock Origin",
-        "name": "L’original uBlock Origin"
+        "name": "La version originale d’uBlock Origin"
       },
       "built-in-ai-assistant": {
         "english": "Built-in AI assistant",
@@ -6897,7 +6993,7 @@
       },
       "profiles": {
         "english": "Keep people or work apart",
-        "name": "Séparer les personnes et le travail"
+        "name": "Séparer les profils selon les personnes ou le travail"
       },
       "reading-list": {
         "english": "Save a page to read later",
@@ -7143,7 +7239,7 @@
       },
       "pivots": {
         "english": "PivotTables",
-        "name": "PivotTables"
+        "name": "Tableaux croisés dynamiques"
       },
       "excel-files": {
         "english": "Opens and saves Excel files",
@@ -7257,7 +7353,7 @@
       },
       "tracker:Shape Builder": {
         "english": "Shape Builder",
-        "name": "Shape Builder"
+        "name": "Concepteur de forme"
       },
       "tracker:Linked text objects": {
         "english": "Linked text objects",
@@ -7347,7 +7443,7 @@
       },
       "tracker:Tab stops": {
         "english": "Tab stops",
-        "name": "Tabulateurs"
+        "name": "Taquets de tabulation"
       },
       "tracker:Multilingual spell check": {
         "english": "Multilingual spell check",
@@ -7397,7 +7493,7 @@
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
-        "name": "Sauver des photos très granulées"
+        "name": "Sauver des photos très granuleuses"
       },
       "remove-objects": {
         "english": "Remove distractions",
@@ -7823,7 +7919,7 @@
       },
       "tables": {
         "english": "Put a table on the board",
-        "name": "Mettre un tableau sur le tableau"
+        "name": "Ajouter un tableau sur le tableau blanc"
       },
       "connect": {
         "english": "Connect to other work apps",
@@ -8141,7 +8237,7 @@
       },
       "tracker:Spoken-word search": {
         "english": "Spoken-word search",
-        "name": "Recherche dans la parole"
+        "name": "Recherche dans les enregistrements audio"
       },
       "tracker:Voice dictation": {
         "english": "Voice dictation",
@@ -8227,7 +8323,7 @@
       },
       "tracker:Quick Steps": {
         "english": "Quick Steps",
-        "name": "Quick Steps"
+        "name": "Actions rapides"
       }
     },
     "pitch": {
@@ -8519,7 +8615,7 @@
     "premiere-pro": {
       "trims": {
         "english": "Ripple trims",
-        "name": "Ajustements en cascade"
+        "name": "Raccords par propagation"
       },
       "multicam": {
         "english": "Multicam editing",
@@ -8547,7 +8643,7 @@
       },
       "proxies": {
         "english": "Proxies for heavy footage",
-        "name": "Proxys pour images lourdes"
+        "name": "Doublures pour les rushs lourds"
       },
       "loudness": {
         "english": "Loudness meters",
@@ -8555,7 +8651,7 @@
       },
       "mixer": {
         "english": "Mixer that records fader moves",
-        "name": "Mixeur qui enregistre les mouvements de faders"
+        "name": "Console de mixage qui enregistre les mouvements de faders"
       },
       "nest": {
         "english": "Grouping clips into one",
@@ -8567,7 +8663,7 @@
       },
       "exchange": {
         "english": "Timelines to and from other editors",
-        "name": "Échanger des timelines avec d’autres monteurs"
+        "name": "Échanger des timelines avec d’autres logiciels de montage"
       },
       "prproj": {
         "english": "Opens Premiere Pro projects",
@@ -8579,7 +8675,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "Décalages de clip"
+        "name": "Montages par déplacement dessous"
       },
       "tracker:Nested sequences": {
         "english": "Nested sequences",
@@ -8619,7 +8715,7 @@
       },
       "tracker:Visual footage search": {
         "english": "Visual footage search",
-        "name": "Recherche visuelle de métrages"
+        "name": "Recherche visuelle dans les rushs"
       },
       "tracker:Caption translation": {
         "english": "Caption translation",
@@ -9065,7 +9161,7 @@
       },
       "reminders": {
         "english": "Reminders if nobody replies",
-        "name": "Rappels sans réponse"
+        "name": "Rappels en l’absence de réponse"
       },
       "auto-archive": {
         "english": "File unwanted mail automatically",
@@ -9441,7 +9537,7 @@
       },
       "plan-day": {
         "english": "See if your day will fit",
-        "name": "Vérifier si votre journée tiendra"
+        "name": "Voir si tout tient dans votre journée"
       },
       "saved-filters": {
         "english": "Save a filtered list",
@@ -9971,7 +10067,7 @@
       },
       "tracker:Embedded Smart Objects": {
         "english": "Embedded Smart Objects",
-        "name": "Smart Objects intégrés"
+        "name": "Objets dynamiques intégrés"
       },
       "tracker:Layered TIFF files": {
         "english": "Layered TIFF files",
@@ -9991,19 +10087,19 @@
       },
       "tracker:Mixer Brush": {
         "english": "Mixer Brush",
-        "name": "Mixer Brush"
+        "name": "Pinceau mélangeur"
       },
       "tracker:Patch tool": {
         "english": "Patch tool",
-        "name": "Patch tool"
+        "name": "Outil Pièce"
       },
       "tracker:Content-Aware Move": {
         "english": "Content-Aware Move",
-        "name": "Content-Aware Move"
+        "name": "Déplacement basé sur le contenu"
       },
       "tracker:Pattern Stamp": {
         "english": "Pattern Stamp",
-        "name": "Pattern Stamp"
+        "name": "Tampon de motif"
       },
       "tracker:Marquee selections": {
         "english": "Marquee selections",
@@ -10149,7 +10245,7 @@
       },
       "ocr-corrections": {
         "english": "Correct misread words",
-        "name": "Fehlgelesene Wörter korrigieren"
+        "name": "Falsch erkannte Wörter korrigieren"
       },
       "compare-versions": {
         "english": "Compare two versions",
@@ -10157,7 +10253,7 @@
       },
       "accented-text-recognition": {
         "english": "Accented letters in scans",
-        "name": "Akzentuerte Buchstaben in Scans"
+        "name": "Buchstaben mit Akzenten in Scans"
       },
       "permanent-redaction": {
         "english": "Permanent redaction",
@@ -10231,7 +10327,7 @@
       },
       "expressions": {
         "english": "Layer expressions",
-        "name": "Ebenen-Ausdrücke"
+        "name": "Ebenen-Expressions"
       },
       "motion-blur": {
         "english": "Motion blur",
@@ -10429,7 +10525,7 @@
       },
       "peek-at-a-link-without-leaving-the-page": {
         "english": "Peek at a link without leaving the page",
-        "name": "Link-Vorschau ohne die Seite zu verlassen"
+        "name": "Link-Vorschau, ohne die Seite zu verlassen"
       },
       "chrome-extensions": {
         "english": "Chrome extensions",
@@ -10543,7 +10639,7 @@
       },
       "loudness": {
         "english": "Match loudness or peak level across clips",
-        "name": "Lautheit oder Spitzenpegel angleichen"
+        "name": "Lautheit oder Spitzenpegel zwischen Clips angleichen"
       }
     },
     "autocad": {
@@ -10797,11 +10893,11 @@
       },
       "ask-about-picture": {
         "english": "Ask about a picture",
-        "name": "Nach einem Bild fragen"
+        "name": "Fragen zu einem Bild stellen"
       },
       "ask-documents": {
         "english": "Ask about your documents",
-        "name": "Nach Ihren Dokumenten fragen"
+        "name": "Fragen zu Ihren Dokumenten stellen"
       },
       "make-images": {
         "english": "Make images",
@@ -10947,11 +11043,11 @@
       },
       "predictions": {
         "english": "Edit predictions",
-        "name": "Vorhersagen bearbeiten"
+        "name": "Bearbeitungsvorhersagen"
       },
       "review-ai": {
         "english": "Accept or reject single AI changes",
-        "name": "Einzelne KI-Änderungen prüfen"
+        "name": "Einzelne KI-Änderungen annehmen oder ablehnen"
       },
       "terminal": {
         "english": "Built-in terminal",
@@ -10987,11 +11083,11 @@
       },
       "checkpoints": {
         "english": "Go back to before an AI change",
-        "name": "Zurück zu vor einer KI-Änderung"
+        "name": "Zustand vor einer KI-Änderung wiederherstellen"
       },
       "plan": {
         "english": "Plan before the agent edits",
-        "name": "Planen vor dem Editieren des Agenten"
+        "name": "Planen, bevor der Agent Änderungen vornimmt"
       },
       "code-search": {
         "english": "Agents that search your project",
@@ -11063,7 +11159,7 @@
       },
       "design-mode": {
         "english": "Point at a page to edit it",
-        "name": "Seite zeigend bearbeiten"
+        "name": "Auf eine Seite zeigen, um sie zu bearbeiten"
       },
       "vim": {
         "english": "Vim mode",
@@ -11189,7 +11285,7 @@
       },
       "coding-agents": {
         "english": "Let a coding agent use your database",
-        "name": "Coding-Agent Ihre Datenbank nutzen lassen"
+        "name": "Einen Coding-Agenten Ihre Datenbank nutzen lassen"
       },
       "mongodb": {
         "english": "MongoDB",
@@ -11387,7 +11483,7 @@
       },
       "several-people-editing-at-once": {
         "english": "Several people editing at once",
-        "name": "Mehrere Personen gleichzeitig bearbeiten"
+        "name": "Gleichzeitige Bearbeitung durch mehrere Personen"
       },
       "excel-macros": {
         "english": "Excel macros",
@@ -11407,7 +11503,7 @@
       },
       "tracker:Table slicers": {
         "english": "Table slicers",
-        "name": "Tabellen-Slicer"
+        "name": "Tabellen-Datenschnitte"
       },
       "tracker:Power Query": {
         "english": "Power Query",
@@ -11419,7 +11515,7 @@
       },
       "tracker:Forecast Sheet": {
         "english": "Forecast Sheet",
-        "name": "Forecast Sheet"
+        "name": "Prognoseblatt"
       },
       "tracker:Solver": {
         "english": "Solver",
@@ -11431,11 +11527,11 @@
       },
       "tracker:Show Changes": {
         "english": "Show Changes",
-        "name": "Show Changes"
+        "name": "Änderungen anzeigen"
       },
       "tracker:Accessibility Checker": {
         "english": "Accessibility Checker",
-        "name": "Accessibility Checker"
+        "name": "Barrierefreiheit prüfen"
       },
       "tracker:Multiple workbook windows": {
         "english": "Multiple workbook windows",
@@ -11443,15 +11539,15 @@
       },
       "tracker:Analyze Data": {
         "english": "Analyze Data",
-        "name": "Analyze Data"
+        "name": "Daten analysieren"
       },
       "tracker:Flash Fill": {
         "english": "Flash Fill",
-        "name": "Flash Fill"
+        "name": "Blitzvorschau"
       },
       "tracker:Paste Special": {
         "english": "Paste Special",
-        "name": "Paste Special"
+        "name": "Inhalte einfügen"
       },
       "tracker:Data validation": {
         "english": "Data validation",
@@ -11464,6 +11560,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Zahlen und Zellen formatieren"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Zeilen und Spalten fixieren"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Mit mehreren Tabellenblättern arbeiten"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Zellen nach ihrem Wert einfärben"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Blatt drucken"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Wert in einer anderen Liste suchen"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Nur passende Zeilen summieren"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSV-Datei öffnen"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tabellen mit Ergebniszeile"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Spalte in zwei Spalten teilen"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Dropdown-Listen in Zellen"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Zellen benennen und Namen verwenden"
       }
     },
     "figma": {
@@ -11651,7 +11795,7 @@
       },
       "tracker:Three-point edits": {
         "english": "Three-point edits",
-        "name": "Three-Point-Schnitt"
+        "name": "Dreipunktschnitt"
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
@@ -11741,7 +11885,7 @@
       },
       "smart-folders": {
         "english": "Smart Folders",
-        "name": "Smart Folders"
+        "name": "Intelligente Ordner"
       },
       "connect-to-a-server": {
         "english": "Connect to a server",
@@ -11795,7 +11939,7 @@
       },
       "snooze": {
         "english": "Snooze a message",
-        "name": "Nachricht snoozen"
+        "name": "Nachricht zurückstellen"
       },
       "send-later": {
         "english": "Send later",
@@ -12037,7 +12181,7 @@
       },
       "dictation": {
         "english": "Dictation",
-        "name": "Diktat"
+        "name": "Diktierfunktion"
       },
       "mail-merge": {
         "english": "Mail merge",
@@ -12049,7 +12193,7 @@
       },
       "equations": {
         "english": "Equations",
-        "name": "Gleichungen"
+        "name": "Formeln"
       },
       "ai-writing-help": {
         "english": "AI writing help",
@@ -12131,7 +12275,7 @@
       },
       "albums-that-several-people-add-to": {
         "english": "Albums that several people add to",
-        "name": "Alben, zu denen mehrere Personen hinzufügen"
+        "name": "Alben, zu denen mehrere Personen Fotos hinzufügen können"
       },
       "editing": {
         "english": "Editing",
@@ -12205,7 +12349,7 @@
       },
       "live-coauthoring": {
         "english": "Several people editing at once",
-        "name": "Mehrere Personen gleichzeitig bearbeiten"
+        "name": "Gleichzeitige Bearbeitung durch mehrere Personen"
       },
       "print-sheet": {
         "english": "Print a sheet",
@@ -12233,7 +12377,7 @@
       },
       "freeze-panes": {
         "english": "Freeze rows and columns",
-        "name": "Zeilen und Spalten einfrieren"
+        "name": "Zeilen und Spalten fixieren"
       },
       "several-sheets": {
         "english": "Work across several sheets",
@@ -12311,7 +12455,7 @@
       },
       "tracker:Shape Builder": {
         "english": "Shape Builder",
-        "name": "Shape Builder"
+        "name": "Formerstellungswerkzeug"
       },
       "tracker:Linked text objects": {
         "english": "Linked text objects",
@@ -12345,7 +12489,7 @@
       },
       "parent-pages": {
         "english": "Parent pages",
-        "name": "Stammseiten"
+        "name": "Übergeordnete Seiten"
       },
       "tables": {
         "english": "Tables",
@@ -12455,7 +12599,7 @@
       },
       "remove-objects": {
         "english": "Remove distractions",
-        "name": "Störungen entfernen"
+        "name": "Störende Objekte entfernen"
       },
       "select-sky-or-subject": {
         "english": "Select the sky or subject in one click",
@@ -12573,7 +12717,7 @@
       },
       "viewers": {
         "english": "See who watched",
-        "name": "Sehen, wer angesehen hat"
+        "name": "Sehen, wer es angesehen hat"
       },
       "download": {
         "english": "Download a video",
@@ -12585,7 +12729,7 @@
       },
       "cleanup": {
         "english": "Cut silences and filler words",
-        "name": "Pausen und Füllwörter schneiden"
+        "name": "Pausen und Füllwörter herausschneiden"
       },
       "hide": {
         "english": "Blur private details",
@@ -12909,7 +13053,7 @@
       },
       "timed-voting": {
         "english": "Timed voting",
-        "name": "Zeitgesteuerte Abstimmung"
+        "name": "Abstimmung mit Timer"
       },
       "automatic-layout": {
         "english": "Automatic layout",
@@ -13221,7 +13365,7 @@
       },
       "snooze": {
         "english": "Snooze a message",
-        "name": "Nachricht snoozen"
+        "name": "Nachricht zurückstellen"
       },
       "send-later": {
         "english": "Send later",
@@ -13315,7 +13459,7 @@
       },
       "skip-slides": {
         "english": "Skip a slide without deleting it",
-        "name": "Folie überspringen ohne zu löschen"
+        "name": "Folie überspringen, ohne sie zu löschen"
       },
       "slide-transitions": {
         "english": "Slide transitions",
@@ -13437,7 +13581,7 @@
       },
       "tracker:Clone Stamp": {
         "english": "Clone Stamp",
-        "name": "Clone Stamp"
+        "name": "Kopierstempel"
       },
       "tracker:Live drop shadows": {
         "english": "Live drop shadows",
@@ -13601,11 +13745,11 @@
       },
       "proxies": {
         "english": "Proxies for heavy footage",
-        "name": "Proxys für schweres Filmmaterial"
+        "name": "Proxys für rechenintensives Filmmaterial"
       },
       "loudness": {
         "english": "Loudness meters",
-        "name": "Loudness-Meter"
+        "name": "Lautheitsmesser"
       },
       "mixer": {
         "english": "Mixer that records fader moves",
@@ -13711,7 +13855,7 @@
       },
       "page-turns": {
         "english": "Warns about awkward page turns",
-        "name": "Warnt vor unbequemen Umblättern"
+        "name": "Warnt vor unbequemem Umblättern"
       },
       "parallels": {
         "english": "Finds parallel fifths and octaves",
@@ -13739,7 +13883,7 @@
       },
       "repeats": {
         "english": "Repeats and rehearsal marks",
-        "name": "Wiederholungen und Probemarken"
+        "name": "Wiederholungen und Studierzeichen"
       },
       "transpose": {
         "english": "Transpose a score or part",
@@ -13817,7 +13961,7 @@
       },
       "machining": {
         "english": "Machining tools",
-        "name": "Bearbeitungswerkzeuge"
+        "name": "CAM-Bearbeitungswerkzeuge"
       },
       "ai-assistant": {
         "english": "An AI assistant can build parts",
@@ -14021,7 +14165,7 @@
       },
       "warp-projection": {
         "english": "Bending an image to fit the surface",
-        "name": "Bild zur Oberfläche verbiegen"
+        "name": "Bild an die Oberfläche anpassen"
       },
       "island-fill": {
         "english": "Filling one piece of the flat layout",
@@ -14081,7 +14225,7 @@
       },
       "tracker:Path tracing": {
         "english": "Path tracing",
-        "name": "Pfad-Nachzeichnen"
+        "name": "Path-Tracing"
       },
       "tracker:Alembic import": {
         "english": "Alembic import",
@@ -14099,7 +14243,7 @@
       },
       "split": {
         "english": "Split inbox",
-        "name": "Geteiltes Postfach"
+        "name": "Aufgeteiltes Postfach"
       },
       "keyboard": {
         "english": "Clear mail from the keyboard",
@@ -14107,7 +14251,7 @@
       },
       "snooze": {
         "english": "Snooze a message",
-        "name": "Nachricht snoozen"
+        "name": "Nachricht zurückstellen"
       },
       "send-later": {
         "english": "Send later",
@@ -14261,7 +14405,7 @@
       },
       "coding-agents": {
         "english": "Let a coding agent use your database",
-        "name": "Coding-Agent Ihre Datenbank nutzen lassen"
+        "name": "Einen Coding-Agenten Ihre Datenbank nutzen lassen"
       },
       "nosql": {
         "english": "MongoDB and Redis",
@@ -14471,7 +14615,7 @@
       },
       "calendar": {
         "english": "See tasks on a calendar inside the app",
-        "name": "Aufgaben in App-Kalender sehen"
+        "name": "Aufgaben im App-Kalender sehen"
       },
       "share-project": {
         "english": "Share a project",
@@ -14491,7 +14635,7 @@
       },
       "plan-day": {
         "english": "See if your day will fit",
-        "name": "Prüfen, ob Ihr Tag passt"
+        "name": "Prüfen, ob alles in Ihren Tag passt"
       },
       "saved-filters": {
         "english": "Save a filtered list",
@@ -14617,7 +14761,7 @@
       },
       "mac-check": {
         "english": "Checked by Apple for Mac",
-        "name": "Von Apple geprüft"
+        "name": "Von Apple für Mac geprüft"
       },
       "open-source": {
         "english": "Open source",
@@ -14647,7 +14791,7 @@
       },
       "predictions": {
         "english": "Edit predictions",
-        "name": "Vorhersagen bearbeiten"
+        "name": "Bearbeitungsvorhersagen"
       },
       "tests": {
         "english": "Run and debug tests",
@@ -14655,7 +14799,7 @@
       },
       "review-ai": {
         "english": "Accept or reject single AI changes",
-        "name": "Einzelne KI-Änderungen prüfen"
+        "name": "Einzelne KI-Änderungen annehmen oder ablehnen"
       },
       "multi-file": {
         "english": "Edit several files in one view",
@@ -14801,7 +14945,7 @@
       },
       "finish-alerts": {
         "english": "Alert when a command finishes",
-        "name": "Alarm, wenn ein Befehl fertig ist"
+        "name": "Benachrichtigung, wenn ein Befehl fertig ist"
       },
       "any-shell": {
         "english": "Run any shell",
@@ -14887,7 +15031,7 @@
       },
       "dictation": {
         "english": "Dictation",
-        "name": "Diktat"
+        "name": "Diktierfunktion"
       },
       "mail-merge": {
         "english": "Mail merge",
@@ -14903,7 +15047,7 @@
       },
       "equations": {
         "english": "Equations",
-        "name": "Gleichungen"
+        "name": "Formeln"
       },
       "ai-writing-help": {
         "english": "AI writing help",
@@ -14963,7 +15107,7 @@
       },
       "tracker:Dictation": {
         "english": "Dictation",
-        "name": "Diktat"
+        "name": "Diktierfunktion"
       },
       "tracker:Document translation": {
         "english": "Document translation",
@@ -14989,7 +15133,7 @@
       },
       "curves": {
         "english": "Curves adjustment layers",
-        "name": "Kurven-Anpassungsebenen"
+        "name": "Gradationskurven-Einstellungsebenen"
       },
       "smart-filters": {
         "english": "Editable filters",
@@ -15037,27 +15181,27 @@
       },
       "tracker:Mixer Brush": {
         "english": "Mixer Brush",
-        "name": "Mixer Brush"
+        "name": "Mischpinsel"
       },
       "tracker:Patch tool": {
         "english": "Patch tool",
-        "name": "Patch-Tool"
+        "name": "Ausbessern-Werkzeug"
       },
       "tracker:Content-Aware Move": {
         "english": "Content-Aware Move",
-        "name": "Content-Aware Move"
+        "name": "Inhaltsbasiertes Verschieben"
       },
       "tracker:Pattern Stamp": {
         "english": "Pattern Stamp",
-        "name": "Pattern Stamp"
+        "name": "Musterstempel"
       },
       "tracker:Marquee selections": {
         "english": "Marquee selections",
-        "name": "Marquee-Auswahl"
+        "name": "Auswahlrechteck und Auswahlellipse"
       },
       "tracker:Color Range": {
         "english": "Color Range",
-        "name": "Color Range"
+        "name": "Farbbereich"
       },
       "tracker:Crop and straighten": {
         "english": "Crop and straighten",
@@ -15085,11 +15229,11 @@
       },
       "tracker:Warp Text": {
         "english": "Warp Text",
-        "name": "Warp Text"
+        "name": "Text verkrümmen"
       },
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
-        "name": "Content-Aware-Fill-Bereich"
+        "name": "Arbeitsbereich „Inhaltsbasierte Füllung“"
       },
       "divider": {
         "english": "Before and after slider",
@@ -15553,7 +15697,7 @@
       },
       "spectral-selection": {
         "english": "Selecting a sound by pitch",
-        "name": "Selecionar um som pela altura"
+        "name": "Selecionar um som pelo tom"
       },
       "sibilance": {
         "english": "Softens harsh S sounds",
@@ -15603,7 +15747,7 @@
       },
       "object-snaps": {
         "english": "Object snaps",
-        "name": "Ajustes a objetos"
+        "name": "Snaps a objetos"
       },
       "layer-controls": {
         "english": "Layer controls",
@@ -15679,7 +15823,7 @@
       },
       "tracker:Object snaps": {
         "english": "Object snaps",
-        "name": "Ajustes a objetos"
+        "name": "Snaps a objetos"
       },
       "tracker:Layer controls": {
         "english": "Layer controls",
@@ -15813,7 +15957,7 @@
       },
       "tracker:Pitch adjustment": {
         "english": "Pitch adjustment",
-        "name": "Ajuste de altura"
+        "name": "Ajuste de tom"
       },
       "tracker:Text to speech": {
         "english": "Text to speech",
@@ -16514,6 +16658,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "Formatar números e células"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "Congelar linhas e colunas"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "Trabalhar com várias planilhas"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "Colorir células pelo valor"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "Imprimir uma planilha"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "Procurar um valor em outra lista"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "Somar apenas linhas correspondentes"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "Abrir um arquivo CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "Tabelas com linha de total"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "Dividir uma coluna em duas"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "Listas suspensas em células"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "Nomear células e usar os nomes"
       }
     },
     "figma": {
@@ -16705,7 +16897,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "Edições deslizantes"
+        "name": "Edições slip"
       },
       "tracker:Timeline markers": {
         "english": "Timeline markers",
@@ -16833,7 +17025,7 @@
       },
       "labels": {
         "english": "Labels",
-        "name": "Rótulos"
+        "name": "Marcadores"
       },
       "tabs": {
         "english": "Split up the inbox",
@@ -17213,7 +17405,7 @@
       },
       "photos-stay-on-your-own-drive": {
         "english": "Photos stay on your own drive",
-        "name": "Fotos ficam no seu próprio drive"
+        "name": "Fotos ficam no seu próprio disco"
       },
       "no-monthly-storage-limit": {
         "english": "No monthly storage limit",
@@ -17271,7 +17463,7 @@
       },
       "data-from-another-spreadsheet": {
         "english": "Live data from another spreadsheet",
-        "name": "Dados ao vivo de outra planilha"
+        "name": "Dados em tempo real de outra planilha"
       },
       "macros-and-scripts": {
         "english": "Macros and scripts",
@@ -17501,7 +17693,7 @@
       },
       "clean-up-noise": {
         "english": "Rescue very grainy photos",
-        "name": "Salvar fotos muito granulosas"
+        "name": "Recuperar fotos muito granuladas"
       },
       "remove-objects": {
         "english": "Remove distractions",
@@ -17545,7 +17737,7 @@
       },
       "edit-video": {
         "english": "Trim and color video clips",
-        "name": "Aparar e colorir clipes de vídeo"
+        "name": "Aparar e ajustar a cor de clipes de vídeo"
       },
       "use-without-an-account": {
         "english": "Use it without an account",
@@ -17965,7 +18157,7 @@
       },
       "calendar": {
         "english": "See a table as a calendar",
-        "name": "Ver uma tabela como agenda"
+        "name": "Ver uma tabela como calendário"
       },
       "comments": {
         "english": "Comment on a page",
@@ -18443,7 +18635,7 @@
       },
       "work-with-video": {
         "english": "Trim and color a video clip",
-        "name": "Aparar e colorir um clipe de vídeo"
+        "name": "Aparar e ajustar a cor de um clipe de vídeo"
       },
       "ipad": {
         "english": "Edit on an iPad",
@@ -18459,7 +18651,7 @@
       },
       "tracker:Live drop shadows": {
         "english": "Live drop shadows",
-        "name": "Sombras projetadas ao vivo"
+        "name": "Sombras projetadas dinâmicas"
       },
       "tracker:Geometric selections": {
         "english": "Geometric selections",
@@ -18467,7 +18659,7 @@
       },
       "tracker:HEIC exchange": {
         "english": "HEIC exchange",
-        "name": "Troca em HEIC"
+        "name": "Intercâmbio em HEIC"
       },
       "tracker:Super Resolution": {
         "english": "Super Resolution",
@@ -18509,7 +18701,7 @@
       },
       "print-handouts": {
         "english": "Print handouts",
-        "name": "Imprimir apostilas"
+        "name": "Imprimir folhetos"
       },
       "live-editing": {
         "english": "Work on a deck together, live",
@@ -18619,11 +18811,11 @@
       },
       "proxies": {
         "english": "Proxies for heavy footage",
-        "name": "Proxies para imagens pesadas"
+        "name": "Proxies para filmagens pesadas"
       },
       "loudness": {
         "english": "Loudness meters",
-        "name": "Medidores de sonoridade"
+        "name": "Medidores de loudness"
       },
       "mixer": {
         "english": "Mixer that records fader moves",
@@ -18651,7 +18843,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "Edições deslizantes"
+        "name": "Edições slip"
       },
       "tracker:Nested sequences": {
         "english": "Nested sequences",
@@ -18663,7 +18855,7 @@
       },
       "tracker:Loudness metering": {
         "english": "Loudness metering",
-        "name": "Medição de sonoridade"
+        "name": "Medição de loudness"
       },
       "tracker:Mixer automation": {
         "english": "Mixer automation",
@@ -18691,7 +18883,7 @@
       },
       "tracker:Visual footage search": {
         "english": "Visual footage search",
-        "name": "Busca visual de imagens"
+        "name": "Busca visual de filmagens"
       },
       "tracker:Caption translation": {
         "english": "Caption translation",
@@ -18799,7 +18991,7 @@
       },
       "flat-pattern": {
         "english": "Sheet metal and flat patterns",
-        "name": "Chapa metálica e padrões planos"
+        "name": "Chapa metálica e planificações"
       },
       "exploded-views": {
         "english": "Exploded views",
@@ -18867,7 +19059,7 @@
       },
       "tracker:IGES exchange": {
         "english": "IGES exchange",
-        "name": "Troca em IGES"
+        "name": "Intercâmbio em IGES"
       },
       "tracker:Mesh import": {
         "english": "Mesh import",
@@ -18973,7 +19165,7 @@
       },
       "tracker:Channel shuffle": {
         "english": "Channel shuffle",
-        "name": "Embaralhamento de canais"
+        "name": "Reorganização de canais"
       },
       "tracker:Pixel Processor": {
         "english": "Pixel Processor",
@@ -19035,11 +19227,11 @@
       },
       "auto-unwrap": {
         "english": "Automatic unwrapping",
-        "name": "Desenrolamento automático"
+        "name": "Desdobramento automático"
       },
       "warp-projection": {
         "english": "Bending an image to fit the surface",
-        "name": "Dobrar uma imagem para caber na superfície"
+        "name": "Curvar uma imagem para se ajustar à superfície"
       },
       "island-fill": {
         "english": "Filling one piece of the flat layout",
@@ -19071,7 +19263,7 @@
       },
       "tracker:Automatic UV unwrapping": {
         "english": "Automatic UV unwrapping",
-        "name": "Desenrolamento UV automático"
+        "name": "Desdobramento UV automático"
       },
       "tracker:UDIM tiles": {
         "english": "UDIM tiles",
@@ -19247,7 +19439,7 @@
       },
       "dashboards": {
         "english": "Live dashboards",
-        "name": "Painéis ao vivo"
+        "name": "Painéis em tempo real"
       },
       "export-excel": {
         "english": "Export to Excel",
@@ -19469,7 +19661,7 @@
       },
       "repeating": {
         "english": "Repeating tasks",
-        "name": "Tarefas repetidas"
+        "name": "Tarefas recorrentes"
       },
       "projects": {
         "english": "Sort tasks into projects",
@@ -19509,7 +19701,7 @@
       },
       "plan-day": {
         "english": "See if your day will fit",
-        "name": "Ver se o seu dia cabe"
+        "name": "Ver se tudo cabe no seu dia"
       },
       "saved-filters": {
         "english": "Save a filtered list",
@@ -19571,7 +19763,7 @@
       },
       "outline": {
         "english": "See an outline of the page",
-        "name": "Ver um esboço da página"
+        "name": "Ver a estrutura de tópicos da página"
       },
       "search-folder": {
         "english": "Search a whole folder",
@@ -19783,7 +19975,7 @@
       },
       "plain-english": {
         "english": "Get a command from plain English",
-        "name": "Obter um comando a partir de inglês simples"
+        "name": "Obter um comando a partir de linguagem natural"
       },
       "command-palette": {
         "english": "Search for any action",
@@ -20019,7 +20211,7 @@
       },
       "tracker:Swatch exchange": {
         "english": "Swatch exchange",
-        "name": "Troca de amostras de cor"
+        "name": "Intercâmbio de amostras de cor"
       },
       "tracker:Asset libraries": {
         "english": "Asset libraries",
@@ -20031,7 +20223,7 @@
       },
       "tracker:Patch tool": {
         "english": "Patch tool",
-        "name": "Patch tool"
+        "name": "Ferramenta Correção"
       },
       "tracker:Content-Aware Move": {
         "english": "Content-Aware Move",
@@ -20043,7 +20235,7 @@
       },
       "tracker:Marquee selections": {
         "english": "Marquee selections",
-        "name": "Seleções retangulares"
+        "name": "Seleções de letreiro"
       },
       "tracker:Color Range": {
         "english": "Color Range",
@@ -20079,7 +20271,7 @@
       },
       "tracker:Content-Aware Fill workspace": {
         "english": "Content-Aware Fill workspace",
-        "name": "Content-Aware Fill workspace"
+        "name": "Espaço de trabalho do Content-Aware Fill"
       },
       "divider": {
         "english": "Before and after slider",
@@ -20197,7 +20389,7 @@
       },
       "accented-text-recognition": {
         "english": "Accented letters in scans",
-        "name": "扫描中的带音符字母"
+        "name": "扫描件中的重音字母"
       },
       "permanent-redaction": {
         "english": "Permanent redaction",
@@ -20255,7 +20447,7 @@
       },
       "mattes": {
         "english": "Track mattes",
-        "name": "跟踪遮罩"
+        "name": "轨道遮罩"
       },
       "mp4": {
         "english": "MP4 export",
@@ -20275,7 +20467,7 @@
       },
       "motion-blur": {
         "english": "Motion blur",
-        "name": "动态模糊"
+        "name": "运动模糊"
       },
       "open-aep": {
         "english": "Opens After Effects projects",
@@ -20407,7 +20599,7 @@
       },
       "handwriting": {
         "english": "Write or draw by hand",
-        "name": "手写或绘"
+        "name": "手写或绘图"
       },
       "record-audio": {
         "english": "Record sound in a note",
@@ -20819,7 +21011,7 @@
       },
       "tracker:Camera stabilization": {
         "english": "Camera stabilization",
-        "name": "演镜头防抖"
+        "name": "摄像机防抖"
       },
       "tracker:Automatic reframing": {
         "english": "Automatic reframing",
@@ -20841,7 +21033,7 @@
       },
       "ask-documents": {
         "english": "Ask about your documents",
-        "name": "询问你的文档"
+        "name": "询问你的文档内容"
       },
       "make-images": {
         "english": "Make images",
@@ -21504,6 +21696,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "设置数字和单元格格式"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "冻结行和列"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "跨多个工作表操作"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "按值给单元格着色"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "打印工作表"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "在另一个列表中查找值"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "只汇总匹配的行"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "打开 CSV 文件"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "带合计行的表格"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "将一列分成两列"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "单元格下拉列表"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "命名单元格并使用名称"
       }
     },
     "figma": {
@@ -21719,7 +21959,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "滑动编辑"
+        "name": "滑移编辑"
       },
       "tracker:Three-point edits": {
         "english": "Three-point edits",
@@ -21873,7 +22113,7 @@
       },
       "create-events": {
         "english": "Create events and invite guests",
-        "name": "创建日程并邀请嘉宾"
+        "name": "创建日程并邀请参与者"
       },
       "other-calendars": {
         "english": "Outlook and iCloud calendars",
@@ -21889,7 +22129,7 @@
       },
       "booking": {
         "english": "Booking page",
-        "name": "预订页面"
+        "name": "预约页面"
       },
       "time-zones": {
         "english": "Time zones",
@@ -21905,7 +22145,7 @@
       },
       "conflicts": {
         "english": "Check several calendars before a booking",
-        "name": "预订前核对多个日历"
+        "name": "预约前核对多个日历"
       },
       "location": {
         "english": "Working location",
@@ -21917,15 +22157,15 @@
       },
       "guest-reminders": {
         "english": "Email reminders to people who book",
-        "name": "向预订人发送邮件提醒"
+        "name": "向预约人发送邮件提醒"
       },
       "questions": {
         "english": "Ask guests your own questions",
-        "name": "向嘉宾提自己的问题"
+        "name": "向预约人提自己的问题"
       },
       "payments": {
         "english": "Take payment for a booking",
-        "name": "预订收款"
+        "name": "预约收款"
       },
       "phone": {
         "english": "Phone app",
@@ -22029,7 +22269,7 @@
       },
       "pictures": {
         "english": "Text wrapping around pictures",
-        "name": "图片环绕文字"
+        "name": "文字环绕图片"
       },
       "word-files": {
         "english": "Word files",
@@ -22049,7 +22289,7 @@
       },
       "page-breaks-and-margins": {
         "english": "Page breaks and margins",
-        "name": "分页和边距"
+        "name": "分页符和边距"
       },
       "multilevel-lists": {
         "english": "Multilevel lists",
@@ -22535,7 +22775,7 @@
       },
       "edit-video": {
         "english": "Trim and color video clips",
-        "name": "裁剪和调色视频片段"
+        "name": "修剪和调色视频片段"
       },
       "use-without-an-account": {
         "english": "Use it without an account",
@@ -22575,7 +22815,7 @@
       },
       "tracker:Video trimming": {
         "english": "Video trimming",
-        "name": "视频裁剪"
+        "name": "视频修剪"
       },
       "export-photo": {
         "english": "Export a finished photo",
@@ -22609,7 +22849,7 @@
       },
       "comments": {
         "english": "Comments and reactions",
-        "name": "评论和反应"
+        "name": "评论和表情回应"
       },
       "viewers": {
         "english": "See who watched",
@@ -22625,7 +22865,7 @@
       },
       "cleanup": {
         "english": "Cut silences and filler words",
-        "name": "去除静音和口头禅"
+        "name": "去除静音和语气词"
       },
       "hide": {
         "english": "Blur private details",
@@ -22873,7 +23113,7 @@
       },
       "templates": {
         "english": "Ready-made boards",
-        "name": "现成的看板"
+        "name": "现成的白板"
       },
       "freehand": {
         "english": "Draw freehand",
@@ -22885,7 +23125,7 @@
       },
       "keep-boards": {
         "english": "Keep a collection of boards",
-        "name": "保存看板合集"
+        "name": "保存白板合集"
       },
       "comments": {
         "english": "Comments",
@@ -22913,11 +23153,11 @@
       },
       "tasks": {
         "english": "Track tasks on a board",
-        "name": "在看板上跟踪任务"
+        "name": "在白板上跟踪任务"
       },
       "tables": {
         "english": "Put a table on the board",
-        "name": "把表格放到看板上"
+        "name": "把表格放到白板上"
       },
       "connect": {
         "english": "Connect to other work apps",
@@ -22949,7 +23189,7 @@
       },
       "timed-voting": {
         "english": "Timed voting",
-        "name": "定时投票"
+        "name": "限时投票"
       },
       "automatic-layout": {
         "english": "Automatic layout",
@@ -22979,15 +23219,15 @@
     "notion": {
       "databases": {
         "english": "Tables with their own kinds of columns",
-        "name": "各自列类型的表格"
+        "name": "支持多种列类型的表格"
       },
       "boards": {
         "english": "See a table as a board",
-        "name": "把表格看成看板"
+        "name": "以看板视图查看表格"
       },
       "calendar": {
         "english": "See a table as a calendar",
-        "name": "把表格看成日历"
+        "name": "以日历视图查看表格"
       },
       "comments": {
         "english": "Comment on a page",
@@ -23019,7 +23259,7 @@
       },
       "timeline": {
         "english": "See a table as a timeline",
-        "name": "把表格看成时间线"
+        "name": "以时间线视图查看表格"
       },
       "whiteboard": {
         "english": "A whiteboard behind every page",
@@ -23073,7 +23313,7 @@
     "omnigraffle": {
       "place-shapes": {
         "english": "Drag shapes into place",
-        "name": "把形状拖到位置"
+        "name": "把形状拖到指定位置"
       },
       "connectors": {
         "english": "Connect shapes with lines",
@@ -23351,7 +23591,7 @@
       },
       "viewer-analytics": {
         "english": "See who viewed a deck",
-        "name": "查看谁看过演示"
+        "name": "查看谁看过演示文稿"
       },
       "skip-slides": {
         "english": "Skip a slide without deleting it",
@@ -23363,11 +23603,11 @@
       },
       "own-website": {
         "english": "Host the deck on your own website",
-        "name": "在自己网站托管演示"
+        "name": "在自己网站托管演示文稿"
       },
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
-        "name": "从 Claude 或 ChatGPT 生成演示"
+        "name": "从 Claude 或 ChatGPT 生成演示文稿"
       },
       "themes": {
         "english": "Give a whole deck one look",
@@ -23461,11 +23701,11 @@
       },
       "cmyk-for-print": {
         "english": "Work in CMYK for print",
-        "name": "用 CMYK 为印刷工作"
+        "name": "以 CMYK 模式制作印刷品"
       },
       "work-with-video": {
         "english": "Trim and color a video clip",
-        "name": "裁剪并调色视频片段"
+        "name": "修剪并调色视频片段"
       },
       "ipad": {
         "english": "Edit on an iPad",
@@ -23489,7 +23729,7 @@
       },
       "tracker:HEIC exchange": {
         "english": "HEIC exchange",
-        "name": "HEIC 交换"
+        "name": "HEIC 导入导出"
       },
       "tracker:Super Resolution": {
         "english": "Super Resolution",
@@ -23535,15 +23775,15 @@
       },
       "live-editing": {
         "english": "Work on a deck together, live",
-        "name": "实时共同编辑演示"
+        "name": "实时共同编辑演示文稿"
       },
       "font-replacement": {
         "english": "Change a font across the deck",
-        "name": "批量更改全演示字体"
+        "name": "批量更改整份演示文稿字体"
       },
       "macro-decks": {
         "english": "Open decks with macros",
-        "name": "打开带宏的演示"
+        "name": "打开带宏的演示文稿"
       },
       "tracker:Hidden slides": {
         "english": "Hidden slides",
@@ -23649,7 +23889,7 @@
       },
       "mixer": {
         "english": "Mixer that records fader moves",
-        "name": "记录推子操作的混音台"
+        "name": "记录推子操作的调音台"
       },
       "nest": {
         "english": "Grouping clips into one",
@@ -23713,7 +23953,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "滑动编辑"
+        "name": "外滑编辑"
       },
       "tracker:Visual footage search": {
         "english": "Visual footage search",
@@ -23735,7 +23975,7 @@
       },
       "pdf-parts": {
         "english": "Printing parts as PDF",
-        "name": "把分谱打成 PDF"
+        "name": "把分谱打印为 PDF"
       },
       "audio-export": {
         "english": "Practice recordings as MP3 or WAV",
@@ -23935,7 +24175,7 @@
       },
       "frames-and-comments": {
         "english": "Frames and comments",
-        "name": "画框和评论"
+        "name": "框架和注释"
       },
       "svg-artwork": {
         "english": "SVG artwork",
@@ -24003,7 +24243,7 @@
       },
       "tracker:Frames and comments": {
         "english": "Frames and comments",
-        "name": "框架和评论"
+        "name": "框架和注释"
       },
       "tracker:Navigation pins": {
         "english": "Navigation pins",
@@ -24179,7 +24419,7 @@
       },
       "ask": {
         "english": "Ask questions about your mail",
-        "name": "向邮件提问"
+        "name": "针对邮件内容提问"
       },
       "auto-drafts": {
         "english": "Replies drafted before you open the message",
@@ -24187,7 +24427,7 @@
       },
       "opens": {
         "english": "See when someone opened your mail",
-        "name": "查看邮件打开状态"
+        "name": "查看对方何时打开了你的邮件"
       },
       "share": {
         "english": "Share a conversation and comment on it",
@@ -24409,7 +24649,7 @@
       },
       "pen": {
         "english": "Pen that responds to pressure",
-        "name": "感压笔"
+        "name": "压感笔"
       },
       "pages": {
         "english": "Several pages in one file",
@@ -24883,7 +25123,7 @@
       },
       "pictures": {
         "english": "Text wrapping around pictures",
-        "name": "图片环绕文字"
+        "name": "文字环绕图片"
       },
       "comments": {
         "english": "Comments",
@@ -25085,11 +25325,11 @@
       },
       "tracker:Patch tool": {
         "english": "Patch tool",
-        "name": "Patch tool"
+        "name": "修补工具"
       },
       "tracker:Content-Aware Move": {
         "english": "Content-Aware Move",
-        "name": "Content-Aware Move"
+        "name": "内容感知移动"
       },
       "tracker:Pattern Stamp": {
         "english": "Pattern Stamp",
@@ -25149,11 +25389,11 @@
       },
       "notes": {
         "english": "Editing notes",
-        "name": "編輯筆記"
+        "name": "編輯音符"
       },
       "cut-clips": {
         "english": "Cut and trim clips",
-        "name": "剪切與修剪片段"
+        "name": "切割與修剪片段"
       },
       "loops": {
         "english": "Launching loops live",
@@ -25247,7 +25487,7 @@
       },
       "accented-text-recognition": {
         "english": "Accented letters in scans",
-        "name": "掃描中的有音標字母"
+        "name": "掃描中的帶重音符號字母"
       },
       "permanent-redaction": {
         "english": "Permanent redaction",
@@ -25281,7 +25521,7 @@
     "after-effects": {
       "keyframes": {
         "english": "Animate with keyframes",
-        "name": "以關鍵幀製作動畫"
+        "name": "以關鍵影格製作動畫"
       },
       "titles": {
         "english": "Animated titles",
@@ -25289,11 +25529,11 @@
       },
       "easing": {
         "english": "Easing between keyframes",
-        "name": "關鍵幀間的緩動"
+        "name": "關鍵影格間的緩動"
       },
       "tracking": {
         "english": "Motion tracking",
-        "name": "運動追蹤"
+        "name": "動態追蹤"
       },
       "keying": {
         "english": "Green-screen keying",
@@ -25545,7 +25785,7 @@
       },
       "cut-clips": {
         "english": "Cut and trim clips",
-        "name": "剪切與修剪片段"
+        "name": "切割與修剪片段"
       },
       "multitrack": {
         "english": "Mixing several tracks",
@@ -25633,7 +25873,7 @@
       },
       "loudness": {
         "english": "Match loudness or peak level across clips",
-        "name": "跨片段匹配響度或峰值電平"
+        "name": "跨片段統一響度或峰值準位"
       }
     },
     "autocad": {
@@ -25643,7 +25883,7 @@
       },
       "object-snaps": {
         "english": "Object snaps",
-        "name": "物件捕捉"
+        "name": "物件鎖點"
       },
       "layer-controls": {
         "english": "Layer controls",
@@ -25651,7 +25891,7 @@
       },
       "reusable-blocks": {
         "english": "Reusable blocks",
-        "name": "可重複使用的方塊"
+        "name": "可重複使用的圖塊"
       },
       "dimension-styles": {
         "english": "Dimension styles",
@@ -25675,7 +25915,7 @@
       },
       "formatted-notes": {
         "english": "Formatted notes",
-        "name": "已格式化的筆記"
+        "name": "已格式化的註解"
       },
       "dxf-files": {
         "english": "DXF files",
@@ -25719,7 +25959,7 @@
       },
       "tracker:Object snaps": {
         "english": "Object snaps",
-        "name": "物件捕捉"
+        "name": "物件鎖點"
       },
       "tracker:Layer controls": {
         "english": "Layer controls",
@@ -25755,7 +25995,7 @@
       },
       "tracker:Sheet Set Manager": {
         "english": "Sheet Set Manager",
-        "name": "Sheet Set Manager"
+        "name": "圖紙集管理員"
       },
       "tracker:Trace overlays": {
         "english": "Trace overlays",
@@ -25845,7 +26085,7 @@
       },
       "tracker:Video transitions": {
         "english": "Video transitions",
-        "name": "影片切換"
+        "name": "影片轉場"
       },
       "tracker:Background noise reduction": {
         "english": "Background noise reduction",
@@ -25899,7 +26139,7 @@
       },
       "voice": {
         "english": "Talk out loud",
-        "name": "大聲說話"
+        "name": "語音對話"
       },
       "phone": {
         "english": "Use it on your phone",
@@ -25933,7 +26173,7 @@
     "claude-code": {
       "project-instructions": {
         "english": "Project instructions",
-        "name": "專案說明"
+        "name": "專案指示"
       },
       "permissions": {
         "english": "Approve or block actions",
@@ -25973,7 +26213,7 @@
       },
       "phone": {
         "english": "Use it from your phone",
-        "name": "用手機使用"
+        "name": "在手機上使用"
       }
     },
     "conductor": {
@@ -26097,7 +26337,7 @@
       },
       "shortcuts": {
         "english": "Custom keyboard shortcuts",
-        "name": "自訂鍵盤快捷鍵"
+        "name": "自訂鍵盤快速鍵"
       },
       "models": {
         "english": "Choice of AI models",
@@ -26137,7 +26377,7 @@
       },
       "ports": {
         "english": "Port forwarding",
-        "name": "連接埠轉發"
+        "name": "連接埠轉送"
       },
       "remote": {
         "english": "Remote development",
@@ -26149,7 +26389,7 @@
       },
       "cloud-agents": {
         "english": "Agents that run in the cloud",
-        "name": "在雲端運行的代理程式"
+        "name": "在雲端執行的代理程式"
       },
       "design-mode": {
         "english": "Point at a page to edit it",
@@ -26235,7 +26475,7 @@
       },
       "compare-structure": {
         "english": "Compare two database structures",
-        "name": "比較兩種資料庫結構"
+        "name": "比較兩個資料庫結構"
       },
       "result-charts": {
         "english": "Turn a result into a chart",
@@ -26291,7 +26531,7 @@
       },
       "postgres-debugger": {
         "english": "Step through PostgreSQL functions",
-        "name": "逐步操作 PostgreSQL 函式"
+        "name": "逐步執行 PostgreSQL 函式"
       }
     },
     "dbdiagram-io": {
@@ -26349,7 +26589,7 @@
       },
       "migrations": {
         "english": "SQL for what changed",
-        "name": "依變更內容查看 SQL"
+        "name": "依變更內容產生 SQL"
       },
       "history": {
         "english": "Version history",
@@ -26439,7 +26679,7 @@
       },
       "straight-across-your-home-or-office-network": {
         "english": "Straight across your home or office network",
-        "name": "在全家或辦公網路直接連線"
+        "name": "在家用或辦公網路直接連線"
       },
       "no-storage-limit": {
         "english": "No storage limit",
@@ -26489,15 +26729,15 @@
       },
       "tracker:Password-protected workbooks": {
         "english": "Password-protected workbooks",
-        "name": "密碼保護工作簿"
+        "name": "密碼保護活頁簿"
       },
       "tracker:PivotTable calculated fields": {
         "english": "PivotTable calculated fields",
-        "name": "PivotTable 計算欄位"
+        "name": "樞紐分析表計算欄位"
       },
       "tracker:Table slicers": {
         "english": "Table slicers",
-        "name": "表格切片器"
+        "name": "表格交叉分析篩選器"
       },
       "tracker:Power Query": {
         "english": "Power Query",
@@ -26529,7 +26769,7 @@
       },
       "tracker:Multiple workbook windows": {
         "english": "Multiple workbook windows",
-        "name": "多工作簿視窗"
+        "name": "多活頁簿視窗"
       },
       "tracker:Analyze Data": {
         "english": "Analyze Data",
@@ -26565,7 +26805,7 @@
       },
       "tracker:Custom keyboard shortcuts": {
         "english": "Custom keyboard shortcuts",
-        "name": "自訂鍵盤快捷鍵"
+        "name": "自訂鍵盤快速鍵"
       },
       "tracker:Loudness metering": {
         "english": "Loudness metering",
@@ -26617,11 +26857,11 @@
       },
       "tracker:Custom shortcuts": {
         "english": "Custom shortcuts",
-        "name": "自訂快捷鍵"
+        "name": "自訂快速鍵"
       },
       "tracker:Video transitions": {
         "english": "Video transitions",
-        "name": "影片切換"
+        "name": "影片轉場"
       },
       "tracker:Blend modes": {
         "english": "Blend modes",
@@ -26633,11 +26873,59 @@
       },
       "tracker:Audio panning": {
         "english": "Audio panning",
-        "name": "音訊聲像調整"
+        "name": "音訊聲道平移"
       },
       "tracker:Image sequence export": {
         "english": "Image sequence export",
         "name": "影像序列匯出"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "設定數字與儲存格格式"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "凍結列與欄"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "跨多個工作表作業"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "依數值為儲存格著色"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "列印工作表"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "在另一個清單中尋找值"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "只加總符合條件的列"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "開啟 CSV 檔案"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "含總計列的表格"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "將一欄拆成兩欄"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "儲存格下拉式清單"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "為儲存格命名並使用名稱"
       }
     },
     "figma": {
@@ -26671,7 +26959,7 @@
       },
       "libraries": {
         "english": "Shared libraries",
-        "name": "共用資料庫"
+        "name": "共用資源庫"
       },
       "version-history": {
         "english": "Version history",
@@ -26835,7 +27123,7 @@
       },
       "columns": {
         "english": "Columns",
-        "name": "資料欄"
+        "name": "直欄"
       },
       "preview-with-the-space-bar": {
         "english": "Preview with the space bar",
@@ -26879,7 +27167,7 @@
       },
       "run-the-desktop-and-its-icons": {
         "english": "Run the desktop and its icons",
-        "name": "執行桌面及其圖示"
+        "name": "管理桌面與其圖示"
       },
       "see-whats-filling-your-disk": {
         "english": "See what’s filling your disk",
@@ -26937,7 +27225,7 @@
       },
       "shortcuts": {
         "english": "Keyboard shortcuts",
-        "name": "鍵盤快捷鍵"
+        "name": "鍵盤快速鍵"
       },
       "share": {
         "english": "Share a conversation by link",
@@ -27135,7 +27423,7 @@
       },
       "page-breaks-and-margins": {
         "english": "Page breaks and margins",
-        "name": "分頁符號與邊距"
+        "name": "分頁符號與邊界"
       },
       "multilevel-lists": {
         "english": "Multilevel lists",
@@ -27415,7 +27703,7 @@
       },
       "text-that-flows-from-frame-to-frame": {
         "english": "Text that flows from frame to frame",
-        "name": "跨畫框流動的文字"
+        "name": "跨文字框流動的文字"
       },
       "paragraph-and-character-styles": {
         "english": "Paragraph and character styles",
@@ -27561,7 +27849,7 @@
       },
       "print-photos": {
         "english": "Print photos and contact sheets",
-        "name": "列印照片與聯絡表"
+        "name": "列印照片與縮圖目錄表"
       },
       "enlarge-with-ai": {
         "english": "Enlarge a photo with AI",
@@ -27605,7 +27893,7 @@
       },
       "tracker:RAW denoising": {
         "english": "RAW denoising",
-        "name": "RAW 去噪"
+        "name": "RAW 減少雜訊"
       },
       "tracker:Super Resolution": {
         "english": "Super Resolution",
@@ -27635,7 +27923,7 @@
       },
       "trim": {
         "english": "Trim a recording",
-        "name": "修剪錄音"
+        "name": "修剪錄影"
       },
       "transcripts": {
         "english": "Transcripts",
@@ -27943,7 +28231,7 @@
       },
       "present": {
         "english": "Present step by step",
-        "name": "逐步呈現"
+        "name": "逐步簡報"
       },
       "docs": {
         "english": "Write documents beside the drawing",
@@ -28111,7 +28399,7 @@
       },
       "present": {
         "english": "Present step by step",
-        "name": "逐步呈現"
+        "name": "逐步簡報"
       },
       "svg": {
         "english": "Save as SVG",
@@ -28241,7 +28529,7 @@
       },
       "tracker:Spoken-word search": {
         "english": "Spoken-word search",
-        "name": "口語搜尋"
+        "name": "錄音內容搜尋"
       },
       "tracker:Voice dictation": {
         "english": "Voice dictation",
@@ -28439,7 +28727,7 @@
       },
       "save-layered-psd-files": {
         "english": "Save a PSD with its layers",
-        "name": "以圖層儲存 PSD"
+        "name": "保留圖層儲存 PSD"
       },
       "edit-many-photos-at-once": {
         "english": "Repeat the same edit on many photos",
@@ -28647,7 +28935,7 @@
       },
       "proxies": {
         "english": "Proxies for heavy footage",
-        "name": "重型素材代理檔"
+        "name": "大型素材的代理檔"
       },
       "loudness": {
         "english": "Loudness meters",
@@ -28685,7 +28973,7 @@
       },
       "parts": {
         "english": "Parts linked to the score",
-        "name": "與樂譜連結的聲部"
+        "name": "與總譜連結的分譜"
       },
       "breaks": {
         "english": "Choosing page and line breaks",
@@ -28693,11 +28981,11 @@
       },
       "pdf-parts": {
         "english": "Printing parts as PDF",
-        "name": "以 PDF 列印聲部"
+        "name": "以 PDF 列印分譜"
       },
       "audio-export": {
         "english": "Practice recordings as MP3 or WAV",
-        "name": "練習錄音為 MP3 或 WAV"
+        "name": "將練習錄音匯出為 MP3 或 WAV"
       },
       "midi-export": {
         "english": "Sharing a MIDI file",
@@ -28709,7 +28997,7 @@
       },
       "page-turns": {
         "english": "Warns about awkward page turns",
-        "name": "警告彆扭的分頁"
+        "name": "警告不便翻頁處"
       },
       "parallels": {
         "english": "Finds parallel fifths and octaves",
@@ -28779,7 +29067,7 @@
       },
       "flat-pattern": {
         "english": "Sheet metal and flat patterns",
-        "name": "鈑金與平面圖案"
+        "name": "鈑金與平板型式"
       },
       "exploded-views": {
         "english": "Exploded views",
@@ -28835,7 +29123,7 @@
       },
       "tracker:Thread features": {
         "english": "Thread features",
-        "name": "討論串功能"
+        "name": "螺紋功能"
       },
       "tracker:Exploded views": {
         "english": "Exploded views",
@@ -28879,7 +29167,7 @@
       },
       "tracker:Channel shuffle": {
         "english": "Channel shuffle",
-        "name": "通道洗牌"
+        "name": "通道重排"
       },
       "tracker:Pixel Processor": {
         "english": "Pixel Processor",
@@ -28895,7 +29183,7 @@
       },
       "tracker:Frames and comments": {
         "english": "Frames and comments",
-        "name": "畫框與留言"
+        "name": "群組框與註解"
       },
       "tracker:Navigation pins": {
         "english": "Navigation pins",
@@ -28953,7 +29241,7 @@
     "substance-3d-designer": {
       "connected-blocks": {
         "english": "Building materials from connected blocks",
-        "name": "以連接的方塊建立建材"
+        "name": "以連接的方塊建立材質"
       },
       "3d-preview": {
         "english": "Preview on a 3D model",
@@ -28965,7 +29253,7 @@
       },
       "ready-made-blocks": {
         "english": "Ready-made patterns and noises",
-        "name": "現成的圖案與噪音"
+        "name": "現成的圖案與雜訊"
       },
       "image-export": {
         "english": "Exporting finished images",
@@ -28977,7 +29265,7 @@
       },
       "frames-and-comments": {
         "english": "Frames and comments",
-        "name": "畫框與留言"
+        "name": "群組框與註解"
       },
       "svg-artwork": {
         "english": "SVG artwork",
@@ -29145,7 +29433,7 @@
       },
       "opens": {
         "english": "See when someone opened your mail",
-        "name": "查看誰開啟了你的郵件"
+        "name": "查看對方何時開啟你的郵件"
       },
       "share": {
         "english": "Share a conversation and comment on it",
@@ -29219,7 +29507,7 @@
       },
       "compare-structure": {
         "english": "Compare two database structures",
-        "name": "比較兩種資料庫結構"
+        "name": "比較兩個資料庫結構"
       },
       "result-charts": {
         "english": "Turn a result into a chart",
@@ -29329,7 +29617,7 @@
       },
       "pictures-over-5-mb-for-free": {
         "english": "Pictures over 5 MB for free",
-        "name": "免費圖片超過 5 MB"
+        "name": "免費處理超過 5 MB 的圖片"
       },
       "convert-to-jpeg-xl": {
         "english": "Convert to JPEG XL",
@@ -29677,7 +29965,7 @@
       },
       "shortcuts": {
         "english": "Custom keyboard shortcuts",
-        "name": "自訂鍵盤快捷鍵"
+        "name": "自訂鍵盤快速鍵"
       },
       "models": {
         "english": "Choice of AI models",
@@ -29709,7 +29997,7 @@
       },
       "ports": {
         "english": "Port forwarding",
-        "name": "連接埠轉發"
+        "name": "連接埠轉送"
       },
       "remote": {
         "english": "Remote development",
@@ -29783,7 +30071,7 @@
       },
       "hotkey-window": {
         "english": "Terminal on a shortcut, over other apps",
-        "name": "快捷鍵開啟終端機，覆蓋其他應用程式"
+        "name": "快速鍵開啟終端機，覆蓋其他應用程式"
       },
       "windows": {
         "english": "Runs on Windows",
@@ -29945,7 +30233,7 @@
       },
       "tracker:Page breaks and margins": {
         "english": "Page breaks and margins",
-        "name": "分頁符號與邊距"
+        "name": "分頁符號與邊界"
       },
       "tracker:Line numbers": {
         "english": "Line numbers",
@@ -30047,7 +30335,7 @@
       },
       "tracker:Asset libraries": {
         "english": "Asset libraries",
-        "name": "資產資料庫"
+        "name": "資產庫"
       },
       "tracker:Mixer Brush": {
         "english": "Mixer Brush",
@@ -30055,7 +30343,7 @@
       },
       "tracker:Patch tool": {
         "english": "Patch tool",
-        "name": "Patch tool"
+        "name": "修補工具"
       },
       "tracker:Content-Aware Move": {
         "english": "Content-Aware Move",
@@ -30067,7 +30355,7 @@
       },
       "tracker:Marquee selections": {
         "english": "Marquee selections",
-        "name": "矩形選取範圍"
+        "name": "選取畫面工具的選取範圍"
       },
       "tracker:Color Range": {
         "english": "Color Range",
@@ -30127,7 +30415,7 @@
       },
       "loops": {
         "english": "Launching loops live",
-        "name": "ライブでループを起動"
+        "name": "ライブでループを再生"
       },
       "warping": {
         "english": "Fitting audio to the song’s tempo",
@@ -30291,7 +30579,7 @@
       },
       "expressions": {
         "english": "Layer expressions",
-        "name": "レイヤー式"
+        "name": "レイヤーエクスプレッション"
       },
       "motion-blur": {
         "english": "Motion blur",
@@ -30645,7 +30933,7 @@
       },
       "formatted-notes": {
         "english": "Formatted notes",
-        "name": "書式付きノート"
+        "name": "書式付き注記"
       },
       "dxf-files": {
         "english": "DXF files",
@@ -31417,7 +31705,7 @@
       },
       "files-stay-off-a-companys-servers": {
         "english": "Files stay off a company’s servers",
-        "name": "ファイルが会社のサーバーに残らない"
+        "name": "ファイルが企業のサーバーに保存されない"
       }
     },
     "excel": {
@@ -31463,11 +31751,11 @@
       },
       "tracker:PivotTable calculated fields": {
         "english": "PivotTable calculated fields",
-        "name": "PivotTable計算フィールド"
+        "name": "ピボットテーブルの集計フィールド"
       },
       "tracker:Table slicers": {
         "english": "Table slicers",
-        "name": "Table slicers"
+        "name": "テーブルスライサー"
       },
       "tracker:Power Query": {
         "english": "Power Query",
@@ -31515,7 +31803,7 @@
       },
       "tracker:Data validation": {
         "english": "Data validation",
-        "name": "データの検証"
+        "name": "データの入力規則"
       },
       "tracker:Pictures in cells": {
         "english": "Pictures in cells",
@@ -31524,6 +31812,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "数値とセルの書式"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "行と列を固定"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "複数のシートで作業"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "値に応じてセルの色を変える"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "シートを印刷"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "別のリストで値を検索"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "条件に一致する行のみ合計"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSVファイルを開く"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "合計行付きテーブル"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "列を2つに分割"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "セル内のドロップダウンリスト"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "セルに名前を付けて使用"
       }
     },
     "figma": {
@@ -31609,7 +31945,7 @@
       },
       "fig": {
         "english": "Edit and save .fig files",
-        "name": ".figファイルを作成/保存"
+        "name": ".figファイルを編集/保存"
       },
       "tracker:Vector networks": {
         "english": "Vector networks",
@@ -31617,7 +31953,7 @@
       },
       "tracker:Editable boolean groups": {
         "english": "Editable boolean groups",
-        "name": "編集可能なブールグループ"
+        "name": "編集可能なブーリアングループ"
       },
       "tracker:Variable stroke width": {
         "english": "Variable stroke width",
@@ -31649,7 +31985,7 @@
       },
       "tracker:Video fills": {
         "english": "Video fills",
-        "name": "動画を塗りつぶし"
+        "name": "動画の塗り"
       },
       "tracker:Spell check": {
         "english": "Spell check",
@@ -31813,7 +32149,7 @@
       },
       "run-the-desktop-and-its-icons": {
         "english": "Run the desktop and its icons",
-        "name": "デスクトップとアイコンを実行"
+        "name": "デスクトップとアイコンを管理"
       },
       "see-whats-filling-your-disk": {
         "english": "See what’s filling your disk",
@@ -32081,7 +32417,7 @@
       },
       "columns": {
         "english": "Text columns",
-        "name": "テキストカラム"
+        "name": "段組み"
       },
       "compare-drafts": {
         "english": "Compare two drafts",
@@ -32097,7 +32433,7 @@
       },
       "dictation": {
         "english": "Dictation",
-        "name": "口述入力"
+        "name": "音声入力"
       },
       "mail-merge": {
         "english": "Mail merge",
@@ -32125,7 +32461,7 @@
       },
       "tracker:Text columns": {
         "english": "Text columns",
-        "name": "テキストカラム"
+        "name": "段組み"
       },
       "tracker:Page breaks and margins": {
         "english": "Page breaks and margins",
@@ -32515,7 +32851,7 @@
       },
       "remove-objects": {
         "english": "Remove distractions",
-        "name": "気が散る要素を削除"
+        "name": "不要な要素を削除"
       },
       "select-sky-or-subject": {
         "english": "Select the sky or subject in one click",
@@ -32617,7 +32953,7 @@
       },
       "trim": {
         "english": "Trim a recording",
-        "name": "録音をトリム"
+        "name": "録画をトリム"
       },
       "transcripts": {
         "english": "Transcripts",
@@ -32711,7 +33047,7 @@
       },
       "sequence": {
         "english": "Sequence diagrams",
-        "name": "シーケンスダイアグラム"
+        "name": "シーケンス図"
       },
       "timelines": {
         "english": "Gantt charts and timelines",
@@ -32929,7 +33265,7 @@
       },
       "docs": {
         "english": "Write documents beside the drawing",
-        "name": "図面の横にドキュメントを書く"
+        "name": "図の横にドキュメントを書く"
       },
       "tasks": {
         "english": "Track tasks on a board",
@@ -33359,11 +33695,11 @@
       },
       "themes": {
         "english": "Give a whole deck one look",
-        "name": "資料全体を統一したテーマにする"
+        "name": "デッキ全体を統一したテーマにする"
       },
       "share-link": {
         "english": "Share a deck with a link",
-        "name": "リンクで資料を共有"
+        "name": "リンクでデッキを共有"
       },
       "tables-and-charts": {
         "english": "Add tables and charts",
@@ -33409,7 +33745,7 @@
       },
       "clone-stamp": {
         "english": "Clone over blemishes",
-        "name": "欠点をクローンで修正"
+        "name": "シミや傷をクローンで修正"
       },
       "draw-vector-shapes": {
         "english": "Draw logos and icons with a pen tool",
@@ -33473,7 +33809,7 @@
       },
       "tracker:Geometric selections": {
         "english": "Geometric selections",
-        "name": "幾何選択"
+        "name": "図形選択"
       },
       "tracker:HEIC exchange": {
         "english": "HEIC exchange",
@@ -33563,7 +33899,7 @@
       },
       "tracker:Editable tables": {
         "english": "Editable tables",
-        "name": "編集可能なテーブル"
+        "name": "編集可能な表"
       },
       "tracker:Object animations": {
         "english": "Object animations",
@@ -33587,7 +33923,7 @@
       },
       "themes": {
         "english": "Give a whole deck one look",
-        "name": "資料全体を統一したテーマにする"
+        "name": "デッキ全体を統一したテーマにする"
       },
       "shapes": {
         "english": "Draw and line up shapes",
@@ -33715,7 +34051,7 @@
       },
       "parts": {
         "english": "Parts linked to the score",
-        "name": "楽譜にリンクされたパーツ"
+        "name": "楽譜にリンクされたパート"
       },
       "breaks": {
         "english": "Choosing page and line breaks",
@@ -33723,7 +34059,7 @@
       },
       "pdf-parts": {
         "english": "Printing parts as PDF",
-        "name": "パーツをPDFとして印刷"
+        "name": "パートをPDFとして印刷"
       },
       "audio-export": {
         "english": "Practice recordings as MP3 or WAV",
@@ -33739,11 +34075,11 @@
       },
       "page-turns": {
         "english": "Warns about awkward page turns",
-        "name": "不自然な改ページを警告"
+        "name": "無理な譜めくりを警告"
       },
       "parallels": {
         "english": "Finds parallel fifths and octaves",
-        "name": "並行5度/8度を検出"
+        "name": "連続5度/8度を検出"
       },
       "sib-files": {
         "english": "Opening Sibelius files",
@@ -33813,7 +34149,7 @@
       },
       "exploded-views": {
         "english": "Exploded views",
-        "name": "展開図"
+        "name": "分解図"
       },
       "lofts-and-sweeps": {
         "english": "Lofts and sweeps",
@@ -33865,11 +34201,11 @@
       },
       "tracker:Thread features": {
         "english": "Thread features",
-        "name": "スレッド機能"
+        "name": "ねじフィーチャー"
       },
       "tracker:Exploded views": {
         "english": "Exploded views",
-        "name": "展開図"
+        "name": "分解図"
       },
       "tracker:Product rendering": {
         "english": "Product rendering",
@@ -34045,7 +34381,7 @@
       },
       "auto-unwrap": {
         "english": "Automatic unwrapping",
-        "name": "自動アンラップ"
+        "name": "自動展開"
       },
       "warp-projection": {
         "english": "Bending an image to fit the surface",
@@ -34053,7 +34389,7 @@
       },
       "island-fill": {
         "english": "Filling one piece of the flat layout",
-        "name": "展開レイアウトの1ピースを充填"
+        "name": "展開レイアウトの1ピースを塗りつぶし"
       },
       "channel-blending": {
         "english": "Different blending for each channel",
@@ -34159,7 +34495,7 @@
       },
       "block": {
         "english": "Unsubscribe and block senders",
-        "name": "購読解除と送信元をブロック"
+        "name": "購読解除と送信元のブロック"
       },
       "summaries": {
         "english": "Summaries of long conversations",
@@ -34175,7 +34511,7 @@
       },
       "opens": {
         "english": "See when someone opened your mail",
-        "name": "メールの開封を確認"
+        "name": "メールがいつ開封されたかを確認"
       },
       "share": {
         "english": "Share a conversation and comment on it",
@@ -34347,7 +34683,7 @@
       },
       "connect-it-to-your-website-or-design-app": {
         "english": "Connect it to your website or design app",
-        "name": "ウェブサイト/デザイアプリに接続"
+        "name": "ウェブサイト/デザインアプリに接続"
       },
       "pictures-stay-on-your-computer": {
         "english": "Pictures stay on your computer",
@@ -34449,7 +34785,7 @@
       },
       "encrypted": {
         "english": "Drawings the server can’t read",
-        "name": "サーバーが読み取れない図面"
+        "name": "サーバーが読み取れない図"
       },
       "offline": {
         "english": "Work offline",
@@ -34887,7 +35223,7 @@
       },
       "dictation": {
         "english": "Dictation",
-        "name": "口述入力"
+        "name": "音声入力"
       },
       "mail-merge": {
         "english": "Mail merge",
@@ -34899,7 +35235,7 @@
       },
       "columns": {
         "english": "Text columns",
-        "name": "テキストカラム"
+        "name": "段組み"
       },
       "equations": {
         "english": "Equations",
@@ -34963,7 +35299,7 @@
       },
       "tracker:Dictation": {
         "english": "Dictation",
-        "name": "口述入力"
+        "name": "音声入力"
       },
       "tracker:Document translation": {
         "english": "Document translation",
@@ -35045,7 +35381,7 @@
       },
       "tracker:Patch tool": {
         "english": "Patch tool",
-        "name": "Patch tool"
+        "name": "パッチツール"
       },
       "tracker:Content-Aware Move": {
         "english": "Content-Aware Move",
@@ -35057,7 +35393,7 @@
       },
       "tracker:Marquee selections": {
         "english": "Marquee selections",
-        "name": "Marquee選択"
+        "name": "マーキー選択"
       },
       "tracker:Color Range": {
         "english": "Color Range",
@@ -35175,7 +35511,7 @@
       },
       "review-comments": {
         "english": "Comments and markup",
-        "name": "댓글과 주석"
+        "name": "주석과 마크업"
       },
       "organize-pages": {
         "english": "Rearrange, extract and split pages",
@@ -35245,7 +35581,7 @@
       },
       "titles": {
         "english": "Animated titles",
-        "name": "애니메이션 제목"
+        "name": "애니메이션 타이틀"
       },
       "easing": {
         "english": "Easing between keyframes",
@@ -35507,7 +35843,7 @@
       },
       "netflix-and-other-protected-video": {
         "english": "Netflix and other protected video",
-        "name": "Netflix 등 보호 비디오"
+        "name": "Netflix 등 보호된 비디오"
       },
       "iphone-and-android-app": {
         "english": "iPhone and Android app",
@@ -35515,7 +35851,7 @@
       },
       "your-arc-spaces-imported": {
         "english": "Your Arc spaces, imported",
-        "name": "가져온 Arc 스페이스"
+        "name": "Arc 스페이스 가져오기"
       }
     },
     "audition": {
@@ -36151,7 +36487,7 @@
       },
       "pending-edits": {
         "english": "Hold edits until you save",
-        "name": "저장할 때까지 편집 유지"
+        "name": "저장할 때까지 편집 보류"
       },
       "manual-commit": {
         "english": "Commit or undo a group of changes",
@@ -36453,11 +36789,11 @@
       },
       "tracker:PivotTable calculated fields": {
         "english": "PivotTable calculated fields",
-        "name": "PivotTable 계산 필드"
+        "name": "피벗 테이블 계산 필드"
       },
       "tracker:Table slicers": {
         "english": "Table slicers",
-        "name": "Table slicers"
+        "name": "표 슬라이서"
       },
       "tracker:Power Query": {
         "english": "Power Query",
@@ -36514,6 +36850,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "숫자와 셀 서식"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "행과 열 고정"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "여러 시트에서 작업"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "값에 따라 셀 색상 지정"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "시트 인쇄"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "다른 목록에서 값 찾기"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "일치하는 행만 합산하기"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSV 파일 열기"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "합계 행이 있는 표"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "열을 두 개로 나누기"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "셀 내 드롭다운 목록"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "셀에 이름을 지정하고 그 이름을 사용하기"
       }
     },
     "figma": {
@@ -36803,7 +37187,7 @@
       },
       "run-the-desktop-and-its-icons": {
         "english": "Run the desktop and its icons",
-        "name": "데스크톱과 아이콘 실행"
+        "name": "데스크톱과 아이콘 관리"
       },
       "see-whats-filling-your-disk": {
         "english": "See what’s filling your disk",
@@ -36841,7 +37225,7 @@
       },
       "rules": {
         "english": "Sort mail automatically",
-        "name": "메일 자동 정렬"
+        "name": "메일 자동 분류"
       },
       "snooze": {
         "english": "Snooze a message",
@@ -36931,7 +37315,7 @@
       },
       "questions": {
         "english": "Ask guests your own questions",
-        "name": "게스트에게 내 질문하기"
+        "name": "게스트에게 맞춤 질문하기"
       },
       "payments": {
         "english": "Take payment for a booking",
@@ -36949,7 +37333,7 @@
       },
       "google-account-passwords-bookmarks-and-tabs": {
         "english": "Google Account passwords, bookmarks and tabs",
-        "name": "Google Account 비밀번호, 북마크, 탭"
+        "name": "Google 계정 비밀번호, 북마크, 탭"
       },
       "import-your-bookmarks": {
         "english": "Import your bookmarks",
@@ -36965,7 +37349,7 @@
       },
       "netflix-and-other-protected-video": {
         "english": "Netflix and other protected video",
-        "name": "Netflix 등 보호 비디오"
+        "name": "Netflix 등 보호된 비디오"
       },
       "iphone-and-android-app": {
         "english": "iPhone and Android app",
@@ -37193,7 +37577,7 @@
       },
       "memories-from-past-years": {
         "english": "Memories from past years",
-        "name": "지난 해의 추억"
+        "name": "지난 몇 년간의 추억"
       },
       "map-of-where-photos-were-taken": {
         "english": "Map of where photos were taken",
@@ -37811,7 +38195,7 @@
       },
       "local-model": {
         "english": "Run on a model on your own computer",
-        "name": "자체 컴퓨터 모델에서 실행"
+        "name": "자체 컴퓨터의 모델로 실행"
       }
     },
     "midjourney": {
@@ -38133,7 +38517,7 @@
       },
       "search-all": {
         "english": "Search every notebook at once",
-        "name": "모든 노트북 한 번에 검색"
+        "name": "모든 전자 필기장 한 번에 검색"
       },
       "checklists": {
         "english": "Checklists",
@@ -38177,11 +38561,11 @@
       },
       "open-onenote": {
         "english": "Open OneNote notebooks",
-        "name": "OneNote 노트북 열기"
+        "name": "OneNote 전자 필기장 열기"
       },
       "take-out": {
         "english": "Take a whole notebook out",
-        "name": "노트북 전체 꺼내기"
+        "name": "전자 필기장 전체 꺼내기"
       },
       "phone": {
         "english": "iPhone and Android apps",
@@ -38329,7 +38713,7 @@
       },
       "viewer-analytics": {
         "english": "See who viewed a deck",
-        "name": "덱을 본 사람 확인"
+        "name": "프레젠테이션을 본 사람 확인"
       },
       "skip-slides": {
         "english": "Skip a slide without deleting it",
@@ -38341,19 +38725,19 @@
       },
       "own-website": {
         "english": "Host the deck on your own website",
-        "name": "내 웹사이트에 덱 호스팅"
+        "name": "내 웹사이트에 프레젠테이션 호스팅"
       },
       "own-agent": {
         "english": "Build decks from Claude or ChatGPT",
-        "name": "Claude나 ChatGPT로 덱 만들기"
+        "name": "Claude나 ChatGPT로 프레젠테이션 만들기"
       },
       "themes": {
         "english": "Give a whole deck one look",
-        "name": "덱 전체에 통일된 테마 적용"
+        "name": "프레젠테이션 전체에 통일된 테마 적용"
       },
       "share-link": {
         "english": "Share a deck with a link",
-        "name": "링크로 덱 공유"
+        "name": "링크로 프레젠테이션 공유"
       },
       "tables-and-charts": {
         "english": "Add tables and charts",
@@ -38399,7 +38783,7 @@
       },
       "clone-stamp": {
         "english": "Clone over blemishes",
-        "name": "흠을 복제해 덮기"
+        "name": "복제로 흠 덮기"
       },
       "draw-vector-shapes": {
         "english": "Draw logos and icons with a pen tool",
@@ -38463,7 +38847,7 @@
       },
       "tracker:Geometric selections": {
         "english": "Geometric selections",
-        "name": "기하 선택"
+        "name": "도형 선택"
       },
       "tracker:HEIC exchange": {
         "english": "HEIC exchange",
@@ -38509,19 +38893,19 @@
       },
       "print-handouts": {
         "english": "Print handouts",
-        "name": "핸드아웃 인쇄"
+        "name": "유인물 인쇄"
       },
       "live-editing": {
         "english": "Work on a deck together, live",
-        "name": "덱을 실시간으로 함께 작업"
+        "name": "프레젠테이션을 실시간으로 함께 작업"
       },
       "font-replacement": {
         "english": "Change a font across the deck",
-        "name": "덱 전체의 글꼴 변경"
+        "name": "프레젠테이션 전체의 글꼴 변경"
       },
       "macro-decks": {
         "english": "Open decks with macros",
-        "name": "매크로가 있는 덱 열기"
+        "name": "매크로가 있는 프레젠테이션 열기"
       },
       "tracker:Hidden slides": {
         "english": "Hidden slides",
@@ -38577,7 +38961,7 @@
       },
       "themes": {
         "english": "Give a whole deck one look",
-        "name": "덱 전체에 통일된 테마 적용"
+        "name": "프레젠테이션 전체에 통일된 테마 적용"
       },
       "shapes": {
         "english": "Draw and line up shapes",
@@ -38733,7 +39117,7 @@
       },
       "parallels": {
         "english": "Finds parallel fifths and octaves",
-        "name": "평행 5도와 옥타브 찾기"
+        "name": "병행 5도와 옥타브 찾기"
       },
       "sib-files": {
         "english": "Opening Sibelius files",
@@ -38889,7 +39273,7 @@
     "substance-3d-designer": {
       "connected-blocks": {
         "english": "Building materials from connected blocks",
-        "name": "연결된 블록으로 재료 만들기"
+        "name": "연결된 블록으로 재질 만들기"
       },
       "3d-preview": {
         "english": "Preview on a 3D model",
@@ -38913,7 +39297,7 @@
       },
       "frames-and-comments": {
         "english": "Frames and comments",
-        "name": "프레임과 댓글"
+        "name": "프레임과 주석"
       },
       "svg-artwork": {
         "english": "SVG artwork",
@@ -38921,7 +39305,7 @@
       },
       "adjust-in-painter": {
         "english": "Adjusting a material in a painting app",
-        "name": "페인팅 앱에서 재료 조정"
+        "name": "페인팅 앱에서 재질 조정"
       },
       "blur": {
         "english": "Blur",
@@ -38973,7 +39357,7 @@
       },
       "tracker:Channel shuffle": {
         "english": "Channel shuffle",
-        "name": "채널 섞기"
+        "name": "채널 재배열"
       },
       "tracker:Pixel Processor": {
         "english": "Pixel Processor",
@@ -38989,7 +39373,7 @@
       },
       "tracker:Frames and comments": {
         "english": "Frames and comments",
-        "name": "프레임과 댓글"
+        "name": "프레임과 주석"
       },
       "tracker:Navigation pins": {
         "english": "Navigation pins",
@@ -39001,7 +39385,7 @@
       },
       "tracker:External font files": {
         "english": "External font files",
-        "name": "외부 폰트 파일"
+        "name": "외부 글꼴 파일"
       }
     },
     "substance-3d-painter": {
@@ -39027,7 +39411,7 @@
       },
       "smart-materials": {
         "english": "Materials that wear at the edges",
-        "name": "모서리가 닳는 재료"
+        "name": "모서리가 닳는 재질"
       },
       "udim-tiles": {
         "english": "Models with many texture tiles",
@@ -39165,7 +39549,7 @@
       },
       "opens": {
         "english": "See when someone opened your mail",
-        "name": "누가 내 메일을 열었는지 확인"
+        "name": "상대가 내 메일을 언제 열었는지 확인"
       },
       "share": {
         "english": "Share a conversation and comment on it",
@@ -39189,7 +39573,7 @@
       },
       "ask": {
         "english": "Ask questions about your mail",
-        "name": "메일에 대해 질문하기"
+        "name": "내 메일에 대해 묻기"
       }
     },
     "tableplus": {
@@ -39203,7 +39587,7 @@
       },
       "pending-edits": {
         "english": "Hold edits until you save",
-        "name": "저장할 때까지 편집 유지"
+        "name": "저장할 때까지 편집 보류"
       },
       "sql-preview": {
         "english": "Read the SQL before it runs",
@@ -39469,7 +39853,7 @@
     "todoist": {
       "typed-dates": {
         "english": "Type a date in plain words",
-        "name": "말로 날짜 입력"
+        "name": "일상어로 날짜 입력"
       },
       "repeating": {
         "english": "Repeating tasks",
@@ -39553,7 +39937,7 @@
       },
       "same-everywhere": {
         "english": "Tasks on every device once you sign in",
-        "name": "로그인하면 모든 기기에서 작업"
+        "name": "로그인하면 모든 기기에 작업 동기화"
       },
       "own-data": {
         "english": "Keep tasks on your own computer or server",
@@ -39787,7 +40171,7 @@
       },
       "plain-english": {
         "english": "Get a command from plain English",
-        "name": "평문 영어로 명령 얻기"
+        "name": "일상 영어로 명령 얻기"
       },
       "command-palette": {
         "english": "Search for any action",
@@ -40035,7 +40419,7 @@
       },
       "tracker:Patch tool": {
         "english": "Patch tool",
-        "name": "Patch tool"
+        "name": "패치 도구"
       },
       "tracker:Content-Aware Move": {
         "english": "Content-Aware Move",
@@ -40047,7 +40431,7 @@
       },
       "tracker:Marquee selections": {
         "english": "Marquee selections",
-        "name": "Marquee 선택"
+        "name": "윤곽 선택"
       },
       "tracker:Color Range": {
         "english": "Color Range",
@@ -40173,7 +40557,7 @@
       },
       "organize-pages": {
         "english": "Rearrange, extract and split pages",
-        "name": "पृष्ठों को पुनर्व्यवस्थित, निकालना और विभाजित करना"
+        "name": "पृष्ठों को पुनर्व्यवस्थित करना, निकालना और विभाजित करना"
       },
       "combine-pdfs": {
         "english": "Combine PDFs",
@@ -40411,7 +40795,7 @@
       },
       "handwriting": {
         "english": "Write or draw by hand",
-        "name": "हाथ से लिखना या बनाना"
+        "name": "हाथ से लिखना या ड्रॉ करना"
       },
       "record-audio": {
         "english": "Record sound in a note",
@@ -40493,7 +40877,7 @@
       },
       "two-pages-side-by-side": {
         "english": "Two pages side by side",
-        "name": "पास-पास दो पृष्ठ"
+        "name": "पास-पास दो पेज"
       },
       "change-how-a-site-looks": {
         "english": "Change how a site looks",
@@ -40587,7 +40971,7 @@
       },
       "loudness": {
         "english": "Match loudness or peak level across clips",
-        "name": "क्लिपों में ध्वनि-प्रबलता या शिखर स्तर का मिलान करें"
+        "name": "क्लिपों में लाउडनेस या पीक लेवल बराबर करें"
       }
     },
     "autocad": {
@@ -40665,7 +41049,7 @@
       },
       "geometric-constraints": {
         "english": "Geometric constraints",
-        "name": "ज्यामितीय बाधाएँ"
+        "name": "ज्यामितीय प्रतिबंध"
       },
       "3d-modeling": {
         "english": "3D modeling",
@@ -40685,7 +41069,7 @@
       },
       "tracker:Associative path arrays": {
         "english": "Associative path arrays",
-        "name": "सहयोजन पथ सरणियाँ"
+        "name": "एसोसिएटिव पथ एरे"
       },
       "tracker:Multiline text": {
         "english": "Multiline text",
@@ -40727,7 +41111,7 @@
       },
       "vertical": {
         "english": "Vertical video",
-        "name": "ऊर्ध्वाधर वीडियो"
+        "name": "वर्टिकल वीडियो"
       },
       "steady": {
         "english": "Steadying shaky video",
@@ -40787,7 +41171,7 @@
       },
       "exchange": {
         "english": "Timelines to and from other editors",
-        "name": "अन्य संपादकों से और उन्हें टाइमलाइन भेजना"
+        "name": "अन्य एडिटर से टाइमलाइन लाना और भेजना"
       },
       "tracker:Trim clips": {
         "english": "Trim clips",
@@ -40827,11 +41211,11 @@
       },
       "tracker:Automatic reframing": {
         "english": "Automatic reframing",
-        "name": "स्वचालित पुन:फ़्रेमिंग"
+        "name": "स्वचालित रीफ़्रेमिंग"
       },
       "tracker:Subtitle translation": {
         "english": "Subtitle translation",
-        "name": "उपशीर्षक अनुवाद"
+        "name": "सबटाइटल अनुवाद"
       }
     },
     "chatgpt": {
@@ -40853,7 +41237,7 @@
       },
       "voice": {
         "english": "Talk out loud",
-        "name": "ज़ोर से बात करना"
+        "name": "बोलकर बात करना"
       },
       "phone": {
         "english": "Use it on your phone",
@@ -40945,7 +41329,7 @@
       },
       "agent-finished": {
         "english": "See when an agent finishes",
-        "name": "एजेंट कब पूरा होता है, देखना"
+        "name": "एजेंट का काम कब पूरा होता है, देखना"
       },
       "pull-requests": {
         "english": "Open and merge pull requests",
@@ -40991,7 +41375,7 @@
       },
       "predictions": {
         "english": "Edit predictions",
-        "name": "संपादन भविष्यवाणियाँ"
+        "name": "संपादन पूर्वानुमान"
       },
       "review-ai": {
         "english": "Accept or reject single AI changes",
@@ -41031,7 +41415,7 @@
       },
       "checkpoints": {
         "english": "Go back to before an AI change",
-        "name": "AI परिवर्तन से पहले वापस जाना"
+        "name": "AI परिवर्तन से पहले की स्थिति पर वापस जाना"
       },
       "plan": {
         "english": "Plan before the agent edits",
@@ -41039,7 +41423,7 @@
       },
       "code-search": {
         "english": "Agents that search your project",
-        "name": "आपके प्रोजेक्ट को खोजने वाले एजेंट"
+        "name": "आपके प्रोजेक्ट में खोजने वाले एजेंट"
       },
       "extensions": {
         "english": "Extension catalog",
@@ -41075,7 +41459,7 @@
       },
       "merge": {
         "english": "Resolving merge conflicts",
-        "name": "मर्ज विवाद हल करना"
+        "name": "मर्ज कॉन्फ़्लिक्ट हल करना"
       },
       "notebooks": {
         "english": "Notebooks",
@@ -41095,7 +41479,7 @@
       },
       "remote": {
         "english": "Remote development",
-        "name": "रिमोट विकास"
+        "name": "रिमोट डेवलपमेंट"
       },
       "collab": {
         "english": "Live collaboration",
@@ -41205,7 +41589,7 @@
       },
       "ssh": {
         "english": "Connect through SSH",
-        "name": "SSH से जोड़ना"
+        "name": "SSH से कनेक्ट करना"
       },
       "backups": {
         "english": "Back up a database",
@@ -41251,7 +41635,7 @@
     "dbdiagram-io": {
       "type-to-draw": {
         "english": "Type to draw",
-        "name": "बनाने के लिए टाइप करना"
+        "name": "ड्रॉ करने के लिए टाइप करना"
       },
       "relationships": {
         "english": "Connect tables",
@@ -41295,7 +41679,7 @@
       },
       "sql-views": {
         "english": "SQL views",
-        "name": "SQL दृश्य"
+        "name": "SQL व्यू"
       },
       "sample-data": {
         "english": "Example rows in a table",
@@ -41373,7 +41757,7 @@
       },
       "share-without-letting-others-make-changes": {
         "english": "Share without letting others make changes",
-        "name": "दूसरों को बदलाव किए बिना साझा करना"
+        "name": "दूसरों को बदलाव करने दिए बिना साझा करना"
       },
       "files-that-stay-online-until-you-open-them": {
         "english": "Files that stay online until you open them",
@@ -41431,7 +41815,7 @@
       },
       "several-people-editing-at-once": {
         "english": "Several people editing at once",
-        "name": "एक साथ कई लोग संपादन करना"
+        "name": "एक साथ कई लोगों द्वारा संपादन"
       },
       "excel-macros": {
         "english": "Excel macros",
@@ -41508,6 +41892,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "संख्याएँ और सेल फ़ॉर्मेट करें"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "पंक्तियाँ और स्तंभ फ़्रीज़ करें"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "कई शीटों के साथ काम करें"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "मान के अनुसार सेल रंगें"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "शीट प्रिंट करें"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "दूसरी सूची में मान खोजें"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "केवल मेल खाने वाली पंक्तियों का योग करें"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "CSV फ़ाइल खोलें"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "योग पंक्ति वाली तालिकाएँ"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "स्तंभ को दो भागों में विभाजित करें"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "सेल में ड्रॉप-डाउन सूचियाँ"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "सेल को नाम दें और नामों का उपयोग करें"
       }
     },
     "figma": {
@@ -41593,7 +42025,7 @@
       },
       "fig": {
         "english": "Edit and save .fig files",
-        "name": ".fig फ़ाइलें संपादित और सहेजना"
+        "name": ".fig फ़ाइलें संपादित करना और सहेजना"
       },
       "tracker:Vector networks": {
         "english": "Vector networks",
@@ -41609,7 +42041,7 @@
       },
       "tracker:Corner smoothing": {
         "english": "Corner smoothing",
-        "name": "कोने स्मूदिंग"
+        "name": "कॉर्नर स्मूदिंग"
       },
       "tracker:Gradient fills": {
         "english": "Gradient fills",
@@ -41679,7 +42111,7 @@
       },
       "auditions": {
         "english": "Trying alternate shots in place",
-        "name": "वहीं विकल्प शॉट आज़माना"
+        "name": "उसी जगह पर वैकल्पिक शॉट आज़माना"
       },
       "ramps": {
         "english": "Gradual speed changes",
@@ -41687,7 +42119,7 @@
       },
       "autoframe": {
         "english": "Automatic framing for vertical video",
-        "name": "ऊर्ध्वाधर वीडियो के लिए स्वचालित फ़्रेमिंग"
+        "name": "वर्टिकल वीडियो के लिए स्वचालित फ़्रेमिंग"
       },
       "systems": {
         "english": "Runs on Windows and Linux",
@@ -41739,13 +42171,13 @@
       },
       "tracker:Automatic reframing": {
         "english": "Automatic reframing",
-        "name": "स्वचालित पुन:फ़्रेमिंग"
+        "name": "स्वचालित रीफ़्रेमिंग"
       }
     },
     "finder": {
       "copy-move-delete": {
         "english": "Copy, move and delete files",
-        "name": "फ़ाइलें कॉपी, स्थानांतरित और हटाना"
+        "name": "फ़ाइलें कॉपी करना, स्थानांतरित करना और हटाना"
       },
       "search-files": {
         "english": "Search for files",
@@ -41789,19 +42221,19 @@
       },
       "connect-to-a-server": {
         "english": "Connect to a server",
-        "name": "सर्वर से जोड़ना"
+        "name": "सर्वर से कनेक्ट करना"
       },
       "look-inside-a-zip-without-unpacking-it": {
         "english": "Look inside a ZIP without unpacking it",
-        "name": "ZIP खोले बिना अंदर देखना"
+        "name": "ZIP को अनपैक किए बिना अंदर देखना"
       },
       "run-the-desktop-and-its-icons": {
         "english": "Run the desktop and its icons",
-        "name": "डेस्कटॉप और उसके आइकन चलाना"
+        "name": "डेस्कटॉप और उसके आइकन प्रबंधित करना"
       },
       "see-whats-filling-your-disk": {
         "english": "See what’s filling your disk",
-        "name": "देखना कि आपकी डिस्क क्या भर रहा है"
+        "name": "देखना कि आपकी डिस्क को क्या भर रहा है"
       },
       "compare-two-folders": {
         "english": "Compare two folders",
@@ -41975,11 +42407,11 @@
       },
       "vertical-tabs": {
         "english": "Vertical tabs",
-        "name": "ऊर्ध्वाधर टैब"
+        "name": "वर्टिकल टैब"
       },
       "two-pages-side-by-side": {
         "english": "Two pages side by side",
-        "name": "पास-पास दो पृष्ठ"
+        "name": "पास-पास दो पेज"
       },
       "the-original-ublock-origin": {
         "english": "The original uBlock Origin",
@@ -42081,7 +42513,7 @@
       },
       "dictation": {
         "english": "Dictation",
-        "name": "श्रुतलेख"
+        "name": "डिक्टेशन"
       },
       "mail-merge": {
         "english": "Mail merge",
@@ -42175,7 +42607,7 @@
       },
       "albums-that-several-people-add-to": {
         "english": "Albums that several people add to",
-        "name": "कई लोग जोड़ सकें, ऐसे एल्बम"
+        "name": "ऐसे एल्बम जिनमें कई लोग फ़ोटो जोड़ सकें"
       },
       "editing": {
         "english": "Editing",
@@ -42195,7 +42627,7 @@
       },
       "share-automatically-with-a-partner": {
         "english": "Share automatically with a partner",
-        "name": "साझेदार के साथ स्वचालित साझा करना"
+        "name": "पार्टनर के साथ स्वचालित रूप से साझा करना"
       },
       "question-in-own-words": {
         "english": "Ask a question in your own words",
@@ -42249,11 +42681,11 @@
       },
       "live-coauthoring": {
         "english": "Several people editing at once",
-        "name": "एक साथ कई लोग संपादन करना"
+        "name": "एक साथ कई लोगों द्वारा संपादन"
       },
       "print-sheet": {
         "english": "Print a sheet",
-        "name": "शीट छापना"
+        "name": "शीट प्रिंट करना"
       },
       "cell-comments": {
         "english": "Comments on a cell",
@@ -42335,7 +42767,7 @@
       },
       "see-each-ink-before-printing": {
         "english": "See each ink before printing",
-        "name": "छापने से पहले हर स्याही देखना"
+        "name": "प्रिंट करने से पहले हर स्याही देखना"
       },
       "pdf-x-files-for-printers": {
         "english": "PDF/X files for printers",
@@ -42347,7 +42779,7 @@
       },
       "draw-from-a-written-description": {
         "english": "Draw from a written description",
-        "name": "लिखित विवरण से बनाना"
+        "name": "लिखित विवरण से ड्रॉ करना"
       },
       "3d-shapes": {
         "english": "3D shapes",
@@ -42397,7 +42829,7 @@
       },
       "warnings-before-you-print-and-packaging": {
         "english": "Warnings before you print, and packaging",
-        "name": "छापने से पहले चेतावनियाँ और पैकेजिंग"
+        "name": "प्रिंट करने से पहले चेतावनियाँ और पैकेजिंग"
       },
       "pdf-x-files-for-printers": {
         "english": "PDF/X files for printers",
@@ -42417,7 +42849,7 @@
       },
       "see-each-ink-before-printing": {
         "english": "See each ink before printing",
-        "name": "छापने से पहले हर स्याही देखना"
+        "name": "प्रिंट करने से पहले हर स्याही देखना"
       },
       "epub-books": {
         "english": "EPUB books",
@@ -42429,7 +42861,7 @@
       },
       "contents-indexes-and-multi-file-books": {
         "english": "Contents, indexes and multi-file books",
-        "name": "विषय सूची, सूचकांक और बहु-फ़ाइल पुस्तकें"
+        "name": "विषय सूची, अनुक्रमणिका और बहु-फ़ाइल पुस्तकें"
       },
       "personalized-copies-from-a-spreadsheet": {
         "english": "Personalized copies from a spreadsheet",
@@ -42475,7 +42907,7 @@
       },
       "straighten": {
         "english": "Crop and straighten leaning buildings",
-        "name": "झुकी इमारतों को काटना और सीधा करना"
+        "name": "झुकी इमारतों को क्रॉप करना और सीधा करना"
       },
       "ratings-and-flags": {
         "english": "Star ratings and flags",
@@ -42503,7 +42935,7 @@
       },
       "select-sky-or-subject": {
         "english": "Select the sky or subject in one click",
-        "name": "एक क्लिक में आकाश या विषय चुनना"
+        "name": "एक क्लिक में आकाश या सब्जेक्ट चुनना"
       },
       "select-parts-of-a-person": {
         "english": "Select just hair, skin or teeth",
@@ -42527,7 +42959,7 @@
       },
       "print-photos": {
         "english": "Print photos and contact sheets",
-        "name": "फ़ोटो और संपर्क शीट छापना"
+        "name": "फ़ोटो और कॉन्टैक्ट शीट प्रिंट करना"
       },
       "enlarge-with-ai": {
         "english": "Enlarge a photo with AI",
@@ -42539,7 +42971,7 @@
       },
       "edit-video": {
         "english": "Trim and color video clips",
-        "name": "वीडियो क्लिप काटना और रंगना"
+        "name": "वीडियो क्लिप ट्रिम करना और कलर ग्रेड करना"
       },
       "use-without-an-account": {
         "english": "Use it without an account",
@@ -42629,7 +43061,7 @@
       },
       "cleanup": {
         "english": "Cut silences and filler words",
-        "name": "मौन और भराव शब्द काटना"
+        "name": "चुप्पी और फ़िलर शब्द काटना"
       },
       "hide": {
         "english": "Blur private details",
@@ -42735,7 +43167,7 @@
       },
       "ai": {
         "english": "Ask AI to draw",
-        "name": "AI से बनाने के लिए कहना"
+        "name": "AI से ड्रॉ करने के लिए कहना"
       },
       "confluence": {
         "english": "Work inside Confluence",
@@ -42751,7 +43183,7 @@
       },
       "no-account": {
         "english": "Draw without an account",
-        "name": "बिना खाते के बनाना"
+        "name": "बिना खाते के ड्रॉ करना"
       },
       "open-source": {
         "english": "Open source",
@@ -42761,7 +43193,7 @@
     "manus": {
       "research-many": {
         "english": "Research many items at once",
-        "name": "एक साथ कई आइटम खोजना"
+        "name": "एक साथ कई आइटम पर रिसर्च करना"
       },
       "local-files": {
         "english": "Work with files on your computer",
@@ -42869,7 +43301,7 @@
     "miro": {
       "together": {
         "english": "Draw together live",
-        "name": "साथ में लाइव बनाना"
+        "name": "साथ में लाइव ड्रॉ करना"
       },
       "sticky-notes": {
         "english": "Sticky notes",
@@ -42881,7 +43313,7 @@
       },
       "freehand": {
         "english": "Draw freehand",
-        "name": "मुक्त हस्त से बनाना"
+        "name": "फ़्रीहैंड ड्रॉ करना"
       },
       "place-shapes": {
         "english": "Put a shape exactly where you want it",
@@ -42901,7 +43333,7 @@
       },
       "sharp-export": {
         "english": "Save a sharp picture",
-        "name": "तेज़ तस्वीर सहेजना"
+        "name": "स्पष्ट तस्वीर सहेजना"
       },
       "votes": {
         "english": "Votes and a timer",
@@ -42913,7 +43345,7 @@
       },
       "docs": {
         "english": "Write documents beside the drawing",
-        "name": "बनावट के पास दस्तावेज़ लिखना"
+        "name": "ड्रॉइंग के पास दस्तावेज़ लिखना"
       },
       "tasks": {
         "english": "Track tasks on a board",
@@ -42925,7 +43357,7 @@
       },
       "connect": {
         "english": "Connect to other work apps",
-        "name": "अन्य कार्य ऐप से जोड़ना"
+        "name": "अन्य कार्य ऐप से कनेक्ट करना"
       },
       "from-text": {
         "english": "Turn Mermaid text into a diagram",
@@ -42933,7 +43365,7 @@
       },
       "ai": {
         "english": "Ask AI to draw",
-        "name": "AI से बनाने के लिए कहना"
+        "name": "AI से ड्रॉ करने के लिए कहना"
       },
       "offline": {
         "english": "Work offline",
@@ -42941,7 +43373,7 @@
       },
       "no-account": {
         "english": "Draw without an account",
-        "name": "बिना खाते के बनाना"
+        "name": "बिना खाते के ड्रॉ करना"
       },
       "open-source": {
         "english": "Open source",
@@ -43085,7 +43517,7 @@
       },
       "scale": {
         "english": "Draw to an exact scale",
-        "name": "ठीक पैमाने पर बनाना"
+        "name": "सटीक पैमाने पर ड्रॉ करना"
       },
       "arrange": {
         "english": "Arrange a diagram for you",
@@ -43125,7 +43557,7 @@
       },
       "together": {
         "english": "Draw together live",
-        "name": "साथ में लाइव बनाना"
+        "name": "साथ में लाइव ड्रॉ करना"
       },
       "visio": {
         "english": "Open Visio files",
@@ -43243,7 +43675,7 @@
       },
       "tracker:Voice dictation": {
         "english": "Voice dictation",
-        "name": "वॉयस श्रुतलेख"
+        "name": "वॉयस डिक्टेशन"
       }
     },
     "outlook": {
@@ -43321,7 +43753,7 @@
       },
       "tracker:Read receipts": {
         "english": "Read receipts",
-        "name": "रीड रसीद"
+        "name": "रीड रिसीट"
       },
       "tracker:Quick Steps": {
         "english": "Quick Steps",
@@ -43393,7 +43825,7 @@
       },
       "crop": {
         "english": "Crop and straighten",
-        "name": "काटना और सीधा करना"
+        "name": "क्रॉप करना और सीधा करना"
       },
       "adjustment-layers": {
         "english": "Color changes you can undo later",
@@ -43421,7 +43853,7 @@
       },
       "develop-raw-photos": {
         "english": "Develop RAW photos",
-        "name": "RAW फ़ोटो विकसित करना"
+        "name": "RAW फ़ोटो प्रोसेस करना"
       },
       "clone-stamp": {
         "english": "Clone over blemishes",
@@ -43445,7 +43877,7 @@
       },
       "enlarge-a-photo-with-ai": {
         "english": "Enlarge a photo and keep it sharp",
-        "name": "फ़ोटो enlarger करना और तेज़ रखना"
+        "name": "फ़ोटो बड़ा करना और स्पष्ट रखना"
       },
       "make-images-from-text": {
         "english": "Create images from a description",
@@ -43469,7 +43901,7 @@
       },
       "work-with-video": {
         "english": "Trim and color a video clip",
-        "name": "वीडियो क्लिप काटना और रंगना"
+        "name": "वीडियो क्लिप ट्रिम करना और कलर ग्रेड करना"
       },
       "ipad": {
         "english": "Edit on an iPad",
@@ -43535,7 +43967,7 @@
       },
       "print-handouts": {
         "english": "Print handouts",
-        "name": "हैंडआउट छापना"
+        "name": "हैंडआउट प्रिंट करना"
       },
       "live-editing": {
         "english": "Work on a deck together, live",
@@ -43665,7 +44097,7 @@
       },
       "exchange": {
         "english": "Timelines to and from other editors",
-        "name": "अन्य संपादकों से और उन्हें टाइमलाइन भेजना"
+        "name": "अन्य एडिटर से टाइमलाइन लाना और भेजना"
       },
       "prproj": {
         "english": "Opens Premiere Pro projects",
@@ -43697,7 +44129,7 @@
       },
       "tracker:Scene detection": {
         "english": "Scene detection",
-        "name": "दृश्य tespit"
+        "name": "दृश्य पहचान"
       },
       "tracker:Camera stabilization": {
         "english": "Camera stabilization",
@@ -43705,7 +44137,7 @@
       },
       "tracker:Automatic reframing": {
         "english": "Automatic reframing",
-        "name": "स्वचालित पुन:फ़्रेमिंग"
+        "name": "स्वचालित रीफ़्रेमिंग"
       },
       "tracker:Automatic object masks": {
         "english": "Automatic object masks",
@@ -43727,11 +44159,11 @@
     "sibelius": {
       "midi-entry": {
         "english": "MIDI keyboard entry",
-        "name": "MIDI कीबोर्ड प्रवेश"
+        "name": "MIDI कीबोर्ड इनपुट"
       },
       "parts": {
         "english": "Parts linked to the score",
-        "name": "स्कोर से जुड़े भाग"
+        "name": "स्कोर से जुड़े पार्ट्स"
       },
       "breaks": {
         "english": "Choosing page and line breaks",
@@ -43739,7 +44171,7 @@
       },
       "pdf-parts": {
         "english": "Printing parts as PDF",
-        "name": "भागों को PDF के रूप में छापना"
+        "name": "पार्ट्स को PDF के रूप में प्रिंट करना"
       },
       "audio-export": {
         "english": "Practice recordings as MP3 or WAV",
@@ -43829,7 +44261,7 @@
       },
       "exploded-views": {
         "english": "Exploded views",
-        "name": "विस्फोटित दृश्य"
+        "name": "एक्सप्लोडेड व्यू"
       },
       "lofts-and-sweeps": {
         "english": "Lofts and sweeps",
@@ -43877,7 +44309,7 @@
       },
       "tracker:Surface thickening": {
         "english": "Surface thickening",
-        "name": "सतह मोटा करना"
+        "name": "सतह मोटी करना"
       },
       "tracker:Thread features": {
         "english": "Thread features",
@@ -43885,7 +44317,7 @@
       },
       "tracker:Exploded views": {
         "english": "Exploded views",
-        "name": "विस्फोटित दृश्य"
+        "name": "एक्सप्लोडेड व्यू"
       },
       "tracker:Product rendering": {
         "english": "Product rendering",
@@ -43927,7 +44359,7 @@
       },
       "ready-made-blocks": {
         "english": "Ready-made patterns and noises",
-        "name": "तैयार पैटर्न और ノイズ"
+        "name": "तैयार पैटर्न और नॉइज़"
       },
       "image-export": {
         "english": "Exporting finished images",
@@ -43983,7 +44415,7 @@
       },
       "value-functions": {
         "english": "Writing your own value functions",
-        "name": "अपने मूल्य फ़ंक्शन लिखना"
+        "name": "अपने वैल्यू फ़ंक्शन लिखना"
       },
       "tracker:Blur": {
         "english": "Blur",
@@ -44175,7 +44607,7 @@
       },
       "block": {
         "english": "Unsubscribe and block senders",
-        "name": "अनसब्सक्राइब और प्रेषक अवरोधित करना"
+        "name": "अनसब्सक्राइब करना और प्रेषकों को अवरोधित करना"
       },
       "summaries": {
         "english": "Summaries of long conversations",
@@ -44215,7 +44647,7 @@
       },
       "ask": {
         "english": "Ask questions about your mail",
-        "name": "अपने मेल के बारे में सवाल पूछें"
+        "name": "अपने मेल के बारे में प्रश्न पूछना"
       }
     },
     "tableplus": {
@@ -44289,7 +44721,7 @@
       },
       "ssh": {
         "english": "Connect through SSH",
-        "name": "SSH से जोड़ना"
+        "name": "SSH से कनेक्ट करना"
       },
       "backups": {
         "english": "Back up a database",
@@ -44409,7 +44841,7 @@
       },
       "live": {
         "english": "Draw together live",
-        "name": "साथ में लाइव बनाना"
+        "name": "साथ में लाइव ड्रॉ करना"
       },
       "export-image": {
         "english": "Save as PNG or SVG",
@@ -44461,7 +44893,7 @@
       },
       "ai": {
         "english": "Draw from a written description",
-        "name": "लिखित विवरण से बनाना"
+        "name": "लिखित विवरण से ड्रॉ करना"
       },
       "agents": {
         "english": "Works with AI agents",
@@ -44477,7 +44909,7 @@
       },
       "no-account": {
         "english": "Draw without an account",
-        "name": "बिना खाते के बनाना"
+        "name": "बिना खाते के ड्रॉ करना"
       },
       "live-no-account": {
         "english": "Start a live session without an account",
@@ -44539,7 +44971,7 @@
       },
       "plan-day": {
         "english": "See if your day will fit",
-        "name": "देखना कि आपका दिन समाएगा या नहीं"
+        "name": "देखना कि दिन भर के काम समय में समाएँगे या नहीं"
       },
       "saved-filters": {
         "english": "Save a filtered list",
@@ -44593,7 +45025,7 @@
       },
       "paste-images": {
         "english": "Paste a picture straight in",
-        "name": "तस्वीर सीधे चिपकाना"
+        "name": "तस्वीर सीधे पेस्ट करना"
       },
       "tables": {
         "english": "Edit tables without typing symbols",
@@ -44695,7 +45127,7 @@
       },
       "predictions": {
         "english": "Edit predictions",
-        "name": "संपादन भविष्यवाणियाँ"
+        "name": "संपादन पूर्वानुमान"
       },
       "tests": {
         "english": "Run and debug tests",
@@ -44743,7 +45175,7 @@
       },
       "merge": {
         "english": "Resolving merge conflicts",
-        "name": "मर्ज विवाद हल करना"
+        "name": "मर्ज कॉन्फ़्लिक्ट हल करना"
       },
       "notebooks": {
         "english": "Notebooks",
@@ -44763,7 +45195,7 @@
       },
       "remote": {
         "english": "Remote development",
-        "name": "रिमोट विकास"
+        "name": "रिमोट डेवलपमेंट"
       },
       "collab": {
         "english": "Live collaboration",
@@ -44811,7 +45243,7 @@
       },
       "remote-development": {
         "english": "Remote development",
-        "name": "रिमोट विकास"
+        "name": "रिमोट डेवलपमेंट"
       },
       "customize-the-source": {
         "english": "Customize the source",
@@ -44837,7 +45269,7 @@
       },
       "split-panes": {
         "english": "Split panes",
-        "name": "विभाजित पैन"
+        "name": "विभाजित पैनल"
       },
       "plain-english": {
         "english": "Get a command from plain English",
@@ -44845,11 +45277,11 @@
       },
       "command-palette": {
         "english": "Search for any action",
-        "name": "किसी भी कार्रवाई के लिए खोजना"
+        "name": "कोई भी कार्रवाई खोजना"
       },
       "finish-alerts": {
         "english": "Alert when a command finishes",
-        "name": "कमांड पूरा होने पर चेतावनी"
+        "name": "कमांड पूरा होने पर अलर्ट"
       },
       "any-shell": {
         "english": "Run any shell",
@@ -44935,7 +45367,7 @@
       },
       "dictation": {
         "english": "Dictation",
-        "name": "श्रुतलेख"
+        "name": "डिक्टेशन"
       },
       "mail-merge": {
         "english": "Mail merge",
@@ -45011,7 +45443,7 @@
       },
       "tracker:Dictation": {
         "english": "Dictation",
-        "name": "श्रुतलेख"
+        "name": "डिक्टेशन"
       },
       "tracker:Document translation": {
         "english": "Document translation",
@@ -45061,7 +45493,7 @@
       },
       "tracker:Develop camera RAW": {
         "english": "Develop camera RAW",
-        "name": "कैमरा RAW विकसित करना"
+        "name": "कैमरा RAW प्रोसेस करना"
       },
       "tracker:Embedded Smart Objects": {
         "english": "Embedded Smart Objects",
@@ -45089,7 +45521,7 @@
       },
       "tracker:Patch tool": {
         "english": "Patch tool",
-        "name": "Patch tool"
+        "name": "पैच टूल"
       },
       "tracker:Content-Aware Move": {
         "english": "Content-Aware Move",
@@ -45109,7 +45541,7 @@
       },
       "tracker:Crop and straighten": {
         "english": "Crop and straighten",
-        "name": "काटना और सीधा करना"
+        "name": "क्रॉप करना और सीधा करना"
       },
       "tracker:Pen paths": {
         "english": "Pen paths",
@@ -45235,7 +45667,7 @@
       },
       "searchable-scans": {
         "english": "Make scans searchable",
-        "name": "جعل المسوحات قابلة للبحث"
+        "name": "جعل المستندات الممسوحة ضوئيًا قابلة للبحث"
       },
       "word-export": {
         "english": "Export to Word",
@@ -45255,7 +45687,7 @@
       },
       "accented-text-recognition": {
         "english": "Accented letters in scans",
-        "name": "الأحرف ذات العلامات في المسوحات"
+        "name": "الأحرف ذات العلامات التشكيلية في المستندات الممسوحة ضوئيًا"
       },
       "permanent-redaction": {
         "english": "Permanent redaction",
@@ -45297,7 +45729,7 @@
       },
       "easing": {
         "english": "Easing between keyframes",
-        "name": "التخفيف بين الإطارات الرئيسية"
+        "name": "تسارع وتباطؤ الحركة بين الإطارات الرئيسية"
       },
       "tracking": {
         "english": "Motion tracking",
@@ -45395,7 +45827,7 @@
       },
       "feature-flags": {
         "english": "Feature flags",
-        "name": "أعلام الميزات"
+        "name": "مفاتيح الميزات"
       },
       "error-tracking": {
         "english": "Error tracking",
@@ -45625,7 +46057,7 @@
       },
       "tracker:Room and plate reverb": {
         "english": "Room and plate reverb",
-        "name": "صدى الغرفة واللوحة"
+        "name": "صدى الغرفة واللوح المعدني"
       },
       "tracker:MP3 files": {
         "english": "MP3 files",
@@ -45667,7 +46099,7 @@
       },
       "hatches": {
         "english": "Hatches",
-        "name": "التظليلات"
+        "name": "التهشير"
       },
       "sheet-layouts": {
         "english": "Sheet layouts",
@@ -45691,7 +46123,7 @@
       },
       "plot-styles": {
         "english": "Plot styles",
-        "name": "أنماط الرسم"
+        "name": "أنماط الطباعة"
       },
       "drawing-packages": {
         "english": "Packaging a drawing with its files",
@@ -45751,11 +46183,11 @@
       },
       "tracker:Plot style tables": {
         "english": "Plot style tables",
-        "name": "جداول أنماط الرسم"
+        "name": "جداول أنماط الطباعة"
       },
       "tracker:Hatch editing": {
         "english": "Hatch editing",
-        "name": "تحرير التظليل"
+        "name": "تحرير التهشير"
       },
       "tracker:Drawing comparison": {
         "english": "Drawing comparison",
@@ -45821,7 +46253,7 @@
       },
       "color": {
         "english": "Color wheels and scopes",
-        "name": "عجلات الألوان وأدوات المراقبة"
+        "name": "عجلات الألوان ومقاييس الألوان"
       },
       "tracking": {
         "english": "Following a moving object",
@@ -45885,7 +46317,7 @@
       },
       "tracker:Subtitle translation": {
         "english": "Subtitle translation",
-        "name": "ترجمة الترجمة المصاحبة"
+        "name": "ترجمة التسميات التوضيحية"
       }
     },
     "chatgpt": {
@@ -45907,7 +46339,7 @@
       },
       "voice": {
         "english": "Talk out loud",
-        "name": "التحدث بصوت عالٍ"
+        "name": "التحدث صوتيًا"
       },
       "phone": {
         "english": "Use it on your phone",
@@ -45931,7 +46363,7 @@
       },
       "scheduled-prompts": {
         "english": "Run a prompt on a schedule",
-        "name": "تشغيل برومبت وفق جدول زمني"
+        "name": "تشغيل مطالبة وفق جدول زمني"
       },
       "local-model": {
         "english": "Run a model on your own computer",
@@ -46227,7 +46659,7 @@
       },
       "join-completion": {
         "english": "Finish a join from your table links",
-        "name": "إنهاء ربط من روابط جداولك"
+        "name": "إكمال جملة JOIN من علاقات جداولك"
       },
       "diagrams": {
         "english": "Database diagrams",
@@ -46349,11 +46781,11 @@
       },
       "sql-views": {
         "english": "SQL views",
-        "name": "عروض SQL"
+        "name": "طرق عرض SQL"
       },
       "sample-data": {
         "english": "Example rows in a table",
-        "name": "صفوف مثال في جدول"
+        "name": "صفوف تجريبية في جدول"
       },
       "migrations": {
         "english": "SQL for what changed",
@@ -46501,11 +46933,11 @@
       },
       "tracker:PivotTable calculated fields": {
         "english": "PivotTable calculated fields",
-        "name": "الحقول المحسوبة في PivotTable"
+        "name": "الحقول المحسوبة في الجداول المحورية"
       },
       "tracker:Table slicers": {
         "english": "Table slicers",
-        "name": "أدوات تقطيع الجدول"
+        "name": "مقسمات طريقة عرض الجدول"
       },
       "tracker:Power Query": {
         "english": "Power Query",
@@ -46562,6 +46994,54 @@
       "tracker:Office Scripts": {
         "english": "Office Scripts",
         "name": "Office Scripts"
+      },
+      "format-cells": {
+        "english": "Format numbers and cells",
+        "name": "تنسيق الأرقام والخلايا"
+      },
+      "freeze-panes": {
+        "english": "Freeze rows and columns",
+        "name": "تجميد الصفوف والأعمدة"
+      },
+      "several-sheets": {
+        "english": "Work across several sheets",
+        "name": "العمل عبر عدة أوراق"
+      },
+      "conditional-formatting": {
+        "english": "Color cells by their value",
+        "name": "تلوين الخلايا حسب قيمتها"
+      },
+      "print-sheet": {
+        "english": "Print a sheet",
+        "name": "طباعة ورقة"
+      },
+      "lookups": {
+        "english": "Look up a value in another list",
+        "name": "البحث عن قيمة في قائمة أخرى"
+      },
+      "conditional-totals": {
+        "english": "Add up only matching rows",
+        "name": "جمع الصفوف المطابقة فقط"
+      },
+      "csv": {
+        "english": "Open a CSV file",
+        "name": "فتح ملف CSV"
+      },
+      "tables": {
+        "english": "Tables with a total row",
+        "name": "جداول تتضمن صف الإجمالي"
+      },
+      "split-column": {
+        "english": "Split a column in two",
+        "name": "تقسيم عمود إلى عمودين"
+      },
+      "dropdowns": {
+        "english": "Drop-down lists in cells",
+        "name": "قوائم منسدلة في الخلايا"
+      },
+      "named-ranges": {
+        "english": "Name cells and use the names",
+        "name": "تسمية الخلايا واستخدام الأسماء"
       }
     },
     "figma": {
@@ -46603,7 +47083,7 @@
       },
       "handoff": {
         "english": "Developer handoff",
-        "name": "تسليم المطور"
+        "name": "التسليم للمطورين"
       },
       "save-figma": {
         "english": "Save Figma files",
@@ -46667,7 +47147,7 @@
       },
       "tracker:Gradient fills": {
         "english": "Gradient fills",
-        "name": "حشوات متدرجة"
+        "name": "تعبئات متدرجة"
       },
       "tracker:Layer blending": {
         "english": "Layer blending",
@@ -46687,7 +47167,7 @@
       },
       "tracker:Video fills": {
         "english": "Video fills",
-        "name": "حشوات الفيديو"
+        "name": "تعبئات الفيديو"
       },
       "tracker:Spell check": {
         "english": "Spell check",
@@ -46713,7 +47193,7 @@
       },
       "color": {
         "english": "Color wheels and scopes",
-        "name": "عجلات الألوان وأدوات المراقبة"
+        "name": "عجلات الألوان ومقاييس الألوان"
       },
       "tracking": {
         "english": "Following a moving object",
@@ -46753,7 +47233,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "التحرير الانزلاقي"
+        "name": "تحرير Slip"
       },
       "tracker:Timeline markers": {
         "english": "Timeline markers",
@@ -46761,7 +47241,7 @@
       },
       "tracker:Timeline snapping": {
         "english": "Timeline snapping",
-        "name": "الانجذاب إلى الخط الزمني"
+        "name": "المحاذاة المغناطيسية على الخط الزمني"
       },
       "tracker:Custom shortcuts": {
         "english": "Custom shortcuts",
@@ -46851,7 +47331,7 @@
       },
       "run-the-desktop-and-its-icons": {
         "english": "Run the desktop and its icons",
-        "name": "تشغيل سطح المكتب وأيقوناته"
+        "name": "إدارة سطح المكتب وأيقوناته"
       },
       "see-whats-filling-your-disk": {
         "english": "See what’s filling your disk",
@@ -47393,11 +47873,11 @@
       },
       "pdf-x-files-for-printers": {
         "english": "PDF/X files for printers",
-        "name": "ملفات PDF/X للطابعات"
+        "name": "ملفات PDF/X للمطابع"
       },
       "gradient-mesh": {
         "english": "Gradient mesh",
-        "name": "شبكة متدرجة"
+        "name": "شبكة التدرج اللوني"
       },
       "draw-from-a-written-description": {
         "english": "Draw from a written description",
@@ -47451,11 +47931,11 @@
       },
       "warnings-before-you-print-and-packaging": {
         "english": "Warnings before you print, and packaging",
-        "name": "تحذيرات قبل الطباعة والتغليف"
+        "name": "تحذيرات قبل الطباعة وحزم الملفات"
       },
       "pdf-x-files-for-printers": {
         "english": "PDF/X files for printers",
-        "name": "ملفات PDF/X للطابعات"
+        "name": "ملفات PDF/X للمطابع"
       },
       "spelling-and-hyphenation-in-many-languages": {
         "english": "Spelling and hyphenation in many languages",
@@ -47483,7 +47963,7 @@
       },
       "contents-indexes-and-multi-file-books": {
         "english": "Contents, indexes and multi-file books",
-        "name": "الفهارس والجداول والكتب متعددة الملفات"
+        "name": "جداول المحتويات والفهارس والكتب متعددة الملفات"
       },
       "personalized-copies-from-a-spreadsheet": {
         "english": "Personalized copies from a spreadsheet",
@@ -47581,7 +48061,7 @@
       },
       "print-photos": {
         "english": "Print photos and contact sheets",
-        "name": "طباعة الصور وأوراق الاتصال"
+        "name": "طباعة الصور وصفحات المعاينة المصغّرة"
       },
       "enlarge-with-ai": {
         "english": "Enlarge a photo with AI",
@@ -47959,7 +48439,7 @@
       },
       "votes": {
         "english": "Votes and a timer",
-        "name": "الأصوات والمؤقّت"
+        "name": "التصويت والمؤقّت"
       },
       "present": {
         "english": "Present step by step",
@@ -48539,7 +49019,7 @@
       },
       "tracker:Live drop shadows": {
         "english": "Live drop shadows",
-        "name": "ظلال منسدلة مباشرة"
+        "name": "ظلال ساقطة مباشرة"
       },
       "tracker:Geometric selections": {
         "english": "Geometric selections",
@@ -48671,7 +49151,7 @@
     "premiere-pro": {
       "trims": {
         "english": "Ripple trims",
-        "name": "القص المتموج"
+        "name": "القص التتابعي"
       },
       "multicam": {
         "english": "Multicam editing",
@@ -48691,7 +49171,7 @@
       },
       "color": {
         "english": "Color wheels and scopes",
-        "name": "عجلات الألوان وأدوات المراقبة"
+        "name": "عجلات الألوان ومقاييس الألوان"
       },
       "keyframes": {
         "english": "Animated zooms and movement",
@@ -48731,7 +49211,7 @@
       },
       "tracker:Slip edits": {
         "english": "Slip edits",
-        "name": "التحرير الانزلاقي"
+        "name": "تحرير Slip"
       },
       "tracker:Nested sequences": {
         "english": "Nested sequences",
@@ -48775,7 +49255,7 @@
       },
       "tracker:Caption translation": {
         "english": "Caption translation",
-        "name": "ترجمة الترجمة التوضيحية"
+        "name": "ترجمة التسميات التوضيحية"
       }
     },
     "sibelius": {
@@ -48809,11 +49289,11 @@
       },
       "page-turns": {
         "english": "Warns about awkward page turns",
-        "name": "يحذّر من فواصل صفحات غير ملائمة"
+        "name": "يحذّر من مواضع قلب الصفحات غير الملائمة"
       },
       "parallels": {
         "english": "Finds parallel fifths and octaves",
-        "name": "يجد الخماسيات والأوكتافات المتوازية"
+        "name": "يجد الخامسات والأوكتافات المتوازية"
       },
       "sib-files": {
         "english": "Opening Sibelius files",
@@ -48829,7 +49309,7 @@
       },
       "chords-and-lyrics": {
         "english": "Chord symbols and lyrics",
-        "name": "رموز الأوتار والكلمات"
+        "name": "رموز التآلفات وكلمات الأغاني"
       },
       "playing-marks": {
         "english": "Dynamics, slurs and articulations",
@@ -48841,7 +49321,7 @@
       },
       "transpose": {
         "english": "Transpose a score or part",
-        "name": "تحويل مقام مقطوعة أو جزء منها"
+        "name": "نقل طبقة النوتة الموسيقية أو جزء منها"
       }
     },
     "solidworks": {
@@ -48883,7 +49363,7 @@
       },
       "exploded-views": {
         "english": "Exploded views",
-        "name": "العروض المفككة"
+        "name": "المناظر المفككة"
       },
       "lofts-and-sweeps": {
         "english": "Lofts and sweeps",
@@ -48935,11 +49415,11 @@
       },
       "tracker:Thread features": {
         "english": "Thread features",
-        "name": "ميزات سلاسل المحادثات"
+        "name": "ميزات الخيوط اللولبية"
       },
       "tracker:Exploded views": {
         "english": "Exploded views",
-        "name": "العروض المفككة"
+        "name": "المناظر المفككة"
       },
       "tracker:Product rendering": {
         "english": "Product rendering",
@@ -48951,7 +49431,7 @@
       },
       "tracker:Mesh import": {
         "english": "Mesh import",
-        "name": "استيراد الشبكة"
+        "name": "استيراد الشبكات المضلعية"
       },
       "tracker:3MF printing": {
         "english": "3MF printing",
@@ -49053,7 +49533,7 @@
       },
       "tracker:Channel shuffle": {
         "english": "Channel shuffle",
-        "name": "خلط القنوات"
+        "name": "إعادة ترتيب القنوات"
       },
       "tracker:Pixel Processor": {
         "english": "Pixel Processor",
@@ -49163,7 +49643,7 @@
       },
       "tracker:Warp projection": {
         "english": "Warp projection",
-        "name": "إسقاط Warp"
+        "name": "إسقاط التشويه"
       },
       "tracker:Channel blending": {
         "english": "Channel blending",
@@ -49679,7 +50159,7 @@
       },
       "citations": {
         "english": "Work with Zotero and other reference managers",
-        "name": "العمل مع Zotero ومديري مراجع آخرين"
+        "name": "العمل مع Zotero وبرامج إدارة المراجع الأخرى"
       },
       "one-document": {
         "english": "Save several chapters as one document",
@@ -49903,7 +50383,7 @@
       },
       "any-shell": {
         "english": "Run any shell",
-        "name": "تشغيل أي طرفية أوامر"
+        "name": "تشغيل أي مفسّر أوامر"
       },
       "share-output": {
         "english": "Share output as a link",
@@ -50041,7 +50521,7 @@
       },
       "tracker:Footnotes and endnotes": {
         "english": "Footnotes and endnotes",
-        "name": "الحواشي السفلية والخاتمة"
+        "name": "الحواشي السفلية والتعليقات الختامية"
       },
       "tracker:Equation editing": {
         "english": "Equation editing",

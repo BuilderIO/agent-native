@@ -42,6 +42,7 @@ import {
   modIcon,
   modsForApp,
   modsInGroup,
+  offersMods,
   publicMods,
 } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
@@ -629,7 +630,7 @@ export function ReviewMods({ appId }: { appId: string }) {
       </div>
       <p className="mt-4 mb-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
         <span className="text-[var(--b-text-primary)]">{reviewMods.lead}</span>
-        {isReleased(appId) ? (
+        {offersMods(appId) ? (
           <>
             {reviewMods.get}
             <Link className={link} to="/docs/mods/#make-your-own-mod">

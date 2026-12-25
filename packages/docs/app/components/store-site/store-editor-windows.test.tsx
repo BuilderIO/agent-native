@@ -11,7 +11,7 @@ import { reviewReport } from "../../lib/store-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { SITE_URL } from "../../seo";
 import { reviews } from "./guides";
-import { pictureCredit } from "./guides/picture-credits";
+import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import type { EditorWindows as Windows } from "./store-editor-windows";
@@ -104,11 +104,57 @@ function checkTabs(page: string, props: Props) {
 
 it("shows a credit only with its own picture on every guide", async () => {
   let credits = 0;
+  const due: string[] = [];
+  const credited: string[] = [];
   for (const { slug } of alternatives) {
     const props = await guideWindows(slug);
     if (props?.windows.length) credits += checkTabs(slug, props);
+    for (const { name, clip, creditsClip } of props?.windows ?? []) {
+      if (!clip || !needsCredit(clip.src)) continue;
+      due.push(slug + " " + name);
+      if (creditsClip) credited.push(slug + " " + name);
+    }
   }
   expect(credits).toBeGreaterThan(0);
+  expect(due).toContain("lightroom LightCraft");
+  expect(credited).toEqual(due);
+});
+
+it("credits LightCraft’s clip only while it is selected", async () => {
+  const props = await guideWindows("lightroom");
+  assert(props);
+  const { container } = render(inSite(<EditorWindows {...props} />));
+  const creditFor = (name: string) => {
+    fireEvent.click(within(container).getByRole("button", { name }));
+    return visibleCredits(container)
+      .map((line) => line.textContent)
+      .join();
+  };
+  const others = props.windows
+    .map(({ name }) => name)
+    .filter((name) => name !== "LightCraft");
+  expect(others.length).toBeGreaterThan(0);
+  expect(creditFor("LightCraft")).toContain("Tingwei Zhang");
+  expect(creditFor("LightCraft")).toContain("MIT or Apache-2.0");
+  expect(others.map(creditFor).join()).not.toContain("Tingwei Zhang");
+  expect(creditFor("LightCraft")).toContain("Tingwei Zhang");
+});
+
+it("says which mod the Clips picture shows, on that picture only", async () => {
+  const props = await guideWindows("loom");
+  assert(props);
+  const caption = "Shown with the Copy chapters mod.";
+  expect(
+    props.windows.flatMap(({ shot, caption: text }) =>
+      text ? [[shot.src, text]] : [],
+    ),
+  ).toEqual([["/store-preview/mods/clips-copy-chapters.webp", caption]]);
+  const { container } = render(inSite(<EditorWindows {...props} />));
+  const shows = props.windows.map(({ name }) => {
+    fireEvent.click(within(container).getByRole("button", { name }));
+    return container.textContent.includes(caption);
+  });
+  expect(shows.filter(Boolean)).toHaveLength(1);
 });
 
 it("shows a credit only with its own picture on every review", () => {

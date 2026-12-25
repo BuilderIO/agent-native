@@ -38,6 +38,7 @@ import { ComparisonQuestions } from "./store-comparison-questions";
 import { desktopSuites, prices } from "./store-comparison-sources";
 import {
   appScreenshots,
+  listingCopies,
   appGroups,
   canPromote,
   groupForApp,
@@ -100,7 +101,7 @@ import {
 import { screenshotAlt } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { ModPreview, ModPreviewLink, ModRows } from "./store-mods";
-import { modImage } from "./store-mods-data";
+import { modImage, offersMods } from "./store-mods-data";
 import { modName } from "./store-mods-text";
 import { MakeModAction, StoreActions } from "./store-open";
 import { modHref, modsHub } from "./store-pages";
@@ -131,6 +132,10 @@ type Page = ReturnType<typeof comparisonPage> & {
   originalScores?: OriginalScores | undefined;
   featureNames?: string[] | undefined;
   appendixNames?: string[] | undefined;
+  separateTests?:
+    | { shared: string; other: string; extra: string; sentence: string }
+    | null
+    | undefined;
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -744,6 +749,7 @@ function heroWindows({
           icon: appIcon(app),
           clip: loop(app) ?? slide?.clip,
           slide: opening ?? slide,
+          caption: opening?.caption,
         };
       }),
       {
@@ -751,15 +757,19 @@ function heroWindows({
         icon: brandIcon(slug),
         clip: undefined,
         slide: originalGuide(slug)?.window ?? words.original.slides?.[0],
+        caption: undefined,
       },
     ];
     return {
       note: words.heroNote,
-      windows: tour.flatMap(({ slide, ...item }) =>
+      windows: tour.flatMap(({ slide, caption, ...item }) =>
         slide
           ? [
               {
                 ...item,
+                // A caption describes the still, so a clip leaves it out.
+                caption: item.clip ? undefined : caption,
+                creditsClip: item.clip && needsCredit(item.clip.src),
                 shot: { width: 1600, height: 1000, ...slide },
                 alt: item.clip?.alt ?? slide.alt,
               },
@@ -907,7 +917,13 @@ export function guideScreens(
       continue;
     }
     const shot = appScreenshots(app).at(0);
-    if (shot && !slides.some((item) => item.src === shot.src)) {
+    const copy = listingCopies[app.id];
+    if (
+      shot &&
+      !slides.some(
+        ({ src }) => src === shot.src || (copy && src.endsWith("/" + copy)),
+      )
+    ) {
       const description =
         heroDescriptions[app.id] ??
         page.reading?.options[app.id]?.fit ??
@@ -1464,6 +1480,15 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {...(page.featureNames ? { matrixLive: true } : {})}
         />
       )}
+      {page.separateTests && (
+        <p className="mt-4 max-w-[74ch] text-sm font-medium">
+          {t("speed.separateTests", {
+            shared: page.separateTests.shared,
+            other: page.separateTests.other,
+            extra: page.separateTests.extra,
+          })}
+        </p>
+      )}
       {(english || scores.length > 0) && (
         <SectionNav
           apps={[...options, graded]}
@@ -1767,7 +1792,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   {modGuide.name}
                 </Link>
                 {modGuide.lead}
-                {isReleased(app.id) && (
+                {offersMods(app.id) && (
                   <>
                     {modGuide.intro}
                     <Link

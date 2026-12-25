@@ -51,7 +51,8 @@ const esES = {
         "Edita una tabla Markdown y un bloque de código mientras revisas la vista previa.",
       "google-chrome":
         "Prueba el inicio de sesión y el pago con el bloqueo de rastreadores activo.",
-      onenote: "Los cambios en NoteCraft se pierden al cerrar la pestaña.",
+      onenote:
+        "NoteCraft guarda tus notas dentro de la aplicación, en tu ordenador.",
       "google-sheets":
         "Prueba fórmulas y filtros. Esta versión de Univer no importa ni exporta archivos de Excel.",
       "vs-code":
@@ -1313,7 +1314,7 @@ const esES = {
       materialcraft: "Crea materiales procedurales en 3D.",
       solidcraft: "Modela piezas 3D paramétricas.",
       notecraft:
-        "Escribe y dibuja notas. Los cambios se pierden al cerrar la pestaña.",
+        "Escribe y dibuja notas. Tus páginas se quedan en la aplicación.",
       mailcraft:
         "Explora correo, calendarios y contactos de muestra sin conexión.",
       artcraft: "Crea imágenes y vídeos con IA.",
@@ -1467,21 +1468,21 @@ const esES = {
     quotes: "En sus palabras",
     from: "De {{sources}}",
     sourcesMethod: "Metodología y fuentes",
-    evidence: "Leer los informes",
+    evidence: "Leer las publicaciones",
     love: "A los usuarios les encanta",
     miss: "Lo que echan en falta los usuarios",
     barPositive: "positivos",
     barMixed: "mixtos",
     barNegative: "negativos",
     countedOne:
-      "Hemos contado la publicación de una persona. Una calificación necesita {{reportsNeeded}} publicaciones.",
+      "Hemos contado la publicación de una persona. Una nota necesita {{reportsNeeded}} publicaciones.",
     countedMany:
-      "Hemos contado las publicaciones de {{count}} personas. Una calificación necesita {{reportsNeeded}} publicaciones.",
+      "Hemos contado las publicaciones de {{count}} personas. Una nota necesita {{reportsNeeded}} publicaciones.",
     reportsCount: "{{total}} publicaciones",
     reportsCountOne: "{{total}} publicación",
     noReports:
       "No encontramos publicaciones de usuarios que pudiéramos contar en los foros públicos que revisamos.",
-    fewReports: "Una calificación necesita {{reportsNeeded}} publicaciones.",
+    fewReports: "Una nota necesita {{reportsNeeded}} publicaciones.",
   },
   demoVideo: {
     visualPlanningAria: "Demo de planificación visual de Agent-Native",
@@ -4344,7 +4345,7 @@ const esES = {
     onThisPage: "En esta página",
     apps: "Apps",
     sections: "Secciones",
-    sourcesAndGrading: "Fuentes y notas",
+    sourcesAndGrading: "Fuentes y evaluación",
     license: "Licencia",
     credits: "Créditos",
     relatedLinks: "Enlaces relacionados",
@@ -4399,6 +4400,10 @@ const esES = {
     source: "Agent-Native Desktop es {{link}}.",
     sourceLink: "gratuito y de código abierto",
   },
+  speed: {
+    separateTests:
+      "Probamos {{shared}} dos veces. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
+  },
   grades: {
     app: "App",
     tableLabel: "Notas de cada app",
@@ -4423,14 +4428,14 @@ const esES = {
     features: "Funciones",
     compatibility: "Compatibilidad",
     performance: "Rendimiento",
-    userFeedback: "Comentarios de los usuarios",
+    userFeedback: "Opiniones de los usuarios",
     development: "Desarrollo",
   },
   status: {
     notTested: "Sin probar",
     notGraded: "Sin nota",
     cantTestYet: "Aún no se puede probar",
-    tooFewReports: "Muy pocos informes",
+    tooFewReports: "Muy pocas publicaciones",
     new: "Nuevo",
     noDatedReleases: "Sin lanzamientos con fecha",
     couldntCheck: "No se pudo comprobar",
@@ -4439,7 +4444,7 @@ const esES = {
   },
   section: {
     interface: "Las apps",
-    recommendation: "¿Cambiaríamos?",
+    recommendation: "¿Nos cambiaríamos?",
     questions: "Preguntas frecuentes",
     matrix: "Funciones",
     fileCompatibility: "Compatibilidad",
@@ -4451,7 +4456,7 @@ const esES = {
     customization: "Personalización",
     editorMods: "Mods",
     mods: "Mods",
-    scoring: "Cómo puntuamos",
+    scoring: "Cómo ponemos las notas",
   },
   prices: {
     heading: "¿Cuánto cuesta?",

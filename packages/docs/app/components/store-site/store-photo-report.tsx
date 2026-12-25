@@ -234,7 +234,7 @@ export function FeatureReport({
                 >
                   {english ? "Feature" : t("features.feature")}
                 </th>
-                {apps.map((name, i) => {
+                {apps.map((name) => {
                   const app = guide?.apps.find(
                     (a) => a.name === name || a.name === name + " Browser",
                   );
@@ -243,8 +243,8 @@ export function FeatureReport({
                   const review = reviewFor(listed?.id);
                   const href =
                     (review?.original === slug ? review.path : undefined) ??
-                    (pair && i === 2
-                      ? "/apps/store/" + name.toLowerCase() + "/"
+                    (pair && app
+                      ? "/apps/store/" + app.id + "/"
                       : listed && !pair && !grid
                         ? "#option-" + listed.id
                         : undefined);
@@ -371,34 +371,42 @@ export function FeatureReport({
                             </p>
                           )}
                           <div className="flex flex-wrap gap-x-5 gap-y-2">
-                            {sources.map(
-                              (url, i) =>
-                                url && (
-                                  <a
-                                    className={sourceLink}
-                                    key={apps[i]}
-                                    href={url}
-                                  >
-                                    {values[i] === "mod"
-                                      ? apps[i] === "Compositor"
-                                        ? "Compare edits"
-                                        : mod
-                                      : apps[i]}{" "}
-                                    ·{" "}
-                                    {tested?.includes(i)
-                                      ? english
-                                        ? "Hands-on"
-                                        : t("features.handsOn")
-                                      : values[i] === "mod"
-                                        ? english
-                                          ? "Mod"
-                                          : t("features.mod")
-                                        : english
-                                          ? "Source"
-                                          : t("features.source")}
-                                  </a>
-                                ),
-                            )}
+                            {sources.map((url, i) => {
+                              if (!url && !tested?.includes(i)) return null;
+                              const label =
+                                values[i] === "mod"
+                                  ? apps[i] === "Compositor"
+                                    ? "Compare edits"
+                                    : mod
+                                  : apps[i];
+                              const kind = tested?.includes(i)
+                                ? english
+                                  ? "Hands-on"
+                                  : t("features.handsOn")
+                                : values[i] === "mod"
+                                  ? english
+                                    ? "Mod"
+                                    : t("features.mod")
+                                  : english
+                                    ? "Source"
+                                    : t("features.source");
+                              return url ? (
+                                <a
+                                  className={sourceLink}
+                                  key={apps[i]}
+                                  href={url}
+                                >
+                                  {label} · {kind}
+                                </a>
+                              ) : (
+                                <span
+                                  key={apps[i]}
+                                  className="inline-flex items-center gap-1 text-sm text-[var(--b-text-secondary)]"
+                                >
+                                  {label} · {kind}
+                                </span>
+                              );
+                            })}
                             <a className={sourceLink} href={"#" + key}>
                               <IconLink size={14} aria-hidden />
                               {english

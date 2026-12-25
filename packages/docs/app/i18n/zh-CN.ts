@@ -44,7 +44,7 @@ const zhCN = {
       pitch: "用 React 制作一页交互幻灯片，在演示屏上试播。",
       typora: "编辑 Markdown 表格和代码块，检查实时预览。",
       "google-chrome": "启用跟踪器拦截后，检查登录和结账流程。",
-      onenote: "关闭标签页后，NoteCraft 的编辑内容会丢失。",
+      onenote: "NoteCraft 会将笔记保存在你电脑上的应用内。",
       "google-sheets":
         "测试公式和筛选器。此版本的 Univer 无法导入或导出 Excel 文件。",
       "vs-code":
@@ -1173,7 +1173,7 @@ const zhCN = {
       texturecraft: "在 3D 模型上绘制纹理。",
       materialcraft: "创建程序化 3D 材质。",
       solidcraft: "创建参数化 3D 零件。",
-      notecraft: "记笔记，画草图。关闭标签页后更改会丢失。",
+      notecraft: "记笔记，画草图。页面会保留在应用内。",
       mailcraft: "离线浏览示例收件箱、日历和联系人。",
       artcraft: "用 AI 生成图片和视频。",
       anicraft: "制作二维矢量动画。",
@@ -1309,9 +1309,9 @@ const zhCN = {
     quotes: "用户原话",
     from: "来源： {{sources}}",
     sourcesMethod: "方法与来源",
-    evidence: "查看报告",
+    evidence: "查看用户反馈",
     barPositive: "正面",
-    barMixed: "中立",
+    barMixed: "褒贬不一",
     barNegative: "负面",
     countedOne: "我们已计入一位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
     countedMany:
@@ -4119,6 +4119,10 @@ const zhCN = {
     source: "Agent-Native Desktop {{link}}。",
     sourceLink: "免费且开源",
   },
+  speed: {
+    separateTests:
+      "我们对 {{shared}} 测试了两次。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
+  },
   grades: {
     app: "应用",
     tableLabel: "各应用评分",
@@ -4150,7 +4154,7 @@ const zhCN = {
     notTested: "未测试",
     notGraded: "未评分",
     cantTestYet: "尚无法测试",
-    tooFewReports: "报告太少",
+    tooFewReports: "反馈太少",
     new: "新应用",
     noDatedReleases: "无带日期的发布记录",
     couldntCheck: "无法核查",

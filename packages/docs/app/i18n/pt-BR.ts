@@ -50,7 +50,8 @@ const ptBR = {
         "Edite uma tabela Markdown e um bloco de código conferindo a prévia.",
       "google-chrome":
         "Teste o login e o pagamento com o bloqueio de rastreadores ativo.",
-      onenote: "As edições no NoteCraft se perdem ao fechar a aba.",
+      onenote:
+        "O NoteCraft guarda suas notas dentro do app, no seu computador.",
       "google-sheets":
         "Teste fórmulas e filtros. Esta versão do Univer não importa nem exporta arquivos do Excel.",
       "vs-code":
@@ -1235,7 +1236,7 @@ const ptBR = {
       "Com o framework Agent-Native, pessoas e agentes usam as mesmas ferramentas e dados para personalizar o aplicativo juntos.",
     download: "Baixar para macOS",
     apps: "Aplicativos",
-    reviews: "Críticas",
+    reviews: "Avaliações",
     intro:
       "Explore apps gratuitos de código aberto em que você pode personalizar qualquer parte.",
     search: "Buscar aplicativos",
@@ -1309,8 +1310,7 @@ const ptBR = {
       texturecraft: "Pinte texturas em modelos 3D.",
       materialcraft: "Crie materiais procedurais em 3D.",
       solidcraft: "Modele peças 3D paramétricas.",
-      notecraft:
-        "Escreva e desenhe notas. Fechar a aba descarta as alterações.",
+      notecraft: "Escreva e desenhe notas. Suas páginas ficam no app.",
       mailcraft: "Explore exemplos de e-mails, calendários e contatos offline.",
       artcraft: "Crie imagens e vídeos com IA.",
       anicraft: "Anime vetores 2D.",
@@ -1459,7 +1459,7 @@ const ptBR = {
     label: "Comentários",
     placeholder: "Conte o que deixaria esta documentação melhor.",
     love: "Os usuários adoram",
-    miss: "O que os usuários sentem falta",
+    miss: "Do que os usuários sentem falta",
     barPositive: "positivo",
     barMixed: "misto",
     barNegative: "negativo",
@@ -4383,6 +4383,10 @@ const ptBR = {
     source: "O Agent-Native Desktop é {{link}}.",
     sourceLink: "gratuito e de código aberto",
   },
+  speed: {
+    separateTests:
+      "Testamos {{shared}} duas vezes. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
+  },
   grades: {
     app: "App",
     tableLabel: "Notas de cada app",
@@ -4398,7 +4402,7 @@ const ptBR = {
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",
     setsTheStandard: "Define o padrão",
-    borderline: "limítrofe",
+    borderline: "no limite",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
   },
@@ -4416,14 +4420,14 @@ const ptBR = {
     cantTestYet: "Ainda não dá para testar",
     tooFewReports: "Poucos relatos",
     new: "Novo",
-    noDatedReleases: "Sem lançamentos datados",
+    noDatedReleases: "Sem lançamentos com data",
     couldntCheck: "Não foi possível verificar",
     doesNotApply: "Não se aplica",
     noLongerAvailable: "Não está mais disponível",
   },
   section: {
     interface: "Os apps",
-    recommendation: "Nós mudaríamos?",
+    recommendation: "Nós trocaríamos?",
     questions: "Perguntas frequentes",
     matrix: "Recursos",
     fileCompatibility: "Compatibilidade",

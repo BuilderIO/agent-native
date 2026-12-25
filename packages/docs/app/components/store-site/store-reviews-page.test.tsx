@@ -11,6 +11,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { docsI18nCatalog } from "../../i18n";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews, reviewFor } from "./guides";
+import { reviewCardPictures } from "./review-card-pictures";
 import { reviewsDirectory } from "./reviews-directory";
 import { storeApps } from "./store-content";
 import { StoreReview } from "./store-review";
@@ -86,6 +87,30 @@ it("shows each app icon at its own size, never stretched over the picture area",
         ?.querySelector('video, img:not([width="36"]), [width="96"]'),
     );
   }
+});
+
+it("shows each chosen picture on its own app's card, with its note", () => {
+  const { container } = wrap(<StoreReviewsPage />);
+  const chosen = Object.entries(reviewCardPictures);
+  expect(chosen.length).toBeGreaterThan(0);
+  const cards = chosen.map(([, picture]) => {
+    const card = container
+      .querySelector('img[src="' + (picture?.src ?? "") + '"]')
+      ?.closest(".group");
+    return {
+      name: card?.querySelector("h3")?.textContent.trim(),
+      note: card?.textContent.includes(picture?.note?.text ?? ""),
+      link: card?.querySelector('a[href^="https://"]')?.getAttribute("href"),
+    };
+  });
+  expect(cards).toEqual(
+    chosen.map(([id, picture]) => ({
+      name: reviewFor(id)?.name,
+      note: true,
+      link: picture?.note?.href,
+    })),
+  );
+  expect(container.querySelector("a a")).toBeNull();
 });
 
 it.each(["figcraft", "zen"])(

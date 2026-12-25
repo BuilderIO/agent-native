@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { DOCS_LOCALES } from "../docs-locale";
@@ -24,6 +24,8 @@ import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
+import { FeatureReport } from "./store-photo-report";
+import type { FeatureGrid } from "./store-photo-report-data";
 import { appValues, originalValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
@@ -68,6 +70,66 @@ it("groups public listings by product and keeps their canonical paths", () => {
   }
 });
 
+it("shows Hands-on as plain text for a tested app without a link", async () => {
+  const grid: FeatureGrid = {
+    apps: ["Photoshop", "PhotoCraft", "Compositor"],
+    rows: [
+      {
+        id: "row-one",
+        name: "Row one",
+        values: ["verified", "verified", "verified"],
+        note: "A row note.",
+        sources: ["https://example.com/a", "", ""],
+        tested: [0, 1],
+      },
+    ],
+  };
+  const render = async (initialLocale: "en-US" | "de-DE") => {
+    const messages = await loadDocsMessages(initialLocale);
+    return renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={initialLocale}
+        initialMessages={messages}
+      >
+        <MemoryRouter>
+          <FeatureReport
+            slug="test-guide"
+            grid={grid}
+            showIntro={false}
+            resolvedNames={initialLocale === "en-US" ? undefined : ["Row one"]}
+          />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+  };
+  // The static markup renders the opened row's content; assert inside that row only.
+  const notesRow = (html: string) => {
+    const row =
+      html.split('id="matrix-row-one-notes"')[1]?.split("</tr>")[0] ?? "";
+    expect(row).not.toBe("");
+    return row;
+  };
+  const englishRow = notesRow(await render("en-US"));
+  // A tested app with a link keeps its link.
+  expect(englishRow).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Hands-on/,
+  );
+  // A tested app without a link shows plain Hands-on text, not a link.
+  expect(englishRow).toContain("PhotoCraft · Hands-on");
+  expect(englishRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  // An untested app without a link shows nothing.
+  expect(englishRow).not.toContain("Compositor ·");
+  // The opened row still carries its note.
+  expect(englishRow).toContain("A row note.");
+  const germanRow = notesRow(await render("de-DE"));
+  expect(germanRow).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Selbst getestet/,
+  );
+  expect(germanRow).toContain("PhotoCraft · Selbst getestet");
+  expect(germanRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  expect(germanRow).not.toContain("Compositor ·");
+});
 it("keeps app links and visible switching advice in the generated guides", async () => {
   const request = new Request(siteUrl + "/apps/alternatives/photoshop/");
   const page = await loader({ params: { slug: "photoshop" }, request });

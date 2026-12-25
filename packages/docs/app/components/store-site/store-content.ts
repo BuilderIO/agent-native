@@ -780,7 +780,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1280, 800],
     [1440, 900],
   ],
-  dbeaver: [[1600, 1034]],
+  dbeaver: [[2880, 1800, "0d06dbc19cd9"]],
   deckcraft: [
     [1600, 1000],
     [1440, 900],
@@ -883,10 +883,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2880, 1800, "45436e167cdf"],
     [2880, 1800, "f7006a73aa4a"],
   ],
-  musescore: [
-    [1920, 960, "eb82334ccf3a"],
-    [1600, 1000],
-  ],
+  musescore: [[1920, 960, "eb82334ccf3a"]],
   notecraft: [
     [1440, 900],
     [1440, 900],
@@ -1023,6 +1020,10 @@ const shotNames: Partial<Record<string, string>> = {
   comfyui: "comfyui-butterfly",
 };
 
+/** Listing pictures copied from a guide, by the guide file’s name, so no gallery shows both. */
+export const listingCopies: Partial<Record<string, string>> = {
+  dbeaver: "query-dbeaver.webp",
+};
 export function appScreenshots(app: App): Screenshot[] {
   if (app.id === "clips") return [...clipsPreviews];
   return (shotSizes[app.id] ?? []).map(([width, height, revision], index) => ({
@@ -1149,7 +1150,8 @@ export function supportsLargeCards(appId: string) {
 const unreleased = new Set([
   "excalidraw-run-diagram",
   "figcraft-explode-layers",
-  "notecraft",
+  "notecraft-find-broken-links",
+  "notecraft-show-backlinks",
   "zed-test-screenshot",
 ]);
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures

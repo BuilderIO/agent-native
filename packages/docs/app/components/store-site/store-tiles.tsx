@@ -92,6 +92,7 @@ export function FeatureCard({
   hero = false,
   badge,
   badgeEnd = false,
+  note,
   action,
 }: {
   to: string;
@@ -100,7 +101,7 @@ export function FeatureCard({
   image?: string | undefined;
   /** Shown at its own size on a neutral background when there is no picture. */
   icon?: ReactNode;
-  imageAlt?: string;
+  imageAlt?: string | undefined;
   video?: StoreClip | undefined;
   dimensions?: { width: number; height: number };
   srcSet?: string | undefined;
@@ -108,11 +109,14 @@ export function FeatureCard({
   hero?: boolean;
   badge?: ReactNode;
   badgeEnd?: boolean;
+  /** A line about the picture, such as its credit. */
+  note?: { text: string; href?: string } | undefined;
   action: string;
 }) {
-  // The playback button can't sit inside a link, so a card with a clip is
-  // covered by its title's link instead.
-  const title = video ? (
+  // A playback button or a credit's link can't sit inside a link, so a card
+  // with either is covered by its title's link instead.
+  const covered = video || note?.href;
+  const title = covered ? (
     <Link
       data-an-prefetch="viewport"
       to={to}
@@ -181,6 +185,20 @@ export function FeatureCard({
         <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
           {summary}
         </p>
+        {note && (
+          <p className="m-0 text-sm leading-snug text-[var(--b-text-secondary)]">
+            {note.href ? (
+              <a
+                href={note.href}
+                className="relative z-20 text-inherit underline underline-offset-4"
+              >
+                {note.text}
+              </a>
+            ) : (
+              note.text
+            )}
+          </p>
+        )}
         <span
           className={`max-w-full rounded-full bg-[color-mix(in_srgb,currentColor_9%,transparent)] px-4 py-1.5 text-sm font-semibold ${hero ? "mt-1" : "mt-auto"}`}
         >
@@ -192,7 +210,7 @@ export function FeatureCard({
   const card =
     "group @container relative h-full rounded-2xl text-inherit no-underline hover:no-underline " +
     (hero ? "grid items-center" : "block");
-  return video ? (
+  return covered ? (
     <div className={card}>{content}</div>
   ) : (
     <Link data-an-prefetch="viewport" to={to} className={card}>

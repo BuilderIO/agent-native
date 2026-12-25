@@ -1,5 +1,6 @@
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { reviews } from "./guides";
+import { reviewCardPictures } from "./review-card-pictures";
 import { reviewsDirectory } from "./reviews-directory";
 import { appClip } from "./store-app-clips";
 import { storeApps } from "./store-content";
@@ -28,7 +29,8 @@ export function StoreReviewsPage() {
             {reviews.map((review, index) => {
               const listed = storeApps.find((entry) => entry.id === review.id);
               const clip = listed ? appClip(listed) : undefined;
-              const shot = review.pairs?.windows[0] ?? review.window;
+              const chosen = clip ? undefined : reviewCardPictures[review.id];
+              const shot = chosen ?? review.pairs?.windows[0] ?? review.window;
               const image =
                 clip?.poster ?? shot?.src ?? review.slides.at(0)?.src;
               return (
@@ -39,6 +41,8 @@ export function StoreReviewsPage() {
                   summary={review.choice}
                   action={reviewLinkLabel(review.name)}
                   image={image}
+                  imageAlt={chosen?.alt}
+                  note={chosen?.note}
                   icon={listed && <AppIcon app={listed} size={96} />}
                   video={clip}
                   {...(shot && { dimensions: shot })}

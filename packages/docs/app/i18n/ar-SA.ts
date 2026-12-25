@@ -45,7 +45,7 @@ const arSA = {
       pitch: "أنشئ شريحة تفاعلية باستخدام React وجرّبها على شاشة العرض.",
       typora: "عدّل جدول Markdown وكتلة تعليمات برمجية وراجع المعاينة.",
       "google-chrome": "اختبر تسجيل الدخول والدفع مع تفعيل حظر أدوات التتبع.",
-      onenote: "تضيع تعديلات NoteCraft عند إغلاق علامة التبويب.",
+      onenote: "يحتفظ NoteCraft بملاحظاتك داخل التطبيق على جهازك.",
       "google-sheets":
         "اختبر الصيغ والفلاتر. لا يدعم هذا الإصدار من Univer استيراد ملفات Excel أو تصديرها.",
       "vs-code":
@@ -1268,7 +1268,7 @@ const arSA = {
       texturecraft: "ارسم الخامات على نماذج ثلاثية الأبعاد.",
       materialcraft: "أنشئ خامات إجرائية ثلاثية الأبعاد.",
       solidcraft: "صمّم قطعًا ثلاثية الأبعاد بمعلمات.",
-      notecraft: "اكتب الملاحظات وارسم. تضيع التغييرات عند إغلاق علامة التبويب.",
+      notecraft: "اكتب الملاحظات وارسم. تبقى صفحاتك داخل التطبيق.",
       mailcraft: "استكشف بريدًا وتقويمًا وجهات اتصال تجريبية دون اتصال.",
       artcraft: "أنشئ الصور والفيديو بالذكاء الاصطناعي.",
       anicraft: "حرّك رسومًا متجهة ثنائية الأبعاد.",
@@ -1419,9 +1419,9 @@ const arSA = {
     quotes: "بكلماتهم",
     from: "من {{sources}}",
     sourcesMethod: "المنهجية والمصادر",
-    evidence: "اقرأ التقارير",
+    evidence: "اقرأ التعليقات",
     love: "يحبّ المستخدمون",
-    miss: "يفتقده المستخدمون",
+    miss: "يفتقد المستخدمون",
     countedOne:
       "لقد احتسبنا تعليقًا من شخص واحد. تحتاج الدرجة إلى {{reportsNeeded}} تعليقًا.",
     countedMany:
@@ -4241,7 +4241,7 @@ const arSA = {
     sections: "الأقسام",
     sourcesAndGrading: "المصادر والتقييم",
     license: "الترخيص",
-    credits: "الاعتمادات",
+    credits: "حقوق الإسناد",
     relatedLinks: "روابط ذات صلة",
   },
   desktopHome: {
@@ -4293,6 +4293,10 @@ const arSA = {
     source: "Agent-Native Desktop {{link}}.",
     sourceLink: "مجاني ومفتوح المصدر",
   },
+  speed: {
+    separateTests:
+      "اختبرنا {{shared}} مرتين. تأتي درجته من الاختبار مع {{other}}، بينما تأتي درجة {{extra}} من اختبار منفصل مقابل {{shared}}.",
+  },
   grades: {
     app: "التطبيق",
     tableLabel: "درجات كل تطبيق",
@@ -4323,8 +4327,8 @@ const arSA = {
   status: {
     notTested: "لم يُختبر",
     notGraded: "غير مُقيَّم",
-    cantTestYet: "لم يُمكن اختباره بعد",
-    tooFewReports: "تقارير قليلة جدًا",
+    cantTestYet: "لا يمكن اختباره بعد",
+    tooFewReports: "تعليقات قليلة جدًا",
     new: "جديد",
     noDatedReleases: "لا إصدارات مؤرّخة",
     couldntCheck: "تعذّر التحقق",

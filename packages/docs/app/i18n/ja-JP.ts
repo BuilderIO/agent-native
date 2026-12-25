@@ -48,7 +48,8 @@ const jaJP = {
         "Markdownの表とコードブロックを編集しながらプレビューを確認しましょう。",
       "google-chrome":
         "トラッカーをブロックした状態でログインや決済画面を確認しましょう。",
-      onenote: "NoteCraftの編集内容はタブを閉じると失われます。",
+      onenote:
+        "NoteCraftのノートは、お使いのコンピューターのアプリ内に保存されます。",
       "google-sheets":
         "数式とフィルターを試しましょう。この版のUniverはExcelの入出力に対応していません。",
       "vs-code":
@@ -1292,7 +1293,7 @@ const jaJP = {
       materialcraft: "3D用のプロシージャル素材を作成。",
       solidcraft: "パラメトリックな3D部品を設計。",
       notecraft:
-        "ノートを書いて、スケッチも描けます。タブを閉じると変更は失われます。",
+        "ノートを書いて、スケッチも描けます。ページはアプリ内に残ります。",
       mailcraft: "サンプルのメール、予定、連絡先をオフラインで確認。",
       artcraft: "AIで画像と動画を生成。",
       anicraft: "2Dベクターをアニメーション化。",
@@ -1434,15 +1435,15 @@ const jaJP = {
     label: "フィードバック",
     placeholder: "このドキュメントをより良くする方法を教えてください。",
     barPositive: "肯定的",
-    barMixed: "混合",
+    barMixed: "賛否両論",
     barNegative: "否定的",
     title: "{{name}}について人々が語ること",
-    quotes: "本人の言葉で",
+    quotes: "ユーザーの言葉で",
     from: "出典: {{sources}}",
     sourcesMethod: "方法と出典",
     evidence: "レポートを読む",
     love: "ユーザーが評価する点",
-    miss: "ユーザーが惜しむ点",
+    miss: "ユーザーが物足りなく感じる点",
     countedOne:
       "1人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
     countedMany:
@@ -4347,6 +4348,10 @@ const jaJP = {
     source: "Agent-Native Desktop は{{link}}です。",
     sourceLink: "無料のオープンソース",
   },
+  speed: {
+    separateTests:
+      "{{shared}}を2回テストしました。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
+  },
   grades: {
     app: "アプリ",
     tableLabel: "アプリごとのグレード",
@@ -4355,14 +4360,14 @@ const jaJP = {
     howWeGrade: "評価方法",
     price: "料金",
     customization: "カスタマイズ",
-    levelFullSource: "フルソース",
+    levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
     setsTheStandard: "基準となります",
-    borderline: "境界上",
+    borderline: "ボーダーライン",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
   },
@@ -4379,7 +4384,7 @@ const jaJP = {
     notGraded: "未評価",
     cantTestYet: "まだテストできません",
     tooFewReports: "レポート数が不足",
-    new: "新規",
+    new: "リリース直後",
     noDatedReleases: "日付付きリリースなし",
     couldntCheck: "確認できませんでした",
     doesNotApply: "該当なし",

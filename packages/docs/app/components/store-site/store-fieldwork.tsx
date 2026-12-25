@@ -200,6 +200,14 @@ const gradedTrials = (trial: Trial, extras: readonly Trial[]) => [
   ...extras.filter((extra) => extra.graded),
 ];
 
+/** A graded extra test is scored apart only when it brings an app the main test lacks. Otherwise its jobs join the main test. */
+export function separateTestExtras(trial: Trial, extras: readonly Trial[]) {
+  const main = new Set(trial.runs.map((run) => run.app));
+  return extras.filter(
+    (extra) => extra.graded && extra.runs.some((run) => !main.has(run.app)),
+  );
+}
+
 /** The fewest different shared tasks that earn a grade. Each needs three valid runs. */
 const fewestTasks = 3;
 
@@ -232,9 +240,20 @@ export function speedRatios(
   trial?: Trial,
   extras: readonly Trial[] = [],
 ) {
-  return ratiosFor(
-    names,
-    trial && !trial.unranked ? gradedTasks(names, trial, extras) : [],
+  if (!trial || trial.unranked) return names.map(() => null);
+  const separate = separateTestExtras(trial, extras);
+  const pooled = extras.filter(
+    (extra) => extra.graded && !separate.includes(extra),
+  );
+  // The main test scores with its pooled extras. A separate test scores its own
+  // apps, and an app takes the first test that grades it.
+  const perTrial = [
+    gradedTasks(names, trial, pooled),
+    ...separate.map((item) => gradedTasks(names, item)),
+  ].map((rows) => ratiosFor(names, rows));
+  return names.map(
+    (_, i) =>
+      perTrial.map((ratios) => ratios[i]).find((r) => r !== null) ?? null,
   );
 }
 
@@ -310,31 +329,50 @@ export function speedScores(
 ): (SpeedScore | null)[] {
   if (!trial || trial.unranked) return names.map(() => null);
   gradedTrials(trial, extras).forEach(checkRounds);
-  const rows = gradedTasks(names, trial, extras);
-  const checks = everyRound(rows.flatMap(({ series }) => series)).map((left) =>
-    ratiosFor(
-      names,
-      rows.map((row) => ({
-        ...row,
-        values: mediansWithout(row.series, left),
-      })),
-    ),
-  );
-  return ratiosFor(names, rows).map((ratio, i) => {
-    if (ratio === null) return null;
-    const score = scoreFor(ratio);
-    const near = letterCutoffs.some(
-      (cutoff) => Math.abs(score - cutoff) <= closeCall,
+  const scored = (
+    rows: ReturnType<typeof gradedTasks>,
+  ): (SpeedScore | null)[] => {
+    const checks = everyRound(rows.flatMap(({ series }) => series)).map(
+      (left) =>
+        ratiosFor(
+          names,
+          rows.map((row) => ({
+            ...row,
+            values: mediansWithout(row.series, left),
+          })),
+        ),
     );
-    const without = checks.flatMap((ratios) => {
-      const other = ratios.at(i);
-      return other ? [scoreFor(other)] : [];
+    return ratiosFor(names, rows).map((ratio, i) => {
+      if (ratio === null) return null;
+      const score = scoreFor(ratio);
+      const near = letterCutoffs.some(
+        (cutoff) => Math.abs(score - cutoff) <= closeCall,
+      );
+      const without = checks.flatMap((ratios) => {
+        const other = ratios.at(i);
+        return other ? [scoreFor(other)] : [];
+      });
+      return near &&
+        without.some((other) => letterGrade(other) !== letterGrade(score))
+        ? { score, range: [Math.min(...without), Math.max(...without)] }
+        : { score };
     });
-    return near &&
-      without.some((other) => letterGrade(other) !== letterGrade(score))
-      ? { score, range: [Math.min(...without), Math.max(...without)] }
-      : { score };
-  });
+  };
+  const separate = separateTestExtras(trial, extras);
+  const pooled = extras.filter(
+    (extra) => extra.graded && !separate.includes(extra),
+  );
+  // The main test scores with its pooled extras. A separate test scores its own
+  // apps, and an app takes the first test that grades it, so a test against
+  // another app never changes the first test's scores.
+  const perTrial: (SpeedScore | null)[][] = [
+    gradedTasks(names, trial, pooled),
+    ...separate.map((item) => gradedTasks(names, item)),
+  ].map((rows) => scored(rows));
+  return names.map(
+    (_, i) =>
+      perTrial.map((scores) => scores[i]).find((s) => s !== null) ?? null,
+  );
 }
 
 const milliseconds = new Intl.NumberFormat("en-US", {
@@ -372,6 +410,25 @@ function sampleCount({ ms, attempts }: Measurement) {
     : [ms.length, copy.of, attempts, copy.validated].join(" ");
 }
 
+export function separateTests(trial: Trial, extras: Trial[]) {
+  const names = trial.runs.map((r) => r.app);
+  const graded = extras.filter((t) => t.graded);
+  const shared = names.find((name) =>
+    graded.some((t) => t.runs.some((r) => r.app === name)),
+  );
+  const other = names.find((name) => name !== shared);
+  const extra = graded
+    .flatMap((t) => t.runs.map((r) => r.app))
+    .find((name) => !names.includes(name));
+  if (!shared || !other || !extra) return null;
+  return {
+    shared,
+    other,
+    extra,
+    sentence: `We tested ${shared} twice. Its grade comes from the ${other} test. ${extra}’s grade comes from a separate test against ${shared}.`,
+  };
+}
+
 export function MeasurementsDownload({
   fieldwork,
   slug,
@@ -379,6 +436,10 @@ export function MeasurementsDownload({
   fieldwork: Fieldwork;
   slug: string;
 }) {
+  const severalTests =
+    !!fieldwork.trial &&
+    separateTestExtras(fieldwork.trial, fieldwork.additionalTrials ?? [])
+      .length > 0;
   const data = [fieldwork.trial, ...(fieldwork.additionalTrials ?? [])].flatMap(
     (trial) =>
       trial?.runs.flatMap((run) =>
@@ -386,7 +447,9 @@ export function MeasurementsDownload({
           .filter(validSeries)
           .flatMap(({ task, ms }) =>
             ms.map((time, i) => [
-              trial.metric ?? copy.timing,
+              severalTests
+                ? trial.runs.map((r) => r.app).join(" and ")
+                : (trial.metric ?? copy.timing),
               run.app,
               task,
               i + 1,

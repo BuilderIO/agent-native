@@ -42,7 +42,7 @@ const messages = {
       pitch: "用 React 製作一張互動投影片，在簡報螢幕上試播。",
       typora: "編輯 Markdown 表格和程式碼區塊，檢查即時預覽。",
       "google-chrome": "啟用追蹤器封鎖後，檢查登入與結帳流程。",
-      onenote: "關閉分頁後，NoteCraft 的編輯內容會遺失。",
+      onenote: "NoteCraft 會將筆記保存在你電腦上的應用程式內。",
       "google-sheets":
         "測試公式與篩選器。此版 Univer 無法匯入或匯出 Excel 檔案。",
       "vs-code":
@@ -1188,7 +1188,7 @@ const messages = {
       texturecraft: "在 3D 模型上繪製紋理。",
       materialcraft: "建立程序化 3D 材質。",
       solidcraft: "建立參數化 3D 零件。",
-      notecraft: "記筆記，畫草圖。關閉分頁後變更會遺失。",
+      notecraft: "記筆記，畫草圖。頁面會保留在應用程式內。",
       mailcraft: "離線瀏覽範例收件匣、行事曆和聯絡人。",
       artcraft: "用 AI 產生圖片和影片。",
       anicraft: "製作二維向量動畫。",
@@ -1329,13 +1329,13 @@ const messages = {
     barMixed: "正面與負面混合",
     barNegative: "負面",
     countedOne:
-      "我們已計算一人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
+      "我們已計算一人的使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     countedMany:
-      "我們已計算 {{count}} 人的使用者貼文。評級需要 {{reportsNeeded}} 則使用者貼文。",
+      "我們已計算 {{count}} 人的使用者貼文。評分需要 {{reportsNeeded}} 則使用者貼文。",
     reportsCount: "{{total}} 則使用者貼文",
     reportsCountOne: "{{total}} 則使用者貼文",
     noReports: "在我們查看的公開論壇中，沒有找到可以計入的使用者貼文。",
-    fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評級。",
+    fewReports: "需要 {{reportsNeeded}} 則使用者貼文才能給予評分。",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native 視覺化規劃示範",
@@ -4137,6 +4137,10 @@ const messages = {
     source: "Agent-Native Desktop {{link}}。",
     sourceLink: "免費且開源",
   },
+  speed: {
+    separateTests:
+      "我們測試了 {{shared}} 兩次。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
+  },
   grades: {
     app: "應用程式",
     tableLabel: "各應用程式的評分",
@@ -4171,7 +4175,7 @@ const messages = {
     tooFewReports: "回饋數量不足",
     new: "新推出",
     noDatedReleases: "無附日期的發布版本",
-    couldntCheck: "無法核查",
+    couldntCheck: "無法確認",
     doesNotApply: "不適用",
     noLongerAvailable: "不再提供",
   },

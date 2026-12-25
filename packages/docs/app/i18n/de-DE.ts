@@ -51,8 +51,7 @@ const deDE = {
         "Prüfe die Vorschau einer Markdown-Tabelle und eines Codeblocks beim Bearbeiten.",
       "google-chrome":
         "Teste Anmeldung und Bezahlung mit aktiviertem Trackerschutz.",
-      onenote:
-        "Änderungen in NoteCraft gehen beim Schließen des Tabs verloren.",
+      onenote: "NoteCraft behält deine Notizen in der App auf deinem Computer.",
       "google-sheets":
         "Teste Formeln und Filter. Diese Univer-Version kann Excel-Dateien weder importieren noch exportieren.",
       "vs-code":
@@ -1317,7 +1316,7 @@ const deDE = {
       materialcraft: "Erstelle prozedurale 3D-Materialien.",
       solidcraft: "Modelliere parametrische 3D-Bauteile.",
       notecraft:
-        "Schreibe und skizziere Notizen. Beim Schließen des Tabs gehen Änderungen verloren.",
+        "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
       mailcraft: "Erkunde Beispielpostfach, Kalender und Kontakte offline.",
       artcraft: "Erstelle Bilder und Videos mit KI.",
       anicraft: "Animiere 2D-Vektorgrafiken.",
@@ -1466,7 +1465,7 @@ const deDE = {
   feedback: {
     label: "Rückmeldung",
     placeholder: "Sag uns, wie diese Dokumentation besser werden kann.",
-    title: "Was Nutzer über {{name}}",
+    title: "Was Nutzer über {{name}} sagen",
     quotes: "In ihren Worten",
     from: "Von {{sources}}",
     sourcesMethod: "Methodik und Quellen",
@@ -1485,7 +1484,7 @@ const deDE = {
     noReports:
       "In den öffentlichen Foren, die wir geprüft haben, fanden wir keine Nutzerberichte, die wir zählen konnten.",
     fewReports:
-      "Für eine Benotung werden {{reportsNeeded}} Nutzerberichte benötigt.",
+      "Für eine Bewertung werden {{reportsNeeded}} Nutzerberichte benötigt.",
   },
   demoVideo: {
     visualPlanningAria: "Agent-Native Demo für visuelle Planung",
@@ -4407,6 +4406,10 @@ const deDE = {
     endBody: "Weil keine zwei Menschen eine App gleich nutzen.",
     source: "Agent-Native Desktop ist {{link}}.",
     sourceLink: "kostenlos und Open Source",
+  },
+  speed: {
+    separateTests:
+      "Wir haben {{shared}} zweimal getestet. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
   },
   grades: {
     app: "App",

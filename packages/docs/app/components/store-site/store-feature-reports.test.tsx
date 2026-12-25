@@ -103,6 +103,17 @@ it("links the Miro report to Tidy diagram", () => {
     view.getByRole("link", { name: /Tidy diagram/ }).getAttribute("href"),
   ).toBe("/apps/mods/excalidraw-tidy-diagram/");
 });
+it.each([
+  ["figma", "Agent-Native Design", "/apps/store/design/"],
+  ["figma", "FigCraft", "/apps/reviews/figcraft/"],
+  ["photoshop", "Compositor", "/apps/reviews/compositor/"],
+])("links the %s table's %s column to its page", (slug, name, href) => {
+  const guide = alternatives.find((x) => x.slug === slug);
+  ok(guide);
+  const view = render(<FeatureReport slug={slug} guide={guide} />);
+  const heading = view.getByRole("columnheader", { name });
+  expect(within(heading).getByRole("link").getAttribute("href")).toBe(href);
+});
 it.each(["figma", "photoshop"])(
   "opens every %s note and collapses one without losing the others",
   (slug) => {

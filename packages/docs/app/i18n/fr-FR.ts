@@ -54,7 +54,7 @@ const frFR = {
       "google-chrome":
         "Testez la connexion et le paiement avec le blocage des traqueurs activé.",
       onenote:
-        "Les modifications de NoteCraft disparaissent à la fermeture de l’onglet.",
+        "NoteCraft garde vos notes dans l’application, sur votre ordinateur.",
       "google-sheets":
         "Recréez une feuille avec formules et filtres. Cette version d’Univer ne lit ni n’exporte les fichiers Excel.",
       "vs-code":
@@ -1248,7 +1248,7 @@ const frFR = {
       "Avec le framework Agent-Native, utilisateurs et agents partagent outils et données pour personnaliser l’application ensemble.",
     download: "Télécharger pour macOS",
     apps: "Applications",
-    reviews: "Critiques",
+    reviews: "Tests",
     intro:
       "Découvrez des applications gratuites et open source dont vous pouvez personnaliser chaque partie.",
     search: "Rechercher une application",
@@ -1323,7 +1323,7 @@ const frFR = {
       materialcraft: "Créez des matériaux procéduraux en 3D.",
       solidcraft: "Modélisez des pièces 3D paramétriques.",
       notecraft:
-        "Écrivez et dessinez vos notes. Fermer l’onglet efface les modifications.",
+        "Écrivez et dessinez vos notes. Vos pages restent dans l’application.",
       mailcraft:
         "Explorez hors ligne une messagerie, des agendas et des contacts de démonstration.",
       artcraft: "Créez des images et des vidéos par IA.",
@@ -1480,19 +1480,19 @@ const frFR = {
     label: "Donner mon avis",
     placeholder: "Dites-nous comment améliorer cette documentation.",
     title: "Ce que l’on dit de {{name}}",
-    quotes: "Dans leurs mots",
+    quotes: "Avec leurs mots",
     from: "Sources : {{sources}}",
     sourcesMethod: "Méthodologie et sources",
-    evidence: "Lire les rapports",
+    evidence: "Lire les avis",
     barPositive: "positif",
     barMixed: "mitigé",
     barNegative: "négatif",
     love: "Ce que les utilisateurs adorent",
     miss: "Ce que les utilisateurs regrettent",
     countedOne:
-      "Nous avons pris en compte l’avis d’une personne. Une note nécessite {{reportsNeeded}}.",
+      "Nous avons pris en compte l’avis d’une personne. Une note nécessite {{reportsNeeded}} avis.",
     countedMany:
-      "Nous avons pris en compte les avis de {{count}} personnes. Une note nécessite {{reportsNeeded}}.",
+      "Nous avons pris en compte les avis de {{count}} personnes. Une note nécessite {{reportsNeeded}} avis.",
     reportsCount: "{{total}} avis",
     reportsCountOne: "{{total}} avis",
     noReports:
@@ -4429,6 +4429,10 @@ const frFR = {
     source: "Agent-Native Desktop est {{link}}.",
     sourceLink: "gratuit et open source",
   },
+  speed: {
+    separateTests:
+      "Nous avons testé {{shared}} deux fois. Sa note vient du test avec {{other}}. La note pour {{extra}} vient d'un test distinct contre {{shared}}.",
+  },
   grades: {
     app: "Application",
     tableLabel: "Notes pour chaque application",
@@ -4443,9 +4447,9 @@ const frFR = {
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",
-    setsTheStandard: "Définit la norme",
+    setsTheStandard: "Fait référence",
     borderline: "limite",
-    roundOmitted: "avec une manche omise",
+    roundOmitted: "avec une série exclue",
     rangeTo: "à",
   },
   col: {
@@ -4460,7 +4464,7 @@ const frFR = {
     notTested: "Non testé",
     notGraded: "Non noté",
     cantTestYet: "Test impossible pour l’instant",
-    tooFewReports: "Trop peu de rapports",
+    tooFewReports: "Trop peu d’avis",
     new: "Nouveau",
     noDatedReleases: "Aucune version datée",
     couldntCheck: "Vérification impossible",
@@ -4487,8 +4491,8 @@ const frFR = {
     heading: "Combien ça coûte ?",
   },
   features: {
-    showAllFeatures: "Afficher toutes les {{count}} fonctionnalités",
-    showAllTasks: "Afficher toutes les {{count}} tâches",
+    showAllFeatures: "Afficher les {{count}} fonctionnalités",
+    showAllTasks: "Afficher les {{count}} tâches",
     heading: "Comparatif des fonctionnalités",
     feature: "Fonctionnalité",
     supported: "Pris en charge",

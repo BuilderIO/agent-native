@@ -44,7 +44,7 @@ const hiIN = {
       pitch: "React में एक इंटरैक्टिव स्लाइड बनाकर प्रस्तुति वाली स्क्रीन पर देखें।",
       typora: "Markdown तालिका और कोड ब्लॉक बदलते समय पूर्वावलोकन जाँचें।",
       "google-chrome": "ट्रैकर ब्लॉक करके लॉगिन और चेकआउट जाँचें।",
-      onenote: "टैब बंद करते ही NoteCraft के बदलाव मिट जाते हैं।",
+      onenote: "NoteCraft आपके नोट्स आपके कंप्यूटर पर ऐप के अंदर रखता है।",
       "google-sheets":
         "सूत्र और फ़िल्टर जाँचें। Univer के इस संस्करण में Excel आयात या निर्यात नहीं है।",
       "vs-code":
@@ -1260,7 +1260,7 @@ const hiIN = {
       texturecraft: "3D मॉडल पर टेक्सचर बनाएँ।",
       materialcraft: "प्रक्रियात्मक 3D सामग्री बनाएँ।",
       solidcraft: "पैरामीटर से 3D पुर्ज़े बनाएँ।",
-      notecraft: "नोट्स लिखें और स्केच बनाएँ। टैब बंद करने पर बदलाव मिट जाते हैं।",
+      notecraft: "नोट्स लिखें और स्केच बनाएँ। आपके पेज ऐप के अंदर रहते हैं।",
       mailcraft: "नमूना ईमेल, कैलेंडर और संपर्क ऑफ़लाइन देखें।",
       artcraft: "AI से चित्र और वीडियो बनाएँ।",
       anicraft: "2D वेक्टर एनिमेट करें।",
@@ -1393,13 +1393,13 @@ const hiIN = {
   feedback: {
     label: "फ़ीडबैक",
     placeholder: "बताएं कि ये दस्तावेज़ और बेहतर कैसे हो सकते हैं।",
-    title: "{{name}} के बारे में लोगों का कहना है",
+    title: "{{name}} के बारे में लोग क्या कहते हैं",
     quotes: "उनके शब्दों में",
     from: "स्रोत: {{sources}}",
     sourcesMethod: "विधि और स्रोत",
     evidence: "रिपोर्ट पढ़ें",
     love: "उपयोगकर्ताओं को पसंद है",
-    miss: "उपयोगकर्ताओं को किसकी कमी है",
+    miss: "उपयोगकर्ताओं को कमी खलती है",
     barPositive: "सकारात्मक",
     barMixed: "मिश्रित",
     barNegative: "नकारात्मक",
@@ -1410,7 +1410,7 @@ const hiIN = {
     reportsCount: "{{total}} रिपोर्टें",
     reportsCountOne: "{{total}} रिपोर्ट",
     noReports:
-      "हमने जो सार्वजनिक फ़ोरम देखे, उनमें हमें गिनने लायक कोई यूज़र रिपोर्ट नहीं मिली।",
+      "हमने जो सार्वजनिक फ़ोरम देखे, उनमें हमें गिनने लायक कोई उपयोगकर्ता रिपोर्ट नहीं मिली।",
     fewReports: "ग्रेड के लिए {{reportsNeeded}} रिपोर्टें चाहिए।",
   },
   demoVideo: {
@@ -4277,6 +4277,10 @@ const hiIN = {
     source: "Agent-Native Desktop {{link}} है।",
     sourceLink: "मुफ़्त और ओपन सोर्स",
   },
+  speed: {
+    separateTests:
+      "हमने {{shared}} का दो बार परीक्षण किया। इसका ग्रेड {{other}} के साथ हुए परीक्षण से आता है। {{extra}} का ग्रेड {{shared}} के विरुद्ध एक अलग परीक्षण से आता है।",
+  },
   grades: {
     app: "ऐप",
     tableLabel: "प्रत्येक ऐप के ग्रेड",
@@ -4292,7 +4296,7 @@ const hiIN = {
     noLongerAvailable: "अब उपलब्ध नहीं",
     doesNotApply: "लागू नहीं होता",
     setsTheStandard: "मानक तय करता है",
-    borderline: "सीमावर्ती",
+    borderline: "सीमा पर",
     roundOmitted: "एक राउंड छोड़कर",
     rangeTo: "से",
   },
@@ -4302,7 +4306,7 @@ const hiIN = {
     compatibility: "संगतता",
     performance: "प्रदर्शन",
     userFeedback: "उपयोगकर्ता प्रतिक्रिया",
-    development: "विकास",
+    development: "डेवलपमेंट",
   },
   status: {
     notTested: "परीक्षण नहीं किया गया",
@@ -4323,16 +4327,16 @@ const hiIN = {
     performance: "प्रदर्शन",
     prices: "मूल्य",
     reports: "उपयोगकर्ता प्रतिक्रिया",
-    development: "विकास",
+    development: "डेवलपमेंट",
     customization: "अनुकूलन",
     editorMods: "मॉड",
     mods: "मॉड",
-    recommendation: "क्या हम बदलेंगे?",
+    recommendation: "क्या हम स्विच करेंगे?",
     questions: "अक्सर पूछे जाने वाले प्रश्न",
     scoring: "हम कैसे ग्रेड देते हैं",
   },
   prices: {
-    heading: "इसकी लागत क्या है?",
+    heading: "इसकी कीमत क्या है?",
   },
   features: {
     showAllFeatures: "सभी {{count}} सुविधाएँ दिखाएँ",

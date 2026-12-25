@@ -18,6 +18,7 @@ import {
   alternativesPath,
 } from "../components/store-site/store-alternatives-data";
 import { comparisonPage } from "../components/store-site/store-comparison";
+import { separateTests } from "../components/store-site/store-fieldwork";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
@@ -54,6 +55,12 @@ export async function loader({
     originalScores: report?.originalScores,
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
+    separateTests: report?.fieldwork?.trial
+      ? separateTests(
+          report.fieldwork.trial,
+          report.fieldwork.additionalTrials ?? [],
+        )
+      : null,
   };
 }
 

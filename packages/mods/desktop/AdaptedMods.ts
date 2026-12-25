@@ -4,6 +4,12 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
+import {
+  changesBetween,
+  doesOnly,
+  unclearPlace,
+  type FileChange,
+} from "./place.ts";
 import { sourceModKey, type SourceModPackage } from "./SourceModPackage.ts";
 import { patchMismatch, type ReviewedChange } from "./transaction.ts";
 // Never substitute model output for a catalog payload in the trust check. A receipt
@@ -17,6 +23,8 @@ export interface AdaptedMod {
   standalone?: string;
   version?: string;
   members?: AdaptedMod[];
+  /** What taking it out changes, when it isn't in the source the way it was published. */
+  removal?: FileChange[];
 }
 export async function readAdapted(dir?: string): Promise<AdaptedMod[]> {
   if (!dir) return [];
@@ -217,6 +225,8 @@ export function createModComposer<App extends string>({
     modId: string;
     message: string;
     cause: unknown;
+    /** The place isn't certain. An agent must not retry this on its own. */
+    unclearPlace?: boolean;
   }) => Error;
   extractPatchFiles: (app: App, patch: string) => readonly string[] | undefined;
 }) {
@@ -254,6 +264,54 @@ export function createModComposer<App extends string>({
         if (!delta) throw reviewedBlock("no-change");
         if (updating && /^deleted file mode /m.test(delta))
           throw reviewedBlock("deletion-prevented");
+        if (removing || updating) {
+          const publishedOf = (mod: AdaptedMod) => mod.standalone ?? mod.patch;
+          // The original with these mods, added the way an install adds them.
+          const published = async (patches: string[]) => {
+            let tree: string | undefined = base;
+            for (const patch of patches)
+              tree &&= await onBase(repo, base, tree, patch).catch(
+                patchMismatch,
+              );
+            return tree;
+          };
+          const only = async (
+            from: string,
+            to: string,
+            present: string[],
+            target: string[],
+          ) => {
+            const [one, two] = [
+              await published(present),
+              await published(target),
+            ];
+            if (!one || !two) return false;
+            const changes = await changesBetween(repo, one, two);
+            return doesOnly(repo, from, to, changes, one);
+          };
+          const certain = async () => {
+            const others = mods.filter((mod) => mod !== old).map(publishedOf);
+            const all = old ? mods.map(publishedOf) : [...others, item.patch];
+            // An agent's update was made for exactly this source. Only its receipt
+            // depends on where the old version was.
+            const whole = updating && !addition;
+            if (whole && (await only(before, after, all, [...others, source])))
+              return true;
+            const out =
+              (old?.removal &&
+                (await doesOnly(repo, before, without, old.removal))) ||
+              (await only(before, without, all, others));
+            if (!out || !whole) return out;
+            return only(without, after, others, [...others, source]);
+          };
+          if (!(await certain()))
+            throw conflict({
+              modId: id,
+              message: unclearPlace(name, removing ? "remove" : "update"),
+              cause: undefined,
+              unclearPlace: true,
+            });
+        }
         for (const [index, mod] of mods.entries()) {
           if (
             mod === old ||
@@ -292,7 +350,12 @@ export function createModComposer<App extends string>({
         if (!removing) {
           const patch =
             without === before ? delta : await repo.patch(without, after);
-          if (addition?.members) mods.push(...addition.members);
+          if (addition?.members)
+            for (const mod of addition.members) {
+              const absent = await applyTo(repo, after, mod.patch, true);
+              const removal = await changesBetween(repo, after, absent);
+              mods.push({ ...mod, removal });
+            }
           else
             mods.push({
               id,
@@ -300,7 +363,12 @@ export function createModComposer<App extends string>({
               ...(addition?.draftPatch
                 ? { draftPatch: addition.draftPatch }
                 : {}),
-              ...(patch !== source ? { standalone: source } : {}),
+              ...(patch !== source
+                ? {
+                    standalone: source,
+                    removal: await changesBetween(repo, after, without),
+                  }
+                : {}),
               version: NodeCrypto.hash("sha256", source),
             });
         }
@@ -324,6 +392,7 @@ export function createModComposer<App extends string>({
       mods,
       change: {
         ...change,
+        exact: true,
         operation:
           change.operation === "update"
             ? ("install" as const)

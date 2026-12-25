@@ -128,6 +128,16 @@ export const googlePhotosAlternatives: AlternativesGuide = {
             href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
           },
         },
+        {
+          src: "/store-preview/guides/google-photos/album-ente.webp",
+          width: 1920,
+          height: 1200,
+          alt: "An open album in Ente Photos in a web browser, with five photos of a fox, an owl, an old bus and two nebulas",
+          credit: {
+            text: "Eagle owl: indygnome, CC BY 2.0. Bug Nebula: ESA/NASA and Albert Zijlstra, CC BY 4.0. Omega Nebula: ESA, NASA and J. Hester (Arizona State University), CC BY 4.0. Other photos: CC0",
+            href: "https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg",
+          },
+        },
       ],
       review: {
         intro:

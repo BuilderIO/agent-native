@@ -47,7 +47,7 @@ const koKR = {
       typora: "마크다운 표와 코드 블록을 편집하면서 미리보기를 확인하세요.",
       "google-chrome":
         "추적기 차단을 켠 상태에서 로그인과 결제 화면을 확인하세요.",
-      onenote: "NoteCraft에서 편집한 내용은 탭을 닫으면 사라집니다.",
+      onenote: "NoteCraft는 노트를 컴퓨터의 앱 안에 보관합니다.",
       "google-sheets":
         "수식과 필터를 시험하세요. 이 버전의 Univer는 Excel 파일을 가져오거나 내보낼 수 없습니다.",
       "vs-code":
@@ -1284,8 +1284,7 @@ const koKR = {
       texturecraft: "3D 모델에 텍스처 그리기.",
       materialcraft: "절차적 3D 재질 제작.",
       solidcraft: "파라메트릭 3D 부품 설계.",
-      notecraft:
-        "노트를 쓰고 스케치하세요. 탭을 닫으면 변경 사항이 사라집니다.",
+      notecraft: "노트를 쓰고 스케치하세요. 페이지는 앱 안에 남습니다.",
       mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
       artcraft: "AI로 이미지와 동영상 생성.",
       anicraft: "2D 벡터 애니메이션 제작.",
@@ -1417,13 +1416,13 @@ const koKR = {
     label: "피드백",
     placeholder: "이 문서를 더 좋게 만들 방법을 알려주세요.",
     barPositive: "긍정적",
-    barMixed: "혼합",
+    barMixed: "복합적",
     barNegative: "부정적",
     title: "{{name}}에 대해 사용자가 말하는 것",
     quotes: "사용자들의 말",
     from: "출처: {{sources}}",
     sourcesMethod: "방법론 및 출처",
-    evidence: "보고서 읽기",
+    evidence: "후기 읽기",
     love: "사용자가 좋아하는 점",
     miss: "사용자가 아쉬워하는 점",
     countedOne:
@@ -4304,6 +4303,10 @@ const koKR = {
     source: "Agent-Native Desktop은 {{link}}입니다.",
     sourceLink: "무료 오픈 소스",
   },
+  speed: {
+    separateTests:
+      "{{shared}}에 대한 테스트를 두 번 진행했습니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
+  },
   grades: {
     app: "앱",
     tableLabel: "앱별 등급",
@@ -4335,7 +4338,7 @@ const koKR = {
     notTested: "테스트하지 않음",
     notGraded: "등급 없음",
     cantTestYet: "아직 테스트할 수 없음",
-    tooFewReports: "보고서가 너무 적음",
+    tooFewReports: "후기가 너무 적음",
     new: "신규",
     noDatedReleases: "날짜가 있는 릴리스 없음",
     couldntCheck: "확인할 수 없음",
@@ -4352,9 +4355,9 @@ const koKR = {
     reports: "사용자 피드백",
     development: "개발",
     customization: "맞춤화",
-    editorMods: "Mods",
-    mods: "Mods",
-    recommendation: "전환할까요?",
+    editorMods: "모드",
+    mods: "모드",
+    recommendation: "우리라면 전환할까요?",
     questions: "자주 묻는 질문",
     scoring: "등급 산정 방식",
   },
