@@ -25,6 +25,10 @@ type TextOp = { insert: string; attrs: Attrs };
 const MAX_GRANULAR_TEXT_CHARS = 10_000;
 const MAX_ALIGN_CELLS = 40_000;
 
+let totalOversizedTextFallbacks = 0;
+
+type PatchStats = { oversizedTextFallbacks: number };
+
 function cleanAttrs(raw: unknown): Attrs {
   const out: Attrs = {};
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return out;
@@ -135,7 +139,11 @@ function makeDmp(): DiffMatchPatch {
   return dmp;
 }
 
-function patchYText(liveText: Y.XmlText, targetText: Y.XmlText): void {
+function patchYText(
+  liveText: Y.XmlText,
+  targetText: Y.XmlText,
+  stats: PatchStats,
+): void {
   const oldOps = parseDelta(liveText);
   const newOps = parseDelta(targetText);
   if (!oldOps || !newOps) return;
@@ -143,7 +151,10 @@ function patchYText(liveText: Y.XmlText, targetText: Y.XmlText): void {
 
   const oldStr = oldOps.map((o) => o.insert).join("");
   const newStr = newOps.map((o) => o.insert).join("");
-  if (oldStr.length + newStr.length > MAX_GRANULAR_TEXT_CHARS) return;
+  if (oldStr.length + newStr.length > MAX_GRANULAR_TEXT_CHARS) {
+    stats.oversizedTextFallbacks += 1;
+    return;
+  }
 
   const diffs = keepSurrogatePairsWhole(makeDmp().diff_main(oldStr, newStr));
   let pos = 0;
@@ -349,6 +360,7 @@ function alignGapIndices(
 function patchAlignedChildren(
   liveParent: Y.XmlFragment | Y.XmlElement,
   targetParent: Y.XmlFragment | Y.XmlElement,
+  stats: PatchStats,
 ): void {
   const liveKids = liveParent.toArray();
   const targetKids = targetParent.toArray();
@@ -461,12 +473,12 @@ function patchAlignedChildren(
     const lChild = liveKids[li];
     const tChild = targetKids[ti];
     if (lChild instanceof Y.XmlText && tChild instanceof Y.XmlText) {
-      patchYText(lChild, tChild);
+      patchYText(lChild, tChild, stats);
     } else if (
       lChild instanceof Y.XmlElement &&
       tChild instanceof Y.XmlElement
     ) {
-      patchAlignedChildren(lChild, tChild);
+      patchAlignedChildren(lChild, tChild, stats);
     }
   }
 
@@ -501,18 +513,31 @@ export function patchYFragment(
   doc: Y.Doc,
   liveContainer: Y.XmlFragment | Y.XmlElement,
   targetNode: PMNode,
-): void {
+): PatchStats {
+  const stats: PatchStats = { oversizedTextFallbacks: 0 };
   const scratch = new Y.Doc();
   try {
     const targetFragment = scratch.getXmlFragment("target");
     prosemirrorToYXmlFragment(targetNode, targetFragment);
     doc.transact(() => {
-      patchAlignedChildren(liveContainer, targetFragment);
+      patchAlignedChildren(liveContainer, targetFragment, stats);
       updateYFragment(doc, liveContainer, targetNode, {
         mapping: new Map(),
         isOMark: new Map(),
       });
     });
+    if (stats.oversizedTextFallbacks > 0) {
+      totalOversizedTextFallbacks += stats.oversizedTextFallbacks;
+      console.info(
+        `[content.live-body-writer] ${JSON.stringify({
+          event: "patch_y_fragment_oversized_fallback",
+          oversizedBlocks: stats.oversizedTextFallbacks,
+          totalOversizedFallbacks: totalOversizedTextFallbacks,
+          maxCombinedChars: MAX_GRANULAR_TEXT_CHARS,
+        })}`,
+      );
+    }
+    return stats;
   } finally {
     scratch.destroy();
   }

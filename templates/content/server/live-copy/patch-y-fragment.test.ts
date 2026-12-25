@@ -423,64 +423,79 @@ describe("patchYFragment and live-copy granular edits", () => {
     expect(anchor).toContain("bold and italic and code and Builder");
     expect(anchor).toContain("1 keep 2");
 
-    const mentionDoc = new Y.Doc();
-    const frag = mentionDoc.getXmlFragment(LIVE_BODY_FIELD);
-    const mentionBefore = schema.nodeFromJSON({
-      type: "doc",
-      content: [
-        {
-          type: "paragraph",
-          content: [
-            { type: "text", text: "left1 keepL " },
-            {
-              type: "contentReference",
-              attrs: {
-                kind: "page",
-                documentId: "doc-1",
-                label: "Spec",
-                href: "/page/doc-1",
-              },
-            },
-            { type: "text", text: " keepR right1" },
-          ],
-        },
-      ],
-    });
-    const { meta } = initProseMirrorDoc(frag, schema);
-    updateYFragment(mentionDoc, frag, mentionBefore, meta);
-    const paraBefore = frag.get(0) as Y.XmlElement;
-    const mentionElBefore = paraBefore.get(1);
+    // Real inline mentions (`notionInlineAtom`: <mention-page>, <mention-user>)
+    // and real block-level `<ContentReference ... />` survive BEFORE patch,
+    // AFTER plain updateYFragment, and AFTER patchYFragment (including via rebase-body).
+    const mentionSource = [
+      'left1 keepL <mention-page url="https://www.notion.so/abc">A Page</mention-page> keepR right1',
+      'Cc <mention-user url="user://dana@example.com">Dana</mention-user> tail1',
+      '<ContentReference sourcePath="docs/example.md" title="Example" />',
+      "Closing line1",
+    ].join("\n");
+    const mentionTarget = [
+      'LEFT2 keepL <mention-page url="https://www.notion.so/abc">A Page</mention-page> keepR RIGHT2',
+      'Cc <mention-user url="user://dana@example.com">Dana</mention-user> tail2',
+      '<ContentReference sourcePath="docs/example.md" title="Example" />',
+      "Closing line2",
+    ].join("\n");
 
-    const mentionAfter = schema.nodeFromJSON({
-      type: "doc",
-      content: [
-        {
-          type: "paragraph",
-          content: [
-            { type: "text", text: "LEFT2 keepL " },
-            {
-              type: "contentReference",
-              attrs: {
-                kind: "page",
-                documentId: "doc-1",
-                label: "Spec",
-                href: "/page/doc-1",
-              },
-            },
-            { type: "text", text: " keepR RIGHT2" },
-          ],
-        },
-      ],
+    const runMentionCase = (usePatch: boolean) => {
+      const mDoc = new Y.Doc();
+      const mFrag = mDoc.getXmlFragment(LIVE_BODY_FIELD);
+      const beforeNode = schema.nodeFromJSON(nfmToDoc(mentionSource));
+      beforeNode.check();
+      const { meta } = initProseMirrorDoc(mFrag, schema);
+      updateYFragment(mDoc, mFrag, beforeNode, meta);
+      const beforeMd = docMarkdown(mDoc);
+      const beforeRoot = yXmlFragmentToProseMirrorRootNode(mFrag, schema);
+      expect(beforeRoot.childCount).toBe(4);
+      const contentRefBefore = mFrag.get(2);
+
+      const afterNode = schema.nodeFromJSON(nfmToDoc(mentionTarget));
+      afterNode.check();
+      if (usePatch) {
+        patchYFragment(mDoc, mFrag, afterNode);
+      } else {
+        const { meta: m2 } = initProseMirrorDoc(mFrag, schema);
+        updateYFragment(mDoc, mFrag, afterNode, m2);
+      }
+      const afterMd = docMarkdown(mDoc);
+      const afterRoot = yXmlFragmentToProseMirrorRootNode(mFrag, schema);
+      const keptRefIdentity = mFrag.get(2) === contentRefBefore;
+      mDoc.destroy();
+      return {
+        beforeMd,
+        afterMd,
+        childCount: afterRoot.childCount,
+        p0Text: afterRoot.child(0).textContent,
+        keptRefIdentity,
+      };
+    };
+
+    const plainMention = runMentionCase(false);
+    const patchedMention = runMentionCase(true);
+    expect(patchedMention.beforeMd).toBe(canonicalizeNfm(mentionSource));
+    expect(patchedMention.afterMd).toBe(canonicalizeNfm(mentionTarget));
+    expect(patchedMention.afterMd).toBe(plainMention.afterMd);
+    expect(patchedMention.childCount).toBe(4);
+    expect(patchedMention.p0Text).toBe("LEFT2 keepL  keepR RIGHT2");
+    expect(patchedMention.keptRefIdentity).toBe(true);
+
+    // Also verify rebase-body preserves real mentions end-to-end.
+    const mSeed = await runTask("liveCopy.seed", {
+      state: null,
+      source: mentionSource,
     });
-    patchYFragment(mentionDoc, frag, mentionAfter);
-    const paraAfter = frag.get(0) as Y.XmlElement;
-    expect(paraAfter.get(1)).toBe(mentionElBefore);
-    expect(
-      yXmlFragmentToProseMirrorRootNode(frag, schema).child(0).textContent,
-    ).toBe("LEFT2 keepL  keepR RIGHT2");
+    expect(mSeed.kind).toBe("changed");
+    const mEdit = await runTask("liveCopy.edit", {
+      state: must(mSeed.state, "mSeed.state"),
+      edit: "rebase-body",
+      input: { base: mentionSource, candidate: mentionTarget },
+    });
+    expect(mEdit.kind).toBe("changed");
+    expect(mEdit.text).toBe(canonicalizeNfm(mentionTarget));
 
     doc.destroy();
-    mentionDoc.destroy();
   });
 
   it("falls back via updateYFragment for an oversized or type-changed block only, leaving sibling blocks patched granularly and untouched", () => {
@@ -512,7 +527,8 @@ describe("patchYFragment and live-copy granular edits", () => {
         `aone AGENTx btwo AGENTy dtwo\nUntouched middle block\n${huge} tailNew\nConverted paragraph`,
       ),
     );
-    patchYFragment(doc, frag, target);
+    const patchStats = patchYFragment(doc, frag, target);
+    expect(patchStats.oversizedTextFallbacks).toBe(1);
     const serverUpdate = Y.encodeStateAsUpdate(doc, sv);
 
     // Untouched block 1 kept exact Y.XmlElement identity; oversized block 2 and

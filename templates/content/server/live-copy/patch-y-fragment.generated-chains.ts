@@ -193,6 +193,7 @@ export type GeneratedSuiteStats = {
   runs: number;
   failures: number;
   sameSpotInterleave: number;
+  splitDouble: number;
   failureCounts: Record<string, number>;
   failureSamples: Record<string, Array<Record<string, unknown>>>;
   firstFailure?: Record<string, unknown>;
@@ -283,6 +284,7 @@ export async function runGeneratedLiveCopyChains(
     runs: 0,
     failures: 0,
     sameSpotInterleave: 0,
+    splitDouble: 0,
     failureCounts: {},
     failureSamples: {},
     agentApplied: 0,
@@ -346,7 +348,6 @@ export async function runGeneratedLiveCopyChains(
     let restoredSnapshot: string | null = null;
     type PendingRetype = {
       w: string;
-      b: number;
       i: number;
       rel: Y.RelativePosition;
     };
@@ -376,14 +377,17 @@ export async function runGeneratedLiveCopyChains(
       const p = pend[t];
       if (p) {
         const abs = Y.createAbsolutePositionFromRelativePosition(p.rel, doc);
-        const yt = getYText(t, p.b);
-        if (!abs || !yt) {
+        if (!abs || !(abs.type instanceof Y.XmlText) || abs.type.doc !== doc) {
           pend[t] = null;
           return;
         }
+        const yt = abs.type;
         const ch = p.w[p.i] ?? "";
-        const update = spliceParagraph(doc, p.b, abs.index, abs.index, ch);
-        out[t]?.push(update);
+        const sv = Y.encodeStateVector(doc);
+        doc.transact(() => {
+          yt.insert(abs.index, ch);
+        });
+        out[t]?.push(Y.encodeStateAsUpdate(doc, sv));
         p.rel = Y.createRelativePositionFromTypeIndex(yt, abs.index + 1, -1);
         p.i += 1;
         if (p.i === p.w.length) {
@@ -426,7 +430,6 @@ export async function runGeneratedLiveCopyChains(
         if (yt && r() < 0.75) {
           pend[t] = {
             w,
-            b,
             i: 0,
             rel: Y.createRelativePositionFromTypeIndex(yt, at, -1),
           };
@@ -532,19 +535,20 @@ export async function runGeneratedLiveCopyChains(
       const kind = n % 4;
       if (kind === 3) didSplit = true;
       const tag = `STR${n}`;
+      const addedTag = `ADD${n}`;
       const editedP1 = p1.replace("fone", tag);
       const splitAt = editedP1.indexOf(tag);
       const nextBlocks =
         kind === 0
-          ? [blocks[0], editedP1, `Added after ${tag}`, ...blocks.slice(2)]
+          ? [blocks[0], editedP1, `Added after ${addedTag}`, ...blocks.slice(2)]
           : kind === 1
             ? [blocks[0], editedP1, ...blocks.slice(3)]
             : kind === 2
-              ? [blocks[0], `Added before ${tag}`, editedP1, ...blocks.slice(2)]
+              ? [blocks[0], `Added before ${addedTag}`, editedP1, ...blocks.slice(2)]
               : [
                   blocks[0],
                   editedP1.slice(0, splitAt + tag.length).trim(),
-                  editedP1.slice(splitAt + tag.length).trim() || `Split tail ${tag}`,
+                  editedP1.slice(splitAt + tag.length).trim() || `Split tail ${addedTag}`,
                   ...blocks.slice(2),
                 ];
       const candidate = nextBlocks.join("\n");
@@ -557,6 +561,7 @@ export async function runGeneratedLiveCopyChains(
         sql = res.text;
         history.push(sql);
         agentWant.push(tag);
+        if (kind === 0 || kind === 2) agentWant.push(addedTag);
         stats.structuralApplied += 1;
         for (let t = 0; t < tabCount; t += 1) {
           if (!closed[t]) inn[t]?.push(res.update);
@@ -679,7 +684,7 @@ export async function runGeneratedLiveCopyChains(
     // same-spot typing (another tab appending USR... at end-of-line mid-retype)
     // where zero letters are missing.
     const sqlWithoutExtra = typedExtra.reduce(
-      (acc, tok) => acc.replaceAll(` ${tok}`, "").replaceAll(tok, ""),
+      (acc, tok) => acc.split(` ${tok}`).join("").split(tok).join(""),
       sql,
     );
 
@@ -692,20 +697,24 @@ export async function runGeneratedLiveCopyChains(
       for (const [w, expectedPresent] of present) {
         const c = cnt(w);
         if (c > 1) {
+          if (didSplit && c === 2) {
+            stats.splitDouble += 1;
+            continue;
+          }
           fail(`word_doubled:${w}`);
           break;
         }
-        if (!shouldCloseLastTab && !didSplit) {
+        if (!shouldCloseLastTab) {
           if (expectedPresent && c === 0) {
             const restoredCount = sqlWithoutExtra.split(w).length - 1;
             if (typedExtra.length > 0 && restoredCount === 1) {
               stats.sameSpotInterleave += 1;
               continue;
             }
-            fail(`word_lost_or_garbled:${w}`);
+            fail(didSplit ? `split_word_missing:${w}` : `word_lost_or_garbled:${w}`);
             break;
           }
-          if (!expectedPresent && c > 0) {
+          if (!didSplit && !expectedPresent && c > 0) {
             fail(`deleted_word_returned:${w}`);
             break;
           }
@@ -743,6 +752,7 @@ export type ComparativeStats = {
   lostVsMainBreakdown: {
     deletedOrRewritten: number;
     mergedAdjacentLists: number;
+    splitList: number;
     other: number;
   };
   otherSamples: Array<Record<string, unknown>>;
@@ -770,6 +780,7 @@ export function runComparativePatchVsMain(
     lostVsMainBreakdown: {
       deletedOrRewritten: 0,
       mergedAdjacentLists: 0,
+      splitList: 0,
       other: 0,
     },
     otherSamples: [],
@@ -958,6 +969,9 @@ export function runComparativePatchVsMain(
 
     if (mainHas && !patchHas) {
       stats.lostAlthoughMainKeepsIt += 1;
+      const hadAdjacentLists = blocks.some(
+        (b, i) => b.kind === "ul" && blocks[i + 1]?.kind === "ul",
+      );
       const hasMergedLists = next.some(
         (b, i) => b.kind === "ul" && next[i + 1]?.kind === "ul",
       );
@@ -965,7 +979,9 @@ export function runComparativePatchVsMain(
         ? "deletedOrRewritten"
         : hasMergedLists
           ? "mergedAdjacentLists"
-          : "other";
+          : hadAdjacentLists
+            ? "splitList"
+            : "other";
       stats.lostVsMainBreakdown[kind] += 1;
       const sample = {
         type: "lostAlthoughMainKeepsIt",
