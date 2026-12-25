@@ -214,20 +214,20 @@ const ptBR = {
       "figcraft-swatch-pinning": {
         task: "Deixe as cores da sua marca a um clique",
         workflow:
-          "Selecione uma camada e abra o seletor de cor de Fill. Clique com o botão direito em uma amostra e escolha Pin swatch. As amostras fixadas vão para o início e ganham um contorno, como a cinza do clipe. Clique em qualquer amostra para aplicá-la. Para soltar uma, clique nela com o botão direito e escolha Unpin swatch.",
+          "Selecione uma camada e abra o seletor de cor de Fill. Clique com o botão direito em uma amostra e escolha Pin swatch. As amostras fixadas vão para o início e ganham um contorno, como as de cor azul-petróleo, índigo e vermelha daqui. Clique em qualquer amostra para aplicá-la. Para soltar uma, clique nela com o botão direito e escolha Unpin swatch.",
         alt: "Um seletor de cor com três amostras fixadas e contornadas no início da grade e o menu Pin swatch aberto.",
       },
       "figcraft-export-presets": {
-        task: "Adicione formatos de exportação em um só menu Presets",
+        task: "Exporte um pôster em três tamanhos PNG",
         workflow:
-          "Selecione uma camada e clique em + ao lado de Export para adicionar PNG 1x. Abra Presets e escolha os outros formatos que quiser, como SVG. A seção Export é atualizada com os formatos escolhidos. Pressione Escape para fechar o menu, ou use Undo para remover as configurações de exportação.",
-        alt: "Um retângulo cinza de exemplo selecionado no FigCraft, com PNG 1x e SVG ativados no menu Presets de Export.",
+          "Selecione Festival poster e clique em + ao lado de Export. Abra Presets e escolha PNG 1x, 2x, 3x. Você recebe três linhas, com os sufixos @2x e @3x nos tamanhos maiores. Clique em Export Festival poster. Para retirar o conjunto, escolha de novo a opção marcada, ou desfaça sua última escolha.",
+        alt: "Um pôster de festival selecionado, com linhas de exportação PNG em 1x, 2x e 3x abaixo de um botão Presets fechado.",
       },
       "code-server-modern-workbench": {
-        task: "Pergunte sobre um loop sem sair dele",
+        task: "Pergunte sobre uma função sem sair dela",
         workflow:
-          "Destaque as linhas 22–28 de route.ts e pressione Cmd+K, ou Ctrl+K no Windows e no Linux. Digite sua pergunta, confira o rótulo @route.ts:22-28 e pressione Return. O painel Agents abre com sua pergunta já preenchida, pronta para você enviar. Esc fecha a caixa.",
-        alt: "Uma caixa de pergunta sobre um loop destacado, com o rótulo @route.ts:22-28, pedindo proteção contra segmentos de comprimento zero.",
+          "Destaque as linhas 24–27 de welcome.ts e pressione Cmd+K, ou Ctrl+K no Windows e no Linux. Digite sua pergunta, confira o rótulo @welcome.ts:24-27 e pressione Return. O painel Agents abre com sua pergunta já preenchida, pronta para você enviar. Esc fecha a caixa.",
+        alt: "Uma caixa de pergunta acima de uma função destacada, com o rótulo @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
         task: "Mude a cor de uma parada no fluxograma de uma viagem de carro",
@@ -377,14 +377,14 @@ const ptBR = {
       "figcraft-compare-gaps": {
         task: "Meça os espaços entre os cartões",
         workflow:
-          "Selecione uma linha de camadas irmãs ou a moldura ao redor delas e escolha View → Compare gaps. Leia as distâncias entre camadas vizinhas. No clipe, o último espaço tem 40 pixels enquanto os outros têm 24, então você vê exatamente onde a linha perde o ritmo.",
+          "Selecione uma linha de camadas irmãs ou a moldura ao redor delas e escolha View → Compare gaps. Leia as distâncias entre cartões vizinhos. Aqui o último espaço tem 36 pixels enquanto os outros têm 24, então você vê exatamente onde a linha perde o ritmo.",
         alt: "Quatro cartões de produto com espaços de 24, 24 e 36 pixels e a última distância marcada em vermelho.",
       },
       "figcraft-merge-shades": {
         task: "Consolide cores quase idênticas",
         workflow:
           "Selecione a moldura que você quer limpar e escolha Edit → Merge shades. O FigCraft agrupa cores semelhantes e sugere o tom mais comum em cada grupo. Escolha outra amostra se o seu sistema de design especificar uma e revise os grupos antes de mesclar.",
-        alt: "Três retângulos azuis de exemplo selecionados no FigCraft, com o painel Merge shades mostrando 2 tons semelhantes (#2563EB marcado) e deixando de fora o azul mais claro.",
+        alt: "Um painel financeiro com grupos de amostras cinzentas, roxas e verdes semelhantes no painel Merge shades.",
         link: "Como designers do Figma lidam com cores quase idênticas",
       },
       "figcraft-explode-layers": {
@@ -524,10 +524,10 @@ const ptBR = {
         alt: "No VS Code, três pôsteres de faróis e três arquivos de código ficam em uma única tela. Linhas ligam index.html aos dois arquivos que ele carrega. A visualização se aproxima do pôster de Heceta Head e depois se afasta.",
       },
       "openpencil-spacing-guides": {
-        task: "Verifique o espaçamento entre planos de preços",
+        task: "Meça os espaços entre as formas de uma linha",
         workflow:
-          "Selecione juntos os cartões de preços e escolha View → Compare gaps ou pressione Alt+Shift+R. Leia as distâncias em pixels entre cartões adjacentes. Se a maioria coincidir, a exceção se destaca. Compare os espaços dos dois lados do plano em destaque antes de movê-lo.",
-        alt: "Uma linha de quatro cartões de preços selecionados juntos com o plano Pro em destaque.",
+          "Selecione juntas as formas e escolha View → Compare gaps ou pressione Alt+Shift+R. Leia as distâncias em pixels entre formas vizinhas. Os espaços iguais têm rótulos cinza, e o que é diferente tem um vermelho. Confira qual forma está fora do lugar antes de movê-la.",
+        alt: "Quatro quadrados coloridos selecionados em uma linha, com rótulos cinza em dois espaços de 24 pixels e um vermelho em um espaço de 40 pixels.",
       },
       "openpencil-stress-test-text": {
         task: "Encontre texto que estoura um layout traduzido",
@@ -575,7 +575,7 @@ const ptBR = {
         task: "Unificar cores de preenchimento quase idênticas em um SVG",
         workflow:
           "Escolha Merge shades no menu do SVG-Edit. Confira a prévia e desmarque os preenchimentos sólidos que deseja manter separados. Clique em Merge para aplicar os grupos marcados ou pressione Esc para cancelar. Desfazer restaura todos os tons de uma vez.",
-        alt: "A janela Merge shades do SVG-Edit agrupa cores semelhantes de um cartaz de May Milton.",
+        alt: "A janela Merge shades do SVG-Edit agrupa cinco formas em três azuis parecidos.",
       },
       "squoosh-limit-size": {
         task: "Comprima um JPEG para caber em um limite de 50 KB",
@@ -617,10 +617,10 @@ const ptBR = {
       "univer-unpivot-columns": {
         task: "Transforme colunas mensais em linhas",
         workflow:
-          "Selecione a tabela de vendas e escolha Unpivot columns no menu de contexto. Mantenha Customer e Region como identificadores. Nomeie as duas novas colunas Date e Sales e verifique a pré-visualização antes de criar a planilha. Cada mês agora tem sua própria linha com o cliente ainda anexado.",
-        alt: "Na nova planilha de vendas, cada cliente tem uma linha por mês.",
+          "Selecione a tabela e escolha Unpivot columns no menu de contexto. Mantenha Item como identificador, verifique a pré-visualização ao vivo e clique em Create sheet. Cada mês agora tem sua própria linha com Item, Date e Value em uma nova planilha, e a original não muda.",
+        alt: "Na nova planilha, cada item tem uma linha por mês com as colunas Item, Date e Value.",
         beforeAlt:
-          "Colunas mensais de vendas ao lado de uma pré-visualização dos campos Customer, Region, Date e Sales.",
+          "Colunas mensais ao lado do painel Unpivot columns com sua pré-visualização.",
         link: "Uma discussão no Excel sobre transformar relatórios mensais em linhas",
       },
       "zed-compare-syntax": {
@@ -660,8 +660,8 @@ const ptBR = {
       "code-server-vertical-tabs": {
         task: "Encontre um editor aberto em uma lista vertical de guias",
         workflow:
-          "Abra a visualização Tabs na barra lateral e digite parte de um nome de arquivo em Filter open tabs. Os resultados ficam agrupados por editor, então dois arquivos chamados index.ts podem ser distinguidos pelo grupo ao qual pertencem. Selecione a entrada para voltar ao arquivo.",
-        alt: "Uma lista vertical de arquivos TypeScript abertos dividida em dois grupos de editores ao lado do arquivo ativo.",
+          "Abra a visualização Tabs na barra lateral e digite parte de um nome de arquivo, como .test, em Filter open tabs. Só os arquivos correspondentes, como cart.test.ts e tax.test.ts, ficam na lista. Selecione uma entrada para ir para esse arquivo.",
+        alt: "Uma lista vertical de arquivos TypeScript abertos, filtrada para cart.test.ts e tax.test.ts, ao lado do arquivo ativo.",
         detailAlt:
           "A barra lateral “Tabs” agrupa seis arquivos por painel do editor. Os arquivos orbit.ts e planets.ts estão abertos lado a lado.",
       },
@@ -1051,7 +1051,7 @@ const ptBR = {
       "openpencil-remap-fonts":
         "Troque a fonte e escolha substitutos para os pesos que faltam.",
       "openpencil-spacing-guides":
-        "Meça o espaço entre cartões de preços em pixels antes de mover qualquer coisa.",
+        "Meça o espaço entre formas em pixels antes de mover qualquer coisa.",
       "openpencil-stress-test-text":
         "Visualize rótulos mais longos e com acentos em uma cópia do seu quadro para detectar texto cortado antes da tradução.",
       "openslide-agent-mentions":

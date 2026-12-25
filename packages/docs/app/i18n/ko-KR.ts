@@ -203,20 +203,20 @@ const koKR = {
       "figcraft-swatch-pinning": {
         task: "브랜드 색상을 클릭 한 번으로 쓰기",
         workflow:
-          "레이어를 선택하고 Fill 색상 선택기를 엽니다. 색상 견본을 마우스 오른쪽 버튼으로 클릭하고 Pin swatch를 선택합니다. 고정한 견본은 맨 앞으로 이동하고, 클립의 회색 견본처럼 윤곽선이 생깁니다. 견본을 클릭하면 적용됩니다. 고정을 해제하려면 견본을 마우스 오른쪽 버튼으로 클릭하고 Unpin swatch를 선택합니다.",
+          "레이어를 선택하고 Fill 색상 선택기를 엽니다. 색상 견본을 마우스 오른쪽 버튼으로 클릭하고 Pin swatch를 선택합니다. 고정한 견본은 맨 앞으로 이동하고, 여기의 청록색, 남색, 빨간색처럼 윤곽선이 생깁니다. 견본을 클릭하면 적용됩니다. 고정을 해제하려면 견본을 마우스 오른쪽 버튼으로 클릭하고 Unpin swatch를 선택합니다.",
         alt: "색상 선택기의 격자 맨 앞에 윤곽선이 있는 고정 견본 세 개가 있고, Pin swatch 메뉴가 열려 있습니다.",
       },
       "figcraft-export-presets": {
-        task: "Presets 메뉴 하나에서 내보내기 형식 추가하기",
+        task: "포스터를 세 가지 PNG 크기로 내보내기",
         workflow:
-          "레이어를 선택하고 Export 옆의 +를 클릭하면 PNG 1x가 추가됩니다. Presets를 열고 SVG처럼 더 필요한 형식을 선택합니다. 선택한 형식이 Export 섹션에 반영됩니다. Escape를 누르면 메뉴가 닫히고, Undo를 사용하면 내보내기 설정이 제거됩니다.",
-        alt: "FigCraft에서 회색 예시 사각형이 선택되어 있고, Export의 Presets 메뉴에 PNG 1x와 SVG가 켜져 있습니다.",
+          "Festival poster를 선택하고 Export 옆의 +를 클릭합니다. Presets를 열고 PNG 1x, 2x, 3x를 선택합니다. 행 세 개가 생기고, 큰 크기에는 @2x와 @3x 접미사가 붙습니다. Export Festival poster를 클릭합니다. 이 세트를 빼려면 체크된 항목을 다시 선택하거나 마지막 선택을 실행 취소합니다.",
+        alt: "Festival poster가 선택되어 있고, 닫힌 Presets 버튼 아래에 1x, 2x, 3x PNG 내보내기 행이 있습니다.",
       },
       "code-server-modern-workbench": {
-        task: "편집기를 벗어나지 않고 반복문에 대해 질문하기",
+        task: "편집기를 벗어나지 않고 함수에 대해 질문하기",
         workflow:
-          "route.ts의 22–28행을 선택하고 Cmd+K를 누릅니다(Windows와 Linux에서는 Ctrl+K). 질문을 입력하고 @route.ts:22-28 라벨을 확인한 뒤 Return을 누릅니다. 질문이 채워진 상태로 Agents 패널이 열리며, 바로 보낼 수 있습니다. Esc를 누르면 입력 상자가 닫힙니다.",
-        alt: "강조 표시된 반복문 위에 @route.ts:22-28 라벨이 붙은 질문 상자가 있으며, 길이가 0인 선분에 대한 방어 처리를 요청하는 내용입니다.",
+          "welcome.ts의 24–27행을 선택하고 Cmd+K를 누릅니다(Windows와 Linux에서는 Ctrl+K). 질문을 입력하고 @welcome.ts:24-27 라벨을 확인한 뒤 Return을 누릅니다. 질문이 채워진 상태로 Agents 패널이 열리며, 바로 보낼 수 있습니다. Esc를 누르면 입력 상자가 닫힙니다.",
+        alt: "강조 표시된 함수 위에 @welcome.ts:24-27 라벨이 붙은 질문 상자가 있습니다.",
       },
       "excalidraw-select-branch": {
         task: "자동차 여행 순서도에서 경유지 하나의 색 바꾸기",
@@ -367,14 +367,14 @@ const koKR = {
       "figcraft-compare-gaps": {
         task: "카드 사이 간격 측정하기",
         workflow:
-          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 레이어 사이 거리를 읽습니다. 클립에서는 마지막 간격이 40픽셀이고 나머지는 24픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
+          "형제 레이어 줄이나 그 둘레 프레임을 선택하고 View → Compare gaps를 선택합니다. 인접한 카드 사이 거리를 읽습니다. 마지막 간격은 36픽셀이고 나머지는 24픽셀이어서 이 줄의 리듬이 어디서 깨지는지 정확히 알 수 있습니다.",
         alt: "간격이 24픽셀, 24픽셀, 36픽셀인 상품 카드 네 장과 빨간색으로 표시된 마지막 거리.",
       },
       "figcraft-merge-shades": {
         task: "비슷한 색상 통합하기",
         workflow:
           "정리할 프레임을 선택하고 Edit → Merge shades를 선택합니다. FigCraft가 비슷한 색상을 그룹화하고 각 그룹에서 가장 흔한 색상을 제안합니다. 디자인 시스템이 지정한 색상이 있으면 다른 견본을 선택하고 병합 전에 그룹을 검토합니다.",
-        alt: "FigCraft에서 파란색 예시 사각형 세 개가 선택되어 있고, Merge shades 패널에 비슷한 색상 2개(#2563EB 선택됨)가 표시되며 더 밝은 파란색은 제외되어 있습니다.",
+        alt: "Merge shades 패널에 비슷한 회색과 보라색과 녹색 견본 그룹이 보이는 금융 대시보드.",
         link: "비슷한 색상을 다루는 방법에 대해 이야기하는 Figma 디자이너",
       },
       "figcraft-explode-layers": {
@@ -514,10 +514,10 @@ const koKR = {
         alt: "VS Code에서 등대 포스터 세 장과 코드 파일 세 개가 하나의 캔버스에 놓여 있습니다. index.html과 이 파일이 불러오는 두 파일이 선으로 연결되어 있습니다. 화면이 Heceta Head 포스터로 확대되었다가 다시 축소됩니다.",
       },
       "openpencil-spacing-guides": {
-        task: "가격 플랜 전체에서 간격 확인하기",
+        task: "한 줄로 놓인 도형 사이의 간격 측정하기",
         workflow:
-          "가격 카드를 함께 선택하고 View → Compare gaps를 선택하거나 Alt+Shift+R을 누릅니다. 인접한 카드 사이 픽셀 거리를 읽습니다. 대부분이 일치하면 예외가 눈에 띕니다. 추천 플랜 양쪽 공간을 비교한 뒤 이동합니다.",
-        alt: "Pro 플랜이 강조되어 함께 선택된 가격 카드 네 장의 줄.",
+          "도형을 함께 선택하고 View → Compare gaps를 선택하거나 Alt+Shift+R을 누릅니다. 인접한 도형 사이 픽셀 거리를 읽습니다. 같은 간격의 라벨은 회색이고 다른 간격의 라벨은 빨간색입니다. 옮기기 전에 어떤 도형이 어긋났는지 확인합니다.",
+        alt: "한 줄로 선택된 색깔 있는 정사각형 네 개. 24픽셀 간격 두 곳에는 회색 라벨, 40픽셀 간격에는 빨간색 라벨이 있습니다.",
       },
       "openpencil-stress-test-text": {
         task: "번역된 레이아웃에서 넘치는 텍스트 찾기",
@@ -564,7 +564,7 @@ const koKR = {
         task: "SVG에서 거의 같은 채우기 색상 통합하기",
         workflow:
           "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 미리 보기에서 따로 유지하려는 단색 채우기의 체크를 해제하세요. Merge를 눌러 선택한 그룹을 적용하거나 Esc로 취소하세요. 실행 취소 한 번으로 모든 색상이 복원됩니다.",
-        alt: "SVG-Edit의 Merge shades 대화 상자에 May Milton 포스터의 비슷한 색이 묶여 있습니다.",
+        alt: "SVG-Edit의 Merge shades 대화 상자에 비슷한 파란색 세 가지로 된 도형 다섯 개가 묶여 있습니다.",
       },
       "squoosh-limit-size": {
         task: "50 KB 제한에 맞게 JPEG 압축하기",
@@ -606,10 +606,9 @@ const koKR = {
       "univer-unpivot-columns": {
         task: "월별 열을 행으로 Unpivot하기",
         workflow:
-          "판매 표를 선택하고 상황에 맞는 메뉴에서 Unpivot columns를 선택합니다. Customer와 Region을 식별자로 유지합니다. 새 열 두 개를 Date와 Sales로 이름 짓고 시트를 만들기 전에 미리보기를 확인합니다. 이제 각 월이 한 행이 되고 고객 정보가 붙어 있습니다.",
-        alt: "새 매출 시트에는 고객별로 매월 한 행씩 표시됩니다.",
-        beforeAlt:
-          "Customer와 Region과 Date와 Sales 필드 미리보기 옆 월별 판매 열.",
+          "표를 선택하고 상황에 맞는 메뉴에서 Unpivot columns를 선택합니다. Item을 식별자로 유지하고 실시간 미리보기를 확인한 다음 Create sheet를 클릭합니다. 이제 새 시트에서 각 월이 Item, Date, Value가 있는 한 행이 되고 원본은 그대로 유지됩니다.",
+        alt: "새 시트에는 품목별로 매월 한 행씩 Item, Date, Value 열과 함께 표시됩니다.",
+        beforeAlt: "미리보기가 있는 Unpivot columns 패널 옆 월별 열.",
         link: "월간 보고서를 행으로 바꾸는 것에 대한 Excel 논의",
       },
       "zed-compare-syntax": {
@@ -649,10 +648,10 @@ const koKR = {
       "code-server-vertical-tabs": {
         task: "수직 탭 목록에서 열린 편집기 찾기",
         workflow:
-          "사이드바의 Tabs 보기를 열고 Filter open tabs에 파일 이름 일부를 입력합니다. 결과는 편집기별로 그룹화되므로 index.ts라는 두 파일을 소속 그룹으로 구분할 수 있습니다. 항목을 선택하면 파일로 돌아갑니다.",
+          "사이드바의 Tabs 보기를 열고 Filter open tabs에 .test처럼 파일 이름 일부를 입력합니다. 목록에는 cart.test.ts와 tax.test.ts처럼 일치하는 파일만 남습니다. 항목을 선택하면 해당 파일로 전환됩니다.",
         detailAlt:
           "세로형 Tabs 사이드바에 파일 6개가 편집기 창별로 묶여 있고, orbit.ts와 planets.ts가 나란히 열려 있습니다.",
-        alt: "활성 파일 옆에 편집기 그룹 두 개로 나뉜 열린 TypeScript 파일의 수직 목록.",
+        alt: "활성 파일 옆에 열린 TypeScript 파일의 수직 목록이 있으며, cart.test.ts와 tax.test.ts만 보이도록 필터링되어 있습니다.",
       },
       "excalidraw-export-grid": {
         task: "격자를 포함해 그림 내보내기",
@@ -1035,7 +1034,7 @@ const koKR = {
       "openpencil-remap-fonts":
         "서체를 바꾸고 없는 글꼴 굵기를 대신할 글꼴을 선택하세요.",
       "openpencil-spacing-guides":
-        "요소를 옮기기 전에 가격 카드 사이의 간격을 픽셀 단위로 측정하세요.",
+        "요소를 옮기기 전에 도형 사이의 간격을 픽셀 단위로 측정하세요.",
       "openpencil-stress-test-text":
         "프레임 사본에서 악센트 부호가 붙은 더 긴 레이블을 미리 보고, 번역 전에 잘리는 텍스트를 찾아내세요.",
       "openslide-agent-mentions":

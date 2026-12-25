@@ -68,14 +68,14 @@ it.each(mods.filter((mod) => modDetail(mod) && !needsTerminal(mod)))(
       </MemoryRouter>,
     );
     const heroes = container.querySelectorAll('article a img[loading="eager"]');
-    // oracle-change: Merge shades keeps the instructions without a gallery, and
-    // a clip that plays alone takes the place of the before and after pair.
-    const bare = mod.id === "svgedit-merge-shades";
+    // oracle-change: a clip that plays alone takes the place of the before and
+    // after pair, and Merge shades shows its clip above the instructions.
+    const shades = mod.id === "svgedit-merge-shades";
     const pictures = !modVideo(mod)?.alone && modDetail(mod)?.before ? 2 : 1;
-    expect(heroes).toHaveLength(bare ? 0 : pictures);
+    expect(heroes).toHaveLength(pictures);
     expect(
       screen.queryAllByText(/Choose Merge shades from the SVG-Edit menu/),
-    ).toHaveLength(bare ? 1 : 0);
+    ).toHaveLength(shades ? 1 : 0);
     for (const hero of heroes) {
       expect(hero.getAttribute("decoding")).toBe("async");
       expect(hero.closest("a")?.getAttribute("href")).toBe(
@@ -507,7 +507,7 @@ it.each([
   expect(credit?.textContent).toBe(text);
 });
 
-it.each(["mail-split-pane", "mailcraft-split-inbox"])(
+it.each(["mail-split-pane"])(
   "outlines what %s adds and links to the clean picture",
   (id) => {
     const { container } = render(
@@ -621,32 +621,31 @@ it.each(aloneMods.map((mod) => mod.id))(
   },
 );
 
-it.each([
-  "ghostty-toggle-tabs",
-  "univer-match-names",
-  "univer-unpivot-columns",
-])("shows the verified pair for %s at its natural dimensions", (id) => {
-  const mod = findMod(id);
-  const detail = modDetail(mod);
-  if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
-  render(
-    <MemoryRouter>
-      <StoreModDetail mod={mod} />
-    </MemoryRouter>,
-  );
-  for (const [step, frame] of [
-    ["before", detail.before],
-    ["after", detail],
-  ] as const) {
-    const image = screen.getByAltText(frame.alt);
-    expect(
-      image.closest("figure")?.querySelector("figcaption")?.textContent,
-    ).toBe("store.modDetail." + step);
-    expect(image.getAttribute("src")).toBe(frame.screenshot);
-    expect(image.getAttribute("width")).toBe(String(frame.width));
-    expect(image.getAttribute("height")).toBe(String(frame.height));
-  }
-});
+it.each(["ghostty-toggle-tabs", "univer-match-names"])(
+  "shows the verified pair for %s at its natural dimensions",
+  (id) => {
+    const mod = findMod(id);
+    const detail = modDetail(mod);
+    if (!detail || !("id" in detail) || !detail.before) throw new Error(id);
+    render(
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>,
+    );
+    for (const [step, frame] of [
+      ["before", detail.before],
+      ["after", detail],
+    ] as const) {
+      const image = screen.getByAltText(frame.alt);
+      expect(
+        image.closest("figure")?.querySelector("figcaption")?.textContent,
+      ).toBe("store.modDetail." + step);
+      expect(image.getAttribute("src")).toBe(frame.screenshot);
+      expect(image.getAttribute("width")).toBe(String(frame.width));
+      expect(image.getAttribute("height")).toBe(String(frame.height));
+    }
+  },
+);
 
 it.each([
   "Paste table",

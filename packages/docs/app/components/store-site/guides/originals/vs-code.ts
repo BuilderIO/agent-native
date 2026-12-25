@@ -39,11 +39,11 @@ export const vsCode: OriginalGuide = {
   plans:
     "VS Code is free for Windows, macOS and Linux. AI plans are optional. Checked December 2026.",
   choices: [
-    [
-      "VSCodium",
-      "https://vscodium.com/",
-      "for a desktop app built from the same open core",
-    ],
+    {
+      name: "VSCodium",
+      href: "https://vscodium.com/",
+      fit: "for a desktop app built from the same open core",
+    },
   ],
   guideLink: "Compare VS Code alternatives",
   performance: vsCodePerformance,

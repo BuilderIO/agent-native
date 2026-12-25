@@ -1500,15 +1500,15 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/mods/figcraft-compare-gaps.mp4",
-  "/store-preview/mods/figcraft-compare-gaps-result.webp",
+  "/store-preview/mods/openslide-speaker-teleprompter.mp4",
+  "/store-preview/mods/openslide-speaker-teleprompter-result.webp",
 ]) {
   credits.set(file, {
-    prefix: "Recorded in the ",
-    maker: "FigCraft",
-    href: "https://github.com/storytold/figcraft",
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
     suffix:
-      " web edition (MIT or Apache-2.0) with our Compare gaps mod on four sample squares. We added the pointer.",
+      " (MIT), Agent-Native web edition, with our Speaker teleprompter mod, using the starter Product Launch Brief deck and a made-up speaker note. We trimmed pauses and added the pointer.",
   });
 }
 for (const file of [
@@ -1521,18 +1521,6 @@ for (const file of [
     href: "https://github.com/actualbudget/actual",
     suffix:
       " (MIT) with our Check balances mod using a made-up YNAB export file read locally with nothing imported. We added the pointer.",
-  });
-}
-for (const file of [
-  "/store-preview/mods/figcraft-swatch-pinning.mp4",
-  "/store-preview/mods/figcraft-swatch-pinning-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in the ",
-    maker: "FigCraft",
-    href: "https://github.com/storytold/figcraft",
-    suffix:
-      " web edition (MIT or Apache-2.0) with our Pinned Swatches mod on a sample rectangle. We added the pointer.",
   });
 }
 for (const file of [
@@ -1572,18 +1560,6 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/mods/figcraft-export-presets.mp4",
-  "/store-preview/mods/figcraft-export-presets-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in a local ",
-    maker: "FigCraft",
-    href: "https://github.com/storytold/figcraft",
-    suffix:
-      " web build (MIT or Apache-2.0) with our Export sets mod. We drew the sample shape, trimmed pauses, and added the pointer.",
-  });
-}
-for (const file of [
   "/store-preview/mods/pireel-import-captions.mp4",
   "/store-preview/mods/pireel-import-captions-result.webp",
 ]) {
@@ -1605,18 +1581,6 @@ for (const file of [
     href: "https://github.com/storytold/pdfcraft",
     suffix:
       " (MIT or Apache-2.0), Agent-Native web edition. We made the two-page sample PDF, trimmed pauses, and added the pointer.",
-  });
-}
-for (const file of [
-  "/store-preview/mods/figcraft-merge-shades.mp4",
-  "/store-preview/mods/figcraft-merge-shades-result.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in a local ",
-    maker: "FigCraft",
-    href: "https://github.com/storytold/figcraft",
-    suffix:
-      " web build (MIT or Apache-2.0) with our Merge shades mod. We drew the sample rectangles, trimmed pauses, and added the pointer.",
   });
 }
 for (const file of [
@@ -1689,6 +1653,162 @@ for (const file of [
     href: "https://github.com/pireel/pireel",
     suffix:
       " (AGPL-3.0-only), Agent-Native web edition (with our Import captions and Find and replace mod buttons visible in the left sidebar), using made-up sample text. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/univer-unpivot-columns.mp4",
+  "/store-preview/mods/univer-unpivot-columns-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Univer Sheets 1.6.3",
+    href: "https://github.com/dream-num/univer",
+    suffix:
+      " (Apache-2.0), Agent-Native web edition, with our Unpivot columns mod (other Agent-Native Univer mod items also appear in the right-click menu in this build), using made-up sample table data. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/graphviz-trace-branch.mp4",
+  "/store-preview/mods/graphviz-trace-branch-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Graphviz Online 2026.12.18",
+    href: "https://github.com/dreampuf/GraphvizOnline",
+    suffix:
+      " (BSD 3-Clause), Agent-Native web edition, with our Trace branch mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/graphviz-shortest-route.mp4",
+  "/store-preview/mods/graphviz-shortest-route-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Graphviz Online 2026.12.18",
+    href: "https://github.com/dreampuf/GraphvizOnline",
+    suffix:
+      " (BSD 3-Clause), Agent-Native web edition, with our Shortest route mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openslide-speaker-notes.mp4",
+  "/store-preview/mods/openslide-speaker-notes-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenSlide 2.6.0",
+    href: "https://github.com/open-slide/open-slide",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Rehearse slide timing mod, using the built-in Product Launch Brief starter deck. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/code-server-ask-selection.mp4",
+  "/store-preview/mods/code-server-ask-selection-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with our Ask about selected code mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/code-server-modern-workbench.mp4",
+  "/store-preview/mods/code-server-modern-workbench-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with our Modern Workbench mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/code-server-vertical-tabs.mp4",
+  "/store-preview/mods/code-server-vertical-tabs-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "code-server 4.150.0",
+    href: "https://github.com/coder/code-server",
+    suffix:
+      " (MIT) with our Vertical Tabs mod, using made-up TypeScript sample files. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/mailcraft-split-inbox.mp4",
+  "/store-preview/mods/mailcraft-split-inbox-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "MailCraft 0.17.1",
+    href: "https://github.com/UCSLabs/mailcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Split inbox mod, using MailCraft’s built-in demo mailbox. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/deckcraft-estimate-pacing.mp4",
+  "/store-preview/mods/deckcraft-estimate-pacing-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "DeckCraft 0.20.0",
+    href: "https://github.com/storytold/deckcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Estimate pacing mod, using DeckCraft’s built-in Northern Lights deck with made-up speaker notes. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/effectcraft-find-busy-frames.mp4",
+  "/store-preview/mods/effectcraft-find-busy-frames-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "EffectCraft 0.26.0",
+    href: "https://github.com/storytold/effectcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Find busy frames mod (our Find gaps item also appears in the context menu in this build), using EffectCraft’s built-in sample composition. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/svgedit-merge-shades.mp4",
+  "/store-preview/mods/svgedit-merge-shades-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "SVG-Edit 7.5.0",
+    href: "https://github.com/SVG-Edit/svgedit",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Merge shades mod, using a made-up sample drawing. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/openpencil-spacing-guides.mp4",
+  "/store-preview/mods/openpencil-spacing-guides-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenPencil 0.19.0-beta.1",
+    href: "https://github.com/open-pencil/open-pencil",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/deckcraft-flag-overflow.mp4",
+  "/store-preview/mods/deckcraft-flag-overflow-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "DeckCraft 0.20.0",
+    href: "https://github.com/storytold/deckcraft",
+    suffix:
+      " (MIT or Apache-2.0), Agent-Native web edition, with our Flag overflow mod, using the starter Northern Lights deck. We trimmed pauses and added the pointer.",
   });
 }
 

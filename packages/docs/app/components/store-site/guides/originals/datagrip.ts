@@ -33,21 +33,21 @@ export const datagrip: OriginalGuide = {
   plans:
     "DataGrip is **free for non-commercial use**. For commercial work, an individual subscription costs $109 for the first year, $87 for the second and $65 a year after that, or $10.90 a month. JetBrains announced new prices starting February 1, 2027. Prices checked December 2026.",
   choices: [
-    [
-      "Beekeeper Studio",
-      "https://www.beekeeperstudio.io/",
-      "for a simple view of your query and the rows it returns",
-    ],
-    [
-      "pgAdmin",
-      "https://www.pgadmin.org/",
-      "for a picture of how PostgreSQL runs a query",
-    ],
-    [
-      "HeidiSQL",
-      "https://www.heidisql.com/",
-      "for editing MySQL tables, if you’re comfortable saving a change as you move to the next row",
-    ],
+    {
+      name: "Beekeeper Studio",
+      href: "https://www.beekeeperstudio.io/",
+      fit: "for a simple view of your query and the rows it returns",
+    },
+    {
+      name: "pgAdmin",
+      href: "https://www.pgadmin.org/",
+      fit: "for a picture of how PostgreSQL runs a query",
+    },
+    {
+      name: "HeidiSQL",
+      href: "https://www.heidisql.com/",
+      fit: "for editing MySQL tables, if you’re comfortable saving a change as you move to the next row",
+    },
   ],
   guideLink: "Compare DataGrip alternatives",
   performance: datagripPerformance,

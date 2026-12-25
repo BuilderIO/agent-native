@@ -168,20 +168,20 @@ const messages = {
       "figcraft-swatch-pinning": {
         task: "讓品牌色一點就能套用",
         workflow:
-          "選取一個圖層，開啟它的 Fill 檢色器。在色票上按右鍵，選擇 Pin swatch。釘選的色票會移到最前面並加上外框，就像片段中的灰色色票。點選任一色票即可套用。若要取消釘選，在它上面按右鍵並選擇 Unpin swatch。",
+          "選取一個圖層，開啟它的 Fill 檢色器。在色票上按右鍵，選擇 Pin swatch。釘選的色票會移到最前面並加上外框，就像這裡的藍綠色、靛藍色和紅色。點選任一色票即可套用。若要取消釘選，在它上面按右鍵並選擇 Unpin swatch。",
         alt: "檢色器的色票格開頭有三個加了外框的釘選色票，並開啟了 Pin swatch 選單。",
       },
       "figcraft-export-presets": {
-        task: "從一個 Presets 選單加入匯出格式",
+        task: "以三種 PNG 尺寸匯出海報",
         workflow:
-          "選取一個圖層，按一下 Export 旁的 + 加入 PNG 1x。開啟 Presets，選擇你還需要的其他格式，例如 SVG。Export 區段會隨所選格式更新。按 Escape 關閉選單，或用 Undo 移除匯出設定。",
-        alt: "FigCraft 中選取的灰色範例矩形，Export 的 Presets 選單中已啟用 PNG 1x 和 SVG。",
+          "選取 Festival poster，按一下 Export 旁的 +。開啟 Presets，選擇 PNG 1x, 2x, 3x。會得到三列設定，較大的兩個尺寸帶有 @2x 和 @3x 後綴。點選 Export Festival poster。若要移除這組設定，再次選擇已勾選的項目，或復原上一次的選擇。",
+        alt: "選取的節慶海報，收合的 Presets 按鈕下方有 1x、2x 和 3x 三列 PNG 匯出設定。",
       },
       "code-server-modern-workbench": {
-        task: "不離開程式碼就能詢問一個迴圈",
+        task: "不離開程式碼就能詢問一個函式",
         workflow:
-          "反白 route.ts 的第 22–28 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。輸入你的問題，確認 @route.ts:22-28 標籤，然後按 Return 鍵。Agents 面板會開啟並填好你的問題，等你送出。按 Esc 鍵關閉提問框。",
-        alt: "反白迴圈上方的提問框，標有 @route.ts:22-28，要求防範長度為零的線段。",
+          "反白 welcome.ts 的第 24–27 行，按 Cmd+K，在 Windows 和 Linux 上按 Ctrl+K。輸入你的問題，確認 @welcome.ts:24-27 標籤，然後按 Return 鍵。Agents 面板會開啟並填好你的問題，等你送出。按 Esc 鍵關閉提問框。",
+        alt: "反白函式上方的提問框，標有 @welcome.ts:24-27。",
       },
       "excalidraw-select-branch": {
         task: "幫公路旅行流程圖中的一站換顏色",
@@ -331,14 +331,14 @@ const messages = {
       "figcraft-compare-gaps": {
         task: "測量卡片之間的間隙",
         workflow:
-          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰圖層之間的距離。在片段中，最後一個間隙是 40 像素，其他是 24 像素，所以能準確看出這一行節奏在哪裡斷了。",
+          "選擇一行同級圖層或其外層框架，選擇 View → Compare gaps。讀取相鄰卡片之間的距離。最後一個間隙是 36 像素，其他是 24 像素，所以能準確看出這一行節奏在哪裡斷了。",
         alt: "四張商品卡片，間隙分別為 24、24 和 36 像素，紅色標出最後一段距離。",
       },
       "figcraft-merge-shades": {
         task: "合併幾乎相同的顏色",
         workflow:
           "選擇要整理的框架，選擇 Edit → Merge shades。FigCraft 會把相似顏色分組，並為每組推薦最常用色。設計系統有指定色就選別的色票，合併前先檢查分組。",
-        alt: "FigCraft 中選取了三個藍色範例矩形，Merge shades 面板顯示 2 個相似色（已勾選 #2563EB），較淺的藍色不在其中。",
+        alt: "帶有相似灰色和紫色和綠色色票分組的 Merge shades 面板旁的財務儀表板。",
         link: "談論如何處理幾乎相同顏色的 Figma 設計師",
       },
       "figcraft-explode-layers": {
@@ -476,10 +476,10 @@ const messages = {
         alt: "在 VS Code 中，三張燈塔海報和三個程式碼檔案排列在同一塊畫布上。連線將 index.html 與它載入的兩個檔案連在一起。畫面放大到 Heceta Head 海報，然後再縮小。",
       },
       "openpencil-spacing-guides": {
-        task: "檢查定價方案的間距",
+        task: "測量一排圖形之間的間距",
         workflow:
-          "把定價卡片一起選中，選擇 View → Compare gaps，或按 Alt+Shift+R。讀取相鄰卡片之間的像素距離。大多數一致時例外會很顯眼。移動前比較特價方案兩邊的間距。",
-        alt: "四張定價卡片選在一起，其中 Pro 方案被突出顯示。",
+          "把圖形一起選中，選擇 View → Compare gaps，或按 Alt+Shift+R。讀取相鄰圖形之間的像素距離。相同的間距顯示灰色標籤，不同的間距顯示紅色標籤。移動前先看清哪個圖形的位置不對。",
+        alt: "一排選取的四個彩色正方形，兩處 24 像素的間距帶灰色標籤，一處 40 像素的間距帶紅色標籤。",
       },
       "openpencil-stress-test-text": {
         task: "查找翻譯版式中溢出的文字",
@@ -526,7 +526,7 @@ const messages = {
         task: "合併 SVG 中幾乎相同的填色",
         workflow:
           "在 SVG-Edit 選單中選擇 Merge shades。查看預覽，取消勾選想分開保留的純色填色。按一下 Merge 套用勾選的群組，或按 Esc 取消。復原一次即可還原所有原色。",
-        alt: "SVG-Edit 的 Merge shades 對話框將 May Milton 海報中相近的顏色歸為一組。",
+        alt: "SVG-Edit 的 Merge shades 對話框將三種相近藍色的五個圖形歸為一組。",
       },
       "squoosh-limit-size": {
         task: "把 JPEG 壓縮到 50 KB 限制內",
@@ -567,10 +567,9 @@ const messages = {
       "univer-unpivot-columns": {
         task: "把月度欄位 Unpivot 成列",
         workflow:
-          "選擇銷售表，在上下文選單中選擇 Unpivot columns。保留 Customer 和 Region 作識別碼。把兩個新欄命名為 Date 和 Sales，建立工作表前先看預覽。現在每個月份都有自己一列，客戶仍附在旁邊。",
-        alt: "新的銷售工作表中，每位客戶每月各占一列。",
-        beforeAlt:
-          "月度銷售欄位旁是 Customer 和 Region 和 Date 和 Sales 欄位的預覽。",
+          "選擇表格，在上下文選單中選擇 Unpivot columns。保留 Item 作識別碼，查看即時預覽，然後點選 Create sheet。現在每個月份在新工作表中都有自己的一列，包含 Item、Date 和 Value，原表保持不變。",
+        alt: "新工作表中，每件物品每月各占一列，包含 Item、Date 和 Value 欄位。",
+        beforeAlt: "月度欄位旁是帶有預覽的 Unpivot columns 面板。",
         link: "談論把月度報表變成列的 Excel 討論",
       },
       "zed-compare-syntax": {
@@ -608,10 +607,10 @@ const messages = {
       "code-server-vertical-tabs": {
         task: "在垂直分頁清單中找已開啟的編輯器",
         workflow:
-          "打開側欄的 Tabs 視圖，在 Filter open tabs 中輸入檔案名稱的一部分。結果仍按編輯器分組，所以兩個 index.ts 檔案可按所屬分組區分。選擇條目回到檔案。",
+          "打開側欄的 Tabs 視圖，在 Filter open tabs 中輸入檔案名稱的一部分，例如 .test。清單中只留下相符的檔案，例如 cart.test.ts 和 tax.test.ts。選擇條目即可切換到該檔案。",
         detailAlt:
           "直向的 Tabs 側邊欄依編輯器窗格將六個檔案分組，orbit.ts 和 planets.ts 並排開啟。",
-        alt: "垂直清單中開啟的 TypeScript 檔案分成兩個編輯器組，位於活動檔案旁。",
+        alt: "活動檔案旁的垂直清單，已開啟的 TypeScript 檔案篩選後只剩 cart.test.ts 和 tax.test.ts。",
       },
       "excalidraw-export-grid": {
         task: "匯出圖畫時保留格線",
@@ -958,7 +957,7 @@ const messages = {
         "在設計留言中標記 @Claude 或 @ChatGPT，請它編輯文字或版面。",
       "openpencil-remap-fonts": "更換字型，並為缺少的字重選擇替代。",
       "openpencil-spacing-guides":
-        "在搬動任何元素前，以像素為單位測量定價卡之間的間距。",
+        "在搬動任何元素前，以像素為單位測量圖形之間的間距。",
       "openpencil-stress-test-text":
         "在畫框的副本上預覽更長且帶重音符號的標籤，在翻譯前發現被截斷的文字。",
       "openslide-agent-mentions":

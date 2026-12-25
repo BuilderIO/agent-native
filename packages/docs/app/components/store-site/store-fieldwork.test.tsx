@@ -361,7 +361,6 @@ it("publishes no WordCraft timings on the Word and Google Docs guides", () => {
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
 it.each([
   // oracle-change: The Excel guide dropped its old timings. It has none until the new ones are measured.
-  // oracle-change: The checked Illustrator guide has no timing section, so its old two-app test is gone.
   {
     slug: "sibelius",
     apps: ["Sibelius First", "MuseScore Studio"],
@@ -460,6 +459,18 @@ it("grades Open Slide and DeckCraft on Pitch and leaves Pitch ungraded", () => {
   expect(timed.map((row) => row.app)).toEqual(["DeckCraft", "Open Slide"]);
   expect(timed[0]?.performance).toBeCloseTo(44.96, 2);
   expect(timed[1]?.performance).toBe(100);
+});
+
+// oracle-change: VectorCraft and SVG-Edit completed the December 24 map test; Illustrator has not been timed yet.
+it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "illustrator");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const timed = rows.filter((row) => row.performance !== null);
+  expect(timed.map((row) => row.app)).toEqual(["VectorCraft", "SVG-Edit"]);
+  expect(timed[0]?.performance).toBe(100);
+  expect(timed[1]?.performance).toBeCloseTo(80.895, 2);
 });
 
 // oracle-change: These guides now bring their own checked page file, which has no timings.

@@ -215,20 +215,20 @@ const enUS = {
       "figcraft-swatch-pinning": {
         task: "Keep your brand colors one click away",
         workflow:
-          "Select a layer and open its Fill color picker. Right-click a swatch and choose Pin swatch. Pinned swatches move to the front and gain an outline, like the gray one in the clip. Click any swatch to apply it. To drop a pin, right-click it and choose Unpin swatch.",
+          "Select a layer and open its Fill color picker. Right-click a swatch and choose Pin swatch. Pinned swatches move to the front and gain an outline, like the teal, indigo and red ones here. Click any swatch to apply it. To drop a pin, right-click it and choose Unpin swatch.",
         alt: "A color picker with three outlined pinned swatches at the start of the grid and a Pin swatch menu open.",
       },
       "figcraft-export-presets": {
-        task: "Add export formats from one Presets menu",
+        task: "Export a poster at three PNG sizes",
         workflow:
-          "Select a layer and click + beside Export to add PNG 1x. Open Presets and choose any other formats you want, such as SVG. The Export section updates with your chosen formats. Press Escape to close the menu, or Undo to remove the export settings.",
-        alt: "A gray sample rectangle selected in FigCraft, with PNG 1x and SVG turned on in the Export Presets menu.",
+          "Select Festival poster and click + beside Export. Open Presets and choose PNG 1x, 2x, 3x. You get three rows, with @2x and @3x suffixes on the larger sizes. Click Export Festival poster. To take the set out, choose its checked entry again, or Undo your last choice.",
+        alt: "A festival poster selected, with 1x, 2x and 3x PNG export rows under a closed Presets button.",
       },
       "code-server-modern-workbench": {
-        task: "Ask about a loop without leaving it",
+        task: "Ask about a function without leaving it",
         workflow:
-          "Highlight lines 22–28 of route.ts and press Cmd+K, or Ctrl+K on Windows and Linux. Type your question, check the @route.ts:22-28 label, then press Return. The Agents panel opens with your question filled in, ready for you to send. Esc closes the box.",
-        alt: "A question box over a highlighted loop, labeled @route.ts:22-28, asking to guard against zero-length segments.",
+          "Highlight lines 24–27 of welcome.ts and press Cmd+K, or Ctrl+K on Windows and Linux. Type your question, check the @welcome.ts:24-27 label, then press Return. The Agents panel opens with your question filled in, ready for you to send. Esc closes the box.",
+        alt: "A question box above a highlighted function, labeled @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
         task: "Recolor one stop on a road trip flowchart",
@@ -379,14 +379,14 @@ const enUS = {
       "figcraft-compare-gaps": {
         task: "Measure the gaps between cards",
         workflow:
-          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring layers. In the clip, the last gap is 40 pixels while the others are 24, so you can see exactly where the row loses its rhythm.",
+          "Select a row of sibling layers or the frame around them and choose View → Compare gaps. Read the distances between neighboring cards. Here the last gap is 36 pixels while the others are 24, so you can see exactly where the row loses its rhythm.",
         alt: "Four product cards with gaps of 24, 24 and 36 pixels and the last distance marked in red.",
       },
       "figcraft-merge-shades": {
         task: "Consolidate near-identical colors",
         workflow:
           "Select the frame you want to clean up and choose Edit → Merge shades. FigCraft groups similar colors and suggests the most common shade in each group. Pick a different swatch if your design system specifies one, then review the groups before merging.",
-        alt: "Three blue sample rectangles selected in FigCraft, with the Merge shades panel showing 2 similar shades (#2563EB checked) and leaving the lighter blue separate.",
+        alt: "A finance dashboard with groups of similar gray, purple and green swatches in the Merge shades panel.",
         link: "How Figma designers deal with near-identical colors",
       },
       "figcraft-explode-layers": {
@@ -526,10 +526,10 @@ const enUS = {
         alt: "In VS Code, three lighthouse posters and three code files sit on one canvas. Lines join index.html to the two files it loads. The view zooms in on the Heceta Head poster and back out.",
       },
       "openpencil-spacing-guides": {
-        task: "Measure the gaps between pricing cards",
+        task: "Measure the gaps between shapes in a row",
         workflow:
-          "Select the pricing cards together and choose View → Compare gaps, or press Alt+Shift+R. Read the pixel distances between adjacent cards. Compare the gaps on either side of the Pro plan. If they differ, check which card is out of place before moving it.",
-        alt: "A row of four pricing cards selected together with the Pro plan emphasized.",
+          "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Read the pixel distances between neighboring shapes. Matching gaps have gray labels, and one that differs is red. Check which shape is out of place before moving it.",
+        alt: "Four colored squares selected in a row, with gray labels on two 24-pixel gaps and a red one on a 40-pixel gap.",
       },
       "openpencil-stress-test-text": {
         task: "Find text that overflows a translated layout",
@@ -577,7 +577,7 @@ const enUS = {
         task: "Merge near-identical fill colors in an SVG",
         workflow:
           "Choose Merge shades from the SVG-Edit menu. Check the preview and uncheck any solid fills you want to keep separate. Choose Merge to apply the checked groups or press Escape to cancel. One Undo restores all the original shades.",
-        alt: "The Merge shades dialog in SVG-Edit groups similar colors in a May Milton poster.",
+        alt: "The Merge shades dialog in SVG-Edit groups five shapes in three close blues.",
       },
       "squoosh-limit-size": {
         task: "Compress a JPEG to fit a 50 KB limit",
@@ -619,10 +619,10 @@ const enUS = {
       "univer-unpivot-columns": {
         task: "Unpivot monthly columns into rows",
         workflow:
-          "Select the sales table and choose Unpivot columns from the context menu. Keep Customer and Region as identifiers. Name the two new columns Date and Sales, then check the preview before creating the sheet. Each month now has its own row with the customer still attached.",
-        alt: "Each customer has one row per month in the new sales sheet.",
+          "Select the table and choose Unpivot columns from the context menu. Keep Item as the identifier, check the live preview and click Create sheet. Each month now has its own row with Item, Date and Value on a new sheet, and the original stays unchanged.",
+        alt: "Each item has one row per month in the new sheet, with Item, Date and Value columns.",
         beforeAlt:
-          "Monthly sales columns beside a preview of the Customer, Region, Date and Sales fields.",
+          "Monthly columns beside the Unpivot columns panel with its preview.",
         link: "An Excel discussion about turning monthly reports into rows",
       },
       "zed-compare-syntax": {
@@ -662,10 +662,10 @@ const enUS = {
       "code-server-vertical-tabs": {
         task: "Find an open editor in a vertical tab list",
         workflow:
-          "Open the Tabs view in the sidebar and type part of a filename into Filter open tabs. Results stay grouped by editor, so two files named index.ts can be distinguished by the group they belong to. Select the entry to return to the file.",
+          "Open the Tabs view in the sidebar and type part of a filename, such as .test, into Filter open tabs. Only matching files like cart.test.ts and tax.test.ts stay in the list. Select an entry to switch to that file.",
         detailAlt:
           "The vertical Tabs sidebar groups six files by editor pane, with orbit.ts and planets.ts open side by side.",
-        alt: "A vertical list of open TypeScript files split into two editor groups beside the active file.",
+        alt: "A vertical list of open TypeScript files, filtered to cart.test.ts and tax.test.ts, beside the active file.",
       },
       "excalidraw-export-grid": {
         task: "Keep the grid when exporting a drawing",
@@ -1046,7 +1046,7 @@ const enUS = {
       "openpencil-remap-fonts":
         "Change a typeface and choose replacements for missing font weights.",
       "openpencil-spacing-guides":
-        "Measure the space between pricing cards in pixels before moving anything.",
+        "Measure the space between shapes in pixels before moving anything.",
       "openpencil-stress-test-text":
         "Preview longer, accented labels on a copy of your frame to catch clipped text before translation.",
       "openslide-agent-mentions":

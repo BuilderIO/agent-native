@@ -528,40 +528,25 @@ squoosh-choose-background-result.webp
 squoosh-choose-background-result-800.webp
   Recorded in Squoosh (Apache-2.0) with our Choose background mod and a sample logo we made. We added the pointer and trimmed pauses between clicks.
 
-figcraft-compare-gaps.mp4
-figcraft-compare-gaps-result.webp
-figcraft-compare-gaps-result-800.webp
-  Recorded in the FigCraft web edition (MIT or Apache-2.0) with our Compare gaps mod on four sample squares. We added the pointer.
+openslide-speaker-teleprompter.mp4
+openslide-speaker-teleprompter-result.webp
+openslide-speaker-teleprompter-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT), Agent-Native web edition, with our Speaker teleprompter mod, using the starter Product Launch Brief deck and a made-up speaker note. We trimmed pauses and added the pointer.
 
 actual-budget-check-balances.mp4
 actual-budget-check-balances-result.webp
 actual-budget-check-balances-result-800.webp
   Recorded in Actual Budget 26.12.0 (MIT) with our Check balances mod using a made-up YNAB export file read locally with nothing imported. We added the pointer.
 
-figcraft-swatch-pinning.mp4
-figcraft-swatch-pinning-result.webp
-figcraft-swatch-pinning-result-800.webp
-  Recorded in the FigCraft web edition (MIT or Apache-2.0) with our Pinned Swatches mod on a sample rectangle. We added the pointer.
-
 actual-budget-find-repeats.mp4
 actual-budget-find-repeats-result.webp
 actual-budget-find-repeats-result-800.webp
   Recorded in Actual Budget 26.12.0 (MIT) with our Find possible duplicates mod on a made-up Everyday account with sample rows. We added the pointer.
 
-figcraft-export-presets.mp4
-figcraft-export-presets-result.webp
-figcraft-export-presets-result-800.webp
-  Recorded in a local FigCraft web build (MIT or Apache-2.0) with our Export sets mod. We drew the sample shape, trimmed pauses, and added the pointer.
-
 pireel-import-captions.mp4
 pireel-import-captions-result.webp
 pireel-import-captions-result-800.webp
   Recorded in Pireel 0.1.0 (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.
-
-figcraft-merge-shades.mp4
-figcraft-merge-shades-result.webp
-figcraft-merge-shades-result-800.webp
-  Recorded in a local FigCraft web build (MIT or Apache-2.0) with our Merge shades mod. We drew the sample rectangles, trimmed pauses, and added the pointer.
 
 openpencil-merge-shades.mp4
 openpencil-merge-shades-result.webp
@@ -582,3 +567,68 @@ lightcraft-focus-peaking.mp4
 lightcraft-focus-peaking-result.webp
 lightcraft-focus-peaking-result-800.webp
   Recorded in LightCraft 0.23.0 (MIT or Apache-2.0), Agent-Native web edition, with our Focus peaking mod (and our Darkroom theme mod active in this build), using LightCraft's built-in synthetic sample photo. We trimmed pauses and added the pointer.
+
+univer-unpivot-columns.mp4
+univer-unpivot-columns-result.webp
+univer-unpivot-columns-result-800.webp
+  Recorded in Univer Sheets 1.6.3 (Apache-2.0), Agent-Native web edition, with our Unpivot columns mod (other Agent-Native Univer mod items also appear in the right-click menu in this build), using made-up sample table data. We trimmed pauses and added the pointer.
+
+graphviz-trace-branch.mp4
+graphviz-trace-branch-result.webp
+graphviz-trace-branch-result-800.webp
+  Recorded in Graphviz Online 2026.12.18 (BSD 3-Clause), Agent-Native web edition, with our Trace branch mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.
+
+graphviz-shortest-route.mp4
+graphviz-shortest-route-result.webp
+graphviz-shortest-route-result-800.webp
+  Recorded in Graphviz Online 2026.12.18 (BSD 3-Clause), Agent-Native web edition, with our Shortest route mod, using its built-in cluster sample from Graphviz (Eclipse Public License). We trimmed pauses and added the pointer.
+
+openslide-speaker-notes.mp4
+openslide-speaker-notes-result.webp
+openslide-speaker-notes-result-800.webp
+  Recorded in OpenSlide 2.6.0 (MIT), Agent-Native web edition, with our Rehearse slide timing mod, using the built-in Product Launch Brief starter deck. We trimmed pauses and added the pointer.
+
+code-server-ask-selection.mp4
+code-server-ask-selection-result.webp
+code-server-ask-selection-result-800.webp
+  Recorded in code-server 4.150.0 (MIT) with our Ask about selected code mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.
+
+code-server-modern-workbench.mp4
+code-server-modern-workbench-result.webp
+code-server-modern-workbench-result-800.webp
+  Recorded in code-server 4.150.0 (MIT) with our Modern Workbench mod, using made-up TypeScript sample code. We trimmed pauses and added the pointer.
+
+code-server-vertical-tabs.mp4
+code-server-vertical-tabs-result.webp
+code-server-vertical-tabs-result-800.webp
+  Recorded in code-server 4.150.0 (MIT) with our Vertical Tabs mod, using made-up TypeScript sample files. We trimmed pauses and added the pointer.
+
+mailcraft-split-inbox.mp4
+mailcraft-split-inbox-result.webp
+mailcraft-split-inbox-result-800.webp
+  Recorded in MailCraft 0.17.1 (MIT or Apache-2.0), Agent-Native web edition, with our Split inbox mod, using MailCraft's built-in demo mailbox. We trimmed pauses and added the pointer.
+
+deckcraft-estimate-pacing.mp4
+deckcraft-estimate-pacing-result.webp
+deckcraft-estimate-pacing-result-800.webp
+  Recorded in DeckCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition, with our Estimate pacing mod, using DeckCraft's built-in Northern Lights deck with made-up speaker notes. We trimmed pauses and added the pointer.
+
+effectcraft-find-busy-frames.mp4
+effectcraft-find-busy-frames-result.webp
+effectcraft-find-busy-frames-result-800.webp
+  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0), Agent-Native web edition, with our Find busy frames mod (our Find gaps item also appears in the context menu in this build), using EffectCraft's built-in sample composition. We trimmed pauses and added the pointer.
+
+svgedit-merge-shades.mp4
+svgedit-merge-shades-result.webp
+svgedit-merge-shades-result-800.webp
+  Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Merge shades mod, using a made-up sample drawing. We trimmed pauses and added the pointer.
+
+openpencil-spacing-guides.mp4
+openpencil-spacing-guides-result.webp
+openpencil-spacing-guides-result-800.webp
+  Recorded in OpenPencil 0.19.0-beta.1 (MIT), Agent-Native web edition, with our Compare gaps mod (our Export sets button is also visible in the Export panel in this build), using a made-up sample of four squares. We trimmed pauses and added the pointer.
+
+deckcraft-flag-overflow.mp4
+deckcraft-flag-overflow-result.webp
+deckcraft-flag-overflow-result-800.webp
+  Recorded in DeckCraft 0.20.0 (MIT or Apache-2.0), Agent-Native web edition, with our Flag overflow mod, using the starter Northern Lights deck. We trimmed pauses and added the pointer.

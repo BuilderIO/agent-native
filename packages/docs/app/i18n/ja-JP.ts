@@ -206,20 +206,20 @@ const jaJP = {
       "figcraft-swatch-pinning": {
         task: "ブランドカラーをワンクリックで使えるようにする",
         workflow:
-          "レイヤーを選択して、その Fill のカラーピッカーを開きます。色見本を右クリックして Pin swatch を選びます。固定した色見本は先頭に移動し、クリップのグレーの色見本のように枠線が付きます。色見本をクリックすると適用されます。固定を解除するには、右クリックして Unpin swatch を選びます。",
+          "レイヤーを選択して、その Fill のカラーピッカーを開きます。色見本を右クリックして Pin swatch を選びます。固定した色見本は先頭に移動し、ここにあるティール、インディゴ、赤のように枠線が付きます。色見本をクリックすると適用されます。固定を解除するには、右クリックして Unpin swatch を選びます。",
         alt: "カラーピッカーのグリッドの先頭に、枠線の付いた固定済みの色見本が 3 つ並び、Pin swatch のメニューが開いています。",
       },
       "figcraft-export-presets": {
-        task: "1 つの Presets メニューから書き出し形式を追加する",
+        task: "ポスターを 3 つの PNG サイズで書き出す",
         workflow:
-          "レイヤーを選択して、Export の横の + をクリックすると PNG 1x が追加されます。Presets を開いて、SVG など、ほかに必要な形式を選びます。選んだ形式が Export セクションに反映されます。Escape を押すとメニューが閉じ、Undo を使うと書き出し設定を取り除けます。",
-        alt: "FigCraft でグレーのサンプルの長方形が選択され、Export の Presets メニューで PNG 1x と SVG がオンになっています。",
+          "Festival poster を選択して、Export の横の + をクリックします。Presets を開いて PNG 1x, 2x, 3x を選びます。3 つの行が追加され、大きいサイズには @2x と @3x の接尾辞が付きます。Export Festival poster をクリックします。このセットを取り除くには、チェックの付いた項目をもう一度選ぶか、直前の選択を元に戻します。",
+        alt: "Festival poster が選択され、閉じた状態の Presets ボタンの下に、1x、2x、3x の PNG 書き出し行が並んでいます。",
       },
       "code-server-modern-workbench": {
-        task: "エディターを離れずにループについて質問する",
+        task: "エディターを離れずに関数について質問する",
         workflow:
-          "route.ts の 22〜28 行目を選択して Cmd+K（Windows と Linux では Ctrl+K）を押します。質問を入力し、@route.ts:22-28 のラベルを確認してから Return を押します。質問が入力された状態で Agents パネルが開くので、そのまま送信できます。Esc を押すと入力欄が閉じます。",
-        alt: "ハイライトされたループの上に質問の入力欄があり、@route.ts:22-28 のラベルが付いています。長さがゼロの線分への対策を依頼する内容です。",
+          "welcome.ts の 24〜27 行目を選択して Cmd+K（Windows と Linux では Ctrl+K）を押します。質問を入力し、@welcome.ts:24-27 のラベルを確認してから Return を押します。質問が入力された状態で Agents パネルが開くので、そのまま送信できます。Esc を押すと入力欄が閉じます。",
+        alt: "ハイライトされた関数の上に質問の入力欄があり、@welcome.ts:24-27 のラベルが付いています。",
       },
       "excalidraw-select-branch": {
         task: "ロードトリップのフローチャートで立ち寄り先の 1 つの色を変える",
@@ -369,14 +369,14 @@ const jaJP = {
       "figcraft-compare-gaps": {
         task: "カード間の間隔を測る",
         workflow:
-          "兄弟レイヤーの行か、その周りのフレームを選んで View → Compare gaps を選びます。隣り合うレイヤー間の距離を読みます。クリップでは、最後の間隔は 40 ピクセルで他は 24 ピクセルなので、この行のリズムが崩れる場所がはっきり分かります。",
+          "兄弟レイヤーの行か、その周りのフレームを選んで View → Compare gaps を選びます。隣り合うカード間の距離を読みます。最後の間隔は 36 ピクセルで他は 24 ピクセルなので、この行のリズムが崩れる場所がはっきり分かります。",
         alt: "24、24、36 ピクセルの間隔で並ぶ商品カード4枚と、赤で示された最後の距離。",
       },
       "figcraft-merge-shades": {
         task: "ほぼ同じ色をまとめる",
         workflow:
           "整理したいフレームを選んで Edit → Merge shades を選びます。FigCraft が似た色をまとめ、各グループで一番多い色を提案します。デザインシステムで決まった色があれば別のスウォッチを選んで、まとめる前にグループを確認します。",
-        alt: "FigCraft で青いサンプルの長方形が 3 つ選択され、Merge shades パネルに似た色が 2 つ（#2563EB にチェック）表示されています。明るい青は対象外です。",
+        alt: "Merge shades パネルに灰色と紫と緑の似たスウォッチのグループが見える金融ダッシュボード。",
         link: "ほぼ同じ色の扱いを語る Figma デザイナー",
       },
       "figcraft-explode-layers": {
@@ -516,10 +516,10 @@ const jaJP = {
         alt: "VS Codeで、灯台のポスター3枚とコードファイル3つが1つのキャンバスに並んでいます。index.htmlと、そこから読み込まれる2つのファイルが線で結ばれています。Heceta Headのポスターにズームインし、また元の表示に戻ります。",
       },
       "openpencil-spacing-guides": {
-        task: "料金プラン全体で間隔を確認する",
+        task: "一列に並んだ図形の間隔を測る",
         workflow:
-          "料金カードを一緒に選んで View → Compare gaps を選ぶか、Alt+Shift+R を押します。隣り合うカード間のピクセル距離を読みます。ほとんどがそろえば例外が目立ちます。注目プランの両側の余白を比べてから動かします。",
-        alt: "Pro プランが強調された一緒に選ばれた料金カード4枚の行。",
+          "図形を一緒に選んで View → Compare gaps を選ぶか、Alt+Shift+R を押します。隣り合う図形間のピクセル距離を読みます。そろった間隔のラベルは灰色、違う間隔のラベルは赤です。どの図形がずれているかを確かめてから動かします。",
+        alt: "一列に並んで選択された 4 つの色付きの正方形。24 ピクセルの 2 つの間隔には灰色、40 ピクセルの間隔には赤のラベルが付いています。",
       },
       "openpencil-stress-test-text": {
         task: "翻訳レイアウトからあふれるテキストを見つける",
@@ -567,7 +567,7 @@ const jaJP = {
         task: "SVG のよく似た塗りの色をまとめる",
         workflow:
           "SVG-Edit のメニューから「Merge shades」を選びます。プレビューを確認し、区別しておきたい単色の塗りはチェックを外します。Merge で選んだグループを適用し、Esc でキャンセルします。元に戻す操作 1 回ですべての色が戻ります。",
-        alt: "SVG-Edit の Merge shades ダイアログで、May Milton のポスターの似た色がグループ化されています。",
+        alt: "SVG-Edit の Merge shades ダイアログで、よく似た 3 種類の青の図形 5 つがグループ化されています。",
       },
       "squoosh-limit-size": {
         task: "JPEG を 50 KB の制限に圧縮する",
@@ -609,10 +609,9 @@ const jaJP = {
       "univer-unpivot-columns": {
         task: "月次列をUnpivotして行にする",
         workflow:
-          "売上表を選んでコンテキストメニューから Unpivot columns を選びます。Customer と Region を識別子として残します。新しい2列を Date と Sales と名付け、シートを作る前にプレビューを確認します。各月が1行になり顧客が付いたままになります。",
-        alt: "新しい売上シートでは、顧客ごとに各月の売上が 1 行ずつ表示されます。",
-        beforeAlt:
-          "Customer と Region と Date と Sales のフィールドのプレビューの横にある月次売上列。",
+          "表を選んでコンテキストメニューから Unpivot columns を選びます。Item を識別子として残し、ライブプレビューを確認して Create sheet をクリックします。新しいシートでは各月が Item、Date、Value を持つ1行になり、元の表は変わりません。",
+        alt: "新しいシートでは、品目ごとに各月が 1 行ずつ、Item、Date、Value の列で表示されます。",
+        beforeAlt: "プレビュー付きの Unpivot columns パネルの横にある月次列。",
         link: "月次レポートを行に変えることについての Excel の議論",
       },
       "zed-compare-syntax": {
@@ -652,10 +651,10 @@ const jaJP = {
       "code-server-vertical-tabs": {
         task: "縦タブ一覧で開いているエディターを見つける",
         workflow:
-          "サイドバーの Tabs ビューを開き、Filter open tabs にファイル名の一部と入力します。結果はエディターごとにまとまるので、index.ts という2ファイルを所属グループで区別できます。項目を選ぶとファイルに戻ります。",
+          "サイドバーの Tabs ビューを開き、Filter open tabs に .test などファイル名の一部を入力します。一覧には cart.test.ts や tax.test.ts など、一致するファイルだけが残ります。項目を選ぶとそのファイルに切り替わります。",
         detailAlt:
           "縦型の Tabs サイドバーでは 6 ファイルがエディターのペイン別に整理され、orbit.ts と planets.ts が左右に並んで開いています。",
-        alt: "アクティブファイルの横で2つのエディターグループに分かれた開いている TypeScript ファイルの縦一覧。",
+        alt: "アクティブファイルの横にある、開いている TypeScript ファイルの縦一覧。cart.test.ts と tax.test.ts に絞り込まれています。",
       },
       "excalidraw-export-grid": {
         task: "グリッドを残して図を書き出す",
@@ -1038,7 +1037,7 @@ const jaJP = {
       "openpencil-remap-fonts":
         "書体を変更し、足りないウェイトの代わりを選べます。",
       "openpencil-spacing-guides":
-        "何かを動かす前に、料金カードの間隔をピクセル単位で測ります。",
+        "何かを動かす前に、図形の間隔をピクセル単位で測ります。",
       "openpencil-stress-test-text":
         "フレームのコピーで、アクセント記号付きの長めのラベルをプレビューし、翻訳前に文字切れを見つけます。",
       "openslide-agent-mentions":

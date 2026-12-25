@@ -214,20 +214,20 @@ const deDE = {
       "figcraft-swatch-pinning": {
         task: "Deine Markenfarben mit einem Klick erreichbar halten",
         workflow:
-          "Wähle eine Ebene aus und öffne ihre Farbauswahl unter Fill. Klicke mit der rechten Maustaste auf ein Farbfeld und wähle Pin swatch. Angeheftete Farbfelder rücken nach vorne und erhalten einen Umriss, wie das graue im Clip. Klicke auf ein beliebiges Farbfeld, um die Farbe anzuwenden. Um eine Anheftung zu entfernen, klicke mit der rechten Maustaste darauf und wähle Unpin swatch.",
+          "Wähle eine Ebene aus und öffne ihre Farbauswahl unter Fill. Klicke mit der rechten Maustaste auf ein Farbfeld und wähle Pin swatch. Angeheftete Farbfelder rücken nach vorne und erhalten einen Umriss, wie hier die in Petrol, Indigo und Rot. Klicke auf ein beliebiges Farbfeld, um die Farbe anzuwenden. Um eine Anheftung zu entfernen, klicke mit der rechten Maustaste darauf und wähle Unpin swatch.",
         alt: "Eine Farbauswahl mit drei umrandeten, angehefteten Farbfeldern am Anfang des Rasters und einem geöffneten Menü mit Pin swatch.",
       },
       "figcraft-export-presets": {
-        task: "Exportformate über ein einziges Presets-Menü hinzufügen",
+        task: "Ein Plakat in drei PNG-Größen exportieren",
         workflow:
-          "Wähle eine Ebene aus und klicke auf + neben Export, um PNG 1x hinzuzufügen. Öffne Presets und wähle weitere Formate aus, die du brauchst, zum Beispiel SVG. Der Bereich Export zeigt dann deine gewählten Formate. Drücke Escape, um das Menü zu schließen, oder entferne die Exporteinstellungen mit Undo.",
-        alt: "Ein ausgewähltes graues Beispielrechteck in FigCraft, im Menü Presets unter Export sind PNG 1x und SVG aktiviert.",
+          "Wähle Festival poster aus und klicke auf + neben Export. Öffne Presets und wähle PNG 1x, 2x, 3x. Du erhältst drei Zeilen, bei den größeren Größen mit den Suffixen @2x und @3x. Klicke auf Export Festival poster. Um den Satz zu entfernen, wähle seinen markierten Eintrag erneut oder mache deine letzte Auswahl mit Undo rückgängig.",
+        alt: "Ein ausgewähltes Festivalplakat mit PNG-Exportzeilen in 1x, 2x und 3x unter einer geschlossenen Schaltfläche Presets.",
       },
       "code-server-modern-workbench": {
-        task: "Eine Frage zu einer Schleife stellen, ohne sie zu verlassen",
+        task: "Eine Frage zu einer Funktion stellen, ohne sie zu verlassen",
         workflow:
-          "Markiere die Zeilen 22–28 von route.ts und drücke Cmd+K, unter Windows und Linux Ctrl+K. Tippe deine Frage ein, prüfe die Angabe @route.ts:22-28 und drücke dann Return. Das Panel Agents öffnet sich mit deiner bereits eingetragenen Frage, die du nur noch abschicken musst. Escape schließt das Feld.",
-        alt: "Ein Fragefeld über einer markierten Schleife, beschriftet mit @route.ts:22-28, mit der Bitte, Segmente der Länge null abzufangen.",
+          "Markiere die Zeilen 24–27 von welcome.ts und drücke Cmd+K, unter Windows und Linux Ctrl+K. Tippe deine Frage ein, prüfe die Angabe @welcome.ts:24-27 und drücke dann Return. Das Panel Agents öffnet sich mit deiner bereits eingetragenen Frage, die du nur noch abschicken musst. Escape schließt das Feld.",
+        alt: "Ein Fragefeld über einer markierten Funktion, beschriftet mit @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
         task: "Eine Station in einem Roadtrip-Flussdiagramm umfärben",
@@ -377,14 +377,14 @@ const deDE = {
       "figcraft-compare-gaps": {
         task: "Abstände zwischen Karten messen",
         workflow:
-          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen benachbarten Ebenen ab. Im Clip beträgt der letzte Abstand 40 Pixel und die übrigen 24 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
+          "Wähle eine Reihe benachbarter Ebenen oder ihren Rahmen und wähle View → Compare gaps. Lies die Abstände zwischen den Nachbarkarten ab. Hier beträgt der letzte Abstand 36 Pixel und die übrigen 24 Pixel, sodass du genau siehst, wo die Reihe ihren Rhythmus verliert.",
         alt: "Vier Produktkarten mit Abständen von 24, 24 und 36 Pixeln und dem letzten Abstand in Rot markiert.",
       },
       "figcraft-merge-shades": {
         task: "Fast identische Farben zusammenführen",
         workflow:
           "Wähle den Rahmen, den du bereinigen willst, und wähle Edit → Merge shades. FigCraft gruppiert ähnliche Farben und schlägt in jeder Gruppe den häufigsten Farbton vor. Wähle einen anderen Farbton, wenn dein Designsystem einen vorgibt, und prüfe die Gruppen vor dem Zusammenführen.",
-        alt: "Drei ausgewählte blaue Beispielrechtecke in FigCraft. Das Panel Merge shades zeigt 2 ähnliche Farbtöne (#2563EB ausgewählt) und lässt das hellere Blau außen vor.",
+        alt: "Ein Finanz-Dashboard mit Gruppen ähnlicher grauer, violetter und grüner Farbflächen im Panel Merge shades.",
         link: "Wie Figma-Designer mit fast identischen Farben umgehen",
       },
       "figcraft-explode-layers": {
@@ -525,10 +525,10 @@ const deDE = {
         alt: "In VS Code liegen drei Leuchtturm-Poster und drei Codedateien auf einer Arbeitsfläche. Linien verbinden index.html mit den beiden Dateien, die sie lädt. Die Ansicht zoomt auf das Poster von Heceta Head und wieder heraus.",
       },
       "openpencil-spacing-guides": {
-        task: "Abstände zwischen Preistarifen prüfen",
+        task: "Abstände zwischen Formen in einer Reihe messen",
         workflow:
-          "Wähle die Preis-Karten gemeinsam aus und wähle View → Compare gaps oder drücke Alt+Shift+R. Lies die Pixelabstände zwischen benachbarten Karten ab. Stimmen die meisten überein, fällt die Ausnahme auf. Vergleiche die Abstände auf beiden Seiten des hervorgehobenen Tarifs vor dem Verschieben.",
-        alt: "Eine Reihe von vier gemeinsam ausgewählten Preis-Karten mit betontem Pro plan.",
+          "Wähle die Formen gemeinsam aus und wähle View → Compare gaps oder drücke Alt+Shift+R. Lies die Pixelabstände zwischen benachbarten Formen ab. Gleiche Abstände sind grau beschriftet, ein abweichender rot. Prüfe vor dem Verschieben, welche Form nicht richtig sitzt.",
+        alt: "Vier farbige Quadrate, in einer Reihe ausgewählt, mit grauen Beschriftungen an zwei Abständen von 24 Pixeln und einer roten an einem Abstand von 40 Pixeln.",
       },
       "openpencil-stress-test-text": {
         task: "Überlauf in einem übersetzten Layout erkennen",
@@ -576,7 +576,7 @@ const deDE = {
         task: "Ähnliche Füllfarben in einer SVG-Datei zusammenführen",
         workflow:
           "Wähle im SVG-Edit-Menü die Option Merge shades. Prüfe die Vorschau und entferne die Häkchen bei einfarbigen Füllungen, die getrennt bleiben sollen. Mit Merge übernimmst du die Auswahl, mit Esc brichst du ab. Einmal Rückgängig stellt alle Farbtöne wieder her.",
-        alt: "Der Dialog „Merge shades“ in SVG-Edit fasst ähnliche Farbtöne eines May-Milton-Plakats zusammen.",
+        alt: "Der Dialog „Merge shades“ in SVG-Edit fasst fünf Formen in drei ähnlichen Blautönen zusammen.",
       },
       "squoosh-limit-size": {
         task: "Ein JPEG auf 50 KB komprimieren",
@@ -618,10 +618,10 @@ const deDE = {
       "univer-unpivot-columns": {
         task: "Monatsspalten in Zeilen umformen",
         workflow:
-          "Wähle die Verkaufstabelle und wähle Unpivot columns im Kontextmenü. Behalte Customer und Region als Kennungen. Benenne die beiden neuen Spalten Date und Sales und prüfe dann die Vorschau vor dem Erstellen des Blatts. Jeder Monat erhält nun eine eigene Zeile mit zugeordnetem Kunden.",
-        alt: "Im neuen Umsatzblatt hat jeder Kunde eine Zeile pro Monat.",
+          "Wähle die Tabelle aus und dann Unpivot columns im Kontextmenü. Behalte Item als Kennung, prüfe die Live-Vorschau und klicke auf Create sheet. Jeder Monat hat nun auf einem neuen Blatt eine eigene Zeile mit Item, Date und Value, und das Original bleibt unverändert.",
+        alt: "Im neuen Blatt hat jeder Artikel eine Zeile pro Monat mit den Spalten Item, Date und Value.",
         beforeAlt:
-          "Monatliche Verkaufsspalten neben einer Vorschau der Felder Customer, Region, Date und Sales.",
+          "Monatsspalten neben dem Bereich Unpivot columns mit seiner Vorschau.",
         link: "Eine Excel-Diskussion zum Umformen monatlicher Berichte in Zeilen",
       },
       "zed-compare-syntax": {
@@ -661,8 +661,8 @@ const deDE = {
       "code-server-vertical-tabs": {
         task: "Einen offenen Editor in einer vertikalen Tabliste finden",
         workflow:
-          "Öffne die Tabs-Ansicht in der Seitenleiste und tippe einen Teil eines Dateinamens in Filter open tabs. Die Ergebnisse bleiben nach Editor gruppiert, sodass du zwei Dateien namens index.ts anhand ihrer Gruppe unterscheiden kannst. Wähle den Eintrag, um zur Datei zurückzukehren.",
-        alt: "Eine vertikale Liste offener TypeScript-Dateien, geteilt in zwei Editorgruppen neben der aktiven Datei.",
+          "Öffne die Tabs-Ansicht in der Seitenleiste und tippe einen Teil eines Dateinamens, etwa .test, in Filter open tabs. In der Liste bleiben nur passende Dateien wie cart.test.ts und tax.test.ts. Wähle einen Eintrag, um zu dieser Datei zu wechseln.",
+        alt: "Eine vertikale Liste offener TypeScript-Dateien, gefiltert auf cart.test.ts und tax.test.ts, neben der aktiven Datei.",
         detailAlt:
           "Die Seitenleiste „Tabs“ gruppiert sechs Dateien nach Editorbereich. orbit.ts und planets.ts sind nebeneinander geöffnet.",
       },
@@ -1054,7 +1054,7 @@ const deDE = {
       "openpencil-remap-fonts":
         "Wechsle die Schriftart und wähle Ersatz für fehlende Schriftschnitte.",
       "openpencil-spacing-guides":
-        "Miss den Abstand zwischen Preiskarten in Pixeln, bevor du etwas verschiebst.",
+        "Miss den Abstand zwischen Formen in Pixeln, bevor du etwas verschiebst.",
       "openpencil-stress-test-text":
         "Sieh dir auf einer Kopie deines Frames längere Beschriftungen mit Akzentzeichen an, um abgeschnittenen Text vor der Übersetzung zu erkennen.",
       "openslide-agent-mentions":

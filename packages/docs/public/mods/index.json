@@ -1575,7 +1575,7 @@
       "id": "openpencil-spacing-guides",
       "app": "openpencil",
       "title": "Compare gaps",
-      "summary": "Measure the space between pricing cards in pixels before moving anything.",
+      "summary": "Measure the space between shapes in pixels before moving anything.",
       "url": "https://www.agent-native.com/apps/mods/openpencil-spacing-guides/",
       "status": "source",
       "source": {

@@ -218,20 +218,20 @@ const frFR = {
       "figcraft-swatch-pinning": {
         task: "Garde les couleurs de ta marque à portée de clic",
         workflow:
-          "Sélectionne un calque et ouvre son sélecteur de couleur Fill. Fais un clic droit sur une pastille et choisis Pin swatch. Les pastilles épinglées passent en tête et gagnent un contour, comme la grise dans le clip. Clique sur n’importe quelle pastille pour appliquer sa couleur. Pour retirer une épingle, fais un clic droit sur la pastille et choisis Unpin swatch.",
+          "Sélectionne un calque et ouvre son sélecteur de couleur Fill. Fais un clic droit sur une pastille et choisis Pin swatch. Les pastilles épinglées passent en tête et gagnent un contour, comme ici celles en bleu canard, indigo et rouge. Clique sur n’importe quelle pastille pour appliquer sa couleur. Pour retirer une épingle, fais un clic droit sur la pastille et choisis Unpin swatch.",
         alt: "Un sélecteur de couleur avec trois pastilles épinglées et entourées au début de la grille, et un menu Pin swatch ouvert.",
       },
       "figcraft-export-presets": {
-        task: "Ajoute des formats d’export depuis un seul menu Presets",
+        task: "Exporte une affiche en trois tailles PNG",
         workflow:
-          "Sélectionne un calque et clique sur + à côté d’Export pour ajouter PNG 1x. Ouvre Presets et choisis les autres formats que tu veux, comme SVG. La section Export se met à jour avec les formats choisis. Appuie sur Escape pour fermer le menu, ou utilise Undo pour retirer les réglages d’export.",
-        alt: "Un rectangle gris d’exemple sélectionné dans FigCraft, avec PNG 1x et SVG activés dans le menu Presets d’Export.",
+          "Sélectionne Festival poster et clique sur + à côté d’Export. Ouvre Presets et choisis PNG 1x, 2x, 3x. Tu obtiens trois lignes, avec les suffixes @2x et @3x pour les plus grandes tailles. Clique sur Export Festival poster. Pour retirer le lot, choisis de nouveau son entrée cochée, ou annule ton dernier choix avec Undo.",
+        alt: "Une affiche de festival sélectionnée, avec des lignes d’export PNG en 1x, 2x et 3x sous un bouton Presets fermé.",
       },
       "code-server-modern-workbench": {
-        task: "Pose une question sur une boucle sans la quitter",
+        task: "Pose une question sur une fonction sans la quitter",
         workflow:
-          "Surligne les lignes 22–28 de route.ts et appuie sur Cmd+K, ou Ctrl+K sous Windows et Linux. Tape ta question, vérifie l’étiquette @route.ts:22-28, puis appuie sur Return. Le panneau Agents s’ouvre avec ta question déjà saisie, prête à être envoyée. Échap ferme la boîte.",
-        alt: "Une boîte de question au-dessus d’une boucle surlignée, étiquetée @route.ts:22-28, qui demande de se protéger contre les segments de longueur nulle.",
+          "Surligne les lignes 24–27 de welcome.ts et appuie sur Cmd+K, ou Ctrl+K sous Windows et Linux. Tape ta question, vérifie l’étiquette @welcome.ts:24-27, puis appuie sur Return. Le panneau Agents s’ouvre avec ta question déjà saisie, prête à être envoyée. Échap ferme la boîte.",
+        alt: "Une boîte de question au-dessus d’une fonction surlignée, étiquetée @welcome.ts:24-27.",
       },
       "excalidraw-select-branch": {
         task: "Recolore une étape d’un organigramme de road trip",
@@ -382,14 +382,14 @@ const frFR = {
       "figcraft-compare-gaps": {
         task: "Mesure les espaces entre les cartes",
         workflow:
-          "Sélectionne une rangée de calques voisins ou le cadre qui les entoure et choisis View → Compare gaps. Lis les distances entre les calques voisins. Dans le clip, le dernier espace fait 40 pixels alors que les autres font 24, tu vois exactement où la rangée perd son rythme.",
+          "Sélectionne une rangée de calques voisins ou le cadre qui les entoure et choisis View → Compare gaps. Lis les distances entre les cartes voisines. Ici le dernier espace fait 36 pixels alors que les autres font 24, tu vois exactement où la rangée perd son rythme.",
         alt: "Quatre cartes de produits avec des espaces de 24, 24 et 36 pixels et la dernière distance marquée en rouge.",
       },
       "figcraft-merge-shades": {
         task: "Regroupe les couleurs presque identiques",
         workflow:
           "Sélectionne le cadre à nettoyer et choisis Edit → Merge shades. FigCraft regroupe les couleurs similaires et propose la teinte la plus courante dans chaque groupe. Choisis un autre échantillon si ton système de design en impose un, puis vérifie les groupes avant de fusionner.",
-        alt: "Trois rectangles bleus d’exemple sélectionnés dans FigCraft. Le panneau Merge shades affiche 2 teintes similaires (#2563EB cochée) et laisse de côté le bleu plus clair.",
+        alt: "Un tableau financier avec des groupes d'échantillons gris, violets et verts similaires dans le panneau Merge shades.",
         link: "Comment les designers Figma gèrent les couleurs presque identiques",
       },
       "figcraft-explode-layers": {
@@ -529,10 +529,10 @@ const frFR = {
         alt: "Dans VS Code, trois affiches de phares et trois fichiers de code sont réunis sur un même canevas. Des traits relient index.html aux deux fichiers qu’il charge. La vue zoome sur l’affiche de Heceta Head, puis revient en arrière.",
       },
       "openpencil-spacing-guides": {
-        task: "Vérifie l'espacement entre les offres tarifaires",
+        task: "Mesure les espaces entre les formes d’une rangée",
         workflow:
-          "Sélectionne ensemble les cartes tarifaires et choisis View → Compare gaps, ou appuie sur Alt+Shift+R. Lis les distances en pixels entre les cartes adjacentes. Si la plupart correspondent, l'exception se voit. Compare les espaces des deux côtés de l'offre mise en avant avant de la déplacer.",
-        alt: "Une rangée de quatre cartes tarifaires sélectionnées ensemble avec l'offre Pro mise en avant.",
+          "Sélectionne les formes ensemble et choisis View → Compare gaps, ou appuie sur Alt+Shift+R. Lis les distances en pixels entre les formes voisines. Les espaces égaux ont une étiquette grise, et celui qui diffère une rouge. Vérifie quelle forme est mal placée avant de la déplacer.",
+        alt: "Quatre carrés de couleur sélectionnés dans une rangée, avec une étiquette grise sur deux espaces de 24 pixels et une rouge sur un espace de 40 pixels.",
       },
       "openpencil-stress-test-text": {
         task: "Trouve le texte qui déborde d'une mise en page traduite",
@@ -580,7 +580,7 @@ const frFR = {
         task: "Regrouper les couleurs de remplissage presque identiques d’un SVG",
         workflow:
           "Dans le menu de SVG-Edit, choisissez Merge shades. Vérifiez l’aperçu et décochez les aplats à garder distincts. Cliquez sur Merge pour appliquer les groupes cochés ou appuyez sur Échap pour quitter sans modification. Annuler restaure toutes les nuances en une fois.",
-        alt: "La fenêtre Merge shades de SVG-Edit regroupe les couleurs proches d’une affiche de May Milton.",
+        alt: "La fenêtre Merge shades de SVG-Edit regroupe cinq formes de trois bleus proches.",
       },
       "squoosh-limit-size": {
         task: "Compresse un JPEG pour tenir dans une limite de 50 KB",
@@ -622,10 +622,10 @@ const frFR = {
       "univer-unpivot-columns": {
         task: "Transforme les colonnes mensuelles en lignes",
         workflow:
-          "Sélectionne le tableau des ventes et choisis Unpivot columns dans le menu contextuel. Garde Customer et Region comme identifiants. Nomme les deux nouvelles colonnes Date et Sales, puis vérifie l'aperçu avant de créer la feuille. Chaque mois a maintenant sa propre ligne avec le client toujours associé.",
-        alt: "Dans la nouvelle feuille de ventes, chaque client a une ligne par mois.",
+          "Sélectionne le tableau et choisis Unpivot columns dans le menu contextuel. Garde Item comme identifiant, vérifie l’aperçu en direct, puis clique sur Create sheet. Chaque mois a maintenant sa propre ligne avec Item, Date et Value sur une nouvelle feuille, et l’original ne change pas.",
+        alt: "Dans la nouvelle feuille, chaque article a une ligne par mois avec les colonnes Item, Date et Value.",
         beforeAlt:
-          "Colonnes de ventes mensuelles à côté d'un aperçu des champs Customer, Region, Date et Sales.",
+          "Colonnes mensuelles à côté du panneau Unpivot columns et de son aperçu.",
         link: "Une discussion Excel sur la transformation de rapports mensuels en lignes",
       },
       "zed-compare-syntax": {
@@ -665,8 +665,8 @@ const frFR = {
       "code-server-vertical-tabs": {
         task: "Trouve un éditeur ouvert dans une liste verticale d'onglets",
         workflow:
-          "Ouvre la vue Tabs dans le panneau latéral et tape une partie d'un nom de fichier dans Filter open tabs. Les résultats restent regroupés par éditeur, donc deux fichiers nommés index.ts se distinguent par le groupe auquel ils appartiennent. Sélectionne l'entrée pour revenir au fichier.",
-        alt: "Une liste verticale de fichiers TypeScript ouverts divisée en deux groupes d'éditeurs à côté du fichier actif.",
+          "Ouvre la vue Tabs dans le panneau latéral et tape une partie d’un nom de fichier, comme .test, dans Filter open tabs. Seuls les fichiers correspondants, comme cart.test.ts et tax.test.ts, restent dans la liste. Sélectionne une entrée pour passer à ce fichier.",
+        alt: "Une liste verticale de fichiers TypeScript ouverts, filtrée sur cart.test.ts et tax.test.ts, à côté du fichier actif.",
         detailAlt:
           "Le volet latéral « Tabs » regroupe six fichiers par zone d’édition. Les fichiers orbit.ts et planets.ts sont ouverts côte à côte.",
       },
@@ -1060,7 +1060,7 @@ const frFR = {
       "openpencil-remap-fonts":
         "Changez de police et choisissez des remplaçants pour les graisses manquantes.",
       "openpencil-spacing-guides":
-        "Mesurez l’espace entre les cartes tarifaires en pixels avant de déplacer quoi que ce soit.",
+        "Mesurez l’espace entre les formes en pixels avant de déplacer quoi que ce soit.",
       "openpencil-stress-test-text":
         "Prévisualisez des libellés plus longs et accentués sur une copie de votre cadre pour repérer le texte tronqué avant la traduction.",
       "openslide-agent-mentions":
