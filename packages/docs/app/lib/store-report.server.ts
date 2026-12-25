@@ -19,7 +19,9 @@ import {
   communitySample,
   benchmarkFeedback,
   currentReports,
+  reportsNeeded,
 } from "../components/store-site/store-community-data";
+import { prices } from "../components/store-site/store-comparison-sources";
 import { storeApps } from "../components/store-site/store-content";
 import { development } from "../components/store-site/store-development";
 import {
@@ -32,7 +34,7 @@ import {
   fileGrade,
   guideScore,
 } from "../components/store-site/store-file-results";
-import { display } from "../components/store-site/store-grade";
+import { display, letterGrade } from "../components/store-site/store-grade";
 import { featureReport } from "../components/store-site/store-photo-report-data";
 import {
   comparesFiles,
@@ -211,8 +213,26 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 /** Why a grade isn’t coming, for the apps where we know. */
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
 
+/** Apps whose posts on X all come from a day or two. */
+const xDates = new Map([
+  ["Codex CLI", " from December 20 and 21, 2026"],
+  ["Hermes Agent", " from December 21, 2026"],
+]);
+/** Sources whose reports change an app’s letter. */
+const decidingSources = new Map([
+  ["darktable", { label: "Cameraderie", text: "Cameraderie" }],
+  ["SolidCraft", { label: "YouTube", text: "six YouTube videos" }],
+  ["Thunderbird", { label: "Talk Photography", text: "Talk Photography" }],
+]);
+
 function feedbackSource(
-  { score, singleSource, swayingSource }: ReturnType<typeof benchmarkFeedback>,
+  name: string,
+  {
+    total,
+    score,
+    singleSource,
+    swayingSource,
+  }: ReturnType<typeof benchmarkFeedback>,
   sources: Feedback["sources"],
 ) {
   if (score == null) return undefined;
@@ -223,9 +243,25 @@ function feedbackSource(
   }
   if (singleSource)
     return `All ${singleSource.total} reports come from ${singleSource.label}.`;
-  if (!swayingSource) return undefined;
   const reports = (items: Feedback["sources"]) =>
     items.flatMap(({ counts }) => counts).reduce((a, b) => a + b, 0);
+  const onX = reports(sources.filter(({ label }) => label === "X"));
+  if (onX > 0 && total - onX < reportsNeeded)
+    return onX === 1
+      ? `One of the ${total} reports is a post on X. Without it, there wouldn’t be enough for a grade.`
+      : `${onX} of the ${total} reports are posts on X${xDates.get(name) ?? ""}. Without them, there wouldn’t be enough for a grade.`;
+  const deciding = decidingSources.get(name);
+  const [positive, mixed, negative] = [0, 1, 2].map((kind) =>
+    sources
+      .filter(({ label }) => label !== deciding?.label)
+      .reduce((sum, { counts }) => sum + (counts[kind] ?? 0), 0),
+  ) as [number, number, number];
+  const rest = positive + mixed + negative;
+  if (deciding && rest < total) {
+    const without = (100 * (positive + mixed / 2)) / rest;
+    return `Without the ${total - rest} reports from ${deciding.text}, ${name} would score ${without.toFixed(1)} (${letterGrade(without)}) from ${rest} reports.`;
+  }
+  if (!swayingSource) return undefined;
   const swaying = sources.filter(({ label }) => label === swayingSource);
   return reports(swaying) * 2 > reports(sources)
     ? `Most of these reports come from ${swayingSource}.`
@@ -262,6 +298,40 @@ function sourceSpeed(slug: string, name: string) {
     names.indexOf(name)
   ];
   return { result, note: source?.trial?.gradeNotes?.[name] };
+}
+
+const identity = (name: string) =>
+  name.toLowerCase().replaceAll(/[^a-z0-9]/g, "");
+/** Every open source app we compare, under each name it goes by. */
+const comparedApps = new Set(
+  [
+    ...alternatives.flatMap(({ apps, slug }) => [
+      ...apps.flatMap(({ aliases = [] }) => aliases),
+      ...[...apps, ...(alternativesGuide(slug)?.outside ?? [])].flatMap(
+        ({ id, name }) => [id, name],
+      ),
+    ]),
+    ...reviews.flatMap(({ id, name }) => [id, name]),
+  ].map(identity),
+);
+const priceOf = (name: string) =>
+  (prices[name] ?? prices[name.replace(/^Adobe /, "")])?.label;
+/**
+ * Why an original counts as 100 on files we haven’t measured. Only an app with
+ * a paid plan that defines its own format does, and the plan has to be in our
+ * prices. “Free tier” is one with paid plans beside it. An app we compare is
+ * graded on its results alone.
+ */
+export function referenceStandard(
+  slug: string,
+  name: string,
+  price = priceOf(name),
+) {
+  const compared = [slug, name].some((label) =>
+    comparedApps.has(identity(label)),
+  );
+  const paid = price?.startsWith("$") || price === "Free tier";
+  return paid && !compared ? standardFor(slug, name) : undefined;
 }
 
 // Both editions use the same fieldwork snapshot for scores and observations.
@@ -329,7 +399,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         ...speed(index),
         feedback: feedback.score,
         feedbackGap: feedback.gap,
-        feedbackSource: feedbackSource(feedback, sources),
+        feedbackSource: feedbackSource(row.app, feedback, sources),
         feedbackCount: feedback.count,
         reports: feedback.total,
         whyMissing: {
@@ -347,12 +417,12 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     ...speed(original),
     feedback: feedback.score,
     feedbackGap: feedback.gap,
-    feedbackSource: feedbackSource(feedback, originalSources),
+    feedbackSource: feedbackSource(guide.name, feedback, originalSources),
     feedbackCount: feedback.count,
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     compatibility: fileGrade(guide.slug, guide.name),
-    standard: standardFor(guide.slug, guide.name),
+    standard: referenceStandard(guide.slug, guide.name),
     discontinued: originalGuide(guide.slug)?.discontinued,
   };
   if (review) return { rows, fieldwork, grid, original, originalScores };

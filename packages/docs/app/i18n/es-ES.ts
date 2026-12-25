@@ -4464,7 +4464,7 @@ const esES = {
     doesNotApply: "No se aplica",
     reference: "App de referencia",
     referenceNote:
-      "App de referencia (—): comparamos las demás apps con su propio formato de archivo, por eso no tiene letra en Compatibilidad. En General cuenta con la puntuación máxima (100).",
+      "App de referencia (—): esta app define el formato de archivo. Sus 100 puntos en Compatibilidad cuentan en General, pero no son el resultado de una prueba y no cuentan en el porcentaje probado.",
     borderline: "en el límite",
     roundOmitted: "con una ronda omitida",
     rangeTo: "a",

@@ -13,22 +13,22 @@ export const stackedit: AppGuide = {
     "StackEdit is a free Markdown editor that runs in your browser. Unlike Typora, it shows the writing pane and the finished page side by side.",
   verdict: {
     intro:
-      "StackEdit works for short notes, blog posts and pages of math. **Keep a copy outside your browser.** StackEdit’s code limits a document to 250,000 characters.",
+      "StackEdit works for short notes, blog posts and pages of math. **Keep a copy outside your browser.**",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
       "**There’s nothing to install, and you can start without an account.** It’s free to write in and to save as Markdown or a web page. Saving a PDF or a Word document needs a Google sign-in and a sponsorship, from $5 for three months, while Typora costs $14.99 once.",
       "**You can write equations beside your text.** StackEdit’s math extension turns LaTeX commands into formulas in the preview.",
     ],
     bad: [
-      "**Long files can lose their endings.** Check the last paragraph before you replace the original.",
-      "**Compare each file with the original.** Two long files kept only the first 250,000 characters (signed-out test, December 22, 2026, default settings). In one file, all four Mermaid diagrams appeared as code. One formula was replaced by an error message. A GitHub note box showed its raw marker. (c) became © and two dots became three. Some HTML links looked like plain text, and one button example was missing.",
+      "**Long files can lose their endings.** StackEdit’s code limits a document to 250,000 characters, and two of our files were cut off there. Check the last paragraph before you replace the original.",
+      "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy.",
       "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026. A user reported losing notes in 2025 and another reported doubled letters and missing spaces in 2026.",
       "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy.",
     ],
   },
   edition:
     "Tested December 22 and 23, 2026 · StackEdit on the web, signed out on a Mac",
-  choice: "A free, open-source Markdown editor in your browser",
+  choice: "A free, open-source Typora alternative in your browser",
   reason:
     "StackEdit opens in your browser with nothing to install and no account to make. Long manuscripts and files with pictures beside them are harder to keep there.",
   opensWithClip: true,
@@ -74,7 +74,7 @@ export const stackedit: AppGuide = {
           app: "Formulas, Mermaid and special marks",
           cells: [
             { status: "partial", text: "Several faults in test files" },
-            "In one test file, all four Mermaid diagrams appeared as code, one formula was replaced by an error message, and (c) turned into ©. Compare each file with the original.",
+            "In one test file, all four Mermaid diagrams appeared as code. One formula was replaced by an error message, and a GitHub note box showed its raw marker. (c) became © and two dots became three. Some HTML links looked like plain text, and one button example was missing.",
           ],
         },
         {
@@ -116,11 +116,11 @@ export const stackedit: AppGuide = {
     {
       kind: "story",
       id: "preview-in-stackedit",
-      heading: "How did pictures and diagrams look in StackEdit?",
+      heading: "Is StackEdit good for pages with pictures and diagrams?",
       blocks: [
         {
           text: [
-            "**Check the reading view before you share a page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it. A picture of a fish in one of our files didn’t show for that reason. In another file, all four Mermaid diagrams appeared as code.",
+            "**Not if they matter to the finished page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it. Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page. If you keep pictures next to your writing, Typora suits you better.",
           ],
         },
       ],

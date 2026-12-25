@@ -118,7 +118,7 @@ export const openclaw: AppGuide = {
       blocks: [
         {
           text: [
-            "OpenClaw’s own example compares the cost of visiting two cities, then tracks the fares. **If you need to present your research**, Manus’s guide shows how to edit slides in the app.",
+            "It can, according to its documentation. One example compares the cost of visiting two cities, then tracks the fares. **If you need to present your research**, Manus’s guide shows how to edit slides in the app.",
           ],
         },
         {

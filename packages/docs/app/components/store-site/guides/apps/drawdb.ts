@@ -10,7 +10,8 @@ export const drawdb: AppGuide = {
   description:
     "drawDB is a free, open-source database designer you can use in the browser without an account. Free diagrams stay in one browser, and live editing with colleagues costs extra.",
   edition: "December 2026 · drawDB in a browser",
-  choice: "A free, open-source designer for databases",
+  choice:
+    "A free, open-source dbdiagram.io alternative for designing databases",
   reason:
     "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
@@ -25,7 +26,7 @@ export const drawdb: AppGuide = {
       "**Live editing costs extra.** drawDB lists it under Team Pro, at $17 a month per person. A colleague who just needs to see the design can use a picture.",
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
-      "**Check your imports.** The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
+      "**Check your imports.** Ten of the 16 published DBML designs we tried didn’t open. The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
     ],
   },
   window: {
@@ -112,17 +113,17 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "type-or-click",
-      heading: "Can I type or click to build a table in drawDB?",
+      heading: "Is drawDB easier to use with a mouse or with code?",
       blocks: [
         {
           text: [
-            "**Either works.** Add a table with the mouse, or switch to Code and type it in DBML. We typed a crew table with four columns and linked it to the flights table.",
+            "**Use the canvas to explore the design and DBML to write out relationships.** You can switch between them in the same editor, so you can check how a new link fits the rest of the diagram without drawing it twice.",
           ],
         },
         {
           images: [
             {
-              label: "drawDB web editor, typing our made-up example",
+              label: "drawDB web editor, DBML and diagram",
               src: "/store-preview/guides/drawdb-review/typing-drawdb.webp",
               alt: "Our own made-up example in drawDB’s web editor: DBML text naming links between tables beside the diagram, with a crew_members table typed at the bottom",
               width: 2880,
@@ -167,7 +168,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Some of them.** Some DBML files do not open in drawDB at all. Even in files that open, a setting can go missing. In a small file we made up, the drawDB edition Get installs dropped an empty default on a text column. In a copy with a non-empty default, it kept the value. The picture shows the column’s settings after the empty default was lost.",
+            "**Keep the original DBML.** Ten of the 16 published designs we tried wouldn’t open. Even a successful import can change how a column behaves. An empty text default disappeared, while a default containing a value survived. Check defaults before generating SQL.",
           ],
         },
         {
@@ -190,7 +191,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Start with a layered layout.** In our example, that put related tables in rows. We hid the link names in the View menu and saved a PNG without signing in.",
+            "**A layered layout makes related tables easier to follow.** Hide link names if they cover the lines. For a presentation, you can export the simpler view as a PNG without signing in.",
           ],
         },
         {

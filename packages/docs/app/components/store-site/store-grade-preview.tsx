@@ -31,11 +31,12 @@ import {
   gradeColumns,
   fileTally,
   gradeCoverage,
-  notCountedText,
   gradeText,
   borderlineNote,
   type GradeValue,
   pendingText,
+  partlyTested,
+  testedText,
   type RankingRows,
 } from "./store-scoring";
 
@@ -61,6 +62,8 @@ const copy = {
   noFeatures: "We haven’t checked enough of {{app}}’s features to grade them.",
   noFiles: "{{app}} has no file grade.",
   reference:
+    "{{app}} defines this file format. Its Compatibility score of 100 comes from that role. Files saved by {{app}} haven’t been graded separately.",
+  untested:
     "We compare the others with {{app}}. We haven’t tested the copies it saves, so it has no grade of its own.",
   tested: "We tested it with {{format}} files.",
   noTimes: "{{app}} has no speed grade.",
@@ -96,7 +99,7 @@ const title = "m-0 mb-2 font-medium";
 const line = "m-0 text-sm " + muted;
 
 const about = (text: string, { name }: { name: string }) =>
-  text.replace("{{app}}", name);
+  text.replaceAll("{{app}}", name);
 function list(items: string[]) {
   return [items.slice(0, -1).join(", "), items.at(-1)]
     .filter(Boolean)
@@ -562,6 +565,9 @@ function OverallPanel({
         </tbody>
       </table>
       {reason}
+      {partlyTested(product.measured) && (
+        <p className={line + " mt-1.5"}>{testedText(product.measured)}</p>
+      )}
     </>
   );
 }
@@ -639,10 +645,11 @@ export function gradePanels({
               ]
                 .filter(Boolean)
                 .join(" ")
-            : (files?.standard ??
-              files?.note ??
-              compatibility?.note ??
-              about(product.id ? copy.noFiles : copy.reference, product))}
+            : files?.standard
+              ? about(copy.reference, product)
+              : (files?.note ??
+                compatibility?.note ??
+                about(product.id ? copy.noFiles : copy.untested, product))}
       </p>
     ),
     Performance: (
@@ -687,7 +694,6 @@ export function gradePanels({
           value === null &&
           (label === "Compatibility" || label === "Performance");
         const target = untested ? "scoring" : href;
-        const apart = notCountedText([label]);
         return {
           label,
           value,
@@ -713,9 +719,6 @@ export function gradePanels({
               {note && <p className={line + " mt-1.5"}>{note}</p>}
               {range && (
                 <p className={line + " mt-1.5"}>{borderlineNote(range)}</p>
-              )}
-              {(value !== null || count) && apart && (
-                <p className={line + " mt-1.5"}>{apart}</p>
               )}
             </>
           ),

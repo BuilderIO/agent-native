@@ -9,7 +9,7 @@ export const clips: AppGuide = {
     "Agent-Native Clips lets you trim screen recordings for free. See when it’s worth setting up your own storage and when to stick with Loom.",
   edition:
     "Reviewed December 2026 · Beta · Based on documentation and public code",
-  choice: "A free, open-source screen recorder with share links",
+  choice: "A free, open-source Loom alternative with share links",
   reason:
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
@@ -112,7 +112,7 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Each comment keeps its place in the recording.** In this made-up checkout walkthrough, one comment is at 0:10 and another at 0:15. Small markers on the timeline show where they are, and you can mark each one as resolved.",
+            "Yes. **Each comment keeps its place in the recording**, so nobody has to describe which moment they mean. Markers on the timeline show where the comments are, and you can mark each one as resolved. We haven’t tried adding comments ourselves.",
           ],
         },
         {

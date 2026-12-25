@@ -24,7 +24,7 @@ export const graphviz: AppGuide = {
     ],
     bad: [
       "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
-      "**Flowcharts can be hard to follow.** In our flight delay plan, one line crossed a heading and others took long detours.",
+      "**Flowcharts can be hard to follow.** Lines can cross a heading or take a long detour, and you can’t drag them clear.",
       "**Save a picture before you go offline.** The editor wouldn’t reload without a connection. It offers PNG and SVG, with no PDF option. Keep the DOT text for later edits.",
       "**Try part of a large map first.** One person reported in 2022 that a large diagram failed in the web editor.",
     ],
@@ -58,7 +58,7 @@ export const graphviz: AppGuide = {
     },
   ],
   headline: "How does Graphviz Online feel after OmniGraffle?",
-  body: "**Graphviz lays out the drawing for you.** In a directed DOT graph, “London -> Rome” draws an arrow between the cities. Colors and fonts are part of the text too.",
+  body: "**Graphviz suits diagrams where the connections matter more than the exact position of each box.** Describe what connects in DOT and the editor lays it out. OmniGraffle gives you more direct control over placement.",
   result:
     "Add a city to a Graphviz Online map by typing one line, and it finds a place for it.",
   snag: "Graphviz Online won’t let you drag a shape or label. Try another layout if a line crosses a heading.",
@@ -133,11 +133,11 @@ export const graphviz: AppGuide = {
     {
       kind: "story",
       id: "arrange",
-      heading: "Can Graphviz Online arrange a messy map for me?",
+      heading: "Can you make a dense network easier to read?",
       blocks: [
         {
           text: [
-            "Yes. **Choose circo to put the cities in a circle or fdp to group connected cities together.** Both use the same list of routes.",
+            "**You can change what stands out without rebuilding the diagram.** A circular layout gives each point a place around the edge. A network layout groups related points so you can see clusters.",
           ],
         },
         {
@@ -170,7 +170,7 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Falls short:** Seven layouts showed all 51 routes in our example. The patchwork layout drew 18 boxes for the airports and left out every link. Pick another layout if you need to follow a route.",
+            "**Avoid the patchwork layout when the connections matter.** It showed the locations but dropped every route in our example. Seven other layouts kept all the links.",
           ],
         },
       ],
@@ -190,7 +190,7 @@ export const graphviz: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check each path before you share a flowchart.** In our flight delay plan, one line crossed the Operations heading. If readers need to follow a decision from one team to the next, a hand-drawn layout can be clearer.",
+            "It can, but **check every path before you share it.** Lines may cross a heading or take the long way round. If readers need to follow a decision from one team to the next, a hand-drawn layout can be clearer.",
           ],
         },
         {
@@ -213,12 +213,12 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Works well:** Groups, colors and different shapes for questions and steps are all there.",
+            "**Groups and colors help distinguish teams.** Different shapes separate decisions from actions.",
           ],
         },
         {
           text: [
-            "**Falls short:** You can’t drag a line away from a heading. Try another layout or change the DOT text.",
+            "If a line crosses a heading, you can change the layout or the DOT text. In OmniGraffle you can adjust the line directly.",
           ],
         },
       ],

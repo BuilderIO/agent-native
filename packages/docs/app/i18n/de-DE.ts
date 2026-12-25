@@ -4470,7 +4470,7 @@ const deDE = {
     doesNotApply: "Entfällt",
     reference: "Referenz-App",
     referenceNote:
-      "Referenz-App (—): Wir vergleichen die anderen Apps mit ihrem eigenen Dateiformat, deshalb hat sie bei Kompatibilität keine Note. In „Gesamt“ zählt sie mit voller Punktzahl (100).",
+      "Referenz-App (—): Diese App gibt das Dateiformat vor. Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
     borderline: "Grenzfall",
     roundOmitted: "mit einer ausgelassenen Runde",
     rangeTo: "bis",

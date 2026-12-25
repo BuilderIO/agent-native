@@ -4445,7 +4445,7 @@ const ptBR = {
     doesNotApply: "Não se aplica",
     reference: "App de referência",
     referenceNote:
-      "App de referência (—): comparamos os outros apps com o formato de arquivo dele, por isso ele não tem letra em Compatibilidade. Ele conta com a pontuação máxima (100) em Geral.",
+      "App de referência (—): este app define o formato de arquivo. Os 100 pontos dele em Compatibilidade contam em Geral, mas não são resultado de um teste e não entram na porcentagem testada.",
     borderline: "no limite",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",

@@ -17,14 +17,14 @@ export const cadcraft: AppGuide = {
     intro:
       "CADCraft is a pre-alpha, open-source 2D drafting app that will feel familiar to AutoCAD users. **Agent-Native installs its web edition, which handles DXF drafting but leaves out DWG support, autosave and linked drawings.**",
     good: [
-      "**Hatches respect holes and stay editable.** In our web test, shading a panel left interior cutouts clear, stayed adjustable after reopening the saved DXF and plotted cleanly to a monochrome A4 PDF.",
-      "**Line up walls precisely.** Snaps cover endpoints, midpoints and line intersections (documented).",
-      "**Show a drawing at scale.** Sheet views display a drawing at scale while keeping model geometry at full size (documented).",
+      "**Hatches respect holes and stay editable.** Shade a panel and its cutouts stay clear. In our web test, we could still adjust the hatch after reopening the saved DXF, and it printed cleanly to a monochrome A4 PDF.",
+      "**Walls can line up precisely.** CADCraft’s documentation lists snaps for endpoints, midpoints and line intersections.",
+      "**You can lay out a drawing at scale.** CADCraft’s documentation describes sheet views that do this while the model stays at full size.",
     ],
     bad: [
-      "**The web edition can’t open DWG files or attach linked drawings.** In our web test, attaching a DWG was rejected outright, and trying to link a DXF opened it in a separate tab instead of creating a reference. CADCraft’s desktop app reads DWGs and links drawings (documented), though saving a DWG can drop objects.",
+      "**The web edition can’t open DWG files or attach linked drawings.** It refused our DWGs, and linking a DXF just opened it in a separate tab. CADCraft says its desktop app reads DWGs and links drawings, though saving a DWG can drop objects.",
       "**Save before closing the tab.** The web edition has no autosave, so closing a tab can lose unsaved changes.",
-      "**Check your office tools first.** Visual LISP support has gaps, and CADCraft can’t import AutoCAD’s binary plot styles.",
+      "**Sending a drawing back to an AutoCAD office is risky.** None of the 20 public drawings we tried passed our test, though in 14 the drawing itself looked right in both apps. Visual LISP support has gaps too, and CADCraft can’t import AutoCAD’s binary plot styles.",
     ],
   },
   window: {
@@ -44,10 +44,10 @@ export const cadcraft: AppGuide = {
     },
   ],
   headline: "Which DXF version should I ask for?",
-  body: "Before you start drawing, **agree on a DXF version that both sides can save.** CADCraft saves DXF 2000 through 2018 (documented), so it can’t supply older R12 files for workshops that need them.",
+  body: "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it.",
   result:
     "For a drawing you’ll send back, ask for a PDF of each sheet too. It gives you a reference for checking the scale and placement of notes.",
-  snag: "Check callouts with several arrows: separate leader lines pointing to a single note can merge (documented).",
+  snag: "**Check notes that point to several places.** CADCraft’s documentation warns that separate arrows leading to the same note can merge.",
   comparison: "Features",
   tradeoff:
     "**A sheet and a sheet set are different jobs.** CADCraft supports scaled views on individual sheets, but lacks AutoCAD’s Sheet Set Manager for organizing sheets across drawings and eTransmit for collecting linked files. Scores for DWG, linked tables and linked drawings include CADCraft’s desktop app; the web edition can’t attach linked drawings.",
@@ -106,11 +106,11 @@ export const cadcraft: AppGuide = {
     {
       kind: "story",
       id: "floor-plan",
-      heading: "Can you draw a floor plan in CADCraft?",
+      heading: "Is CADCraft a good fit for floor plans?",
       blocks: [
         {
           text: [
-            "Yes, if a DXF or a PDF is all you need at the end. If you know AutoCAD, the screen will look familiar: tools on the left, layers and properties on the right, and a line for typed commands at the bottom. **This small studio keeps its doors, furniture and dimensions on separate layers**, so you can hide the furniture before you print.",
+            "**Yes, for a plan you can deliver as a DXF or PDF.** AutoCAD users can keep drafting with typed commands. Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another.",
           ],
         },
         {
@@ -126,7 +126,7 @@ export const cadcraft: AppGuide = {
         },
         {
           text: [
-            "Save the file yourself as you go. The web edition has no autosave.",
+            "The web edition has no autosave. Save a DXF as you work so closing the tab won’t cost you the drawing.",
           ],
         },
       ],
@@ -140,7 +140,7 @@ export const cadcraft: AppGuide = {
   ],
   notes: {
     "dwg-files":
-      "In our web test, CADCraft refused DWG files and suggested DXF. Desktop reads DWGs (documented), though saving back to DWG can lose objects.",
+      "The web edition rejected our DWGs. CADCraft documents DWG support on desktop, but objects can disappear when you save back to DWG.",
     hatches:
       "In our web test, an ANSI31 hatch left interior holes clear. Lists 23 patterns with no preview in the hatch dialog.",
     "formatted-notes":
@@ -179,7 +179,7 @@ export const cadcraft: AppGuide = {
   questions: [
     [
       "Does CADCraft save my work automatically?",
-      "**Desktop only (documented).** Desktop autosaves DXF files. In the browser, save a DXF often so a closed tab doesn’t cost you the afternoon.",
+      "**Only the desktop app lists automatic DXF saves.** In the browser, save a copy as you work.",
       "CADCraft's known gaps",
       "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
     ],
@@ -191,7 +191,7 @@ export const cadcraft: AppGuide = {
     ],
     [
       "Can I use my AutoCAD fonts in CADCraft?",
-      "**Check the font files.** The desktop app can load SHX files placed beside the drawing (documented). Ask for a PDF too, so you can check that the text fits.",
+      "**Check for missing fonts.** CADCraft says its desktop app can load SHX fonts stored beside the drawing. Compare the labels with a reference PDF before printing.",
       "CADCraft’s font support",
       "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md",
     ],

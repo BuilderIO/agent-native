@@ -16,7 +16,7 @@ export const ghostty: AppGuide = {
       "Ghostty is a free terminal for Mac and Linux. Unlike Warp, it leaves writing commands to you and your shell. Both work without an account.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
-      "**You can find an error in a long log.** On the Mac, Ghostty highlighted every visible match and picked out the current one in a different color. Its release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
+      "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
       "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11. Warp can do this too.",
     ],
     bad: [
@@ -59,7 +59,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Split the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”.",
+            "Yes. A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in. Split the window in any direction, drag a pane somewhere better and give each project its own tab. One person who runs up to 100 panes found leaving iTerm2 “much easier than I expected”.",
           ],
         },
         {
@@ -73,14 +73,10 @@ export const ghostty: AppGuide = {
             },
           ],
         },
+
         {
           text: [
-            "A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in.",
-          ],
-        },
-        {
-          text: [
-            "Warp’s guide says it reopens tabs, panes and recent output by default. On a Mac, set window-save-state to always in Ghostty to restore your tabs and panes when you reopen it. That setting has no effect on Linux.",
+            "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp’s guide says it reopens tabs, panes and recent output by default.",
           ],
         },
       ],
@@ -110,7 +106,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. Press Command-F on a Mac or Ctrl-Shift-F on Linux. **Search arrived in March 2026**, so older reviews that call it missing are out of date.",
+            "Yes. Press Command-F on a Mac or Ctrl-Shift-F on Linux to search everything in the pane. **Search arrived in March 2026**, so older reviews that call it missing are out of date.",
           ],
         },
         {
@@ -126,12 +122,12 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "On the Mac you can press Command-G to jump to the next match. In the picture, the search box shows which of the four matches you’re on.",
+            "On the Mac you can press Command-G to jump to the next match. The search box shows which match you’re on and how many there are.",
           ],
         },
         {
           text: [
-            "The search covers the whole pane. Warp can search inside one command’s result, or hide every line that doesn’t match, which helps in a long log.",
+            "**Warp narrows things down better.** It can search inside one command’s result, or hide every line that doesn’t match, which helps in a long log.",
           ],
         },
       ],
@@ -161,17 +157,17 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "With shell integration, hold Command on a Mac or Ctrl on Linux and triple-click to select the output, then copy it. Ghostty’s guide explains how to enable integration by hand for the Bash that comes with macOS. **Ghostty doesn’t make a link you can send.**",
+            "You can copy it, but **Ghostty doesn’t make a link you can send.** With shell integration, hold Command on a Mac or Ctrl on Linux and triple-click to select the output. The Bash that comes with macOS needs integration turned on by hand, and Ghostty’s guide explains how.",
           ],
         },
         {
           text: [
-            "Ghostty’s release notes say copied text keeps its colors when you paste it into an email or a document.",
+            "For a colleague, paste it into an email or a document. Ghostty’s release notes say the colors come with it.",
           ],
         },
         {
           text: [
-            "Warp can put a single command and its result on a web page. Anyone with the link can read it, so check what’s in the output first.",
+            "Warp can put a single command and its result on a web page instead. That’s quicker if you share output often, but anyone with the link can read it, so check what’s in there first.",
           ],
         },
       ],

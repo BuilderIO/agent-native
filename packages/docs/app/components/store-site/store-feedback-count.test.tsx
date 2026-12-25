@@ -22,8 +22,6 @@ import {
   gradesMarkdown,
   gradeText,
   originalValues,
-  rankApps,
-  rankingFields,
   type OriginalScores,
 } from "./store-scoring";
 
@@ -168,15 +166,19 @@ it("ignores a source with no reports when it looks for disagreement", () => {
   });
 });
 
-it("leaves the overall grade alone", () => {
+// oracle-change: User feedback counts toward Overall since December 25, 2026, but only with a grade.
+it("leaves the overall grade alone while there are too few reports", () => {
   const values = (item: Reports) =>
     originalValues({ ...scores(item), features: 90, development: 100 });
-  const { overall, pending } = values(reports(true, [12, 2, 6]));
+  const { overall, pending, measured } = values(reports(true, [12, 2, 6]));
   expect(overall).toBe(values(reports(true, [12, 2, 5])).overall);
-  expect(pending).toBeUndefined();
+  expect(pending?.waiting).toContain("User feedback");
+  const graded = values(reports(true, [40, 0, 0]));
+  expect(graded.overall).not.toBe(overall);
+  expect(graded.measured).toBeGreaterThan(measured ?? 100);
 });
 
-// oracle-change: Photoshop now has 140 reports.
+// oracle-change: Photoshop now has 141 reports.
 it("grades Photoshop on every checked source", () => {
   const guide = alternatives.find(({ slug }) => slug === "photoshop");
   assert(guide);
@@ -184,7 +186,38 @@ it("grades Photoshop on every checked source", () => {
   expect(originalScores.feedbackCount).toBeUndefined();
   const cell = originalValues(originalScores).cells.at(3);
   assert(cell);
-  expect(gradeText(cell)).toBe("C · 52.5/100");
+  expect(gradeText(cell)).toBe("C · 52.1/100");
+});
+
+// oracle-change: New rule. A grade that leans on X or on one forum says so.
+it("says when a grade leans on one source", () => {
+  const note = (slug: string, name: string) => {
+    const guide = alternatives.find((item) => item.slug === slug);
+    assert(guide);
+    const { rows, originalScores } = guideScores(guide);
+    return guide.name === name
+      ? originalScores.feedbackSource
+      : rows.find(({ app }) => app === name)?.feedbackSource;
+  };
+  expect(note("omnigraffle", "OmniGraffle")).toBe(
+    "31 of the 60 reports are posts on X. Without them, there wouldn’t be enough for a grade.",
+  );
+  expect(note("manus", "Hermes Agent")).toBe(
+    // oracle-change: Hermes Agent now has 54 reports.
+    "29 of the 54 reports are posts on X from December 21, 2026. Without them, there wouldn’t be enough for a grade.",
+  );
+  expect(note("claude-code", "Codex CLI")).toBe(
+    "16 of the 41 reports are posts on X from December 20 and 21, 2026. Without them, there wouldn’t be enough for a grade.",
+  );
+  expect(note("gmail", "Thunderbird")).toBe(
+    "Without the 17 reports from Talk Photography, Thunderbird would score 47.1 (D) from 68 reports.",
+  );
+  expect(note("solidworks", "SolidCraft")).toBe(
+    "Without the 74 reports from six YouTube videos, SolidCraft would score 90.8 (A) from 49 reports.",
+  );
+  expect(note("lightroom", "darktable")).toBe(
+    "Without the 18 reports from Cameraderie, darktable would score 51.2 (C) from 41 reports.",
+  );
 });
 
 it("counts the reports of an app that has no feedback text of its own", () => {
@@ -192,22 +225,6 @@ it("counts the reports of an app that has no feedback text of its own", () => {
   assert(row);
   expect(row.feedback).toBeNull();
   expect(row.feedbackCount).toBeGreaterThan(0);
-});
-
-// oracle-change: The ranking’s User feedback column comes with the first letter.
-it("gives the ranking no column for a count alone", () => {
-  const guide = alternatives.find(({ slug }) => slug === "arc");
-  assert(guide);
-  const { rows } = guideScores(guide);
-  const { count } = benchmarkFeedback(reports(true, [12, 2, 6]).sources);
-  expect(count).toBe(20);
-  const ranked = rankApps(
-    rows.map((row) => ({ ...row, feedback: null, feedbackCount: count })),
-  );
-  expect(ranked.ranked.length).toBeGreaterThan(0);
-  expect(rankingFields(ranked)).not.toContain("User feedback");
-  const letter = rankApps(rows.map((row) => ({ ...row, feedback: 75 })));
-  expect(rankingFields(letter)).toContain("User feedback");
 });
 
 it.each([

@@ -93,13 +93,14 @@ export function originalGrades(
 }
 
 function linked(
-  { overall, overallReason, pending, original, cells }: ProductGrades,
+  { overall, overallReason, pending, measured, original, cells }: ProductGrades,
   anchors: string[],
 ) {
   return {
     overall,
     overallReason,
     pending,
+    measured,
     original,
     cells: cells.map((item, i) => ({ ...item, href: anchors[i] ?? "scoring" })),
   };

@@ -55,15 +55,15 @@ export const pdfcraft: AppGuide = {
     intro:
       "PdfCraft is a free PDF editor with page tools you’ll recognize if you know Acrobat. Get installs the web edition, which runs on your computer. There’s also a desktop app and a command-line tool. In our tests, a text edit shifted the layout, redaction went wrong and Print did nothing in Agent-Native Desktop.",
     good: [
-      "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. When we combined two PDFs with PdfCraft’s command-line tool on a Mac, each got a bookmark and kept its original bookmarks underneath.",
+      "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. Combine two PDFs with the command-line tool and each gets a bookmark, with its original bookmarks underneath.",
       "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. Check them in Acrobat if that’s what the recipient uses.",
       "**The desktop app works offline.** You don’t need an account, and the makers say they collect no usage data. There are versions for Mac, Windows and Linux.",
-      "**Save wrote a copy in our Mac test.** In PdfCraft’s web edition (0.23.2) inside Agent-Native Desktop 0.2.2099, Save wrote new copies to Downloads with page deletions intact (including on a repaired PDF), leaving originals unchanged.",
+      "**The web edition leaves your original alone.** Save puts a new copy in Downloads. We checked this with version 0.23.2 inside Agent-Native Desktop 0.2.2099.",
     ],
     bad: [
-      "**Sensitive redactions aren’t safe.** In the Mac app, blacking out a small label erased the photo behind it; in our Mac command-line check, the word survived in hidden picture descriptions readable by screen readers.",
-      "**A small edit can shift the layout.** Replacing a word in our Mac command-line check moved bullets and indents, and the makers warn that Word export loses layout.",
-      "**Printing has reliability issues.** Users report color output when grayscale is checked and A3 instead of A4. In Agent-Native Desktop, Print did nothing; in Chrome, the same web edition opened the print dialog.",
+      "**Don’t trust it with sensitive redactions.** Blacking out a small label in the Mac app erased the photo behind it. With the command-line tool, the word survived in hidden picture descriptions that screen readers can read.",
+      "**A small edit can shift the layout.** Replacing one word with the command-line tool moved bullets and indents on the page. The makers also warn that Word export loses the layout.",
+      "**Printing can let you down.** Print did nothing in Agent-Native Desktop, though the same web edition opened the print window in Chrome. Users also report color pages when grayscale is checked, and A3 instead of A4.",
       "**Command-line saves overwrite in place by default.** Saving without a new filename in PdfCraft’s command-line tool overwrote the original file.",
     ],
   },
@@ -144,7 +144,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "The Mac app shows every page as a thumbnail, so you can spot one that’s out of order. XDA’s reviewer calls Organize pages “probably one of the tools I rely on most”.\n\n**The pages kept their appearance** when we split a book into ten files with PdfCraft’s command-line tool on a Mac.\n\n**Some text changed** when we read those files in MuPDF. A missing title or a different hyphen can affect what you find or copy.",
+      body: "**Yes, but look through the pages afterwards.** In the Mac app every page is a thumbnail, so you can spot one that’s out of order. XDA’s reviewer calls Organize pages “probably one of the tools I rely on most”. In the web edition, all 23 PDFs kept both page edits. Ten clearly looked right, six failed the visual check and seven were inconclusive.\n\n**Check the text too if people will search or copy from it.** We split a book into ten files with the command-line tool. The pages looked the same, but some of the text underneath had changed, such as a missing title or a different hyphen.",
       images: [
         {
           label: "PdfCraft",
@@ -178,7 +178,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**For ordinary forms, yes.** PdfCraft’s makers warn that some older government forms have limited support.\n\n**Filled answers showed up in MuPDF.** Three forms filled in our Mac command-line check kept their entries on reopen, alongside the typed signature and date pictured here.\n\n**Some signatures need more.** PdfCraft can’t add a trusted timestamp to confirm when you signed, and we didn’t check the filled forms in Acrobat.",
+      body: "**For ordinary forms, yes.** Three forms we filled in with the command-line tool kept their answers when we opened them in another reader, MuPDF. We didn’t check them in Acrobat. PdfCraft’s makers warn that some older government forms have limited support.\n\n**Some signatures need more.** You can type a signature and date, but PdfCraft can’t add a trusted timestamp to confirm when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -207,7 +207,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can PdfCraft edit the text in a PDF?",
-      body: "In PdfCraft for Mac, boxes show editable text blocks, though **larger rewrites belong in the source document.**\n\n**Replacement text kept its font** in our Mac command-line check, **but bullets and indents shifted on one page.** The desktop editor uses only openly licensed installed fonts, so edited type may look different.",
+      body: "**It’s fine for fixing a word. Make larger changes in the original document.** With the command-line tool, replacement text kept its font, but bullets and indents shifted on one page. In PdfCraft for Mac, boxes show the text you can edit. It uses only openly licensed fonts you have installed, so edited type may look different.",
       images: [
         {
           label: "PdfCraft",
@@ -241,7 +241,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "redaction",
       heading: "Can PdfCraft black out private information?",
-      body: "**PdfCraft didn’t safely redact sensitive text in our tests.** When we removed “Etna” from a NASA book, PdfCraft for Mac deleted the whole photo behind the label. Acrobat Pro kept the photo but removed nearby words on other pages.\n\nPdfCraft’s Mac app warned us that the word was still in bookmarks. **It also survived in hidden picture descriptions** after we used PdfCraft’s command-line tool on a Mac to remove hidden information. Acrobat Pro’s default cleanup cleared it everywhere we checked, but most pages lost selectable text.",
+      body: "**Not safely.** When we blacked out one word in a NASA book, PdfCraft for Mac deleted the whole photo behind it. Acrobat Pro kept the photo but removed nearby words on other pages.\n\n**The word can also survive where you can’t see it.** The Mac app warned us that it was still in bookmarks. It stayed in hidden picture descriptions even after we used the command-line tool to remove hidden information. Acrobat Pro’s default cleanup cleared it everywhere we checked, but most pages lost selectable text.",
       images: [
         {
           label: "PdfCraft",

@@ -4391,7 +4391,7 @@ const enUS = {
     doesNotApply: "Doesn’t apply",
     reference: "Reference app",
     referenceNote:
-      "Reference app (—): we compare the other apps with its own file format, so it has no letter for Compatibility. It counts as full marks (100) in Overall.",
+      "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.",
     borderline: "borderline",
     roundOmitted: "with one round left out",
     rangeTo: "to",

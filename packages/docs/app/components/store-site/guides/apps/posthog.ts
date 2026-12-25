@@ -122,7 +122,7 @@ export const posthog: AppGuide = {
       blocks: [
         {
           text: [
-            "**Use a feature flag to show a change to just some visitors.** ",
+            "Yes. **Use a feature flag to show a change to just some visitors.** ",
             {
               text: "PostHog’s experiment guide",
               href: "https://posthog.com/docs/experiments/analyzing-results",

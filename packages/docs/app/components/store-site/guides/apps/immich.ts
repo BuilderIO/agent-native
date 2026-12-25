@@ -9,7 +9,8 @@ export const immich: AppGuide = {
   description:
     "Immich keeps your original photos on a server you run, with phone backup and search by face or description. See what moving a Google Photos library takes.",
   edition: "December 2026 · Immich 4.0.1 · Full version, from its guides",
-  choice: "A free, open-source photo library that runs on your own computer",
+  choice:
+    "A free, open-source Google Photos alternative that runs on your own computer",
   reason:
     "Your originals stay on your own drive, with phone backup, face and description search, and albums and sharing you control.",
   verdict: {

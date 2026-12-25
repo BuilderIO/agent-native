@@ -48,7 +48,7 @@ export const notecraft: AppGuide = {
   body: "**You can put a label beside a picture and move it later.** NoteCraft organizes pages into notebook sections and lets you start without an account.",
   result:
     "NoteCraft’s own Mac app keeps each page in a folder with its pictures.",
-  snag: "In our Desktop test with NoteCraft 0.0.34, opening File stopped the app from responding. The menu worked in web version 0.0.42. We also couldn’t export a notebook from that Desktop version, so keep a second copy of anything important. In our tests with NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099, deleting a notebook worked, while deleting a page or section gave a recycle bin error.",
+  snag: "Keep a second copy of anything important. In Agent-Native Desktop 0.2.2099, NoteCraft 0.0.34 stopped responding when we opened File, wouldn’t export a notebook, and gave a recycle bin error when we deleted a page or section. The File menu worked in web version 0.0.42.",
   comparison: "Features",
   tradeoff:
     "NoteCraft’s own Mac app gives you OneNote’s layout in files you control. NoteCraft can’t merge simultaneous edits and has no iPhone or iPad app.",
@@ -100,7 +100,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "typing-anywhere-in-notecraft",
       heading: "Can I type anywhere on a NoteCraft page?",
-      body: "Yes. **You can place movable text boxes and pictures anywhere on a page.** In our test of the Agent-Native version (0.0.34 web edition), typed notes stayed saved across restarts.",
+      body: "Yes. **Text boxes and pictures can go anywhere on a page, and you can move them later.** That’s handy for a plan where each label belongs beside a picture. In the Agent-Native version (0.0.34 web edition), typed notes were still there after a restart.",
       images: [
         {
           label: "NoteCraft, a new note in an empty spot",
@@ -114,7 +114,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "writing-by-hand-in-notecraft",
       heading: "Can I write with a pen in NoteCraft?",
-      body: "You can draw an arrow or underline a word. In NoteCraft’s own Mac app, our pen marks were still there after a restart. **NoteCraft can’t sense pen pressure on a Mac.** One person using an earlier Windows version reported that their palm left marks and the pen button did nothing.",
+      body: "Yes, for quick marks such as an arrow or an underline. They were still there after we restarted NoteCraft’s own Mac app. **If you take handwritten notes all day, stay with OneNote for now.** NoteCraft can’t sense pen pressure on a Mac. One person using an earlier Windows version reported that their palm left marks and the pen button did nothing.",
       images: [
         {
           label: "NoteCraft, a note in red pen",
@@ -138,7 +138,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can NoteCraft find my notes again?",
-      body: "Yes. **Results stay beside your page while you read.** On a Mac, searching for “mountain” found all five pages that mentioned it. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that.",
+      body: "Yes. **Results stay beside your page while you read**, so you can check several pages without starting over. On a Mac, our search found every page that mentioned the word. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that.",
       images: [
         {
           label: "NoteCraft search",

@@ -39,7 +39,7 @@ export const appflowy: AppGuide = {
       "AppFlowy gives you Notion’s mix of pages, tables and boards without an account, and your work stays on your own computer. It suits one person at a desk much better than a team.",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
-      "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. Tables can also link to each other and use formulas (documented, not tested).",
+      "**One list can be a table, a board and a calendar.** Add a board or a calendar to a table and it shows the same rows, so there’s only one list to keep up to date. AppFlowy’s guide says tables can also link to each other and use formulas. We haven’t tried either.",
       "**AppFlowy recognizes more than text.** CSV imports pick out amounts, checkboxes and web links and turn repeated words into colored tags, though formulas arrive as plain results you’ll need to rebuild.",
       "**You can get your work back out.** Save a page as a PDF, a web page or Markdown, and a table as a CSV file. The Export Markdown mod in Apps & Mods saves a folder of pages at once. Keep separate copies of attachments, chats and databases.",
     ],
@@ -113,7 +113,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "moving-dates-and-pictures-to-appflowy",
       heading: "Will my dates and pictures survive the move to AppFlowy?",
-      body: "In our US Pacific time test, **a loan due on March 4 imported as March 3** and stayed a day early when exported back to CSV. Pictures stored beside Markdown pages stayed stuck on “Loading image…” until given the full path to each file. Check a few deadlines and a page with pictures before moving the rest.",
+      body: "**Not always, so check your deadlines first.** On US Pacific time, every date we imported moved a day early. March 4 became March 3, and it was still wrong after we exported the table again. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file. If you track due dates or keep notes full of pictures, try a few pages before you move the rest.",
       images: [
         {
           label: "AppFlowy, dates a day early",
@@ -134,7 +134,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "getting-work-out-of-appflowy",
       heading: "Can you get your work out of AppFlowy again?",
-      body: "**Individual pages export as PDF, HTML or Markdown** (with pictures saved in a companion folder), and tables save as PDF or CSV. To export a whole workspace, the Export Markdown mod writes one file per page in nested folders, but skips attachments, chats and databases.",
+      body: "**Yes, but not everything in one go.** Individual pages export as PDF, HTML or Markdown, with pictures in a companion folder. Tables save as PDF or CSV. The Export Markdown mod can save a whole workspace as nested folders, but it skips attachments, chats and databases.",
       images: [
         {
           label: "AppFlowy export menu",
@@ -153,7 +153,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "tables-boards-and-calendars-in-appflowy",
       heading: "Can one AppFlowy table be a board and a calendar too?",
-      body: "**One table can drive a board and a calendar without duplicating rows.** Group tasks by status on a board or view deadlines on a calendar; timeline views require AppFlowy Pro.",
+      body: "**Yes, so there’s only one list to keep up to date.** Group tasks by status on a board, or see their deadlines on a calendar. Timeline views need AppFlowy Pro.",
       images: [
         {
           label: "AppFlowy board",

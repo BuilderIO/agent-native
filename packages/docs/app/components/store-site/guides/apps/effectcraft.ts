@@ -25,13 +25,13 @@ export const effectcraft: AppGuide = {
   ],
   credits: [
     {
-      text: "EffectCraft Speed Graph picture: EffectCraft 0.26.0, our own motion with the Speed Graph open.",
+      text: "EffectCraft Speed Graph picture: EffectCraft 0.26.0, our own motion with the Speed Graph open. The After Effects graph beside it shows the size of one bar as it grows, not its speed.",
     },
   ],
   headline: "Can EffectCraft replace After Effects?",
   body: "**EffectCraft suits animated titles and layered graphics.** Its guide shows how to time each layer independently with keyframes.",
   result:
-    "**ProRes worked when H.264 failed.** In EffectCraft’s web edition, version 0.26.0, all three H.264 exports failed immediately without producing a video. We tried on M4 Mac minis, once by hand on macOS 26.6.2 and twice by script on 27.0.1.",
+    "**Plan on ProRes, not MP4.** In EffectCraft’s web edition, version 0.26.0, all three H.264 exports failed immediately without producing a video. ProRes worked.",
   snag: "Rendering our one-minute 1080p film on the CPU with the command-line tool used about 8 GB of memory at its peak, so on an 8 GB laptop there is little room left for other apps. We didn’t measure the desktop app using the graphics processor.",
   comparison: "Features",
   tradeoff:
@@ -88,7 +88,7 @@ export const effectcraft: AppGuide = {
       "For the file check, we opened each project in EffectCraft’s web edition (0.26.0), chose each missing clip again, edited a title and moved a keyframe. We saved each project and reopened it in EffectCraft. A missing video layer meant the project failed. We opened 13 of the 20 saved copies in After Effects, including one that had lost a video layer. We didn’t open the other seven in After Effects because they had already lost video layers in EffectCraft. The title and the moved keyframe stayed editable in all 13. Two AI models that didn’t know which file was which compared the pictures for the 12 projects that kept their video layers. Both rejected all 12. We first opened the saved copies from a separate folder. We then opened those 12 again from the folder with the original projects, leaving the clips where the originals expect them. After Effects showed the same color bars. In a separate check, After Effects opened a simple practice project with the moved keyframe still editable. That project wasn’t one of the 20. We ran the same 20 projects twice. The count comes from the first run, where we chose the missing clips again. After seeing that result, we ran them again and left the missing clips alone.",
     ],
     [
-      "We checked EffectCraft’s features against its documentation and source code. We exported a transparent ProRes 4444 title with its 0.27.0 Mac command-line tool and checked it over another clip with FFmpeg. Rendering a one-minute film on the CPU with the Mac command-line tool used about 8 GB of memory at its peak.",
+      "We checked EffectCraft’s features against its documentation and source code. We tried the H.264 exports on M4 Mac minis, once by hand on macOS 26.6.2 and twice by script on 27.0.1. We exported a transparent ProRes 4444 title with its 0.27.0 Mac command-line tool and checked it over another clip with FFmpeg. Rendering a one-minute film on the CPU with the Mac command-line tool used about 8 GB of memory at its peak.",
     ],
   ],
   original: "after-effects",
@@ -100,12 +100,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. EffectCraft has a Graph Editor, and it sits below the picture as it does in After Effects. **The line shows how fast something is moving at each moment.** In the EffectCraft picture near the top of this page, a dot slides across the screen. The peak in the middle is where it’s going fastest, and the flat ends are where it starts and stops.",
-          ],
-        },
-        {
-          text: [
-            "The After Effects graph beside it shows something else: the size of one bar as it grows, not its speed. If you don’t want to touch a graph at all, EffectCraft’s documentation lists Easy Ease, which softens the start and end for you.",
+            "Yes. EffectCraft’s Graph Editor sits below the picture, as it does in After Effects. **The line shows how fast something is moving at each moment.** A peak is where it’s going fastest, and the flat ends are where it starts and stops. If you don’t want to touch a graph at all, EffectCraft’s documentation lists Easy Ease, which softens the start and end for you.",
           ],
         },
       ],
@@ -125,7 +120,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Put the title above your clip in the timeline, and it shows on top of the video.** Here, the word EffectCraft sits over a short harbor clip.",
+            "Yes. **Put the title above your clip in the timeline, and it shows on top of the video.**",
           ],
         },
         {
@@ -162,7 +157,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. This scene comes with EffectCraft as a sample. **The title stands on a floor among flat panels, and the lights make them all cast shadows.** The camera, the lights and each panel have their own row in the timeline.",
+            "It has the tools for one. **EffectCraft comes with a sample scene where a title stands among flat panels and the lights make them all cast shadows.** The camera, the lights and each panel have their own row in the timeline.",
           ],
         },
         {
@@ -204,7 +199,7 @@ export const effectcraft: AppGuide = {
     ],
     bad: [
       "**Check MP4 export before you commit.** All three of our H.264 exports failed in the web edition, version 0.26.0. ProRes worked.",
-      "**The looks you’ve paid for stay behind.** It can’t run After Effects plug-ins or load .ffx presets.",
+      "**Your After Effects work doesn’t move over cleanly.** None of 20 projects passed the full transfer check. Eight lost video layers in EffectCraft’s web edition. The other 12 showed color bars in After Effects. EffectCraft can’t run After Effects plug-ins or load .ffx presets either.",
       "**Leave time to check memory use.** One person reported that memory use rose with every frame. Our one-minute 1080p export on the CPU used about 8 GB at its peak with the Mac command-line tool, a lot on an 8 GB laptop.",
     ],
   },

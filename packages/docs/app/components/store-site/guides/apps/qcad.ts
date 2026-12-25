@@ -12,19 +12,19 @@ export const qcad: AppGuide = {
     "Tested December 2026 · QCAD Community 27.1.0.0 on Linux (Debian 13.7)",
   choice: "A free, open-source AutoCAD alternative for 2D drawings in DXF",
   reason:
-    "If the plan in your inbox is a DWG, **ask for a DXF copy first**. None of the DWGs opened in QCAD Community, but we could edit a repeated detail across a DXF drawing and turn a floor plan into a scaled PDF.",
+    "QCAD Community suits 2D work you can deliver as a DXF drawing or a scaled PDF. If a client needs an editable DWG or a set of linked sheets, keep AutoCAD for that job.",
   verdict: {
     intro:
-      "The usual QCAD download includes a timed trial of the paid Professional edition. We tested the free Community edition, built from source with small code changes to get it running on our system. Your first launch of the trial may show tools the free edition lacks.",
+      "Check which edition you’re using before you commit to a project. The standard download includes a timed Professional trial, so tools you rely on at first can disappear when it ends. This review covers Community on Linux.",
     good: [
-      "**Stay on the keyboard.** We drew a slot by typing coordinates, lengths and angles. You can start a line with L and tell QCAD exactly where the next corner should go.",
-      "**Edit a detail once.** We added a circle to the block for one bolt hole. All eight positions changed, and the circles were still there when we reopened the drawing.",
-      "**Make a plan to scale.** We switched from fitting the page to a fixed scale in Print Preview. In our PDF, a 13.6 m span measured 272.1 mm, against 272 mm expected at 1:50.",
+      "**Draft from measurements.** Enter lengths and angles directly instead of lining up each corner by eye.",
+      "**Keep repeated details consistent.** A single change to a block updates every copy of that block.",
+      "**Share a plan at a fixed scale.** You can set the scale for a single PDF sheet rather than shrinking the drawing to fit.",
     ],
     bad: [
       "**DWG needs the paid edition.** Our free build reported that it couldn’t find a DWG importer. QCAD lists DWG support under Professional, so opening a client file during the trial can give you the wrong impression.",
       "**A drawing can look right and lose information.** On a build plate, five attributes were still in the saved DXF but no longer belonged to their block. Check the values attached to symbols before using them in a parts list.",
-      "**Keep the original sheets.** The plan images we put in two paper spaces vanished when we reopened the file. QCAD also reserves viewports for the paid edition.",
+      "**Keep the original sheets.** Plan images disappeared from both paper spaces after saving and reopening the DXF. Sheet viewports require Professional.",
     ],
   },
   window: {
@@ -55,9 +55,9 @@ export const qcad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How much of my AutoCAD routine carries over?",
-  body: "You can type below the drawing and check a selected line in the Property Editor on the right. On a house plan, the layer list hides the glass while working on nearby lines, then locks it so it can’t be selected by mistake.\n\n**Try your three most common commands before a deadline.** L started a line as expected. TR started a rectangular selection when we wanted to trim. C and O gave errors. We used C2 for a circle, LP for a parallel line and the Trim tool for the cut.",
+  body: "**Hide layers to clear the view or lock them to protect finished parts of the drawing.** The Property Editor lets you check a selected line’s dimensions before you make the next cut.",
   result:
-    "For a row of repeated parts, make one block and place copies. In QCAD’s Block List we could double-click the definition, edit the shape and see every instance change together.",
+    "**AutoCAD shortcuts don’t always carry over.** TR starts a rectangular selection instead of trimming a line. Use the Trim tool for the cut, C2 for a circle and LP for a parallel line.",
   snag: "If Undo leaves the drawing untouched, check where you’re typing. With the cursor in the command box, Ctrl+Z left our lines alone. Clicking back on the drawing let us undo them.",
   comparison: "Features",
   tradeoff:
@@ -93,7 +93,7 @@ export const qcad: AppGuide = {
         },
       ],
     },
-    body: "**Send one edited DXF with a PDF of each sheet.** Ask the recipient to switch layouts, check block attributes and edit the changed object before the rest of the job. Five labels on one drawing had come loose from their block, so check values attached to symbols too.",
+    body: "**Send the edited DXF with a PDF of each sheet.** Before committing to a full project, ask the recipient to check the layouts, inspect the attributes on a block and edit an object in AutoCAD.",
     evidence: {
       label: "Compare the file formats in QCAD’s two editions",
       href: "https://qcad.org/en/features/",
@@ -103,11 +103,11 @@ export const qcad: AppGuide = {
     {
       kind: "images",
       id: "keyboard-drafting",
-      heading: "Can I draw accurately without reaching for the mouse?",
-      body: "For straight runs, yes. After pressing Space and typing L, we entered 40,10 for the starting point, then @18<0 for an 18-unit line to the right and @6<90 to turn upward. **Watch the snap indicator when you switch back to the mouse.** Twice we dimensioned the wrong points before waiting for the intersection marker.",
+      heading: "How precise is keyboard drafting?",
+      body: "For straight runs, you can place each corner exactly by entering coordinates, lengths and angles. Switching back to the mouse takes more care. Wait for the intersection marker before adding a dimension or you can measure the wrong points.",
       images: [
         {
-          label: "QCAD, typed slot",
+          label: "QCAD, coordinate entry",
           src: "/store-preview/guides/qcad-review/06-commands.webp",
           alt: "In QCAD a short edge has red and blue handles, with the command history below the plate",
         },
@@ -123,8 +123,8 @@ export const qcad: AppGuide = {
     {
       kind: "images",
       id: "repeated-holes",
-      heading: "Can I lay out a circle of bolt holes?",
-      body: "Yes. Rotate with Multiple Copies spaces seven copies 45 degrees apart, and editing the shared block then changes all eight positions. **The hole shape can follow a single edit.** The copies are separate objects, so you can’t change the spacing of the whole circle afterward.",
+      heading: "Can you change a repeated part everywhere at once?",
+      body: "**Edit the block once and every copy picks up the change.** That saves time when a part changes shape. If the spacing changes too, you’ll have to lay out the circular pattern again because each copy has its own position.",
       images: [
         {
           label: "QCAD, repeated holes",
@@ -148,8 +148,8 @@ export const qcad: AppGuide = {
     {
       kind: "images",
       id: "scaled-sheets",
-      heading: "Can I print a floor plan to scale?",
-      body: "Yes, for a single sheet. Choose A3, center the plan and set the scale to 1:50. In our PDF, a 13.6 m span measured 272.1 mm, against 272 mm expected. Check the frame after switching from Fit to a fixed scale. Ours extends past the blue margin in the preview. We didn’t print it on paper.\n\n**A PDF and an editable sheet are different deliveries.** We placed images of the plan in two paper spaces. They looked fine until we saved and reopened the DXF. Both spaces were empty, and the objects were gone.",
+      heading: "Can you rely on a PDF for a scale drawing?",
+      body: "QCAD kept the scale accurate on a single-sheet PDF, but a fixed scale can push the drawing beyond the printable margins. Check the frame before sending it to print.",
       images: [
         {
           label: "QCAD, A3 print preview",
@@ -157,7 +157,7 @@ export const qcad: AppGuide = {
           alt: "QCAD shows the Garden House plan in black on an A3 sheet marked 1:50",
         },
         {
-          label: "QCAD, before saving",
+          label: "QCAD, plan in paper space before saving",
           src: "/store-preview/guides/qcad-review/sheets-png.webp",
           alt: "A PNG of Garden House placed in paper space in QCAD before saving the drawing",
         },
@@ -174,7 +174,7 @@ export const qcad: AppGuide = {
   takeaway:
     "**We’d use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** It’s a good fit if you type coordinates, repeat the same details and control the final print yourself. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD for jobs that have to come back as DWG.** If you depend on attributes or sheet layouts, start with a copy and check those details in the receiving app before you commit.",
   feedback:
-    "We built QCAD Community 27.1.0.0 from source on Linux and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. Other capabilities come from QCAD’s feature list and public source code, and from Autodesk’s documentation.\n\nIn our first set of 20 drawings, we changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice.\n\nFor compatibility, a drawing had to look right in QCAD and again in AutoCAD with only our edit. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. QCAD Community opened 18 of our 20 public drawings but couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in both apps. QCAD Community added an empty page tab to 14 copies, including those 12, and unused line types to 17 of the 18 copies it saved. AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nThe Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five rows get half a point because QCAD sells those features in Professional: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing. The two people quoted about QCAD didn’t say which edition they used. Last updated December 2026.",
+    "We built QCAD Community 27.1.0.0 from source on Linux and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. In one A3 PDF at 1:50, a 13.6 m span measured 272.1 mm against an expected 272 mm. We didn’t print it on paper. Other capabilities come from QCAD’s feature list and public source code, and from Autodesk’s documentation.\n\nIn our first set of 20 drawings, we changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice.\n\nFor compatibility, a drawing had to look right in QCAD and again in AutoCAD with only our edit. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. QCAD Community opened 18 of our 20 public drawings but couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in both apps. QCAD Community added an empty page tab to 14 copies, including those 12, and unused line types to 17 of the 18 copies it saved. AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nThe Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five rows get half a point because QCAD sells those features in Professional: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing. The two people quoted about QCAD didn’t say which edition they used. Last updated December 2026.",
   original: "autocad",
   studies: {},
   questions: [
@@ -213,19 +213,19 @@ export const qcad: AppGuide = {
     "dwg-files":
       "None of the R14 DWGs opened, even on a second attempt. QCAD lists DWG as a Professional feature.",
     hatches:
-      "We filled rings and kept the holes clear by selecting both circles. QCAD reserves automatic fill of complex boundaries for Professional.",
+      "Select both circles to hatch a ring without filling the hole. Automatic fills for complex boundaries require Professional.",
     "formatted-notes":
-      "We changed a title’s typeface and height. Bold, italic and line spacing are there too, but the text editor has no controls for tabs, indents or columns.",
+      "You can change the typeface, height and line spacing, but the text editor lacks tabs, indents and columns.",
     "linked-tables":
       "QCAD Community can draw from a CSV file, but it doesn’t keep a table linked to the file.",
     "plot-styles":
-      "We exported a monochrome PDF. QCAD Community has no command to load AutoCAD’s CTB or STB plot styles.",
+      "You can export a monochrome PDF, but QCAD Community can’t load AutoCAD’s CTB or STB plot styles.",
     "path-arrays":
       "QCAD Community can repeat a block in rows and columns. Placing copies along a path requires QCAD Professional.",
     "reusable-blocks":
-      "Editing one block updated eight copies. QCAD reserves block attributes for Professional.",
+      "Editing the shared block updated all eight holes in a circular pattern. The change survived reopening. QCAD reserves block attributes for Professional.",
     "object-snaps":
-      "We snapped to intersections in 2D. QCAD Community also lists endpoint, midpoint and center snaps.",
+      "You can snap to intersections in 2D. QCAD also lists endpoint, midpoint and center snaps.",
     "sheet-set-manager":
       "QCAD Community has no tool for organizing sheets across several drawings.",
     "trace-overlays":
@@ -234,7 +234,7 @@ export const qcad: AppGuide = {
       "QCAD Community has no command to gather a drawing and its linked files into one package.",
     "3d-modeling": "QCAD Community is a 2D drafting app.",
     "layer-controls":
-      "We hid and locked layers. QCAD also lists Show Only Active Layer for isolating one layer.",
+      "Hide layers to simplify the view or lock them to prevent accidental changes. QCAD also lists an option to show only the active layer.",
     "dimension-styles":
       "QCAD lists named dimension styles as a Professional feature.",
     "geometric-constraints":
