@@ -813,7 +813,10 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
   expect(en.headers).toContain("Performance");
   expect(en.markdown).toContain("Performance · A");
   expect(en.markdown).toContain("Performance · D");
-  expect(en.markdown).toContain("Shotcut includes the “Opening” message");
+  // oracle-change: The summary explains the message now, not the name of the step.
+  expect(en.markdown).toContain(
+    "Shotcut’s opening time includes that message.",
+  );
   // oracle-change: The explanation is in “About these grades”, right under the table.
   const introduction = en.html.slice(
     en.html.indexOf("</table>"),
