@@ -924,7 +924,7 @@ const deDE = {
       "texturecraft-budget-maps":
         "Vergleiche, wie viel Grafikspeicher deine Texturen in voller und halber Auflösung brauchen.",
       "photocraft-keep-the-warp":
-        "Eine Verkrümmung mit 4 × 2, 2 × 4 oder 4 × 4 Feldern behalten, wenn du bei einem Smart-Objekt „Replace Contents“ verwendest.",
+        "Eine 4 × 2-, 2 × 4- oder 4 × 4-Verkrümmung behalten, wenn du bei einem Smart-Objekt „Replace Contents“ verwendest.",
       "photocraft-check-fringes":
         "Finde helle oder dunkle Säume um einen Freisteller und springe in Select and Mask zu jedem.",
       "photocraft-smooth-brush":

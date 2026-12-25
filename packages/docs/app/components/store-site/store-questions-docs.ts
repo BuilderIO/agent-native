@@ -218,7 +218,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Yes, on the same Mac.** In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts. Our pen line was still there after we quit and reopened it, and we could draw another. Don’t click File, because it stops the app and anything you type after that is lost.",
+      "**Yes, on the same Mac.** In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts. Our pen line was still there after we quit and reopened it, and we could draw another.",
       "How the app stores NoteCraft pages",
       "https://github.com/BuilderIO/agent-native-desktop/blob/dd099032b55b13b37e2228d987d3d7eaa51f42d2/apps/desktop/src/electron/NoteFilesGuest.ts",
     ],
