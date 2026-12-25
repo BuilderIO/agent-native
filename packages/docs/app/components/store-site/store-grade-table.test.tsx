@@ -405,11 +405,10 @@ it("excludes incomplete Office release histories on guides and their reviews", (
       });
       const weight = parts.reduce((n, part) => n + part.weight, 0);
       const sum = parts.reduce((n, part) => n + part.weight * part.value, 0);
-      if (withheld) expect(product.overall).toBeNull();
-      else {
-        expect(product.overall).toBeCloseTo(sum / weight);
-        expect(product.measured).toBe(weight);
-      }
+      expect(product.overall?.toFixed(6) ?? null).toBe(
+        withheld ? null : (sum / weight).toFixed(6),
+      );
+      expect(withheld || product.measured === weight).toBe(true);
       // oracle-change: The original’s own file format isn’t enough without a Features grade.
       expect(
         originalValues({ ...originalScores, features: null }).overall,
