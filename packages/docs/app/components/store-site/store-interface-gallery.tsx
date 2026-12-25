@@ -22,8 +22,8 @@ export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
   const [el, setEl] = useState<T | null>(null);
   const [fits, setFits] = useState(false);
   useEffect(() => {
-    if (!el) return;
-    const measure = () => el.offsetHeight + offset <= window.innerHeight;
+    const measure = () =>
+      el !== null && el.scrollHeight + offset <= window.innerHeight;
     const update = () => setFits(measure());
     // A taller slide mid-scroll must not unstick and jump the picture away:
     // size changes only latch on, window resizes recompute.
@@ -181,7 +181,21 @@ export function InterfaceGallery({
       }
     >
       {clip ? (
-        <div className="rounded-xl">
+        <div
+          style={
+            largeThumbs && !side && clip.width && clip.height
+              ? ({
+                  "--clip-aspect": `${clip.width / clip.height}`,
+                } as CSSProperties)
+              : undefined
+          }
+          className={
+            "rounded-xl" +
+            (largeThumbs && !side
+              ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--clip-aspect))]"
+              : "")
+          }
+        >
           <StoreVideo
             key={clip.src}
             clip={clip}
@@ -200,11 +214,22 @@ export function InterfaceGallery({
             alt={slide.alt}
             width={width}
             height={height}
+            style={
+              largeThumbs && !side
+                ? ({
+                    "--pic-aspect":
+                      width && height ? `${width / height}` : "1.6",
+                  } as CSSProperties)
+                : undefined
+            }
             className={
               "w-full rounded-xl object-contain " +
               (width ? "h-auto" : "aspect-[8/5]") +
               (border ? " border border-[var(--b-border-subtle)]" : "") +
-              (attribution?.lightBackground ? " bg-white" : "")
+              (attribution?.lightBackground ? " bg-white" : "") +
+              (largeThumbs && !side
+                ? " mx-auto lg:max-w-[calc(max(340px,calc(100dvh-330px))*var(--pic-aspect))]"
+                : "")
             }
           />
         </a>

@@ -307,7 +307,12 @@ export function AppReview({
     </div>
   );
   return (
-    <div className="mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:items-start lg:gap-x-11">
+    <div
+      className={
+        "mt-6 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:items-start lg:gap-x-11" +
+        (hasGallery ? "" : " lg:grid-rows-[auto_1fr]")
+      }
+    >
       {/* On desktop only the picture sticks on the left, below the 64px
           header and 54px section bar (plus a gap), bounded by this app and
           only on tall-enough windows; grades, words and quote scroll beside
@@ -317,11 +322,7 @@ export function AppReview({
         <div className="min-w-0 lg:col-start-1 lg:self-stretch">
           <div
             ref={galleryRef}
-            className={
-              galleryFits
-                ? "lg:sticky lg:top-[130px] lg:max-h-[calc(100dvh-130px)] lg:overflow-y-auto"
-                : undefined
-            }
+            className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
           >
             <InterfaceGallery slides={gallery} largeThumbs />
           </div>
@@ -342,7 +343,7 @@ export function AppReview({
       ) : (
         <>
           {gradesBlock}
-          <div className="contents lg:col-start-2 lg:row-start-1 lg:block">
+          <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
             <VerdictText verdict={text} />
             {actionsBlock}
           </div>
