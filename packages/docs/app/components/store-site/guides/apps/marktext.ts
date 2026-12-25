@@ -34,6 +34,7 @@ export const marktext: AppGuide = {
     width: 1920,
     height: 1200,
     alt: "MarkText with a short report about a stretch of coast, with a painted picture, headings and a short list",
+    caption: "The report and its picture are made up.",
   },
   slides: [
     {

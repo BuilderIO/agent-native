@@ -830,6 +830,16 @@ credits.set("/store-preview/guides/word/wordcraft-report-clip.mp4", {
   href: "https://www.loc.gov/item/2011634720/",
   suffix: ", Prints and Photographs Division. Cropped.",
 });
+for (const report of [
+  "/store-preview/guides/onlyoffice/report-onlyoffice.webp",
+  "/store-preview/guides/word/report-onlyoffice.webp",
+])
+  credits.set(report, {
+    prefix: "Photo: Yosemite Valley, California. ",
+    maker: "Carol M. Highsmith Archive, Library of Congress",
+    href: "https://www.loc.gov/item/2011634720/",
+    suffix: ", Prints and Photographs Division. Cropped.",
+  });
 credits.set("/store-preview/guides/figma-alternatives/figcraft-sun-clip.mp4", {
   prefix: "",
   maker: "Artwork by us.",
