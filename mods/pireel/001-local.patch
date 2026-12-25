@@ -29,6 +29,19 @@ index 7f79d22..a717630 100644
 +  }
    return result;
  }
+diff --git a/packages/studio-engine/src/narrative-document-edit.ts b/packages/studio-engine/src/narrative-document-edit.ts
+index b93ec4f..0591f9c 100644
+--- a/packages/studio-engine/src/narrative-document-edit.ts
++++ b/packages/studio-engine/src/narrative-document-edit.ts
+@@ -258,7 +258,7 @@ export function addNarrativeDocumentClip(input: AddNarrativeDocumentClipInput):
+   const asset: EditorMediaAsset | undefined = reused ? undefined : {
+     id: assetId,
+     kind: 'video',
+-    label: input.assetLabel ?? input.shot.srcSig ?? 'Narrative source',
++    label: input.assetLabel || (input.shot.srcSig && !input.shot.srcSig.startsWith('content:') ? input.shot.srcSig : 'Narrative source'),
+     locator,
+     metadata: {
+       durationSec: input.shot.srcEnd,
 diff --git a/packages/studio-ui/src/editor.tsx b/packages/studio-ui/src/editor.tsx
 index 57d07a5..68b2171 100644
 --- a/packages/studio-ui/src/editor.tsx
@@ -50,7 +63,7 @@ index 57d07a5..68b2171 100644
      </UiI18nProvider>
    </IntlProvider>;
 diff --git a/packages/studio-ui/src/hyperframes-workbench.tsx b/packages/studio-ui/src/hyperframes-workbench.tsx
-index 836ffb2..dd2dcdd 100644
+index 836ffb2..1c87138 100644
 --- a/packages/studio-ui/src/hyperframes-workbench.tsx
 +++ b/packages/studio-ui/src/hyperframes-workbench.tsx
 @@ -133,6 +133,7 @@ import {
@@ -80,6 +93,15 @@ index 836ffb2..dd2dcdd 100644
    const selectEditingMode = (mode: EditingMode) => {
      timelineFramePickAutoClosedChatRef.current = false;
      setTimelineFramePickActive(false);
+@@ -1866,7 +1868,7 @@ export function HyperframesWorkbench({
+         assetId: asset.id,
+         contentSig: sig,
+         cloudKey: asset.locator.cloudKey ?? entry?.cloudKey,
+-        label: asset.label ?? entry?.label ?? sig,
++        label: asset.label ?? entry?.label ?? (sig.startsWith("content:") ? "Video" : sig),
+       }, { projectId });
+       if (file) void saveLocalVideo(file, sig).catch(() => {});
+       if (file && asset.kind === "video" && (file.type.startsWith("image/") || /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(file.name))) {
 @@ -3601,7 +3603,7 @@ export function HyperframesWorkbench({
      openChat: () => {
        timelineFramePickAutoClosedChatRef.current = false;
@@ -89,7 +111,15 @@ index 836ffb2..dd2dcdd 100644
      },
      restoreChatAfterTimelineFramePick: () => {
        setTimelineFramePickActive(false);
-@@ -6724,50 +6726,7 @@ export function HyperframesWorkbench({
+@@ -4669,6 +4671,7 @@ export function HyperframesWorkbench({
+             treatment: "full",
+           },
+           atSec: 0,
++          ...(file.name ? { assetLabel: file.name } : {}),
+           sourceWidth: dims.width,
+           sourceHeight: dims.height,
+           configureCanvas: !preserveEmptyTrackEdit,
+@@ -6724,50 +6727,7 @@ export function HyperframesWorkbench({
    const clipAsrBusyRef = useRef<Set<string>>(new Set());
    const clipAsrFailRef = useRef<Set<string>>(new Set());
    const captionsOn = isCaptionsOn(comp);
@@ -141,7 +171,7 @@ index 836ffb2..dd2dcdd 100644
    // Swap main video: the narration source's old track is void, in-progress budgeting cancelled (other sources' tracks persist under their own src keys)
    useEffect(() => {
      return () => {
-@@ -7290,7 +7249,7 @@ export function HyperframesWorkbench({
+@@ -7290,7 +7250,7 @@ export function HyperframesWorkbench({
      projectId,
      comp,
      document: editorDocument,
@@ -150,7 +180,7 @@ index 836ffb2..dd2dcdd 100644
      asrSentences,
      compRef,
      tRef,
-@@ -7372,16 +7331,47 @@ export function HyperframesWorkbench({
+@@ -7372,16 +7332,47 @@ export function HyperframesWorkbench({
      }
    };
    const transcriptControls = captionsPanelProps();
@@ -200,7 +230,7 @@ index 836ffb2..dd2dcdd 100644
            onSeek={(sec) => { setPlaying(false); applyT(Math.max(0, sec)); locateTimeline(true); }}
            onCut={cutTimelineRanges}
            onRestore={restoreTimelineRanges}
-@@ -7396,7 +7386,7 @@ export function HyperframesWorkbench({
+@@ -7396,7 +7387,7 @@ export function HyperframesWorkbench({
            addKinds={shell.curatedAssets ? undefined : ['text', 'media', 'sfx', 'mg']}
            autoHighlight={studioProviders().autoHighlight}
          />
@@ -209,7 +239,7 @@ index 836ffb2..dd2dcdd 100644
        {addTarget && <TranscriptAddPopover
          target={addTarget}
          draftPrompt={studioProviders().draftInsertPrompt}
-@@ -9496,7 +9486,7 @@ export function HyperframesWorkbench({
+@@ -9496,7 +9487,7 @@ export function HyperframesWorkbench({
              className="text-ink-3 hover:bg-panel-2/20 hover:text-ink inline-flex size-8 shrink-0 items-center justify-center rounded-md">
              <ArrowLeft size={16} />
            </a> : null}
@@ -283,6 +313,156 @@ index 501d262..5f56408 100644
                  </div>
                ))}
              {visibleTrackCards.map((c) =>
+diff --git a/packages/studio-ui/src/use-clip-insert.ts b/packages/studio-ui/src/use-clip-insert.ts
+index 4fcaa51..c7b069d 100644
+--- a/packages/studio-ui/src/use-clip-insert.ts
++++ b/packages/studio-ui/src/use-clip-insert.ts
+@@ -289,7 +289,7 @@ export function useClipInsert(deps: ClipInsertDeps) {
+           createdAt: options.localAsset.createdAt,
+           ...(options.localAsset.folder ? { folder: options.localAsset.folder } : {}),
+         },
+-      } : {}),
++      } : file?.name ? { assetLabel: file.name } : {}),
+     } });
+     if (!edit.ok || !edit.assetId) {
+       if (newlyOwnedObjectUrl) URL.revokeObjectURL(url);
+diff --git a/packages/studio-ui/src/use-draft-persist.ts b/packages/studio-ui/src/use-draft-persist.ts
+index 1010ea2..c364b06 100644
+--- a/packages/studio-ui/src/use-draft-persist.ts
++++ b/packages/studio-ui/src/use-draft-persist.ts
+@@ -36,6 +36,7 @@ import type {
+   StudioProjectMeta,
+ } from '@pireel/studio-engine/project-dto';
+ import { t } from '@pireel/studio-ui/i18n';
++import { toast } from '@pireel/ui/toast';
+ import { collectUploadedMediaKeys } from '@pireel/studio-engine/cloud-media-persistence';
+ 
+ const PREFIX = 'studio:draft:';
+@@ -70,6 +71,10 @@ function writeDraft(draft: StudioDraft): void {
+   window.localStorage.setItem(keyFor(draft.id), JSON.stringify(stored));
+ }
+ 
++function warnStorageUnavailable(): void {
++  toast.error('Could not save draft: browser storage is full or unavailable.');
++}
++
+ /** Raw read (no empty-content filter): list/rename need to read empty projects. */
+ function rawDraft(id: string): StudioDraft | null {
+   try {
+@@ -151,7 +156,7 @@ export function createProject(comp: Composition, title = t('common.untitledProje
+   try {
+     writeDraft(draft);
+   } catch {
+-    /* ignore */
++    warnStorageUnavailable();
+   }
+   return id;
+ }
+@@ -178,7 +183,7 @@ export function renameProject(id: string, title: string) {
+   try {
+     writeDraft({ ...d, title: title.trim() || d.title });
+   } catch {
+-    /* ignore */
++    warnStorageUnavailable();
+   }
+ }
+ 
+@@ -341,6 +346,9 @@ export function useDraftAutosave(
+   contextRevision?: unknown,
+ ) {
+   const timer = useRef<number | null>(null);
++  // The newest change that isn't stored yet; a refused write stays here.
++  const pending = useRef<(() => void) | null>(null);
++  const storageWarned = useRef(false);
+   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
+   // Boot-empty must not clobber a real draft, but "the user emptied a loaded project" is a legit
+   // final state that MUST persist — otherwise a refresh resurrects the last non-empty draft.
+@@ -352,37 +360,62 @@ export function useDraftAutosave(
+     if (hasContent) everContent.current = true;
+     if ((!hasContent && !everContent.current) || !projectId) return;
+     if (timer.current) window.clearTimeout(timer.current);
++    const save = () => {
++      const prev = rawDraft(projectId);
++      // Passing a ref means the caller is authoritative: null is an intentional clear after
++      // the last timeline video was removed. Only callers without a cover ref inherit the
++      // previous draft value.
++      const cover = coverThumbRef ? coverThumbRef.current : prev?.coverThumb;
++      const videoDurationSec = firstNarrativeAsset(document)?.metadata.durationSec ?? prev?.videoDurationSec ?? null;
++      const draft: StudioDraft = {
++        id: projectId,
++        ...(prev?.title ? { title: prev.title } : {}),
++        ...(cover ? { coverThumb: cover } : {}),
++        document,
++        comp: projectDocumentToComposition(document),
++        videoSig,
++        videoDurationSec,
++        savedAt: Date.now(),
++        ...(() => {
++          const ctx = context;
++          return ctx && Object.keys(ctx).length ? { context: ctx } : {};
++        })(),
++      };
++      writeDraft(draft);
++      pending.current = null;
++      storageWarned.current = false;
++      setLastSavedAt(draft.savedAt);
++    };
++    pending.current = save;
+     timer.current = window.setTimeout(() => {
+       try {
+-        const prev = rawDraft(projectId);
+-        // Passing a ref means the caller is authoritative: null is an intentional clear after
+-        // the last timeline video was removed. Only callers without a cover ref inherit the
+-        // previous draft value.
+-        const cover = coverThumbRef ? coverThumbRef.current : prev?.coverThumb;
+-        const videoDurationSec = firstNarrativeAsset(document)?.metadata.durationSec ?? prev?.videoDurationSec ?? null;
+-        const draft: StudioDraft = {
+-          id: projectId,
+-          ...(prev?.title ? { title: prev.title } : {}),
+-          ...(cover ? { coverThumb: cover } : {}),
+-          document,
+-          comp: projectDocumentToComposition(document),
+-          videoSig,
+-          videoDurationSec,
+-          savedAt: Date.now(),
+-          ...(() => {
+-            const ctx = context;
+-            return ctx && Object.keys(ctx).length ? { context: ctx } : {};
+-          })(),
+-        };
+-        writeDraft(draft);
+-        setLastSavedAt(draft.savedAt);
++        save();
+       } catch {
+-        /* quota full / private mode: silent (a draft is a bonus, not a promise) */
++        // Quota full or storage disabled: warn once and keep pending so leaving asks.
++        if (!storageWarned.current) {
++          storageWarned.current = true;
++          warnStorageUnavailable();
++        }
+       }
+     }, 1000);
+     return () => {
+       if (timer.current) window.clearTimeout(timer.current);
+     };
+   }, [comp, videoSig, projectId, document, contextRevision]);
++  useEffect(() => {
++    const leave = (event: BeforeUnloadEvent) => {
++      try {
++        pending.current?.();
++      } catch {
++        if (!storageWarned.current) {
++          storageWarned.current = true;
++          warnStorageUnavailable();
++        }
++        event.preventDefault();
++      }
++    };
++    window.addEventListener('beforeunload', leave);
++    return () => window.removeEventListener('beforeunload', leave);
++  }, []);
+   return { lastSavedAt };
+ }
 diff --git a/packages/studio-ui/src/use-export.ts b/packages/studio-ui/src/use-export.ts
 index 4e55cbb..5de6587 100644
 --- a/packages/studio-ui/src/use-export.ts
