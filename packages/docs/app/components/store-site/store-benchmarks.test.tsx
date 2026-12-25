@@ -595,7 +595,8 @@ it("updates the ranking without inventing scores for apps with no weighted evide
       performance === null ? [] : [[app, performance.toFixed(1)]],
     ),
   ).toEqual([
-    ["OpenCode", "38.8"],
+    // oracle-change: The December 25 test replaced the older OpenCode times. OpenCode stayed a D at 49.47, shown rounded.
+    ["OpenCode", "49.5"],
     // oracle-change: The December 24 test timed VS Code (OSS) for the first time and Zed again.
     ["VS Code (OSS)", "15.7"],
     ["Zed", "87.9"],

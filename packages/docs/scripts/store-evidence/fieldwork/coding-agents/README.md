@@ -1,47 +1,25 @@
-# Claude Code and OpenCode, timed on the same scripted jobs
+# Claude Code and OpenCode speed test
 
-December 23, 2026 · Apple M2 Pro, 16 GB of memory, macOS 26.5.2 · Claude Code 2.1.355 and OpenCode 2.6.7, both in a terminal
+December 25, 2026. We timed three jobs in a terminal with scripted replies in Claude Code 2.1.355 and OpenCode 2.6.7, one after the other on the same Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Codex CLI was not timed yet.
 
-No AI model ran, so these times say nothing about a model’s speed or the quality of its code. A small program on the same Mac stood in for the model and gave both apps the same scripted replies. Nothing outside the Mac could be reached.
+Each app read and edited 40 files from VS Code, read 200 others, and searched Git's source code for 100 phrases in batches of 20. Each round used a fresh profile and a fresh copy of the project. Three rounds per app, no round thrown out, [all 18 counted times in milliseconds](runs.csv). Times below are after subtracting the scripted reply waits. Each job had one Return, with a 100 ms allowance, no deduction for window checks, and file and stability checks only after the stop.
 
-## The jobs
+Median times:
 
-| Job                                    | What was asked                                                                                              | Claude Code, median (range) | OpenCode, median (range) |
-| -------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------: | -----------------------: |
-| Read 40 files and change them          | In a copy of VS Code’s source code, read 40 files, edit all 40 and summarize the change, one step per reply |          3.97 s (3.81–4.15) |    17.99 s (17.86–18.02) |
-| Read 200 files                         | In the same project, read 200 files, one per reply                                                          |       10.19 s (10.05–10.61) |    39.75 s (39.69–39.78) |
-| Search a large project for 100 phrases | In a copy of Git’s source code, find every line that uses each phrase, 20 searches per reply                |          7.45 s (7.42–7.49) |       5.74 s (5.71–6.02) |
+| Job | Claude Code | OpenCode |
+|---|---|---|
+| Read and edit 40 files | 4.2 seconds | 13.1 seconds |
+| Read 200 files | 11.1 seconds | 30.1 seconds |
+| Search for 100 phrases | 4.8 seconds | 4.9 seconds |
 
-[Every run](runs.csv). Each job had three rounds, after a warm-up that doesn’t count. The app that went first changed every round.
+Scores: Claude Code A (100), OpenCode D (49.47, shown rounded). Search was practically a tie.
 
-## How each run worked
+Median background and kit CPU shares per job stayed under two percent for both apps, with no gap between them over ten points:
 
-1. Give the app a new, separate home folder with updates off and a fresh copy of the project. OpenCode kept its undo snapshots on, as it comes.
-2. Press Return on the request and start the clock.
-3. Stop when the last reply is on screen.
-4. Check the work. Each edited file had to match the requested edit exactly, with nothing else in the project changed. Every search had to return the right files, lines and text. For the reading job, we checked that every step was answered and that nothing in the project changed, but not the text each read returned.
+| Job | Claude Code kit | OpenCode kit | Claude Code other | OpenCode other |
+|---|---:|---:|---:|---:|
+| Read and edit 40 files | 0.395 | 0.264 | 0.941 | 0.780 |
+| Read 200 files | 0.459 | 0.345 | 0.799 | 0.634 |
+| Search for 100 phrases | 0.195 | 0.259 | 1.674 | 0.651 |
 
-Every run passed its check.
-
-**Our own delays are left out.** Each scripted reply waited half a second. That added about 41 seconds to the first job, 101 to the second and 3 to the third, the same in both apps, and we subtracted it. The table of runs shows the times before and after.
-
-**Each app searched in its own way.** OpenCode has a search tool. This version of Claude Code lists none among the tools it offers a model, with or without our test settings, so it ran its own copy of ripgrep in a shell, once per search. Starting the shell is part of its time.
-
-## The grade
-
-For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results.
-
-| App         | Score | Leaving out any one round | With our delays left in |
-| ----------- | ----: | ------------------------: | ----------------------: |
-| Claude Code | 92, A |                  92 to 93 |                   95, A |
-| OpenCode    | 39, D |                        39 |                   85, B |
-
-The last column includes our half-second waits. They make the two totals look closer, even though the difference in seconds stays about the same.
-
-## Jobs we left out
-
-We skip a job if it takes every app less than a second. That left out two we had planned: starting the app (0.18 seconds in Claude Code, 0.34 in OpenCode) and reopening a long conversation (0.21 and 0.49). One of OpenCode’s five reopenings took 2.27 seconds, and we don’t know why.
-
-Reading 200 files was the planned replacement. We added the search job after timing the first jobs and before timing any search.
-
-We dropped the first round of starting the app, because other work on the Mac was much heavier during one app’s run. That left four valid rounds instead of the planned five. Both medians stay below a second whichever round we leave out.
+Faults in our own checking tools (a version check and one bad sample in the blind reading) changed no result.

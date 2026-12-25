@@ -462,8 +462,7 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "We added Codex CLI on December 24, 2026, and haven’t timed it yet.",
+        sentence: "We haven’t timed Codex CLI.",
         status: "Not tested",
       },
       "User feedback": {
