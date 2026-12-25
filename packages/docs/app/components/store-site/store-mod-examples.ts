@@ -312,10 +312,10 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   },
   "photocraft-smooth-brush": {
     intro:
-      "Smooth brush curves quick freehand strokes through the points where the mouse was, so fast strokes stay round at small brush sizes.",
+      "Smooth brush rounds out the bends in quick freehand strokes, especially with a small brush.",
     heading: "Trace the curve of the coast", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "With a small hard brush at 10% smoothing, draw quickly along a curved shoreline. Undo and draw the same curve slowly to compare shapes, then redo. Switch to the Pencil and draw the same path: it keeps its straight joins.",
+      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it. Draw a slower curve beside it to compare the shapes. Switch to the Pencil and try the same motion to see its straight joins.",
   },
   "photocraft-check-fringes": {
     intro:

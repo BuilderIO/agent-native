@@ -470,8 +470,8 @@ photocraft-smooth-brush.webp
 photocraft-smooth-brush-before.webp
   PhotoCraft with Smooth brush: a black cursive flourish drawn quickly with a
   small brush across the sky of the photo. The before picture is the same
-  stroke without the mod, showing corners at every mouse position; the lead
-  picture is with the mod, where the curve stays round.
+  stroke without the mod, showing corners where straight segments meet.
+  The lead picture shows the smoother curve with the mod.
   Photo: Montara Lighthouse, California. Carol M. Highsmith Archive, Library
   of Congress, Prints and Photographs Division. "No known restrictions on
   publication."
