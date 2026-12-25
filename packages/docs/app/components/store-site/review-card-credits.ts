@@ -18,6 +18,9 @@ export const reviewCardCredits: Partial<
   "/store-preview/apps/comfyui-butterfly-2.webp": {
     note: "No AI model used.",
   },
+  "/store-preview/apps/immich.webp": {
+    note: "Our own test server; some dates are made up.",
+  },
   "/store-preview/apps/open-webui.webp": { note: "Sample chat written by us." },
   "/store-preview/apps/zen.webp": {
     credits: [

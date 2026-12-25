@@ -318,7 +318,7 @@ export function buildReviewPages(
             ...review.credits.map(
               ({ text, href, license }) =>
                 "- " +
-                (href ? `[${text}](${href})` : text) +
+                (href ? `[${text}](${new URL(href, canonical).href})` : text) +
                 (license ? ` · [License](${license})` : ""),
             ),
           ]
