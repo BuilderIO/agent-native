@@ -438,7 +438,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    mod: 158,
+    // oracle-change: Get is paused for the two SVG-Edit mods.
+    mod: 156,
     app: 27,
     search: 6,
     terminal: terminal.length,
