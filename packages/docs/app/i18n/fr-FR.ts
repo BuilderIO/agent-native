@@ -381,12 +381,12 @@ const frFR = {
         alt: "Le même cadre incliné en 3D avec un espace entre les calques.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Vérifie si les couleurs du graphique restent distinctes",
+        task: "Repérer les couleurs qui se confondent sur une page",
         workflow:
-          "Ouvre View → Color vision et choisis Deuteranopia. Compare les quatre panneaux. S'ils se ressemblent trop, ajoute un motif ou une étiquette directe. Reviens à Normal pour vérifier la palette d'origine.",
-        alt: "Un graphique du chiffre d'affaires quotidien sous l'aperçu Deuteranopia, où les barres vertes paraissent grises.",
+          "Ouvrez View → Color vision et choisissez Deuteranopia. Comparez le bouton et les photos avec l’original. Si un élément ne se distingue que par sa couleur, ajoutez un libellé ou une icône. Revenez à Normal pour vérifier la palette d’origine.",
+        alt: "Une page de voyage dans l’aperçu Deuteranopia, où le bouton rouge et les fleurs rouges deviennent olive.",
         beforeAlt:
-          "Le graphique d'origine du chiffre d'affaires quotidien en mode Normal, avec des barres grises avant et vertes après.",
+          "La même page de voyage en mode Normal, avec un bouton rouge, un ciel rose sur le désert et des fleurs rouges et jaunes.",
         link: "Outils de vision des couleurs utilisés par les designers Figma",
       },
       "figcraft-stress-test-text": {

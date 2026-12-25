@@ -331,12 +331,12 @@ const messages = {
         alt: "同一個畫框在 3D 檢視中傾斜，圖層之間留有空隙。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "檢查圖表顏色是否仍可區分",
+        task: "檢查頁面中容易混淆的顏色",
         workflow:
-          "打開 View → Color vision 並選擇 Deuteranopia。對比四個面板。如果看起來太相似，就加上圖案或直接標籤。切回 Normal 檢查原始配色。",
-        alt: "Deuteranopia 預覽下的每日營收圖表，綠色長條看起來變成了灰色。",
+          "開啟 View → Color vision，選擇 Deuteranopia。將按鈕和照片與原圖比較。如果某處只靠顏色凸顯，就加上文字標籤或圖示。切回 Normal 可查看原本的配色。",
+        alt: "Deuteranopia 預覽下的旅遊頁面，紅色按鈕和紅色花朵變成了橄欖色。",
         beforeAlt:
-          "Normal 模式下的原始每日營收圖表，前半段是灰色長條，後半段是綠色長條。",
+          "Normal 模式下的同一旅遊頁面，有紅色按鈕、粉色的沙漠天空，以及紅色和黃色的花朵。",
         link: "Figma 設計師使用的色覺工具",
       },
       "figcraft-stress-test-text": {
