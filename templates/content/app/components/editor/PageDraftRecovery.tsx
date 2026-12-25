@@ -166,6 +166,7 @@ export function PageDraftRecovery({
   const [verificationRevision, setVerificationRevision] = useState(0);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState(false);
+  const [reviewFailedKey, setReviewFailedKey] = useState<string | null>(null);
   const [journalState, setJournalState] = useState<
     "checking" | "promoting" | "waiting_sql" | "ready" | "failed"
   >("checking");
@@ -455,41 +456,52 @@ export function PageDraftRecovery({
     ) => {
       const alreadyPreserved = disposition === "preserved";
       const review = disposition !== "file";
-      const retainedDraft =
+      let retainedDraft =
         sameAsSqlDraft &&
         draft &&
         draft.title === journalSnapshot.title &&
         (!alreadyPreserved || draft.deferredReason === "conflict") &&
         draft.content === journalSnapshot.content
           ? draft
-          : (
-              await updateDraft.mutateAsync({
-                operation: "upsert",
-                documentId: document.id,
-                expectedVersion: draft?.version ?? null,
-                draft: {
-                  title: journalSnapshot.title,
-                  content: journalSnapshot.content,
-                  baseDocumentUpdatedAt:
-                    journalSnapshot.baseUpdatedAt ??
-                    (journalSnapshot.baseTitle === document.title &&
-                    journalSnapshot.baseContent === document.content
-                      ? document.updatedAt
-                      : null),
-                  // Bound to be filed: only a choice in the chooser puts it
-                  // back on the page.
-                  baseContentHash: null,
-                  loadedContentWasEmpty: journalSnapshot.baseContent === "",
-                  deferredReason: "conflict",
-                  ...(review
-                    ? {
-                        editorSessionId: entry.scope.writerId,
-                        editGeneration: journalSnapshot.editGeneration,
-                      }
-                    : {}),
-                },
-              })
-            ).draft;
+          : null;
+      if (!retainedDraft) {
+        const retained = await updateDraft.mutateAsync({
+          operation: "upsert",
+          documentId: document.id,
+          expectedVersion: draft?.version ?? null,
+          draft: {
+            title: journalSnapshot.title,
+            content: journalSnapshot.content,
+            baseDocumentUpdatedAt:
+              journalSnapshot.baseUpdatedAt ??
+              (journalSnapshot.baseTitle === document.title &&
+              journalSnapshot.baseContent === document.content
+                ? document.updatedAt
+                : null),
+            // Bound to be filed: only a choice in the chooser puts it
+            // back on the page.
+            baseContentHash: null,
+            loadedContentWasEmpty: journalSnapshot.baseContent === "",
+            deferredReason: "conflict",
+            ...(review
+              ? {
+                  editorSessionId: entry.scope.writerId,
+                  editGeneration: journalSnapshot.editGeneration,
+                }
+              : {}),
+          },
+        });
+        if (review && retained.status === "superseded") {
+          if (!clearPageDraftJournal(entry.scope, journalStorageSnapshot))
+            throw new Error("The journal changed during draft recovery.");
+          await queryClient.refetchQueries(documentQueryFilter(document.id));
+          await drafts.refetch();
+          setJournalState("checking");
+          setJournalRevision((revision) => revision + 1);
+          return;
+        }
+        retainedDraft = retained.draft;
+      }
       if (
         retainedDraft?.title !== journalSnapshot.title ||
         retainedDraft.content !== journalSnapshot.content
@@ -1171,6 +1183,7 @@ export function PageDraftRecovery({
     ) {
       if (!draft || busy) return false;
       setBusy(true);
+      setReviewFailedKey(null);
       try {
         const result = await resolveDraft.mutateAsync({
           choice,
@@ -1186,7 +1199,8 @@ export function PageDraftRecovery({
         showDraftFiled(result.choice, result.urlPath);
         return true;
       } catch {
-        setFailure(true);
+        setReviewFailedKey(proofKey);
+        toast.error(t("editor.reconcileSaveFailed"));
         return false;
       } finally {
         setBusy(false);
@@ -1196,7 +1210,7 @@ export function PageDraftRecovery({
       <DocumentReconcileRecovery
         key={proofKey}
         state={{
-          reason: "conflict",
+          reason: reviewFailedKey === proofKey ? "save-failed" : "conflict",
           localDraft: draft.content,
           localTitle: draft.title,
           saving: busy,

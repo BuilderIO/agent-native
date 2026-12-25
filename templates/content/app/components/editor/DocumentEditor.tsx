@@ -1231,7 +1231,8 @@ export function queuedAcceptedPresentations(
       ? []
       : entry.members.flatMap((member) => {
           const before = member.operations[0]?.before as
-            { markdown?: unknown } | undefined;
+            | { markdown?: unknown }
+            | undefined;
           const source =
             entry.proposalId === null && typeof before?.markdown === "string"
               ? before.markdown
@@ -1276,7 +1277,8 @@ export function reopenedSuggestionPresentations(
     if (!reopened.ids.includes(suggestion.id) || placed.has(suggestion.id))
       return [];
     const before = suggestion.operations[0]?.before as
-      { markdown?: unknown } | undefined;
+      | { markdown?: unknown }
+      | undefined;
     return typeof before?.markdown === "string"
       ? suggestionPresentations(suggestion, before.markdown)
       : [];
@@ -1310,10 +1312,11 @@ export function suggestionsAsAcceptedUntilDrawn(
   awaitingHighlight: ReadonlySet<string>,
 ): ResourceSuggestion[] {
   if (awaitingHighlight.size === 0) return suggestions;
-  return suggestions.map((suggestion): ResourceSuggestion =>
-    awaitingHighlight.has(suggestion.id) && suggestion.status === "pending"
-      ? { ...suggestion, status: "accepted" }
-      : suggestion,
+  return suggestions.map(
+    (suggestion): ResourceSuggestion =>
+      awaitingHighlight.has(suggestion.id) && suggestion.status === "pending"
+        ? { ...suggestion, status: "accepted" }
+        : suggestion,
   );
 }
 
@@ -1322,10 +1325,11 @@ export function suggestionsWithPieceReopening(
   reopeningId: string | null,
 ): ResourceSuggestion[] {
   if (reopeningId === null) return suggestions;
-  return suggestions.map((suggestion): ResourceSuggestion =>
-    suggestion.id === reopeningId && suggestion.status === "accepted"
-      ? { ...suggestion, status: "pending" }
-      : suggestion,
+  return suggestions.map(
+    (suggestion): ResourceSuggestion =>
+      suggestion.id === reopeningId && suggestion.status === "accepted"
+        ? { ...suggestion, status: "pending" }
+        : suggestion,
   );
 }
 
@@ -8672,7 +8676,8 @@ function PageEditorSessionBody({
     )
       return;
     const before = pending.suggestion.operations[0]?.before as
-      { markdown?: unknown } | undefined;
+      | { markdown?: unknown }
+      | undefined;
     if (typeof before?.markdown !== "string") {
       setDecisionRefreshFailed(true);
       return;

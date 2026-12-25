@@ -494,12 +494,27 @@ export default defineAction({
               .then(firstRow);
             if (checkpoint) {
               await fenceClaimGeneration(tx, payload, now);
+              const lockedDraft = await tx
+                .select()
+                .from(schema.documentPreviewDrafts)
+                .where(draftFilter)
+                .for("update")
+                .limit(1)
+                .then(firstRow);
+              if (
+                !lockedDraft ||
+                (Object.keys(draft) as (keyof typeof draft)[]).some(
+                  (key) => lockedDraft[key] !== draft[key],
+                )
+              )
+                conflict("The saved draft changed during recovery.");
               const deleted = await tx
                 .delete(schema.documentPreviewDrafts)
                 .where(
                   and(
                     draftFilter,
                     eq(schema.documentPreviewDrafts.id, draft.id),
+                    eq(schema.documentPreviewDrafts.version, draft.version),
                     eq(
                       schema.documentPreviewDrafts.editorSessionId,
                       draft.editorSessionId,

@@ -1268,6 +1268,102 @@ describe("Page browser journal recovery", () => {
     expect(container.querySelector("textarea")).not.toBeNull();
   });
 
+  it.each([
+    ["preserved", "no replacement draft", null],
+    [
+      "preserved",
+      "another draft present",
+      {
+        documentId: "page",
+        title: "Other title",
+        content: "Other writer draft",
+        baseDocumentUpdatedAt: "v2",
+        baseContentHash: "sha256:other",
+        loadedContentWasEmpty: 0,
+        deferredReason: "conflict" as const,
+        editorSessionId: "second-browser",
+        editGeneration: 2,
+        version: 3,
+        updatedAt: "2026-10-08T00:00:00.000Z",
+      },
+    ],
+    ["review", "no replacement draft", null],
+    [
+      "review",
+      "another draft present",
+      {
+        documentId: "page",
+        title: "Other title",
+        content: "Other writer draft",
+        baseDocumentUpdatedAt: "v2",
+        baseContentHash: "sha256:other",
+        loadedContentWasEmpty: 0,
+        deferredReason: "conflict" as const,
+        editorSessionId: "second-browser",
+        editGeneration: 2,
+        version: 3,
+        updatedAt: "2026-10-08T00:00:00.000Z",
+      },
+    ],
+  ])(
+    "clears a settled journal entry without error when promote(%s) is superseded with %s",
+    async (disposition, _label, replacement) => {
+      const baseEntry = entry("browser-a", "Stale local typing", "v1");
+      state.entries = [
+        {
+          ...baseEntry,
+          snapshot: {
+            ...baseEntry.snapshot,
+            baseContent: "Older canonical body",
+            baseRevision: "body:0:sha256:older",
+            saveAttemptId: "attempt-settled",
+          },
+        },
+      ];
+      state.receipt.mockResolvedValue(
+        disposition === "preserved"
+          ? {
+              found: true,
+              displacedPreserved: {
+                checkpointId: "cp-1",
+                revision: page.revision,
+                updatedAt: page.updatedAt,
+              },
+            }
+          : { found: false },
+      );
+      state.upsert.mockImplementation(async () => {
+        state.draft = replacement;
+        return {
+          status: "superseded",
+          draft: replacement,
+        };
+      });
+
+      await act(async () => render());
+
+      expect(state.upsert).toHaveBeenCalledWith(
+        expect.objectContaining({
+          operation: "upsert",
+          draft: expect.objectContaining({
+            editorSessionId: "browser-a",
+            editGeneration: 1,
+          }),
+        }),
+      );
+      expect(state.cleared).toHaveBeenCalledWith("browser-a");
+      expect(state.entries).toEqual([]);
+      expect(state.resolve).not.toHaveBeenCalled();
+      expect(toast.success).not.toHaveBeenCalled();
+      expect(toast.error).not.toHaveBeenCalled();
+      expect(container.textContent).not.toContain("empty.genericError");
+      expect(container.querySelector("textarea")).not.toBeNull();
+      expect(
+        Boolean(container.querySelector("[data-document-reconcile-conflict]")),
+      ).toBe(replacement !== null);
+    },
+  );
+
   it("files a collaborator's displaced typing as a private page of their own", async () => {
     const typed = "Typed into a deleted block\n\nSaved body";
     const kept = journalDisplacedTyping({

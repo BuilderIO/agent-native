@@ -806,6 +806,45 @@ describe("Page draft recovery", () => {
     );
   });
 
+  it("keeps the editor mounted and reports failure in the review bar when a choice fails", async () => {
+    state.draft = otherSessionDraft;
+    state.resolve.mockRejectedValueOnce(new Error("offline"));
+    await act(async () => render());
+    expectReview();
+    expect(container.querySelector("textarea")).not.toBeNull();
+
+    const reviewBtn = Array.from(container.querySelectorAll("button")).find(
+      (btn) => btn.textContent.includes("editor.reconcileReview"),
+    );
+    expect(reviewBtn).toBeDefined();
+    await act(async () => {
+      reviewBtn?.click();
+    });
+    const useSavedBtn = Array.from(
+      document.body.querySelectorAll("button"),
+    ).find((btn) => btn.textContent.includes("editor.previewDraftUseSaved"));
+    expect(useSavedBtn).toBeDefined();
+    await act(async () => {
+      useSavedBtn?.click();
+    });
+
+    // Editor stays mounted and the review bar reports the failure instead of
+    // replacing the page with QueryErrorState.
+    expect(container.querySelector("textarea")).not.toBeNull();
+    expect(container.textContent).not.toContain("empty.genericError");
+    const bar = container.querySelector("[data-document-reconcile-conflict]");
+    expect(bar).not.toBeNull();
+    expect(bar?.textContent).toContain("editor.reconcileSaveFailed");
+    expect(toast.error).toHaveBeenCalledWith("editor.reconcileSaveFailed");
+
+    // Retrying the choice succeeds without having unmounted the editor.
+    await act(async () => {
+      useSavedBtn?.click();
+    });
+    expect(state.resolve).toHaveBeenCalledTimes(2);
+    expect(container.querySelector("textarea")).not.toBeNull();
+  });
+
   describe("on a page whose body is written through its live copy", () => {
     const identified = {
       title: "Draft",

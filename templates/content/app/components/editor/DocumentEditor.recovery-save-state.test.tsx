@@ -92,7 +92,8 @@ const fixture = vi.hoisted(() => ({
   fieldSave: vi.fn(),
   visualFlush: vi.fn(),
   onCollabEvent: null as
-    ((event: { source: string; key: string }) => void) | null,
+    | ((event: { source: string; key: string }) => void)
+    | null,
   awareness: null as Awareness | null,
   fromLocalCopy: false,
   editor: null as ComponentProps<typeof VisualEditor> | null,
@@ -110,7 +111,8 @@ const fixture = vi.hoisted(() => ({
   readAppState: vi.fn(),
   compareAppState: vi.fn(),
   onSyncEvent: null as
-    ((event: { source: string; key: string }) => void) | null,
+    | ((event: { source: string; key: string }) => void)
+    | null,
 }));
 
 const barrierStore = vi.hoisted(() => ({
@@ -420,8 +422,9 @@ vi.mock("./VisualEditor", async (original) => {
     const primary = !props.localFileMode;
     const blocks = useOptionalBlockRegistry();
     if (primary)
-      fixture.blocksCanEdit = (blocks?.ctx as { canEdit?: boolean } | undefined)
-        ?.canEdit;
+      fixture.blocksCanEdit = (
+        blocks?.ctx as { canEdit?: boolean } | undefined
+      )?.canEdit;
     const current = React.useRef(props);
     current.current = props;
     const draft = React.useRef(props.content);
