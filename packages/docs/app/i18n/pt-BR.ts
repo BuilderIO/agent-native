@@ -163,6 +163,8 @@ const ptBR = {
     cliSkills: "Habilidades do agente",
     macApp: "App para Mac.",
     ownBuild: "Nossa própria compilação com mods.",
+    ownBuildPointer:
+      "Nossa própria compilação com mods. O ponteiro do clipe foi desenhado e segue o mouse real.",
     fullComparison: "Ler a comparação completa",
     modsIntro:
       "Com os mods, você pode adicionar recursos ou mudar a aparência e o funcionamento do app.",

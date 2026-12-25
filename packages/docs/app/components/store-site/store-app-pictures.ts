@@ -11,8 +11,8 @@ import type { App } from "./store-content";
 
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
-  /** Said with the credits: the picture shows our own build with mods, or the Mac app when Get installs the web edition. */
-  note?: "ownBuild" | "macApp";
+  /** Said with the credits: our own build with mods (ownBuildPointer also says the clip pointer was drawn in), or the Mac app when Get installs the web edition. */
+  note?: "ownBuild" | "ownBuildPointer" | "macApp";
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
 };
@@ -27,7 +27,7 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
 const pictures: Record<string, AppPicture[]> = {
   figcraft: [
     { ...clipSlide(figcraftCards), note: "ownBuild" },
-    { ...clipSlide(figcraftResize), note: "ownBuild" },
+    { ...clipSlide(figcraftResize), note: "ownBuildPointer" },
   ],
   compositor: [
     {
