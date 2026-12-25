@@ -26,7 +26,7 @@ import {
   galleryMarkdown,
   pointsMarkdown,
   priceMarkdown,
-  studyMarkdown,
+  studiesMarkdown,
 } from "../components/store-site/guides/markdown";
 import type { AppReviewText } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
@@ -106,6 +106,7 @@ import {
 } from "../components/store-site/store-review-data";
 import {
   appValues,
+  developmentReasons,
   featuresText,
   gradeCoverage,
   gradeNotesMarkdown,
@@ -341,14 +342,16 @@ export function buildAlternativesPages(
         ...guideScore(row),
         row,
       }));
-      const coverage = gradeCoverage([
+      const products = [
         originalValues(report?.originalScores),
-        ...results.map(appValues),
-      ]);
+        ...results.map((result) => appValues(result)),
+      ];
+      const coverage = gradeCoverage(products);
       const slug = locale === "en-US" ? guide?.slug : undefined;
       const method = guideData(slug)?.method ?? report?.originalScores.standard;
       const original = originalGuide(slug);
       const words = slug ? alternativesGuide(slug) : undefined;
+      const overview = words?.overview ?? decision?.overview;
       const trial = slug ? comparisonTrial(slug) : undefined;
       const diagram = messages[locale].alternatives.diagram;
       const sample = (label: string, file: string) =>
@@ -504,206 +507,7 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(slug
-            ? [
-                !words && items.length === 1 && items.at(0)
-                  ? "## " + items.at(0)?.name
-                  : "## Top alternatives",
-                "",
-              ]
-            : []),
-          ...(slug && words
-            ? [
-                ...inPageOrder(
-                  slug,
-                  [
-                    ...(guide?.apps ?? []).map(({ id, name }) => ({
-                      id,
-                      name,
-                      href: url("/apps/store/" + id + "/"),
-                    })),
-                    ...(words.outside ?? []),
-                  ],
-                  pageOrders(),
-                ),
-                { id: "original", name: guide?.name ?? "", href: undefined },
-              ].flatMap(({ id, name, href }) => {
-                const text = productText(words, id);
-                const review = id === "original" ? undefined : reviewFor(id);
-                const opening =
-                  id === "original" ? original?.window : review?.window;
-                const slides = text?.slides ?? review?.slides ?? [];
-                return [
-                  "### " + (href ? link(name, href) : name),
-                  "",
-                  ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
-                    (line) => (line ? [line, ""] : []),
-                  ),
-                  ...galleryMarkdown([opening, ...slides]).flatMap((line) => [
-                    line,
-                    "",
-                  ]),
-                  ...(id === "original" && original?.interfaceLink
-                    ? [
-                        link(
-                          original.interfaceLink.text,
-                          original.interfaceLink.href,
-                        ),
-                        "",
-                      ]
-                    : []),
-                  ...(text?.review ? reviewMarkdown(text.review) : []),
-                  ...(review
-                    ? [link(reviewLinkLabel(review.name), url(review.path)), ""]
-                    : []),
-                ];
-              })
-            : []),
-          ...(words ? [] : items).flatMap((item) => {
-            const app = guide?.apps.find((entry) => entry.name === item.name);
-            const option = app && reading?.options[app.id];
-            return [
-              slug && items.length === 1
-                ? link("Learn more about " + item.name, url(item.path))
-                : (app ? (slug ? "### " : "## ") : "- ") +
-                  link(item.name, url(item.path)),
-              item.description,
-              ...(option
-                ? [
-                    option.detail,
-                    ...(option.example
-                      ? ["", "```", option.example, "```"]
-                      : []),
-                  ]
-                : choice
-                  ? []
-                  : (item.features?.map((feature) => "- " + feature) ?? [])),
-              ...(app && isReleased(app.id)
-                ? [
-                    "[" +
-                      (isLinuxOnly(app.id)
-                        ? messages[locale].downloadPage.platforms.linux.primary
-                        : store.modDetail.get) +
-                      " · " +
-                      item.name +
-                      "](" +
-                      url("/download") +
-                      storeDownloadHash({ type: "app", id: app.id }) +
-                      ")",
-                  ]
-                : []),
-              ...(item.source
-                ? ["[" + store.source + "](" + item.source + ")"]
-                : []),
-              "",
-            ];
-          }),
-          ...(slug && (items.length > 0 || fieldwork?.trial)
-            ? [
-                "## Interface comparison",
-                "",
-                ...(decision
-                  ? [
-                      decision.overview,
-                      "",
-                      ...(shot
-                        ? [
-                            captioned(
-                              capture(
-                                decision.galleryPair?.app.alt ?? decision.alt,
-                                decision.galleryPair?.app.src ?? shot.src,
-                              ),
-                              decision.canvas,
-                            ),
-                            "",
-                          ]
-                        : []),
-                      captioned(
-                        capture(
-                          (decision.galleryPair?.original ?? decision.editor)
-                            .alt,
-                          (decision.galleryPair?.original ?? decision.editor)
-                            .src,
-                        ),
-                        decision.originalCanvas,
-                      ),
-                      "",
-                      link(decision.reference.name, decision.reference.url) +
-                        " · " +
-                        decision.reference.alt,
-                      "",
-                    ]
-                  : [
-                      ...(publisher
-                        ? [
-                            captioned(
-                              capture(
-                                publisher.app + " · " + publisher.alt,
-                                publisher.src,
-                              ),
-                              publisher.caption,
-                            ),
-                            "",
-                          ]
-                        : []),
-                      ...(reference
-                        ? [link(guide?.name + " interface", reference), ""]
-                        : []),
-                      ...(fieldwork?.trial?.images
-                        .filter(
-                          (image) => image.app && image.app !== "PDF output",
-                        )
-                        .flatMap((image) => [
-                          captioned(
-                            capture(image.app + " · " + image.alt, image.src),
-                            image.caption,
-                          ),
-                          "",
-                        ]) ?? []),
-                      ...items
-                        .filter(
-                          (item) =>
-                            !item.image.includes("/icons/") &&
-                            !fieldwork?.trial?.images.some(
-                              (image) => image.src === item.image,
-                            ),
-                        )
-                        .flatMap((item) => [
-                          capture(
-                            item.name + " · " + item.description,
-                            item.image,
-                          ),
-                          "",
-                        ]),
-                    ]),
-              ]
-            : []),
-          ...(feedback.length
-            ? [
-                "## User feedback",
-                "",
-                feedbackMeaning,
-                "",
-                ...feedback.flatMap((item) => [
-                  "### " +
-                    (item.href ? link(item.name, item.href) : item.name) +
-                    (item.period ? " · " + item.period : ""),
-                  "",
-                  feedbackMarkdown({
-                    ...item,
-                    quotes: (item.quotes ?? []).filter(
-                      ({ href, text }) =>
-                        !reviewQuotes.some(
-                          (quote) => quote.url === href && quote.text === text,
-                        ),
-                    ),
-                  }),
-                  "",
-                ]),
-                dataDate("sentiment"),
-                "",
-              ]
-            : []),
+          ...(slug && overview ? [overview, ""] : []),
           ...(slug
             ? [
                 ...featureReportMarkdown(slug, grid),
@@ -868,10 +672,204 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(original?.studies ?? []).flatMap((study) => [
-            studyMarkdown(study),
-            "",
-          ]),
+          ...(slug
+            ? [
+                !words && items.length === 1 && items.at(0)
+                  ? "## " + items.at(0)?.name
+                  : "## Top alternatives",
+                "",
+              ]
+            : []),
+          ...(slug && words
+            ? [
+                ...inPageOrder(
+                  slug,
+                  [
+                    ...(guide?.apps ?? []).map(({ id, name }) => ({
+                      id,
+                      name,
+                      href: url("/apps/store/" + id + "/"),
+                    })),
+                    ...(words.outside ?? []),
+                  ],
+                  pageOrders(),
+                ),
+                { id: "original", name: guide?.name ?? "", href: undefined },
+              ].flatMap(({ id, name, href }) => {
+                const text = productText(words, id);
+                const review = id === "original" ? undefined : reviewFor(id);
+                const opening =
+                  id === "original" ? original?.window : review?.window;
+                const slides = text?.slides ?? review?.slides ?? [];
+                return [
+                  "### " + (href ? link(name, href) : name),
+                  "",
+                  ...[text?.intro, text?.unique, text?.good, text?.bad].flatMap(
+                    (line) => (line ? [line, ""] : []),
+                  ),
+                  ...galleryMarkdown([opening, ...slides]).flatMap((line) => [
+                    line,
+                    "",
+                  ]),
+                  ...(id === "original" && original?.interfaceLink
+                    ? [
+                        link(
+                          original.interfaceLink.text,
+                          original.interfaceLink.href,
+                        ),
+                        "",
+                      ]
+                    : []),
+                  ...(text?.review ? reviewMarkdown(text.review) : []),
+                  ...(review
+                    ? [link(reviewLinkLabel(review.name), url(review.path)), ""]
+                    : []),
+                ];
+              })
+            : []),
+          ...(words ? [] : items).flatMap((item) => {
+            const app = guide?.apps.find((entry) => entry.name === item.name);
+            const option = app && reading?.options[app.id];
+            return [
+              slug && items.length === 1
+                ? link("Learn more about " + item.name, url(item.path))
+                : (app ? (slug ? "### " : "## ") : "- ") +
+                  link(item.name, url(item.path)),
+              item.description,
+              ...(option
+                ? [
+                    option.detail,
+                    ...(option.example
+                      ? ["", "```", option.example, "```"]
+                      : []),
+                  ]
+                : choice
+                  ? []
+                  : (item.features?.map((feature) => "- " + feature) ?? [])),
+              ...(app && isReleased(app.id)
+                ? [
+                    "[" +
+                      (isLinuxOnly(app.id)
+                        ? messages[locale].downloadPage.platforms.linux.primary
+                        : store.modDetail.get) +
+                      " · " +
+                      item.name +
+                      "](" +
+                      url("/download") +
+                      storeDownloadHash({ type: "app", id: app.id }) +
+                      ")",
+                  ]
+                : []),
+              ...(item.source
+                ? ["[" + store.source + "](" + item.source + ")"]
+                : []),
+              "",
+            ];
+          }),
+          ...(slug && (items.length > 0 || fieldwork?.trial)
+            ? [
+                "## Pictures",
+                "",
+                ...(decision
+                  ? [
+                      ...(shot
+                        ? [
+                            captioned(
+                              capture(
+                                decision.galleryPair?.app.alt ?? decision.alt,
+                                decision.galleryPair?.app.src ?? shot.src,
+                              ),
+                              decision.canvas,
+                            ),
+                            "",
+                          ]
+                        : []),
+                      captioned(
+                        capture(
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .alt,
+                          (decision.galleryPair?.original ?? decision.editor)
+                            .src,
+                        ),
+                        decision.originalCanvas,
+                      ),
+                      "",
+                      link(decision.reference.name, decision.reference.url) +
+                        " · " +
+                        decision.reference.alt,
+                      "",
+                    ]
+                  : [
+                      ...(publisher
+                        ? [
+                            captioned(
+                              capture(
+                                publisher.app + " · " + publisher.alt,
+                                publisher.src,
+                              ),
+                              publisher.caption,
+                            ),
+                            "",
+                          ]
+                        : []),
+                      ...(reference
+                        ? [link(guide?.name + " interface", reference), ""]
+                        : []),
+                      ...(fieldwork?.trial?.images
+                        .filter(
+                          (image) => image.app && image.app !== "PDF output",
+                        )
+                        .flatMap((image) => [
+                          captioned(
+                            capture(image.app + " · " + image.alt, image.src),
+                            image.caption,
+                          ),
+                          "",
+                        ]) ?? []),
+                      ...items
+                        .filter(
+                          (item) =>
+                            !item.image.includes("/icons/") &&
+                            !fieldwork?.trial?.images.some(
+                              (image) => image.src === item.image,
+                            ),
+                        )
+                        .flatMap((item) => [
+                          capture(
+                            item.name + " · " + item.description,
+                            item.image,
+                          ),
+                          "",
+                        ]),
+                    ]),
+              ]
+            : []),
+          ...(feedback.length
+            ? [
+                "## User feedback",
+                "",
+                feedbackMeaning,
+                "",
+                ...feedback.flatMap((item) => [
+                  "### " +
+                    (item.href ? link(item.name, item.href) : item.name) +
+                    (item.period ? " · " + item.period : ""),
+                  "",
+                  feedbackMarkdown({
+                    ...item,
+                    quotes: (item.quotes ?? []).filter(
+                      ({ href, text }) =>
+                        !reviewQuotes.some(
+                          (quote) => quote.url === href && quote.text === text,
+                        ),
+                    ),
+                  }),
+                  "",
+                ]),
+                dataDate("sentiment"),
+                "",
+              ]
+            : []),
           ...(slug === "miro" && !guideData(slug)
             ? [
                 "## AI generation comparison",
@@ -900,6 +898,10 @@ export function buildAlternativesPages(
                 ),
               ]
             : []),
+          ...studiesMarkdown(original?.studies ?? []).flatMap((part) => [
+            part,
+            "",
+          ]),
           ...(slug
             ? [
                 "## Price",
@@ -937,7 +939,7 @@ export function buildAlternativesPages(
                   : []),
                 "## " + developmentTitle,
                 "",
-                ...developmentMarkdown(names),
+                ...developmentMarkdown(names, developmentReasons(products)),
                 "",
                 "## Customization",
                 "",

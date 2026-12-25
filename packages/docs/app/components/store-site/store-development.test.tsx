@@ -178,6 +178,20 @@ it("shows the evidence straight away when there is nothing to chart", () => {
   );
 });
 
+it("gives the reason for a missing grade in place of the status, on the page and in Markdown", () => {
+  const name = "Microsoft Excel";
+  const reason = "We confirmed 24 updates, but not when each came out.";
+  const reasons = new Map([[name, reason]]);
+  expect(development(name)?.score).toBeNull();
+  const view = render(<Development names={[name]} reasons={reasons} />);
+  const line = view.getByText(new RegExp(reason));
+  expect(line.closest("details")).toBeNull();
+  const markdown = developmentMarkdown([name], reasons).join("\n");
+  expect(markdown).toContain(reason);
+  for (const text of [line.textContent, markdown])
+    expect(text).not.toContain("Couldn’t check");
+});
+
 it("puts the grades and the charts in Markdown", () => {
   // oracle-change: Brave has a complete year of releases. Office has no verified dates.
   const text = developmentMarkdown([

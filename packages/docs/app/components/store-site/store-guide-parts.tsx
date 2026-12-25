@@ -40,8 +40,8 @@ const sectionLabels = {
   interface: "The apps",
   matrix: "Features",
   "file-compatibility": "Compatibility",
-  "extension-catalog": "Compatibility",
   performance: "Performance",
+  workflows: "Workflows",
   prices: "Price",
   reports: "User feedback",
   development: "Development",
@@ -57,8 +57,8 @@ const sectionTextKeys: Record<SectionId, string> = {
   interface: "section.interface",
   matrix: "section.matrix",
   "file-compatibility": "section.fileCompatibility",
-  "extension-catalog": "section.extensionCatalog",
   performance: "section.performance",
+  workflows: "section.workflows",
   prices: "section.prices",
   reports: "section.reports",
   development: "section.development",
@@ -390,7 +390,11 @@ export function FileCompatibility({
   table,
   body,
   evidence,
-}: Omit<Compatibility, "samples">) {
+  children,
+}: Omit<Compatibility, "samples"> & {
+  /** More results, under the table. */
+  children?: ReactNode;
+}) {
   const text = (
     <>
       {(body ? body.split("\n\n") : []).map((paragraph) => (
@@ -425,9 +429,13 @@ export function FileCompatibility({
           rest={text}
         >
           <FileTable {...table} />
+          {children}
         </BesideTable>
       ) : (
-        text
+        <>
+          {text}
+          {children}
+        </>
       )}
     </section>
   );

@@ -5,6 +5,7 @@ import {
   development,
   releaseGradeNotes,
   tooEarlyForOverall,
+  type DevelopmentReasons,
 } from "./store-development";
 import {
   borderline,
@@ -463,6 +464,21 @@ export function originalValues(
     scores?.reasons,
   );
 }
+
+/** Why these apps have no Development grade, for that section of the page. */
+export const developmentReasons = (
+  products: readonly (ProductGrades & { listed?: string })[],
+): DevelopmentReasons =>
+  new Map(
+    products.flatMap(({ name, listed, cells }) => {
+      const sentence =
+        cells[gradeColumns.indexOf("Development") - 1]?.reason?.sentence;
+      const project = [name, listed]
+        .map((label) => label && development(label))
+        .find(Boolean);
+      return sentence && project ? [[project.name, sentence] as const] : [];
+    }),
+  );
 
 /** An app outside the feature table has no result, but can have a release history. */
 export function appValues(

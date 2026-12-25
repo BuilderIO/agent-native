@@ -342,7 +342,10 @@ it("separates the CSV save from database query speed", () => {
   assert.isDefined(csv);
   const view = render(<WorkflowTrial trial={csv} names={data.grid.apps} />);
   expect(view.getByRole("heading").textContent).toContain("CSV");
-  expect(view.getByText(/already run the query/).closest("details")).toBeNull();
+  // oracle-change: What we timed and how is in the details, and the result comes first.
+  expect(view.getByText(/already run the query/).closest("details")).not.toBe(
+    null,
+  );
   expect(matchedTasks(data.grid.apps, csv)).toHaveLength(1);
   expect(speedRatios(data.grid.apps, csv)).toEqual([null, null]);
 });

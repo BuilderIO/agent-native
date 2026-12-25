@@ -5,8 +5,8 @@ import {
   developmentLimits,
   developmentRule,
   developmentTitle,
-  newSince,
-  releaseSummary,
+  releaseLine,
+  type DevelopmentReasons,
   type ProductDevelopment,
 } from "./store-development";
 import { EditorLabel } from "./store-editor-label";
@@ -109,24 +109,14 @@ export function ChangesLine({
   );
 }
 
-/** What we found, then how new the app is and what the chart covers. */
-function releaseLine(item: ProductDevelopment) {
-  const more = [newSince(item), item.changes?.scope].filter(Boolean).join(" ");
-  return releaseSummary(item) + (more && ". " + more);
-}
-
-export function Development({
-  names,
-  note,
+function Releases({
+  items,
+  reasons,
 }: {
-  names: readonly string[];
-  note?: string | undefined;
+  items: ProductDevelopment[];
+  reasons?: DevelopmentReasons | undefined;
 }) {
-  const items = names.map(development).filter((item) => item !== undefined);
-  if (!items.length) return null;
-  const charts = items.filter(hasChanges);
-  const peak = chartPeak(charts);
-  const releases = (
+  return (
     <ul className="mt-3 mb-0 grid list-none gap-1 p-0">
       {items.map((item) => (
         <li key={item.name}>
@@ -147,11 +137,33 @@ export function Development({
               )
             </>
           )}
-          {": " + releaseLine(item)}
+          {": " + releaseLine(item, reasons)}
         </li>
       ))}
     </ul>
   );
+}
+
+export function Development({
+  names,
+  note,
+  reasons,
+}: {
+  names: readonly string[];
+  /** Why apps have no grade. */
+  reasons?: DevelopmentReasons;
+  note?: string | undefined;
+}) {
+  const items = names.map(development).filter((item) => item !== undefined);
+  if (!items.length) return null;
+  const charts = items.filter(hasChanges);
+  const peak = chartPeak(charts);
+  // A chart already shows the app and its grade. The other apps get a line.
+  const inOpen = items.filter(
+    (item) =>
+      !hasChanges(item) || (item.score === null && reasons?.has(item.name)),
+  );
+  const charted = items.filter((item) => !inOpen.includes(item));
   return (
     <section
       id="development"
@@ -194,15 +206,17 @@ export function Development({
           <p className={"mt-4 mb-0 text-sm " + muted}>{chartNote(charts)}</p>
         </>
       )}
-      {!charts.length && (
-        <div className={"text-sm leading-relaxed " + muted}>{releases}</div>
+      {inOpen.length > 0 && (
+        <div className={"max-w-[80ch] text-sm leading-relaxed " + muted}>
+          <Releases items={inOpen} reasons={reasons} />
+        </div>
       )}
       <details className={"mt-4 max-w-[80ch] text-sm leading-relaxed " + muted}>
         <summary className="w-fit cursor-pointer">{text.method}</summary>
         <p className="mt-3 mb-0">
           {developmentRule} {developmentLimits}
         </p>
-        {charts.length > 0 && releases}
+        {charted.length > 0 && <Releases items={charted} />}
         {charts.length > 0 && (
           <p className="mt-3 mb-0">
             {text.charts}{" "}

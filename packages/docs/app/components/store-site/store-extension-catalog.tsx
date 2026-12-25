@@ -3,14 +3,12 @@ import { extensionMatches, extensionResult } from "./store-file-results";
 import { evidenceUrl } from "./store-photo-report-data";
 
 const copy = {
-  heading: "Extension availability", // i18n-ignore: English benchmark edition.
   scope:
     "VS Code uses Microsoft’s Marketplace. The Agent-Native version of VS Code (OSS) uses code-server with Open VSX.",
   listings: "VS Code extension listings",
   method: "How we counted",
-  sample:
-    "We checked the extensions recommended by the VS Code, TypeScript and Vue projects.",
-  summary: "IDs appeared in Open VSX. Microsoft’s Marketplace listed all ten.", // i18n-ignore: English benchmark edition.
+  found:
+    "extensions recommended by the VS Code, TypeScript and Vue projects are in Open VSX. Microsoft’s Marketplace lists all of them.", // i18n-ignore: English benchmark edition.
   caveat:
     "The compatibility score uses these ID matches. We didn’t test whether the extensions run in the browser.",
   details: "Compare extension IDs",
@@ -24,31 +22,22 @@ const measured = new Date(galleries.measuredAt).toLocaleDateString("en-US", {
   timeZone: "UTC",
 });
 
+/** What the graded extension check found, under the compatibility table. */
 export function ExtensionCatalog() {
   return (
-    <section
+    <div
       id="extension-catalog"
-      className="min-w-0 space-y-4 border-t border-[var(--b-border-subtle)] pt-7"
+      className="mt-6 grid min-w-0 scroll-mt-32 gap-4"
     >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">
-        {copy.heading}
-      </h2>
-      <p className="max-w-[75ch] leading-relaxed">{copy.scope}</p>
-      <figure className="m-0 max-w-3xl space-y-4 py-2">
-        <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-          <span>
-            {copy.listings} ·{" "}
-            <time dateTime={galleries.measuredAt}>{measured}</time>
-          </span>
-          <a
-            className="underline! underline-offset-4"
-            href={evidenceUrl.replace(
-              "/README.md",
-              "/editors/catalog/gallery-counts.md",
-            )}
-          >
-            {copy.method}
-          </a>
+      <p className="m-0 leading-relaxed">
+        <span className="tabular-nums">
+          {extensionResult.passed} of {extensionResult.total}
+        </span>{" "}
+        {copy.found}
+      </p>
+      <figure className="m-0 space-y-4">
+        <figcaption className="text-sm text-[var(--b-text-secondary)]">
+          {copy.listings}
         </figcaption>
         <ul className="m-0 list-none space-y-4 p-0">
           {galleries.registries.map(({ name, listings }) => (
@@ -73,20 +62,26 @@ export function ExtensionCatalog() {
           ))}
         </ul>
       </figure>
-      <p className="max-w-[75ch] leading-relaxed">
-        {copy.sample}{" "}
-        <span className="tabular-nums">
-          {extensionResult.passed}/{extensionResult.total}
-        </span>{" "}
-        {copy.summary}
-      </p>
-      <p className="max-w-[75ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        {copy.caveat}
-      </p>
       <details>
         <summary className="cursor-pointer text-sm font-medium">
           {copy.details}
         </summary>
+        <div className="mt-3 grid gap-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+          <p className="m-0">{copy.scope}</p>
+          <p className="m-0">{copy.caveat}</p>
+          <p className="m-0">
+            <time dateTime={galleries.measuredAt}>{measured}</time> ·{" "}
+            <a
+              className="underline! underline-offset-4"
+              href={evidenceUrl.replace(
+                "/README.md",
+                "/editors/catalog/gallery-counts.md",
+              )}
+            >
+              {copy.method}
+            </a>
+          </p>
+        </div>
         <dl className="my-4 text-sm">
           {extensionMatches.map(({ id, listed }) => (
             <div
@@ -129,6 +124,6 @@ export function ExtensionCatalog() {
           {copy.sources}
         </a>
       </details>
-    </section>
+    </div>
   );
 }
