@@ -190,7 +190,7 @@ export const librecad: AppGuide = {
   ],
   credits: [
     {
-      text: "Pictures: The plan drawing is by us, CC0.",
+      text: "Pictures: The River House plan is our own drawing, CC0.",
     },
   ],
   notes: {
