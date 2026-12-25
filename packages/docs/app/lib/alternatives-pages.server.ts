@@ -29,7 +29,9 @@ import {
   pointsMarkdown,
   priceMarkdown,
   studiesMarkdown,
+  switchingMarkdown,
 } from "../components/store-site/guides/markdown";
+import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppReviewText } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
 import { alternatives } from "../components/store-site/store-alternatives-data";
@@ -402,6 +404,13 @@ export function buildAlternativesPages(
       const capture = (label: string, src: string) =>
         link(label, new URL(src, url(path)).href) + creditText(src);
       const finding = slug && compatibility[slug];
+      const switching =
+        guide &&
+        switchingFor(
+          slug,
+          inPageOrder(guide.slug, guide.apps, pageOrders()),
+          finding ? undefined : words?.compatibility,
+        );
       const hosts = [...new Set(tasks.map((t) => t.host))];
       return {
         title,
@@ -621,7 +630,10 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(!finding && words?.compatibility
+          ...(switching
+            ? switchingMarkdown(switching).flatMap((part) => [part, ""])
+            : []),
+          ...(!finding && !switching && words?.compatibility
             ? [
                 "## " + words.compatibility.heading,
                 "",
@@ -639,7 +651,7 @@ export function buildAlternativesPages(
             : []),
           ...(finding
             ? [
-                "## File compatibility",
+                (switching ? "### " : "## ") + "File compatibility",
                 "",
                 finding,
                 "",

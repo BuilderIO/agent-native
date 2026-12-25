@@ -5,6 +5,7 @@ import { Link } from "react-router";
 
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
+import type { Switching } from "./guides/switching";
 import type { Compatibility, Credit } from "./guides/types";
 import { BesideTable } from "./store-beside-table";
 import { directory, feedbackMeaning } from "./store-community-data";
@@ -20,6 +21,7 @@ import { StoreActions } from "./store-open";
 import { creditText } from "./store-picture-credit";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
+import { SwitchingAnswer } from "./store-switching";
 
 const copy = {
   nav: "On this page",
@@ -390,11 +392,20 @@ export function FileCompatibility({
   table,
   body,
   evidence,
+  switching,
   children,
 }: Omit<Compatibility, "samples"> & {
+  /** What people can bring along. It replaces the written answer for the same apps. */
+  switching?: Switching | undefined;
   /** More results, under the table. */
   children?: ReactNode;
 }) {
+  if (switching)
+    return (
+      <section id="file-compatibility" className={"grid gap-4 " + section}>
+        <SwitchingAnswer switching={switching}>{children}</SwitchingAnswer>
+      </section>
+    );
   const text = (
     <>
       {(body ? body.split("\n\n") : []).map((paragraph) => (

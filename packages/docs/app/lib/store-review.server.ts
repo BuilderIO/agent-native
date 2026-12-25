@@ -15,7 +15,9 @@ import {
   pointsMarkdown,
   priceMarkdown,
   studiesMarkdown,
+  switchingMarkdown,
 } from "../components/store-site/guides/markdown";
+import { switchingFor } from "../components/store-site/guides/switching";
 import type { AppGuide } from "../components/store-site/guides/types";
 import {
   reviewsDirectory,
@@ -231,6 +233,11 @@ export function buildReviewPages(
       return [{ ...item, quotes: name === review.name ? quotes : [] }];
     });
     const { verdict } = review;
+    const switching = switchingFor(
+      review.original,
+      [review],
+      review.compatibility.samples ? undefined : review.compatibility,
+    );
     const markdown = [
       "# " + review.title,
       ...(verdict?.intro === ""
@@ -282,11 +289,16 @@ export function buildReviewPages(
             .join(" · ") +
           (item.note ? "\n\n" + item.note : ""),
       ),
-      "## " + review.compatibility.heading,
-      ...(review.compatibility.table
-        ? [fileTableMarkdown(review.compatibility.table)]
-        : []),
-      `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`.trim(),
+      ...(switching ? switchingMarkdown(switching) : []),
+      ...(switching && !review.compatibility.samples
+        ? []
+        : [
+            (switching ? "### " : "## ") + review.compatibility.heading,
+            ...(review.compatibility.table
+              ? [fileTableMarkdown(review.compatibility.table)]
+              : []),
+            `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`.trim(),
+          ]),
       ...(review.compatibility.samples ? [psdNote] : []),
       ...(trials.length ? ["## Performance", review.edition] : []),
       ...trials.flatMap((t) => [

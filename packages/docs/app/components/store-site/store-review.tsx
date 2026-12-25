@@ -6,6 +6,7 @@ import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
+import { switchingFor } from "./guides/switching";
 import { appClip, openingWindow } from "./store-app-clips";
 import { GoodAndBad } from "./store-app-review";
 import { UserFeedback } from "./store-community";
@@ -83,6 +84,11 @@ export function StoreReview({
   const extras = trials.slice(1);
   const fieldwork = trial && { trial, additionalTrials: extras };
   const { compatibility, pairs } = review;
+  const switching = switchingFor(
+    review.original,
+    [review],
+    compatibility.samples ? undefined : compatibility,
+  );
   const reports = [
     {
       id: "reports-" + review.id,
@@ -315,9 +321,9 @@ export function StoreReview({
             score={guideScore(score).values[0] ?? null}
           />
           {compatibility.samples ? (
-            <PsdFidelity solo={compatibility} />
+            <PsdFidelity solo={compatibility} switching={switching} />
           ) : (
-            <FileCompatibility {...compatibility} />
+            <FileCompatibility {...compatibility} switching={switching} />
           )}
           {timings && (
             <EditorPerformance {...timings} extras={extras} slug={review.id} />

@@ -23,6 +23,7 @@ import {
 import { guideData, sharedEntry } from "./guides/comparisons";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { GuideStudies } from "./guides/studies";
+import { switchingFor } from "./guides/switching";
 import {
   alternatives,
   alternativesPath,
@@ -1375,6 +1376,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const psds = decision && guide.slug === "photoshop";
   const sharing = psds ? undefined : words?.compatibility;
   const files = Boolean(psds || sharing);
+  const switching = english
+    ? switchingFor(guide.slug, apps, sharing)
+    : undefined;
   const overview =
     words?.overview ?? (english ? decision?.overview : undefined);
   const studies = english ? (original?.studies ?? []) : [];
@@ -1556,9 +1560,9 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {...page.reading.comparison}
         />
       )}
-      {psds && <PsdFidelity />}
+      {psds && <PsdFidelity switching={switching} />}
       {sharing && (
-        <FileCompatibility {...sharing}>
+        <FileCompatibility {...sharing} switching={switching}>
           {desktopEditors && <ExtensionCatalog />}
         </FileCompatibility>
       )}

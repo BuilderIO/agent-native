@@ -2,6 +2,7 @@ import { storeApps } from "../store-content";
 import { storeDestination } from "../store-destination";
 import { reviewCopy } from "../store-review-data";
 import { pictureCredit } from "./picture-credits";
+import type { Switching } from "./switching";
 import type {
   Credit,
   FileResults,
@@ -73,6 +74,19 @@ export function fileTableMarkdown({
   ].join("\n");
   return [takeaway, table, caption].filter(Boolean).join("\n\n");
 }
+
+/** The Compatibility answer for people who switch. */
+export const switchingMarkdown = ({
+  heading,
+  table,
+  rest,
+  notes,
+}: Switching) => [
+  "## " + heading,
+  fileTableMarkdown(table),
+  ...(rest ? [fileTableMarkdown(rest)] : []),
+  ...notes.map(inlineMarkdown),
+];
 
 /** The good and bad points, on a review and on an alternatives page. */
 export function pointsMarkdown({ good, bad }: Verdict, level: string) {

@@ -1,0 +1,73 @@
+import type { ReactNode } from "react";
+
+import type { Switching } from "./guides/switching";
+import type { Inline } from "./guides/types";
+import { BesideTable } from "./store-beside-table";
+import { FileTable } from "./store-file-table";
+import { Highlights } from "./store-highlights";
+
+// i18n-ignore: English comparison guides and reviews.
+const details = "What we checked";
+
+function Note({ parts }: { parts: Inline[] }) {
+  return (
+    <p className="mt-3 mb-0">
+      {parts.map((part, i) =>
+        typeof part === "string" ? (
+          <Highlights key={i} text={part} />
+        ) : (
+          <a key={i} className="underline! underline-offset-4" href={part.href}>
+            {part.text}
+          </a>
+        ),
+      )}
+    </p>
+  );
+}
+
+/** What people can take along to another app: the consequence, a small table, then how we know. */
+export function SwitchingAnswer({
+  switching: { heading, table, rest, notes },
+  method,
+  children,
+}: {
+  switching: Switching;
+  /** How the page’s own test worked, first in the details. */
+  method?: string | undefined;
+  /** More results, under the table. */
+  children?: ReactNode;
+}) {
+  return (
+    <>
+      <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
+      <BesideTable
+        lead={
+          <p className="m-0 max-w-[72ch] text-base leading-relaxed">
+            <Highlights text={table.takeaway} />
+          </p>
+        }
+        rest={
+          (method || notes.length > 0) && (
+            <details className="max-w-[80ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+              <summary className="w-fit cursor-pointer">{details}</summary>
+              {method && <Note parts={[method]} />}
+              {notes.map((parts, i) => (
+                <Note key={i} parts={parts} />
+              ))}
+            </details>
+          )
+        }
+      >
+        <div className="grid sm:gap-4">
+          <FileTable {...table} />
+          {rest && (
+            <div className="max-sm:-mt-px">
+              <FileTable {...rest} />
+            </div>
+          )}
+        </div>
+        {children}
+      </BesideTable>
+    </>
+  );
+}

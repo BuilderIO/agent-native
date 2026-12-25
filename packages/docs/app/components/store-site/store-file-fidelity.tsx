@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import macApps from "../../../scripts/store-evidence/psd-import/mac-apps/results.json";
 import psds from "../../../scripts/store-evidence/psd-import/sources.json";
 import { benchmarkMethodology } from "./benchmark-pages";
+import type { Switching } from "./guides/switching";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { evidenceUrl } from "./store-photo-report-data";
+import { SwitchingAnswer } from "./store-switching";
 
 export type FileView = {
   name: string;
@@ -346,16 +348,34 @@ function PsdResult({ opened, ...result }: MacResult & { opened: boolean }) {
 /** `solo` is a review's own heading and introduction. */
 export function PsdFidelity({
   solo,
-}: { solo?: { heading: string; body: string } } = {}) {
+  switching,
+}: {
+  solo?: { heading: string; body: string };
+  switching?: Switching | undefined;
+} = {}) {
+  const Heading = switching ? "h3" : "h2";
   return (
     <section
       id="file-compatibility"
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">
+      {switching && (
+        <div className="mb-8 grid gap-4">
+          <SwitchingAnswer
+            switching={switching}
+            method={solo ? undefined : templateMethod}
+          />
+        </div>
+      )}
+      <Heading
+        className={
+          "m-0 font-medium tracking-tight " +
+          (switching ? "text-xl" : "text-2xl")
+        }
+      >
         {solo?.heading ?? article.psdHeading}
-      </h2>
-      {!solo && (
+      </Heading>
+      {!solo && !switching && (
         <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
           {templateMethod}
         </p>
