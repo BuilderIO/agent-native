@@ -282,7 +282,7 @@ export const codeServer: AppGuide = {
   takeaway:
     "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.** Check your five most-used extensions in Open VSX first. **Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
-    "We checked the projects’ documentation, public code and Open VSX listings. The still picture shows the Vertical Tabs mod from Apps & Mods. We recorded the clips in code-server 4.150.0, outside Agent-Native. We didn’t sign in to any AI service. Overall counts Features and Development. Development tracks months with a dated public release from December 2025 through November 2026.",
+    "We checked the projects’ documentation, public code and Open VSX listings. The still picture shows the Vertical Tabs mod from Apps & Mods. We recorded the clips in code-server 4.150.0, outside Agent-Native. We didn’t sign in to any AI service. Development tracks months with a dated public release from December 2025 through November 2026.",
   method: [
     [
       "We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.",

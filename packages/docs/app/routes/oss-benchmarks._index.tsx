@@ -1,4 +1,8 @@
-import { data, useLoaderData } from "react-router";
+import {
+  data,
+  type ShouldRevalidateFunctionArgs,
+  useLoaderData,
+} from "react-router";
 
 import {
   benchmarkIndex,
@@ -14,6 +18,13 @@ export function loader({ request }: { request: Request }) {
     ? { rows: benchmarkRows(), card: socialCard(benchmarkIndex.path) }
     : data(null, { status: 404 });
 }
+// The filters are in the address and need no new data.
+export const shouldRevalidate = ({
+  currentUrl,
+  nextUrl,
+  defaultShouldRevalidate,
+}: ShouldRevalidateFunctionArgs) =>
+  currentUrl.pathname !== nextUrl.pathname && defaultShouldRevalidate;
 export const meta = benchmarkMeta(benchmarkIndex);
 
 export default function BenchmarksPage() {

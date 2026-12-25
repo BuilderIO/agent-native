@@ -31,11 +31,12 @@ import {
   gradeColumns,
   fileTally,
   gradeCoverage,
-  notCountedText,
   gradeText,
   borderlineNote,
   type GradeValue,
   pendingText,
+  partlyTested,
+  testedText,
   type RankingRows,
 } from "./store-scoring";
 
@@ -562,6 +563,9 @@ function OverallPanel({
         </tbody>
       </table>
       {reason}
+      {partlyTested(product.measured) && (
+        <p className={line + " mt-1.5"}>{testedText(product.measured)}</p>
+      )}
     </>
   );
 }
@@ -687,7 +691,6 @@ export function gradePanels({
           value === null &&
           (label === "Compatibility" || label === "Performance");
         const target = untested ? "scoring" : href;
-        const apart = notCountedText([label]);
         return {
           label,
           value,
@@ -713,9 +716,6 @@ export function gradePanels({
               {note && <p className={line + " mt-1.5"}>{note}</p>}
               {range && (
                 <p className={line + " mt-1.5"}>{borderlineNote(range)}</p>
-              )}
-              {(value !== null || count) && apart && (
-                <p className={line + " mt-1.5"}>{apart}</p>
               )}
             </>
           ),

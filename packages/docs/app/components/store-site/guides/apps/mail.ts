@@ -186,7 +186,7 @@ export const mail: AppGuide = {
       "We used its listing in Apps & Mods and our published pictures of the mods. We haven’t tried those mods.",
     ],
     [
-      "Compatibility doesn’t apply here. Both apps open the same mailbox, and neither has a file format of its own for another app to open.",
+      "Both apps open the same mailbox. We haven’t tested how well rules, signatures and settings come across, so there’s no Compatibility grade.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Gmail.",
