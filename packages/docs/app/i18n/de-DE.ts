@@ -258,7 +258,8 @@ const deDE = {
         workflow:
           "Nimm einen kleinen harten Pinsel und stelle Glätten auf 10 %. Zeichne eine schnelle Schleife auf dem Foto: Die Kurve bleibt rund, statt Ecken an den Verbindungsstellen der Mauspositionen zu zeigen. Zeichne eine scharfe Ecke oder eine Linie mit Umschalt-Klick, um die geraden Teile zu prüfen: Gerade Abschnitte bleiben gerade, und eine scharfe Ecke kann etwas runder sein als ohne die Mod. Mache den Strich dann rückgängig. Die Kurve gilt auch, wenn Glätten auf 0 % steht. Bleistiftlinien werden nicht gekrümmt.",
         alt: "In PhotoCraft ein schwarzer, kursiver Schwung, der schnell mit einem kleinen Pinsel über den Himmel des Montara-Leuchtturmfotos gezeichnet wurde. Mit Smooth brush bleibt die Kurve rund.",
-        beforeAlt: "In PhotoCraft ohne Smooth brush zeigt derselbe schwarze Schwung Ecken an den Verbindungsstellen der Mauspositionen.",
+        beforeAlt:
+          "In PhotoCraft ohne Smooth brush zeigt derselbe schwarze Schwung Ecken an den Verbindungsstellen der Mauspositionen.",
       },
       "photocraft-check-fringes": {
         task: "Halo-Säume rund um einen Freisteller finden",
