@@ -195,6 +195,10 @@ it.each(reviews)(
       expect(md).toContain(`(${url})`);
     }
     expect(md).toContain(review.result);
+    // oracle-change: While Get is paused, the Markdown page links to the app without offering it.
+    expect(
+      md?.includes(`[Get ${review.name}](/apps/store/${review.id}/)`),
+    ).toBe(listed && isReleased(review.id));
     expect(md).toContain("### " + original.name + "\n\n- ");
     expect(md?.includes("## Performance")).toBe(timed);
     const related = html

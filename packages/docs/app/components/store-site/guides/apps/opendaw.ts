@@ -19,7 +19,7 @@ export const opendaw: AppGuide = {
       "You can build a beat in openDAW without installing a synth. **Use the website if you want to play the bass line on a MIDI keyboard.** The Agent-Native version blocks hardware input and keeps its own copy of your projects.",
     good: [
       "**The instruments are free.** Start with a drum pattern and add a bass line using the sounds that come with openDAW.",
-      "**The same studio runs on Linux.** If your class uses a mix of Linux, Mac and Windows computers, everyone can work in the browser. You can take a project with you by exporting a bundle.",
+      "**The same studio runs on Linux.** If your class uses a mix of Linux, Mac and Windows computers, everyone can work in the browser. On the openDAW website, you can export a bundle to take a project with you.",
       "**The tempo can change with the song.** Use tempo automation to slow down the last few bars.",
     ],
     bad: [
