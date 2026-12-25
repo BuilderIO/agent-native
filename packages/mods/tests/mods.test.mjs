@@ -2679,6 +2679,47 @@ test("My Code keeps the 103-byte socket boundary and a compact profile across mo
   }
 });
 
+test("My Code recovers an empty compact directory left before the profile choice", async (t) => {
+  if (process.platform === "win32") return t.skip("macOS paths");
+  const { codeUserData } = await import("../src/native.ts");
+  const root = realpathSync(mkdtempSync("/tmp/an-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const width =
+    112 -
+    Buffer.byteLength(join(root, "agent-native/vscode/data/1.15-main.sock")) -
+    1;
+  for (const scenario of ["occupied", "empty", "regular"]) {
+    const common = join(
+      root,
+      scenario === "regular" ? scenario : scenario.padEnd(width, "x"),
+    );
+    const compact = join(common, "an-vscode");
+    const profile = join(common, "agent-native/vscode");
+    const choice = join(profile, "user-data.json");
+    const regular = join(profile, "data");
+    mkdirSync(compact, { recursive: true });
+    if (scenario !== "regular")
+      assert.equal(Buffer.byteLength(join(regular, "1.15-main.sock")), 112);
+    if (scenario === "occupied") {
+      const draft = join(compact, "draft");
+      writeFileSync(draft, "unsaved");
+      assert.throws(() => codeUserData(common), /ambiguous/);
+      assert.equal(existsSync(choice), false);
+      assert.equal(readFileSync(draft, "utf8"), "unsaved");
+      continue;
+    }
+    const expected = scenario === "regular" ? regular : compact;
+    assert.equal(codeUserData(common), expected);
+    assert.equal(
+      JSON.parse(readFileSync(choice, "utf8")),
+      scenario === "regular" ? "regular" : "compact",
+    );
+    assert.equal(codeUserData(common), expected);
+    rmSync(expected, { recursive: true });
+    assert.throws(() => codeUserData(common), /missing/);
+  }
+});
+
 test("My Code preserves legacy data, refuses redirects and explains when no socket fits", async (t) => {
   if (process.platform === "win32") return t.skip("macOS paths");
   const { codeUserData } = await import("../src/native.ts");

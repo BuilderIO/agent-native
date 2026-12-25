@@ -209,8 +209,11 @@ export function codeUserData(common: string) {
   const hasRegular = codeDirectory(regular, false);
   const hasCompact = codeDirectory(compact, false);
   const legacy = hasRegular && readdirSync(regular).length > 0;
+  // Setup can stop between creating the compact directory and saving the
+  // choice. An unused empty directory is harmless even after a regular reopen.
+  const occupied = hasCompact && readdirSync(compact).length > 0;
   check(
-    (saved === "compact" ? hasCompact && !legacy : !hasCompact) &&
+    (saved === "compact" ? hasCompact && !legacy : !occupied) &&
       (saved !== "regular" || hasRegular),
     "My Code is installed, but its profile location is ambiguous or missing. Preserve " +
       regular +
