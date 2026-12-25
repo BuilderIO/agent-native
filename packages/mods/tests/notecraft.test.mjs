@@ -147,6 +147,18 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
     appDiff,
     /fn async_ribbon_cut_waits_for_write_result_and_aborts_if_failed_or_page_changed/,
   );
+  assert.match(
+    appDiff,
+    /fn delayed_cut_drops_without_deleting_when_caret_moves_to_another_cell_with_same_text/,
+  );
+  assert.match(
+    appDiff,
+    /fn delayed_cut_drops_on_page_change_reload_blur_and_competing_copy/,
+  );
+  assert.match(
+    appDiff,
+    /fn container_cut_waits_for_clipboard_write_and_keeps_box_on_failure/,
+  );
   assert.match(appDiff, /fn cmd_shift_z_redoes_in_body_with_mac_modifiers/);
   assert.match(
     appDiff,
@@ -168,9 +180,15 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
   );
   assert.match(clipboardDiff, /pub enum WriteOutcome/);
   assert.match(clipboardDiff, /pub\(crate\) struct ActiveCopyEvent/);
+  assert.match(clipboardDiff, /pub\(crate\) struct ClipboardWriteTracker/);
   assert.match(
     clipboardDiff,
     /fn active_copy_event_survives_microtask_checkpoint_until_event_phase_zero/,
+  );
+  assert.match(clipboardDiff, /fn active_copy_event_rejects_untrusted_events/);
+  assert.match(
+    clipboardDiff,
+    /fn clipboard_write_tracker_blocks_stale_fallback_after_sync_or_async_newer_copy/,
   );
 
   const clipDiff = patchSection(
@@ -183,9 +201,31 @@ test("NoteCraft 0.0.42 base patch fixes web export and stays within Desktop path
   );
   assert.match(clipDiff, /fn install_copy_listeners\(/);
   assert.match(clipDiff, /fn write_active_copy_event\(/);
+  assert.match(clipDiff, /isTrusted/);
   assert.match(clipDiff, /eventPhase/);
+  assert.match(clipDiff, /is_latest_write/);
   assert.match(clipDiff, /pub fn write_copy\(/);
   assert.match(clipDiff, /pub fn take_write_result\(\)/);
+
+  const eframeEventsDiff = patchSection(
+    patch,
+    "vendor/eframe/src/web/events.rs",
+  );
+  assert.ok(
+    eframeEventsDiff,
+    "001-web-build.patch must patch vendor/eframe/src/web/events.rs",
+  );
+  assert.match(eframeEventsDiff, /!event\.is_trusted\(\)/);
+
+  const containersDiff = patchSection(
+    patch,
+    "crates/ui-egui/src/containers.rs",
+  );
+  assert.ok(
+    containersDiff,
+    "001-web-build.patch must patch crates/ui-egui/src/containers.rs",
+  );
+  assert.match(containersDiff, /pub cut_container: Option<usize>/);
 });
 
 test("Desktop finds every NoteCraft mod on 0.0.42 by current and previous patch digests", () => {
