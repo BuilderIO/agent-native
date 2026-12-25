@@ -892,6 +892,44 @@ describe("Page draft recovery", () => {
       expect(state.update).not.toHaveBeenCalled();
     });
 
+    it("retries Use saved version when page metadata changes while resolving", async () => {
+      state.draft = {
+        ...identified,
+        baseContentHash: page.contentHash ?? null,
+      };
+      state.resolve
+        .mockResolvedValueOnce({
+          status: "document_conflict",
+          document: { ...page, updatedAt: "v3" },
+        })
+        .mockResolvedValueOnce({
+          status: "resolved",
+          choice: "use_saved",
+        });
+      await act(async () => renderPage("legacy"));
+      const reviewBtn = Array.from(
+        container.querySelectorAll<HTMLButtonElement>("button"),
+      ).find((btn) => btn.textContent.includes("editor.reconcileReview"));
+      expect(reviewBtn).toBeDefined();
+      await act(async () => {
+        reviewBtn?.click();
+      });
+      const useSavedBtn = Array.from(
+        document.body.querySelectorAll<HTMLButtonElement>("button"),
+      ).find((btn) => btn.textContent.includes("editor.previewDraftUseSaved"));
+      expect(useSavedBtn).toBeDefined();
+      await act(async () => {
+        useSavedBtn?.click();
+      });
+      expect(state.resolve).toHaveBeenCalledTimes(2);
+      expect(state.resolve).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          choice: "use_saved",
+          expectedDocumentUpdatedAt: "v3",
+        }),
+      );
+    });
+
     it("still restores a draft over a page that writes the legacy way", async () => {
       state.draft = identified;
       corroborateDraft();

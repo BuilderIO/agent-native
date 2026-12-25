@@ -62,18 +62,23 @@ function pageHoldsDraft(
 // A draft goes back onto the page as an edit of the page's body, so only while
 // the page still holds the body the draft was written on. The timestamp alone
 // cannot show that: a tab can stamp it from a copy that paired its body with
-// the timestamp of a body another writer saved.
+// the timestamp of a body another writer saved. A title or metadata change moves
+// updatedAt without changing the body; when the draft already carries the
+// page's current title, the body hash (corroborated by the journal's monotonic
+// body revision) proves the body is unchanged.
 function draftWrittenOnPage(
   draft: {
+    title: string;
     baseDocumentUpdatedAt: string | null;
     baseContentHash?: string | null;
   },
-  page: { updatedAt: string; contentHash?: string },
+  page: { title: string; updatedAt: string; contentHash?: string },
 ): boolean {
+  if (!draft.baseContentHash || draft.baseContentHash !== page.contentHash) {
+    return false;
+  }
   return (
-    draft.baseDocumentUpdatedAt === page.updatedAt &&
-    !!draft.baseContentHash &&
-    draft.baseContentHash === page.contentHash
+    draft.baseDocumentUpdatedAt === page.updatedAt || draft.title === page.title
   );
 }
 
@@ -598,12 +603,19 @@ export function PageDraftRecovery({
         return;
       }
       if (!bodyWritesThroughLiveCopy && draft && sameAsSqlDraft) {
+        const sameTimestamp =
+          draft.baseDocumentUpdatedAt === document.updatedAt &&
+          journalSnapshot.baseUpdatedAt === document.updatedAt;
+        const sameBodyRevisionWithCurrentTitle =
+          draft.title === document.title &&
+          !!journalSnapshot.baseRevision &&
+          journalSnapshot.baseRevision === document.revision;
         if (
           matchingSqlDraft &&
           draftWrittenOnPage(draft, document) &&
           !draft.deferredReason &&
           journalSnapshot.baseContent === document.content &&
-          journalSnapshot.baseUpdatedAt === document.updatedAt &&
+          (sameTimestamp || sameBodyRevisionWithCurrentTitle) &&
           (!journalSnapshot.baseRevision ||
             journalSnapshot.baseRevision === document.revision) &&
           (journalSnapshot.authoredBaseContent === undefined ||
@@ -871,10 +883,10 @@ export function PageDraftRecovery({
           throw new Error("Draft restoration was not confirmed.");
         }
         if (identifiedDraft) {
-          verifiedDraft.clear();
-          setVerifiedDraft(null);
           await queryClient.refetchQueries(documentQueryFilter(document.id));
           await drafts.refetch();
+          verifiedDraft.clear();
+          setVerifiedDraft(null);
           return;
         }
       }
@@ -1185,14 +1197,38 @@ export function PageDraftRecovery({
       setBusy(true);
       setReviewFailedKey(null);
       try {
-        const result = await resolveDraft.mutateAsync({
+        let expectedDocumentUpdatedAt = document.updatedAt;
+        let result = await resolveDraft.mutateAsync({
           choice,
           documentId: document.id,
           expectedDraftVersion: draft.version,
           expectedDraftTitle: draft.title,
           expectedDraftContent: draft.content,
-          expectedDocumentUpdatedAt: document.updatedAt,
+          expectedDocumentUpdatedAt,
         });
+        for (
+          let attempt = 1;
+          choice !== "keep_mine" &&
+          attempt < 3 &&
+          result.status === "document_conflict";
+          attempt++
+        ) {
+          if (!result.document) break;
+          if (pageHoldsDraft(draft, result.document)) {
+            await discardDraft(draft, true);
+            return true;
+          }
+          if (result.document.updatedAt === expectedDocumentUpdatedAt) break;
+          expectedDocumentUpdatedAt = result.document.updatedAt;
+          result = await resolveDraft.mutateAsync({
+            choice,
+            documentId: document.id,
+            expectedDraftVersion: draft.version,
+            expectedDraftTitle: draft.title,
+            expectedDraftContent: draft.content,
+            expectedDocumentUpdatedAt,
+          });
+        }
         await queryClient.refetchQueries(documentQueryFilter(document.id));
         await drafts.refetch();
         if (result.status !== "resolved") return false;

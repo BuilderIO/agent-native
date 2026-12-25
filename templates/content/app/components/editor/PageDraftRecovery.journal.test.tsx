@@ -1364,6 +1364,169 @@ describe("Page browser journal recovery", () => {
     },
   );
 
+  it("restores a verified draft without review when only the page title changed", async () => {
+    const renamed = {
+      ...page,
+      title: "Peer title",
+      updatedAt: "v3",
+      revision: "body:0:hash-saved",
+      contentHash: "hash-saved",
+    };
+    state.draft = {
+      title: "Peer title",
+      content: "Edited body",
+      version: 2,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "hash-saved",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "closed-editor",
+      editGeneration: 4,
+    };
+    state.entries = [
+      {
+        scope: {
+          accountId: "writer@example.test",
+          orgId: "org",
+          documentId: "page",
+          writerId: "closed-editor",
+        },
+        snapshot: {
+          title: "Saved",
+          baseTitle: "Saved",
+          content: "Edited body",
+          baseContent: "Saved body",
+          baseUpdatedAt: "v2",
+          baseRevision: "body:0:hash-saved",
+          authoredBaseContent: "Saved body",
+          authoredBaseRevision: "body:0:hash-saved",
+          editGeneration: 4,
+        },
+        writtenAt: 1,
+      },
+    ];
+    state.update.mockImplementation(async () => {
+      state.draft = null;
+      return {
+        ...renamed,
+        content: "Edited body",
+        revision: "body:1:hash-edited",
+        updatedAt: "v4",
+      };
+    });
+
+    await act(async () => render(renamed));
+
+    expect(state.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: "Peer title",
+        content: "Edited body",
+        baseRevision: "body:0:hash-saved",
+      }),
+    );
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).toBeNull();
+    expect(state.resolve).not.toHaveBeenCalled();
+  });
+
+  it("still requires review when the body changed and reverted back to the same hash", async () => {
+    const reverted = {
+      ...page,
+      title: "Peer title",
+      updatedAt: "v4",
+      revision: "body:2:hash-saved",
+      contentHash: "hash-saved",
+    };
+    state.draft = {
+      title: "Peer title",
+      content: "Edited body",
+      version: 2,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "hash-saved",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "closed-editor",
+      editGeneration: 4,
+    };
+    state.entries = [
+      {
+        scope: {
+          accountId: "writer@example.test",
+          orgId: "org",
+          documentId: "page",
+          writerId: "closed-editor",
+        },
+        snapshot: {
+          title: "Saved",
+          baseTitle: "Saved",
+          content: "Edited body",
+          baseContent: "Saved body",
+          baseUpdatedAt: "v2",
+          baseRevision: "body:0:hash-saved",
+          authoredBaseContent: "Saved body",
+          authoredBaseRevision: "body:0:hash-saved",
+          editGeneration: 4,
+        },
+        writtenAt: 1,
+      },
+    ];
+
+    await act(async () => render(reverted));
+
+    expect(state.update).not.toHaveBeenCalled();
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).not.toBeNull();
+  });
+
+  it("still requires review when a peer renamed the page and the draft keeps an older title", async () => {
+    const renamed = {
+      ...page,
+      title: "Peer title",
+      updatedAt: "v3",
+      revision: "body:0:hash-saved",
+      contentHash: "hash-saved",
+    };
+    state.draft = {
+      title: "Local title",
+      content: "Edited body",
+      version: 2,
+      baseDocumentUpdatedAt: "v2",
+      baseContentHash: "hash-saved",
+      loadedContentWasEmpty: 0,
+      editorSessionId: "closed-editor",
+      editGeneration: 4,
+    };
+    state.entries = [
+      {
+        scope: {
+          accountId: "writer@example.test",
+          orgId: "org",
+          documentId: "page",
+          writerId: "closed-editor",
+        },
+        snapshot: {
+          title: "Local title",
+          baseTitle: "Saved",
+          content: "Edited body",
+          baseContent: "Saved body",
+          baseUpdatedAt: "v2",
+          baseRevision: "body:0:hash-saved",
+          authoredBaseContent: "Saved body",
+          authoredBaseRevision: "body:0:hash-saved",
+          editGeneration: 4,
+        },
+        writtenAt: 1,
+      },
+    ];
+
+    await act(async () => render(renamed));
+
+    expect(state.update).not.toHaveBeenCalled();
+    expect(
+      container.querySelector("[data-document-reconcile-conflict]"),
+    ).not.toBeNull();
+  });
+
   it("files a collaborator's displaced typing as a private page of their own", async () => {
     const typed = "Typed into a deleted block\n\nSaved body";
     const kept = journalDisplacedTyping({
