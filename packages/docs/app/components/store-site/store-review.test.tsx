@@ -425,3 +425,42 @@ it("separates two links in a row and leaves a sentence with links alone", () => 
     "[Cursor](https://example.com/cursor) · [Zed](https://example.com/zed)",
   );
 });
+
+it("shows a review's credits outside Sources and grading, and none when it has none", () => {
+  const siteUrl = "https://www.agent-native.com";
+  const render = (id: string) => {
+    const found = reviews.find((entry) => entry.id === id);
+    assert.isDefined(found);
+    const report = loader({
+      params: { slug: id },
+      request: new Request(siteUrl + found.path),
+    });
+    assert("score" in report);
+    return decodeHtml(
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="en-US"
+        >
+          <MemoryRouter initialEntries={[found.path]}>
+            <StoreReview {...report} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      ),
+    );
+  };
+  const line =
+    "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.";
+  const figcraft = render("figcraft");
+  expect(figcraft.split(line)).toHaveLength(2);
+  const credits = figcraft.split('id="credits"')[1]?.split("</section>")[0];
+  assert.isDefined(credits);
+  expect(credits).toContain(line);
+  const scoring = figcraft.split('id="scoring"')[1]?.split('id="credits"')[0];
+  assert.isDefined(scoring);
+  expect(scoring).toContain("</details>");
+  expect(scoring).not.toContain(line);
+  const bare = reviews.find((entry) => !entry.credits);
+  assert.isDefined(bare);
+  expect(render(bare.id)).not.toContain('id="credits"');
+});

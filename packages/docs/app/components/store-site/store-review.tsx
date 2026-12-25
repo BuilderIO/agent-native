@@ -24,6 +24,7 @@ import { guideScore } from "./store-file-results";
 import { gradePanels } from "./store-grade-preview";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
 import {
+  Credits,
   FileCompatibility,
   HowWeGrade,
   Prices,
@@ -365,6 +366,7 @@ export function StoreReview({
               </a>
             )}
           </HowWeGrade>
+          {review.credits && <Credits items={review.credits} />}
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

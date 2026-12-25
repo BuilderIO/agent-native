@@ -102,9 +102,11 @@ export const figcraft: AppGuide = {
       { text: "FigCraft’s documentation", href: fc + "README.md" },
       ". We haven’t tried them.",
     ],
-    [
-      "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.",
-    ],
+  ],
+  credits: [
+    {
+      text: "Red hour clip: This is our own build with mods in it, not an untouched download. The pointer was drawn in and follows the real mouse.",
+    },
   ],
   original: "figma",
   studies: {},

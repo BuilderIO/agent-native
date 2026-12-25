@@ -312,6 +312,17 @@ export function buildReviewPages(
       ]),
       review.feedback,
       ...(review.method ?? []).map(inlineMarkdown),
+      ...(review.credits
+        ? [
+            "## Credits",
+            ...review.credits.map(
+              ({ text, href, license }) =>
+                "- " +
+                (href ? `[${text}](${href})` : text) +
+                (license ? ` · [License](${license})` : ""),
+            ),
+          ]
+        : []),
       ...(project
         ? [
             "## Development",

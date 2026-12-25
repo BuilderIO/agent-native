@@ -87,24 +87,23 @@ export const brave: AppGuide = {
     [
       "Google Chrome is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",
     ],
-    [
-      "Pictures of Brave 1.101.68 and Google Chrome 159.0.8154.113 show an invented local magazine called Larkhollow Journal (larkhollow.localhost). Brave’s Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks. Photos in the magazine: ",
-      {
-        text: "Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
-        href: "https://unsplash.com/photos/00VPCxkLBbo",
-      },
-      "; ",
-      {
-        text: "Matterhorn by Tingwei Zhang, Unsplash License, cropped",
-        href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
-      },
-      "; and ",
-      {
-        text: "Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped",
-        href: "https://www.loc.gov/item/2011630340/",
-      },
-      ".",
-    ],
+  ],
+  credits: [
+    {
+      text: "Pictures of Brave 1.101.68 and Google Chrome 159.0.8154.113 show an invented local magazine called Larkhollow Journal (larkhollow.localhost). Brave’s Shields panel shows 0 blocked because it is our own local test page, not a measure of how much Brave blocks.",
+    },
+    {
+      text: "Photo: Sunrise Over Moraine Lake by Andrew Svk, Unsplash License",
+      href: "https://unsplash.com/photos/00VPCxkLBbo",
+    },
+    {
+      text: "Photo: Matterhorn by Tingwei Zhang, Unsplash License, cropped",
+      href: "https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw",
+    },
+    {
+      text: "Photo: Heceta Head Lighthouse, Carol M. Highsmith Archive, Library of Congress, cropped",
+      href: "https://www.loc.gov/item/2011630340/",
+    },
   ],
   stories: [
     {
