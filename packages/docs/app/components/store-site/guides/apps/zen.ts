@@ -8,7 +8,7 @@ export const zen: AppGuide = {
   path: "/apps/reviews/zen/",
   title: "Zen review 2027: Is it the new Arc?",
   description:
-    "Zen is a free, open-source browser built on Firefox with Arc’s spaces, folders and pinned tabs in the sidebar. Moving your Arc setup over skips unpinned tabs, and Zen says protected video won’t play in the Mac and Windows release we reviewed.",
+    "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs and protected video won’t play in the Mac and Windows release we reviewed.",
   intro:
     "If you used Arc, Zen’s sidebar will look familiar right down to the folders of pinned tabs. Can you bring your old spaces with you, and what will you miss when you switch to a browser built on Firefox?",
   performance: browserPerformance.summary,

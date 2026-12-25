@@ -8,7 +8,7 @@ export const designcraft: AppGuide = {
   path: "/apps/reviews/designcraft/",
   title: "DesignCraft review: Can it replace InDesign in 2027?",
   description:
-    "DesignCraft is a free, open-source layout app for flyers, menus, zines and small booklets. It opens .indd files, but text can go missing quietly, so long books and deadline work need checking page by page.",
+    "DesignCraft is free for page layout. Its command-line tool opened our InDesign files, but a leaflet lost three headings without its original fonts.",
   intro:
     "Can you update an old InDesign flyer without paying for another year? DesignCraft opens .indd files for free, but you’ll need to check what happened to the type.",
   edition:

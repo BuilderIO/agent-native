@@ -8,7 +8,7 @@ export const lightcraft: AppGuide = {
   path: "/apps/reviews/lightcraft/",
   title: "LightCraft review: Can it replace Lightroom in 2027?",
   description:
-    "LightCraft is a free editor with Lightroom's layout for working on photos on one computer. See how its RAW exports and colors compare.",
+    "LightCraft has a familiar Lightroom layout. Large RAW exports crashed in the web edition we tested, so we’ve paused Get for now.",
   intro:
     "LightCraft puts the photos, ratings and sliders where a Lightroom user would look for them. But will your favorite RAW files still look the same?",
   edition:

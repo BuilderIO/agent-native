@@ -7,7 +7,7 @@ export const mailcraft: AppGuide = {
   path: "/apps/reviews/mailcraft/",
   title: "MailCraft review 2027: Can it replace Outlook?",
   description:
-    "MailCraft brings back classic Outlook's layout for mail and calendar. The sample inbox here lets you try the layout. The desktop app handles .pst files and Microsoft 365 accounts.",
+    "MailCraft’s sample inbox shows its classic Outlook layout. Its makers say the desktop app can import .pst files, but it can’t save them back out.",
   edition: "Reviewed December 2026 · Agent-Native version 0.17.1",
   choice: "A free mail and calendar app that looks like classic Outlook",
   reason:
