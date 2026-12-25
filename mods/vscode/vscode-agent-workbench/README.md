@@ -21,12 +21,28 @@ To stay compact, the look hides some standard buttons and rows. Most stay availa
 
 The look is made for dark themes. In light and high contrast themes, both windows show VS Code's standard look and shortcuts, so shortcuts change with the theme too. Only Automations and workspaces stay on in the Agents window, and pane sizes can stay as they are. The look comes back with the next dark theme. With a light theme from an extension, the look can show briefly on the very first start. Explicit settings can override defaults. Chat and agent features require a compatible provider and may require sign-in. The mod does not supply an account, credits or a model. Available extensions may differ from Microsoft's distribution.
 
-## Known problems
+## Before files go back
 
-Commit or copy your work before you edit an earlier message or use **Start Over**. VS Code can put the files the agent changed back to how they were, and you lose anything you changed in those files afterwards. VS Code does this without the mod too.
+**Start Over**, **Restore Checkpoint**, **Restore to Last Checkpoint**, **Undo Requests**, **Undo Last Edit**, **Redo Last Edit**, **Redo** in the chat and sending an edited message can all change files on your disk. With this mod, VS Code first shows which files would change and marks the ones that also have changes the agent didn't make. **Cancel** changes nothing. This works with the look on or off.
 
-- **Edited messages.** In the Agents window, sending an edited message puts those files back without asking, with the look on or off.
-- **Start Over.** With the look on or off, VS Code asks once. It then puts those files back and deletes the files the agent created. Your other files stay as they are.
+- **You can't turn off the question when your own changes could get lost.** The same goes when some earlier contents weren't recorded. "Don't ask again" only covers the other cases. Undo Last Edit, Redo Last Edit and Redo ask only in those two cases.
+- **Codex.** VS Code often can't tell your changes from Codex's if you save a file while Codex is working. So with Codex it asks each time files go back.
+- **If a file changes while the question is open**, nothing is restored. VS Code checks again and asks again.
+- **If a file or its earlier contents can't be read**, VS Code names it and changes nothing.
+- **If a file can't be written**, VS Code gives the files it already wrote their contents back and says so. You can then try again. It leaves a file alone if another program may have changed it, or if a write broke off halfway, and names that file. Undo or Redo can then recover the agent's version.
+- **If the agent is still working**, VS Code asks whether to stop it first.
+
+The **Keep** and **Undo** buttons in the bar above the chat input are something else: they review the agent's current changes and don't go back to an earlier message. The mod doesn't change them.
+
+Known limits:
+
+- Text you haven't saved in another window can't be checked. Save it first.
+- A change saved in the same instant as the restore can still be lost. Commit work you can't afford to lose.
+- Files are deleted last. If one can't be deleted, the ones already deleted stay deleted, and VS Code says that not everything was restored. Redo can bring them back.
+- If VS Code closes or crashes during a restore, some files may be restored and others not. Nothing is put back automatically.
+- The old contents of the files being replaced stay in memory until the restore ends. Restoring many large files needs that much memory.
+- If Codex only renamed a file, the new name stays after a restore.
+- If the earlier contents of a file weren't recorded, a restore only brings back missing files. It overwrites and deletes nothing. The question says that some changes stay as they are.
 
 ## What goes to the agent
 
