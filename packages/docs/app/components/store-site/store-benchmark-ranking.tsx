@@ -549,13 +549,7 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
 }
 
 /** Too narrow for more columns, so these grades get a line that opens the rest. */
-function NarrowGrades({
-  item: r,
-  hidden,
-}: {
-  item: Listed;
-  hidden: boolean;
-}) {
+function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
   const grades = everyColumn.map((column) => ({
     ...column,
     ...gradeCell(r, column),
