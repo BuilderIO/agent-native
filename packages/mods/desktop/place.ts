@@ -156,19 +156,22 @@ function outerLines(path: string, text: string) {
       else if (rust && char === '"') {
         skip(-1);
         open.push("");
-      } else at++;
+      } else if (script) return [];
+      else at++;
       code = '"';
       continue;
     }
-    if (char === "/" && script && /[(,=:[!&|?{};\n>]|^$/.test(code)) {
+    if (char === "/" && script) {
+      // After e.g. ")" this could be division or a regex containing quotes.
+      // Don't guess which subsequent lines are code.
+      if (!/[(,=:[!&|?{};\n>]|^$/.test(code)) return [];
       const found = /^\/(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\[\n])+\//.exec(
         text.slice(at, at + 2000),
       );
-      if (found) {
-        at += found[0].length;
-        code = '"';
-        continue;
-      }
+      if (!found) return [];
+      at += found[0].length;
+      code = '"';
+      continue;
     }
     if (/[([{]/.test(char)) open.push(char);
     else if (/[)\]}]/.test(char)) {
@@ -185,7 +188,7 @@ function outerLines(path: string, text: string) {
     code = char;
     at++;
   }
-  return outer;
+  return open.length ? [] : outer;
 }
 
 /** Where the block that starts at this line ends, if it is a clear one. */
@@ -347,6 +350,14 @@ function copiesOf(lines: Lines, wanted: Lines) {
   ).length;
 }
 
+// A pasted declaration and an edited original can share a name even
+// when only the pasted body still matches.
+function declaration(line: string) {
+  return /^\s*(?:(?:export|default|async|pub|unsafe|declare)\s+)*(?:function\s*\*?|fn|class|const|let|var)\s+([\w$]+)/.exec(
+    line,
+  )?.[1];
+}
+
 /** The text with every block replaced, if each one is there exactly once, as code. */
 function withBlocks(
   path: string,
@@ -356,6 +367,7 @@ function withBlocks(
   const lines = text.split("\n");
   const outside = outerLines(path, text);
   const everywhere = lines.map(bare);
+  const names = lines.map(declaration);
   const found: { at: number; stop: number; after: Lines }[] = [];
   for (const { before, after } of blocks) {
     const at = lines.findIndex((_, i) =>
@@ -363,7 +375,13 @@ function withBlocks(
     );
     if (at < 0 || !outside[at]) return;
     if (
-      (partsOf(before) ?? [before]).some((p) => copiesOf(everywhere, p) !== 1)
+      (partsOf(before) ?? [before]).some((p) => {
+        const name = declaration(p[0] ?? "");
+        return (
+          copiesOf(everywhere, p) !== 1 ||
+          (name && names.indexOf(name) !== names.lastIndexOf(name))
+        );
+      })
     )
       return;
     found.push({ at, stop: at + before.length, after });
