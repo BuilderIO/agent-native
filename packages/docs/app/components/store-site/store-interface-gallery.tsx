@@ -47,11 +47,10 @@ export function useMeasuredFit<T extends HTMLElement>(offset = 130) {
 }
 
 /**
- * Captions that must stay visible beside their picture: edition or build
- * lines, misleading-without-a-line pictures, demo-data lines, trademark
- * sentences and the altered-picture line (gallery audit, 2026-12-24).
- * Licence lines that lived only in a caption now live in `credit` instead.
- * Every other caption leaves the visible page and stays offstage below.
+ * No caption stays visible beside its picture. Licence lines live in
+ * `credit`, and every other caption's facts live on the page in method or
+ * credits text, so captions render offstage only. This set stays empty
+ * unless a caption ever has to show beside its picture again.
  */
 export const visibleCaptions = new Set<string>();
 
