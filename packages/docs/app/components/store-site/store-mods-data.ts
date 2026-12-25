@@ -360,6 +360,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "A sample photo of evergreen trees reflected in a lake, open in LightCraft’s Loupe. Choosing View, Loupe Overlay and Focus Peaking marks tree edges and water reflections in amber, then the marks are turned off.",
     },
   },
+  "excalidraw-insert-equation": {
+    src: "/store-preview/mods/excalidraw-insert-equation.mp4?v=89b1585675",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-insert-equation-result.webp?v=5f86045c03",
+      alt: "An empty Excalidraw board. Choosing More tools and Equation, typing \\frac{x+1}{y}, and clicking Insert equation places the fraction at the center of the board, then Undo removes it.",
+    },
+  },
   "openslide-loop-slides": {
     src: "/store-preview/mods/openslide-loop-slides.mp4?v=6c343f584d",
     width: 1280,

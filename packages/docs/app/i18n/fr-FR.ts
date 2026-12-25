@@ -246,10 +246,10 @@ const frFR = {
         alt: "Un tableau Excalidraw noir intitulé The lighthouse coast : un phare dessiné de nuit à côté d’une photo de Point Montara aux couleurs naturelles, avec des notes rouge, bleue et verte pour vendredi, samedi et dimanche.",
       },
       "excalidraw-insert-equation": {
-        task: "Ajoute la formule de l’écart type à un tableau",
+        task: "Ajoute une fraction LaTeX à un tableau",
         workflow:
-          "Ouvre Plus d’outils dans la barre d’outils et choisis Equation. Remplace l’exemple dans le champ LaTeX par le code ci-dessous. Dès que l’aperçu apparaît, appuie sur Enter. La formule se pose sur ton tableau avec σ, une longue racine carrée et une somme allant de i = 1 à N. Pour fermer la boîte sans rien ajouter, clique sur Annuler.",
-        alt: "Un tableau Excalidraw sombre intitulé Population standard deviation, avec la formule à racine carrée de sigma composée en grand sous une question en bleu sur des scores.",
+          "Ouvre Plus d’outils dans la barre d’outils et choisis Equation. Remplace l’exemple dans le champ LaTeX par une fraction comme \\frac{x+1}{y}. Dès que l’aperçu apparaît, clique sur Insert equation. La fraction se pose sur ton tableau sous forme d’équation modifiable, et Annuler la retire. Pour une formule plus longue, remplace l’exemple par le code ci-dessous.",
+        alt: "Un tableau Excalidraw clair avec la fraction (x+1)/y sélectionnée au centre.",
       },
       "squoosh-crop-freely": {
         task: "Recadre une photo de montagne sur son arête",

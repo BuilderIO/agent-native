@@ -1691,6 +1691,29 @@ for (const file of [
       " (AGPL-3.0-only), Agent-Native web edition (with our Import captions and Find and replace mod buttons visible in the left sidebar), using made-up sample text. We trimmed pauses and added the pointer.",
   });
 }
+for (const file of [
+  "/store-preview/mods/excalidraw-insert-equation.mp4",
+  "/store-preview/mods/excalidraw-insert-equation-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix:
+      " (MIT), Agent-Native web edition, with our Insert equation mod (our Code window toolbar button is also visible in this build), using a made-up sample equation. We trimmed pauses and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/zen-clip.mp4",
+  "/store-preview/apps/zen-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Zen Browser 1.27.1b",
+    href: "https://github.com/zen-browser/desktop",
+    suffix: " (MPL-2.0) on macOS, using made-up local sample pages.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
@@ -1702,6 +1725,6 @@ export function needsCredit(src: string) {
   if (!credit) return false;
   return [credit, ...(credit.more ?? [])].some(
     ({ prefix, maker, suffix = "" }) =>
-      /\b(MIT|Apache|BSD|A?GPL|CC BY)\b/.test(prefix + maker + suffix),
+      /\b(MIT|Apache|BSD|A?GPL|MPL|CC BY)\b/.test(prefix + maker + suffix),
   );
 }

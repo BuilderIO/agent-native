@@ -22,18 +22,6 @@ export const reviewCardCredits: Partial<
     note: "Our own test server; some dates are made up.",
   },
   "/store-preview/apps/open-webui.webp": { note: "Sample chat written by us." },
-  "/store-preview/apps/zen.webp": {
-    credits: [
-      {
-        text: "Photo: The Blue Marble, NASA/Apollo 17 crew, public domain",
-        href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
-      },
-      {
-        text: "Photo: Earthrise, NASA/Bill Anders, public domain",
-        href: "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
-      },
-    ],
-  },
   "/store-preview/guides/audacity/main-audacity.webp": {
     credits: [
       {

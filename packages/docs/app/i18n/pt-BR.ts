@@ -242,10 +242,10 @@ const ptBR = {
         alt: "Um quadro preto do Excalidraw com o título The lighthouse coast: um farol desenhado à noite ao lado de uma foto de Point Montara em cores naturais, com notas vermelha, azul e verde para sexta, sábado e domingo.",
       },
       "excalidraw-insert-equation": {
-        task: "Coloque a fórmula do desvio padrão em um quadro",
+        task: "Coloque uma fração em LaTeX em um quadro",
         workflow:
-          "Abra Mais ferramentas na barra de ferramentas e escolha Equation. Substitua o exemplo na caixa LaTeX pelo texto de amostra abaixo. Quando a pré-visualização aparecer, pressione Enter. A fórmula vai para o quadro com σ, uma raiz quadrada longa e um somatório de i = 1 até N. Para fechar a caixa sem adicionar nada, clique em Cancelar.",
-        alt: "Um quadro escuro do Excalidraw intitulado Population standard deviation, com a fórmula de sigma e sua raiz quadrada em tamanho grande abaixo de uma pergunta em azul sobre notas.",
+          "Abra Mais ferramentas na barra de ferramentas e escolha Equation. Substitua o exemplo na caixa LaTeX por uma fração como \\frac{x+1}{y}. Quando a pré-visualização aparecer, clique em Insert equation. A fração vai para o quadro como uma equação editável, e Desfazer a remove. Para uma fórmula mais longa, substitua o exemplo pelo texto de amostra abaixo.",
+        alt: "Um quadro claro do Excalidraw com a fração (x+1)/y selecionada no centro.",
       },
       "squoosh-crop-freely": {
         task: "Recorte a foto de uma montanha até a crista",

@@ -196,10 +196,10 @@ const zhCN = {
         alt: "一张标题为 The lighthouse coast 的黑色 Excalidraw 画板：夜色中的手绘灯塔旁是一张色彩自然的 Point Montara 照片，还有周五、周六和周日的红色、蓝色、绿色便条。",
       },
       "excalidraw-insert-equation": {
-        task: "把标准差公式放到画板上",
+        task: "把 LaTeX 分数放到画板上",
         workflow:
-          "打开工具栏中的“更多工具”，选择 Equation。将 LaTeX 框中的示例替换为下面的范例。预览出现后，按 Enter。公式会落在画板上，包含 σ、一个长根号和从 i = 1 到 N 的求和。如果想关闭输入框而不添加任何内容，点击“取消”。",
-        alt: "标题为 Population standard deviation 的深色 Excalidraw 画板，一个关于分数的蓝色问题下方是用大号排版的带根号的 sigma 公式。",
+          "打开工具栏中的“更多工具”，选择 Equation。将 LaTeX 框中的示例替换为分数，例如 \\frac{x+1}{y}。预览出现后，点击 Insert equation。分数会作为可编辑的公式落在画板上，撤销即可移除。如果想用更长的公式，将示例替换为下面的范例。",
+        alt: "浅色 Excalidraw 画板，中央选中了分数 (x+1)/y。",
       },
       "squoosh-crop-freely": {
         task: "把山峰照片裁到山脊部分",

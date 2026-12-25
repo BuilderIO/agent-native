@@ -18,6 +18,7 @@ import {
   superProductivityTasks,
   syncthingFolder,
   wordcraftReport,
+  zenBrowse,
 } from "./guides/clips";
 import type { AppGuide, GuideWindow } from "./guides/types";
 import type { App } from "./store-content";
@@ -146,6 +147,7 @@ const clips: Record<string, AppClip> = {
   },
   syncthing: syncthingFolder,
   wordcraft: wordcraftReport,
+  zen: zenBrowse,
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {

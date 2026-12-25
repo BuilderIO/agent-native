@@ -234,10 +234,10 @@ const jaJP = {
         alt: "The lighthouse coast という題の黒い Excalidraw のボードです。夜の灯台の絵の横に自然な色の Point Montara の写真があり、金曜、土曜、日曜の赤、青、緑のメモが並びます。",
       },
       "excalidraw-insert-equation": {
-        task: "標準偏差の式をボードに載せる",
+        task: "LaTeX の分数をボードに載せる",
         workflow:
-          "ツールバーの「その他のツール」を開いて、Equation を選びます。LaTeX の欄にある例を下のサンプルに置き換えます。プレビューが表示されたら、Enter を押します。σ、長い平方根、i = 1 から N までの総和を含む式がボードに配置されます。何も追加せずに欄を閉じるには、「キャンセル」をクリックします。",
-        alt: "Population standard deviation というタイトルの暗い Excalidraw のボードで、点数についての青い問いの下に、シグマを求める平方根の式が大きく組まれています。",
+          "ツールバーの「その他のツール」を開いて、Equation を選びます。LaTeX の欄にある例を \\frac{x+1}{y} のような分数に置き換えます。プレビューが表示されたら、Insert equation をクリックします。分数は編集できる数式としてボードに配置され、元に戻すと消えます。もっと長い式を試すには、例を下のサンプルに置き換えます。",
+        alt: "明るい Excalidraw のボードの中央で、分数 (x+1)/y が選択されています。",
       },
       "squoosh-crop-freely": {
         task: "山の写真を尾根に合わせて切り抜く",

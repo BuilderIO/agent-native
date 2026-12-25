@@ -55,7 +55,12 @@ const words = {
 
 // Reviews don't link to the app page, which credits every clip. These show
 // their opening clip's credit further down, under a picture or another clip.
-const creditedBelow = new Set(["graphviz", "lightcraft", "vectorcraft"]);
+const creditedBelow = new Set([
+  "graphviz",
+  "lightcraft",
+  "syncthing",
+  "vectorcraft",
+]);
 
 export function StoreReview({
   review,
