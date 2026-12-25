@@ -241,19 +241,39 @@ export const notionAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you move a Notion workspace to AppFlowy or AFFiNE?",
     table: {
-      takeaway: "Move one page or project at a time, and keep the original in Notion until the copy checks out.",
-      columns: ["Notion pages / workspace", "Back into Notion", "What to expect"],
+      takeaway:
+        "Move one page or project at a time, and keep the original in Notion until the copy checks out.",
+      columns: [
+        "Notion pages / workspace",
+        "Back into Notion",
+        "What to expect",
+      ],
       rows: [
         {
           app: "AppFlowy",
-          cells: [{ status: "partial", text: "Individual files in our test, no account" }, { status: "missing", text: "0 of 12 pages looked right" }, "Every date in our sample CSVs appeared a day early in AppFlowy (US Pacific). Pictures beside sample Markdown didn’t appear."],
+          cells: [
+            {
+              status: "partial",
+              text: "Individual files in our test, no account",
+            },
+            { status: "missing", text: "0 of 12 pages looked right" },
+            "Every date in our sample CSVs appeared a day early in AppFlowy (US Pacific). Pictures beside sample Markdown didn’t appear.",
+          ],
         },
         {
           app: "AFFiNE",
-          cells: [{ status: "partial", text: "Text opened, but layout and databases were lost" }, { status: "missing", text: "0 of 22 pages looked right" }, "Databases were missing on all three pages that had one. Our test Mac was offline, but the tables were in the file we imported. AFFiNE marks its Notion import as experimental."],
+          cells: [
+            {
+              status: "partial",
+              text: "Text opened, but layout and databases were lost",
+            },
+            { status: "missing", text: "0 of 22 pages looked right" },
+            "Databases were missing on all three pages that had one. Our test Mac was offline, but the tables were in the file we imported. AFFiNE marks its Notion import as experimental.",
+          ],
         },
       ],
-      caption: "We made the sample pages ourselves. The two apps got different kinds of Notion export, so don’t compare their counts.",
+      caption:
+        "We made the sample pages ourselves. The two apps got different kinds of Notion export, so don’t compare their counts.",
     },
     body: "**Compare each moved page, especially its dates, with the original** before you delete anything.",
     evidence: {

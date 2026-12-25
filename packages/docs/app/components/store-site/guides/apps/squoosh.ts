@@ -40,20 +40,30 @@ export const squoosh: AppGuide = {
     heading: "Can Squoosh open iPhone photos and other formats?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the original, and export a JPEG copy first when a photo won’t open.",
+      takeaway:
+        "Keep the original, and export a JPEG copy first when a photo won’t open.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "iPhone HEIC photo in",
-          cells: [{ status: "partial", text: "Browser-dependent" }, "Squoosh relies on your browser to open HEIC photos."],
+          cells: [
+            { status: "partial", text: "Browser-dependent" },
+            "Squoosh relies on your browser to open HEIC photos.",
+          ],
         },
         {
           app: "SVG logo in, saved out",
-          cells: [{ status: "partial", text: "Saved as pixels" }, "Squoosh saves a picture made of pixels instead of an editable drawing."],
+          cells: [
+            { status: "partial", text: "Saved as pixels" },
+            "Squoosh saves a picture made of pixels instead of an editable drawing.",
+          ],
         },
         {
           app: "Transparent picture out",
-          cells: [{ status: "verified", text: "OxiPNG/WebP keep transparency" }, "JPEG cannot keep a transparent background. If Reduce palette is on, check edges and colors before saving."],
+          cells: [
+            { status: "verified", text: "OxiPNG/WebP keep transparency" },
+            "JPEG cannot keep a transparent background. If Reduce palette is on, check edges and colors before saving.",
+          ],
         },
       ],
     },

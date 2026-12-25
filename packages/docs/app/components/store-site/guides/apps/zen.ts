@@ -47,20 +47,30 @@ export const zen: AppGuide = {
     heading: "Bringing your things from Arc or Chrome",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Zen’s import covers pinned tabs, so save your unpinned links separately.",
+      takeaway:
+        "Zen’s import covers pinned tabs, so save your unpinned links separately.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Arc spaces, folders and pinned tabs",
-          cells: [{ status: "unknown", text: "Documented, not tried here" }, "Zen’s release notes and code describe this import. We didn’t have Arc installed to try it. Choose “All profiles” if you used more than one."],
+          cells: [
+            { status: "unknown", text: "Documented, not tried here" },
+            "Zen’s release notes and code describe this import. We didn’t have Arc installed to try it. Choose “All profiles” if you used more than one.",
+          ],
         },
         {
           app: "Unpinned Arc tabs",
-          cells: [{ status: "missing", text: "Skipped by the import" }, "Save the list of links from Arc’s signed-out screen too, and check you can sign in to the sites you need."],
+          cells: [
+            { status: "missing", text: "Skipped by the import" },
+            "Save the list of links from Arc’s signed-out screen too, and check you can sign in to the sites you need.",
+          ],
         },
         {
           app: "Chrome bookmarks and history",
-          cells: [{ status: "unknown", text: "Documented, not tried here" }, "Zen says it imports bookmarks and history from Chrome. Chrome extensions don’t carry over, so look for Firefox versions."],
+          cells: [
+            { status: "unknown", text: "Documented, not tried here" },
+            "Zen says it imports bookmarks and history from Chrome. Chrome extensions don’t carry over, so look for Firefox versions.",
+          ],
         },
       ],
     },

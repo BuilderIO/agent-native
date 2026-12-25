@@ -51,20 +51,30 @@ export const helio: AppGuide = {
     heading: "Can I open my Ableton Live songs in Helio?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Move notes as MIDI, and keep the Live Set for everything recorded.",
+      takeaway:
+        "Move notes as MIDI, and keep the Live Set for everything recorded.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Live melody exported as MIDI, into Helio",
-          cells: [{ status: "unknown", text: "Not tried with a file from Live" }, "Helio can open a MIDI file, so export the clip from Live as MIDI. Our Mac exercise used a separate MIDI file."],
+          cells: [
+            { status: "unknown", text: "Not tried with a file from Live" },
+            "Helio can open a MIDI file, so export the clip from Live as MIDI. Our Mac exercise used a separate MIDI file.",
+          ],
         },
         {
           app: "Ableton Live Set (.als)",
-          cells: [{ status: "unknown", text: "Unconfirmed" }, "We haven’t confirmed whether Helio can open one. Keep it for your recordings, instruments and effects."],
+          cells: [
+            { status: "unknown", text: "Unconfirmed" },
+            "We haven’t confirmed whether Helio can open one. Keep it for your recordings, instruments and effects.",
+          ],
         },
         {
           app: "Edited melody out as MIDI",
-          cells: [{ status: "partial", text: "Pitches carry; velocity shifts" }, "That’s what we saw in our Mac exercise. Each note’s velocity went from 96 to 95."],
+          cells: [
+            { status: "partial", text: "Pitches carry; velocity shifts" },
+            "That’s what we saw in our Mac exercise. Each note’s velocity went from 96 to 95.",
+          ],
         },
       ],
     },

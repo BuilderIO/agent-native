@@ -252,16 +252,25 @@ export const todoistAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I bring my Todoist projects and tasks?",
     table: {
-      takeaway: "Import, then check dates, repeats and labels before you rely on the list.",
+      takeaway:
+        "Import, then check dates, repeats and labels before you rely on the list.",
       columns: ["Todoist import", "CSV import", "What to expect"],
       rows: [
         {
           app: "Super Productivity",
-          cells: [{ status: "partial", text: "Importer offered" }, { status: "missing", text: "Can’t read CSV files" }, "Its guide says open tasks, labels and due dates come across. Sections, reminders and attached files stay behind."],
+          cells: [
+            { status: "partial", text: "Importer offered" },
+            { status: "missing", text: "Can’t read CSV files" },
+            "Its guide says open tasks, labels and due dates come across. Sections, reminders and attached files stay behind.",
+          ],
         },
         {
           app: "Vikunja",
-          cells: [{ status: "partial", text: "Importer offered" }, { status: "partial", text: "Columns decide the result" }, "On your own server the Todoist option starts switched off. Vikunja’s own CSV column choices would have given untitled tasks without dates."],
+          cells: [
+            { status: "partial", text: "Importer offered" },
+            { status: "partial", text: "Columns decide the result" },
+            "On your own server the Todoist option starts switched off. Vikunja’s own CSV column choices would have given untitled tasks without dates.",
+          ],
         },
       ],
     },

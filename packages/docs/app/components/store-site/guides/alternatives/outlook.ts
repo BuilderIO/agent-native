@@ -233,19 +233,42 @@ export const outlookAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you move your Outlook mail and archives?",
     table: {
-      takeaway: "Keep the original .pst until the copy is checked, and test sending before you rely on a work account.",
-      columns: ["Old .pst archive", "Server mail (Microsoft 365 / Gmail)", "What to expect"],
+      takeaway:
+        "Keep the original .pst until the copy is checked, and test sending before you rely on a work account.",
+      columns: [
+        "Old .pst archive",
+        "Server mail (Microsoft 365 / Gmail)",
+        "What to expect",
+      ],
       rows: [
         {
           app: "Thunderbird",
-          cells: [{ status: "partial", text: "Only through Outlook on the same Windows PC" }, { status: "partial", text: "Several accounts in one list" }, "Your employer may still need to allow another mail app, and a work account must be able to send, not just receive."],
+          cells: [
+            {
+              status: "partial",
+              text: "Only through Outlook on the same Windows PC",
+            },
+            { status: "partial", text: "Several accounts in one list" },
+            "Your employer may still need to allow another mail app, and a work account must be able to send, not just receive.",
+          ],
         },
         {
           app: "MailCraft",
-          cells: [{ status: "unknown", text: "Not tested by us; makers say the desktop app imports it" }, { status: "partial", text: "Desktop app can show the same server mail (documentation)" }, "An imported .pst is a separate copy, so later changes won’t carry over. Quick Steps have no equivalent."],
+          cells: [
+            {
+              status: "unknown",
+              text: "Not tested by us; makers say the desktop app imports it",
+            },
+            {
+              status: "partial",
+              text: "Desktop app can show the same server mail (documentation)",
+            },
+            "An imported .pst is a separate copy, so later changes won’t carry over. Quick Steps have no equivalent.",
+          ],
         },
       ],
-      caption: "We haven’t tried MailCraft’s desktop .pst import. The Agent-Native version opens a sample inbox; importing your own .pst needs the desktop app.",
+      caption:
+        "We haven’t tried MailCraft’s desktop .pst import. The Agent-Native version opens a sample inbox; importing your own .pst needs the desktop app.",
     },
     body: "**Ask your IT team first**, keep the original file, and send yourself a test message before you switch.",
     evidence: {

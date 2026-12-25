@@ -253,24 +253,37 @@ export const gridcraft: AppGuide = {
     heading: "Can GridCraft and Excel share the same files?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the Excel original, and check a saved copy in Excel before sending it on.",
+      takeaway:
+        "Keep the Excel original, and check a saved copy in Excel before sending it on.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "XLSX workbook in and saved copy out",
-          cells: [{ status: "partial", text: "6 of 20 intact" }, "Six web-version copies kept our edit and looked right in both apps. A PivotTable we saved in the Mac app opened in Excel with the right totals but without its dollar signs."],
+          cells: [
+            { status: "partial", text: "6 of 20 intact" },
+            "Six web-version copies kept our edit and looked right in both apps. A PivotTable we saved in the Mac app opened in Excel with the right totals but without its dollar signs.",
+          ],
         },
         {
           app: "Excel macros in an edited file",
-          cells: [{ status: "partial", text: "Kept, cannot run" }, "The command-line tool kept macros in the files we edited. GridCraft cannot run them, so keep the original workbook for macro work."],
+          cells: [
+            { status: "partial", text: "Kept, cannot run" },
+            "The command-line tool kept macros in the files we edited. GridCraft cannot run them, so keep the original workbook for macro work.",
+          ],
         },
         {
           app: "Password-protected workbook",
-          cells: [{ status: "partial", text: "Opens; protection lost on save" }, "GridCraft’s documentation says a workbook opens with its password, but the saved copy loses that protection. Add the password again in Excel before sharing anything private."],
+          cells: [
+            { status: "partial", text: "Opens; protection lost on save" },
+            "GridCraft’s documentation says a workbook opens with its password, but the saved copy loses that protection. Add the password again in Excel before sharing anything private.",
+          ],
         },
         {
           app: "Old .xls file",
-          cells: [{ status: "partial", text: "Opens with losses, saves as XLSX" }, "GridCraft’s documentation says charts, pictures and comments don’t come across."],
+          cells: [
+            { status: "partial", text: "Opens with losses, saves as XLSX" },
+            "GridCraft’s documentation says charts, pictures and comments don’t come across.",
+          ],
         },
       ],
     },

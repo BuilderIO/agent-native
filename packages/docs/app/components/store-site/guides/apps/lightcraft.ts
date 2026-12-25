@@ -80,20 +80,36 @@ export const lightcraft: AppGuide = {
     heading: "Will your RAW photos look right in LightCraft?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Try exporting your own RAW photos one at a time first, and keep your Lightroom edits until you’re happy with the color.",
+      takeaway:
+        "Try exporting your own RAW photos one at a time first, and keep your Lightroom edits until you’re happy with the color.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "RAW photos exported singly (web edition)",
-          cells: [{ status: "partial", text: "Full size up to 42 MP" }, "In version 0.23.0, all five photos up to 42 megapixels exported at full size. All four from 45 to 60 megapixels crashed it without a message. They came from a Nikon D850, a Canon EOS R5, a Fujifilm GFX 50R and a Sony a7R IV."],
+          cells: [
+            { status: "partial", text: "Full size up to 42 MP" },
+            "In version 0.23.0, all five photos up to 42 megapixels exported at full size. All four from 45 to 60 megapixels crashed it without a message. They came from a Nikon D850, a Canon EOS R5, a Fujifilm GFX 50R and a Sony a7R IV.",
+          ],
         },
         {
           app: "RAW batches (web edition)",
-          cells: [{ status: "partial", text: "Batches with a 42 MP photo crashed in 6 of 8 tries" }, "Batches of 12 and 20 photos up to 30 megapixels exported. Leave larger photos out of a batch."],
+          cells: [
+            {
+              status: "partial",
+              text: "Batches with a 42 MP photo crashed in 6 of 8 tries",
+            },
+            "Batches of 12 and 20 photos up to 30 megapixels exported. Leave larger photos out of a batch.",
+          ],
         },
         {
           app: "Lightroom presets (.xmp / .lrtemplate)",
-          cells: [{ status: "unknown", text: "Read by the desktop app, per its makers" }, "LightCraft’s makers say it accepts both kinds of file. In the web edition, no file picker appeared when we chose Import Profiles & Presets. Check the color afterwards, especially presets that need a separate profile."],
+          cells: [
+            {
+              status: "unknown",
+              text: "Read by the desktop app, per its makers",
+            },
+            "LightCraft’s makers say it accepts both kinds of file. In the web edition, no file picker appeared when we chose Import Profiles & Presets. Check the color afterwards, especially presets that need a separate profile.",
+          ],
         },
       ],
     },

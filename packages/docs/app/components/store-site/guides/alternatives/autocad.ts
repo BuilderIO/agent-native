@@ -396,23 +396,40 @@ export const autocadAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I send the drawing back to someone using AutoCAD?",
     table: {
-      takeaway: "Agree a return format first, and send a PDF of each sheet with the DXF.",
+      takeaway:
+        "Agree a return format first, and send a PDF of each sheet with the DXF.",
       columns: ["DWG file", "DXF drawing", "What to expect"],
       rows: [
         {
           app: "CADCraft",
-          cells: [{ status: "partial", text: "Desktop app documented; web edition needs DXF" }, { status: "partial", text: "Opened 18 of 20 drawings" }, "None came back with just the intended change in our test, though 14 looked right in both apps. AutoCAD couldn’t open one saved copy, 17 gained an empty layer, and in another, two lines under the drill notes were cut short."],
+          cells: [
+            {
+              status: "partial",
+              text: "Desktop app documented; web edition needs DXF",
+            },
+            { status: "partial", text: "Opened 18 of 20 drawings" },
+            "None came back with just the intended change in our test, though 14 looked right in both apps. AutoCAD couldn’t open one saved copy, 17 gained an empty layer, and in another, two lines under the drill notes were cut short.",
+          ],
         },
         {
           app: "LibreCAD",
-          cells: [{ status: "missing", text: "No DWG we tried opened on Linux" }, { status: "partial", text: "Opened 18 of 20 drawings" }, "None came back with just the intended change. AutoCAD couldn’t open one saved copy. In 12, the drawing looked right in both apps, but the units changed in 3 of those. Every copy gained unused line types, and 4 lost page tabs."],
+          cells: [
+            { status: "missing", text: "No DWG we tried opened on Linux" },
+            { status: "partial", text: "Opened 18 of 20 drawings" },
+            "None came back with just the intended change. AutoCAD couldn’t open one saved copy. In 12, the drawing looked right in both apps, but the units changed in 3 of those. Every copy gained unused line types, and 4 lost page tabs.",
+          ],
         },
         {
           app: "QCAD Community",
-          cells: [{ status: "missing", text: "No DWG we tried opened on Linux" }, { status: "partial", text: "Opened 18 of 20 drawings" }, "None came back with just the intended change. AutoCAD couldn’t open one saved copy. In 12, the drawing looked right in both apps, but QCAD added an empty page tab to 14 copies and unused line types to 17 of the 18 it saved."],
+          cells: [
+            { status: "missing", text: "No DWG we tried opened on Linux" },
+            { status: "partial", text: "Opened 18 of 20 drawings" },
+            "None came back with just the intended change. AutoCAD couldn’t open one saved copy. In 12, the drawing looked right in both apps, but QCAD added an empty page tab to 14 copies and unused line types to 17 of the 18 it saved.",
+          ],
         },
       ],
-      caption: "We tried the same 20 public drawings in each app and in AutoCAD. A drawing can look right even when the file has changed.",
+      caption:
+        "We tried the same 20 public drawings in each app and in AutoCAD. A drawing can look right even when the file has changed.",
     },
     body: "**Keep the original DWG.** If DXF is acceptable, send a copy with one edit and ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. The Agent-Native version of CADCraft needs DXF, and its makers warn the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.",
     evidence: {

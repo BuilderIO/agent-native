@@ -253,19 +253,33 @@ export const manusAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you bring your setup and slides with you?",
     table: {
-      takeaway: "Keep your own copies, and put self-run assistants on a machine that stays on.",
-      columns: ["OpenClaw setup", "Runs while your laptop is closed", "What to expect"],
+      takeaway:
+        "Keep your own copies, and put self-run assistants on a machine that stays on.",
+      columns: [
+        "OpenClaw setup",
+        "Runs while your laptop is closed",
+        "What to expect",
+      ],
       rows: [
         {
           app: "Hermes Agent",
-          cells: [{ status: "partial", text: "Imports with a preview (makers say)" }, { status: "partial", text: "Only on a machine that stays on" }, "Keys and bot tokens only come over if you choose. Schedules and chat jobs stop when the host sleeps."],
+          cells: [
+            { status: "partial", text: "Imports with a preview (makers say)" },
+            { status: "partial", text: "Only on a machine that stays on" },
+            "Keys and bot tokens only come over if you choose. Schedules and chat jobs stop when the host sleeps.",
+          ],
         },
         {
           app: "OpenClaw",
-          cells: ["Its own setup", { status: "partial", text: "Only on a machine that stays on" }, "The full version connects to chat apps and schedules; the Agent-Native version leaves those out."],
+          cells: [
+            "Its own setup",
+            { status: "partial", text: "Only on a machine that stays on" },
+            "The full version connects to chat apps and schedules; the Agent-Native version leaves those out.",
+          ],
         },
       ],
-      caption: "These assistants work on tasks, so there’s no shared project file to edit and send back. Manus says slides made in PowerPoint mode keep their chart data. It called that mode a beta, so check the file before you present.",
+      caption:
+        "These assistants work on tasks, so there’s no shared project file to edit and send back. Manus says slides made in PowerPoint mode keep their chart data. It called that mode a beta, so check the file before you present.",
     },
     body: "**Start with a small job on a cheap or local model** and check the provider’s bill before you schedule anything.",
     evidence: {

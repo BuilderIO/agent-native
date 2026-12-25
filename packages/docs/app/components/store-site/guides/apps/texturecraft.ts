@@ -93,20 +93,30 @@ export const texturecraft: AppGuide = {
     heading: "Can I carry on with my Painter projects?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the SPP file and a copy of Painter for anything that needs its original layers.",
+      takeaway:
+        "Keep the SPP file and a copy of Painter for anything that needs its original layers.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Painter project (.spp)",
-          cells: [{ status: "missing", text: "No SPP reader" }, "TextureCraft’s roadmap, last reviewed on November 25, 2026 for version 0.6.1, says the app has no SPP reader and can’t save to SPP."],
+          cells: [
+            { status: "missing", text: "No SPP reader" },
+            "TextureCraft’s roadmap, last reviewed on November 25, 2026 for version 0.6.1, says the app has no SPP reader and can’t save to SPP.",
+          ],
         },
         {
           app: "Exported texture maps + model with original UVs",
-          cells: [{ status: "partial", text: "One fill layer, per its makers" }, "TextureCraft’s makers describe importing a folder of maps as one fill layer. Painting over it loses the individual masks and layers. We haven’t tried that transfer with a Painter export."],
+          cells: [
+            { status: "partial", text: "One fill layer, per its makers" },
+            "TextureCraft’s makers describe importing a folder of maps as one fill layer. Painting over it loses the individual masks and layers. We haven’t tried that transfer with a Painter export.",
+          ],
         },
         {
           app: "OBJ model that won’t open directly on Mac",
-          cells: [{ status: "partial", text: "Works via New Project" }, "In TextureCraft 0.7.3, one OBJ that wouldn’t open directly did open when we chose File > New Project and selected the model there."],
+          cells: [
+            { status: "partial", text: "Works via New Project" },
+            "In TextureCraft 0.7.3, one OBJ that wouldn’t open directly did open when we chose File > New Project and selected the model there.",
+          ],
         },
       ],
     },

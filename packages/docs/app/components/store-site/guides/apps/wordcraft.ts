@@ -56,20 +56,30 @@ export const wordcraft: AppGuide = {
     heading: "What does WordCraft keep when you save a Word file?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Check the page breaks before you print or share a WordCraft-saved file.",
+      takeaway:
+        "Check the page breaks before you print or share a WordCraft-saved file.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Word file saved by WordCraft, reopened in Word",
-          cells: [{ status: "partial", text: "9 of 12 came back right" }, "We made one small edit in each of 12 GOV.UK documents with the web edition. Nine came back right in Word. In one that didn’t, a table lost its black shading, so white headings came back to Word black on white."],
+          cells: [
+            { status: "partial", text: "9 of 12 came back right" },
+            "We made one small edit in each of 12 GOV.UK documents with the web edition. Nine came back right in Word. In one that didn’t, a table lost its black shading, so white headings came back to Word black on white.",
+          ],
         },
         {
           app: "Google Docs document",
-          cells: [{ status: "partial", text: "Via a downloaded Word copy" }, "Download a Word copy first. Sharing links and version history stay with the original in Google Docs."],
+          cells: [
+            { status: "partial", text: "Via a downloaded Word copy" },
+            "Download a Word copy first. Sharing links and version history stay with the original in Google Docs.",
+          ],
         },
         {
           app: "Long, table-heavy document (our PDF test)",
-          cells: [{ status: "partial", text: "44 pages became 53" }, "WordCraft’s command-line tool turned a 44-page United Nations budget into a 53-page PDF. Check the page numbers in your contents list."],
+          cells: [
+            { status: "partial", text: "44 pages became 53" },
+            "WordCraft’s command-line tool turned a 44-page United Nations budget into a 53-page PDF. Check the page numbers in your contents list.",
+          ],
         },
       ],
     },

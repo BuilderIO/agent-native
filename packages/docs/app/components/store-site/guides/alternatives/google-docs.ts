@@ -444,27 +444,45 @@ export const googleDocsAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can a draft move to a file on your computer?",
     table: {
-      takeaway: "Download the document as a Word file and check the copy before deleting the Google original.",
+      takeaway:
+        "Download the document as a Word file and check the copy before deleting the Google original.",
       columns: ["Word file (.docx)", "Tracked changes", "What to expect"],
       rows: [
         {
           app: "WordCraft",
-          cells: [{ status: "verified", text: "Opens .docx" }, { status: "verified", text: "Accept or reject each one" }, "The web edition didn’t export to PDF in our test, though saving as .docx worked."],
+          cells: [
+            { status: "verified", text: "Opens .docx" },
+            { status: "verified", text: "Accept or reject each one" },
+            "The web edition didn’t export to PDF in our test, though saving as .docx worked.",
+          ],
         },
         {
           app: "LibreOffice Writer",
-          cells: [{ status: "verified", text: "Opens .docx" }, { status: "verified", text: "Accept or reject each one" }, "You pass copies back and forth. Two people can’t type in one document at once."],
+          cells: [
+            { status: "verified", text: "Opens .docx" },
+            { status: "verified", text: "Accept or reject each one" },
+            "You pass copies back and forth. Two people can’t type in one document at once.",
+          ],
         },
         {
           app: "ONLYOFFICE Document Editor",
-          cells: [{ status: "verified", text: "Opens .docx" }, { status: "verified", text: "Accept or reject each one" }, "Typing together needs its cloud service or your own server."],
+          cells: [
+            { status: "verified", text: "Opens .docx" },
+            { status: "verified", text: "Accept or reject each one" },
+            "Typing together needs its cloud service or your own server.",
+          ],
         },
         {
           app: "GenOffice Docs",
-          cells: [{ status: "verified", text: "Opens .docx" }, { status: "partial", text: "Can miss new edits" }, "You can accept or reject tracked changes. But with tracking on, a new edit saved with its command-line tool came back as ordinary text."],
+          cells: [
+            { status: "verified", text: "Opens .docx" },
+            { status: "partial", text: "Can miss new edits" },
+            "You can accept or reject tracked changes. But with tracking on, a new edit saved with its command-line tool came back as ordinary text.",
+          ],
         },
       ],
-      caption: "We ran 22 published Word files through each app’s command-line tool. GenOffice Docs finished 21, and the others finished all 22. Get installs WordCraft’s web edition, which we haven’t put through that check.",
+      caption:
+        "We ran 22 published Word files through each app’s command-line tool. GenOffice Docs finished 21, and the others finished all 22. Get installs WordCraft’s web edition, which we haven’t put through that check.",
     },
     body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
     evidence: {

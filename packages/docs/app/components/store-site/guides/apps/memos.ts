@@ -57,16 +57,23 @@ export const memos: AppGuide = {
     heading: "Can I bring my Apple Notes into Memos?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Start with new short notes, and keep your Apple Notes archive where it is.",
+      takeaway:
+        "Start with new short notes, and keep your Apple Notes archive where it is.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Notes from Apple Notes",
-          cells: [{ status: "unknown", text: "No import found" }, "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes."],
+          cells: [
+            { status: "unknown", text: "No import found" },
+            "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
+          ],
         },
         {
           app: "Notes exported from Memos",
-          cells: [{ status: "partial", text: "Markdown and attachments" }, "The export format stores notes as Markdown files and attachments separately. It leaves out accounts and settings, so back up the database and attachments before each update."],
+          cells: [
+            { status: "partial", text: "Markdown and attachments" },
+            "The export format stores notes as Markdown files and attachments separately. It leaves out accounts and settings, so back up the database and attachments before each update.",
+          ],
         },
       ],
     },

@@ -265,19 +265,29 @@ export const vsCodeAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I bring my VS Code setup?",
     table: {
-      takeaway: "Copy the setup across, then check your extensions in the new marketplace.",
+      takeaway:
+        "Copy the setup across, then check your extensions in the new marketplace.",
       columns: ["Settings and shortcuts", "Extensions", "What to expect"],
       rows: [
         {
           app: "VS Code (OSS)",
-          cells: [{ status: "verified", text: "Copyable" }, { status: "partial", text: "From Open VSX" }, "Coder’s guide explains how to copy your VS Code settings and keyboard shortcuts. Python and Jupyter are in Open VSX."],
+          cells: [
+            { status: "verified", text: "Copyable" },
+            { status: "partial", text: "From Open VSX" },
+            "Coder’s guide explains how to copy your VS Code settings and keyboard shortcuts. Python and Jupyter are in Open VSX.",
+          ],
         },
         {
           app: "Zed",
-          cells: [{ status: "partial", text: "Imports the basics" }, { status: "missing", text: "Do not come along" }, "Zed imports font, tab size and formatting choices at setup. Extensions and customized shortcuts do not come along."],
+          cells: [
+            { status: "partial", text: "Imports the basics" },
+            { status: "missing", text: "Do not come along" },
+            "Zed imports font, tab size and formatting choices at setup. Extensions and customized shortcuts do not come along.",
+          ],
         },
       ],
-      caption: "Pylance, Live Share and Microsoft’s C# and C++ tools were missing from Open VSX when we checked.",
+      caption:
+        "Pylance, Live Share and Microsoft’s C# and C++ tools were missing from Open VSX when we checked.",
     },
     body: "**Check your extensions first.** We found Python and Jupyter in Open VSX, but the Microsoft-only tools above were not there.",
     evidence: {

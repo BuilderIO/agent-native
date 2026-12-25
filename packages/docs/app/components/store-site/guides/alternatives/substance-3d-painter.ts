@@ -290,24 +290,41 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I keep working on my Painter projects?",
     table: {
-      takeaway: "Finish SPP projects in Painter and keep the SPP files as the editable originals.",
+      takeaway:
+        "Finish SPP projects in Painter and keep the SPP files as the editable originals.",
       columns: ["Painter .spp in", "Layers after the move", "What to expect"],
       rows: [
         {
           app: "Substance 3D Painter",
-          cells: [{ status: "verified", text: "Native SPP" }, { status: "verified", text: "Layers editable" }, "Designer materials keep their sliders here. Adobe sells the Substance 3D Collection; Steam lists a one-time 2026 purchase with updates through March 2027."],
+          cells: [
+            { status: "verified", text: "Native SPP" },
+            { status: "verified", text: "Layers editable" },
+            "Designer materials keep their sliders here. Adobe sells the Substance 3D Collection; Steam lists a one-time 2026 purchase with updates through March 2027.",
+          ],
         },
         {
           app: "TextureCraft",
-          cells: [{ status: "missing", text: "Can’t read .spp" }, { status: "unknown", text: "Fill-layer import untried" }, "Its makers say a folder of texture maps imports as one fill layer, leaving the original layers and masks behind. We haven’t tried this with a Painter export."],
+          cells: [
+            { status: "missing", text: "Can’t read .spp" },
+            { status: "unknown", text: "Fill-layer import untried" },
+            "Its makers say a folder of texture maps imports as one fill layer, leaving the original layers and masks behind. We haven’t tried this with a Painter export.",
+          ],
         },
         {
           app: "ArmorPaint",
-          cells: [{ status: "missing", text: ".spp not listed" }, { status: "missing", text: "Model only" }, "Opens the model from OBJ, FBX, Blender or glTF files instead of the Painter project. The ready-made app costs $19 once."],
+          cells: [
+            { status: "missing", text: ".spp not listed" },
+            { status: "missing", text: "Model only" },
+            "Opens the model from OBJ, FBX, Blender or glTF files instead of the Painter project. The ready-made app costs $19 once.",
+          ],
         },
         {
           app: "Material Maker",
-          cells: [{ status: "missing", text: "Own formats only" }, { status: "missing", text: "Start again" }, "Its code loads only its own two project types, so a Painter project starts again from the model in its own format."],
+          cells: [
+            { status: "missing", text: "Own formats only" },
+            { status: "missing", text: "Start again" },
+            "Its code loads only its own two project types, so a Painter project starts again from the model in its own format.",
+          ],
         },
       ],
     },

@@ -57,16 +57,26 @@ export const materialcraft: AppGuide = {
     heading: "Can it open my Designer projects?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the original .sbs project and its resources folder together, and check a copy back in Designer.",
+      takeaway:
+        "Keep the original .sbs project and its resources folder together, and check a copy back in Designer.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Designer projects (.sbs)",
-          cells: [{ status: "partial", text: "7 of 12 kept our change, 4 looked right" }, "We tried 12 Designer projects in the web edition. All 12 opened, 7 of the 12 saved copies reopened in Designer with our change and no repair, and 4 of those 7 looked right to both of our AI readers. The five that came back without our change are metals built from the same blocks."],
+          cells: [
+            {
+              status: "partial",
+              text: "7 of 12 kept our change, 4 looked right",
+            },
+            "We tried 12 Designer projects in the web edition. All 12 opened, 7 of the 12 saved copies reopened in Designer with our change and no repair, and 4 of those 7 looked right to both of our AI readers. The five that came back without our change are metals built from the same blocks.",
+          ],
         },
         {
           app: "Published SBSAR",
-          cells: [{ status: "missing", text: "Can’t open it" }, "MaterialCraft can’t open an SBSAR, or make one for Painter or a game engine’s Substance plug-in. If you only have a published SBSAR, ask for the SBS project so you can edit the blocks."],
+          cells: [
+            { status: "missing", text: "Can’t open it" },
+            "MaterialCraft can’t open an SBSAR, or make one for Painter or a game engine’s Substance plug-in. If you only have a published SBSAR, ask for the SBS project so you can edit the blocks.",
+          ],
         },
       ],
     },

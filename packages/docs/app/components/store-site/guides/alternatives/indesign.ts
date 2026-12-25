@@ -285,19 +285,36 @@ export const indesignAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your InDesign files open?",
     table: {
-      takeaway: "Keep a PDF from InDesign beside the layout, whichever app you open it in.",
-      columns: [".indd files in", "IDML layouts", "Save back for InDesign", "What to expect"],
+      takeaway:
+        "Keep a PDF from InDesign beside the layout, whichever app you open it in.",
+      columns: [
+        ".indd files in",
+        "IDML layouts",
+        "Save back for InDesign",
+        "What to expect",
+      ],
       rows: [
         {
           app: "DesignCraft",
-          cells: [{ status: "partial", text: "Opens via command-line tool" }, { status: "partial", text: "5 of 16 came back right" }, { status: "partial", text: "IDML only, no .indd" }, "All four .indd files we tried opened but lost some text. Endnotes are dropped without a warning. A heading can disappear when the font is missing."],
+          cells: [
+            { status: "partial", text: "Opens via command-line tool" },
+            { status: "partial", text: "5 of 16 came back right" },
+            { status: "partial", text: "IDML only, no .indd" },
+            "All four .indd files we tried opened but lost some text. Endnotes are dropped without a warning. A heading can disappear when the font is missing.",
+          ],
         },
         {
           app: "Scribus",
-          cells: [{ status: "missing", text: "Cannot open .indd" }, { status: "partial", text: "1 of 20 opened without mistakes" }, { status: "missing", text: "Only its own .sla format" }, "Export IDML from InDesign first, then expect repairs: 15 of 20 layouts showed text in the wrong font even with fonts installed."],
+          cells: [
+            { status: "missing", text: "Cannot open .indd" },
+            { status: "partial", text: "1 of 20 opened without mistakes" },
+            { status: "missing", text: "Only its own .sla format" },
+            "Export IDML from InDesign first, then expect repairs: 15 of 20 layouts showed text in the wrong font even with fonts installed.",
+          ],
         },
       ],
-      caption: "In DesignCraft’s 0.22.0 web edition, we opened IDML, made an edit and saved it back for InDesign. We chose 20 layouts, but four have no result. In Scribus 1.6.3, we only opened the layouts, because it can’t save IDML.",
+      caption:
+        "In DesignCraft’s 0.22.0 web edition, we opened IDML, made an edit and saved it back for InDesign. We chose 20 layouts, but four have no result. In Scribus 1.6.3, we only opened the layouts, because it can’t save IDML.",
     },
     body: "Of the eleven IDML layouts that failed in DesignCraft, three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one brought italic words back upright, one lost the space between paragraphs, and one crashed InDesign both times we opened the file DesignCraft saved. In the three layouts where colors shifted, the color values didn’t change, but the returned files are missing their color profile. We didn’t test whether that causes the shift.\n\n**Take extra care with linked pictures.** All nine judged layouts with linked pictures failed, not always because of the pictures. None of the five that passed had any, and four of those five come from the same project.\n\nLinked pictures show as missing at first. Choose their folder once in the Links panel to bring them back. They’re then saved inside the file instead of linked to your picture files. EPS pictures stayed missing in our test.\n\n**Check the end of each text frame.** When we opened a flyer without its fonts, text no longer fit in 24 places. If the last few words are missing, enlarge the frame or shorten the text before exporting a PDF.\n\n**Endnotes disappear.** DesignCraft's importer skips them in .indd and IDML files without warning. Keep work that depends on endnotes in InDesign.\n\n**DesignCraft can’t save .indd.** To send an editable layout back, export IDML and ask your colleague to check it in InDesign before you commit to the job.",
     evidence: {

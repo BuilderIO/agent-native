@@ -101,20 +101,30 @@ export const kdenlive: AppGuide = {
       "Can I bring my Premiere Pro or Final Cut Pro projects to Kdenlive?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Try a short scene first and check cuts, titles and sound against a reference movie before moving a whole project.",
+      takeaway:
+        "Try a short scene first and check cuts, titles and sound against a reference movie before moving a whole project.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Premiere Pro project or Final Cut Pro library",
-          cells: [{ status: "unknown", text: "No documented import" }, "We found no documented way to open a Premiere Pro project or a Final Cut Pro library directly in Kdenlive."],
+          cells: [
+            { status: "unknown", text: "No documented import" },
+            "We found no documented way to open a Premiere Pro project or a Final Cut Pro library directly in Kdenlive.",
+          ],
         },
         {
           app: "Premiere timelines exported as OpenTimelineIO",
-          cells: [{ status: "missing", text: "0 of 12 intact" }, "None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong on open; the other three failed back in Premiere, where their shots were smaller."],
+          cells: [
+            { status: "missing", text: "0 of 12 intact" },
+            "None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong on open; the other three failed back in Premiere, where their shots were smaller.",
+          ],
         },
         {
           app: "Kdenlive edit as OpenTimelineIO, opened in FilmCraft",
-          cells: [{ status: "partial", text: "Titles and color lost" }, "We tried one short film with FilmCraft’s command-line tool. The clips and music were in place and three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments."],
+          cells: [
+            { status: "partial", text: "Titles and color lost" },
+            "We tried one short film with FilmCraft’s command-line tool. The clips and music were in place and three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments.",
+          ],
         },
       ],
     },

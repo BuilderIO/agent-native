@@ -456,23 +456,37 @@ export const finalCutProAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your Final Cut Pro projects open?",
     table: {
-      takeaway: "Export a high-quality master and keep the original media before switching.",
+      takeaway:
+        "Export a high-quality master and keep the original media before switching.",
       columns: ["Final Cut Pro library", "FCPXML timeline", "What to expect"],
       rows: [
         {
           app: "Kdenlive",
-          cells: [{ status: "unknown", text: "We found no documented way" }, { status: "unknown", text: "We found no documented import" }, "Start from the original footage or a finished movie."],
+          cells: [
+            { status: "unknown", text: "We found no documented way" },
+            { status: "unknown", text: "We found no documented import" },
+            "Start from the original footage or a finished movie.",
+          ],
         },
         {
           app: "FilmCraft",
-          cells: [{ status: "unknown", text: "We found no documented way" }, { status: "partial", text: "Versions 1.9 to 1.11 listed" }, "Apple exports 1.13 to 1.15, so the documented versions don’t overlap. Titles, separate audio, multicam and synced clips are skipped on import."],
+          cells: [
+            { status: "unknown", text: "We found no documented way" },
+            { status: "partial", text: "Versions 1.9 to 1.11 listed" },
+            "Apple exports 1.13 to 1.15, so the documented versions don’t overlap. Titles, separate audio, multicam and synced clips are skipped on import.",
+          ],
         },
         {
           app: "Shotcut",
-          cells: [{ status: "missing", text: "No importer in code" }, { status: "missing", text: "Sample file didn't open" }, "The one sample FCPXML file we tried didn’t open in Shotcut 26.11.15 on Linux. To change individual shots, plan to rebuild the edit."],
+          cells: [
+            { status: "missing", text: "No importer in code" },
+            { status: "missing", text: "Sample file didn't open" },
+            "The one sample FCPXML file we tried didn’t open in Shotcut 26.11.15 on Linux. To change individual shots, plan to rebuild the edit.",
+          ],
         },
       ],
-      caption: "FilmCraft’s list is for version 0.21.1. We haven’t opened a Final Cut Pro project in it.",
+      caption:
+        "FilmCraft’s list is for version 0.21.1. We haven’t opened a Final Cut Pro project in it.",
     },
     body: "**Before you switch, save captions as SRT and back up the footage.** A finished movie lets you check the cut, but it won’t give you back the separate shots, titles and audio tracks.",
     evidence: {

@@ -45,24 +45,37 @@ export const stackedit: AppGuide = {
     heading: "Can StackEdit open my Typora files?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Try a copy of one page first, and keep your working copy outside the browser.",
+      takeaway:
+        "Try a copy of one page first, and keep your working copy outside the browser.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Long Markdown file in",
-          cells: [{ status: "partial", text: "Cut at 250,000 characters" }, "Two long files kept only the first 250,000 characters in our signed-out test (December 22, 2026, default settings). Check the end before replacing the original."],
+          cells: [
+            { status: "partial", text: "Cut at 250,000 characters" },
+            "Two long files kept only the first 250,000 characters in our signed-out test (December 22, 2026, default settings). Check the end before replacing the original.",
+          ],
         },
         {
           app: "File with pictures stored beside it",
-          cells: [{ status: "partial", text: "Pictures do not come along" }, "StackEdit imports one Markdown file at a time. A picture in one of our test files did not show because it wasn’t supplied with the file."],
+          cells: [
+            { status: "partial", text: "Pictures do not come along" },
+            "StackEdit imports one Markdown file at a time. A picture in one of our test files did not show because it wasn’t supplied with the file.",
+          ],
         },
         {
           app: "Formulas, Mermaid and special marks",
-          cells: [{ status: "partial", text: "Several faults in test files" }, "In one test file, all four Mermaid diagrams appeared as code. We also saw one formula replaced by an error message and (c) turned into ©. Compare each file with the original."],
+          cells: [
+            { status: "partial", text: "Several faults in test files" },
+            "In one test file, all four Mermaid diagrams appeared as code. We also saw one formula replaced by an error message and (c) turned into ©. Compare each file with the original.",
+          ],
         },
         {
           app: "Copy saved outside the browser",
-          cells: [{ status: "verified", text: "Free as Markdown or a web page" }, "PDF or Word needs a Google sign-in and a sponsorship, from $5 for three months. People have reported Google blocking Drive access, so check that backup copies open."],
+          cells: [
+            { status: "verified", text: "Free as Markdown or a web page" },
+            "PDF or Word needs a Google sign-in and a sponsorship, from $5 for three months. People have reported Google blocking Drive access, so check that backup copies open.",
+          ],
         },
       ],
     },

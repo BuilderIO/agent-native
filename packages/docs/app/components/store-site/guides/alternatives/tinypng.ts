@@ -234,11 +234,19 @@ export const tinypngAlternatives: AlternativesGuide = {
       rows: [
         {
           app: "MAZANOKE",
-          cells: [{ status: "verified", text: "Opens HEIC itself" }, { status: "partial", text: "Saved back as PNG" }, "Saves JPG, PNG, WebP or ICO. An SVG comes out as a PNG picture, so it cannot be enlarged indefinitely."],
+          cells: [
+            { status: "verified", text: "Opens HEIC itself" },
+            { status: "partial", text: "Saved back as PNG" },
+            "Saves JPG, PNG, WebP or ICO. An SVG comes out as a PNG picture, so it cannot be enlarged indefinitely.",
+          ],
         },
         {
           app: "Squoosh",
-          cells: [{ status: "partial", text: "Browser dependent" }, { status: "partial", text: "Saved back as pixels" }, "You compare the original with the smaller copy in your browser before you download."],
+          cells: [
+            { status: "partial", text: "Browser dependent" },
+            { status: "partial", text: "Saved back as pixels" },
+            "You compare the original with the smaller copy in your browser before you download.",
+          ],
         },
       ],
       caption: "HEIC opening in Squoosh depends on your browser.",

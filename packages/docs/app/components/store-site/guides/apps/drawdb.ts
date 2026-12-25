@@ -48,7 +48,8 @@ export const drawdb: AppGuide = {
       "Can you edit a diagram in drawDB and take it back to dbdiagram.io?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep a copy of your original DBML until the returned design has been checked.",
+      takeaway:
+        "Keep a copy of your original DBML until the returned design has been checked.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -68,7 +69,10 @@ export const drawdb: AppGuide = {
         {
           app: "Notes, areas and sticky notes in a DBML export",
           cells: [
-            { status: "partial", text: "Export code keeps table and column notes" },
+            {
+              status: "partial",
+              text: "Export code keeps table and column notes",
+            },
             "drawDB’s DBML export code includes notes attached to tables and columns, while leaving out areas and sticky notes. Save a drawDB project file to keep those too.",
           ],
         },

@@ -257,14 +257,23 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       rows: [
         {
           app: "GridCraft",
-          cells: [{ status: "partial", text: "Opens, some formulas frozen" }, { status: "missing", text: "No live editing" }, "QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed, a two-condition FILTER gave a wrong total with no warning, and SORT from high to low errored. Rewrite formulas that must update."],
+          cells: [
+            { status: "partial", text: "Opens, some formulas frozen" },
+            { status: "missing", text: "No live editing" },
+            "QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed, a two-condition FILTER gave a wrong total with no warning, and SORT from high to low errored. Rewrite formulas that must update.",
+          ],
         },
         {
           app: "Univer Sheets",
-          cells: [{ status: "missing", text: "Not in the free edition" }, { status: "partial", text: "Paid version only" }, "Opening and saving Excel files is a paid feature. The free edition suits sheets you start from scratch."],
+          cells: [
+            { status: "missing", text: "Not in the free edition" },
+            { status: "partial", text: "Paid version only" },
+            "Opening and saving Excel files is a paid feature. The free edition suits sheets you start from scratch.",
+          ],
         },
       ],
-      caption: "The formula results come from small workbooks we made to match a Google Sheets download, opened with GridCraft’s command-line tool. Get installs its web edition.",
+      caption:
+        "The formula results come from small workbooks we made to match a Google Sheets download, opened with GridCraft’s command-line tool. Get installs its web edition.",
     },
     body: "**The link stays behind.** Sharing, version history and Apps Script macros stay with the Google original, because the Excel download is only a copy.",
     evidence: {
@@ -272,5 +281,4 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       href: "https://support.google.com/docs/answer/9331167?hl=en",
     },
   },
-
 };

@@ -218,20 +218,33 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I bring my Designer projects?",
     table: {
-      takeaway: "Take one copy to the new app and back before you move a library.",
+      takeaway:
+        "Take one copy to the new app and back before you move a library.",
       columns: ["Designer SBS in", "Back into Designer", "What to expect"],
       rows: [
         {
           app: "Substance 3D Designer",
-          cells: [{ status: "verified", text: "Native SBS" }, { status: "verified", text: "Nothing to convert" }, "SBSAR files carry sliders into other apps, not the building steps. Ask for the SBS project when the build itself must change."],
+          cells: [
+            { status: "verified", text: "Native SBS" },
+            { status: "verified", text: "Nothing to convert" },
+            "SBSAR files carry sliders into other apps, not the building steps. Ask for the SBS project when the build itself must change.",
+          ],
         },
         {
           app: "MaterialCraft",
-          cells: [{ status: "verified", text: "12 of 12 opened" }, { status: "partial", text: "7 of 12 kept our change" }, "We tried its web edition. Those 7 reopened without repair, and 4 of them looked right to both of our AI readers. The other 5, metals built from the same blocks, came back without our change or the connections between blocks. MaterialCraft’s makers don’t promise every change can go back."],
+          cells: [
+            { status: "verified", text: "12 of 12 opened" },
+            { status: "partial", text: "7 of 12 kept our change" },
+            "We tried its web edition. Those 7 reopened without repair, and 4 of them looked right to both of our AI readers. The other 5, metals built from the same blocks, came back without our change or the connections between blocks. MaterialCraft’s makers don’t promise every change can go back.",
+          ],
         },
         {
           app: "Material Maker",
-          cells: [{ status: "missing", text: "SBS not listed" }, { status: "missing", text: "No SBS files to send back" }, "Its code loads only its own two project types. Rebuild materials there; exports for Unity, Unreal and Godot are listed in its manual."],
+          cells: [
+            { status: "missing", text: "SBS not listed" },
+            { status: "missing", text: "No SBS files to send back" },
+            "Its code loads only its own two project types. Rebuild materials there; exports for Unity, Unreal and Godot are listed in its manual.",
+          ],
         },
       ],
     },

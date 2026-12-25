@@ -60,15 +60,24 @@ export const rustyfiles: AppGuide = {
       rows: [
         {
           app: "Folders and color tags from Finder",
-          cells: [{ status: "verified", text: "Same in both apps" }, "Nothing to import, and Finder stays usable at any time."],
+          cells: [
+            { status: "verified", text: "Same in both apps" },
+            "Nothing to import, and Finder stays usable at any time.",
+          ],
         },
         {
           app: "ZIP made in RustyFiles",
-          cells: [{ status: "partial", text: "Linked files left out" }, "RustyFiles left a linked file out of our ZIP, and we saw no message. A program in the same ZIP wouldn’t run after unpacking, so check apps and code projects before handing them off."],
+          cells: [
+            { status: "partial", text: "Linked files left out" },
+            "RustyFiles left a linked file out of our ZIP, and we saw no message. A program in the same ZIP wouldn’t run after unpacking, so check apps and code projects before handing them off.",
+          ],
         },
         {
           app: "Files moved between panes",
-          cells: [{ status: "verified", text: "Drag or menu" }, "Undo takes a wrong copy back. An open report lists actions that miss a file or stop partway."],
+          cells: [
+            { status: "verified", text: "Drag or menu" },
+            "Undo takes a wrong copy back. An open report lists actions that miss a file or stop partway.",
+          ],
         },
       ],
     },

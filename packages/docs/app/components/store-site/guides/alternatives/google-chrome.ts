@@ -298,19 +298,33 @@ export const googleChromeAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you take your bookmarks and passwords with you?",
     table: {
-      takeaway: "Both browsers import Chrome bookmarks, so check your extensions and passwords first.",
-      columns: ["Bookmarks from Chrome", "Tabs and passwords sync", "What to expect"],
+      takeaway:
+        "Both browsers import Chrome bookmarks, so check your extensions and passwords first.",
+      columns: [
+        "Bookmarks from Chrome",
+        "Tabs and passwords sync",
+        "What to expect",
+      ],
       rows: [
         {
           app: "Brave",
-          cells: [{ status: "verified", text: "Imports Chrome bookmarks" }, { status: "verified", text: "With Brave’s own sync" }, "Extensions come from the same Chrome Web Store. To see your tabs on your phone, you need Brave there too."],
+          cells: [
+            { status: "verified", text: "Imports Chrome bookmarks" },
+            { status: "verified", text: "With Brave’s own sync" },
+            "Extensions come from the same Chrome Web Store. To see your tabs on your phone, you need Brave there too.",
+          ],
         },
         {
           app: "Zen",
-          cells: [{ status: "verified", text: "Imports bookmarks and history" }, { status: "partial", text: "With a Mozilla account" }, "Needs Firefox add-ons instead of Chrome extensions. There’s no Zen phone app. Zen’s FAQ says Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account."],
+          cells: [
+            { status: "verified", text: "Imports bookmarks and history" },
+            { status: "partial", text: "With a Mozilla account" },
+            "Needs Firefox add-ons instead of Chrome extensions. There’s no Zen phone app. Zen’s FAQ says Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
+          ],
         },
       ],
-      caption: "These answers come from the makers’ websites and release notes.",
+      caption:
+        "These answers come from the makers’ websites and release notes.",
     },
     body: "**You can save your Google passwords to a file.** Anyone who opens that file can read it, so delete it once you’re done.",
     evidence: {
@@ -318,5 +332,4 @@ export const googleChromeAlternatives: AlternativesGuide = {
       href: "https://support.google.com/chrome/answer/95606",
     },
   },
-
 };

@@ -256,19 +256,29 @@ export const onenoteAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you move a OneNote notebook to NoteCraft or AFFiNE?",
     table: {
-      takeaway: "Move a copy, and keep the OneNote original until you have compared it page by page.",
+      takeaway:
+        "Move a copy, and keep the OneNote original until you have compared it page by page.",
       columns: ["OneNote notebook", "Back to OneNote", "What to expect"],
       rows: [
         {
           app: "NoteCraft",
-          cells: [{ status: "partial", text: "5 of 5 converted in our test" }, { status: "missing", text: "No editable return found" }, "The import reported missing pictures or files in two notebooks. In the one we opened, underlines and highlights sat about two lines above their words on both pages we checked."],
+          cells: [
+            { status: "partial", text: "5 of 5 converted in our test" },
+            { status: "missing", text: "No editable return found" },
+            "The import reported missing pictures or files in two notebooks. In the one we opened, underlines and highlights sat about two lines above their words on both pages we checked.",
+          ],
         },
         {
           app: "AFFiNE",
-          cells: [{ status: "unknown", text: "Import listed as experimental" }, { status: "unknown", text: "Not tried" }, "AFFiNE has no notebooks split into sections. Try it with a copy, and expect to rebuild the order with folders, tags and links."],
+          cells: [
+            { status: "unknown", text: "Import listed as experimental" },
+            { status: "unknown", text: "Not tried" },
+            "AFFiNE has no notebooks split into sections. Try it with a copy, and expect to rebuild the order with folders, tags and links.",
+          ],
         },
       ],
-      caption: "We found a way to import OneNote sections into NoteCraft, but no way to send an editable notebook back.",
+      caption:
+        "We found a way to import OneNote sections into NoteCraft, but no way to send an editable notebook back.",
     },
     body: "**Read NoteCraft’s import messages** and compare the pages you need with the originals.",
     evidence: {

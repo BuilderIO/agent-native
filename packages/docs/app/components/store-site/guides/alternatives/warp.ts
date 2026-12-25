@@ -255,16 +255,31 @@ export const warpAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I still share output and find old commands?",
     table: {
-      takeaway: "Neither app sends a link to your output, so copy the output itself to share an error.",
+      takeaway:
+        "Neither app sends a link to your output, so copy the output itself to share an error.",
       columns: ["Output link", "Old output and commands", "What to expect"],
       rows: [
         {
           app: "Ghostty",
-          cells: [{ status: "missing", text: "No viewable link" }, { status: "verified", text: "50 MB of output per terminal by default" }, "You select what one command printed. Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal."],
+          cells: [
+            { status: "missing", text: "No viewable link" },
+            {
+              status: "verified",
+              text: "50 MB of output per terminal by default",
+            },
+            "You select what one command printed. Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
+          ],
         },
         {
           app: "iTerm2",
-          cells: [{ status: "missing", text: "Link only runs the command" }, { status: "verified", text: "Command history, with shell integration" }, "Its Share button makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command; your output is not in it."],
+          cells: [
+            { status: "missing", text: "Link only runs the command" },
+            {
+              status: "verified",
+              text: "Command history, with shell integration",
+            },
+            "Its Share button makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command; your output is not in it.",
+          ],
         },
       ],
     },

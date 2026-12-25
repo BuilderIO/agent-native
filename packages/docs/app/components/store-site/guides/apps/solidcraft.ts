@@ -41,24 +41,37 @@ export const solidcraft: AppGuide = {
     heading: "Can I bring my SOLIDWORKS parts with me?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the SOLIDWORKS original; work from a STEP copy in SolidCraft.",
+      takeaway:
+        "Keep the SOLIDWORKS original; work from a STEP copy in SolidCraft.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Native SOLIDWORKS part or assembly in",
-          cells: [{ status: "missing", text: "No native reader listed" }, "SolidCraft’s file guide lists no way to open .sldprt or .sldasm files. Save a STEP copy while you still have SOLIDWORKS."],
+          cells: [
+            { status: "missing", text: "No native reader listed" },
+            "SolidCraft’s file guide lists no way to open .sldprt or .sldasm files. Save a STEP copy while you still have SOLIDWORKS.",
+          ],
         },
         {
           app: "STEP copy in, then edit",
-          cells: [{ status: "partial", text: "Shape editable, history left behind" }, "SolidCraft’s documentation says you can add features to the imported shape. The original sketches and mates don’t come across. Parts of an assembly start out locked together, so unlock them and add joints where you need movement."],
+          cells: [
+            { status: "partial", text: "Shape editable, history left behind" },
+            "SolidCraft’s documentation says you can add features to the imported shape. The original sketches and mates don’t come across. Parts of an assembly start out locked together, so unlock them and add joints where you need movement.",
+          ],
         },
         {
           app: "Part out for printing (STL/3MF)",
-          cells: [{ status: "verified", text: "Export listed" }, "SolidCraft’s file guide lists STL and 3MF export. Check dimensions in your slicer before printing."],
+          cells: [
+            { status: "verified", text: "Export listed" },
+            "SolidCraft’s file guide lists STL and 3MF export. Check dimensions in your slicer before printing.",
+          ],
         },
         {
           app: ".sc file from the web version (Mac)",
-          cells: [{ status: "verified", text: "Reopens as solid body" }, "In Agent-Native, ⌘S keeps the design inside SolidCraft. Choose File > Download design to save a .sc file on your Mac. We reopened ours and saw the solid body we’d made."],
+          cells: [
+            { status: "verified", text: "Reopens as solid body" },
+            "In Agent-Native, ⌘S keeps the design inside SolidCraft. Choose File > Download design to save a .sc file on your Mac. We reopened ours and saw the solid body we’d made.",
+          ],
         },
       ],
     },

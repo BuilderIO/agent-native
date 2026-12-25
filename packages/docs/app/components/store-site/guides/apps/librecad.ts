@@ -62,20 +62,30 @@ export const librecad: AppGuide = {
     heading: "Can someone using AutoCAD pick up my drawing?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Ask for a DXF, send a reference PDF with your edits, and have the recipient check one returned copy before committing a project.",
+      takeaway:
+        "Ask for a DXF, send a reference PDF with your edits, and have the recipient check one returned copy before committing a project.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "DWG files",
-          cells: [{ status: "missing", text: "0 of 5 opened" }, "We tried each of the five DWGs at least twice. None opened, including two older R14 DWGs."],
+          cells: [
+            { status: "missing", text: "0 of 5 opened" },
+            "We tried each of the five DWGs at least twice. None opened, including two older R14 DWGs.",
+          ],
         },
         {
           app: "Edited DXF back to AutoCAD",
-          cells: [{ status: "partial", text: "0 of 20 exact copies" }, "LibreCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing looked right in both LibreCAD and AutoCAD, but no copy had only our change. LibreCAD added unused line types to every copy, changed the units in three of those 12 and lost page tabs in four copies. AutoCAD couldn’t open one copy."],
+          cells: [
+            { status: "partial", text: "0 of 20 exact copies" },
+            "LibreCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing looked right in both LibreCAD and AutoCAD, but no copy had only our change. LibreCAD added unused line types to every copy, changed the units in three of those 12 and lost page tabs in four copies. AutoCAD couldn’t open one copy.",
+          ],
         },
         {
           app: "Multi-sheet drawing reopened",
-          cells: [{ status: "partial", text: "Sheets can be lost" }, "One two-sheet drawing we made reopened with the house intact but one empty layout in place of the two named sheets."],
+          cells: [
+            { status: "partial", text: "Sheets can be lost" },
+            "One two-sheet drawing we made reopened with the house intact but one empty layout in place of the two named sheets.",
+          ],
         },
       ],
     },

@@ -68,20 +68,30 @@ export const graphviz: AppGuide = {
     heading: "Can I move a diagram between Graphviz Online and OmniGraffle?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the DOT file, and try a small diagram in OmniGraffle before moving the whole map.",
+      takeaway:
+        "Keep the DOT file, and try a small diagram in OmniGraffle before moving the whole map.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "DOT text in (typed or imported list)",
-          cells: [{ status: "verified", text: "Drawn automatically" }, "Type or paste the list, then pick a layout from the menu."],
+          cells: [
+            { status: "verified", text: "Drawn automatically" },
+            "Type or paste the list, then pick a layout from the menu.",
+          ],
         },
         {
           app: "DOT file into OmniGraffle",
-          cells: [{ status: "unknown", text: "Our file didn’t open" }, "OmniGraffle lists support for part of DOT. We tried without an Omni account and couldn’t tell why it failed."],
+          cells: [
+            { status: "unknown", text: "Our file didn’t open" },
+            "OmniGraffle lists support for part of DOT. We tried without an Omni account and couldn’t tell why it failed.",
+          ],
         },
         {
           app: "Diagram out (PNG or SVG)",
-          cells: [{ status: "partial", text: "PNG and SVG, no PDF" }, "Send either one to anyone who only needs to see the map. In our Mac app, downloading a picture doesn’t work yet, so use the website for that."],
+          cells: [
+            { status: "partial", text: "PNG and SVG, no PDF" },
+            "Send either one to anyone who only needs to see the map. In our Mac app, downloading a picture doesn’t work yet, so use the website for that.",
+          ],
         },
       ],
     },

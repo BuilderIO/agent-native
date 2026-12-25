@@ -227,19 +227,27 @@ export const afterEffectsAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I open my old After Effects projects?",
     table: {
-      takeaway: "Render finished shots in After Effects before moving an unfinished project.",
+      takeaway:
+        "Render finished shots in After Effects before moving an unfinished project.",
       columns: ["After Effects project (.aep)", "What to expect"],
       rows: [
         {
           app: "EffectCraft",
-          cells: [{ status: "missing", text: "0 of 20 opened correctly" }, "Its web edition didn’t show the videos until each clip was chosen again in our test. After saving, 8 projects had lost video layers and After Effects showed color bars in the other 12. In the one project we tried again, the video came back when its clip sat in the same folder as the project."],
+          cells: [
+            { status: "missing", text: "0 of 20 opened correctly" },
+            "Its web edition didn’t show the videos until each clip was chosen again in our test. After saving, 8 projects had lost video layers and After Effects showed color bars in the other 12. In the one project we tried again, the video came back when its clip sat in the same folder as the project.",
+          ],
         },
         {
           app: "HyperFrames",
-          cells: [{ status: "missing", text: "Can’t open .aep" }, "An animation exported with Bodymovin is a separate file, and we haven’t tested that route into HyperFrames. Render finished shots in After Effects first, or rebuild the animation."],
+          cells: [
+            { status: "missing", text: "Can’t open .aep" },
+            "An animation exported with Bodymovin is a separate file, and we haven’t tested that route into HyperFrames. Render finished shots in After Effects first, or rebuild the animation.",
+          ],
         },
       ],
-      caption: "We made the 20 projects ourselves. When only a title and one keyframe changed and the missing clips were left alone, After Effects showed the videos in all 20 in our test.",
+      caption:
+        "We made the 20 projects ourselves. When only a title and one keyframe changed and the missing clips were left alone, After Effects showed the videos in all 20 in our test.",
     },
     body: "**If you only want to change a title, leave the missing clips alone**, save a copy and open it on the computer where After Effects already finds the original’s clips. EffectCraft’s web edition showed Arial titles slightly wider than After Effects did, but the saved files kept Arial.",
     evidence: {

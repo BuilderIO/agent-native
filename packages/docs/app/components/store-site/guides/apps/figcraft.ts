@@ -87,15 +87,24 @@ export const figcraft: AppGuide = {
       rows: [
         {
           app: "Figma .fig file in",
-          cells: [{ status: "partial", text: "19 of 21 imported" }, "FigCraft crashed while importing the other two. We could judge the first view for only 6 of the 19, and all six showed differences."],
+          cells: [
+            { status: "partial", text: "19 of 21 imported" },
+            "FigCraft crashed while importing the other two. We could judge the first view for only 6 of the 19, and all six showed differences.",
+          ],
         },
         {
           app: "Figma design edited in FigCraft and saved as .fig",
-          cells: [{ status: "partial", text: "5 of 19 matched apart from our edit" }, "All 19 copies opened in Figma with our heading edit exact. The match covers only the views we checked. FigCraft’s notes say comments, developer notes, measurements and pattern fills are left out."],
+          cells: [
+            { status: "partial", text: "5 of 19 matched apart from our edit" },
+            "All 19 copies opened in Figma with our heading edit exact. The match covers only the views we checked. FigCraft’s notes say comments, developer notes, measurements and pattern fills are left out.",
+          ],
         },
         {
           app: "Exported prototype (web page)",
-          cells: [{ status: "partial", text: "Listed in FigCraft’s guide" }, "The guide says scrolling and overlays are left out of the exported version. We haven’t tried it."],
+          cells: [
+            { status: "partial", text: "Listed in FigCraft’s guide" },
+            "The guide says scrolling and overlays are left out of the exported version. We haven’t tried it.",
+          ],
         },
       ],
     },

@@ -289,19 +289,29 @@ export const pixelmatorAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can the free apps open your Pixelmator files?",
     table: {
-      takeaway: "Keep your Pixelmator files where they are, and move work only through a Photoshop copy you have checked.",
+      takeaway:
+        "Keep your Pixelmator files where they are, and move work only through a Photoshop copy you have checked.",
       columns: ["Pixelmator file (.pxd)", "Layered PSD", "What to expect"],
       rows: [
         {
           app: "Compositor",
-          cells: [{ status: "unknown", text: "No PXD support listed" }, { status: "partial", text: "10 of 19 passed in 1.9.5" }, "We have not tested opening a .pxd file in Compositor; its documentation lists no PXD support. The PSD count is from version 1.9.5, and we haven’t repeated it in 2.1.1. All 10 came back less editable."],
+          cells: [
+            { status: "unknown", text: "No PXD support listed" },
+            { status: "partial", text: "10 of 19 passed in 1.9.5" },
+            "We have not tested opening a .pxd file in Compositor; its documentation lists no PXD support. The PSD count is from version 1.9.5, and we haven’t repeated it in 2.1.1. All 10 came back less editable.",
+          ],
         },
         {
           app: "PhotoCraft",
-          cells: [{ status: "unknown", text: "No PXD support listed" }, { status: "partial", text: "16 of 19 passed (web edition)" }, "We have not tested opening a .pxd file in PhotoCraft; its documentation lists no PXD support. The count is from the web edition, version 0.24.6. In the Mac app, poster text stayed editable in Photoshop."],
+          cells: [
+            { status: "unknown", text: "No PXD support listed" },
+            { status: "partial", text: "16 of 19 passed (web edition)" },
+            "We have not tested opening a .pxd file in PhotoCraft; its documentation lists no PXD support. The count is from the web edition, version 0.24.6. In the Mac app, poster text stayed editable in Photoshop.",
+          ],
         },
       ],
-      caption: "PSD counts are from our Photoshop template test. Pixelmator Pro opened our seven-layer poster with text, mask and Curves separate; we did not edit it or save a copy to try in Photoshop.",
+      caption:
+        "PSD counts are from our Photoshop template test. Pixelmator Pro opened our seven-layer poster with text, mask and Curves separate; we did not edit it or save a copy to try in Photoshop.",
     },
     body: "**Read Compositor’s import list before you open a PSD.** It tells you what will change or be left out. In our template its Smart Objects became ordinary pictures, so you can move them but lose the link to the originals.",
     evidence: {

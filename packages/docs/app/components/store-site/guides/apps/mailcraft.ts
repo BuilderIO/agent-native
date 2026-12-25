@@ -53,20 +53,30 @@ export const mailcraft: AppGuide = {
     heading: "Does MailCraft work with Gmail and Outlook.com?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Start with one account in the desktop app, send yourself a message, and keep Outlook installed while you check.",
+      takeaway:
+        "Start with one account in the desktop app, send yourself a message, and keep Outlook installed while you check.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: ".pst file (desktop app)",
-          cells: [{ status: "unknown", text: "Import described by its makers" }, "MailCraft says the desktop app imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept with no screen to read them yet, and MailCraft can’t save a .pst back out."],
+          cells: [
+            { status: "unknown", text: "Import described by its makers" },
+            "MailCraft says the desktop app imports mail, contacts, calendar entries and tasks from an Outlook .pst file and keeps them on your computer. Notes and journal entries are kept with no screen to read them yet, and MailCraft can’t save a .pst back out.",
+          ],
         },
         {
           app: "Microsoft 365 work account (desktop app)",
-          cells: [{ status: "unknown", text: "Described by its makers" }, "MailCraft says you get mail, a calendar and invitations. You can check when colleagues are free, add a Teams link, track replies and suggest another time. Your employer may need to allow outside apps first; try an invitation with a colleague."],
+          cells: [
+            { status: "unknown", text: "Described by its makers" },
+            "MailCraft says you get mail, a calendar and invitations. You can check when colleagues are free, add a Teams link, track replies and suggest another time. Your employer may need to allow outside apps first; try an invitation with a colleague.",
+          ],
         },
         {
           app: "Outlook.com and Gmail accounts",
-          cells: [{ status: "partial", text: "Partial by account" }, "MailCraft says Outlook.com brings in mail and your calendar, but many newer accounts can’t send, and invitations may never arrive. Gmail brings in mail, but not your contacts. Drafts stay on that computer, and MailCraft can’t email invitations from a Gmail account yet. You can look at a Google calendar through a web link, but not change it."],
+          cells: [
+            { status: "partial", text: "Partial by account" },
+            "MailCraft says Outlook.com brings in mail and your calendar, but many newer accounts can’t send, and invitations may never arrive. Gmail brings in mail, but not your contacts. Drafts stay on that computer, and MailCraft can’t email invitations from a Gmail account yet. You can look at a Google calendar through a web link, but not change it.",
+          ],
         },
       ],
     },

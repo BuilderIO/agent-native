@@ -247,16 +247,25 @@ export const abletonLiveAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I finish my Live projects in another app?",
     table: {
-      takeaway: "Keep the Live Set until exported audio and MIDI line up bar for bar.",
+      takeaway:
+        "Keep the Live Set until exported audio and MIDI line up bar for bar.",
       columns: ["Live Set (.als)", "Exported audio or MIDI", "What to expect"],
       rows: [
         {
           app: "openDAW",
-          cells: [{ status: "missing", text: "Can’t open .als" }, { status: "verified", text: "Audio clips go on its timeline" }, "Export each track you want to keep from Live as audio. You can trim and move it in openDAW, but not change its notes."],
+          cells: [
+            { status: "missing", text: "Can’t open .als" },
+            { status: "verified", text: "Audio clips go on its timeline" },
+            "Export each track you want to keep from Live as audio. You can trim and move it in openDAW, but not change its notes.",
+          ],
         },
         {
           app: "Helio",
-          cells: [{ status: "unknown", text: "Not confirmed" }, { status: "partial", text: "MIDI for parts to rewrite" }, "We haven’t confirmed whether Helio can open a Live Set. A synth part to rewrite travels as exported MIDI; a sound to keep travels as audio exported from Live."],
+          cells: [
+            { status: "unknown", text: "Not confirmed" },
+            { status: "partial", text: "MIDI for parts to rewrite" },
+            "We haven’t confirmed whether Helio can open a Live Set. A synth part to rewrite travels as exported MIDI; a sound to keep travels as audio exported from Live.",
+          ],
         },
       ],
       caption: "We haven’t tested taking a Live Set apart in either app.",

@@ -27,20 +27,30 @@ export const hyperframes: AppGuide = {
     heading: "Can HyperFrames open After Effects projects?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Render the shots you must keep, then try a short MP4 before committing to a longer project.",
+      takeaway:
+        "Render the shots you must keep, then try a short MP4 before committing to a longer project.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "After Effects project (.aep)",
-          cells: [{ status: "missing", text: "Cannot open" }, "Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page."],
+          cells: [
+            { status: "missing", text: "Cannot open" },
+            "Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page.",
+          ],
         },
         {
           app: "Bodymovin-exported animation",
-          cells: [{ status: "unknown", text: "Not tested" }, "A Bodymovin export is a separate file. We haven’t tested that route."],
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "A Bodymovin export is a separate file. We haven’t tested that route.",
+          ],
         },
         {
           app: "Project out as MP4 (command line)",
-          cells: [{ status: "partial", text: "Guide describes MP4" }, "You’ll need FFmpeg and a browser. We couldn’t confirm MP4 export in the editor Get installs."],
+          cells: [
+            { status: "partial", text: "Guide describes MP4" },
+            "You’ll need FFmpeg and a browser. We couldn’t confirm MP4 export in the editor Get installs.",
+          ],
         },
       ],
     },

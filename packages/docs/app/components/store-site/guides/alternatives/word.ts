@@ -435,27 +435,49 @@ export const wordAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I bring my Word documents?",
     table: {
-      takeaway: "Open one edited copy in Word and check breaks, footnotes and first pages before you rely on it.",
-      columns: ["Came back right in Word", "Kept the page count in a PDF", "What to expect"],
+      takeaway:
+        "Open one edited copy in Word and check breaks, footnotes and first pages before you rely on it.",
+      columns: [
+        "Came back right in Word",
+        "Kept the page count in a PDF",
+        "What to expect",
+      ],
       rows: [
         {
           app: "WordCraft",
-          cells: [{ status: "partial", text: "9 of 12" }, { status: "partial", text: "18 of 22" }, "In one document, a table lost its black shading, so white headings came back black on white."],
+          cells: [
+            { status: "partial", text: "9 of 12" },
+            { status: "partial", text: "18 of 22" },
+            "In one document, a table lost its black shading, so white headings came back black on white.",
+          ],
         },
         {
           app: "LibreOffice Writer",
-          cells: [{ status: "partial", text: "3 of 12" }, { status: "partial", text: "15 of 22" }, "Most documents looked different in Word. In one, the footnotes started at 8 instead of 1."],
+          cells: [
+            { status: "partial", text: "3 of 12" },
+            { status: "partial", text: "15 of 22" },
+            "Most documents looked different in Word. In one, the footnotes started at 8 instead of 1.",
+          ],
         },
         {
           app: "ONLYOFFICE",
-          cells: [{ status: "partial", text: "9 of 12" }, { status: "partial", text: "18 of 22" }, "In some other files saved from its desktop window, hidden comments lost their links to the page and words ran together in picture captions."],
+          cells: [
+            { status: "partial", text: "9 of 12" },
+            { status: "partial", text: "18 of 22" },
+            "In some other files saved from its desktop window, hidden comments lost their links to the page and words ran together in picture captions.",
+          ],
         },
         {
           app: "GenOffice Docs",
-          cells: [{ status: "partial", text: "11 of 12" }, { status: "partial", text: "18 of 21" }, "In a separate document with tracking on, a new edit was saved as ordinary text. Several United Nations PDFs lost their letterhead."],
+          cells: [
+            { status: "partial", text: "11 of 12" },
+            { status: "partial", text: "18 of 21" },
+            "In a separate document with tracking on, a new edit was saved as ordinary text. Several United Nations PDFs lost their letterhead.",
+          ],
         },
       ],
-      caption: "For the Word files, a script made one small edit in WordCraft’s web edition, Writer without a window, ONLYOFFICE’s own window and GenOffice’s command-line tool. The PDFs all came from command-line tools, and GenOffice finished 21 of the 22.",
+      caption:
+        "For the Word files, a script made one small edit in WordCraft’s web edition, Writer without a window, ONLYOFFICE’s own window and GenOffice’s command-line tool. The PDFs all came from command-line tools, and GenOffice finished 21 of the 22.",
     },
     body: "**Keep a copy of your documents on your computer before you cancel Microsoft 365.** Word for the web is free with an account, and all four editors here can open Word files.",
     evidence: {

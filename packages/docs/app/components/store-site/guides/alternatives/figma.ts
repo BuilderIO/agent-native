@@ -326,18 +326,31 @@ export const figmaAlternatives: AlternativesGuide = {
       rows: [
         {
           app: "FigCraft",
-          cells: [{ status: "partial", text: "Export leaves out patterns" }, { status: "partial", text: "Playable, simpler" }, "Its Figma export leaves out pattern fills, comments and developer notes. The exported web page leaves out scrolling and overlays."],
+          cells: [
+            { status: "partial", text: "Export leaves out patterns" },
+            { status: "partial", text: "Playable, simpler" },
+            "Its Figma export leaves out pattern fills, comments and developer notes. The exported web page leaves out scrolling and overlays.",
+          ],
         },
         {
           app: "OpenPencil",
-          cells: [{ status: "partial", text: "Complex designs can change" }, { status: "missing", text: "Screens can’t be linked yet" }, "Save As makes a separate Figma file with no conversion. Colors, text and parts of components can change in complex designs."],
+          cells: [
+            { status: "partial", text: "Complex designs can change" },
+            { status: "missing", text: "Screens can’t be linked yet" },
+            "Save As makes a separate Figma file with no conversion. Colors, text and parts of components can change in complex designs.",
+          ],
         },
         {
           app: "Agent-Native Design",
-          cells: [{ status: "missing", text: "No Figma file save" }, { status: "verified", text: "Working web pages" }, "It exports pictures Figma can open as editable layers, not a Figma file you can send back and forth. Effects are approximated on import."],
+          cells: [
+            { status: "missing", text: "No Figma file save" },
+            { status: "verified", text: "Working web pages" },
+            "It exports pictures Figma can open as editable layers, not a Figma file you can send back and forth. Effects are approximated on import.",
+          ],
         },
       ],
-      caption: "Outcomes follow each maker's documentation. We haven’t tested Figma imports in Agent-Native Design.",
+      caption:
+        "Outcomes follow each maker's documentation. We haven’t tested Figma imports in Agent-Native Design.",
     },
     body: "",
     evidence: {

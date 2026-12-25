@@ -80,24 +80,37 @@ export const svgedit: AppGuide = {
     heading: "Can SVG-Edit open an Illustrator file?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Ask for an SVG copy first, and keep the original with its live text.",
+      takeaway:
+        "Ask for an SVG copy first, and keep the original with its live text.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Illustrator file (.ai) in",
-          cells: [{ status: "missing", text: "Cannot open .ai" }, "Export an SVG from Illustrator first."],
+          cells: [
+            { status: "missing", text: "Cannot open .ai" },
+            "Export an SVG from Illustrator first.",
+          ],
         },
         {
           app: "Edited drawing back out as .ai",
-          cells: [{ status: "missing", text: "Can’t save .ai" }, "Its PDF is no substitute. It holds a flat picture of the drawing, with no PDF/X option."],
+          cells: [
+            { status: "missing", text: "Can’t save .ai" },
+            "Its PDF is no substitute. It holds a flat picture of the drawing, with no PDF/X option.",
+          ],
         },
         {
           app: "SVG with text in it",
-          cells: [{ status: "partial", text: "Depends on the font" }, "If the font is missing, another one shows. For a logo, turn letters into outlines in Illustrator before exporting, and keep a copy with live text."],
+          cells: [
+            { status: "partial", text: "Depends on the font" },
+            "If the font is missing, another one shows. For a logo, turn letters into outlines in Illustrator before exporting, and keep a copy with live text.",
+          ],
         },
         {
           app: "Exported SVGs edited and returned to Illustrator",
-          cells: [{ status: "partial", text: "Some came back wrong" }, "In our test on exported SVGs, most failures were wrong colors or shading. One drawing had already failed before we edited it."],
+          cells: [
+            { status: "partial", text: "Some came back wrong" },
+            "In our test on exported SVGs, most failures were wrong colors or shading. One drawing had already failed before we edited it.",
+          ],
         },
       ],
     },

@@ -58,16 +58,23 @@ export const immich: AppGuide = {
     heading: "Can you move your Google Photos library to Immich?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep your Google Photos library until you’ve checked the copy in Immich.",
+      takeaway:
+        "Keep your Google Photos library until you’ve checked the copy in Immich.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Google Photos library (Takeout)",
-          cells: [{ status: "unknown", text: "Migration not tested" }, "We haven’t tested moving photos from Google Photos to Immich. Google Takeout can put comments in files beside your pictures. Immich recommends a separate tool, immich-go, to read the export. It runs from the command line."],
+          cells: [
+            { status: "unknown", text: "Migration not tested" },
+            "We haven’t tested moving photos from Google Photos to Immich. Google Takeout can put comments in files beside your pictures. Immich recommends a separate tool, immich-go, to read the export. It runs from the command line.",
+          ],
         },
         {
           app: "Albums and people's names",
-          cells: [{ status: "unknown", text: "Not tested" }, "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so back that up along with the photos."],
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so back that up along with the photos.",
+          ],
         },
       ],
     },

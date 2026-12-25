@@ -66,20 +66,30 @@ export const qcad: AppGuide = {
     heading: "Can I send an edited drawing back to AutoCAD?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Agree on DXF 2000 with the recipient before sending drawings back.",
+      takeaway:
+        "Agree on DXF 2000 with the recipient before sending drawings back.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "DWG drawing from a client",
-          cells: [{ status: "missing", text: "No importer in the free edition" }, "None of the R14 DWGs we tried opened, even on a second attempt. QCAD lists DWG as a Professional feature."],
+          cells: [
+            { status: "missing", text: "No importer in the free edition" },
+            "None of the R14 DWGs we tried opened, even on a second attempt. QCAD lists DWG as a Professional feature.",
+          ],
         },
         {
           app: "Newer DXF, including DXF 2018",
-          cells: [{ status: "partial", text: "Some open" }, "Our free build opened some drawings saved as DXF 2018. Save As offered only DXF 2000 (R15), so check the recipient can accept that version back."],
+          cells: [
+            { status: "partial", text: "Some open" },
+            "Our free build opened some drawings saved as DXF 2018. Save As offered only DXF 2000 (R15), so check the recipient can accept that version back.",
+          ],
         },
         {
           app: "Edited DXF back to AutoCAD",
-          cells: [{ status: "partial", text: "0 of 20 exact copies" }, "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. AutoCAD couldn’t open one copy QCAD saved. QCAD added an empty page tab to 14 copies and unused line types to 17."],
+          cells: [
+            { status: "partial", text: "0 of 20 exact copies" },
+            "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. AutoCAD couldn’t open one copy QCAD saved. QCAD added an empty page tab to 14 copies and unused line types to 17.",
+          ],
         },
       ],
     },

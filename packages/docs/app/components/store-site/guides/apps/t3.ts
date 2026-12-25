@@ -239,20 +239,30 @@ export const t3: AppGuide = {
     heading: "Can you bring your Conductor projects to T3 Code?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Save your changes on a branch, then open the same project in T3 Code.",
+      takeaway:
+        "Save your changes on a branch, then open the same project in T3 Code.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Git project on a branch",
-          cells: [{ status: "verified", text: "Works" }, "Both apps work with ordinary Git repositories, so the same project opens in T3 Code."],
+          cells: [
+            { status: "verified", text: "Works" },
+            "Both apps work with ordinary Git repositories, so the same project opens in T3 Code.",
+          ],
         },
         {
           app: "Recent Claude Code / Codex conversations",
-          cells: [{ status: "partial", text: "Imports, attachments skipped" }, "T3 Code’s guide says it can import them from your computer."],
+          cells: [
+            { status: "partial", text: "Imports, attachments skipped" },
+            "T3 Code’s guide says it can import them from your computer.",
+          ],
         },
         {
           app: "Unfinished Conductor chats",
-          cells: [{ status: "unknown", text: "Not checked" }, "We haven’t checked whether T3 Code finds conversations from Conductor."],
+          cells: [
+            { status: "unknown", text: "Not checked" },
+            "We haven’t checked whether T3 Code finds conversations from Conductor.",
+          ],
         },
       ],
     },

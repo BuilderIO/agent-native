@@ -43,20 +43,30 @@ export const superProductivity: AppGuide = {
     heading: "Can you bring your Todoist tasks into Super Productivity?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Check a small project first, and keep Todoist until the importer result looks right.",
+      takeaway:
+        "Check a small project first, and keep Todoist until the importer result looks right.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Todoist projects, tasks, labels and due dates",
-          cells: [{ status: "partial", text: "Most comes across" }, "Super Productivity’s guide says sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. The importer can’t read CSV files."],
+          cells: [
+            { status: "partial", text: "Most comes across" },
+            "Super Productivity’s guide says sections, reminders, attached files, finished tasks and labels on subtasks stay behind. Priorities come across only if you choose how. The importer can’t read CSV files.",
+          ],
         },
         {
           app: "Repeating tasks written in English",
-          cells: [{ status: "partial", text: "Most keep repeating" }, "That’s what the guide says. We haven’t tried it."],
+          cells: [
+            { status: "partial", text: "Most keep repeating" },
+            "That’s what the guide says. We haven’t tried it.",
+          ],
         },
         {
           app: "A real Todoist account moved",
-          cells: [{ status: "unknown", text: "Not tried" }, "We haven’t moved a real account."],
+          cells: [
+            { status: "unknown", text: "Not tried" },
+            "We haven’t moved a real account.",
+          ],
         },
       ],
     },

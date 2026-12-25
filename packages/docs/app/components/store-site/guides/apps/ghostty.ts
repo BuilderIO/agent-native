@@ -200,20 +200,30 @@ export const ghostty: AppGuide = {
     heading: "Will your shell and servers work in Ghostty?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Copy out Warp Drive commands before switching, then test SSH once.",
+      takeaway:
+        "Copy out Warp Drive commands before switching, then test SSH once.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Shell, aliases, scripts and prompt",
-          cells: [{ status: "unknown", text: "Not tested separately" }, "Keep using the same shell, and your usual aliases, scripts and prompt should feel familiar."],
+          cells: [
+            { status: "unknown", text: "Not tested separately" },
+            "Keep using the same shell, and your usual aliases, scripts and prompt should feel familiar.",
+          ],
         },
         {
           app: "Commands saved in Warp Drive",
-          cells: [{ status: "unknown", text: "Transfer not tested" }, "Save them in a file of your own while you still have Warp."],
+          cells: [
+            { status: "unknown", text: "Transfer not tested" },
+            "Save them in a file of your own while you still have Warp.",
+          ],
         },
         {
           app: "SSH connection to a server",
-          cells: [{ status: "partial", text: "Some servers need a workaround" }, "With its +ssh command, Ghostty tries to install its terminal description on the server. If that fails, it falls back to a more widely supported terminal type."],
+          cells: [
+            { status: "partial", text: "Some servers need a workaround" },
+            "With its +ssh command, Ghostty tries to install its terminal description on the server. If that fails, it falls back to a more widely supported terminal type.",
+          ],
         },
       ],
     },

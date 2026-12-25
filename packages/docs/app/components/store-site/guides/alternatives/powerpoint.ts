@@ -294,19 +294,29 @@ export const powerpointAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your PowerPoint decks open?",
     table: {
-      takeaway: "Keep your PowerPoint originals until DeckCraft’s copy has been opened and checked.",
+      takeaway:
+        "Keep your PowerPoint originals until DeckCraft’s copy has been opened and checked.",
       columns: ["PowerPoint file (.pptx)", "Old .ppt file", "What to expect"],
       rows: [
         {
           app: "DeckCraft",
-          cells: [{ status: "partial", text: "12 of 19 passed" }, { status: "partial", text: "Opens, with losses" }, "The count is from the web edition (version 0.20.0): 12 of 19 files came through right, all 19 opened in PowerPoint with our edit, and 18 of the 19 copies looked right there. Old .ppt files lose animations, sound and video in DeckCraft."],
+          cells: [
+            { status: "partial", text: "12 of 19 passed" },
+            { status: "partial", text: "Opens, with losses" },
+            "The count is from the web edition (version 0.20.0): 12 of 19 files came through right, all 19 opened in PowerPoint with our edit, and 18 of the 19 copies looked right there. Old .ppt files lose animations, sound and video in DeckCraft.",
+          ],
         },
         {
           app: "Open Slide",
-          cells: [{ status: "missing", text: "No way found" }, { status: "unknown", text: "Not tested" }, "Start those talks again, or keep them in PowerPoint or DeckCraft."],
+          cells: [
+            { status: "missing", text: "No way found" },
+            { status: "unknown", text: "Not tested" },
+            "Start those talks again, or keep them in PowerPoint or DeckCraft.",
+          ],
         },
       ],
-      caption: "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check with its command-line tool, words matched in 25 of 26 decks and notes in all 26. All 1,108 animations were still there, though some had changed inside in five decks.",
+      caption:
+        "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check with its command-line tool, words matched in 25 of 26 decks and notes in all 26. All 1,108 animations were still there, though some had changed inside in five decks.",
     },
     body: "**Use the desktop app when a company font matters.** If a heading no longer fits in the web edition, try the desktop app with the original font installed. Save old .ppt files as PPTX in PowerPoint first if you can.",
     evidence: {

@@ -283,19 +283,33 @@ export const omnigraffleAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you keep editing an OmniGraffle drawing if you switch?",
     table: {
-      takeaway: "Keep the OmniGraffle file if the drawing still needs to change; treat the move as a redraw.",
-      columns: ["OmniGraffle file", "Exported drawing / DOT list", "What to expect"],
+      takeaway:
+        "Keep the OmniGraffle file if the drawing still needs to change; treat the move as a redraw.",
+      columns: [
+        "OmniGraffle file",
+        "Exported drawing / DOT list",
+        "What to expect",
+      ],
       rows: [
         {
           app: "Excalidraw",
-          cells: [{ status: "missing", text: "Cannot open OmniGraffle files" }, { status: "missing", text: "Our SVG arrived as one flat picture" }, "Shapes in that picture cannot be edited."],
+          cells: [
+            { status: "missing", text: "Cannot open OmniGraffle files" },
+            { status: "missing", text: "Our SVG arrived as one flat picture" },
+            "Shapes in that picture cannot be edited.",
+          ],
         },
         {
           app: "Graphviz Online",
-          cells: [{ status: "unknown", text: "No DOT export found in OmniGraffle" }, { status: "partial", text: "Takes DOT text only" }, "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. The one DOT file we tried in OmniGraffle, without an account, didn’t open."],
+          cells: [
+            { status: "unknown", text: "No DOT export found in OmniGraffle" },
+            { status: "partial", text: "Takes DOT text only" },
+            "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. The one DOT file we tried in OmniGraffle, without an account, didn’t open.",
+          ],
         },
       ],
-      caption: "OmniGraffle lists support for DOT files, but we couldn’t verify a way to send editable diagrams in the other direction.",
+      caption:
+        "OmniGraffle lists support for DOT files, but we couldn’t verify a way to send editable diagrams in the other direction.",
     },
     body: "**Export a finished PDF or picture for readers** whenever the original must stay editable.",
     evidence: {

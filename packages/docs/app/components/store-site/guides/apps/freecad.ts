@@ -70,24 +70,37 @@ export const freecad: AppGuide = {
     heading: "Can I send an edited part back to someone using SOLIDWORKS?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Ask for STEP, keep the SOLIDWORKS original, and check a known dimension before sending a STEP file on.",
+      takeaway:
+        "Ask for STEP, keep the SOLIDWORKS original, and check a known dimension before sending a STEP file on.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "SOLIDWORKS part (.sldprt) in",
-          cells: [{ status: "missing", text: "Refused twice" }, "FreeCAD wouldn’t open our valve. We didn’t try a native SOLIDWORKS assembly."],
+          cells: [
+            { status: "missing", text: "Refused twice" },
+            "FreeCAD wouldn’t open our valve. We didn’t try a native SOLIDWORKS assembly.",
+          ],
         },
         {
           app: "STEP part in, edited, saved, reopened",
-          cells: [{ status: "partial", text: "Editable, but colors can change" }, "We rounded edges on three STEP parts and reopened the FreeCAD copies. A motor horn lost its gold finish and a bearing insert turned gray. If color identifies a finish, include a drawing that spells it out. We didn’t test transferring sketches or assembly mates."],
+          cells: [
+            { status: "partial", text: "Editable, but colors can change" },
+            "We rounded edges on three STEP parts and reopened the FreeCAD copies. A motor horn lost its gold finish and a bearing insert turned gray. If color identifies a finish, include a drawing that spells it out. We didn’t test transferring sketches or assembly mates.",
+          ],
         },
         {
           app: "Motor assembly saved as STEP and reopened",
-          cells: [{ status: "missing", text: "Negative volume on reopen" }, "A script found an invalid component before we edited it, and neither attempt to cut the motor gave a valid model. We read the STEP copy back twice. FreeCAD called the shape valid, but its dimensions were impossible both times."],
+          cells: [
+            { status: "missing", text: "Negative volume on reopen" },
+            "A script found an invalid component before we edited it, and neither attempt to cut the motor gave a valid model. We read the STEP copy back twice. FreeCAD called the shape valid, but its dimensions were impossible both times.",
+          ],
         },
         {
           app: "Sheet-metal DXF (flat pattern)",
-          cells: [{ status: "verified", text: "5 hole circles exported" }, "We exported the DXF in the app and counted the holes with a command-line check. We didn’t bend a physical part, so confirm the bend allowance with your shop."],
+          cells: [
+            { status: "verified", text: "5 hole circles exported" },
+            "We exported the DXF in the app and counted the holes with a command-line check. We didn’t bend a physical part, so confirm the bend allowance with your shop.",
+          ],
         },
       ],
     },

@@ -16,20 +16,37 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     heading:
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
     table: {
-      takeaway: "Keep your original DBML until the moved copy reopens complete in both editors.",
-      columns: ["DBML from dbdiagram.io", "Saving and reopening", "What to expect"],
+      takeaway:
+        "Keep your original DBML until the moved copy reopens complete in both editors.",
+      columns: [
+        "DBML from dbdiagram.io",
+        "Saving and reopening",
+        "What to expect",
+      ],
       rows: [
         {
           app: "dbdiagram.io",
-          cells: [{ status: "verified", text: "Sets the standard" }, { status: "verified", text: "Nothing to convert" }, "Its own files are the reference here. A Personal Pro subscriber can invite up to four free editors to a diagram."],
+          cells: [
+            { status: "verified", text: "Sets the standard" },
+            { status: "verified", text: "Nothing to convert" },
+            "Its own files are the reference here. A Personal Pro subscriber can invite up to four free editors to a diagram.",
+          ],
         },
         {
           app: "drawDB",
-          cells: [{ status: "partial", text: "2 of 16 complete" }, { status: "partial", text: "3 of 6 exports reopened" }, "In our test drawDB couldn’t open 10 of the 16 DBML files dbdiagram.io opened. Of 6 exports after a rename, 3 wouldn’t reopen in either editor and 1 lost named composite key definitions. In a separate test with 20 designs from our own apps, 5 didn’t open in the edition Get installs, 2 more couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete."],
+          cells: [
+            { status: "partial", text: "2 of 16 complete" },
+            { status: "partial", text: "3 of 6 exports reopened" },
+            "In our test drawDB couldn’t open 10 of the 16 DBML files dbdiagram.io opened. Of 6 exports after a rename, 3 wouldn’t reopen in either editor and 1 lost named composite key definitions. In a separate test with 20 designs from our own apps, 5 didn’t open in the edition Get installs, 2 more couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete.",
+          ],
         },
         {
           app: "ChartDB",
-          cells: [{ status: "partial", text: "1 of 20 complete" }, { status: "unknown", text: "Links untested" }, "7 of 20 designs from our own apps didn’t open in ChartDB, and 12 of the 13 that opened lost a setting that starts some text fields empty. None of those 13 had links between tables, so we can’t say whether links survive."],
+          cells: [
+            { status: "partial", text: "1 of 20 complete" },
+            { status: "unknown", text: "Links untested" },
+            "7 of 20 designs from our own apps didn’t open in ChartDB, and 12 of the 13 that opened lost a setting that starts some text fields empty. None of those 13 had links between tables, so we can’t say whether links survive.",
+          ],
         },
       ],
     },

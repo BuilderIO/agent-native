@@ -51,20 +51,30 @@ export const mail: AppGuide = {
     heading: "Does Agent-Native Mail work with Outlook or several accounts?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep Gmail beside it while you decide, especially for phone, offline and multi-account mail.",
+      takeaway:
+        "Keep Gmail beside it while you decide, especially for phone, offline and multi-account mail.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Gmail account",
-          cells: [{ status: "verified", text: "Works, per our listing" }, "Our listing says you can use the Gmail account you already have. You can keep using Gmail beside it."],
+          cells: [
+            { status: "verified", text: "Works, per our listing" },
+            "Our listing says you can use the Gmail account you already have. You can keep using Gmail beside it.",
+          ],
         },
         {
           app: "Outlook, iCloud or Yahoo mail",
-          cells: [{ status: "missing", text: "Gmail only" }, "The version live on December 23, 2026 connects only to Gmail, not Outlook, iCloud or Yahoo."],
+          cells: [
+            { status: "missing", text: "Gmail only" },
+            "The version live on December 23, 2026 connects only to Gmail, not Outlook, iCloud or Yahoo.",
+          ],
         },
         {
           app: "Several accounts in one list",
-          cells: [{ status: "unknown", text: "Not confirmed" }, "We haven’t confirmed that it can show more than one account together."],
+          cells: [
+            { status: "unknown", text: "Not confirmed" },
+            "We haven’t confirmed that it can show more than one account together.",
+          ],
         },
       ],
     },

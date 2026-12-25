@@ -231,16 +231,29 @@ export const appleNotesAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you bring your Apple Notes with you?",
     table: {
-      takeaway: "Export a few notes first, and keep the originals in Apple Notes until the copies check out.",
-      columns: ["Notes (Markdown export)", "Back to Apple Notes", "What to expect"],
+      takeaway:
+        "Export a few notes first, and keep the originals in Apple Notes until the copies check out.",
+      columns: [
+        "Notes (Markdown export)",
+        "Back to Apple Notes",
+        "What to expect",
+      ],
       rows: [
         {
           app: "AFFiNE",
-          cells: [{ status: "partial", text: "One note at a time" }, { status: "missing", text: "0 of 19 notes passed" }, "We took notes to AFFiNE on a Mac, changed the heading and brought them back. None of the 19 notes we tested passed. We didn’t test the twentieth note."],
+          cells: [
+            { status: "partial", text: "One note at a time" },
+            { status: "missing", text: "0 of 19 notes passed" },
+            "We took notes to AFFiNE on a Mac, changed the heading and brought them back. None of the 19 notes we tested passed. We didn’t test the twentieth note.",
+          ],
         },
         {
           app: "Memos",
-          cells: [{ status: "unknown", text: "No direct import found" }, { status: "unknown", text: "Not tried" }, "Memos’ import page asks for a ZIP file exported by Memos. Its own export stores each note as a Markdown file."],
+          cells: [
+            { status: "unknown", text: "No direct import found" },
+            { status: "unknown", text: "Not tried" },
+            "Memos’ import page asks for a ZIP file exported by Memos. Its own export stores each note as a Markdown file.",
+          ],
         },
       ],
     },

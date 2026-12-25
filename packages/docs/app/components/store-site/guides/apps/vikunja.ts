@@ -57,16 +57,23 @@ export const vikunja: AppGuide = {
     heading: "Can I move my Todoist tasks to Vikunja?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Check every imported task before you delete anything in Todoist.",
+      takeaway:
+        "Check every imported task before you delete anything in Todoist.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Todoist account (direct import)",
-          cells: [{ status: "unknown", text: "Not connected here" }, "Vikunja’s guide lists Todoist among its import options, though we haven’t connected a Todoist account."],
+          cells: [
+            { status: "unknown", text: "Not connected here" },
+            "Vikunja’s guide lists Todoist among its import options, though we haven’t connected a Todoist account.",
+          ],
         },
         {
           app: "CSV in Todoist’s layout (our two-row test file)",
-          cells: [{ status: "partial", text: "Works after column mapping" }, "After setting the title and due date columns and leaving priority out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and a task due “every Friday” arrived with no date, no repeat and no warning."],
+          cells: [
+            { status: "partial", text: "Works after column mapping" },
+            "After setting the title and due date columns and leaving priority out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and a task due “every Friday” arrived with no date, no repeat and no warning.",
+          ],
         },
       ],
     },

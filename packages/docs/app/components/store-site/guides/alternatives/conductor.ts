@@ -271,19 +271,33 @@ export const conductorAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you bring your projects to T3 Code or Emdash?",
     table: {
-      takeaway: "Commit or push each workspace, then open the same project in the new app.",
-      columns: ["Git project", "Work with your laptop closed", "What to expect"],
+      takeaway:
+        "Commit or push each workspace, then open the same project in the new app.",
+      columns: [
+        "Git project",
+        "Work with your laptop closed",
+        "What to expect",
+      ],
       rows: [
         {
           app: "T3 Code",
-          cells: [{ status: "verified", text: "Same Git repository" }, { status: "partial", text: "Needs a computer that stays on" }, "Setup scripts are skipped when an agent makes the copy, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor."],
+          cells: [
+            { status: "verified", text: "Same Git repository" },
+            { status: "partial", text: "Needs a computer that stays on" },
+            "Setup scripts are skipped when an agent makes the copy, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor.",
+          ],
         },
         {
           app: "Emdash",
-          cells: [{ status: "verified", text: "Same Git repository" }, { status: "partial", text: "Needs a remote machine" }, "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and .env files are no longer copied into each task by itself, so list them there."],
+          cells: [
+            { status: "verified", text: "Same Git repository" },
+            { status: "partial", text: "Needs a remote machine" },
+            "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and .env files are no longer copied into each task by itself, so list them there.",
+          ],
         },
       ],
-      caption: "Both tools work directly on your code, so you can switch without converting a project file. Conductor Cloud work moves back to your Mac first with “Transfer to local”.",
+      caption:
+        "Both tools work directly on your code, so you can switch without converting a project file. Conductor Cloud work moves back to your Mac first with “Transfer to local”.",
     },
     body: "**Your setup scripts and buttons don’t move across unchanged.** You can run more than one of these apps on the same project while you decide. Give each its own branch. In November 2026 Conductor said it isn’t shutting down, but an older page on its site still says the cloud service will close.",
     evidence: {

@@ -229,20 +229,33 @@ export const sibeliusAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can another app open my Sibelius score?",
     table: {
-      takeaway: "Export MusicXML and a PDF reference before a paid Sibelius edition ends, and test one real score first.",
+      takeaway:
+        "Export MusicXML and a PDF reference before a paid Sibelius edition ends, and test one real score first.",
       columns: ["MusicXML score in", "Parts from the score", "What to expect"],
       rows: [
         {
           app: "Sibelius",
-          cells: [{ status: "verified", text: "First reads MusicXML" }, { status: "partial", text: "Full part control in Ultimate" }, "First can’t export MusicXML; Artist and Ultimate can. Avid’s own pages disagree on whether the free edition can edit parts at all."],
+          cells: [
+            { status: "verified", text: "First reads MusicXML" },
+            { status: "partial", text: "Full part control in Ultimate" },
+            "First can’t export MusicXML; Artist and Ultimate can. Avid’s own pages disagree on whether the free edition can edit parts at all.",
+          ],
         },
         {
           app: "MuseScore Studio",
-          cells: [{ status: "verified", text: "Opens MusicXML" }, { status: "verified", text: "Parts linked in tabs" }, "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself."],
+          cells: [
+            { status: "verified", text: "Opens MusicXML" },
+            { status: "verified", text: "Parts linked in tabs" },
+            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself.",
+          ],
         },
         {
           app: "LilyPond and Frescobaldi",
-          cells: [{ status: "partial", text: "Mostly needs repair" }, { status: "verified", text: "One file feeds all parts" }, "In our test 1 of 20 MusicXML scores came out right, 15 had mistakes and 4 gave no page."],
+          cells: [
+            { status: "partial", text: "Mostly needs repair" },
+            { status: "verified", text: "One file feeds all parts" },
+            "In our test 1 of 20 MusicXML scores came out right, 15 had mistakes and 4 gave no page.",
+          ],
         },
       ],
     },

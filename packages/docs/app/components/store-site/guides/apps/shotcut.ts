@@ -76,20 +76,30 @@ export const shotcut: AppGuide = {
     heading: "Can I bring my Premiere Pro projects with me?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Before you leave Premiere, export a high-quality movie of every project and keep the original footage beside it.",
+      takeaway:
+        "Before you leave Premiere, export a high-quality movie of every project and keep the original footage beside it.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Premiere Pro project",
-          cells: [{ status: "missing", text: "0 of 3 opened on Linux" }, "Shotcut’s code has no importer for them. The three projects weren’t ours. They came from a public test collection, whose records say they were saved in Premiere Pro 26.5 and changed slightly afterward."],
+          cells: [
+            { status: "missing", text: "0 of 3 opened on Linux" },
+            "Shotcut’s code has no importer for them. The three projects weren’t ours. They came from a public test collection, whose records say they were saved in Premiere Pro 26.5 and changed slightly afterward.",
+          ],
         },
         {
           app: "Final Cut Pro 7 XML, FCPXML, OpenTimelineIO or EDL",
-          cells: [{ status: "missing", text: "None opened as an edit" }, "We tried one of each in Shotcut 26.11.15 on Linux. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, plan on bringing only your footage and finished videos."],
+          cells: [
+            { status: "missing", text: "None opened as an edit" },
+            "We tried one of each in Shotcut 26.11.15 on Linux. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, plan on bringing only your footage and finished videos.",
+          ],
         },
         {
           app: "Shotcut EDL into Premiere",
-          cells: [{ status: "unknown", text: "Limits reported by its makers" }, "Shotcut’s makers say Premiere can read it, with limits. It covers one video track and usually leaves out titles, effects, color and speed changes. We haven’t tried one in Premiere, so check it against a reference movie."],
+          cells: [
+            { status: "unknown", text: "Limits reported by its makers" },
+            "Shotcut’s makers say Premiere can read it, with limits. It covers one video track and usually leaves out titles, effects, color and speed changes. We haven’t tried one in Premiere, so check it against a reference movie.",
+          ],
         },
       ],
     },

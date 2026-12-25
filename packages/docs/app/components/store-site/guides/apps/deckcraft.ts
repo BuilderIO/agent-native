@@ -66,7 +66,10 @@ export const deckcraft: AppGuide = {
         {
           app: "Chart with an embedded Excel workbook",
           cells: [
-            { status: "partial", text: "DeckCraft’s own tests: data can be lost" },
+            {
+              status: "partial",
+              text: "DeckCraft’s own tests: data can be lost",
+            },
             "Editing the chart can remove the Excel workbook behind it, so the data stops being editable.",
           ],
         },

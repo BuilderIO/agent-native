@@ -243,19 +243,29 @@ export const auditionAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I keep working on my Audition sessions?",
     table: {
-      takeaway: "Export a WAV for each track, and check the timing against a reference mix.",
+      takeaway:
+        "Export a WAV for each track, and check the timing against a reference mix.",
       columns: ["Edited WAV files", "Audition session", "What to expect"],
       rows: [
         {
           app: "Audacity",
-          cells: [{ status: "verified", text: "20 of 20 reopened in Audition" }, { status: "unknown", text: "Not tried" }, "All 20 short mono recordings we edited in Audacity opened in Audition with the edits intact. Its copies had very faint noise outside the edited part, too small to see in Audition’s normal view."],
+          cells: [
+            { status: "verified", text: "20 of 20 reopened in Audition" },
+            { status: "unknown", text: "Not tried" },
+            "All 20 short mono recordings we edited in Audacity opened in Audition with the edits intact. Its copies had very faint noise outside the edited part, too small to see in Audition’s normal view.",
+          ],
         },
         {
           app: "SoundCraft",
-          cells: [{ status: "verified", text: "20 of 20 reopened in Audition" }, { status: "unknown", text: "Not tried" }, "All 20 short mono recordings we edited in SoundCraft opened in Audition with the edits intact. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings: one of ours lost its last 22 minutes on import."],
+          cells: [
+            { status: "verified", text: "20 of 20 reopened in Audition" },
+            { status: "unknown", text: "Not tried" },
+            "All 20 short mono recordings we edited in SoundCraft opened in Audition with the edits intact. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings: one of ours lost its last 22 minutes on import.",
+          ],
         },
       ],
-      caption: "We haven’t tried the transfer from Audition into either app. Export a WAV for each track from the same starting point and place them all at the start of the new project.",
+      caption:
+        "We haven’t tried the transfer from Audition into either app. Export a WAV for each track from the same starting point and place them all at the start of the new project.",
     },
     body: "**Keep the Audition session if you need editable cuts, fades or effects.**",
     evidence: {

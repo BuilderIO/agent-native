@@ -108,20 +108,30 @@ export const univer: AppGuide = {
     heading: "Can Univer Sheets open an Excel workbook?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Budget for the commercial version if people will bring Excel files.",
+      takeaway:
+        "Budget for the commercial version if people will bring Excel files.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Excel workbook (.xlsx), free version",
-          cells: [{ status: "missing", text: "Paid feature" }, "Univer lists Excel import and export as commercial features, from $99 a month. We haven’t tried the commercial version."],
+          cells: [
+            { status: "missing", text: "Paid feature" },
+            "Univer lists Excel import and export as commercial features, from $99 a month. We haven’t tried the commercial version.",
+          ],
         },
         {
           app: "Small list, cells copied by hand",
-          cells: [{ status: "unknown", text: "Not tested" }, "You can copy the cells, but check the result yourself."],
+          cells: [
+            { status: "unknown", text: "Not tested" },
+            "You can copy the cells, but check the result yourself.",
+          ],
         },
         {
           app: "Sheet data in your own web app",
-          cells: [{ status: "partial", text: "You add the storage" }, "Univer Sheets doesn’t store anything until a developer adds that. Decide where changes are saved before customers use it."],
+          cells: [
+            { status: "partial", text: "You add the storage" },
+            "Univer Sheets doesn’t store anything until a developer adds that. Decide where changes are saved before customers use it.",
+          ],
         },
       ],
     },
@@ -133,8 +143,7 @@ export const univer: AppGuide = {
   },
   takeaway:
     "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits. Budget for the commercial version if they’ll expect charts or Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** Univer lists opening and saving Excel files as paid features. If you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
-  feedback:
-    "We don’t count bug reports here.",
+  feedback: "We don’t count bug reports here.",
   method: [
     [
       "Excel sets the standard for its own files, so we didn't measure its A for compatibility.",

@@ -268,19 +268,29 @@ export const cursorAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you bring your setup and extensions with you?",
     table: {
-      takeaway: "Check extensions in Open VSX first, and keep the old editor until your tools match.",
+      takeaway:
+        "Check extensions in Open VSX first, and keep the old editor until your tools match.",
       columns: ["Settings and shortcuts", "Extensions", "What to expect"],
       rows: [
         {
           app: "VS Code (OSS)",
-          cells: [{ status: "partial", text: "Set Cursor’s shortcuts again" }, { status: "partial", text: "Open VSX catalog shared" }, "Install your extensions again from Open VSX. Cursor’s own replacements for some Microsoft tools stay behind."],
+          cells: [
+            { status: "partial", text: "Set Cursor’s shortcuts again" },
+            { status: "partial", text: "Open VSX catalog shared" },
+            "Install your extensions again from Open VSX. Cursor’s own replacements for some Microsoft tools stay behind.",
+          ],
         },
         {
           app: "Zed",
-          cells: [{ status: "partial", text: "Cursor shortcuts built in" }, { status: "missing", text: "VS Code extensions don’t run" }, "Zed’s catalog is its own, and extensions can’t add custom panels, so some VS Code extensions can’t be rebuilt for it at all."],
+          cells: [
+            { status: "partial", text: "Cursor shortcuts built in" },
+            { status: "missing", text: "VS Code extensions don’t run" },
+            "Zed’s catalog is its own, and extensions can’t add custom panels, so some VS Code extensions can’t be rebuilt for it at all.",
+          ],
         },
       ],
-      caption: "These editors work directly on your source files, so there’s no editor project to convert.",
+      caption:
+        "These editors work directly on your source files, so there’s no editor project to convert.",
     },
     body: "**Cursor Tab and cloud agents stay in Cursor.** Neither moves to the other editors.",
     evidence: {

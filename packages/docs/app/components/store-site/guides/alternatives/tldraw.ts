@@ -23,11 +23,17 @@ export const tldrawAlternatives: AlternativesGuide = {
       rows: [
         {
           app: "Excalidraw",
-          cells: [{ status: "missing", text: "Shapes lost" }, "Only plain text arrived when we pasted tldraw boards. Boxes and arrows need redrawing there."],
+          cells: [
+            { status: "missing", text: "Shapes lost" },
+            "Only plain text arrived when we pasted tldraw boards. Boxes and arrows need redrawing there.",
+          ],
         },
         {
           app: "AFFiNE",
-          cells: [{ status: "unknown", text: "Not tried" }, "We haven’t tried moving a tldraw board into AFFiNE."],
+          cells: [
+            { status: "unknown", text: "Not tried" },
+            "We haven’t tried moving a tldraw board into AFFiNE.",
+          ],
         },
       ],
     },

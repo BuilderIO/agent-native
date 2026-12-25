@@ -190,18 +190,31 @@ export const loomAlternatives: AlternativesGuide = {
     heading: "Will your Loom videos open in Cap or Clips?",
     table: {
       takeaway: "Keep the original in Loom until you’ve checked the copy.",
-      columns: ["Bring Loom videos in", "Where videos are kept", "What to expect"],
+      columns: [
+        "Bring Loom videos in",
+        "Where videos are kept",
+        "What to expect",
+      ],
       rows: [
         {
           app: "Cap",
-          cells: [{ status: "partial", text: "Importer on Cap Pro" }, "Your computer or Cap Cloud", "Cap lists an importer for single videos and larger migrations and tells you to keep Loom until each import is checked complete. The free plan is for personal use only."],
+          cells: [
+            { status: "partial", text: "Importer on Cap Pro" },
+            "Your computer or Cap Cloud",
+            "Cap lists an importer for single videos and larger migrations and tells you to keep Loom until each import is checked complete. The free plan is for personal use only.",
+          ],
         },
         {
           app: "Agent-Native Clips",
-          cells: [{ status: "partial", text: "Copies when Loom offers the MP4" }, "Storage you connect", "This works for public Loom videos. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom's free Starter plan includes no downloads."],
+          cells: [
+            { status: "partial", text: "Copies when Loom offers the MP4" },
+            "Storage you connect",
+            "This works for public Loom videos. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom's free Starter plan includes no downloads.",
+          ],
         },
       ],
-      caption: "Import behavior comes from Cap's and Clips' documentation. We haven’t tried either import.",
+      caption:
+        "Import behavior comes from Cap's and Clips' documentation. We haven’t tried either import.",
     },
     body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet.",
     evidence: {

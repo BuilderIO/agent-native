@@ -356,23 +356,41 @@ export const lucidchartAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your Lucidchart diagrams open?",
     table: {
-      takeaway: "None of the three opens a Lucidchart diagram directly, so keep the original and check anything you move.",
-      columns: ["Lucidchart diagram in", "Database / SQL transfer", "What to expect"],
+      takeaway:
+        "None of the three opens a Lucidchart diagram directly, so keep the original and check anything you move.",
+      columns: [
+        "Lucidchart diagram in",
+        "Database / SQL transfer",
+        "What to expect",
+      ],
       rows: [
         {
           app: "Excalidraw",
-          cells: [{ status: "unknown", text: "Only as Mermaid text, not tried" }, { status: "missing", text: "Can’t write SQL" }, "Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Excalidraw. You’d get plain boxes and lines."],
+          cells: [
+            { status: "unknown", text: "Only as Mermaid text, not tried" },
+            { status: "missing", text: "Can’t write SQL" },
+            "Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Excalidraw. You’d get plain boxes and lines.",
+          ],
         },
         {
           app: "Mermaid Live Editor",
-          cells: [{ status: "unknown", text: "Only as Mermaid text, not tried" }, { status: "missing", text: "Draws tables, can’t write SQL" }, "You could paste the same Mermaid text here. You change the diagram by editing the text, and you can’t drag the shapes."],
+          cells: [
+            { status: "unknown", text: "Only as Mermaid text, not tried" },
+            { status: "missing", text: "Draws tables, can’t write SQL" },
+            "You could paste the same Mermaid text here. You change the diagram by editing the text, and you can’t drag the shapes.",
+          ],
         },
         {
           app: "drawDB",
-          cells: [{ status: "unknown", text: "Only as SQL, not tried" }, { status: "partial", text: "Reads SQL files" }, "Lucidchart's SQL export omits relationships, so keep the diagram to reconnect tables. Check for missing views too. In our test, drawDB left out the view in a PostgreSQL file."],
+          cells: [
+            { status: "unknown", text: "Only as SQL, not tried" },
+            { status: "partial", text: "Reads SQL files" },
+            "Lucidchart's SQL export omits relationships, so keep the diagram to reconnect tables. Check for missing views too. In our test, drawDB left out the view in a PostgreSQL file.",
+          ],
         },
       ],
-      caption: "What we say about Lucidchart comes from Lucid’s documentation. We haven’t tried moving a Lucidchart diagram into any of the three.",
+      caption:
+        "What we say about Lucidchart comes from Lucid’s documentation. We haven’t tried moving a Lucidchart diagram into any of the three.",
     },
     body: "**Going back is limited too.** Lucidchart accepts 11 kinds of Mermaid diagram, all on paid plans, and swimlanes aren’t on the list.",
     evidence: {

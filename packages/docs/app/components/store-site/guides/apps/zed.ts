@@ -267,20 +267,30 @@ export const zed: AppGuide = {
     heading: "Does your VS Code setup work in Zed?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Your code needs no changes, so the same folder can stay open in both editors while you decide.",
+      takeaway:
+        "Your code needs no changes, so the same folder can stay open in both editors while you decide.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "VS Code settings (fonts, tabs, autosave, terminal)",
-          cells: [{ status: "partial", text: "Documented import" }, "Zed’s documentation says it can import these settings and use VS Code’s standard shortcuts, and reads the debug setups saved in your project."],
+          cells: [
+            { status: "partial", text: "Documented import" },
+            "Zed’s documentation says it can import these settings and use VS Code’s standard shortcuts, and reads the debug setups saved in your project.",
+          ],
         },
         {
           app: "Extensions and your own shortcuts",
-          cells: [{ status: "missing", text: "Not brought over" }, "Zed has its own catalog, and a custom panel such as a database browser isn’t in its documented extension capabilities. Cursor’s documentation says it brings these over in one click, though not every VS Code extension is in the catalog it uses."],
+          cells: [
+            { status: "missing", text: "Not brought over" },
+            "Zed has its own catalog, and a custom panel such as a database browser isn’t in its documented extension capabilities. Cursor’s documentation says it brings these over in one click, though not every VS Code extension is in the catalog it uses.",
+          ],
         },
         {
           app: "Project code (same folder)",
-          cells: [{ status: "verified", text: "No changes needed" }, "Both editors work directly on your source files, so there’s no project to convert."],
+          cells: [
+            { status: "verified", text: "No changes needed" },
+            "Both editors work directly on your source files, so there’s no project to convert.",
+          ],
         },
       ],
     },

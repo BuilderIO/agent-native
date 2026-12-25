@@ -56,20 +56,30 @@ export const marktext: AppGuide = {
     heading: "Can MarkText open my Typora files?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Try it on copies first, and keep wide tables in source view until you trust a save.",
+      takeaway:
+        "Try it on copies first, and keep wide tables in source view until you trust a save.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Markdown files (shared with Typora)",
-          cells: [{ status: "partial", text: "8 of 18 passed on Linux" }, "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. In our Linux test, 8 of 18 public files passed. Typora itself got 7 of those 18 right."],
+          cells: [
+            { status: "partial", text: "8 of 18 passed on Linux" },
+            "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. In our Linux test, 8 of 18 public files passed. Typora itself got 7 of those 18 right.",
+          ],
         },
         {
           app: "Wide table rows",
-          cells: [{ status: "missing", text: "Extra cells lost on save" }, "In version 0.24.0 on Linux, changing only a title and saving erased the extra cells in rows wider than their headings, and Undo didn’t bring them back."],
+          cells: [
+            { status: "missing", text: "Extra cells lost on save" },
+            "In version 0.24.0 on Linux, changing only a title and saving erased the extra cells in rows wider than their headings, and Undo didn’t bring them back.",
+          ],
         },
         {
           app: "Typora theme",
-          cells: [{ status: "missing", text: "Does not carry over" }, "Your Typora theme stays behind. Pick a MarkText theme instead."],
+          cells: [
+            { status: "missing", text: "Does not carry over" },
+            "Your Typora theme stays behind. Pick a MarkText theme instead.",
+          ],
         },
       ],
     },

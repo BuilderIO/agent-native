@@ -336,19 +336,29 @@ export const lightroomAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your Lightroom library open?",
     table: {
-      takeaway: "Move a finished shoot first, and keep the Lightroom library until the copies match.",
+      takeaway:
+        "Move a finished shoot first, and keep the Lightroom library until the copies match.",
       columns: ["Lightroom catalog / XMP in", "RAW files", "What to expect"],
       rows: [
         {
           app: "darktable",
-          cells: [{ status: "partial", text: "Reads XMP sidecars" }, { status: "verified", text: "20 of 20 opened" }, "It can’t read a Classic catalog. Ratings, color labels, tags and some edits such as exposure and crop come from XMP. The look won’t match Lightroom exactly, and photos can come out darker than the camera preview."],
+          cells: [
+            { status: "partial", text: "Reads XMP sidecars" },
+            { status: "verified", text: "20 of 20 opened" },
+            "It can’t read a Classic catalog. Ratings, color labels, tags and some edits such as exposure and crop come from XMP. The look won’t match Lightroom exactly, and photos can come out darker than the camera preview.",
+          ],
         },
         {
           app: "LightCraft",
-          cells: [{ status: "partial", text: "Desktop imports Classic catalogs" }, { status: "partial", text: "Large files crash the web edition" }, "Smart Collections become ordinary albums. In the 0.23.0 web edition, batches with a 42-megapixel photo crashed in 6 of 8 tries, and single photos of 45 megapixels or more crashed every time. The Mac app opened our Canon RAW photos."],
+          cells: [
+            { status: "partial", text: "Desktop imports Classic catalogs" },
+            { status: "partial", text: "Large files crash the web edition" },
+            "Smart Collections become ordinary albums. In the 0.23.0 web edition, batches with a 42-megapixel photo crashed in 6 of 8 tries, and single photos of 45 megapixels or more crashed every time. The Mac app opened our Canon RAW photos.",
+          ],
         },
       ],
-      caption: "Catalog and XMP reading come from the makers' documentation. The RAW results come from our tests. Some Nikon, Olympus and OM System files open only as previews in LightCraft.",
+      caption:
+        "Catalog and XMP reading come from the makers' documentation. The RAW results come from our tests. Some Nikon, Olympus and OM System files open only as previews in LightCraft.",
     },
     body: "**Export a full-size photo before you move the rest.** Compare its skin tones and bright skies with your finished version. Lightroom presets can look different in LightCraft, even at matching slider values, so check one on a familiar photo.",
     evidence: {

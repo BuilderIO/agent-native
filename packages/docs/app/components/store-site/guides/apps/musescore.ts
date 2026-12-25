@@ -57,20 +57,30 @@ export const musescore: AppGuide = {
     heading: "Can I bring my Sibelius scores with me?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Export MusicXML while you still have access to Sibelius Artist or Ultimate.",
+      takeaway:
+        "Export MusicXML while you still have access to Sibelius Artist or Ultimate.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: ".sib scores",
-          cells: [{ status: "missing", text: "No direct open" }, "MuseScore Studio can’t open a .sib file directly. Export MusicXML from Sibelius Artist or Ultimate; Avid’s reference guide says Sibelius First can open MusicXML but can’t export it."],
+          cells: [
+            { status: "missing", text: "No direct open" },
+            "MuseScore Studio can’t open a .sib file directly. Export MusicXML from Sibelius Artist or Ultimate; Avid’s reference guide says Sibelius First can open MusicXML but can’t export it.",
+          ],
         },
         {
           app: "MusicXML opened in MuseScore Studio",
-          cells: [{ status: "partial", text: "Compare against the printout" }, "Expression marks and page turns need checking: in an imported quartet, “sempre” overlapped “pp”. We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup."],
+          cells: [
+            { status: "partial", text: "Compare against the printout" },
+            "Expression marks and page turns need checking: in an imported quartet, “sempre” overlapped “pp”. We haven’t tested whether Sibelius reopens scores edited in MuseScore Studio, because the trial didn’t activate in our setup.",
+          ],
         },
         {
           app: "New scores written in MuseScore Studio",
-          cells: [{ status: "verified", text: "Parts, PDF and MusicXML included" }, "A full score makes linked parts for each player, with PDF, audio and MusicXML export in the free app."],
+          cells: [
+            { status: "verified", text: "Parts, PDF and MusicXML included" },
+            "A full score makes linked parts for each player, with PDF, audio and MusicXML export in the free app.",
+          ],
         },
       ],
     },

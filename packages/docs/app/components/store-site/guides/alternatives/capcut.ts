@@ -522,27 +522,45 @@ export const capcutAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you bring your CapCut projects with you?",
     table: {
-      takeaway: "Keep the CapCut project, its clips and an SRT export before rebuilding an edit elsewhere.",
+      takeaway:
+        "Keep the CapCut project, its clips and an SRT export before rebuilding an edit elsewhere.",
       columns: ["CapCut project", "Caption file (SRT)", "What to expect"],
       rows: [
         {
           app: "Concat",
-          cells: [{ status: "partial", text: "Opens unencrypted projects" }, { status: "verified", text: "Imports and retimes" }, "Choose Open project and select the project folder itself. A title edit survived reopening in our test. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut."],
+          cells: [
+            { status: "partial", text: "Opens unencrypted projects" },
+            { status: "verified", text: "Imports and retimes" },
+            "Choose Open project and select the project folder itself. A title edit survived reopening in our test. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
+          ],
         },
         {
           app: "Kdenlive",
-          cells: [{ status: "unknown", text: "No documented import" }, { status: "verified", text: "SRT import documented" }, "No documented way to open CapCut projects directly. Kdenlive can export a timeline as OpenTimelineIO for moving edits onward."],
+          cells: [
+            { status: "unknown", text: "No documented import" },
+            { status: "verified", text: "SRT import documented" },
+            "No documented way to open CapCut projects directly. Kdenlive can export a timeline as OpenTimelineIO for moving edits onward.",
+          ],
         },
         {
           app: "Shotcut",
-          cells: [{ status: "unknown", text: "No documented import" }, { status: "verified", text: "SRT supported" }, "No documented way to open CapCut projects directly. Plan to rebuild an unfinished edit from source footage."],
+          cells: [
+            { status: "unknown", text: "No documented import" },
+            { status: "verified", text: "SRT supported" },
+            "No documented way to open CapCut projects directly. Plan to rebuild an unfinished edit from source footage.",
+          ],
         },
         {
           app: "FilmCraft",
-          cells: [{ status: "unknown", text: "No documented import in 0.21.1" }, { status: "verified", text: "Imports and saves SRT" }, "Captions must be supplied: speech recognition is disabled in 0.21.1. Corrections stayed editable after reopening in the Mac app in our test."],
+          cells: [
+            { status: "unknown", text: "No documented import in 0.21.1" },
+            { status: "verified", text: "Imports and saves SRT" },
+            "Captions must be supplied: speech recognition is disabled in 0.21.1. Corrections stayed editable after reopening in the Mac app in our test.",
+          ],
         },
       ],
-      caption: "Our Concat test used an unencrypted project made outside CapCut and never opened there; encrypted projects have not been tried. We tried one MP4 from Concat in CapCut with captions supplied separately, too little to give a grade.",
+      caption:
+        "Our Concat test used an unencrypted project made outside CapCut and never opened there; encrypted projects have not been tried. We tried one MP4 from Concat in CapCut with captions supplied separately, too little to give a grade.",
     },
     body: "**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out.\n\n**Check the license before reusing music from CapCut.** Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with its cuts and media links intact. The titles were empty and the color adjustments were missing, and three transitions became crossfades.",
     evidence: {

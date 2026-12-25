@@ -41,24 +41,37 @@ export const soundcraft: AppGuide = {
     heading: "Can I bring in my Audition sessions?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the Audition session and originals; check timing and length after every move.",
+      takeaway:
+        "Keep the Audition session and originals; check timing and length after every move.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Audition session into SoundCraft",
-          cells: [{ status: "unknown", text: "Transfer untested" }, "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. We haven’t tested that transfer."],
+          cells: [
+            { status: "unknown", text: "Transfer untested" },
+            "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. We haven’t tested that transfer.",
+          ],
         },
         {
           app: "SoundCraft edits out to Audition (WAV)",
-          cells: [{ status: "verified", text: "20 of 20 intact" }, "All 20 short mono WAV recordings we edited in SoundCraft opened in Audition with edits intact. SoundCraft saves 16-bit recordings as 24-bit files, so copies are larger."],
+          cells: [
+            { status: "verified", text: "20 of 20 intact" },
+            "All 20 short mono WAV recordings we edited in SoundCraft opened in Audition with edits intact. SoundCraft saves 16-bit recordings as 24-bit files, so copies are larger.",
+          ],
         },
         {
           app: "Final MP3 out",
-          cells: [{ status: "missing", text: "Can’t save MP3" }, "SoundCraft opens MP3 and saves WAV, AIFF or FLAC. Another app makes the final MP3."],
+          cells: [
+            { status: "missing", text: "Can’t save MP3" },
+            "SoundCraft opens MP3 and saves WAV, AIFF or FLAC. Another app makes the final MP3.",
+          ],
         },
         {
           app: "Long recording, 44.1 kHz source into a 48 kHz session",
-          cells: [{ status: "partial", text: "Last ~22 min cut on the Mac" }, "This was our 115-minute recording. In a 44.1 kHz session it kept its full length, so match the session to the recording."],
+          cells: [
+            { status: "partial", text: "Last ~22 min cut on the Mac" },
+            "This was our 115-minute recording. In a 44.1 kHz session it kept its full length, so match the session to the recording.",
+          ],
         },
       ],
     },

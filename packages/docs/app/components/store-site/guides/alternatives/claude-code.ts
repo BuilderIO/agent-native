@@ -264,19 +264,33 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you bring your project instructions and settings?",
     table: {
-      takeaway: "Carry instructions as AGENTS.md where you can, and let Git be the undo.",
-      columns: ["Project instructions (CLAUDE.md)", "Git project and undo", "What to expect"],
+      takeaway:
+        "Carry instructions as AGENTS.md where you can, and let Git be the undo.",
+      columns: [
+        "Project instructions (CLAUDE.md)",
+        "Git project and undo",
+        "What to expect",
+      ],
       rows: [
         {
           app: "OpenCode",
-          cells: [{ status: "partial", text: "Reads CLAUDE.md when no AGENTS.md" }, { status: "partial", text: "Undo needs a Git project" }, "OpenCode uses AGENTS.md if a folder has both, and its Claude Agent mode skips Claude Code instructions. Undo skips ignored files and new files over 2 MB."],
+          cells: [
+            { status: "partial", text: "Reads CLAUDE.md when no AGENTS.md" },
+            { status: "partial", text: "Undo needs a Git project" },
+            "OpenCode uses AGENTS.md if a folder has both, and its Claude Agent mode skips Claude Code instructions. Undo skips ignored files and new files over 2 MB.",
+          ],
         },
         {
           app: "Codex CLI",
-          cells: [{ status: "partial", text: "Only if you add it in settings" }, { status: "missing", text: "No undo for file edits" }, "Codex CLI reads AGENTS.md. CLAUDE.md can be added as a fallback filename in settings and is then read when AGENTS.md is missing. Pressing Esc twice steps back only in the chat, so Git is the way back for file edits."],
+          cells: [
+            { status: "partial", text: "Only if you add it in settings" },
+            { status: "missing", text: "No undo for file edits" },
+            "Codex CLI reads AGENTS.md. CLAUDE.md can be added as a fallback filename in settings and is then read when AGENTS.md is missing. Pressing Esc twice steps back only in the chat, so Git is the way back for file edits.",
+          ],
         },
       ],
-      caption: "All three work directly on your code, so there’s no project file to convert. Each app has its own way to set up permissions, skills and hooks.",
+      caption:
+        "All three work directly on your code, so there’s no project file to convert. Each app has its own way to set up permissions, skills and hooks.",
     },
     body: "**Check permission rules after moving.** In OpenCode the last matching rule wins. **Overnight jobs differ:** Claude cloud tasks and Codex Cloud sessions run while your computer is off, and OpenCode needs a machine you keep on.",
     evidence: {

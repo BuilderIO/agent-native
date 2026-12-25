@@ -265,20 +265,37 @@ export const solidworksAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can a teammate still edit my SOLIDWORKS part?",
     table: {
-      takeaway: "Keep the SOLIDWORKS originals if anyone may need to edit the sketches or mates.",
-      columns: ["SOLIDWORKS and STEP files in", "Editing after the move", "What to expect"],
+      takeaway:
+        "Keep the SOLIDWORKS originals if anyone may need to edit the sketches or mates.",
+      columns: [
+        "SOLIDWORKS and STEP files in",
+        "Editing after the move",
+        "What to expect",
+      ],
       rows: [
         {
           app: "SOLIDWORKS",
-          cells: [{ status: "verified", text: "Native files" }, { status: "verified", text: "Sketch tree intact" }, "Standard is listed at $2,820 a year in the US."],
+          cells: [
+            { status: "verified", text: "Native files" },
+            { status: "verified", text: "Sketch tree intact" },
+            "Standard is listed at $2,820 a year in the US.",
+          ],
         },
         {
           app: "SolidCraft",
-          cells: [{ status: "partial", text: "STEP shape only" }, { status: "partial", text: "Own timeline, rigid imports" }, "Its file guide lists no native SOLIDWORKS reader. Imported assemblies start rigid until you unlock them and add joints."],
+          cells: [
+            { status: "partial", text: "STEP shape only" },
+            { status: "partial", text: "Own timeline, rigid imports" },
+            "Its file guide lists no native SOLIDWORKS reader. Imported assemblies start rigid until you unlock them and add joints.",
+          ],
         },
         {
           app: "FreeCAD",
-          cells: [{ status: "partial", text: "STEP in, our SLDPRT rejected" }, { status: "partial", text: "17 of 20 files passed" }, "In a scripted test on Linux, 17 of 20 files in several formats passed our geometry checks after we saved and reopened them. Two IGES files imported as faces, not solids."],
+          cells: [
+            { status: "partial", text: "STEP in, our SLDPRT rejected" },
+            { status: "partial", text: "17 of 20 files passed" },
+            "In a scripted test on Linux, 17 of 20 files in several formats passed our geometry checks after we saved and reopened them. Two IGES files imported as faces, not solids.",
+          ],
         },
       ],
     },

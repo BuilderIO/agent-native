@@ -337,19 +337,39 @@ export const midjourneyAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you bring your Midjourney pictures with you?",
     table: {
-      takeaway: "Bring the prompt and settings with the picture, and expect to rebuild the steps in the new tool.",
-      columns: ["Finished Midjourney picture", "Pictures you make in the new app", "What to expect"],
+      takeaway:
+        "Bring the prompt and settings with the picture, and expect to rebuild the steps in the new tool.",
+      columns: [
+        "Finished Midjourney picture",
+        "Pictures you make in the new app",
+        "What to expect",
+      ],
       rows: [
         {
           app: "InvokeAI",
-          cells: [{ status: "partial", text: "Editable as a picture" }, { status: "partial", text: "Settings stored in the file (documentation)" }, "Recall all works on pictures made in InvokeAI, not on Midjourney downloads. A different model can give a different look with the same words."],
+          cells: [
+            { status: "partial", text: "Editable as a picture" },
+            {
+              status: "partial",
+              text: "Settings stored in the file (documentation)",
+            },
+            "Recall all works on pictures made in InvokeAI, not on Midjourney downloads. A different model can give a different look with the same words.",
+          ],
         },
         {
           app: "ComfyUI",
-          cells: [{ status: "partial", text: "Editable as a picture" }, { status: "partial", text: "PNG can carry its recipe (documentation)" }, "Drag a PNG made in ComfyUI back onto the canvas to reopen its steps. You’ll still need the models and add-ons it uses."],
+          cells: [
+            { status: "partial", text: "Editable as a picture" },
+            {
+              status: "partial",
+              text: "PNG can carry its recipe (documentation)",
+            },
+            "Drag a PNG made in ComfyUI back onto the canvas to reopen its steps. You’ll still need the models and add-ons it uses.",
+          ],
         },
       ],
-      caption: "A finished Midjourney picture doesn’t contain a workflow to edit and send back.",
+      caption:
+        "A finished Midjourney picture doesn’t contain a workflow to edit and send back.",
     },
     body: "**Keep the prompt as well as the picture.** If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it.",
     evidence: {

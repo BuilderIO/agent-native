@@ -269,19 +269,29 @@ export const chatgptAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you bring your ChatGPT chats with you?",
     table: {
-      takeaway: "Export your ChatGPT history before you leave, and upload your documents again.",
+      takeaway:
+        "Export your ChatGPT history before you leave, and upload your documents again.",
       columns: ["Documents and files", "Chat history", "What to expect"],
       rows: [
         {
           app: "Open WebUI",
-          cells: [{ status: "partial", text: "Knowledge base in the full version" }, { status: "verified", text: "Import conversations.json" }, "Unzip your ChatGPT export and import conversations.json from it. Save pictures and attachments separately. The Agent-Native version leaves document search out."],
+          cells: [
+            { status: "partial", text: "Knowledge base in the full version" },
+            { status: "verified", text: "Import conversations.json" },
+            "Unzip your ChatGPT export and import conversations.json from it. Save pictures and attachments separately. The Agent-Native version leaves document search out.",
+          ],
         },
         {
           app: "Jan",
-          cells: [{ status: "verified", text: "Upload once per project" }, { status: "unknown", text: "Not confirmed" }, "Every chat in a Jan project can ask about the same files. We haven’t confirmed a way to bring in your ChatGPT chats."],
+          cells: [
+            { status: "verified", text: "Upload once per project" },
+            { status: "unknown", text: "Not confirmed" },
+            "Every chat in a Jan project can ask about the same files. We haven’t confirmed a way to bring in your ChatGPT chats.",
+          ],
         },
       ],
-      caption: "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
+      caption:
+        "These chat tools work with conversations, so there’s no shared project file to edit and send back.",
     },
     body: "**Ask for your export early.** It can take up to 7 days to arrive, and the link lasts 24 hours. ChatGPT Business and Enterprise accounts have no export button.",
     evidence: {

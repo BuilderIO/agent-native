@@ -275,19 +275,33 @@ export const pitchAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Will your Pitch decks open?",
     table: {
-      takeaway: "Export old Pitch decks to PowerPoint for DeckCraft, and keep the originals in Pitch until you have checked them.",
-      columns: ["PowerPoint file (.pptx)", "Pitch deck exported to PowerPoint", "What to expect"],
+      takeaway:
+        "Export old Pitch decks to PowerPoint for DeckCraft, and keep the originals in Pitch until you have checked them.",
+      columns: [
+        "PowerPoint file (.pptx)",
+        "Pitch deck exported to PowerPoint",
+        "What to expect",
+      ],
       rows: [
         {
           app: "DeckCraft",
-          cells: [{ status: "partial", text: "12 of 19 passed" }, { status: "unknown", text: "Not tried" }, "The 12-of-19 count is from DeckCraft’s web edition in our PowerPoint test, not from a Pitch export. We have not tried a deck exported from Pitch."],
+          cells: [
+            { status: "partial", text: "12 of 19 passed" },
+            { status: "unknown", text: "Not tried" },
+            "The 12-of-19 count is from DeckCraft’s web edition in our PowerPoint test, not from a Pitch export. We have not tried a deck exported from Pitch.",
+          ],
         },
         {
           app: "Open Slide",
-          cells: [{ status: "missing", text: "No way found" }, { status: "missing", text: "No importer found" }, "We found no PowerPoint importer in Open Slide, so plan to start those decks again."],
+          cells: [
+            { status: "missing", text: "No way found" },
+            { status: "missing", text: "No importer found" },
+            "We found no PowerPoint importer in Open Slide, so plan to start those decks again.",
+          ],
         },
       ],
-      caption: "Pitch itself imports widescreen PPTX files only, and parts can go missing: our NASA cover lost its telescope picture and its black background turned cream.",
+      caption:
+        "Pitch itself imports widescreen PPTX files only, and parts can go missing: our NASA cover lost its telescope picture and its black background turned cream.",
     },
     body: "**Exporting from Pitch loses work.** Animations are lost and videos you uploaded turn into still pictures, and PowerPoint export needs a paid Pitch plan. Check that your plan includes it before you rely on the move.",
     evidence: {

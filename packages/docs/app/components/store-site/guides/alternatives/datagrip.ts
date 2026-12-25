@@ -325,20 +325,37 @@ export const datagripAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can DBeaver or DbGate open my DataGrip work?",
     table: {
-      takeaway: "Your data stays in your database; what changes is connection handling and which compare features are free.",
-      columns: ["Connections and SQL files", "Schema and data compare", "What to expect"],
+      takeaway:
+        "Your data stays in your database; what changes is connection handling and which compare features are free.",
+      columns: [
+        "Connections and SQL files",
+        "Schema and data compare",
+        "What to expect",
+      ],
       rows: [
         {
           app: "DataGrip",
-          cells: [{ status: "verified", text: "Source" }, { status: "verified", text: "Compare and script" }, "Lists the queries a rename touches before you rename, and writes the script that brings two schemas into line. Subscription for paid work."],
+          cells: [
+            { status: "verified", text: "Source" },
+            { status: "verified", text: "Compare and script" },
+            "Lists the queries a rename touches before you rename, and writes the script that brings two schemas into line. Subscription for paid work.",
+          ],
         },
         {
           app: "DBeaver",
-          cells: [{ status: "verified", text: "Both open" }, { status: "partial", text: "Structure listed free" }, "Import the DataGrip project folder (File, then Import); passwords and SSH keys come separately. Matching script and whole-table data compare need Enterprise or Ultimate."],
+          cells: [
+            { status: "verified", text: "Both open" },
+            { status: "partial", text: "Structure listed free" },
+            "Import the DataGrip project folder (File, then Import); passwords and SSH keys come separately. Matching script and whole-table data compare need Enterprise or Ultimate.",
+          ],
         },
         {
           app: "DbGate",
-          cells: [{ status: "unknown", text: "SQL files open; connections unknown" }, { status: "missing", text: "Compare is Premium" }, "We haven’t checked whether DbGate can import DataGrip connections. Have your server addresses, user names and passwords handy."],
+          cells: [
+            { status: "unknown", text: "SQL files open; connections unknown" },
+            { status: "missing", text: "Compare is Premium" },
+            "We haven’t checked whether DbGate can import DataGrip connections. Have your server addresses, user names and passwords handy.",
+          ],
         },
       ],
     },

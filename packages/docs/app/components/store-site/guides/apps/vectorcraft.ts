@@ -96,20 +96,30 @@ export const vectorcraft: AppGuide = {
     heading: "Will your Illustrator files open in VectorCraft?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the original if you need to adjust brushes or effects later.",
+      takeaway:
+        "Keep the original if you need to adjust brushes or effects later.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Illustrator file (.ai)",
-          cells: [{ status: "partial", text: "Opens many, say its makers" }, "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes."],
+          cells: [
+            { status: "partial", text: "Opens many, say its makers" },
+            "VectorCraft’s makers say it opens .ai files, but some brushes and effects turn into plain shapes.",
+          ],
         },
         {
           app: "VectorCraft file saved back as .ai",
-          cells: [{ status: "partial", text: "Layers/effects may change" }, "VectorCraft’s makers warn that layers and live effects can change when you save as .ai."],
+          cells: [
+            { status: "partial", text: "Layers/effects may change" },
+            "VectorCraft’s makers warn that layers and live effects can change when you save as .ai.",
+          ],
         },
         {
           app: "Exported SVG edited in VectorCraft, reopened in Illustrator",
-          cells: [{ status: "partial", text: "11 of 20 passed in our test" }, "Eight of the 20 drawings failed, and we couldn’t tell for one. Most failures were pink boxes behind text or thin lines inside solid map areas."],
+          cells: [
+            { status: "partial", text: "11 of 20 passed in our test" },
+            "Eight of the 20 drawings failed, and we couldn’t tell for one. Most failures were pink boxes behind text or thin lines inside solid map areas.",
+          ],
         },
       ],
     },

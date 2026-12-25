@@ -304,20 +304,37 @@ export const dropboxAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I move my files to Nextcloud or Syncthing?",
     table: {
-      takeaway: "None of the three replaces a separate backup, so set one up on the same day you move.",
-      columns: ["Online copy and links", "Deleted and earlier versions", "What to expect"],
+      takeaway:
+        "None of the three replaces a separate backup, so set one up on the same day you move.",
+      columns: [
+        "Online copy and links",
+        "Deleted and earlier versions",
+        "What to expect",
+      ],
       rows: [
         {
           app: "Dropbox",
-          cells: [{ status: "verified", text: "Online, link sharing" }, { status: "verified", text: "30 days on Basic" }, "Free Basic space is limited to 2 GB. Deleted files can be restored from the web within the window."],
+          cells: [
+            { status: "verified", text: "Online, link sharing" },
+            { status: "verified", text: "30 days on Basic" },
+            "Free Basic space is limited to 2 GB. Deleted files can be restored from the web within the window.",
+          ],
         },
         {
           app: "Syncthing",
-          cells: [{ status: "missing", text: "No online copy or link" }, { status: "partial", text: "Versioning you turn on" }, "Devices sync only while both are online. A deletion can spread to your other devices, so turn on versioning for that folder on the receiving device to keep a recovery copy."],
+          cells: [
+            { status: "missing", text: "No online copy or link" },
+            { status: "partial", text: "Versioning you turn on" },
+            "Devices sync only while both are online. A deletion can spread to your other devices, so turn on versioning for that folder on the receiving device to keep a recovery copy.",
+          ],
         },
         {
           app: "Nextcloud",
-          cells: [{ status: "verified", text: "On your server" }, { status: "verified", text: "Trash and versions" }, "You run the server at home or pay a hosting company. Public links need no account. Nextcloud’s manual says Android two-way sync can’t yet fully keep a folder matched."],
+          cells: [
+            { status: "verified", text: "On your server" },
+            { status: "verified", text: "Trash and versions" },
+            "You run the server at home or pay a hosting company. Public links need no account. Nextcloud’s manual says Android two-way sync can’t yet fully keep a folder matched.",
+          ],
         },
       ],
     },

@@ -234,17 +234,27 @@ export const typoraAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I open my Typora folder in MarkText or Zettlr?",
     table: {
-      takeaway: "Markdown files move; themes and some table details do not come along unchanged.",
-      caption: "On Linux, 8 of 18 public Markdown files passed in MarkText and 3 of 18 in Zettlr. Typora itself got 7 of them right.",
+      takeaway:
+        "Markdown files move; themes and some table details do not come along unchanged.",
+      caption:
+        "On Linux, 8 of 18 public Markdown files passed in MarkText and 3 of 18 in Zettlr. Typora itself got 7 of them right.",
       columns: ["Markdown folder", "Tables", "What to expect"],
       rows: [
         {
           app: "MarkText",
-          cells: [{ status: "verified", text: "Opens the folder" }, { status: "partial", text: "Extra cells at risk" }, "Choose File, then Open Folder. Typora’s themes will not come along. On Linux, the formatted view hid extra table cells and erased them when we saved. They stayed intact in source view."],
+          cells: [
+            { status: "verified", text: "Opens the folder" },
+            { status: "partial", text: "Extra cells at risk" },
+            "Choose File, then Open Folder. Typora’s themes will not come along. On Linux, the formatted view hid extra table cells and erased them when we saved. They stayed intact in source view.",
+          ],
         },
         {
           app: "Zettlr",
-          cells: [{ status: "verified", text: "Opens the folder" }, { status: "partial", text: "Some tables look like code" }, "On Linux, the text stayed intact when we changed a heading. Try a chapter with pictures and tables before you switch."],
+          cells: [
+            { status: "verified", text: "Opens the folder" },
+            { status: "partial", text: "Some tables look like code" },
+            "On Linux, the text stayed intact when we changed a heading. Try a chapter with pictures and tables before you switch.",
+          ],
         },
       ],
     },

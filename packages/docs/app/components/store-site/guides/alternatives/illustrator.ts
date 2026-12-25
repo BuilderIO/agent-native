@@ -269,18 +269,34 @@ export const illustratorAlternatives: AlternativesGuide = {
     heading: "Will your Illustrator files open?",
     table: {
       takeaway: "Keep the .ai original beside any copy you move.",
-      columns: [".ai files in", "Editable .ai back out", "SVG there and back", "What to expect"],
+      columns: [
+        ".ai files in",
+        "Editable .ai back out",
+        "SVG there and back",
+        "What to expect",
+      ],
       rows: [
         {
           app: "VectorCraft",
-          cells: [{ status: "partial", text: "Opens .ai (makers)" }, { status: "partial", text: "Saves .ai, but not reliably" }, { status: "partial", text: "11 of 20 drawings passed" }, "Some brushes and effects become plain shapes. In the SVG test, eight drawings failed and one was inconclusive."],
+          cells: [
+            { status: "partial", text: "Opens .ai (makers)" },
+            { status: "partial", text: "Saves .ai, but not reliably" },
+            { status: "partial", text: "11 of 20 drawings passed" },
+            "Some brushes and effects become plain shapes. In the SVG test, eight drawings failed and one was inconclusive.",
+          ],
         },
         {
           app: "SVG-Edit",
-          cells: [{ status: "missing", text: "Cannot open .ai" }, { status: "missing", text: "No .ai export" }, { status: "partial", text: "13 of 20 drawings passed" }, "Needs an SVG copy first. Its PDF holds a flat picture, so edges can go soft when enlarged."],
+          cells: [
+            { status: "missing", text: "Cannot open .ai" },
+            { status: "missing", text: "No .ai export" },
+            { status: "partial", text: "13 of 20 drawings passed" },
+            "Needs an SVG copy first. Its PDF holds a flat picture, so edges can go soft when enlarged.",
+          ],
         },
       ],
-      caption: "For the SVG counts, we edited 20 published drawings exported from Illustrator and reopened them there. What we say about .ai files in VectorCraft comes from its makers’ documentation.",
+      caption:
+        "For the SVG counts, we edited 20 published drawings exported from Illustrator and reopened them there. What we say about .ai files in VectorCraft comes from its makers’ documentation.",
     },
     body: "If effects turn into plain shapes, only the original still lets you adjust them. In our SVG test, most of VectorCraft’s failures were pink boxes behind text or thin lines inside solid map areas. \n\n**Turn logo text into outlines before you save an SVG for SVG-Edit.** Keep a copy with live text.",
     evidence: {

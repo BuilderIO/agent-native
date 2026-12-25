@@ -15,19 +15,27 @@ export const miroAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I keep editing a Miro board if I switch?",
     table: {
-      takeaway: "Keep the original in Miro while anything still needs to move; plan to rebuild the live board.",
+      takeaway:
+        "Keep the original in Miro while anything still needs to move; plan to rebuild the live board.",
       columns: ["Miro board", "What to expect"],
       rows: [
         {
           app: "Excalidraw",
-          cells: [{ status: "unknown", text: "Not tested with Miro files" }, "Free Excalidraw keeps one drawing in the browser, so save a file per board. Tools for moving boards over are still on its roadmap."],
+          cells: [
+            { status: "unknown", text: "Not tested with Miro files" },
+            "Free Excalidraw keeps one drawing in the browser, so save a file per board. Tools for moving boards over are still on its roadmap.",
+          ],
         },
         {
           app: "Mermaid Live Editor",
-          cells: [{ status: "missing", text: "Takes text, not boards" }, "You rebuild the steps as text. A link gives each person a separate copy to change alone."],
+          cells: [
+            { status: "missing", text: "Takes text, not boards" },
+            "You rebuild the steps as text. A link gives each person a separate copy to change alone.",
+          ],
         },
       ],
-      caption: "We haven’t tested this with Miro’s own files, because our test account could only join an existing Miro team.",
+      caption:
+        "We haven’t tested this with Miro’s own files, because our test account could only join an existing Miro team.",
     },
     body: "**Save a copy of the finished board for sharing**, then start the live drawing again in the new tool.",
     evidence: {

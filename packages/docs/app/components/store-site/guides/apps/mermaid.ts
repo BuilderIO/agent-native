@@ -63,20 +63,30 @@ export const mermaid: AppGuide = {
     heading: "Can I move diagrams between Mermaid Live Editor and Lucidchart?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the Mermaid text with your project, and send a new link after every change.",
+      takeaway:
+        "Keep the Mermaid text with your project, and send a new link after every change.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Mermaid text into Lucidchart",
-          cells: [{ status: "unknown", text: "Documented, not tested here" }, "Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s supported list. We haven’t tested this, because we don’t have a separate Lucidchart test account."],
+          cells: [
+            { status: "unknown", text: "Documented, not tested here" },
+            "Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s supported list. We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+          ],
         },
         {
           app: "Lucidchart diagrams back to Mermaid",
-          cells: [{ status: "missing", text: "No Mermaid export listed" }, "Lucidchart’s export menu doesn’t list Mermaid. Lucid describes converting diagrams with an AI assistant, but we haven’t verified what survives the move."],
+          cells: [
+            { status: "missing", text: "No Mermaid export listed" },
+            "Lucidchart’s export menu doesn’t list Mermaid. Lucid describes converting diagrams with an AI assistant, but we haven’t verified what survives the move.",
+          ],
         },
         {
           app: "Shared Mermaid link",
-          cells: [{ status: "partial", text: "Snapshot at share time" }, "The editor’s sharing notes say a link holds the diagram as it was when you shared it."],
+          cells: [
+            { status: "partial", text: "Snapshot at share time" },
+            "The editor’s sharing notes say a link holds the diagram as it was when you shared it.",
+          ],
         },
       ],
     },

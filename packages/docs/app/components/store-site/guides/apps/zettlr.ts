@@ -62,20 +62,30 @@ export const zettlr: AppGuide = {
     heading: "Can Zettlr open my Typora files?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Read the finished document before you send it, especially anywhere a linked note’s name belongs in a sentence.",
+      takeaway:
+        "Read the finished document before you send it, especially anywhere a linked note’s name belongs in a sentence.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Typora Markdown folder",
-          cells: [{ status: "partial", text: "3 of 18 passed on Linux" }, "Both use ordinary Markdown files, so there’s nothing to convert, and Typora can still open them. In our Linux test, 3 of 18 public files passed in Zettlr. Typora itself got 7 of those 18 right. Your Typora theme stays behind."],
+          cells: [
+            { status: "partial", text: "3 of 18 passed on Linux" },
+            "Both use ordinary Markdown files, so there’s nothing to convert, and Typora can still open them. In our Linux test, 3 of 18 public files passed in Zettlr. Typora itself got 7 of those 18 right. Your Typora theme stays behind.",
+          ],
         },
         {
           app: "HTML <img> picture sizing in a file",
-          cells: [{ status: "partial", text: "Shown as code on Linux" }, "Zettlr’s guide says such code doesn’t work in a Word document or a PDF. Rewrite it as an ordinary Markdown picture and keep all pictures where they are beside your text."],
+          cells: [
+            { status: "partial", text: "Shown as code on Linux" },
+            "Zettlr’s guide says such code doesn’t work in a Word document or a PDF. Rewrite it as an ordinary Markdown picture and keep all pictures where they are beside your text.",
+          ],
         },
         {
           app: "Linked notes ([[note name]]) exported to Word/PDF",
-          cells: [{ status: "missing", text: "Defaults remove links and names" }, "Zettlr’s code shows that its default settings remove links written as [[note name]] completely when you export."],
+          cells: [
+            { status: "missing", text: "Defaults remove links and names" },
+            "Zettlr’s code shows that its default settings remove links written as [[note name]] completely when you export.",
+          ],
         },
       ],
     },

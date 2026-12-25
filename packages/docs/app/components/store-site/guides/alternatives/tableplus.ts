@@ -306,16 +306,25 @@ export const tableplusAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can I bring my TablePlus connections and queries?",
     table: {
-      takeaway: "Plan to set up your connections again. Your data stays in the database.",
+      takeaway:
+        "Plan to set up your connections again. Your data stays in the database.",
       columns: ["Saved connections", "Saved queries", "What to expect"],
       rows: [
         {
           app: "DBeaver Community",
-          cells: [{ status: "missing", text: "No TablePlus import listed" }, { status: "unknown", text: "Not checked here" }, "Set connections up again, or import the details from a CSV."],
+          cells: [
+            { status: "missing", text: "No TablePlus import listed" },
+            { status: "unknown", text: "Not checked here" },
+            "Set connections up again, or import the details from a CSV.",
+          ],
         },
         {
           app: "DbGate Community",
-          cells: [{ status: "unknown", text: "Not checked here" }, { status: "unknown", text: "Not checked here" }, "We didn’t check whether DbGate can bring over either one, so allow time to set them up again."],
+          cells: [
+            { status: "unknown", text: "Not checked here" },
+            { status: "unknown", text: "Not checked here" },
+            "We didn’t check whether DbGate can bring over either one, so allow time to set them up again.",
+          ],
         },
       ],
       caption: "DBeaver’s import guide does not list TablePlus.",

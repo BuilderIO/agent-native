@@ -74,24 +74,37 @@ export const syncthing: AppGuide = {
     heading: "Moving a folder from Dropbox",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Copy one folder out of Dropbox and try Syncthing for a week before cancelling anything.",
+      takeaway:
+        "Copy one folder out of Dropbox and try Syncthing for a week before cancelling anything.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Dropbox folder onto your own devices",
-          cells: [{ status: "partial", text: "Copy it out first" }, "Copy the folder outside Dropbox, then share that copy between two computers with Syncthing."],
+          cells: [
+            { status: "partial", text: "Copy it out first" },
+            "Copy the folder outside Dropbox, then share that copy between two computers with Syncthing.",
+          ],
         },
         {
           app: "Folder shared by two copies of Syncthing on one Mac",
-          cells: [{ status: "verified", text: "Edits and a deletion came across" }, "Two caption edits and a deleted JPEG on Studio all reached Laptop. We didn’t test two separate computers. Both would need to be online at the same time."],
+          cells: [
+            { status: "verified", text: "Edits and a deletion came across" },
+            "Two caption edits and a deleted JPEG on Studio all reached Laptop. We didn’t test two separate computers. Both would need to be online at the same time.",
+          ],
         },
         {
           app: "Draft added to a receive-only folder",
-          cells: [{ status: "verified", text: "Stayed off the other copy" }, "A receive-only folder doesn’t send its own changes back. Eleven seconds after we added a draft on Laptop, it was absent from Studio."],
+          cells: [
+            { status: "verified", text: "Stayed off the other copy" },
+            "A receive-only folder doesn’t send its own changes back. Eleven seconds after we added a draft on Laptop, it was absent from Studio.",
+          ],
         },
         {
           app: "Recovery of a deleted file",
-          cells: [{ status: "partial", text: "Versioning must be on first" }, "Turn on versioning for each folder on the receiving device before you need it. A deletion on that device does not go into its own version history."],
+          cells: [
+            { status: "partial", text: "Versioning must be on first" },
+            "Turn on versioning for each folder on the receiving device before you need it. A deletion on that device does not go into its own version history.",
+          ],
         },
       ],
     },

@@ -297,16 +297,29 @@ export const arcAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Can you bring your Arc tabs and setup?",
     table: {
-      takeaway: "Save Arc’s list of links before switching, and check sign-ins before removing Arc.",
-      columns: ["Spaces and pinned tabs", "Passwords and saved links", "What to expect"],
+      takeaway:
+        "Save Arc’s list of links before switching, and check sign-ins before removing Arc.",
+      columns: [
+        "Spaces and pinned tabs",
+        "Passwords and saved links",
+        "What to expect",
+      ],
       rows: [
         {
           app: "Zen",
-          cells: [{ status: "unknown", text: "Described by Zen, not tried" }, { status: "unknown", text: "In its import code, not tried" }, "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. Unpinned tabs are skipped, and Arc’s list of links covers them."],
+          cells: [
+            { status: "unknown", text: "Described by Zen, not tried" },
+            { status: "unknown", text: "In its import code, not tried" },
+            "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. Unpinned tabs are skipped, and Arc’s list of links covers them.",
+          ],
         },
         {
           app: "Brave",
-          cells: [{ status: "missing", text: "Spaces aren’t imported" }, { status: "unknown", text: "Not confirmed" }, "Open the pages you need from Arc’s list of links and put them into tab groups yourself. The list leaves passwords out. You can install your Chrome extensions again from the same store."],
+          cells: [
+            { status: "missing", text: "Spaces aren’t imported" },
+            { status: "unknown", text: "Not confirmed" },
+            "Open the pages you need from Arc’s list of links and put them into tab groups yourself. The list leaves passwords out. You can install your Chrome extensions again from the same store.",
+          ],
         },
       ],
     },
