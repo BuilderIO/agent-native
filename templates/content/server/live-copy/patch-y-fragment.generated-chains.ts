@@ -212,7 +212,7 @@ export type GeneratedRunOutcome = {
   failed: boolean;
   splitDouble: number;
   splitCut: number;
-  sql: string;
+  savedText: string;
 };
 
 export type GeneratedSuiteMode = "patch" | "main";
@@ -287,10 +287,10 @@ function letterCounts(text: string): Map<string, number> {
 
 function hasMissingLetters(
   expectedWords: readonly string[],
-  sql: string,
+  savedText: string,
 ): string | null {
   const want = letterCounts(expectedWords.join(" "));
-  const have = letterCounts(sql);
+  const have = letterCounts(savedText);
   for (const [ch, needed] of want) {
     const actual = have.get(ch) ?? 0;
     if (actual < needed) {
@@ -438,7 +438,7 @@ export async function runGeneratedLiveCopyChains(
     const closed = Array.from({ length: tabCount }, () => false);
     const sim: {
       state: Uint8Array;
-      sql: string;
+      savedText: string;
       liveCopyEnabled: boolean;
       agentN: number;
       structuralDone: boolean;
@@ -446,7 +446,7 @@ export async function runGeneratedLiveCopyChains(
       restoredSnapshot: string | null;
     } = {
       state: initialState,
-      sql: initialText,
+      savedText: initialText,
       liveCopyEnabled: true,
       agentN: 0,
       structuralDone: false,
@@ -610,11 +610,11 @@ export async function runGeneratedLiveCopyChains(
         }
         if (applied.kind === "changed" && applied.state && applied.text) {
           sim.state = applied.state;
-          sim.sql = applied.text;
-          history.push(sim.sql);
+          sim.savedText = applied.text;
+          history.push(sim.savedText);
         }
       } else {
-        sim.sql = docMarkdown(doc);
+        sim.savedText = docMarkdown(doc);
       }
       for (let peer = 0; peer < tabCount; peer += 1) {
         if (peer === t || itemAt(closed, peer)) continue;
@@ -644,8 +644,8 @@ export async function runGeneratedLiveCopyChains(
         ? (itemAt(
             history,
             Math.max(0, history.length - 1 - Math.floor(r() * 3)),
-          ) ?? sim.sql)
-        : sim.sql;
+          ) ?? sim.savedText)
+        : sim.savedText;
       sim.agentN += 1;
       const m = `AGENT${sim.agentN}`;
       const twoPlaces = r() < 0.65;
@@ -680,8 +680,8 @@ export async function runGeneratedLiveCopyChains(
       }
       if (res.kind === "changed" && res.state && res.text && res.update) {
         sim.state = res.state;
-        sim.sql = res.text;
-        history.push(sim.sql);
+        sim.savedText = res.text;
+        history.push(sim.savedText);
         agentWant.push(...want);
         stats.agentApplied += 1;
         for (let t = 0; t < tabCount; t += 1) {
@@ -692,7 +692,7 @@ export async function runGeneratedLiveCopyChains(
 
     const structuralEdit = async () => {
       if (!sim.liveCopyEnabled || sim.structuralDone) return;
-      const blocks = sim.sql.split("\n");
+      const blocks = sim.savedText.split("\n");
       const b0 = itemAt(blocks, 0);
       const p1 = itemAt(blocks, 1);
       if (blocks.length < 3 || b0 === undefined || p1 === undefined) return;
@@ -756,12 +756,12 @@ export async function runGeneratedLiveCopyChains(
       const candidate = nextBlocks.join("\n");
       const res = await runServerEdit(sim.state, "replace-body", {
         content: candidate,
-        expected: sim.sql,
+        expected: sim.savedText,
       });
       if (res.kind === "changed" && res.state && res.text && res.update) {
         sim.state = res.state;
-        sim.sql = res.text;
-        history.push(sim.sql);
+        sim.savedText = res.text;
+        history.push(sim.savedText);
         if (kind === 1 && deletedBlock.length > 0) {
           // Kind 1 intentionally removes blocks[2] (P2), so any prior agent
           // markers written into that removed block are no longer expected.
@@ -789,8 +789,8 @@ export async function runGeneratedLiveCopyChains(
       });
       if (res.kind === "changed" && res.state && res.text && res.update) {
         sim.state = res.state;
-        sim.sql = res.text;
-        history.push(sim.sql);
+        sim.savedText = res.text;
+        history.push(sim.savedText);
         appendWant.push(marker);
         stats.appendsApplied += 1;
         for (let t = 0; t < tabCount; t += 1) {
@@ -811,12 +811,12 @@ export async function runGeneratedLiveCopyChains(
       if (target === undefined) return;
       const res = await runServerEdit(sim.state, "replace-body", {
         content: target,
-        expected: sim.sql,
+        expected: sim.savedText,
       });
       if (res.kind === "changed" && res.state && res.text && res.update) {
         sim.state = res.state;
-        sim.sql = res.text;
-        history.push(sim.sql);
+        sim.savedText = res.text;
+        history.push(sim.savedText);
         sim.restoredSnapshot = target;
         stats.restoresApplied += 1;
         for (let t = 0; t < tabCount; t += 1) {
@@ -875,9 +875,9 @@ export async function runGeneratedLiveCopyChains(
       const docI = itemAt(docs, i);
       if (docI !== undefined) openTexts.push(docMarkdown(docI));
     }
-    const refText = itemAt(openTexts, 0) ?? sim.sql;
+    const refText = itemAt(openTexts, 0) ?? sim.savedText;
     const tabsDiffer = openTexts.some((t) => t !== refText);
-    const savedDiffers = sim.liveCopyEnabled && refText !== sim.sql;
+    const savedDiffers = sim.liveCopyEnabled && refText !== sim.savedText;
 
     const runState = { failed: false, splitDouble: 0, splitCut: 0 };
 
@@ -894,7 +894,7 @@ export async function runGeneratedLiveCopyChains(
         restored: sim.restoredSnapshot !== null,
         didSplit: sim.didSplit,
         structuralDone: sim.structuralDone,
-        sql: sim.sql,
+        savedText: sim.savedText,
         openTexts,
       };
       stats.firstFailure ??= sample;
@@ -910,7 +910,7 @@ export async function runGeneratedLiveCopyChains(
     // where zero letters are missing.
     const sqlWithoutExtra = typedExtra.reduce(
       (acc, tok) => acc.split(` ${tok}`).join("").split(tok).join(""),
-      sim.sql,
+      sim.savedText,
     );
 
     if (tabsDiffer) {
@@ -918,7 +918,7 @@ export async function runGeneratedLiveCopyChains(
     } else if (savedDiffers) {
       fail("saved_ne_live_tabs");
     } else if (sim.restoredSnapshot === null && sim.liveCopyEnabled) {
-      const cnt = (w: string) => sim.sql.split(w).length - 1;
+      const cnt = (w: string) => sim.savedText.split(w).length - 1;
       // Count EVERY word of the run without stopping at the first failure so
       // patch and main are compared on identical full-run counts.
       const expectedPresentWords: string[] = [];
@@ -957,7 +957,7 @@ export async function runGeneratedLiveCopyChains(
       if (sim.didSplit && !shouldCloseLastTab) {
         const missingLetter = hasMissingLetters(
           [...expectedPresentWords, ...typedExtra, ...agentWant, ...appendWant],
-          sim.sql,
+          sim.savedText,
         );
         if (missingLetter !== null) {
           fail(`split_letter_missing:${missingLetter}`);
@@ -981,8 +981,8 @@ export async function runGeneratedLiveCopyChains(
               ];
           if (
             c === 0 &&
-            isSubsequence(w, sim.sql) &&
-            hasMissingLetters(requiredWords, sim.sql) === null
+            isSubsequence(w, sim.savedText) &&
+            hasMissingLetters(requiredWords, sim.savedText) === null
           ) {
             stats.agentTagInterleave += 1;
           } else {
@@ -997,7 +997,7 @@ export async function runGeneratedLiveCopyChains(
       failed: runState.failed,
       splitDouble: runState.splitDouble,
       splitCut: runState.splitCut,
-      sql: sim.sql,
+      savedText: sim.savedText,
     });
 
     for (const d of docs) d.destroy();
@@ -1050,8 +1050,8 @@ function comparePairedSplitOutcomes(
           mainSplitDouble: m.splitDouble,
           patchFailed: p.failed,
           mainFailed: m.failed,
-          patchSql: p.sql,
-          mainSql: m.sql,
+          patchSql: p.savedText,
+          mainSql: m.savedText,
         });
       }
     } else if (m.splitDouble > 0) splitDouble.mainOnlyRuns += 1;

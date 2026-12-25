@@ -291,7 +291,71 @@ describe("patchYFragment and live-copy granular edits", () => {
     expect(res.patchMd).not.toContain("oldB");
   });
 
-  it("keeps a concurrent word deletion in the changed block across structural agent edits (never worse than main)", () => {
+  it.each([
+    {
+      seed: 1000010,
+      before: "BLK2 alpha2 beta2 gamma2 delta2",
+      after: ["BLK2 alpha2", "beta2 gamma2 delta2"],
+    },
+    {
+      seed: 4001326,
+      before: "BLK0 alpha0 beta0 gamma0 delta0",
+      after: [
+        "BLK0 alpha0",
+        "BLK2 ED1_2 beta2 gamma2 ED2_2",
+        "beta0 gamma0 delta0",
+      ],
+    },
+  ])(
+    "preserves deletion in the first split paragraph, seed $seed",
+    ({ before, after }) => {
+      const { patch } = comparePatchVsMain({
+        initial: before,
+        target: after.join("\n\n"),
+        peerEdit: (doc) => spliceParagraph(doc, 0, 5, 11, ""),
+      });
+      expect(patch).toEqual([before.slice(0, 5), ...after.slice(1)]);
+    },
+  );
+
+  it("keeps the first of three pieces live between other matches", () => {
+    const { patch } = comparePatchVsMain({
+      initial: "Intro\nOne two three four five six\nOutro",
+      target: "Intro\nOne\ntwo three\nfour five six\nOutro",
+      peerEdit: (doc) => spliceParagraph(doc, 1, 0, 0, "New "),
+    });
+    expect(patch).toEqual([
+      "Intro",
+      "New One",
+      "two three",
+      "four five six",
+      "Outro",
+    ]);
+  });
+
+  it("does not treat overlapping words in replacement paragraphs as a split", () => {
+    const { patch } = comparePatchVsMain({
+      initial: "blue river flows north",
+      target: "blue river\nriver flows north",
+      peerEdit: (doc) => spliceParagraph(doc, 0, 22, 22, " today"),
+    });
+    expect(patch).toEqual(["blue river", "river flows north today"]);
+  });
+
+  it("documents that a concurrent deletion in the copied tail can return after a split", () => {
+    const { main, patch } = comparePatchVsMain({
+      initial: "## Heading\nBLK1 alpha1 beta1 gamma1 delta1",
+      target: "BLK1 alpha1\nbeta1 gamma1 delta1",
+      peerEdit: (doc) => {
+        const end = paragraphText(doc, 1).length;
+        return spliceParagraph(doc, 1, end - 6, end, "");
+      },
+    });
+    expect(main).toEqual(["BLK1 alpha1", "beta1 gamma1 "]);
+    expect(patch).toEqual(["BLK1 alpha1", "beta1 gamma1 delta1"]);
+  });
+
+  it("keeps a concurrent word deletion through edits to neighbouring blocks", () => {
     const deleteKeepWord = (peer: Y.Doc) => {
       const p1 = paragraphText(peer, 1);
       const at = p1.indexOf("removeMe ");
@@ -772,6 +836,80 @@ describe("patchYFragment and live-copy granular edits", () => {
       expect(result.standard).toBe(true);
       expect(updates).toHaveLength(1);
       expect(docMarkdown(doc)).toBe("standard First\nSecond");
+    } finally {
+      doc.destroy();
+    }
+  });
+
+  it.each(["granular", "standard"] as const)(
+    "publishes only the other plan when %s returns result differs",
+    (rejected) => {
+      const doc = new Y.Doc();
+      try {
+        const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
+        const root = schema.nodeFromJSON(nfmToDoc("First\nSecond"));
+        updateYFragment(doc, frag, root, initProseMirrorDoc(frag, schema).meta);
+        const plans: string[] = [];
+        const updates: Uint8Array[] = [];
+        doc.on("update", (update: Uint8Array) => updates.push(update));
+        const result = applyLiveEditPlan(doc, (scratch, plan) => {
+          plans.push(plan);
+          must(leafTextNodes(scratch)[0], "first paragraph").insert(
+            0,
+            plan + " ",
+          );
+          // Force the comparison only when the first plan succeeded.
+          if (rejected === "standard" && plan === "granular")
+            scratch.getXmlFragment(LIVE_BODY_FIELD).delete(1, 1);
+          return plan === rejected ? "result differs" : undefined;
+        });
+        expect(plans).toEqual(["granular", "standard"]);
+        expect(result).toEqual({ standard: rejected === "granular" });
+        expect(updates).toHaveLength(1);
+        expect(docMarkdown(doc)).toBe(
+          rejected === "granular" ? "standard First\nSecond" : "granular First",
+        );
+      } finally {
+        doc.destroy();
+      }
+    },
+  );
+
+  it("discards both partial edits when both plans are refused", () => {
+    const doc = new Y.Doc();
+    try {
+      const result = applyLiveEditPlan(doc, (scratch, plan) => {
+        scratch
+          .getXmlFragment(LIVE_BODY_FIELD)
+          .insert(0, [new Y.XmlText(plan)]);
+        return plan + " refused";
+      });
+      expect(result.stopped).toBe("granular refused");
+      expect(doc.getXmlFragment(LIVE_BODY_FIELD).length).toBe(0);
+    } finally {
+      doc.destroy();
+    }
+  });
+
+  it("uses the whole standard plan when a gap exceeds the word comparison budget", () => {
+    const doc = new Y.Doc();
+    try {
+      const rows = Array.from(
+        { length: 200 },
+        (_, index) => `row${index} one two three four five six`,
+      );
+      const frag = doc.getXmlFragment(LIVE_BODY_FIELD);
+      const root = schema.nodeFromJSON(nfmToDoc(rows.join("\n")));
+      updateYFragment(doc, frag, root, initProseMirrorDoc(frag, schema).meta);
+      const target = rows
+        .map((row) => row.replace("two", "changed"))
+        .join("\n");
+      const updates: Uint8Array[] = [];
+      doc.on("update", (update: Uint8Array) => updates.push(update));
+      const result = patchYFragment(doc, schema.nodeFromJSON(nfmToDoc(target)));
+      expect(result.standard).toBe(true);
+      expect(updates).toHaveLength(1);
+      expect(docMarkdown(doc)).toBe(target);
     } finally {
       doc.destroy();
     }

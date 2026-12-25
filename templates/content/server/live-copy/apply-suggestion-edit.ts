@@ -586,6 +586,11 @@ export function applySuggestionEdit(
       }
       return changed ? undefined : "unchanged";
     },
+    // Only a mapping failure can depend on the choice of writer.
+    (stop) =>
+      stop !== "unchanged" &&
+      stop.reason === "suggestion_unmappable" &&
+      input.steps.length > 0,
   );
   if (stopped !== "unchanged") return stopped;
 }

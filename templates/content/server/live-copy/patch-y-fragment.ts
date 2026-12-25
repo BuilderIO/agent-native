@@ -30,6 +30,10 @@ type TextOp = { insert: string; attrs: Attrs };
 
 const MAX_GRANULAR_TEXT_CHARS = 10_000;
 const MAX_ALIGN_CELLS = 40_000;
+// Each cell looks up every distinct word of its live block. Limit the
+// product before scoring, even for a gap that fits in the alignment table.
+const MAX_WORD_LOOKUPS = 250_000;
+class AlignmentLimit extends Error {}
 
 let totalOversizedTextFallbacks = 0;
 
@@ -309,22 +313,26 @@ function sameKind(a: unknown, b: unknown): boolean {
   );
 }
 
-function textSimilarity(a: string, b: string): number {
+function indexText(text: string) {
+  const counts = new Map<string, number>();
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  for (const w of words) counts.set(w, (counts.get(w) ?? 0) + 1);
+  return { text, counts, words, length: words.length };
+}
+
+function textSimilarity(
+  left: ReturnType<typeof indexText>,
+  right: ReturnType<typeof indexText>,
+): number {
+  const a = left.text;
+  const b = right.text;
   if (a === b) return a.length > 0 ? 1 : 0;
   if (!a || !b) return 0;
-  const wordsA = a.trim().split(/\s+/).filter(Boolean);
-  const wordsB = b.trim().split(/\s+/).filter(Boolean);
-  const counts = new Map<string, number>();
-  for (const w of wordsA) counts.set(w, (counts.get(w) ?? 0) + 1);
   let shared = 0;
-  for (const w of wordsB) {
-    const n = counts.get(w) ?? 0;
-    if (n > 0) {
-      shared += 1;
-      counts.set(w, n - 1);
-    }
+  for (const [word, count] of left.counts) {
+    shared += Math.min(count, right.counts.get(word) ?? 0);
   }
-  if (shared > 0) return (2 * shared) / (wordsA.length + wordsB.length);
+  if (shared > 0) return (2 * shared) / (left.length + right.length);
   let pre = 0;
   const lim = Math.min(a.length, b.length);
   while (pre < lim && a[pre] === b[pre]) pre += 1;
@@ -338,8 +346,8 @@ function textSimilarity(a: string, b: string): number {
 /**
  * Monotonic maximum-similarity alignment for a changed gap, followed by
  * in-order pairing of leftover same-kind siblings between anchored pairs.
- * Above `MAX_ALIGN_CELLS` (`rows * cols > 40_000`), skips similarity pairing
- * so unrelated blocks are never paired blindly.
+ * An over-budget gap abandons the entire scratch plan, including any
+ * sibling edits already made, so the standard writer can start cleanly.
  */
 function alignGapIndices(
   liveKids: readonly unknown[],
@@ -351,13 +359,19 @@ function alignGapIndices(
 ): Array<[number, number]> {
   const m = lEnd - lStart;
   const n = tEnd - tStart;
-  if (m === 0 || n === 0 || m * n > MAX_ALIGN_CELLS) return [];
+  if (m === 0 || n === 0) return [];
+  if (m * n > MAX_ALIGN_CELLS) throw new AlignmentLimit();
 
   const liveTexts = Array.from({ length: m }, (_, i) =>
-    plainText(itemAt(liveKids, lStart + i)),
+    indexText(plainText(itemAt(liveKids, lStart + i))),
   );
+  const lookups = liveTexts.reduce(
+    (sum, block) => sum + block.counts.size * n,
+    0,
+  );
+  if (lookups > MAX_WORD_LOOKUPS) throw new AlignmentLimit();
   const targetTexts = Array.from({ length: n }, (_, j) =>
-    plainText(itemAt(targetKids, tStart + j)),
+    indexText(plainText(itemAt(targetKids, tStart + j))),
   );
 
   const dp = new Float64Array((m + 1) * (n + 1));
@@ -411,6 +425,46 @@ function alignGapIndices(
     }
   }
 
+  // Keep the first piece of a split live, even across an insertion. Only
+  // consider paragraphs between neighbouring matches. Ambiguous fragments
+  // leave the original similarity match alone.
+  nextMatch: for (const [k, anchor] of anchors.entries()) {
+    const [li, tj] = anchor;
+    const node = itemAt(liveKids, li);
+    if (!(node instanceof Y.XmlElement) || node.nodeName !== "paragraph")
+      continue;
+    const start = (itemAt(anchors, k - 1)?.[1] ?? tStart - 1) + 1;
+    const end = itemAt(anchors, k + 1)?.[1] ?? tEnd;
+    const source = itemAt(liveTexts, li - lStart);
+    if (!source || start === tj || source.counts.size !== source.length)
+      continue;
+    let first = tj;
+    let lastWord = -1;
+    let includesMatch = false;
+    for (let j = start; j < end; j++) {
+      const target = itemAt(targetKids, j);
+      const part = itemAt(targetTexts, j - tStart);
+      if (
+        !(target instanceof Y.XmlElement) ||
+        target.nodeName !== "paragraph" ||
+        !part
+      )
+        continue;
+      let shared = 0;
+      for (const [position, word] of source.words.entries()) {
+        if (!part.counts.has(word)) continue;
+        if (position <= lastWord) continue nextMatch;
+        shared++;
+        lastWord = position;
+      }
+      if (shared === 0) continue;
+      if (shared * 2 < part.length) continue nextMatch;
+      first = Math.min(first, j);
+      if (j === tj) includesMatch = true;
+    }
+    if (includesMatch) anchor[1] = first;
+  }
+
   // Pair leftover same-kind siblings between anchored pairs in order so a fully
   // rewritten block is edited in place rather than deleted and re-inserted.
   const pairs: Array<[number, number]> = [];
@@ -446,7 +500,7 @@ function patchAlignedChildren(
   if (liveKids.length === 1 && targetKids.length === 0) {
     const only = itemAt(liveKids, 0);
     if (only instanceof Y.XmlText) {
-      // Match y-prosemirror#108: empty the Y.XmlText in place rather than
+      // Match y-prosemirror issue 108: empty the Y.XmlText in place rather than
       // deleting the node so concurrent typing into the emptied block survives.
       if (only.length > 0) only.delete(0, only.length);
       return;
@@ -662,6 +716,7 @@ export type LiveEditPlan = "granular" | "standard";
 export function applyLiveEditPlan<T>(
   doc: Y.Doc,
   run: (scratch: Y.Doc, plan: LiveEditPlan) => T | undefined,
+  retryable: (stop: T) => boolean = () => true,
 ): { standard: boolean; stopped?: T } {
   const state = Y.encodeStateAsUpdate(doc);
   const granular = new Y.Doc();
@@ -669,27 +724,40 @@ export function applyLiveEditPlan<T>(
   try {
     Y.applyUpdate(granular, state);
     const original = textLeaves(granular);
-    const stopped = run(granular, "granular");
-    if (stopped !== undefined) return { standard: false, stopped };
+    let stopped: T | undefined;
+    let exceeded = false;
+    try {
+      stopped = run(granular, "granular");
+    } catch (error) {
+      if (!(error instanceof AlignmentLimit)) throw error;
+      exceeded = true;
+    }
+    if (stopped !== undefined && !retryable(stopped))
+      return { standard: false, stopped };
     const remaining = new Set(textLeaves(granular));
+    const needsStandard = exceeded || stopped !== undefined;
     let selected = granular;
-    if (original.some((leaf) => !remaining.has(leaf))) {
+    if (needsStandard || original.some((leaf) => !remaining.has(leaf))) {
       standard = new Y.Doc();
       Y.applyUpdate(standard, state);
       // Both traversals precede the edit, so positions identify the same leaves.
       const before = textLeaves(standard);
       const failure = run(standard, "standard");
-      if (failure !== undefined) return { standard: true, stopped: failure };
+      if (failure !== undefined && needsStandard)
+        return { standard: true, stopped: stopped ?? failure };
       const kept = new Set(textLeaves(standard));
+      // A rejected scratch result must never displace a valid one.
       if (
-        original.some((leaf, index) => {
-          const counterpart = itemAt(before, index);
-          return (
-            !remaining.has(leaf) &&
-            counterpart !== undefined &&
-            kept.has(counterpart)
-          );
-        })
+        failure === undefined &&
+        (needsStandard ||
+          original.some((leaf, index) => {
+            const counterpart = itemAt(before, index);
+            return (
+              !remaining.has(leaf) &&
+              counterpart !== undefined &&
+              kept.has(counterpart)
+            );
+          }))
       )
         selected = standard;
     }

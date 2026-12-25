@@ -161,6 +161,12 @@ test.describe(
     test(
       "trash then restore keeps body, revision, comments, suggestions, block IDs and sibling order, and the open tab shows it",
       knownLossOnArm({
+        on: {
+          lane: "unowned",
+          outcome: "SF-03",
+          reason:
+            "The open tab can show “Failed to save sidebar state. This location is unavailable.” while trashing and restoring a page whose content, comments and suggestions return intact.",
+        },
         off: {
           lane: "unowned",
           outcome: "SF-03",

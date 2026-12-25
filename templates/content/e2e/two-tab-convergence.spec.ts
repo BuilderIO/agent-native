@@ -962,13 +962,23 @@ test.describe(
         const noticesBeforeRefresh = s.tabs.record(a).recovery.length;
         recoveries.hold();
         await a.reload({ waitUntil: "domcontentloaded" });
-        let reopenedWith: "recovery" | "discarded" | null = null;
-        while (!reopenedWith) {
-          if (recoveries.queued) reopenedWith = "recovery";
-          else if (!(await getPreviewDraft(s.reader, s.id)))
-            reopenedWith = "discarded";
-          else await delay(200);
-        }
+        const reopening: { result?: "recovery" | "discarded" } = {};
+        await expect
+          .poll(
+            async () => {
+              if (recoveries.queued) reopening.result = "recovery";
+              else if (!(await getPreviewDraft(s.reader, s.id)))
+                reopening.result = "discarded";
+              return reopening.result;
+            },
+            {
+              message: "the reopened tab never settled its draft",
+              timeout: 60_000,
+              intervals: [200],
+            },
+          )
+          .toBeDefined();
+        const reopenedWith = reopening.result;
         s.notes.reopenedWith = reopenedWith;
         if (reopenedWith === "recovery") {
           // The page moves on without a word changing while the reopened tab
