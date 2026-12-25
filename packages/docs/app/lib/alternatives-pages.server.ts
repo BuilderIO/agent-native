@@ -215,7 +215,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       sampleFindings.boards,
       "",
       link(
-        "Diagram navigation tests",
+        "Navigating diagrams",
         evidence("fieldwork/boards") + "#diagram-navigation",
       ),
       "",
@@ -267,7 +267,7 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
       link("Readable text", evidence("editors/readable")),
       link("Methodology for visible edits", evidence("editors/m2")),
       link("Methodology for saves", evidence("editors/save")),
-      link("Large-file trials", evidence("editors/edit")),
+      link("Large-file results", evidence("editors/edit")),
     );
   } else return [];
   return [
@@ -875,7 +875,7 @@ export function buildAlternativesPages(
                       "",
                       "Three 32-bit files and one artboard with a different crop couldn’t be compared.",
                       link(
-                        "Results in both Mac apps",
+                        "How the two Mac apps compare",
                         evidence("psd-import/mac-apps"),
                       ),
                     ]
@@ -1023,7 +1023,7 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(verdict ? ["## Would we switch?", "", verdict, ""] : []),
+          ...(verdict ? ["## Should you switch?", "", verdict, ""] : []),
           ...(faq?.length
             ? [
                 "## Frequently asked questions",

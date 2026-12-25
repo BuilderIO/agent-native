@@ -13,7 +13,7 @@ import { creditText, PictureCredit } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
 import { pictureSizes, StoreVideo } from "./store-video";
 
-export const publisherScreenshot = "Publisher image"; // i18n-ignore: English comparison articles only.
+export const publisherScreenshot = "Image from the publisher"; // i18n-ignore: English comparison articles only.
 
 /**
  * True only while the measured box, plus the 64px header, 54px section bar

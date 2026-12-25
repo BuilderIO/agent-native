@@ -51,9 +51,9 @@ const section =
 const heading = "m-0 text-2xl font-medium tracking-tight";
 const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
-  compare: "Compare more ",
-  alternatives: " alternatives side by side",
-  verdict: "Would we switch?", // i18n-ignore: English review routes only.
+  compare: "Compare other ",
+  alternatives: " alternatives",
+  verdict: "Should you switch?", // i18n-ignore: English review routes only.
 };
 
 // Reviews don't link to the app page, which credits every clip. These show

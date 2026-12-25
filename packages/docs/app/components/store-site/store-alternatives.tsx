@@ -2035,7 +2035,7 @@ function guideIllustration(
 const article = {
   desktop: "Other desktop suites to consider",
   suiteScope:
-    "We checked one edit with the GenOffice command line and 20 unedited saves with LibreOffice’s command-line tool. The ONLYOFFICE example comes from its documentation. These separate checks don’t count toward the grades above.",
+    "The GenOffice example covers one edit from the command line. LibreOffice’s command-line tool saved 20 files without edits. The ONLYOFFICE example comes from its documentation. None of these examples affects the grades above.",
   samples: "Sample files",
   source: publisherScreenshot,
   more: "Learn more about ",
@@ -2044,6 +2044,6 @@ const article = {
   sourceCode: "Source code", // i18n-ignore: English editorial edition.
   related: "Related links",
   moreTasks: "More tasks",
-  verdict: "Would we switch?",
+  verdict: "Should you switch?",
   editorMods: "Show mods by editor",
 };

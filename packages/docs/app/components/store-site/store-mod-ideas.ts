@@ -119,11 +119,11 @@ const ideas: Partial<Record<string, string>> = {
   zen: "a sidebar group for tabs you opened from the same page",
 };
 
-/** What mods can do for one app, on its review and on its guide. */
+/** How to change one app, on its review and on its guide. Empty until a mod is out. */
 export function modIntro(appId: string, name: string) {
-  if (!offersMods(appId)) return `Mods change how ${name} looks and works.`;
+  if (!offersMods(appId)) return "";
   const idea = ideas[appId] ? ", such as " + ideas[appId] : "";
   return modTarget(appId)
-    ? `**${name} is infinitely customizable.** Describe any change in the Agent-Native desktop app${idea}, and it edits ${name}’s code for you. You can also start with a ready-made mod.`
-    : `**You can change how ${name} looks and works.** Describe what you want in the Agent-Native desktop app${idea}, or start with a ready-made mod.`;
+    ? `In the Agent-Native desktop app, you can ask AI for changes to ${name}${idea}. To use an existing mod, choose one below and select Get mod. Both need an AI account connected to the app.`
+    : "Choose a mod below and select Get mod in the Agent-Native desktop app. You’ll need an AI account connected to the app.";
 }

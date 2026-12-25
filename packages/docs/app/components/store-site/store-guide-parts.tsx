@@ -31,7 +31,7 @@ const copy = {
   credits: "Credits",
   license: "License",
   feedback:
-    "The grade needs at least 40 firsthand reports. The bar shows the reports we counted. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
+    "A grade needs at least 40 firsthand reports. The bar shows how those reports break down. Bug trackers, support forums and reviews of phone apps outside this comparison don’t count.",
 };
 
 const section =
@@ -43,14 +43,14 @@ const sectionLabels = {
   matrix: "Features",
   "file-compatibility": "Compatibility",
   performance: "Performance",
-  workflows: "Workflows",
+  workflows: "What’s it like to use?",
   prices: "Price",
   reports: "User feedback",
   development: "Development",
   customization: "Customization",
   "editor-mods": "Mods",
   mods: "Mods",
-  recommendation: "Would we switch?",
+  recommendation: "Should you switch?",
   questions: "FAQs",
   scoring: "How we grade",
 };

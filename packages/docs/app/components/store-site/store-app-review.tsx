@@ -15,7 +15,7 @@ const copy = {
   questions: "FAQs",
   more: " more user report highlight",
   like: "What people like",
-  dislike: "What bothers them",
+  dislike: "What people dislike",
   sources: ["Source: ", "Sources: "],
 };
 const heading = "m-0 text-base font-medium";

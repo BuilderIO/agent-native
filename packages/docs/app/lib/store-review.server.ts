@@ -42,7 +42,6 @@ import { withoutQuickTasks } from "../components/store-site/store-fieldwork";
 import { psdNote } from "../components/store-site/store-file-fidelity";
 import type { guideScore as scoreGuide } from "../components/store-site/store-file-results";
 import { modIntro } from "../components/store-site/store-mod-ideas";
-import { modsForApp } from "../components/store-site/store-mods-data";
 import {
   labels,
   evidenceUrl,
@@ -352,10 +351,10 @@ export function buildReviewPages(
             ).join("\n"),
           ]
         : []),
-      ...(modsForApp(review.id).length
+      ...(modIntro(review.id, review.name)
         ? ["## Mods", modIntro(review.id, review.name)]
         : []),
-      "## Would we switch?",
+      "## Should you switch?",
       review.takeaway,
       "## Frequently asked questions",
       ...(questionsFor(review.id) ?? []).flatMap(

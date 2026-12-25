@@ -615,7 +615,8 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     // oracle-change: A single feature matrix replaces the duplicated prose table.
     expect(content).toContain("Feature comparison");
     // oracle-change: The verdict is now a question, also named in the page navigation.
-    const verdict = content.lastIndexOf("Would we switch?");
+    // oracle-change: The page lead reworded this text.
+    const verdict = content.lastIndexOf("Should you switch?");
     expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
     // oracle-change: The guide cites Miro’s pricing page for plan limits.
     expect(content).toContain("https://miro.com/pricing/");
@@ -960,7 +961,7 @@ it("gives every English comparison a table and sourced questions that start clos
     // oracle-change: A workflow’s pictures are in the section of the app they show, never in one of their own.
     expect(html).not.toMatch(/id="workflows"|>Workflows</);
     const markdown = pages.find((entry) => entry.path === path)?.markdown;
-    expect(markdown).not.toContain("## Workflows");
+    expect(markdown).not.toContain("## What’s it like to use?");
     const { placed } = studyPictures(slug, [
       ...(group?.apps ?? []),
       ...(alternativesGuide(slug)?.outside ?? []),

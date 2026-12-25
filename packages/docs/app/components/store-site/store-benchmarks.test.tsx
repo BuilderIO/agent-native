@@ -251,7 +251,8 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   );
   // oracle-change: The details say how many people’s reports we counted, not the share that are positive.
   expect(page).toContain(
-    "We’ve counted 20 people’s reports. A grade needs 40.",
+    // oracle-change: The page lead reworded this text.
+    "20 firsthand reports so far. A grade needs 40.",
   );
 });
 
@@ -559,7 +560,8 @@ it("shows the Omega Nebula study and keeps the complete source data accessible",
   ).toBeNull();
   // oracle-change: The files were saved again from PhotoCraft's Mac app.
   expect(view.container.textContent).toContain(
-    "All 26 files we saved in PhotoCraft reopened in Photoshop",
+    // oracle-change: The page lead reworded this text.
+    "All 26 files saved in PhotoCraft reopened in Photoshop",
   );
   // oracle-change: The full Photoshop study owns the PSD sample captions.
   expect(

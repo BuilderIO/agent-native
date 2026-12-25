@@ -69,7 +69,8 @@ it.each(["vs-code", "miro"])(
     const row = view.getByText(first.note ?? first.name).closest("tr");
     ok(row);
     expect(row.hidden).toBe(true);
-    fireEvent.click(view.getByText("See the full report"));
+    // oracle-change: The page lead reworded this text.
+    fireEvent.click(view.getByText("See all features"));
     expect(row.hidden).toBe(false);
     fireEvent.click(view.getByText("Show summary"));
     expect(row.hidden).toBe(true);
@@ -119,7 +120,8 @@ it.each(["figma", "photoshop"])(
   "opens every %s note and collapses one without losing the others",
   (slug) => {
     const view = render(<FeatureReport slug={slug} />);
-    fireEvent.click(view.getByText("See the full report"));
+    // oracle-change: The page lead reworded this text.
+    fireEvent.click(view.getByText("See all features"));
     const buttons = view.container.querySelectorAll(
       "tbody th button[aria-expanded=true]",
     );
@@ -911,7 +913,8 @@ it("accounts for all comparable PSDs without showing the synthetic fixtures", as
   expect(view.container.querySelectorAll("details tbody tr")).toHaveLength(26);
   // oracle-change: The panel links only to the Mac app results. The CSV also holds an older web test.
   expect(
-    view.getByText("Results in both Mac apps").getAttribute("href"),
+    // oracle-change: The page lead reworded this text.
+    view.getByText("How the two Mac apps compare").getAttribute("href"),
   ).toMatch(/\/psd-import\/mac-apps\/README\.md$/);
   expect(
     view.container.querySelector('a[href$="/psd/results.csv"]'),

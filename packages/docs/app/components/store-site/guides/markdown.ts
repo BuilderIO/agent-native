@@ -158,7 +158,9 @@ export const clipMarkdown = ({ alt, caption, src }: StudyClip) =>
 
 /** The studies, under the heading the page gives them. */
 export const studiesMarkdown = (studies: (Study | StoryStudy)[]) =>
-  studies.length ? ["## Workflows", ...studies.map(studyMarkdown)] : [];
+  studies.length
+    ? ["## What’s it like to use?", ...studies.map(studyMarkdown)]
+    : [];
 
 export function studyMarkdown(study: Study | StoryStudy) {
   if (study.kind === "story")
