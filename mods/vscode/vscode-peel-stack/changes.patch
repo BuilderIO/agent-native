@@ -50,10 +50,10 @@ index a5c2ceb4cc6c3f62ec1a20a81bebde7ca5d2a9b8..a51d071a604f86fab7c55ea2fbb2a027
  	const onRepository = () => commands.executeCommand('setContext', 'gitOpenRepositoryCount', `${model.repositories.length}`);
 diff --git a/extensions/git/src/peelEdits.ts b/extensions/git/src/peelEdits.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..80351e1f353c7ddafb21656ed055b96d9aafae8b
+index 0000000000000000000000000000000000000000..bedebd642874c9189f589d9b5993111afc332f62
 --- /dev/null
 +++ b/extensions/git/src/peelEdits.ts
-@@ -0,0 +1,114 @@
+@@ -0,0 +1,122 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -63,6 +63,7 @@ index 0000000000000000000000000000000000000000..80351e1f353c7ddafb21656ed055b96d
 +import { createHash } from 'crypto';
 +import { promises as fs } from 'fs';
 +import { dirname, join } from 'path';
++import { l10n } from 'vscode';
 +import type { StackLayer } from './peelHistory';
 +
 +// A layer can have the same commits in several stacks. Only share its model
@@ -109,13 +110,20 @@ index 0000000000000000000000000000000000000000..80351e1f353c7ddafb21656ed055b96d
 +		// A file-backed SQLite transaction owns an OS lock across compare and
 +		// rename. A paused process retains it and a dead one releases it.
 +		const { DatabaseSync } = await import('node:sqlite');
-+		const guard = new DatabaseSync(join(dir, '.writes.sqlite'));
++		const database = join(dir, '.writes.sqlite');
++		let guard: InstanceType<typeof DatabaseSync> | undefined;
 +		try {
 +			try {
++				guard = new DatabaseSync(database);
 +				guard.exec('BEGIN IMMEDIATE');
 +			} catch (error) {
 +				if (error.code === 'ERR_SQLITE_ERROR' && error.errcode === 5 /* SQLITE_BUSY */) {
 +					return 'busy';
++				}
++				// Extended SQLite errors carry the primary result in the low byte.
++				const code = error.code === 'ERR_SQLITE_ERROR' ? error.errcode & 0xff : undefined;
++				if (code === 11 /* SQLITE_CORRUPT */ || code === 26 /* SQLITE_NOTADB */) {
++					throw new Error(l10n.t('The review save database is damaged. Use Save As to keep your text, close all editor windows, then delete only this file:\n{0}\nYour saved review copies are separate.', database));
 +				}
 +				throw error;
 +			}
@@ -150,7 +158,7 @@ index 0000000000000000000000000000000000000000..80351e1f353c7ddafb21656ed055b96d
 +			}
 +			return 'saved';
 +		} finally {
-+			guard.close();
++			guard?.close();
 +		}
 +	});
 +	writes = pending.then(() => undefined, () => undefined);
@@ -1094,10 +1102,10 @@ index 0000000000000000000000000000000000000000..a35c896f6523c946572270aec048357b
 +}
 diff --git a/extensions/git/src/test/peelEdits.test.ts b/extensions/git/src/test/peelEdits.test.ts
 new file mode 100644
-index 0000000000000000000000000000000000000000..57c4447624e4250fa01e03b1d089aef5919b2531
+index 0000000000000000000000000000000000000000..b275c7b662b5b601881cf09692e361da37c31ee1
 --- /dev/null
 +++ b/extensions/git/src/test/peelEdits.test.ts
-@@ -0,0 +1,64 @@
+@@ -0,0 +1,85 @@
 +/*---------------------------------------------------------------------------------------------
 + *  Copyright (c) Microsoft Corporation. All rights reserved.
 + *  Licensed under the MIT License. See License.txt in the project root for license information.
@@ -1148,6 +1156,27 @@ index 0000000000000000000000000000000000000000..57c4447624e4250fa01e03b1d089aef5
 +			assert.strictEqual(await storeEdit(path, draft, undefined, async () => true), 'saved');
 +			assert.strictEqual(await fs.readFile(path, 'utf8'), 'mine');
 +			assert.strictEqual(await fs.readFile(path + '.lock', 'utf8'), 'old draft');
++		} finally {
++			await fs.rm(dir, { recursive: true, force: true });
++		}
++	});
++
++	test('a damaged save database gives recovery steps without changing either file', async () => {
++		const dir = await fs.mkdtemp(join(tmpdir(), 'peel-'));
++		try {
++			const path = join(dir, 'copy');
++			const database = join(dir, '.writes.sqlite');
++			const saved = Buffer.from('saved review');
++			const damaged = Buffer.alloc(4096, 0x41);
++			await fs.writeFile(path, saved);
++			await fs.writeFile(database, damaged);
++			await assert.rejects(storeEdit(path, Buffer.from('unsaved draft'), { version: version(saved), missing: false }), (error: Error) => {
++				assert.ok(error.message.includes(database));
++				assert.match(error.message, /Save As.*close all editor windows.*delete only.*saved review copies.*separate/is);
++				return true;
++			});
++			assert.deepStrictEqual(await fs.readFile(path), saved);
++			assert.deepStrictEqual(await fs.readFile(database), damaged);
 +		} finally {
 +			await fs.rm(dir, { recursive: true, force: true });
 +		}
