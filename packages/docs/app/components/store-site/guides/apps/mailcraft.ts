@@ -42,7 +42,7 @@ export const mailcraft: AppGuide = {
   ],
   originalLead: "/store-preview/interfaces/notesui-outlook.webp",
   headline: "Does MailCraft feel like Outlook?",
-  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** In their desktop picture, you can read a message while keeping the rest of the inbox in sight.",
+  body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement before you connect an account.",
   result:
     "MailCraft is free. MailCraft for Business adds paid deployment, support and features for organizations. You keep your address and your mail provider, so any charges for your mailbox continue.",
   snag: "The Agent-Native version opens a sample mailbox. To use your own account, download the desktop app from MailCraft.",
@@ -133,7 +133,7 @@ export const mailcraft: AppGuide = {
     {
       name: "MailCraft",
       love: "**Shared calendars worked.** One person tried an Exchange Online test account and could use both their own calendar and shared calendars.",
-      miss: "**Getting an account connected.** One person’s employer blocked third-party apps in Microsoft 365. Another couldn’t set up their POP3 accounts.",
+      miss: "**Getting an account connected.** One person’s employer blocked third-party apps in Microsoft 365. Another couldn’t set up their POP3 accounts. These GitHub reports aren’t included in the count above.",
       quotes: [
         {
           text: "I have hooked up a test account to it and it actually seems to work, in a similar manner to Thunderbird's recent MSGraph based implementation, but with full calendar and shared calendar support in Exchange online",

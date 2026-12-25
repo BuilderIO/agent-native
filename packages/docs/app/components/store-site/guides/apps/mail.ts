@@ -40,7 +40,7 @@ export const mail: AppGuide = {
   originalLead:
     "/store-preview/guides/gmail-alternatives/gmail-compose-by-google.webp",
   headline: "What does Agent-Native Mail look like?",
-  body: "**The standard inbox shows one line per conversation.** The optional Priority Inbox mod in the picture is designed to group messages by importance. If you’d prefer to read a message alongside the list, Gmail already has that option.",
+  body: "**The standard inbox shows one line per conversation.** The optional Priority Inbox mod is designed to group messages by importance. If you’d prefer to read a message alongside the list, Gmail already has that option.",
   result:
     "Connecting your Google account gives the app access to your mail. If it belongs to an employer or school, check whether they allow outside apps to read it.",
   snag: "Agent-Native Mail is still in alpha. Keep Gmail on your phone and check there first if a message seems to be missing.",

@@ -265,7 +265,7 @@ export const deckcraft: AppGuide = {
     {
       name: "DeckCraft",
       love: "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
-      miss: "One presenter’s notes window also appeared on the shared screen. That report comes from DeckCraft’s issue tracker.",
+      miss: "One presenter’s notes window also appeared on the shared screen. That report comes from DeckCraft’s issue tracker. This GitHub report isn’t included in the count above.",
       quotes: [
         {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",
