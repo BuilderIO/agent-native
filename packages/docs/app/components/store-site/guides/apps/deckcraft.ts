@@ -5,7 +5,7 @@ export const deckcraft: AppGuide = {
   id: "deckcraft",
   name: "DeckCraft",
   path: "/apps/reviews/deckcraft/",
-  title: "DeckCraft review: can it replace PowerPoint in 2027?",
+  title: "DeckCraft review: Can it replace PowerPoint in 2027?",
   description:
     "DeckCraft is a free, open-source editor for talks you write yourself, with tabs, thumbnails and speaker notes where PowerPoint puts them. Video in a talk and complex animations need rehearsal, and the web edition can’t use fonts installed on your computer.",
   edition:

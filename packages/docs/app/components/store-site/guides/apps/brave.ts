@@ -6,7 +6,7 @@ export const brave: AppGuide = {
   id: "brave",
   name: "Brave",
   path: "/apps/reviews/brave/",
-  title: "Brave review 2027: Chrome without the ads?",
+  title: "Brave Browser review 2027: Is it worth switching from Chrome?",
   description:
     "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices.",
   intro:
