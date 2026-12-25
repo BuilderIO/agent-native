@@ -187,7 +187,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
     check(!repo || !dir, "Choose --repo <clone> or --dir <parent>, not both.");
-    if (!v.plan) requireCargo(command);
+    if (!v.plan) requireCargo(command, repo ?? dir);
     const { data, origin: catalogOrigin, reason } = await catalog(file);
     if (reason)
       console.error(
@@ -219,7 +219,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "install") {
     count(1);
-    if (!first.includes("/")) requireCargo(first);
+    if (!first.includes("/")) requireCargo(first, dir);
     return install(
       first,
       first.includes("/") || nativeApps.some((a) => a.id === first)
@@ -602,7 +602,7 @@ async function launchMod(
       repo: target.repo,
       mod: summary(mod),
       installed: !!receipt,
-      warning: cargoWarning(id, current?.root),
+      warning: cargoWarning(id, current?.root ?? dir),
       root: current?.root,
       custom,
       next,

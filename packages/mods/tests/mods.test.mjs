@@ -3819,7 +3819,18 @@ chmod +x target/release/${id}
 printf '{"reason":"compiler-artifact","target":{"name":"${id}","kind":["bin"]},"executable":"%s"}\\n' "$PWD/target/release/${id}"
 `,
     );
-    assert.match(call(args, 1).error, /failed to build/);
+    const caller = join(home, "other-project");
+    mkdirSync(caller);
+    writeFileSync(
+      rustc,
+      `#!/bin/sh
+if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1.95.0; fi
+`,
+    );
+    assert.equal(call([...args, "--plan"], 0, caller).warning, undefined);
+    assert.equal(call([...args, "--dir", caller, "--plan"]).warning, first);
+    assert.equal(call([...args, "--repo", caller], 1).error, first);
+    assert.match(call(args, 1, caller).error, /failed to build/);
     const registry = join(home, ".agent-native/mods/apps");
     const records = readdirSync(registry);
     assert.equal(records.length, 1);

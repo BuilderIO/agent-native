@@ -201,7 +201,7 @@ export async function install(
     !installed(id, dir, false),
     "Already installed. Use open " + id + " or specify a different --dir.",
   );
-  if (cargoCommands(remote.repo)) requireCargo(id);
+  if (cargoCommands(remote.repo)) requireCargo(id, dir);
   const parent = appHome(dir);
   assertCliPath(parent);
   mkdirSync(parent, { recursive: true });
@@ -272,8 +272,9 @@ function cargoMessage(id: string) {
   );
 }
 
-export function cargoWarning(id: string, cwd = process.cwd()) {
+export function cargoWarning(id: string, directory?: string) {
   if (!cargoCommands("storytold/" + id)) return;
+  const cwd = directory && existsSync(directory) ? directory : homedir();
   const probe = (tool: string) =>
     spawnSync(tool, ["--version"], {
       cwd,
