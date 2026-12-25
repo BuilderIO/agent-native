@@ -107,7 +107,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "Read them from left to right. The first box opens a photo of a butterfly. The second, called Upscale Image, sets the new size, and the third shows the result. **Change the width or height in the middle box, then press Run to make the picture again.**",
+            "Each box does one step and passes its result to the next: load a picture, resize it, show the result. **Change the width or height in the resize step and run the workflow again to remake the picture at the new size.**",
           ],
         },
         {
