@@ -135,7 +135,7 @@ export const vectorcraft: AppGuide = {
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [
     [
-      "Illustrator sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "We assign Illustrator an A for its own format without a separate compatibility test.",
     ],
     [
       "We tried Image Trace and Expand in the web edition of VectorCraft 0.25.3. In an SVG, we moved one point with Direct Selection and the adjoining curve moved with it. In Separations Preview, we could view just the cyan ink in shades of gray. We didn’t print the drawing. Our information about .ai support comes from the makers’ documentation. We haven’t tested gradient mesh or several artboards in one file.",
@@ -151,7 +151,7 @@ export const vectorcraft: AppGuide = {
       kind: "images",
       id: "trace-a-photo",
       heading: "Can you edit a photo as separate shapes?",
-      body: "We chose 16 Colors in Image Trace. The orange on the butterfly turned brown and fine details looked speckled. Our photo was 2,000 pixels wide, above the 1,500 pixels the app recommends. **Expand split the trace into shapes.** We used the white arrow to select one patch on the wing and change its color.",
+      body: "With 16 Colors in Image Trace, the orange on a butterfly turned brown and fine details looked speckled. The photo was 2,000 pixels wide, above the 1,500 pixels the app recommends. **Expand split the trace into shapes.** We used the white arrow to select one patch on the wing and change its color.",
       images: [
         {
           label: "After Image Trace",

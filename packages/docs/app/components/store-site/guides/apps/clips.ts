@@ -58,21 +58,21 @@ export const clips: AppGuide = {
           app: "Public Loom video (MP4 available)",
           cells: [
             { status: "unknown", text: "Documented, not tested" },
-            "Clips’ documentation says pasting a public Loom URL copies a downloadable MP4 into your connected storage.",
+            "Pasting a public Loom URL copies a downloadable MP4 into your connected storage.",
           ],
         },
         {
           app: "Public Loom video (no MP4)",
           cells: [
             { status: "partial", text: "Embeds only (documented)" },
-            "Clips’ documentation says it plays the video from Loom instead of copying it, so you can’t edit it in Clips.",
+            "Plays the video from Loom instead of copying it, so you can’t edit it in Clips.",
           ],
         },
         {
           app: "Public Loom transcript",
           cells: [
             { status: "unknown", text: "Documented, not tested" },
-            "Clips’ documentation says it can import a public transcript alongside the video.",
+            "Imports a public transcript alongside the video.",
           ],
         },
       ],

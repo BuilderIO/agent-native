@@ -7,21 +7,21 @@ export const opencode: AppGuide = {
   path: "/apps/reviews/opencode/",
   title: "OpenCode review 2027: Can it replace Claude Code?",
   description:
-    "Choose OpenCode to switch between providers or run a model locally. Keep Claude Code if you want Anthropic to run scheduled jobs while your computer is off.",
+    "OpenCode runs hosted or local models inside a free coding agent for terminal and desktop, trading Anthropic’s hosted cloud schedules for provider choice.",
   intro:
-    "OpenCode lets you change model providers without changing coding tools. How much of your Claude Code setup can you keep?",
+    "OpenCode lets you swap hosted and local model providers in one coding tool while reusing parts of an existing Claude Code setup.",
   verdict: {
     intro:
       "You can try OpenCode on the same project you use in Claude Code. **You can switch model providers without switching tools**, but you’ll need to check which instructions and permissions carry over.",
     good: [
-      "**You can use different models for different jobs.** OpenCode’s docs say each helper can use its own model. Anthropic supports Claude models in Claude Code, even though a gateway can connect it to others.",
-      "**You can start without paying.** OpenCode offers free models. Its provider guide also explains how to sign in with a ChatGPT Plus or Pro plan you already have.",
-      "**You can run a model on your own computer.** One developer reports using OpenCode with Ollama. Another says a local model stopped halfway through jobs, so try yours on a change you can check by hand.",
+      "**You can assign different models to different jobs.** Each helper can run its own model, whereas Claude Code centers on Claude models unless routed through a gateway.",
+      "**You can start without paying.** Free models are included, and you can also connect an existing ChatGPT Plus or Pro plan.",
+      "**You can run a model locally.** Developers use OpenCode with Ollama, though one noted a local model stalled mid-task, so verify local runs on a reviewable change first.",
     ],
     bad: [
-      "**Your permission rules need another look.** OpenCode’s guide says the last matching rule wins. Set separate rules for file edits and commands if you want to approve both.",
-      "**A small server can struggle.** One user says their server stopped responding when OpenCode started. Another switched tools after seeing high processor use.",
-      "**Overnight jobs take more setup.** OpenCode’s server can run them on another computer you keep on. Anthropic offers to run Claude Code’s cloud jobs for you.",
+      "**Permission rules work differently.** In OpenCode, the last matching rule wins, so set separate rules for file edits and shell commands if you want to approve both.",
+      "**Small servers can struggle.** Users report high CPU use and a tiny server locking up on launch.",
+      "**Overnight jobs take more setup.** Scheduled runs require leaving OpenCode’s server running on a machine you manage, whereas Anthropic hosts Claude Code’s cloud jobs.",
     ],
   },
   edition:
@@ -29,7 +29,7 @@ export const opencode: AppGuide = {
   choice:
     "A free, open-source Claude Code alternative with a choice of model providers",
   reason:
-    "OpenCode’s provider guide covers both hosted and local models. **You can try a free model on a public project before paying for one.**",
+    "Supports both hosted and local models, and **you can test free models on a public project before paying**.",
   window: {
     src: "/store-preview/guides/claude-code/opencode-session.webp",
     width: 3200,
@@ -79,7 +79,7 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**You can use a local model for one job and a hosted model for the next.** OpenCode’s provider guide covers both options.",
+            "**You can mix local and hosted models across jobs**, depending on privacy and budget.",
           ],
         },
         {
@@ -157,7 +157,7 @@ export const opencode: AppGuide = {
         },
         {
           text: [
-            "**Check where each job will edit files.** Both desktop guides describe how to give a job its own copy. Anthropic says its terminal view usually makes a separate copy for each new background job in a Git project.",
+            "**Check where each job will edit files.** Both desktop apps support isolated project copies, and Claude Code’s terminal view typically creates a separate copy for new background jobs in a Git repository.",
           ],
         },
       ],
@@ -352,7 +352,7 @@ export const opencode: AppGuide = {
     ],
     [
       "Can I use my Claude plan in OpenCode?",
-      "**Yes.** OpenCode’s guide says to install Claude Code and sign in first, then connect Claude Agent in OpenCode. It runs Claude Code but skips your Claude Code settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
+      "**Yes, through Claude Agent mode** after signing in to Claude Code. It runs Claude Code underneath but skips your Claude Code settings, CLAUDE.md, hooks, skills, memory and MCP servers.",
       "Claude Agent in OpenCode",
       "https://opencode.ai/docs/claude-agent/",
     ],
@@ -370,7 +370,7 @@ export const opencode: AppGuide = {
     ],
     [
       "Can I run a job overnight with my laptop closed?",
-      "**Yes, if another computer stays on.** OpenCode’s guide explains how to run its server there. Give it access to your project, then ask the agent to schedule the job. You can manage it with /automation.",
+      "**Yes, if another computer stays on.** Run OpenCode’s standalone server there with access to your project, and manage recurring tasks with /automation.",
       "OpenCode’s standalone server",
       "https://opencode.ai/docs/cli/web/",
     ],

@@ -103,7 +103,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "AFFiNE combines documents and a whiteboard. Use a page for the details and the board to sketch how they fit together.",
+          "AFFiNE pairs documents with a whiteboard: pages hold the details, and boards sketch how they fit together.",
         good: [
           "**AFFiNE runs on Windows, Linux and Android.** It also has Mac and iPhone apps.",
           "**A quick note can grow into a plan.** A line about a kitchen remodel can gain a table of quotes, then spread out on the board for drawing the room.",
@@ -198,7 +198,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Apple Notes into Memos?",
-            a: "Memos’ import page asks for a ZIP file exported by Memos, and we found no way there to bring in a note from Apple Notes.",
+            a: "Memos’ import page asks for a ZIP file exported by Memos, with no route in for a note from Apple Notes in the checked documentation.",
             sources: [
               [
                 "Memos documentation",

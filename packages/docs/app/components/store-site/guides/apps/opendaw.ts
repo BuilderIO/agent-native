@@ -8,7 +8,7 @@ export const opendaw: AppGuide = {
   title:
     "openDAW review: Can a free browser studio replace Ableton Live in 2027?",
   description:
-    "openDAW suits beat makers who want a free browser studio. Keep Ableton Live if you build a vocal from several takes or depend on VST plug-ins.",
+    "openDAW is a free browser music studio with built-in instruments and clip launching, without VST plug-in support or multi-take vocal comping.",
   edition: "Agent-Native version · openDAW Studio, build 8984bf5",
   choice: "A free music studio that opens in your browser",
   reason:
@@ -18,24 +18,24 @@ export const opendaw: AppGuide = {
     intro:
       "openDAW is a free browser-based music studio with built-in instruments and clip launching across Mac, Windows and Linux. Unlike Ableton Live, it can’t load VST plug-ins, and **the Agent-Native edition blocks microphone and MIDI keyboard input** while keeping its own copy of your projects.",
     good: [
-      "**The instruments are free.** Start with a drum pattern and add a bass line using the sounds that come with openDAW.",
-      "**The same studio runs on Linux.** If your class uses a mix of Linux, Mac and Windows computers, everyone can work in the browser. On the openDAW website, you can export a bundle to take a project with you.",
-      "**The tempo can change with the song.** Use tempo automation to slow down the last few bars.",
+      "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses.",
+      "**Runs across Mac, Windows and Linux in the browser.** Everyone can use the same studio regardless of OS, and the website exports portable project bundles (.odb).",
+      "**Supports tempo automation.** Arrangements can shift tempo over time rather than staying locked to one BPM.",
     ],
     bad: [
-      "**Your plug-ins won’t come along.** openDAW can’t load VSTs. It runs WebCLAP plug-ins, which are made for browsers, so look for a replacement before you move a song that leans on one synth.",
-      "**The Agent-Native version can’t record a microphone or a MIDI keyboard.** Use the openDAW website when you want to sing or play something in.",
-      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Its Mac app can’t save a project bundle (.odb) until we fix saving.",
+      "**Your VST plug-ins won’t load.** openDAW runs browser WebCLAP plug-ins instead, so songs built around VST synths need audio bounces or replacements.",
+      "**The Agent-Native version blocks hardware input.** Microphone and MIDI keyboard recording work only on the openDAW website.",
+      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile, and its Mac app can’t save a project bundle (.odb) until we fix saving.",
     ],
   },
   headline: "How does openDAW work next to Ableton Live?",
   body: "Like Ableton Live’s Session View, **openDAW lets you arrange parts as clips and launch groups of clips together**, so you can test competing bass lines against a drum pattern and plan which parts come in at the chorus.",
   result:
-    "To send a singer a backing track, export the mix as audio. Keep the openDAW project too, in case the singer wants you to change the key or tempo.",
-  snag: "A VST instrument won’t appear in openDAW’s instrument list. Its manual describes a different plug-in format called WebCLAP, made for browsers.",
+    "Finished mixes export as audio, while keeping the openDAW project preserves editable notes, key and tempo.",
+  snag: "VST instruments don’t appear in openDAW; it uses browser WebCLAP plug-ins instead.",
   comparison: "Features",
   tradeoff:
-    "**Recording a singer is where the difference shows.** Ableton’s guide describes how to piece together one vocal from the best lines of several takes. The openDAW manual says the website puts each take on a separate track. The Agent-Native version blocks microphone input altogether.",
+    "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while the openDAW website puts each take on a separate track and the Agent-Native version blocks microphone input altogether.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
     table: {
@@ -77,7 +77,7 @@ export const opendaw: AppGuide = {
     "**Choose openDAW for beats and arrangements built around its own instruments.** Use the website to record a voice or play a MIDI keyboard. **Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
     [
-      "Ableton Live sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "We assign Ableton Live an A for its own format without a separate compatibility test.",
     ],
   ],
   credits: [
@@ -94,7 +94,7 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "Save two copies of the part in Live. Export audio to keep the sound and MIDI to keep the notes editable. You can give the notes a new instrument in openDAW, but to change the original synth settings you’ll need the Live Set.",
+            "Export both audio (to preserve the synth’s sound) and MIDI (to keep notes editable) from Ableton Live. You can assign the MIDI to an openDAW instrument, while changing the original synth patch still requires the Live Set.",
           ],
         },
       ],
@@ -106,7 +106,7 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "On the openDAW website, export a project bundle (.odb). Keep it alongside the finished mix so you can edit the notes again. The Agent-Native version keeps your projects and imported sounds in its own profile, and its Mac app can’t save a bundle until we fix saving.",
+            "The openDAW website exports portable project bundles (.odb) that keep notes editable alongside a finished audio mix. The Agent-Native version stores projects and imported sounds in its own profile, and its Mac app can’t save a bundle until we fix saving.",
           ],
         },
       ],
@@ -118,7 +118,7 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "Try softening every other hi-hat hit. With the Select alternates mod installed, you can select every second hi-hat in the Piano Roll at once and lower their velocities together instead of adjusting each note by hand.",
+            "With the Select alternates mod installed, you can select every second hi-hat in the Piano Roll at once and lower their velocities together instead of editing each hit by hand.",
           ],
         },
       ],
@@ -153,7 +153,7 @@ export const opendaw: AppGuide = {
     ],
     [
       "Can openDAW use my MIDI keyboard or microphone?",
-      "The website’s recording guide explains how to choose your input. The Agent-Native version blocks both devices, so use the website if you want to sing or play a part.",
+      "**Only on the openDAW website**, which supports audio and MIDI inputs. The Agent-Native version blocks both devices.",
       "Recording in openDAW",
       "https://opendaw.studio/manuals/recording",
     ],
@@ -171,7 +171,7 @@ export const opendaw: AppGuide = {
     ],
     [
       "Is openDAW good for beginners?",
-      "Yes, if you want to learn by making a beat. Start with one drum pattern, add a bass line and change one note at a time. The website’s guides cover the instruments and effects.",
+      "**Yes, for beat-making without setup.** Built-in instruments, effects and step-by-step manuals let you start in a browser without installing plug-ins.",
       "openDAW’s guides",
       "https://opendaw.studio/manuals/",
     ],

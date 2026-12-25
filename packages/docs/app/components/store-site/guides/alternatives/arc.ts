@@ -83,7 +83,7 @@ export const arcAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can you rescue the passwords you saved in Arc?",
-          a: "Arc’s list of links leaves passwords out. The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but we couldn’t try it. Check that you can sign in to the sites you need before removing Arc.",
+          a: "Arc’s list of links leaves passwords out. The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but that import has not been tried here. Sign-ins need checking before Arc is removed.",
           sources: [
             ["Arc’s farewell page", "https://arc.net/"],
             [
@@ -130,7 +130,7 @@ export const arcAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Open Zen and much of it is where Arc left it: tabs in a sidebar, a space for each project, a link you can peek at without leaving the page. Underneath it’s Firefox, so your Chrome extensions and a few websites won’t carry over as neatly as your habits.",
+          "Zen will feel familiar: sidebar tabs, a space for each project and link previews without leaving the page. Underneath it’s Firefox, so Chrome extensions and a few websites won’t carry over as neatly as your habits.",
         good: [
           "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names. Unpinned tabs are skipped, and Arc’s list of links covers them. We couldn’t try the import ourselves.",
           "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",

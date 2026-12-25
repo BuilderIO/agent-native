@@ -97,14 +97,14 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "LibreOffice Calc gives you two rows of small buttons and a sidebar where Excel has a ribbon. **Much of what you need is there, but not where you’d reach for it.** If you never got on with the ribbon, that may suit you fine.",
+          "**Much of what you need is there, but not where you’d reach for it in Excel.** If you never got on with the ribbon, that may suit you fine.",
         good: [
           "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
           "**It’s the only free app here that can run Excel macros,** though not all of them.",
           "**It’s less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc. Excel for Mac and GenOffice Sheets treated it as a date.",
         ],
         bad: [
-          "**Check the copy in Excel.** Of 20 Excel files we edited and saved in Calc with a script, seven kept the edit and looked right in both apps.",
+          "**Check the copy in Excel.** Of 20 Excel files edited and saved in Calc, seven kept the edit and looked right in both apps.",
           "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -135,7 +135,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Do Excel macros really run in LibreOffice Calc?",
-            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. In the one workbook we changed and saved in LibreOffice with a script, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
+            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. In the one workbook a script changed and saved in LibreOffice, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
             sources: [
               [
                 "LibreOffice on Microsoft Office files",
@@ -193,7 +193,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**GridCraft puts the ribbon above the formula bar and the sheet tabs at the bottom**, just like Excel. Agent-Native installs the web version, which runs on your computer. We timed the separate Mac app.",
+          "**GridCraft works much like Excel**, with the Agent-Native web edition running on your computer. We timed the separate Mac app.",
         good: [
           "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
@@ -305,7 +305,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The ribbon in GenOffice Sheets is close to Excel’s, so **you won’t hunt for much**, and an AI agent sits beside the sheet. It’s only months old, so keep a backup.",
+          "GenOffice Sheets pairs a familiar Excel layout with an AI assistant. It’s only months old, so keep a backup.",
         good: [
           "**Its command-line tool kept the macros** in the files we saved. GenOffice Sheets can’t run them.",
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
@@ -433,7 +433,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       caption: "We finished 20 workbooks in each app.",
     },
-    body: "We changed one cell in each workbook and opened the saved copy in Excel. **Check a copy of your own workbook before you send it.** We used GridCraft’s web version, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We haven’t tested saving from GenOffice Sheets’ window.\n\nUniver lists Excel import and export as paid features.",
+    body: "We changed one cell in each workbook and opened the saved copy in Excel. **Check a copy of your own workbook before you send it.** We saved copies with GridCraft’s web version, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. Saving from GenOffice Sheets’ window wasn’t tested.\n\nUniver lists Excel import and export as paid features.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

@@ -5,7 +5,7 @@ export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
   lead: "Typora shows your Markdown as a finished page while you write. Can **MarkText** or **Zettlr** give you that same view for free and leave the rest of your file alone when you edit it?",
   overview:
-    "**MarkText keeps Typora’s finished-page view.** Save a copy first, though. On Linux, changing a heading in MarkText made us lose text in a table we hadn’t touched. **Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
+    "**MarkText keeps Typora’s finished-page view.** On Linux, changing a heading in MarkText lost text in a table that had not been touched. **Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {
     intro:
       "Typora is a paid Markdown editor where your writing takes its finished shape as you type.",
@@ -29,8 +29,7 @@ export const typoraAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "Typora’s guide shows how the page changes as you write. Start a line with # and a space and it becomes a heading. Click back into a bold word and the marks around it return so you can edit them.",
+      intro: "Typora’s guide shows how the page changes as you write.",
       good: [
         "**You can see the page as you write.** Our exhibition plan showed pictures and a checklist together on the page. Typora’s guide shows how to type straight into table cells.",
         "**You can rearrange a table without retyping it.** Typora’s table guide shows how to drag columns into a new order.",
@@ -94,7 +93,7 @@ export const typoraAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MarkText puts your files in tabs across the top and your folder down the side. On Linux, we could write a heading or a list and see it take shape on the page, just as in Typora.",
+          "On Linux, we could write a heading or a list and see it take shape on the page, just as in Typora.",
         good: [
           "**You can switch to the Markdown source.** Most formatting marks disappear as you type. If a table looks wrong, switch to source view before saving.",
           "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen.",
@@ -102,9 +101,9 @@ export const typoraAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can lose table text without warning.** On Linux, MarkText 0.24.0 hid extra cells in table rows wider than their headings. Changing only the title on the formatted page and saving erased them, and Undo didn’t bring them back. Work on copies first. The cells stayed intact when we edited and saved in source view (Ctrl+E on Linux).",
-          "**Check a web page before publishing it.** A page we exported on Linux linked to a picture on our own computer. Anyone opening that page elsewhere would need a copy of the picture and a link that points to it.",
+          "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer. Anyone opening that page elsewhere would need a copy of the picture and a link that points to it.",
           "**A Word file takes extra setup.** MarkText’s guide says to install a free tool called Pandoc and switch on its menu in settings.",
-          "**Your Mac may block the first launch.** A Mac’s own command-line check rejected our download. We tested MarkText on Linux.",
+          "**Your Mac may block the first launch.** The Mac’s command-line check rejected our download. We tested MarkText on Linux.",
         ],
         quotes: [
           {
@@ -165,7 +164,7 @@ export const typoraAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Zettlr looks more like a workshop than a blank page. Your folders are on the left, your writing is in the middle, and your sources and outline can sit on the right. It’s built for a thesis or a book, where the hard part is keeping track of it all.",
+          "Zettlr helps you keep track of chapters and citations in a thesis or book.",
         good: [
           "**A folder can become a book.** Zettlr’s guide says you can keep each chapter in its own file, turn the folder into a project, and save them in the order you choose as one finished document.",
           "**You can cite a book as you write.** On Linux, typing @ and part of an author’s name brought up a book from our sample library. Zettlr’s guide explains how to use a library exported from Zotero.",

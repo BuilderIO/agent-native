@@ -12,13 +12,13 @@ export const compositor: AppGuide = {
     intro:
       "Compositor is a free photo editor for people who like how Photoshop works but not how crowded it gets. It suits posters, podcast covers and other graphics you make yourself on a recent Mac. **Keep the whole project in Compositor and it’s a pleasant place to work.** When you send a layered file back to Photoshop, some parts can’t be edited anymore.",
     good: [
-      "**A design is easy to rework.** We brought in a layered travel poster and slid the sun behind the hills, and the lettering and coastline stayed put. You could keep one project for a series of shows and export a new picture for each.",
+      "**A design is easy to rework.** Moving artwork layers on a travel poster left the lettering and coastline intact, making it easy to keep one editable project for a series and export fresh images.",
       "**The controls you need are close by.** Pick a headline and its size and alignment appear in the bar above the canvas. There are far fewer panels than in Photoshop, so the photo gets most of the window.",
       "**It left less background than PhotoCraft did.** Remove Background took away nearly all of the background behind an owl, while PhotoCraft’s Mac app left much of it attached. Photoshop still keeps wispy feathers better.",
     ],
     bad: [
       "**Colors and letters can go wrong on the way in.** All 12 layers of a space photo arrived, but its green shadows turned mustard yellow. On a poster we changed the city to LYON, and both the screen and the exported picture showed LYO.",
-      "**Sending a PSD back loses the parts people edit.** Photoshop opened a poster we sent back from version 1.9.5, but the city name was now a picture, so fixing it meant setting the type again. In a separate template, Compositor turned Smart Objects into ordinary images on import, so you’d have to replace a repeated logo by hand.",
+      "**Sending a PSD back loses the parts people edit.** In our test, exporting a poster back to Photoshop flattened the city name into pixels, so fixing a typo meant resetting the type. In a separate template, Smart Objects imported as ordinary images, making repeated logos manual to replace.",
       "**Your Mac may be too old for it.** Compositor needs Apple silicon and macOS 26 or later, and there’s no official version for Windows or Linux. If that rules you out, PhotoCraft is free and has a web version.",
     ],
   },
@@ -70,21 +70,21 @@ export const compositor: AppGuide = {
           app: "Sample PSDs (22 compared)",
           cells: [
             { status: "partial", text: "10 of 22 looked right" },
-            "In 2.1.1, 10 of the 22 we compared looked right. We left out three 32-bit files it refused and one file with an artboard. Brightness/Contrast, Exposure, Invert and Threshold layers were skipped, and Curves made no visible difference.",
+            "In 2.1.1, 10 of 22 looked right (three 32-bit files and one artboard excluded); Brightness/Contrast, Exposure, Invert and Threshold layers were skipped, and Curves made no visible difference.",
           ],
         },
         {
           app: "Sample PSDs sent back to Photoshop",
           cells: [
             { status: "partial", text: "9 of 10 looked right" },
-            "We added only an empty layer to the 10 that had looked right and saved them from 2.1.1. Five came back less editable. On a separate poster sent from 1.9.5, the text became pixels.",
+            "Of the 10 that looked right in 2.1.1 (with an empty layer added), five came back less editable; a separate 1.9.5 poster flattened its type to pixels.",
           ],
         },
         {
           app: "Native Compositor project",
           cells: [
             { status: "verified", text: "Stays editable" },
-            "In 1.9.5, we could still edit a headline after closing and reopening a project.",
+            "Headlines and layers stayed editable after closing and reopening in 1.9.5.",
           ],
         },
       ],
@@ -110,7 +110,7 @@ export const compositor: AppGuide = {
     "**Compositor makes sense for Mac users who design their own graphics.** For a podcast cover or tour poster, you can keep one editable project and export a fresh image for each release. Check every client PSD before you send it back. Text turns into pixels, and colors or lettering can change.",
   method: [
     [
-      "Photoshop sets the standard for its own files, so we didn't measure its A for compatibility.",
+      "We assign Photoshop an A for its own format without a separate compatibility test.",
     ],
     [
       "We used Compositor 2.1.1 for the sample PSDs and their saved copies, cutouts, object removal, the space photo, the city name and the Smart Object template. Our copy ran offline, with update checks and access to ChatGPT’s and Claude’s settings turned off. We used version 1.9.5 without those limits to move the sun, send the poster back to Photoshop and reopen a saved project.",
@@ -191,7 +191,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "Small ones, yes. Two bright stars against a soft nebula disappeared cleanly. **Large objects need touching up.** We outlined this bus and ran Content-Aware Fill. Compositor put believable ground where the bus stood, but it cut the hill off sharply and left a pale patch of sky with two smudges in it. Photoshop’s version is closer to finished.",
+            "Small ones, yes: two bright stars against a soft nebula disappeared cleanly. **Large objects need touching up.** Removing this bus with Content-Aware Fill put believable ground underneath, but cut the hill off sharply and left a pale, smudged patch of sky where Photoshop’s fill is closer to finished.",
           ],
         },
         {
@@ -236,7 +236,7 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "Compositor’s guide says you can ask ChatGPT or Claude to edit your open project. The standard Mac app has ",
+            "Compositor supports asking ChatGPT or Claude to edit an open project (untested). The standard Mac app has ",
             {
               text: "permission to change ChatGPT’s settings folder and read some of Claude’s settings",
               href: "https://github.com/robbietilton/Compositor/blob/v2.1.1/Config/Compositor.entitlements",

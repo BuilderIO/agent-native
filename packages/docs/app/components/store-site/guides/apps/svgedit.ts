@@ -45,7 +45,7 @@ export const svgedit: AppGuide = {
   headline: "How does SVG-Edit feel next to Illustrator?",
   body: "Small, plain and quick to learn. SVG-Edit has one column of tools, a strip of colors and settings that change with whatever you click. **To recolor an icon, click a shape and pick a color from the strip.** Its look is dated, and a few buttons only make sense after you've tried them.",
   result:
-    "We opened a National Park Service campground icon and changed the color of one tent.",
+    "A National Park Service campground icon opened, with the color of one tent changed.",
   snag: "SVG-Edit can’t open .ai files. Ask for an SVG copy if someone sends you an Illustrator drawing.",
   comparison: "Features",
   notes: {
@@ -109,7 +109,7 @@ export const svgedit: AppGuide = {
           app: "Exported SVGs edited and returned to Illustrator",
           cells: [
             { status: "partial", text: "13 of 20 passed" },
-            "In our test on exported SVGs, most failures were wrong colors or shading. One drawing had already failed before we edited it.",
+            "On exported SVGs, most failures were wrong colors or shading. One drawing had already failed before editing.",
           ],
         },
       ],
@@ -126,7 +126,7 @@ export const svgedit: AppGuide = {
     "Most of the opinions we found on SVG-Edit are about older versions. People call it handy for the occasional drawing. Some find it awkward to use, and one missed tools for combining shapes.",
   method: [
     [
-      "Illustrator sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "We assign Illustrator an A for its own format without a separate compatibility test.",
     ],
     [
       "For the file test, Illustrator exported 21 published drawings as SVG. We opened each SVG in SVG-Edit, checked that it looked right, changed one part, saved it, and checked whether it reopened in Illustrator without a repair prompt, with the edit in place, and looking right. One drawing had already failed, so we didn’t open it in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. We left one drawing out because it is also part of another drawing in the set, leaving 20.",
@@ -162,7 +162,7 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "edit-code",
       heading: "Can you edit the SVG code in SVG-Edit?",
-      body: "Yes. We clicked SVG at the top and changed the green fill from #3f7f00 to #00775a. **Apply Changes turned the front tent teal.** The view went back to 100%, so we chose Fit to see the whole icon again.",
+      body: "Yes. A green fill changed from #3f7f00 to #00775a with Apply Changes turns the front tent teal. The view returns to 100%, so Fit shows the whole icon again.",
       images: [
         {
           label: "SVG-Edit",

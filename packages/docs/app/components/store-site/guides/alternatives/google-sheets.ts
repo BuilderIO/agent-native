@@ -120,10 +120,10 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "GridCraft is a free, open-source spreadsheet that runs on your computer. The ribbon sits above the formula bar, as it does in Excel. **Save downloads a copy.** Anyone still using the Google Sheets link will see the original.",
+          "GridCraft is a free, open-source spreadsheet that runs on your computer. **Save downloads a copy**, so anyone still using the Google Sheets link will see the original.",
         good: [
           "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel.",
-          "**Simple formulas can keep working.** In a workbook we made to match a Google Sheets download, GridCraft’s command-line tool recalculated SUM and a FILTER with one condition correctly.",
+          "**Simple formulas can keep working.** In a workbook made to match a Google Sheets download, SUM and a FILTER with one condition recalculated correctly in GridCraft’s command-line tool.",
           "**You can sum up sales by region or month.** A PivotTable in GridCraft’s separate Mac app matched Excel’s totals.",
         ],
         bad: [
@@ -274,7 +274,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The formula results come from small workbooks we made to match a Google Sheets download, opened with GridCraft’s command-line tool. Get installs its web edition.",
+        "The formula results come from small workbooks we made to match a Google Sheets download and opened with GridCraft’s command-line tool; Get installs its web edition.",
     },
     body: "**The link stays behind.** Sharing, version history and Apps Script macros stay with the Google original, because the Excel download is only a copy.",
     evidence: {

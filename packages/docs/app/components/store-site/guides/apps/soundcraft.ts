@@ -34,7 +34,7 @@ export const soundcraft: AppGuide = {
   headline: "Can SoundCraft replace Audition?",
   body: "**SoundCraft fits mixing a podcast with music, provided you check your work.** It is laid out like Pro Tools, with a timeline for arranging and a separate mixer for balancing. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
   result:
-    "On a Mac, we used the maximizer to raise our episode from −21.5 to −16 LUFS. Check the loudness after export to see if you need another adjustment.",
+    "On a Mac, the maximizer raised an episode from −21.5 to −16 LUFS. Check the loudness after export to see if you need another adjustment.",
   snag: "On the Mac, SoundCraft cut about 22 minutes from our 115-minute recording when converting from 44.1 to 48 kHz. At 44.1 kHz it kept the full recording. Check the length before editing.",
   comparison: "Features",
   tradeoff:
@@ -51,7 +51,7 @@ export const soundcraft: AppGuide = {
           app: "Audition session into SoundCraft",
           cells: [
             { status: "unknown", text: "Transfer untested" },
-            "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. We haven’t tested that transfer.",
+            "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. That transfer is untested here.",
           ],
         },
         {
@@ -166,7 +166,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "long-recording",
       heading: "Can SoundCraft handle a long recording?",
-      body: "**Check the sample rate before importing a long interview.** On a Mac, we marked where the same 44.1 kHz recording should end in both pictures. In a 48 kHz session it stopped about 22 minutes early without warning. Both the app and the command-line tool cut it short. In a 44.1 kHz session the recording reached the marker.",
+      body: "**Check the sample rate before importing a long interview.** On a Mac, the same 44.1 kHz recording was marked where it should end in both pictures. In a 48 kHz session it stopped about 22 minutes early without warning. Both the app and the command-line tool cut it short. In a 44.1 kHz session the recording reached the marker.",
       images: [
         {
           label: "48 kHz session",
@@ -191,7 +191,7 @@ export const soundcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "SoundCraft is where a show comes together once the recording is done. You line up voices and music on a timeline, then switch to a mixer to set how loud each one sits. If you’ve used Pro Tools, you’ll know your way around. If you’ve only used Audacity, set aside an evening to get your bearings.",
+      "SoundCraft suits mixing voices and music after recording. If you’ve used Pro Tools, you’ll probably feel at home. Coming from Audacity, expect a learning curve.",
     good: [
       "**You get a whole mixing desk for free.** Each voice can have its own EQ, de-esser and compressor, and voices can share one reverb so they sound like they’re in the same room. On the Mac, we used the mixer to balance the narrator’s voice against the music.",
       "**Nothing is locked in when the mix is done.** You can also export the voice and the music as separate files, so someone can swap a song later. The tracks we exported with the Mac command-line tool added up to the mix as it was before we raised the loudness. In the app, turn off the maximizer (the loudness control), solo one track at a time and export the same stretch of time for each.",
@@ -216,7 +216,7 @@ export const soundcraft: AppGuide = {
     mp3: "SoundCraft opens MP3 files. To make one, export a WAV and convert it in another app.",
     omf: "SoundCraft can’t package a session as an OMF file. Send separate WAV files that start at the same moment.",
     macros:
-      "Audition can process a folder of recordings at once. We couldn’t confirm that SoundCraft can do the same.",
+      "Audition can process a folder of recordings at once. Whether SoundCraft can do the same is unconfirmed.",
     sibilance: "Both apps have a de-esser built in.",
   },
   studies: {},
@@ -235,7 +235,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**We couldn’t verify plug-ins in the Agent-Native version.** Our test Mac had no VST3 or CLAP plug-ins installed, so we don’t know whether they load. SoundCraft documents support for VST3, CLAP and Audio Units in its desktop app. Check both playback and a short export before you count on a plug-in.",
+      "**Plug-ins are unverified in the Agent-Native version.** No VST3 or CLAP plug-ins were installed on the test Mac, so whether they load is unknown. Support for VST3, CLAP and Audio Units is documented in its desktop app. Check both playback and a short export before you count on a plug-in.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],

@@ -153,7 +153,7 @@ export const dropboxAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Nextcloud is two parts. The server program holds your files and their earlier versions. The desktop app on your computer keeps a matching folder, or, on a Mac, shows your files online and downloads them when you open them. People you share with can open a public link in a browser, with no account. We opened our files in a browser on a test server; the rest follows Nextcloud’s manuals. Everything here is in the free version, not the paid Enterprise edition.",
+          "With free Nextcloud, we could open our files in a browser. Its manuals describe how to sync a folder, download files on demand on a Mac and share public links with people who don’t have an account.",
         good: [
           "**You can send people a link.** A client can view and download without an account, and can’t change your copy unless you allow it.",
           "**Your computers can be off.** The server holds the online copy, and deleted files wait in a trash bin you can restore from.",
@@ -220,7 +220,7 @@ export const dropboxAlternatives: AlternativesGuide = {
       bad: "**Two devices have to be online together to sync.** If you close your laptop too soon, the changes wait. Syncthing has no download link to send a client.",
       review: {
         intro:
-          "You can set a folder to receive changes without sending any back. We paired two copies of Syncthing 2.2.0 on one Mac and called them Studio and Laptop. Studio appears as “Studio Mac” in the pictures. A blank test JPEG and its caption matched on both. We then added a draft to a receive-only folder on Laptop, and eleven seconds later it was still absent from Studio.",
+          "A receive-only folder takes incoming changes without sending yours back. A draft we added there stayed off the other copy.",
         good: [
           "**Your files stay on your devices.** Syncthing says it encrypts transfers, even when a relay has to pass the data along.",
           "**There’s no storage subscription.** Your drives set the limit. Share a photo library with your desktop and leave it off your laptop if space is tight.",
@@ -228,7 +228,7 @@ export const dropboxAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**With two computers, both need to be online together.** As one user explains, a home server that stays on can help if you rarely have both computers running at once.",
-          "**Sharing takes more than sending a link.** Syncthing’s guide says the other person needs a compatible app and a device you’ve paired with yours.",
+          "**Sharing takes more than sending a link.** The other person needs a compatible app and a device you’ve paired with yours.",
           "**You have to set up file recovery.** Turn on versioning for each folder on the receiving device before you need it. A deletion on that device won’t go into its own version history.",
         ],
         quotes: [

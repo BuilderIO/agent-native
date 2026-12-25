@@ -13,14 +13,13 @@ export const illustratorAlternatives: AlternativesGuide = {
   ],
   lead: "All three of these apps can fix a simple logo. But what happens when a client sends you an Illustrator file, or a printer asks for one? **VectorCraft** has the tools for everyday drawing, and its makers say it opens .ai files. **SVG-Edit** is a small editor for changing an existing SVG.",
   overview:
-    "Illustrator and VectorCraft’s web version put the drawing tools on the left and the settings on the right. Both let you hide or lock individual layers. **SVG-Edit opens in your browser with a white canvas and a small strip of tools. It needs an SVG copy of an Illustrator drawing.**",
+    "Illustrator and VectorCraft’s web version share the same layout, and both let you hide or lock individual layers. **SVG-Edit opens in your browser. It needs an SVG copy of an Illustrator drawing.**",
   original: {
     intro:
       "The standard for professional logos, packaging and print, with native support for .ai files.",
     slides: [],
     review: {
-      intro:
-        "Illustrator is a drawing table with a drawer for everything. You place points, bend the lines between them and stack the shapes into a logo, a label or a map. **There’s a tool for almost any job, and most people learn only the ones they need.**",
+      intro: "",
       good: [
         "**Familiar tools are hard to give up.** One person says the shortcuts are burned into their brain, and that they truly enjoy using it.",
         "**You can hand over the original.** If a printer or agency asks for an .ai file, Illustrator saves one directly.",
@@ -96,7 +95,7 @@ export const illustratorAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Open VectorCraft and you could mistake it for Illustrator, with the same column of tools on the left and settings on the right. **Your habits come with you**, down to many of the shortcuts. It’s also only months old, so save as you go.",
+          "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go.",
         good: [
           "**VectorCraft’s makers list .ai support.** You can try opening the original before asking for an SVG copy.",
           "**It has the tools you’d miss first.** Its makers list Pathfinder, gradient mesh, image tracing and several artboards in one file. The browser version means you can look around before you install anything.",
@@ -105,7 +104,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
           "**It isn’t finished, and its makers say so.** They call it an alpha, about 70% ready for real work. People have reported crashes on its public bug list.",
           "**Drawing tablets are hit and miss.** Its public bug list has reports of pens that don’t click or don’t change the width of a line.",
-          "**A large drawing may not get recovery data in the browser.** In Chrome, VectorCraft’s web version (0.25.3) reported “browser storage is full or turned off” when it tried to save recovery data for our 35 MB drawing. We didn’t test recovery after a crash. In all five rounds, the SVG we saved kept all 19,533 shapes.",
+          "**A large drawing may not get recovery data in the browser.** VectorCraft’s web version warned that browser storage was full or turned off for our 35 MB drawing, so a crash could lose unsaved work there. Recovery after a crash was not tested. The SVG saved kept all 19,533 shapes in five rounds.",
         ],
         clip: {
           src: "/store-preview/guides/illustrator/vectorcraft-sail-clip.mp4?v=a49047375f",
@@ -132,7 +131,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can VectorCraft turn a picture of my logo into a clean drawing?",
-            a: "Try Image Trace on a sharp, simple picture at 1,500 pixels wide or less, the recommended size. Our butterfly photo was 2,000 pixels wide. With 16 Colors in VectorCraft 0.25.3, its orange turned brown and fine details looked speckled. After choosing Expand, we could recolor one shape on the wing.",
+            a: "Try Image Trace on a sharp, simple picture at the makers’ recommended 1,500 pixels wide or less. At 2,000 pixels wide with 16 Colors, orange in our test photo turned brown and fine details looked speckled. After Expand, one shape on the wing could be recolored.",
             sources: [
               [
                 "VectorCraft compared with Illustrator",
@@ -189,8 +188,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "SVG-Edit is a small drawing page in your browser, with a strip of tools down the side and a white canvas in the middle. It looks a bit like software from fifteen years ago. **You open it, fix one thing and close the tab.**",
+        intro: "",
         good: [
           "**You can be done in a couple of minutes.** There’s nothing to install and no account. Open the file, change a color, save, and close the tab.",
           "**You can type the exact answer.** Open the code behind the drawing and change a width or a color by hand. That’s handy when a website needs one precise shade.",
@@ -298,7 +296,7 @@ export const illustratorAlternatives: AlternativesGuide = {
       caption:
         "For the SVG counts, we edited 20 published drawings exported from Illustrator and reopened them there. What we say about .ai files in VectorCraft comes from its makers’ documentation.",
     },
-    body: "If effects turn into plain shapes, only the original still lets you adjust them. In our SVG test, most of VectorCraft’s failures were pink boxes behind text or thin lines inside solid map areas. \n\n**Turn logo text into outlines before you save an SVG for SVG-Edit.** Keep a copy with live text.",
+    body: "If effects turn into plain shapes, only the original still lets you adjust them. In exported SVGs we tested, most of VectorCraft’s failures were pink boxes behind text or thin lines inside solid map areas. \n\n**Turn logo text into outlines before you save an SVG for SVG-Edit.** Keep a copy with live text.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",

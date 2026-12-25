@@ -1,4 +1,7 @@
 import { clipSlide, filmcraftDesktop } from "../clips";
+import { filmcraftHighlights } from "../highlights/filmcraft";
+import { kdenliveHighlights } from "../highlights/kdenlive";
+import { shotcutHighlights } from "../highlights/shotcut";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -6,7 +9,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
   lead: "It’s one thing to leave Premiere Pro after a final cut and another to leave halfway through a client’s revisions. How much of your edit can you take to Kdenlive, FilmCraft or Shotcut, and what will you have to rebuild?",
   overview:
-    "Kdenlive’s manual shows how to cut between camera angles as an interview plays. FilmCraft puts the source and your edit side by side, much like Premiere. Shotcut uses one viewer for both. An unfinished Premiere cut is harder to bring across. Even with an exported timeline, expect repairs in Kdenlive or FilmCraft. In Shotcut, plan to rebuild it.",
+    "Kdenlive lets you switch camera angles as an interview plays, according to its manual. FilmCraft’s trim tools will feel familiar if you use Premiere. Even with an exported timeline, expect repairs in Kdenlive or FilmCraft. In Shotcut, plan to rebuild the edit.",
   original: {
     intro:
       "Premiere Pro is Adobe’s subscription video editor for Mac and Windows.",
@@ -57,8 +60,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro:
-        "Premiere Pro keeps the source clip and the edit side by side. Its biggest advantage comes when someone hands you a Premiere project or changes a graphic in After Effects.",
+      intro: "",
       good: [
         "**Keep working in the client’s project.** Staying in Premiere avoids converting the timeline before you can make a revision.",
         "**Find a shot by describing it.** Searching for “two people on a bridge” brought up the right clip in Premiere. You don’t need to remember the filename.",
@@ -140,8 +142,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   ],
   apps: {
     kdenlive: {
-      intro:
-        "Kdenlive is a free desktop editor from KDE with separate workspaces for cutting, color and sound.",
+      intro: "Kdenlive is a free desktop video editor from KDE.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-kdenlive.webp",
@@ -189,8 +190,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Kdenlive puts the bin of clips at the top left, the picture alongside and the timeline below. Open the audio mixer to adjust levels track by track.",
+        intro: "",
         good: [
           "**Cut an interview from several angles.** Kdenlive’s manual describes switching cameras during playback and using lighter copies of large clips for editing.",
           "**Keep a sequence together.** The manual shows how to place one sequence inside another, so a recurring intro can live in one place.",
@@ -200,32 +200,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**Plan the move out of Premiere.** We found no documented way to open a Premiere project file in Kdenlive. Its manual lists OpenTimelineIO import, so try that with a short sequence first.",
           "**Speech recognition takes setup.** Kdenlive’s manual calls for Python and a speech model. It gives Python instructions for Windows and Linux, with none for Mac.",
         ],
-        quotes: [
-          {
-            text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
-            source: "Hacker News, 2026",
-            kind: "good",
-            url: "https://news.ycombinator.com/item?id=47815642",
-          },
-          {
-            text: "Kdenlive on Linux is mostly ok but even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window.",
-            source: "Hacker News, 2026",
-            kind: "bad",
-            url: "https://news.ycombinator.com/item?id=49624068",
-          },
-          {
-            text: "I do want to use Kdenlive but coming from Shotcut I didn't find the UI as easy to use, especially when it comes to handling the timeline...",
-            source: "Hacker News, 2026",
-            kind: "bad",
-            url: "https://news.ycombinator.com/item?id=47816061",
-          },
-          {
-            kind: "good",
-            text: "Have now been using Kdenlive for 7 years and could not be happier, worked on a handful of documentaries each year with it and it is only improving.",
-            source: "Linux app store, January 2026",
-            url: "https://odrs.gnome.org/1.0/reviews/api/app/org.kde.kdenlive.desktop",
-          },
-        ],
+        quotes: kdenliveHighlights,
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
@@ -303,7 +278,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "FilmCraft looks familiar to Premiere users, but its makers still call it an alpha. The source and program monitors sit above the timeline, with separate workspaces for color and audio.",
+          "If you edit in Premiere Pro, FilmCraft’s trim tools will feel familiar. Its makers still call it an alpha.",
         good: [
           "**Trim from the keyboard.** FilmCraft’s manual lists Q and W for ripple trims and a monitor that shows both sides of the cut.",
           "**Ride the music under a voice.** The makers describe a mixer that records fader moves during playback so you can adjust them later.",
@@ -313,20 +288,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**Bring your own captions.** FilmCraft 0.21.1 can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
           "**Check your effects before switching.** The makers say this release can’t load VST3, Audio Units or OpenFX plug-ins. Keep a finished copy of any shot that depends on one.",
         ],
-        quotes: [
-          {
-            text: "I've been using filmcraft for video editing and I've had no issues",
-            source: "Hacker News, 2026",
-            kind: "good",
-            url: "https://news.ycombinator.com/item?id=50421733",
-          },
-          {
-            text: "I'm still using Davinci Resolve Studio as Filmcraft isn't as far along as Photocraft",
-            source: "Hacker News, 2026",
-            kind: "bad",
-            url: "https://news.ycombinator.com/item?id=50234179",
-          },
-        ],
+        quotes: filmcraftHighlights,
         questions: [
           {
             q: "Can FilmCraft import just part of a Premiere project?",
@@ -357,7 +319,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free desktop editor with one viewer for both source footage and the finished cut. We found no way to open a Premiere Pro project or an editable timeline from Premiere in it.",
+        "Shotcut is a free desktop editor. We couldn’t open our Premiere projects or bring in an editable Premiere timeline on Linux.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
@@ -405,8 +367,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "Use the Source and Project tabs to compare an original clip with your edit. You can see how loud each track is and adjust it right on the timeline.",
+        intro: "",
         good: [
           "**Start with the footage you have.** Shotcut’s makers say it supports a wide range of audio and video formats with no import step. You can mix sizes and frame rates on one timeline.",
           "**Make captions on your computer.** Shotcut’s documentation describes a speech model you can download inside the app.",
@@ -415,32 +376,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**Learn the filters.** Text, size and position are all filters, and one reviewer says the filters take some learning. They suggest a quick YouTube search for tasks like blurring a face.",
           "**A list of cuts leaves a lot behind.** Shotcut’s guide says its edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
         ],
-        quotes: [
-          {
-            text: "Shotcut worked well on my 2014 Macbook Pro",
-            source: "Hacker News, 2022",
-            kind: "good",
-            url: "https://news.ycombinator.com/item?id=31684394",
-          },
-          {
-            text: "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps.",
-            source: "Linux app store, April 2026",
-            kind: "good",
-            url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
-          },
-          {
-            text: "Frequent freezing and crashing!",
-            source: "Linux app store, May 2026",
-            kind: "bad",
-            url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
-          },
-          {
-            text: "When you try to playback a clip with text or an effect on it, it gets blurry, audio distorts, and it stutters making playback a chore.",
-            source: "Linux app store, April 2026",
-            kind: "bad",
-            url: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
-          },
-        ],
+        quotes: shotcutHighlights,
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",

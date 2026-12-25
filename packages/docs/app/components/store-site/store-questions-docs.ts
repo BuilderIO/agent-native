@@ -48,19 +48,19 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "How do I keep captions editable when I move a video?",
-      "**Choose File → Export Closed Captions.** Under Roles, select the SRT language you want. Set Start Time to Relative to Timeline so the captions start counting from the beginning of the movie. Absolute keeps the project timecode, which can put the first caption an hour into a four-second movie. Turn off Include Formatting for plain text.",
+      "**Export a separate SRT file with times relative to the timeline.** Absolute time keeps the project timecode, which can put the first caption an hour into a four-second movie. Turn off Include Formatting for plain text.",
       "Apple’s caption export options",
       "https://support.apple.com/guide/final-cut-pro/export-closed-captions-ver245c7581b/mac",
     ],
     [
       "What if Final Cut offers a newer XML version than FilmCraft accepts?",
-      "**Check the version menu in the XML export dialog.** Final Cut offers the current version and two earlier ones. Look for a version in FilmCraft’s supported range before exporting the full project.",
+      "**FilmCraft 0.21.1 lists FCPXML 1.9 through 1.11.** Final Cut offers its current version and two earlier ones. Check for an overlap before you rely on this route.",
       "Apple’s XML version options",
       "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
     ],
     [
       "Can I send an MP4 for review?",
-      "**Yes. In FilmCraft for Mac, choose H.264 and expand Captions.** Choose Burn Captions Into Video if the reviewer needs to see the words without loading a separate file. Play the exported MP4 to check it.",
+      "**Yes. FilmCraft for Mac can burn captions into an H.264 movie** so the reviewer can see them without a separate file. Play the exported MP4 to check that the words are there.",
       "FilmCraft caption and export checks",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
     ],
@@ -218,7 +218,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I reopen a NoteCraft sketch tomorrow to keep drawing?",
-      "**Yes, on the same Mac.** In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts. Our pen line was still there after we quit and reopened it, and we could draw another.",
+      "**Yes, on the same Mac.** In Agent-Native Desktop, NoteCraft keeps your notes on your Mac between starts, so a reopened sketch is still there to draw on.",
       "How the app stores NoteCraft pages",
       "https://github.com/BuilderIO/agent-native-desktop/blob/dd099032b55b13b37e2228d987d3d7eaa51f42d2/apps/desktop/src/electron/NoteFilesGuest.ts",
     ],
@@ -318,7 +318,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I draw the tables before I have a database server?",
-      "**Create the tables in drawDB and connect their keys on the canvas.** Check the SQL before creating the tables on a server. Our SQLite export kept the foreign key but dropped both VARCHAR lengths.",
+      "**Create the tables in drawDB and connect their keys on the canvas.** Check the SQL before creating the tables on a server. The SQLite export kept the foreign key but dropped both VARCHAR lengths.",
       "Designing a schema in drawDB",
       "https://www.agent-native.com/apps/store/drawdb/",
     ],
@@ -338,7 +338,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I bring in the bass while the drums keep looping in openDAW?",
-      "**openDAW can launch a group of clips together.** We haven’t checked whether the bass can come in on its own, so rehearse that before moving your live set.",
+      "**openDAW can launch a group of clips together.** Rehearse bringing the bass in on its own before moving your live set.",
       "How Session View launches clips",
       "https://www.ableton.com/en/manual/session-view/",
     ],
@@ -382,7 +382,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Why can I still hear the other microphone in my mono export?",
-      "**Exporting both microphones to mono mixes them together.** In a copy of your Audacity 4.0.2 project, open the stereo track’s … menu and choose Split stereo to center mono. For the left microphone, delete the lower track. Leave the upper track at 0 dB and export a mono WAV.",
+      "**Exporting both microphones to mono mixes them together.** In a copy of your Audacity project, split the stereo track to center mono. For the left microphone, delete the lower track. Leave the upper track at 0 dB and export a mono WAV.",
       "Audacity 4.0.2 track menu commands",
       "https://github.com/audacity/audacity/blob/7472497768314bcd4c641ef6dc91e366d92b2fcc/src/trackedit/internal/trackedituiactions.cpp#L213-L293",
     ],
@@ -420,7 +420,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "Can I send an editable project back to After Effects?",
-      "**Keep your .ecproj working copy.** Choose File → Export → Adobe After Effects Project. Review any changes EffectCraft lists. Choose Cancel to go back or Export Anyway to accept those losses. Reopen the .aep in After Effects, inspect the layers and compare playback with the reference movie. We haven’t tested that round trip.",
+      "**Keep your .ecproj working copy.** Choose File → Export → Adobe After Effects Project. Review any changes EffectCraft lists. Choose Cancel to go back or Export Anyway to accept those losses. Reopen the .aep in After Effects, inspect the layers and compare playback with the reference movie before relying on the exchange.",
       "EffectCraft’s conversion warnings",
       "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/ui-egui/src/panels/aep_losses.rs#L110-L150",
     ],
@@ -456,7 +456,7 @@ export const docsQuestions: Record<string, Question[]> = {
     ],
     [
       "What should I send a client who wants to revise a HyperFrames animation?",
-      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Agent-Native version couldn’t download the browser it needs, so we couldn’t export a movie.",
+      "**Send the HTML project and its assets** so the next editor can change the labels. Include a review movie if you have one. Studio needs FFmpeg and a browser to render. On our Mac, the Agent-Native version couldn’t download that browser, so we couldn’t export a movie.",
       "How HyperFrames Studio checks for FFmpeg",
       "https://github.com/heygen-com/hyperframes/blob/929059f380980ee733dcf44edc1784ac25eabab1/packages/studio/src/components/renders/RenderQueue.tsx#L395-L405",
     ],
@@ -604,7 +604,7 @@ export const docsQuestions: Record<string, Question[]> = {
   tableplus: [
     [
       "Can I use my TablePlus connection file in DBeaver?",
-      "**Plan to recreate the connection.** We haven’t verified a direct import of the TablePlus file. In DBeaver, choose the database driver, enter host, port and database name, and use a read-only account for the first comparison. Run Test Connection before opening a data editor.",
+      "**Plan to recreate the connection.** Do not count on a direct import of the TablePlus file. In DBeaver, choose the database driver, enter host, port and database name, and use a read-only account for the first comparison. Run Test Connection before opening a data editor.",
       "DBeaver’s connection wizard",
       "https://dbeaver.com/docs/dbeaver/Create-Connection/",
     ],

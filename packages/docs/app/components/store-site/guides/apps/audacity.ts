@@ -12,7 +12,7 @@ export const audacity: AppGuide = {
     "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Agent-Native version requires a Mac with Apple silicon",
   choice: "A free audio editor for recording, cleaning up and cutting speech",
   reason:
-    "Audacity’s manual covers the whole job, from recording a voice to exporting an MP3. Keep a copy of your project before moving to version 4.",
+    "Audacity handles recording, cleaning up steady noise and exporting MP3s for free. Keep a backup of any Audacity 3 project before opening it in version 4.",
   window: {
     src: "/store-preview/guides/audacity/main-audacity.webp",
     width: 2200,
@@ -32,9 +32,9 @@ export const audacity: AppGuide = {
     intro:
       "Audacity shows your recording as one long waveform that you cut, slide and trim like a strip of tape. It suits one or two voices that need recording, cleaning up and sending out. Version 4 changed the look, and one person couldn’t get used to the new waveform colors.",
     good: [
-      "**You can reduce steady noise.** Audacity’s manual recommends selecting a few seconds of fan noise or tape hiss without speech. The filter uses that sample to reduce the noise throughout the recording.",
+      "**You can reduce steady noise.** Sample a few seconds of fan noise or tape hiss without speech, and the noise-reduction filter uses that profile to clean the rest of the track (documented, not tested).",
       "**Everyone you work with can have it.** Audacity is free on Windows, Mac and Linux, so a co-host or a whole class can use the same program without anyone paying for Audition.",
-      "**You can move several clips together.** Audacity’s version 4 release notes describe how to select and trim a group of clips. That helps when you need to move an interview and its music together.",
+      "**You can move several clips together.** Version 4 supports selecting and trimming clip groups, which helps when moving an interview and its music bed together.",
     ],
     bad: [
       "**Version 4 is missing some tools for now.** It has no macros for running the same effects on many files, and no time tracks or MIDI tracks. If you depend on those, stay on version 3.",
@@ -43,9 +43,9 @@ export const audacity: AppGuide = {
     ],
   },
   headline: "How does Audacity feel next to Adobe Audition?",
-  body: "**Audacity covers the main steps for podcasts, voice-overs and interviews.** Its manual explains recording a voice, reducing steady noise and saving an MP3. You can also draw volume changes straight onto a music clip to dip a theme under narration.",
+  body: "**Audacity covers the core workflow for podcasts, voice-overs and interviews:** recording a voice, reducing steady noise, dipping a music bed under narration directly on the clip and exporting an MP3.",
   result:
-    "We could spot and select a beep in the spectrogram in both apps. Audacity’s source code includes a Spectral Delete tool, which we didn’t test. If a noise overlaps the voice at the same pitch, removing both can spoil a word.",
+    "Both apps let you spot and select a stray tone in the spectrogram. Audacity also includes a Spectral Delete tool (untested), though any noise overlapping speech at the same pitch can still spoil a word.",
   snag: "Version 4 converts an older project into a copy that version 3 can’t open. Finish any project you need to share with a version 3 user before moving it to version 4.",
   comparison: "Features",
   tradeoff:
@@ -131,7 +131,7 @@ export const audacity: AppGuide = {
     multitrack:
       "Audacity 4 has no mixer window. Each track has its own volume and effects.",
     recording:
-      "Audacity’s manual explains how to choose a microphone. We haven’t checked recording in the Agent-Native version.",
+      "Microphone recording is documented for the standard app; we haven’t checked recording in the Agent-Native version.",
     "volume-automation": "",
     "wav-mix":
       "Choose mono in Audacity’s export settings for a single voice recorded in mono.",
@@ -146,13 +146,13 @@ export const audacity: AppGuide = {
   questions: [
     [
       "Can Audacity remove background noise?",
-      "Yes, if the noise is steady. Audacity’s guide recommends taking a noise profile from a stretch with just the fan or hum. Listen to what the filter would remove. If you hear words, reduce the strength.",
+      "Yes, for steady fan noise or hum. Sample a quiet stretch of just the noise, preview what the filter removes and dial back the strength if you hear speech in the preview.",
       "How noise reduction works in Audacity",
       "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction/",
     ],
     [
       "Can Audacity record from a microphone or an old tape?",
-      "Yes. Audacity’s manual says to select your microphone in Audio setup and press R. For a tape, plug the player into your computer’s sound input or a small USB adapter and record that the same way. Get Audacity from its own site for recording; we haven’t checked microphone recording in the Agent-Native version.",
+      "Yes. Audacity records from any microphone your computer recognizes, and you can digitize tapes through your computer’s audio input or a USB audio adapter. Get Audacity from its own site for recording; we haven’t checked microphone recording in the Agent-Native version.",
       "Recording in Audacity",
       "https://www.audacityteam.org/manual/menu-bar/record/",
     ],
@@ -164,7 +164,7 @@ export const audacity: AppGuide = {
     ],
     [
       "Can Audacity change the speed without changing the voice?",
-      "Yes. Audacity’s manual describes stretching a clip on the timeline or entering an exact percentage for its speed. Pitch has its own setting. What Audacity 4.0 can’t do is play a file faster just for listening; that returns in 4.1.",
+      "Yes. You can stretch a clip on the timeline or enter an exact speed percentage while keeping pitch separate. Audacity 4.0 can’t play a file faster just for listening; that returns in 4.1.",
       "Changing speed in Audacity",
       "https://www.audacityteam.org/manual/clips/trim-and-stretch/",
     ],

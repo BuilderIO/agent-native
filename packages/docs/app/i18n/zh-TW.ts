@@ -231,8 +231,8 @@ const messages = {
       "lightcraft-focus-peaking": {
         task: "檢查哪些細節拍得清晰",
         workflow:
-          "在 Loupe 中開啟一張照片，選擇 View → Loupe Overlay → Focus Peaking。在這張提頓山景中，琥珀色線條勾勒出山峰、雲朵邊緣和河岸。按 Z 放大，再按一次縮小。標記會隨平移和縮放移動。按 Esc 鍵關閉標記。照片和已做的編輯維持不變。",
-        alt: "烏雲密布下的提頓山脈黑白照片，山峰、稜線、雲層邊緣和河流上有細細的琥珀色標記。",
+          "在 Loupe 中開啟一張照片，選擇 View → Loupe Overlay → Focus Peaking。琥珀色標記會勾勒出最清晰的樹木邊緣和水中倒影，較柔和的區域則沒有標記。按 Esc 鍵關閉標記。照片和已做的編輯維持不變。",
+        alt: "LightCraft 中一張常綠樹倒映在湖面上的風景照片，樹木邊緣和水中倒影上有琥珀色的對焦峰值標記。",
       },
       "lightcraft-blink-compare": {
         task: "在兩版山景照片之間來回切換",

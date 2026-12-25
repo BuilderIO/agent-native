@@ -52,7 +52,7 @@ export const mermaid: AppGuide = {
     },
   ],
   headline: "How does Mermaid Live Editor feel after Lucidchart?",
-  body: "Lucidchart’s guides start with a canvas and a library of shapes. Mermaid Live Editor opens with text beside a drawing. **Try changing a name in a sample diagram.** The drawing updates as you type, so you can learn the syntax one line at a time.",
+  body: "**Mermaid redraws the diagram as you edit the text.** That saves you from moving boxes around when a step changes, but gives you less control over their positions than Lucidchart.",
   result:
     "Add a step in the middle of a Mermaid diagram and everything else moves to make room.",
   snag: "A typo left the last drawing visible but dimmed. Fix the line the editor marks before sharing the diagram.",

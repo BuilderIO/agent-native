@@ -25,7 +25,7 @@ export const designcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "DesignCraft covers the occasional layout: a menu, a zine, a club newsletter, or an old InDesign booklet that needs one date changed. Most of the tools you'd reach for are there, and it costs nothing. The risk is in what goes missing quietly, so it isn’t ready for work you can’t check page by page.",
+      "DesignCraft covers the occasional layout: a menu, a zine, a club newsletter, or an old InDesign booklet that needs one date changed. It’s free, but imported text can go missing without warning. Check each page against the original.",
     good: [
       "**You can reopen old work.** DesignCraft’s command-line tool opened a flyer and a leaflet saved in InDesign. Keep the originals so you can compare the text.",
       "**Text flows between linked frames.** In the web edition, we added a line near the top of the first frame. Its last line moved into the second frame.",
@@ -96,7 +96,7 @@ export const designcraft: AppGuide = {
     "**Choose DesignCraft for your own flyers, menus, zines and small booklets, or to get into an old .indd file.** Stay with InDesign for paid work with a deadline, for long books and for anyone who expects an .indd back.",
   method: [
     [
-      "InDesign sets the standard for its own files, so we didn’t measure its A for compatibility.",
+      "We assign InDesign an A for its own format without a separate compatibility test.",
     ],
     [
       "InDesign saved each layout as an IDML exchange file, unless it already came with one. We opened that file in DesignCraft’s web edition, made one planned text change and saved it again as IDML. InDesign opened the files by script; we didn’t open them by hand. It exported every page in the same run. An automatic check compared the files, and two AI models compared the pages. A layout passed only if the check and both models found nothing but the planned change. If only one model found a fault, a third reading decided. For two layouts, that reading came from the same model as one of the first two. InDesign crashed on one layout DesignCraft saved, so there were no pages to compare. 5 of 16 layouts passed.",

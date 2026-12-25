@@ -37,7 +37,7 @@ export const word: OriginalGuide = {
       kind: "images",
       id: "word-file-layout",
       heading: "Will your Word files look the same?",
-      body: "**Check where the pages break.** We compared PDFs from each app’s command-line tool with PDFs the authors made in Word. WordCraft most often kept words close to their original positions. LibreOffice Writer moved the first line to the previous page in one document here. Some PDFs from GenOffice Docs’ command-line tool lost their letterhead, so check the first page of a letter.\n\n**An edited copy can look different when it comes back to Word.** In one document that a script edited and saved in LibreOffice Writer without opening a window, the footnotes started at 8 instead of 1. In files saved from ONLYOFFICE’s desktop window, hidden comments sometimes lost their links to the page and words ran together in picture captions. Keep your original if you need to pass edits back and forth.",
+      body: "**Check where the pages break.** PDFs made from the same documents in each editor were compared with the Word originals. WordCraft most often kept words close to their original positions. LibreOffice Writer moved the first line to the previous page in one document here. Some GenOffice Docs PDFs lost their letterhead, so check the first page of a letter.\n\n**An edited copy can look different when it comes back to Word.** In one document edited and saved in LibreOffice Writer, the footnotes started at 8 instead of 1. In files saved from ONLYOFFICE, hidden comments sometimes lost their links to the page and words ran together in picture captions. Keep your original if you need to pass edits back and forth.",
       images: [
         {
           label: "Microsoft Word",

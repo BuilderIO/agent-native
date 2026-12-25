@@ -577,3 +577,8 @@ excalidraw-export-grid.mp4
 excalidraw-export-grid-result.webp
 excalidraw-export-grid-result-800.webp
   Recorded in a local Excalidraw web build (MIT) with our Export grid mod. We drew the sample shapes and added the pointer.
+
+lightcraft-focus-peaking.mp4
+lightcraft-focus-peaking-result.webp
+lightcraft-focus-peaking-result-800.webp
+  Recorded in LightCraft 0.23.0 (MIT or Apache-2.0), Agent-Native web edition, with our Focus peaking mod (and our Darkroom theme mod active in this build), using LightCraft's built-in synthetic sample photo. We trimmed pauses and added the pointer.

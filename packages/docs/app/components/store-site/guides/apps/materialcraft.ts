@@ -16,7 +16,7 @@ export const materialcraft: AppGuide = {
     "**Build a surface once and change it with sliders.** Get installs the web edition of MaterialCraft, and anyone can open your project in a browser with no account.",
   verdict: {
     intro:
-      "MaterialCraft builds a surface from blocks you connect and adjust with sliders, then renders the finished images. The tradeoff is at the edges: detailed patterns can stop with an error, and there is no SBSAR output for other apps to adjust.",
+      "MaterialCraft builds a surface from blocks you connect and adjust with sliders, then renders the finished images. Detailed patterns can stop with an error, and there is no SBSAR output for other apps to adjust.",
     good: [
       "**You’ll know where everything is.** The blocks sit in the middle, the 3D and flat previews below them and the settings on the right, just as they do in Designer.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",
@@ -46,7 +46,7 @@ export const materialcraft: AppGuide = {
     },
   ],
   headline: "How does it feel next to Designer?",
-  body: "**Build the surface one block at a time.** Connect a pattern to a color, then adjust the edges and watch the result on a model. You can group blocks in frames and expose a setting as a slider.",
+  body: "**A change to one block can affect the whole surface.** You can see the result on a model and turn a setting into a slider for later adjustments.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
   snag: "Check the pattern at the size you need. With MaterialCraft’s command-line tool on Mac, Dirt 4 gave us an error at 1024 pixels. Try a smaller size or another pattern before building the rest of the material.",

@@ -106,7 +106,7 @@ export const docsTables: Record<string, NonNullable<Reading["comparison"]>> = {
       ],
       [
         "Track views after a pitch",
-        "We couldn’t confirm whether Open Slide tracks visits.",
+        "No visit tracking could be confirmed, so check before relying on view counts.",
         "Enable analytics on the link you send to the buyer.",
       ],
     ],

@@ -86,7 +86,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Material Maker is built on the same idea as Designer. You drop in a pattern, connect it to a color or a noise, and watch the result on a model. It’s built with the Godot game engine. One person found it easier and more enjoyable than Designer.",
+          "Material Maker is built on the same idea as Designer: connect a pattern to a color or a noise and watch the result on a model. It’s built with the Godot game engine. One person found it easier and more enjoyable than Designer.",
         good: [
           "**See the pattern on a model as you work.** Material Maker shows the flat image alongside it, so you can spot a repeat that looks odd around a corner.",
         ],
@@ -139,7 +139,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     materialcraft: {
       intro:
         "A free app laid out like Designer, with a large library and a lot still being finished.",
-      good: "**Build a tile from simple shapes.** Get installs the web edition. We made the glazed tile below with MaterialCraft’s command-line tool on a Mac.",
+      good: "**Build a tile from simple shapes.** The glazed tile pictured was made from simple shapes with MaterialCraft’s command-line tool.",
       bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels in MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
       slides: [
         {
@@ -155,7 +155,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MaterialCraft puts things where Designer users expect them: a library on the left, connected blocks in the middle and the model below them. It’s only weeks old. You’ll recognize how it works long before you can rely on it.",
+          "MaterialCraft is only weeks old. Keep a backup of your Designer projects.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
           "**Most of its library works.** With the Mac command-line tool, 163 of 180 patterns, noises and materials worked at 1024 pixels.",
@@ -235,7 +235,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "12 of 12 opened" },
             { status: "partial", text: "7 of 12 kept our change" },
-            "We tried its web edition. Those 7 reopened without repair, and 4 of them looked right to both of our AI readers. The other 5, metals built from the same blocks, came back without our change or the connections between blocks. MaterialCraft’s makers don’t promise every change can go back.",
+            "Of 12 Designer projects tried in its web edition, those 7 reopened without repair, and 4 looked right to both AI readers used to judge them. The other 5, metals built from the same blocks, came back without our change or the connections between blocks. MaterialCraft’s makers don’t promise every change can go back.",
           ],
         },
         {

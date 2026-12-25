@@ -7,7 +7,7 @@ export const posthog: AppGuide = {
   path: "/apps/reviews/posthog/",
   title: "PostHog review: Can it replace Amplitude?",
   description:
-    "PostHog suits teams where engineers own the analytics. Keep Amplitude if your team relies on its dashboards or wants more free recordings.",
+    "PostHog combines funnels, session replays, error tracking and feature flags in a mostly open-source platform for engineering teams, trading Amplitude’s simpler dashboards and larger free replay allowance for broader tools.",
   edition:
     "Reviewed December 2026 · PostHog Cloud · Documentation and user reports",
   choice: "A mostly open source Amplitude alternative for engineering teams",
@@ -18,9 +18,9 @@ export const posthog: AppGuide = {
     intro:
       "Signups fall after a release. Was it a broken form or a change people didn’t like? **PostHog puts the signup funnel, recorded visits and error reports in one place.** That helps engineers investigate, though the long menu can take time to learn.",
     good: [
-      "**You can assign an error to an engineer.** Both services document how to open recordings from a funnel. PostHog’s error tracker also groups errors into issues your team can assign and resolve.",
-      "**You can start without a card.** PostHog’s pricing page says collection stops at the free limit if you haven’t added one. You won’t get a bill, but you can lose data until the allowance renews.",
-      "**You can run your own copy.** Most of PostHog’s code is public under the MIT license. If your data has to stay on your servers, check which features you need before you install it.",
+      "**You can assign an error to an engineer.** Both services let you jump from a funnel to session recordings, and PostHog also groups errors into assignable issues.",
+      "**You can start without a card.** Collection stops at the free limit with no card on file, preventing surprise bills (though new events are dropped until the allowance renews).",
+      "**Most of the code is MIT licensed.** You can self-host PostHog if data must stay on your servers, though several enterprise features are excluded.",
     ],
     bad: [
       "**A simple dashboard comes with a long menu.** Charts share space with surveys, feature flags and error tracking. If you only need a visitor count, that can be a lot to learn.",
@@ -77,7 +77,7 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "funnels",
       heading: "Can PostHog show me where people give up?",
-      body: "**A funnel shows where people leave.** For a shop, compare how many people view a product, add it to their cart and check out. Both services document how to open recordings of the people who left.\n\nWhen rebuilding an Amplitude funnel, check the dates. PostHog’s guide says it ignores steps after the end date. If someone starts on Friday and buys on Saturday, a chart ending on Friday misses the sale. Extend the dates and compare the same group of starters.",
+      body: "**A funnel shows where people drop off**, such as moving from product view to cart to checkout, with session recordings linked directly to the users who left.\n\nWhen rebuilding an Amplitude funnel, check date windows: PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts Saturday drops out of a chart ending Friday unless you extend the range.",
       images: [
         {
           label: "Amplitude",
@@ -98,7 +98,7 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "session-replay",
       heading: "Can PostHog show me what went wrong?",
-      body: "**A recording can show what happened between two steps.** Both companies show how to follow a visit beside a list of events.\n\nBoth companies say their default settings hide what people type into forms. Text elsewhere on the page can still show up. Check a sample recording with made-up details before you turn replay on for customers.",
+      body: "**A recording shows what happened between two events**, pairing playback with a timed event list.\n\nBoth tools mask form inputs by default, while other text on the page can still appear. Inspect a test recording with made-up data before enabling replay for customers.",
       images: [
         {
           label: "Amplitude",
@@ -173,7 +173,7 @@ export const posthog: AppGuide = {
     ],
     [
       "Can PostHog’s AI answer questions about my data?",
-      "**Yes, if your organization has enabled PostHog AI on PostHog Cloud.** PostHog’s guide says you can ask in plain English to build a chart, write SQL or find a recording. The free plan includes 500 credits a month, and after that each credit costs a cent. It isn’t in the version you host yourself. Amplitude has AI agents on every plan too, including the free one.",
+      "**Yes, on PostHog Cloud** once an administrator enables PostHog AI. It builds charts, writes SQL and finds recordings from plain-English questions, with 500 free credits a month and 1¢ per extra credit. It isn’t available in the self-hosted edition. Amplitude includes AI agents on every plan, including Free.",
       "What PostHog AI can do",
       "https://posthog.com/docs/posthog-ai",
     ],

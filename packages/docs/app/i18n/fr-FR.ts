@@ -282,8 +282,8 @@ const frFR = {
       "lightcraft-focus-peaking": {
         task: "Vérifie quels détails sont nets",
         workflow:
-          "Ouvre une photo dans la Loupe et choisis View → Loupe Overlay → Focus Peaking. Dans cette scène des Tetons, des traits ambrés suivent les sommets, le pourtour des nuages et la berge. Appuie sur Z pour zoomer, puis de nouveau pour dézoomer. Les marques suivent tes déplacements et ton zoom. Appuie sur Échap pour les désactiver. Ta photo et ses retouches restent inchangées.",
-        alt: "Une photo en noir et blanc de la chaîne des Tetons sous de lourds nuages, avec de fines marques ambrées le long des sommets, des crêtes, du bord des nuages et de la rivière.",
+          "Ouvre une photo dans la Loupe et choisis View → Loupe Overlay → Focus Peaking. Des marques ambrées suivent les contours les plus nets des arbres et les reflets dans l’eau, tandis que les zones plus douces restent sans marque. Appuie sur Échap pour les désactiver. Ta photo et ses retouches restent inchangées.",
+        alt: "Une photo de paysage dans LightCraft, avec des conifères qui se reflètent dans un lac et des marques de netteté ambrées le long des arbres et sur les reflets dans l’eau.",
       },
       "lightcraft-blink-compare": {
         task: "Alterne entre deux versions d’une photo de montagne",

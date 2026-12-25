@@ -277,8 +277,8 @@ const deDE = {
       "lightcraft-focus-peaking": {
         task: "Prüfen, welche Details scharf geworden sind",
         workflow:
-          "Öffne ein Foto in der Loupe und wähle View → Loupe Overlay → Focus Peaking. In dieser Teton-Szene zeichnen bernsteinfarbene Linien die Gipfel, Wolkenränder und das Flussufer nach. Drücke Z, um hineinzuzoomen, und noch einmal, um wieder herauszuzoomen. Die Markierungen folgen beim Schwenken und Zoomen. Drücke Escape, um sie auszuschalten. Dein Foto und seine Bearbeitungen bleiben unverändert.",
-        alt: "Ein Schwarzweißfoto der Teton-Bergkette unter schweren Wolken, mit feinen bernsteinfarbenen Markierungen entlang von Gipfeln, Graten, Wolkenrändern und dem Fluss.",
+          "Öffne ein Foto in der Loupe und wähle View → Loupe Overlay → Focus Peaking. Bernsteinfarbene Markierungen zeichnen die schärfsten Baumkanten und Spiegelungen im Wasser nach, weichere Bereiche bleiben unmarkiert. Drücke Escape, um sie auszuschalten. Dein Foto und seine Bearbeitungen bleiben unverändert.",
+        alt: "Ein Landschaftsfoto in LightCraft mit Nadelbäumen, die sich in einem See spiegeln, und bernsteinfarbenen Schärfemarkierungen an den Baumkanten und in den Spiegelungen im Wasser.",
       },
       "lightcraft-blink-compare": {
         task: "Zwischen zwei Versionen eines Bergfotos wechseln",

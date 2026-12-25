@@ -53,7 +53,7 @@ export const stackedit: AppGuide = {
           app: "Markdown files",
           cells: [
             { status: "partial", text: "11 of 20 passed" },
-            "We made a small edit, exported each file as Markdown and reopened it in StackEdit.",
+            "A small edit was made, each file exported as Markdown and reopened in StackEdit.",
           ],
         },
         {
@@ -67,14 +67,14 @@ export const stackedit: AppGuide = {
           app: "File with pictures stored beside it",
           cells: [
             { status: "partial", text: "Pictures do not come along" },
-            "StackEdit imports one Markdown file at a time. A picture in one of our test files did not show because it wasn’t supplied with the file.",
+            "StackEdit imports one Markdown file at a time. A picture in one test file did not show because it wasn’t supplied with the file.",
           ],
         },
         {
           app: "Formulas, Mermaid and special marks",
           cells: [
             { status: "partial", text: "Several faults in test files" },
-            "In one test file, all four Mermaid diagrams appeared as code. We also saw one formula replaced by an error message and (c) turned into ©. Compare each file with the original.",
+            "In one test file, all four Mermaid diagrams appeared as code, one formula was replaced by an error message, and (c) turned into ©. Compare each file with the original.",
           ],
         },
         {
@@ -283,7 +283,7 @@ export const stackedit: AppGuide = {
       value: "missing",
       source:
         "https://github.com/benweet/stackedit/blob/master/src/components/StatusBar.vue",
-      note: "Both count words in a document. StackEdit’s status bar has no daily total. Typora’s guide doesn’t mention one and its code isn’t public, so we couldn’t confirm it there.",
+      note: "Both count words in a document. StackEdit’s status bar has no daily total. Typora’s guide doesn’t mention one and its code isn’t public, so it is unconfirmed there.",
     },
     "mac-check": {
       value: "missing",
@@ -300,7 +300,7 @@ export const stackedit: AppGuide = {
       value: "partial",
       source:
         "https://github.com/benweet/stackedit/blob/master/src/components/menus/ImportExportMenu.vue",
-      note: "StackEdit asks for a sponsorship first, $5 for three months or $15 a year. We didn’t buy one.",
+      note: "StackEdit asks for a sponsorship first, $5 for three months or $15 a year. No sponsorship was bought for this guide.",
     },
     phone: {
       value: "partial",

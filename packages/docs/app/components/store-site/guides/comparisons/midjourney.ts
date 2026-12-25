@@ -4,7 +4,7 @@ import type { GuideData } from "./types";
 export const midjourney: GuideData = {
   slug: "midjourney",
   gridIntro:
-    "All three make pictures from words and edit parts of them. Midjourney wins when you want to start without setup. InvokeAI is the gentler way into making pictures on your own computer. **ComfyUI wins when you need the same steps to work again tomorrow.**",
+    "All three make pictures from words and edit parts of them. Midjourney needs no local setup. InvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture.",
   grid: {
     apps: ["Midjourney", "ComfyUI", "InvokeAI"],
     rows: [
