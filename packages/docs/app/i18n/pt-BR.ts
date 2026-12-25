@@ -254,7 +254,7 @@ const ptBR = {
         alt: "A foto de uma montanha no Squoosh, recortada até uma parte da crista, com 640 × 440 ao lado de Crop no painel Edit.",
       },
       "photocraft-smooth-brush": {
-        task: "Desenhe curvas rápidas sem cantos",
+        task: "Desenhe curvas rápidas com menos cantos visíveis",
         workflow:
           "Escolha um pincel duro pequeno e defina Suavização como 10%. Desenhe um laço rápido na foto: a curva fica redonda em vez de mostrar cantos onde as posições do mouse se encontram. Desenhe um canto vivo ou uma linha com Shift+clique para conferir as partes retas: os segmentos retos ficam retos, e um canto vivo pode ser um pouco mais arredondado do que sem o mod. Depois desfaça o traço. A curva também vale quando a Suavização está em 0%. Linhas de lápis não são curvadas.",
         alt: "No PhotoCraft, um floreio cursivo preto desenhado rapidamente com um pincel pequeno no céu da foto do farol de Montara. Com o Smooth brush, a curva fica redonda.",
@@ -877,7 +877,7 @@ const ptBR = {
       "photocraft-check-fringes":
         "Encontre halos claros ou escuros em volta de um recorte e vá para cada um no Select and Mask.",
       "photocraft-smooth-brush":
-        "Mantenha os traços rápidos redondos, não serrilhados.",
+        "Deixe os traços rápidos mais redondos e menos serrilhados.",
       "posthog-rotate-dashboards":
         "Escolha quais painéis se alternam em uma tela compartilhada e com que frequência.",
       "opendesign-comments":

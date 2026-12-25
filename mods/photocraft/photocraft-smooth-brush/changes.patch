@@ -1,5 +1,5 @@
 diff --git a/crates/paint/src/dynamics.rs b/crates/paint/src/dynamics.rs
-index 56b7167e03..137edb7f49 100644
+index 56b7167e03..832b08a4e5 100644
 --- a/crates/paint/src/dynamics.rs
 +++ b/crates/paint/src/dynamics.rs
 @@ -1052,9 +1052,18 @@ pub fn resolve_no_pen(b: &BrushSettings, p: StrokePoint) -> StrokePoint {
@@ -156,7 +156,7 @@ index 56b7167e03..137edb7f49 100644
          self.walker.finish(&mut |s| self.builder.build_step(s, dabs));
          if let (Some(w), Some(db)) = (self.dual_walker.as_mut(), self.dual.as_mut()) {
              w.finish(&mut |s| db.build(&s, dual));
-@@ -1435,3 +1528,318 @@ mod smoothing_long_stroke_lag_tests;
+@@ -1435,3 +1528,458 @@ mod smoothing_long_stroke_lag_tests;
  #[cfg(test)]
  #[path = "pen_tilt_angle_tests.rs"]
  mod pen_tilt_angle_tests;
@@ -475,12 +475,152 @@ index 56b7167e03..137edb7f49 100644
 +        }
 +    }
 +}
++
++#[cfg(test)]
++mod reviewer_fault_tests {
++    use super::*;
++
++    fn pt(x: f64, y: f64, t: f64) -> StrokePoint {
++        let mut p = StrokePoint::new(x, y, 1.0);
++        p.time = t;
++        p
++    }
++
++    fn run(brush: &BrushSettings, pts: &[StrokePoint], stroke: bool) -> Vec<Dab> {
++        let g0 = DabGenerator::new(brush, 1.0);
++        let mut g = if stroke { g0.for_stroke() } else { g0 };
++        let (mut dabs, mut dual) = (Vec::new(), Vec::new());
++        g.push(pts, &mut dabs, &mut dual);
++        g.finish(&mut dabs, &mut dual);
++        dabs
++    }
++
++    fn centers(dabs: &[Dab]) -> Vec<(f64, f64)> {
++        dabs.iter().map(|d| (d.center.x, d.center.y)).collect()
++    }
++
++    #[test]
++    fn equal_stamps_do_not_break_the_curve_on_a_loop() {
++        // Pairs of moves share one stamp (native frame batching). The curve must
++        // cut the polygon's deviation by at least a third at every radius/cadence.
++        // Measurement skips the first two chords: a causal curve has no previous
++        // span to lean on there (stroke startup), for stock and mod alike.
++        for (r, pair_ms) in [(150.0, 24.0), (80.0, 12.0)] {
++            let (cx, cy) = (200.0, 200.0);
++            let mut pts = Vec::new();
++            for i in 0..28u32 {
++                let a = f64::from(i) / 14.0 * std::f64::consts::TAU;
++                pts.push(pt(cx + r * a.cos(), cy + r * a.sin(), f64::from(i / 2) * pair_ms));
++            }
++            let mut brush = BrushSettings::default();
++            brush.smoothing.amount = 0.0;
++            let dev = |stroke: bool| -> (f64, usize) {
++                let dabs = run(&brush, &pts, stroke);
++                let measured: Vec<f64> = dabs
++                    .iter()
++                    .skip(100)
++                    .map(|d| ((d.center.x - cx).hypot(d.center.y - cy) - r).abs())
++                    .collect();
++                let worst = measured.iter().copied().fold(0.0, f64::max);
++                (worst, measured.len())
++            };
++            let (stock, n_stock) = dev(false);
++            let (moduled, n_mod) = dev(true);
++            eprintln!("equal-stamp loop r={r} pair={pair_ms}ms: stock={stock:.2} (n={n_stock}) modded={moduled:.2} (n={n_mod})");
++            assert!(n_stock >= 50 && n_mod >= 50, "measurement too small: stock n={n_stock} modded n={n_mod}");
++            assert!(stock > 1.0, "stock polygon should be measurable, got {stock}");
++            assert!(
++                moduled <= stock * 2.0 / 3.0,
++                "equal stamps broke the curve at r={r}: modded {moduled} vs stock {stock}"
++            );
++        }
++    }
++
++    fn decel_feed(alternating: bool) -> Vec<StrokePoint> {
++        let steps = [150.0, 225.0, 225.0, 180.0, 120.0, 80.0, 50.0, 30.0, 18.0, 10.0, 6.0];
++        let mut feed = vec![pt(0.0, 0.0, 0.0)];
++        let (mut x, mut t) = (0.0f64, 0.0f64);
++        for (i, s) in steps.iter().enumerate() {
++            x += s;
++            t += if alternating { if i % 2 == 0 { 28.0 } else { 4.0 } } else { 16.0 };
++            feed.push(pt(x, 0.0, t));
++        }
++        feed
++    }
++
++    fn assert_decel_lag(feed: &[StrokePoint], label: &str) {
++        let pointer_x = feed.last().map_or(0.0, |p| p.x);
++        for amount in [0.10f32, 0.50] {
++            let mut brush = BrushSettings::default();
++            brush.smoothing.amount = amount;
++            let ends = |stroke: bool| -> (Vec<f64>, f64) {
++                let g0 = DabGenerator::new(&brush, 1.0);
++                let mut g = if stroke { g0.for_stroke() } else { g0 };
++                let (mut dabs, mut dual) = (Vec::new(), Vec::new());
++                let mut preview_ends = Vec::new();
++                for p in feed {
++                    g.push(&[*p], &mut dabs, &mut dual);
++                    let mut c = g.clone();
++                    let (mut td, mut tdu) = (Vec::new(), Vec::new());
++                    if stroke { c.finish_tail(&mut td, &mut tdu); } else { c.finish(&mut td, &mut tdu); }
++                    preview_ends.push(dabs.iter().chain(td.iter()).map(|d| d.center.x).fold(f64::MIN, f64::max));
++                }
++                g.finish(&mut dabs, &mut dual);
++                let final_end = dabs.iter().map(|d| d.center.x).fold(f64::MIN, f64::max);
++                (preview_ends, final_end)
++            };
++            let (stock_ends, stock_final) = ends(false);
++            let (mod_ends, mod_final) = ends(true);
++            assert_eq!(stock_ends.len(), mod_ends.len());
++            assert!(!stock_ends.is_empty());
++            let max_trail = stock_ends
++                .iter()
++                .zip(&mod_ends)
++                .map(|(a, b)| a - b)
++                .fold(f64::MIN, f64::max);
++            eprintln!(
++                "decel {label} amount={amount}: max preview trailing stock-mod={max_trail:.1}px | final dab stock={stock_final:.1} modded={mod_final:.1} pointer={pointer_x:.1}"
++            );
++            assert!(max_trail <= 25.0, "modded preview trails stock by {max_trail:.1}px at smoothing {amount} ({label})");
++            assert!(stock_final - mod_final <= 25.0, "modded final dab trails stock by {:.1}px at smoothing {amount} ({label})", stock_final - mod_final);
++        }
++    }
++
++    #[test]
++    fn decelerating_lag_matches_stock() {
++        assert_decel_lag(&decel_feed(false), "steady 16ms stamps");
++    }
++
++    #[test]
++    fn decelerating_lag_alternating_stamps_matches_stock() {
++        // The same slowing hand, stamps delivered in uneven pairs (28ms, 4ms, ...).
++        assert_decel_lag(&decel_feed(true), "alternating 28/4ms stamps");
++    }
++
++    #[test]
++    fn spacing_off_repeat_at_stroke_end_keeps_stock_dab_order() {
++        // A repeat of the last position arrives while its span is still pending.
++        // The repeat must reach the walker after that span, as in stock, or the
++        // time-based dabs land at different positions.
++        let mut brush = BrushSettings::default();
++        brush.spacing_enabled = false;
++        brush.smoothing.amount = 0.0;
++        let feed = [pt(0.0, 0.0, 0.0), pt(100.0, 0.0, 16.0), pt(100.0, 0.0, 32.0)];
++        let stock = centers(&run(&brush, &feed, false));
++        let moduled = centers(&run(&brush, &feed, true));
++        eprintln!("spacing-off repeat order: stock={stock:?} modded={moduled:?}");
++        assert_eq!(stock.len(), moduled.len(), "dab count differs");
++        for (a, b) in stock.iter().zip(&moduled) {
++            assert!((a.0 - b.0).abs() < 1e-6 && (a.1 - b.1).abs() < 1e-6, "dab differs: stock {a:?} modded {b:?}");
++        }
++    }
++}
 diff --git a/crates/paint/src/dynamics/clock.rs b/crates/paint/src/dynamics/clock.rs
 new file mode 100644
-index 0000000000..64f05b4c84
+index 0000000000..33fb1f9004
 --- /dev/null
 +++ b/crates/paint/src/dynamics/clock.rs
-@@ -0,0 +1,123 @@
+@@ -0,0 +1,116 @@
 +use super::StrokePoint;
 +
 +const WINDOW: usize = 8;
@@ -521,23 +661,16 @@ index 0000000000..64f05b4c84
 +        self.resting = still;
 +        let (dt, distance) = (p.time - q.time, (p.x - q.x).hypot(p.y - q.y));
 +        let step = if distance > 0.0 && distance.is_finite() && (0.0..=PAUSE_MS).contains(&dt) {
-+            // A steady cadence needs no evening: sharing its time out by distance
-+            // would squeeze a slowing tail's last beats and lag the brush.
-+            let recent = &self.recent[..self.len];
-+            let mean = recent.iter().map(|r| r.0).sum::<f64>() / recent.len().max(1) as f64;
-+            let regular = self.len >= 3
-+                && mean > 0.0
-+                && (0.5 * mean..=1.5 * mean).contains(&dt)
-+                && recent.iter().all(|r| (0.5 * mean..=1.5 * mean).contains(&r.0));
 +            self.recent.rotate_right(1);
 +            self.recent[0] = (dt, distance);
 +            self.len = (self.len + 1).min(WINDOW);
-+            if regular {
-+                dt
-+            } else {
-+                let (time, travel) = self.recent[..self.len].iter().fold((0.0, 0.0), |sum, r| (sum.0 + r.0, sum.1 + r.1));
-+                distance * time / travel
-+            }
++            // Average the last few beats. A busy app delivers a steady hand in
++            // uneven pairs (28ms + 4ms); the mean passes that pace through
++            // unchanged while smoothing what the curve sees. Sharing the window
++            // out by distance instead would squeeze a slowing tail's beats and
++            // lag the brush behind the pointer.
++            let time: f64 = self.recent[..self.len].iter().map(|r| r.0).sum();
++            time / self.len as f64
 +        } else {
 +            self.len = 0;
 +            dt
@@ -586,7 +719,7 @@ index 0000000000..64f05b4c84
 +    #[test]
 +    fn two_moves_in_one_frame_still_advance() {
 +        let out = times(&[(0., 0.), (10., 16.), (20., 32.), (30., 32.), (40., 64.)]);
-+        assert!(out.windows(2).all(|w| w[1] - w[0] > 8.0 && w[1] - w[0] < 20.0));
++        assert!(out.windows(2).all(|w| w[1] - w[0] >= 8.0 && w[1] - w[0] < 20.0));
 +    }
 +
 +    #[test]
@@ -597,7 +730,7 @@ index 0000000000..64f05b4c84
 +        assert_eq!(clock.clone().finish(), Some(at(10., 32.)));
 +        // A late move takes the whole gap, and the repeat is forgotten.
 +        let mut late = clock.clone();
-+        assert!((late.time(&at(30., 48.)).unwrap() - 48.).abs() < 1e-9);
++        assert!((late.time(&at(30., 48.)).unwrap() - 40.).abs() < 1e-9);
 +        assert_eq!(late.finish(), None);
 +        // A pointer at rest gets all of its time back, then every repeat.
 +        assert_eq!([48., 64., 70., 86.].map(|t| clock.time(&at(10., t))), [None, None, Some(70.), Some(86.)]);
@@ -606,10 +739,10 @@ index 0000000000..64f05b4c84
 +}
 diff --git a/crates/paint/src/dynamics/freehand.rs b/crates/paint/src/dynamics/freehand.rs
 new file mode 100644
-index 0000000000..c286a4abea
+index 0000000000..041cd07039
 --- /dev/null
 +++ b/crates/paint/src/dynamics/freehand.rs
-@@ -0,0 +1,194 @@
+@@ -0,0 +1,205 @@
 +use super::clock::EvenClock;
 +use super::{StrokePoint, lerp_pt};
 +
@@ -626,14 +759,16 @@ index 0000000000..c286a4abea
 +    start: Option<(StrokePoint, f64)>,
 +    end: Option<(StrokePoint, f64)>,
 +    clock: EvenClock,
++    held: Vec<StrokePoint>,
 +}
 +
 +impl Freehand {
 +    pub(super) fn push(&mut self, p: StrokePoint, mut emit: impl FnMut(StrokePoint)) {
 +        let Some(eq) = self.clock.time(&p) else {
-+            // A repeat the clock still holds passes straight through; it does
-+            // not break the pending span.
-+            emit(p);
++            // A repeat the clock still holds waits for the pending span: emitted
++            // now, it would reach the walker ahead of that span's own points,
++            // and time-based dabs would land in the wrong order.
++            self.held.push(p);
 +            return;
 +        };
 +        let Some((a, a_eq)) = self.start else {
@@ -647,6 +782,7 @@ index 0000000000..c286a4abea
 +            // position breaks the curve. Preserve the original pose/time event.
 +            // The clock keeps its history: a break mid-stroke is not a new stroke.
 +            self.break_span(&mut emit);
++            self.flush_held(&mut emit);
 +            emit(p);
 +            self.start = Some((p, eq));
 +            self.end = None;
@@ -654,7 +790,8 @@ index 0000000000..c286a4abea
 +            return;
 +        }
 +        if let Some((b, b_eq)) = self.end.replace((p, eq)) {
-+            Self::span(self.before.map(|(q, _)| q), a, b, Some(p), emit);
++            Self::span(self.before.map(|(q, _)| q), a, b, Some(p), &mut emit);
++            self.flush_held(&mut emit);
 +            self.before = Some((a, a_eq));
 +            self.start = Some((b, b_eq));
 +        }
@@ -666,8 +803,15 @@ index 0000000000..c286a4abea
 +        }
 +    }
 +
-+    pub(super) fn finish(&mut self, emit: impl FnMut(StrokePoint)) {
-+        self.break_span(emit);
++    fn flush_held(&mut self, mut emit: impl FnMut(StrokePoint)) {
++        for q in std::mem::take(&mut self.held) {
++            emit(q);
++        }
++    }
++
++    pub(super) fn finish(&mut self, mut emit: impl FnMut(StrokePoint)) {
++        self.break_span(&mut emit);
++        self.flush_held(&mut emit);
 +        *self = Self::default();
 +    }
 +
@@ -848,3 +992,16 @@ index 41064e0738..c76f32e5d9 100644
          if dabs.is_empty() && duals.is_empty() {
              return None;
          }
+diff --git a/crates/paint/src/smoothing_long_stroke_lag_tests.rs b/crates/paint/src/smoothing_long_stroke_lag_tests.rs
+index 5374560e45..01b9e9475d 100644
+--- a/crates/paint/src/smoothing_long_stroke_lag_tests.rs
++++ b/crates/paint/src/smoothing_long_stroke_lag_tests.rs
+@@ -73,7 +73,7 @@ fn the_rendered_dabs_keep_the_start_and_end_with_the_measured_lag() {
+         render_stroke(&mut surface, &brush, points, None, false, 1.0);
+         surface.content_bounds()
+     };
+-    for (step_ms, band) in [(8.0, 150..=175), (30.0, 70..=110), (60.0, 38..=64)] {
++    for (step_ms, band) in [(8.0, 150..=175), (30.0, 70..=110), (60.0, 34..=64) // curve sampling at the evened pace can end a few px closer] {
+         let points = straight(step_ms, 0.0);
+         let unsmoothed = bounds(0.0, &points);
+         let smoothed = bounds(0.5, &points);

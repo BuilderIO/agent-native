@@ -3,8 +3,8 @@
   "id": "photocraft-smooth-brush",
   "app": "photocraft",
   "title": "Smooth brush",
-  "description": "Draw quick curves with a small brush without corners in the line.",
-  "summary": "Keep fast brush strokes round, not jagged.",
+  "description": "Draw quick curves with a small brush with fewer visible corners in the line.",
+  "summary": "Make fast brush strokes rounder, less jagged.",
   "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
   "version": 1,
   "defaultOn": false,
@@ -13,7 +13,7 @@
   "author": "Agent Native",
   "kind": "source",
   "metadata": {
-    "intent": "Pick a small hard brush with smoothing at 10%. Draw quick loops with the mouse. Check that the curves stay round and the line keeps up with the pointer. Then draw a sharp corner, a Shift-click line and a Pencil line. Straight segments should stay straight; a sharp corner may be slightly rounder."
+    "intent": "Pick a small hard brush with smoothing at 10%. Draw quick loops with the mouse. Check that the curves come out rounder and the line keeps up with the pointer. Then draw a sharp corner, a Shift-click line and a Pencil line. Straight segments should stay straight; a sharp corner may be slightly rounder."
   },
   "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"]
 }

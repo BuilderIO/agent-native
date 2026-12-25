@@ -254,7 +254,7 @@ const deDE = {
         alt: "Ein Bergfoto in Squoosh, auf einen Abschnitt des Grats zugeschnitten. Im Panel Edit steht 640 × 440 neben Crop.",
       },
       "photocraft-smooth-brush": {
-        task: "Schnelle Kurven ohne Ecken zeichnen",
+        task: "Schnelle Kurven mit weniger sichtbaren Ecken zeichnen",
         workflow:
           "Nimm einen kleinen harten Pinsel und stelle Glätten auf 10 %. Zeichne eine schnelle Schleife auf dem Foto: Die Kurve bleibt rund, statt Ecken an den Verbindungsstellen der Mauspositionen zu zeigen. Zeichne eine scharfe Ecke oder eine Linie mit Umschalt-Klick, um die geraden Teile zu prüfen: Gerade Abschnitte bleiben gerade, und eine scharfe Ecke kann etwas runder sein als ohne die Mod. Mache den Strich dann rückgängig. Die Kurve gilt auch, wenn Glätten auf 0 % steht. Bleistiftlinien werden nicht gekrümmt.",
         alt: "In PhotoCraft ein schwarzer, kursiver Schwung, der schnell mit einem kleinen Pinsel über den Himmel des Montara-Leuchtturmfotos gezeichnet wurde. Mit Smooth brush bleibt die Kurve rund.",
@@ -879,7 +879,7 @@ const deDE = {
       "photocraft-check-fringes":
         "Finde helle oder dunkle Säume um einen Freisteller und springe in Select and Mask zu jedem.",
       "photocraft-smooth-brush":
-        "Hält schnelle Pinselstriche rund statt gezackt.",
+        "Macht schnelle Pinselstriche runder und weniger gezackt.",
       "posthog-rotate-dashboards":
         "Wähle, welche Dashboards auf einem gemeinsamen Bildschirm wechseln und wie oft.",
       "opendesign-comments":

@@ -255,7 +255,7 @@ const esES = {
         alt: "La foto de una montaña en Squoosh, recortada a una parte de su arista, con 640 × 440 junto a Crop en el panel Edit.",
       },
       "photocraft-smooth-brush": {
-        task: "Dibuja curvas rápidas sin esquinas",
+        task: "Dibuja curvas rápidas con menos esquinas visibles",
         workflow:
           "Elige un pincel duro pequeño y ajusta el Suavizado al 10 %. Dibuja un bucle rápido en la foto: la curva se mantiene redondeada en lugar de mostrar esquinas donde se unen las posiciones del ratón. Dibuja una esquina pronunciada o una línea con Mayús+clic para comprobar las partes rectas: los segmentos rectos se mantienen rectos, y una esquina pronunciada puede ser ligeramente más redondeada que sin el mod. Luego deshaz el trazo. La curva también se aplica cuando el Suavizado está al 0 %. Las líneas de lápiz no se curvan.",
         alt: "En PhotoCraft, un floreo cursivo negro dibujado rápidamente con un pincel pequeño sobre el cielo de la foto del faro de Montara. Con Smooth brush la curva se mantiene redondeada.",
@@ -878,7 +878,7 @@ const esES = {
       "photocraft-check-fringes":
         "Encuentra halos claros u oscuros alrededor de un recorte y salta a cada uno en Select and Mask.",
       "photocraft-smooth-brush":
-        "Mantén los trazos rápidos redondeados, no dentados.",
+        "Haz los trazos rápidos más redondeados y menos dentados.",
       "posthog-rotate-dashboards":
         "Elige qué paneles rotan en una pantalla compartida y cada cuánto cambian.",
       "opendesign-comments":

@@ -3040,9 +3040,9 @@
         "id": "photocraft-smooth-brush",
         "version": 1,
         "base": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-        "manifest": "65d86a6774dfcad798c6614613daaf915e0d3d08e735417413f6780f56847587",
-        "patch": "5a9ff273bcd89ff7710618c468cc30605001f79aaf83abc669b6347b66514de5",
-        "identity": "5a9ff273bcd89ff7710618c468cc30605001f79aaf83abc669b6347b66514de5"
+        "manifest": "92576825ba9048b89d6b9a4e7e4561370e35f64f2ed553c97bb1965f68a053f5",
+        "patch": "519cb3b9cec764cd6f02d93338b7c519ba1e423c2a560993a56944840e516abc",
+        "identity": "519cb3b9cec764cd6f02d93338b7c519ba1e423c2a560993a56944840e516abc"
       }
     },
     {

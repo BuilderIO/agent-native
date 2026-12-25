@@ -208,7 +208,7 @@ const zhCN = {
         alt: "Squoosh 中一张裁剪到山脊局部的山峰照片，Edit 面板的 Crop 旁显示 640 × 440。",
       },
       "photocraft-smooth-brush": {
-        task: "画出没有拐角的快速曲线",
+        task: "画出拐角不明显的快速曲线",
         workflow:
           "选择小号硬边画笔，将平滑设为 10%。在照片上快速画一个圈：曲线保持圆润，而不是在鼠标位置相接处出现拐角。画一个尖角或 Shift 点击直线来检查直线部分：直线段保持笔直，尖角可能比未安装 Mod 时稍圆一些。然后撤销该笔触。平滑为 0% 时曲线仍然生效。铅笔线条不会变弯。",
         alt: "在 PhotoCraft 中，用小画笔在蒙塔拉灯塔照片的天空上快速画出一条黑色花体曲线。使用平滑画笔后，曲线保持圆润。",
@@ -799,7 +799,7 @@ const zhCN = {
         "比较纹理在全分辨率和半分辨率下分别需要多少显存。",
       "photocraft-check-fringes":
         "找出抠图周围的亮边或暗边，并在 Select and Mask 中逐一跳转。",
-      "photocraft-smooth-brush": "让快速画笔笔触保持圆润，不出现折角。",
+      "photocraft-smooth-brush": "让快速画笔笔触更圆润，折角更少。",
       "posthog-rotate-dashboards":
         "选择在共享屏幕上轮播哪些仪表板，以及多久切换一次。",
       "opendesign-comments": "在评论中提及 @Claude，无需离开设计即可获得反馈。",
