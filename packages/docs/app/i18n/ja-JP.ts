@@ -370,12 +370,12 @@ const jaJP = {
         alt: "同じフレームが 3D で傾き、レイヤーの間に隙間ができています。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "グラフの色が区別できるか確認する",
+        task: "見分けにくい色がないかページを確認する",
         workflow:
-          "View → Color vision を開いて Deuteranopia を選びます。4つのパネルを比べます。似すぎて見える場合は、模様や直接ラベルを加えます。元の配色を確認するには Normal に戻します。",
-        alt: "Deuteranopia プレビューで緑の棒が灰色に見える日別売上グラフ。",
+          "View → Color vision を開いて Deuteranopia を選びます。ボタンと写真を元の表示と比べます。色だけで目立たせている部分があれば、ラベルかアイコンを加えます。元の配色を確認するには Normal に戻します。",
+        alt: "Deuteranopia プレビューの旅行ページ。赤いボタンと赤い花がオリーブ色に見えます。",
         beforeAlt:
-          "Normal モードの元の日別売上グラフ。前半は灰色、後半は緑の棒です。",
+          "Normal モードの同じ旅行ページ。赤いボタン、ピンク色の砂漠の空、赤と黄色の花が見えます。",
         link: "Figma デザイナーが使う色覚ツール",
       },
       "figcraft-stress-test-text": {

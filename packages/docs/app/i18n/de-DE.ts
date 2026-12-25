@@ -378,12 +378,12 @@ const deDE = {
         alt: "Der gekippte Frame mit Abstand zwischen den Ebenen in 3D.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Prüfen, ob Diagrammfarben unterscheidbar bleiben",
+        task: "Eine Seite auf verwechselbare Farben prüfen",
         workflow:
-          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die vier Diagrammfelder. Wenn sie sich zu ähnlich sehen, ergänze ein Muster oder eine direkte Beschriftung. Schalte mit Normal zurück zur Originalpalette.",
-        alt: "Ein Diagramm mit Tagesumsätzen in der Deuteranopia-Vorschau, in der die grünen Balken grau wirken.",
+          "Öffne View → Color vision und wähle Deuteranopia. Vergleiche die Schaltfläche und die Fotos mit dem Original. Wenn etwas nur durch seine Farbe auffällt, ergänze eine Beschriftung oder ein Symbol. Schalte mit Normal zurück zur Originalpalette.",
+        alt: "Eine Reiseseite in der Deuteranopia-Vorschau, in der die rote Schaltfläche und die roten Blumen oliv wirken.",
         beforeAlt:
-          "Das ursprüngliche Diagramm mit Tagesumsätzen im Modus Normal, mit grauen Balken vorher und grünen Balken nachher.",
+          "Dieselbe Reiseseite im Modus Normal, mit roter Schaltfläche, rosa Wüstenhimmel und roten und gelben Blumen.",
         link: "Werkzeuge zur Farbwahrnehmung, die Figma-Designer nutzen",
       },
       "figcraft-stress-test-text": {

@@ -378,12 +378,12 @@ const enUS = {
         alt: "The same frame tilted in 3D with space between its layers.",
       },
       "figcraft-simulate-colorblindness": {
-        task: "Check whether chart colors stay distinguishable",
+        task: "Check a page for colors people may confuse",
         workflow:
-          "Open View → Color vision and choose Deuteranopia. Compare the four panels. If they look too similar, add a pattern or a direct label. Switch back to Normal to check the original palette.",
-        alt: "A daily revenue chart under the Deuteranopia preview, with the green bars turned gray.",
+          "Open View → Color vision and choose Deuteranopia. Compare the button and the photos with the original. If something stands out only by its color, add a label or an icon. Switch back to Normal to check the original palette.",
+        alt: "A travel page under the Deuteranopia preview, with the red button and the red flowers turned olive.",
         beforeAlt:
-          "The original daily revenue chart in Normal mode, with gray bars before and green bars after.",
+          "The same travel page in Normal mode, with a red button, a pink desert sky and red and yellow flowers.",
         link: "Color vision tools used by Figma designers",
       },
       "figcraft-stress-test-text": {

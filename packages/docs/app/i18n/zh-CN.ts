@@ -331,12 +331,12 @@ const zhCN = {
         alt: "同一画框在三维视图中倾斜，图层之间留有空隙。",
       },
       "figcraft-simulate-colorblindness": {
-        task: "检查图表颜色是否仍可区分",
+        task: "检查页面中容易混淆的颜色",
         workflow:
-          "打开 View → Color vision 并选择 Deuteranopia。对比四个面板。如果看起来太相似，就加上图案或直接标签。切回 Normal 检查原始配色。",
-        alt: "Deuteranopia 预览下的每日收入图表，绿色柱子看起来变成了灰色。",
+          "打开 View → Color vision，选择 Deuteranopia。将按钮和照片与原图对比。如果某处只靠颜色突出，就加上文字标签或图标。切回 Normal 可查看原来的配色。",
+        alt: "Deuteranopia 预览下的旅行页面，红色按钮和红色花朵变成了橄榄色。",
         beforeAlt:
-          "Normal 模式下的原始每日收入图表，前半段是灰色柱子，后半段是绿色柱子。",
+          "Normal 模式下的同一旅行页面，有红色按钮、粉色的沙漠天空以及红黄相间的花朵。",
         link: "Figma 设计师使用的色觉工具",
       },
       "figcraft-stress-test-text": {
