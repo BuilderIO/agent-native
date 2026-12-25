@@ -433,28 +433,36 @@ it("A draft can move a whole function but cannot substitute a commented copy", a
 it("Update separates the agent's change from earlier edits, or refuses an old receipt", async (t) => {
   const text = (values) => functions(list("menu", values));
   const mine = "const personal = true;\n";
-  const { patch, read, run } = await editor(t, { "a.ts": text(items) });
+  const fixture = await editor(t, { "a.ts": text(items) });
   const mod = {
     id: "zoom",
     name: "Zoom",
-    patch: await patch(text(items), text(added)),
+    patch: await fixture.patch(text(items), text(added)),
   };
-  const state = await run({}, "install", mod, {
+  const state = await fixture.run({}, "install", mod, {
     adapted: {
       ...mod,
-      patch: await patch(text(items), text(added) + mine),
-      draftPatch: await patch(text(items) + mine, text(added) + mine),
+      patch: await fixture.patch(text(items), text(added) + mine),
+      draftPatch: await fixture.patch(text(items) + mine, text(added) + mine),
     },
   });
   const update = {
     ...mod,
-    replacement: { id: mod.id, patch: await patch(text(items), text(updated)) },
+    replacement: {
+      id: mod.id,
+      patch: await fixture.patch(text(items), text(updated)),
+    },
   };
   const legacy = structuredClone(state);
   delete legacy.saved.mods[0].draftRemoval;
-  await assert.rejects(run(legacy, "update", update), { unclearPlace: true });
-  assert.equal(
-    await read(await run(state, "update", update)),
-    text(updated) + mine,
-  );
+  await assert.rejects(fixture.run(legacy, "update", update), {
+    unclearPlace: true,
+  });
+  const next = await fixture.run(state, "update", update);
+  assert.equal(await fixture.read(next), text(updated) + mine);
+  const removed = await fixture.run(next, "remove", {
+    ...mod,
+    ...update.replacement,
+  });
+  assert.equal(await fixture.read(removed), text(items) + mine);
 });

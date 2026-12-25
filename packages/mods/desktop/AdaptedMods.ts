@@ -18,6 +18,8 @@ export interface AdaptedMod {
   id: string;
   patch: string;
   draftPatch?: string;
+  /** Reversing only the agent contribution leaves the person's earlier edits. */
+  draftRemoval?: FileChange[];
   /** A grouped Undo reverses the whole install without touching existing draft edits. */
   combinedDraftPatch?: string;
   standalone?: string;
@@ -251,9 +253,25 @@ export function createModComposer<App extends string>({
       const updating = change.operation === "update";
       const source = item.replacement?.patch ?? item.patch;
       try {
+        const uncertain = () =>
+          conflict({
+            modId: id,
+            message: unclearPlace(name, removing ? "remove" : "update"),
+            cause: undefined,
+            unclearPlace: true,
+          });
+        // The build patch may include an earlier draft. Never subtract that
+        // entire patch when constructing the replacement edition.
+        const contribution = updating && old?.draftPatch;
+        if (contribution && !old.draftRemoval) throw uncertain();
         const without =
           removing || updating
-            ? await applyTo(repo, before, old?.patch ?? item.patch, true)
+            ? await applyTo(
+                repo,
+                before,
+                contribution || (old?.patch ?? item.patch),
+                true,
+              )
             : before;
         const after = removing
           ? without
@@ -290,6 +308,21 @@ export function createModComposer<App extends string>({
             return doesOnly(repo, from, to, changes, one);
           };
           const certain = async () => {
+            if (contribution) {
+              if (
+                !old.draftRemoval ||
+                !(await doesOnly(repo, before, without, old.draftRemoval))
+              )
+                return false;
+              if (addition) return true; // Approved against this exact draft.
+              const replacement = await applyTo(repo, base, source);
+              return doesOnly(
+                repo,
+                without,
+                after,
+                await changesBetween(repo, base, replacement, "draft"),
+              );
+            }
             const others = mods.filter((mod) => mod !== old).map(publishedOf);
             const all = old ? mods.map(publishedOf) : [...others, item.patch];
             // An agent's update was made for exactly this source. Only its receipt
@@ -304,13 +337,7 @@ export function createModComposer<App extends string>({
             if (!out || !whole) return out;
             return only(without, after, others, [...others, source]);
           };
-          if (!(await certain()))
-            throw conflict({
-              modId: id,
-              message: unclearPlace(name, removing ? "remove" : "update"),
-              cause: undefined,
-              unclearPlace: true,
-            });
+          if (!(await certain())) throw uncertain();
         }
         for (const [index, mod] of mods.entries()) {
           if (
@@ -354,14 +381,26 @@ export function createModComposer<App extends string>({
             for (const mod of addition.members) {
               const absent = await applyTo(repo, after, mod.patch, true);
               const removal = await changesBetween(repo, after, absent);
-              mods.push({ ...mod, removal });
+              mods.push({
+                ...mod,
+                removal,
+                ...(mod.draftPatch ? { draftRemoval: removal } : {}),
+              });
             }
           else
             mods.push({
               id,
               patch,
               ...(addition?.draftPatch
-                ? { draftPatch: addition.draftPatch }
+                ? {
+                    draftPatch: addition.draftPatch,
+                    draftRemoval: await changesBetween(
+                      repo,
+                      after,
+                      await applyTo(repo, after, addition.draftPatch, true),
+                      "draft",
+                    ),
+                  }
                 : {}),
               ...(patch !== source
                 ? {
@@ -382,7 +421,12 @@ export function createModComposer<App extends string>({
         patchMismatch(cause);
         throw conflict({
           modId: id,
-          message: `${name} conflicts with existing changes.`,
+          ...(removing || updating
+            ? {
+                message: unclearPlace(name, removing ? "remove" : "update"),
+                unclearPlace: true,
+              }
+            : { message: `${name} conflicts with existing changes.` }),
           cause,
         });
       }
