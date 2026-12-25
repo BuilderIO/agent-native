@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router";
 
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import { appClip } from "./store-app-clips";
+import { appPictures } from "./store-app-pictures";
 import { type App, appScreenshots } from "./store-content";
 import { iconEdge } from "./store-even-icon";
 import { listingText } from "./store-listing-copy";
@@ -251,6 +252,9 @@ export function PromoTile({
   const path = useStorePath();
   const shot = appScreenshots(app).at(0);
   const clip = appClip(app);
+  const credit = clip
+    ? undefined
+    : appPictures(app).find(({ src }) => src === shot?.src)?.credit;
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
@@ -262,6 +266,7 @@ export function PromoTile({
       eager={eager}
       hero={hero}
       textIcon={clip || shot ? <AppIcon app={app} size={52} /> : undefined}
+      note={credit && { text: credit.text }}
       action={t("store.view")}
     />
   );
