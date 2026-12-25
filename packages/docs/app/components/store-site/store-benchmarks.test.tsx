@@ -13,10 +13,17 @@ import { alternatives } from "./store-alternatives-data";
 import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
 import { Ranking } from "./store-benchmark-ranking";
 import { StoreBenchmarks } from "./store-benchmarks";
+import { countedReports } from "./store-community-data";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
-import { outsideOverall, rankApps, speedColumnMinimum } from "./store-scoring";
+import {
+  benchmarkFields,
+  defaults,
+  outsideOverall,
+  rankApps,
+  speedColumnMinimum,
+} from "./store-scoring";
 
 afterEach(() => {
   cleanup();
@@ -308,6 +315,47 @@ it("ranks the apps whose scores were on hold", () => {
   );
 });
 
+it("shows speed, feedback and report counts on narrow screens, with the reason for a missing grade", () => {
+  const rows = benchmarkRows().map(guideScore);
+  const view = show(
+    <Ranking rows={rows} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  const below = (name: string) =>
+    view
+      .getByRole("rowheader", {
+        name: (label) => label.startsWith(name + " Compared with"),
+      })
+      .closest("tr")
+      ?.nextElementSibling?.querySelector("details");
+  const zed = rows.find(({ app }) => app === "Zed");
+  const line = below("Zed")?.querySelector("summary")?.textContent;
+  expect(line).toContain("Performance " + letterGrade(zed?.performance ?? 0));
+  expect(line).toContain(zed?.reports + " reports");
+  const few = rows.find(
+    ({ feedback, reports }) => feedback === null && reports > 1,
+  );
+  if (!few) throw new Error("Every counted app has a feedback grade");
+  const details = below(few.app)?.textContent;
+  expect(details).toContain("Too few reports");
+  expect(details).toContain(countedReports(few.reports));
+
+  // A written reason shows for every other missing grade too.
+  let explained = 0;
+  const { ranked } = rankApps(rows, defaults);
+  for (const field of ["Compatibility", "Development"] as const)
+    for (const row of ranked) {
+      const sentence = row.reasons?.[field]?.sentence;
+      const missing = row.values[benchmarkFields.indexOf(field)] == null;
+      if (!sentence || !missing) continue;
+      if (field === "Compatibility" && row.compatibility?.note) continue;
+      explained++;
+      expect(below(row.app)?.textContent).toContain(sentence);
+    }
+  expect(explained).toBeGreaterThan(0);
+});
+
 it("shows a written Not graded file status beside the score", () => {
   const rows = benchmarkRows()
     .filter(({ app }) =>
@@ -340,8 +388,11 @@ it("shows a written Not graded file status beside the score", () => {
       })
       .closest("tr")
       ?.cells.item(column)?.textContent;
-  expect(file("GridCraft")).toBe("Not graded");
-  expect(file("FilmCraft")).toBe("Not graded");
+  // oracle-change: The written reason opens from the status now, so the cell holds both.
+  for (const name of ["GridCraft", "FilmCraft"])
+    expect(file(name)).toMatch(
+      /Not graded\s*We checked too few files for a grade\./,
+    );
   // oracle-change: No app is on hold any more, so an untested one says so.
   expect(file("MuseScore Studio")).toBe("Not tested");
   for (const { rank, score } of ranking(view)) {
@@ -377,22 +428,26 @@ it("links from the methodology directly to each merged study and the evidence se
 
 /** The table’s rows: rank, app and score. */
 function ranking(view: ReturnType<typeof show>) {
-  return within(view.getByRole("table"))
-    .getAllByRole("row")
-    .slice(1)
-    .map((row) => {
-      const cells = within(row).getAllByRole("cell");
-      const rank = cells.at(0);
-      const score = cells.at(1);
-      if (!rank || !score) throw new Error("A ranking row has too few cells");
-      return {
-        rank: rank.textContent,
-        app: row.querySelector("th a img + span > span")?.textContent ?? "",
-        score:
-          score.querySelector("a")?.lastElementChild?.parentElement
-            ?.textContent ?? score.textContent,
-      };
-    });
+  return (
+    within(view.getByRole("table"))
+      .getAllByRole("row")
+      .slice(1)
+      // oracle-change: Below each app, narrow screens get a second row with the grades that have no column.
+      .filter((row) => within(row).queryByRole("rowheader"))
+      .map((row) => {
+        const cells = within(row).getAllByRole("cell");
+        const rank = cells.at(0);
+        const score = cells.at(1);
+        if (!rank || !score) throw new Error("A ranking row has too few cells");
+        return {
+          rank: rank.textContent,
+          app: row.querySelector("th a img + span > span")?.textContent ?? "",
+          score:
+            score.querySelector("a")?.lastElementChild?.parentElement
+              ?.textContent ?? score.textContent,
+        };
+      })
+  );
 }
 const chart = (view: ReturnType<typeof show>) =>
   view

@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 import { benchmarkHref, connections } from "./benchmark-pages";
 import { outsideApp } from "./guides";
+import { fewReports } from "./store-community-data";
 import { storeApps } from "./store-content";
 import { Grade, display, gradeStatusLabel } from "./store-grade";
 import { GradeLink } from "./store-grade-preview";
-import { missingReason } from "./store-grade-reasons";
+import { missingReason, type GradeReasons } from "./store-grade-reasons";
 import { GuideQuestion } from "./store-question-columns";
 import {
   benchmarkFields,
@@ -53,6 +54,7 @@ const text = {
   months:
     "Development is the share of recent months with a release. Each app’s page shows its months.",
   open: "See its grades",
+  all: "All grades for {{app}}",
   files:
     "Some file grades come from small samples. Select a grade to see which files we used.",
 };
@@ -312,7 +314,10 @@ export function Ranking({
           </thead>
           <tbody>
             {ranked.map((item) => (
-              <Row key={item.id} columns={columns} item={item} />
+              <Fragment key={item.id}>
+                <Row columns={columns} item={item} />
+                <NarrowGrades columns={columns} item={item} />
+              </Fragment>
             ))}
           </tbody>
         </table>
@@ -343,6 +348,136 @@ type Listed = Ranked & {
 const head = "pb-3 align-bottom font-medium";
 const box = rule + " py-3";
 
+/** One grade in the table, or the reason there is none. */
+function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
+  const value = r.values[i] ?? null;
+  const files = field === "Compatibility" ? r.compatibility : undefined;
+  const reason =
+    field === "User feedback"
+      ? missingReason(
+          field,
+          { value, gap: r.feedbackGap, count: r.feedbackCount },
+          { overall: r.score, cells: [] },
+          r.reasons ?? {},
+        )
+      : value === null
+        ? r.reasons?.[field as keyof GradeReasons]
+        : undefined;
+  const fileStatus = r.reasons?.Compatibility?.status;
+  const status =
+    value !== null
+      ? undefined
+      : files?.note
+        ? text.counted
+        : field === "Compatibility"
+          ? !r.compares
+            ? doesNotApply
+            : fileStatus === "Not graded"
+              ? fileStatus
+              : r.whyMissing.Compatibility
+                ? text.blocked
+                : text.untested
+          : gradeStatusLabel(
+              field === development
+                ? (r.project?.status ?? "No public record")
+                : (reason?.status ?? text.counted),
+            );
+  const details = files?.note
+    ? [
+        files.total > 0 && `${files.label}: ${files.passed} of ${files.total}.`,
+        files.detail,
+        files.note,
+        value === null && r.score !== null && outsideOverall,
+      ]
+    : field === "Performance" && value !== null && r.performanceRange
+      ? [borderlineNote(r.performanceRange)]
+      : [
+          reason?.sentence ??
+            (field === "User feedback" && value === null && fewReports),
+        ];
+  return {
+    value,
+    status,
+    /** How many people’s reports are behind the grade, or counted so far. */
+    reports:
+      field === "User feedback" && r.reports
+        ? r.reports + (r.reports === 1 ? " report" : " reports")
+        : undefined,
+    details: details.filter(Boolean).join(" "),
+  };
+}
+
+/** Too narrow for more columns, so these grades get a line that opens the rest. */
+function NarrowGrades({
+  item: r,
+  columns,
+}: {
+  item: Listed;
+  columns: typeof everyColumn;
+}) {
+  const grades = columns.map((column) => ({
+    ...column,
+    ...gradeCell(r, column),
+  }));
+  const shown = ({ field, value, status }: (typeof grades)[number]) =>
+    value === null ? (
+      <span>{status}</span>
+    ) : (
+      <Grade value={value} field={field} />
+    );
+  if (!grades.length) return null;
+  return (
+    <tr className="lg:hidden">
+      <td />
+      <td colSpan={2} className="pb-3">
+        <details className={"group/grades " + fine}>
+          <summary className="flex cursor-pointer list-none items-start gap-2 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden">
+            <span className="grid min-w-0 flex-1 gap-x-4 gap-y-1 sm:flex sm:flex-wrap sm:items-baseline">
+              {grades
+                .filter(({ apart }) => apart)
+                .map((grade) => (
+                  <span
+                    key={grade.field}
+                    className="flex flex-wrap items-baseline gap-x-2"
+                  >
+                    {grade.field} {shown(grade)}
+                    {grade.reports && <span>{grade.reports}</span>}
+                  </span>
+                ))}
+            </span>
+            <span className="sr-only">
+              {text.all.replace("{{app}}", r.app)}
+            </span>
+            <span
+              aria-hidden
+              className="mt-1.5 me-1 size-2 shrink-0 rotate-45 border-e border-b border-current group-open/grades:mt-2.5 group-open/grades:rotate-[225deg]"
+            />
+          </summary>
+          <dl className="m-0 mt-2 space-y-2">
+            {grades
+              // The line above already shows the grades that stand apart.
+              .filter(({ apart, details }) => !apart || details)
+              .map((grade) => (
+                <div
+                  key={grade.field}
+                  className="flex flex-wrap items-baseline justify-between gap-x-3"
+                >
+                  <dt>{grade.field}</dt>
+                  <dd className="m-0 text-end">{shown(grade)}</dd>
+                  {grade.details && (
+                    <dd className="m-0 w-full leading-relaxed">
+                      {grade.details}
+                    </dd>
+                  )}
+                </div>
+              ))}
+          </dl>
+        </details>
+      </td>
+    </tr>
+  );
+}
+
 /** The whole row opens the app’s page. An unfinished score says why first. */
 function Row({
   item: r,
@@ -351,13 +486,6 @@ function Row({
   item: Listed;
   columns: typeof everyColumn;
 }) {
-  const fileStatus = r.reasons?.Compatibility?.status;
-  const missingFileLabel =
-    fileStatus === "Not graded"
-      ? fileStatus
-      : r.whyMissing.Compatibility
-        ? text.blocked
-        : text.untested;
   return (
     <tr className="group relative hover:bg-black/5">
       <td className={box + " pe-3 " + muted}>{r.rank ?? "—"}</td>
@@ -403,33 +531,15 @@ function Row({
           </GradeLink>
         )}
       </td>
-      {columns.map(({ field, i }) => {
-        const value = r.values[i] ?? null;
-        const files = field === "Compatibility" ? r.compatibility : undefined;
-        const reason =
-          field === "User feedback"
-            ? missingReason(
-                field,
-                { value, gap: r.feedbackGap, count: r.feedbackCount },
-                { overall: r.score, cells: [] },
-                r.reasons ?? {},
-              )
-            : field === "Performance"
-              ? r.reasons?.[field]
-              : undefined;
-        const details = files?.note
-          ? [
-              files.total > 0 &&
-                `${files.label}: ${files.passed} of ${files.total}.`,
-              files.detail,
-              files.note,
-              value === null && r.score !== null && outsideOverall,
-            ]
-          : field === "Performance" && value !== null && r.performanceRange
-            ? [borderlineNote(r.performanceRange)]
-            : field === "User feedback" && value === null && r.feedbackCount
-              ? [reason?.sentence]
-              : undefined;
+      {columns.map((column) => {
+        const { field } = column;
+        const { value, status, reports, details } = gradeCell(r, column);
+        const grade =
+          value === null ? (
+            <span className={fine}>{status}</span>
+          ) : (
+            <Grade value={value} field={field} />
+          );
         return (
           <td
             key={field}
@@ -443,37 +553,14 @@ function Row({
                 go={text.open}
                 side="bottom"
                 className="relative z-10 inline-flex rounded py-1"
-                panel={
-                  <p className={"m-0 text-sm " + muted}>
-                    {details.filter(Boolean).join(" ")}
-                  </p>
-                }
+                panel={<p className={"m-0 text-sm " + muted}>{details}</p>}
               >
-                {value === null ? (
-                  <span className={fine}>
-                    {files
-                      ? text.counted
-                      : gradeStatusLabel(reason?.status ?? text.counted)}
-                  </span>
-                ) : (
-                  <Grade value={value} field={field} />
-                )}
+                {grade}
               </GradeLink>
-            ) : value !== null ? (
-              <Grade value={value} field={field} />
-            ) : i === 1 && r.compares ? (
-              <span className={fine}>{missingFileLabel}</span>
-            ) : field === development ? (
-              <span className={fine}>
-                {gradeStatusLabel(r.project?.status ?? "No public record")}
-              </span>
-            ) : i === 1 && !r.compares ? (
-              <span className={fine}>{doesNotApply}</span>
             ) : (
-              <span className={fine}>
-                {gradeStatusLabel(reason?.status ?? text.counted)}
-              </span>
+              grade
             )}
+            {reports && <span className={"block " + fine}>{reports}</span>}
           </td>
         );
       })}
