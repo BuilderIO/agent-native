@@ -255,7 +255,7 @@ it.each([
       </AgentNativeI18nProvider>,
     );
     const trigger = screen.getByRole("link", { name: "Make your own mod" });
-    // oracle-change: Steve asked for this button to lead to Get Agent-Native instead of the docs.
+    // oracle-change: This button leads to Get Agent-Native instead of the docs.
     expect(trigger.getAttribute("href")).toMatch(
       /^\/download\/(#store=app\/|$)/,
     );

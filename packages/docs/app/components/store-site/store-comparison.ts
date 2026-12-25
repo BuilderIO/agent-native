@@ -24,7 +24,7 @@ import { modsHub, modsIntroId } from "./store-pages";
 
 // Shared copy for the English comparison guides and their Markdown editions.
 export const modGuide = {
-  name: "What are mods?",
+  name: "What are mods?", // i18n-ignore: English guides and reviews only.
   about: { path: modsHub.path, hash: "#" + modsIntroId },
   example: "For example, try",
 };
