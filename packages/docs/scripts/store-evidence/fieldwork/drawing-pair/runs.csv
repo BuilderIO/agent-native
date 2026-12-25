@@ -1,0 +1,31 @@
+app,task,round,ms
+VectorCraft,"Open a 35 MB map",1,3511.585541665554
+VectorCraft,"Open a 35 MB map",2,2093.467083327472
+VectorCraft,"Open a 35 MB map",3,3557.4509583488107
+VectorCraft,"Open a 35 MB map",4,3532.5801666527987
+VectorCraft,"Open a 35 MB map",5,2057.1354999914765
+VectorCraft,"Turn one island black",1,1090.6111666709185
+VectorCraft,"Turn one island black",2,887.7481250092387
+VectorCraft,"Turn one island black",3,1054.2628333345056
+VectorCraft,"Turn one island black",4,1359.6178750097752
+VectorCraft,"Turn one island black",5,916.3489583432674
+VectorCraft,Save the map as an SVG,1,1650.0216666683555
+VectorCraft,Save the map as an SVG,2,1584.4673333466053
+VectorCraft,Save the map as an SVG,3,1650.3855000063777
+VectorCraft,Save the map as an SVG,4,1660.8553333207965
+VectorCraft,Save the map as an SVG,5,1582.8378333374858
+SVG-Edit,"Open a 35 MB map",1,4576.094291675836
+SVG-Edit,"Open a 35 MB map",2,4606.697958305478
+SVG-Edit,"Open a 35 MB map",3,4535.81945836544
+SVG-Edit,"Open a 35 MB map",4,4659.476499997079
+SVG-Edit,"Open a 35 MB map",5,4568.577375002205
+SVG-Edit,"Turn one island black",1,1300.0050416626036
+SVG-Edit,"Turn one island black",2,1267.1821250021458
+SVG-Edit,"Turn one island black",3,1292.1137499958277
+SVG-Edit,"Turn one island black",4,1317.8987916484475
+SVG-Edit,"Turn one island black",5,1301.0244166702032
+SVG-Edit,Save the map as an SVG,1,2326.7102916650474
+SVG-Edit,Save the map as an SVG,2,2266.089708328247
+SVG-Edit,Save the map as an SVG,3,2316.5492083355784
+SVG-Edit,Save the map as an SVG,4,2344.761749997735
+SVG-Edit,Save the map as an SVG,5,2304.949249997735
