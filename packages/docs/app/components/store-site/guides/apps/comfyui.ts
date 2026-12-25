@@ -107,7 +107,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "Read them from left to right. The first box opens a photo of a butterfly. The second sets the new size, and the third shows the result. **Change the width or height in the middle box, then press Run to make the picture again.**",
+            "Read them from left to right. The first box opens a photo of a butterfly. The second, called Upscale Image, sets the new size, and the third shows the result. **Change the width or height in the middle box, then press Run to make the picture again.**",
           ],
         },
         {

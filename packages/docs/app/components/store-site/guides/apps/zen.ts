@@ -163,7 +163,12 @@ export const zen: AppGuide = {
           text: "Earthrise, NASA/Bill Anders",
           href: "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
         },
-        ". Public domain.",
+        ". Public domain. Source: ",
+        {
+          text: "Zen’s guide to split view",
+          href: "https://docs.zen-browser.app/user-manual/split-view",
+        },
+        ".",
       ],
     },
     {
