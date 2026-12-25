@@ -6,6 +6,7 @@ import {
   excalidrawPlan,
   markmapTree,
   memosExplore,
+  notecraftPage,
   openpencilCard,
   openslideDeck,
   graphvizEdit,
@@ -57,6 +58,7 @@ const clips: Record<string, AppClip> = {
   excalidraw: excalidrawPlan,
   markmap: markmapTree,
   memos: memosExplore,
+  notecraft: notecraftPage,
   openpencil: openpencilCard,
   openslide: openslideDeck,
   figcraft: {

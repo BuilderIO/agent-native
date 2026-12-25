@@ -169,7 +169,7 @@ export const wordcraftAlign: StudyClip = {
   poster: "/store-preview/guides/word/wordcraft-align-clip.webp?v=ab1ec96ab7",
   width: 1280,
   height: 800,
-  alt: "The Open Studio Handbook template in WordCraft 0.21.0. Clicking the Why share a studio? heading and choosing Center align centers the heading on the page, then clicking Left align returns it to the left margin.",
+  alt: "The Open Studio Handbook template in WordCraft 0.21.0. Clicking the Why share a studio? heading and choosing Center align centers the heading on the page, then clicking Left align returns it to the left margin. A last click puts the cursor back in the title.",
 };
 
 export const wordcraftList: StudyClip = {
@@ -260,6 +260,14 @@ export const superProductivityPriority: StudyClip = {
   height: 800,
   alt: "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel.",
   caption: "The tasks are made up.",
+};
+
+export const notecraftPage: StudyClip = {
+  src: "/store-preview/apps/notecraft-clip.mp4?v=fd191ffacb",
+  poster: "/store-preview/apps/notecraft-clip.webp?v=537cd0c037",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Heceta Head page in NoteCraft with a caption and a lighthouse photo. Dragging the photo moves it down and to the right, then dragging it back returns it to its starting spot.",
 };
 
 export const syncthingFolder: StudyClip = {

@@ -1571,6 +1571,50 @@ for (const file of [
       " (MIT), Agent-Native web edition, with a made-up Harbor checklist memo. We added the pointer and trimmed pauses.",
   });
 }
+for (const file of [
+  "/store-preview/apps/notecraft-clip.mp4",
+  "/store-preview/apps/notecraft-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "NoteCraft",
+    href: "https://github.com/AlienTechSoftware/notecraft",
+    suffix:
+      " web build (MIT or Apache-2.0). We made the sample page, adjusted clip timing slightly, and added the pointer.",
+    more: [
+      {
+        prefix: " Photo: ",
+        ...heceta,
+        suffix:
+          ", Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.",
+      },
+    ],
+  });
+}
+for (const file of [
+  "/store-preview/mods/figcraft-export-presets.mp4",
+  "/store-preview/mods/figcraft-export-presets-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in a local ",
+    maker: "FigCraft",
+    href: "https://github.com/storytold/figcraft",
+    suffix:
+      " web build (MIT or Apache-2.0) with our Export sets mod. We drew the sample shape, trimmed pauses, and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/pireel-import-captions.mp4",
+  "/store-preview/mods/pireel-import-captions-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Pireel 0.1.0",
+    href: "https://github.com/pireel/pireel",
+    suffix:
+      " (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>

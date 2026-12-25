@@ -218,14 +218,14 @@ const frFR = {
       "figcraft-swatch-pinning": {
         task: "Garde les couleurs de ta marque à portée de clic",
         workflow:
-          "Sélectionne un calque et ouvre son sélecteur de couleur Fill. Fais un clic droit sur une pastille et choisis Pin swatch. Les pastilles épinglées passent en tête et gagnent un contour, comme ici celles en bleu canard, indigo et rouge. Clique sur n’importe quelle pastille pour appliquer sa couleur. Pour retirer une épingle, fais un clic droit sur la pastille et choisis Unpin swatch.",
+          "Sélectionne un calque et ouvre son sélecteur de couleur Fill. Fais un clic droit sur une pastille et choisis Pin swatch. Les pastilles épinglées passent en tête et gagnent un contour, comme la grise dans le clip. Clique sur n’importe quelle pastille pour appliquer sa couleur. Pour retirer une épingle, fais un clic droit sur la pastille et choisis Unpin swatch.",
         alt: "Un sélecteur de couleur avec trois pastilles épinglées et entourées au début de la grille, et un menu Pin swatch ouvert.",
       },
       "figcraft-export-presets": {
-        task: "Exporte une affiche en trois tailles PNG",
+        task: "Ajoute des formats d’export depuis un seul menu Presets",
         workflow:
-          "Sélectionne Festival poster et clique sur + à côté d’Export. Ouvre Presets et choisis PNG 1x, 2x, 3x. Tu obtiens trois lignes, avec les suffixes @2x et @3x pour les plus grandes tailles. Clique sur Export Festival poster. Pour retirer le lot, choisis de nouveau son entrée cochée, ou annule ton dernier choix avec Undo.",
-        alt: "Une affiche de festival sélectionnée, avec des lignes d’export PNG en 1x, 2x et 3x sous un bouton Presets fermé.",
+          "Sélectionne un calque et clique sur + à côté d’Export pour ajouter PNG 1x. Ouvre Presets et choisis les autres formats que tu veux, comme SVG. La section Export se met à jour avec les formats choisis. Appuie sur Escape pour fermer le menu, ou utilise Undo pour retirer les réglages d’export.",
+        alt: "Un rectangle gris d’exemple sélectionné dans FigCraft, avec PNG 1x et SVG activés dans le menu Presets d’Export.",
       },
       "code-server-modern-workbench": {
         task: "Pose une question sur une boucle sans la quitter",
@@ -382,7 +382,7 @@ const frFR = {
       "figcraft-compare-gaps": {
         task: "Mesure les espaces entre les cartes",
         workflow:
-          "Sélectionne une rangée de calques voisins ou le cadre qui les entoure et choisis View → Compare gaps. Lis les distances entre les cartes voisines. Ici le dernier espace fait 36 pixels alors que les autres font 24, tu vois exactement où la rangée perd son rythme.",
+          "Sélectionne une rangée de calques voisins ou le cadre qui les entoure et choisis View → Compare gaps. Lis les distances entre les calques voisins. Dans le clip, le dernier espace fait 40 pixels alors que les autres font 24, tu vois exactement où la rangée perd son rythme.",
         alt: "Quatre cartes de produits avec des espaces de 24, 24 et 36 pixels et la dernière distance marquée en rouge.",
       },
       "figcraft-merge-shades": {

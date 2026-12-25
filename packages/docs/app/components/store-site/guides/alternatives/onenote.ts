@@ -1,3 +1,4 @@
+import { clipSlide, notecraftPage } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -101,6 +102,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       intro:
         "NoteCraft’s own desktop app puts a familiar OneNote layout over ordinary folders on your computer.",
       slides: [
+        clipSlide(notecraftPage),
         {
           src: "/store-preview/guides/onenote/page-notecraft.webp",
           alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",

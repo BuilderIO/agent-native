@@ -547,3 +547,13 @@ actual-budget-find-repeats.mp4
 actual-budget-find-repeats-result.webp
 actual-budget-find-repeats-result-800.webp
   Recorded in Actual Budget 26.12.0 (MIT) with our Find possible duplicates mod on a made-up Everyday account with sample rows. We added the pointer.
+
+figcraft-export-presets.mp4
+figcraft-export-presets-result.webp
+figcraft-export-presets-result-800.webp
+  Recorded in a local FigCraft web build (MIT or Apache-2.0) with our Export sets mod. We drew the sample shape, trimmed pauses, and added the pointer.
+
+pireel-import-captions.mp4
+pireel-import-captions-result.webp
+pireel-import-captions-result-800.webp
+  Recorded in Pireel 0.1.0 (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.

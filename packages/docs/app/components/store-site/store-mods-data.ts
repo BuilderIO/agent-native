@@ -277,7 +277,27 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/figcraft-swatch-pinning-result.webp?v=1fa09a0af6",
-      alt: "A gray sample rectangle in FigCraft with the Fill color picker open. Right-clicking the page swatch and choosing Pin swatch adds a blue pinned outline around it, then right-clicking and choosing Unpin swatch removes the outline.",
+      alt: "A gray sample rectangle in FigCraft with the Fill color picker open. Right-clicking the gray swatch and choosing Pin swatch adds a blue pinned outline around it, then right-clicking and choosing Unpin swatch removes the outline.",
+    },
+  },
+  "figcraft-export-presets": {
+    src: "/store-preview/mods/figcraft-export-presets.mp4?v=d4e479d17f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/figcraft-export-presets-result.webp?v=bfb0267cc4",
+      alt: "A gray sample rectangle selected in FigCraft. Clicking the plus beside Export adds PNG 1x, and choosing SVG in the Presets menu adds that too. Undoing both leaves the Export section empty again.",
+    },
+  },
+  "pireel-import-captions": {
+    src: "/store-preview/mods/pireel-import-captions.mp4?v=16c033bded",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/pireel-import-captions-result.webp?v=7c450cda26",
+      alt: "A test-bars video on the timeline in Pireel 0.1.0. Clicking Import SRT brings in three made-up captions from a SubRip file, which appear in the transcript, preview and timeline. Undo removes them all together.",
     },
   },
   "figcraft-compare-gaps": {
