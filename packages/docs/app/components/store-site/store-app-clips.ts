@@ -93,6 +93,27 @@ const clips: Record<string, AppClip> = {
     height: 800,
     alt: "VectorCraft neon poster: the sun is dragged down behind the mountains, a sliver still showing at the lowest point, then dragged back to its starting place.",
   },
+  jsoncrack: {
+    src: "/store-preview/apps/jsoncrack-clip.mp4?v=bd7d3073d7",
+    poster: "/store-preview/apps/jsoncrack-clip.webp?v=83d77a4af3",
+    width: 1280,
+    height: 800,
+    alt: "JSON Crack editor showing the sample fruits JSON on the left and its node graph on the right. The graph pans smoothly to the right and back to the starting view.",
+  },
+  opendesign: {
+    src: "/store-preview/apps/opendesign-clip.mp4?v=b2b0215162",
+    poster: "/store-preview/apps/opendesign-clip.webp?v=ff17aec567",
+    width: 1280,
+    height: 800,
+    alt: "A Sonoran Studio hero page in OpenDesign with the Hero inspector open. The hero frame moves smoothly across the canvas and back to its starting position.",
+  },
+  univer: {
+    src: "/store-preview/mods/univer-split-rows.mp4?v=b61c3b32d5",
+    poster: "/store-preview/mods/univer-split-rows-result.webp?v=16afe460c4",
+    width: 1280,
+    height: 800,
+    alt: "Univer Sheets with comma-separated guest lists in one column. Running Split rows puts each guest on its own row in a new Split rows sheet, then returns to Sheet1.",
+  },
   wordcraft: wordcraftReport,
 };
 

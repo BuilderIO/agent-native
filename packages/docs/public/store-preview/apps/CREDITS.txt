@@ -2551,3 +2551,11 @@ Resized only. Some dates are made up.
   Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
   https://www.loc.gov/item/2011630340/
   Credits for all 30 photos are in immich-photo-credits.txt.
+
+Clip on the OpenDesign app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+  /store-preview/apps/opendesign-clip.mp4, opendesign-clip.webp
+  Hero photo: Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (https://www.loc.gov/item/2018701505/, no known restrictions on publication, cropped). Sample page copy is invented. OpenDesign (Apache-2.0, github.com/nexu-io/open-design).
+
+Clip on the JSON Crack app page, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
+  /store-preview/apps/jsoncrack-clip.mp4, jsoncrack-clip.webp
+  Recorded on jsoncrack.com/editor with JSON Crack's built-in "fruits" sample dataset (Apache-2.0, github.com/AykutSarac/jsoncrack.com).
