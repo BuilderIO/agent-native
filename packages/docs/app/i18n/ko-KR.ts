@@ -4311,6 +4311,7 @@ const koKR = {
   status: {
     notTested: "테스트하지 않음",
     notGraded: "등급 없음",
+    notCompared: "비교하지 않음",
     cantTestYet: "아직 테스트할 수 없음",
     tooFewReports: "후기가 너무 적음",
     new: "신규",

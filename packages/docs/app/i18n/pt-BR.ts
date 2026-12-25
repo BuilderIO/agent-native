@@ -4391,6 +4391,7 @@ const ptBR = {
   status: {
     notTested: "Não testado",
     notGraded: "Sem nota",
+    notCompared: "Não comparado",
     cantTestYet: "Ainda não dá para testar",
     tooFewReports: "Poucos relatos",
     new: "Novo",

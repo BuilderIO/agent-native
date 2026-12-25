@@ -4336,6 +4336,7 @@ const enUS = {
   status: {
     notTested: "Not tested",
     notGraded: "Not graded",
+    notCompared: "Not compared",
     cantTestYet: "Can’t test yet",
     tooFewReports: "Too few reports",
     new: "New",

@@ -46,6 +46,7 @@ export const columnTextKeys: Record<string, string> = {
 const statusTextKeys: Record<string, string> = {
   "Not tested": "status.notTested",
   "Not graded": "status.notGraded",
+  "Not compared": "status.notCompared",
   "Can't test yet": "status.cantTestYet",
   "Can’t test yet": "status.cantTestYet",
   "Doesn't apply": "status.doesNotApply",

@@ -4356,6 +4356,7 @@ const jaJP = {
   status: {
     notTested: "未テスト",
     notGraded: "未評価",
+    notCompared: "未比較",
     cantTestYet: "まだテストできません",
     tooFewReports: "レポート数が不足",
     new: "リリース直後",

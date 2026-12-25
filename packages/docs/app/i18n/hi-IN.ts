@@ -4285,6 +4285,7 @@ const hiIN = {
   status: {
     notTested: "परीक्षण नहीं किया गया",
     notGraded: "ग्रेड नहीं दिया गया",
+    notCompared: "तुलना नहीं की गई",
     cantTestYet: "अभी परीक्षण नहीं हो सकता",
     tooFewReports: "रिपोर्ट बहुत कम हैं",
     new: "नया",

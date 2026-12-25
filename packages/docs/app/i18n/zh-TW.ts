@@ -4146,6 +4146,7 @@ const messages = {
   status: {
     notTested: "未測試",
     notGraded: "未評分",
+    notCompared: "未比較",
     cantTestYet: "目前無法測試",
     tooFewReports: "回饋數量不足",
     new: "新推出",

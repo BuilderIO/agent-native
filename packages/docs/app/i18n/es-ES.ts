@@ -4408,6 +4408,7 @@ const esES = {
   status: {
     notTested: "Sin probar",
     notGraded: "Sin nota",
+    notCompared: "Sin comparar",
     cantTestYet: "Aún no se puede probar",
     tooFewReports: "Muy pocas publicaciones",
     new: "Nuevo",

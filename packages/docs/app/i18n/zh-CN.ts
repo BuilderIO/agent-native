@@ -4128,6 +4128,7 @@ const zhCN = {
   status: {
     notTested: "未测试",
     notGraded: "未评分",
+    notCompared: "未比较",
     cantTestYet: "尚无法测试",
     tooFewReports: "反馈太少",
     new: "新应用",
