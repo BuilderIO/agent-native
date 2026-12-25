@@ -160,7 +160,7 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   ]);
   // oracle-change: The row names the FilmCraft web export in fewer words. The method keeps the seconds we checked.
   expect(watermark?.note).toContain(
-    "in a free 720p export from FilmCraft 0.21.1’s web edition.",
+    "We saw none in our desktop exports from Concat, Kdenlive and Shotcut, or in a free 720p export from FilmCraft 0.21.1’s web edition.",
   );
   expect(guideData("capcut")?.method).toContain(
     "We checked the words and sound at two and seven seconds. We checked those frames for watermarks too.",

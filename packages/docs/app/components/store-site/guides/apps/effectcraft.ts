@@ -9,7 +9,7 @@ export const effectcraft: AppGuide = {
   description:
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
   edition:
-    "December 2026 · We tested project files in the 0.26.0 web edition Get installs, and exports with the 0.27.0 Mac command-line tool",
+    "December 2026 · We tested project files and exports in the 0.26.0 web edition Get installs, and more exports with the 0.27.0 Mac command-line tool",
   choice:
     "A free, open-source After Effects alternative for Mac, Windows, Linux and the browser",
   reason:

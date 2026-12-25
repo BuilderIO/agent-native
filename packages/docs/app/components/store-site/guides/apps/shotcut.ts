@@ -118,7 +118,7 @@ export const shotcut: AppGuide = {
       "Premiere Pro sets the standard for its own files, so we didn't measure its A for compatibility.",
     ],
     [
-      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed on us once, while panels were being moved. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
+      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. It crashed once while panels were being moved. That was separate from the 13 crashes when we quit. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
       {
         text: "Shotcut’s code accepts only its own kind of XML",
         href: "https://github.com/mltframework/shotcut/blob/a95318e778bb1552118c0e7087012b24cae7bddc/src/mltxmlchecker.cpp#L131-L166",
@@ -147,7 +147,7 @@ export const shotcut: AppGuide = {
       ".",
     ],
     [
-      "The crash reports come from public posts and reviews. One group of them only covers Linux, so Linux may look worse than it is.",
+      "Other people’s crash reports come from public posts and reviews. One group of them only covers Linux, so Linux may look worse than it is.",
     ],
     [
       "In Premiere Pro 27.0.1, we made captions from speech, imported and exported a caption file, used the color wheels, set a keyframe on a clip’s size and cut out a person on one frame. We found its multicam, trimming, nesting, proxy, stabilizing, loudness and recording mixer tools, but didn’t run them. Each row links to a public source, mostly Adobe or Frame.io, which Adobe owns.",

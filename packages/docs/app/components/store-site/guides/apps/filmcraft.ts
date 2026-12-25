@@ -102,7 +102,7 @@ export const filmcraft: AppGuide = {
   headline: "What will feel familiar from Premiere Pro?",
   body: "**The project bin, source monitor and program monitor are where a Premiere editor would look for them.** Switch to Color and the scopes sit beside the shot. For a phone video, the Vertical workspace gives the tall picture more room.",
   result:
-    "**Leave time to retry a 4K export.** FilmCraft’s web edition, version 0.21.1, stopped in two sessions on our M5 Pro MacBook with 48 GB of memory and macOS 27.2. Once we were jumping along the timeline. The other time, an H.264 export reached the end but left no file. All eight jumps worked in a fresh session, and another export with the same settings succeeded.",
+    "**Leave time to retry a 4K export.** FilmCraft’s web edition, version 0.21.1, stopped in two sessions with 4K clips on our M5 Pro MacBook with 48 GB of memory and macOS 27.2. Once we were jumping along the timeline. The other time, an H.264 export reached the end but left no file. All eight jumps worked in a fresh session, and another export with the same settings succeeded.",
   snag: "We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash, so start with a short project and keep copies.",
   comparison: "Features",
   tradeoff:
