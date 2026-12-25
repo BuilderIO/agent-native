@@ -35,13 +35,14 @@ function CardCredits() {
     const { clip, chosen, image } = reviewCard(review);
     // A clip's credit is filed under its MP4 without the `?v=` version.
     const file = clip?.src.split("?")[0] ?? image;
-    if (!file || chosen?.note) return [];
+    const plain = file?.replace(/\?.*$/, "");
+    if (!file || !plain || chosen?.note) return [];
     const filed = !!pictureCredit(file);
     const own = clip
       ? undefined
-      : review.slides.find((slide) => slide.src === file)?.credit;
-    const { note, credits = own ? [own] : [] } =
-      reviewCardCredits[file.replace(/\?.*$/, "")] ?? {};
+      : review.slides.find((slide) => slide.src.replace(/\?.*$/, "") === plain)
+          ?.credit;
+    const { note, credits = own ? [own] : [] } = reviewCardCredits[plain] ?? {};
     if (!filed && !note && !credits.length) return [];
     return { name: review.name, file, filed, note, credits };
   });
