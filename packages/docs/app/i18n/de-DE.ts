@@ -800,9 +800,9 @@ const deDE = {
       "drawdb-find-unindexed-keys":
         "Finde Fremdschlüssel ohne passenden Index.",
       "actual-budget-check-balances":
-        "Vergleiche vor dem Import die Kontostände einer YNAB-Datei mit ihren Buchungen.",
+        "Vergleiche vor dem Import die Kontostände in einem vollständigen JSON-Export aus YNAB mit den Buchungen.",
       "actual-budget-find-repeats":
-        "Zeige Buchungen mit gleichem Konto, Empfänger, Datum und Betrag.",
+        "Finde mögliche doppelte Zahlungen und Eingänge anhand von Konto, Empfänger, Datum und Betrag.",
       "stackedit-paste-table":
         "Füge kopierte Zellen aus einer Tabellenkalkulation als Markdown-Tabelle in den Editor ein.",
       "stackedit-check-anchors":
@@ -874,9 +874,9 @@ const deDE = {
       "designcraft-weigh-copies":
         "Schätze das Papiergewicht eines Exemplars oder der gesamten Auflage.",
       "cadcraft-total-paths":
-        "Addiere die Pfadlängen je Ebene und kopiere die Summen für die Schnittkalkulation.",
+        "Addiere die Längen von Linien, Bögen, Kreisen und leichten Polylinien je Ebene für die Schnittkalkulation. Blöcke werden übersprungen.",
       "cadcraft-group-circles":
-        "Vergleiche Kreisdurchmesser und kopiere die Mittelpunkte nach Ebene.",
+        "Vergleiche einzelne Kreise nach Durchmesser und kopiere ihre Mittelpunkte nach Ebene.",
       "filmcraft-copy-chapters":
         "Sieh dir die Zeitachsenmarken als YouTube-Kapitel an und kopiere die Zeitstempel.",
       "filmcraft-zoom-clicks":
@@ -894,9 +894,9 @@ const deDE = {
       "materialcraft-trace-impact":
         "Sieh den kürzesten Pfad vom ausgewählten Knoten zu jedem betroffenen Ausgang.",
       "effectcraft-find-gaps":
-        "Springe zu Abschnitten der Zeitleiste, in denen keine aktive Video- oder Bildebene läuft.",
+        "Finde Lücken im Arbeitsbereich, in denen keine sichtbare Ebene aktiv ist.",
       "effectcraft-find-busy-frames":
-        "Springe zu den Abschnitten, in denen sich auf der Zeitleiste die meisten Ebenen überlagern.",
+        "Springe zu den Stellen im Arbeitsbereich, an denen sich die meisten sichtbaren Ebenen überlagern.",
       "notecraft-show-backlinks":
         "Springe zu Absätzen auf anderen Seiten, die auf die aktuelle Seite verlinken.",
       "notecraft-find-broken-links":
@@ -922,7 +922,7 @@ const deDE = {
       "texturecraft-check-seams":
         "Finde Kanten, die nicht zusammenpassen und beim Kacheln einer Textur sichtbare Nähte hinterlassen könnten.",
       "texturecraft-budget-maps":
-        "Vergleiche, wie viel Grafikspeicher deine Texturen in voller und halber Auflösung brauchen.",
+        "Vergleiche den geschätzten Grafikspeicherbedarf deiner Texturen in voller und halber Auflösung.",
       "photocraft-keep-the-warp":
         "Eine 4 × 2-, 2 × 4- oder 4 × 4-Verkrümmung behalten, wenn du bei einem Smart-Objekt „Replace Contents“ verwendest.",
       "photocraft-check-fringes":
@@ -942,7 +942,7 @@ const deDE = {
       "pireel-correct-all":
         "Mehrfach vorkommenden Text innerhalb jedes Untertitels ersetzen, ohne die Zeiten zu ändern.",
       "musescore-find-parallels":
-        "Gehe parallele Quinten und Oktaven zwischen zwei ausgewählten Stimmen durch.",
+        "Finde parallele Quinten und Oktaven, wo zwei Stimmen gleichzeitig beginnende Einzelnoten spielen.",
       "musescore-check-page-turns":
         "Finde Stellen, an denen zum Umblättern zu wenig Zeit bleibt.",
       "audacity-detect-plosives":
@@ -1017,7 +1017,7 @@ const deDE = {
       "univer-quick-pivot":
         "Wähle, wie Umsätze nach Region und Monat gruppiert werden, und stelle die Summen in ein neues Blatt.",
       "posthog-pin-baseline":
-        "Hefte die Zahlen auf einem Dashboard an und sieh, wie stark sich jede einzelne nach dem Aktualisieren ändert.",
+        "Hefte die Werte geladener Zahlenkacheln an und sieh, was sich beim Aktualisieren des Dashboards ändert.",
       "univer-keep-latest":
         "Behalte die neueste Zeile für jede ID und speichere ältere Zeilen als Referenz.",
       "design-check-tap-zones":

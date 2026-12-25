@@ -804,9 +804,9 @@ const frFR = {
       "drawdb-find-unindexed-keys":
         "Trouvez les clés étrangères sans index correspondant.",
       "actual-budget-check-balances":
-        "Comparez les soldes d’un fichier YNAB avec ses opérations avant de l’importer.",
+        "Comparez les soldes des comptes avec les opérations dans un export JSON complet de YNAB avant de l’importer.",
       "actual-budget-find-repeats":
-        "Affichez les opérations ayant le même compte, le même bénéficiaire, la même date et le même montant.",
+        "Repérez d’éventuels paiements et dépôts en double selon le compte, le bénéficiaire, la date et le montant.",
       "stackedit-paste-table":
         "Collez une plage de cellules dans l’éditeur pour créer un tableau Markdown.",
       "stackedit-check-anchors":
@@ -878,9 +878,9 @@ const frFR = {
       "designcraft-weigh-copies":
         "Estimez le poids du papier pour un exemplaire ou tout le tirage.",
       "cadcraft-total-paths":
-        "Additionnez les longueurs des tracés par calque et copiez les totaux pour un devis de découpe.",
+        "Additionnez les longueurs des lignes, arcs, cercles et polylignes légères par calque pour un devis de découpe. Les blocs sont ignorés.",
       "cadcraft-group-circles":
-        "Comparez les diamètres des cercles et copiez les coordonnées de leurs centres par calque.",
+        "Comparez les cercles isolés par diamètre et copiez les coordonnées de leurs centres par calque.",
       "filmcraft-copy-chapters":
         "Affichez les marqueurs de la timeline sous forme de chapitres YouTube et copiez les horodatages.",
       "filmcraft-zoom-clicks":
@@ -898,9 +898,9 @@ const frFR = {
       "materialcraft-trace-impact":
         "Affichez le chemin le plus court du nœud sélectionné à chaque sortie concernée.",
       "effectcraft-find-gaps":
-        "Allez directement aux passages de la timeline sans calque vidéo ou image actif.",
+        "Trouvez les vides de la zone de travail où aucun calque visuel n’est actif.",
       "effectcraft-find-busy-frames":
-        "Allez directement aux passages où le plus de calques se superposent sur la timeline.",
+        "Allez directement aux passages de la zone de travail où le plus de calques visuels se superposent.",
       "notecraft-show-backlinks":
         "Allez directement aux paragraphes d’autres pages qui renvoient à la page actuelle.",
       "notecraft-find-broken-links":
@@ -926,7 +926,7 @@ const frFR = {
       "texturecraft-check-seams":
         "Trouvez les bords mal raccordés qui pourraient laisser des coutures visibles quand une texture se répète.",
       "texturecraft-budget-maps":
-        "Comparez la mémoire graphique nécessaire à vos textures en pleine résolution et en demi-résolution.",
+        "Comparez la mémoire graphique estimée de vos textures en pleine résolution et en demi-résolution.",
       "photocraft-keep-the-warp":
         "Gardez une déformation 4 × 2, 2 × 4 ou 4 × 4 quand vous utilisez Replace Contents sur un objet dynamique.",
       "photocraft-check-fringes":
@@ -947,7 +947,7 @@ const frFR = {
       "pireel-correct-all":
         "Remplacez le texte répété dans chaque sous-titre sans modifier le minutage.",
       "musescore-find-parallels":
-        "Parcourez les quintes et octaves parallèles entre deux parties sélectionnées.",
+        "Trouvez les quintes et octaves parallèles là où deux parties jouent des notes seules qui commencent ensemble.",
       "musescore-check-page-turns":
         "Trouvez les tournes de page qui laissent trop peu de temps au musicien.",
       "audacity-detect-plosives":
@@ -1022,7 +1022,7 @@ const frFR = {
       "univer-quick-pivot":
         "Choisissez comment regrouper les ventes par région et par mois, puis placez les totaux dans une nouvelle feuille.",
       "posthog-pin-baseline":
-        "Épinglez les chiffres d’un tableau de bord et voyez de combien chacun évolue après une actualisation.",
+        "Épinglez les valeurs des tuiles de chiffres chargées et voyez ce qui change quand vous actualisez le tableau de bord.",
       "univer-keep-latest":
         "Gardez la ligne la plus récente de chaque ID et enregistrez les plus anciennes comme référence.",
       "design-check-tap-zones":

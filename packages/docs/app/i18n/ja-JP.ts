@@ -789,9 +789,9 @@ const jaJP = {
       "drawdb-find-unindexed-keys":
         "一致するインデックスがない外部キーを見つけます。",
       "actual-budget-check-balances":
-        "読み込む前に、YNAB ファイルの残高と取引の合計を比べます。",
+        "読み込む前に、YNAB の完全な JSON エクスポートで口座の残高と取引の合計を比べます。",
       "actual-budget-find-repeats":
-        "口座、支払先、日付、金額が同じ取引を一覧表示します。",
+        "口座、支払先、日付、金額をもとに、重複の可能性がある支払いや入金を見つけます。",
       "stackedit-paste-table":
         "表計算シートのセル範囲をエディターに貼り付けて Markdown の表を作成します。",
       "stackedit-check-anchors":
@@ -862,9 +862,9 @@ const jaJP = {
       "designcraft-weigh-copies":
         "1 部または印刷部数全体の用紙の重さを見積もります。",
       "cadcraft-total-paths":
-        "レイヤー別にパスの長さを合計し、切断の見積もり用にコピーします。",
+        "切断の見積もり用に、線分、円弧、円、ライトウェイトポリラインの長さをレイヤー別に合計します。ブロックは対象外です。",
       "cadcraft-group-circles":
-        "円の直径を比較し、中心座標をレイヤー別にコピーします。",
+        "単独の円を直径で比較し、中心座標をレイヤー別にコピーします。",
       "filmcraft-copy-chapters":
         "タイムラインのマーカーを YouTube のチャプターとしてプレビューし、タイムスタンプをコピーします。",
       "filmcraft-zoom-clicks":
@@ -882,9 +882,9 @@ const jaJP = {
       "materialcraft-trace-impact":
         "選択したノードから影響を受ける各出力までの最短経路を表示します。",
       "effectcraft-find-gaps":
-        "有効な動画や画像のレイヤーがないタイムラインの区間へ移動できます。",
+        "ワークエリア内で、有効な映像レイヤーがない区間を見つけます。",
       "effectcraft-find-busy-frames":
-        "タイムラインでレイヤーが最も多く重なる区間へ移動できます。",
+        "ワークエリア内で、映像レイヤーが最も多く重なる区間へ移動できます。",
       "notecraft-show-backlinks":
         "今のページへリンクしている、ほかのページの段落へ移動できます。",
       "notecraft-find-broken-links":
@@ -909,7 +909,7 @@ const jaJP = {
       "texturecraft-check-seams":
         "テクスチャを繰り返したときに継ぎ目が見えそうな、合っていない端を見つけられます。",
       "texturecraft-budget-maps":
-        "テクスチャが必要とするグラフィックスメモリを、フル解像度と半分の解像度で比べられます。",
+        "テクスチャが使うグラフィックスメモリの推定量を、フル解像度と半分の解像度で比べられます。",
       "photocraft-keep-the-warp":
         "スマートオブジェクトで Replace Contents を使っても、4 × 2、2 × 4、4 × 4 のワープを保持します。",
       "photocraft-check-fringes":
@@ -929,7 +929,7 @@ const jaJP = {
       "pireel-correct-all":
         "字幕のタイミングを変えずに、各字幕の中で繰り返されるテキストを置き換えます。",
       "musescore-find-parallels":
-        "選んだ2つのパート間の平行5度と平行8度を順に確認できます。",
+        "2つのパートが同時に始まる単音を演奏する箇所で、平行5度と平行8度を見つけます。",
       "musescore-check-page-turns":
         "演奏者が譜めくりをする時間が足りない箇所を見つけられます。",
       "audacity-detect-plosives":
@@ -1001,7 +1001,7 @@ const jaJP = {
       "univer-quick-pivot":
         "売上を地域と月でどうまとめるかを選び、合計を新しいシートに出せます。",
       "posthog-pin-baseline":
-        "ダッシュボードの数値を固定し、更新後にそれぞれがどの程度変化するか確認できます。",
+        "読み込み済みの数値タイルの値を固定し、ダッシュボードの更新で何が変わるか確認できます。",
       "univer-keep-latest":
         "各 ID の最新の行を保持し、古い行は参照用に保存できます。",
       "design-check-tap-zones":

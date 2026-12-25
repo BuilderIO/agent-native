@@ -800,9 +800,9 @@ const enUS = {
       "drawdb-find-unindexed-keys":
         "Find foreign keys without a matching index.",
       "actual-budget-check-balances":
-        "Compare the balances in a YNAB file with its transactions before you import it.",
+        "Check account balances against transactions in a full YNAB JSON export before importing it.",
       "actual-budget-find-repeats":
-        "List transactions with the same account, payee, date and amount.",
+        "Spot possible repeat payments and deposits by account, payee, date and amount.",
       "stackedit-paste-table":
         "Paste a range of spreadsheet cells into the editor to make a Markdown table.",
       "stackedit-check-anchors":
@@ -873,9 +873,9 @@ const enUS = {
       "designcraft-weigh-copies":
         "Estimate the paper weight of one copy or a whole print run.",
       "cadcraft-total-paths":
-        "Add up path lengths by layer and copy the totals for a cutting estimate.",
+        "Total lines, arcs, circles and lightweight polylines by layer for a cutting estimate. Blocks are skipped.",
       "cadcraft-group-circles":
-        "Compare circle diameters and copy center coordinates by layer.",
+        "Compare standalone circles by diameter and copy their center coordinates by layer.",
       "filmcraft-copy-chapters":
         "Preview timeline markers as YouTube chapters and copy the timestamps.",
       "filmcraft-zoom-clicks":
@@ -893,9 +893,9 @@ const enUS = {
       "materialcraft-trace-impact":
         "See the shortest path from a selected node to each output it affects.",
       "effectcraft-find-gaps":
-        "Jump to stretches of the timeline where no active video or image layer plays.",
+        "Find gaps in the work area where no visual layer is active.",
       "effectcraft-find-busy-frames":
-        "Jump to the stretches where the most layers overlap on the timeline.",
+        "Jump to the parts of the work area where the most visual layers overlap.",
       "notecraft-show-backlinks":
         "Jump to paragraphs on other pages that link to the current page.",
       "notecraft-find-broken-links":
@@ -920,7 +920,7 @@ const enUS = {
       "texturecraft-check-seams":
         "Find mismatched edges that could leave visible seams when a texture repeats.",
       "texturecraft-budget-maps":
-        "Compare how much graphics memory your textures need at full and half resolution.",
+        "Compare estimated graphics memory use for your textures at full and half resolution.",
       "photocraft-keep-the-warp":
         "Keep a 4 × 2, 2 × 4 or 4 × 4 warp when you use Replace Contents on a smart object.",
       "photocraft-check-fringes":
@@ -940,7 +940,7 @@ const enUS = {
       "pireel-correct-all":
         "Replace repeated text within each caption without changing its timing.",
       "musescore-find-parallels":
-        "Step through parallel fifths and octaves between two selected parts.",
+        "Find parallel fifths and octaves where two parts play single notes starting together.",
       "musescore-check-page-turns":
         "Find page turns where a player has too little time to turn the page.",
       "audacity-detect-plosives":
@@ -1013,7 +1013,7 @@ const enUS = {
       "univer-quick-pivot":
         "Choose how to group sales by region and month, then put the totals on a new sheet.",
       "posthog-pin-baseline":
-        "Pin the numbers on a dashboard and see how much each one changes after a refresh.",
+        "Pin the values of loaded number tiles and see what changes when you refresh the dashboard.",
       "univer-keep-latest":
         "Keep the newest row for each ID and save older rows for reference.",
       "design-check-tap-zones": "Highlight small or overlapping touch targets.",

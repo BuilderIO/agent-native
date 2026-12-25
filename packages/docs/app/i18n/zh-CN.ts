@@ -738,9 +738,9 @@ const zhCN = {
       "drawdb-copy-join": "复制两个表之间最短的 SQL JOIN。",
       "drawdb-find-unindexed-keys": "查找没有匹配索引的外键。",
       "actual-budget-check-balances":
-        "导入前，将 YNAB 文件中的余额与交易总额进行比较。",
+        "导入前，将 YNAB 完整 JSON 导出文件中的账户余额与交易总额进行比较。",
       "actual-budget-find-repeats":
-        "列出账户、收款人、日期和金额都相同的交易。",
+        "按账户、收款人、日期和金额找出可能重复的付款和存款。",
       "stackedit-paste-table":
         "将电子表格中的单元格区域粘贴到编辑器中，生成 Markdown 表格。",
       "stackedit-check-anchors":
@@ -798,8 +798,9 @@ const zhCN = {
       "designcraft-size-cover":
         "计算胶装书的书脊宽度、折线位置和完整封面尺寸。",
       "designcraft-weigh-copies": "估算单本或整批印刷品的纸张重量。",
-      "cadcraft-total-paths": "按图层汇总路径长度，复制总数用于估算切割成本。",
-      "cadcraft-group-circles": "比较圆的直径，并按图层复制圆心坐标。",
+      "cadcraft-total-paths":
+        "按图层汇总直线、圆弧、圆和轻量多段线的长度，用于估算切割成本。块会被跳过。",
+      "cadcraft-group-circles": "按直径比较独立的圆，并按图层复制圆心坐标。",
       "filmcraft-copy-chapters":
         "将时间线标记预览为 YouTube 章节并复制时间戳。",
       "filmcraft-zoom-clicks":
@@ -815,9 +816,9 @@ const zhCN = {
       "materialcraft-find-dead-ends": "跳转到未连接任何材质输出的分支。",
       "materialcraft-trace-impact":
         "查看从所选节点到受其影响的各个输出的最短路径。",
-      "effectcraft-find-gaps":
-        "跳转到时间线上没有任何启用的视频或图像图层的区段。",
-      "effectcraft-find-busy-frames": "跳转到时间线上图层重叠最多的区段。",
+      "effectcraft-find-gaps": "查找工作区域中没有任何启用的可视图层的空缺。",
+      "effectcraft-find-busy-frames":
+        "跳转到工作区域中可视图层重叠最多的部分。",
       "notecraft-show-backlinks": "跳转到其他页面中链接到当前页面的段落。",
       "notecraft-find-broken-links":
         "在笔记本的当前搜索范围内，找出指向缺失页面的链接。",
@@ -841,7 +842,7 @@ const zhCN = {
       "texturecraft-check-seams":
         "找出不吻合的边缘，避免纹理重复时出现明显接缝。",
       "texturecraft-budget-maps":
-        "比较纹理在全分辨率和半分辨率下分别需要多少显存。",
+        "比较纹理在全分辨率和半分辨率下的预计显存用量。",
       "photocraft-keep-the-warp":
         "对智能对象使用 Replace Contents 时，保留 4 × 2、2 × 4 或 4 × 4 的变形。",
       "photocraft-check-fringes":
@@ -856,7 +857,7 @@ const zhCN = {
       "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
       "pireel-correct-all": "替换每条字幕中重复出现的文字，不改变时间。",
       "musescore-find-parallels":
-        "逐一查看两个所选声部之间的平行五度和平行八度。",
+        "在两个声部同时起音且各奏单音的位置，查找平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻页时间不足的位置。",
       "audacity-detect-plosives":
         "为语音录音中的爆破音和砰声添加标记，方便逐个修复。",
@@ -919,7 +920,7 @@ const zhCN = {
       "univer-quick-pivot":
         "选择如何按地区和月份对销售额分组，然后将总计放入新工作表。",
       "posthog-pin-baseline":
-        "固定仪表板上的数字，并查看刷新后每个数字的变化幅度。",
+        "固定已加载的数字卡片的数值，并查看刷新仪表板后有哪些变化。",
       "univer-keep-latest": "保留每个 ID 的最新行，并保存较旧的行以供参考。",
       "design-check-tap-zones": "高亮显示过小或重叠的触摸目标。",
       "design-stress-text": "在不改变设计的情况下将标签加长 35%。",
