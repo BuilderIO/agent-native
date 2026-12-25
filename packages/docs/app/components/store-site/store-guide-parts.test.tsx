@@ -337,7 +337,13 @@ it("shows each credited Store picture's credit in the credits list", () => {
       );
       const makers = [
         picture.credit?.text,
-        filed && filed.href !== picture.credit?.href ? filed.maker : undefined,
+        filed &&
+        (!picture.credit ||
+          (filed.href
+            ? filed.href !== picture.credit.href
+            : filed.maker !== picture.credit.text))
+          ? filed.maker
+          : undefined,
       ];
       return makers.filter((maker) => maker !== undefined);
     });

@@ -23,7 +23,12 @@ export function AppCredits({
     // A clip's credit is filed under its MP4 without the `?v=` version.
     const file = clip?.src.split("?")[0] ?? src;
     const filed = pictureCredit(file);
-    const shared = filed && filed.href !== credit?.href ? file : undefined;
+    const shared =
+      filed &&
+      (!credit ||
+        (filed.href ? filed.href !== credit.href : filed.maker !== credit.text))
+        ? file
+        : undefined;
     if (!credit && !shared && !note) continue;
     const key = JSON.stringify([credit, shared && filed, note]);
     const line = lines.get(key) ?? { credit, shared, note, places: [] };
