@@ -76,7 +76,7 @@ export const musescore: AppGuide = {
         text: "Avid",
         href: "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
       },
-      ". Sibelius is a trademark of Avid, which has no connection to this guide. This is Sibelius Ultimate, the paid edition with the most features..",
+      ". Sibelius is a trademark of Avid, which has no connection to this guide. This is Sibelius Ultimate, the paid edition with the most features.",
     ],
   ],
   original: "sibelius",

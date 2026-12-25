@@ -18,7 +18,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
     },
     {
-      text: "Sibelius picture: This is Sibelius Ultimate, the paid edition with the most features..",
+      text: "Sibelius picture: This is Sibelius Ultimate, the paid edition with the most features.",
     },
   ],
   lead: "Sibelius, MuseScore Studio and LilyPond all turn a full score into parts for each player. **MuseScore Studio works much like Sibelius, for free. In LilyPond you type the music as text.** Can you move your score, and will the page still turn during a rest?",

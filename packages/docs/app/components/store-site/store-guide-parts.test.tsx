@@ -386,9 +386,9 @@ it("shows the drawDB credit line once, with or without a caption", () => {
   expect(offstage).toContain("The database is made up.");
 });
 
-// oracle-change: Switching pictures swaps the visible required line and
-// credit with the selected picture; the previous picture's line clears.
-it("shows each switched picture's required line and credit", () => {
+// oracle-change: Captions stay offstage; switching pictures swaps the
+// visible credit and attribution with the selected picture.
+it("shows each switched picture's credit while captions stay offstage", () => {
   const view = render(
     <InterfaceGallery
       slides={[
@@ -410,17 +410,17 @@ it("shows each switched picture's required line and credit", () => {
     [...view.container.querySelectorAll("figcaption .sr-only")].map(
       (element) => element.textContent ?? "",
     );
-  expect(view.container.textContent).toContain("trademarks of Ableton AG");
-  expect(offstage().join(" ")).not.toContain("trademarks of Ableton");
+  expect(offstage().join(" ")).toContain("trademarks of Ableton AG");
   expect(view.getByRole("link", { name: "Ableton" })).toBeTruthy();
   fireEvent.click(view.getByRole("button", { name: "Report" }));
   expect(view.container.textContent).toContain(
     "Carol M. Highsmith Archive, Library of Congress",
   );
-  expect(view.container.textContent).not.toContain("trademarks of Ableton");
+  expect(view.queryByRole("link", { name: "Ableton" })).toBeNull();
+  expect(offstage().join(" ")).toContain("trademarks of Ableton AG");
   expect(offstage().join(" ")).toContain("Made up report.");
   fireEvent.click(view.getByRole("button", { name: "Session View" }));
-  expect(view.container.textContent).toContain("trademarks of Ableton AG");
+  expect(view.getByRole("link", { name: "Ableton" })).toBeTruthy();
   expect(view.container.textContent).not.toContain(
     "Carol M. Highsmith Archive, Library of Congress",
   );
