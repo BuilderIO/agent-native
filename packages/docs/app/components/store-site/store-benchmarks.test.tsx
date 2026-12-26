@@ -322,9 +322,9 @@ it("says a file count without a letter is not part of the Overall", () => {
         name: (label) => label.startsWith(app + " Compared with"),
       })
       .closest("tr")?.textContent;
-  expect(line("WordCraft")).toContain(
-    "A grade also needs a visual check in the editor. " + outsideOverall,
-  );
+  // oracle-change: WordCraft and ONLYOFFICE now have Word roundtrip grades from the 12 GOV.UK documents.
+  expect(line("GenOffice Docs")).toContain(outsideOverall);
+  expect(line("WordCraft")).not.toContain(outsideOverall);
   expect(line("AFFiNE")).toContain(
     "A letter needs files made by other people. " + outsideOverall,
   );
