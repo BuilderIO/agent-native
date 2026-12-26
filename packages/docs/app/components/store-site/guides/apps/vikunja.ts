@@ -71,7 +71,7 @@ export const vikunja: AppGuide = {
           app: "CSV in Todoist’s layout (two rows, made for the test)",
           cells: [
             { status: "partial", text: "Works after column mapping" },
-            "With the title and due-date columns set and priority left out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and a task due “every Friday” arrived with no date, no repeat and no warning.",
+            "With the title and due-date columns set and priority left out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and **a task due “every Friday” arrived with no date, no repeat and no warning**.",
           ],
         },
       ],

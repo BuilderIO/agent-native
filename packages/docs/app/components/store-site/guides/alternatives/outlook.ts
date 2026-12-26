@@ -231,7 +231,7 @@ export const outlookAlternatives: AlternativesGuide = {
               text: "Only through Outlook on the same Windows PC",
             },
             { status: "partial", text: "Several accounts in one list" },
-            "Your employer may still need to allow another mail app, and a work account must be able to send, not just receive.",
+            "Your employer may still need to allow another mail app, and **a work account must be able to send, not just receive**.",
           ],
         },
         {
@@ -245,7 +245,7 @@ export const outlookAlternatives: AlternativesGuide = {
               status: "partial",
               text: "Desktop app can show the same server mail (documentation)",
             },
-            "An imported .pst is a separate copy, so later changes won’t carry over. Quick Steps have no equivalent.",
+            "An imported .pst is a separate copy, so **later changes won’t carry over**. Quick Steps have no equivalent.",
           ],
         },
       ],

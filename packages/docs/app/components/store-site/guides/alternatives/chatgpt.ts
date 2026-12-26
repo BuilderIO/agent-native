@@ -305,7 +305,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Knowledge base in the full version" },
             { status: "verified", text: "Import conversations.json" },
-            "Unzip your ChatGPT export and import conversations.json from it. Save pictures and attachments separately. The Agent-Native version leaves document search out.",
+            "Unzip your ChatGPT export and import conversations.json from it. **Save pictures and attachments separately**. The Agent-Native version leaves document search out.",
           ],
         },
         {
@@ -321,7 +321,7 @@ export const chatgptAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Attach up to 10 files per prompt" },
             { status: "verified", text: "Import chats from other platforms" },
-            "To import ChatGPT conversations into Gemini, you need a personal Google Account and must be at least 18. Import is currently not available in the EEA, Switzerland or the United Kingdom. Attach files separately for new chats.",
+            "To import ChatGPT conversations into Gemini, you need a personal Google Account and must be at least 18. **Import is currently not available in the EEA, Switzerland or the United Kingdom**. Attach files separately for new chats.",
           ],
         },
       ],
