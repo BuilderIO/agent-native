@@ -389,6 +389,18 @@ it.each(["miro", "lucidchart", "omnigraffle"])(
   },
 );
 
+it("grades draw.io against Excalidraw while Lucidchart stays untimed", () => {
+  const guide = alternatives.find((page) => page.slug === "lucidchart");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const row = rows.find((item) => item.app === "draw.io");
+  expect(row?.performance).toBeCloseTo(90.0128, 3);
+  expect(row?.performanceRange?.[0]).toBeCloseTo(89.8966, 3);
+  expect(row?.performanceRange?.[1]).toBeCloseTo(92.9546, 3);
+  expect(row?.performanceNote).toContain("Without round one");
+});
+
 // oracle-change: drawDB and ChartDB have been timed. dbdiagram.io wasn’t in that test, so it stays untimed.
 it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
