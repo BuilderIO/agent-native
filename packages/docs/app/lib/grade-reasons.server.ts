@@ -1491,22 +1491,11 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/substance-3d-designer": {
-    "Material Maker": {
-      Performance: {
-        sentence: "We haven’t timed these apps on the same material.",
-        status: "Not tested",
-      },
-    },
     MaterialCraft: {
       Development: {
         sentence:
           "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence: enUS.feedback.noneFound,
@@ -1516,7 +1505,7 @@ export const gradeReasons: Partial<
     "Substance 3D Designer": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Designer, because we don’t have a second signed-in copy for a fair test.",
         status: "Not tested",
       },
     },
@@ -2533,11 +2522,6 @@ export const gradeReasons: Partial<
           "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noneFound,
         status: "Too few reports",
@@ -2546,7 +2530,7 @@ export const gradeReasons: Partial<
     "Substance 3D Designer": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Designer, because we don’t have a second signed-in copy for a fair test.",
         status: "Not tested",
       },
     },
