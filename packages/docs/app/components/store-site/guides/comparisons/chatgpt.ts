@@ -213,7 +213,7 @@ export const chatgpt: GuideData = {
   questions: [
     [
       "Do I need an account to run Open WebUI at home?",
-      "By default, the first person to set up Open WebUI creates an administrator account on that server. We didn’t create one, so we couldn’t check the chat import ourselves.",
+      "We created a local administrator account on an offline server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT. This separate grade doesn’t affect the rankings.",
       "Open WebUI’s account setup screen",
       "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
     ],

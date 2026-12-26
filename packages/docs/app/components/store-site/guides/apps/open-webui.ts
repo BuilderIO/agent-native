@@ -142,10 +142,10 @@ export const openWebui: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "Personal ChatGPT export (ZIP)",
+          app: "Personal ChatGPT history",
           cells: [
-            { status: "unknown", text: "Documented, untested" },
-            "Documented ZIP import turns edited messages and regenerated replies into branches; pictures and attachments don’t transfer.",
+            { status: "verified", text: "10 of 10 sample chats" },
+            "Unzip your export and choose conversations.json under Settings → Data Controls → Import Chats. Our test covered text only.",
           ],
         },
         {
@@ -181,7 +181,7 @@ export const openWebui: AppGuide = {
         text: "default setup screen",
         href: "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
       },
-      " asks the first person to create an administrator account. We didn’t create one, so the chat import details come from the documentation.",
+      " asks the first person to create an administrator account. We created one on an offline Linux server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT.",
     ],
     [
       "The features and limits here come from Open WebUI’s and OpenAI’s documentation. The examples of how people use the apps come from Hacker News.",
