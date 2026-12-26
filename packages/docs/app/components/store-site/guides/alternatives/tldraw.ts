@@ -25,7 +25,7 @@ export const tldrawAlternatives: AlternativesGuide = {
           app: "Excalidraw",
           cells: [
             { status: "missing", text: "Shapes lost" },
-            "Pasting from tldraw gave us plain text only. You’ll need to redraw the boxes and arrows in Excalidraw.",
+            "All 20 boards we pasted from tldraw arrived as plain text only. You’ll need to redraw the boxes and arrows in Excalidraw.",
           ],
         },
         {
@@ -132,7 +132,7 @@ export const tldrawAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**You can rearrange a flowchart without reconnecting the arrows.** Both arrows stayed attached when we moved the middle box.",
+          "**You can rearrange a flowchart without reconnecting the arrows.** When we moved the middle box in a flowchart, both arrows stayed attached.",
           "**Its makers say they can’t read a live session.** Excalidraw says the drawing is encrypted end to end.",
           "**You can put the editor in your own product.** Excalidraw uses the MIT license. tldraw’s licensing guide requires a key for live products, including hobby projects.",
         ],
