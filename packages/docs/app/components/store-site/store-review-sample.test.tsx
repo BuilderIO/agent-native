@@ -159,8 +159,9 @@ it.each(simple)("matches the reported fraction for %s", (id) => {
   const { bars } = chartOf(id);
   const total = bars.reduce((sum, bar) => sum + bar.value, 0);
   // LightCraft reports crashes, the second outcome.
-  const part = bars[id === "lightcraft" ? 1 : 0].value;
-  expect(fileResults(id)).toContain(part + " of " + total);
+  const outcome = bars[id === "lightcraft" ? 1 : 0];
+  if (!outcome) throw new Error("Missing chart outcome: " + id);
+  expect(fileResults(id)).toContain(outcome.value + " of " + total);
 });
 
 it("shows all four rejected calendar imports", () => {
