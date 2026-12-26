@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "warp",
+  "id": "warp",
   "units": {
     "alt:warp:lead": {
       "h": "a15f1cf8115f",
@@ -373,102 +373,6 @@
     "alt:warp:cred[0].text": {
       "h": "c4f6f318ecd8",
       "en": "iTerm2 picture: needs shell integration."
-    },
-    "orig:warp:plans": {
-      "h": "3780f1b84c94",
-      "en": "Warp’s terminal is free. The Build plan, with AI use included, costs $20 a month or $18 a month paid yearly. Checked December 2026."
-    },
-    "orig:warp:guideLink": {
-      "h": "6cf963135322",
-      "en": "See Warp alternatives"
-    },
-    "orig:warp:slides[0].alt": {
-      "h": "d71ec782ea31",
-      "en": "Warp highlights the command cat bakery-notes.txt and its output beside the open block menu"
-    },
-    "orig:warp:slides[1].alt": {
-      "h": "b90a070ba56b",
-      "en": "A find command wraps onto a second line in Warp’s text box below the bakery notes"
-    },
-    "orig:warp:ch[0].fit": {
-      "h": "aedd196adac1",
-      "en": "for people who live in the terminal on Mac or Linux"
-    },
-    "orig:warp:ch[1].fit": {
-      "h": "c4117b38f8ed",
-      "en": "for one terminal across Mac, Linux and Windows"
-    },
-    "orig:warp:perf.summary": {
-      "h": "d49a2e431c64",
-      "en": "Ghostty got through a huge server log in about a minute. Warp took over six minutes. Ghostty also finished the colored output and Japanese text sooner, all in full-screen mode without scrollback."
-    },
-    "orig:warp:perf.scope": {
-      "h": "7e2b39bc003a",
-      "en": "Three jobs, three rounds each on one rented Mac mini."
-    },
-    "orig:warp:perf.method": {
-      "h": "8b296f1c4bdd",
-      "en": "December 23, 2026 · We timed how long each terminal took to work through three huge streams of text: a server log of about 403 million lines (31.8 GB), colored test output (6.8 GB) and a Japanese product list (12.9 GB). Both ran in full-screen mode, where the terminal doesn’t keep earlier lines to scroll back to. Warp normally shows output in blocks, and we didn’t time that. We didn’t time short outputs, typing, scrolling or startup. We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB, macOS 26.6.2. Warp 0.2026.12.16.08.18.00 and Ghostty 1.4.0, signed out. Three rounds, taking turns to go first. Each time runs from the first text sent to the terminal’s answer after the last line, which doesn’t promise a finished picture on screen. Both apps had the same text area, 128 columns by 47 rows. For that we hid Warp’s tab sidebar and set its window size; its window was 63 pixels taller. One round was thrown out for both apps and repeated, because macOS recorded activity in its notices during the round. Practice was repeated after a fault in our method."
-    },
-    "orig:warp:perf.limits": {
-      "h": "bb2f3b0a872b",
-      "en": "macOS recorded update activity during the third counted round. Our records don’t show during which job. Warp opened with a second, idle tab by default. We didn’t measure that tab’s processor use separately. An earlier series of three rounds was thrown out before anyone read its times, because two macOS notices overlapped a corner of Warp’s text area."
-    },
-    "orig:warp:perf.evidence": {
-      "h": "951bf020461f",
-      "en": "See all terminal timings"
-    },
-    "orig:warp:perf.short[d13fe89e6130]": {
-      "h": "5d6f6973ac58",
-      "en": "Server log"
-    },
-    "orig:warp:perf.short[5fa9be506336]": {
-      "h": "36554d621d22",
-      "en": "Colored test output"
-    },
-    "orig:warp:perf.short[332169e4a632]": {
-      "h": "a11eea1593a6",
-      "en": "Japanese text"
-    },
-    "orig:warp:st:ghostty-output.heading": {
-      "h": "d3a151668403",
-      "en": "Can a teammate read the result without running the command?"
-    },
-    "orig:warp:st:ghostty-output.body": {
-      "h": "ab456702eb7a",
-      "en": "**Warp can put one command and its output on a page anyone with the link can read.** Check the output for private details first. In Ghostty, shell integration lets you select and copy a command’s output to send yourself."
-    },
-    "orig:warp:st:ghostty-output.img[0].alt": {
-      "h": "55c06dc392eb",
-      "en": "The output of a Git log in Ghostty, with green and red marks beside each changed file and the prompt at the bottom"
-    },
-    "orig:warp:st:ghostty-output.credit[0]": {
-      "h": "949b2bad4e06",
-      "en": "Sources: "
-    },
-    "orig:warp:st:ghostty-output.credit[1]": {
-      "h": "243c86238fe1",
-      "en": "Selecting output in Ghostty"
-    },
-    "orig:warp:st:ghostty-output.credit[2]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "orig:warp:st:ghostty-output.credit[3]": {
-      "h": "e97b7d3d6d64",
-      "en": "Copying with colors in Ghostty"
-    },
-    "orig:warp:st:ghostty-output.credit[4]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "orig:warp:st:ghostty-output.credit[5]": {
-      "h": "de18a6c007bd",
-      "en": "Sharing a block from Warp"
-    },
-    "orig:warp:st:ghostty-output.credit[6]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
     },
     "cmp:warp:gridIntro": {
       "h": "0113090845d9",

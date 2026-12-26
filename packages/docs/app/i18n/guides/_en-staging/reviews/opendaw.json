@@ -39,8 +39,8 @@
       "en": "**The Agent-Native version blocks hardware input.** Microphone and MIDI keyboard recording work only on the openDAW website."
     },
     "rev:opendaw:v.bad[2]": {
-      "h": "93bb195cca05",
-      "en": "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Save a project bundle (.odb) to keep a copy of your own."
+      "h": "924d4c098ce3",
+      "en": "**The website and the Agent-Native version keep separate copies.** Save a project bundle (.odb) to keep a copy of your own."
     },
     "rev:opendaw:choice": {
       "h": "46f62d2ec96f",
@@ -55,8 +55,8 @@
       "en": "How does openDAW work next to Ableton Live?"
     },
     "rev:opendaw:body": {
-      "h": "72044e80d3f4",
-      "en": "Like Ableton Live’s Session View, **openDAW lets you arrange parts as clips and launch groups of clips together**, so you can test competing bass lines against a drum pattern and plan which parts come in at the chorus."
+      "h": "4220e2e7a0b6",
+      "en": "**If you launch clips in Ableton Live, openDAW will feel familiar.** As in Session View, you arrange parts as clips and start groups of them together, so you can test competing bass lines against a drum pattern and plan which parts come in at the chorus."
     },
     "rev:opendaw:result": {
       "h": "085d155b933e",
@@ -75,8 +75,12 @@
       "en": "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while the openDAW website puts each take on a separate track and the Agent-Native version blocks microphone input altogether."
     },
     "rev:opendaw:takeaway": {
-      "h": "b2d3c8b6905d",
-      "en": "**Choose openDAW for beats and arrangements built around its own instruments.** Use the website to record a voice or play a MIDI keyboard. **Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**"
+      "h": "c6a734ceeebe",
+      "en": "**Choose openDAW for beats and arrangements built around its own instruments.** Use the website to record a voice or play a MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**"
+    },
+    "rev:opendaw:perf": {
+      "h": "8882351fc835",
+      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test because we don’t have a signed-in copy."
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -138,29 +142,89 @@
       "h": "75342243fbdb",
       "en": "The openDAW website and the Agent-Native Mac app can both save one. We haven’t checked whether it opens with its sounds on another Mac."
     },
+    "rev:opendaw:story:beats.heading": {
+      "h": "113ab4a49d16",
+      "en": "Can I make a beat without buying sounds?"
+    },
+    "rev:opendaw:story:beats.b[0].t[0]": {
+      "h": "47702a097ad9",
+      "en": "**Yes. Drums, synths and effects come with openDAW.** Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below."
+    },
+    "rev:opendaw:story:beats.b[1].t[0]": {
+      "h": "fd532d5fff3f",
+      "en": "**Stay with Ableton Live if your beats rely on a VST synth you already own.** openDAW can’t load it."
+    },
+    "rev:opendaw:story:beats.b[2].img[0].alt": {
+      "h": "789322f20411",
+      "en": "A beat in openDAW with drums, sub bass and keys on the timeline, and the drum notes open below with every second hi-hat selected"
+    },
+    "rev:opendaw:story:beats.credit[0]": {
+      "h": "4ada623e3d76",
+      "en": "openDAW Studio (AGPL-3.0-or-later)"
+    },
+    "rev:opendaw:story:edit-a-melody.heading": {
+      "h": "00201b2383d7",
+      "en": "How easy is it to edit a melody?"
+    },
+    "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
+      "h": "b34638fd221f",
+      "en": "**You can fix a wrong note without playing the whole part again.** Each note’s pitch, timing and loudness can change on its own."
+    },
+    "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
+      "h": "3e3fcaf1b9db",
+      "en": "That only works for parts made of notes. A recorded voice or guitar is audio, so you can trim or move it but not change its notes."
+    },
+    "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
+      "h": "727852851c28",
+      "en": "If you build vocals from the best parts of several takes, Ableton Live is the better choice because it can combine them into one."
+    },
+    "rev:opendaw:story:edit-a-melody.b[3].img[0].alt": {
+      "h": "1bf48e60c1d0",
+      "en": "A melody open in openDAW’s note editor with one note selected"
+    },
+    "rev:opendaw:story:edit-a-melody.credit[0]": {
+      "h": "4ada623e3d76",
+      "en": "openDAW Studio (AGPL-3.0-or-later)"
+    },
     "rev:opendaw:story:vst-instruments.heading": {
-      "h": "d53e26455b0d",
-      "en": "Can I keep the sound of a VST synth?"
+      "h": "f4e97b8afc2d",
+      "en": "What can I bring over from Ableton Live?"
     },
     "rev:opendaw:story:vst-instruments.b[0].t[0]": {
-      "h": "9d7fa814bfce",
-      "en": "Export both audio (to preserve the synth’s sound) and MIDI (to keep notes editable) from Ableton Live. You can assign the MIDI to an openDAW instrument, while changing the original synth patch still requires the Live Set."
+      "h": "68c49171cafc",
+      "en": "**You can bring your sound and notes, but not the Live project itself.** The Import menu lists audio files, zipped stems and DAWproject files, among others, with no entry for Ableton Live projects."
+    },
+    "rev:opendaw:story:vst-instruments.b[1].t[0]": {
+      "h": "92dd836a5daa",
+      "en": "To keep a synth’s sound, export each track from Live as audio, all from the same starting point."
+    },
+    "rev:opendaw:story:vst-instruments.b[2].t[0]": {
+      "h": "0ce11265e36c",
+      "en": "For parts you want to rewrite, export MIDI too, and add it from a track’s own menu in openDAW. To change the original synth patch, go back to the Live Set."
+    },
+    "rev:opendaw:story:vst-instruments.b[3].img[0].alt": {
+      "h": "19211d5abd23",
+      "en": "openDAW’s Import menu open, listing Audio Files, Stems (Zip), Neural Demux, Soundfont Files, Preset Bundle and DAWproject"
+    },
+    "rev:opendaw:story:vst-instruments.credit[0]": {
+      "h": "4ada623e3d76",
+      "en": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:saving.heading": {
       "h": "23e1af8659df",
       "en": "How do I take a song to another computer?"
     },
     "rev:opendaw:story:saving.b[0].t[0]": {
-      "h": "0092344ae644",
-      "en": "Save the song as a project bundle (.odb). The openDAW website and the Agent-Native Mac app can both do that, and the notes stay editable. The Agent-Native version otherwise keeps projects and imported sounds in its own profile. We haven’t checked whether a bundle opens with its sounds on another Mac, so save a finished audio mix too."
+      "h": "878f69f2a7dc",
+      "en": "**Save it as a project bundle (.odb).** The openDAW website and the Agent-Native Mac app can both do that, and the notes stay editable."
     },
-    "rev:opendaw:story:beats.heading": {
-      "h": "7fcbf15dd1e6",
-      "en": "How can I give a drum pattern more bounce?"
+    "rev:opendaw:story:saving.b[1].t[0]": {
+      "h": "2ab2826173fb",
+      "en": "The Agent-Native version otherwise keeps projects and imported sounds in its own profile."
     },
-    "rev:opendaw:story:beats.b[0].t[0]": {
-      "h": "04dbe1b22edf",
-      "en": "With the Select alternates mod installed, you can select every second hi-hat in the Piano Roll at once and lower their velocities together instead of editing each hit by hand."
+    "rev:opendaw:story:saving.b[2].t[0]": {
+      "h": "1ad6e6f2d328",
+      "en": "We haven’t checked whether a bundle opens with its sounds on another Mac, so save a finished audio mix too."
     },
     "rev:opendaw:qa[0][0]": {
       "h": "5b61a74386bf",
@@ -318,6 +382,54 @@
       "h": "412321a6a9cd",
       "en": "Both have a device that plays a held chord one note at a time."
     },
+    "orig:ableton-live:plans": {
+      "h": "409e6b7bd083",
+      "en": "Ableton Live 12 Intro normally costs $99 once and allows up to 16 tracks. Ableton listed a temporary price of $79 when we checked in December 2026. Standard and Suite are the other editions."
+    },
+    "orig:ableton-live:guideLink": {
+      "h": "504640f4c1a1",
+      "en": "See every Ableton Live alternative"
+    },
+    "orig:ableton-live:slides[0].alt": {
+      "h": "67ecce9ea9c8",
+      "en": "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices"
+    },
+    "orig:ableton-live:slides[0].caption": {
+      "h": "693cd19b74b9",
+      "en": "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide."
+    },
+    "orig:ableton-live:perf.summary": {
+      "h": "8882351fc835",
+      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test because we don’t have a signed-in copy."
+    },
+    "orig:ableton-live:perf.scope": {
+      "h": "5c83404ed437",
+      "en": "Median times for three MIDI and WAV jobs, three rounds each · December 26, 2026"
+    },
+    "orig:ableton-live:perf.method": {
+      "h": "73aac1b1351c",
+      "en": "We timed Helio 3.18 (its native Linux desktop build from the official GitHub 3.18 release) and openDAW Studio (web release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (8 cores, 32 GB of memory, no graphics card). Helio rendered audio through a local 48 kHz dummy JACK server. Both apps worked on the same self-made CC0 Format 0 MIDI file (24,000 notes arranged as 2,000 twelve-note chords at 120 BPM, 125 seconds long) and the same self-made 3 KB CC0 sine-wave SoundFont loaded into each app’s built-in SoundFont player before timing started. Each app ran all three jobs three times in alternating order, one app open at a time with a fresh profile, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Importing runs from confirming the MIDI file until the piano roll stops changing for two seconds; in openDAW this adds the wait to import onto the timeline and the wait after double-clicking the region header to open the note editor. Transposing adds the wait for Ctrl+A and the wait for Up arrow in both apps until the piano roll stops changing for two seconds. Exporting times audio synthesis and writing the 24 MB WAV file to disk in both apps without counting file-dialog navigation: in Helio from clicking Render until the WAV file stops changing; in openDAW from clicking Export until the Save button appears plus from pressing Return in the save window until the WAV file stops changing."
+    },
+    "orig:ableton-live:perf.limits": {
+      "h": "a7f61670edb9",
+      "en": "We tested on Linux without a graphics card. Helio uses software rendering by default on desktop operating systems, and openDAW’s timeline, piano roll, MIDI editing and offline WAV mixdown run on 2D canvas and CPU audio rather than WebGL2. Ableton Live wasn’t timed because we don’t have a signed-in copy. After every round we verified the exported WAV (16-bit, 48 kHz stereo PCM, 125 seconds) and exported a check MIDI file confirming all 24,000 notes moved up one semitone with intact timing. Checking all 1,999 dense chords and 12-note frequency spectra showed neither app dropped notes; Helio’s default SoundFont gain ran louder (-6.67 dBFS RMS, 5.97% of peak samples clipped) than openDAW’s (-9.04 dBFS RMS, 0.35% clipped). An independent AI reader judged all 24 randomized end pictures without seeing any times and passed all 18 checkpoints, noting that openDAW’s piano roll shows part of the pitch range on screen and its pitch box doesn’t prove the shift on its own (confirmed by the exported MIDI check). A second independent AI agent recalculated the scores and leave-one-out ranges from the raw round files. Leaving out any single round keeps Helio at A (100 to 100) and openDAW at D (4.5 to 4.8), with Helio faster on all three jobs. This test covers only three MIDI and SoundFont jobs on one synthetic score; live recording, audio warping, VST plug-ins and multi-track mixing weren’t timed."
+    },
+    "orig:ableton-live:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:ableton-live:st:helio-arpeggios.heading": {
+      "h": "426e359e7a27",
+      "en": "Can a held chord become a pattern of single notes?"
+    },
+    "orig:ableton-live:st:helio-arpeggios.body": {
+      "h": "fd961ce53eb8",
+      "en": "Live includes an arpeggiator. **Helio needs a pattern first.** You can make one from selected notes or add five with the Arpeggio patterns mod. Try one on a chord of at least three notes. Undo brings the chord back."
+    },
+    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
+      "h": "976852e40adb",
+      "en": "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made"
+    },
     "hl:opendaw[0].text": {
       "h": "5b6b7e5efed2",
       "en": "The interface looks excellent, and I'm particularly impressed by the instruments, especially the physical modelling synthesis."
@@ -335,8 +447,8 @@
       "en": "Hacker News, 2025"
     },
     "gr:reviews/opendaw:Ableton Live:Performance.s": {
-      "h": "2c70cf04e5d5",
-      "en": "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing."
+      "h": "b89f13cf6a1a",
+      "en": "We didn’t time Ableton Live because we don’t have a signed-in copy."
     },
     "gr:reviews/opendaw:Ableton Live:Performance.st": {
       "h": "6cd49c0652e4",
@@ -349,14 +461,6 @@
     "gr:reviews/opendaw:openDAW:Development.st": {
       "h": "5f1009f86533",
       "en": "No public record"
-    },
-    "gr:reviews/opendaw:openDAW:Performance.s": {
-      "h": "2c70cf04e5d5",
-      "en": "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing."
-    },
-    "gr:reviews/opendaw:openDAW:Performance.st": {
-      "h": "6cd49c0652e4",
-      "en": "Can't test yet"
     }
   }
 }

@@ -334,6 +334,42 @@
       "h": "dd17cd69c905",
       "en": "Hacker News, 2026"
     },
+    "orig:google-photos:plans": {
+      "h": "7339c4a85fec",
+      "en": "Google gives you 15 GB free, shared with Gmail and Drive. In the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026."
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "en": "Compare the free Google Photos alternative"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "en": "The Google Photos home screen on a phone, with memories above recent photos"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "en": "The Google Photos home screen on a phone, with memories above recent photos"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "en": "The Documents page in Google Photos, with groups for receipts, notes and recipes"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "en": "Can relatives add pictures without an account?"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "en": "Immich’s guide says you can let guests upload through a shared link. **Guest uploads start off, and everyone needs a way to reach your server.** You can give the link a password and an end date. The Agent-Native edition isn’t set up for other devices to connect, so relatives can’t use it that way."
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "en": "A shared Immich album with an arrow pointing to the Share button at the top"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "en": "Immich"
+    },
     "hl:immich[0].text": {
       "h": "5032ee64c954",
       "en": "The peace of mind of backing up to my NAS and not having to juggle my 15GB of free storage (or pay Google for more) is amazing."

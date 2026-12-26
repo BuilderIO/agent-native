@@ -39,12 +39,8 @@
       "en": "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**"
     },
     "rev:clips:win.alt": {
-      "h": "0f4dbb598b4a",
-      "en": "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names"
-    },
-    "rev:clips:win.caption": {
-      "h": "803c4af03242",
-      "en": "Shown with our Copy chapters mod."
+      "h": "45fe5ce1736e",
+      "en": "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it"
     },
     "rev:clips:headline": {
       "h": "65868d0ad998",
@@ -67,8 +63,8 @@
       "en": "Features"
     },
     "rev:clips:tradeoff": {
-      "h": "f4676e0423a4",
-      "en": "Loom stores your videos for you. **Clips lets you trim recordings and add passwords for free.** Its free Chrome extension can include browser logs in bug reports. Loom charges for those features. Loom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup."
+      "h": "ea55eb9ab2af",
+      "en": "Loom stores your videos for you. **Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup."
     },
     "rev:clips:takeaway": {
       "h": "bcffea5511ca",
@@ -79,12 +75,20 @@
       "en": "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We didn’t check Loom’s price list ourselves. For Agent-Native Clips we used its public documentation and code. We haven’t used a Loom account. We make Agent-Native Clips."
     },
     "rev:clips:method[0][0]": {
-      "h": "3e9866e0880d",
-      "en": "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization."
+      "h": "393e5634c60f",
+      "en": "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026."
     },
-    "rev:clips:cred[0].text": {
-      "h": "9a9f907906be",
-      "en": "One picture is shown with our Copy chapters mod."
+    "rev:clips:method[1][0]": {
+      "h": "371f8008b5c6",
+      "en": "We haven’t graded Loom on Customization."
+    },
+    "rev:clips:method[2][0]": {
+      "h": "67630964cf26",
+      "en": "We opened the 10 published MP4s in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file."
+    },
+    "rev:clips:method[3][0]": {
+      "h": "be94bf11e28a",
+      "en": "We didn’t test audio, uploads or Loom links."
     },
     "rev:clips:compat.heading": {
       "h": "0be83887a7ca",
@@ -107,8 +111,8 @@
       "en": "Check whether an imported Loom link copied the MP4 into your storage or only embedded a player before removing anything from Loom."
     },
     "rev:clips:compat.table.caption": {
-      "h": "09ed6752ab60",
-      "en": "These Loom options come from the documentation. We tested the Clips beta file reader separately in Chrome 159 on Ubuntu 24.04. All 10 published MP4s from Microsoft’s VS Code documentation opened with the right dimensions, duration and three matching preview frames. We didn’t test audio, uploads or Loom links."
+      "h": "7bf5af2e74f3",
+      "en": "Clips’ beta file reader opened all 10 published screen recordings we tried. They were MP4s from Microsoft’s VS Code documentation, not from Loom. The Loom options above come from the documentation, and we haven’t tried them."
     },
     "rev:clips:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -142,29 +146,77 @@
       "h": "8db1eac2f209",
       "en": "Imports a public transcript alongside the video."
     },
+    "rev:clips:story:fix-a-mistake.heading": {
+      "h": "088d5463de6a",
+      "en": "Can I cut a mistake off the start or end?"
+    },
+    "rev:clips:story:fix-a-mistake.b[0].t[0]": {
+      "h": "5148f48c79dc",
+      "en": "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back. Loom charges for trimming."
+    },
+    "rev:clips:story:fix-a-mistake.b[1].t[0]": {
+      "h": "657f4b32ea5c",
+      "en": "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that."
+    },
+    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
+      "h": "375ad65be041",
+      "en": "The editor is still a preview that you have to switch on."
+    },
+    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
+      "h": "1bfc7d95b343",
+      "en": "The Agent-Native Clips editor with the first and last parts of a recording grayed out on the timeline"
+    },
+    "rev:clips:story:hide-private-details.heading": {
+      "h": "7300bf7f996b",
+      "en": "Can I hide an email address in a recording?"
+    },
+    "rev:clips:story:hide-private-details.b[0].t[0]": {
+      "h": "3aaab2f0c96c",
+      "en": "**You can draw a blurred box over it, but that alone isn’t enough.** Until you burn the box in, the video still shows everything, and Clips warns you about that."
+    },
+    "rev:clips:story:hide-private-details.b[1].t[0]": {
+      "h": "fd633a4ba625",
+      "en": "Burning it in makes a new video and deletes the original for good, so check that the box covers every address first. Watch the finished video before you share it."
+    },
+    "rev:clips:story:hide-private-details.b[2].t[0]": {
+      "h": "33443883e01e",
+      "en": "If you can, hide private details before you record."
+    },
+    "rev:clips:story:hide-private-details.b[3].img[0].alt": {
+      "h": "498306d267c1",
+      "en": "The Agent-Native Clips editor with a blurred box over three email addresses, and a warning that the video still shows everything until the box is burned in"
+    },
+    "rev:clips:story:who-can-watch.heading": {
+      "h": "00a260dd1407",
+      "en": "Who can watch my recording?"
+    },
+    "rev:clips:story:who-can-watch.b[0].t[0]": {
+      "h": "e9d039f09ee2",
+      "en": "**Anyone with the link, unless you or an admin change the setting.** Open Share before you send it."
+    },
+    "rev:clips:story:who-can-watch.b[1].t[0]": {
+      "h": "c72546d73945",
+      "en": "There you can invite people by email, limit the video to your team or add a password for free."
+    },
+    "rev:clips:story:who-can-watch.b[2].img[0].alt": {
+      "h": "eebeee7852e5",
+      "en": "The sharing options in Agent-Native Clips, set to anyone with the link, with a switch for a password"
+    },
     "rev:clips:story:comments.heading": {
       "h": "babda53c3f4c",
       "en": "Can people comment on one moment in your video?"
     },
     "rev:clips:story:comments.b[0].t[0]": {
-      "h": "b235e0f7a636",
-      "en": "Yes. **Each comment keeps its place in the recording**, so nobody has to describe which moment they mean. Markers on the timeline show where the comments are, and you can mark each one as resolved. We haven’t tried adding comments ourselves."
+      "h": "86b856cf2627",
+      "en": "**Yes. Each comment keeps its place in the recording**, so nobody has to describe which moment they mean."
     },
-    "rev:clips:story:comments.b[1].img[0].alt": {
+    "rev:clips:story:comments.b[1].t[0]": {
+      "h": "9eddce7efb28",
+      "en": "Markers on the timeline show where the comments are, and you can mark each one as resolved. We haven’t tried adding comments ourselves."
+    },
+    "rev:clips:story:comments.b[2].img[0].alt": {
       "h": "45fe5ce1736e",
       "en": "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it"
-    },
-    "rev:clips:story:comments.b[2].t[0]": {
-      "h": "af57d32af754",
-      "en": "The chapters are listed below the video. If you write up a recording somewhere else, the Copy chapters mod puts their times and names on your clipboard. AI titles, summaries and chapters can use credits."
-    },
-    "rev:clips:story:repeat.heading": {
-      "h": "198d27d7ff30",
-      "en": "Can you replay one part until you’ve got it?"
-    },
-    "rev:clips:story:repeat.b[0].t[0]": {
-      "h": "a195515d09e9",
-      "en": "Yes, with the Loop selection mod. Highlight a line of the transcript and **that part of the video repeats until you stop it.** It’s handy when you’re following steps or writing down exactly what someone said."
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",
@@ -258,6 +310,26 @@
       "h": "87789b3eda93",
       "en": "Loom has a Chrome extension but no Linux app. On Linux, Clips records your microphone but can’t capture the computer’s own sound."
     },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "en": "Loom Starter is free for 25 videos per person, with screen recordings of up to five minutes each. Business costs $18 per person a month and adds unlimited videos, trimming, passwords and downloads. Business + AI costs $24 and adds summaries, chapters and automatic cleanup. Paying yearly saves up to 17%. US prices, checked December 2026."
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "en": "See free Loom alternatives"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "en": "See Loom on its site"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "en": "for long recordings and live streams saved to your own computer"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "en": "for making lessons and tutorials"
+    },
     "gr:reviews/clips:Agent-Native Clips:Performance.s": {
       "h": "ef684bf5150c",
       "en": "The wait for uploads, video processing and transcripts depends on network and server traffic that we can’t keep the same for Loom and Agent-Native Clips."
@@ -265,6 +337,10 @@
     "gr:reviews/clips:Agent-Native Clips:Performance.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
+    },
+    "gr:reviews/clips:Agent-Native Clips:User feedback.s": {
+      "h": "6c055688d199",
+      "en": "We found no recent firsthand reports from people outside the Agent-Native team."
     },
     "gr:reviews/clips:Agent-Native Clips:User feedback.st": {
       "h": "a1854e1350e4",

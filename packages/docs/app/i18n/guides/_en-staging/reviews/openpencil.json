@@ -15,8 +15,8 @@
       "en": "December 2026 · File checks in OpenPencil 0.18.0’s desktop app. Get installs a web edition inside Agent-Native."
     },
     "rev:openpencil:intro": {
-      "h": "f853d555d1c1",
-      "en": "OpenPencil edits local Figma (.fig) files without an account or conversion step, with tradeoffs in prototypes, design systems and complex layout fidelity."
+      "h": "8b033493b835",
+      "en": "If you use Figma, you’ll recognize the layers on the left and the settings for your selection on the right. You can edit a local .fig file without an account, but check the result in Figma before sending it back."
     },
     "rev:openpencil:v.intro": {
       "h": "bf24575fffbc",
@@ -39,8 +39,8 @@
       "en": "**Clients can’t click through multi-screen flows.** Screen-to-screen prototype links aren’t supported yet. Single components like menus or switches can respond in preview and slides can present, but neither replaces a clickable prototype like Figma or FigCraft."
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "fbf278a7ddeb",
-      "en": "**Check the design in Figma before you sign off.** All 11 designs we could compare in OpenPencil looked different there. Back in Figma, 19 of 20 matched apart from our edit. OpenPencil warns that even untouched text, colors and parts of components can change."
+      "h": "ed1b2b55ca51",
+      "en": "**Check the design in Figma before signing off.** All 11 files we could judge looked different in OpenPencil, though 19 of 20 returned copies matched in Figma apart from our edit."
     },
     "rev:openpencil:v.bad[2]": {
       "h": "4f602d07b041",
@@ -55,8 +55,8 @@
       "en": "A free, open-source Figma alternative for reviewing and editing Figma files"
     },
     "rev:openpencil:reason": {
-      "h": "2e074d96b3b3",
-      "en": "OpenPencil is handy when someone sends you a Figma file to check or tweak. Keep the original, because a design can look different in OpenPencil. You’ll still want Figma for clickable prototypes and shared libraries."
+      "h": "345214d188ce",
+      "en": "OpenPencil is handy for editing a copy of a Figma file. Keep Figma for clickable prototypes and shared team libraries."
     },
     "rev:openpencil:slides[0].alt": {
       "h": "0bf34024dfb1",
@@ -69,10 +69,6 @@
     "rev:openpencil:slides[1].alt": {
       "h": "465b3d864ef8",
       "en": "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right."
-    },
-    "rev:openpencil:slides[1].caption": {
-      "h": "577691db5e89",
-      "en": "Our own build with mods in it."
     },
     "rev:openpencil:headline": {
       "h": "c0a022bbf5d6",
@@ -115,32 +111,56 @@
       "en": "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "7cd0a40595a7",
-      "en": "We tried 21 designs in OpenPencil 0.18.0’s desktop app. We saved 20 copies in the Mac app. One design timed out in the Linux desktop app, and we left the repeat out of the count. Figma opened all 20 returned copies without repair. The edited heading was exact, in place and still editable in each one. Apart from that edit, 19 of 20 matched the original in the views we checked in Figma. We could judge the first view in OpenPencil for only 11 of 20, and all eleven showed differences. Those eleven and the timeout count as failures. We left the other nine out because we couldn’t check how they first looked in OpenPencil."
+      "h": "b57c335eb446",
+      "en": "We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat."
     },
     "rev:openpencil:method[2][0]": {
-      "h": "b13a739e7bc2",
-      "en": "We checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next."
+      "h": "66a07647c154",
+      "en": "Figma opened all 20 copies without repair and kept each edited heading exact, in place and editable. Apart from that edit, 19 of the 20 views matched the original in Figma."
     },
     "rev:openpencil:method[3][0]": {
+      "h": "09f8fef44808",
+      "en": "All 11 designs we could judge on opening in OpenPencil looked different, so those and the timeout count as failures. We excluded the other nine because we couldn’t check how they first looked in OpenPencil."
+    },
+    "rev:openpencil:method[4][0]": {
+      "h": "002e364471a3",
+      "en": "We compared the originals and returned copies in Figma in Safari with Figma’s font helper running because desktop sign-in failed. For two designs, the editing and checking Macs had different versions of Avenir and Avenir Next."
+    },
+    "rev:openpencil:method[5][0]": {
+      "h": "2861c7cda80b",
+      "en": "We checked "
+    },
+    "rev:openpencil:method[5][1]": {
+      "h": "4dedc3689086",
+      "en": "OpenPencil’s local MCP connection"
+    },
+    "rev:openpencil:method[5][2]": {
+      "h": "ab68afe43f9d",
+      "en": " in the code and read "
+    },
+    "rev:openpencil:method[5][3]": {
+      "h": "09c0838f61dd",
+      "en": "Figma’s MCP guide"
+    },
+    "rev:openpencil:method[5][4]": {
+      "h": "57271db69bb6",
+      "en": ". We didn’t run either server."
+    },
+    "rev:openpencil:method[6][0]": {
       "h": "35d0bddfe9ac",
       "en": "We based the feature ratings on "
     },
-    "rev:openpencil:method[3][1]": {
+    "rev:openpencil:method[6][1]": {
       "h": "3f5e667afa3a",
       "en": "OpenPencil’s documentation"
     },
-    "rev:openpencil:method[3][2]": {
+    "rev:openpencil:method[6][2]": {
       "h": "c6cd6f6d03d4",
       "en": " and the Agent-Native version’s settings. We didn’t test live editing or the AI chat."
     },
-    "rev:openpencil:method[4][0]": {
+    "rev:openpencil:method[7][0]": {
       "h": "e2f0698615e4",
       "en": "Development is the share of full calendar months with a public release since the first one, counting at most the last 12. OpenPencil first came out on March 1, 2026, and had no release in June or July."
-    },
-    "rev:openpencil:cred[0].text": {
-      "h": "c0a2206210df",
-      "en": "OpenPencil Mountain Weather picture: our own build with mods in it."
     },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
@@ -175,16 +195,16 @@
       "en": "19 of 20 matched in Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "5001e12a56e0",
-      "en": "Figma opened all 20 copies saved by OpenPencil 0.18.0 on the Mac. In the views we checked, 19 matched apart from our edit. Only 11 designs could be compared on opening in OpenPencil, and all 11 looked different there. One more design timed out in the Linux desktop app."
+      "h": "c68932f9666b",
+      "en": "Figma opened all 20 copies from OpenPencil 0.18.0 on the Mac, and 19 matched apart from our edit. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
       "en": "Styles stay, libraries don’t connect"
     },
     "rev:openpencil:compat.table.row[1].c[1]": {
-      "h": "7a09048e1a9c",
-      "en": "OpenPencil’s guide says existing file styles keep working, but you can’t create or edit styles yet and Figma team libraries don’t connect."
+      "h": "cdfa16814d73",
+      "en": "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. For updates across a team, stay with Figma because OpenPencil can’t connect to Figma’s shared libraries."
     },
     "rev:openpencil:compat.table.row[2].c[0]": {
       "h": "74e8477e28e0",
@@ -199,36 +219,144 @@
       "en": "Can you fix something in a Figma file with OpenPencil?"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "a3149461c4f6",
-      "en": "**Good for a quick fix, but not for judging how a design looks.** You can open a local .fig file without an account, change some text and save it as a Figma file. In our file test, 19 of 20 designs still matched the original back in Figma, apart from our edit."
+      "h": "af701430878b",
+      "en": "**OpenPencil is a good choice for a quick wording change.** You can edit a local .fig file without an account and save a copy. Back in Figma, 19 of 20 copies matched the original apart from our edit."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "59ddcd6d5131",
-      "en": "Use Save As to protect the original. Check spacing and color in Figma before approving a design. All 11 designs we could judge looked different in OpenPencil."
+      "h": "ef4aa2ac0ccc",
+      "en": "All 11 designs we could judge looked different in OpenPencil, so check the final layout in Figma. In this IT-Wallet file, the Mac app flagged five missing or replaced fonts, which can change where a line breaks."
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
+      "h": "8def77b8f98f",
+      "en": "Text selected below the heading in IT-Wallet. OpenPencil warns that five font faces are unavailable or substituted."
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[2].img[0].detail": {
+      "h": "8b3795aa2539",
+      "en": "Mac"
+    },
+    "rev:openpencil:story:edit-a-figma-file.credit[0]": {
+      "h": "4d0b5206c28b",
+      "en": "IT-Wallet by Designers Italia"
+    },
+    "rev:openpencil:story:edit-a-figma-file.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openpencil:story:edit-a-figma-file.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
     },
     "rev:openpencil:story:design-system.heading": {
       "h": "28d90a43b6f8",
       "en": "Can you run a design system in OpenPencil?"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "86cd18920640",
-      "en": "**It’s better at using a design system than building one.** OpenPencil’s guide says styles already in a file keep working, and variables cover colors and sizes. You can’t create new text or color styles yet, or search and replace text across a design."
+      "h": "ee2a9c921a31",
+      "en": "**It’s easier to reuse a component than to manage a team library.** In this IT-Wallet header, the Mac app shows choices for Color, Navigation and User Status. OpenPencil also flagged five missing or replaced fonts in this file."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "503732cf0579",
-      "en": "Figma’s shared libraries don’t connect either. If your team updates one library and expects every file to follow, stay with Figma."
+      "h": "586f309cd278",
+      "en": "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. If your team expects a change in one library to reach every file, stay with Figma. OpenPencil can’t connect to Figma’s shared libraries."
+    },
+    "rev:openpencil:story:design-system.b[2].img[0].alt": {
+      "h": "24131582a67f",
+      "en": "The IT-Wallet header selected in OpenPencil with Color, Navigation and User Status options and a warning about five missing or substituted fonts."
+    },
+    "rev:openpencil:story:design-system.b[2].img[0].detail": {
+      "h": "8b3795aa2539",
+      "en": "Mac"
+    },
+    "rev:openpencil:story:design-system.credit[0]": {
+      "h": "4d0b5206c28b",
+      "en": "IT-Wallet by Designers Italia"
+    },
+    "rev:openpencil:story:design-system.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openpencil:story:design-system.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
+    "rev:openpencil:story:spacing.heading": {
+      "h": "4a1e67c71dbc",
+      "en": "How familiar is auto layout if you use Figma?"
+    },
+    "rev:openpencil:story:spacing.b[0].t[0]": {
+      "h": "87853bd70e98",
+      "en": "**Figma makes the spacing controls easier to find.** Both apps have them, but Figma labels Gap and Padding while OpenPencil uses icons. That matters if you’re still learning the difference between spacing items apart and adding space around the edges."
+    },
+    "rev:openpencil:story:spacing.b[1].t[0]": {
+      "h": "70d960d28e9b",
+      "en": "Both pictures show zero spacing. We haven’t checked whether changing those values produces the same layout."
+    },
+    "rev:openpencil:story:spacing.b[2].img[0].alt": {
+      "h": "8b1c8c6a051e",
+      "en": "Figma’s auto layout panel labels Gap and Padding. Both are set to zero."
+    },
+    "rev:openpencil:story:spacing.b[2].img[1].alt": {
+      "h": "2395c3f46ce4",
+      "en": "OpenPencil’s Mac app shows icons beside the spacing fields, all set to zero."
+    },
+    "rev:openpencil:story:spacing.b[2].img[1].detail": {
+      "h": "8b3795aa2539",
+      "en": "Mac"
+    },
+    "rev:openpencil:story:spacing.credit[0]": {
+      "h": "4d0b5206c28b",
+      "en": "IT-Wallet by Designers Italia"
+    },
+    "rev:openpencil:story:spacing.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openpencil:story:spacing.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
     },
     "rev:openpencil:story:developer-handoff.heading": {
       "h": "c6867ac37090",
       "en": "What can you hand to a developer?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
-      "h": "5087160b658f",
-      "en": "**A starting point rather than a full set of measurements.** OpenPencil’s documentation lists code export for HTML, React and Vue, which could save someone retyping a simple layout. We haven’t tried the code it makes."
+      "h": "29587cba43a4",
+      "en": "**A developer can read the type settings in either app.** Both show the same 40-pixel heading, 48-pixel line height and dark gray."
     },
     "rev:openpencil:story:developer-handoff.b[1].t[0]": {
-      "h": "cd2a3a24fba7",
-      "en": "There’s no full inspect view like Figma’s Dev Mode. If your developers measure everything themselves, Figma is easier for them, though the full Dev Mode needs a Dev or Full seat."
+      "h": "987e57eb8bd1",
+      "en": "Figma shows CSS, with the last line cut off here. OpenPencil’s web edition shows Design JSX."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].t[0]": {
+      "h": "46c4c16e81c9",
+      "en": "For measurements across a layout, Figma has a fuller inspect view, and full Dev Mode requires a Dev or Full seat. OpenPencil documents HTML, React and Vue export, but we haven’t tried reusing that code."
+    },
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
+      "h": "7336298e2ce6",
+      "en": "**If you use an AI coding assistant, the edition matters.** Figma’s MCP server can pass it a design, while OpenPencil’s local MCP server needs the desktop app or a development setup and doesn’t run in the web edition Get installs."
+    },
+    "rev:openpencil:story:developer-handoff.b[4].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "en": "Figma’s Dev Mode shows the heading’s size, line height and color with a partially visible CSS listing."
+    },
+    "rev:openpencil:story:developer-handoff.b[4].img[1].alt": {
+      "h": "59dbf6d87062",
+      "en": "OpenPencil’s Design JSX for the same heading shows size 40, line height 48 and color #1A1A1A."
+    },
+    "rev:openpencil:story:developer-handoff.b[4].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "en": "web"
+    },
+    "rev:openpencil:story:developer-handoff.credit[0]": {
+      "h": "4d0b5206c28b",
+      "en": "IT-Wallet by Designers Italia"
+    },
+    "rev:openpencil:story:developer-handoff.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "rev:openpencil:story:developer-handoff.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
     },
     "rev:openpencil:qa[0][0]": {
       "h": "e7f0b53b0172",
@@ -247,8 +375,8 @@
       "en": "Can I move our design system to OpenPencil?"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "9332af7a7168",
-      "en": "**Partly.** The styles already in a file keep working, and you can use variables for new colors and sizes. You can’t make or edit a style yet, and Figma’s team libraries don’t connect. To share parts between files, you’d publish an OpenPencil library instead."
+      "h": "6a59eafc9b91",
+      "en": "**You can reuse existing styles and set variables for colors and sizes, but you can’t create or edit a style.** Figma’s team libraries don’t connect, so you’d need to publish an OpenPencil library to share parts across files."
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",
@@ -271,8 +399,8 @@
       "en": "Do I have to pay for the AI in OpenPencil?"
     },
     "rev:openpencil:qa[3][1]": {
-      "h": "5a4a73fdf334",
-      "en": "**It depends what you already have.** The app is free. You can connect a key from an AI service or a model on your computer. The desktop app can also use your ChatGPT plan or a coding assistant. OpenPencil’s cloud plans include credits. We haven’t tried the chat, and you can ignore it and just design."
+      "h": "b987688235fc",
+      "en": "**Designing is free.** For AI you can use your own service key, a local model or credits from an OpenPencil cloud plan.\n\nThe desktop app can also use a ChatGPT plan or coding assistant. We haven’t tried the chat."
     },
     "rev:openpencil:qa[3][2]": {
       "h": "0c0cbbc8e643",
@@ -319,8 +447,8 @@
       "en": "Can someone edit a file with me?"
     },
     "rev:openpencil:qa[7][1]": {
-      "h": "011deb0444d6",
-      "en": "**Yes, according to its documentation.** Send a link and you both edit. Anyone with the link can edit, and it only opens while someone who has the file is online. The Agent-Native version leaves this out."
+      "h": "d4502527390b",
+      "en": "**The Agent-Native edition leaves live rooms out.** In the original app, OpenPencil says anyone with the link can edit without an account while someone with the file stays online."
     },
     "rev:openpencil:qa[7][2]": {
       "h": "6e731bd2749a",
@@ -385,6 +513,66 @@
     "rev:openpencil:note:shape-tools": {
       "h": "45187050f701",
       "en": "Both draw rectangles, ellipses, lines and custom shapes."
+    },
+    "orig:figma:plans": {
+      "h": "dcdc412d4f4c",
+      "en": "Figma’s free plan includes unlimited drafts and a daily helping of AI credits. A Full design seat on the Professional plan is **$16 a month billed yearly, or $20 month to month**. Developer seats are $12 or $15, and Collab seats are $3 or $5. Full seats are $55 on Organization and $90 on Enterprise, both billed yearly. People who only view and comment are free. Checked December 2026."
+    },
+    "orig:figma:guideLink": {
+      "h": "691a7b678b43",
+      "en": "Compare the free Figma alternatives"
+    },
+    "orig:figma:win.alt": {
+      "h": "23958de20687",
+      "en": "A digital wallet web page open in Figma, with layers on the left and page settings on the right"
+    },
+    "orig:figma:slides[0].alt": {
+      "h": "715dacfd0a02",
+      "en": "A digital wallet web page open in Figma"
+    },
+    "orig:figma:slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "en": "Designers Italia"
+    },
+    "orig:figma:slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "en": "A Download PDF button selected in Figma, with its component settings on the right"
+    },
+    "orig:figma:slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "en": "Designers Italia"
+    },
+    "orig:figma:slides[2].alt": {
+      "h": "512c61e79bc8",
+      "en": "A page heading selected in Figma, with its text style on the right"
+    },
+    "orig:figma:slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "en": "Designers Italia"
+    },
+    "orig:figma:ch[0].fit": {
+      "h": "db990fde3454",
+      "en": "for teams that want an open-source design server and prototypes"
+    },
+    "orig:figma:perf.summary": {
+      "h": "7b69ff45fc48",
+      "en": "FigCraft opened our large design in about 1.5 seconds, OpenPencil needed about 12.6. Copying everything on the page took FigCraft 0.6 seconds and OpenPencil 4.5, and exporting one frame as a large PNG 1.2 against 2 seconds. You’ll notice it most when you open big files. This was one design with 9,704 layers, so a small file may feel much closer. FigCraft ran in the browser from a copy on a rented Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in this test."
+    },
+    "orig:figma:perf.scope": {
+      "h": "4caf44f3fb55",
+      "en": "Median times for three jobs on one design · December 25, 2026"
+    },
+    "orig:figma:perf.method": {
+      "h": "8deb3152cb41",
+      "en": "We timed OpenPencil 0.18.0 (its Mac app) and FigCraft 0.20.0 (in Chrome 159) on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2), without an internet connection. Both opened the same public design with 9,704 layers and 36 pictures. Each app did every job three times. OpenPencil’s times for opening were far apart, so both apps opened the design twice more. The middle time counts. Each app gets a tenth of a second per job without a deduction."
+    },
+    "orig:figma:perf.limits": {
+      "h": "3a7538203c91",
+      "en": "Opening runs from handing over the file (19.6 MB, 36 pictures) until the page is completely drawn. Duplicating runs from Cmd+D until both copies are drawn and nothing in the window changes any more. Exporting is two waits added up: from Export until the app’s export window is there, and from the save click until the file is written. OpenPencil’s first opening took 15.8 seconds, the four after it 12.4 to 12.7. OpenPencil replaced five fonts that weren’t on the Mac. FigCraft approximated some vector line styles and image filters. Five of the design’s 75 objects are hidden. OpenPencil duplicates them too, FigCraft leaves them out. FigCraft would also have skipped 23 locked objects, so we unlocked them first, outside the timed part. A separate reader compared pictures of the whole page and of five frames from both apps, without knowing any times. Nothing was missing, as far as the pictures show. We time from pictures of the window. FigCraft’s pictures came up to 0.9 seconds apart while it opened the file, so it may have been finished a little earlier than its time says. Counted at the earliest possible moment, both letters stay the same. Whichever single round we leave out, FigCraft is faster in all three jobs and both letters stay the same. We checked that the app was in front before our actions, but didn’t record the screen throughout, so a brief interruption could have gone unnoticed."
+    },
+    "orig:figma:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
     },
     "hl:openpencil[0].text": {
       "h": "3af85a2bb102",

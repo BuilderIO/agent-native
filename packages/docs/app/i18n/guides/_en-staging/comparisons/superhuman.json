@@ -1,14 +1,14 @@
 {
   "kind": "comparison",
-  "slug": "superhuman",
+  "id": "superhuman",
   "units": {
     "alt:superhuman:lead": {
       "h": "284c73ca7bec",
       "en": "Superhuman lets you split your inbox and work through it from the keyboard. **How much of that routine can you keep for free, on your computer or in the browser?**"
     },
     "alt:superhuman:overview": {
-      "h": "7d313d7c5019",
-      "en": "Thunderbird is the free desktop inbox, for Gmail and Microsoft 365 alike. Agent-Native Mail is the lighter web option for Gmail and still in alpha. If you rely on Superhuman’s read receipts or keyboard routine, check those first."
+      "h": "7bedda53f455",
+      "en": "Thunderbird is the free desktop inbox, for Gmail and Microsoft 365 alike. Agent-Native Mail is the lighter web option for Gmail and still in alpha.\n\nIf you rely on Superhuman’s read receipts or keyboard routine, check those first."
     },
     "alt:superhuman:orig.intro": {
       "h": "e2fdaecd4ff0",
@@ -222,26 +222,6 @@
       "h": "25c23df5bcad",
       "en": "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods."
     },
-    "orig:superhuman:plans": {
-      "h": "67c6243162de",
-      "en": "Superhuman Mail has no free plan. Starter costs $30 per person a month, or $25 a month billed yearly. Business costs $40, or $33 a month billed yearly, and adds automatic drafts and questions about your mail. US prices, checked December 2026."
-    },
-    "orig:superhuman:guideLink": {
-      "h": "0328d2c06969",
-      "en": "See free Superhuman alternatives"
-    },
-    "orig:superhuman:ifLink": {
-      "h": "3f5d8ef625c5",
-      "en": "See Superhuman on its site"
-    },
-    "orig:superhuman:ch[0].fit": {
-      "h": "8c4d212958f7",
-      "en": "for an inbox built around AI"
-    },
-    "orig:superhuman:ch[1].fit": {
-      "h": "4cd3b22c46fe",
-      "en": "for a fast Gmail app made for the Mac"
-    },
     "cmp:superhuman:takeaway": {
       "h": "6dabae77975e",
       "en": "**Try Thunderbird first if you want a free desktop inbox.** Keep Superhuman if you rely on its keyboard routine or read receipts. **Try Agent-Native Mail alongside Thunderbird or Superhuman if you use Gmail and want a free web inbox.**"
@@ -443,8 +423,8 @@
       "en": "Can't test yet"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
-      "h": "572649663593",
-      "en": "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing."
+      "h": "6390bc643520",
+      "en": "We haven’t timed these apps. Superhuman needs a paid plan."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
@@ -475,16 +455,16 @@
       "en": "No public record"
     },
     "gr:alternatives/superhuman:Superhuman:Performance.s": {
-      "h": "572649663593",
-      "en": "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing."
+      "h": "6390bc643520",
+      "en": "We haven’t timed these apps. Superhuman needs a paid plan."
     },
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
     },
     "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "54491238d82d",
-      "en": "We haven’t timed Thunderbird against Superhuman, because we don’t have a paid Superhuman account for testing."
+      "h": "a4ec961004e9",
+      "en": "We haven’t timed Thunderbird against Superhuman, which needs a paid plan."
     },
     "gr:alternatives/superhuman:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",

@@ -78,25 +78,13 @@
       "h": "15e4ee61c4f6",
       "en": "Ignore Patterns for the Earth from Above folder, with /Archive and *.tmp on separate lines"
     },
-    "rev:syncthing:slides[3].alt": {
-      "h": "23cef250380d",
-      "en": "Recent changes from Studio Mac, including three entries for Captions.txt and a deletion for Red Dunes.jpg"
-    },
-    "rev:syncthing:slides[4].alt": {
-      "h": "2fbe9c9337c7",
-      "en": "Staggered File Versioning with a maximum age of 365 days and a cleanup interval of 3,600 seconds"
-    },
-    "rev:syncthing:slides[5].alt": {
-      "h": "6da58a4c07b0",
-      "en": "Restore Versions lists Captions.txt and Red Dunes.jpg with neither selected"
-    },
     "rev:syncthing:headline": {
       "h": "3afab08713c8",
       "en": "How do I share a folder?"
     },
     "rev:syncthing:body": {
-      "h": "a718a4825e52",
-      "en": "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser."
+      "h": "21566c78773a",
+      "en": "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.  \n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser."
     },
     "rev:syncthing:result": {
       "h": "a1cc10315503",
@@ -115,16 +103,16 @@
       "en": "Dropbox says it keeps an online copy you can reach from another computer. Syncthing lets you decide which devices store each folder and which can send changes back."
     },
     "rev:syncthing:takeaway": {
-      "h": "7dc1ad5b44b1",
-      "en": "**Switch to Syncthing** if you mostly move files between your own computers and they’re often online together. If they rarely overlap, a home server can hold the latest copy for you. Factor in the cost if you’d need to buy one.\n\n**Keep Dropbox** if you send clients links, open files on borrowed computers or need online-only folders to save disk space.\n\nBefore you switch, try one folder you’ve made available offline. Keep a separate backup and turn on versioning on the devices that receive changes."
+      "h": "cff2ca6d0792",
+      "en": "**Switch to Syncthing** if you mostly move files between your own computers and they’re often online together. If they rarely overlap, a home server can hold the latest copy for you. \n\nFactor in the cost if you’d need to buy one.  **Keep Dropbox** if you send clients links, open files on borrowed computers or need online-only folders to save disk space.  \n\nBefore you switch, try one folder you’ve made available offline. Keep a separate backup and turn on versioning on the devices that receive changes."
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
       "en": "We removed Dropbox’s Development grade because we couldn’t confirm whether its file sync app changed in July, August or September."
     },
     "rev:syncthing:method[1][0]": {
-      "h": "630a255a4aed",
-      "en": "We used a script to set up two local copies of Syncthing 2.2.0 on one Mac. We checked ignore rules in one of the three shared folders. Syncthing listed one version each for the caption and the deleted JPEG. We didn’t restore either file. The feature table draws on Syncthing’s documentation and Dropbox’s help and pricing pages."
+      "h": "41f58fc95831",
+      "en": "We used a script to set up two local copies of Syncthing 2.2.0 on one Mac. We checked ignore rules in one of the three shared folders. \n\nSyncthing listed one version each for the caption and the deleted JPEG. We didn’t restore either file. \n\nThe feature table draws on Syncthing’s documentation and Dropbox’s help and pricing pages."
     },
     "rev:syncthing:method[2][0]": {
       "h": "6dc611a2e4d9",
@@ -183,8 +171,8 @@
       "en": "."
     },
     "rev:syncthing:method[4][0]": {
-      "h": "983e9ee98e02",
-      "en": "Pictures: These show two copies of Syncthing on one Mac, called Studio (listed as Studio Mac) and Laptop. We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy. The three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file. We added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio."
+      "h": "7a3a8ee24dd1",
+      "en": "Pictures: These show two copies of Syncthing on one Mac, called Studio (listed as Studio Mac) and Laptop. We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy. \n\nThe three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file. \n\nWe added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio."
     },
     "rev:syncthing:compat.heading": {
       "h": "65663ba70e12",
@@ -243,8 +231,8 @@
       "en": "Versioning must be on first"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "a40fc6e762e9",
-      "en": "Turn on versioning for each folder on the receiving device. It won’t save its own deletions. Syncthing listed an older copy of the JPEG we deleted, but we didn’t try restoring it."
+      "h": "11b7c935bd97",
+      "en": "Turn on versioning for each folder on the receiving device. It won’t save its own deletions. \n\nSyncthing listed an older copy of the JPEG we deleted, but we didn’t try restoring it."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",
@@ -254,11 +242,19 @@
       "h": "261b775492d2",
       "en": "With two computers, **both need to be online at the same time**. If you edit a photo on your desktop while your laptop is asleep, keep the desktop on until the laptop can get the photo."
     },
-    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].t[0]": {
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
+      "h": "23cef250380d",
+      "en": "Recent changes from Studio Mac, including three entries for Captions.txt and a deletion for Red Dunes.jpg"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].detail": {
+      "h": "6ae9280b1d31",
+      "en": "Two copies on one Mac"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[2].t[0]": {
       "h": "3873550876b2",
       "en": "One Syncthing user on Hacker News describes keeping a home server online. If it keeps a copy and stays on, the desktop and laptop can each connect to it at different times."
     },
-    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[2].t[0]": {
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[3].t[0]": {
       "h": "80e96d1b1d54",
       "en": "Dropbox says an uploaded copy stays available online after you shut down. You don’t need to keep a server running at home."
     },
@@ -286,11 +282,27 @@
       "h": "9a8b6851998b",
       "en": "**Only if you turned on versioning beforehand.** Syncthing’s versioning guide says a device can save an older copy when it receives a change from another device. It’s off by default, and you choose it separately for each folder on each device."
     },
-    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].t[0]": {
-      "h": "81d7eb1c69ac",
-      "en": "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived. The desktop won’t save a copy of its own deletion."
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].alt": {
+      "h": "2fbe9c9337c7",
+      "en": "Staggered File Versioning with a maximum age of 365 days and a cleanup interval of 3,600 seconds"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].detail": {
+      "h": "ef28077ef1c2",
+      "en": "Versioning setting"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].alt": {
+      "h": "6da58a4c07b0",
+      "en": "Restore Versions lists Captions.txt and Red Dunes.jpg with neither selected"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].detail": {
+      "h": "65c9d45b4d4d",
+      "en": "Restore Versions"
     },
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[2].t[0]": {
+      "h": "0d0042904a29",
+      "en": "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived. \n\nThe desktop won’t save a copy of its own deletion."
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[3].t[0]": {
       "h": "a3759f5b1e4e",
       "en": "Dropbox says its free Basic plan keeps deleted files for 30 days automatically."
     },
@@ -413,6 +425,30 @@
     "rev:syncthing:rep:fb[0].q[3].source": {
       "h": "6c28bd25fb65",
       "en": "Hacker News, 2023"
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "en": "Dropbox lists 2 GB free with Basic. For one person, Plus includes 2 TB at the regular US price of $11.99 a month or $9.99 a month billed yearly. Checked in December 2026."
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "en": "Best Dropbox alternatives"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "en": "A Dropbox folder in a web browser, with a team folder, a photo of a pink hibiscus and a PDF"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "en": "Dropbox on a Mac, moving a folder online to free up space"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "en": "Dropbox, sharing from a right-click"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "en": "Dropbox, bringing back a deleted file"
     },
     "hl:syncthing[0].text": {
       "h": "891960efcdfa",

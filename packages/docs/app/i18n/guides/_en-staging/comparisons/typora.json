@@ -1,14 +1,14 @@
 {
   "kind": "comparison",
-  "slug": "typora",
+  "id": "typora",
   "units": {
     "alt:typora:lead": {
       "h": "3a05a79e9fd3",
       "en": "Typora shows your Markdown as a finished page while you write. Can **MarkText** or **Zettlr** give you that same view for free and leave the rest of your file alone when you edit it?"
     },
     "alt:typora:overview": {
-      "h": "460c116564c6",
-      "en": "**MarkText keeps Typora’s finished-page view.** On Linux, changing a heading in MarkText lost text in a table that had not been touched. **Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr."
+      "h": "30908b199d15",
+      "en": "**MarkText keeps Typora’s finished-page view.** On Linux, changing a heading in MarkText lost text in a table that had not been touched.\n\n**Zettlr kept the text intact** and adds tools for citations and chapters. Some tables still looked like code in Zettlr."
     },
     "alt:typora:orig.intro": {
       "h": "7ad6c9caae52",
@@ -369,50 +369,6 @@
     "alt:typora:compat.table.row[1].c[2]": {
       "h": "f86a07f3ecce",
       "en": "On Linux, changing a heading left the rest of the file intact. Try a chapter with pictures and tables before you switch."
-    },
-    "orig:typora:plans": {
-      "h": "fd15f2ce8c29",
-      "en": "Typora costs $14.99 once before tax, for one person on three devices. It’s free for 15 days. Checked December 2026."
-    },
-    "orig:typora:guideLink": {
-      "h": "f38709af67de",
-      "en": "See Typora alternatives"
-    },
-    "orig:typora:slides[0].alt": {
-      "h": "4a71db8827be",
-      "en": "Typora with an exhibition plan titled Thirty-six Views of Mount Fuji, Hokusai’s Great Wave and a checklist"
-    },
-    "orig:typora:slides[1].alt": {
-      "h": "06e5a5b4f8db",
-      "en": "Typora with a table of eight Hokusai prints, their sizes, rooms and status"
-    },
-    "orig:typora:slides[2].alt": {
-      "h": "962357b188f1",
-      "en": "Typora with Hokusai’s Red Fuji above its wall label and a numbered list of rooms"
-    },
-    "orig:typora:slides[3].alt": {
-      "h": "b1a86566b33c",
-      "en": "Typora with matching files in the sidebar and the search word highlighted in the open document"
-    },
-    "orig:typora:ch[0].fit": {
-      "h": "0334991a353c",
-      "en": "for linked notes, if open source doesn’t matter to you"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
-      "h": "76e6ee85709f",
-      "en": "Can you export several chapters as one document?"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
-      "h": "48e3a5b75606",
-      "en": "**Zettlr lets you choose the chapters and their order.** Notes can stay in the same folder without appearing in the export. If you add or rename a chapter, update the list by hand. The request for this feature in Typora is still open."
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
-      "h": "6b5b7b1870dd",
-      "en": "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
-      "h": "fe8e421e0918",
-      "en": "How to set up a project in Zettlr"
     },
     "cmp:typora:takeaway": {
       "h": "c8fc48c5aae7",

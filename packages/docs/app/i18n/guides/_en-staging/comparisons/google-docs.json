@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "google-docs",
+  "id": "google-docs",
   "units": {
     "alt:google-docs:lead": {
       "h": "6320b77c2217",
@@ -127,8 +127,8 @@
       "en": "Google’s help page"
     },
     "alt:google-docs:app:wordcraft.intro": {
-      "h": "af417ffac9a0",
-      "en": "WordCraft is a free, open-source word processor for your computer, written from scratch to look and work like Word."
+      "h": "c164aa6e0dc1",
+      "en": "WordCraft is a free, open-source word processor for writing on your own computer. Reviewers take turns editing copies."
     },
     "alt:google-docs:app:wordcraft.slides[0].alt": {
       "h": "573352d1e3fe",
@@ -645,74 +645,6 @@
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "en": "Google Docs picture: only some paid plans have the video calls."
-    },
-    "orig:google-docs:plans": {
-      "h": "d8a35e160948",
-      "en": "Google Docs is free with a Google Account. Some features, including Gemini, need a paid plan, which covers Google’s other work apps too. Checked in December 2026."
-    },
-    "orig:google-docs:guideLink": {
-      "h": "5841f64642e9",
-      "en": "Compare free Google Docs alternatives"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "en": "A Google Docs page beside the choice between Pages and Pageless"
-    },
-    "orig:google-docs:slides[0].alt": {
-      "h": "3d60dfe020c5",
-      "en": "A Google Docs page beside the choice between Pages and Pageless"
-    },
-    "orig:google-docs:slides[1].alt": {
-      "h": "cc76423e072f",
-      "en": "Two named cursors in one Google Docs document during a video call"
-    },
-    "orig:google-docs:slides[1].caption": {
-      "h": "58defe1e306a",
-      "en": "Only some paid plans have the video calls."
-    },
-    "orig:google-docs:slides[2].alt": {
-      "h": "8618ccfafa38",
-      "en": "A comment in Google Docs assigned to a teammate"
-    },
-    "orig:google-docs:slides[3].alt": {
-      "h": "efeb18158eec",
-      "en": "Earlier versions of a Google Docs document listed by author"
-    },
-    "orig:google-docs:slides[4].alt": {
-      "h": "02283cac0eb0",
-      "en": "The sharing window in Google Docs with viewer, commenter and editor roles"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.heading": {
-      "h": "f45c5a59f5eb",
-      "en": "Can you keep your citations when you move a thesis?"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1b2daf55dd54",
-      "en": "**Check which reference manager you use first.** WordCraft’s documentation lists Zotero support and rules out EndNote and Mendeley. WordCraft can build a contents list from headings and number footnotes. One reader reported a book with too many figures to open, so try a chapter with the pictures in place."
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
-      "h": "d981cd7d2dcb",
-      "en": "The first page of a report in WordCraft, with a wide photo and three key figures."
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
-      "h": "d90bd13847fb",
-      "en": "A short scientific paper in WordCraft with two equations and a table."
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
-      "h": "3d804dca5c21",
-      "en": "Carol M. Highsmith Archive, Library of Congress"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
-      "h": "2916797175d1",
-      "en": ". See the "
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
-      "h": "51e1e20a39d7",
-      "en": "report about the book with figures"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
     },
     "cmp:google-docs:takeaway": {
       "h": "2a74d645dc58",

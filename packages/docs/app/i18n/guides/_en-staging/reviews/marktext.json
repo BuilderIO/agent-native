@@ -19,8 +19,8 @@
       "en": "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again."
     },
     "rev:marktext:v.intro": {
-      "h": "edf6590fe51e",
-      "en": "**MarkText is a close match for Typora if you write simple notes.** Try a copy before you open a document with tables. In two files we tested on Linux, saving a change to the title erased table text we hadn’t touched."
+      "h": "f06a7751d842",
+      "en": "**MarkText is a close match for Typora if you write simple notes.** Try a copy before you open a document with tables.\n\nIn two files we tested on Linux, saving a change to the title erased table text we hadn’t touched."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -67,8 +67,8 @@
       "en": "Is MarkText really like Typora?"
     },
     "rev:marktext:body": {
-      "h": "a47df764e206",
-      "en": "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.** Both apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022."
+      "h": "2da0666a850c",
+      "en": "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.**\n\nBoth apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022."
     },
     "rev:marktext:result": {
       "h": "42553c699cee",
@@ -175,8 +175,8 @@
       "en": "Can MarkText edit tables without the symbols?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
-      "h": "44c54618eb54",
-      "en": "**Yes for tables you make yourself, less so for ones you paste.** Pick how many rows and columns you want, then type in the cells. The Tab key moves you along, and its guide says you can drag rows and columns into a new order. When we pasted two rows of plain text with tabs between the values, everything landed in one cell. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch."
+      "h": "8595e2ddfafc",
+      "en": "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order.\n\nPasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
       "h": "541b4f938d6c",
@@ -191,8 +191,8 @@
       "en": "Can I keep a whole folder of notes in MarkText?"
     },
     "rev:marktext:story:folders-in-marktext.body": {
-      "h": "c039c99ec43e",
-      "en": "Yes. **Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file. Files open in tabs, and the newest version lets you add more than one folder to a window. Like Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years. For notes that link to each other, look at Zettlr."
+      "h": "700edd34dc99",
+      "en": "**Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file.\n\nFiles open in tabs, and the newest version lets you add more than one folder to a window.\n\nLike Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years, so for notes that link to each other, look at Zettlr."
     },
     "rev:marktext:story:folders-in-marktext.credit[0]": {
       "h": "a3e52a22bfcb",
@@ -207,8 +207,8 @@
       "en": "Can MarkText save a PDF or a Word document?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "1f3f0dc40cd3",
-      "en": "**MarkText’s guide lists PDF export. Word files need an extra program.** For a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files. We didn’t test PDF or Word export in MarkText.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them. MarkText’s request for them is still open. We did export a web page on Linux, and one picture still pointed to our own computer. Check those links before you publish."
+      "h": "45a7c38cecfe",
+      "en": "**MarkText’s guide lists PDF export. Word files need an extra program.**\n\nFor a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files.\n\nWe didn’t test PDF or Word export in MarkText.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them.\n\nMarkText’s request for them is still open. We did export a web page on Linux, and one picture still pointed to our own computer.\n\nCheck those links before you publish."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -227,8 +227,8 @@
       "en": "Will my files be safe in MarkText?"
     },
     "rev:marktext:story:files-in-marktext.body": {
-      "h": "62d5774d95bb",
-      "en": "Keep copies, because this is where MarkText struggles. **Changing one line can alter blank lines and spacing elsewhere.** That’s a nuisance if you share files through Git, where every change is recorded.\n\n**Tables carry a bigger risk.** On Linux, two technical files lost the ends of table rows (212 rows and about 8,000 words in one, two rows in the other), both with a | inside a cell. The text was already missing on opening, and a title-only save removed it for good; repeating it gave the same result. Editing in source view (Ctrl+E) first kept the text.\n\nMarkText has lost whole edits, too. Versions up to 0.23 could close without asking you to save. The text usually came back the next time, but one person reported losing it twice. The developers say version 0.24 now asks, and on Linux an unsaved heading came back after we forced 0.24.0 to quit. Save everything before you update from 0.23, because the new version won’t bring back unsaved text by itself. It may still be in a file the old version left on your computer. Auto save is off until you turn it on."
+      "h": "be4255b16c17",
+      "en": "**Save everything before you update from 0.23.** Versions up to 0.23 could close without asking you to save, so unsaved text from the old version will not come back by itself in the new one.\n\nPeople have reported losing whole edits that way, one person twice, even though the text usually came back the next time MarkText opened. The developers say version 0.24 now asks before closing.\n\nOn Linux, an unsaved heading did come back in 0.24.0 after we forced it to quit. Auto save is still off until you turn it on, and text from the old version may still sit in a file it left on your computer.\n\nChanging one line can alter blank lines and spacing elsewhere. That is a nuisance if you share files through Git, where every change is recorded, so keep copies.\n\n**Tables carry a bigger risk.** On Linux, two technical files lost the ends of table rows, both with a | inside a cell: one file lost the ends of 212 rows and about 8,000 words, the other lost two rows.\n\nThe text was already missing on opening, and a title-only save removed it for good; repeating the save gave the same result. Editing in source view (Ctrl+E) first kept the text."
     },
     "rev:marktext:story:files-in-marktext.img[0].alt": {
       "h": "65f53d617b08",
@@ -381,6 +381,50 @@
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",
       "en": "Both are for computers only."
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "en": "Typora costs $14.99 once before tax, for one person on three devices. It’s free for 15 days. Checked December 2026."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "en": "See Typora alternatives"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "en": "Typora with an exhibition plan titled Thirty-six Views of Mount Fuji, Hokusai’s Great Wave and a checklist"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "en": "Typora with a table of eight Hokusai prints, their sizes, rooms and status"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "en": "Typora with Hokusai’s Red Fuji above its wall label and a numbered list of rooms"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "en": "Typora with matching files in the sidebar and the search word highlighted in the open document"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "en": "for linked notes, if open source doesn’t matter to you"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "en": "Can you export several chapters as one document?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "en": "**Zettlr lets you choose the chapters and their order.** Notes can stay in the same folder without appearing in the export. If you add or rename a chapter, update the list by hand. The request for this feature in Typora is still open."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "en": "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "en": "How to set up a project in Zettlr"
     },
     "gr:reviews/marktext:MarkText:Performance.s": {
       "h": "901377a7ebb1",

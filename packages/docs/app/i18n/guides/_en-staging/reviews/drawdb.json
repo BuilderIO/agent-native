@@ -63,26 +63,18 @@
       "en": "drawDB’s web editor with our own made-up botanic garden database of eleven linked tables: a list of the tables on the left and the diagram on the drawing"
     },
     "rev:drawdb:slides[0].alt": {
-      "h": "7011cd84bfa8",
-      "en": "drawDB with its built-in twelve-table database schema. The hosts table card is dragged down and left while its relationship lines redraw live, then dragged back to its starting spot."
+      "h": "2337ff22bc11",
+      "en": "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start."
     },
     "rev:drawdb:slides[0].clip.alt": {
-      "h": "7011cd84bfa8",
-      "en": "drawDB with its built-in twelve-table database schema. The hosts table card is dragged down and left while its relationship lines redraw live, then dragged back to its starting spot."
+      "h": "2337ff22bc11",
+      "en": "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start."
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "2337ff22bc11",
-      "en": "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start."
-    },
-    "rev:drawdb:slides[1].clip.alt": {
-      "h": "2337ff22bc11",
-      "en": "The made-up Botanic garden schema in drawDB. Expanding the gardens table in the sidebar and clicking Add column adds a fifth row to the table card and raises Problems from 0 to 2, then undoing and collapsing returns the schema to the start."
-    },
-    "rev:drawdb:slides[2].alt": {
       "h": "58b8963e96c6",
       "en": "drawDB export dialog for an invented harbor schema."
     },
-    "rev:drawdb:slides[2].clip.alt": {
+    "rev:drawdb:slides[1].clip.alt": {
       "h": "58b8963e96c6",
       "en": "drawDB export dialog for an invented harbor schema."
     },
@@ -207,20 +199,20 @@
       "en": "Is drawDB easier to use with a mouse or with code?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
-      "h": "e353c62ca054",
-      "en": "**Use the canvas to explore the design and DBML to write out relationships.** You can switch between them in the same editor, so you can check how a new link fits the rest of the diagram without drawing it twice."
+      "h": "9a697beb4dc7",
+      "en": "**drawDB works well if you like to switch between typing and drawing.** In the web editor, we typed a crew table and linked it to the flights table. With the diagram beside the DBML text, you can see where the new table fits without drawing it again."
     },
     "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
       "h": "6457c821296b",
       "en": "Our own made-up example in drawDB’s web editor: DBML text naming links between tables beside the diagram, with a crew_members table typed at the bottom"
     },
     "rev:drawdb:story:sql.heading": {
-      "h": "57d14ac9858d",
-      "en": "What should I check when moving SQL in and out?"
+      "h": "b8ea8cc03f5b",
+      "en": "Will drawDB preserve my database structure?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "914bd7e33bfa",
-      "en": "**Look for missing views.** A view is a saved query. drawDB imported the two tables from our PostgreSQL file but left out the view. A SQLite user reported the same problem."
+      "h": "9068fd5f2ff0",
+      "en": "**drawDB can import the tables and leave out a view.** A view is a saved query. drawDB imported the two tables from our PostgreSQL file but left out the view. A SQLite user reported the same problem."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "7e877abb20fd",
@@ -243,36 +235,40 @@
       "en": "Can drawDB open your dbdiagram.io diagrams?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "b13caac0a637",
-      "en": "**Keep the original DBML.** Ten of the 16 published designs we tried wouldn’t open. Even a successful import can change how a column behaves. An empty text default disappeared, while a default containing a value survived. Check defaults before generating SQL."
+      "h": "a60650e252c0",
+      "en": "**Only six of the 16 published DBML designs we tried opened.** Keep the original file even when the import succeeds. In our books table, the note column lost its default of an empty string. A default with a value survived. Check those values before generating SQL."
     },
     "rev:drawdb:story:empty-default.b[1].img[0].alt": {
       "h": "df51fd741ffd",
       "en": "Our small made-up books table in the drawDB edition Get installs, with the settings for the note column open and the Default field empty"
     },
     "rev:drawdb:story:arrange.heading": {
-      "h": "4cdc628a015a",
-      "en": "How do I make a busy diagram easier to read?"
+      "h": "19c0be41aa25",
+      "en": "Can I simplify a busy diagram for a presentation?"
     },
     "rev:drawdb:story:arrange.b[0].t[0]": {
-      "h": "1ff44f0c8914",
-      "en": "**A layered layout makes related tables easier to follow.** Hide link names if they cover the lines. For a presentation, you can export the simpler view as a PNG without signing in."
+      "h": "8cfc3ea72561",
+      "en": "**Yes. You can spread out the tables without reconnecting them.** In this twelve-table diagram, the links stay attached as a table moves away from its neighbors."
     },
     "rev:drawdb:story:arrange.b[1].t[0]": {
-      "h": "7a0c7d3bd704",
-      "en": "If you only need to show one part of the database, drawDB’s release notes say you can move or hide a whole subject area at once."
+      "h": "d8da2c17da77",
+      "en": "If too many lines still cross, try a layered layout or hide the link names. You can also hide a whole subject area and export a simpler PNG for a presentation without signing in."
     },
     "rev:drawdb:story:arrange.credit[0]": {
       "h": "e458ce8d0fba",
       "en": "drawDB’s release notes"
+    },
+    "rev:drawdb:story:arrange.clip.alt": {
+      "h": "7011cd84bfa8",
+      "en": "drawDB with its built-in twelve-table database schema. The hosts table card is dragged down and left while its relationship lines redraw live, then dragged back to its starting spot."
     },
     "rev:drawdb:story:share.heading": {
       "h": "eb76d0bb5f38",
       "en": "Can I share a drawDB diagram privately?"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "dd4d943f4d88",
-      "en": "**Send a file or a picture directly.** drawDB’s code shows that opening Share can put a copy online before you send the link. dbdiagram.io says new diagrams start out private."
+      "h": "514cefc1b2f2",
+      "en": "**A file sent directly is the safer choice for a private diagram.** drawDB’s code shows that opening Share can put a copy online before you send the link. dbdiagram.io says new diagrams start out private."
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -405,6 +401,46 @@
     "rev:drawdb:rep:fb[1].q[0].source": {
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
+    },
+    "orig:dbdiagram-io:plans": {
+      "h": "47bae4b76e62",
+      "en": "dbdiagram.io is **free for ten diagrams**, with one editor, private diagrams and any number of viewers. Paid yearly, Personal Pro costs $8 a month. It adds unlimited diagrams, version history, password-protected links and editing with a few other people. Team costs $75 a month for three editors with annual billing. Students, teachers and researchers can get Personal Pro free for a year. Prices checked December 2026."
+    },
+    "orig:dbdiagram-io:guideLink": {
+      "h": "dc93e4743069",
+      "en": "Compare dbdiagram.io alternatives"
+    },
+    "orig:dbdiagram-io:perf.summary": {
+      "h": "9241e80ca86e",
+      "en": "For a database with 2,000 tables, drawDB let us get back to work sooner after reopening the diagram (26 seconds against 34 for ChartDB) or arranging the tables (7 seconds against 30). ChartDB was quicker after importing the SQL file, taking about 10 seconds against drawDB’s 32. In drawDB the diagram appeared within two seconds each time, but the page then stopped responding for a while. Our times include that wait. Small diagrams may feel very different. dbdiagram.io wasn’t in this test."
+    },
+    "orig:dbdiagram-io:perf.scope": {
+      "h": "aecd04a902a6",
+      "en": "Median time until the page was ready to use again, three rounds each · December 26, 2026"
+    },
+    "orig:dbdiagram-io:perf.method": {
+      "h": "64b79b1f6cd2",
+      "en": "We ran the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. ChartDB’s website asks you to sign in during longer sessions. We disconnected the Mac from the internet and gave both apps the same made-up database of 2,000 tables, 7,999 columns and 1,999 links. We used Chrome 159 without a visible window on one rented Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.0.1) on December 26, 2026. We used the middle of three times for each job and allowed a tenth of a second per job before deducting points."
+    },
+    "orig:dbdiagram-io:perf.limits": {
+      "h": "92c46bd0106d",
+      "en": "Each time runs from the click on Import, from the reload or from the first click for arranging until the page is ready to use again: the finished diagram is there, the page reacts, and no freeze of more than one second starts within the next two seconds. If one starts, its end counts. The finished diagram appeared sooner in drawDB, after 1.5 seconds for the import, 1.7 for the reload and 1.3 for arranging. In ChartDB it appeared after 10.1, 34.4 and 29.7 seconds. Those times don’t count toward the grades. drawDB’s page stops reacting after the diagram is there: for about 6 and then 22 seconds after an import, about 24 after a reload, about 5 after arranging. ChartDB’s page also stops reacting for more than 20 seconds, on a reload and when arranging, before its diagram is finished. After a reload, ChartDB shows the table boxes after about 12 seconds, still without their columns. Arranging didn’t start from the same picture. drawDB started from the 2,000 tables in disorder, ChartDB from its own long strip after the SQL import, because it can’t load a saved layout. drawDB needs one click, ChartDB two. We measured the diagram area and whether the page reacts. Selection outlines, tooltips and status texts don’t count. Without internet, a few of drawDB’s icons and ChartDB’s web font were missing. Tables and links were complete. Separate AI readers compared the pictures without knowing apps or times."
+    },
+    "orig:dbdiagram-io:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.heading": {
+      "h": "aef457dcd20b",
+      "en": "What can disappear even when the diagram opens?"
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.body": {
+      "h": "be1eb07cf7ff",
+      "en": "**An empty string and no default are different settings.** In our sample DBML file, the drawDB edition installed by Agent-Native dropped an empty default on a text column. It kept a nonempty value in a second copy. Check the column settings before using the diagram."
+    },
+    "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
+      "h": "df51fd741ffd",
+      "en": "Our small made-up books table in the drawDB edition Get installs, with the settings for the note column open and the Default field empty"
     },
     "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
       "h": "069845512edb",

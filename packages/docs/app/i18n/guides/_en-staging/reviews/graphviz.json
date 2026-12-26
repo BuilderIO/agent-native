@@ -102,6 +102,14 @@
       "h": "58300d39f7bf",
       "en": "Graphviz Online with its text hidden, showing a circle of cities and their airline routes. The format changes from SVG to PNG, which shows the picture much larger, then changes back."
     },
+    "rev:graphviz:slides[6].alt": {
+      "h": "38b2f8e14a4d",
+      "en": "Airline routes drawn as a circle of cities in Graphviz Online."
+    },
+    "rev:graphviz:slides[6].clip.alt": {
+      "h": "38b2f8e14a4d",
+      "en": "Airline routes drawn as a circle of cities in Graphviz Online."
+    },
     "rev:graphviz:headline": {
       "h": "9689874037a0",
       "en": "How does Graphviz Online feel after OmniGraffle?"
@@ -498,6 +506,42 @@
       "h": "6091367ddf4a",
       "en": "Graphviz Online uses the BSD license."
     },
+    "orig:omnigraffle:plans": {
+      "h": "01b7d096e90c",
+      "en": "OmniGraffle for Mac costs $149.99 once for Standard or $249.99 for Pro, and later versions are sold at a discount. The iPhone and iPad app is separate, at $59.99 or $119.99 once. A subscription costs $129.99 a year and includes Pro on Mac, iPhone and iPad. There’s a free 14-day trial. Checked December 2026."
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "en": "See OmniGraffle alternatives"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "en": "The maker’s own picture of OmniGraffle, with a large color-coded process diagram"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "en": "A large, color-coded process diagram in OmniGraffle, with rulers along the edges"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "en": "Three phone screens drawn in OmniGraffle, with a list of canvases and layers on the left"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "en": "OmniGraffle’s side panel with units, scale, grid and automatic layout settings beside a logo"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "en": "for a free app with formal shapes that works on any computer"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "en": "for formal diagrams a whole team edits"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "en": "for wireframes and app designs"
+    },
     "gr:reviews/graphviz:Graphviz Online:Development.s": {
       "h": "b57379e3c5fa",
       "en": "We found no dated releases for Graphviz Online itself, the web editor used here."
@@ -513,6 +557,10 @@
     "gr:reviews/graphviz:Graphviz Online:Performance.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
+    },
+    "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
+      "h": "6faf9950de38",
+      "en": "We found reports about Graphviz, but none from recent users describing their experience with this web editor."
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",

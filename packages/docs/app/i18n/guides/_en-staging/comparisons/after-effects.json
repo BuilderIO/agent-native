@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "after-effects",
+  "id": "after-effects",
   "units": {
     "alt:after-effects:lead": {
       "h": "8b3084162872",
@@ -129,6 +129,14 @@
     "alt:after-effects:app:effectcraft.slides[1].alt": {
       "h": "1399b6f9e073",
       "en": "EffectCraft 0.26.0 showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
+      "h": "95daf58e058b",
+      "en": "EffectCraft’s graph view under the timeline, with velocity handles on a curve."
+    },
+    "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
+      "h": "95daf58e058b",
+      "en": "EffectCraft’s graph view under the timeline, with velocity handles on a curve."
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
       "h": "0b21c3b3a05a",
@@ -335,12 +343,12 @@
       "en": "What to expect"
     },
     "alt:after-effects:compat.table.row[0].c[0]": {
-      "h": "1ee6f19c3b9b",
-      "en": "0 of 20 opened correctly"
+      "h": "0d18483eb9e5",
+      "en": "13 of 16 matched on opening"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "df2afe40a590",
-      "en": "Videos stay missing in its web edition until you choose each clip again. After we did that and saved, 8 projects had lost video layers and After Effects showed color bars in the other 12. In the one project we tried, putting the clip in the same folder as the project brought the video back."
+      "h": "42530eed56b7",
+      "en": "All 16 published projects opened, but three differed from their composition data. In a separate test with 20 video projects we made, we had to choose the missing clips again. After saving, 8 projects had lost video layers and After Effects showed color bars in the other 12. In the one project we tried, putting the clip in the same folder as the project brought the video back."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -349,26 +357,6 @@
     "alt:after-effects:compat.table.row[1].c[1]": {
       "h": "7e81a7341957",
       "en": "HyperFrames 0.10.42, the command-line version and the Studio editor it opens, has no way to open an After Effects project. We scanned its 762 installed files on Ubuntu 24.04.5 and found no .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. An animation exported with Bodymovin is a separate file, and we haven’t tested that route into HyperFrames. Render finished shots in After Effects first, or rebuild the animation."
-    },
-    "orig:after-effects:plans": {
-      "h": "ec0baf99de51",
-      "en": "After Effects comes with an Adobe subscription, on its own or with the rest of Adobe’s apps. You can’t buy it outright. Adobe’s own plans page has the current price."
-    },
-    "orig:after-effects:guideLink": {
-      "h": "53728662e3b4",
-      "en": "See every After Effects alternative"
-    },
-    "orig:after-effects:slides[0].alt": {
-      "h": "b400c4a775a5",
-      "en": "A film about Arctic Norway open in After Effects, with effect controls on the left, the title over a snowy river and the layers along the bottom"
-    },
-    "orig:after-effects:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "en": "anotherview"
-    },
-    "orig:after-effects:slides[1].alt": {
-      "h": "8e04af012eb0",
-      "en": "A chart of daylight hours in After Effects with the Graph Editor open below it"
     },
     "cmp:after-effects:takeaway": {
       "h": "4be2d48274a2",
@@ -577,14 +565,6 @@
     "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "en": "Not compared"
-    },
-    "gr:alternatives/after-effects:EffectCraft:Compatibility.s": {
-      "h": "85a4487f6c75",
-      "en": "We built these 20 projects ourselves, and we couldn’t find 10 by other people that we’re allowed to use, so there’s no file grade."
-    },
-    "gr:alternatives/after-effects:EffectCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.s": {
       "h": "ab12a37f5b37",

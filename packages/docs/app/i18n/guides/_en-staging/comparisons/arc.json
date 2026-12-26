@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "arc",
+  "id": "arc",
   "units": {
     "alt:arc:lead": {
       "h": "589bc693873f",
@@ -437,58 +437,6 @@
     "alt:arc:cred[1].text": {
       "h": "2a3cf956b3d0",
       "en": "Brave’s Shields panel shows 0 blocked because this is our own test page."
-    },
-    "orig:arc:plans": {
-      "h": "6e8f8ca7b2cd",
-      "en": "Arc was free. The Browser Company says it stopped working on Mac and Windows on December 22, 2026."
-    },
-    "orig:arc:guideLink": {
-      "h": "4fca86b0a46e",
-      "en": "Best Arc alternatives"
-    },
-    "orig:arc:win.alt": {
-      "h": "e56aea1988b0",
-      "en": "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar"
-    },
-    "orig:arc:slides[0].alt": {
-      "h": "e56aea1988b0",
-      "en": "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar"
-    },
-    "orig:arc:ch[0].fit": {
-      "h": "5528e7cc7757",
-      "en": "from Arc’s maker, for importing spaces and passwords"
-    },
-    "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
-    },
-    "orig:arc:perf.scope": {
-      "h": "7e2b39bc003a",
-      "en": "Three jobs, three rounds each on one rented Mac mini."
-    },
-    "orig:arc:perf.method": {
-      "h": "1accdc762480",
-      "en": "December 23, 2026 · We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page."
-    },
-    "orig:arc:perf.limits": {
-      "h": "c100211f37ed",
-      "en": "The times don’t cover starting a browser, loading websites or switching tabs. One round stopped after Chrome because a software updater was running. We don’t count its time, and we repeated the whole round."
-    },
-    "orig:arc:perf.evidence": {
-      "h": "a6ed926ec758",
-      "en": "See all browser timings"
-    },
-    "orig:arc:perf.short[037c963c4bac]": {
-      "h": "057e2f9a3e04",
-      "en": "Open a manual"
-    },
-    "orig:arc:perf.short[fabe42ebd372]": {
-      "h": "b6543be924e4",
-      "en": "Search and sort"
-    },
-    "orig:arc:perf.short[0ef479e0d8e9]": {
-      "h": "cfcfb09e5a4e",
-      "en": "Draw thumbnails"
     },
     "cmp:arc:gridIntro": {
       "h": "014e91e6ce88",

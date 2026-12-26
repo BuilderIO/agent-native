@@ -1,22 +1,22 @@
 {
   "kind": "comparison",
-  "slug": "todoist",
+  "id": "todoist",
   "units": {
     "alt:todoist:lead": {
       "h": "bdb08032c8e9",
       "en": "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?"
     },
     "alt:todoist:overview": {
-      "h": "518b9fa9779b",
-      "en": "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people. Both offer Todoist importers, though we haven’t moved a real account. Check dates, repeats and labels after the import."
+      "h": "02b29441f725",
+      "en": "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nBoth offer Todoist importers, though we haven’t moved a real account. Check dates, repeats and labels after the import."
     },
     "alt:todoist:orig.intro": {
       "h": "64ea71131212",
       "en": "Todoist is a to-do list that turns a typed sentence into a task with a date."
     },
     "alt:todoist:orig.rev.intro": {
-      "h": "74591c374ee5",
-      "en": "Todoist is a plain list that you type sentences into. Write “water the plants every Friday” and you get a repeating task with the date already set. Its Today view then gathers what’s due from all your projects, so you can ignore everything else until tomorrow."
+      "h": "104fa3facfb1",
+      "en": "Todoist is a plain list that you type sentences into. Write “water the plants every Friday” and you get a repeating task with the date already set.\n\nIts Today view then gathers what’s due from all your projects, so you can ignore everything else until tomorrow."
     },
     "alt:todoist:orig.rev.good[0]": {
       "h": "4cfd12212ec5",
@@ -127,8 +127,8 @@
       "en": "Super Productivity’s planner with three days side by side and the planned and available hours for each day"
     },
     "alt:todoist:app:super-productivity.rev.intro": {
-      "h": "3ae988e534a0",
-      "en": "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work. By the end of the day you have a record of where your hours went as well as a list of what’s done."
+      "h": "18a5aa0a78a1",
+      "en": "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work.\n\nBy the end of the day you have a record of where your hours went as well as a list of what’s done."
     },
     "alt:todoist:app:super-productivity.rev.good[0]": {
       "h": "cecb5f8d49d8",
@@ -231,8 +231,8 @@
       "en": "Vikunja with the exhibition tasks in a table"
     },
     "alt:todoist:app:vikunja.rev.intro": {
-      "h": "aa7a0c02c814",
-      "en": "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser. It runs on a server, either yours or one its makers look after for a monthly fee."
+      "h": "adc0bbcb26f2",
+      "en": "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser.\n\nIt runs on a server, either yours or one its makers look after for a monthly fee."
     },
     "alt:todoist:app:vikunja.rev.good[0]": {
       "h": "07b43399a143",
@@ -323,8 +323,8 @@
       "en": "Can I bring my Todoist projects and tasks?"
     },
     "alt:todoist:compat.body": {
-      "h": "a1e126ffecd2",
-      "en": "**Move one project first and compare it with the original.** Neither app was tested with a real Todoist account. Vikunja’s CSV import, tried with a two-row file made in Todoist’s layout, dropped the date and repeat from a task due “every Friday” without a warning."
+      "h": "7f7b7b9732ee",
+      "en": "**Move one project first and compare it with the original.** Neither app was tested with a real Todoist account.\n\nVikunja’s CSV import, tried with a two-row file made in Todoist’s layout, dropped the date and repeat from a task due “every Friday” without a warning."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -369,18 +369,6 @@
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "f52fd1353624",
       "en": "On your own server the Todoist option starts switched off. With Vikunja’s own CSV column choices, tasks would arrive untitled and without dates."
-    },
-    "orig:todoist:plans": {
-      "h": "a02571f881b4",
-      "en": "Todoist is free with five personal and five team projects. Pro costs $5 a month paid yearly, or $7 month to month. Business costs $8 a person each month paid yearly, or $10 month to month. Tax is extra. Every plan holds 300 open tasks in a project. Checked December 2026."
-    },
-    "orig:todoist:guideLink": {
-      "h": "1dba09cef9f6",
-      "en": "See Todoist alternatives"
-    },
-    "orig:todoist:ifLink": {
-      "h": "1f630e382176",
-      "en": "See Todoist on its site"
     },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",

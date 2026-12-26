@@ -502,6 +502,54 @@
       "h": "2605746ac3d2",
       "en": "Mermaid Live Editor uses the MIT license."
     },
+    "orig:lucidchart:plans": {
+      "h": "6cb25b758301",
+      "en": "Lucidchart’s free plan lets you edit three diagrams."
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "en": "See Lucidchart alternatives"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "en": "for offices that trade Visio files every day"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "en": "for precise drawings on a Mac"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "2932cb5c9626",
+      "en": "Excalidraw was quicker on all three jobs. On a chart with 3,240 seats, opening took about 31 ms less and moving all the seats took about 49 ms less. Undo was the difference you’d most likely notice. It took about 0.17 seconds per chart in Excalidraw and 0.37 seconds in draw.io. Two Excalidraw undos in round one took about 0.4 seconds each. We kept both."
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "en": "Median total for eight seating charts over three rounds · December 26, 2026"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "0614264b7f17",
+      "en": "On December 26, 2026, we ran our own local copies of the full draw.io 33.0.9 web editor and Excalidraw 0.18.1 offline inside our test pages. We used headless Chrome 159.0.8154.113 on one M4 Mac mini with 10 CPU cores, 16 GB of memory and macOS 26.6.2. We alternated which editor went first. Each time shown is the middle of three round totals, each covering eight charts. We counted differences of up to 100 ms per chart as equal, so only Undo cost draw.io points."
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "8ca6560a2e5a",
+      "en": "We timed each action until the finished chart appeared and the page responded again. We selected the seats before timing the drag. Opening includes Chrome’s question about leaving an edited draw.io chart. We confirmed automatically, which took about 11 ms per prompt in a separate check and didn’t change the grade. Lucidchart wasn’t in this test. These results don’t cover the hosted services, the draw.io desktop app or diagrams with text and connectors."
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "en": "Open charts"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "en": "Move seats"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "en": "Undo moves"
+    },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
       "h": "3b19ec672af9",
       "en": "We haven’t tested this, because we don’t have a separate Lucidchart test account."

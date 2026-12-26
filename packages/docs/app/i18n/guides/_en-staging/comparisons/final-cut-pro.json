@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "final-cut-pro",
+  "id": "final-cut-pro",
   "units": {
     "alt:final-cut-pro:lead": {
       "h": "f3f7e4e92ced",
@@ -123,8 +123,8 @@
       "en": "Final Cut Pro release notes"
     },
     "alt:final-cut-pro:app:kdenlive.intro": {
-      "h": "7d3a3833a8bd",
-      "en": "Kdenlive is KDE’s video editor for Mac, Windows and Linux."
+      "h": "c7fa242664e7",
+      "en": "Kdenlive gets you off the Mac, but you give up the Magnetic Timeline: titles and music won’t follow a shot unless you group them with it first. It’s free, from KDE, for Mac, Windows and Linux."
     },
     "alt:final-cut-pro:app:kdenlive.slides[0].alt": {
       "h": "c66df5e9f252",
@@ -515,8 +515,8 @@
       "en": "Export a high-quality master and keep the original media before switching."
     },
     "alt:final-cut-pro:compat.table.caption": {
-      "h": "f3bcc4d7a142",
-      "en": "FilmCraft’s list is for version 0.21.1. We haven’t opened a Final Cut Pro project in it."
+      "h": "6798311df5bd",
+      "en": "FilmCraft 0.21.1 read all 11 FCPXML files we tried. None kept the titles on the main timeline. Ten timelines had no video items and one kept three nested clips."
     },
     "alt:final-cut-pro:compat.table.col[0]": {
       "h": "eb8b9d804e34",
@@ -581,78 +581,6 @@
     "alt:final-cut-pro:cred[3].text": {
       "h": "ccb21f20e016",
       "en": "Kevin MacLeod"
-    },
-    "orig:final-cut-pro:plans": {
-      "h": "821919c7aba9",
-      "en": "Apple lists Final Cut Pro for Mac at $299.99 in the U.S. Apple Creator Studio includes it for $12.99 a month or $129 a year after a 30-day free trial. Checked December 2026."
-    },
-    "orig:final-cut-pro:guideLink": {
-      "h": "5d5d8363562e",
-      "en": "Best free Final Cut Pro alternatives in 2027"
-    },
-    "orig:final-cut-pro:slides[0].alt": {
-      "h": "52875132da71",
-      "en": "Final Cut Pro open with the Arctic Norway travel film"
-    },
-    "orig:final-cut-pro:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "en": "anotherview"
-    },
-    "orig:final-cut-pro:slides[1].alt": {
-      "h": "216ca9af8bf0",
-      "en": "Final Cut Pro with its color tools beside a frozen waterfall"
-    },
-    "orig:final-cut-pro:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "en": "anotherview"
-    },
-    "orig:final-cut-pro:slides[2].alt": {
-      "h": "a943024579b1",
-      "en": "Final Cut Pro with captions on a scene from Tears of Steel"
-    },
-    "orig:final-cut-pro:slides[2].credit.text": {
-      "h": "1e549c5316aa",
-      "en": "(CC) Blender Foundation"
-    },
-    "orig:final-cut-pro:slides[3].alt": {
-      "h": "7fce85c02a68",
-      "en": "Final Cut Pro with the music track selected and its volume controls open"
-    },
-    "orig:final-cut-pro:ch[0].fit": {
-      "h": "2b8471cbe88a",
-      "en": "for a magnetic timeline you can switch on, according to Concat’s makers"
-    },
-    "orig:final-cut-pro:ch[1].fit": {
-      "h": "fb2893e3e94f",
-      "en": "for a full editor on Linux"
-    },
-    "orig:final-cut-pro:ch[2].fit": {
-      "h": "b1698dd99176",
-      "en": "for trimming recordings without re-encoding the video"
-    },
-    "orig:final-cut-pro:perf.summary": {
-      "h": "4a6e03b85f38",
-      "en": "**Final Cut Pro is much faster at exporting.** A five-minute film took 43 seconds, compared with 99 in Kdenlive and 186 in Shotcut."
-    },
-    "orig:final-cut-pro:perf.scope": {
-      "h": "6f65b8fc21ba",
-      "en": "We ran each task three times on one M5 Pro MacBook Pro. A speed grade takes three comparable tasks. We have only one for these three editors."
-    },
-    "orig:final-cut-pro:perf.method": {
-      "h": "3765a3c32bf8",
-      "en": "We prepared the test projects beforehand. These projects are for speed only. They say nothing about how well files move between apps. We restarted each app before every round and changed the order each time. An export ends when the finished file stops growing. Opening starts once the file is chosen and confirmed, and ends when the picture and the timeline are on screen. That doesn’t tell you when an app was ready for a click."
-    },
-    "orig:final-cut-pro:perf.limits": {
-      "h": "4875a19ad84e",
-      "en": "Final Cut Pro switched to a project in an open library, so we left it out of the opening times. Kdenlive and Shotcut each opened a file and drew about the first minute of the timeline. Kdenlive’s loading box took about 1.2 to 1.3 seconds to fade away. All three exported H.264 at about 20 Mb/s. Your times may differ on another Mac or another film."
-    },
-    "orig:final-cut-pro:perf.evidence": {
-      "h": "97e9f32ec85e",
-      "en": "Test details and measurements"
-    },
-    "orig:final-cut-pro:perf.short[56b07654a9ff]": {
-      "h": "3664895579f0",
-      "en": "Export"
     },
     "cmp:final-cut-pro:gridIntro": {
       "h": "9a05aabf265e",
@@ -946,14 +874,6 @@
       "h": "acde47d10de8",
       "en": "FilmCraft’s exchange formats"
     },
-    "gr:alternatives/final-cut-pro:FilmCraft:Compatibility.s": {
-      "h": "01f3ae7fc702",
-      "en": "We couldn’t find 10 published Final Cut projects with their footage to try in FilmCraft."
-    },
-    "gr:alternatives/final-cut-pro:FilmCraft:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
-    },
     "gr:alternatives/final-cut-pro:FilmCraft:Performance.s": {
       "h": "a5b983c60f1a",
       "en": "FilmCraft gets no speed grade. Its web edition stopped working twice with 4K files while we prepared the test."
@@ -963,8 +883,8 @@
       "en": "Not graded"
     },
     "gr:alternatives/final-cut-pro:Final Cut Pro:Performance.s": {
-      "h": "a22ba3a1542c",
-      "en": "We couldn’t finish a fair speed test of Final Cut Pro on December 24."
+      "h": "590222f91634",
+      "en": "Kdenlive quit twice while we were setting up the speed test on December 24, and we don’t know why. The next day we tried another Mac, where we weren’t signed in to the App Store. Final Cut Pro asked for a subscription there, so we couldn’t grade its speed."
     },
     "gr:alternatives/final-cut-pro:Final Cut Pro:Performance.st": {
       "h": "f83d298e6751",

@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "tldraw",
+  "id": "tldraw",
   "units": {
     "alt:tldraw:lead": {
       "h": "94c5ec83067f",
@@ -362,14 +362,6 @@
       "h": "75d4ca238237",
       "en": "AFFiNE’s Import list has Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx and Snapshot, with no tldraw entry. We fed a .tldr board file to its Markdown import in a local workspace and it failed with “No file selected”, leaving no new document."
     },
-    "orig:tldraw:plans": {
-      "h": "50dac0b4cb0e",
-      "en": "tldraw lists its web and desktop whiteboards as **free**. The free account adds comments and a list of saved boards. Developers who use the toolkit in a live product need a license. Checked December 2026."
-    },
-    "orig:tldraw:guideLink": {
-      "h": "c5fb3f25f142",
-      "en": "Compare tldraw alternatives"
-    },
     "cmp:tldraw:takeaway": {
       "h": "121669e38407",
       "en": "**Switch to Excalidraw** if you want to draw with people right now without accounts, if you’re adding a whiteboard to your own product, or if you like a real pencil look.\n\n**Choose AFFiNE** if you want the board to live with your notes, keep several docs in one workspace, or run the whole workspace on your own server (free for up to ten people). Its AI is a paid add-on, and guests need an account to draw with you.\n\n**Stay with tldraw** if you split your boards into pages, or often send links that people should only look at. It’s free, so there’s no bill to escape.\n\nKeep editing your existing tldraw boards in tldraw. Drawing is Excalidraw’s whole job, and nobody needs an account. AFFiNE does slightly better on features because it also has formatted text, video and free PDF export."
@@ -554,6 +546,26 @@
       "h": "dd17cd69c905",
       "en": "Hacker News, 2026"
     },
+    "cmp:tldraw:trial.scope": {
+      "h": "9f0bf58f3fda",
+      "en": "Median total for eight charts over three rounds · December 26, 2026"
+    },
+    "cmp:tldraw:trial.summary": {
+      "h": "0b3aeaaf4a32",
+      "en": "Excalidraw opened our large seating charts a little faster. tldraw was a little faster at moving all 3,240 seats and undoing the move. The biggest gap was in moving the seats, about 72 milliseconds per chart on average. You’d hardly notice it. Both earned full marks (A) because we agreed before testing to count up to 100 milliseconds per action as equal, or 800 milliseconds for the eight actions in each total."
+    },
+    "cmp:tldraw:trial.method": {
+      "h": "d1abbdefcfd3",
+      "en": "We built tldraw 5.7.0 and Excalidraw 0.18.1 into separate local test pages. We ran both offline in headless Chrome 159.0.8154.113 on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Each round covered eight different seating charts. For each job we added the eight waits and took the middle total from three rounds. We started the clock when we opened the chart, began dragging the selected seats or pressed Undo. We stopped when the whole chart was in place and the page responded again. We included any freeze longer than a second that began in the next two seconds. A second AI reader checked all 144 final pictures without seeing the app names or times and found no errors. These results don’t tell you how fast the websites load or how drawing by hand or working together feels."
+    },
+    "cmp:tldraw:trial.gn[tldraw]": {
+      "h": "0de84cabd37e",
+      "en": "These grades compare only the two editors running in our own test pages. AFFiNE wasn’t in this test."
+    },
+    "cmp:tldraw:trial.gn[Excalidraw]": {
+      "h": "0de84cabd37e",
+      "en": "These grades compare only the two editors running in our own test pages. AFFiNE wasn’t in this test."
+    },
     "cmp:tldraw:qa[0][0]": {
       "h": "50ba8c8cc116",
       "en": "Is tldraw open source?"
@@ -634,14 +646,6 @@
       "h": "987258b91c64",
       "en": "No dated releases"
     },
-    "gr:alternatives/tldraw:Excalidraw:Performance.s": {
-      "h": "6d63002788d1",
-      "en": "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade."
-    },
-    "gr:alternatives/tldraw:Excalidraw:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
-    },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
       "en": "We used tldraw’s own boards to test Excalidraw and haven’t graded tldraw itself on them."
@@ -658,17 +662,9 @@
       "h": "987258b91c64",
       "en": "No dated releases"
     },
-    "gr:alternatives/tldraw:tldraw:Performance.s": {
-      "h": "6d63002788d1",
-      "en": "We haven’t graded Excalidraw and tldraw for speed. In a trial run with a 995-shape board, both apps finished every job in under half a second, too quick for a fair grade."
-    },
-    "gr:alternatives/tldraw:tldraw:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
-    },
     "gr:alternatives/tldraw:AFFiNE:Performance.s": {
-      "h": "4c109e9b63e8",
-      "en": "We haven’t timed AFFiNE, because its import list has no entry for tldraw boards."
+      "h": "e12a24e15c53",
+      "en": "We tested two drawing editors inside our own web pages. We didn’t run AFFiNE’s workspace in those pages."
     },
     "gr:alternatives/tldraw:AFFiNE:Performance.st": {
       "h": "51e3a01219f2",

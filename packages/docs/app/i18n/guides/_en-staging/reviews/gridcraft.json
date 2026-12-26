@@ -199,8 +199,8 @@
       "en": "Do your formulas work in GridCraft?"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "07c1b7bbba67",
-      "en": "**XLOOKUP gave the same price in GridCraft’s Mac app and in Excel** on a small price list. SUM, IF and COUNTIF also work. GridCraft’s documentation lists other newer favorites too, including FILTER, UNIQUE and LET. It counts 505 of Excel’s 523 functions as working. The ones left out mostly fetch something from outside the workbook, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either."
+      "h": "7ffc2da148c2",
+      "en": "**GridCraft handles everyday calculations well.** On a small price list, XLOOKUP gave the same price in GridCraft’s Mac app and in Excel. SUM, IF and COUNTIF also work. GridCraft’s documentation lists other newer favorites too, including FILTER, UNIQUE and LET. It counts 505 of Excel’s 523 functions as working. The ones left out mostly fetch something from outside the workbook, such as STOCKHISTORY and WEBSERVICE. Python in Excel doesn’t run either."
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -243,8 +243,8 @@
       "en": "Can GridCraft make PivotTables?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "e01b2d0e591e",
-      "en": "Yes, for a plain summary. **GridCraft’s Mac app gave us the same sales totals by region and month as Excel, to the dollar.** Setting it up takes more steps. Excel groups dates by month for you. In GridCraft, ticking a date field adds the dates up as if they were amounts, so you have to move it to Columns and choose Group by Months. You do that from the field’s menu, because dragging doesn’t work in this version."
+      "h": "7fed6273b08a",
+      "en": "**GridCraft works well for a simple monthly sales report.** Its Mac app gave us the same totals by region and month as Excel, to the dollar. Excel groups dates by month automatically. GridCraft initially added up the dates as if they were amounts. Grouping them by month takes extra work, and dragging the date field didn’t work in this version."
     },
     "rev:gridcraft:story:pivottables.b[1].img[0].alt": {
       "h": "af7c18a91350",
@@ -387,28 +387,12 @@
       "en": "."
     },
     "rev:gridcraft:story:compare-and-reshape.heading": {
-      "h": "ac31c339c245",
-      "en": "Can you compare two sheets or reshape wide columns?"
+      "h": "1a16d22ee7f8",
+      "en": "Can GridCraft replace Power Query for monthly reports?"
     },
     "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
-      "h": "44ed948a0c9a",
-      "en": "GridCraft has no Power Query, so repeating imports stay in Excel. **For one-off cleanup and review, optional Agent-Native mods can compare two sheets or unpivot monthly columns** into flat rows ready for a PivotTable."
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "fa59d22e8f02",
-      "en": "GridCraft with our Compare sheets mod highlighting 7 changed, 5 added and 5 removed cells against an earlier Q1 Quote sheet"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "a8b392678ccd",
-      "en": "Compare sheets mod"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[1].alt": {
-      "h": "f4d0bc2c70fc",
-      "en": "GridCraft with our Unpivot columns mod turning wide monthly columns into flat Customer, Region, Month and Revenue rows"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[1].img[1].detail": {
-      "h": "672ded6dec7f",
-      "en": "Unpivot columns mod"
+      "h": "adb273c77cab",
+      "en": "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",
@@ -601,6 +585,122 @@
     "rev:gridcraft:note:cell-formulas": {
       "h": "6262492a9240",
       "en": "Both apps calculate everyday formulas. XLOOKUP found the same price in GridCraft’s Mac app and Excel."
+    },
+    "orig:excel:plans": {
+      "h": "ccd46cd776d7",
+      "en": "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. Excel on the web is free. Checked December 2026."
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "en": "Compare Excel alternatives"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "en": "A sales dashboard with three charts and data bars open in Microsoft Excel"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "en": "Microsoft’s Project Planner template open in Microsoft Excel"
+    },
+    "orig:excel:perf.summary": {
+      "h": "f17d1ffae2ff",
+      "en": "LibreOffice Calc led on recalculating, filtering and sorting. Excel saved the workbook and refreshed a PivotTable fastest. Sorting took nearly ten seconds in Excel and under three in both Calc and GridCraft for Mac."
+    },
+    "orig:excel:perf.scope": {
+      "h": "b665c5e04e7b",
+      "en": "Graded on recalculating, filtering, sorting, refreshing a PivotTable and saving one large workbook, in the Mac apps on one M4 Max. We timed Excel, LibreOffice Calc and GridCraft’s Mac app. Agent-Native installs GridCraft’s web version."
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "en": "Five jobs count toward the grade: recalculating, filtering, sorting, refreshing a PivotTable and saving. For each job we take the middle result of at least three runs and compare it with the fastest app’s. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that. We chose the rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. We average the five ratios with a geometric mean, and the score is 100 divided by that. So a low score means slower than the fastest app here, not slow to use. We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size. Until December 23, the opening times did count. Leaving them out changed Excel’s score from 63.9 to 58.4, GridCraft’s from 34.3 to 29.0 and LibreOffice Calc’s from 75.7 to 77.0. No letter changed. Scripts gave every command: to Excel through AppleScript from another program, to LibreOffice Calc through a macro running inside it, and to GridCraft through its own control port. Each route has its own delay, so we timed a command that only selects a cell and subtracted it: 0.07 seconds for Excel, 0.05 for LibreOffice Calc and 0.04 for GridCraft. For saving, we subtracted the time until that command returned: 0.03 seconds for Excel and almost nothing for the other two. We also changed the rate by typing it. In every app, the median was within 12% of the script’s. We didn’t check the other jobs that way."
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "en": "Every app was closed before it was timed starting up and opening the workbook. That job ends when the first screen of cells is complete and the app can answer a question about the last row. The PivotTable ends when the finished table is on screen. We used saved pictures for both, because Excel’s scrollbar and macOS notifications kept changing the screen after the work was done. The comparison ignores differences too faint to see, the strip where Excel’s scrollbar appears and the part of the screen where notifications appear. Recalculating, filtering and sorting end at the last change in the cells. Saving ends when the command has returned and the file has stopped changing. Starting and opening has four runs and the PivotTable three, all in the evening. The other jobs have five: four in the afternoon and one in the evening. Some times varied a lot. Excel recalculated in 0.48 seconds at best and 0.85 at worst. LibreOffice Calc gets its B by about two points, and no grade changes when we leave out any single round. We tested one very large workbook on one Mac, so smaller files may show little difference. Excel ran with AutoSave off and Adobe’s Acrobat add-in loaded, and we didn’t measure whether the add-in slows it down. We tested file compatibility with a newer LibreOffice, 26.8.4. We checked the front app before and after each step, not in between."
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "en": "Test details and measurements"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "en": "Start and open (not graded)"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "en": "Recalculate"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "en": "Filter"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "en": "Sort"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "en": "PivotTable"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "en": "Save"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "en": "Will your Excel workbook look the same?"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "4791c0793b02",
+      "en": "**Try your most designed workbook first.** We opened Microsoft’s own Project Planner template in LibreOffice Calc and GenOffice Sheets. Calc kept the colored bars that show how each task is going, but filled in the striped ones, as you can see in its review on this page. GenOffice Sheets kept the numbers and lost every bar. The box where you pick a period turned solid black.\n\n**A file that looks wrong on screen may still be fine underneath.** We edited 20 workbooks with GenOffice’s command-line tool, and most of the saved copies looked right in Excel. Open a copy in Excel before you decide the formatting is gone."
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "en": "The same file in GenOffice Sheets, with the task numbers but no bars, and a black box where the period should be"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "en": "Template: Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "en": "Will your charts still be right?"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "3cabdb29f36e",
+      "en": "**Ordinary charts came through in GenOffice Sheets.** Compare the sales dashboard in Excel’s and GenOffice’s reviews on this page. It kept its bar, line and pie charts, and the shading behind the totals. Look at the last column, though. The small trend lines are flat, so you can’t see how each region changed over the year.\n\n**Less common charts need a closer look.** A Pareto chart stayed blank in both LibreOffice Calc and GenOffice Sheets, and a funnel chart came out slanted in Calc. GridCraft’s documentation says you can’t add error bars or set where an axis starts and ends."
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "en": "Sources: "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "en": "what GenOffice Sheets supports"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "en": " and "
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "en": "GridCraft’s chart documentation"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "en": "Can you still make a PivotTable?"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "82d1dc0ebc35",
+      "en": "**Yes, and GridCraft’s Mac app matched Excel’s totals to the dollar.** We added up the same sales list by region and month in both. Excel grouped the dates into months for us. In GridCraft, you move the date to Columns and choose Group by Months yourself. The picture shows GridCraft’s web version, 0.20.0, which is the one Agent-Native installs.\n\n**Check the copy if it’s going back to Excel.** The PivotTable we saved in GridCraft’s Mac app opened there with the right numbers but without its dollar signs. LibreOffice Calc has PivotTables too, and refreshed one in our speed test. We haven’t tried them in GenOffice Sheets. Univer Sheets can make a one-time summary with a free mod."
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "en": "A PivotTable in Excel adding up sales by region and month, with a grand total of $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "en": "The same PivotTable in GridCraft’s web version, with the same grand total of $147,567"
     },
     "hl:gridcraft[0].text": {
       "h": "783e323325be",

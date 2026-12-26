@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "cursor",
+  "id": "cursor",
   "units": {
     "alt:cursor:lead": {
       "h": "251a3dc2d2e2",
@@ -406,94 +406,6 @@
       "h": "361ae7465fb0",
       "en": "Zed’s catalog is its own, and extensions can’t add custom panels, so some VS Code extensions can’t be rebuilt for it at all."
     },
-    "orig:cursor:plans": {
-      "h": "40f902672f8b",
-      "en": "Cursor has a free plan with limits. On new individual plans, cloud agents start at $30 a month with Premium. Third-party models in Cursor’s agent cost extra. Checked December 2026."
-    },
-    "orig:cursor:guideLink": {
-      "h": "eb9c4c28917c",
-      "en": "Compare Cursor alternatives"
-    },
-    "orig:cursor:slides[0].alt": {
-      "h": "22c6bc7eccec",
-      "en": "Cursor with a list of agents, a chat and the changed files."
-    },
-    "orig:cursor:slides[1].alt": {
-      "h": "a79ec9e507c6",
-      "en": "A code file open in Cursor."
-    },
-    "orig:cursor:slides[2].alt": {
-      "h": "55b2fc7d50cb",
-      "en": "Reviewing an agent’s changes in Cursor."
-    },
-    "orig:cursor:ch[0].fit": {
-      "h": "57478d024f27",
-      "en": "if you mostly want the agent, in a desktop app or your terminal"
-    },
-    "orig:cursor:st:agents.heading": {
-      "h": "279b44d2ab4b",
-      "en": "Agents"
-    },
-    "orig:cursor:st:agents.body": {
-      "h": "5f1ef74ed1e7",
-      "en": "Cursor puts your agents, the chat and the changes in one window. Zed keeps its agents and your code open together."
-    },
-    "orig:cursor:st:agents.img[0].alt": {
-      "h": "da49ed6e773f",
-      "en": "Agents in Cursor."
-    },
-    "orig:cursor:st:agents.img[1].alt": {
-      "h": "62009340a0ed",
-      "en": "Agents in Zed."
-    },
-    "orig:cursor:st:agents.credit[0]": {
-      "h": "2c014f8f8986",
-      "en": "Cursor"
-    },
-    "orig:cursor:st:agents.credit[1]": {
-      "h": "a90e4dc68558",
-      "en": "Zed"
-    },
-    "orig:cursor:st:reviewing-changes.heading": {
-      "h": "5c07a12954c0",
-      "en": "Reviewing changes"
-    },
-    "orig:cursor:st:reviewing-changes.body": {
-      "h": "62ba3e02fb96",
-      "en": "Cursor lists changes below the commit button. Zed stacks changes to the README and the TypeScript file in one scrolling view."
-    },
-    "orig:cursor:st:reviewing-changes.img[0].alt": {
-      "h": "6e38d4647aec",
-      "en": "Reviewing changes in Cursor."
-    },
-    "orig:cursor:st:reviewing-changes.img[1].alt": {
-      "h": "99a6a61d621d",
-      "en": "Reviewing changes in Zed."
-    },
-    "orig:cursor:st:reviewing-changes.credit[0]": {
-      "h": "2c014f8f8986",
-      "en": "Cursor"
-    },
-    "orig:cursor:st:writing-code.heading": {
-      "h": "b11d78ed4924",
-      "en": "Writing code"
-    },
-    "orig:cursor:st:writing-code.body": {
-      "h": "a08e3e5c9c48",
-      "en": "Cursor’s editor looks a lot like VS Code, with less around it."
-    },
-    "orig:cursor:st:writing-code.img[0].alt": {
-      "h": "736fa70a0be3",
-      "en": "A code file in Cursor."
-    },
-    "orig:cursor:st:writing-code.img[1].alt": {
-      "h": "de2f5eb929c4",
-      "en": "A code file in Zed."
-    },
-    "orig:cursor:st:writing-code.credit[0]": {
-      "h": "2c014f8f8986",
-      "en": "Cursor"
-    },
     "cmp:cursor:gridIntro": {
       "h": "44c80848e80e",
       "en": "**Cursor lets you click part of a page and ask its agent to change it.** Its Tab suggestions are a reason some people stay. **Zed lets you choose an agent** but does less for notebooks and tests. For VS Code (OSS), Get installs code-server 4.150.0 inside Agent-Native. We couldn’t confirm whether it includes Copilot."
@@ -861,14 +773,6 @@
     "gr:alternatives/cursor:VS Code (OSS):Overall.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
-    },
-    "gr:alternatives/cursor:VS Code (OSS):Compatibility.s": {
-      "h": "4d699732a393",
-      "en": "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build."
-    },
-    "gr:alternatives/cursor:VS Code (OSS):Compatibility.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
     },
     "gr:alternatives/cursor:Zed:Compatibility.s": {
       "h": "36988f829f6e",

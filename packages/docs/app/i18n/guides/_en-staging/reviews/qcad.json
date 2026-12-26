@@ -98,6 +98,42 @@
       "h": "656820ae877a",
       "en": "We built QCAD Community 27.1.0.0 from source on Linux and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window. In our floor plan picture, we made the glazing cyan so it stands out from the walls. We tried layers, blocks, snaps, hatches, circular copies, paper space and file exchange. In one A3 PDF at 1:50, a 13.6 m span measured 272.1 mm against an expected 272 mm. We didn’t print it on paper. Other capabilities come from QCAD’s feature list and public source code, and from Autodesk’s documentation.\n\nIn our first set of 20 drawings, we changed a color or layer in 18 DXFs and reopened the R15 copies in QCAD. All kept the edit. We compared the views and used a script to check the drawing data. One file lost links to block attributes. Both DWGs failed twice.\n\nFor compatibility, a drawing had to look right in QCAD and again in AutoCAD with only our edit. Unused entries that an app adds or drops, such as an empty layer or a spare line type, count as a change. QCAD Community opened 18 of our 20 public drawings but couldn’t open the two DWGs, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In 12, the drawing itself looked right in both apps. QCAD Community added an empty page tab to 14 copies, including those 12, and unused line types to 17 of the 18 copies it saved. AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nThe Features grade compares QCAD Community with AutoCAD’s professional tools and gives every row equal weight. Five rows get half a point because QCAD sells those features in Professional: DWG files, copies along a path, dimension styles, sheet viewports and linked drawings. Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing. The two people quoted about QCAD didn’t say which edition they used. Last updated December 2026."
     },
+    "rev:qcad:perf": {
+      "h": "fd64d92ba47d",
+      "en": "On Linux, CADCraft opened the drawing in 3.4 seconds and fit it on screen four times in 1.6 seconds. LibreCAD moved everything fastest at 4.4 seconds, against 7 seconds for CADCraft and nearly 2 minutes for QCAD Community."
+    },
+    "rev:qcad:perfText.summary": {
+      "h": "fd64d92ba47d",
+      "en": "On Linux, CADCraft opened the drawing in 3.4 seconds and fit it on screen four times in 1.6 seconds. LibreCAD moved everything fastest at 4.4 seconds, against 7 seconds for CADCraft and nearly 2 minutes for QCAD Community."
+    },
+    "rev:qcad:perfText.scope": {
+      "h": "5fb123218d91",
+      "en": "Median times for three jobs in one drawing with 300,000 objects, three rounds each · December 26, 2026"
+    },
+    "rev:qcad:perfText.method": {
+      "h": "b8d3eaaeda2e",
+      "en": "On December 26, 2026, we ran each job three times on one Ubuntu 24.04 cloud computer with 16 virtual CPUs and an NVIDIA L4. We built LibreCAD 2.2.1.7 and QCAD Community 3.33.1 from their makers’ public code. Both used Qt 5.15.13. We used the same 28.8 MB DXF with 300,000 objects on six layers. We timed opening until the whole drawing appeared, including LibreCAD’s extra Zoom Auto command. We added up four waits to fit the drawing from close-ups. For the move we added the waits to select everything, choose Move, enter the start and end points and confirm, including opening LibreCAD’s menu. We moved everything 420 units right and 297 up. We timed the last visible change after each command. We ran CADCraft 0.21.0 in Chrome for Testing 159.0.8154.112 on the same Linux machine. QCAD and CADCraft showed the whole drawing on opening."
+    },
+    "rev:qcad:perfText.limits": {
+      "h": "26700de2da76",
+      "en": "All three rounds counted. This measures one large drawing."
+    },
+    "rev:qcad:perfText.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "rev:qcad:perfText.short[cf892898046e]": {
+      "h": "2ae0db4c2931",
+      "en": "Open the drawing"
+    },
+    "rev:qcad:perfText.short[213e31f31244]": {
+      "h": "1bd1afb26bd3",
+      "en": "Fit on screen four times"
+    },
+    "rev:qcad:perfText.short[05c15222c29f]": {
+      "h": "1ce303a3b27f",
+      "en": "Move everything"
+    },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
       "en": "Can I send an edited drawing back to AutoCAD?"
@@ -418,13 +454,57 @@
       "h": "9fc8aa0d9bfe",
       "en": "QCAD Community can merge drawings from the command line, with no tool that highlights the differences."
     },
-    "gr:reviews/qcad:QCAD Community:Performance.s": {
-      "h": "e74de45ee6ea",
-      "en": "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version."
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "en": "Autodesk lists AutoCAD at $2,095 a year or $260 a month for one US seat, with a 15-day trial. Checked December 2026."
     },
-    "gr:reviews/qcad:QCAD Community:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "en": "See free AutoCAD alternatives"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "en": "An office floor plan in AutoCAD for Mac with rows of desks, green chairs selected, and a palette of repeated shapes"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "en": "CADCraft was faster than AutoCAD at all four jobs we counted on a heavy drawing with 300,000 lines and shapes. The one you’d really feel is moving the whole drawing: about two seconds in CADCraft, about eleven in AutoCAD. Zooming out and making a PDF took AutoCAD about a second longer each, and opening the file took about a second in both."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "en": "Median times for four jobs in one drawing with 300,000 objects, three rounds each · December 25, 2026"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "en": "We timed both apps on the same MacBook Pro (M5 Pro, 48 GB of memory, macOS 27.2) on December 25, 2026: AutoCAD 2027 (26.0.119.246, trial version) and CADCraft 0.21.0 in a test version of Chrome with an empty profile. The drawing is a 28.8 MB DXF file with 300,000 lines, circles, arcs and closed frames on six layers, made by our own script. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. A separate reader checked the pictures without seeing the times and confirmed where our timer stopped. Opening runs from pressing Open in the file window until the whole drawing has finished appearing. Zooming out runs from one click on the zoom-to-everything command until the picture has finished changing. For moving, we add up the waits after each input: select all, choose Move, click a start point and click the target. The PDF shows the moved drawing, and its time runs from the last click or Return until the file is completely written. We also saved the moved drawing as DXF. Both apps took well under a second, so that doesn’t count."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "en": "AutoCAD’s long wait when moving comes after you click the start point: about nine of its eleven seconds. Selecting everything took AutoCAD about half a second and CADCraft one second. We don’t know why the start point takes that long. We chose Move from AutoCAD’s menu, because its toolbar button showed a hint box over the drawing in our first practice. Opening that menu took under a thousandth of a second, and AutoCAD’s grade is the same without it. When you zoom out, AutoCAD glides to the new view, which takes most of its 1.2 seconds. CADCraft jumps there in one step. We left that setting as we found it. Even with no time counted for the glide, AutoCAD would still get a D. CADCraft didn’t show the whole drawing right after opening. It needed one more click to fit it on screen, and that click is counted. AutoCAD showed the whole drawing at once. CADCraft kept working between the steps of the move in round 2, for 1.9 seconds. Including those 1.9 seconds in round 2 would leave the median and both grades unchanged. Another program removed files on this Mac until 30 seconds before CADCraft’s round 2. Other programs’ load stayed inside our limit, so the round counts. Our own checks ran during part of opening in both apps, about 8% of the time in AutoCAD and 5% in CADCraft. Taken out, the grades are the same. No round was thrown out and neither app crashed in a counted round. The letters compare these two apps only. In all three AutoCAD rounds, the zoom test started zoomed in on the part of the drawing just above the one we planned. We didn’t measure whether that changes the time. The window list was recorded only at the start of the test in each round, not throughout."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "en": "Open a drawing with 300,000 objects"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "en": "Does a new measurement mean the part still fits?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "en": "**Check the outline as well as the number.** Our first stretch in LibreCAD left the old measurement in place. The next changed 37 to 47, but the upright edges now sloped. Include the points that define the dimension when selecting what to stretch."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "en": "The section on the right in LibreCAD has an upright step and a dimension of 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "en": "The section in LibreCAD now reads 47, with sloping shoulders where the step used to be square"
     }
   }
 }

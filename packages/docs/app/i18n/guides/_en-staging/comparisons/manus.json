@@ -1,14 +1,14 @@
 {
   "kind": "comparison",
-  "slug": "manus",
+  "id": "manus",
   "units": {
     "alt:manus:lead": {
       "h": "c7f0df7fbc61",
       "en": "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on."
     },
     "alt:manus:overview": {
-      "h": "7c9e5d8ad282",
-      "en": "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on. What differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself."
+      "h": "42053d4035a4",
+      "en": "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself."
     },
     "alt:manus:orig.intro": {
       "h": "55e3d517734e",
@@ -338,58 +338,6 @@
       "h": "eed0b118d041",
       "en": "The full version connects to chat apps and schedules; the Agent-Native version leaves those out."
     },
-    "orig:manus:plans": {
-      "h": "7c7afcb99033",
-      "en": "Manus is free with 300 credits a day, up to 1,500 a month, for the lightest model. Pro starts at $20 a month for 4,000 credits, with 17% off for paying yearly. Checked December 2026."
-    },
-    "orig:manus:guideLink": {
-      "h": "39ab42db4b3b",
-      "en": "See Manus alternatives"
-    },
-    "orig:manus:slides[0].alt": {
-      "h": "76317f1cf4f5",
-      "en": "Manus with a list of finished files on the left and a video of two people in a garden on the right"
-    },
-    "orig:manus:slides[1].alt": {
-      "h": "9bf5f8541b48",
-      "en": "The Manus model menu with four choices, beside a list of outside model providers you can connect"
-    },
-    "orig:manus:slides[2].alt": {
-      "h": "1c81b2cfd8ba",
-      "en": "Manus automation screen with choices for a schedule, a triggered task and an advanced automation"
-    },
-    "orig:manus:st:openclaw-skills.heading": {
-      "h": "2190ddad290e",
-      "en": "Can you reuse instructions from a Manus skill?"
-    },
-    "orig:manus:st:openclaw-skills.body": {
-      "h": "61475e42c96b",
-      "en": "Both makers document the SKILL.md format. **Plain instructions can carry over to OpenClaw.** Check for calls to tools only Manus provides, because those parts need rewriting."
-    },
-    "orig:manus:st:openclaw-skills.img[0].alt": {
-      "h": "e620d33fb7e1",
-      "en": "Manus Skills page with a menu offering Build with Manus, Upload a skill, Add from official and Import from GitHub"
-    },
-    "orig:manus:st:openclaw-skills.credit[0]": {
-      "h": "949b2bad4e06",
-      "en": "Sources: "
-    },
-    "orig:manus:st:openclaw-skills.credit[1]": {
-      "h": "5c208aef75eb",
-      "en": "How OpenClaw skills work"
-    },
-    "orig:manus:st:openclaw-skills.credit[2]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "orig:manus:st:openclaw-skills.credit[3]": {
-      "h": "3412a3eee184",
-      "en": "Manus lets you build a skill by describing it, or upload one"
-    },
-    "orig:manus:st:openclaw-skills.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
-    },
     "cmp:manus:gridIntro": {
       "h": "14d91b7a0155",
       "en": "Manus can research a topic, turn the results into slides or a website and host the finished work. OpenClaw and Hermes Agent can write the files, but you finish the layout in another editor. Both can use a model on your own computer.\n\n**For a report in your chat every morning**, you need a computer that stays on and either Hermes Agent from its makers or the full version of OpenClaw. The OpenClaw edition installed by Agent-Native runs on request and leaves out schedules and chat apps."
@@ -399,8 +347,8 @@
       "en": "**Switch to Hermes Agent first** if you want to install it yourself and have schedules and chat apps included from the start, a model on your own computer, or a way to import an existing OpenClaw setup.\n\n**Switch to OpenClaw** if you’re comfortable setting up software, want small recurring chores done cheaply, or need the model and files to stay on your own machine. The Agent-Native version we offer is simpler, with schedules and chat apps turned off.\n\n**Stay with Manus** if you want polished reports, slides or websites with no setup, or work that carries on after you close your laptop.\n\nIf your main problem is running out of credits, try the same job in Hermes Agent or OpenClaw with a low-cost or local model before you cancel."
     },
     "cmp:manus:method": {
-      "h": "ed5451465008",
-      "en": "We left Development ungraded for Manus because its update list omits the years and Homebrew’s version history starts in May 2026.\n\nWe checked features and prices on each maker’s own pages and checked the Agent-Native version’s settings in its public code. Hermes Agent’s rows come from its makers’ published documentation and code, which we read. We ran one job in the app, but didn’t test the features in the table. The pictures of Manus and OpenClaw come from their makers. We took both Hermes Agent pictures on December 24, 2026, with version 1.1.0 on two Macs. For the summary, we used its makers’ free hosted model without an account. It took three requests, because we forgot to attach the folder of files to the first two. A file in that folder described the summary we wanted, so the example doesn’t show how well Hermes Agent works without that help.\n\nFeature score. Manus earned 11 of 12 points, with none for the row we couldn’t confirm. Hermes Agent earned 11, and OpenClaw earned 10. OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off. Hermes Agent gets half credit for keeping work going with the laptop closed and for editable slides and websites, because it needs a machine that stays on and has no visual slide editor.\n\nUser feedback. We counted 74 reports for Manus, 50 for OpenClaw and 138 for Hermes Agent. We show selected comments for Manus and OpenClaw.\n\nOpenClaw published a release in each of the last 12 full months. Hermes Agent published stable releases in every month from March to November 2026.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, all offer AI assistants that compete with Manus, OpenClaw and Hermes Agent."
+      "h": "28aceda4f38c",
+      "en": "9to5Mac reported the Manus desktop launch on March 17, 2026. Homebrew recorded updates from May through November. We couldn’t verify four other months, so we left Development ungraded.\n\nWe checked features and prices on each maker’s own pages and checked the Agent-Native version’s settings in its public code. Hermes Agent’s rows come from its makers’ published documentation and code, which we read. We ran one job in the app, but didn’t test the features in the table. The pictures of Manus and OpenClaw come from their makers. We took both Hermes Agent pictures on December 24, 2026, with version 1.1.0 on two Macs. For the summary, we used its makers’ free hosted model without an account. It took three requests, because we forgot to attach the folder of files to the first two. A file in that folder described the summary we wanted, so the example doesn’t show how well Hermes Agent works without that help.\n\nFeature score. Manus earned 11 of 12 points, with none for the row we couldn’t confirm. Hermes Agent earned 11, and OpenClaw earned 10. OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off. Hermes Agent gets half credit for keeping work going with the laptop closed and for editable slides and websites, because it needs a machine that stays on and has no visual slide editor.\n\nUser feedback. We counted 74 reports for Manus, 50 for OpenClaw and 138 for Hermes Agent. We show selected comments for Manus and OpenClaw.\n\nOpenClaw published a release in each of the last 12 full months. Hermes Agent published stable releases in every month from March to November 2026.\n\nClaude drafted this guide, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, all offer AI assistants that compete with Manus, OpenClaw and Hermes Agent."
     },
     "cmp:manus:row:research-many.note": {
       "h": "4fa58df26916",
@@ -607,8 +555,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/manus:Manus:Development.s": {
-      "h": "2ec00d30fd67",
-      "en": "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that."
+      "h": "76616b6aff40",
+      "en": "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months."
     },
     "gr:alternatives/manus:Manus:Development.st": {
       "h": "5f1009f86533",

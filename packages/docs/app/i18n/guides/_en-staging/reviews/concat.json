@@ -199,8 +199,8 @@
       "en": "A finished video can move between the two apps, but we found no way to send an editable timeline back to CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "025c13918602",
-      "en": "We didn’t grade the MP4 exchange or test encrypted or complex CapCut projects, real vertical phone footage, 4K camera footage or HDR. Concat has no Compatibility grade for CapCut projects because we found no set of 10 independently published CapCut projects we may use for this test."
+      "h": "3f63017aa8a9",
+      "en": "Our 18-second edit was the only project we tested that came from CapCut. A script made the Linux example. We never opened it in CapCut. We couldn’t find 10 published projects with their original media, so we didn’t grade this import. We didn’t grade the MP4 exchange or test encrypted or complex projects, vertical phone footage, 4K camera footage or HDR."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -215,8 +215,8 @@
       "en": "One-way import"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "1a7df0e3d30a",
-      "en": "On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Its five shots, two sound clips and six text blocks came in too."
+      "h": "534c8f003c29",
+      "en": "On a Mac, Concat opened our CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Its five shots, two sound clips and six text blocks came in too."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -235,12 +235,12 @@
       "en": "On a Mac, a 22-second Concat video opened in CapCut, and Concat opened it again after a trim and a volume change there. Concat’s video export window has no option for a separate caption file, so we brought our own into CapCut."
     },
     "rev:concat:story:correct-captions.heading": {
-      "h": "ce9095107f25",
-      "en": "Can I fix automatic captions without generating them again?"
+      "h": "df5f3fdc3f4f",
+      "en": "How much work is it to fix automatic captions?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "d4ae3efa6eb1",
-      "en": "Yes. **Replace all lets you fix a repeated mistake once**, and you can export the corrected words and timings as a separate SRT file.\n\nIf a line is hard to read, enlarge it or add a translucent background in the Text panel. Do it there, because changing the style in the caption-generation panel leaves the captions you already have unchanged."
+      "h": "ca71c59fc6bb",
+      "en": "**Not much if Concat gets the same word wrong throughout.** Replace all fixes every one at once, and you can save the corrected captions as an SRT file for another app.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -255,12 +255,12 @@
       "en": "NASA"
     },
     "rev:concat:story:speed-curves.heading": {
-      "h": "6e5fe90420e1",
-      "en": "What moves when I speed up a clip?"
+      "h": "610c16d7c0be",
+      "en": "What happens to your edit when you change a clip’s speed?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "09c07dd777fa",
-      "en": "**Captions move with the voiceover, but the next clip may not.** Concat’s Hero speed curve speeds up the start and end and slows the middle. When we used it on a narration, the captions shifted to match, though we haven’t checked the timing by ear.\n\nThe next clip doesn’t close up by itself. The Montage curve made one of our clips shorter and left an empty gap after it. Drag the next clip left if you want it to start right away."
+      "h": "bd8ae05d0af2",
+      "en": "**Captions keep up with the voice, but you may have to close gaps yourself.** When we sped up and slowed down a narration, its captions shifted to match. We haven’t checked the timing by ear.\n\nThe next clip doesn’t move over when one gets shorter. One of our clips left an empty gap after it, so you’d have to drag the next one into place."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -275,12 +275,12 @@
       "en": "NASA"
     },
     "rev:concat:story:vertical-video.heading": {
-      "h": "4c28cb1845f3",
-      "en": "Can I use one edit for vertical and wide video?"
+      "h": "64425a3e5b77",
+      "en": "Can you make one video for both TikTok and YouTube?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "d6aa71b55f59",
-      "en": "Yes, but **check the framing shot by shot.** In a wide layout, vertical clips get black bars at the sides unless you enlarge them.\n\nKeyframes on Scale and Position let you zoom and pan to reframe a shot. We’ve only exported a vertical version, and it was made from animated photos, so try a recording from your own phone before you switch."
+      "h": "44c08eb9bd9f",
+      "en": "**Yes, but expect to reframe it shot by shot.** In a wide video, vertical clips get black bars at the sides unless you enlarge them. You can zoom and pan within a shot to keep the subject in view.\n\nWe’ve only exported a vertical version, and it was made from animated photos, so try a recording from your own phone before you switch."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -295,12 +295,12 @@
       "en": "NASA"
     },
     "rev:concat:story:background-removal.heading": {
-      "h": "9a95bc4d87f4",
-      "en": "Can I replace a background?"
+      "h": "3973a62dea2b",
+      "en": "Can you place a picture over your video in Concat?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "274252533da2",
-      "en": "Test a few frames before relying on color keying. Removing an uneven blue sky with Concat’s eyedropper cleared most of it, but **streaks remained around the launch towers**. We didn’t test an actual green screen or Concat’s automatic cutout for people.\n\nIf you just want to show a second picture over the first, a mask is simpler. Our circular inset stayed in place after we reopened the project."
+      "h": "a1f0e1d3d173",
+      "en": "**Yes, for a simple inset.** A mask can cut a photo to a circle and set it over the shot. Ours was still in place after we reopened the project. We haven’t tried it with a second video, such as a webcam recording.\n\n**Don’t count on Concat to replace an uneven background.** It cleared most of a blue sky, but streaks remained around the launch towers. We didn’t test an actual green screen or its automatic cutout for people."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -459,8 +459,8 @@
       "en": "CapCut says a free 4K web export may carry a watermark. We saw none at the start, middle or end of a film exported from Concat on a Mac with the default settings. We didn’t check a 4K export for one."
     },
     "rev:concat:note:exchange": {
-      "h": "61f264cbaa77",
-      "en": "On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send an editable timeline back to CapCut."
+      "h": "a954c68903d0",
+      "en": "On a Mac, Concat opened our CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send an editable timeline back to CapCut."
     },
     "rev:concat:note:srt": {
       "h": "2442a43181a3",
@@ -477,6 +477,58 @@
     "rev:concat:note:keyframes": {
       "h": "f453991593b0",
       "en": "Both support position and scale keyframes to zoom and pan across shots (verified in Concat)."
+    },
+    "orig:capcut:plans": {
+      "h": "33fe6fce48f9",
+      "en": "CapCut has a free plan. On December 22, 2026, we saw Pro listed at $17.99 a month or $149.99 a year on one visit and $19.99 a month or $179.99 a year on another. Sign in to check your price."
+    },
+    "orig:capcut:guideLink": {
+      "h": "672d3b79a336",
+      "en": "Best free CapCut alternatives in 2027"
+    },
+    "orig:capcut:slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "en": "CapCut’s desktop editor with a skateboarder in the preview, clips on the left, settings on the right and the timeline below"
+    },
+    "orig:capcut:slides[1].alt": {
+      "h": "041fc09cbb96",
+      "en": "CapCut with a caption over a woman talking and the caption list enlarged on the right"
+    },
+    "orig:capcut:ch[0].fit": {
+      "h": "766c3c92273a",
+      "en": "for trimming long recordings without losing quality"
+    },
+    "orig:capcut:ch[1].fit": {
+      "h": "6cc83702008b",
+      "en": "for editing in a desktop browser if you’re comfortable using a beta"
+    },
+    "orig:capcut:ch[2].fit": {
+      "h": "fb2893e3e94f",
+      "en": "for a full editor on Linux"
+    },
+    "orig:capcut:ch[3].fit": {
+      "h": "8766844a389f",
+      "en": "if you want to follow the rewrite of a browser editor. Its earlier working version is archived"
+    },
+    "orig:capcut:ch[4].fit": {
+      "h": "e9fb167cfa5b",
+      "en": "for Windows, Linux or Intel Macs. The project says its Apple silicon build still needs work"
+    },
+    "orig:capcut:st:concat-correct-captions.heading": {
+      "h": "b065e0584a4c",
+      "en": "Do caption fixes survive reopening?"
+    },
+    "orig:capcut:st:concat-correct-captions.body": {
+      "h": "033ea6b9b12f",
+      "en": "Concat misheard two words, and Replace all fixed both. We enlarged one line and put a translucent background behind it. **Both changes were still there when we reopened the project.** A separate SRT export carries the corrected words and timing."
+    },
+    "orig:capcut:st:concat-correct-captions.img[0].alt": {
+      "h": "01b75c0dab6b",
+      "en": "The corrected word “universe” in larger type on a dark translucent strip across the rocket"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[0]": {
+      "h": "06552eff6885",
+      "en": "NASA"
     },
     "gr:reviews/concat:CapCut:Compatibility.s": {
       "h": "a1031b091935",
@@ -495,8 +547,8 @@
       "en": "Not tested"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "c8e59c57accc",
-      "en": "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade."
+      "h": "29e951f6f47c",
+      "en": "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media."
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",
@@ -509,6 +561,10 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
+    },
+    "gr:reviews/concat:Concat:User feedback.s": {
+      "h": "efd76d68fb17",
+      "en": "We found two recent firsthand reports, too few for a grade."
     },
     "gr:reviews/concat:Concat:User feedback.st": {
       "h": "a1854e1350e4",

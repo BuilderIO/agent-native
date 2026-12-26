@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "ableton-live",
+  "id": "ableton-live",
   "units": {
     "alt:ableton-live:lead": {
       "h": "25248cf5867f",
@@ -391,40 +391,12 @@
       "en": "MIDI for parts to rewrite"
     },
     "alt:ableton-live:compat.table.row[1].c[2]": {
-      "h": "25f9b943a384",
-      "en": "Helio 3.18’s source opens .helio and MIDI files; no loader for a Live Set appears in the code, and we could not try one ourselves because the maker publishes no release build we may use. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW."
+      "h": "869dd10766f8",
+      "en": "Helio 3.18’s code opens .helio and MIDI files. We found no Live Set reader. We built the app on a Mac but didn’t have a verified empty Live Set to try. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW."
     },
     "alt:ableton-live:cred[0].text": {
       "h": "693cd19b74b9",
       "en": "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide."
-    },
-    "orig:ableton-live:plans": {
-      "h": "409e6b7bd083",
-      "en": "Ableton Live 12 Intro normally costs $99 once and allows up to 16 tracks. Ableton listed a temporary price of $79 when we checked in December 2026. Standard and Suite are the other editions."
-    },
-    "orig:ableton-live:guideLink": {
-      "h": "504640f4c1a1",
-      "en": "See every Ableton Live alternative"
-    },
-    "orig:ableton-live:slides[0].alt": {
-      "h": "67ecce9ea9c8",
-      "en": "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices"
-    },
-    "orig:ableton-live:slides[0].caption": {
-      "h": "693cd19b74b9",
-      "en": "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide."
-    },
-    "orig:ableton-live:st:helio-arpeggios.heading": {
-      "h": "426e359e7a27",
-      "en": "Can a held chord become a pattern of single notes?"
-    },
-    "orig:ableton-live:st:helio-arpeggios.body": {
-      "h": "fd961ce53eb8",
-      "en": "Live includes an arpeggiator. **Helio needs a pattern first.** You can make one from selected notes or add five with the Arpeggio patterns mod. Try one on a chord of at least three notes. Undo brings the chord back."
-    },
-    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
-      "h": "976852e40adb",
-      "en": "Five arpeggio patterns in a Helio menu, from Alberti to Up and down, beside the notes one of them made"
     },
     "cmp:ableton-live:takeaway": {
       "h": "276180db3fea",
@@ -562,6 +534,26 @@
       "h": "6c28bd25fb65",
       "en": "Hacker News, 2023"
     },
+    "cmp:ableton-live:trial.summary": {
+      "h": "8882351fc835",
+      "en": "Helio imported our 24,000-note MIDI song in 0.2 seconds, against openDAW’s 3.7 seconds, which includes opening the note editor. Selecting all 24,000 notes and moving them up one semitone took 0.3 seconds in Helio and 8.2 seconds in openDAW. Exporting the 125-second song as a 16-bit, 48 kHz stereo WAV with the same SoundFont took 0.6 seconds in Helio and 26.8 seconds in openDAW. We tested on Linux without a graphics card. Ableton Live wasn’t in this test because we don’t have a signed-in copy."
+    },
+    "cmp:ableton-live:trial.method": {
+      "h": "3bd1d276d822",
+      "en": "We timed Helio 3.18 (its native Linux desktop build from the official GitHub 3.18 release) and openDAW Studio (web release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (8 cores, 32 GB of memory, no graphics card). Helio rendered audio through a local 48 kHz dummy JACK server. Both apps worked on the same self-made CC0 Format 0 MIDI file (24,000 notes arranged as 2,000 twelve-note chords at 120 BPM, 125 seconds long) and the same self-made 3 KB CC0 sine-wave SoundFont loaded into each app’s built-in SoundFont player before timing started. Each app ran all three jobs three times in alternating order, one app open at a time with a fresh profile, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Importing runs from confirming the MIDI file until the piano roll stops changing for two seconds; in openDAW this adds the wait to import onto the timeline and the wait after double-clicking the region header to open the note editor. Transposing adds the wait for Ctrl+A and the wait for Up arrow in both apps until the piano roll stops changing for two seconds. Exporting times audio synthesis and writing the 24 MB WAV file to disk in both apps without counting file-dialog navigation: in Helio from clicking Render until the WAV file stops changing; in openDAW from clicking Export until the Save button appears plus from pressing Return in the save window until the WAV file stops changing. We tested on Linux without a graphics card. Helio uses software rendering by default on desktop operating systems, and openDAW’s timeline, piano roll, MIDI editing and offline WAV mixdown run on 2D canvas and CPU audio rather than WebGL2. Ableton Live wasn’t timed because we don’t have a signed-in copy. After every round we verified the exported WAV (16-bit, 48 kHz stereo PCM, 125 seconds) and exported a check MIDI file confirming all 24,000 notes moved up one semitone with intact timing. Checking all 1,999 dense chords and 12-note frequency spectra showed neither app dropped notes; Helio’s default SoundFont gain ran louder (-6.67 dBFS RMS, 5.97% of peak samples clipped) than openDAW’s (-9.04 dBFS RMS, 0.35% clipped). An independent AI reader judged all 24 randomized end pictures without seeing any times and passed all 18 checkpoints, noting that openDAW’s piano roll shows part of the pitch range on screen and its pitch box doesn’t prove the shift on its own (confirmed by the exported MIDI check). A second independent AI agent recalculated the scores and leave-one-out ranges from the raw round files. Leaving out any single round keeps Helio at A (100 to 100) and openDAW at D (4.5 to 4.8), with Helio faster on all three jobs. This test covers only three MIDI and SoundFont jobs on one synthetic score; live recording, audio warping, VST plug-ins and multi-track mixing weren’t timed."
+    },
+    "cmp:ableton-live:trial.gn[Ableton Live]": {
+      "h": "b89f13cf6a1a",
+      "en": "We didn’t time Ableton Live because we don’t have a signed-in copy."
+    },
+    "cmp:ableton-live:trial.gn[Helio]": {
+      "h": "cb0c8ec3fc38",
+      "en": "We timed Helio 3.18 on Linux without a graphics card, using the same SoundFont as openDAW. Most other checks on this page used Helio 3.18 on a Mac."
+    },
+    "cmp:ableton-live:trial.gn[openDAW]": {
+      "h": "50e3494535f8",
+      "en": "We timed openDAW Studio on Linux without a graphics card in Chrome for Testing 159.0.8154.112, using the same SoundFont as Helio. Opening the note editor counts in its first job."
+    },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",
       "en": "Is there a free version of Ableton Live?"
@@ -623,26 +615,18 @@
       "en": "Recording in openDAW"
     },
     "gr:alternatives/ableton-live:Ableton Live:Performance.s": {
-      "h": "2c70cf04e5d5",
-      "en": "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing."
+      "h": "b89f13cf6a1a",
+      "en": "We didn’t time Ableton Live because we don’t have a signed-in copy."
     },
     "gr:alternatives/ableton-live:Ableton Live:Performance.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
     },
     "gr:alternatives/ableton-live:Helio:Compatibility.s": {
-      "h": "a3127c032b51",
-      "en": "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up."
+      "h": "b10a6386f2d7",
+      "en": "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio."
     },
     "gr:alternatives/ableton-live:Helio:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "en": "Can't test yet"
-    },
-    "gr:alternatives/ableton-live:Helio:Performance.s": {
-      "h": "56f1335bdbb1",
-      "en": "We couldn't establish a fair speed test with the same instruments playing every part of the score in each app."
-    },
-    "gr:alternatives/ableton-live:Helio:Performance.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
     },
@@ -653,14 +637,6 @@
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",
       "en": "No public record"
-    },
-    "gr:alternatives/ableton-live:openDAW:Performance.s": {
-      "h": "2c70cf04e5d5",
-      "en": "We haven’t timed these apps, because we didn’t have a signed-in copy of Ableton Live for testing."
-    },
-    "gr:alternatives/ableton-live:openDAW:Performance.st": {
-      "h": "6cd49c0652e4",
-      "en": "Can't test yet"
     }
   }
 }

@@ -187,24 +187,24 @@
       "en": "We found no way to send an editable notebook back to OneNote. NoteCraft’s Mac desktop app keeps each page in a local folder."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
-      "h": "d52bb576f282",
-      "en": "Can I type anywhere on a NoteCraft page?"
+      "h": "09b6953c3b80",
+      "en": "How flexible is NoteCraft for visual notes?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "b1ce0fd69b73",
-      "en": "Yes. **Text boxes and pictures can go anywhere on a page, and you can move them later.** That’s handy for a plan where each label belongs beside a picture. In the Agent-Native version (0.0.34 web edition), typed notes were still there after a restart."
+      "h": "6904456ed7f8",
+      "en": "**NoteCraft suits plans and sketches that need labels beside pictures.** You can move the labels and pictures independently as the plan changes. In the Agent-Native version (0.0.34 web edition), typed notes were still there after a restart."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
       "en": "NoteCraft with a new text box in an empty part of a page of prints"
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.heading": {
-      "h": "4f3b77f63122",
-      "en": "Can I write with a pen in NoteCraft?"
+      "h": "d95a3523be42",
+      "en": "Can NoteCraft replace a handwritten notebook?"
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.body": {
-      "h": "5d75ecf0401c",
-      "en": "Yes, for quick marks such as an arrow or an underline. They were still there after we restarted NoteCraft’s own Mac app. **If you take handwritten notes all day, stay with OneNote for now.** NoteCraft can’t sense pen pressure on a Mac. One person using an earlier Windows version reported that their palm left marks and the pen button did nothing."
+      "h": "7314f486c198",
+      "en": "**Use NoteCraft for quick annotations and OneNote for long stretches of handwriting.** Quick marks such as an arrow or an underline stayed on the page after we restarted NoteCraft’s own Mac app. NoteCraft can’t sense pen pressure on a Mac. One person using an earlier Windows version reported that their palm left marks and the pen button did nothing."
     },
     "rev:notecraft:story:writing-by-hand-in-notecraft.img[0].alt": {
       "h": "6afc8badcf1e",
@@ -227,8 +227,8 @@
       "en": "Can NoteCraft find my notes again?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "9ab99acda65e",
-      "en": "Yes. **Results stay beside your page while you read**, so you can check several pages without starting over. On a Mac, our search found every page that mentioned the word. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that."
+      "h": "5677cefe5763",
+      "en": "**NoteCraft makes it easy to search typed notes.** Results stay beside the page while you read, so you can check several pages without starting over. On a Mac, our search found every page that mentioned the word. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -321,6 +321,18 @@
     "rev:notecraft:note:handwriting": {
       "h": "80f559e14d22",
       "en": "On a Mac, NoteCraft doesn’t sense how hard you press."
+    },
+    "orig:onenote:plans": {
+      "h": "562322637080",
+      "en": "OneNote for the web is free with a Microsoft account. Checked December 2026."
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "en": "See Microsoft OneNote alternatives"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "en": "OneNote for Mac with handwritten notes around a hummingbird diagram"
     },
     "gr:reviews/notecraft:Microsoft OneNote:Compatibility.s": {
       "h": "f565e2a806c5",

@@ -306,6 +306,26 @@
       "h": "c719a9b63eed",
       "en": "HyperFrames can’t run After Effects plug-ins. Render the shot in After Effects and bring it in as footage."
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "en": "After Effects comes with an Adobe subscription, on its own or with the rest of Adobe’s apps. You can’t buy it outright. Adobe’s own plans page has the current price."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "en": "See every After Effects alternative"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "en": "A film about Arctic Norway open in After Effects, with effect controls on the left, the title over a snowy river and the layers along the bottom"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "en": "A chart of daylight hours in After Effects with the Graph Editor open below it"
+    },
     "hl:hyperframes[0].text": {
       "h": "a9f0580528c3",
       "en": "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible."

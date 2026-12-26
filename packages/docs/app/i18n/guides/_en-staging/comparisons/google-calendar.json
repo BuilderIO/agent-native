@@ -1,14 +1,14 @@
 {
   "kind": "comparison",
-  "slug": "google-calendar",
+  "id": "google-calendar",
   "units": {
     "alt:google-calendar:lead": {
-      "h": "077b38925ae3",
-      "en": "Google Calendar already lets people book time with you. **Thunderbird** is a free calendar app that can show your Google events on your computer. We make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**"
+      "h": "05b80083f31e",
+      "en": "Google Calendar already lets people book time with you. **Thunderbird** is a free calendar app that can show your Google events on your computer.\n\nWe make **Agent-Native Calendar**, which works with those same calendars. **What do you gain by opening a second app, and when is Google Calendar enough?**"
     },
     "alt:google-calendar:overview": {
-      "h": "5d1827566949",
-      "en": "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods. It’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone."
+      "h": "c0503cb92edf",
+      "en": "Thunderbird is a free desktop calendar that can show your Google events, with no new account. Agent-Native Calendar works with the same calendars and can be changed with mods.\n\nIt’s an alpha, so try it with a Google account that has nothing important in it. There’s less reason to leave Google Calendar if clients book you, you charge for appointments or you plan mostly from your phone."
     },
     "alt:google-calendar:orig.intro": {
       "h": "a7bc1c1e2104",
@@ -107,8 +107,8 @@
       "en": "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right"
     },
     "alt:google-calendar:app:thunderbird.rev.intro": {
-      "h": "61df43a9cd93",
-      "en": "Thunderbird’s calendar has day, week and month views and a tasks list beside it. This review covers that built-in calendar. Thunderbird’s desktop calendar and its makers’ separate Appointment booking service have different features."
+      "h": "21ce742ff5c0",
+      "en": "Thunderbird’s calendar has day, week and month views and a tasks list beside it. This review covers that built-in calendar.\n\nThunderbird’s desktop calendar and its makers’ separate Appointment booking service have different features."
     },
     "alt:google-calendar:app:thunderbird.rev.good[0]": {
       "h": "c7c6c18c1fc1",
@@ -187,8 +187,8 @@
       "en": "Shown with our Focus Blocks mod."
     },
     "alt:google-calendar:app:calendar.rev.intro": {
-      "h": "f48b4459c45b",
-      "en": "We make Agent-Native Calendar. This page covers the newer web app. It’s separate from the open-source version."
+      "h": "be444c9634cf",
+      "en": "We make Agent-Native Calendar. This page covers the newer web app.\n\nIt’s separate from the open-source version."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "778839d21788",
@@ -241,34 +241,6 @@
     "alt:google-calendar:cred[1].text": {
       "h": "851a3db30e64",
       "en": "Agent-Native Calendar picture: shown with our Focus Blocks mod."
-    },
-    "orig:google-calendar:plans": {
-      "h": "15b4aa275724",
-      "en": "Google Calendar is free with a Google account and includes one booking page checked against one calendar. Google Workspace Business Starter has the same limit, and the Frontline and Essentials plans have no booking pages. Checking several calendars, sending reminders and taking payments all come with Business Standard, at $14 per person a month billed yearly or $16.80 billed monthly. Google One Premium and Google AI Pro include the first two, but not payments. US prices, checked December 2026."
-    },
-    "orig:google-calendar:guideLink": {
-      "h": "d640bd05ac45",
-      "en": "See free Google Calendar alternatives"
-    },
-    "orig:google-calendar:slides[0].alt": {
-      "h": "3f11da797e05",
-      "en": "Google’s illustration of setting bookable hours in Google Calendar"
-    },
-    "orig:google-calendar:slides[1].alt": {
-      "h": "a8932c400b60",
-      "en": "Google’s illustration of sharing a Google Calendar booking page"
-    },
-    "orig:google-calendar:ch[0].fit": {
-      "h": "d411e8f5b507",
-      "en": "for an encrypted calendar"
-    },
-    "orig:google-calendar:ch[1].fit": {
-      "h": "81ab162b772b",
-      "en": "for booking pages that take payments"
-    },
-    "orig:google-calendar:ch[2].fit": {
-      "h": "951e121b603f",
-      "en": "for Google, Outlook and iCloud calendars together"
     },
     "cmp:google-calendar:takeaway": {
       "h": "ae354d133d2a",

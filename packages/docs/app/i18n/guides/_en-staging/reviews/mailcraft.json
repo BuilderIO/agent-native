@@ -15,8 +15,8 @@
       "en": "Reviewed December 2026 · Agent-Native version 0.17.1"
     },
     "rev:mailcraft:v.intro": {
-      "h": "e3f2b242097f",
-      "en": "**The version in Agent-Native lets you try the layout with sample mail.** It can also open mail you saved on this computer as .eml or .mbox files, but it can’t connect to a live inbox, send or receive mail. For that, you’ll need MailCraft’s free, open-source desktop app for Windows, Mac or Linux. Its makers describe support for Outlook archives and Microsoft 365 work accounts. We didn’t connect an account or import an archive."
+      "h": "ba79fec431ce",
+      "en": "**The version in Agent-Native lets you try the layout with sample mail.** It can also open mail you saved on this computer as .eml or .mbox files, but it can’t connect to a live inbox, send or receive mail.\n\nFor that, you’ll need MailCraft’s free, open-source desktop app for Windows, Mac or Linux. Its makers describe support for Outlook archives and Microsoft 365 work accounts.\n\nWe didn’t connect an account or import an archive."
     },
     "rev:mailcraft:v.good[0]": {
       "h": "a6a3aae34b46",
@@ -58,13 +58,29 @@
       "h": "574a3d03d394",
       "en": "A week of invented meetings in MailCraft’s calendar"
     },
+    "rev:mailcraft:slides[1].alt": {
+      "h": "fbf4ec8f5918",
+      "en": "MailCraft 0.17.1’s built-in demo inbox being scrolled. The recording is sped up and shows a pointer."
+    },
+    "rev:mailcraft:slides[1].caption": {
+      "h": "6af48e7875d6",
+      "en": "The built-in demo inbox, not a real mailbox."
+    },
+    "rev:mailcraft:slides[1].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "en": "MailCraft 0.17.1’s built-in demo inbox being scrolled. The recording is sped up and shows a pointer."
+    },
+    "rev:mailcraft:slides[1].clip.caption": {
+      "h": "6af48e7875d6",
+      "en": "The built-in demo inbox, not a real mailbox."
+    },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
       "en": "Does MailCraft feel like Outlook?"
     },
     "rev:mailcraft:body": {
-      "h": "b5598073cc4a",
-      "en": "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement. Mail saved as .eml or .mbox files opens in it too."
+      "h": "a7fd006a645a",
+      "en": "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement.\n\nMail saved as .eml or .mbox files opens in it too."
     },
     "rev:mailcraft:result": {
       "h": "e4e8d3549123",
@@ -95,8 +111,8 @@
       "en": "Does MailCraft work with Gmail and Outlook.com?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "3d4c838f0a49",
-      "en": "**With Microsoft 365, test an invitation before you rely on it.** With anything else, keep your meetings in the app you use now. MailCraft says iCloud, Fastmail and Nextcloud calendars can be shown but not changed."
+      "h": "a6fa6373e3e9",
+      "en": "**With Microsoft 365, test an invitation before you rely on it.** With anything else, keep your meetings in the app you use now.\n\nMailCraft says iCloud, Fastmail and Nextcloud calendars can be shown but not changed."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",
@@ -155,8 +171,8 @@
       "en": "Can I bring years of old mail?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "bde0e835e7c0",
-      "en": "**First check where the old mail lives.** If it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across. It can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy. Changes won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import. The Agent-Native version’s import command says the browser can’t do it."
+      "h": "c76dcd26a518",
+      "en": "**MailCraft’s desktop app can bring an old Outlook archive in, but the result stays a separate copy.** First check where the old mail lives.\n\nIf it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, MailCraft says the desktop app can import it and show what came across.\n\nIt can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy.\n\nChanges won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import.\n\nThe Agent-Native version’s import command says the browser can’t do it."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "9d55ac04bb58",
@@ -183,16 +199,8 @@
       "en": "Can it keep newsletters away from real people?"
     },
     "rev:mailcraft:story:newsletters.body": {
-      "h": "4f9161ad1da6",
-      "en": "**Gmail users have a head start.** MailCraft’s guide says the desktop app shows Gmail’s own groups, including Promotions and Social. For other accounts, the release notes describe starting a rule by right-clicking a newsletter.\n\nThe separate tabs for people and mailing lists in the picture come from our Split inbox mod, part of the sample inbox in Agent-Native. You’ll still need to set up rules for your own mail in the desktop app."
-    },
-    "rev:mailcraft:story:newsletters.img[0].alt": {
-      "h": "2deade9060f6",
-      "en": "MailCraft’s sample inbox with separate Direct and Lists tabs above the messages"
-    },
-    "rev:mailcraft:story:newsletters.credit[0]": {
-      "h": "ce2bc54f5c0a",
-      "en": "Shown with our Split inbox mod."
+      "h": "c1d5562f1f97",
+      "en": "**Gmail users have a head start.** MailCraft’s guide says the desktop app shows Gmail’s own groups, including Promotions and Social.\n\nFor other accounts, the release notes describe starting a rule by right-clicking a newsletter.\n\nYou’ll still need to set up rules for your own mail in the desktop app."
     },
     "rev:mailcraft:qa[0][0]": {
       "h": "29ea1fa382f6",
@@ -297,6 +305,26 @@
     "rev:mailcraft:rep:fb[0].q[2].source": {
       "h": "ffeace8ab3c9",
       "en": "GitHub, December 2026"
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "en": "Outlook for Mac is free for personal use. Microsoft offers ad-free email for a fee. Microsoft 365 Personal includes Word and Excel and costs $9.99 a month or $99.99 a year in the US. Prices checked December 2026."
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "en": "See free Outlook alternatives"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "en": "Microsoft Outlook’s Message List settings with Focused and Other selected"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "en": "for mail and calendar with its own phone apps"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "en": "for moving a small company’s mail off Microsoft"
     },
     "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
       "h": "fe143b860de8",

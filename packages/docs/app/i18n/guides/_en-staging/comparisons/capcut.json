@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "capcut",
+  "id": "capcut",
   "units": {
     "alt:capcut:lead": {
       "h": "fb9a52beb8ad",
@@ -571,8 +571,8 @@
       "en": "Keep the CapCut project, its clips and an SRT export before rebuilding an edit elsewhere."
     },
     "alt:capcut:compat.table.caption": {
-      "h": "7a08e01d6052",
-      "en": "This covers one CapCut 10.0.0 project on a Mac and one unencrypted project on Linux that was made by a script and never opened in CapCut. We haven’t tried encrypted projects. One MP4 from Concat opened in CapCut with captions supplied separately, too little to give a grade. Concat has no Compatibility grade for CapCut projects because we found no set of 10 independently published CapCut projects we may use for this test."
+      "h": "9ae0da6bc519",
+      "en": "Our 18-second edit was the only project we tested that came from CapCut. A script made the Linux example. We never opened it in CapCut. We couldn’t find 10 published projects with their original media, so we didn’t grade this import. We didn’t test encrypted projects. We tried one MP4 with a separate caption file."
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -587,16 +587,16 @@
       "en": "What to expect"
     },
     "alt:capcut:compat.table.row[0].c[0]": {
-      "h": "33d71e260f2a",
-      "en": "Opens some projects"
+      "h": "0764f31e92c9",
+      "en": "Opened our one project"
     },
     "alt:capcut:compat.table.row[0].c[1]": {
       "h": "178a301c5690",
       "en": "Imports and retimes"
     },
     "alt:capcut:compat.table.row[0].c[2]": {
-      "h": "8c31c63557c7",
-      "en": "Choose Open project and select the project folder itself. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut."
+      "h": "037f9df0656d",
+      "en": "Choose Open project and select the project folder itself. On a Mac, Concat opened our CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut."
     },
     "alt:capcut:compat.table.row[1].c[0]": {
       "h": "fd163ded0805",
@@ -649,58 +649,6 @@
     "alt:capcut:cred[3].text": {
       "h": "ccb21f20e016",
       "en": "Kevin MacLeod"
-    },
-    "orig:capcut:plans": {
-      "h": "33fe6fce48f9",
-      "en": "CapCut has a free plan. On December 22, 2026, we saw Pro listed at $17.99 a month or $149.99 a year on one visit and $19.99 a month or $179.99 a year on another. Sign in to check your price."
-    },
-    "orig:capcut:guideLink": {
-      "h": "672d3b79a336",
-      "en": "Best free CapCut alternatives in 2027"
-    },
-    "orig:capcut:slides[0].alt": {
-      "h": "777d50d0b7cb",
-      "en": "CapCut’s desktop editor with a skateboarder in the preview, clips on the left, settings on the right and the timeline below"
-    },
-    "orig:capcut:slides[1].alt": {
-      "h": "041fc09cbb96",
-      "en": "CapCut with a caption over a woman talking and the caption list enlarged on the right"
-    },
-    "orig:capcut:ch[0].fit": {
-      "h": "766c3c92273a",
-      "en": "for trimming long recordings without losing quality"
-    },
-    "orig:capcut:ch[1].fit": {
-      "h": "6cc83702008b",
-      "en": "for editing in a desktop browser if you’re comfortable using a beta"
-    },
-    "orig:capcut:ch[2].fit": {
-      "h": "fb2893e3e94f",
-      "en": "for a full editor on Linux"
-    },
-    "orig:capcut:ch[3].fit": {
-      "h": "8766844a389f",
-      "en": "if you want to follow the rewrite of a browser editor. Its earlier working version is archived"
-    },
-    "orig:capcut:ch[4].fit": {
-      "h": "e9fb167cfa5b",
-      "en": "for Windows, Linux or Intel Macs. The project says its Apple silicon build still needs work"
-    },
-    "orig:capcut:st:concat-correct-captions.heading": {
-      "h": "b065e0584a4c",
-      "en": "Do caption fixes survive reopening?"
-    },
-    "orig:capcut:st:concat-correct-captions.body": {
-      "h": "033ea6b9b12f",
-      "en": "Concat misheard two words, and Replace all fixed both. We enlarged one line and put a translucent background behind it. **Both changes were still there when we reopened the project.** A separate SRT export carries the corrected words and timing."
-    },
-    "orig:capcut:st:concat-correct-captions.img[0].alt": {
-      "h": "01b75c0dab6b",
-      "en": "The corrected word “universe” in larger type on a dark translucent strip across the rocket"
-    },
-    "orig:capcut:st:concat-correct-captions.credit[0]": {
-      "h": "06552eff6885",
-      "en": "NASA"
     },
     "cmp:capcut:gridIntro": {
       "h": "730e0de8a897",
@@ -991,8 +939,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "c8e59c57accc",
-      "en": "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade."
+      "h": "29e951f6f47c",
+      "en": "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media."
     },
     "gr:alternatives/capcut:Concat:Compatibility.st": {
       "h": "f83d298e6751",
@@ -1005,6 +953,10 @@
     "gr:alternatives/capcut:Concat:Performance.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
+    },
+    "gr:alternatives/capcut:Concat:User feedback.s": {
+      "h": "efd76d68fb17",
+      "en": "We found two recent firsthand reports, too few for a grade."
     },
     "gr:alternatives/capcut:Concat:User feedback.st": {
       "h": "a1854e1350e4",

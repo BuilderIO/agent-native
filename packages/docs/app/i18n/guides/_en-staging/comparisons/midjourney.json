@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "midjourney",
+  "id": "midjourney",
   "units": {
     "alt:midjourney:lead": {
       "h": "602f3416950c",
@@ -470,66 +470,6 @@
       "h": "8bd5127b2432",
       "en": "ComfyUI picture: no AI model used."
     },
-    "orig:midjourney:plans": {
-      "h": "668ed49c7626",
-      "en": "Midjourney’s Basic plan costs $10 a month, or $96 if you pay for a year."
-    },
-    "orig:midjourney:guideLink": {
-      "h": "5f2883569e1d",
-      "en": "Compare the free Midjourney alternative"
-    },
-    "orig:midjourney:win.alt": {
-      "h": "af96648210ff",
-      "en": "Finished Midjourney image of a riverside town with glass domes and hanging gardens"
-    },
-    "orig:midjourney:slides[0].alt": {
-      "h": "af96648210ff",
-      "en": "Finished Midjourney image of a riverside town with glass domes and hanging gardens"
-    },
-    "orig:midjourney:slides[1].alt": {
-      "h": "451d1f1fb3a1",
-      "en": "Finished Midjourney image of a castle on a wooded hill at sunset"
-    },
-    "orig:midjourney:slides[1].caption": {
-      "h": "537b4c6184e4",
-      "en": "Made with an older version."
-    },
-    "orig:midjourney:slides[1].credit.text": {
-      "h": "7a88fc80f62f",
-      "en": "Chikorita"
-    },
-    "orig:midjourney:slides[2].alt": {
-      "h": "7beeb6c870b6",
-      "en": "Finished Midjourney image of a fluffy white bear cub in snow"
-    },
-    "orig:midjourney:slides[2].caption": {
-      "h": "537b4c6184e4",
-      "en": "Made with an older version."
-    },
-    "orig:midjourney:slides[2].credit.text": {
-      "h": "7a88fc80f62f",
-      "en": "Chikorita"
-    },
-    "orig:midjourney:perf.summary": {
-      "h": "fd81fc7d1269",
-      "en": "InvokeAI made the first picture in 95 seconds, about 13 seconds ahead of ComfyUI with the same model. On this Mac, each picture still took at least a minute in both. Four more took about 6½ minutes in InvokeAI and 6¾ in ComfyUI. Both took about a minute to change an existing picture. The grades compare only these two apps on the same Mac. We sent requests directly to each app, so we didn’t measure how quickly the controls respond."
-    },
-    "orig:midjourney:perf.scope": {
-      "h": "694dea681fb9",
-      "en": "Median times for three jobs, three rounds each · December 25, 2026"
-    },
-    "orig:midjourney:perf.method": {
-      "h": "edd2e84c3fe2",
-      "en": "We timed InvokeAI 7.0.1 and ComfyUI on Dec 25, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). We timed ComfyUI from its maker’s own public code of Dec 16, 2026, which calls itself version 0.49.0, not the modified copy that our Get button installs. Both used the same model file (Juggernaut XL v9), the same prompt, a size of 1024 x 1024 and 20 steps for each new picture. Changing a picture took 12 steps in both. Each app did every job three times, taking turns, and the middle time counts. No job varied by more than 2% between rounds. Each app gets a tenth of a second per job without a deduction."
-    },
-    "orig:midjourney:perf.limits": {
-      "h": "a6b22cd56b5d",
-      "en": "The first picture runs from the request until the finished picture is on disk, loading the model included. Opening the app isn’t timed. Four more pictures means four new pictures in a row, until the last file is complete. Changing a picture means one new version of a given picture, until the file is complete. Changing a picture used the same input picture in both. The two apps’ pictures aren’t identical, although the settings are. We didn’t grade how good they look. InvokeAI always draws small previews while it works, so we turned on the same kind of preview in ComfyUI. Before every start we read the whole model file once, so neither app gained from the other having used it. Every picture got a new seed, so neither app could reuse an earlier picture. The prompt was the same, and we left each app’s own way of reusing earlier steps switched on. ComfyUI’s log shows that it reused the prompt it had already read. InvokeAI’s records don’t say whether it did. InvokeAI’s window was open during the test, while ComfyUI ran without one. We didn’t measure how much that matters. Everything else stayed at each app’s own default. InvokeAI ran in its single-user mode, without an account."
-    },
-    "orig:midjourney:perf.evidence": {
-      "h": "807d499e54d6",
-      "en": "How we timed it, and every run"
-    },
     "cmp:midjourney:gridIntro": {
       "h": "eae133d872bf",
       "en": "All three make pictures from words and edit parts of them. Midjourney needs no local setup. InvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture."
@@ -587,8 +527,8 @@
       "en": "Drop a ComfyUI PNG with a saved workflow onto the canvas to reopen its steps. Midjourney lets you reuse the words and a starting number called a seed. InvokeAI stores each picture’s settings inside the file, and Recall all brings them back."
     },
     "cmp:midjourney:row:run-a-job-on-many-files-by-itself.note": {
-      "h": "48aae499be3d",
-      "en": "ComfyUI can be driven by a script. Midjourney’s terms don’t allow the kind of automated input our script would use. In InvokeAI a workflow can repeat the same steps for every item in a collection."
+      "h": "ab659844dd01",
+      "en": "ComfyUI can be driven by a script. Midjourney’s terms don’t allow automated input, so a script can’t do the work for you there. In InvokeAI a workflow can repeat the same steps for every item in a collection."
     },
     "cmp:midjourney:row:works-on-any-computer.note": {
       "h": "41b4e2f5b290",

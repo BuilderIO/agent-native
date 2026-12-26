@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "sibelius",
+  "id": "sibelius",
   "units": {
     "alt:sibelius:lead": {
       "h": "bd117cdab678",
@@ -325,38 +325,6 @@
     "alt:sibelius:cred[2].text": {
       "h": "fe6cd8d8370b",
       "en": "Sibelius is a trademark of Avid, which has no connection to this guide."
-    },
-    "orig:sibelius:plans": {
-      "h": "917b9d8b7c60",
-      "en": "Sibelius First is free for scores with up to eight staves. Editing larger scores takes a paid edition, and Avid’s own page has the current prices. Checked December 2026."
-    },
-    "orig:sibelius:guideLink": {
-      "h": "dd0235db5035",
-      "en": "See the free Sibelius alternative"
-    },
-    "orig:sibelius:slides[0].alt": {
-      "h": "188dcc5afcc9",
-      "en": "Sibelius Ultimate with a score for two guitars open, showing notes and tablature under the Notations tools"
-    },
-    "orig:sibelius:slides[0].caption": {
-      "h": "7d42e899bc6f",
-      "en": "The paid Ultimate edition. Sibelius is a trademark of Avid, which has no connection to this guide."
-    },
-    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
-      "h": "18655a7998ac",
-      "en": "What needs checking before printing a part?"
-    },
-    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "en": "**Zoom in on the words and dynamics.** Slurs and dynamics survived a MusicXML import into MuseScore Studio, but the word “sempre” landed on top of “pp”. That score came from an earlier version of MuseScore. We haven’t tried one from Sibelius."
-    },
-    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
-      "h": "f4e97a075eba",
-      "en": "Page one of the Grosse Fuge in MuseScore Studio"
-    },
-    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
-      "h": "b09095de626c",
-      "en": "Overlapping sempre and pp markings in MuseScore Studio"
     },
     "cmp:sibelius:takeaway": {
       "h": "eb9679d6f476",

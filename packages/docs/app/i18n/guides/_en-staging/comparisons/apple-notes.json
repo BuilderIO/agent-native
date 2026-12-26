@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "apple-notes",
+  "id": "apple-notes",
   "units": {
     "alt:apple-notes:lead": {
       "h": "0ebfb4a14953",
@@ -147,8 +147,8 @@
       "en": "AFFiNE’s download page"
     },
     "alt:apple-notes:app:memos.intro": {
-      "h": "0c1218a5874f",
-      "en": "Memos is a free, private place for quick notes that reads like a personal feed."
+      "h": "34e2839c6211",
+      "en": "Memos keeps short notes in a searchable feed. It’s free, and the Agent-Native version keeps your notes on one Mac."
     },
     "alt:apple-notes:app:memos.slides[0].alt": {
       "h": "234bdb17270d",
@@ -313,22 +313,6 @@
     "alt:apple-notes:compat.table.row[1].c[2]": {
       "h": "698f6a0605ce",
       "en": "Memos expects a ZIP file made by Memos. For a few Apple Notes, choose Edit > Copy as Markdown on a Mac and paste the text into a new memo. We haven’t tried this. Keep your own copies of attachments."
-    },
-    "orig:apple-notes:plans": {
-      "h": "525137320cbd",
-      "en": "Apple Notes is free with every Mac, iPhone and iPad. Extra iCloud storage costs more. Checked December 2026."
-    },
-    "orig:apple-notes:guideLink": {
-      "h": "bcbeb5dd1d39",
-      "en": "See Apple Notes alternatives"
-    },
-    "orig:apple-notes:slides[0].alt": {
-      "h": "cb6c18b819ae",
-      "en": "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo"
-    },
-    "orig:apple-notes:slides[1].alt": {
-      "h": "4e29782be202",
-      "en": "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic"
     },
     "cmp:apple-notes:takeaway": {
       "h": "86cb2f0d40e2",
@@ -523,12 +507,12 @@
       "en": "Memos in Apps & Mods"
     },
     "gr:alternatives/apple-notes:AFFiNE:Performance.s": {
-      "h": "6f1c1d199d98",
-      "en": "We haven’t timed AFFiNE here, because our Apple Notes test ended without a speed grade."
+      "h": "7dc046f6f504",
+      "en": "We tried AFFiNE and Memos on Linux. Only pasting and importing notes took long enough to time, and we need three such jobs for a grade."
     },
     "gr:alternatives/apple-notes:AFFiNE:Performance.st": {
-      "h": "6cd49c0652e4",
-      "en": "Can't test yet"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     },
     "gr:alternatives/apple-notes:Apple Notes:Compatibility.s": {
       "h": "888cba28dacd",

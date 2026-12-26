@@ -15,8 +15,8 @@
       "en": "Reviewed December 2026 · PostHog Cloud · Documentation and user reports"
     },
     "rev:posthog:v.intro": {
-      "h": "3e684a3b0e9c",
-      "en": "**PostHog is a good fit if the people who watch your signup numbers also fix the signup form.** Both PostHog and Amplitude let you go from a funnel to a recording. PostHog also groups errors into issues your team can assign. If you’re moving from Amplitude, budget time to rebuild your dashboards."
+      "h": "096df9171853",
+      "en": "**PostHog is a good fit if the people who watch your signup numbers also fix the signup form.** Both PostHog and Amplitude let you go from a funnel to a recording. PostHog also groups errors into issues your team can assign. \n\nIf you’re moving from Amplitude, budget time to rebuild your dashboards."
     },
     "rev:posthog:v.good[0]": {
       "h": "9fc986502a5a",
@@ -35,8 +35,8 @@
       "en": "**A simple dashboard comes with a long menu.** Charts share space with surveys, feature flags and error tracking. If you only need a visitor count, that can be a lot to learn."
     },
     "rev:posthog:v.bad[1]": {
-      "h": "cbe4021d110f",
-      "en": "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer paid support for your own copy. Some features are missing too, such as grouping your numbers by customer company. PostHog recommends its hosted service for most companies and says your own copy is unlikely to cope with more than a few hundred thousand events without a lot of extra work."
+      "h": "e13a3659470a",
+      "en": "**Hosting it yourself makes you the administrator.** You install it, keep it updated and fix it when it breaks, because PostHog doesn’t offer paid support for your own copy. Some features are missing too, such as grouping your numbers by customer company. \n\nPostHog recommends its hosted service for most companies and says your own copy is unlikely to cope with more than a few hundred thousand events without a lot of extra work."
     },
     "rev:posthog:v.bad[2]": {
       "h": "fd637012182e",
@@ -71,16 +71,16 @@
       "en": "Features"
     },
     "rev:posthog:tradeoff": {
-      "h": "07e1f4d3fa73",
-      "en": "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. PostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see."
+      "h": "fef795d6b612",
+      "en": "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus. \n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see."
     },
     "rev:posthog:takeaway": {
-      "h": "e3862a948f7a",
-      "en": "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag. Before switching, estimate the bill using the share of events tied to identified people.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts."
+      "h": "d09b1e08f46a",
+      "en": "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag. Before switching, estimate the bill using the share of events tied to identified people.  \n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts."
     },
     "rev:posthog:feedback": {
-      "h": "5490af30f0f3",
-      "en": "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. Amplitude published the funnel and checkout illustrations. User feedback excludes bug trackers. Last updated December 2026."
+      "h": "fd39e88690c3",
+      "en": "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. Amplitude published the funnel and checkout illustrations. \n\nUser feedback excludes bug trackers. Last updated December 2026."
     },
     "rev:posthog:compat.heading": {
       "h": "8626329c97a6",
@@ -131,8 +131,8 @@
       "en": "Can PostHog show me where people give up?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "b98f962205aa",
-      "en": "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. That saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday. Check the date range before anyone reports a fall in signups."
+      "h": "e45c0ab4d0c8",
+      "en": "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. That saves an engineer from guessing which page to look at.  \n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday. Check the date range before anyone reports a fall in signups."
     },
     "rev:posthog:story:funnels.img[0].alt": {
       "h": "a9f5c4554728",
@@ -143,8 +143,8 @@
       "en": "Can PostHog show me what went wrong?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "61edd6455ee5",
-      "en": "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear. Try it on a test page with made-up data first."
+      "h": "9d8938ba6553",
+      "en": "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.  Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear. \n\nTry it on a test page with made-up data first."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "302749f4e56e",
@@ -183,8 +183,8 @@
       "en": "What happens when I pass PostHog’s free limit?"
     },
     "rev:posthog:qa[0][1]": {
-      "h": "2c226056310a",
-      "en": "**Without a card, PostHog stops collecting and you aren’t charged.** With a card, you pay for extra usage. Set a billing limit for each product that allows one. PostHog says you can’t cap the cost of keeping logs longer. Anything over your limit is lost for good once a short grace period ends."
+      "h": "6165c5b5e913",
+      "en": "**Without a card, PostHog stops collecting and you aren’t charged.** With a card, you pay for extra usage. Set a billing limit for each product that allows one. \n\nPostHog says you can’t cap the cost of keeping logs longer. Anything over your limit is lost for good once a short grace period ends."
     },
     "rev:posthog:qa[0][2]": {
       "h": "8ef98396f473",
@@ -195,8 +195,8 @@
       "en": "Will PostHog cost less than Amplitude?"
     },
     "rev:posthog:qa[1][1]": {
-      "h": "08cfeb47c583",
-      "en": "**Check how many events are tied to a person.** At 5 million events a month, PostHog’s published rates work out to about $153 if all are anonymous or $560 if all are identified. Server events count as identified by default. Amplitude lists $281 per month for the same volume, or $225 a month billed yearly."
+      "h": "b603acec1b0f",
+      "en": "**Check how many events are tied to a person.** At 5 million events a month, PostHog’s published rates work out to about $153 if all are anonymous or $560 if all are identified. Server events count as identified by default. \n\nAmplitude lists $281 per month for the same volume, or $225 a month billed yearly."
     },
     "rev:posthog:qa[1][2]": {
       "h": "3c4c5396b77a",
@@ -207,8 +207,8 @@
       "en": "How long does PostHog keep my data?"
     },
     "rev:posthog:qa[2][1]": {
-      "h": "9e1a21eefffd",
-      "en": "**A year of events and up to 30 days of recordings on the free plan.** Paying as you go raises that to two years and up to 90 days. Amplitude’s free plan also gives you a year of data and a month of recordings, but saves only 10 charts. Its Plus plan has no chart limit."
+      "h": "33354fb5ed05",
+      "en": "**A year of events and up to 30 days of recordings on the free plan.** Paying as you go raises that to two years and up to 90 days. Amplitude’s free plan also gives you a year of data and a month of recordings, but saves only 10 charts. \n\nIts Plus plan has no chart limit."
     },
     "rev:posthog:qa[2][2]": {
       "h": "6597005dd802",
@@ -243,8 +243,8 @@
       "en": "Can PostHog’s AI answer questions about my data?"
     },
     "rev:posthog:qa[5][1]": {
-      "h": "962134cb05fa",
-      "en": "**Yes, on PostHog Cloud** once an administrator enables PostHog AI. It builds charts, writes SQL and finds recordings from plain-English questions, with 500 free credits a month and 1¢ per extra credit. It isn’t available in the self-hosted edition. Amplitude includes AI agents on every plan, including Free."
+      "h": "24190c7c3b99",
+      "en": "**Yes, on PostHog Cloud** once an administrator enables PostHog AI. It builds charts, writes SQL and finds recordings from plain-English questions, with 500 free credits a month and 1¢ per extra credit. \n\nIt isn’t available in the self-hosted edition. Amplitude includes AI agents on every plan, including Free."
     },
     "rev:posthog:qa[5][2]": {
       "h": "919f89cc46e5",
@@ -255,8 +255,8 @@
       "en": "Does PostHog train AI on my data?"
     },
     "rev:posthog:qa[6][1]": {
-      "h": "78a3668f28d9",
-      "en": "**On its US servers it can, unless you opt out.** An administrator can turn that off in the organization’s settings. It’s off by default on the EU servers. PostHog says it makes that data anonymous first and doesn’t let other companies train on it. Its AI features do pass your data to Anthropic, OpenAI and Google, and an administrator can turn them off. Amplitude says it doesn’t use your data to train generative AI or models shared between customers."
+      "h": "36df72881eb0",
+      "en": "**On its US servers it can, unless you opt out.** An administrator can turn that off in the organization’s settings. It’s off by default on the EU servers. \n\nPostHog says it makes that data anonymous first and doesn’t let other companies train on it. Its AI features do pass your data to Anthropic, OpenAI and Google, and an administrator can turn them off. \n\nAmplitude says it doesn’t use your data to train generative AI or models shared between customers."
     },
     "rev:posthog:qa[6][2]": {
       "h": "024931c345f1",
@@ -362,6 +362,38 @@
       "h": "2dc3c87e31fe",
       "en": "PostHog offers no paid support for your own copy, and leaves out features such as group analytics and dashboard subscriptions."
     },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "en": "Amplitude is **free up to 2 million events a month**, with 10,000 session replays, 10 saved charts and no limit on teammates. Plus needs a card and keeps the first 2 million events free. At 5 million events a month it costs $281 a month, or $225 a month paid yearly. Growth and Enterprise are priced by quote. Prices checked in December 2026."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "en": "Compare Amplitude alternatives"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "en": "for another hosted tool built around product questions"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "en": "for website statistics on your own server"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "en": "for simple website numbers without cookies"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "en": "Why might a conversion disappear from a funnel?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "en": "Suppose someone signs up on Friday and upgrades on Saturday. **A PostHog funnel ending Friday misses the upgrade.** Extend the date range to include Saturday before comparing totals with your Amplitude chart."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "en": "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade."
+    },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",
       "en": "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events, doing analysis, building dashboards, etc."
@@ -433,6 +465,14 @@
     "gr:reviews/posthog:PostHog:Performance.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
+    },
+    "gr:reviews/posthog:Umami:Performance.s": {
+      "h": "7ee2e2e4d64b",
+      "en": "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it."
+    },
+    "gr:reviews/posthog:Umami:Performance.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
     }
   }
 }

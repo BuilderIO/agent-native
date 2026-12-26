@@ -462,6 +462,94 @@
       "h": "6457ae960e03",
       "en": "We opened a 3MF in FreeCAD and moved the mesh. A script checked the geometry. We didn’t check slicer settings or print it."
     },
+    "orig:solidworks:plans": {
+      "h": "e318d0d9ae2e",
+      "en": "SOLIDWORKS lists Design Standard at $2,820 a year for one US user before local tax. Professional adds photorealistic rendering at $3,456 a year. Premium adds cable routing at $4,716 a year. For personal projects, SOLIDWORKS for Makers costs $48 a year. Commercial SOLIDWORKS can’t open native Makers files. Checked December 2026."
+    },
+    "orig:solidworks:guideLink": {
+      "h": "41705c39216b",
+      "en": "See free SOLIDWORKS alternatives"
+    },
+    "orig:solidworks:slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "en": "A machine control panel in SOLIDWORKS with its small fasteners selected in blue"
+    },
+    "orig:solidworks:slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "en": "Cables routed through a see-through electronics enclosure in SOLIDWORKS"
+    },
+    "orig:solidworks:slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "en": "Needs the Premium plan."
+    },
+    "orig:solidworks:perf.summary": {
+      "h": "167b17a479e4",
+      "en": "SolidCraft opened our large model about seven seconds sooner on a Mac. It opened a STEP model of 4,000 identical drilled plates in about a second, compared with eight seconds in FreeCAD. FreeCAD doubled the model’s size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We used SolidCraft 0.71.0 and FreeCAD 26.3.0 on macOS. Other designs may give different results."
+    },
+    "orig:solidworks:perf.scope": {
+      "h": "a691251ea6ff",
+      "en": "Median times for three jobs with one model of 4,000 parts, three rounds each · December 25, 2026"
+    },
+    "orig:solidworks:perf.method": {
+      "h": "d1c6870e79b6",
+      "en": "We timed FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026, with the same file. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the practice pictures without seeing the times. After every export we opened the file again and checked all 4,000 parts. The model is a 32.6 MB STEP file with 4,000 drilled plates, made by our own script. Opening runs from the last click in the import window until the whole model has finished appearing. Doubling the size adds up the waits after each click or key: until the enlarged preview shows, and after OK. In FreeCAD it also includes the wait for the scale fields after you confirm the origin. Exporting runs from the click on Save until the file is completely written. We haven’t timed SOLIDWORKS."
+    },
+    "orig:solidworks:perf.limits": {
+      "h": "b22af1377972",
+      "en": "FreeCAD crashed once in four timed attempts, in the second step of doubling the size. We don’t know what caused the crash. Our test script may have played a part. We left that attempt out and repeated the round, and only the repeat counts. In an earlier try that we didn’t time, FreeCAD also crashed when we clicked OK to scale a model. Separately, in other tries we didn’t time, macOS said “FreeCAD quit unexpectedly” after we had quit it normally. When we had exported a file first, the file was already complete. Without any one round, FreeCAD gets 42.2 to 42.6 and SolidCraft 96.6 to 97.5. No letter changes. SolidCraft had already done part of the export before our clock started, while its export window was open. With that work added for both apps, the grades and the fastest app in each job stay the same (FreeCAD 45.6, SolidCraft 97.5). Added for only one of the two apps, FreeCAD would get 40.8 to 47.4, still a D. In two steps of FreeCAD’s practice the reader saw the finished picture earlier than our clock, by 0.46 seconds in opening and 0.16 seconds in doubling the size. With that taken off, FreeCAD gets 43.3 and SolidCraft 96.4. No letter changes. SolidCraft kept using about 14% of one processor core while it waited in its Open window. We raised the limit for that kind of background work for both apps before any counted round. Where the enlarged model ends up differs: FreeCAD scales around the origin, SolidCraft around the middle of the model. The size is the same. We stopped or set aside twelve other attempts before scoring, none because of a fault in either app."
+    },
+    "orig:solidworks:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:solidworks:st:resize-a-part.heading": {
+      "h": "fdd8c7bf05ff",
+      "en": "Can you resize a part from one dimension without redrawing the holes?"
+    },
+    "orig:solidworks:st:resize-a-part.body": {
+      "h": "56e8f549eab2",
+      "en": "In FreeCAD on Linux, yes, once you tie the thickness to a spreadsheet cell. **At 14, 16 and 22 mm, our carrier’s pocket and both threaded holes stayed in place**, though you still edit the cell reference for each size. SolidCraft’s modeling guide describes updating dependent features from a sketch dimension; we haven’t tested that on this part."
+    },
+    "orig:solidworks:st:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "en": "FreeCAD’s sketch shows the plate’s width and depth in red"
+    },
+    "orig:solidworks:st:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "en": "The carrier beside the FreeCAD spreadsheet with the 22 mm cell selected"
+    },
+    "orig:solidworks:st:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "en": "Close view of the helical thread inside the bore in FreeCAD"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
+      "h": "63fed8b55d21",
+      "en": "What should you check before sending a drawing to the shop?"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.body": {
+      "h": "87841f775c1f",
+      "en": "Our FreeCAD drawing kept all four views and six dimensions in the PDF. **Check the title block for sample material and tolerance values** before sending it. Ours still needed hole callouts and the pocket depth. On a separate bracket, we checked two parts for overlap. The blue crescent shows where they would collide in that position. We didn’t test the full range of motion."
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
+      "h": "26d391c79fd1",
+      "en": "An A3 sheet in FreeCAD showing four views of the carrier and six dimensions"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
+      "h": "85074ccb3de7",
+      "en": "A blue crescent beside the central hole highlights shared material in FreeCAD"
+    },
+    "orig:solidworks:st:milling-simulation.heading": {
+      "h": "4121ea486599",
+      "en": "Can you check what a CNC cutter leaves behind before cutting metal?"
+    },
+    "orig:solidworks:st:milling-simulation.body": {
+      "h": "4be7ffc76f85",
+      "en": "**The virtual cutter left two slivers in the corners.** FreeCAD let us spot them before cutting metal. The GRBL program covered the pocket and outer edge, leaving the threaded holes for another operation. FreeCAD warned that the machine was missing. We didn’t verify the cutting settings or run the program on a mill. SolidCraft lists machining on its roadmap."
+    },
+    "orig:solidworks:st:milling-simulation.img[0].alt": {
+      "h": "b0f73bb1ab83",
+      "en": "FreeCAD’s simulation with the tool lifted above the pocket and narrow strips at the corners"
+    },
     "gr:reviews/freecad:FreeCAD:Compatibility.s": {
       "h": "942597cc0972",
       "en": "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list."

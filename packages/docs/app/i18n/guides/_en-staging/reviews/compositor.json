@@ -294,53 +294,181 @@
       "h": "e71770fb5ef9",
       "en": "Compare the type layers and exports"
     },
-    "rev:compositor:qa[0][0]": {
-      "h": "78393e6132a2",
-      "en": "Which format should I use for a design I’ll update?"
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "en": "Adobe’s Photography plan includes Photoshop and Lightroom for $19.99 a month on an annual US plan, billed monthly. If you keep that plan for Lightroom, switching editors saves you nothing. Prices checked in December 2026."
     },
-    "rev:compositor:qa[0][1]": {
-      "h": "cbf507f38e33",
-      "en": "**Keep the Compositor project.** A PSD export can turn a headline into a picture, so a designer in Photoshop may have to typeset it again."
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "en": "Compare free Photoshop alternatives"
     },
-    "rev:compositor:qa[0][2]": {
-      "h": "d5da11772fce",
-      "en": "Compare the lettering"
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "en": "Photoshop with the same alpine lake photograph open"
     },
-    "rev:compositor:qa[1][0]": {
-      "h": "220b89ba2dc6",
-      "en": "Why did the colors change when I imported a PSD?"
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "en": "A sunset in Photoshop with the Curves properties open"
     },
-    "rev:compositor:qa[1][1]": {
-      "h": "97d3bdf0797d",
-      "en": "**An adjustment layer can behave differently in another editor.** Our Hubble image kept all its layers, yet the colors shifted as soon as we opened it. Check your design against a reference export from Photoshop."
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "en": "Riviera poster with the same layers in Photoshop"
     },
-    "rev:compositor:qa[1][2]": {
-      "h": "9c93f552decf",
-      "en": "Compare the colors"
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "en": "for editing in a browser without installing anything"
     },
-    "rev:compositor:qa[2][0]": {
-      "h": "50e2260fe6b1",
-      "en": "Can Compositor open a Photoshop file on a Mac?"
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "en": "for drawing and digital painting"
     },
-    "rev:compositor:qa[2][1]": {
-      "h": "d5875a5dcf6b",
-      "en": "**Use Import for a PSD.** Compositor brought in all five layers of the original travel poster, but more complex designs lost adjustment layers and editable Smart Objects."
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "en": "How closely do the colors match?"
     },
-    "rev:compositor:qa[2][2]": {
-      "h": "842b1fbc9649",
-      "en": "See the imported poster"
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "en": "All three Mac apps kept the 12 layers in this Hubble photograph. Only two kept its colors. Photoshop reproduced the original exactly, and we could barely tell PhotoCraft’s version apart. Compositor turned the nebula yellow. Every pixel in its PNG had a blue value of zero."
     },
-    "rev:compositor:qa[3][0]": {
-      "h": "7a9ddb92784c",
-      "en": "Do I need a new Mac for Compositor?"
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "en": "Green and gold clouds in the Bug Nebula, identical to the original in Photoshop"
     },
-    "rev:compositor:qa[3][1]": {
-      "h": "bb6c24924b7d",
-      "en": "**You need Apple silicon and macOS 26 or later.** That rules out Intel Macs, even if an older version of Photoshop still runs on yours."
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "en": "The same green shadows and gold highlights in PhotoCraft"
     },
-    "rev:compositor:qa[3][2]": {
-      "h": "0dafc069d962",
-      "en": "Check the app requirements"
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "en": "The clouds and shadows turn yellow in Compositor"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "en": "See both color tests"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "en": "Can you keep editing a Photoshop template?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "en": "A travel poster ought to be easy to reuse. Change the city, keep the design. When we changed Nice to Lyon in the Mac apps, Photoshop and PhotoCraft exported the full name. Compositor’s PNG stopped at LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "en": "A missing font can change a layout in Photoshop, too. Here, Arial Bold was installed on the same Mac for all three apps. PhotoCraft’s PSD kept the name editable in Photoshop. Compositor 1.9.5 turned it into an image, missing letter and all."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "en": "Riviera travel poster with NICE above the date, below the hills and setting sun"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "en": "Download the editable poster (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "en": "LYON centered above the date in Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "en": "All four letters of LYON above the date in PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "en": "Only LYO appears above the date in Compositor"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "en": "Compare the original type and exports"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "en": "Layers and Smart Objects"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "en": "If a client needs to swap a product shot next week, a Smart Object keeps the original artwork available inside the layout. In the two small sample files with Smart Objects, PhotoCraft kept them as Smart Objects. Compositor turned them into ordinary image layers. You can still move the pictures, but you lose the link to the originals."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "en": "See the file results"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "en": "Which cutout keeps the fine feathers?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "en": "Photoshop kept the wispy feathers around the owl’s face in one click. **PhotoCraft left much of the background in place.** Drawing a box around the owl helped but clipped fine feathers. Compositor removed nearly all the background, leaving a thin rim and a patch between the ear feathers. These are the Mac apps, PhotoCraft 0.24.6 and Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "en": "An owl cut out cleanly in Photoshop, with its layer mask showing in the Properties panel"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "en": "The same owl in PhotoCraft after one click, with most of the background still attached"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "en": "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "en": "The same owl cut out in Compositor, with a patch of background left between the feathers of the left ear"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "en": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "en": "How much work is left after removing a large object?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "en": "**Look at the hillside behind the bus.** Photoshop’s desert is mostly believable. Compositor cut the hill off sharply and smudged the sky. PhotoCraft repeated patches of rock and left an outline to clean up. Small bright stars against a soft background came out cleanly in all three Mac apps."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "en": "An abandoned bus in the desert, outlined with the Lasso in Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "en": "The bus replaced with desert ground in Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "en": "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "en": "The bus covered with rough, repeated rock in PhotoCraft"
     },
     "hl:compositor[0].text": {
       "h": "624937724c76",
@@ -365,6 +493,10 @@
     "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.s": {
+      "h": "6d03d5571f93",
+      "en": "We found three recent firsthand reports, too few for a grade."
     },
     "gr:reviews/compositor:Compositor:User feedback.st": {
       "h": "a1854e1350e4",

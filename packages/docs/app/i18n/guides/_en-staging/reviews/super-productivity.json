@@ -15,8 +15,8 @@
       "en": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android and web"
     },
     "rev:super-productivity:v.intro": {
-      "h": "f17726345766",
-      "en": "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer attached to each task, so you can compare the time you planned with the time you spent. Todoist takes less effort if all you need is a list of deadlines."
+      "h": "f30774f04e86",
+      "en": "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer attached to each task, so you can compare the time you planned with the time you spent.\n\nTodoist takes less effort if all you need is a list of deadlines."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "f6288d9b6604",
@@ -67,8 +67,8 @@
       "en": "What does the timer tell you that a task list can’t?"
     },
     "rev:super-productivity:body": {
-      "h": "8231e8a2bc71",
-      "en": "**A task can be on time and still take twice as long as you expected.** Say you allowed half an hour to review a proposal. When the timer reaches an hour, you know where the extra half hour went."
+      "h": "f8bbd88ea1b0",
+      "en": "**A task can be on time and still take twice as long as you expected.** Say you allowed half an hour to review a proposal.\n\nWhen the timer reaches an hour, you know where the extra half hour went."
     },
     "rev:super-productivity:result": {
       "h": "dcfdf08851d7",
@@ -99,8 +99,8 @@
       "en": "Can you bring your Todoist tasks into Super Productivity?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "437133a31627",
-      "en": "The importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.** Super Productivity shows you what it found before adding anything."
+      "h": "d1a5d055b9bb",
+      "en": "The importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.**\n\nSuper Productivity shows you what it found before adding anything."
     },
     "rev:super-productivity:compat.evidence": {
       "h": "ec2e2d8646d8",
@@ -273,6 +273,18 @@
     "rev:super-productivity:note:import": {
       "h": "2af2637db8cd",
       "en": "Todoist opens CSV files and Microsoft To Do lists. Super Productivity’s guide describes how to import from Todoist."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "en": "Todoist is free with five personal and five team projects. Pro costs $5 a month paid yearly, or $7 month to month. Business costs $8 a person each month paid yearly, or $10 month to month. Tax is extra. Every plan holds 300 open tasks in a project. Checked December 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "en": "See Todoist alternatives"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "en": "See Todoist on its site"
     },
     "hl:super-productivity[0].text": {
       "h": "c16c57cdf797",

@@ -63,10 +63,18 @@
       "en": "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward."
     },
     "rev:excalidraw:slides[0].alt": {
+      "h": "67bcebf83586",
+      "en": "Mermaid text typed into Excalidraw becomes a flowchart for planning an event. The box Book the hall is moved and renamed Reserve the hall, and its arrows stay attached."
+    },
+    "rev:excalidraw:slides[0].clip.alt": {
+      "h": "67bcebf83586",
+      "en": "Mermaid text typed into Excalidraw becomes a flowchart for planning an event. The box Book the hall is moved and renamed Reserve the hall, and its arrows stay attached."
+    },
+    "rev:excalidraw:slides[1].alt": {
       "h": "9eff4aec2802",
       "en": "Two selected rounded boxes in Excalidraw. Clicking the blue stroke swatch turns both outlines blue, then clicking black turns them back."
     },
-    "rev:excalidraw:slides[0].clip.alt": {
+    "rev:excalidraw:slides[1].clip.alt": {
       "h": "9eff4aec2802",
       "en": "Two selected rounded boxes in Excalidraw. Clicking the blue stroke swatch turns both outlines blue, then clicking black turns them back."
     },
@@ -103,8 +111,8 @@
       "en": "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code. What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans. Most of Excalidraw’s user feedback comes from Hacker News, where programmers gather."
     },
     "rev:excalidraw:method[0][0]": {
-      "h": "be5a38959392",
-      "en": "We left Miro’s Development ungraded because its release notes and Homebrew’s version history leave gaps in January and March 2026."
+      "h": "7953db50480d",
+      "en": "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A."
     },
     "rev:excalidraw:compat.heading": {
       "h": "874b2fe02e1e",
@@ -175,8 +183,8 @@
       "en": "Can you turn a written plan into an editable diagram?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "f62773db77a9",
-      "en": "Yes, if you start with a simple Mermaid flowchart. **Excalidraw gives you shapes you can rearrange together.**"
+      "h": "8cbdb6319cd6",
+      "en": "**Yes, for a simple Mermaid flowchart.** In this event plan, you can move and rename the step for booking the hall without redrawing the arrows."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
       "h": "483941231a8e",
@@ -211,10 +219,6 @@
       "en": "**A sketch can invite useful feedback before the design is settled.** One Excalidraw user says the look “makes it clear designs are rough and not blueprints”. For a final handoff, you can straighten the lines and choose a plain font."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "544b0e4ab2fa",
-      "en": "Use a different outline or color to draw attention to the part you need the client to review."
-    },
-    "rev:excalidraw:story:customer-ready.b[2].t[0]": {
       "h": "7ad3df5d564a",
       "en": "You can’t make one word bold inside a label. Give a deadline its own box if it needs to stand out."
     },
@@ -263,8 +267,8 @@
       "en": "How easy is it to rearrange a flowchart?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "cb2389ea4dc9",
-      "en": "**Excalidraw works well while the plan is changing.** Attached arrows follow a step when you move it, so you can rearrange a flow without reconnecting each box. Miro is a better fit if the team also needs to track the resulting tasks on the board."
+      "h": "e1a77a12f101",
+      "en": "**You can rearrange a flowchart without reconnecting each box.** In this launch plan, the arrows follow the build step as it moves. Miro is a better fit if the team also needs to track the resulting tasks on the board."
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "31aef7811ff5",
@@ -458,6 +462,26 @@
       "h": "1c0615c05cbb",
       "en": "Excalidraw uses the MIT license."
     },
+    "orig:miro:plans": {
+      "h": "9ef800c17d05",
+      "en": "Miro’s free plan lets you edit three boards. Miro lists voting and a timer on its paid Starter plan."
+    },
+    "orig:miro:guideLink": {
+      "h": "f9f8298ab311",
+      "en": "See Miro alternatives"
+    },
+    "orig:miro:ch[0].fit": {
+      "h": "c7c0c3ab9e79",
+      "en": "for formal diagrams that go to customers"
+    },
+    "orig:miro:ch[1].fit": {
+      "h": "45ff9c66694b",
+      "en": "for another quick whiteboard that opens without an account"
+    },
+    "orig:miro:ch[2].fit": {
+      "h": "955d4c03e755",
+      "en": "for teams that already work in Figma"
+    },
     "hl:excalidraw[0].text": {
       "h": "06b62cede5f7",
       "en": "I can do back-of-the-napkin drawing sessions with my peers in realtime…"
@@ -506,14 +530,6 @@
       "h": "987258b91c64",
       "en": "No dated releases"
     },
-    "gr:reviews/excalidraw:Excalidraw:Performance.s": {
-      "h": "d40c2b15478e",
-      "en": "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection."
-    },
-    "gr:reviews/excalidraw:Excalidraw:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
-    },
     "gr:reviews/excalidraw:Miro:Compatibility.s": {
       "h": "9a81b4536024",
       "en": "We haven’t tested this, because our test account could only join an existing Miro team."
@@ -521,14 +537,6 @@
     "gr:reviews/excalidraw:Miro:Compatibility.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
-    },
-    "gr:reviews/excalidraw:Miro:Development.s": {
-      "h": "bbbec3ef6960",
-      "en": "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026."
-    },
-    "gr:reviews/excalidraw:Miro:Development.st": {
-      "h": "5f1009f86533",
-      "en": "No public record"
     },
     "gr:reviews/excalidraw:Miro:Performance.s": {
       "h": "6b2c0a7ce7e1",

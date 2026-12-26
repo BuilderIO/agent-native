@@ -159,12 +159,20 @@
       "en": "Univer Sheets doesn’t store anything until a developer adds that. Decide where changes are saved before customers use it."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "684f5d7b19de",
-      "en": "Can you put Univer Sheets inside your own web page?"
+      "h": "d65d2998674c",
+      "en": "Is Univer Sheets good for quotes and budgets?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
-      "h": "b5715a986f22",
-      "en": "**Yes, and it’s the main reason to choose Univer.** Developers can put the sheet inside a web page and provide their own storage. That’s also the work involved: Univer won’t save anything for your customers until you decide where changes go. If you only need a spreadsheet for yourself, GridCraft is less trouble."
+      "h": "b0261079c720",
+      "en": "**Univer is a good fit for a quoting tool on your website.** A furniture seller can keep the line items in a spreadsheet and show the price and deposit beside it. In our example, the total is $3,140 and the 30% deposit is $942."
+    },
+    "rev:univer:story:in-your-own-page.b[1].img[0].alt": {
+      "h": "a2076cf24c31",
+      "en": "A furniture quote with line items in Univer Sheets and a $3,140 total, a $942 deposit and a Send quote button beside the sheet"
+    },
+    "rev:univer:story:in-your-own-page.b[2].t[0]": {
+      "h": "141b62137ce5",
+      "en": "Your developer still has to provide storage. The Send quote button belongs to our example page. We didn’t test sending a quote. For a personal budget, GridCraft is less work and opens Excel files for free."
     },
     "rev:univer:story:in-your-own-page.credit[0]": {
       "h": "c707ee4ecc24",
@@ -179,12 +187,20 @@
       "en": "."
     },
     "rev:univer:story:formulas.heading": {
-      "h": "dbe88c49b8be",
-      "en": "Do your formulas work in Univer Sheets?"
+      "h": "0877f17a30b9",
+      "en": "Can I rely on Univer for everyday calculations?"
     },
     "rev:univer:story:formulas.b[0].t[0]": {
-      "h": "832883aa5e05",
-      "en": "**You can look up a price with XLOOKUP or narrow a list with FILTER.** Both worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list of supported formulas if you rely on a particular Excel function."
+      "h": "972f53e81ace",
+      "en": "**The free edition covers ordinary totals and price lookups.** In our bird count, the Annual column adds up the four seasons for each place. That makes it easy to compare locations."
+    },
+    "rev:univer:story:formulas.b[1].img[0].alt": {
+      "h": "3b79e8f7175d",
+      "en": "Bird counts by place and season on our Univer Sheets test page, with =SUM(B2:E2) in the Annual column"
+    },
+    "rev:univer:story:formulas.b[2].t[0]": {
+      "h": "90e07004d254",
+      "en": "The version in Apps & Mods looks a little different. In a separate test, XLOOKUP and FILTER worked, as did the other seven formulas we tried. When we changed a quantity, the total updated. Check Univer’s list of supported formulas if you rely on a particular Excel function."
     },
     "rev:univer:story:formulas.credit[0]": {
       "h": "c707ee4ecc24",
@@ -197,6 +213,30 @@
     "rev:univer:story:formulas.credit[2]": {
       "h": "cdb4ee2aea69",
       "en": "."
+    },
+    "rev:univer:story:filters.heading": {
+      "h": "5feb30875e19",
+      "en": "Is Univer useful for sales reports?"
+    },
+    "rev:univer:story:filters.b[0].t[0]": {
+      "h": "6cf06d5d48c3",
+      "en": "**The free edition works well for comparing orders and checking regional totals.** Orange bars make the biggest orders stand out. The same sheet shows 22,574 in sales overall and 9,698 in the South."
+    },
+    "rev:univer:story:filters.b[1].img[0].alt": {
+      "h": "046c14e2c86c",
+      "en": "Sales with orange bars in the Total column and separate totals for all sales and the South"
+    },
+    "rev:univer:story:filters.b[2].t[0]": {
+      "h": "4929b4777f28",
+      "en": "A region filter narrows the list to the orders behind the figures. Here, just three sales in the West remain in view."
+    },
+    "rev:univer:story:filters.b[3].img[0].alt": {
+      "h": "bf00f6ad7262",
+      "en": "A sales list in Univer Sheets filtered to three rows from the West region"
+    },
+    "rev:univer:story:filters.b[4].t[0]": {
+      "h": "27fbbb2928d4",
+      "en": "SUMIF can give you a regional total for free. If you need a PivotTable or a chart for a monthly meeting, Univer charges for both."
     },
     "rev:univer:story:what-costs-extra.heading": {
       "h": "2e50b98ff382",
@@ -333,6 +373,122 @@
     "rev:univer:note:cell-formulas": {
       "h": "1c5c9b303ab9",
       "en": "Nine formulas tried in Univer Sheets gave the right answers. Check its list of supported functions before moving a workbook."
+    },
+    "orig:excel:plans": {
+      "h": "ccd46cd776d7",
+      "en": "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. Excel on the web is free. Checked December 2026."
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "en": "Compare Excel alternatives"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "en": "A sales dashboard with three charts and data bars open in Microsoft Excel"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "en": "Microsoft’s Project Planner template open in Microsoft Excel"
+    },
+    "orig:excel:perf.summary": {
+      "h": "f17d1ffae2ff",
+      "en": "LibreOffice Calc led on recalculating, filtering and sorting. Excel saved the workbook and refreshed a PivotTable fastest. Sorting took nearly ten seconds in Excel and under three in both Calc and GridCraft for Mac."
+    },
+    "orig:excel:perf.scope": {
+      "h": "b665c5e04e7b",
+      "en": "Graded on recalculating, filtering, sorting, refreshing a PivotTable and saving one large workbook, in the Mac apps on one M4 Max. We timed Excel, LibreOffice Calc and GridCraft’s Mac app. Agent-Native installs GridCraft’s web version."
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "en": "Five jobs count toward the grade: recalculating, filtering, sorting, refreshing a PivotTable and saving. For each job we take the middle result of at least three runs and compare it with the fastest app’s. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that. We chose the rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. We average the five ratios with a geometric mean, and the score is 100 divided by that. So a low score means slower than the fastest app here, not slow to use. We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size. Until December 23, the opening times did count. Leaving them out changed Excel’s score from 63.9 to 58.4, GridCraft’s from 34.3 to 29.0 and LibreOffice Calc’s from 75.7 to 77.0. No letter changed. Scripts gave every command: to Excel through AppleScript from another program, to LibreOffice Calc through a macro running inside it, and to GridCraft through its own control port. Each route has its own delay, so we timed a command that only selects a cell and subtracted it: 0.07 seconds for Excel, 0.05 for LibreOffice Calc and 0.04 for GridCraft. For saving, we subtracted the time until that command returned: 0.03 seconds for Excel and almost nothing for the other two. We also changed the rate by typing it. In every app, the median was within 12% of the script’s. We didn’t check the other jobs that way."
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "en": "Every app was closed before it was timed starting up and opening the workbook. That job ends when the first screen of cells is complete and the app can answer a question about the last row. The PivotTable ends when the finished table is on screen. We used saved pictures for both, because Excel’s scrollbar and macOS notifications kept changing the screen after the work was done. The comparison ignores differences too faint to see, the strip where Excel’s scrollbar appears and the part of the screen where notifications appear. Recalculating, filtering and sorting end at the last change in the cells. Saving ends when the command has returned and the file has stopped changing. Starting and opening has four runs and the PivotTable three, all in the evening. The other jobs have five: four in the afternoon and one in the evening. Some times varied a lot. Excel recalculated in 0.48 seconds at best and 0.85 at worst. LibreOffice Calc gets its B by about two points, and no grade changes when we leave out any single round. We tested one very large workbook on one Mac, so smaller files may show little difference. Excel ran with AutoSave off and Adobe’s Acrobat add-in loaded, and we didn’t measure whether the add-in slows it down. We tested file compatibility with a newer LibreOffice, 26.8.4. We checked the front app before and after each step, not in between."
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "en": "Test details and measurements"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "en": "Start and open (not graded)"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "en": "Recalculate"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "en": "Filter"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "en": "Sort"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "en": "PivotTable"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "en": "Save"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "en": "Will your Excel workbook look the same?"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "4791c0793b02",
+      "en": "**Try your most designed workbook first.** We opened Microsoft’s own Project Planner template in LibreOffice Calc and GenOffice Sheets. Calc kept the colored bars that show how each task is going, but filled in the striped ones, as you can see in its review on this page. GenOffice Sheets kept the numbers and lost every bar. The box where you pick a period turned solid black.\n\n**A file that looks wrong on screen may still be fine underneath.** We edited 20 workbooks with GenOffice’s command-line tool, and most of the saved copies looked right in Excel. Open a copy in Excel before you decide the formatting is gone."
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "en": "The same file in GenOffice Sheets, with the task numbers but no bars, and a black box where the period should be"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "en": "Template: Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "en": "Will your charts still be right?"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "3cabdb29f36e",
+      "en": "**Ordinary charts came through in GenOffice Sheets.** Compare the sales dashboard in Excel’s and GenOffice’s reviews on this page. It kept its bar, line and pie charts, and the shading behind the totals. Look at the last column, though. The small trend lines are flat, so you can’t see how each region changed over the year.\n\n**Less common charts need a closer look.** A Pareto chart stayed blank in both LibreOffice Calc and GenOffice Sheets, and a funnel chart came out slanted in Calc. GridCraft’s documentation says you can’t add error bars or set where an axis starts and ends."
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "en": "Sources: "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "en": "what GenOffice Sheets supports"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "en": " and "
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "en": "GridCraft’s chart documentation"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "en": "Can you still make a PivotTable?"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "82d1dc0ebc35",
+      "en": "**Yes, and GridCraft’s Mac app matched Excel’s totals to the dollar.** We added up the same sales list by region and month in both. Excel grouped the dates into months for us. In GridCraft, you move the date to Columns and choose Group by Months yourself. The picture shows GridCraft’s web version, 0.20.0, which is the one Agent-Native installs.\n\n**Check the copy if it’s going back to Excel.** The PivotTable we saved in GridCraft’s Mac app opened there with the right numbers but without its dollar signs. LibreOffice Calc has PivotTables too, and refreshed one in our speed test. We haven’t tried them in GenOffice Sheets. Univer Sheets can make a one-time summary with a free mod."
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "en": "A PivotTable in Excel adding up sales by region and month, with a grand total of $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "en": "The same PivotTable in GridCraft’s web version, with the same grand total of $147,567"
     },
     "gr:reviews/univer:Univer Sheets:Performance.s": {
       "h": "0b55850977f4",

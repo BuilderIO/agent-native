@@ -70,6 +70,14 @@
       "h": "06dad348b9e9",
       "en": "An owl with much of its background still visible in PhotoCraft"
     },
+    "rev:photocraft:slides[3].alt": {
+      "h": "315eff785501",
+      "en": "Filling a leaf shape on an invented ink study in PhotoCraft."
+    },
+    "rev:photocraft:slides[3].clip.alt": {
+      "h": "315eff785501",
+      "en": "Filling a leaf shape on an invented ink study in PhotoCraft."
+    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "en": "A layered space poster open in PhotoCraft with the Layers panel visible"
@@ -426,65 +434,181 @@
       "h": "4c067a4c65ac",
       "en": "See the typography comparison"
     },
-    "rev:photocraft:qa[0][0]": {
-      "h": "c7027f0d1464",
-      "en": "Can I send a PhotoCraft file to someone who uses Photoshop?"
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "en": "Adobe’s Photography plan includes Photoshop and Lightroom for $19.99 a month on an annual US plan, billed monthly. If you keep that plan for Lightroom, switching editors saves you nothing. Prices checked in December 2026."
     },
-    "rev:photocraft:qa[0][1]": {
-      "h": "bdd9391b26a6",
-      "en": "**Send a PSD and a reference image.** The PSD gives your colleague layers to edit. A PNG gives them a way to spot a shifted headline or a change in color before they start."
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "en": "Compare free Photoshop alternatives"
     },
-    "rev:photocraft:qa[0][2]": {
-      "h": "77223535879a",
-      "en": "See the travel poster"
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "en": "Photoshop with the same alpine lake photograph open"
     },
-    "rev:photocraft:qa[1][0]": {
-      "h": "572f883c0dd3",
-      "en": "Can I keep using my Photoshop plug-ins?"
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "en": "A sunset in Photoshop with the Curves properties open"
     },
-    "rev:photocraft:qa[1][1]": {
-      "h": "d869bab0790a",
-      "en": "**Photoshop plug-ins won’t load in PhotoCraft.** If you depend on one for retouching or batch exports, check whether PhotoCraft has an equivalent tool before switching."
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "en": "Riviera poster with the same layers in Photoshop"
     },
-    "rev:photocraft:qa[1][2]": {
-      "h": "48909e38b5f7",
-      "en": "Compare the tools"
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "en": "for editing in a browser without installing anything"
     },
-    "rev:photocraft:qa[2][0]": {
-      "h": "938db79a3fac",
-      "en": "Can I change a mask after reopening a project?"
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "en": "for drawing and digital painting"
     },
-    "rev:photocraft:qa[2][1]": {
-      "h": "ace4fa0f68a1",
-      "en": "**Yes.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again. If the canvas looks out of date, reopen the project to refresh it."
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "en": "How closely do the colors match?"
     },
-    "rev:photocraft:qa[2][2]": {
-      "h": "617f846ce27b",
-      "en": "See how the editors compare"
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "en": "All three Mac apps kept the 12 layers in this Hubble photograph. Only two kept its colors. Photoshop reproduced the original exactly, and we could barely tell PhotoCraft’s version apart. Compositor turned the nebula yellow. Every pixel in its PNG had a blue value of zero."
     },
-    "rev:photocraft:qa[3][0]": {
-      "h": "40c4166c32a2",
-      "en": "Can PhotoCraft remove a background?"
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "en": "Green and gold clouds in the Bug Nebula, identical to the original in Photoshop"
     },
-    "rev:photocraft:qa[3][1]": {
-      "h": "3885535f91ff",
-      "en": "In PhotoCraft’s Mac app, one click left much of the background around our owl. Drawing a box helped, but we still had to clean up the edges."
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "en": "The same green shadows and gold highlights in PhotoCraft"
     },
-    "rev:photocraft:qa[3][2]": {
-      "h": "df6c6447ef65",
-      "en": "Compare the cutouts"
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "en": "The clouds and shadows turn yellow in Compositor"
     },
-    "rev:photocraft:qa[4][0]": {
-      "h": "0d1739c18369",
-      "en": "Can I swap the picture inside a Smart Object?"
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "en": "ESA/NASA & Albert Zijlstra"
     },
-    "rev:photocraft:qa[4][1]": {
-      "h": "5a78ed52349e",
-      "en": "**Yes, in the layered poster we tried.** In PhotoCraft’s Mac app, one swap updated both copies and kept the mask and blur. If the picture is bent into a shape, such as a waving flag, PhotoCraft can put the new one in flat with no warning. Keep Photoshop for those files."
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
     },
-    "rev:photocraft:qa[4][2]": {
-      "h": "565c47e8d8d9",
-      "en": "See how the features compare"
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "en": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "en": "See both color tests"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "en": "Can you keep editing a Photoshop template?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "en": "A travel poster ought to be easy to reuse. Change the city, keep the design. When we changed Nice to Lyon in the Mac apps, Photoshop and PhotoCraft exported the full name. Compositor’s PNG stopped at LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "en": "A missing font can change a layout in Photoshop, too. Here, Arial Bold was installed on the same Mac for all three apps. PhotoCraft’s PSD kept the name editable in Photoshop. Compositor 1.9.5 turned it into an image, missing letter and all."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "en": "Riviera travel poster with NICE above the date, below the hills and setting sun"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "en": "Download the editable poster (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "en": "LYON centered above the date in Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "en": "All four letters of LYON above the date in PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "en": "Only LYO appears above the date in Compositor"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "en": "Compare the original type and exports"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "en": "Layers and Smart Objects"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "en": "If a client needs to swap a product shot next week, a Smart Object keeps the original artwork available inside the layout. In the two small sample files with Smart Objects, PhotoCraft kept them as Smart Objects. Compositor turned them into ordinary image layers. You can still move the pictures, but you lose the link to the originals."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "en": "See the file results"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "en": "Which cutout keeps the fine feathers?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "en": "Photoshop kept the wispy feathers around the owl’s face in one click. **PhotoCraft left much of the background in place.** Drawing a box around the owl helped but clipped fine feathers. Compositor removed nearly all the background, leaving a thin rim and a patch between the ear feathers. These are the Mac apps, PhotoCraft 0.24.6 and Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "en": "An owl cut out cleanly in Photoshop, with its layer mask showing in the Properties panel"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "en": "The same owl in PhotoCraft after one click, with most of the background still attached"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "en": "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "en": "The same owl cut out in Compositor, with a patch of background left between the feathers of the left ear"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "en": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "en": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "en": "How much work is left after removing a large object?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "en": "**Look at the hillside behind the bus.** Photoshop’s desert is mostly believable. Compositor cut the hill off sharply and smudged the sky. PhotoCraft repeated patches of rock and left an outline to clean up. Small bright stars against a soft background came out cleanly in all three Mac apps."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "en": "An abandoned bus in the desert, outlined with the Lasso in Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "en": "The bus replaced with desert ground in Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "en": "The bus replaced with desert ground in Compositor, with a hill cut off sharply and a pale, smudged patch of sky"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "en": "The bus covered with rough, repeated rock in PhotoCraft"
     },
     "hl:photocraft[0].text": {
       "h": "0e6a6dd56e5a",

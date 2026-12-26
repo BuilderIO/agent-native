@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "powerpoint",
+  "id": "powerpoint",
   "units": {
     "alt:powerpoint:lead": {
       "h": "a49ef0a6ee1a",
@@ -118,6 +118,22 @@
       "h": "f2a76993e3df",
       "en": "The Transitions tab in DeckCraft above a NASA slide."
     },
+    "alt:powerpoint:app:deckcraft.slides[5].alt": {
+      "h": "5521cf026345",
+      "en": "Dragging a shape in DeckCraft’s built-in Northern Lights deck."
+    },
+    "alt:powerpoint:app:deckcraft.slides[5].clip.alt": {
+      "h": "5521cf026345",
+      "en": "Dragging a shape in DeckCraft’s built-in Northern Lights deck."
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].alt": {
+      "h": "24e3987ce150",
+      "en": "Applying the Fade transition in an invented Harbor Trip deck in DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
+      "h": "24e3987ce150",
+      "en": "Applying the Fade transition in an invented Harbor Trip deck in DeckCraft."
+    },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
       "en": "DeckCraft is the closest free match for PowerPoint’s window, though the web edition Get installs can’t use your computer’s fonts, and the pictures here show the Mac app."
@@ -215,8 +231,8 @@
       "en": "DeckCraft on what’s missing"
     },
     "alt:powerpoint:app:openslide.intro": {
-      "h": "b3a999706eb5",
-      "en": "Open Slide is a free browser slide editor whose terminal version lets an AI agent write the slides as code."
+      "h": "9de0e1631fd8",
+      "en": "Open Slide is free and suits new decks. Edit by hand in Agent-Native or use the terminal edition for an AI draft."
     },
     "alt:powerpoint:app:openslide.slides[0].alt": {
       "h": "09c90eec24aa",
@@ -403,8 +419,8 @@
       "en": "Will your PowerPoint decks open?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "f93ac1fee980",
-      "en": "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. Google Slides opened a separate set of 11 decks, and we could reach the last slide in each. We didn’t check the layout or reopen edits in PowerPoint, so we haven’t graded Slides."
+      "h": "0753e0886a7d",
+      "en": "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. Google Slides opened a separate set of 11 decks, and we could reach the last slide in each. The Slides grade covers opening files only. We didn’t check the layout or reopen edits in PowerPoint."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -473,46 +489,6 @@
     "alt:powerpoint:cred[1].text": {
       "h": "d2cff8144ba1",
       "en": "Open Slide picture: our Agent-Native version."
-    },
-    "orig:powerpoint:plans": {
-      "h": "c9eac3d3ed07",
-      "en": "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. PowerPoint on the web is free. Checked December 2026."
-    },
-    "orig:powerpoint:guideLink": {
-      "h": "e8e7e11f0674",
-      "en": "Compare PowerPoint alternatives"
-    },
-    "orig:powerpoint:win.alt": {
-      "h": "b7723ea2a5a1",
-      "en": "A NASA galaxy slide open in PowerPoint for Mac, with the ribbon on top and thumbnails on the left"
-    },
-    "orig:powerpoint:slides[0].alt": {
-      "h": "5e31bd86f758",
-      "en": "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below."
-    },
-    "orig:powerpoint:slides[1].alt": {
-      "h": "f3082d8f3f45",
-      "en": "The cover of the NASA talk in PowerPoint for Mac."
-    },
-    "orig:powerpoint:slides[2].alt": {
-      "h": "38fa750a84e7",
-      "en": "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon."
-    },
-    "orig:powerpoint:slides[3].alt": {
-      "h": "236c9d34aea2",
-      "en": "All 31 slides of the NASA deck as a grid in PowerPoint for Mac."
-    },
-    "orig:powerpoint:slides[4].alt": {
-      "h": "9a03c3f63006",
-      "en": "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide."
-    },
-    "orig:powerpoint:ch[0].fit": {
-      "h": "32201c4810e2",
-      "en": "for a full free office suite that opens PowerPoint files"
-    },
-    "orig:powerpoint:ch[1].fit": {
-      "h": "42f8dbcb7451",
-      "en": "for polished talks on a Mac, iPhone or iPad"
     },
     "cmp:powerpoint:gridIntro": {
       "h": "a192d6f19e07",
@@ -754,14 +730,6 @@
       "h": "f83d298e6751",
       "en": "Not graded"
     },
-    "gr:alternatives/powerpoint:DeckCraft:Performance.s": {
-      "h": "082c607f281d",
-      "en": "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably."
-    },
-    "gr:alternatives/powerpoint:DeckCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
-    },
     "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
       "h": "2a72e78bc7cd",
       "en": "We verified fewer than 10 firsthand opinions about creating presentations in DeckCraft, so we haven’t graded user feedback."
@@ -771,8 +739,8 @@
       "en": "Too few reports"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "6be35a4f58bd",
-      "en": "We couldn’t open the PowerPoint files in Google Slides because we didn’t have a Google test account signed in."
+      "h": "4f4bec59348b",
+      "en": "We didn’t open the PowerPoint files in Google Slides, which needs a Google account."
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
       "h": "6cd49c0652e4",
@@ -786,9 +754,17 @@
       "h": "5f1009f86533",
       "en": "No public record"
     },
+    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
+      "h": "7c40b94ad1b9",
+      "en": "We couldn’t find a fair way to time Google Slides against the other apps here. It works with Google’s servers, so our times would partly measure the internet connection."
+    },
+    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
+      "h": "6cd49c0652e4",
+      "en": "Can't test yet"
+    },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
-      "h": "082c607f281d",
-      "en": "We haven’t graded PowerPoint and DeckCraft for speed. In a trial run, two of the three jobs were too quick to time reliably."
+      "h": "1f2aaa9cc3aa",
+      "en": "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably."
     },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",

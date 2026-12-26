@@ -534,6 +534,74 @@
       "h": "80936101dc2d",
       "en": "We imported and exported SRT files in Premiere Pro. Shotcut lists SRT support in its documentation."
     },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "en": "Premiere Pro costs $22.99 a month in the US on a yearly plan, billed monthly. Checked December 2026."
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "en": "Best free Premiere Pro alternatives in 2027"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "en": "Premiere Pro open with the Arctic Norway travel film"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "en": "Premiere Pro with its color tools beside a frozen waterfall"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "en": "Premiere Pro with captions on a scene from Tears of Steel"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "en": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "en": "Premiere Pro with its audio mixer open"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "en": "for a full editor on Linux"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "en": "for trimming long recordings without losing quality"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "en": "Will the title and subject both fit a phone screen?"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "7ae689a3aab7",
+      "en": "**Filling a vertical frame with a wide shot cuts away about two thirds of its width.** In FilmCraft for Mac, the Vertical workspace shows whether the title still fits. The makers call automatic reframing approximate, so check that the subject stays in view throughout."
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "en": "A vertical aurora video in FilmCraft with a three-line title"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "en": "European Space Agency"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "en": "CC BY-SA 3.0 IGO"
+    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "en": "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps."

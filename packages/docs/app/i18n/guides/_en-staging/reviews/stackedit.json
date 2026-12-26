@@ -19,8 +19,8 @@
       "en": "StackEdit is a free Markdown editor that runs in your browser. Unlike Typora, it shows the writing pane and the finished page side by side."
     },
     "rev:stackedit:v.intro": {
-      "h": "3056948ecbc2",
-      "en": "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer. Two files we imported lost everything after character 250,000, and a saved copy won’t bring the missing ending back."
+      "h": "b2c3f6e1caa8",
+      "en": "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer.\n\nTwo files we imported lost everything after character 250,000, and a saved copy won’t bring the missing ending back."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -63,8 +63,8 @@
       "en": "How does StackEdit feel next to Typora?"
     },
     "rev:stackedit:body": {
-      "h": "ba9ca7a35c7c",
-      "en": "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two. **You write on the left and see the finished page on the right**, and the two scroll together. If you like seeing exactly what you typed, StackEdit makes mistakes easy to spot. If symbols distract you, Typora is calmer."
+      "h": "fb1490384dac",
+      "en": "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two panes instead.\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer."
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -163,8 +163,8 @@
       "en": "Can you see the finished page while you write?"
     },
     "rev:stackedit:story:preview-while-you-write.b[0].t[0]": {
-      "h": "d61f69cac67b",
-      "en": "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right, so you can add a line to a checklist and tick it off as you go. **Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it."
+      "h": "41824043aa86",
+      "en": "**Yes, and the two sides scroll together.** You type Markdown on the left while the finished page updates on the right. **Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it."
     },
     "rev:stackedit:story:preview-while-you-write.clip.alt": {
       "h": "5e4505cae4b4",
@@ -301,6 +301,50 @@
     "rev:stackedit:rep:fb[0].q[3].source": {
       "h": "816df8a68d4a",
       "en": "GitHub, 2025"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "en": "Typora costs $14.99 once before tax, for one person on three devices. It’s free for 15 days. Checked December 2026."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "en": "See Typora alternatives"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "en": "Typora with an exhibition plan titled Thirty-six Views of Mount Fuji, Hokusai’s Great Wave and a checklist"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "en": "Typora with a table of eight Hokusai prints, their sizes, rooms and status"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "en": "Typora with Hokusai’s Red Fuji above its wall label and a numbered list of rooms"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "en": "Typora with matching files in the sidebar and the search word highlighted in the open document"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "en": "for linked notes, if open source doesn’t matter to you"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "en": "Can you export several chapters as one document?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "en": "**Zettlr lets you choose the chapters and their order.** Notes can stay in the same folder without appearing in the export. If you add or rename a chapter, update the list by hand. The request for this feature in Typora is still open."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "en": "Zettlr in Preview with four chapters on the left and the open chapter’s table of contents on the right"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "en": "How to set up a project in Zettlr"
     },
     "hl:stackedit[0].text": {
       "h": "c9338d31988f",

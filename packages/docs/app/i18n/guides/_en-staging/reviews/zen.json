@@ -19,16 +19,16 @@
       "en": "Zen gives former Arc users a familiar sidebar for their projects, but moving all your tabs takes an extra step."
     },
     "rev:zen:v.intro": {
-      "h": "a20eabbd308c",
-      "en": "**Zen is a good choice if you organized your day around Arc’s spaces.** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves. Save your unpinned links separately and look for Firefox versions of your Chrome extensions."
+      "h": "095d3c1c5dc4",
+      "en": "**Zen is a good choice if you organized your day around Arc’s spaces.** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves. \n\nSave your unpinned links separately and look for Firefox versions of your Chrome extensions."
     },
     "rev:zen:v.good[0]": {
       "h": "e99f996d961e",
       "en": "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Give each space its own container to keep work and personal sign-ins separate."
     },
     "rev:zen:v.good[1]": {
-      "h": "39362592f961",
-      "en": "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. In a pinned tab, links to other sites do it without the shortcut."
+      "h": "7d7d08bb5145",
+      "en": "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click. \n\nIn a pinned tab, links to other sites do it without the shortcut."
     },
     "rev:zen:v.good[2]": {
       "h": "454696fa27ad",
@@ -51,8 +51,8 @@
       "en": "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account."
     },
     "rev:zen:v.bad[3]": {
-      "h": "5198e69543b1",
-      "en": "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong. Try Zen with a normal day’s tabs before you commit."
+      "h": "ae37695c299f",
+      "en": "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong. \n\nTry Zen with a normal day’s tabs before you commit."
     },
     "rev:zen:choice": {
       "h": "dcfd15cb73ba",
@@ -61,6 +61,14 @@
     "rev:zen:reason": {
       "h": "2f998d568422",
       "en": "Zen puts each project’s tabs in its own space and lets you keep work and personal sign-ins apart."
+    },
+    "rev:zen:slides[0].alt": {
+      "h": "4b10f76f9bc7",
+      "en": "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top."
+    },
+    "rev:zen:slides[0].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "en": "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top."
     },
     "rev:zen:headline": {
       "h": "b346db9df19a",
@@ -87,8 +95,8 @@
       "en": "Zen covers spaces, folders, split view and link previews. You’ll need Firefox add-ons in place of Chrome extensions, and Zen says protected video won’t play in the Mac and Windows release we reviewed."
     },
     "rev:zen:takeaway": {
-      "h": "a60bfe6e17f6",
-      "en": "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.\n\nKeep a second browser if you watch protected video on Mac or Windows or need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead."
+      "h": "5f77d0aea5ba",
+      "en": "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.  Keep a second browser if you watch protected video on Mac or Windows or need a Chrome extension with no Firefox equivalent.  \n\nIf you want the same browser on your phone and computer, try Brave instead."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -119,8 +127,8 @@
       "en": " shows which tabs it skips."
     },
     "rev:zen:method[1][0]": {
-      "h": "c5e03f644a42",
-      "en": "Last updated December 2026. This review covers Zen 1.27.1b for Mac. We used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup."
+      "h": "050098af3fbb",
+      "en": "Last updated December 2026. This review covers Zen 1.27.1b for Mac. \n\nWe used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup."
     },
     "rev:zen:compat.heading": {
       "h": "f59913f62bbb",
@@ -155,8 +163,8 @@
       "en": "Documented, not tried here"
     },
     "rev:zen:compat.table.row[0].c[1]": {
-      "h": "46d6254e076c",
-      "en": "Zen’s release notes and code describe this import. Choose “All profiles” if you used more than one. We couldn’t try the import ourselves."
+      "h": "8f53189f306e",
+      "en": "Zen’s release notes and code describe this import. Choose “All profiles” if you used more than one. \n\nWe couldn’t try the import ourselves."
     },
     "rev:zen:compat.table.row[1].c[0]": {
       "h": "015492db8f77",
@@ -247,8 +255,8 @@
       "en": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "694799aa1e13",
-      "en": "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b. We didn’t check this in 1.27.1b."
+      "h": "f6837d6d75c8",
+      "en": "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b. \n\nWe didn’t check this in 1.27.1b."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -279,16 +287,16 @@
       "en": "Can it play Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "9f3c94b4fb76",
-      "en": "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version. We didn’t try it."
+      "h": "864f47160d2a",
+      "en": "**Keep a second browser for Netflix on Mac or Windows.** Zen’s FAQ says the release we reviewed can’t play protected video from Netflix or Prime Video. Its release notes describe a fix in the preview version. \n\nWe didn’t try it."
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
       "en": "How do I recover tabs I didn’t pin in Arc?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "c02ca40f4a9b",
-      "en": "Open Arc and export the list of links from the signed-out screen. Keep the list while you check your new spaces. It leaves out passwords, so check you can sign in to the sites you need too."
+      "h": "b76ce62d3922",
+      "en": "Open Arc and export the list of links from the signed-out screen. Keep the list while you check your new spaces. \n\nIt leaves out passwords, so check you can sign in to the sites you need too."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -445,6 +453,58 @@
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
       "en": "Zen’s import includes pinned tabs."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "en": "Arc was free. The Browser Company says it stopped working on Mac and Windows on December 22, 2026."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "en": "Best Arc alternatives"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "en": "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "en": "Arc’s Library with Downloads selected and Easels, Spaces and Boosts in the sidebar"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "en": "from Arc’s maker, for importing spaces and passwords"
+    },
+    "orig:arc:perf.summary": {
+      "h": "0392e07bbe1e",
+      "en": "Zen drew a page of thumbnails more than three times as fast as Chrome and Brave. It also finished the long manual and large table first. Chrome and Brave were close on all three, despite their different grades."
+    },
+    "orig:arc:perf.scope": {
+      "h": "7e2b39bc003a",
+      "en": "Three jobs, three rounds each on one rented Mac mini."
+    },
+    "orig:arc:perf.method": {
+      "h": "1accdc762480",
+      "en": "December 23, 2026 · We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB and macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 and Zen 1.27.1b opened our own test pages, stored on that Mac, in new signed-out profiles. Each browser used one normal tab. Zen’s window was smaller than the other two, but the part we tested was the same size and fully visible in all three. Right before and after each job, we checked that nothing covered the part of the window we measured. Zen turns on a developer mode by itself for pages stored on the Mac. We turned it off for our test page. A macOS notice was probably on screen while we tested. It was outside all three browser windows. We repeated one round because a software updater was running. We checked all three browsers for running updaters the same way. For Chrome and Brave, we also checked whether the updater’s own log changed. We didn’t have that second check for Zen. We timed these browsers twice. We only use the second run, because in the first one Zen opened the pages in small windows and a tip covered part of the page."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "en": "The times don’t cover starting a browser, loading websites or switching tabs. One round stopped after Chrome because a software updater was running. We don’t count its time, and we repeated the whole round."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "en": "See all browser timings"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "en": "Open a manual"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "en": "Search and sort"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "en": "Draw thumbnails"
     },
     "hl:zen[0].text": {
       "h": "8d4bd6b2db00",

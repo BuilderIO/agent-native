@@ -54,10 +54,6 @@
       "h": "37cb42b5b09f",
       "en": "Write short notes with checklists, pictures and several tags, and keep them on a machine you run."
     },
-    "rev:memos:slides[0].alt": {
-      "h": "319c4f6d6fad",
-      "en": "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar"
-    },
     "rev:memos:headline": {
       "h": "9000129383c1",
       "en": "How does Memos feel next to Apple Notes?"
@@ -155,8 +151,8 @@
       "en": "Is Memos good for finding an old note?"
     },
     "rev:memos:story:find-a-note.b[0].t[0]": {
-      "h": "63ae9c555e89",
-      "en": "**Yes, if you can remember a detail about it.** Suppose you want a recipe that used lentils. Search within #dinner for the ingredient and you can ignore the rest of your notes. Apple Notes also lets you use tags, so that alone is little reason to switch."
+      "h": "16c9fcdae0d1",
+      "en": "**Memos is good at finding a short note from a word you remember.** In Agent-Native, matching words stand out in the results, so you can narrow down a list of similar notes at a glance."
     },
     "rev:memos:story:find-a-note.b[1].img[0].alt": {
       "h": "27c398a9584c",
@@ -166,25 +162,49 @@
       "h": "84f0c973eb7e",
       "en": "For a few short notes you look up occasionally, a stream works well. If you keep revising the same long documents, Apple Notes’ folders make it easier to return to them."
     },
+    "rev:memos:story:organize-by-tag.heading": {
+      "h": "b993a83a1341",
+      "en": "How well does Memos keep notes organized?"
+    },
+    "rev:memos:story:organize-by-tag.b[0].t[0]": {
+      "h": "a04a99e22370",
+      "en": "**Memos works well when a note belongs in more than one place.** A garden checklist can sit under both the project and the season. You only have one list to keep up to date."
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[0].alt": {
+      "h": "319c4f6d6fad",
+      "en": "Memos with one note, Balcony garden, first jobs, a checklist of three tasks and the tags garden and spring in the sidebar"
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[1].alt": {
+      "h": "4e29782be202",
+      "en": "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic"
+    },
+    "rev:memos:story:organize-by-tag.b[2].t[0]": {
+      "h": "0a79c2587abf",
+      "en": "Apple Notes lets you narrow a search with several tags too. If you also need separate folders for work and home, Apple Notes gives you both."
+    },
     "rev:memos:story:share-a-list.heading": {
-      "h": "0be23fbddf96",
-      "en": "Can you share a list with your family?"
+      "h": "894d1120b76a",
+      "en": "Can I use Memos for a family checklist?"
     },
     "rev:memos:story:share-a-list.b[0].t[0]": {
-      "h": "74e784741bc3",
-      "en": "**Keep that one in Apple Notes.** One Memos user reported that people they shared a checklist with couldn’t tick off items, which defeats the point of a shopping list."
+      "h": "f123df76aea9",
+      "en": "**Keep a shared packing list in Apple Notes.** Memos is fine for your own errands, but a family needs to see what someone else has already packed."
     },
-    "rev:memos:story:share-a-list.b[1].t[0]": {
-      "h": "39fb3cd7eda6",
-      "en": "Sharing a note to read is a better fit. You can make a link that stops working after a day, a week or a month."
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "cb6c18b819ae",
+      "en": "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
+      "h": "ca8922e6de56",
+      "en": "One Memos user said the people they shared a checklist with couldn’t tick off items. A link works better when your family only needs to read the list. You can set it to expire after a day, a week or a month."
     },
     "rev:memos:story:look-after-memos.heading": {
       "h": "4760bfd1f298",
       "en": "How much work is it to run Memos?"
     },
     "rev:memos:story:look-after-memos.b[0].t[0]": {
-      "h": "a3fa4106c19a",
-      "en": "**If you run Memos yourself, your phone’s browser depends on that computer being on.** When it’s off, the browser can’t reach your notes. Before an update, back up the database and attachments. The export leaves out accounts and settings. Check the upgrade guide, too. One person couldn’t open Memos after skipping a required version."
+      "h": "c59994ca9065",
+      "en": "**Running Memos yourself means looking after a server and its backups.** Your phone’s browser depends on that computer being on. When it’s off, the browser can’t reach your notes. Before an update, back up the database and attachments. The export leaves out accounts and settings. Check the upgrade guide, too. One person couldn’t open Memos after skipping a required version."
     },
     "rev:memos:story:look-after-memos.b[1].t[0]": {
       "h": "cd45be2c59a9",
@@ -277,6 +297,22 @@
     "rev:memos:note:record-audio": {
       "h": "c3970f9a0c51",
       "en": "Apple Notes also writes out what was said. Memos can too, if its admin connects an AI service."
+    },
+    "orig:apple-notes:plans": {
+      "h": "525137320cbd",
+      "en": "Apple Notes is free with every Mac, iPhone and iPad. Extra iCloud storage costs more. Checked December 2026."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "en": "See Apple Notes alternatives"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "en": "Apple Notes on a Mac showing a checklist with two items ticked above a lighthouse photo"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "en": "Apple Notes with #coast and #packing selected and two matching notes, Friday at the shore and Saturday picnic"
     },
     "gr:reviews/memos:Apple Notes:Compatibility.s": {
       "h": "888cba28dacd",

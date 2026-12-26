@@ -50,6 +50,14 @@
       "h": "4cac7522a472",
       "en": "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you."
     },
+    "rev:effectcraft:slides[0].alt": {
+      "h": "d80aa2aa22d1",
+      "en": "Increasing the size of an invented Harbor Nights title layer in EffectCraft, from 72px to 92px."
+    },
+    "rev:effectcraft:slides[0].clip.alt": {
+      "h": "d80aa2aa22d1",
+      "en": "Increasing the size of an invented Harbor Nights title layer in EffectCraft, from 72px to 92px."
+    },
     "rev:effectcraft:headline": {
       "h": "f090c8414057",
       "en": "Can EffectCraft replace After Effects?"
@@ -87,8 +95,8 @@
       "en": "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall."
     },
     "rev:effectcraft:method[1][0]": {
-      "h": "dfa97499248d",
-      "en": "We built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again."
+      "h": "2e97fa4e3937",
+      "en": "We graded opening only, using 16 small projects from Fortiche’s py-aep collection. We compared 40 compositions with their published data. Separately, we built 20 different projects in After Effects from public video clips. They aren’t projects downloaded from other people. In EffectCraft’s web edition (0.26.0), the videos in the projects we made were missing until we chose each clip again."
     },
     "rev:effectcraft:method[2][0]": {
       "h": "d1bcd536a331",
@@ -131,26 +139,34 @@
       "en": "What to expect"
     },
     "rev:effectcraft:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "en": "13 of 16 matched on opening"
+    },
+    "rev:effectcraft:compat.table.row[0].c[1]": {
+      "h": "d878daea1d04",
+      "en": "All 16 opened. Three differed in nested composition settings, preview resolution or composition size and duration. These small files had no external footage."
+    },
+    "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
       "en": "0 of 20 intact"
     },
-    "rev:effectcraft:compat.table.row[0].c[1]": {
+    "rev:effectcraft:compat.table.row[1].c[1]": {
       "h": "7a8c413bb470",
       "en": "Videos stay missing until you choose each clip again. After we did that and saved, 8 of the 20 projects had lost video layers."
     },
-    "rev:effectcraft:compat.table.row[1].c[0]": {
+    "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "en": "None of 12 showed its video"
     },
-    "rev:effectcraft:compat.table.row[1].c[1]": {
+    "rev:effectcraft:compat.table.row[2].c[1]": {
       "h": "69ed72561b00",
       "en": "In the 12 projects that kept their video layers, After Effects showed color bars in place of the video."
     },
-    "rev:effectcraft:compat.table.row[2].c[0]": {
+    "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",
       "en": "Videos show in all 20"
     },
-    "rev:effectcraft:compat.table.row[2].c[1]": {
+    "rev:effectcraft:compat.table.row[3].c[1]": {
       "h": "84f949af8c40",
       "en": "With only a title and one keyframe changed, After Effects still showed the videos. Open the saved copy on the computer where After Effects finds the original clips."
     },
@@ -338,6 +354,26 @@
       "h": "e0e7c0d8a133",
       "en": "EffectCraft can’t run After Effects plug-ins. Render the shot in After Effects and bring it in as footage."
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "en": "After Effects comes with an Adobe subscription, on its own or with the rest of Adobe’s apps. You can’t buy it outright. Adobe’s own plans page has the current price."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "en": "See every After Effects alternative"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "en": "A film about Arctic Norway open in After Effects, with effect controls on the left, the title over a snowy river and the layers along the bottom"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "en": "A chart of daylight hours in After Effects with the Graph Editor open below it"
+    },
     "hl:effectcraft[0].text": {
       "h": "c4a16d672246",
       "en": "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects."
@@ -369,14 +405,6 @@
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "en": "Not compared"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Compatibility.s": {
-      "h": "85a4487f6c75",
-      "en": "We built these 20 projects ourselves, and we couldn’t find 10 by other people that we’re allowed to use, so there’s no file grade."
-    },
-    "gr:reviews/effectcraft:EffectCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
       "h": "ab12a37f5b37",

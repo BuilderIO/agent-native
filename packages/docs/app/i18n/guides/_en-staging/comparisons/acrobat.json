@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "acrobat",
+  "id": "acrobat",
   "units": {
     "alt:acrobat:lead": {
       "h": "5bf72019e618",
@@ -153,6 +153,22 @@
     "alt:acrobat:app:pdfcraft.slides[5].alt": {
       "h": "84cd8221d6f4",
       "en": "The cover of Earth at Night in PdfCraft."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].alt": {
+      "h": "8112a444e42a",
+      "en": "Page thumbnails in PdfCraft’s Organize pages view."
+    },
+    "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
+      "h": "8112a444e42a",
+      "en": "Page thumbnails in PdfCraft’s Organize pages view."
+    },
+    "alt:acrobat:app:pdfcraft.slides[7].alt": {
+      "h": "23884d1c08c4",
+      "en": "Redacting part of a PDF page in PdfCraft."
+    },
+    "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
+      "h": "23884d1c08c4",
+      "en": "Redacting part of a PDF page in PdfCraft."
     },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
@@ -386,74 +402,6 @@
       "h": "1a24c6a6758b",
       "en": "The clips show PdfCraft’s web edition, the pictures its Mac app."
     },
-    "orig:acrobat:plans": {
-      "h": "d5afbebd330b",
-      "en": "Acrobat Pro costs $19.99 a month on a yearly plan billed monthly."
-    },
-    "orig:acrobat:guideLink": {
-      "h": "5a8d91f27bf7",
-      "en": "Compare Acrobat alternatives"
-    },
-    "orig:acrobat:win.alt": {
-      "h": "5729ff6059c8",
-      "en": "Two pages of NASA’s Earth at Night open in Acrobat Pro for Mac, with bookmarks on the right"
-    },
-    "orig:acrobat:slides[0].alt": {
-      "h": "d30a60ef3d49",
-      "en": "Two pages about Naples at night from NASA’s Earth at Night in Acrobat Pro for Mac, with bookmarks on the right."
-    },
-    "orig:acrobat:slides[1].alt": {
-      "h": "02f43366b834",
-      "en": "The cover of Earth at Night in Acrobat Pro for Mac."
-    },
-    "orig:acrobat:slides[2].alt": {
-      "h": "9b193550c53f",
-      "en": "Acrobat Pro in editing mode with boxes around the text and labels on a page about Mount Etna."
-    },
-    "orig:acrobat:slides[3].alt": {
-      "h": "480e82375573",
-      "en": "Page thumbnails of Earth at Night in Acrobat Pro’s Organize pages view."
-    },
-    "orig:acrobat:ch[0].fit": {
-      "h": "a3f3e2cfbf5c",
-      "en": "for signing, marking up and combining PDFs on a Mac you already own"
-    },
-    "orig:acrobat:ch[1].fit": {
-      "h": "f35bb9e91396",
-      "en": "for running PDF tools on your own server"
-    },
-    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
-      "h": "9a4f4124dd5d",
-      "en": "What disappears when you redact a page?"
-    },
-    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
-      "h": "7d22d5cd4036",
-      "en": "**Check what’s left after you black out a name.** When we removed “Etna” in PdfCraft’s Mac app, the whole photo behind the label disappeared. Acrobat Pro kept the photo but removed some neighboring words elsewhere in the book.\n\n**The word survived in hidden picture descriptions** in a copy made with PdfCraft’s command-line tool, even after cleanup. Acrobat Pro left it there with cleanup off. With the default cleanup on, Acrobat removed the word everywhere we checked, but 155 of the book’s 200 pages lost selectable text."
-    },
-    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
-      "h": "9fca459605cb",
-      "en": "A page about Mount Etna with a night photo of lava and city lights"
-    },
-    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
-      "h": "8f743e45c4ca",
-      "en": "The same page after redaction in PdfCraft for Mac. The name is blacked out and the photo is missing"
-    },
-    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
-      "h": "81c79600ee31",
-      "en": "The same page after redaction in Acrobat Pro. The name is blacked out and the photo is still there"
-    },
-    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
-      "h": "06552eff6885",
-      "en": "NASA"
-    },
-    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
-      "h": "a137f17a19a0",
-      "en": " · "
-    },
-    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
-      "h": "f624ec9eb981",
-      "en": "PdfCraft’s open issue about pictures"
-    },
     "cmp:acrobat:takeaway": {
       "h": "6ad424bdfcb3",
       "en": "**Stay with Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one to a signature. **Don’t use PdfCraft to redact scans, pages with photos or anything truly sensitive.**\n\n**Choose PdfCraft** if your PDF work is reading, commenting, combining, rearranging and filling in ordinary forms. **Choose ONLYOFFICE** if you want one free desktop app that also edits PDF text, fills forms, redacts and rearranges pages, but know its scan reader is a Document Editor plugin, so scanned PDFs do not become searchable there. PdfCraft is still alpha, so keep Acrobat until PdfCraft has handled your own documents, printing included, without sending you back."
@@ -590,6 +538,26 @@
       "h": "8bdfbd742036",
       "en": "GitHub, 2026"
     },
+    "cmp:acrobat:trial.summary": {
+      "h": "6ffe368e0588",
+      "en": "In a 600-page PDF, PdfCraft took 1.7 seconds to save 56 pages as a new file, against Acrobat’s 4.8, and 2.6 seconds to add a 31-page PDF at the end, against 7.0. It was faster at both jobs however we counted. Turning, deleting and moving pages took about seven seconds in both, too close to name a faster app. Both speed grades are close calls."
+    },
+    "cmp:acrobat:trial.method": {
+      "h": "c51a8b72e763",
+      "en": "We timed three jobs in a 600-page PDF on December 26, 2026: saving 56 pages as a new file, adding a 31-page PDF at the end, and turning, deleting and moving pages. Both apps ran on the same Mac mini with 10 cores, 16 GB of memory and macOS 26.6.2. Adobe Acrobat 26.003.22210 ran as a Mac app, with its generative AI features turned off. PdfCraft 0.23.2 ran in Google Chrome 159, signed out, from a copy stored on that Mac. Each app did every job three times, taking turns to go first, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. The time runs from our click until the result is on the screen and has stopped changing. Small late changes count in both apps. A save ends when the saved file stops changing and is complete. We didn’t count anything the app still did on screen after that. We don’t count our own typing or mouse movements. Acrobat asks where new pages should go. We set that to “Last” after each time we started it, before the clock ran. PdfCraft doesn’t ask. It adds new pages after the ones you’ve selected, so we chose “All pages” first, and its response to those two clicks counts. To move 20 pages, PdfCraft needed two clicks for smaller page pictures and one press of Tab. Its response to those counts. A separate AI reader checked the recorded pictures without seeing any times. We didn’t time opening a file, scrolling, search, editing text, forms or signatures. The PDFs are NASA’s “Earth at Night” and “Expanding Our View”. NASA doesn’t endorse this test. This is our second test of these two apps. The first one gave no grade, because the result changed with how we counted two things: the work the apps did between steps, and small late changes on the screen. We then changed our counting rule. We already knew the times from the first test when we did that. We wrote the new rule down before the second test, and we ran both apps again from scratch. No time from the first test is used. Both apps also did some work of their own between our steps, when we weren’t waiting for them. We didn’t add it to the times: about 3.3 seconds in Acrobat while saving pages and up to 1.7 seconds while organizing them, and about 3.3 seconds in PdfCraft while organizing. With that time added, Acrobat would get a D and PdfCraft would keep its A. Our timer watches the screen by comparing pictures. Before the counted rounds, we wanted every comparison in PdfCraft to take 11 thousandths of a second or less. Two were slower, at 11.4 and 13. One in an early Acrobat practice took 24.6. We then changed that rule before the first counted round, without having seen any times: instead of stopping, we work out how much slow comparisons could add to each step and calculate the grades again without it. The most it could add is 0.06 seconds per step in Acrobat and 0.08 in PdfCraft. Taken off, Acrobat gets a C or a D and PdfCraft keeps its A. PdfCraft would then be slightly faster or slightly slower than Acrobat at turning, deleting and moving pages, so that job is too close to name a faster app. Acrobat’s file window opened in the folder where our test saves its own files, so its list grew from 9 entries in round 1 to 15 and 21. From round 2 on, the list no longer fit in the window. PdfCraft’s list always had 5. A longer list can only cost Acrobat time. We noticed this after round 1 and decided, still without seeing times, to calculate again without that step. Both letters stay the same. Some pictures were taken in a signed-in account, so we covered private details with gray boxes before the reader saw them. In 9 of Acrobat’s 105 steps and 3 of PdfCraft’s 96, a box hid the result. For these, a script compared the uncovered pictures and confirmed where our timer stopped. We knew about Acrobat’s nine before the reading. PdfCraft’s three only turned up during it, and we settled how to treat them while the times were still closed. In 14 other steps, a box covered part of a change, so the script decided when the picture had stopped changing. Six steps the first reader couldn’t judge went once to a second reader, who wasn’t told why. We also calculated the grades with the first picture that already looked finished to the reader, even if something small still changed afterward. For the 12 hidden steps, we tried both our timer’s stop and the very first picture. In all eight calculations PdfCraft gets a B, and Acrobat gets a B or a C. With 0.1 seconds free per click or key press, which we had planned at first, both letters stay the same. They also stay the same without any one of the three rounds. We saw no other window over either app while the clock ran, macOS didn’t check for updates during the rounds, and no round was thrown out. The letters compare these two apps only. We haven’t timed ONLYOFFICE."
+    },
+    "cmp:acrobat:trial.urn": {
+      "h": "09168ebc0162",
+      "en": "Acrobat’s speed grade comes from our comparison with PdfCraft. We haven’t timed ONLYOFFICE."
+    },
+    "cmp:acrobat:trial.gn[Adobe Acrobat]": {
+      "h": "3ff29b49ff42",
+      "en": "Close call: counted another way, Acrobat gets a B or a D and PdfCraft a B. The main cause is that Acrobat keeps changing something small on screen for about two seconds per job after its first two clicks, and our clock waits for that."
+    },
+    "cmp:acrobat:trial.gn[PdfCraft]": {
+      "h": "3ff29b49ff42",
+      "en": "Close call: counted another way, Acrobat gets a B or a D and PdfCraft a B. The main cause is that Acrobat keeps changing something small on screen for about two seconds per job after its first two clicks, and our clock waits for that."
+    },
     "cmp:acrobat:qa[0][0]": {
       "h": "95de38a29b87",
       "en": "Is there a free PDF editor as good as Acrobat?"
@@ -661,22 +629,6 @@
     "cmp:acrobat:qa[5][2]": {
       "h": "5da7f1d1f2f7",
       "en": "PdfCraft’s forms and signing"
-    },
-    "gr:alternatives/acrobat:Adobe Acrobat:Performance.s": {
-      "h": "f6c5fbba77c5",
-      "en": "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen."
-    },
-    "gr:alternatives/acrobat:Adobe Acrobat:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
-    },
-    "gr:alternatives/acrobat:PdfCraft:Performance.s": {
-      "h": "f6c5fbba77c5",
-      "en": "We haven’t graded Adobe Acrobat and PdfCraft for speed. We timed three jobs in five rounds, but the result changed with how we counted two things: work the apps did between our steps, and small late changes on screen."
-    },
-    "gr:alternatives/acrobat:PdfCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "en": "Not graded"
     },
     "gr:alternatives/acrobat:ONLYOFFICE Document Editor:Performance.s": {
       "h": "adbfec66be5a",

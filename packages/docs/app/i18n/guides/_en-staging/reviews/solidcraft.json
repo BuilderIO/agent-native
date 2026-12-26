@@ -15,32 +15,32 @@
       "en": "Reviewed December 2026 · SolidCraft 0.69.1 documentation and user reports"
     },
     "rev:solidcraft:v.intro": {
-      "h": "b9cba5324582",
-      "en": "**SolidCraft is easiest to justify for a part you design yourself.** Its guide describes editable sketches and printable exports. If a supplier sends you a SOLIDWORKS assembly, first check whether you can finish the job without its original constraints."
+      "h": "6a88f87ca3a2",
+      "en": "**SolidCraft is a good fit for new parts you plan to print.** Keep SOLIDWORKS if you need to edit a supplier’s original sketches or assembly mates."
     },
     "rev:solidcraft:v.good[0]": {
-      "h": "85bafdc20275",
-      "en": "**Prepare a part for a slicer.** SolidCraft’s file guide lists STL and 3MF export. Check the dimensions in your slicer before you print."
+      "h": "b0eac0a67c8e",
+      "en": "**SolidCraft’s file guide lists STL and 3MF export.** Check the dimensions in your slicer before you print."
     },
     "rev:solidcraft:v.good[1]": {
       "h": "0bf87b3bf57a",
       "en": "**Give the shop a drawing.** SolidCraft documents drawing sheets with several views and dimensions."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "77375d9f0e57",
-      "en": "**You can bring your own AI assistant.** SolidCraft’s documentation says its desktop chat works with tools such as Claude Code or Codex. Users report making parts with AI in SolidCraft."
+      "h": "d4a2f39cd7db",
+      "en": "**Users report making parts with AI.** SolidCraft’s documentation says its desktop chat works with Claude Code and Codex."
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "ee5033c8857a",
-      "en": "**You’ll need a STEP copy.** SolidCraft’s file guide lists no way to open native SOLIDWORKS parts or assemblies. A STEP export leaves the original sketches and mates behind."
+      "h": "874dfe7ccb00",
+      "en": "**You’ll need a STEP copy.** SolidCraft’s file guide lists no way to open native SOLIDWORKS parts or assemblies."
     },
     "rev:solidcraft:v.bad[1]": {
       "h": "9729b57a3886",
       "en": "**Check which edition you need.** SolidCraft’s documentation reserves AI chat and sending parts straight to a slicer on your computer for the desktop app."
     },
     "rev:solidcraft:v.bad[2]": {
-      "h": "81e610b7b619",
-      "en": "**You’ll need another tool for milling.** SolidCraft lists machining on its roadmap. SOLIDWORKS includes basic milling with a subscription."
+      "h": "9bce0d6c6ce4",
+      "en": "**You’ll need another tool for milling.** SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists machining on its roadmap."
     },
     "rev:solidcraft:choice": {
       "h": "7a73f460387d",
@@ -51,40 +51,48 @@
       "en": "SolidCraft documents tools for designing parts to print. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind."
     },
     "rev:solidcraft:headline": {
-      "h": "882675cf3191",
-      "en": "Which SOLIDWORKS shortcuts carry over?"
+      "h": "09dd4a29f2a6",
+      "en": "How familiar will SolidCraft feel if I use SOLIDWORKS?"
     },
     "rev:solidcraft:body": {
-      "h": "5657a9b20620",
-      "en": "SolidCraft’s shortcut guide says the SolidWorks keyboard profile changes just one key. **F fits the model on screen** instead of rounding an edge. The view shortcuts from Ctrl+1 to Ctrl+8 already match."
+      "h": "cc52b53715b5",
+      "en": "**Looking around a part will feel familiar.** You can drag to turn the model, as we did with this plate, but you’ll need to learn a different way to connect parts in an assembly."
     },
     "rev:solidcraft:result": {
-      "h": "7f1d87d18e95",
-      "en": "For a first project, sketch a bracket and move a mounting hole by changing its dimension. Check that the drawing still gives the shop the measurements it needs."
+      "h": "b7606eca3e28",
+      "en": "SolidCraft’s shortcut guide lists the same Ctrl+1 through Ctrl+8 view shortcuts as SOLIDWORKS. Choose the SolidWorks keyboard profile if you want F to fit the model on screen instead of rounding an edge."
     },
     "rev:solidcraft:snag": {
-      "h": "b7cc90f9b4f3",
-      "en": "If you start with a STEP copy instead, expect to add new features to the shape. The sketch that placed the hole stays in the SOLIDWORKS file."
+      "h": "92b55dc14739",
+      "en": "SolidCraft uses joints where SOLIDWORKS uses mates. A STEP copy leaves the original mates behind, so you’ll need to set up the movement again."
     },
     "rev:solidcraft:comparison": {
       "h": "5697d03daef4",
       "en": "Features"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "3b6dd3b4de73",
-      "en": "**What happens after you model the part?** SolidCraft’s documentation lists a built-in workspace for rendering. SOLIDWORKS lists photorealistic rendering on Professional and Premium. For machining, SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists it on its roadmap."
+      "h": "77d31461a1c6",
+      "en": "**SolidCraft’s documentation lists a built-in workspace for rendering.** SOLIDWORKS lists photorealistic rendering on Professional and Premium."
     },
     "rev:solidcraft:takeaway": {
-      "h": "4d7acb3b0df7",
-      "en": "**Try SolidCraft for new parts you plan to print.** Start with an enclosure or bracket, change a dimension and check the drawing before sending it out. For hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind. If you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job."
+      "h": "efaf5797362c",
+      "en": "**Try SolidCraft for new parts you plan to print.** Start with an enclosure or bracket, change a dimension and check the drawing before sending it out.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job."
     },
     "rev:solidcraft:feedback": {
-      "h": "230ce70b799e",
-      "en": "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We relied on those guides for features and file support, with one exception: we reopened a .sc design saved from the web version on a Mac. SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count. Last updated December 2026."
+      "h": "9018c5c3f5f4",
+      "en": "We compared the makers’ documentation for SolidCraft 0.69.1 and SOLIDWORKS Design Standard. We also reopened a .sc design from the web version on a Mac and checked part files in SolidCraft 0.73.0 on Linux."
     },
     "rev:solidcraft:perf": {
       "h": "167b17a479e4",
       "en": "SolidCraft opened our large model about seven seconds sooner on a Mac. It opened a STEP model of 4,000 identical drilled plates in about a second, compared with eight seconds in FreeCAD. FreeCAD doubled the model’s size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We used SolidCraft 0.71.0 and FreeCAD 26.3.0 on macOS. Other designs may give different results."
+    },
+    "rev:solidcraft:method[0][0]": {
+      "h": "992d40bf72fb",
+      "en": "SOLIDWORKS gets full marks for its own format in the Overall grade. We didn’t test it separately."
+    },
+    "rev:solidcraft:method[1][0]": {
+      "h": "43fcab7af548",
+      "en": "Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count."
     },
     "rev:solidcraft:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -123,16 +131,16 @@
       "en": "Refused all 10 tried, opening only"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "4fd013641607",
-      "en": "In a rerun on Linux, SolidCraft 0.73.0 opened none of 10 verified .sldprt parts without plugins. It opened our STEP control file. Its guide lists no support for .sldasm assemblies. Save a STEP copy while you still have SOLIDWORKS."
+      "h": "92f6fc127096",
+      "en": "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts we tried. Its guide lists no support for .sldasm assemblies, so save a STEP copy while you still have SOLIDWORKS."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
       "en": "Shape editable, history left behind"
     },
     "rev:solidcraft:compat.table.row[1].c[1]": {
-      "h": "96ab160ec749",
-      "en": "Features can be added to the imported shape. The original sketches and mates don’t come across. Parts of an assembly start out locked together, so unlock them and add joints where you need movement."
+      "h": "c7137564ad3b",
+      "en": "You can add features to the imported shape, but the original sketches and mates don’t come across. Parts of an assembly start out locked together, so unlock them and add joints where you need movement."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
       "h": "db663a864076",
@@ -147,48 +155,84 @@
       "en": "Reopens as solid body"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "13e76d8f444b",
-      "en": "In Agent-Native, ⌘S saves inside SolidCraft. For a .sc file on your Mac, choose File > Download design. The solid body was still there when we reopened our file."
+      "h": "55e8b55d3d1b",
+      "en": "In Agent-Native, ⌘S saves inside SolidCraft, so use Download design to keep a .sc file on your Mac. The solid body was still there when we reopened our file."
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "75546da9a7de",
       "en": "How much modeling can you hand to an AI assistant?"
     },
     "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "73baa47a19c2",
-      "en": "**Treat the assistant as a starting point for a design.** One user reports turning a sketch and a short description into a model with Codex. SolidCraft’s "
+      "h": "88ce71a2ae47",
+      "en": "**You can ask for a first draft in the desktop app.** One user gave Codex a photo of a pencil sketch and a paragraph and got a 3D model back."
     },
-    "rev:solidcraft:story:build-with-ai.b[0].t[1]": {
+    "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
+      "h": "c384287f897e",
+      "en": "SolidCraft’s "
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
       "h": "076591d440a5",
       "en": "desktop guide"
     },
-    "rev:solidcraft:story:build-with-ai.b[0].t[2]": {
-      "h": "46310a3132d0",
-      "en": " lists Claude Code, Codex and local models, and says you can undo an entire request. We haven’t checked the resulting geometry ourselves."
+    "rev:solidcraft:story:build-with-ai.b[1].t[2]": {
+      "h": "f5fcd4770774",
+      "en": " lists Claude Code, Codex and local models and says you can undo a whole request. We haven’t tried the assistant ourselves, so check the dimensions before you make the part."
+    },
+    "rev:solidcraft:story:inspect-a-section.heading": {
+      "h": "ea11a31f849f",
+      "en": "Can I see inside a part before I print it?"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
+      "h": "6f1abf922503",
+      "en": "**Yes, a section view lets you inspect a slice through the part.** The stripes on this bearing plate show where the cut passes through solid material."
+    },
+    "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
+      "h": "8606555ed4a1",
+      "en": "A section through a bearing plate in SolidCraft, with diagonal lines across the cut faces"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
+      "h": "0adc35ec57fc",
+      "en": "We saved this view in SolidCraft’s web edition (0.62.0). If a bolt needs to fit, check the hole’s diameter as well."
     },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "20a192fb804d",
       "en": "Can you keep a print job on your own computer?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "d45a73225a17",
-      "en": "**Yes. Export an STL or 3MF file and open it in your own slicer.** Check the dimensions there before printing. SolidCraft’s "
+      "h": "516bc3fd5c8f",
+      "en": "**Yes, you can open an exported STL or 3MF file in your own slicer.** Check the dimensions there before printing."
     },
-    "rev:solidcraft:story:3d-printing.b[0].t[1]": {
+    "rev:solidcraft:story:3d-printing.b[1].t[0]": {
+      "h": "c384287f897e",
+      "en": "SolidCraft’s "
+    },
+    "rev:solidcraft:story:3d-printing.b[1].t[1]": {
       "h": "379de373d13e",
       "en": "file guide"
     },
-    "rev:solidcraft:story:3d-printing.b[0].t[2]": {
+    "rev:solidcraft:story:3d-printing.b[1].t[2]": {
       "h": "c954268c3533",
       "en": " says sending the part straight to a slicer on your computer requires the desktop app. EasyPrint uploads the part to an online slicer and needs a Printables sign-in."
+    },
+    "rev:solidcraft:story:3d-printing.b[2].t[0]": {
+      "h": "a4248d1ca31b",
+      "en": "For a model with several parts, check which ones you’re sending to the slicer. Here, only one body is selected for the 3MF file."
+    },
+    "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
+      "h": "18cc7316a736",
+      "en": "SolidCraft’s Save As Mesh panel shows one body selected, 3MF format and Standard quality beside the blue enclosure"
+    },
+    "rev:solidcraft:story:3d-printing.credit[0]": {
+      "h": "9ef7a0f93c6b",
+      "en": "SolidCraft (MIT or Apache-2.0). We modified SolidCraft’s built-in “Plastic Enclosure” sample."
     },
     "rev:solidcraft:qa[0][0]": {
       "h": "e49378106791",
       "en": "Can I lose work in SolidCraft’s web version?"
     },
     "rev:solidcraft:qa[0][1]": {
-      "h": "e0ece6b344d0",
-      "en": "**Yes.** SolidCraft’s file guide describes how to keep unsaved work in your browser. Turn on “Keep unsaved work in this browser” under Preferences, General. In Firefox and Safari, saved designs also live inside the browser, so clearing your site data can delete them. Use File, Download design to keep your own copy."
+      "h": "9fd660ba63e8",
+      "en": "**Clearing site data can delete designs saved in Firefox and Safari.** SolidCraft’s file guide describes a preference to keep unsaved work in the browser, but use Download design to keep a separate copy."
     },
     "rev:solidcraft:qa[0][2]": {
       "h": "95d7b493677c",
@@ -199,8 +243,8 @@
       "en": "Does SolidCraft upload my designs?"
     },
     "rev:solidcraft:qa[1][1]": {
-      "h": "47b6296a7c09",
-      "en": "**SolidCraft says designs stay on your computer by default.** An online AI model or the EasyPrint slicer will receive what you send it. SolidCraft also collects anonymous usage statistics once you press OK on its first notice, and you can turn them off under Preferences, Privacy."
+      "h": "7b8ba42970ba",
+      "en": "**SolidCraft says designs stay on your computer by default**, but an online AI model or the EasyPrint slicer will receive what you send it. SolidCraft collects anonymous usage statistics once you press OK on its first notice, and you can turn them off in Privacy settings."
     },
     "rev:solidcraft:qa[1][2]": {
       "h": "fe3d74b17135",
@@ -211,8 +255,8 @@
       "en": "Why won’t the parts of my imported assembly move in SolidCraft?"
     },
     "rev:solidcraft:qa[2][1]": {
-      "h": "ef2059b4a1d0",
-      "en": "**SolidCraft locks an imported assembly together.** Right-click it, open Placement and choose Unlock Contents. Then add joints between the parts that should move. The mates you set up in SOLIDWORKS don’t come across."
+      "h": "bfe2d62c3abc",
+      "en": "**SolidCraft locks an imported assembly together, and the SOLIDWORKS mates don’t carry over.** Choose Unlock Contents under Placement, then add joints between the parts that should move."
     },
     "rev:solidcraft:qa[2][2]": {
       "h": "8d2edba64c18",
@@ -235,8 +279,8 @@
       "en": "Can I add a missing tool to SolidCraft?"
     },
     "rev:solidcraft:qa[4][1]": {
-      "h": "c5ca377b4a3a",
-      "en": "**Often, with a mod.** Check bed fit and Compare blanks are ready to use, and you can describe a new one. SolidCraft is open source, so you can also change the code."
+      "h": "30440c837771",
+      "en": "**Check bed fit and Compare blanks are ready to use as mods.** You can describe a new mod or change SolidCraft’s open-source code yourself."
     },
     "rev:solidcraft:qa[4][2]": {
       "h": "545a1701f224",
@@ -319,8 +363,8 @@
       "en": "SolidCraft’s file guide lists no native SLDPRT or SLDASM reader. Ask for a STEP copy."
     },
     "rev:solidcraft:note:ai-assistant": {
-      "h": "c72a04f4d58b",
-      "en": "SolidCraft documents a desktop chat panel that uses your own assistant. Modeling with AI is reported by users. It is untested here. SOLIDWORKS says its assistant turns prompts and images into geometry. Its examples include adding holes from a description and turning STEP and IGES files into editable parts, but we couldn’t confirm that it builds a whole part from a description."
+      "h": "d4ab61caf59c",
+      "en": "Users describe making parts with AI in SolidCraft, but we haven’t tried its desktop chat. SOLIDWORKS shows its assistant adding holes from a prompt and making STEP and IGES parts editable, but we couldn’t confirm it builds a whole part from a description."
     },
     "rev:solidcraft:note:machining": {
       "h": "f7931d842743",
@@ -385,6 +429,94 @@
     "rev:solidcraft:note:3mf-printing": {
       "h": "f1ad16632eeb",
       "en": "Check the arrangement in your slicer before printing."
+    },
+    "orig:solidworks:plans": {
+      "h": "e318d0d9ae2e",
+      "en": "SOLIDWORKS lists Design Standard at $2,820 a year for one US user before local tax. Professional adds photorealistic rendering at $3,456 a year. Premium adds cable routing at $4,716 a year. For personal projects, SOLIDWORKS for Makers costs $48 a year. Commercial SOLIDWORKS can’t open native Makers files. Checked December 2026."
+    },
+    "orig:solidworks:guideLink": {
+      "h": "41705c39216b",
+      "en": "See free SOLIDWORKS alternatives"
+    },
+    "orig:solidworks:slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "en": "A machine control panel in SOLIDWORKS with its small fasteners selected in blue"
+    },
+    "orig:solidworks:slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "en": "Cables routed through a see-through electronics enclosure in SOLIDWORKS"
+    },
+    "orig:solidworks:slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "en": "Needs the Premium plan."
+    },
+    "orig:solidworks:perf.summary": {
+      "h": "167b17a479e4",
+      "en": "SolidCraft opened our large model about seven seconds sooner on a Mac. It opened a STEP model of 4,000 identical drilled plates in about a second, compared with eight seconds in FreeCAD. FreeCAD doubled the model’s size about half a second sooner. Export took 0.7 seconds in SolidCraft and 1.4 in FreeCAD. We used SolidCraft 0.71.0 and FreeCAD 26.3.0 on macOS. Other designs may give different results."
+    },
+    "orig:solidworks:perf.scope": {
+      "h": "a691251ea6ff",
+      "en": "Median times for three jobs with one model of 4,000 parts, three rounds each · December 25, 2026"
+    },
+    "orig:solidworks:perf.method": {
+      "h": "d1c6870e79b6",
+      "en": "We timed FreeCAD 26.3.0 and the SolidCraft 0.71.0 Mac app on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026, with the same file. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction. A separate reader checked the practice pictures without seeing the times. After every export we opened the file again and checked all 4,000 parts. The model is a 32.6 MB STEP file with 4,000 drilled plates, made by our own script. Opening runs from the last click in the import window until the whole model has finished appearing. Doubling the size adds up the waits after each click or key: until the enlarged preview shows, and after OK. In FreeCAD it also includes the wait for the scale fields after you confirm the origin. Exporting runs from the click on Save until the file is completely written. We haven’t timed SOLIDWORKS."
+    },
+    "orig:solidworks:perf.limits": {
+      "h": "b22af1377972",
+      "en": "FreeCAD crashed once in four timed attempts, in the second step of doubling the size. We don’t know what caused the crash. Our test script may have played a part. We left that attempt out and repeated the round, and only the repeat counts. In an earlier try that we didn’t time, FreeCAD also crashed when we clicked OK to scale a model. Separately, in other tries we didn’t time, macOS said “FreeCAD quit unexpectedly” after we had quit it normally. When we had exported a file first, the file was already complete. Without any one round, FreeCAD gets 42.2 to 42.6 and SolidCraft 96.6 to 97.5. No letter changes. SolidCraft had already done part of the export before our clock started, while its export window was open. With that work added for both apps, the grades and the fastest app in each job stay the same (FreeCAD 45.6, SolidCraft 97.5). Added for only one of the two apps, FreeCAD would get 40.8 to 47.4, still a D. In two steps of FreeCAD’s practice the reader saw the finished picture earlier than our clock, by 0.46 seconds in opening and 0.16 seconds in doubling the size. With that taken off, FreeCAD gets 43.3 and SolidCraft 96.4. No letter changes. SolidCraft kept using about 14% of one processor core while it waited in its Open window. We raised the limit for that kind of background work for both apps before any counted round. Where the enlarged model ends up differs: FreeCAD scales around the origin, SolidCraft around the middle of the model. The size is the same. We stopped or set aside twelve other attempts before scoring, none because of a fault in either app."
+    },
+    "orig:solidworks:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:solidworks:st:resize-a-part.heading": {
+      "h": "fdd8c7bf05ff",
+      "en": "Can you resize a part from one dimension without redrawing the holes?"
+    },
+    "orig:solidworks:st:resize-a-part.body": {
+      "h": "56e8f549eab2",
+      "en": "In FreeCAD on Linux, yes, once you tie the thickness to a spreadsheet cell. **At 14, 16 and 22 mm, our carrier’s pocket and both threaded holes stayed in place**, though you still edit the cell reference for each size. SolidCraft’s modeling guide describes updating dependent features from a sketch dimension; we haven’t tested that on this part."
+    },
+    "orig:solidworks:st:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "en": "FreeCAD’s sketch shows the plate’s width and depth in red"
+    },
+    "orig:solidworks:st:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "en": "The carrier beside the FreeCAD spreadsheet with the 22 mm cell selected"
+    },
+    "orig:solidworks:st:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "en": "Close view of the helical thread inside the bore in FreeCAD"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
+      "h": "63fed8b55d21",
+      "en": "What should you check before sending a drawing to the shop?"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.body": {
+      "h": "87841f775c1f",
+      "en": "Our FreeCAD drawing kept all four views and six dimensions in the PDF. **Check the title block for sample material and tolerance values** before sending it. Ours still needed hole callouts and the pocket depth. On a separate bracket, we checked two parts for overlap. The blue crescent shows where they would collide in that position. We didn’t test the full range of motion."
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
+      "h": "26d391c79fd1",
+      "en": "An A3 sheet in FreeCAD showing four views of the carrier and six dimensions"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
+      "h": "85074ccb3de7",
+      "en": "A blue crescent beside the central hole highlights shared material in FreeCAD"
+    },
+    "orig:solidworks:st:milling-simulation.heading": {
+      "h": "4121ea486599",
+      "en": "Can you check what a CNC cutter leaves behind before cutting metal?"
+    },
+    "orig:solidworks:st:milling-simulation.body": {
+      "h": "4be7ffc76f85",
+      "en": "**The virtual cutter left two slivers in the corners.** FreeCAD let us spot them before cutting metal. The GRBL program covered the pocket and outer edge, leaving the threaded holes for another operation. FreeCAD warned that the machine was missing. We didn’t verify the cutting settings or run the program on a mill. SolidCraft lists machining on its roadmap."
+    },
+    "orig:solidworks:st:milling-simulation.img[0].alt": {
+      "h": "b0f73bb1ab83",
+      "en": "FreeCAD’s simulation with the tool lifted above the pocket and narrow strips at the corners"
     },
     "hl:solidcraft[0].text": {
       "h": "1f0fff9737e4",

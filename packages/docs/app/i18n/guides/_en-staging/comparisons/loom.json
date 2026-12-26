@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "loom",
+  "id": "loom",
   "units": {
     "alt:loom:lead": {
       "h": "70b3f1cd3c34",
@@ -167,12 +167,8 @@
       "en": "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it"
     },
     "alt:loom:app:clips.slides[1].alt": {
-      "h": "0f4dbb598b4a",
-      "en": "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names"
-    },
-    "alt:loom:app:clips.slides[1].caption": {
-      "h": "803c4af03242",
-      "en": "Shown with our Copy chapters mod."
+      "h": "1bfc7d95b343",
+      "en": "The Agent-Native Clips editor with the first and last parts of a recording grayed out on the timeline"
     },
     "alt:loom:app:clips.rev.intro": {
       "h": "615d6face418",
@@ -243,8 +239,8 @@
       "en": "Keep the original in Loom until you’ve checked the copy."
     },
     "alt:loom:compat.table.caption": {
-      "h": "07de441b8322",
-      "en": "We haven’t tried either Loom importer. The Clips file reader opened all 10 published MP4 screen recordings from Microsoft’s VS Code documentation. We checked the size, duration and three preview frames per file. We couldn’t run Cap’s editor on the test machine."
+      "h": "7afdbe62b387",
+      "en": "Clips’ beta file reader opened all 10 published screen recordings we tried. They were MP4s from Microsoft’s VS Code documentation, not from Loom, and we haven’t tried either Loom importer. We couldn’t run Cap’s editor on the test machine."
     },
     "alt:loom:compat.table.col[0]": {
       "h": "7244613426bf",
@@ -286,33 +282,13 @@
       "h": "456002e99264",
       "en": "Agent-Native Clips picture: shown with our Copy chapters mod."
     },
-    "orig:loom:plans": {
-      "h": "4b93d7ac02b7",
-      "en": "Loom Starter is free for 25 videos per person, with screen recordings of up to five minutes each. Business costs $18 per person a month and adds unlimited videos, trimming, passwords and downloads. Business + AI costs $24 and adds summaries, chapters and automatic cleanup. Paying yearly saves up to 17%. US prices, checked December 2026."
-    },
-    "orig:loom:guideLink": {
-      "h": "ba09cd9b605e",
-      "en": "See free Loom alternatives"
-    },
-    "orig:loom:ifLink": {
-      "h": "5b26399dcf23",
-      "en": "See Loom on its site"
-    },
-    "orig:loom:ch[0].fit": {
-      "h": "ad810de857d2",
-      "en": "for long recordings and live streams saved to your own computer"
-    },
-    "orig:loom:ch[1].fit": {
-      "h": "1955102a41cf",
-      "en": "for making lessons and tutorials"
-    },
     "cmp:loom:takeaway": {
       "h": "2768a58a8445",
       "en": "**Try Cap if you want a native recorder with a full local editor, or Agent-Native Clips if you want to connect your own storage.** Stay with Loom if you record on your phone or want Loom to look after the videos. Cap’s free plan is for personal use, so work recordings follow its paid desktop license or Cap Pro."
     },
     "cmp:loom:method": {
-      "h": "e478e5f68bde",
-      "en": "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages. ScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay. For Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. For the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account. We left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips."
+      "h": "a103c4cd1bb2",
+      "en": "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization.\n\nWhat we say about Loom’s features, plans and prices comes from ScreenOtter’s review of December 10, 2026. Its author tried Loom on a trial and took the plan details from Loom’s price list and help pages. ScreenOtter makes a rival recorder. We didn’t check Loom’s price list ourselves, so look at it before you pay. For Agent-Native Clips and Cap we used their public documentation and code, including Cap’s pricing code. For the 10 published recordings, we opened each MP4 in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links. For the picture, we recorded a made-up web page in Cap 0.7.1 on a Mac on December 24, 2026, without signing in. We haven’t used a Loom or Cap account. We left sharing a video by link out of the feature table, because we couldn’t check it in Loom. We make Agent-Native Clips."
     },
     "cmp:loom:row:record.note": {
       "h": "2311dfbd6300",
@@ -477,6 +453,10 @@
     "gr:alternatives/loom:Agent-Native Clips:Performance.st": {
       "h": "6cd49c0652e4",
       "en": "Can't test yet"
+    },
+    "gr:alternatives/loom:Agent-Native Clips:User feedback.s": {
+      "h": "6c055688d199",
+      "en": "We found no recent firsthand reports from people outside the Agent-Native team."
     },
     "gr:alternatives/loom:Agent-Native Clips:User feedback.st": {
       "h": "a1854e1350e4",

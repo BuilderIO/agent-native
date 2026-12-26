@@ -1,14 +1,14 @@
 {
   "kind": "comparison",
-  "slug": "outlook",
+  "id": "outlook",
   "units": {
     "alt:outlook:lead": {
-      "h": "9d9d2b9ec529",
-      "en": "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook. **Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**"
+      "h": "ce9e6520a445",
+      "en": "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook.\n\n**Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**"
     },
     "alt:outlook:overview": {
-      "h": "fee425006ff0",
-      "en": "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too. MailCraft recreates the classic Outlook layout, and its makers say the desktop app imports old .pst archives. "
+      "h": "2dbf0662e33c",
+      "en": "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout, and its makers say the desktop app imports old .pst archives."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -147,8 +147,8 @@
       "en": "Thunderbird account setup for Microsoft 365"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "ea070b7d15be",
-      "en": "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux. You can explore its classic Outlook layout in Apps & Mods. To connect your own mailbox, download the desktop app from MailCraft."
+      "h": "8297b55d5f6b",
+      "en": "MailCraft is a free, open-source mail and calendar app for Windows, Mac and Linux. You can explore its classic Outlook layout in Apps & Mods.\n\nTo connect your own mailbox, download the desktop app from MailCraft."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -165,6 +165,22 @@
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
       "en": "A week of invented meetings in MailCraft’s calendar"
+    },
+    "alt:outlook:app:mailcraft.slides[3].alt": {
+      "h": "fbf4ec8f5918",
+      "en": "MailCraft 0.17.1’s built-in demo inbox being scrolled. The recording is sped up and shows a pointer."
+    },
+    "alt:outlook:app:mailcraft.slides[3].caption": {
+      "h": "6af48e7875d6",
+      "en": "The built-in demo inbox, not a real mailbox."
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "en": "MailCraft 0.17.1’s built-in demo inbox being scrolled. The recording is sped up and shows a pointer."
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.caption": {
+      "h": "6af48e7875d6",
+      "en": "The built-in demo inbox, not a real mailbox."
     },
     "alt:outlook:app:mailcraft.rev.intro": {
       "h": "a3dabaa9a1cf",
@@ -317,26 +333,6 @@
     "alt:outlook:cred[0].text": {
       "h": "4b34b9f76eec",
       "en": "MailCraft picture: importing .pst files needs the desktop app."
-    },
-    "orig:outlook:plans": {
-      "h": "82727664e8c6",
-      "en": "Outlook for Mac is free for personal use. Microsoft offers ad-free email for a fee. Microsoft 365 Personal includes Word and Excel and costs $9.99 a month or $99.99 a year in the US. Prices checked December 2026."
-    },
-    "orig:outlook:guideLink": {
-      "h": "e4093939fba2",
-      "en": "See free Outlook alternatives"
-    },
-    "orig:outlook:slides[0].alt": {
-      "h": "430be78d7f48",
-      "en": "Microsoft Outlook’s Message List settings with Focused and Other selected"
-    },
-    "orig:outlook:ch[0].fit": {
-      "h": "943d52a602bf",
-      "en": "for mail and calendar with its own phone apps"
-    },
-    "orig:outlook:ch[1].fit": {
-      "h": "1c1c61bbc167",
-      "en": "for moving a small company’s mail off Microsoft"
     },
     "cmp:outlook:takeaway": {
       "h": "077ad18fd1cf",
@@ -579,8 +575,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/outlook:Thunderbird:Performance.s": {
-      "h": "18dc1f47e490",
-      "en": "We haven’t timed Thunderbird against Outlook, because we don’t have a separate Microsoft mailbox for testing."
+      "h": "89c75bc0a9a2",
+      "en": "We haven’t timed Thunderbird against Outlook, because we have no test mailbox with the same mail in both apps."
     },
     "gr:alternatives/outlook:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",

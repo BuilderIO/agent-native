@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "onenote",
+  "id": "onenote",
   "units": {
     "alt:onenote:lead": {
       "h": "d5a8cdac0336",
@@ -119,22 +119,30 @@
       "en": "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page"
     },
     "alt:onenote:app:notecraft.slides[1].alt": {
-      "h": "507bac0d8036",
-      "en": "A Heceta Head note in NoteCraft, with a lighthouse photo below one line of text. The photo is dragged down and to the right, then back to where it started."
+      "h": "41e31e2a2731",
+      "en": "Switching between invented Harbor Notes and Weather Notes pages in NoteCraft."
     },
     "alt:onenote:app:notecraft.slides[1].clip.alt": {
+      "h": "41e31e2a2731",
+      "en": "Switching between invented Harbor Notes and Weather Notes pages in NoteCraft."
+    },
+    "alt:onenote:app:notecraft.slides[2].alt": {
       "h": "507bac0d8036",
       "en": "A Heceta Head note in NoteCraft, with a lighthouse photo below one line of text. The photo is dragged down and to the right, then back to where it started."
     },
-    "alt:onenote:app:notecraft.slides[2].alt": {
+    "alt:onenote:app:notecraft.slides[2].clip.alt": {
+      "h": "507bac0d8036",
+      "en": "A Heceta Head note in NoteCraft, with a lighthouse photo below one line of text. The photo is dragged down and to the right, then back to where it started."
+    },
+    "alt:onenote:app:notecraft.slides[3].alt": {
       "h": "9659fad838c5",
       "en": "NoteCraft with a new text box in an empty part of a page of prints"
     },
-    "alt:onenote:app:notecraft.slides[3].alt": {
+    "alt:onenote:app:notecraft.slides[4].alt": {
       "h": "85041ae6079e",
       "en": "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints"
     },
-    "alt:onenote:app:notecraft.slides[4].alt": {
+    "alt:onenote:app:notecraft.slides[5].alt": {
       "h": "131bdfcd44c9",
       "en": "NoteCraft with five search results for “mountain” beside a page"
     },
@@ -361,18 +369,6 @@
     "alt:onenote:compat.table.row[1].c[2]": {
       "h": "24896010701e",
       "en": "AFFiNE has no notebooks split into sections. Try it with a copy, and expect to rebuild the order with folders, tags and links."
-    },
-    "orig:onenote:plans": {
-      "h": "562322637080",
-      "en": "OneNote for the web is free with a Microsoft account. Checked December 2026."
-    },
-    "orig:onenote:guideLink": {
-      "h": "43ceb6c6eaf9",
-      "en": "See Microsoft OneNote alternatives"
-    },
-    "orig:onenote:slides[0].alt": {
-      "h": "5a8ee2771aa1",
-      "en": "OneNote for Mac with handwritten notes around a hummingbird diagram"
     },
     "cmp:onenote:takeaway": {
       "h": "7190911432b8",

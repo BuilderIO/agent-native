@@ -54,6 +54,22 @@
       "h": "8b090cb3aba5",
       "en": "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music"
     },
+    "rev:audacity:slides[0].alt": {
+      "h": "a83f4a770119",
+      "en": "Noise Reduction running in Audacity 4.0.2 on synthetic bench audio with a noise-only profile selection."
+    },
+    "rev:audacity:slides[0].caption": {
+      "h": "85bbe9e64092",
+      "en": "Synthetic bench audio. Pauses trimmed; plays faster than real time."
+    },
+    "rev:audacity:slides[0].clip.alt": {
+      "h": "a83f4a770119",
+      "en": "Noise Reduction running in Audacity 4.0.2 on synthetic bench audio with a noise-only profile selection."
+    },
+    "rev:audacity:slides[0].clip.caption": {
+      "h": "85bbe9e64092",
+      "en": "Synthetic bench audio. Pauses trimmed; plays faster than real time."
+    },
     "rev:audacity:headline": {
       "h": "f39783fc2043",
       "en": "How does Audacity feel next to Adobe Audition?"
@@ -175,8 +191,8 @@
       "en": "Can Audacity clean up a noisy recording?"
     },
     "rev:audacity:story:steady-noise.b[0].t[0]": {
-      "h": "5894adaf58b9",
-      "en": "Yes, if the noise is steady, like a fan or a hum. Select a few seconds where nobody is talking, so Audacity can learn what the noise sounds like. Then apply the filter to the rest. **Listen to what it’s about to remove.** If you can hear speech in there, turn the strength down."
+      "h": "4c07972d4c45",
+      "en": "**Audacity has a free tool for steady noise, such as a fan or a hum.** It learns the sound from a moment when nobody is talking, then takes it out of the rest. You can listen to what it’s about to remove, so you’ll notice if it’s cutting into someone’s voice."
     },
     "rev:audacity:story:steady-noise.b[1].img[0].alt": {
       "h": "7394e107a6a3",
@@ -187,8 +203,8 @@
       "en": "Version 4.0.2 for Mac"
     },
     "rev:audacity:story:steady-noise.b[2].t[0]": {
-      "h": "3084c489e803",
-      "en": "Audition works the same way. The steps here come from Audacity’s guide. We haven’t compared how clean the two apps sound."
+      "h": "68bcb10e9d42",
+      "en": "Audition works the same way. This comes from Audacity’s guide. We haven’t compared how clean the two apps sound."
     },
     "rev:audacity:story:steady-noise.credit[0]": {
       "h": "c707ee4ecc24",
@@ -203,12 +219,12 @@
       "en": "."
     },
     "rev:audacity:story:beep.heading": {
-      "h": "5ff2865057b4",
-      "en": "Can you pick out one beep in a recording?"
+      "h": "a9b88a627273",
+      "en": "Can you take a beep out without cutting the words around it?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
-      "h": "28e062e797b0",
-      "en": "You can select it. Switch a track to the spectrogram, a picture of the sound with low notes at the bottom, and a beep shows up as a bright bar. **We selected one by time and pitch in both Audacity and Audition.** This test file has five beeps, and the third is selected."
+      "h": "26ec906e8db9",
+      "en": "**You can select a sound by its pitch as well as its time**, so one stray beep doesn’t have to cost you the whole moment. We made that selection in both Audacity and Audition."
     },
     "rev:audacity:story:beep.b[1].img[0].alt": {
       "h": "1fdfc29859d5",
@@ -341,6 +357,78 @@
     "rev:audacity:note:sibilance": {
       "h": "9c22ea2c0dfe",
       "en": "Audition has a de-esser built in. Audacity gets one from the Tame sibilance mod."
+    },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "en": "Audition comes with an Adobe subscription, on its own or with the rest of Adobe’s apps. You can’t buy it outright. Adobe’s own plans page has the current price."
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "en": "See every Audition alternative"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "en": "A narrated episode in Audition’s Multitrack view, with voice clips on one track and music on three others"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "en": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "en": "Audition’s spectral view of a voice recording, with one of two bright bars selected"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "en": "Audition’s mixer while an episode plays, with the narrator’s meter high and the music lower"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "en": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "d405afa48f46",
+      "en": "Expect a longer wait in SoundCraft when you limit and export a half-hour recording: about 49 seconds, against about seven in both Audition and Audacity. Opening the half-hour recording took about 2.5 seconds in Audition, 2.8 in SoundCraft and 3.2 in Audacity. Mixing 12 two-minute tracks took about 2.8 seconds in Audacity, 3.2 in Audition and 4.7 in SoundCraft."
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "en": "Median times for three jobs with one half-hour recording and twelve short tracks, five rounds each · December 25–26, 2026"
+    },
+    "orig:audition:perf.method": {
+      "h": "8a33e6697b18",
+      "en": "We timed the apps on three Mac minis of the same model (M4, 16 GB of memory, macOS 26.6.2): Adobe Audition 27.0.1, Audacity 4.0.2 and SoundCraft 0.21.0 in Chrome, one app per machine. Each app did every job five times and the middle time counts. The main figure uses the timer’s own end for all three apps, stopping when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. A separate reader checked the pictures without seeing the times and confirmed where our timer stopped. We add up the app’s waits. Opening runs from the first click on the File menu until the whole waveform is shown and answers two clicks. Limiting runs from selecting the whole recording, through the limiter and the export windows, until the new WAV file is completely written. Mixing runs from the first click on the File menu until the new file is completely written. Importing and lining up the tracks isn’t counted, and neither is time spent typing or moving the pointer. The recording is one stereo WAV file, 30 minutes long, 518 MB, 48 kHz, 24-bit. The mix uses 12 stereo WAV files of 35 MB each."
+    },
+    "orig:audition:perf.limits": {
+      "h": "0a6ec6e6be20",
+      "en": "The main figure uses the timer’s own end for all three apps. Checking proven macOS Open and Save window exceptions as a second figure gives the same letters and the same fastest app on every job (Audition 97.7, A; Audacity 94.1, A; SoundCraft 43.3, D). The exception couldn't be checked for Audacity's limit and mix steps; the timer's end is used. Audition and Audacity are within 0.03 seconds on limiting (6.93 against 6.95 seconds), so we don’t name a faster app there. If any machine were 5% faster or slower, Audacity’s score would move between 87.2 (B) and 95.9 (A), while Audition stays A (92.1 to 100) and SoundCraft stays D (39.2 to 47.4). Leaving out any one round leaves all three letters unchanged. In Audition, our script answered the quick on-screen checks during the rounds without opening pictures; afterwards we compared every round’s pictures against practice by pixel count and had an independent reader check the finished job pictures and save steps from all five rounds, with zero failures. Audition took 5.38 seconds to open and 6.51 seconds to mix in round 5, and 8.96 seconds to limit in round 1; the middle time counts. The limiter was set to −6 dB beforehand in all three apps. SoundCraft imported the recording into an empty session; Audition and Audacity opened it directly. SoundCraft gets 0.11 seconds added to the limit job and the mix before grading. Its progress sign finishes slightly before the save window appears, and our timer watches that sign. We decided this before the first practice. The table shows the measured times. SoundCraft’s D comes mostly from the limit job. Without that job it would get 75.5, a B. One Audacity round was thrown out before the counted ones: our own check of the output folder stopped it before the input. No Audition or SoundCraft rounds were thrown out, and none of the three apps crashed in a counted round."
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "en": "How we timed it, and every run"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "en": "How do you keep music below a voiceover?"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "en": "The white lines show where the music gets quieter under the narration. **Move a dot in SoundCraft to adjust a fade.**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "en": "Volume lines dipping under the narrator’s voice on two music tracks in SoundCraft"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "en": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "en": "CC BY 4.0"
     },
     "gr:reviews/audacity:Adobe Audition:Development.s": {
       "h": "34df1488d852",

@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "claude-code",
+  "id": "claude-code",
   "units": {
     "alt:claude-code:lead": {
       "h": "9702678d71be",
@@ -377,114 +377,6 @@
     "alt:claude-code:cred[0].text": {
       "h": "033f7d52de60",
       "en": "Codex CLI pictures: earlier tries failed, and one broke the code."
-    },
-    "orig:claude-code:plans": {
-      "h": "97cec41bb633",
-      "en": "Claude Code is included with Claude Pro at $20 a month or $200 a year, and with the $100 and $200 plans. API accounts pay by use. Checked December 2026."
-    },
-    "orig:claude-code:guideLink": {
-      "h": "ae756f08eeef",
-      "en": "See Claude Code alternatives"
-    },
-    "orig:claude-code:slides[0].alt": {
-      "h": "ee6e11ac2cda",
-      "en": "VS Code with a TypeScript file in the middle and a Claude Code conversation on the right that has written a test file"
-    },
-    "orig:claude-code:slides[1].alt": {
-      "h": "0d598f781cf4",
-      "en": "Claude Code in a terminal with one session needing input, one working and two completed"
-    },
-    "orig:claude-code:ch[0].fit": {
-      "h": "9d248eeb598a",
-      "en": "for working in the terminal with Google’s models"
-    },
-    "orig:claude-code:perf.summary": {
-      "h": "65570e41819f",
-      "en": "Claude Code and Codex CLI were neck and neck. Both saved about 19 seconds over OpenCode when reading 200 files, but searches were close across all three. Scripted replies leave out the time an AI model spends thinking."
-    },
-    "orig:claude-code:perf.scope": {
-      "h": "5894715ae997",
-      "en": "The apps’ own time on three scripted terminal jobs, three rounds each. No AI model ran."
-    },
-    "orig:claude-code:perf.method": {
-      "h": "b2ccb821d580",
-      "en": "On December 25, 2026, we ran Codex CLI 0.180.0, Claude Code 2.1.355 and OpenCode 2.6.7 in a terminal, one after the other on the same Mac mini with an M4 chip, 10 cores and 16 GB, running macOS 26.6.2. Each app ran three rounds, and we threw none out. Each app read 40 TypeScript files from VS Code in full, added “and contributors” to one copyright line in each, and ran git diff --stat to sum up the changes. In two more jobs, each app read 200 other VS Code files in full, one at a time, and searched Git’s source code for the same 100 phrases in five batches of 20. We checked the searches against 1,066 expected matches. These batches are larger than most individual coding requests. Each round used a fresh profile and a fresh copy of the project. The clock ran from pressing Return to the end of the last reply. A server on that same Mac sent scripted replies. We subtracted the time each app spent waiting for those replies. We turned off Claude Code’s automatic download of its plugin list, because every round began with a fresh profile. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that."
-    },
-    "orig:claude-code:perf.limits": {
-      "h": "ad81603d335f",
-      "en": "We didn’t time starting the apps or typing the prompt. With a real AI model you also wait for its replies. We haven’t measured how much time you’d save on a real coding job. This test says nothing about how fast or how good a model’s answers are. We timed Codex CLI after the other two and worked out all three grades again. That moved Claude Code from 100 to 99."
-    },
-    "orig:claude-code:perf.evidence": {
-      "h": "807d499e54d6",
-      "en": "How we timed it, and every run"
-    },
-    "orig:claude-code:st:opencode-review.heading": {
-      "h": "a0fb374d4194",
-      "en": "Can you undo every change in a large edit?"
-    },
-    "orig:claude-code:st:opencode-review.body": {
-      "h": "e4e044560c2c",
-      "en": "**Commit before handing over a large edit.** OpenCode says its undo needs Git and skips ignored files and new files over 2 MB. Anthropic says Claude Code can miss changes made only by shell commands and most edits by helper agents."
-    },
-    "orig:claude-code:st:opencode-review.img[0].alt": {
-      "h": "814fb8bcc426",
-      "en": "Changes to a file in OpenCode’s terminal app, with removed lines in red, added lines in green and five passing tests below"
-    },
-    "orig:claude-code:st:opencode-review.img[1].alt": {
-      "h": "8704cfe5a79a",
-      "en": "Claude Code’s desktop app listing changes file by file, with removed lines in red and added lines in green"
-    },
-    "orig:claude-code:st:opencode-review.credit[0]": {
-      "h": "949b2bad4e06",
-      "en": "Sources: "
-    },
-    "orig:claude-code:st:opencode-review.credit[1]": {
-      "h": "028a2feaf329",
-      "en": "OpenCode’s desktop app"
-    },
-    "orig:claude-code:st:opencode-review.credit[2]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[3]": {
-      "h": "258c6f07722e",
-      "en": "Claude Code’s desktop app"
-    },
-    "orig:claude-code:st:opencode-review.credit[4]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[5]": {
-      "h": "9b27d0109b7e",
-      "en": "How undo works in OpenCode"
-    },
-    "orig:claude-code:st:opencode-review.credit[6]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[7]": {
-      "h": "b120bbb47af2",
-      "en": "How undo works in Claude Code"
-    },
-    "orig:claude-code:st:opencode-review.credit[8]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[9]": {
-      "h": "bb5da23f0127",
-      "en": "OpenCode’s own picture"
-    },
-    "orig:claude-code:st:opencode-review.credit[10]": {
-      "h": "d03502c43d74",
-      "en": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[11]": {
-      "h": "12e24fd410f1",
-      "en": "Claude Code’s own picture"
-    },
-    "orig:claude-code:st:opencode-review.credit[12]": {
-      "h": "cdb4ee2aea69",
-      "en": "."
     },
     "cmp:claude-code:gridIntro": {
       "h": "a482a60503e3",

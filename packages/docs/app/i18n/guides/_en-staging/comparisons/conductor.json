@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "conductor",
+  "id": "conductor",
   "units": {
     "alt:conductor:lead": {
       "h": "f12c95b6b213",
@@ -378,34 +378,6 @@
       "h": "23147733862c",
       "en": "Emdash task list: we made the changes by hand, without an AI agent."
     },
-    "orig:conductor:plans": {
-      "h": "0303a8e2d78a",
-      "en": "Conductor is free on your Mac, using your own plans or keys for each agent. Conductor Cloud needs a paid plan, and its public pages don’t show the price. Checked December 2026."
-    },
-    "orig:conductor:guideLink": {
-      "h": "831673cefb61",
-      "en": "See Conductor alternatives"
-    },
-    "orig:conductor:slides[0].alt": {
-      "h": "dcda10e11e49",
-      "en": "Conductor window with a list of workspaces, a finished request in the chat and a green Ready to merge bar"
-    },
-    "orig:conductor:slides[1].alt": {
-      "h": "9a1f49a1b538",
-      "en": "A checkout design open in Conductor with a comment on one step and a panel for publishing a link"
-    },
-    "orig:conductor:ch[0].fit": {
-      "h": "c57693552bcf",
-      "en": "for another open-source app that runs coding agents in parallel"
-    },
-    "orig:conductor:ch[1].fit": {
-      "h": "be7a20e10f79",
-      "en": "for running agents in a Mac terminal with vertical tabs"
-    },
-    "orig:conductor:ch[2].fit": {
-      "h": "b95d019c7781",
-      "en": "for managing several agents without leaving the terminal"
-    },
     "cmp:conductor:gridIntro": {
       "h": "c4c701d144ba",
       "en": "**The main loss is Conductor Cloud.** With a Pro plan, your agents work on a hosted computer. Pro users can share a workspace with each other. Live teamwork needs a Team plan, which is invite-only for now. Neither T3 Code nor Emdash runs agents on a hosted computer for you. Both need a machine of your own that stays on. If you only run agents on your own machines, T3 Code covers nearly everything for free, and Emdash matches Conductor’s automatic separate copies."
@@ -643,8 +615,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/conductor:Conductor:Performance.s": {
-      "h": "1fd706201d6d",
-      "en": "We couldn’t time Conductor because our test profile lacked the default keychain it needed to open its database."
+      "h": "f87c0c9377d3",
+      "en": "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account."
     },
     "gr:alternatives/conductor:Conductor:Performance.st": {
       "h": "51e3a01219f2",
@@ -659,8 +631,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "0e9603ba8630",
-      "en": "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile."
+      "h": "d77df68832e1",
+      "en": "We haven’t timed T3 Code and Emdash against each other yet."
     },
     "gr:alternatives/conductor:T3 Code:Performance.st": {
       "h": "51e3a01219f2",
@@ -675,8 +647,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "0e9603ba8630",
-      "en": "We couldn’t compare speeds because Conductor needed a default keychain to open its database in our test profile."
+      "h": "d77df68832e1",
+      "en": "We haven’t timed T3 Code and Emdash against each other yet."
     },
     "gr:alternatives/conductor:Emdash:Performance.st": {
       "h": "51e3a01219f2",

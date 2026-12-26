@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "dropbox",
+  "id": "dropbox",
   "units": {
     "alt:dropbox:lead": {
       "h": "6e629666c984",
@@ -493,30 +493,6 @@
     "alt:dropbox:compat.table.row[3].c[2]": {
       "h": "dd61197b1d1a",
       "en": "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. When we downloaded our test folder as a ZIP, all 17 files kept their names, locations and contents."
-    },
-    "orig:dropbox:plans": {
-      "h": "6330249a3be0",
-      "en": "Dropbox lists 2 GB free with Basic. For one person, Plus includes 2 TB at the regular US price of $11.99 a month or $9.99 a month billed yearly. Checked in December 2026."
-    },
-    "orig:dropbox:guideLink": {
-      "h": "890f04dc57b5",
-      "en": "Best Dropbox alternatives"
-    },
-    "orig:dropbox:slides[0].alt": {
-      "h": "45f1fd908c96",
-      "en": "A Dropbox folder in a web browser, with a team folder, a photo of a pink hibiscus and a PDF"
-    },
-    "orig:dropbox:slides[1].alt": {
-      "h": "57d991258527",
-      "en": "Dropbox on a Mac, moving a folder online to free up space"
-    },
-    "orig:dropbox:slides[2].alt": {
-      "h": "37a937173a7d",
-      "en": "Dropbox, sharing from a right-click"
-    },
-    "orig:dropbox:slides[3].alt": {
-      "h": "efb9fa6cf311",
-      "en": "Dropbox, bringing back a deleted file"
     },
     "cmp:dropbox:gridIntro": {
       "h": "8849ce16c017",

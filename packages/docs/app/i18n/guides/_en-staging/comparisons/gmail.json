@@ -1,14 +1,14 @@
 {
   "kind": "comparison",
-  "slug": "gmail",
+  "id": "gmail",
   "units": {
     "alt:gmail:lead": {
       "h": "1df9b26adf12",
       "en": "Gmail sorts promotions and social updates into tabs. **Would a free app on your computer suit you better, or a quieter inbox in the browser?**"
     },
     "alt:gmail:overview": {
-      "h": "f8bc3c964f5e",
-      "en": "Thunderbird is a free desktop app that connects to your Gmail account, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha. If you rely on Gmail’s phone apps, there’s less reason to leave."
+      "h": "ae0f644a424d",
+      "en": "Thunderbird is a free desktop app that connects to your Gmail account, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha.\n\nIf you rely on Gmail’s phone apps, there’s less reason to leave."
     },
     "alt:gmail:orig.intro": {
       "h": "93ef853db50b",
@@ -91,8 +91,8 @@
       "en": "Thunderbird’s Filter Rules window, set to move messages about orders to a folder and tag them"
     },
     "alt:gmail:app:thunderbird.rev.intro": {
-      "h": "cab9e3f93d57",
-      "en": "Thunderbird runs on Windows, Mac and Linux. You keep your Gmail address: it connects to your Gmail account and reads your Gmail labels. Its own tags, filters and saved search folders are how you sort mail."
+      "h": "9073e51b7560",
+      "en": "Thunderbird runs on Windows, Mac and Linux. You keep your Gmail address: it connects to your Gmail account and reads your Gmail labels.\n\nIts own tags, filters and saved search folders are how you sort mail."
     },
     "alt:gmail:app:thunderbird.rev.good[0]": {
       "h": "3b320dab987d",
@@ -229,42 +229,6 @@
     "alt:gmail:cred[0].text": {
       "h": "25c23df5bcad",
       "en": "Agent-Native Mail pictures: shown with our Priority Inbox and Unanswered questions mods."
-    },
-    "orig:gmail:plans": {
-      "h": "d1ad841e7c71",
-      "en": "Gmail is free with 15 GB of storage, shared with Google Drive and Google Photos. 100 GB costs $1.99 a month. For work, Google Workspace starts at $7 per person a month, billed yearly. US prices, checked December 2026."
-    },
-    "orig:gmail:guideLink": {
-      "h": "88db2fcfc664",
-      "en": "See free Gmail alternatives"
-    },
-    "orig:gmail:slides[0].alt": {
-      "h": "948dadb090a2",
-      "en": "Google’s illustration of the Gmail compose window with a message being written"
-    },
-    "orig:gmail:ch[0].fit": {
-      "h": "edc5b7b278c2",
-      "en": "for a new mailbox at a new address"
-    },
-    "orig:gmail:ch[0].cmp": {
-      "h": "5fb15128907e",
-      "en": "If you want to keep using your Gmail address, Thunderbird and Agent-Native Mail open your existing inbox."
-    },
-    "orig:gmail:ch[0].free": {
-      "h": "16bea21c0e71",
-      "en": "The free plan has one address and allows 150 messages a day. Storage starts at 500 MB and can grow to 1 GB if you complete the Mail setup steps."
-    },
-    "orig:gmail:ch[0].chk": {
-      "h": "7c05274264fb",
-      "en": "December 2026"
-    },
-    "orig:gmail:ch[0].src": {
-      "h": "37961931c4a7",
-      "en": "Proton’s plan details"
-    },
-    "orig:gmail:ch[1].fit": {
-      "h": "66d8e1089bea",
-      "en": "for paid mail without ads"
     },
     "cmp:gmail:takeaway": {
       "h": "07d66622c079",

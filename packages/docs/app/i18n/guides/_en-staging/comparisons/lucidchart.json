@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "lucidchart",
+  "id": "lucidchart",
   "units": {
     "alt:lucidchart:lead": {
       "h": "8a71945b6e78",
@@ -459,12 +459,12 @@
       "en": "drawDB’s prices and questions"
     },
     "alt:lucidchart:app:drawio.intro": {
-      "h": "f7459d370df3",
-      "en": "draw.io is a free diagram app with shape libraries and templates. We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages."
+      "h": "3b06b60f42c2",
+      "en": "draw.io is a free diagram app with shape libraries and templates. All 10 Lucidchart VSDX files opened in draw.io. Two had punctuation changes. None of the 10 older VDX files opened."
     },
     "alt:lucidchart:app:drawio.rev.intro": {
-      "h": "3529dd2de574",
-      "en": "**draw.io is the closest fit here for finished diagrams.** We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages."
+      "h": "055912696ca4",
+      "en": "**draw.io is the closest fit here for finished diagrams.** All 10 Lucidchart VSDX files opened in draw.io. Two had punctuation changes. None of the 10 older VDX files opened."
     },
     "alt:lucidchart:app:drawio.rev.good[0]": {
       "h": "97040ce879ae",
@@ -551,8 +551,8 @@
       "en": "Keep the original and check anything you move. draw.io’s makers recommend copying and pasting the diagram."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "43e5ccf2d960",
-      "en": "What we say about Lucidchart comes from Lucid’s documentation. We tested opening published Mermaid .mmd files in Excalidraw and Mermaid Live Editor, and published SQL files in drawDB (opening only). We haven’t moved a Lucidchart-made diagram into any of the four, and we didn’t use Lucid’s MCP conversion."
+      "h": "4de16aa5f4dc",
+      "en": "What we say about Lucidchart comes from Lucid’s documentation. The opening grades use published Mermaid files for Excalidraw and Mermaid Live Editor, and sample SQL files for drawDB. None came from Lucidchart. We graded draw.io on 10 published Lucidchart VSDX exports. The older VDX files didn’t count toward that grade. We didn’t use Lucid’s MCP conversion."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -603,36 +603,20 @@
       "en": "Lucidchart's SQL export omits relationships, so keep the diagram to reconnect tables. We opened 5 of 10 published sample-database SQL files here, choosing each file's matching database type (opening only). The other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested. Check for missing views too. A PostgreSQL file's view was left out after import."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
-      "h": "535c9e2be028",
-      "en": "Copy and paste from Lucidchart"
+      "h": "b92c45a7f145",
+      "en": "8 of 10 VSDX files passed"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
       "h": "d16948e73a68",
       "en": "Not checked"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "5dc69f193890",
-      "en": "draw.io’s makers say you can copy a Lucidchart diagram and paste it straight in. Keep the Lucidchart original until you have checked the shapes and connectors."
-    },
-    "orig:lucidchart:plans": {
-      "h": "6cb25b758301",
-      "en": "Lucidchart’s free plan lets you edit three diagrams."
-    },
-    "orig:lucidchart:guideLink": {
-      "h": "41918947e2aa",
-      "en": "See Lucidchart alternatives"
-    },
-    "orig:lucidchart:ch[0].fit": {
-      "h": "2323f7304df6",
-      "en": "for offices that trade Visio files every day"
-    },
-    "orig:lucidchart:ch[1].fit": {
-      "h": "da34e12f32ef",
-      "en": "for precise drawings on a Mac"
+      "h": "84f2c1cc5113",
+      "en": "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. In a separate test, 0 of 10 older VDX files opened. We didn’t test copying and pasting or JSON."
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "8fc930579056",
-      "en": "draw.io isn’t in this table because we haven’t compared it feature by feature yet."
+      "h": "4ff181b43800",
+      "en": "We checked draw.io’s features in its public code and documentation. We tried opening 10 Lucidchart VSDX files and 10 older VDX files in the web editor. Only the VSDX test counts toward the grade. Its Visio export is limited to the Atlassian edition."
     },
     "cmp:lucidchart:takeaway": {
       "h": "f8913a32b849",
@@ -659,12 +643,12 @@
       "en": "Free Lucidchart lets you edit three diagrams. Free Excalidraw holds one at a time, and Mermaid Live Editor has a history in your browser. drawDB has no limit, but keeps them in one browser."
     },
     "cmp:lucidchart:row:together.note": {
-      "h": "ed0310fa6e40",
-      "en": "In Mermaid Live Editor, a link opens a copy. drawDB’s live editing needs its Team Pro plan."
+      "h": "6689dc5a15b8",
+      "en": "In Mermaid Live Editor, a link opens a copy. drawDB’s live editing needs its Team Pro plan. For live editing in draw.io, save the diagram to a service such as Google Drive."
     },
     "cmp:lucidchart:row:comments.note": {
-      "h": "5b4e64a6ba5c",
-      "en": "Excalidraw’s comments need Plus. In drawDB’s open-source version, you can add notes to a diagram and a comment to a table, but there are no replies."
+      "h": "2295fb79bfd2",
+      "en": "Excalidraw’s comments need Plus. In drawDB’s open-source version, you can add notes to a diagram and a comment to a table, but there are no replies. In draw.io, you can comment on diagrams saved to Google Drive."
     },
     "cmp:lucidchart:row:pdf.note": {
       "h": "4d16f5b38ac7",
@@ -691,8 +675,8 @@
       "en": "An SVG stays sharp at any size."
     },
     "cmp:lucidchart:row:spreadsheet.note": {
-      "h": "536960aaf0c2",
-      "en": "Lucidchart brings the data in once. Keeping it up to date needs the Enterprise plan. Excalidraw can turn a pasted table into a simple chart, but not a diagram."
+      "h": "143dfdaf2b5b",
+      "en": "Lucidchart brings the data in once. Keeping it up to date needs the Enterprise plan. Excalidraw can turn a pasted table into a simple chart, but not a diagram. In draw.io, paste spreadsheet data as CSV."
     },
     "cmp:lucidchart:row:from-text.note": {
       "h": "512340564cb0",
@@ -703,32 +687,32 @@
       "en": "Lucidchart’s premium shape sets need a paid plan. Excalidraw has libraries people share. In Mermaid Live Editor, you type an icon’s name, such as fa:plane."
     },
     "cmp:lucidchart:row:history.note": {
-      "h": "4210c12c7676",
-      "en": "Lucidchart needs the Team plan, and drawDB lists it under Solo Pro. Mermaid Live Editor has a history in your browser. In Excalidraw, you can reopen a snapshot if you saved a link to it before making changes."
+      "h": "2ea5a931a143",
+      "en": "Lucidchart needs the Team plan, and drawDB lists it under Solo Pro. Mermaid Live Editor has a history in your browser. In Excalidraw, you can reopen a snapshot if you saved a link to it before making changes. In draw.io, Google Drive keeps earlier versions."
     },
     "cmp:lucidchart:row:sql.note": {
-      "h": "7a4a5375ed96",
-      "en": "Lucidchart’s SQL leaves out the links between tables. drawDB’s PostgreSQL export code writes foreign keys for links between tables."
+      "h": "fe042a18de92",
+      "en": "Lucidchart’s SQL leaves out the links between tables. drawDB’s PostgreSQL export code writes foreign keys for links between tables. draw.io can turn SQL into a diagram, but we couldn’t verify that it can do the reverse."
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "6455b71e768c",
-      "en": "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan."
+      "h": "6b470ed1578d",
+      "en": "Free Lucidchart can open a Visio file. Editing it or saving one needs a paid plan. For draw.io, choose VSDX. All 10 VSDX files opened in our test, and all 10 older VDX files were rejected."
     },
     "cmp:lucidchart:row:ai.note": {
-      "h": "cc08d814c345",
-      "en": "Lucidchart includes AI on every plan for now. Excalidraw allows ten free requests a day, Mermaid Live Editor asks you to make an account, and drawDB’s assistant needs Solo Pro."
+      "h": "a7e8501108ea",
+      "en": "Lucidchart includes AI on every plan for now. Excalidraw allows ten free requests a day, Mermaid Live Editor asks you to make an account, and drawDB’s assistant needs Solo Pro. The draw.io web editor can use a hosted AI service. The desktop app can only pass prompts to another app through the clipboard if you enable that option."
     },
     "cmp:lucidchart:row:confluence.note": {
-      "h": "a214d9138bae",
-      "en": "Lucidchart needs the Team plan. Mermaid’s makers have a separate Confluence app that asks for an account, and other companies make them for Excalidraw. We found none for drawDB."
+      "h": "a624f36c49d9",
+      "en": "Lucidchart needs the Team plan. Mermaid’s makers have a separate Confluence app that asks for an account, and other companies make them for Excalidraw. We found none for drawDB. draw.io has a separate app for Confluence."
     },
     "cmp:lucidchart:row:phone.note": {
       "h": "e4cd9c81d814",
       "en": "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. Mermaid Live Editor lets you edit the diagram text on a phone. In our simulated-touch test of drawDB, we could drag a table at tablet size but not at phone size. A table renamed by a script kept its new name after a reload on both."
     },
     "cmp:lucidchart:row:offline.note": {
-      "h": "cd7ec89ef6a8",
-      "en": "In Lucidchart, open the diagram before you lose the connection and keep the tab open. Excalidraw’s makers say its web app works offline. Mermaid Live Editor and drawDB need their own copy running on your computer."
+      "h": "f16394d52a4f",
+      "en": "In Lucidchart, open the diagram before you lose the connection and keep the tab open. Excalidraw’s makers say its web app works offline. Mermaid Live Editor and drawDB need their own copy running on your computer. For offline work in draw.io, use its desktop app."
     },
     "cmp:lucidchart:row:no-account.note": {
       "h": "a18f22a07b82",
@@ -815,20 +799,44 @@
       "en": "**Edit the text and the diagram updates.** Save the text as well as the picture."
     },
     "cmp:lucidchart:fb[3].love": {
+      "h": "fe31f4f51d3b",
+      "en": "**Quick first drafts.** People liked making diagrams quickly and adjusting complex layouts by hand."
+    },
+    "cmp:lucidchart:fb[3].miss": {
+      "h": "c6cb51fbed47",
+      "en": "**Editing diagrams.** One person struggled to untangle crossing lines. Another got a flat image on import and didn’t know why."
+    },
+    "cmp:lucidchart:fb[4].love": {
       "h": "03f6574d30dc",
       "en": "**Importing tables.** One user’s SQLite tables came through intact."
     },
-    "cmp:lucidchart:fb[3].miss": {
+    "cmp:lucidchart:fb[4].miss": {
       "h": "5b5fc7b18972",
       "en": "**Smoother imports.** The same import left out the views."
     },
-    "cmp:lucidchart:fb[3].q[0].text": {
+    "cmp:lucidchart:fb[4].q[0].text": {
       "h": "2a099e8ddb43",
       "en": "when I uploaded the schema for one of our SQLite databases, the tables came out perfectly, but the views were ignored."
     },
-    "cmp:lucidchart:fb[3].q[0].source": {
+    "cmp:lucidchart:fb[4].q[0].source": {
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
+    },
+    "cmp:lucidchart:trial.scope": {
+      "h": "289b1890d2c8",
+      "en": "Median total for eight seating charts over three rounds · December 26, 2026"
+    },
+    "cmp:lucidchart:trial.summary": {
+      "h": "2932cb5c9626",
+      "en": "Excalidraw was quicker on all three jobs. On a chart with 3,240 seats, opening took about 31 ms less and moving all the seats took about 49 ms less. Undo was the difference you’d most likely notice. It took about 0.17 seconds per chart in Excalidraw and 0.37 seconds in draw.io. Two Excalidraw undos in round one took about 0.4 seconds each. We kept both."
+    },
+    "cmp:lucidchart:trial.method": {
+      "h": "108e2d1ec9af",
+      "en": "On December 26, 2026, we ran our own local copies of the full draw.io 33.0.9 web editor and Excalidraw 0.18.1 offline inside our test pages. We used headless Chrome 159.0.8154.113 on one M4 Mac mini with 10 CPU cores, 16 GB of memory and macOS 26.6.2. We alternated which editor went first. Each time shown is the middle of three round totals, each covering eight charts. We counted differences of up to 100 ms per chart as equal, so only Undo cost draw.io points. We timed each action until the finished chart appeared and the page responded again. We selected the seats before timing the drag. Opening includes Chrome’s question about leaving an edited draw.io chart. We confirmed automatically, which took about 11 ms per prompt in a separate check and didn’t change the grade. Lucidchart wasn’t in this test. These results don’t cover the hosted services, the draw.io desktop app or diagrams with text and connectors."
+    },
+    "cmp:lucidchart:trial.gn[draw.io]": {
+      "h": "0db3d86579e0",
+      "en": "draw.io barely earned an A. Without round one it would get a B. Leaving out one round at a time gave scores from 89.9 to 93.0. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw."
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",
@@ -847,8 +855,8 @@
       "en": "Which free app is closest to Lucidchart?"
     },
     "cmp:lucidchart:qa[1][1]": {
-      "h": "fd7d1da736d8",
-      "en": "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. We haven’t tried it yet. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual."
+      "h": "d0282c138a3e",
+      "en": "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. Our hands-on test covered opening VSDX and VDX files. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual."
     },
     "cmp:lucidchart:qa[1][2]": {
       "h": "ee7c29805d77",
@@ -914,6 +922,14 @@
       "h": "fa69c8d48d13",
       "en": "Everything in Lucidchart’s plans"
     },
+    "cmp:lucidchart:link[0]": {
+      "h": "f8dbef366424",
+      "en": "Lucidchart export options"
+    },
+    "cmp:lucidchart:link[1]": {
+      "h": "77002ef9953b",
+      "en": "Visio file handling in draw.io 33.0.9"
+    },
     "gr:alternatives/lucidchart:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "en": "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app."
@@ -921,14 +937,6 @@
     "gr:alternatives/lucidchart:Excalidraw:Development.st": {
       "h": "987258b91c64",
       "en": "No dated releases"
-    },
-    "gr:alternatives/lucidchart:Excalidraw:Performance.s": {
-      "h": "b233c296bfc6",
-      "en": "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job."
-    },
-    "gr:alternatives/lucidchart:Excalidraw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "en": "Can't test yet"
     },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
       "h": "3b19ec672af9",
@@ -947,12 +955,12 @@
       "en": "No public record"
     },
     "gr:alternatives/lucidchart:Lucidchart:Performance.s": {
-      "h": "b233c296bfc6",
-      "en": "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job."
+      "h": "6e07ce0cc0f1",
+      "en": "We timed draw.io and Excalidraw offline on local copies. Lucidchart runs online and needs an account, so it wasn’t in that test."
     },
     "gr:alternatives/lucidchart:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "en": "Can't test yet"
+      "h": "51e3a01219f2",
+      "en": "Not tested"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
       "h": "7d8d5f6f4b7c",

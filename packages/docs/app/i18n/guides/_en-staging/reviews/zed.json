@@ -7,16 +7,16 @@
       "en": "Zed review 2027: Can it replace VS Code or Cursor?"
     },
     "rev:zed:desc": {
-      "h": "2512847af6a7",
-      "en": "Zed is a free, open-source code editor that runs the AI agent you choose, or none at all. You don’t need an account to edit. Zed has its own extension catalog, so check for tools you depend on before switching."
+      "h": "56d22514784b",
+      "en": "Zed is a free, open-source code editor that runs the AI agent you choose, or none at all. You don’t need an account to edit. \n\nZed has its own extension catalog, so check for tools you depend on before switching."
     },
     "rev:zed:edition": {
       "h": "a21e129cb377",
       "en": "Tested December 2026 · Zed 1.33.0 for Mac"
     },
     "rev:zed:v.intro": {
-      "h": "38819c81e4a5",
-      "en": "**Zed is worth trying if you often fix several files at once or want to choose your own AI agent.** Expect to rebuild part of your VS Code or Cursor setup. Zed has its own extension catalog, so check for tools you depend on before switching. Its tools for notebooks and difficult merge conflicts are basic."
+      "h": "3186864f4a27",
+      "en": "**Zed is worth trying if you often fix several files at once or want to choose your own AI agent.** Expect to rebuild part of your VS Code or Cursor setup. Zed has its own extension catalog, so check for tools you depend on before switching. \n\nIts tools for notebooks and difficult merge conflicts are basic."
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -47,8 +47,8 @@
       "en": "A free, open-source VS Code and Cursor alternative that runs the AI agent you choose"
     },
     "rev:zed:reason": {
-      "h": "53a5ca139e3a",
-      "en": "Zed keeps code at the center and lets you choose an agent. Its guide explains how to connect Claude or Codex. You don’t need an account to edit."
+      "h": "85020bdbf5a8",
+      "en": "Zed keeps code at the center and lets you choose an agent. Its guide explains how to connect Claude or Codex. \n\nYou don’t need an account to edit."
     },
     "rev:zed:win.alt": {
       "h": "62042fd90867",
@@ -83,12 +83,12 @@
       "en": "**Zed covers everyday editing, Git and debugging, but VS Code goes further for some projects.** VS Code can open a project in a container, for example, while Zed’s support is still in development. Zed’s guide describes running agents on your computer or one you connect to."
     },
     "rev:zed:takeaway": {
-      "h": "61d00c0257b5",
-      "en": "**Try Zed if you often edit several files together** or want to use Claude Code or Codex beside your code. **Keep VS Code for notebooks, its merge editor or an extension you can’t replace.** Stay with Cursor if you’d miss its Tab suggestions. Open a real project in Zed for a week and note each time you go back."
+      "h": "7327b4bc4bb6",
+      "en": "**Try Zed if you often edit several files together** or want to use Claude Code or Codex beside your code. **Keep VS Code for notebooks, its merge editor or an extension you can’t replace.** Stay with Cursor if you’d miss its Tab suggestions. \n\nOpen a real project in Zed for a week and note each time you go back."
     },
     "rev:zed:feedback": {
-      "h": "b2cf531ecf1e",
-      "en": "The grades compare Zed with VS Code. We used both Mac apps to edit files, run a program in the terminal, debug it, review Git changes and resolve a merge conflict. Other features come from documentation and public code. We used Cursor’s documentation, pictures and user reports for the advice on switching from Cursor. Development tracks months with a dated public release from December 2025 through November 2026. Comments on how fast Zed feels come from users."
+      "h": "5cab10ef1d23",
+      "en": "The grades compare Zed with VS Code. We used both Mac apps to edit files, run a program in the terminal, debug it, review Git changes and resolve a merge conflict. \n\nOther features come from documentation and public code. We used Cursor’s documentation, pictures and user reports for the advice on switching from Cursor. \n\nDevelopment tracks months with a dated public release from December 2025 through November 2026. Comments on how fast Zed feels come from users."
     },
     "rev:zed:perf": {
       "h": "18995b96abce",
@@ -155,8 +155,8 @@
       "en": "Can Zed use the AI you already pay for?"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "d2506dfbfcc5",
-      "en": "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing. **Check that your plan covers the agent you want.**"
+      "h": "263f6d48ac14",
+      "en": "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing. \n\n**Check that your plan covers the agent you want.**"
     },
     "rev:zed:story:agents.b[1].img[0].alt": {
       "h": "7723e22d9236",
@@ -167,8 +167,8 @@
       "en": "Cursor with a list of agents on the left, a summary of finished work, and the changed files on the right"
     },
     "rev:zed:story:agents.b[2].t[0]": {
-      "h": "770dd2614046",
-      "en": "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app. We haven’t connected these agents ourselves, so try your usual work first."
+      "h": "057d8de681b8",
+      "en": "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app. \n\nWe haven’t connected these agents ourselves, so try your usual work first."
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -223,8 +223,8 @@
       "en": "VS Code showing one file’s old lines on the left and its new lines on the right, with additions in green"
     },
     "rev:zed:story:changes.b[2].t[0]": {
-      "h": "b46b86ca01a3",
-      "en": "That one page can become tiring when an agent changes a lot of files. One developer found it hard going, and another who likes Zed still prefers VS Code for checking AI edits. **If that’s most of your day, try a large change in both before you switch.**"
+      "h": "08d821c355f2",
+      "en": "That one page can become tiring when an agent changes a lot of files. One developer found it hard going, and another who likes Zed still prefers VS Code for checking AI edits. \n\n**If that’s most of your day, try a large change in both before you switch.**"
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -307,8 +307,8 @@
       "en": "VS Code’s merge editor on the same conflict, with the incoming and current versions side by side above the result"
     },
     "rev:zed:story:conflicts.b[2].t[0]": {
-      "h": "dbb4ee249831",
-      "en": "**VS Code is better when the answer needs parts of each version.** It shows both above a separate result, so you can see what you’re combining. In Zed you have to edit that mix in the file by hand. If your team often changes the same code, that’s a good reason to keep VS Code installed."
+      "h": "e85a4e852d06",
+      "en": "**VS Code is better when the answer needs parts of each version.** It shows both above a separate result, so you can see what you’re combining. In Zed you have to edit that mix in the file by hand. \n\nIf your team often changes the same code, that’s a good reason to keep VS Code installed."
     },
     "rev:zed:story:conflicts.credit[0]": {
       "h": "949b2bad4e06",
@@ -335,8 +335,8 @@
       "en": "Is Zed’s debugger good enough to leave VS Code?"
     },
     "rev:zed:story:debugging.b[0].t[0]": {
-      "h": "22e39868397a",
-      "en": "**For a small TypeScript project, Zed covered the basics.** You can stop at a line, step through the code, check your variables and try an expression. The main difference from VS Code is where things sit. Zed keeps them in one panel below the code, while VS Code puts the call stack and breakpoints down the left side."
+      "h": "d16001662787",
+      "en": "**For a small TypeScript project, Zed covered the basics.** You can stop at a line, step through the code, check your variables and try an expression. The main difference from VS Code is where things sit. \n\nZed keeps them in one panel below the code, while VS Code puts the call stack and breakpoints down the left side."
     },
     "rev:zed:story:debugging.b[1].img[0].alt": {
       "h": "7e0db0e1f796",
@@ -363,8 +363,8 @@
       "en": "Is Zed really free?"
     },
     "rev:zed:qa[0][1]": {
-      "h": "4638de6e3dbf",
-      "en": "**Yes.** You can edit without an account. Zed doesn’t charge for connecting an outside agent, but its provider may require an account or a paid plan. Zed lists its own unlimited edit predictions on the $10 monthly Pro plan."
+      "h": "f0435abfb5e9",
+      "en": "**Yes.** You can edit without an account. Zed doesn’t charge for connecting an outside agent, but its provider may require an account or a paid plan. \n\nZed lists its own unlimited edit predictions on the $10 monthly Pro plan."
     },
     "rev:zed:qa[0][2]": {
       "h": "dee778ae85b4",
@@ -559,8 +559,8 @@
       "en": "Zed has live collaboration built in. It is unverified in VS Code."
     },
     "rev:zed:note:containers": {
-      "h": "65ac4f626d9b",
-      "en": "VS Code can open a project in a container. Zed’s support is still in development. You have to restart the container yourself after changing its settings."
+      "h": "262b0249f4f0",
+      "en": "VS Code can open a project in a container. Zed’s support is still in development. \n\nYou have to restart the container yourself after changing its settings."
     },
     "rev:zed:note:tests": {
       "h": "ba3e16296cd9",
@@ -638,6 +638,170 @@
       "h": "278b02743e81",
       "en": "Zed has Vim mode built in. VS Code uses an extension."
     },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "en": "VS Code is free for Windows, macOS and Linux. AI plans are optional. Checked December 2026."
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "en": "Compare VS Code alternatives"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "en": "VS Code with the scheduling project on the left and round-robin.ts open on the right"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "en": "The scheduling project and round-robin.ts in VS Code"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "en": "VS Code with a project open."
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "en": "Reviewing changes in VS Code."
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "en": "Debugging in VS Code."
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "en": "Terminal in VS Code."
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "en": "for a desktop app built from the same open core"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "18995b96abce",
+      "en": "VS Code finished Replace All first on large files. Zed saved several seconds when sorting more than a million lines and also led on simultaneous edits. VS Code (OSS) inside Agent-Native took longest on all three."
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "6cb58f3d51d7",
+      "en": "Three jobs, five rounds each on one rented Mac mini."
+    },
+    "orig:vs-code:perf.method": {
+      "h": "ac99ccd099b8",
+      "en": "December 24, 2026 · VS Code (OSS) ran inside Agent-Native, where the Store installs it, not as a separate desktop app. We used made-up text files of about 47 and 95 MB. The results don’t describe everyday small files. We didn’t time starting the apps, opening files, typing, extensions or projects with many files. We ran these tests on a rented Mac, not on one of our own: a Mac mini with M4, 16 GB, macOS 26.6.2. VS Code 1.151.1, Zed 1.33.0 and VS Code (OSS), which is code-server 4.150.0 inside Agent-Native 0.2.2050. All signed out, with new profiles, no added extensions, and AI and updates turned off. Five rounds, taking turns to go first. Each time runs from the first key press until the finished file is on disk. A script pressed the keys. The test took no pictures. An independent reader checked the practice report instead, and a script checked every saved file against the expected one. This test replaces our earlier VS Code and Zed grades from December 23. We decided that before we had any time from this test."
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "628721c5629e",
+      "en": "VS Code (OSS) opens and saves files through a small local server, and the other two work on the file directly. Its times include that and Agent-Native’s own work. VS Code (OSS) runs code-server 4.150.0, which isn’t the same version as VS Code 1.151.1. The app windows were the same size, but the text area wasn’t. Inside Agent-Native it was much narrower. We didn’t measure if that changes a time. We raised the limit for large files in both VS Codes, and gave all three editors the same shortcuts for the jobs. Before each app’s jobs, we clicked into the text once. Without that click, VS Code (OSS) didn’t take the keyboard back after we switched apps. The test was stopped and restarted five times before the first counted round: a lost connection, a start time read one second differently, a save shortcut that didn’t work while the search box was open, a check of the key counter that was too strict, and a load reading that held up our own checks. All five came from our setup, and we fixed them before any time counted. The score allows 0.1 seconds per job on top of the best time, so tiny gaps don’t count. We set that before the first counted round. If we allowed 0.1 seconds for each key press instead, VS Code would get 50.0 (C), VS Code (OSS) 19.2 (D) and Zed 92.7 (A). The order would be the same. A round counted only if other programs used at most 40% of the Mac’s computing power in every job, and if that share differed by at most 10 points between the apps in the same job. The highest was 1.5%. Five rounds count. After three, VS Code’s slowest time for changing 10,000 matches was 52% (0.6 seconds) above its fastest. Over 15%, our rule asks for two more rounds. One round was void for all three apps, because macOS corrected its clock during a job. We repeated it without looking at any time. In round 4, the rental company’s management program asked macOS for its update settings. macOS didn’t look for or download updates during a counted round."
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "en": "How we score speed"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "en": "Replace 390,000"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "en": "Sort 1,560,000 lines"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "en": "Change 10,000 at once"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "en": "What happens when two people change the same line?"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "en": "**VS Code gives you more help with a messy conflict.** It puts the two versions side by side, with the result below, so you can take a piece from each. Zed marks the clash inside the file and offers three buttons: keep one, keep the other or keep both. That’s quicker when one side is plainly right."
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "en": "Merge editor in VS Code."
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "en": "A merge conflict in Zed."
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "en": "Can you check your changes before you commit?"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "en": "Yes, in both. The difference shows when you’ve touched several files. VS Code can show several changed files together too, but here it has one file open, with the old lines on the left and the new ones on the right. **Zed puts every changed file on one page**, so you scroll from the README straight into the code."
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "en": "Reviewing changes in VS Code."
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "en": "Reviewing changes in Zed."
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "en": "Can you pause your code and look around?"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "en": "Yes. We stopped the same script on the same line in both editors. **Zed keeps the debugger in one panel under your code.** VS Code splits it, with the call stack and breakpoints down the left and the console below."
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "en": "Debugging in VS Code."
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "en": "Debugging in Zed."
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "en": "Can you run commands without leaving the editor?"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "en": "Yes. Both open a terminal under your code. Both ran a small script, and the answer appears right below the file you are editing."
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "en": "Terminal in VS Code."
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "en": "Terminal in Zed."
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "en": "Can you find a file from a few letters of its name?"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "en": "Type a few letters of its name in either one. **Zed casts a wider net.** For “slot”, VS Code listed five files. Zed’s list was longer and included looser matches such as time.ts. The file we wanted, slots.ts, was first in VS Code and second in Zed, under the file we already had open."
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "en": "Finding a file in VS Code."
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "en": "Finding a file in Zed."
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "en": "Can you keep two files open next to each other?"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "en": "Yes. Split the window and each side gets its own tabs, so you can read the rules on one side while you change the code that uses them on the other."
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "en": "Split panes in VS Code."
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "en": "Split panes in Zed."
+    },
     "hl:zed[0].text": {
       "h": "043c1b6fb147",
       "en": "I switched to Zed about three months ago, and honestly, I’m loving it. It just works, it doesn’t lag, and it doesn’t eat all my RAM."
@@ -699,6 +863,14 @@
       "en": "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check."
     },
     "gr:reviews/zed:Zed:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "en": "Not tested"
+    },
+    "gr:reviews/zed:Cursor:Performance.s": {
+      "h": "99703a5e9b19",
+      "en": "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it."
+    },
+    "gr:reviews/zed:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
     }

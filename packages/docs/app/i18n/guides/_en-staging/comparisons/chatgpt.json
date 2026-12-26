@@ -1,14 +1,14 @@
 {
   "kind": "comparison",
-  "slug": "chatgpt",
+  "id": "chatgpt",
   "units": {
     "alt:chatgpt:lead": {
-      "h": "8d492c6635aa",
-      "en": "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, with a server to set up and a model to connect. **Jan** is a normal desktop app you download and open, with a model that runs on your own computer."
+      "h": "87aced7a8455",
+      "en": "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, with a server to set up and a model to connect.\n\n**Jan** is a normal desktop app you download and open, with a model that runs on your own computer."
     },
     "alt:chatgpt:overview": {
-      "h": "56f28f3c28c2",
-      "en": "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can **compare two models’ answers** side by side. Jan’s projects let every chat in them ask about the same files."
+      "h": "aaf5963595a0",
+      "en": "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can **compare two models’ answers** side by side.\n\nJan’s projects let every chat in them ask about the same files."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -375,8 +375,8 @@
       "en": "Can you bring your ChatGPT chats with you?"
     },
     "alt:chatgpt:compat.body": {
-      "h": "6bf756fd2323",
-      "en": "**Ask for your export early.** It can take up to 7 days to arrive, and the link lasts 24 hours. ChatGPT Business and Enterprise accounts have no export button."
+      "h": "3ceefa502e1d",
+      "en": "**Ask for your export early.** It can take up to 7 days to arrive, and the link lasts 24 hours.\n\nChatGPT Business and Enterprise accounts have no export button."
     },
     "alt:chatgpt:compat.evidence": {
       "h": "2c15fe7fcde2",
@@ -441,26 +441,6 @@
     "alt:chatgpt:cred[0].text": {
       "h": "0efdc7dfa3d5",
       "en": "Open WebUI picture: an example answer we wrote."
-    },
-    "orig:chatgpt:plans": {
-      "h": "91a4a5147187",
-      "en": "ChatGPT is free with limits. In the US, Go costs $8 a month and may show ads. Plus costs $20 and Pro starts at $100 a month. Checked December 2026."
-    },
-    "orig:chatgpt:guideLink": {
-      "h": "6f087ec9dafd",
-      "en": "See ChatGPT alternatives"
-    },
-    "orig:chatgpt:slides[0].alt": {
-      "h": "373852c23402",
-      "en": "A ChatGPT conversation with a photo of a Spanish menu, a request to translate it, and the first dishes in English"
-    },
-    "orig:chatgpt:slides[1].alt": {
-      "h": "5b3f0204f55f",
-      "en": "A ChatGPT conversation with a generated alien landscape and, below it, a tropical beach made from a second request"
-    },
-    "orig:chatgpt:ch[0].fit": {
-      "h": "a416696adc3d",
-      "en": "for hosting a chat app for a group, with many model companies in one place"
     },
     "cmp:chatgpt:gridIntro": {
       "h": "664b871b91df",
@@ -603,74 +583,86 @@
       "en": "Hacker News, 2026"
     },
     "cmp:chatgpt:qa[0][0]": {
+      "h": "cbd1dd5520e9",
+      "en": "Do I need an account to run Open WebUI at home?"
+    },
+    "cmp:chatgpt:qa[0][1]": {
+      "h": "9feb403d68ea",
+      "en": "By default, the first person to set up Open WebUI creates an administrator account on that server. We didn’t create one, so we couldn’t check the chat import ourselves."
+    },
+    "cmp:chatgpt:qa[0][2]": {
+      "h": "9b54a5bcb8cb",
+      "en": "Open WebUI’s account setup screen"
+    },
+    "cmp:chatgpt:qa[1][0]": {
       "h": "714b4fb3cca6",
       "en": "Is Open WebUI really free?"
     },
-    "cmp:chatgpt:qa[0][1]": {
+    "cmp:chatgpt:qa[1][1]": {
       "h": "c373f6dd3bd9",
       "en": "Yes. You can run Open WebUI for free on your computer or server. If more than 50 distinct people use it directly in any rolling 30 days, removing its branding requires written permission or an enterprise license. Hosted models and rented servers cost extra."
     },
-    "cmp:chatgpt:qa[0][2]": {
+    "cmp:chatgpt:qa[1][2]": {
       "h": "c6b2cf2ad1a9",
       "en": "Open WebUI license"
     },
-    "cmp:chatgpt:qa[1][0]": {
+    "cmp:chatgpt:qa[2][0]": {
       "h": "f2ff8ae0fa82",
       "en": "Is Open WebUI private?"
     },
-    "cmp:chatgpt:qa[1][1]": {
+    "cmp:chatgpt:qa[2][1]": {
       "h": "d9743aa90f5a",
       "en": "You can keep a chat offline when you run both the app and the model on your computer. A hosted model receives your messages, and on a shared server, administrators may be able to read chats."
     },
-    "cmp:chatgpt:qa[1][2]": {
+    "cmp:chatgpt:qa[2][2]": {
       "h": "f2607ec5e14a",
       "en": "Connecting models to Open WebUI"
     },
-    "cmp:chatgpt:qa[2][0]": {
+    "cmp:chatgpt:qa[3][0]": {
       "h": "50d7b5f51905",
       "en": "Does ChatGPT Plus work inside Open WebUI?"
     },
-    "cmp:chatgpt:qa[2][1]": {
+    "cmp:chatgpt:qa[3][1]": {
       "h": "221f29dc109f",
       "en": "Only for coding. Open WebUI can run OpenAI’s Codex agent with your ChatGPT sign-in, once you’ve set up its Open Terminal add-on. Your ChatGPT plan doesn’t cover ordinary chats there. The usual way to use OpenAI’s hosted models is an OpenAI developer account, which is billed separately."
     },
-    "cmp:chatgpt:qa[2][2]": {
+    "cmp:chatgpt:qa[3][2]": {
       "h": "a5897d39b135",
       "en": "Using Codex in Open WebUI"
     },
-    "cmp:chatgpt:qa[3][0]": {
+    "cmp:chatgpt:qa[4][0]": {
       "h": "e7ad18e1228e",
       "en": "What kind of computer does Open WebUI need?"
     },
-    "cmp:chatgpt:qa[3][1]": {
+    "cmp:chatgpt:qa[4][1]": {
       "h": "f702d2543403",
       "en": "Its desktop app runs on macOS 12 or later, Windows 10 or later, and Linux."
     },
-    "cmp:chatgpt:qa[3][2]": {
+    "cmp:chatgpt:qa[4][2]": {
       "h": "8b0db6534aa9",
       "en": "Open WebUI desktop app"
     },
-    "cmp:chatgpt:qa[4][0]": {
+    "cmp:chatgpt:qa[5][0]": {
       "h": "38fb85ab8611",
       "en": "What happened to my custom GPTs?"
     },
-    "cmp:chatgpt:qa[4][1]": {
+    "cmp:chatgpt:qa[5][1]": {
       "h": "53346caae688",
       "en": "OpenAI retired them on December 11, 2026 on standard plans, and some Enterprise and FedRAMP workspaces have until February 28, 2027. Your old chats are still there."
     },
-    "cmp:chatgpt:qa[4][2]": {
+    "cmp:chatgpt:qa[5][2]": {
       "h": "99d655f062c0",
       "en": "OpenAI on custom GPTs"
     },
-    "cmp:chatgpt:qa[5][0]": {
+    "cmp:chatgpt:qa[6][0]": {
       "h": "6876924b760b",
       "en": "Can you bring your old chats?"
     },
-    "cmp:chatgpt:qa[5][1]": {
+    "cmp:chatgpt:qa[6][1]": {
       "h": "67aabc2d62fa",
       "en": "Into Open WebUI, yes. ChatGPT lets personal accounts export their history as a ZIP file, and Open WebUI imports the conversations.json file inside it. We haven’t confirmed a way to bring them into Jan."
     },
-    "cmp:chatgpt:qa[5][2]": {
+    "cmp:chatgpt:qa[6][2]": {
       "h": "f784be46a2c8",
       "en": "Exporting your ChatGPT history"
     },
@@ -691,8 +683,8 @@
       "en": "Can't test yet"
     },
     "gr:alternatives/chatgpt:Open WebUI:Compatibility.s": {
-      "h": "07275254bb05",
-      "en": "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI."
+      "h": "1f2f336c33f9",
+      "en": "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats."
     },
     "gr:alternatives/chatgpt:Open WebUI:Compatibility.st": {
       "h": "51e3a01219f2",

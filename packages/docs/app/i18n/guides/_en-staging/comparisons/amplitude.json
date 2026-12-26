@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "amplitude",
+  "id": "amplitude",
   "units": {
     "alt:amplitude:lead": {
       "h": "660792e3217e",
@@ -385,38 +385,6 @@
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "en": "PostHog pictures: the self-hosted version, not PostHog Cloud."
-    },
-    "orig:amplitude:plans": {
-      "h": "bd48281ab276",
-      "en": "Amplitude is **free up to 2 million events a month**, with 10,000 session replays, 10 saved charts and no limit on teammates. Plus needs a card and keeps the first 2 million events free. At 5 million events a month it costs $281 a month, or $225 a month paid yearly. Growth and Enterprise are priced by quote. Prices checked in December 2026."
-    },
-    "orig:amplitude:guideLink": {
-      "h": "3e003fd8af8d",
-      "en": "Compare Amplitude alternatives"
-    },
-    "orig:amplitude:ch[0].fit": {
-      "h": "6b54e26bb213",
-      "en": "for another hosted tool built around product questions"
-    },
-    "orig:amplitude:ch[1].fit": {
-      "h": "bd31ca516bb2",
-      "en": "for website statistics on your own server"
-    },
-    "orig:amplitude:ch[2].fit": {
-      "h": "648138eddaba",
-      "en": "for simple website numbers without cookies"
-    },
-    "orig:amplitude:st:posthog-funnels.heading": {
-      "h": "ce050cf9e470",
-      "en": "Why might a conversion disappear from a funnel?"
-    },
-    "orig:amplitude:st:posthog-funnels.body": {
-      "h": "f29ab7a11f59",
-      "en": "Suppose someone signs up on Friday and upgrades on Saturday. **A PostHog funnel ending Friday misses the upgrade.** Extend the date range to include Saturday before comparing totals with your Amplitude chart."
-    },
-    "orig:amplitude:st:posthog-funnels.img[0].alt": {
-      "h": "a9f5c4554728",
-      "en": "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade."
     },
     "cmp:amplitude:gridIntro": {
       "h": "6920d78e3741",

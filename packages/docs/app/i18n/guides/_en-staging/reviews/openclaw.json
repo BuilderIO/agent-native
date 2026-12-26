@@ -15,8 +15,8 @@
       "en": "Documentation reviewed December 2026"
     },
     "rev:openclaw:v.intro": {
-      "h": "2e9e5b109c9a",
-      "en": "**For recurring jobs, choose OpenClaw’s own download.** The edition you get in Agent-Native has schedules and chat apps turned off. With either edition you choose the model, pay any usage charges and decide what the assistant can reach. Manus takes care of the computer for you."
+      "h": "02a9f51f7f72",
+      "en": "**For recurring jobs, choose OpenClaw’s own download.** The edition you get in Agent-Native has schedules and chat apps turned off.\n\nWith either edition you choose the model, pay any usage charges and decide what the assistant can reach. Manus takes care of the computer for you."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -99,8 +99,8 @@
       "en": "OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off."
     },
     "rev:openclaw:method[1][0]": {
-      "h": "b3a41c80b1f3",
-      "en": "We left Development ungraded for Manus because its update list omits the years and Homebrew’s version history starts in May 2026."
+      "h": "0aa2e3a8e15e",
+      "en": "9to5Mac reported the Manus desktop launch on March 17, 2026. Homebrew recorded updates from May through November. We couldn’t verify four other months, so we left Development ungraded."
     },
     "rev:openclaw:method[2][0]": {
       "h": "650742775936",
@@ -374,6 +374,58 @@
       "h": "624a8a419ac1",
       "en": "Running OpenClaw on another machine"
     },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "en": "Manus is free with 300 credits a day, up to 1,500 a month, for the lightest model. Pro starts at $20 a month for 4,000 credits, with 17% off for paying yearly. Checked December 2026."
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "en": "See Manus alternatives"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "en": "Manus with a list of finished files on the left and a video of two people in a garden on the right"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "en": "The Manus model menu with four choices, beside a list of outside model providers you can connect"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "en": "Manus automation screen with choices for a schedule, a triggered task and an advanced automation"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "en": "Can you reuse instructions from a Manus skill?"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "en": "Both makers document the SKILL.md format. **Plain instructions can carry over to OpenClaw.** Check for calls to tools only Manus provides, because those parts need rewriting."
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "en": "Manus Skills page with a menu offering Build with Manus, Upload a skill, Add from official and Import from GitHub"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "en": "Sources: "
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "en": "How OpenClaw skills work"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "en": "Manus lets you build a skill by describing it, or upload one"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "en": "."
+    },
     "hl:openclaw[0].text": {
       "h": "925ec93ae9ad",
       "en": "It posted a daily itinerary for everyone in our WhatsApp group and handled all of the \"busy work\" I hate doing as the person who books the \"friend group\" trip."
@@ -415,8 +467,8 @@
       "en": "Not tested"
     },
     "gr:reviews/openclaw:Manus:Development.s": {
-      "h": "2ec00d30fd67",
-      "en": "Homebrew lists new Manus versions from May 2026, but we couldn’t verify the five months before that."
+      "h": "76616b6aff40",
+      "en": "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months."
     },
     "gr:reviews/openclaw:Manus:Development.st": {
       "h": "5f1009f86533",

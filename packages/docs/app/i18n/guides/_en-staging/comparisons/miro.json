@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "miro",
+  "id": "miro",
   "units": {
     "alt:miro:lead": {
       "h": "db8df30f3755",
@@ -394,33 +394,13 @@
       "h": "9c8e0995e489",
       "en": "Open a Miro .mmd export with Open MMD file and the diagram renders for editing as text. All 10 published .mmd flowcharts we tried opened this way. A link still gives each person a separate copy to change alone."
     },
-    "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "en": "Miro’s free plan lets you edit three boards. Miro lists voting and a timer on its paid Starter plan."
-    },
-    "orig:miro:guideLink": {
-      "h": "f9f8298ab311",
-      "en": "See Miro alternatives"
-    },
-    "orig:miro:ch[0].fit": {
-      "h": "c7c0c3ab9e79",
-      "en": "for formal diagrams that go to customers"
-    },
-    "orig:miro:ch[1].fit": {
-      "h": "45ff9c66694b",
-      "en": "for another quick whiteboard that opens without an account"
-    },
-    "orig:miro:ch[2].fit": {
-      "h": "955d4c03e755",
-      "en": "for teams that already work in Figma"
-    },
     "cmp:miro:takeaway": {
       "h": "06dabbd0f20c",
       "en": "**Switch to Excalidraw** if you mostly sketch, explain and brainstorm in small groups.\n\n**Switch to Mermaid Live Editor** if your diagrams belong next to code or documents and change often.\n\n**Use both** if you think out loud first and write it down later. Excalidraw can open Mermaid’s text.\n\n**Stay with Miro** if you run workshops, invite many guests, or keep long-lived boards that a whole team relies on. Its votes, templates and connections to other tools have no free match here."
     },
     "cmp:miro:method": {
-      "h": "83ef41599adc",
-      "en": "We left Miro’s Development ungraded because its release notes and Homebrew’s version history leave gaps in January and March 2026.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview."
+      "h": "4b9827e0baf2",
+      "en": "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.\n\nWe used the free web versions of Excalidraw and Mermaid Live Editor. We checked Miro’s features from its own pages. For moving and zooming, we used Miro’s public flowchart preview."
     },
     "cmp:miro:row:together.note": {
       "h": "8ebab6a2f1c6",
@@ -670,14 +650,6 @@
       "h": "987258b91c64",
       "en": "No dated releases"
     },
-    "gr:alternatives/miro:Excalidraw:Performance.s": {
-      "h": "d40c2b15478e",
-      "en": "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection."
-    },
-    "gr:alternatives/miro:Excalidraw:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
-    },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
       "h": "7d8d5f6f4b7c",
       "en": "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses."
@@ -701,14 +673,6 @@
     "gr:alternatives/miro:Miro:Compatibility.st": {
       "h": "51e3a01219f2",
       "en": "Not tested"
-    },
-    "gr:alternatives/miro:Miro:Development.s": {
-      "h": "bbbec3ef6960",
-      "en": "We found Miro updates in ten months but couldn’t confirm whether any came out in January or March 2026."
-    },
-    "gr:alternatives/miro:Miro:Development.st": {
-      "h": "5f1009f86533",
-      "en": "No public record"
     },
     "gr:alternatives/miro:Miro:Performance.s": {
       "h": "6b2c0a7ce7e1",

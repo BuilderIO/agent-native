@@ -54,22 +54,6 @@
       "h": "20982bd3dd60",
       "en": "Built for new widescreen talks: the Agent-Native version edits locally by hand, while the terminal version pairs with Claude Code or Codex."
     },
-    "rev:openslide:slides[0].alt": {
-      "h": "58423fb03528",
-      "en": "Open Slide with the built-in Product Launch Brief sample deck. Opening the Notes bar shows speaker notes for slide 1, appends Ship Feb 18. to the end, removes that addition, and closes the Notes panel."
-    },
-    "rev:openslide:slides[0].clip.alt": {
-      "h": "58423fb03528",
-      "en": "Open Slide with the built-in Product Launch Brief sample deck. Opening the Notes bar shows speaker notes for slide 1, appends Ship Feb 18. to the end, removes that addition, and closes the Notes panel."
-    },
-    "rev:openslide:slides[1].alt": {
-      "h": "92b2ce864315",
-      "en": "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code"
-    },
-    "rev:openslide:slides[1].caption": {
-      "h": "33d14f9809fe",
-      "en": "An earlier version."
-    },
     "rev:openslide:headline": {
       "h": "470b94cca218",
       "en": "Where do you start a talk in Open Slide?"
@@ -167,16 +151,16 @@
       "en": "We opened a three-slide export in PowerPoint for Mac. The nine text boxes were editable. That tells us little about complex layouts, tables or animations."
     },
     "rev:openslide:story:agent.heading": {
-      "h": "2a4062ec33b0",
-      "en": "Can AI build the whole deck for you?"
+      "h": "30bb2b0d3bce",
+      "en": "How much of the design can I leave to AI?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "dc50d6c29ef7",
-      "en": "**It can write a first draft, but you still have to check every slide.** In the terminal version, you describe a deck, the agent drafts it slide by slide, and you pin notes for revisions. It uses your existing Claude Code or Codex login, so there’s no separate AI bill. That’s from Open Slide’s documentation, because we haven’t judged the slides it makes.\n\nText can run off a slide if the agent has no browser tool to check the layout with. The Agent-Native version has no agent panel, though you can pin your own comments to parts of a slide and save changes on your Mac."
+      "h": "0d187d35b032",
+      "en": "**The terminal edition can draft a deck, but you still need to check the layout.** You can ask for design changes in ordinary language, such as a warmer look for a cover. The earlier version pictured here shows Claude Code working on that request. The Agent-Native edition has no agent panel.\n\nOpen Slide’s guide says you can use your Claude Code or Codex login to draft a deck and work through revisions. We haven’t judged the slides it makes. Check that the text fits, especially if the agent has no browser to check the layout."
     },
     "rev:openslide:story:agent.img[0].alt": {
-      "h": "7547d97f1714",
-      "en": "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide"
+      "h": "92b2ce864315",
+      "en": "Open Slide’s Agent panel, where a request to make the cover feel warmer is being carried out by Claude Code"
     },
     "rev:openslide:story:agent.credit[0]": {
       "h": "216317a2a829",
@@ -190,13 +174,41 @@
       "h": "153f2b08e66b",
       "en": "How agents check their slides"
     },
-    "rev:openslide:story:agent.credit[3]": {
-      "h": "a137f17a19a0",
-      "en": " · "
+    "rev:openslide:story:pin-a-comment.heading": {
+      "h": "7e34ea173d54",
+      "en": "Is Open Slide good for reviewing a deck together?"
     },
-    "rev:openslide:story:agent.credit[4]": {
+    "rev:openslide:story:pin-a-comment.body": {
+      "h": "20f8bb3b9be0",
+      "en": "**It works better for taking turns than for editing together.** In a local build of Open Slide 2.6.0 for Agent-Native, we could pin a reminder about a missing meeting point directly to the slide title. That keeps the request beside the wording that needs work.\n\nThe Agent-Native edition keeps comments on your computer. For a team that needs to work on the same deck at once, Google Slides is a better fit. In Open Slide’s terminal edition, comments can instead give a coding agent a batch of revisions."
+    },
+    "rev:openslide:story:pin-a-comment.img[0].alt": {
+      "h": "7547d97f1714",
+      "en": "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide"
+    },
+    "rev:openslide:story:pin-a-comment.credit[0]": {
       "h": "3d804dca5c21",
       "en": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "rev:openslide:story:speaker-notes.heading": {
+      "h": "d4dbe3640e0a",
+      "en": "Is Open Slide a good choice for presenting?"
+    },
+    "rev:openslide:story:speaker-notes.b[0].t[0]": {
+      "h": "84230c2a6ca5",
+      "en": "**It suits a talk you give from speaker notes.** A launch date can stay in your notes while the audience sees a clean cover slide. If you’ll send the deck around afterwards, include the date on a slide people can read without you."
+    },
+    "rev:openslide:story:speaker-notes.b[1].t[0]": {
+      "h": "a709fcc298b7",
+      "en": "Rehearse before a video call. One presenter reported that leaving full screen ended the talk and suggested using presenter mode in a window."
+    },
+    "rev:openslide:story:speaker-notes.credit[0]": {
+      "h": "9dcdafe8fa18",
+      "en": "A presenter’s report"
+    },
+    "rev:openslide:story:speaker-notes.clip.alt": {
+      "h": "58423fb03528",
+      "en": "Open Slide with the built-in Product Launch Brief sample deck. Opening the Notes bar shows speaker notes for slide 1, appends Ship Feb 18. to the end, removes that addition, and closes the Notes panel."
     },
     "rev:openslide:story:share-the-deck.heading": {
       "h": "2fa5aee6cb30",
@@ -357,6 +369,46 @@
     "rev:openslide:note:font-replacement": {
       "h": "174bb0b9effd",
       "en": "Open Slide’s Design panel changes fonts on slides built to share them."
+    },
+    "orig:powerpoint:plans": {
+      "h": "c9eac3d3ed07",
+      "en": "Microsoft 365 Personal includes desktop PowerPoint for $9.99 a month or $99.99 a year. PowerPoint on the web is free. Checked December 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "en": "Compare PowerPoint alternatives"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "en": "A NASA galaxy slide open in PowerPoint for Mac, with the ribbon on top and thumbnails on the left"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "en": "A galaxy slide from a NASA talk in PowerPoint for Mac, with the ribbon on top, thumbnails on the left and notes below."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "en": "The cover of the NASA talk in PowerPoint for Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "en": "The title of the galaxy slide selected in PowerPoint for Mac, with its font shown in the ribbon."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "en": "All 31 slides of the NASA deck as a grid in PowerPoint for Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "en": "The Transitions tab in PowerPoint for Mac with Fade chosen for the galaxy slide."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "en": "for a full free office suite that opens PowerPoint files"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "en": "for polished talks on a Mac, iPhone or iPad"
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
       "h": "c4ac2c64c60a",

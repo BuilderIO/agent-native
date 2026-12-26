@@ -1,6 +1,6 @@
 {
   "kind": "comparison",
-  "slug": "dbdiagram-io",
+  "id": "dbdiagram-io",
   "units": {
     "alt:dbdiagram-io:lead": {
       "h": "34af76354300",
@@ -145,6 +145,14 @@
     "alt:dbdiagram-io:app:drawdb.slides[3].alt": {
       "h": "fe4b6d92eb6a",
       "en": "A made-up flights database in drawDB as DBML text beside the diagram, with a crew_members table typed at the bottom"
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
+      "h": "36884e8b02b3",
+      "en": "Typing a field name in the Structure panel field editor for an invented harbor_ferries table in drawDB."
+    },
+    "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
+      "h": "36884e8b02b3",
+      "en": "Typing a field name in the Structure panel field editor for an invented harbor_ferries table in drawDB."
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "5a27296d30f6",
@@ -373,46 +381,6 @@
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
       "h": "a63607e283df",
       "en": "Across 20 app designs, 7 didn’t open in ChartDB, and 12 of the 13 that opened lost a setting that starts some text fields empty. None of those 13 had links between tables, so links remain untested."
-    },
-    "orig:dbdiagram-io:plans": {
-      "h": "47bae4b76e62",
-      "en": "dbdiagram.io is **free for ten diagrams**, with one editor, private diagrams and any number of viewers. Paid yearly, Personal Pro costs $8 a month. It adds unlimited diagrams, version history, password-protected links and editing with a few other people. Team costs $75 a month for three editors with annual billing. Students, teachers and researchers can get Personal Pro free for a year. Prices checked December 2026."
-    },
-    "orig:dbdiagram-io:guideLink": {
-      "h": "dc93e4743069",
-      "en": "Compare dbdiagram.io alternatives"
-    },
-    "orig:dbdiagram-io:perf.summary": {
-      "h": "9241e80ca86e",
-      "en": "For a database with 2,000 tables, drawDB let us get back to work sooner after reopening the diagram (26 seconds against 34 for ChartDB) or arranging the tables (7 seconds against 30). ChartDB was quicker after importing the SQL file, taking about 10 seconds against drawDB’s 32. In drawDB the diagram appeared within two seconds each time, but the page then stopped responding for a while. Our times include that wait. Small diagrams may feel very different. dbdiagram.io wasn’t in this test."
-    },
-    "orig:dbdiagram-io:perf.scope": {
-      "h": "aecd04a902a6",
-      "en": "Median time until the page was ready to use again, three rounds each · December 26, 2026"
-    },
-    "orig:dbdiagram-io:perf.method": {
-      "h": "64b79b1f6cd2",
-      "en": "We ran the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. ChartDB’s website asks you to sign in during longer sessions. We disconnected the Mac from the internet and gave both apps the same made-up database of 2,000 tables, 7,999 columns and 1,999 links. We used Chrome 159 without a visible window on one rented Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.0.1) on December 26, 2026. We used the middle of three times for each job and allowed a tenth of a second per job before deducting points."
-    },
-    "orig:dbdiagram-io:perf.limits": {
-      "h": "92c46bd0106d",
-      "en": "Each time runs from the click on Import, from the reload or from the first click for arranging until the page is ready to use again: the finished diagram is there, the page reacts, and no freeze of more than one second starts within the next two seconds. If one starts, its end counts. The finished diagram appeared sooner in drawDB, after 1.5 seconds for the import, 1.7 for the reload and 1.3 for arranging. In ChartDB it appeared after 10.1, 34.4 and 29.7 seconds. Those times don’t count toward the grades. drawDB’s page stops reacting after the diagram is there: for about 6 and then 22 seconds after an import, about 24 after a reload, about 5 after arranging. ChartDB’s page also stops reacting for more than 20 seconds, on a reload and when arranging, before its diagram is finished. After a reload, ChartDB shows the table boxes after about 12 seconds, still without their columns. Arranging didn’t start from the same picture. drawDB started from the 2,000 tables in disorder, ChartDB from its own long strip after the SQL import, because it can’t load a saved layout. drawDB needs one click, ChartDB two. We measured the diagram area and whether the page reacts. Selection outlines, tooltips and status texts don’t count. Without internet, a few of drawDB’s icons and ChartDB’s web font were missing. Tables and links were complete. Separate AI readers compared the pictures without knowing apps or times."
-    },
-    "orig:dbdiagram-io:perf.evidence": {
-      "h": "807d499e54d6",
-      "en": "How we timed it, and every run"
-    },
-    "orig:dbdiagram-io:st:drawdb-empty-default.heading": {
-      "h": "aef457dcd20b",
-      "en": "What can disappear even when the diagram opens?"
-    },
-    "orig:dbdiagram-io:st:drawdb-empty-default.body": {
-      "h": "be1eb07cf7ff",
-      "en": "**An empty string and no default are different settings.** In our sample DBML file, the drawDB edition installed by Agent-Native dropped an empty default on a text column. It kept a nonempty value in a second copy. Check the column settings before using the diagram."
-    },
-    "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "df51fd741ffd",
-      "en": "Our small made-up books table in the drawDB edition Get installs, with the settings for the note column open and the Default field empty"
     },
     "cmp:dbdiagram-io:takeaway": {
       "h": "d4d9c084be5a",

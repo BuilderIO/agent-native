@@ -482,6 +482,254 @@
       "h": "9a15cf4e0b78",
       "en": ". Two different queries, so don’t compare the numbers."
     },
+    "orig:datagrip:plans": {
+      "h": "7857affc0efc",
+      "en": "DataGrip is **free for non-commercial use**. For commercial work, an individual subscription costs $109 for the first year, $87 for the second and $65 a year after that, or $10.90 a month. JetBrains announced new prices starting February 1, 2027. Prices checked December 2026."
+    },
+    "orig:datagrip:guideLink": {
+      "h": "2a2e35c569ee",
+      "en": "Compare DataGrip alternatives"
+    },
+    "orig:datagrip:win.alt": {
+      "h": "a2cc1bf54d36",
+      "en": "A query ranking airline routes by revenue in DataGrip, with its results below"
+    },
+    "orig:datagrip:slides[0].alt": {
+      "h": "988bedd08304",
+      "en": "DataGrip suggesting four matching columns while a condition is being typed."
+    },
+    "orig:datagrip:slides[1].alt": {
+      "h": "0915f242cc9a",
+      "en": "A flight status changed to Delayed and highlighted in DataGrip’s table editor."
+    },
+    "orig:datagrip:slides[2].alt": {
+      "h": "8948693df838",
+      "en": "The tables of an airline database and the links between them, drawn by DataGrip."
+    },
+    "orig:datagrip:slides[3].alt": {
+      "h": "d324fe5ba657",
+      "en": "A query plan shown as a tree with costs in DataGrip."
+    },
+    "orig:datagrip:ch[0].fit": {
+      "h": "ccb0de48650e",
+      "en": "for a simple view of your query and the rows it returns"
+    },
+    "orig:datagrip:ch[1].fit": {
+      "h": "a02ffa75ab4b",
+      "en": "for a picture of how PostgreSQL runs a query"
+    },
+    "orig:datagrip:ch[2].fit": {
+      "h": "5a9b8e653fc9",
+      "en": "for editing MySQL tables, if you’re comfortable saving a change as you move to the next row"
+    },
+    "orig:datagrip:perf.summary": {
+      "h": "d92dfbd07c60",
+      "en": "On PostgreSQL, DBeaver saved about 16 seconds exporting two million rows to CSV. DataGrip saved about 19 seconds loading 50,000 rows for browsing."
+    },
+    "orig:datagrip:perf.scope": {
+      "h": "43021d06ddcf",
+      "en": "Four jobs, five rounds each on one Mac."
+    },
+    "orig:datagrip:perf.method": {
+      "h": "31dc2503f59b",
+      "en": "December 24, 2026 · We timed four jobs on the same PostgreSQL 16.4 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases. DataGrip 2026.3.2 and DBeaver 26.3.1 ran on a MacBook Pro with M2 Pro, 16 GB, macOS 26.5.2. Five rounds, taking turns to go first. Each time runs from our click or key press until the result is on screen, and for the export until the file is complete."
+    },
+    "orig:datagrip:perf.limits": {
+      "h": "abac97792b47",
+      "en": "DataGrip loaded 500 rows at first in the join and DBeaver up to 50,000. For the 50,000-row job both were set to 50,000. Listing 5,000 tables includes connecting to the database, in both apps. Choosing export options and typing the file name aren’t in the times. That left out about 8 seconds per export in DataGrip and about 14 in DBeaver, including our own checks. The export ends when the file is complete, not when the app shows its message. The two files differ by about 3% in size, because DataGrip writes times with six decimal places and DBeaver with three. Both had the right 2,000,000 rows. DataGrip’s bundled AI plugin was turned off. After three rounds, DBeaver’s slowest export was 17% (1.0 seconds) above its fastest. Over 15% and over 0.25 seconds, our rule asks for two more rounds. All five count. We ordered the two extra rounds after seeing the first three rounds’ times. The rule itself was written before round 1. Between rounds 3 and 4, we ran another database test on the same Mac. Two earlier rounds stopped because of a fault in our own test kit. We dropped both for both apps without looking at their times. A cover in our check pictures hid a small part of DBeaver’s results. The picture readers still accepted all 40 pictures. We checked only once during a step."
+    },
+    "orig:datagrip:perf.evidence": {
+      "h": "de8f07005af5",
+      "en": "See all timings"
+    },
+    "orig:datagrip:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "en": "Run a join"
+    },
+    "orig:datagrip:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "en": "Load 50,000 rows"
+    },
+    "orig:datagrip:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "en": "Export to CSV"
+    },
+    "orig:datagrip:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "en": "List 5,000 tables"
+    },
+    "orig:datagrip:st:everyday-query.heading": {
+      "h": "fc574aa632e5",
+      "en": "What does a day’s work look like in each app?"
+    },
+    "orig:datagrip:st:everyday-query.body": {
+      "h": "8d2b850cbbb0",
+      "en": "**You can keep the tables, the SQL and the result in sight together.** On a Mac, DataGrip and DBeaver Community both put the query above the rows it returns. Beekeeper Studio leaves more space around them. The HeidiSQL example uses a smaller MySQL copy and ranks routes by flights instead of revenue."
+    },
+    "orig:datagrip:st:everyday-query.img[0].alt": {
+      "h": "db0cd099ef40",
+      "en": "Airline routes ranked by revenue in DataGrip"
+    },
+    "orig:datagrip:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "en": "Airline routes ranked by revenue in DBeaver"
+    },
+    "orig:datagrip:st:everyday-query.img[2].alt": {
+      "h": "6d293cbc06de",
+      "en": "Airline routes ranked by revenue in Beekeeper Studio"
+    },
+    "orig:datagrip:st:everyday-query.img[3].alt": {
+      "h": "aba7bc54dea5",
+      "en": "Airline routes ranked by revenue in DbGate"
+    },
+    "orig:datagrip:st:everyday-query.img[4].alt": {
+      "h": "32f951960b82",
+      "en": "Airline routes ranked by revenue in pgAdmin"
+    },
+    "orig:datagrip:st:everyday-query.img[5].alt": {
+      "h": "5e183cf8b5b9",
+      "en": "Airline routes ranked by number of flights in HeidiSQL"
+    },
+    "orig:datagrip:st:everyday-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "orig:datagrip:st:everyday-query.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:datagrip:st:everyday-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
+    "orig:datagrip:st:fixing-data.heading": {
+      "h": "4e6aeb2bd1dc",
+      "en": "Can I fix data without breaking anything?"
+    },
+    "orig:datagrip:st:fixing-data.body": {
+      "h": "8c21128996af",
+      "en": "**DataGrip and DBeaver Community give you a chance to catch a slip.** Change a flight status in the table and the edit stays highlighted until you submit or save it. Beekeeper Studio, DbGate and pgAdmin also hold edits. In HeidiSQL, moving to another row saves the change."
+    },
+    "orig:datagrip:st:fixing-data.img[0].alt": {
+      "h": "73eef96b2a08",
+      "en": "A changed flight waiting to be submitted in DataGrip"
+    },
+    "orig:datagrip:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "en": "A changed flight waiting to be saved in DBeaver"
+    },
+    "orig:datagrip:st:fixing-data.img[2].alt": {
+      "h": "d5959b35e7aa",
+      "en": "A changed flight waiting for Apply in Beekeeper Studio"
+    },
+    "orig:datagrip:st:fixing-data.img[3].alt": {
+      "h": "266fa515699f",
+      "en": "A changed flight waiting to be saved in DbGate"
+    },
+    "orig:datagrip:st:fixing-data.img[4].alt": {
+      "h": "9f0e48519187",
+      "en": "A changed flight waiting to be saved in pgAdmin"
+    },
+    "orig:datagrip:st:fixing-data.img[5].alt": {
+      "h": "29b6fd6fedf1",
+      "en": "A changed flight in HeidiSQL, just before moving to the next row saves it"
+    },
+    "orig:datagrip:st:fixing-data.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "orig:datagrip:st:fixing-data.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:datagrip:st:fixing-data.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
+    "orig:datagrip:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "en": "Can I see how my database fits together?"
+    },
+    "orig:datagrip:st:database-diagram.body": {
+      "h": "057b5d03b979",
+      "en": "**Start with a diagram when you inherit a database.** DataGrip, DBeaver Community, DbGate and pgAdmin draw lines between related tables. The free Beekeeper Studio and HeidiSQL windows below show the columns of a single table instead."
+    },
+    "orig:datagrip:st:database-diagram.img[0].alt": {
+      "h": "118194652ce7",
+      "en": "The airline database as a diagram in DataGrip"
+    },
+    "orig:datagrip:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "en": "The airline database as a diagram in DBeaver"
+    },
+    "orig:datagrip:st:database-diagram.img[2].alt": {
+      "h": "f66a8d998288",
+      "en": "The airline database as a diagram in DbGate"
+    },
+    "orig:datagrip:st:database-diagram.img[3].alt": {
+      "h": "77fa644435fa",
+      "en": "The airline database as a diagram in pgAdmin"
+    },
+    "orig:datagrip:st:database-diagram.img[4].alt": {
+      "h": "1a067fd3ee95",
+      "en": "The columns of one table listed in Beekeeper Studio"
+    },
+    "orig:datagrip:st:database-diagram.img[5].alt": {
+      "h": "6e8e27889c43",
+      "en": "The flights table open in HeidiSQL’s table editor"
+    },
+    "orig:datagrip:st:database-diagram.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "orig:datagrip:st:database-diagram.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:datagrip:st:database-diagram.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
+    "orig:datagrip:st:slow-query.heading": {
+      "h": "c843b92f96ee",
+      "en": "Can I find out why a query is slow?"
+    },
+    "orig:datagrip:st:slow-query.body": {
+      "h": "2f8dcd18efa0",
+      "en": "**DataGrip and DBeaver Community show a query plan as a tree.** The estimates beside each step help you decide where to investigate. pgAdmin draws a diagram, while DbGate and Beekeeper Studio show the plan as text. The queries differ, so use these pictures to compare the views, not the costs."
+    },
+    "orig:datagrip:st:slow-query.img[0].alt": {
+      "h": "60bb04c54825",
+      "en": "A query plan as a tree in DataGrip"
+    },
+    "orig:datagrip:st:slow-query.img[1].alt": {
+      "h": "859044ef03ba",
+      "en": "A query plan as a tree in DBeaver"
+    },
+    "orig:datagrip:st:slow-query.img[2].alt": {
+      "h": "f8961fc7df79",
+      "en": "A query plan drawn as connected steps in pgAdmin"
+    },
+    "orig:datagrip:st:slow-query.img[3].alt": {
+      "h": "8eee56f02578",
+      "en": "A query plan as text in DbGate"
+    },
+    "orig:datagrip:st:slow-query.img[4].alt": {
+      "h": "ce3b4309f0f8",
+      "en": "A query plan as text in Beekeeper Studio"
+    },
+    "orig:datagrip:st:slow-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "en": "Postgres Professional"
+    },
+    "orig:datagrip:st:slow-query.credit[1]": {
+      "h": "d03502c43d74",
+      "en": ", "
+    },
+    "orig:datagrip:st:slow-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "en": "MIT"
+    },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
       "en": "With a duckdb session in dbeaver, I can literally select, project, and join the files on disk as if they were tables. It saves so much time and fuss"
