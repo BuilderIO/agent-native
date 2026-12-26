@@ -230,8 +230,8 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         {
           app: "EffectCraft",
           cells: [
-            { status: "missing", text: "0 of 20 opened correctly" },
-            "Videos stay missing in its web edition until you choose each clip again. After we did that and saved, 8 projects had lost video layers and After Effects showed color bars in the other 12. In the one project we tried, putting the clip in the same folder as the project brought the video back.",
+            { status: "partial", text: "13 of 16 matched on opening" },
+            "All 16 published projects opened, but three differed from their composition data. In a separate test with 20 video projects we made, we had to choose the missing clips again. After saving, 8 projects had lost video layers and After Effects showed color bars in the other 12. In the one project we tried, putting the clip in the same folder as the project brought the video back.",
           ],
         },
         {

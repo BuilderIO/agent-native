@@ -243,7 +243,7 @@ export const filmcraft: AppGuide = {
     ],
     [
       "Can I bring a Final Cut Pro timeline into FilmCraft?",
-      "Check the XML version first. Apple lists FCPXML 1.13 through 1.15 for export. FilmCraft 0.21.1 lists 1.9 through 1.11. Keep your library and original footage.",
+      "We opened 11 published FCPXML files in FilmCraft’s web edition. None kept the titles on the main timeline. Apple lists FCPXML 1.13 through 1.15 for export. FilmCraft 0.21.1 lists 1.9 through 1.11. Keep your library and original footage.",
       "FilmCraft’s timeline formats",
       "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",
     ],

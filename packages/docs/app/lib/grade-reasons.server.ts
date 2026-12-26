@@ -75,11 +75,6 @@ export const gradeReasons: Partial<
       },
     },
     EffectCraft: {
-      Compatibility: {
-        sentence:
-          "We built these 20 projects ourselves, and we couldn’t find 10 by other people that we’re allowed to use, so there’s no file grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
@@ -627,11 +622,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/final-cut-pro": {
     FilmCraft: {
-      Compatibility: {
-        sentence:
-          "We couldn’t find 10 published Final Cut projects with their footage to try in FilmCraft.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "FilmCraft gets no speed grade. Its web edition stopped working twice with 4K files while we prepared the test.",
@@ -2284,11 +2274,6 @@ export const gradeReasons: Partial<
       },
     },
     EffectCraft: {
-      Compatibility: {
-        sentence:
-          "We built these 20 projects ourselves, and we couldn’t find 10 by other people that we’re allowed to use, so there’s no file grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",

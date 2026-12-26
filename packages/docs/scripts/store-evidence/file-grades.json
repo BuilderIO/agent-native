@@ -53,10 +53,11 @@
     }
   },
   "after-effects": {
-    "label": "Projects that opened correctly",
-    "total": 20,
+    "label": "After Effects projects that matched the composition checks",
+    "total": 16,
     "passed": {
-      "HyperFrames": 0
+      "HyperFrames": 0,
+      "EffectCraft": 13
     },
     "totals": {
       "HyperFrames": 1
@@ -65,11 +66,11 @@
       "HyperFrames": "HyperFrames 0.10.42 can’t open After Effects projects (.aep)"
     },
     "notes": {
-      "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file."
+      "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
+      "EffectCraft": "EffectCraft 0.26.0 opened all 16 in Chrome 159 on macOS 26.6.2. We checked names, dimensions, frame rates, durations, layer counts, backgrounds, work areas and nested composition settings. Three files differed from the published data. One lost two settings for nested compositions, one used automatic resolution and one opened at 1920 × 1080 instead of 100 × 100. Every import warned about frame numbering. That warning alone didn’t count as a failure."
     },
-    "counts": {
-      "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves. There’s no grade, because we don’t have 10 by other people that we’re allowed to use."
-    }
+    "openingOnly": true,
+    "note": "Graded on 16 small After Effects projects published by Fortiche in py-aep, with 40 compositions and no external footage. We compared the imported compositions with the accompanying data. We didn’t test rendered frames or saving back to After Effects."
   },
   "dbdiagram-io": {
     "label": "Published designs that came back complete",
@@ -190,15 +191,24 @@
     }
   },
   "final-cut-pro": {
-    "label": "Projects from other editors",
+    "label": "FCPXML projects that kept their titles",
     "total": 1,
     "passed": {
       "Kdenlive": 0,
-      "Shotcut": 0
+      "Shotcut": 0,
+      "FilmCraft": 0
     },
     "instead": {
       "Kdenlive": "No way to open Final Cut Pro projects",
       "Shotcut": "No way to open Final Cut Pro projects"
+    },
+    "openingOnly": true,
+    "totals": {
+      "FilmCraft": 11
+    },
+    "note": "Graded on 11 published FCPXML projects from TheAcharya’s OpenFCPXMLKit. Each had titles and needed no external footage. The files used versions 1.9, 1.11, 1.13 and 1.14. We checked the imported timeline without sending it back to Final Cut Pro.",
+    "notes": {
+      "FilmCraft": "FilmCraft 0.21.1 in Chrome 159 on macOS 26.6.2 read all 11 files. Ten timelines had no video items. The other kept three nested clips but lost the two titles on the main timeline."
     }
   },
   "autocad": {
