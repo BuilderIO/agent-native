@@ -5,7 +5,13 @@ import { libraryOfCongress } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
-  credits: [{ text: "Open Slide picture: our Agent-Native version." }],
+  credits: [
+    {
+      text: "Galaxy pictures: NASA and STScI",
+      href: "https://svs.gsfc.nasa.gov/14175",
+    },
+    { text: "Open Slide picture: our Agent-Native version." },
+  ],
   lead: "**If your next talk is an update to last year’s slides, DeckCraft is the free app to try.** Open Slide is for starting fresh, ideally with an AI coding agent writing the slides.",
   overview:
     "**DeckCraft** opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. **Open Slide** suits a new talk, especially if you already use Claude Code or Codex. **Google Slides** lets a team edit together in a browser and return a PowerPoint file.",
