@@ -354,8 +354,9 @@ it("keeps the open grade panel when the page scrolls under a resting mouse", () 
       </GradeLink>
     )),
   );
-  const [overall, speed] = document.querySelectorAll("a[aria-controls]");
-  if (!overall || !speed) throw new Error("Missing grades");
+  const links = document.querySelectorAll("a[aria-controls]");
+  expect(links).toHaveLength(2);
+  const [overall, speed] = links;
   const open = () =>
     [overall, speed].map((link) => link.getAttribute("aria-expanded"));
   const wait = () => act(() => void vi.advanceTimersByTime(500));
