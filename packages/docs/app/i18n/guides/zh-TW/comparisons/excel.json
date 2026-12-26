@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "de7ccd55fbe8",
-      "t": "Excel 是大家都熟悉的電子試算表，對大多數人來說桌面版意味著另一筆訂閱。我們把它和 **GridCraft**、**LibreOffice Calc**、**GenOffice Sheets** 和 **Univer Sheets** 比較，看看哪款免費的能接手你每週都要開啟的工作簿。"
+      "h": "4a423ebd9156",
+      "t": "想用熟悉的試算表，可以試試 GridCraft；若需要涵蓋最多 Excel 功能，則可試試 **LibreOffice Calc**。如果您會共用即時活頁簿、執行巨集或重新整理 Power Query 報表，請繼續使用 Excel。"
     },
     "alt:excel:overview": {
       "h": "904586be472f",
       "t": "**LibreOffice Calc 涵蓋我們清單中最多的 Excel 功能。**GridCraft 的外觀和用法最像 Excel。GenOffice Sheets 在你的試算表旁放一個 AI 代理程式。Univer Sheets 供把試算表做進應用程式的開發者使用。"
     },
     "alt:excel:orig.intro": {
-      "h": "a41494d151b1",
-      "t": "微軟的原版：**其他所有試算表都要拿來與之衡量的標準**，也是這裡唯一一款備齊我們清單一切的。"
+      "h": "382d72c2d4c9",
+      "t": "Excel 可在**多人共同編輯的活頁簿**中使用公式、圖表和自動化報表。"
     },
     "alt:excel:orig.slides[0].alt": {
       "h": "43e8eb2d0bd8",
@@ -101,8 +101,8 @@
       "t": "**它不那麼急著變成日期。**測試中零件號 1-2 在 Calc 中仍是文字。Mac 版 Excel 和 GenOffice Sheets 則把它當日期。"
     },
     "alt:excel:app:libreoffice.rev.bad[0]": {
-      "h": "dd0020a349be",
-      "t": "**在 Excel 中檢查副本。**在 Calc 中編輯並保存的 20 個 Excel 檔案中，有七個保留了修改，並在兩個應用程式中看起來正確。"
+      "h": "abd76588c6a2",
+      "t": "**請保留原始檔，並在 Excel 中檢查副本。**大多數活頁簿在兩個應用程式中都無法同時保留編輯內容和版面配置。"
     },
     "alt:excel:app:libreoffice.rev.bad[1]": {
       "h": "e3c19b2ce735",
@@ -145,8 +145,8 @@
       "t": "LibreOffice Calc 真的能執行 Excel 巨集嗎？"
     },
     "alt:excel:app:libreoffice.rev.qa[1].a": {
-      "h": "c4a6aebeda9b",
-      "t": "有些能執行。LibreOffice 的文件說它支援 Excel 巨集語言的一部分。哪些巨集能執行取決於你的安全設定。在一個由腳本修改並在 LibreOffice 中保存的工作簿裡，巨集還在，但 LibreOffice 改寫了檔案中那一部分。我們還沒有檢查它們在 Excel 中是否還能執行，所以請保留原始檔。"
+      "h": "8ac0d7a6a5ea",
+      "t": "**有些可以。**LibreOffice 表示支援部分 Excel 巨集語言，而哪些內容可以執行則取決於您的安全性設定。\n\n在我們測試的一個活頁簿中，指令碼在 LibreOffice 修改並儲存檔案後，巨集仍然存在，但 LibreOffice 重寫了檔案中存放巨集的部分。請保留原始檔，因為我們尚未確認這些巨集在 Excel 中仍可執行。"
     },
     "alt:excel:app:libreoffice.rev.qa[1].sources[0]": {
       "h": "b7a72b8b24d8",
@@ -181,8 +181,8 @@
       "t": "LibreOffice 關於共用試算表的說明"
     },
     "alt:excel:app:gridcraft.intro": {
-      "h": "b637cc2c4b19",
-      "t": "一款免費開源試算表應用程式，**樣子像極了 Excel，你可能要看一眼標題列才能確認是哪一個**。"
+      "h": "17a07d1a7a3c",
+      "t": "GridCraft 是免費的開放原始碼試算表，版面配置與 Excel 相近。**如果您仰賴巨集，請繼續使用 Excel。**"
     },
     "alt:excel:app:gridcraft.slides[0].alt": {
       "h": "ba253aa2f50e",
@@ -221,8 +221,8 @@
       "t": "GridCraft 中有張八個地方的鳥類計數表，每列末尾都有該地的合計"
     },
     "alt:excel:app:gridcraft.rev.intro": {
-      "h": "28a382a944cb",
-      "t": "**GridCraft 用起來很像 Excel**，Agent-Native 網頁版就在你的電腦上執行。我們計時的是獨立的 Mac 應用程式。"
+      "h": "eef3321d7b09",
+      "t": "**Excel 使用者會熟悉功能區、公式列和工作表索引標籤。**透過 Get 安裝的版本會在本機執行，並在儲存時下載副本。"
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
       "h": "30c6d39e3bc5",
@@ -233,8 +233,8 @@
       "t": "**你可以補上缺少的東西。**挑現成模組，或描述一項修改，請代理程式替你建立。"
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "8e219b5a93fb",
-      "t": "**在 Excel 中檢查保存的工作簿。**在 GridCraft 網頁版中編輯並保存的 20 個檔案中，有六個保留了修改，並在兩個應用程式中看起來正確。有人看到一本含圖片的工作簿收到修復提示，所以請檢查你的，尤其是圖片和資料透視表欄位。"
+      "h": "251757a471d8",
+      "t": "**請在 Excel 中檢查圖片和樞紐分析表欄位。**大多數檔案在來回轉存後都無法通過檢查，且有一位使用者在開啟含圖片的活頁簿時看到修復提示。"
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
       "h": "5389fd269812",
@@ -274,7 +274,7 @@
     },
     "alt:excel:app:gridcraft.rev.q[3].text": {
       "h": "c33d8bf821f3",
-      "t": "我總是用義大利文用試算表，不幸的是我在這裡不喜歡，因為我對英文公式一竅不通…"
+      "t": "我總是用義大利文用試算表，不幸的是我在這裡不喜歡，因為我對英文公式的知識是 0 …"
     },
     "alt:excel:app:gridcraft.rev.q[3].source": {
       "h": "8bdfbd742036",
@@ -305,8 +305,8 @@
       "t": "GridCraft 會保留我檔案中的巨集嗎？"
     },
     "alt:excel:app:gridcraft.rev.qa[1].a": {
-      "h": "f4bad2bf6368",
-      "t": "**請保留原始工作簿。**GridCraft 網頁版把我們的計算器存成沒有巨集的 .xlsx 檔案。它的命令列工具在我們能編輯的全部六個 .xlsm 檔案中保留了巨集。第七個因工作表受保護而拒絕。我們沒有檢查桌面視窗，也沒有在 Excel 中執行保存的巨集。"
+      "h": "c150c94f1dfa",
+      "t": "**請保留原始活頁簿。**網頁編輯器將我們的計算器儲存為 .xlsx 檔案，但沒有保留巨集。\n\n命令列工具在可編輯的檔案中保留了巨集，但遇到受保護的工作表就無法繼續。我們沒有檢查桌面視窗，也沒有在 Excel 中執行儲存後的巨集。"
     },
     "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -361,8 +361,8 @@
       "t": "**它小心處理 CSV 檔案中的代碼。**1-2 保持原樣，00123 保住了零。手動輸入不同：1-2 會變成日期，00123 失去零。"
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
-      "h": "decfeee04c3a",
-      "t": "**在 Excel 中檢查副本。**用 GenOffice 命令列工具編輯並保存的 20 個檔案中，有八個保留了修改，並在兩個應用程式中看起來正確。大多數保存副本在 Excel 中看起來正確，但只有 20 本工作簿中有 9 本在 GenOffice Sheets 本身看起來正確。從應用程式視窗保存我們尚未測試。"
+      "h": "b7fb40c2a7fb",
+      "t": "**請在 Excel 中檢查副本。**使用 GenOffice 的命令列工具儲存後，大多數副本在 Excel 中看起來正常，但在 GenOffice Sheets 本身看起來正常的不到一半。"
     },
     "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "563316fb6afa",
@@ -429,8 +429,8 @@
       "t": "GitHub 上的 GenOffice"
     },
     "alt:excel:app:univer.intro": {
-      "h": "1bb516dadae2",
-      "t": "一款供瀏覽器的免費試算表，**開發者可以把它放進自己的網頁應用程式**。"
+      "h": "e8ff728e91f3",
+      "t": "開發者可以免費將 Univer Sheets 嵌入網頁應用程式。**開啟和儲存 Excel 檔案需要額外付費。**"
     },
     "alt:excel:app:univer.slides[0].alt": {
       "h": "351d46e28291",
@@ -505,8 +505,8 @@
       "t": "Excel 檔案來回一趟還在嗎？"
     },
     "alt:excel:compat.body": {
-      "h": "00eeac6cdc33",
-      "t": "**傳送前先在 Excel 檢查副本。**即使只改一格，也要保存整個工作簿。我們重開了 GridCraft 網頁版、LibreOffice Calc 中腳本和 GenOffice Sheets 命令列工具保存的副本。從 GenOffice Sheets 視窗保存我們沒有測試。\n\nUniver 把 Excel 匯入和匯出列為付費功能。"
+      "h": "a41cf6698634",
+      "t": "**寄出前，請先在 Excel 中檢查儲存後的副本。**即使只修改一個儲存格，也必須儲存整個活頁簿。\n\n我們重新開啟了以 GridCraft 網頁版、LibreOffice Calc 指令碼和 GenOffice Sheets 命令列工具儲存的副本。我們沒有測試從 GenOffice Sheets 視窗儲存。\n\nUniver 將 Excel 匯入和匯出列為付費功能。"
     },
     "alt:excel:compat.evidence": {
       "h": "ebd1e6845907",
@@ -552,133 +552,17 @@
       "h": "ca0584aff9a2",
       "t": "Excel 範本：Microsoft"
     },
-    "orig:excel:plans": {
-      "h": "ccd46cd776d7",
-      "t": "Microsoft 365 Personal 每月 $9.99 或每年 $99.99。網頁版 Excel 免費。已於 2026 年 12 月查核。"
-    },
-    "orig:excel:guideLink": {
-      "h": "66c77e2f27a5",
-      "t": "比較 Excel 替代品"
-    },
-    "orig:excel:win.alt": {
-      "h": "43e8eb2d0bd8",
-      "t": "Microsoft Excel 中開啟的銷售儀表板，有三張圖表和資料條"
-    },
-    "orig:excel:slides[0].alt": {
-      "h": "715fb0dbb876",
-      "t": "Microsoft Excel 中開啟的微軟 Project Planner 範本"
-    },
-    "orig:excel:perf.summary": {
-      "h": "f17d1ffae2ff",
-      "t": "LibreOffice Calc 在重新計算、篩選和排序上領先。Excel 保存工作簿和刷新資料透視表最快。排序在 Excel 花近十秒，在 Mac 版 Calc 和 GridCraft 都不到三秒。"
-    },
-    "orig:excel:perf.scope": {
-      "h": "b665c5e04e7b",
-      "t": "在一個 M4 Max 上、Mac 應用程式中，就重新計算、篩選、排序、刷新資料透視表和保存一本大型工作簿評分。Excel、LibreOffice Calc 和 GridCraft 的 Mac 應用程式我們計時。Agent-Native 安裝 GridCraft 網頁版。"
-    },
-    "orig:excel:perf.method": {
-      "h": "55ea758c12af",
-      "t": "五項工作計入評級：重新計算、篩選、排序、刷新資料透視表和保存。每項工作我們取至少三次執行中位結果，與最快應用程式比較。我們跳過每款都不到一秒的工作，任何與最快者相差 0.1 秒以內的應用程式得滿分，只計那之外的額外等待。我們在這些執行之後才選小差異規則。沒有它，Excel 是 D，LibreOffice Calc 是 C。GridCraft 仍是 D。我們以幾何平均五個比率，分數為 100 除以它。所以低分表示比這裡最快的慢，不表示用起來慢。我們也計了每款啟動和開啟工作簿，但那些時間不計入評級，因為每款在自己的視窗尺寸開啟。其餘五項工作，全部視窗同尺寸。直到 12 月 23 日，開啟時間還計入。排除後 Excel 分數從 63.9 變 58.4，GridCraft 從 34.3 變 29.0，LibreOffice Calc 從 75.7 變 77.0。沒有字母改變。每個命令都由腳本給出：到 Excel 透過另一程式的 AppleScript，到 LibreOffice Calc 透過其內部巨集，到 GridCraft 透過其控制連接埠。每條路徑都有自己延遲，所以我們計時一個只選儲存格的命令並減去它：Excel 0.07 秒，LibreOffice Calc 0.05 秒，GridCraft 0.04 秒。保存方面，我們減去該命令返回的時間：Excel 0.03 秒，其他兩款幾乎為零。我們也以打字改比率檢查。在每款應用程式中，中位時間在腳本的 12% 內。其他工作我們沒有那樣檢查。"
-    },
-    "orig:excel:perf.limits": {
-      "h": "a1bb2db03642",
-      "t": "每款應用程式在計啟動和開啟工作簿前都已關閉。那項工作在儲存格第一屏完成且應用程式能回答關於最後一行的問題時結束。資料透視表在完成表格上螢幕時結束。兩者都用保存圖片，因為 Excel 的捲軸和 macOS 通知在工作完成後仍不斷改變畫面。比較忽略了太微弱看不見的差異、Excel 捲軸出現的條帶和通知出現的畫面部分。重新計算、篩選和排序在儲存格最後一次變化時結束。保存至命令已返回且檔案停止變化時結束。啟動和開啟有四次執行，資料透視表有三次，都在晚上。其餘工作有五次：四次下午，一次晚上。有些時間變異很大。Excel 重新計算最好 0.48 秒，最差 0.85 秒。LibreOffice Calc 約以兩分得到 B，排除任何一輪都不改評級。我們在一台 Mac 上測一本很大的工作簿，所以小檔案可能差異不大。Excel 在 AutoSave 關閉且 Adobe Acrobat 外掛載入時執行，我們沒有量外掛是否讓它變慢。檔案相容性我們用較新的 LibreOffice 26.8.4 測試。我們在每步前後檢查前景應用程式，步驟之間沒有檢查。"
-    },
-    "orig:excel:perf.evidence": {
-      "h": "97e9f32ec85e",
-      "t": "測試詳情和量測"
-    },
-    "orig:excel:perf.short[af5abd4a9845]": {
-      "h": "bcad85e7033f",
-      "t": "啟動和開啟（未評級）"
-    },
-    "orig:excel:perf.short[d55cafa9ee32]": {
-      "h": "071b97585777",
-      "t": "重新計算"
-    },
-    "orig:excel:perf.short[9c6136bf73b2]": {
-      "h": "638e249f4a15",
-      "t": "篩選"
-    },
-    "orig:excel:perf.short[19c9fa319d6c]": {
-      "h": "bec69036aa27",
-      "t": "排序"
-    },
-    "orig:excel:perf.short[a49b05cacda1]": {
-      "h": "623d606d5a83",
-      "t": "資料透視表"
-    },
-    "orig:excel:perf.short[f12cc7f317d6]": {
-      "h": "1509f561f241",
-      "t": "保存"
-    },
-    "orig:excel:st:project-planner.heading": {
-      "h": "a188a7e19d18",
-      "t": "你的 Excel 工作簿看起來會一樣嗎？"
-    },
-    "orig:excel:st:project-planner.body": {
-      "h": "4791c0793b02",
-      "t": "**先試你最精心設計的工作簿。**我們在 LibreOffice Calc 和 GenOffice Sheets 中開啟微軟自己的 Project Planner 範本。Calc 保留了顯示各任務進度的彩色條，但把條紋的填滿了，如你在此頁對它的評論可見。GenOffice Sheets 保留數字，丟掉每個條。選期間的方塊變成純黑。\n\n**螢幕上看起來錯誤的檔案，底下可能還沒問題。**我們用 GenOffice 命令列工具編輯了 20 本工作簿，大多數保存副本在 Excel 中看起來正確。在你判斷格式消失前，先在 Excel 開啟副本。"
-    },
-    "orig:excel:st:project-planner.img[0].alt": {
-      "h": "bd913c8b50ae",
-      "t": "同一個檔案在 GenOffice Sheets 中，有任務數字但沒有條，期間該在的地方是黑方塊"
-    },
-    "orig:excel:st:project-planner.credit[0]": {
-      "h": "021cd4f27a23",
-      "t": "範本：Microsoft"
-    },
-    "orig:excel:st:sales-dashboard.heading": {
-      "h": "c8531357a7dc",
-      "t": "你的圖表還會正確嗎？"
-    },
-    "orig:excel:st:sales-dashboard.body": {
-      "h": "3cabdb29f36e",
-      "t": "**一般圖表在 GenOffice Sheets 中帶過去了。**比較此頁 Excel 和 GenOffice 評論中的銷售儀表板。它保留了長條、折線和圓餅圖，以及合計後的陰影。看最後一欄就好。小型趨勢線是平的，所以看不出各區今年如何變化。\n\n**較不常見圖表需要仔細看。**一張 Pareto 圖在 LibreOffice Calc 和 GenOffice Sheets 都保持空白，一張漏斗圖在 Calc 中出現傾斜。GridCraft 的文件說無法加誤差線，也無法設定軸的起訖。"
-    },
-    "orig:excel:st:sales-dashboard.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "來源："
-    },
-    "orig:excel:st:sales-dashboard.credit[1]": {
-      "h": "b7a55aaab484",
-      "t": "GenOffice Sheets 支援什麼"
-    },
-    "orig:excel:st:sales-dashboard.credit[2]": {
-      "h": "6201111b83a0",
-      "t": " 和 "
-    },
-    "orig:excel:st:sales-dashboard.credit[3]": {
-      "h": "c4a6000a1c30",
-      "t": "GridCraft 的圖表文件"
-    },
-    "orig:excel:st:pivottable-totals.heading": {
-      "h": "adcac699d696",
-      "t": "你還能做資料透視表嗎？"
-    },
-    "orig:excel:st:pivottable-totals.body": {
-      "h": "82d1dc0ebc35",
-      "t": "**可以，而且 GridCraft 的 Mac 應用程式合計與 Excel 精確到元相符。**我們在兩者中按地區和月份加總同一份銷售清單。Excel 幫我們把日期分組成月份。在 GridCraft 中，你要自己把日期移到「欄」並選按月分組。圖片顯示的是 GridCraft 網頁版 0.20.0，即 Agent-Native 安裝的那一版。\n\n**若要回 Excel，請檢查副本。**我們在 GridCraft Mac 應用程式中保存的資料透視表在那裡開啟時數字正確，卻沒有美元符號。LibreOffice Calc 也有資料透視表，在我們的速度測試中刷新了一個。GenOffice Sheets 中我們沒有試過。Univer Sheets 能用免費模組做一次彙總。"
-    },
-    "orig:excel:st:pivottable-totals.img[0].alt": {
-      "h": "0503b3f38118",
-      "t": "Excel 中按地區和月份加總銷售的資料透視表，總計 $147,567"
-    },
-    "orig:excel:st:pivottable-totals.img[1].alt": {
-      "h": "645992b16433",
-      "t": "GridCraft 網頁版中同一個資料透視表，總計同樣是 $147,567"
-    },
     "cmp:excel:gridIntro": {
-      "h": "397f43b798ae",
-      "t": "日常工作方面，**五款中四款涵蓋基礎**：公式、篩選、Excel 檔案和一般圖表。當你需要巨集、Power Query 或一本工作簿中多個人時，Excel 遙遙領先。"
+      "h": "cec3d1202305",
+      "t": "日常工作所需的基本功能，包括公式、篩選器、Excel 檔案和一般圖表，五款應用程式中有四款都支援。**如果您需要巨集、Power Query 或多人共用同一個活頁簿，Excel 就更出色。**"
     },
     "cmp:excel:takeaway": {
-      "h": "ce11703fd86f",
-      "t": "**可以，對於你自己保留的試算表。**從 LibreOffice Calc 開始。若你寧願要像 Excel 的東西而工作簿留在自己這裡，選 GridCraft。巨集、Power Query 和即時編輯，以及任何來回傳送的工作簿，保留 Excel。"
+      "h": "2410e7227497",
+      "t": "如果您主要自行管理試算表，可以先試用 LibreOffice Calc。如果您更在意熟悉的操作方式，則可選擇 GridCraft。\n\n**共用活頁簿、巨集和 Power Query 請繼續使用 Excel。**即使副本在其他編輯器中看起來正常，同事在 Excel 中開啟時仍可能出現變化。"
     },
     "cmp:excel:method": {
-      "h": "154ff5e0b293",
-      "t": "Excel 是它自己格式的參照，所以我們沒有另外測試它。它在整體計為滿分。\n\n我們無法核實 Excel 完整一年的有日期發布，所以移除了它的開發評級。\n\n功能來自各專案的文件和實際使用應用程式。我們用瀏覽器中腳本在 Univer Sheets 1.6.3 中查核了公式、排序和篩選。2026 年 12 月 24 日，我們在 Excel 16.118 和 Univer Sheets 1.6.3 中格式化了日期、貨幣、顏色和邊框。我們也翻看了 Excel 和 GenOffice Sheets 0.15.259 的列印選項，沒有列印。我們用 Chrome 列印視窗從 GridCraft 0.20.0 保存 PDF，並在其 Agent-Native 版按下 Print。在 GridCraft 0.20.0、LibreOffice Calc 26.8.4、GenOffice Sheets 和 Univer Sheets 中，我們在表格下方打了新一行。在 GenOffice Sheets 中，我們用兩條件試了查找和合計，在 Univer Sheets 中我們尋找開啟 CSV 檔案和拆分欄位的方法。分數是應用程式涵蓋清單的比例，部分支援計半分。A 為 90 以上，B 為 75 以上，C 為 50 以上。Univer Sheets 的功能評級從 D 變成 C，因為我們現在給製作者在付費商業版販售的功能半分。免費版沒有改變。\n\n第一輪後我們替換了原 20 本工作簿中的兩本。沒看過任何結果的人挑了新檔案，每款應用程式得到同樣的兩本。20 本中有兩本是軟體函式庫為自身測試保留的範例檔案。十本來自出版商自己的網站。八本是別人公開收藏中的範本，我們只能從檔案本身知道製作者。GridCraft、LibreOffice Calc 和 GenOffice Sheets 有來自其他人發布的 20 本工作簿檔案評級。GridCraft 的開發評級涵蓋整整一個月，GenOffice Sheets 涵蓋三個月。\n\n我們從製作者免費套件組裝了 Univer Sheets 1.6.3 並開啟每個選單。那裡沒有一處開啟或保存 Excel 檔案。我們查核了兩輪，因為第一輪漏了四個小箭頭。快速鍵、側邊面板或把檔案拖到表格上我們沒有試。Get 安裝版多四個免費部分。那一版中 Excel 檔案我們沒有試，但搜尋了製作者發布的同版程式碼，沒有發現開啟或保存 Excel 檔案的方法。\n\n我們每本工作簿改一個儲存格，以 GridCraft 網頁版、LibreOffice Calc 中腳本和 GenOffice Sheets 命令列工具保存副本。我們在 Mac 版 Excel 中開啟每個副本。我們計算開啟無需修復且保留修改的副本、也在 Excel 中看起來正確的副本、以及在兩款應用程式中都看起來正確的副本。我們檢查第一屏的值、數字格式、顏色、圖表和圖片。每本通過的工作簿，我們也在應用程式和 Excel 保存副本中查看每一張含圖的工作表。圖失去一部分計為錯誤。在一本在 GridCraft 和 LibreOffice Calc 通過的工作簿中，圖片的底部和右邊超出了應用程式視窗。在保存副本中它是完整的。我們允許小間距變化、不同字型和粗體文字缺失。至少兩個 AI 模型在不知道來自哪款應用程式的情況下判讀每張圖片。它們意見不一致且可能改變結果時，另一位閱覽者不用看它們的回答再看，至少一次用與先前閱覽者相同的模型。那位閱覽者的回答不總能定案。少數情況下，我們自己做最終決定或量圖片。圖片看起來拉伸時，我們與 Excel 版量測比較。三款應用程式中，圖片形狀相對高度若寬或窄至少 20%，就算失敗。在兩本由 LibreOffice Calc 保存的工作簿中，四位 AI 閱覽者有三位接受副本。我們都計失敗，因為圖片明顯拉伸。讀完那些結果後，我們設定拉伸的精確上限，當時我們已知它們會決定其中一本的結果。在一本 GridCraft 工作簿中，五位 AI 閱覽者有三位接受副本。我們計失敗，因為一支藍箭頭轉成黑色，我們的規則是每個顏色必須保持相同。看到一個數顯示為美元後，我們跨工作簿檢查數字格式，把那項變化計為失敗。\n\n巨集方面，我們用 GridCraft 和 GenOffice Sheets 命令列工具改了公開工作簿中的儲存格，然後檢查裡面的巨集程式碼是否相同。LibreOffice Calc 保存了一本這樣的工作簿。它保留巨集，但改寫了保存它們的那部分的檔案。之後我們沒有執行巨集。資料透視表和 XLOOKUP 我們查核並量了 GridCraft Mac 應用程式的速度。\n\n速度方面，我們在一本有 120,000 行的工作簿上、在 Excel、GridCraft 和 LibreOffice Calc 的 Mac 應用程式中計了六項工作。五項計入評級。每個命令都由腳本給出，我們減去每款應用程式命令到達的時間。重新計算、篩選、排序和保存的四輪在 2026 年 12 月 22 日下午執行，第五輪在那天晚上。下午 Mac 忙於其他工作，但在事先設定的限制內。以工作簿啟動應用程式和刷新資料透視表在那天晚上計時。每款應用程式在計啟動時間前都已關閉。效能一節說明每項工作在哪結束、評級如何運作。GenOffice Sheets 或 Univer Sheets 我們沒有計時。\n\n我們計算最後 12 個月內有日期應用程式發布的完整月份比例。我們需要完整紀錄。完整月份少於六個月的一款，還需要在首次發布後至少兩週間隔有兩次公開更新。LibreOffice Calc 和 Univer Sheets 以所屬專案計算。圖表顯示程式碼變化，不影響分數。\n\n每款應用程式的使用者回饋來源會和它的報告一起列出。評級是正面所占比例，混合報告計半分。Excel 的 iPhone 和 iPad 應用程式評論我們不計。人們用 GitHub 回報問題，所以他們在那裡說的話可以出現在引用中，但從不計入評級。"
+      "h": "232b5db9d11c",
+      "t": "每款應用程式測試的 20 個檔案中，Calc 有 7 個、GridCraft 有 6 個、GenOffice Sheets 有 8 個能保留我們的編輯內容，且在兩款應用程式中看起來都正常。另有 9 個在 GenOffice Sheets 中看起來正常。\n\nGridCraft 的命令列工具保留了全部 6 個可編輯 .xlsm 檔案中的巨集，並因工作表受到保護而拒絕處理第 7 個。樞紐分析表圖片顯示的是網頁編輯器中的 GridCraft 0.20.0。\n\nExcel 是其自有格式的參考標準，因此我們沒有另外測試。它在整體評分中獲得滿分。\n\nHomebrew 顯示，在我們檢查的 12 個月份中，Excel for Mac 每個月都有新版本。\n\n功能資料來自各專案的文件，以及我們實際使用應用程式的經驗。我們在瀏覽器中用指令碼檢查了 Univer Sheets 1.6.3 的公式、排序和篩選。2026 年 12 月 24 日，我們在 Excel 16.118 和 Univer Sheets 1.6.3 中設定日期、貨幣、色彩和框線。我們也查看了 Excel 和 GenOffice Sheets 0.15.259 的列印選項，但沒有實際列印。我們用 Chrome 的列印視窗將 GridCraft 0.20.0 存成 PDF，並在其 Agent-Native 版本中按下 Print。在 GridCraft 0.20.0、LibreOffice Calc 26.8.4、GenOffice Sheets 和 Univer Sheets 中，我們都在表格下方輸入了新的一列。在 GenOffice Sheets 中，我們測試了查找功能，以及包含兩個條件的總計；在 Univer Sheets 中，我們則尋找開啟 CSV 檔案和分割欄位的方法。分數代表應用程式涵蓋清單項目的比例，部分支援算半分。90 分以上為 A，75 分以上為 B，50 分以上為 C。Univer Sheets 的功能等級從 D 升到 C，因為現在對於其開發者在付費商業版中提供的功能，我們給予半分。免費版本沒有變動。\n\n第一輪測試後，我們替換了原先 20 個活頁簿中的 2 個。由一位沒看過任何結果的人挑選新檔案，所有應用程式都使用相同的 2 個檔案。其中 20 個檔案有 2 個是軟體函式庫保留供自身測試使用的範例檔。10 個來自發布者自己的網站。8 個是他人公開收藏中的範本，我們只能從檔案本身辨認製作者。GridCraft、LibreOffice Calc 和 GenOffice Sheets 的檔案等級，是根據他人發布的 20 個活頁簿評定。GridCraft 的開發等級涵蓋整整 1 個月，GenOffice Sheets 則涵蓋 3 個月。\n\n我們用開發者提供的免費套件建置了 Univer Sheets 1.6.3，並開啟每個選單。裡面沒有任何功能可以開啟或儲存 Excel 檔案。我們檢查了 2 次，因為第一次漏掉了 4 個小箭頭。我們沒有測試鍵盤快速鍵、側邊面板，也沒有把檔案拖到工作表上。透過 Get 安裝的版本還多了 4 個免費部分。我們沒有在該版本中測試 Excel 檔案，但搜尋了開發者公開的同版本程式碼，沒有找到開啟或儲存 Excel 檔案的方法。\n\n我們在每個活頁簿中修改 1 個儲存格，然後分別用 GridCraft 網頁版、LibreOffice Calc 的指令碼，以及 GenOffice Sheets 的命令列工具儲存副本。接著在 Excel for Mac 中開啟每個副本。我們統計能不經修復就開啟且保留編輯內容的副本、在 Excel 中看起來也正常的副本，以及在兩款應用程式中看起來都正常的副本。我們檢查第一個畫面上的數值、數字格式、色彩、圖表和圖片。每個通過測試的活頁簿，我們也會在應用程式和儲存後的 Excel 副本中，查看每個含有繪圖的工作表。繪圖若有部分遺失，就算是錯誤。在一個於 GridCraft 和 LibreOffice Calc 中通過測試的活頁簿裡，圖片的底部和右側超出應用程式視窗，但儲存後的副本內容完整。我們接受細微的間距變化、不同字型和粗體文字遺失。至少 2 個 AI 模型會在不知道圖片來自哪款應用程式的情況下判斷每張圖片。如果模型意見不一，且可能影響結果，就會再請另一位讀者在看不到模型答案的情況下檢查，至少有 1 次使用了與先前讀者相同的模型。該讀者的答案不一定能定案。有些情況下，我們自行做出最終判斷或測量圖片。如果圖片看起來被拉伸，我們會拿它和 Excel 版本比較測量。若圖片相對於高度的寬度至少比 Excel 版本寬或窄 20%，3 款應用程式都判定不合格。在 LibreOffice Calc 儲存的 2 個活頁簿中，有 3 位 AI 讀者中的 2 位接受了副本。我們將兩者都判定為不合格，因為圖片明顯被拉伸。我們是在這些讀取結果出來後才設定拉伸的確切判定門檻，當時已知道這些門檻會決定其中一個活頁簿的結果。在一個 GridCraft 活頁簿中，有 5 位 AI 讀者中的 3 位接受了副本。我們判定不合格，因為藍色箭頭變成黑色，而我們的規則是所有色彩都必須保持相同。看到一個數值以美元顯示後，我們檢查了各活頁簿的數字格式，並將這項變更計為失敗。\n\n測試巨集時，我們用 GridCraft 和 GenOffice Sheets 的命令列工具修改公開活頁簿中的儲存格，接著確認其中的巨集程式碼完全相同。LibreOffice Calc 儲存了其中一個活頁簿。它保留了巨集，但改寫了檔案中存放巨集的部分。我們之後沒有執行巨集。我們在 GridCraft 的 Mac 應用程式中檢查了樞紐分析表和 XLOOKUP，並測量速度。\n\n測試速度時，我們在 Excel、GridCraft 和 LibreOffice Calc 的 Mac 應用程式中，針對一個有 120,000 列的活頁簿計時 6 項工作。其中 5 項會計入等級。指令碼會發出每個指令，我們扣除了各應用程式指令抵達所需的時間。4 輪重新計算、篩選、排序和儲存工作於 2026 年 12 月 22 日下午執行，第 5 輪則在當晚執行。下午時 Mac 正忙於其他工作，但仍在我們事先設定的範圍內。啟動應用程式並開啟活頁簿，以及重新整理樞紐分析表，則在當晚計時。每次計時啟動速度前，都會先關閉應用程式。「效能」章節說明每項工作的結束點和評分方式。我們沒有測量 GenOffice Sheets 或 Univer Sheets 的速度。\n\n我們計算最近 12 個月內，有日期記錄的應用程式發布月份占完整月份的比例。我們需要完整的紀錄。發布未滿 6 個完整月份的應用程式，還需要在首次發布後至少有 2 次公開更新，且更新間隔至少 2 週。LibreOffice Calc 和 Univer Sheets 會透過所屬專案計算。圖表呈現程式碼的變更，不影響分數。\n\n各應用程式的使用者回饋來源會與其報告一併列出。等級代表正面回饋的比例，褒貶不一的回饋算半分。我們不計入 Excel iPhone 和 iPad 應用程式的評論。使用者會透過 GitHub 回報問題，因此其中的內容可能出現在引述中，但不會計入等級。"
     },
     "cmp:excel:row:cell-formulas.note": {
       "h": "10ae8a6f1789",
@@ -833,24 +717,24 @@
       "t": "Hacker News, 2024"
     },
     "cmp:excel:trial.scope": {
-      "h": "a8a33b668ad5",
-      "t": "Excel 速度測試只涵蓋 Excel、GridCraft 和 LibreOffice Calc 的 Mac 版。我們在一個 M4 Max 上就重新計算、篩選、排序、刷新資料透視表和保存一本大型工作簿評分。"
+      "h": "8b552bd78235",
+      "t": "我們在同一台 Mac 上，使用 Excel、LibreOffice Calc 和 GridCraft，評估重新計算、篩選、排序、重新整理樞紐分析表，以及儲存大型活頁簿的速度。"
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
       "t": "一本大型工作簿上的五項日常工作"
     },
     "cmp:excel:trial.summary": {
-      "h": "92900c458869",
-      "t": "**LibreOffice Calc 和 GridCraft 都在不到三秒內排序完成那本工作簿。Excel 花了近十秒。**Excel 保存和刷新資料透視表最快。GridCraft 時間只涵蓋 Mac 應用程式。"
+      "h": "6fdca6166752",
+      "t": "**GridCraft 和 LibreOffice Calc 在三秒內完成活頁簿排序。Excel 則花了將近十秒。**\n\nExcel 的重新計算和篩選速度都比 GridCraft 快，但 Calc 在這兩項工作中最快。Excel 儲存活頁簿和重新整理樞紐分析表的速度最快。"
     },
     "cmp:excel:trial.method": {
-      "h": "ba6dec0087a4",
-      "t": "2026 年 12 月 22 日 · M4 Max、macOS 27.2 · Excel 16.118、GridCraft 0.20.0 和 LibreOffice 26.8.3。工作簿有 120,000 行和約 600,000 個公式。Agent-Native 安裝 GridCraft 網頁版。Mac 應用程式中每個命令都由腳本給出。時間不含命令到達每款應用程式要多久。任何與最快者相差 0.1 秒以內的應用程式得滿分。我們在這些執行之後才選這個小差異規則。沒有它，Excel 是 D，LibreOffice Calc 是 C。GridCraft 仍是 D。我們在每步前後檢查前景應用程式，步驟之間沒有檢查。"
+      "h": "c865a38e07a9",
+      "t": "2026 年 12 月 22 日 · M4 Max、macOS 27.2 · Excel 16.118、GridCraft 0.20.0 和 LibreOffice 26.8.3。活頁簿有 120,000 列和約 600,000 個公式。指令碼負責在 Mac 應用程式中輸入每個命令。計時不包含命令送達各應用程式所需的時間。比最快速度慢不到 0.1 秒的應用程式可獲滿分。我們是在這些測試完成後，才訂下這項小幅差異的規則。若沒有這項規則，Excel 會得 D，LibreOffice Calc 會得 C；GridCraft 仍會得 D。每個步驟前後都檢查了最前方的應用程式，中途沒有檢查。"
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "8b4017cdc804",
-      "t": "我們計的是 GridCraft 的 Mac 應用程式。Get 安裝網頁版，它的速度我們尚未測試。"
+      "h": "5fc4ee17e9d7",
+      "t": "我們為 Mac 版 GridCraft 計時。Get 安裝的是網頁版，我們尚未為它計時。"
     },
     "cmp:excel:add[0].scope": {
       "h": "27393e853a84",
@@ -861,8 +745,8 @@
       "t": "啟動應用程式並開啟一本大型工作簿"
     },
     "cmp:excel:add[0].summary": {
-      "h": "3b0fcdd8082e",
-      "t": "Excel 比 Mac 版 GridCraft 早約一秒半開啟工作簿。每款在自己的視窗尺寸開啟，所以啟動不計入評級。"
+      "h": "c998d82bae65",
+      "t": "從應用程式完全關閉的狀態啟動時，Excel 開啟活頁簿的速度比 GridCraft 快了約 1.5 秒。"
     },
     "cmp:excel:add[0].method": {
       "h": "251d558a2375",
@@ -897,8 +781,8 @@
       "t": "它會像 Excel 那樣把我的代碼變成日期嗎？"
     },
     "cmp:excel:qa[2][1]": {
-      "h": "78396b91b810",
-      "t": "Mac 版 Excel 把 MAR1 和 1-2 變成日期。GenOffice Sheets 把 MAR1 保留為文字，卻把 1-2 當日期。GridCraft 網頁版和 Univer Sheets 也一樣，雖然 Univer 的日期看起來仍像 1-2。LibreOffice Calc 兩者都保留為文字。五款都去掉了 00123 的開頭零。在 GridCraft 網頁版和 Univer Sheets 中，以撇號開頭能讓 1-2 和 00123 保持輸入原樣。"
+      "h": "44c35ba36962",
+      "t": "**輸入產品代碼可能會改變內容。**五款應用程式都刪除了 00123 開頭的零。\n\nExcel for Mac 將 MAR1 和 1-2 視為日期，Calc 則將兩者保留為文字。GenOffice Sheets、GridCraft 網頁編輯器和 Univer 只將 1-2 轉換成日期，即使 Univer 仍顯示為 1-2。\n\n在 GridCraft 網頁編輯器和 Univer 中，前面加上單引號，就能讓 1-2 和 00123 維持原樣。"
     },
     "cmp:excel:qa[2][2]": {
       "h": "b5c5a862d815",
@@ -965,28 +849,20 @@
       "t": "閱讀 Google Sheets 指南"
     },
     "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "7435fdd8eeb6",
-      "t": "Excel 速度測試只涵蓋 Excel、GridCraft 和 LibreOffice Calc 的 Mac 版。"
+      "h": "7f4b3d4cfccf",
+      "t": "我們尚未為 GenOffice Sheets 計時。在含有 120,000 列的活頁簿中，我們於 2026 年 12 月 22 日使用的版本沒有重新計算，也無法排序或重新整理樞紐分析表，因此無法執行與 Excel 相同的工作。"
     },
     "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
     },
     "gr:alternatives/excel:GenOffice Sheets:User feedback.s": {
-      "h": "61178f9cc7cc",
-      "t": "我們還沒有核實評定 GenOffice Sheets 使用者回饋所需的 40 份第一手意見。"
+      "h": "b9dc1f01340f",
+      "t": "我們尚未確認 GenOffice Sheets 所需的 10 則第一手意見，因此無法為使用者回饋評級。"
     },
     "gr:alternatives/excel:GenOffice Sheets:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報過少"
-    },
-    "gr:alternatives/excel:Microsoft Excel:Development.s": {
-      "h": "b97f4b8a3c56",
-      "t": "我們無法查核 Excel 完整一年的有日期發布。"
-    },
-    "gr:alternatives/excel:Microsoft Excel:Development.st": {
-      "h": "5f1009f86533",
-      "t": "無公開紀錄"
     },
     "gr:alternatives/excel:Univer Sheets:Performance.s": {
       "h": "0b55850977f4",
@@ -997,8 +873,8 @@
       "t": "未測試"
     },
     "gr:alternatives/excel:Univer Sheets:User feedback.s": {
-      "h": "34168335fc3f",
-      "t": "我們核實的 Univer 試算表編輯器第一手意見不到 40 份，所以沒有評定使用者回饋。"
+      "h": "ced0289ac6a9",
+      "t": "我們確認的 Univer 試算表編輯器第一手意見不到 10 則，因此尚未評定使用者回饋。"
     },
     "gr:alternatives/excel:Univer Sheets:User feedback.st": {
       "h": "a1854e1350e4",

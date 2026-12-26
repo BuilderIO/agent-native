@@ -1,0 +1,604 @@
+{
+  "units": {
+    "alt:manus:lead": {
+      "h": "82fd755ea604",
+      "t": "Manus 表示，即使筆電闔上，仍可在雲端繼續進行研究工作。Hermes Agent 和 OpenClaw 則會在您選擇的電腦上執行，因此**由您決定要讓哪台電腦保持開機**。"
+    },
+    "alt:manus:overview": {
+      "h": "42053d4035a4",
+      "t": "Manus 是託管服務：它會在雲端瀏覽器中運作，您可以觀看或接手操作，也可以在下載投影片前先編輯。Hermes Agent 和 OpenClaw 則會在您選擇的電腦上執行，因此排程工作只有在那台電腦開機時才會進行。\n\n日常使用上的差異在於：誰負責讓電腦持續運作、誰支付模型費用，以及您要自行處理多少設定。"
+    },
+    "alt:manus:orig.intro": {
+      "h": "55e3d517734e",
+      "t": "Manus 是託管式助理。其指南展示了它如何規劃工作，並在雲端電腦上逐步完成。"
+    },
+    "alt:manus:orig.slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus 畫面左側列出已完成的檔案，右側則是兩個人在花園裡的影片"
+    },
+    "alt:manus:orig.slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "Manus 的模型選單列出四種選項，旁邊是可連接的外部模型服務商清單"
+    },
+    "alt:manus:orig.slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus 自動化畫面，提供排程、觸發式任務和進階自動化選項"
+    },
+    "alt:manus:orig.rev.intro": {
+      "h": "288955338cdf",
+      "t": "**三者之中，Manus 最適合用來做最後成果是投影片或網站的研究工作，但點數可能會比您預期更快用完。**"
+    },
+    "alt:manus:orig.rev.good[0]": {
+      "h": "690c2364c484",
+      "t": "**您可以編輯圖表背後的數據。** Manus 表示，其推出測試版的 PowerPoint 模式會將圖表資料保留在投影片檔案中。"
+    },
+    "alt:manus:orig.rev.good[1]": {
+      "h": "14e06d22f678",
+      "t": "**卡住時，您可以接手操作。** Manus 表示，如果網站要求輸入驗證碼或進行真人驗證，您可以接手操作它的瀏覽器。"
+    },
+    "alt:manus:orig.rev.good[2]": {
+      "h": "3fbb15ae2f2b",
+      "t": "**一家小型慈善機構打造了自己的網站。** 一位協助該機構的人表示，用 Manus 製作的網站省下了日常工作的時間。"
+    },
+    "alt:manus:orig.rev.bad[0]": {
+      "h": "c44c009011f8",
+      "t": "**先試試小任務。** 有人發現，即使是簡單任務也花了太久，還用了太多點數。"
+    },
+    "alt:manus:orig.rev.bad[1]": {
+      "h": "0c76d8d2b018",
+      "t": "**請確認參考資料。** 有人表示，Manus 提供的部分來源正確，但其他來源看起來像是捏造的。"
+    },
+    "alt:manus:orig.rev.bad[2]": {
+      "h": "654184d4c927",
+      "t": "**請保留自己的副本。** Manus 在 2026 年脫離 Meta 後，曾通知部分使用者備份並還原作品，以便保留內容。"
+    },
+    "alt:manus:orig.rev.q[0].text": {
+      "h": "ff7f1ea87a39",
+      "t": "我請 Manus 寫一個展示我的 CLI 工具的腳本，再用 asciinema 錄下來。效果完美"
+    },
+    "alt:manus:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:manus:orig.rev.q[1].text": {
+      "h": "d2e17031e4ae",
+      "t": "當然 Manus 有一層包裝，還用了某種點數系統，但最後還是很貴"
+    },
+    "alt:manus:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:manus:orig.rev.link": {
+      "h": "8830017e9756",
+      "t": "造訪 Manus"
+    },
+    "alt:manus:orig.rev.qa[0].q": {
+      "h": "07be1cfa6737",
+      "t": "Manus 的點數制度公平嗎？"
+    },
+    "alt:manus:orig.rev.qa[0].a": {
+      "h": "0900f4a85562",
+      "t": "**服務中斷時公平，成果不如預期時則不適用。** 如果任務因 Manus 的技術故障而失敗，點數會全數退還。若只是您不喜歡結果，就不在這項承諾的保障範圍內。"
+    },
+    "alt:manus:orig.rev.qa[0].sources[0]": {
+      "h": "e7a487e46d13",
+      "t": "Manus 點數說明"
+    },
+    "alt:manus:orig.rev.qa[1].q": {
+      "h": "30f090b88514",
+      "t": "可以在 PowerPoint 中編輯 Manus 製作的投影片嗎？"
+    },
+    "alt:manus:orig.rev.qa[1].a": {
+      "h": "f9b5d9d8f185",
+      "t": "**Manus 表示可以，使用其 PowerPoint 模式即可。** 以這種方式製作的簡報會保留圖表背後的資料，因此在 PowerPoint 中變更數字時，圖表也會更新。Manus 以測試版形式推出這個模式，簡報前請先檢查檔案。"
+    },
+    "alt:manus:orig.rev.qa[1].sources[0]": {
+      "h": "e089bff4a0e7",
+      "t": "Manus 的 PowerPoint 檔案說明"
+    },
+    "alt:manus:app:hermes-agent.intro": {
+      "h": "3a70524bdead",
+      "t": "Hermes Agent 是一款由您自行執行的開放原始碼助理。開發者表示，它可以在您自己的電腦上執行模型，不必先建立帳號或準備付費金鑰。"
+    },
+    "alt:manus:app:hermes-agent.slides[0].alt": {
+      "h": "7ecb3a4558fb",
+      "t": "Hermes Agent 畫面左側顯示比較三家麵包店供應商的請求，右側則是附有表格的完成摘要"
+    },
+    "alt:manus:app:hermes-agent.slides[1].alt": {
+      "h": "e11924cb875e",
+      "t": "Hermes Agent 的例行工作「Monday supplier check」，設為每週一上午 8:00 執行，目前尚未執行"
+    },
+    "alt:manus:app:hermes-agent.slides[1].caption": {
+      "h": "5495b361cb18",
+      "t": "例行工作範例，從未執行。"
+    },
+    "alt:manus:app:hermes-agent.rev.intro": {
+      "h": "05386e37d470",
+      "t": "**Hermes Agent 能處理的 Manus 工作比 OpenClaw 更多，也包含排程和聊天應用程式，但電腦和模型都得由您準備。**"
+    },
+    "alt:manus:app:hermes-agent.rev.good[0]": {
+      "h": "5b6c6acd820b",
+      "t": "**您可以在自己的電腦上執行模型。** 開發者表示，Hermes Agent 可以完全在您的電腦上執行開放模型，不必建立帳號，也不用付費取得金鑰。您也可以隨時切換到託管服務商。"
+    },
+    "alt:manus:app:hermes-agent.rev.good[1]": {
+      "h": "de89cc9165cd",
+      "t": "**您可以透過聊天應用程式提出需求，也能設定排程。** 開發者表示，您可以透過 Telegram、Discord、Slack、WhatsApp、Signal 或電子郵件與 Hermes Agent 聊天，也可以排定任務自動執行，並將結果傳回這些聊天。"
+    },
+    "alt:manus:app:hermes-agent.rev.good[2]": {
+      "h": "5ec447bf493e",
+      "t": "**您可以把大型工作交給多個助理。** 開發者表示，Hermes Agent 可以啟動多個獨立助理平行工作，各自完成任務後再彙整成一份摘要。"
+    },
+    "alt:manus:app:hermes-agent.rev.bad[0]": {
+      "h": "a122b51163e7",
+      "t": "**它沒有像 Manus 那樣的視覺化投影片編輯器。** 開發者提供的投影片技能會在硬碟上產生 PowerPoint 檔案供您交付，而不是在應用程式中直接編輯畫面上的投影片。您需要在 PowerPoint 中完成簡報。"
+    },
+    "alt:manus:app:hermes-agent.rev.bad[1]": {
+      "h": "25d1b99cd8ea",
+      "t": "**多個助理可能會增加費用。** 使用按量計費的模型時，排程執行和每個助理的工作都會計入用量。在自己的電腦上執行的模型則不會按請求收費。"
+    },
+    "alt:manus:app:hermes-agent.rev.bad[2]": {
+      "h": "570467f5f5b1",
+      "t": "**筆電進入睡眠就會停止執行，排程工作也一樣。** 設定在 8:00 執行的工作，只有在電腦於 8:00 保持喚醒時才會執行。如果排程工作很重要，請讓 Hermes Agent 在持續開機的電腦上執行。"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[0].q": {
+      "h": "f29deef5ec3b",
+      "t": "可以把 OpenClaw 的設定匯入 Hermes Agent 嗎？"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[0].a": {
+      "h": "b6b45a845c1c",
+      "t": "**可以，開發者表示。** Hermes Agent 可以匯入 OpenClaw 設定，並在匯入前先預覽內容，包含指示、規則、外部工具連線、技能和記憶。只有選擇匯入時，金鑰和機器人權杖才會一併匯入。"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[0].sources[0]": {
+      "h": "db6ff49a2110",
+      "t": "Hermes Agent 匯入其他助理的說明"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[1].q": {
+      "h": "d8d05af8111c",
+      "t": "Hermes Agent 的實際費用是多少？"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[1].a": {
+      "h": "24d2a074e805",
+      "t": "**應用程式免費，費用來自模型。** 下載後，您可以免費在自己的電腦上執行模型，不必建立帳號。託管模型通常按用量收費，長時間工作、排程執行和助理工作都會增加費用。開發者也提供可選訂閱，包含多家服務商，您也可以使用自己的金鑰。"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[1].sources[0]": {
+      "h": "29a45c575560",
+      "t": "Hermes Agent 的模型與服務商說明"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[2].q": {
+      "h": "f9c4c5bef17a",
+      "t": "它可以使用您已登入的網站嗎？"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[2].a": {
+      "h": "1ae6b602c091",
+      "t": "**可以，但需由您選擇啟用。** 開發者表示，它可以使用您平常瀏覽器設定檔的受管理副本，包括登入狀態，也可以連接到您正在執行的瀏覽器。預設情況下，它會另外啟動獨立的 Chromium。"
+    },
+    "alt:manus:app:hermes-agent.rev.qa[2].sources[0]": {
+      "h": "856556baf26c",
+      "t": "Hermes Agent 的瀏覽器自動化說明"
+    },
+    "alt:manus:app:openclaw.intro": {
+      "h": "51e1a7d917a6",
+      "t": "OpenClaw 是一款由您自行執行的開放原始碼助理。其文件列出 WhatsApp，並指出完整版本支援多種聊天應用程式。"
+    },
+    "alt:manus:app:openclaw.slides[0].alt": {
+      "h": "a14abee8aca8",
+      "t": "OpenClaw 畫面左側是逾期帳單的聊天內容，右側則是包含圖表和客戶清單的儀表板"
+    },
+    "alt:manus:app:openclaw.slides[1].alt": {
+      "h": "90cd7585fb80",
+      "t": "OpenClaw 聊天畫面中有一張比較維多利亞和溫哥華費用的表格，後續還出現票價下降的提醒"
+    },
+    "alt:manus:app:openclaw.rev.intro": {
+      "h": "c7896c14db36",
+      "t": "如果您願意花時間調整設定，OpenClaw 可以用很低的費用處理小型例行工作，但**透過 Get 安裝的版本不包含聊天應用程式和排程功能**。"
+    },
+    "alt:manus:app:openclaw.rev.good[0]": {
+      "h": "a0986c2dd412",
+      "t": "**您可以用手機提出需求。** 有人出遊時用 OpenClaw 在 WhatsApp 群組中發布每日行程。"
+    },
+    "alt:manus:app:openclaw.rev.good[1]": {
+      "h": "09e77d01d451",
+      "t": "**您可以編輯它的記憶。** 有位使用者將 OpenClaw 的筆記保存在檔案中，方便閱讀、修改和追蹤變化。"
+    },
+    "alt:manus:app:openclaw.rev.good[2]": {
+      "h": "e60adcfb76dd",
+      "t": "**小型例行工作花費可能很少。** 有人花了約 $10 設定好自己的 OpenClaw。現在它會幫忙管理待辦清單，並用低成本模型教他中文單字，每週約花 25 美分。"
+    },
+    "alt:manus:app:openclaw.rev.bad[0]": {
+      "h": "8c87df1ebf5a",
+      "t": "**模型費用可能很快累積。** 有人第一次試用頂級模型就花了約 $500。請先設定支出上限。"
+    },
+    "alt:manus:app:openclaw.rev.bad[1]": {
+      "h": "333429f9f846",
+      "t": "**開始前請先檢查權限。** OpenClaw 指南指出，即使選擇「Ask me」，它仍可以變更工作資料夾中的檔案。"
+    },
+    "alt:manus:app:openclaw.rev.bad[2]": {
+      "h": "95b76e63fe87",
+      "t": "**大型工作可能會出問題。** 一位放棄使用的人表示，它處理實際工作時表現不佳，而且需要花太多時間調整；另一位則表示，它會搞混自己的排程任務。"
+    },
+    "alt:manus:app:openclaw.rev.q[0].text": {
+      "h": "925ec93ae9ad",
+      "t": "它在我們的 WhatsApp 群組裡發布了每日行程，還處理了所有我身為「朋友團體」旅行預訂人最討厭做的「雜事」。"
+    },
+    "alt:manus:app:openclaw.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:manus:app:openclaw.rev.q[1].text": {
+      "h": "a91a7a94e5c6",
+      "t": "我有一次用 OpenClaw 做客製化市場研究任務，執行得非常順利。"
+    },
+    "alt:manus:app:openclaw.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:manus:app:openclaw.rev.q[2].text": {
+      "h": "e619becf9268",
+      "t": "嗯，我還是想用它，但我第一天試用 openclaw + opus，就花了約 $500……"
+    },
+    "alt:manus:app:openclaw.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:manus:app:openclaw.rev.qa[0].q": {
+      "h": "27419b8e5105",
+      "t": "可以幫您追蹤 OpenClaw 的費用嗎？"
+    },
+    "alt:manus:app:openclaw.rev.qa[0].a": {
+      "h": "5b1ecd4e51b3",
+      "t": "**大致可以。**如果它知道模型的價格，就能在每則回覆下方顯示預估費用，供您參考，並非實際帳單；如果您使用的是已付費的方案，通常只會看到使用的 token 數量。"
+    },
+    "alt:manus:app:openclaw.rev.qa[0].sources[0]": {
+      "h": "b618dc1965b0",
+      "t": "OpenClaw 的費用"
+    },
+    "alt:manus:app:openclaw.rev.qa[1].q": {
+      "h": "5a2836927c43",
+      "t": "OpenClaw 能在您自己的電腦上使用模型嗎？"
+    },
+    "alt:manus:app:openclaw.rev.qa[1].a": {
+      "h": "513830c0aed6",
+      "t": "**可以，但小型模型可能不太可靠。**使用它建議的最小型模型需要 8 GB 記憶體，更好的模型則需要更多。一個能回答簡單問題的模型，實際執行任務時仍可能失敗，所以在依賴它之前，先試著讓它處理一件您平常會做的事。"
+    },
+    "alt:manus:app:openclaw.rev.qa[1].sources[0]": {
+      "h": "d0a93d84d60a",
+      "t": "OpenClaw 的本機模型"
+    },
+    "alt:manus:app:openclaw.rev.qa[2].q": {
+      "h": "93b87d6bc5dc",
+      "t": "更新會弄壞您的設定嗎？"
+    },
+    "alt:manus:app:openclaw.rev.qa[2].a": {
+      "h": "384aeac4a565",
+      "t": "**有可能，所以請先備份。**OpenClaw 有備份指令。如果新版本無法啟動，它會自動還原舊版本，但無法復原更新已經對資料所做的變更。"
+    },
+    "alt:manus:app:openclaw.rev.qa[2].sources[0]": {
+      "h": "fe96c4a3027b",
+      "t": "OpenClaw 的更新"
+    },
+    "alt:manus:out:hermes-agent.action": {
+      "h": "080d95c612d3",
+      "t": "造訪 Hermes Agent"
+    },
+    "alt:manus:compat.heading": {
+      "h": "6336045ed17f",
+      "t": "可以帶著您的設定和簡報一起使用嗎？"
+    },
+    "alt:manus:compat.body": {
+      "h": "2c59ef8965e9",
+      "t": "**先用便宜或本機模型處理一件小任務**，並在安排任何自動工作前查看服務商的帳單。"
+    },
+    "alt:manus:compat.evidence": {
+      "h": "db6ff49a2110",
+      "t": "Hermes Agent 匯入其他代理程式"
+    },
+    "alt:manus:compat.table.takeaway": {
+      "h": "bad8a2736b48",
+      "t": "保留自己的副本，並**將自行執行的助理放在一台會持續開機的電腦上**。"
+    },
+    "alt:manus:compat.table.caption": {
+      "h": "9088ed47d731",
+      "t": "這些助理會執行任務，因此沒有可供編輯並傳回的共用專案檔案。"
+    },
+    "alt:manus:compat.table.col[0]": {
+      "h": "3c7bbb78bccf",
+      "t": "OpenClaw 設定"
+    },
+    "alt:manus:compat.table.col[1]": {
+      "h": "ad1996793541",
+      "t": "筆電闔上時仍會執行"
+    },
+    "alt:manus:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "使用前須知"
+    },
+    "alt:manus:compat.table.row[0].c[0]": {
+      "h": "cf64f0f86af9",
+      "t": "匯入時會提供預覽（依開發者說明）"
+    },
+    "alt:manus:compat.table.row[0].c[1]": {
+      "h": "6fdec4085494",
+      "t": "只能在持續開機的電腦上使用"
+    },
+    "alt:manus:compat.table.row[0].c[2]": {
+      "h": "2bb3a991f559",
+      "t": "只有在您選擇匯入時，金鑰和機器人 token 才會一併匯入。主機進入睡眠時，排程和聊天任務會停止。"
+    },
+    "alt:manus:compat.table.row[1].c[0]": {
+      "h": "1f3665534e93",
+      "t": "自行設定"
+    },
+    "alt:manus:compat.table.row[1].c[1]": {
+      "h": "6fdec4085494",
+      "t": "只能在持續開機的電腦上使用"
+    },
+    "alt:manus:compat.table.row[1].c[2]": {
+      "h": "eed0b118d041",
+      "t": "完整版可連接聊天應用程式並設定排程；Agent-Native 版本不包含這些功能。"
+    },
+    "cmp:manus:gridIntro": {
+      "h": "14d91b7a0155",
+      "t": "Manus 可以研究主題、將結果整理成簡報或網站，並代為託管完成的作品。OpenClaw 和 Hermes Agent 可以寫入檔案，但您需要在其他編輯器中完成版面。兩者都能使用您自己電腦上的模型。\n\n**如果您想每天早上在聊天中收到報告**，需要一台持續開機的電腦，並使用開發者提供的 Hermes Agent，或 OpenClaw 完整版。透過 Agent-Native 安裝的 OpenClaw 版本只能在需要時執行，不包含排程和聊天應用程式。"
+    },
+    "cmp:manus:takeaway": {
+      "h": "c21931ed93c7",
+      "t": "**如果您想自行安裝，並從一開始就使用內含排程和聊天應用程式的版本、本機模型，或匯入現有 OpenClaw 設定的方式，請先改用 Hermes Agent。**\n\n**如果您熟悉軟體設定、想以低成本處理小型例行任務，或需要讓模型和檔案留在自己的電腦上，請改用 OpenClaw。**我們提供的 Agent-Native 版本較簡單，排程和聊天應用程式預設關閉。\n\n**如果您想不必設定就能製作精美的報告、簡報或網站，或希望關上筆電後工作仍能繼續，請繼續使用 Manus。**\n\n如果您主要是因為點數用完而困擾，取消前可以先用低成本或本機模型，在 Hermes Agent 或 OpenClaw 中試做相同任務。"
+    },
+    "cmp:manus:method": {
+      "h": "28aceda4f38c",
+      "t": "9to5Mac 報導 Manus 桌面版於 March 17, 2026 推出。Homebrew 記錄了 May 到 November 的更新。我們無法確認另外四個月的情況，因此「開發」項目未評分。\n\n我們查閱各開發者的官方頁面，確認功能和價格，並查看公開程式碼中的 Agent-Native 版本設定。Hermes Agent 的各項資料來自開發者公開的文件和程式碼，我們都已閱讀。我們在應用程式中執行了一項任務，但沒有測試表格中的功能。Manus 和 OpenClaw 的圖片來自其開發者。我們在 December 24, 2026 使用兩台 Mac 和版本 1.1.0 拍攝 Hermes Agent 的兩張圖片。摘要部分使用開發者提供的免費託管模型，無須帳戶。我們總共提出三次請求，因為前兩次忘了附上檔案資料夾。資料夾中有一個檔案描述了我們想要的摘要，因此這個範例無法呈現 Hermes Agent 在沒有這項協助時的表現。\n\n功能評分。Manus 在 12 分中得到 11 分，無法確認的項目不計分。Hermes Agent 得 11 分，OpenClaw 得 10 分。由於我們提供的 OpenClaw 版本關閉了排程和聊天應用程式，因此這兩項各給 OpenClaw 一半分數。Hermes Agent 在筆電闔上後持續工作，以及製作可編輯的簡報和網站這兩項各得一半分數，因為它需要一台持續開機的電腦，而且沒有視覺化簡報編輯器。\n\n使用者回饋。我們統計了 Manus 的 74 則、OpenClaw 的 50 則，以及 Hermes Agent 的 138 則回報。我們展示了 Manus 和 OpenClaw 的部分留言。\n\nOpenClaw 在最近 12 個完整月份中，每個月都發布了版本。Hermes Agent 在 March 到 November 2026 的每個月都發布了穩定版本。\n\n這份指南由 Claude 撰寫初稿、GPT 編修，Gemini 和 Muse 協助整理使用者回報。它們的開發者 Anthropic、OpenAI、Google 和 Meta 都提供與 Manus、OpenClaw 和 Hermes Agent 競爭的 AI 助理。"
+    },
+    "cmp:manus:row:research-many.note": {
+      "h": "4fa58df26916",
+      "t": "三者都能把大型任務分派給多個助理。"
+    },
+    "cmp:manus:row:local-files.note": {
+      "h": "8460bac1f4ab",
+      "t": "Manus 需要使用桌面應用程式才能做到這點。Hermes Agent 可以操作開啟桌面應用程式的那台電腦。"
+    },
+    "cmp:manus:row:signed-in-sites.note": {
+      "h": "97ac5fdcb00a",
+      "t": "Manus 透過瀏覽器擴充功能操作，並會要求您核准每次工作階段。OpenClaw 可以透過兩種方式使用您自己的 Chrome，其中只有一種會事先詢問。只有在您選擇啟用時，Hermes Agent 才能使用受管理的真實個人資料副本，包含登入資訊。"
+    },
+    "cmp:manus:row:slides-websites.note": {
+      "h": "faae4cf9a551",
+      "t": "OpenClaw 和 Hermes Agent 可以寫入檔案，但兩者都沒有視覺化編輯器。"
+    },
+    "cmp:manus:row:schedules.note": {
+      "h": "ae4072a33862",
+      "t": "Manus 免費方案最多可設定兩個排程。從 OpenClaw 官方網站取得的版本可以執行排程任務。Agent-Native 版本則關閉了排程功能。Hermes Agent 會在您設定的時間自動安排工作。"
+    },
+    "cmp:manus:row:chat-apps.note": {
+      "h": "6201cf6b4840",
+      "t": "Manus 可從 Telegram、Slack 和電子郵件接收請求。從 OpenClaw 官方網站取得的版本可從聊天應用程式接收請求。Agent-Native 版 OpenClaw 關閉了聊天應用程式功能。Hermes Agent 可從 Telegram、Discord、Slack、WhatsApp、Signal 和電子郵件接收請求。"
+    },
+    "cmp:manus:row:laptop-closed.note": {
+      "h": "28fd08c18ab8",
+      "t": "OpenClaw 和 Hermes Agent 需要一台持續開機的電腦。您可以在伺服器或其他電腦上執行任一款。"
+    },
+    "cmp:manus:row:separate-browser.note": {
+      "h": "c9453bcf118e",
+      "t": "Manus 在雲端電腦上瀏覽網頁。OpenClaw 使用自己的瀏覽器個人資料。Hermes Agent 預設會啟動自己的 Chromium。"
+    },
+    "cmp:manus:row:skills.note": {
+      "h": "986e79d853e5",
+      "t": "Manus 和 OpenClaw 以相同的開放格式儲存技能，而 Hermes Agent 也遵循相同的開放技能標準。依賴 Manus 工具的技能需要修改。"
+    },
+    "cmp:manus:row:mcp.note": {
+      "h": "365484799462",
+      "t": "三者都能透過 MCP 連接外部工具，MCP 是供此用途使用的共通標準。"
+    },
+    "cmp:manus:row:other-models.note": {
+      "h": "99d4f0ba71b7",
+      "t": "在 Manus 中，您可以新增自己的開發者金鑰，此功能目前為測試版。在 Hermes Agent 中，您可以用一個指令切換模型和服務商。"
+    },
+    "cmp:manus:row:local-model.note": {
+      "h": "82f779583e6f",
+      "t": "Manus 在雲端執行。我們無法確認它是否能使用您自己電腦上的模型。"
+    },
+    "cmp:manus:fb[0].love": {
+      "h": "921313c7f15e",
+      "t": "探索想法並製作報告。一位使用者表示，自己「用了好幾個月」。"
+    },
+    "cmp:manus:fb[0].miss": {
+      "h": "afda06865f21",
+      "t": "價格較低。一位使用者表示「最後還是很貴」。"
+    },
+    "cmp:manus:fb[0].q[0].text": {
+      "h": "7a3a4301c4aa",
+      "t": "用了好幾個月來探索想法、製作報告"
+    },
+    "cmp:manus:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[0].q[1].text": {
+      "h": "d2e17031e4ae",
+      "t": "Manus 當然有個包裝層，還搭配某種 token 系統，但最後還是很貴"
+    },
+    "cmp:manus:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].love": {
+      "h": "04817b7a3843",
+      "t": "處理每天的小事，也能保有自己的記憶資料。一位使用者用它管理待辦清單和中文詞彙，並表示「現在每週大約只花 25¢」。\n\n另一位使用者把它放在一台舊 MacBook 上，每週產生摘要，並喜歡「用手機傳一則訊息，它大概就會做些有用的事」。"
+    },
+    "cmp:manus:fb[1].miss": {
+      "h": "763de9dd0200",
+      "t": "可靠度和自制力。一位放棄使用它和類似代理程式 Hermes 的使用者表示：「只要交給它真正的工作，它好像就會出問題」。\n\n另一位使用者談到第一次使用昂貴模型的一天時說：「我花了約 $500」。"
+    },
+    "cmp:manus:fb[1].q[0].text": {
+      "h": "4107fe4e7e36",
+      "t": "現在每週大約只花 25¢"
+    },
+    "cmp:manus:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].q[1].text": {
+      "h": "decfa811fd28",
+      "t": "用手機傳一則訊息，它大概就會做些有用的事"
+    },
+    "cmp:manus:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].q[2].text": {
+      "h": "2e3462a3fd6c",
+      "t": "只要交給它真正的工作，它好像就會出問題"
+    },
+    "cmp:manus:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:fb[1].q[3].text": {
+      "h": "29eb125bf29a",
+      "t": "我花了約 ~$500"
+    },
+    "cmp:manus:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:manus:qa[0][0]": {
+      "h": "6971de0f5613",
+      "t": "OpenClaw 真的免費嗎？"
+    },
+    "cmp:manus:qa[0][1]": {
+      "h": "02bd1e07dd14",
+      "t": "應用程式免費。使用託管模型可能會依用量收費。在自己的電腦上執行模型，就不會有這筆費用。"
+    },
+    "cmp:manus:qa[0][2]": {
+      "h": "94c548706ca2",
+      "t": "OpenClaw 的說明文件"
+    },
+    "cmp:manus:qa[1][0]": {
+      "h": "b347f550498e",
+      "t": "把電子郵件交給 OpenClaw 安全嗎？"
+    },
+    "cmp:manus:qa[1][1]": {
+      "h": "534cab9beb0e",
+      "t": "請小心。網頁或訊息可能含有用來誘騙 AI 的指示。先使用不含重要資料的獨立帳戶，也不要讓它能付款。"
+    },
+    "cmp:manus:qa[1][2]": {
+      "h": "6acd1f1ad09b",
+      "t": "OpenClaw 安全性"
+    },
+    "cmp:manus:qa[2][0]": {
+      "h": "649012565e28",
+      "t": "讓 Hermes Agent 存取我的電腦安全嗎？"
+    },
+    "cmp:manus:qa[2][1]": {
+      "h": "8af066532828",
+      "t": "Hermes Agent 可以執行指令和編輯檔案。網頁或訊息可能會誘使它做出您沒有要求的事。請保持開啟指令核准，並限制它只能存取工作所需的檔案。"
+    },
+    "cmp:manus:qa[2][2]": {
+      "h": "97141e35a878",
+      "t": "Hermes Agent 的安全性"
+    },
+    "cmp:manus:qa[3][0]": {
+      "h": "bce9cddd609c",
+      "t": "筆電進入睡眠時，OpenClaw 還能運作嗎？"
+    },
+    "cmp:manus:qa[3][1]": {
+      "h": "5f974c6bdee1",
+      "t": "這台筆電不行。請在持續開機的電腦或伺服器上執行。"
+    },
+    "cmp:manus:qa[3][2]": {
+      "h": "624a8a419ac1",
+      "t": "在另一台電腦上執行 OpenClaw"
+    },
+    "cmp:manus:qa[4][0]": {
+      "h": "3ef16a4d9442",
+      "t": "OpenClaw 會使用我自己的 Chrome 登入資料嗎？"
+    },
+    "cmp:manus:qa[4][1]": {
+      "h": "7867be307a3b",
+      "t": "只有在您選擇使用時才會。預設會使用獨立的瀏覽器。如果您透過擴充功能連接自己的 Chrome，它就不會每次都詢問。"
+    },
+    "cmp:manus:qa[4][2]": {
+      "h": "fb15251283c6",
+      "t": "OpenClaw 瀏覽器設定檔"
+    },
+    "cmp:manus:qa[5][0]": {
+      "h": "e5f2fdf49a1e",
+      "t": "Manus 仍由 Meta 持有嗎？"
+    },
+    "cmp:manus:qa[5][1]": {
+      "h": "6a44a605a4a9",
+      "t": "不會。Manus 在 2026 年 9 月 1 日確認已再次成為獨立公司。"
+    },
+    "cmp:manus:qa[5][2]": {
+      "h": "3d9552bea55a",
+      "t": "Manus 的公告"
+    },
+    "cmp:manus:qa[6][0]": {
+      "h": "2803c98d3f6e",
+      "t": "可以把您的工作成果帶過來嗎？"
+    },
+    "cmp:manus:qa[6][1]": {
+      "h": "d7501a17ef0c",
+      "t": "已完成的檔案可以。請從 Manus 下載報告、簡報和來源筆記，並放進新助理使用的資料夾。**技能最容易搬移**，因為 Manus、OpenClaw 和 Hermes Agent 都採用相同的開放技能格式；不過，依賴 Manus 工具的技能需要修改。排程、已連接的帳戶和過去的工作都得重新設定。"
+    },
+    "cmp:manus:qa[6][2]": {
+      "h": "ca79eeab946e",
+      "t": "OpenClaw 中的技能"
+    },
+    "gr:alternatives/manus:Manus:Compatibility.s": {
+      "h": "81cd52d8fc8c",
+      "t": "我們尚未測試過去的工作、指示和設定能否順利移轉到這些助理。"
+    },
+    "gr:alternatives/manus:Manus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/manus:Manus:Development.s": {
+      "h": "76616b6aff40",
+      "t": "9to5Mac 報導了 3 月的桌面版推出消息，而 Homebrew 列出了 5 月至 11 月的更新。我們無法核實其餘四個月的情況。"
+    },
+    "gr:alternatives/manus:Manus:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:alternatives/manus:Manus:Performance.s": {
+      "h": "0c259b1045f5",
+      "t": "Manus 在雲端執行，而 OpenClaw 則在您選擇的電腦上執行，並使用您提供的模型，因此測得的時間反映的是電腦和模型，而非應用程式本身。"
+    },
+    "gr:alternatives/manus:Manus:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:alternatives/manus:OpenClaw:Compatibility.s": {
+      "h": "47af779912ed",
+      "t": "OpenClaw 只能透過正在執行的 gateway，從另一個 OpenClaw 設定匯入過去的工作階段，因此這次我們無法測試將食譜聊天記錄移入其中。"
+    },
+    "gr:alternatives/manus:OpenClaw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/manus:OpenClaw:Performance.s": {
+      "h": "0c259b1045f5",
+      "t": "Manus 在雲端執行，而 OpenClaw 則在您選擇的電腦上執行，並使用您提供的模型，因此測得的時間反映的是電腦和模型，而非應用程式本身。"
+    },
+    "gr:alternatives/manus:OpenClaw:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
+      "h": "1af6adff0803",
+      "t": "Hermes Agent 只能從 Claude Code 或 Codex 匯入過去的工作階段，因此我們無法測試將食譜聊天記錄移入其中。"
+    },
+    "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/manus:Hermes Agent:Performance.s": {
+      "h": "b99d0ea80cb5",
+      "t": "Manus 和 Hermes Agent 每次處理工作時可能會採取不同步驟，所需時間也取決於使用的 AI 模型。"
+    },
+    "gr:alternatives/manus:Hermes Agent:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    }
+  }
+}

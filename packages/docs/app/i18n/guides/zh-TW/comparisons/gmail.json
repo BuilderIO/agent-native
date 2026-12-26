@@ -5,8 +5,8 @@
       "t": "Gmail 把促銷與社群更新分進不同分頁。**電腦上的免費應用程式還是瀏覽器裡較安靜的收件匣，哪個更合你？**"
     },
     "alt:gmail:overview": {
-      "h": "f8bc3c964f5e",
-      "t": "Thunderbird 是免費桌面應用程式，連到你的 Gmail 帳戶，能離線工作並把幾個帳戶合在一起。Agent-Native Mail 是較輕的網頁選項，仍在 alpha 階段。若你依賴 Gmail 的手機應用程式，離開的理由較少。"
+      "h": "ae0f644a424d",
+      "t": "Thunderbird 是一款免費的桌面應用程式，可連結您的 Gmail 帳戶、離線使用，並整合多個帳戶。Agent-Native Mail 是較輕量的網頁版選擇，目前仍處於 alpha 階段。\n\n如果您常用 Gmail 手機應用程式，就比較沒有理由換用其他服務。"
     },
     "alt:gmail:orig.intro": {
       "h": "93ef853db50b",
@@ -89,8 +89,8 @@
       "t": "Thunderbird 的篩選規則視窗，設定把訂單相關訊息移到資料夾並標籤"
     },
     "alt:gmail:app:thunderbird.rev.intro": {
-      "h": "cab9e3f93d57",
-      "t": "Thunderbird 能在 Windows、Mac 和 Linux 執行。你保留 Gmail 地址：它連到你的 Gmail 帳戶並讀你的 Gmail 標籤。它自己的標籤、篩選器與儲存的搜尋資料夾，是你分類郵件的方式。"
+      "h": "9073e51b7560",
+      "t": "Thunderbird 可在 Windows、Mac 和 Linux 上執行。您可以繼續使用 Gmail 地址：它會連結您的 Gmail 帳戶並讀取 Gmail 標籤。\n\n您可以用 Thunderbird 自己的標籤、篩選器和已儲存的搜尋資料夾整理郵件。"
     },
     "alt:gmail:app:thunderbird.rev.good[0]": {
       "h": "3b320dab987d",
@@ -173,8 +173,8 @@
       "t": "用我們的「未回答的問題」模組顯示。"
     },
     "alt:gmail:app:mail.rev.intro": {
-      "h": "a7df3ef1a82c",
-      "t": "本頁涵蓋較新的 Agent-Native Mail 網頁應用程式。它和較舊的開源版分開。"
+      "h": "d0629f5a6629",
+      "t": "這裡介紹的是 Agent-Native Mail 較新的網頁應用程式，**與較早的開源版本分開**。"
     },
     "alt:gmail:app:mail.rev.good[0]": {
       "h": "3b267525af68",
@@ -197,8 +197,8 @@
       "t": "使用 Agent-Native Mail 會釋放我的 Gmail 儲存嗎？"
     },
     "alt:gmail:app:mail.rev.qa[0].a": {
-      "h": "5cffb2987a5b",
-      "t": "不會。你的郵件留在 Gmail，所以仍計入你的 Google 儲存。免費個人帳戶最多含 15 GB，Gmail、雲端硬碟與相簿共用。想拿回空間，刪大訊息或雲端硬碟與相簿的檔案，再清空垃圾桶。"
+      "h": "c3c05baf4c68",
+      "t": "不會。您的郵件仍保存在 Gmail，並計入 Google 儲存空間上限（免費 15 GB，與 Drive 和 Photos 共用），因此您可以刪除大型郵件或 Drive 和 Photos 中的檔案，然後清空垃圾桶。"
     },
     "alt:gmail:app:mail.rev.qa[0].sources[0]": {
       "h": "8eef8af50958",
@@ -209,8 +209,8 @@
       "t": "之後我能切掉它對我 Gmail 的存取嗎？"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "cfa6f02fc107",
-      "t": "可以。開啟你的 Google 帳戶，在連接應用程式清單裡找到它並選「移除存取」。那會停止它讀你的郵件。不會刪它已存的任何東西，那也一起要求。隱私權政策有說明如何做。"
+      "h": "d6aab5ce2ed0",
+      "t": "可以。開啟您的 Google 帳戶，在已連結的應用程式中找到它並移除存取權，即可阻止它讀取您的郵件；您也可以依照隱私權政策所述，要求刪除已儲存的資料。"
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -228,105 +228,69 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 圖片：用我們的「優先收件匣」與「未回答的問題」模組顯示。"
     },
-    "orig:gmail:plans": {
-      "h": "d1ad841e7c71",
-      "t": "Gmail 免費，含 15 GB 儲存，與 Google 雲端硬碟與 Google 相簿共用。100 GB 每月 $1.99。工作用 Google Workspace 每人每月起 $7，按年繳費。美國價格，查於 2026 年 12 月。"
-    },
-    "orig:gmail:guideLink": {
-      "h": "88db2fcfc664",
-      "t": "看免費 Gmail 替代品"
-    },
-    "orig:gmail:slides[0].alt": {
-      "h": "948dadb090a2",
-      "t": "Google 畫的 Gmail 撰寫視窗示意圖，正在寫一封訊息"
-    },
-    "orig:gmail:ch[0].fit": {
-      "h": "edc5b7b278c2",
-      "t": "適合在新地址開新信箱"
-    },
-    "orig:gmail:ch[0].cmp": {
-      "h": "5fb15128907e",
-      "t": "若你想繼續用 Gmail 地址，Thunderbird 與 Agent-Native Mail 會開啟你既有的收件匣。"
-    },
-    "orig:gmail:ch[0].free": {
-      "h": "16bea21c0e71",
-      "t": "免費方案有一個地址，每天允許 150 封訊息。儲存從 500 MB 起，完成郵件設定步驟後可成長到 1 GB。"
-    },
-    "orig:gmail:ch[0].chk": {
-      "h": "7c05274264fb",
-      "t": "2026 年 12 月"
-    },
-    "orig:gmail:ch[0].src": {
-      "h": "37961931c4a7",
-      "t": "Proton 的方案詳情"
-    },
-    "orig:gmail:ch[1].fit": {
-      "h": "66d8e1089bea",
-      "t": "適合不用廣告的付費郵件"
-    },
     "cmp:gmail:takeaway": {
-      "h": "07d66622c079",
-      "t": "**想要給 Gmail 帳戶的免費桌面應用程式，先試 Thunderbird。** 它能離線工作並把帳戶合在一起。**想要同一個收件匣的不同網頁檢視，試 Agent-Native Mail。** 若你依賴 Gmail 的手機應用程式，留在 Gmail。"
+      "h": "929eba3e34fa",
+      "t": "**如果您想找一款可搭配 Gmail 帳戶使用的免費桌面應用程式，請先試試 Thunderbird。**它可離線使用，也能整合多個帳戶。\n\n**如果您想用不同的網頁介面查看同一個收件匣，請試試 Agent-Native Mail。**如果您常用 Gmail 手機應用程式，則繼續使用 Gmail。"
     },
     "cmp:gmail:method": {
-      "h": "db842dba3f05",
-      "t": "我們移除了 Gmail 的開發評級，因為部落格貼文、行動更新與有限分批推送，沒有給出完整的網頁發布紀錄。\n\nGmail 的答案來自 Google 說明頁面。本頁涵蓋較新的 Agent-Native Mail 網頁應用程式。我們用了它在「應用程式與模組」裡的上架資訊與發布的模組圖片。我們無法確認的任何東西都標為不明，不明太多，功能還無法評級。Agent-Native Mail 是我們做的。\n\nThunderbird 的答案來自其公開程式碼與發布日期。畫面方面，我們在 Linux 用虛構郵件與事件開啟 Thunderbird 153.9，它長期發布版。我們沒有連接帳戶，也沒有測試它的功能。\n\n相容性這裡不適用。三個應用程式開啟同一個信箱，誰也沒有讓其他應用程式開啟的自己檔案格式。\n\nGemini 模型協助分類本頁使用者評論。它的開發者 Google 也做 Gmail。\n\nGmail 是 Google LLC 的商標。本指南沒有以任何方式獲得 Google 背書或與其有隸屬關係。"
+      "h": "03d9d08dcf4e",
+      "t": "我們移除了 Gmail 的「開發」評分，因為部落格文章、行動版更新和有限度推出的資訊，無法完整呈現網頁版的發布紀錄。\n\nGmail 相關資訊來自 Google 說明頁面。本頁介紹較新的 Agent-Native Mail 網頁應用程式。我們參考了它在「應用程式與模組」中的頁面，以及已發布的模組圖片。無法確認的資訊會標示為未知。Agent-Native Mail 由我們製作。\n\nThunderbird 相關資訊來自其公開程式碼和發布日期。為了取得圖片，我們在 Linux 上開啟 Thunderbird 153.9（長期支援版本），並使用虛構的郵件和活動。我們沒有連結帳戶或測試其功能。\n\n這裡不適用相容性。三款應用程式都會開啟同一個信箱，而且都沒有可供其他應用程式開啟的專屬檔案格式。\n\n本頁的使用者評論由 Gemini 模型協助整理。其開發者 Google 也開發了 Gmail。\n\nGmail 是 Google LLC 的商標。本指南與 Google 沒有任何合作或關聯，也未獲其認可。"
     },
     "cmp:gmail:row:accounts.note": {
-      "h": "d7fb0ad4e9c6",
-      "t": "Gmail 手機應用程式有「所有收件匣」檢視。在電腦上，你在帳戶之間切換。Agent-Native Mail 我們尚未確認這點。Thunderbird 的統一資料夾模式把帳戶合進一張清單。"
+      "h": "a4ba24ad75c3",
+      "t": "Gmail 手機應用程式有「所有收件匣」檢視。在電腦上，您需要在帳戶間切換。Agent-Native Mail 會將多個 Gmail 帳戶合併到同一個收件匣。Thunderbird 的「統一資料夾」模式則會將帳戶整合到同一份清單中。"
     },
     "cmp:gmail:row:search-mail.note": {
-      "h": "a5e7ee88590e",
-      "t": "Gmail 按寄件人、主旨與訊息內的字搜尋。Agent-Native Mail 我們尚未確認這點。Thunderbird 按寄件人、收件人、主旨或內文篩選開啟的資料夾，同樣的搜尋能跨所有資料夾繼續。"
+      "h": "a9bc1a2066ce",
+      "t": "Gmail 可依寄件者、主旨和郵件內文中的字詞搜尋。Agent-Native Mail 會用一次搜尋查詢搜尋所有已連結的收件匣。Thunderbird 可依寄件者、收件者、主旨或內文篩選目前開啟的資料夾，也可以將同一項搜尋擴展到所有資料夾。"
     },
     "cmp:gmail:row:attach-files.note": {
-      "h": "47564ce2f7cc",
-      "t": "在 Gmail 撰寫時附加檔案，你能下載收到的附件。Agent-Native Mail 我們尚未確認這點。Thunderbird 在你寫時附加檔案。"
+      "h": "2789f56231f9",
+      "t": "在 Gmail 撰寫郵件時可以附加檔案，也可以下載收到的附件。Agent-Native Mail 可在撰寫郵件時附加檔案，也能下載收到的附件。Thunderbird 可在撰寫郵件時附加檔案。"
     },
     "cmp:gmail:row:reading-pane.note": {
       "h": "a1af5c45e812",
       "t": "在 Gmail，在收件匣設定開啟閱讀窗格。在 Agent-Native Mail，有「分割閱讀窗格」模組。已發布圖片有顯示，但我們沒有試過。Thunderbird 把開啟的訊息秀在清單旁邊，有可移動的分隔線。"
     },
     "cmp:gmail:row:labels.note": {
-      "h": "f13f8468c34d",
-      "t": "Agent-Native Mail 我們尚未確認這點。Thunderbird 讀你的 Gmail 標籤。它也有自己標籤，例如重要與工作。"
+      "h": "321d8fdb1761",
+      "t": "Agent-Native Mail 會保留您的 Gmail 標籤，並加入自己的標籤，每個標籤都有專屬分頁。Thunderbird 會讀取您的 Gmail 標籤，也有自己的標籤，例如「重要」和「工作」。"
     },
     "cmp:gmail:row:tabs.note": {
       "h": "e4a508df354e",
       "t": "Gmail 有促銷與社群等設定分頁。Agent-Native Mail 有「加入分割」按鈕讓你自做。Thunderbird 沒有自動促銷分頁。它儲存的搜尋資料夾與標籤會把郵件拆進你設定的群組。"
     },
     "cmp:gmail:row:rules.note": {
-      "h": "72081ed2aa96",
-      "t": "Gmail 用篩選器。Agent-Native Mail 我們尚未確認這點。Thunderbird 的訊息篩選器能在新郵件抵達時執行。"
+      "h": "e60a016b3c93",
+      "t": "Gmail 使用篩選器。Agent-Native Mail 可根據您用日常文字描述的規則整理郵件，包括加上標籤和封存。Thunderbird 的郵件篩選器可在收到新郵件時執行。"
     },
     "cmp:gmail:row:snooze.note": {
-      "h": "2b485ca152f1",
-      "t": "Agent-Native Mail 我們尚未確認這點。我們沒有在 Thunderbird 找到訊息的稍後處理。你能將它封存或留作未讀。"
+      "h": "2c85a5726382",
+      "t": "Agent-Native Mail 可將郵件延後處理，直到您指定的時間。我們沒有找到 Thunderbird 的郵件延後處理功能。您可以封存郵件，或將它標記為未讀。"
     },
     "cmp:gmail:row:send-later.note": {
-      "h": "5a513ef2bb0d",
-      "t": "Agent-Native Mail 我們尚未確認這點。Thunderbird 的「稍後傳送」會把訊息存起來稍後傳，不立刻傳。內建應用程式裡我們沒有找到選時間的選項。"
+      "h": "c18e7fd91c21",
+      "t": "Agent-Native Mail 可在您指定的時間稍後寄出郵件。Thunderbird 的「稍後寄出」會先儲存郵件，之後再寄出，而不是立即寄送。我們沒有在內建應用程式中找到指定寄送時間的選項。"
     },
     "cmp:gmail:row:offline.note": {
-      "h": "198ce0cbc262",
-      "t": "Gmail 在 Chrome 開啟後能離線工作。Agent-Native Mail 我們尚未確認這點。Thunderbird 能離線啟動，並在電腦上留郵件副本。"
+      "h": "d40a69b2594c",
+      "t": "在 Chrome 中啟用離線功能後，Gmail 就能離線使用。Agent-Native Mail 需要網路連線，我們沒有找到它的離線模式。Thunderbird 可以在離線狀態下啟動，並將郵件副本保存在電腦上。"
     },
     "cmp:gmail:row:summaries.note": {
-      "h": "335cda3843e2",
-      "t": "Gmail 在支援語言裡免費總結長對話，智慧功能開啟時。Agent-Native Mail 我們尚未確認這點。我們在 Thunderbird 沒有找到內建書面摘要。它的訊息摘要窗格只列出你選的訊息。"
+      "h": "25eccebb2be0",
+      "t": "開啟智慧功能後，Gmail 可用支援的語言免費摘要較長的對話。Agent-Native Mail 會在您提出要求時摘要對話。我們沒有在 Thunderbird 中找到內建的文字摘要功能。它的「郵件摘要」窗格只會列出您選取的郵件。"
     },
     "cmp:gmail:row:shortcuts.note": {
       "h": "09a707bb526c",
       "t": "許多 Gmail 快捷鍵在你在設定開啟前都是關閉的。我們的上架資訊表示你能用鍵盤瀏覽收件匣。Thunderbird 在應用程式選單列出鍵盤快捷鍵。"
     },
     "cmp:gmail:row:share.note": {
-      "h": "75ccc1a7870e",
-      "t": "Agent-Native Mail 我們尚未確認這點。Thunderbird 能複製訊息連結，但它會在郵件應用程式開啟，不會在網頁上。"
+      "h": "388363c948d7",
+      "t": "Agent-Native Mail 可以複製對話連結。Thunderbird 可以複製郵件連結，但該連結會在郵件應用程式中開啟，不會在網頁上開啟。"
     },
     "cmp:gmail:row:phone.note": {
-      "h": "f8a3278837e1",
-      "t": "Gmail 有自己的 Android 與 iPhone 應用程式。Agent-Native Mail 我們尚未確認這點。Thunderbird 有 Android 應用程式，但它的 iPhone 應用程式還在做。"
+      "h": "3c4752ff12fb",
+      "t": "Gmail 有 Android 和 iPhone 專用應用程式。Agent-Native Mail 沒有自己的手機應用程式。Thunderbird 有 Android 應用程式，但 iPhone 應用程式仍在開發中。"
     },
     "cmp:gmail:row:address.note": {
       "h": "eb7ff5be40bc",
@@ -449,8 +413,8 @@
       "t": "未測試"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
-      "h": "26a9fce3cdf2",
-      "t": "我們尚未核實評定 Agent-Native Mail 使用者回饋所需的 40 則第一手意見。"
+      "h": "66cf4d9d547e",
+      "t": "我們尚未確認評估 Agent-Native Mail 使用者回饋所需的 10 則第一手意見。"
     },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -480,14 +444,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/gmail:Thunderbird:Compatibility.s": {
-      "h": "c5858f312fc8",
-      "t": "三者開啟同一個信箱。規則、簽名與設定搬過去有多好，我們沒有測試。"
-    },
-    "gr:alternatives/gmail:Thunderbird:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:alternatives/gmail:Thunderbird:Performance.s": {
       "h": "5e22f8c4f504",
       "t": "我們沒有測試 Thunderbird 的時間，因為我們沒有在所有應用程式都有相同郵件的測試信箱。"
@@ -497,8 +453,8 @@
       "t": "未測試"
     },
     "gr:alternatives/gmail:Thunderbird:User feedback.s": {
-      "h": "73700a6d5bf0",
-      "t": "我們尚未核實評定 Thunderbird 使用者回饋所需的 40 則第一手意見。"
+      "h": "91f8ff25b070",
+      "t": "我們尚未確認評估 Thunderbird 使用者回饋所需的 10 則第一手意見。"
     },
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",

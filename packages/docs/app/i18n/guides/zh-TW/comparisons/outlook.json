@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "9d9d2b9ec529",
-      "t": "Thunderbird 是可一次處理多個帳戶的免費郵件與行事曆應用程式。MailCraft 找回了經典 Outlook 的資料夾、閱讀窗格與功能區。**Thunderbird 或 MailCraft 能處理你的工作郵件和舊 Outlook 封存檔嗎？**"
+      "h": "ce9e6520a445",
+      "t": "Thunderbird 是一款免費的郵件與行事曆應用程式，可同時管理多個帳戶。MailCraft 則帶回傳統 Outlook 的資料夾、閱讀窗格和功能區。\n\n**Thunderbird 或 MailCraft 能處理您的工作郵件和舊版 Outlook 封存檔嗎？**"
     },
     "alt:outlook:overview": {
-      "h": "fee425006ff0",
-      "t": "Thunderbird 和 MailCraft 都把郵件與行事曆放在一起，而且不用按月付費，但它們從相反的兩端出發。Thunderbird 可以把 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在一個清單裡，也可以顯示 Google 行事曆。MailCraft 重現了經典 Outlook 版面，而且製作者表示桌面應用程式可以匯入舊的 .pst 封存檔。"
+      "h": "2dbf0662e33c",
+      "t": "Thunderbird 和 MailCraft 都能在同一個應用程式中管理郵件與行事曆，且不必按月付費，但兩者的出發點截然不同。Thunderbird 可將 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在同一個清單中，也能顯示 Google 行事曆。\n\nMailCraft 重現了傳統 Outlook 的版面，其開發者表示，桌面應用程式可匯入舊的 .pst 封存檔。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -84,17 +84,9 @@
       "h": "1e0045b3a19c",
       "t": "Thunderbird 左側是資料夾，中間是訂單清單，右側開啟了一筆訂單"
     },
-    "alt:outlook:app:thunderbird.slides[0].caption": {
-      "h": "d2df74dd51b4",
-      "t": "圖中的工作室及其郵件都是虛構的。"
-    },
     "alt:outlook:app:thunderbird.slides[1].alt": {
       "h": "b7021eff9ee4",
       "t": "Thunderbird 行事曆中的一個工作週，三個行事曆的活動以三種顏色呈現"
-    },
-    "alt:outlook:app:thunderbird.slides[1].caption": {
-      "h": "74be8d4236d2",
-      "t": "這些活動都是虛構的。"
     },
     "alt:outlook:app:thunderbird.slides[2].alt": {
       "h": "6a76a8f6b778",
@@ -153,32 +145,40 @@
       "t": "Thunderbird 的 Microsoft 365 帳戶設定"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "ea070b7d15be",
-      "t": "MailCraft 是適用於 Windows、Mac 和 Linux 的免費開源郵件與行事曆應用程式。你可以在「應用程式與模組」裡探索它的經典 Outlook 版面。若要連接自己的信箱，請從 MailCraft 下載桌面應用程式。"
+      "h": "c8276d2c6df9",
+      "t": "MailCraft 是一款免費的開源郵件與行事曆應用程式。您可以在各應用程式與模組中體驗它的傳統 Outlook 版面。\n\n若要連接自己的信箱，請從 MailCraft 下載桌面應用程式。"
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
       "t": "MailCraft 的範例收件匣，上方是功能區，左側是資料夾，右側開啟了一封郵件"
-    },
-    "alt:outlook:app:mailcraft.slides[0].caption": {
-      "h": "ba562788d57b",
-      "t": "這是 MailCraft 的範例收件匣。"
     },
     "alt:outlook:app:mailcraft.slides[1].alt": {
       "h": "13aea84086d6",
       "t": "MailCraft 的匯入視窗，選項是舊 Outlook 檔案內容要去哪裡"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "412979088103",
-      "t": "MailCraft 的製作者展示範例 .pst 檔案的匯入選項。若要匯入自己的檔案，請使用桌面應用程式。"
+      "h": "6df3371c41eb",
+      "t": "若要匯入自己的 .pst 檔案，請使用桌面應用程式。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
       "t": "MailCraft 行事曆中一週虛構的會議"
     },
-    "alt:outlook:app:mailcraft.slides[2].caption": {
-      "h": "834fb06c2f06",
-      "t": "這是 MailCraft 的範例行事曆。"
+    "alt:outlook:app:mailcraft.slides[3].alt": {
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 內建的示範收件匣捲動畫面。錄影經過加速，並顯示游標。"
+    },
+    "alt:outlook:app:mailcraft.slides[3].caption": {
+      "h": "6af48e7875d6",
+      "t": "這是內建的示範收件匣，不是真實信箱。"
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 內建的示範收件匣捲動畫面。錄影經過加速，並顯示游標。"
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "這是內建的示範收件匣，不是真實信箱。"
     },
     "alt:outlook:app:mailcraft.rev.intro": {
       "h": "a3dabaa9a1cf",
@@ -189,8 +189,8 @@
       "t": "**桌面應用程式可以開啟舊的 Outlook 封存檔。**MailCraft 表示，它可以從 .pst 檔案匯入郵件、聯絡人、行事曆項目和任務。"
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
-      "h": "ee0951ad045a",
-      "t": "**你可以在桌面應用程式中規劃會議。**使用 Microsoft 365 工作帳戶時，MailCraft 表示你可以寄送並回覆邀請、查看同事何時有空，並新增 Teams 連結。"
+      "h": "f5efc8799459",
+      "t": "**您可以在桌面應用程式中安排會議。** MailCraft 表示，使用 Microsoft 365 工作帳戶時，您可以傳送和回覆邀請、查看同事何時有空，並附上 Teams 連結。"
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
@@ -201,8 +201,8 @@
       "t": "**你的公司可能不讓它進來。**有一人的工作帳戶拒絕了它，因為雇主不允許外部應用程式。請先問 IT 團隊。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "86f168547baa",
-      "t": "**請確認寄送和接收都正常。**MailCraft 的製作者警告，在某些 Outlook.com 帳戶上，寄出郵件可能會卡在寄件匣裡。切換前，請從桌面應用程式寄一封測試郵件給自己。"
+      "h": "6626c434ee7f",
+      "t": "**請確認您既能寄信，也能收信。** MailCraft 的開發者提醒，某些 Outlook.com 帳戶的寄出郵件可能會卡在寄件匣，因此切換前請先用桌面應用程式寄一封測試郵件給自己。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -245,8 +245,8 @@
       "t": "MailCraft 是舊 Outlook 封存檔的好歸宿嗎？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "5a1e21ef2b91",
-      "t": "**可能適合，但請把它當成單向搬移。**MailCraft 的製作者表示桌面應用程式可以匯入 .pst 檔案，雖然我們還沒有試過。匯入的是獨立副本，所以 Outlook 之後的變更不會帶過去，而且 MailCraft 無法把你的郵件再存成 .pst。請保留原檔。"
+      "h": "3059b7123f8d",
+      "t": "**或許可以，但請把它當成單向移轉。** MailCraft 的開發者表示，桌面應用程式可匯入 .pst 檔案（我們尚未試用），並將內容另存為一份副本：之後 Outlook 的變更不會同步過來，而且 MailCraft 無法再匯出為 .pst，因此請保留原始檔案。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -257,8 +257,8 @@
       "t": "MailCraft 在離開辦公桌時能用得如何？"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].a": {
-      "h": "97cf6e1d5de6",
-      "t": "**不如 Outlook。**有一個 Android 應用程式，而且只接受 Microsoft 帳戶，iPhone 則什麼都沒有，你只能用內建的郵件應用程式。在電腦上，會議提醒只會在 MailCraft 執行時出現，不過有個設定可以在你關閉視窗後讓它在背景繼續執行。如果你不能錯過會議，請保留手機的行事曆提醒。"
+      "h": "62b1c239351c",
+      "t": "**提醒功能不如 Outlook 完整。** MailCraft 有一款僅支援 Microsoft 帳戶的 Android 應用程式，但沒有 iPhone 版，您得改用內建的 Mail 應用程式；在電腦上，只有 MailCraft 執行時才會顯示會議提醒（有一項設定可讓它在背景持續執行），因此若不能錯過會議，請盡可能保留手機行事曆提醒。"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
       "h": "176d1e0b20f8",
@@ -285,8 +285,8 @@
       "t": "MailCraft 的文件"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a608a7a8a57b",
-      "t": "副本確認無誤前，請保留原始 .pst，並在依賴工作帳戶之前先測試寄送。"
+      "h": "54ed1e2fad78",
+      "t": "請保留原始 .pst，直到確認副本無誤，並且**在依賴工作帳戶之前先測試寄信**。"
     },
     "alt:outlook:compat.table.caption": {
       "h": "3d56ce53e34a",
@@ -329,40 +329,16 @@
       "t": "匯入的 .pst 是獨立副本，所以之後的變更不會帶過去。快速步驟沒有對應功能。"
     },
     "alt:outlook:cred[0].text": {
-      "h": "efcc2c0ea579",
-      "t": "Thunderbird 圖說：圖中的工作室及其郵件都是虛構的，活動也是虛構的。"
-    },
-    "alt:outlook:cred[1].text": {
-      "h": "97bd2c8e9909",
-      "t": "MailCraft 圖說：MailCraft 的範例收件匣與範例行事曆。MailCraft 的製作者展示範例 .pst 檔案的匯入選項；若要匯入自己的檔案，請使用桌面應用程式。"
-    },
-    "orig:outlook:plans": {
-      "h": "82727664e8c6",
-      "t": "Mac 版 Outlook 個人使用免費。Microsoft 提供付費的無廣告電子郵件服務。Microsoft 365 Personal 包含 Word 和 Excel，在美國每月 $9.99 或每年 $99.99。價格於 2026 年 12 月查核。"
-    },
-    "orig:outlook:guideLink": {
-      "h": "e4093939fba2",
-      "t": "查看免費的 Outlook 替代方案"
-    },
-    "orig:outlook:slides[0].alt": {
-      "h": "430be78d7f48",
-      "t": "Microsoft Outlook 的郵件清單設定，選取了「專注」和「其他」"
-    },
-    "orig:outlook:ch[0].fit": {
-      "h": "943d52a602bf",
-      "t": "適合郵件與行事曆都有自家手機應用程式的方案"
-    },
-    "orig:outlook:ch[1].fit": {
-      "h": "1c1c61bbc167",
-      "t": "適合把小公司的郵件搬離 Microsoft 的方案"
+      "h": "4b34b9f76eec",
+      "t": "MailCraft 圖片：匯入 .pst 檔案需要使用桌面應用程式。"
     },
     "cmp:outlook:takeaway": {
-      "h": "077ad18fd1cf",
-      "t": "**如果你想要多帳戶的免費郵件與行事曆應用程式，請先試 Thunderbird。如果你想念經典 Outlook 或需要開啟舊的 .pst 檔案，請試 MailCraft 桌面應用程式，並在期間保留 Outlook。**如果雇主不批准其他郵件應用程式，請留在 Outlook。"
+      "h": "5d5b1b66ebed",
+      "t": "如果您想找一款能管理多個帳戶的免費郵件與行事曆應用程式，**請先試試 Thunderbird**。\n\n如果您懷念傳統 Outlook，或需要開啟舊的 .pst 檔案，**請試試 MailCraft 桌面應用程式**，並在試用期間保留 Outlook。\n\n如果雇主不批准使用其他郵件應用程式，請繼續使用 Outlook。"
     },
     "cmp:outlook:method": {
-      "h": "f048d2479d6d",
-      "t": "我們把 Microsoft 的說明頁面與 MailCraft 的文件、發布說明和已知缺漏清單做了比較。我們移除了 Outlook 的功能評級，因為無法確認足夠的功能，無法給出公平的評級。在 Agent-Native 版本 0.17.1 中，我們選擇了 .pst 匯入指令。MailCraft 表示瀏覽器無法匯入該檔案。我們沒有選擇檔案，也沒有連接帳戶。登入、寄郵件和安排會議方面，我們依賴文件與使用者報告。Thunderbird 的答案來自其製作者在目前穩定版中的程式碼。圖片方面，我們在 Linux 上以虛構郵件和活動開啟了長期支援版 Thunderbird 153.9。我們沒有連接帳戶，也沒有測試其功能。由於無法在 Outlook 中確認搜尋郵件與附加檔案，我們將這兩項排除在功能表之外。"
+      "h": "72fa60aad3ba",
+      "t": "我們比對了 Microsoft 的說明頁面，以及 MailCraft 的文件、版本說明和已知問題清單。針對 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單指令和帳戶選項。我們沒有連接信箱、寄送郵件或預約會議室。在 Agent-Native 版本 0.17.1 中，我們選擇了 .pst 匯入指令。MailCraft 表示瀏覽器無法匯入該檔案。我們沒有選取檔案或連接帳戶。登入、寄信和安排會議的資訊來自文件與使用者回報。Thunderbird 的資訊則來自開發者提供的目前穩定版本程式碼。為了製作圖片，我們在 Linux 上開啟 Thunderbird 153.9，也就是長期支援版本，並使用虛構的郵件和活動。我們沒有連接帳戶或測試其功能。這項比較不涵蓋郵件搜尋或附加檔案。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -381,36 +357,36 @@
       "t": "在 MailCraft 中，如果 Microsoft 帳戶的規則能在其伺服器上執行，規則就會留在 Microsoft 伺服器上；其他規則則在你的電腦上執行，所以要讓應用程式保持開啟。Thunderbird 的訊息篩選器可以在新郵件抵達時執行。"
     },
     "cmp:outlook:row:snooze.note": {
-      "h": "21175864d721",
-      "t": "MailCraft 還沒有延後處理郵件的按鈕，不過你可以在郵件上設定提醒。我們在 Thunderbird 沒有找到延後處理郵件的功能；你可以封存它，或保留為未讀。"
+      "h": "7054bfec02b8",
+      "t": "在 Mac 上，Outlook 可讓您選擇時間，將郵件移回收件匣。MailCraft 目前沒有延後處理按鈕，但您可以為郵件設定提醒。我們在 Thunderbird 中找不到郵件延後處理功能。您可以將郵件封存，或保留為未讀。"
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "8615cff5d07a",
-      "t": "MailCraft 會把郵件留在你的電腦上，直到到期。如果屆時應用程式關著，郵件會在你下次開啟 MailCraft 時延遲寄出。Thunderbird 的「稍後寄送」會把訊息存起來稍後再寄，而不是現在就寄。我們在內建應用程式中沒有找到可指定寄送時間的選項。"
+      "h": "85ea2e968b11",
+      "t": "Outlook for Mac 將這項功能稱為 Schedule Send。MailCraft 會將郵件留在電腦上，直到預定寄送時間。如果屆時應用程式沒有開啟，郵件會等到您下次開啟 MailCraft 時才寄出。Thunderbird 的 Send Later 會將郵件存起來稍後寄送，而不是立即寄出。我們在內建應用程式中找不到指定寄送時間的選項。"
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
       "t": "MailCraft 支援 Gmail、Yahoo 和其他使用 IMAP（郵件應用程式常用的標準）的郵件服務。你在那裡寫的草稿只會留在那台電腦上，所以在手機上找不到。Thunderbird 也支援 Gmail 和其他使用 IMAP 的郵件。"
     },
     "cmp:outlook:row:google-calendar.note": {
-      "h": "7d7bec66159e",
-      "t": "MailCraft 只能從網頁連結顯示一項，所以無法在那裡修改。Thunderbird 可以顯示並修改你的 Google 活動，不需要附加元件。活動會留在 Google Calendar 裡。"
+      "h": "ade9a0f62e4c",
+      "t": "Outlook for Mac 可同步 Google 行事曆。在 Windows 上，Google 的同步工具需要 Workspace 帳戶。MailCraft 只能透過網頁連結顯示 Google 行事曆，因此您無法在其中修改。Thunderbird 不需安裝附加元件，就能顯示和修改 Google 活動。活動仍會保留在 Google Calendar。"
     },
     "cmp:outlook:row:shared.note": {
-      "h": "059ea482c80a",
-      "t": "在 MailCraft 中，你需要工作或學校帳戶才能使用此功能。它支援 Microsoft 365，還不支援 Exchange 伺服器。Thunderbird 可以顯示你的郵件伺服器授權你存取的共用資料夾。是否包含共用信箱，則取決於伺服器。"
+      "h": "4d4bced7ed9e",
+      "t": "只要有權限，您就能在 Outlook for Mac 中開啟共用信箱。在 MailCraft 中，您需要工作或學校帳戶才能使用此功能。目前支援 Microsoft 365，還不支援 Exchange 伺服器。Thunderbird 可顯示郵件伺服器授權您存取的共用資料夾。是否包含共用信箱則取決於伺服器。"
     },
     "cmp:outlook:row:rooms.note": {
-      "h": "d8dcd3e5b523",
-      "t": "MailCraft 可以顯示人們何時有空，但不能顯示會議室。在 Thunderbird 中，你可以把會議室加為訪客，但沒有可瀏覽和預訂的會議室清單。"
+      "h": "16bb2cc8ee28",
+      "t": "Outlook 的 Room Finder 會使用您組織的會議室清單。MailCraft 可以顯示哪些人有空，但不會顯示會議室。在 Thunderbird 中，您可以將會議室加為來賓，但沒有可瀏覽並預訂會議室的清單。"
     },
     "cmp:outlook:row:encrypted.note": {
-      "h": "ef25ab4a771e",
-      "t": "MailCraft 的桌面應用程式可以簽署和加密郵件，但還無法開啟或儲存加密郵件所附的檔案。Thunderbird 可以簽署和加密郵件；你必須先安裝自備的金鑰或憑證。"
+      "h": "4f7d24d4c88d",
+      "t": "Outlook for Mac 可透過憑證支援 S/MIME。MailCraft 桌面應用程式可簽署和加密郵件，但目前還不能開啟或儲存加密郵件中的附件。Thunderbird 可簽署和加密郵件，但您必須先設定自己的金鑰或憑證。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "52ee6bbd1fef",
-      "t": "MailCraft 的桌面應用程式可以匯入檔案，但無法儲存檔案。Agent-Native 版本無法匯入。Thunderbird 只能在同一台 Windows 電腦上透過 Outlook 本身匯入。單靠 .pst 檔案還不夠。"
+      "h": "105adee04cda",
+      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔的指令。MailCraft 桌面應用程式可以匯入檔案，但無法儲存 .pst 檔案。Agent-Native 版本無法匯入。Thunderbird 必須透過 Outlook，在同一台 Windows 電腦上匯入。只有 .pst 檔案本身還不夠。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "86cff8cd373b",
@@ -425,8 +401,8 @@
       "t": "MailCraft 有適用於 Microsoft 帳戶的 Android 應用程式；iPhone 則什麼都沒有。Thunderbird 有 Android 應用程式，但它的 iPhone 應用程式還在開發中。另外請在其他應用程式裡保留手機提醒設定。"
     },
     "cmp:outlook:row:linux.note": {
-      "h": "20dd248c4499",
-      "t": "MailCraft 有自己的 Linux 應用程式。Thunderbird 也有，Windows 和 Mac 版亦然。"
+      "h": "688002d5e2b0",
+      "t": "在 Linux 上，請使用瀏覽器版 Outlook。非官方 Linux 應用程式只是包裝網頁版。MailCraft 有自己的 Linux 應用程式。Thunderbird 也有 Linux 版，Windows 和 Mac 版亦然。"
     },
     "cmp:outlook:fb[0].love": {
       "h": "9cf1cdc45f87",
@@ -465,8 +441,8 @@
       "t": "**Outlook 連不上時，它連得上。**有一天早上 Outlook 無法連線，但此人那時 MailCraft 正常運作。"
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "c14009155e05",
-      "t": "**在工作時登入。**有一人無法登入，因為職場在 Microsoft 365 中封鎖第三方應用程式。大多數報告來自 MailCraft 自己的問題追蹤系統，人們只會在東西壞掉時去那裡，所以這些報告顯示的是可能出什麼問題，而不是發生的頻率。"
+      "h": "db02b35b8f65",
+      "t": "**工作帳戶登入。** 有一位使用者因工作場所封鎖 Microsoft 365 中的第三方應用程式而無法登入。\n\n大多數回報來自 MailCraft 自家的問題追蹤系統，使用者通常會在遇到問題時前往回報，因此這些回報反映可能發生的問題，無法說明問題發生的頻率。"
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",
@@ -484,9 +460,81 @@
       "h": "bac57ac38f0c",
       "t": "GitHub, December 2026 (not included in the count)"
     },
+    "cmp:outlook:qa[0][0]": {
+      "h": "acba0bea31ee",
+      "t": "MailCraft 能搭配我的工作帳戶使用嗎？"
+    },
+    "cmp:outlook:qa[0][1]": {
+      "h": "08b4fff05488",
+      "t": "**或許可以，請使用桌面應用程式試試。** 在規劃其他事情之前，先在桌面應用程式登入看看。有些公司會封鎖未核准的郵件應用程式，必須由管理員允許使用 MailCraft。如果公司不允許，MailCraft 中沒有任何設定能繞過限制。"
+    },
+    "cmp:outlook:qa[0][2]": {
+      "h": "e0fe5948aef3",
+      "t": "MailCraft 帳戶設定"
+    },
+    "cmp:outlook:qa[1][0]": {
+      "h": "a6394bee67df",
+      "t": "我可以把舊的 Outlook 郵件帶到 MailCraft 嗎？"
+    },
+    "cmp:outlook:qa[1][1]": {
+      "h": "aa0126ba4c28",
+      "t": "**可以，請使用桌面應用程式。** MailCraft 的開發者表示，應用程式可匯入 .pst 檔案。我們尚未試用。"
+    },
+    "cmp:outlook:qa[1][2]": {
+      "h": "050e37712135",
+      "t": "MailCraft 可匯入的內容"
+    },
+    "cmp:outlook:qa[2][0]": {
+      "h": "63d0a051756a",
+      "t": "如果我不再使用 Outlook，Outlook 規則還會繼續整理郵件嗎？"
+    },
+    "cmp:outlook:qa[2][1]": {
+      "h": "730d53d7ff86",
+      "t": "**伺服器規則會繼續執行。** 傳統 Outlook for Windows 中標記為「僅在此電腦上」的規則需要透過該應用程式執行。停用 Outlook 前，請檢查所有會將郵件移至本機資料夾的規則。"
+    },
+    "cmp:outlook:qa[2][2]": {
+      "h": "385200905e9c",
+      "t": "Microsoft 的用戶端與伺服器規則指南"
+    },
+    "cmp:outlook:qa[3][0]": {
+      "h": "6e4218424472",
+      "t": "Agent-Native 版本的 MailCraft 能搭配我的電子郵件使用嗎？"
+    },
+    "cmp:outlook:qa[3][1]": {
+      "h": "2825e4b222b2",
+      "t": "**它會開啟範例郵件，也能讀取您儲存在這台電腦上的郵件。** 您可以匯入本機 .eml 或 .mbox 檔案，在這裡閱讀。它無法連接即時收件匣、寄送或接收郵件，也無法開啟 .pst 檔案；若要使用即時帳戶，請下載免費的 MailCraft 桌面應用程式。"
+    },
+    "cmp:outlook:qa[3][2]": {
+      "h": "b41f2610de6c",
+      "t": "下載 MailCraft"
+    },
+    "cmp:outlook:qa[4][0]": {
+      "h": "54c5834f98b2",
+      "t": "我可以用 Thunderbird 取代 Outlook 嗎？"
+    },
+    "cmp:outlook:qa[4][1]": {
+      "h": "fe049be25bc4",
+      "t": "**可以，用來收發郵件和同步行事曆。** 您可以在同一個應用程式中設定 Gmail、Outlook.com 和 Microsoft 365 工作帳戶。舊的 .pst 檔案仍需要在 Windows 上透過 Outlook 本身匯入。"
+    },
+    "cmp:outlook:qa[4][2]": {
+      "h": "4c12479b4fe9",
+      "t": "Thunderbird 的 Microsoft 365 帳戶設定"
+    },
+    "cmp:outlook:qa[5][0]": {
+      "h": "a86cbbc322da",
+      "t": "離開 Outlook 會刪除我的郵件嗎？"
+    },
+    "cmp:outlook:qa[5][1]": {
+      "h": "46c1f04f67eb",
+      "t": "**移除 Outlook 前，請先確認您能在 MailCraft 中看到郵件。** 請備份僅儲存在電腦上的內容。"
+    },
+    "cmp:outlook:qa[5][2]": {
+      "h": "e0fe5948aef3",
+      "t": "MailCraft 帳戶設定"
+    },
     "gr:alternatives/outlook:MailCraft:Compatibility.s": {
-      "h": "4ba75b1a043b",
-      "t": "我們尚未測試這一點，因為我們沒有 20 封由他人撰寫、且獲准使用的 Outlook 草稿。"
+      "h": "fe143b860de8",
+      "t": "我們尚未測試這項功能，因為我們沒有 10 封其他人撰寫、且獲准使用的 Outlook 草稿。"
     },
     "gr:alternatives/outlook:MailCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
@@ -501,42 +549,18 @@
       "t": "尚未測試"
     },
     "gr:alternatives/outlook:MailCraft:User feedback.s": {
-      "h": "8f8726437ae5",
-      "t": "我們核實的 MailCraft 電子郵件應用程式第一手意見不到 40 筆，所以尚未為使用者回饋評分。"
+      "h": "35611fa40088",
+      "t": "我們驗證的 MailCraft 郵件應用程式第一手使用意見少於 10 則，因此尚未評估使用者回饋。"
     },
     "gr:alternatives/outlook:MailCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告數量太少"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
-      "h": "4ba75b1a043b",
-      "t": "我們尚未測試這一點，因為我們沒有 20 封由他人撰寫、且獲准使用的 Outlook 草稿。"
+      "h": "fe143b860de8",
+      "t": "我們尚未測試這項功能，因為我們沒有 10 封其他人撰寫、且獲准使用的 Outlook 草稿。"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Development.s": {
-      "h": "8bd844fe7312",
-      "t": "我們無法核實 Outlook 完整一年有日期的發布紀錄。"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Features.s": {
-      "h": "d5db78109041",
-      "t": "有幾項功能無法確認，無法給出公平的評級。"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Overall.s": {
-      "h": "152a9311feee",
-      "t": "我們無法核實足夠的功能，或測試匯出的草稿是否仍可編輯，無法為 Outlook 給出整體評級。"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
@@ -548,25 +572,17 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:alternatives/outlook:Thunderbird:Compatibility.s": {
-      "h": "4ba75b1a043b",
-      "t": "我們尚未測試這一點，因為我們沒有 20 封由他人撰寫、且獲准使用的 Outlook 草稿。"
-    },
-    "gr:alternatives/outlook:Thunderbird:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
     "gr:alternatives/outlook:Thunderbird:Performance.s": {
-      "h": "18dc1f47e490",
-      "t": "我們沒有把 Thunderbird 與 Outlook 做計時比較，因為我們沒有專供測試的 Microsoft 信箱。"
+      "h": "89c75bc0a9a2",
+      "t": "我們尚未比較 Thunderbird 和 Outlook 的執行時間，因為我們沒有一個測試信箱，能讓兩個應用程式都使用相同郵件。"
     },
     "gr:alternatives/outlook:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
     "gr:alternatives/outlook:Thunderbird:User feedback.s": {
-      "h": "73700a6d5bf0",
-      "t": "我們尚未核實評定使用者回饋所需的 40 筆第一手意見。"
+      "h": "91f8ff25b070",
+      "t": "我們尚未驗證 Thunderbird 使用者回饋評分所需的 10 則第一手使用意見。"
     },
     "gr:alternatives/outlook:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",

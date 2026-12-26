@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "3a05a79e9fd3",
-      "t": "Typora 在你書寫時就把 Markdown 顯示成完成頁面。**MarkText** 或 **Zettlr** 能免費給你同樣的檢視嗎？編輯時，它們會不會不動你檔案的其餘部分？"
+      "h": "517eab8edd61",
+      "t": "Typora 會在您寫作時，將 Markdown 顯示成完成後的頁面。MarkText 或 Zettlr 能免費提供相同的檢視效果，並且**編輯時不會更動檔案的其他內容**嗎？"
     },
     "alt:typora:overview": {
-      "h": "460c116564c6",
-      "t": "**MarkText 保留了 Typora 的完成頁面檢視。**在 Linux 上，在 MarkText 中改一個標題，遺失了未觸碰表格中的文字。**Zettlr 保持文字完整**，還加上引用和章節工具。不過 Zettlr 中有些表格看起來仍像程式碼。"
+      "h": "bf756f41941d",
+      "t": "MarkText 保留了 Typora 的完成頁面檢視效果。在 Linux 上，於 MarkText 修改標題時，未經編輯的表格文字也不見了。\n\nZettlr 保留了文字完整，並提供引用和章節工具。不過，有些表格在 Zettlr 中仍像程式碼。"
     },
     "alt:typora:orig.intro": {
       "h": "7ad6c9caae52",
@@ -121,8 +121,8 @@
       "t": "深色主題的 MarkText，旁邊有檔案和章節標題，中央是關於潮汐的草稿"
     },
     "alt:typora:app:marktext.rev.intro": {
-      "h": "dfa627009bc2",
-      "t": "**MarkText 免費的程度最接近 Typora 的即時格式化頁面，但 Linux 上的存檔錯誤和可能的 Mac 啟動阻擋，表示請先在副本上工作。**"
+      "h": "a634b4afdcaf",
+      "t": "**MarkText 最接近 Typora 的即時排版頁面，而且免費**，但 Linux 上有表格儲存問題，Mac 上也可能會被阻擋啟動，因此請先使用副本。"
     },
     "alt:typora:app:marktext.rev.good[0]": {
       "h": "500f15d1384b",
@@ -137,12 +137,12 @@
       "t": "**它免費，沒有需要解鎖的東西。**沒有試用版或權證要在電腦之間搬移，任何人都能讀寫它的程式碼。"
     },
     "alt:typora:app:marktext.rev.bad[0]": {
-      "h": "084f4fa51b1a",
-      "t": "**它可能無警告地遺失表格文字。**在 Linux 上，MarkText 0.24.0 隱藏了比標題寬的表格列中額外的儲存格。在格式化頁面上儲存標題修改，會永久抹去它們；復原也不能找回。請先在副本上工作。在原始碼檢視中編輯（Linux 上按 Ctrl+E）保住了文字。"
+      "h": "d4072a2f4c0e",
+      "t": "**表格文字可能會在沒有提醒的情況下遺失。**標題變更後儲存，可能會永久刪除欄數多於標題的資料列中多出的儲存格，而且復原也無法找回，因此請先使用副本；先在原始碼檢視模式（Ctrl+E）編輯則能保留文字。"
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "bd0d638da922",
-      "t": "**發布網頁前先檢查。**匯出的頁面可能連結到只存在於你自己電腦上的圖片。別處開啟該頁面的人需要那張圖片的副本和指向它的連結。"
+      "h": "0039b8d44777",
+      "t": "**發布前請先檢查網頁。**匯出的頁面可能連到只存在您電腦上的圖片，因此其他人在別處開啟時會看不到圖片。"
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "6b121637f2fd",
@@ -173,8 +173,8 @@
       "t": "MarkText 已經重新積極維護了嗎？"
     },
     "alt:typora:app:marktext.rev.qa[0].a": {
-      "h": "443eec6525ee",
-      "t": "**是的，停滯很久之後。**中斷四年多之後，MarkText 在 2026 年 5 月恢復發布正式版本，0.24.0 版於 2026 年 12 月 1 日發布。"
+      "h": "ebbb31ec006d",
+      "t": "**可以，長時間停更後已恢復更新。**在停更超過四年後，版本更新於 2026 年 5 月恢復，最近一次是在 2026 年 12 月。"
     },
     "alt:typora:app:marktext.rev.qa[0].sources[0]": {
       "h": "e2dacc045f5a",
@@ -217,16 +217,16 @@
       "t": "Zettlr 章節上打開匯出選單，設定為 HTML"
     },
     "alt:typora:app:zettlr.rev.intro": {
-      "h": "c47682da1de7",
-      "t": "**Zettlr 是論文、書籍和需引用作品更強的選擇，雖然它需要更多設定，有些 Markdown 符號和表格看起來仍像純文字。**"
+      "h": "9d6863369074",
+      "t": "Zettlr **更適合論文、書籍和需要引用資料的作品**，不過設定較繁瑣，而且部分 Markdown 符號和表格會以純文字顯示。"
     },
     "alt:typora:app:zettlr.rev.good[0]": {
       "h": "881f4b473caf",
       "t": "**資料夾可以變成一本書。**Zettlr 的指南說，你可以把每章放在自己的檔案，資料夾轉成專案，並依你選擇的順序存成一份完成文件。"
     },
     "alt:typora:app:zettlr.rev.good[1]": {
-      "h": "6bb4c1581565",
-      "t": "**你寫字時就能引用來源。**在 Linux 上輸入 @ 和作者姓名的一部分，會跳出函式庫中相符項目，Zettlr 的指南說明如何連接從 Zotero 匯出的函式庫。"
+      "h": "a56484ca4905",
+      "t": "**您可以在寫作時引用來源。**輸入 @ 和部分名稱，就會顯示您從 Zotero 連接的資料庫中符合的項目，詳情請參閱其指南。"
     },
     "alt:typora:app:zettlr.rev.good[2]": {
       "h": "e7199efc2915",
@@ -241,8 +241,8 @@
       "t": "**它需要一點學習。**引用、專案和匯出設定檔各有自己的設定。如果你只想要一個寫字頁面，要繞過的東西實在很多。"
     },
     "alt:typora:app:zettlr.rev.bad[2]": {
-      "h": "b5c346ea589c",
-      "t": "**表格可能看起來未完成。**在 Linux 上，Zettlr 把有些表格顯示為純文字。"
+      "h": "c96ea3603711",
+      "t": "**表格可能看起來尚未完成。**有些表格在 Linux 上會以純文字顯示。"
     },
     "alt:typora:app:zettlr.rev.q[0].text": {
       "h": "1b3561cd0c08",
@@ -273,8 +273,8 @@
       "t": "Zettlr 的檢視跟 Typora 有多接近？"
     },
     "alt:typora:app:zettlr.rev.qa[0].a": {
-      "h": "75ab3332f10c",
-      "t": "**沒有那麼無縫。**你可以選擇哪些元素以完成形式顯示，但測試中有些 Markdown 符號仍可見，用 HTML 標籤調整大小的圖片顯示為程式碼。"
+      "h": "c5f16f624a02",
+      "t": "**不如 Typora 流暢。**您可以選擇哪些元素以完成後的樣式顯示，但部分符號仍會顯示，而且使用 HTML 標籤調整大小的圖片會以程式碼呈現。"
     },
     "alt:typora:app:zettlr.rev.qa[0].sources[0]": {
       "h": "e1160b280cef",
@@ -317,20 +317,20 @@
       "t": "我可以在 MarkText 或 Zettlr 中開啟我的 Typora 資料夾嗎？"
     },
     "alt:typora:compat.body": {
-      "h": "1b73749c2a7d",
-      "t": "**MarkText 的 Word 檔案需要額外設定：**依 MarkText 的指南，安裝 Pandoc 並在設定中開啟它的選單。表格較寬的地方請先在副本上工作。"
+      "h": "cea8a0f5ccba",
+      "t": "在 MarkText 中處理 Word 檔案需要額外設定：依照 MarkText 指南安裝 Pandoc，並在設定中啟用其選單。**表格較寬時，請先使用副本。**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
       "t": "MarkText 的指南"
     },
     "alt:typora:compat.table.takeaway": {
-      "h": "9fb0e257d4ff",
-      "t": "Markdown 檔案可以搬移；主題和某些表格細節不會原封不動跟著來。"
+      "h": "4801fa7653f0",
+      "t": "Markdown 檔案可以轉移；**佈景主題和部分表格細節不會原樣保留**。"
     },
     "alt:typora:compat.table.caption": {
       "h": "930b74616ec4",
-      "t": "在 Linux 上，18 個公開 Markdown 檔案中，MarkText 有 8 個通過，Zettlr 有 3 個通過。Typora 自己有 7 個正確處理。"
+      "t": "在 Linux 上，18 個公開 Markdown 檔案中，MarkText 有 8 個通過，Zettlr 在 18 個中有 3 個通過。Typora 自己有 7 個正確處理。"
     },
     "alt:typora:compat.table.col[0]": {
       "h": "f8ca1b5f4f2e",
@@ -367,50 +367,6 @@
     "alt:typora:compat.table.row[1].c[2]": {
       "h": "f86a07f3ecce",
       "t": "在 Linux 上，改標題讓檔案其餘部分保持完整。切換之前，先試一章同時有圖片和表格的內容。"
-    },
-    "orig:typora:plans": {
-      "h": "fd15f2ce8c29",
-      "t": "Typora 稅前一次 $14.99，可供一人使用三台裝置。免費試用 15 天。已於 2026 年 12 月查核。"
-    },
-    "orig:typora:guideLink": {
-      "h": "f38709af67de",
-      "t": "查看 Typora 的替代品"
-    },
-    "orig:typora:slides[0].alt": {
-      "h": "4a71db8827be",
-      "t": "Typora 中有一份展覽計畫，標題為 Thirty-six Views of Mount Fuji、Hokusai 的 Great Wave 和一份清單"
-    },
-    "orig:typora:slides[1].alt": {
-      "h": "06e5a5b4f8db",
-      "t": "Typora 中有一張八幅 Hokusai 版畫的表格，列出尺寸、展廳和狀態"
-    },
-    "orig:typora:slides[2].alt": {
-      "h": "962357b188f1",
-      "t": "Typora 中 Hokusai 的 Red Fuji 在其牆面說明上方，下方是展廳編號清單"
-    },
-    "orig:typora:slides[3].alt": {
-      "h": "b1a86566b33c",
-      "t": "Typora 側邊欄有相符檔案，已開啟文件中搜尋字詞已標亮"
-    },
-    "orig:typora:ch[0].fit": {
-      "h": "0334991a353c",
-      "t": "適合連結筆記，如果你不在乎開源與否"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
-      "h": "76e6ee85709f",
-      "t": "可以把多個章節匯出為一份文件嗎？"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
-      "h": "48e3a5b75606",
-      "t": "**Zettlr 讓你選擇章節和順序。**筆記可以留在同一資料夾，不出現在匯出中。如果你新增或重新命名章節，要手動更新清單。Typora 的這項功能請求仍未結案。"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
-      "h": "6b5b7b1870dd",
-      "t": "Preview 中的 Zettlr，左側四個章節，右側是已開啟章節的目錄"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
-      "h": "fe8e421e0918",
-      "t": "如何在 Zettlr 中建立專案"
     },
     "cmp:typora:takeaway": {
       "h": "c8fc48c5aae7",
@@ -545,8 +501,8 @@
       "t": "Typora 的執行平台"
     },
     "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "901377a7ebb1",
-      "t": "MarkText 的發布說明說 Mac 下載未簽署，Mac 自己的命令列檢查拒絕了我們的副本，所以我們沒有計時。"
+      "h": "8f4e771be97e",
+      "t": "MarkText 的版本說明指出，Mac 下載檔未經簽署；Mac 內建的命令列檢查也拒絕了該檔案，因此我們沒有計時。"
     },
     "gr:alternatives/typora:MarkText:Performance.st": {
       "h": "51e3a01219f2",
