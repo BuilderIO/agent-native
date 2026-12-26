@@ -224,13 +224,13 @@ export const indesignAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "When inserting images and text the app starts to freeze and moving boxes are literally impossible.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/designcraft/issues/2855",
           },
           {
             kind: "bad",
             text: "on my laptop I run Debian 13, and still use FontBase as my font manager. I can't see any installed fonts in Craft Design, but I can in Vector and Photo.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/designcraft/issues/3294",
           },
         ],
