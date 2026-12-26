@@ -1052,7 +1052,7 @@ export const gradeReasons: Partial<
     Cap: {
       Compatibility: {
         sentence:
-          "We haven’t checked yet whether Cap’s Loom imports work, or whether its exported files open cleanly in the other apps.",
+          "We couldn’t run Cap’s editor on the test machine to check whether it opened the same 10 MP4 recordings.",
         status: "Not tested",
       },
       Performance: {
