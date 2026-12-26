@@ -169,6 +169,11 @@
     "note": "Edit the layout engine to change how text flows between linked frames.",
     "url": "https://github.com/storytold/designcraft"
   },
+  "draw.io": {
+    "level": "source",
+    "note": "The editor source is open, so you can change it and run your own copy.",
+    "url": "https://github.com/jgraph/drawio"
+  },
   "Dropbox": {
     "level": "extensions",
     "note": "Use the Dropbox API to automate file sharing and create file requests.",

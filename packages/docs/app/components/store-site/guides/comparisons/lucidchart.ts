@@ -302,6 +302,8 @@ export const lucidchart: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "draw.io isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "Lucidchart",
@@ -379,13 +381,13 @@ export const lucidchart: GuideData = {
     ],
     [
       "Which free app is closest to Lucidchart?",
-      "**On this page, Excalidraw**, because you drag shapes and draw together. Its look is much more casual. draw.io is closer in style, and it’s free too. We haven’t reviewed it yet.",
+      "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. We haven’t tried it yet. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
       "draw.io",
       "https://www.drawio.com/",
     ],
     [
       "Can I open my Lucidchart files in a free app?",
-      "**Not directly in any of these three.** Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. draw.io, another free app, says you can copy a Lucidchart diagram and paste it straight in. We haven’t tried either. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer.",
+      "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards. Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. We haven’t tested copying into draw.io or converting diagrams to Mermaid. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer.",
       "How to move Lucidchart diagrams to draw.io",
       "https://www.drawio.com/docs/manual/import/lucidchart-import/",
     ],
