@@ -4,69 +4,21 @@
       "h": "0cc7fab56329",
       "t": "Reseña de Zen 2027: ¿es el nuevo Arc?"
     },
-    "rev:zen:desc": {
-      "h": "9491b69dd003",
-      "t": "Zen agrupa las pestañas en espacios, como Arc. Zen indica que su importador omite las pestañas sin fijar y que los vídeos protegidos no se reproducen en la versión para Mac y Windows que analizamos."
-    },
     "rev:zen:edition": {
       "h": "a144b89d4754",
       "t": "Diciembre de 2026 · Zen 1.27.1b para Mac · Basado en la documentación y nuestra prueba de velocidad"
     },
     "rev:zen:intro": {
-      "h": "322ce3f27e3a",
-      "t": "Zen ofrece a quienes usaban Arc una barra lateral familiar para sus proyectos, pero para trasladar todas las pestañas hay que dar un paso más."
-    },
-    "rev:zen:v.intro": {
-      "h": "095d3c1c5dc4",
-      "t": "**Zen es una buena opción si organizaba su día en torno a los espacios de Arc.** Sus notas de versión y su código explican cómo importar carpetas y pestañas fijadas. No pudimos probar la importación. \n\nGuarde aparte los enlaces que no estén fijados y busque versiones para Firefox de sus extensiones de Chrome."
-    },
-    "rev:zen:v.good[0]": {
-      "h": "e99f996d961e",
-      "t": "**Cada proyecto puede tener su propio espacio.** Zen indica que puede mantener juntas las pestañas, las pestañas fijadas y las carpetas de cada proyecto. Asigne un contenedor a cada espacio para mantener separadas las cuentas del trabajo y las personales."
-    },
-    "rev:zen:v.good[1]": {
-      "h": "7d7d08bb5145",
-      "t": "**Puede echar un vistazo a un enlace sin perder el sitio.** Glance lo abre en un panel sobre lo que está leyendo. En una pestaña normal, mantenga pulsada la tecla Shift y haga clic. \n\nEn una pestaña fijada, los enlaces a otros sitios lo hacen sin usar el atajo."
-    },
-    "rev:zen:v.good[2]": {
-      "h": "454696fa27ad",
-      "t": "**Puede comparar páginas en una misma ventana.** La vista dividida de Zen permite ver hasta cuatro páginas. Para leer dos borradores en paralelo, empiece con dos."
-    },
-    "rev:zen:v.good[3]": {
-      "h": "4f2f14f5dd87",
-      "t": "**Puede empezar con un bloqueador de anuncios.** Zen ofrece instalar uBlock Origin completo durante la configuración. Viene preseleccionado cuando está disponible, pero puede rechazarlo."
-    },
-    "rev:zen:v.bad[0]": {
-      "h": "8edfd7784a2f",
-      "t": "**Cuente con usar otro navegador para ver contenido en streaming.** Zen indica que Netflix, Disney+, Prime Video y el reproductor web de Spotify no funcionan en la versión para Mac y Windows que analizamos."
-    },
-    "rev:zen:v.bad[1]": {
-      "h": "5be408a9d911",
-      "t": "**Las extensiones de Chrome no funcionan.** Antes de cambiarse, busque una versión para Firefox de cada extensión que utilice. Muchas tienen una, pero no todas."
-    },
-    "rev:zen:v.bad[2]": {
-      "h": "aa85458d472d",
-      "t": "**Zen no tiene aplicación para móviles.** Zen indica que Firefox en su teléfono puede compartir marcadores, contraseñas e historial con Zen mediante una cuenta de Mozilla."
-    },
-    "rev:zen:v.bad[3]": {
-      "h": "ae37695c299f",
-      "t": "**El consumo de memoria y los fallos en algunos sitios desaniman a algunas personas.** Un usuario comenta que consume mucha memoria. Otra persona volvió a Arc porque algunos sitios interactivos no se veían bien. \n\nPruebe Zen con las pestañas de un día normal antes de decidirse."
+      "h": "b1d6b7387938",
+      "t": "Zen es un navegador gratuito y de código abierto pensado para quienes usaban Arc y organizaban su trabajo en espacios. Cada proyecto tiene su propio espacio en la barra lateral, con sus pestañas, elementos fijados y carpetas, y los enlaces pueden abrirse en un panel superpuesto. La transición requiere un paso más para las pestañas no fijadas y las contraseñas, y tendrás que buscar alternativas para Firefox a las extensiones de Chrome."
     },
     "rev:zen:choice": {
       "h": "dcfd15cb73ba",
       "t": "Un navegador gratuito y de código abierto que funciona como Arc"
     },
     "rev:zen:reason": {
-      "h": "2f998d568422",
-      "t": "Zen coloca las pestañas de cada proyecto en su propio espacio y permite separar las cuentas del trabajo y las personales."
-    },
-    "rev:zen:slides[0].alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve al principio."
-    },
-    "rev:zen:slides[0].clip.alt": {
-      "h": "4b10f76f9bc7",
-      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve al principio."
+      "h": "e31070b1987c",
+      "t": "Zen organiza las pestañas de cada proyecto en su propio espacio y, según Zen, te permite mantener separadas las sesiones del trabajo y las personales mediante contenedores independientes."
     },
     "rev:zen:headline": {
       "h": "b346db9df19a",
@@ -93,12 +45,60 @@
       "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. Tendrá que usar complementos de Firefox en lugar de extensiones de Chrome, y Zen indica que los vídeos protegidos no se reproducen en la versión para Mac y Windows que analizamos."
     },
     "rev:zen:takeaway": {
-      "h": "5f77d0aea5ba",
-      "t": "**Pruebe Zen si quiere recuperar la barra lateral de Arc.** Empiece con un proyecto y compruebe los sitios y los inicios de sesión que necesita.  Mantenga otro navegador si ve vídeos protegidos en Mac o Windows o necesita una extensión de Chrome sin equivalente para Firefox.  \n\nSi quiere usar el mismo navegador en el móvil y el ordenador, pruebe Brave."
+      "h": "a60bfe6e17f6",
+      "t": "**Prueba Zen si quieres recuperar la barra lateral de Arc.** Empieza con un proyecto y comprueba los sitios y las sesiones que necesitas para él.\n\nConserva un segundo navegador si ves vídeos protegidos en Mac o Windows, o necesitas una extensión de Chrome sin equivalente para Firefox.\n\nSi quieres usar el mismo navegador en el móvil y el ordenador, prueba Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
       "t": "La nota de Zen en funciones lo compara con Arc. La guía de Chrome usa una lista de criterios distinta."
+    },
+    "rev:zen:desc": {
+      "h": "9491b69dd003",
+      "t": "Zen agrupa las pestañas en espacios, como Arc. Zen indica que su importador omite las pestañas sin fijar y que los vídeos protegidos no se reproducen en la versión para Mac y Windows que analizamos."
+    },
+    "rev:zen:v.intro": {
+      "h": "99da0a8e877d",
+      "t": "**Zen es una buena opción si organizabas tu día en torno a los espacios de Arc.** Sus notas de versión y su código explican cómo importar carpetas y pestañas fijadas. No pudimos probar la importación.\n\nGuarda aparte los enlaces de las pestañas no fijadas y busca versiones para Firefox de tus extensiones de Chrome."
+    },
+    "rev:zen:v.good[0]": {
+      "h": "fc849e9abf32",
+      "t": "**Cada proyecto puede tener su propio espacio.** Zen dice que puedes reunir las pestañas, los elementos fijados y las carpetas de cada proyecto. También dice que cada espacio puede tener su propio contenedor, para mantener separadas las sesiones del trabajo y las personales."
+    },
+    "rev:zen:v.good[1]": {
+      "h": "0379538ae0be",
+      "t": "**Puedes echar un vistazo a un enlace sin perder el punto donde estabas.** Glance lo abre en un panel sobre lo que estás leyendo. En una pestaña normal, mantén pulsada la tecla Shift y haz clic.\n\nEn una pestaña fijada, los enlaces a otros sitios lo hacen sin el atajo."
+    },
+    "rev:zen:v.good[2]": {
+      "h": "454696fa27ad",
+      "t": "**Puede comparar páginas en una misma ventana.** La vista dividida de Zen permite ver hasta cuatro páginas. Para leer dos borradores en paralelo, empiece con dos."
+    },
+    "rev:zen:v.good[3]": {
+      "h": "4f2f14f5dd87",
+      "t": "**Puede empezar con un bloqueador de anuncios.** Zen ofrece instalar uBlock Origin completo durante la configuración. Viene preseleccionado cuando está disponible, pero puede rechazarlo."
+    },
+    "rev:zen:v.bad[0]": {
+      "h": "8edfd7784a2f",
+      "t": "**Cuente con usar otro navegador para ver contenido en streaming.** Zen indica que Netflix, Disney+, Prime Video y el reproductor web de Spotify no funcionan en la versión para Mac y Windows que analizamos."
+    },
+    "rev:zen:v.bad[1]": {
+      "h": "5be408a9d911",
+      "t": "**Las extensiones de Chrome no funcionan.** Antes de cambiarse, busque una versión para Firefox de cada extensión que utilice. Muchas tienen una, pero no todas."
+    },
+    "rev:zen:v.bad[2]": {
+      "h": "aa85458d472d",
+      "t": "**Zen no tiene aplicación para móviles.** Zen indica que Firefox en su teléfono puede compartir marcadores, contraseñas e historial con Zen mediante una cuenta de Mozilla."
+    },
+    "rev:zen:v.bad[3]": {
+      "h": "ca6f67f662ec",
+      "t": "**El uso de memoria y los fallos en algunos sitios pueden echar para atrás a algunas personas.** Un usuario informa de un consumo elevado de memoria. Otra persona volvió a Arc porque algunos sitios interactivos no se veían bien.\n\nPrueba Zen con las pestañas que sueles tener abiertas en un día normal antes de decidirte."
+    },
+    "rev:zen:slides[0].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve al principio."
+    },
+    "rev:zen:slides[0].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Una página inventada de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y luego vuelve al principio."
     },
     "rev:zen:perf": {
       "h": "0392e07bbe1e",
@@ -125,8 +125,16 @@
       "t": " de Zen muestra qué pestañas omite."
     },
     "rev:zen:method[1][0]": {
-      "h": "050098af3fbb",
-      "t": "Última actualización: diciembre de 2026. Esta reseña cubre Zen 1.27.1b para Mac. \n\nConsultamos la documentación y las notas de versión de Zen sobre inicios de sesión y streaming. Revisamos su código para comprobar qué importa de Arc y cómo ofrece uBlock Origin durante la configuración."
+      "h": "56496bea330e",
+      "t": "Última actualización: diciembre de 2026. Esta reseña analiza Zen 1.27.1b para Mac."
+    },
+    "rev:zen:method[2][0]": {
+      "h": "749694d2db7e",
+      "t": "Consultamos la documentación y las notas de versión de Zen sobre las sesiones y la reproducción en streaming. Leímos su código para comprobar qué importa de Arc y cómo ofrece uBlock Origin durante la configuración."
+    },
+    "rev:zen:cred[0].text": {
+      "h": "c04a274cf294",
+      "t": "Zen (MPL-2.0). Las páginas de Trail Notes de la imagen de Glance son ejemplos creados por nosotros."
     },
     "rev:zen:compat.heading": {
       "h": "f59913f62bbb",
@@ -161,8 +169,8 @@
       "t": "Documentado, no probado aquí"
     },
     "rev:zen:compat.table.row[0].c[1]": {
-      "h": "8f53189f306e",
-      "t": "Las notas de versión y el código de Zen describen esta importación. Elija “All profiles” si usaba más de un perfil. \n\nNo pudimos probar la importación."
+      "h": "232091208673",
+      "t": "Las notas de versión y el código de Zen describen esta importación. Elige “All profiles” si usabas más de uno.\n\nNo pudimos probar la importación."
     },
     "rev:zen:compat.table.row[1].c[0]": {
       "h": "015492db8f77",
@@ -185,12 +193,20 @@
       "t": "¿Puede mantener separados el trabajo y la vida personal?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
-      "h": "4376f34a5c8f",
-      "t": "**Puede iniciar sesión dos veces en el mismo sitio dentro de una ventana.** Asigne contenedores distintos a sus espacios de trabajo y personales. Así podrá abrir el correo del trabajo en un espacio y el personal en el otro."
+      "h": "282ef3d0104f",
+      "t": "**Zen dice que puedes iniciar sesión dos veces en el mismo sitio desde una sola ventana.** Según Zen, cada espacio puede tener su propio contenedor, así que puedes abrir el correo del trabajo en un espacio y el personal en otro."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
       "h": "d868314d0e16",
       "t": "Zen indica que los contenedores siguen compartiendo el historial y las extensiones. Si el trabajo debe mantenerse completamente separado, use otro navegador."
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
+      "h": "15ca3e86dae9",
+      "t": "Pantalla Manage Spaces de Zen, con los espacios Personal y Work y distintas pestañas abiertas en cada uno"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
+      "h": "077a293d1263",
+      "t": "Espacios"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.heading": {
       "h": "dab2f3a86138",
@@ -253,8 +269,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "f6837d6d75c8",
-      "t": "Elija una parte de una dirección web y el espacio donde deben abrirse los enlaces que coincidan. El ejemplo muestra Zen 1.28b. \n\nNo lo comprobamos en 1.27.1b."
+      "h": "daa02ea3dcca",
+      "t": "Eliges una parte de una dirección web y el espacio donde deben abrirse los enlaces que coincidan. El ejemplo muestra Zen 1.28b.\n\nNo lo comprobamos en 1.27.1b."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -280,21 +296,29 @@
       "h": "5e7b229c7a4b",
       "t": "En una pestaña normal, tienes que mantener pulsada la tecla Shift al hacer clic. Desde una pestaña fijada, los enlaces a otros sitios se abren así automáticamente."
     },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
+      "h": "c731d4c9262c",
+      "t": "Panel Glance de Zen sobre un artículo de una guía de senderismo, con un mapa dibujado a mano del circuito Cedar Ridge mientras el artículo sigue visible detrás"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
+      "h": "2327684d934b",
+      "t": "Glance"
+    },
     "rev:zen:story:can-it-play-netflix.heading": {
       "h": "6a4166be7a9f",
       "t": "¿Puede reproducir Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "864f47160d2a",
-      "t": "**Conserve otro navegador para ver Netflix en Mac o Windows.** Según las preguntas frecuentes de Zen, la versión que revisamos no puede reproducir vídeos protegidos de Netflix ni de Prime Video. Sus notas de versión describen una solución en la versión preliminar. \n\nNo la probamos."
+      "h": "101a8f0e9563",
+      "t": "**Conserva un segundo navegador para usar Netflix en Mac o Windows.** Las preguntas frecuentes de Zen indican que la versión que analizamos no puede reproducir vídeos protegidos de Netflix o Prime Video. Sus notas de versión describen una solución en la versión preliminar.\n\nNo la probamos."
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
       "t": "¿Cómo recupero las pestañas que no fijé en Arc?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "b76ce62d3922",
-      "t": "Abra Arc y exporte la lista de enlaces desde la pantalla de cierre de sesión. Guarde la lista mientras comprueba sus nuevos espacios. \n\nNo incluye las contraseñas, así que compruebe también que puede iniciar sesión en los sitios que necesita."
+      "h": "e33c6d59a792",
+      "t": "Abre Arc y exporta la lista de enlaces desde la pantalla con la sesión cerrada. Conserva la lista mientras revisas tus nuevos espacios.\n\nNo incluye las contraseñas, así que comprueba también que puedes iniciar sesión en los sitios que necesitas."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -477,12 +501,12 @@
       "t": "Zen dibujó una página de miniaturas más de tres veces más rápido que Chrome y Brave. También terminó primero con el manual largo y la tabla grande. Chrome y Brave quedaron cerca en las tres pruebas, pese a sus distintas notas."
     },
     "orig:arc:perf.scope": {
-      "h": "7e2b39bc003a",
-      "t": "Tres tareas, tres rondas cada una en un Mac mini alquilado."
+      "h": "57778abae4c2",
+      "t": "Tres tareas, tres rondas cada una en un Mac mini."
     },
     "orig:arc:perf.method": {
-      "h": "1accdc762480",
-      "t": "23 de diciembre de 2026 · Hicimos estas pruebas en un Mac alquilado, no en uno propio: un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras propias páginas de prueba, guardadas en ese Mac, en perfiles nuevos sin iniciar sesión. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la parte que probamos tenía el mismo tamaño y se veía por completo en los tres. Justo antes y después de cada tarea, comprobamos que nada tapara la parte de la ventana que medimos. Zen activa por su cuenta un modo de desarrollador para las páginas guardadas en el Mac. Lo desactivamos para nuestra página de prueba. Es probable que hubiera un aviso de macOS en pantalla durante la prueba. Estaba fuera de las tres ventanas del navegador. Repetimos una ronda porque se estaba ejecutando un actualizador de software. Comprobamos del mismo modo si había actualizadores en ejecución en los tres navegadores. En Chrome y Brave, también comprobamos si había cambiado el registro del propio actualizador. No pudimos hacer esa segunda comprobación en Zen. Cronometramos estos navegadores dos veces. Solo usamos la segunda ejecución porque, en la primera, Zen abrió las páginas en ventanas pequeñas y un consejo tapaba parte de la página."
+      "h": "1bd078dc1e7d",
+      "t": "23 de diciembre de 2026 · Hicimos estas pruebas en un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras páginas de prueba, almacenadas en ese Mac, con perfiles nuevos sin sesión iniciada. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la zona que probamos tenía el mismo tamaño y se veía por completo en los tres. Justo antes y después de cada tarea, comprobamos que nada tapara la parte de la ventana que medíamos. Zen activa por sí solo un modo de desarrollador para las páginas almacenadas en el Mac. Lo desactivamos para nuestra página de prueba. Es probable que se mostrara un aviso de macOS durante la prueba. Quedaba fuera de las tres ventanas del navegador. Repetimos una ronda porque había una actualización de software en marcha. Comprobamos del mismo modo si había actualizaciones en curso en los tres navegadores. En Chrome y Brave también comprobamos si cambiaba el registro de la propia actualización. No pudimos hacer esa segunda comprobación con Zen. Medimos estos navegadores dos veces. Solo usamos la segunda medición porque, en la primera, Zen abrió las páginas en ventanas pequeñas y un aviso tapaba parte de la página."
     },
     "orig:arc:perf.limits": {
       "h": "c100211f37ed",
