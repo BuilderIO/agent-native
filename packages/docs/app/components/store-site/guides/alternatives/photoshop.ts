@@ -148,8 +148,8 @@ export const photoshopAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "PhotoCraft’s documentation says you can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes, so try your favorites first.",
-            a: "Yes, according to its documentation. Choose Import Brushes in the Brushes panel and pick your ABR file. We haven’t compared how imported brushes paint, so try your favorites before you rely on them.",
+            q: "Can I bring my Photoshop brushes to PhotoCraft?",
+            a: "PhotoCraft’s documentation says you can load an ABR file with Import Brushes in the Brushes panel. We haven’t compared the strokes, so try your favorites first.",
             sources: [
               [
                 "PhotoCraft’s file format notes",

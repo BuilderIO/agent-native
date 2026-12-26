@@ -223,8 +223,11 @@ export const syncthing: AppGuide = {
         },
         {
           text: [
-            "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived.\n\nThe desktop won’t save a copy of its own deletion.",
+            "If you delete a photo on your desktop, look for it on the laptop. The laptop can keep the photo if it had versioning on when the deletion arrived.",
           ],
+        },
+        {
+          text: ["The desktop won’t save a copy of its own deletion."],
         },
         {
           text: [

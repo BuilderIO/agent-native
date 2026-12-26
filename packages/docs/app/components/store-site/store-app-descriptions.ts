@@ -141,8 +141,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Get installs the web edition. VectorCraft is still in alpha, and layers or effects can disappear when you save an Illustrator file. Keep the original.",
   ],
   design: [
-    "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. You can compare several ideas side by side on an infinite canvas.",
-    "Try two ways to book an appointment. Put the calendar first in one version and the list of services first in the other. Click through both, refine the stronger one in chat, then export the HTML.",
+    "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. It suits teams that want to compare working pages side by side before committing to a design.",
+    "For an appointment page, compare a calendar-first design with one that starts with a list of services. Click through both, refine the stronger one in chat and export the HTML.",
   ],
   opendesign: [
     "OpenDesign lets you review a prototype and pin comments to individual parts of the screen. The Agent-Native edition runs locally on your computer.",
