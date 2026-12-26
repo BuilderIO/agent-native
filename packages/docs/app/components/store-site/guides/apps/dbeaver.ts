@@ -1,5 +1,4 @@
 import { clipSlide, dbeaverFerries } from "../clips";
-import { datagripPerformance } from "../datagrip-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -58,7 +57,6 @@ export const dbeaver: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Look closely at what you need to compare.** DBeaver’s guide says Community can show where two schemas differ. Generating a script to make them match or checking whether the tables hold the same rows requires Enterprise or Ultimate. JetBrains documents both tools in DataGrip.",
-  performance: datagripPerformance.summary,
   compatibility: {
     heading: "Can you bring your DataGrip or TablePlus setup to DBeaver?",
     table: {

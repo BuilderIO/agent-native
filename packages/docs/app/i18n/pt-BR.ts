@@ -4475,6 +4475,8 @@ const ptBR = {
       "App de referência (—): este app define o formato de arquivo. Os 100 pontos dele em Compatibilidade contam em Geral, mas não são resultado de um teste e não entram na porcentagem testada.",
     recheckAutoCAD:
       "No momento, Desempenho não conta em Geral para AutoCAD e CADCraft porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a nota do AutoCAD subiu e a do CADCraft caiu.",
+    recheckDatabases:
+      "No momento, Desempenho não conta em Geral para TablePlus, DataGrip, DBeaver e DbGate porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as notas gerais deles mudaram.",
     borderline: "no limite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",

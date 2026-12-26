@@ -4225,6 +4225,8 @@ const messages = {
       "基準應用程式（—）：檔案格式由這款應用程式定義。它在「相容性」一項的 100 分會計入「整體」，但這不是測試結果，也不計入已測試的百分比。",
     recheckAutoCAD:
       "目前，「效能」不計入 AutoCAD和CADCraft 的「整體」評分，因為我們正在重新核對這項測試。這就是 AutoCAD 的等級上升、而 CADCraft 的等級下降的唯一原因。",
+    recheckDatabases:
+      "目前，「效能」不計入 TablePlus、DataGrip、DBeaver和DbGate 的「整體」評分，因為我們正在重新核對這項測試。這是它們的整體等級改變的唯一原因。",
     borderline: "臨界",
     borderlineNote:
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",

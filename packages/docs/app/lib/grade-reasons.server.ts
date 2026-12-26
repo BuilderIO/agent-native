@@ -509,6 +509,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     DataGrip: {
       Compatibility: {
@@ -516,6 +517,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     DbGate: {
       Compatibility: {
@@ -523,6 +525,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
@@ -2014,6 +2017,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     TablePlus: {
       Compatibility: {
@@ -2021,6 +2025,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     DbGate: {
       Compatibility: {
@@ -2028,6 +2033,7 @@ export const gradeReasons: Partial<
           "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for DbGate.",
@@ -2523,6 +2529,7 @@ export const gradeReasons: Partial<
           "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
     DataGrip: {
       Compatibility: {
@@ -2530,6 +2537,7 @@ export const gradeReasons: Partial<
           "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
         status: "Not tested",
       },
+      Performance: checkingDatabases(),
     },
   },
   "reviews/deckcraft": {
@@ -3844,6 +3852,19 @@ function checkingAutoCAD(): NonNullable<GradeReasons["Performance"]> {
       key: "grades.recheckAutoCAD",
       english:
         "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
+    },
+  };
+}
+
+function checkingDatabases(): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence:
+      "We’re checking our speed test of TablePlus, DataGrip, DBeaver and DbGate again, so we’ve removed their speed grades for now.",
+    status: "Not graded",
+    overallNote: {
+      key: "grades.recheckDatabases",
+      english:
+        "Speed doesn’t count toward Overall for TablePlus, DataGrip, DBeaver and DbGate right now, because we’re checking that test again. That’s the only reason their overall grades changed.",
     },
   };
 }
