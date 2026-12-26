@@ -7,7 +7,7 @@ export const t3: AppGuide = {
   path: "/apps/reviews/t3/",
   title: "T3 Code review 2027: Can it replace Conductor?",
   description:
-    "T3 Code is a free, open-source inbox for your coding agents on Mac, Windows and Linux, with phone apps for iPhone and Android. It has no hosted version, so agents stop when your computer does.",
+    "T3 Code brings your coding agents into one inbox. You can follow their work from your phone, but your computer has to stay on.",
   intro:
     "T3 Code brings the coding agents that need your attention to the top of one inbox, even when you’re checking in from your phone.",
   verdict: {
@@ -15,7 +15,7 @@ export const t3: AppGuide = {
       "**T3 Code is a good fit if you juggle several coding jobs and want to know which one needs an answer.** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files.\n\nT3 Code starts in your existing project unless you choose a separate copy.",
     good: [
       "**You can change agents in the middle of a job.** T3 Code’s docs say you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
-      "**You can answer an agent from your phone.** There are versions for Mac, Windows and Linux, and apps for iPhone and Android. From your phone you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only.",
+      "**You can answer an agent from your phone.** On iPhone or Android, you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only.",
       "**The desktop app is free and open source.** Agent subscriptions are separate. T3 Connect lets you reach up to three computers for free.\n\nFor more, pay for T3 Chat or set up the connection yourself.",
     ],
     bad: [
@@ -26,8 +26,7 @@ export const t3: AppGuide = {
   },
   edition:
     "Checked December 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows and Linux",
-  choice:
-    "A free, open-source alternative to Conductor for Mac, Windows and Linux",
+  choice: "A free, open-source alternative to Conductor",
   reason:
     "T3 Code lets you change agents in the middle of a job and carry on from your phone. **It runs on Mac, Windows and Linux, with iPhone and Android apps.**",
   window: {

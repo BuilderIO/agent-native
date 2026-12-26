@@ -65,7 +65,7 @@ export const searchTitles: Partial<Record<string, string>> = {
   "/apps/reviews/cadcraft/":
     "CADCraft review: A free 2D AutoCAD alternative in 2027",
   "/apps/reviews/compositor/":
-    "Compositor review 2027: A free Mac photo editor vs Photoshop",
+    "Compositor review 2027: Can it replace Photoshop?",
   "/apps/reviews/dbeaver/":
     "DBeaver review: Can it replace DataGrip or TablePlus in 2027?",
   "/apps/reviews/drawdb/":

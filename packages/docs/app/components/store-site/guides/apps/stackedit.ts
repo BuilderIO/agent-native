@@ -29,7 +29,7 @@ export const stackedit: AppGuide = {
   },
   edition:
     "Tested December 22 and 23, 2026 · StackEdit on the web, signed out on a Mac",
-  choice: "A free, open-source Typora alternative in your browser",
+  choice: "A free, open-source alternative to Typora",
   reason:
     "StackEdit opens in your browser with nothing to install and no account to make. Long manuscripts and files with pictures beside them are harder to keep there.",
   opensWithClip: true,

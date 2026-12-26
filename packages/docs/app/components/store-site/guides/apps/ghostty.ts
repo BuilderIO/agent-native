@@ -9,7 +9,7 @@ export const ghostty: AppGuide = {
   path: "/apps/reviews/ghostty/",
   title: "Ghostty review 2027: Can it replace Warp?",
   description:
-    "Ghostty is a free, open-source terminal for Mac and Linux with tabs, panes and search. You don’t need an account.\n\nHelp writing commands, sharing blocks and a Windows version are where Warp differs.",
+    "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows.",
   intro:
     "Warp gives each command its own box, with a menu for searching or sharing the result. How do you find the same error in Ghostty when it’s buried in a long log?",
   verdict: {
@@ -27,7 +27,7 @@ export const ghostty: AppGuide = {
     ],
   },
   edition: "Checked December 2026 · Ghostty 1.4.0 · Mac and Linux",
-  choice: "A free, open-source Warp alternative for Mac and Linux",
+  choice: "A free, open-source alternative to Warp",
   reason:
     "Open it and you are at a prompt: no account, no payment, with tabs and panes whenever you need them.",
   window: {
