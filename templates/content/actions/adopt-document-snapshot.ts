@@ -1,10 +1,16 @@
 import { createHash } from "node:crypto";
 
-import { defineAction, fail } from "@agent-native/core/action";
+import {
+  ActionContractError,
+  defineAction,
+  fail,
+} from "@agent-native/core/action";
 import {
   adoptSnapshotOnce,
   base64ToUint8Array,
   loadYDocUpdatedAt,
+  type SnapshotAdoptionBeforeCommitContext,
+  type SnapshotAdoptionDecision,
   uint8ArrayToBase64,
 } from "@agent-native/core/collab";
 import { and, asc, desc, eq, isNull, lt } from "drizzle-orm";
@@ -20,6 +26,7 @@ import {
   type LiveBody,
   materializeLiveBody,
 } from "../shared/live-body.js";
+import { canonicalizeNfm } from "../shared/nfm.js";
 import { isSoftDeletedDatabaseDocument } from "./_database-utils.js";
 import { resolveDocumentAccess } from "./_document-access.js";
 
@@ -44,7 +51,8 @@ const ALLOWED_ERROR_NAMES = new Set([
   "ActionContractError",
   "CollabStateMalformedError",
 ]);
-const SAFE_SQLSTATE_CODE_RE = /^(?:[0-9A-Z]{5}|SQLITE_[A-Z_]{1,24})$/;
+const SAFE_SQLSTATE_CODE_RE =
+  /^(?:[0-9A-Z]{5}|ECONNREFUSED|CONNECT_TIMEOUT|SQLITE_[A-Z_]{1,24})$/;
 
 function safeBackupErrorKind(error: unknown): string {
   if (!error || typeof error !== "object") return "unknown";
@@ -61,7 +69,7 @@ function safeBackupErrorKind(error: unknown): string {
       ? (record.cause as { code?: unknown })
       : null;
   const code = directCode ?? (cause ? pickCode(cause.code) : null);
-  return code ? `${name}(${code})` : name;
+  return code ?? name;
 }
 
 export const HISTORY_BACKUP_FAILED_MESSAGE =
@@ -103,11 +111,42 @@ function recordAdoptionMetric(status: string, reason: string) {
   );
 }
 
+// Retrying the same proposal cannot fix a conversion error. A 422 stops
+// this adoption without publishing it or replacing the original Yjs state.
+function unreadable(error: unknown): never {
+  console.error(
+    "adopt-document-snapshot: unreadable live body",
+    safeBackupErrorKind(error),
+  );
+  fail("Could not convert the live page. Your edits are still here.", {
+    statusCode: 422,
+    errorCode: "unreadable_live_body",
+  });
+}
+
+async function historyQuery<T>(query: () => PromiseLike<T>): Promise<T> {
+  try {
+    return await query();
+  } catch (error) {
+    if (error instanceof ActionContractError) throw error;
+    console.error(
+      "adopt-document-snapshot: history_backup_failed",
+      safeBackupErrorKind(error),
+    );
+    fail(HISTORY_BACKUP_FAILED_MESSAGE, {
+      statusCode: 503,
+      errorCode: HISTORY_BACKUP_FAILED_ERROR_CODE,
+    });
+  }
+}
+
 function materializeDocCopy(source: Y.Doc) {
   const copy = new Y.Doc();
   try {
     Y.applyUpdate(copy, Y.encodeStateAsUpdate(source));
     return materializeLiveBody(copy);
+  } catch (error) {
+    unreadable(error);
   } finally {
     copy.destroy();
   }
@@ -142,8 +181,12 @@ function parseTimestampMs(raw: string | null | undefined): number | null {
 
 function liveMatchesSaved(live: LiveBody, expected: string): boolean {
   if (live.kind !== "body") return false;
-  const parity = compareLiveBody(live, expected);
-  return parity === "match" || parity === "equivalent";
+  try {
+    const parity = compareLiveBody(live, expected);
+    return parity === "match" || parity === "equivalent";
+  } catch (error) {
+    unreadable(error);
+  }
 }
 
 function isNonEmptyMarkdown(markdown: string): boolean {
@@ -550,13 +593,14 @@ async function readBodyCreationMetadata(args: {
 }
 
 function stableBackupVersionId(
+  ownerEmail: string,
   documentId: string,
+  revision: string,
   liveMarkdown: string,
 ): string {
   const digest = createHash("sha256")
-    .update(`${documentId}\0${liveMarkdown}`)
-    .digest("hex")
-    .slice(0, 32);
+    .update(JSON.stringify([ownerEmail, documentId, revision, liveMarkdown]))
+    .digest("hex");
   return `collab-before-adopt:${digest}`;
 }
 
@@ -565,10 +609,39 @@ async function preserveLiveTextBeforeAdopt(args: {
   documentId: string;
   title: string;
   liveMarkdown: string;
+  revision: string;
+  lossy: boolean;
 }): Promise<boolean> {
-  const now = new Date().toISOString();
-  const backupId = stableBackupVersionId(args.documentId, args.liveMarkdown);
   const db = getDb();
+  const versions = schema.documentVersions;
+  let canonical = args.liveMarkdown;
+  if (!args.lossy) {
+    const recent = await db
+      .select({ content: versions.content })
+      .from(versions)
+      .where(
+        and(
+          eq(versions.ownerEmail, args.ownerEmail),
+          eq(versions.documentId, args.documentId),
+        ),
+      )
+      .orderBy(desc(versions.createdAt), desc(versions.id))
+      .limit(4);
+    try {
+      canonical = canonicalizeNfm(args.liveMarkdown);
+      if (recent.some((row) => canonicalizeNfm(row.content) === canonical))
+        return false;
+    } catch (error) {
+      unreadable(error);
+    }
+  }
+  const now = new Date().toISOString();
+  const backupId = stableBackupVersionId(
+    args.ownerEmail,
+    args.documentId,
+    args.revision,
+    canonical,
+  );
   const inserted = await db
     .insert(schema.documentVersions)
     .values({
@@ -647,8 +720,69 @@ export default defineAction({
         { statusCode: 409 },
       );
     }
-    const savedBody = access.resource.content ?? "";
+    let page = access.resource;
+    const savedBody = page.content ?? "";
     let decisionReason = "allowed";
+    // Every permitted replacement goes through the same History check, while
+    // the document lock still protects the exact state we inspected.
+    const protect =
+      (
+        decide: (
+          ctx: SnapshotAdoptionBeforeCommitContext & {
+            liveBefore: LiveBody;
+            liveAfter: LiveBody;
+          },
+        ) => Promise<SnapshotAdoptionDecision>,
+      ) =>
+      async (
+        ctx: SnapshotAdoptionBeforeCommitContext,
+      ): Promise<SnapshotAdoptionDecision> => {
+        if (ctx.isEmptyLiveDoc && !ctx.hasPriorWrites) {
+          decisionReason = "empty_live_doc";
+          return "allow";
+        }
+        const liveBefore = materializeDocCopy(ctx.committed);
+        const liveAfter = materializeDocCopy(ctx.proposal);
+        const lossy = liveBefore.kind === "lossy";
+        if (
+          lossy &&
+          liveAfter.kind === "lossy" &&
+          ctx.committed.getXmlFragment("default").toString() ===
+            ctx.proposal.getXmlFragment("default").toString()
+        ) {
+          decisionReason = "unchanged_unreadable_body";
+          return "allow";
+        }
+        const text =
+          liveBefore.kind === "body"
+            ? liveBefore.markdown
+            : extractFallbackPlainText(ctx.committed);
+        if (lossy && !text.trim()) unreadable(new Error());
+        const decision = await decide({ ...ctx, liveBefore, liveAfter });
+        if (
+          decision !== "allow" ||
+          liveMatchesSaved(liveBefore, page.content ?? "")
+        )
+          return decision;
+        if (
+          liveAfter.kind === "body" &&
+          liveMatchesSaved(liveBefore, liveAfter.markdown)
+        )
+          return decision;
+        if (isNonEmptyMarkdown(text)) {
+          await historyQuery(() =>
+            preserveLiveTextBeforeAdopt({
+              ownerEmail: page.ownerEmail,
+              documentId: id,
+              title: page.title,
+              liveMarkdown: text,
+              revision,
+              lossy,
+            }),
+          );
+        }
+        return decision;
+      };
     const result = await adoptSnapshotOnce(
       id,
       base64ToUint8Array(adoptionUpdateBase64),
@@ -669,24 +803,21 @@ export default defineAction({
           revision
             ? savedBody
             : undefined,
-        beforeCommit: async ({
-          committed,
-          proposal,
-          adoptedRevision,
-          adoptedBody,
-          isEmptyLiveDoc,
-          hasPriorWrites,
-        }) => {
-          if (isEmptyLiveDoc && !hasPriorWrites) {
-            decisionReason = "empty_live_doc";
-            return "allow";
-          }
+        beforeCommit: protect(async (context) => {
+          const {
+            liveBefore,
+            liveAfter,
+            adoptedRevision,
+            adoptedBody,
+            hasPriorWrites,
+          } = context;
           const current = await resolveDocumentAccess(id);
           if (!current || current.resource.trashedAt) {
             decisionReason = "missing_or_trashed";
             return "stale";
           }
           const doc = current.resource;
+          page = doc;
           const currentSavedBody = doc.content ?? "";
           if (
             documentRevisionToken(doc.bodyRevision, currentSavedBody) !==
@@ -696,25 +827,24 @@ export default defineAction({
             return "stale";
           }
 
-          const liveBefore = materializeDocCopy(committed);
-          const liveAfter = materializeDocCopy(proposal);
-
           if (liveMatchesSaved(liveBefore, currentSavedBody)) {
             decisionReason = "live_already_matches";
             return "allow";
           }
 
-          const [bodyMeta, collabTime] = await Promise.all([
-            readBodyCreationMetadata({
-              ownerEmail: doc.ownerEmail,
-              documentId: id,
-              bodyRevision: doc.bodyRevision,
-              currentSavedBody,
-              liveBefore,
-              hasPriorWrites,
-            }),
-            loadYDocUpdatedAt(id),
-          ]);
+          const [bodyMeta, collabTime] = await historyQuery(() =>
+            Promise.all([
+              readBodyCreationMetadata({
+                ownerEmail: doc.ownerEmail,
+                documentId: id,
+                bodyRevision: doc.bodyRevision,
+                currentSavedBody,
+                liveBefore,
+                hasPriorWrites,
+              }),
+              loadYDocUpdatedAt(id),
+            ]),
+          );
           const previousSavedBody = bodyMeta?.previousSavedBody ?? null;
           const verifiedBase = bodyMeta?.verifiedBase ?? null;
           const collabUpdatedAtMs = parseTimestampMs(collabTime?.updatedAt);
@@ -739,35 +869,6 @@ export default defineAction({
             bodyMeta.operation !== null &&
             EXPLICIT_RESTORE_OPERATIONS.has(bodyMeta.operation);
 
-          const backupLiveBeforeAllow = async () => {
-            const textToBackup =
-              liveBefore.kind === "body"
-                ? liveBefore.markdown
-                : extractFallbackPlainText(committed);
-            if (!isNonEmptyMarkdown(textToBackup)) return;
-            try {
-              await preserveLiveTextBeforeAdopt({
-                ownerEmail: doc.ownerEmail,
-                documentId: id,
-                title: doc.title,
-                liveMarkdown: textToBackup,
-              });
-            } catch (error) {
-              console.error(
-                "adopt-document-snapshot: history_backup_failed",
-                safeBackupErrorKind(error),
-              );
-              fail(HISTORY_BACKUP_FAILED_MESSAGE, {
-                statusCode: 503,
-                errorCode: HISTORY_BACKUP_FAILED_ERROR_CODE,
-              });
-            }
-          };
-
-          const liveChangesOnProposal =
-            liveBefore.kind !== "body" ||
-            liveAfter.kind !== "body" ||
-            !liveMatchesSaved(liveBefore, liveAfter.markdown);
           const liveMatchesMarker =
             adoptedBody !== null && liveMatchesSaved(liveBefore, adoptedBody);
 
@@ -843,9 +944,7 @@ export default defineAction({
             if (mustRefuseBrowserSave) {
               return refuseWithVerifiedBase("browser_save_live_diverged");
             }
-            if (liveChangesOnProposal && !liveMatchesMarker) {
-              await backupLiveBeforeAllow();
-            }
+
             decisionReason = "browser_save_missing_from_live_with_backup";
             return "allow";
           }
@@ -867,9 +966,6 @@ export default defineAction({
                 liveBefore.markdown,
               )
             ) {
-              if (liveChangesOnProposal) {
-                await backupLiveBeforeAllow();
-              }
               decisionReason = "marker_proposal_preserves_live";
               return "allow";
             }
@@ -888,9 +984,6 @@ export default defineAction({
                 !collabRecentlyEdited &&
                 liveMatchesSaved(liveBefore, verifiedBase.body)))
           ) {
-            if (liveChangesOnProposal) {
-              await backupLiveBeforeAllow();
-            }
             decisionReason = "no_marker_live_matches_previous";
             return "allow";
           }
@@ -905,7 +998,7 @@ export default defineAction({
             if (mustRefuseRestore) {
               return refuseWithVerifiedBase("restore_live_active");
             }
-            await backupLiveBeforeAllow();
+
             decisionReason = "explicit_restore_with_backup";
             return "allow";
           }
@@ -930,7 +1023,6 @@ export default defineAction({
             );
           }
 
-          await backupLiveBeforeAllow();
           decisionReason =
             currentSavedBody.trim() === ""
               ? "empty_snapshot_outside_clear"
@@ -938,7 +1030,7 @@ export default defineAction({
                 ? "no_marker_outside_edit"
                 : "marker_overwrite_with_backup";
           return "allow";
-        },
+        }),
       },
     );
     recordAdoptionMetric(result.status, decisionReason);

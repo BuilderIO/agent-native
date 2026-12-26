@@ -7,7 +7,10 @@ import {
   loadYDocState,
   uint8ArrayToBase64,
 } from "@agent-native/core/collab";
+import { getDbExec } from "@agent-native/core/db";
+import { registerLabs } from "@agent-native/core/labs/registry";
 import { runWithRequestContext } from "@agent-native/core/server";
+import { CREATIVE_CONTEXT_LIBRARY_LAB } from "@agent-native/creative-context";
 import { eq, sql } from "drizzle-orm";
 import {
   afterAll,
@@ -36,6 +39,7 @@ let adoptDocumentSnapshot: typeof import("./adopt-document-snapshot.js").default
 let documentRevisionToken: typeof import("../server/lib/document-revision.js").documentRevisionToken;
 
 beforeAll(async () => {
+  registerLabs([CREATIVE_CONTEXT_LIBRARY_LAB]);
   process.env.DATABASE_URL = `pglite:${TEST_DB_PATH}`;
   ({ getDb, schema } = await import("../server/db/index.js"));
   adoptDocumentSnapshot = (await import("./adopt-document-snapshot.js"))
@@ -196,6 +200,12 @@ async function outsideEdit(
   saved = "Outside edit.",
   proposed = saved,
 ) {
+  // oracle-change: Exercise the backup on a live copy older than the
+  // incoming revision. Active typing is protected separately below.
+  await getDbExec().execute({
+    sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+    args: ["2000-01-01T00:00:00.000Z", DOCUMENT_ID],
+  });
   await getDb()
     .update(schema.documents)
     .set({ content: saved, bodyRevision: (await savedPage()).bodyRevision + 1 })
@@ -238,7 +248,62 @@ async function restore(versionId: string) {
   );
 }
 
+async function saveTyping(
+  base: Awaited<ReturnType<typeof savedPage>>,
+  content: string,
+) {
+  const { default: update } = await import("./update-document.js");
+  const revision = documentRevisionToken(base.bodyRevision, base.content);
+  await runWithRequestContext({ userEmail: OWNER }, () =>
+    update.run(
+      {
+        id: DOCUMENT_ID,
+        content,
+        baseRevision: revision,
+        authoredBaseRevision: revision,
+        authoredBaseContent: base.content,
+        authoredCandidateContent: content,
+        editorSessionId: DOCUMENT_ID,
+        editorEditGeneration: 1,
+        historySessionId: DOCUMENT_ID,
+        browserSaveAttemptId: DOCUMENT_ID,
+      },
+      { caller: "frontend", userEmail: OWNER },
+    ),
+  );
+}
+
 describe("History before snapshot adoption", () => {
+  it("keeps active typing live and saves it alongside the outside edit", async () => {
+    const { default: edit } = await import("./edit-document.js");
+    const base = await savedPage();
+    const content = base.content + "\n" + UNSAVED;
+    const live = await typeInEditor(content);
+    const revision = await currentRevision();
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      edit.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: revision,
+          idempotencyKey: DOCUMENT_ID,
+          contextModeOverride: "off",
+          edits: [{ find: "Outside paragraph.", replace: "Outside edit." }],
+        },
+        { caller: "mcp", userEmail: OWNER },
+      ),
+    );
+    const result = await adopt({
+      revision: await currentRevision(),
+      adoptionUpdateBase64: uint8ArrayToBase64(
+        pageState("Outside edit.", live),
+      ),
+    });
+    expect(result.status).toBe("stale");
+    expect(body(result.stateBase64)).toContain(UNSAVED);
+    await saveTyping(base, content);
+    expect((await savedPage()).content).toBe("Outside edit.\n" + UNSAVED);
+  });
+
   it.each([
     ["plain page", UNSAVED, true],
     ["formatted page", FORMATTED, true],
@@ -303,8 +368,9 @@ describe("History before snapshot adoption", () => {
       await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
       expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
       expect(await versions()).toEqual([]);
+      // oracle-change: Keep the existing redacted error code and driver code.
       expect(log.mock.calls).toEqual([
-        ["[content-adopt-snapshot] History backup failed (23514)"],
+        ["adopt-document-snapshot: history_backup_failed", "23514"],
       ]);
     } finally {
       log.mockRestore();
@@ -454,8 +520,9 @@ describe("History before snapshot adoption", () => {
       });
       try {
         await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
+        // oracle-change: Keep the existing redacted error code and driver code.
         expect(log.mock.calls).toEqual([
-          [`[content-adopt-snapshot] History backup failed (${code})`],
+          ["adopt-document-snapshot: history_backup_failed", code],
         ]);
       } finally {
         insert.mockRestore();
@@ -471,31 +538,44 @@ describe("History before snapshot adoption", () => {
     await recoverBackup();
   });
 
-  async function expectSkippedBackup(
+  async function expectRetainedLiveCopy(
     input: Awaited<ReturnType<typeof outsideEdit>>,
     errorClass: string,
     existing: { content: string }[] = [],
   ) {
+    const before = await loadYDocState(DOCUMENT_ID);
     const log = vi.spyOn(console, "error");
     try {
-      const result = await adopt(input);
-      expect(result.status).toBe("adopted");
-      expect(body(result.stateBase64)).toBe(body(input.adoptionUpdateBase64));
+      // oracle-change: A failed conversion must stop this replacement.
+      await expect(adopt(input)).rejects.toMatchObject({
+        statusCode: 422,
+        errorCode: "unreadable_live_body",
+      });
+      // oracle-change: Retain the original bytes, including unknown blocks.
+      expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
       expect(await versions()).toEqual(existing);
+      // oracle-change: Conversion failures are distinct from database failures.
       expect(log.mock.calls).toEqual([
-        [`[content-adopt-snapshot] History backup failed (${errorClass})`],
+        ["adopt-document-snapshot: unreadable live body", errorClass],
       ]);
     } finally {
       log.mockRestore();
     }
   }
 
-  it("adopts a different proposal when an unreadable block has no words", async () => {
+  it("retains an unreadable block with no words and accepts the next save", async () => {
     const input = await outsideEdit(await unsupportedBlock());
-    await expectSkippedBackup(input, "UnreadableLiveBodyError");
+    await expectRetainedLiveCopy(input, "Error");
+    const base = await savedPage();
+    const next = base.content + " Next word.";
+    const before = await loadYDocState(DOCUMENT_ID);
+    if (!before) throw new Error("Missing live document");
+    await applyUpdate(DOCUMENT_ID, pageState(next, before));
+    await saveTyping(base, next);
+    expect((await savedPage()).content).toBe(next);
   });
 
-  it("still adopts when materializing the live copy throws", async () => {
+  it("retains the original when materializing the live copy throws", async () => {
     const input = await outsideEdit(await typeInEditor(UNSAVED));
     const liveBody = await import("../shared/live-body.js");
     const materialize = vi
@@ -504,14 +584,14 @@ describe("History before snapshot adoption", () => {
         throw Object.assign(new TypeError(UNSAVED), { code: "PRIVATE" });
       });
     try {
-      await expectSkippedBackup(input, "TypeError");
+      await expectRetainedLiveCopy(input, "TypeError");
     } finally {
       materialize.mockRestore();
     }
   });
 
   it.each(["live copy", "recent checkpoint"])(
-    "still adopts when canonicalizing the %s throws",
+    "retains the original when canonicalizing the %s throws",
     async (source) => {
       const input = await outsideEdit(await typeInEditor(UNSAVED));
       const recent = source === "recent checkpoint";
@@ -526,7 +606,7 @@ describe("History before snapshot adoption", () => {
           return original(value);
         });
       try {
-        await expectSkippedBackup(
+        await expectRetainedLiveCopy(
           input,
           "RangeError",
           recent ? [{ content: target }] : [],
@@ -547,8 +627,9 @@ describe("History before snapshot adoption", () => {
     try {
       await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
       expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
+      // oracle-change: Keep the existing redacted error code and driver code.
       expect(log.mock.calls).toEqual([
-        ["[content-adopt-snapshot] History backup failed (42P01)"],
+        ["adopt-document-snapshot: history_backup_failed", "42P01"],
       ]);
     } finally {
       log.mockRestore();
