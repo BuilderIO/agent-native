@@ -81,49 +81,95 @@ it("matches each listing to its review and the dated release record", () => {
     expect(markdown).toContain(reviewSampleCopy.more(review.name));
     expect(markdown).toContain(review.path + "#feature-table");
     const { chart, releases } = sample;
-    if (releases) expect(markdown).toContain(reviewSampleCopy.count(releases));
-    if (chart) expect(markdown).toContain(chart.label);
-    if (releases && "counted" in releases) {
-      expect(development(review.name)?.releases).toMatchObject(releases);
-    }
-    if (!chart) continue;
-    const total = chart.bars.reduce((sum, bar) => sum + bar.value, 0);
-    expect(chart.label).toContain(String(total));
-    const counts = chart.bars.map((bar) => bar.value);
-    const results = review.compatibility.table?.rows
-      .flatMap(
-        (row) =>
-          row.cells?.map((cell) =>
-            typeof cell === "object" ? cell.text : cell,
-          ) ?? [],
-      )
-      .join(" ");
-    if (id === "photocraft") continue; // Checked against the individual PSDs below.
-    if (id === "calendar") {
-      expect(review.snag).toContain("rejected all four");
-      expect(counts).toEqual([0, 4]);
-    } else if (id === "notecraft") {
-      expect(results).toContain("two of five notebooks");
-      expect(counts).toEqual([3, 2]);
-    } else if (id === "materialcraft") {
-      expect(results).toContain("7 of 12 kept our change, 4 looked right");
-      expect(counts).toEqual([4, 8]);
-    } else if (id === "figcraft") {
-      expect(results).toContain("19 of 21 imported");
-      expect(results).toContain("5 of 19 matched");
-      expect(counts).toEqual([5, 14, 2]);
-    } else {
-      const part = id === "lightcraft" ? counts[1] : counts[0];
-      expect(results, id).toContain(part + " of " + total);
-      if (id === "vectorcraft") expect(counts).toEqual([11, 1, 8]);
-      if (id === "pdfcraft") expect(counts).toEqual([10, 7, 6]);
-    }
+    const captions = [
+      ...(releases ? [reviewSampleCopy.count(releases)] : []),
+      ...(chart ? [chart.label] : []),
+    ];
+    for (const caption of captions) expect(markdown).toContain(caption);
   }
 });
+
+const months = samples.flatMap((id) => {
+  const { apps, releases } = sampleOf(id);
+  return releases && "counted" in releases ? [{ name: apps[0], releases }] : [];
+});
+it.each(months)(
+  "matches the release record for $name",
+  ({ name, releases }) => {
+    expect(development(name)?.releases).toMatchObject(releases);
+  },
+);
+
+function chartOf(id: string) {
+  const { chart } = sampleOf(id);
+  if (!chart) throw new Error("Missing chart: " + id);
+  return chart;
+}
+
+function fileResults(id: string) {
+  return reviewFor(id)
+    ?.compatibility.table?.rows.flatMap(
+      (row) =>
+        row.cells?.map((cell) =>
+          typeof cell === "object" ? cell.text : cell,
+        ) ?? [],
+    )
+    .join(" ");
+}
+
+const charts = samples.filter((id) => sampleOf(id).chart);
+it.each(charts)("labels the full sample size for %s", (id) => {
+  const { bars, label } = chartOf(id);
+  expect(label).toContain(
+    String(bars.reduce((sum, bar) => sum + bar.value, 0)),
+  );
+});
+
+// These reviews describe more than one outcome or give the counts in words.
+const detailed = [
+  { id: "notecraft", counts: [3, 2], evidence: ["two of five notebooks"] },
+  {
+    id: "materialcraft",
+    counts: [4, 8],
+    evidence: ["7 of 12 kept our change, 4 looked right"],
+  },
+  {
+    id: "figcraft",
+    counts: [5, 14, 2],
+    evidence: ["19 of 21 imported", "5 of 19 matched"],
+  },
+  { id: "vectorcraft", counts: [11, 1, 8], evidence: ["11 of 20"] },
+  { id: "pdfcraft", counts: [10, 7, 6], evidence: ["10 of 23"] },
+];
+it.each(detailed)(
+  "matches the individual outcomes for $id",
+  ({ id, counts, evidence }) => {
+    expect(chartOf(id).bars.map((bar) => bar.value)).toEqual(counts);
+    for (const phrase of evidence) expect(fileResults(id)).toContain(phrase);
+  },
+);
+
+const simple = charts.filter(
+  (id) =>
+    id !== "photocraft" &&
+    id !== "calendar" &&
+    !detailed.some((row) => row.id === id),
+);
+it.each(simple)("matches the reported fraction for %s", (id) => {
+  const { bars } = chartOf(id);
+  const total = bars.reduce((sum, bar) => sum + bar.value, 0);
+  // LightCraft reports crashes, the second outcome.
+  const part = bars[id === "lightcraft" ? 1 : 0].value;
+  expect(fileResults(id)).toContain(part + " of " + total);
+});
+
+it("shows all four rejected calendar imports", () => {
+  expect(reviewFor("calendar")?.snag).toContain("rejected all four");
+  expect(chartOf("calendar").bars.map((bar) => bar.value)).toEqual([0, 4]);
+});
+
 it("shows the file results of the PhotoCraft review", () => {
-  const { chart } = sampleOf("photocraft");
-  if (!chart) throw new Error("Missing PSD results");
-  const files = chart.bars.map(({ value }) => value);
+  const files = chartOf("photocraft").bars.map(({ value }) => value);
   expect(files.reduce((sum, value) => sum + value, 0)).toBe(psdGrade.total);
   expect(files.at(-1)).toBe(psdGrade.total - psdGrade.passed);
 });
