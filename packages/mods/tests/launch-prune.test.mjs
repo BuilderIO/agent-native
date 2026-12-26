@@ -3,13 +3,17 @@ import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import {
   chmodSync,
+  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
   realpathSync,
+  renameSync,
   rmSync,
+  statSync,
   symlinkSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { hostname, tmpdir } from "node:os";
@@ -18,6 +22,7 @@ import test from "node:test";
 
 import {
   collectRunningUsage,
+  parsePsSnapshot,
   prepareLaunchWorktree,
   pruneUnusedLaunchCopies,
   reconcileLinuxProcCoverage,
@@ -795,6 +800,20 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   git(launchDir, "update-index", "--no-assume-unchanged", "other.txt");
   git(launchDir, "checkout", "--", "other.txt");
 
+  // 3b. Tracked file hidden from git status via skip-worktree must also be preserved.
+  git(launchDir, "update-index", "--skip-worktree", "other.txt");
+  writeFileSync(join(launchDir, "other.txt"), "skip-worktree edit\n");
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  git(launchDir, "update-index", "--no-skip-worktree", "other.txt");
+  git(launchDir, "checkout", "--", "other.txt");
+
   // 4. Receipt removed during quarantine (before final deletion) must restore and preserve the worktree.
   const savedReceipt = readFileSync(receiptPath, "utf8");
   let receiptCalls = 0;
@@ -990,14 +1009,21 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
     sc.cleanup();
   }
 
-  // 6b. Modifying an already-recorded generated artifact after build invalidates its manifest tuple.
+  // 6b. Modifying an already-recorded generated artifact with the EXACT same byte length and
+  //     restored atime/mtime (same-millisecond metadata collision) is caught by SHA-256.
   const recordedArtifact = join(
     launchDir,
     process.platform === "win32"
       ? "target/release/app-bin.exe"
       : "target/release/app-bin",
   );
-  writeFileSync(recordedArtifact, "user-modified-payload-extra-bytes\n");
+  const origBytes = readFileSync(recordedArtifact);
+  const origStat = statSync(recordedArtifact);
+  const sameSizeModified = Buffer.from(origBytes);
+  sameSizeModified[0] = sameSizeModified[0] === 0x58 ? 0x59 : 0x58;
+  assert.equal(sameSizeModified.length, origBytes.length);
+  writeFileSync(recordedArtifact, sameSizeModified);
+  utimesSync(recordedArtifact, origStat.atime, origStat.mtime);
   assert.deepEqual(
     pruneUnusedLaunchCopies(repo, {
       keepCommit: removed.commit,
@@ -1006,7 +1032,32 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
     [],
   );
   assert.equal(existsSync(recordedArtifact), true);
-  // Recreate a clean launcher copy for subsequent checks.
+  // Restore original payload and timestamps, verify repeat launch CANNOT adopt a new user file.
+  writeFileSync(recordedArtifact, origBytes);
+  utimesSync(recordedArtifact, origStat.atime, origStat.mtime);
+
+  // 6c. Repeat launch on an existing worktree must NEVER adopt user files into the artifact manifest.
+  const repeatPrepared = prepareLaunchWorktree(repo, added.commit);
+  const userDuringRepeat = join(
+    launchDir,
+    "target",
+    "release",
+    "user-note.txt",
+  );
+  writeFileSync(userDuringRepeat, "added during repeat launch\n");
+  repeatPrepared.recordArtifacts();
+  repeatPrepared.release();
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(userDuringRepeat), true);
+  rmSync(userDuringRepeat);
+
+  // Recreate a clean launcher copy for subsequent checks (same-size write replaced inode on some FS).
   rmSync(
     join(
       common,
@@ -1018,6 +1069,31 @@ test("pruneUnusedLaunchCopies preserves target/notes.txt, build/.env, assume-unc
   git(repo, "worktree", "remove", "--force", launchDir);
   const cleanLaunchDir = createLauncherCopy(added.commit);
   assert.equal(cleanLaunchDir, launchDir);
+
+  // 6d. A replacement directory at launchDir copying the original .git pointer and tracked files
+  //     (new inode) must be rejected by the persisted creation-time dirDev/dirIno identity.
+  const displacedDir = join(root, "displaced-original-launch");
+  renameSync(launchDir, displacedDir);
+  mkdirSync(launchDir, { mode: 0o700 });
+  for (const name of [
+    ".git",
+    ".gitignore",
+    "item.txt",
+    "other.txt",
+    "product.json",
+  ]) {
+    cpSync(join(displacedDir, name), join(launchDir, name));
+  }
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(launchDir), true);
+  rmSync(launchDir, { recursive: true, force: true });
+  renameSync(displacedDir, launchDir);
 
   // 7. An exception thrown during post-quarantine revalidation must restore the worktree rather than strand it.
   let throwCalls = 0;
@@ -1205,6 +1281,42 @@ test("process resource coverage fails closed on lsof error annotations, missing 
           sameUser: true,
           cwd: { ok: false, code: "EACCES" },
           exe: { ok: false, code: "EACCES" },
+        },
+      ],
+      () => "alive",
+    ),
+    undefined,
+  );
+
+  // ps parsing: command string "<defunct>" with non-zombie state ("S") must NOT be exempted.
+  const parsedPs = parsePsSnapshot(
+    [
+      "  100 1000 S node cli.ts",
+      "  200 1000 S <defunct>",
+      "  201 1000 Z real-zombie",
+      "",
+    ].join("\n"),
+    100,
+    1000,
+  );
+  assert.ok(parsedPs);
+  assert.deepEqual(parsedPs.sameUserLivePids, [200]);
+  assert.equal(parsedPs.sameUserZombiePids.has(201), true);
+  assert.equal(parsedPs.sameUserZombiePids.has(200), false);
+
+  // Linux /proc: surviving same-user PID appearing in /proc AFTER ps (not in sameUserLivePids)
+  // that lacks exe (ENOENT) must also be reconciled and fail closed.
+  assert.equal(
+    reconcileLinuxProcCoverage(
+      100,
+      [],
+      [
+        {
+          pid: 250,
+          sameUser: true,
+          zombie: false,
+          cwd: { ok: true, path: "/tmp/peer" },
+          exe: { ok: false, code: "ENOENT" },
         },
       ],
       () => "alive",
