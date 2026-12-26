@@ -88,14 +88,16 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null, null]);
 });
 
-it("grades RustyFiles and muCommander and leaves Finder ungraded on both pages", () => {
+it("grades RustyFiles, muCommander and Finder on both pages", () => {
   const guide = alternatives.find((page) => page.slug === "finder");
   const review = reviewFor("rustyfiles");
   assert(guide && review);
   const comparison = guideScores(guide);
   const page = reviewReport(review);
   for (const scores of [comparison.originalScores, page.originalScores]) {
-    expect(scores.performance).toBeNull();
+    expect(scores.performance).toBeCloseTo(50.01, 2);
+    expect(scores.performanceRange?.[0]).toBeCloseTo(49.11, 2);
+    expect(scores.performanceRange?.[1]).toBeCloseTo(54.48, 2);
   }
   const rusty = comparison.rows.find((row) => row.id === "rustyfiles");
   for (const scores of [rusty, page.score]) {
