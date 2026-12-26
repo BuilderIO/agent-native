@@ -34,6 +34,7 @@ type FileResults = Partial<
           {
             method: string;
             format?: string;
+            sampleLabel?: string;
             passed: number;
             total: number;
             label: string;

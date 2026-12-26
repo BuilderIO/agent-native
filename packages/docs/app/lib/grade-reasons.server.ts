@@ -90,11 +90,6 @@ export const gradeReasons: Partial<
       },
     },
     PostHog: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested how well past events, charts and settings move between these tools.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
@@ -2768,11 +2763,6 @@ export const gradeReasons: Partial<
       },
     },
     PostHog: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested how well past events, charts and settings move between these tools.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
