@@ -20,11 +20,11 @@ export const hyperframes: AppGuide = {
   headline: "How different is HyperFrames from After Effects?",
   body: "**Expect to learn a new way of working, unless you already build web pages.** There’s a preview and a timeline, but the web page behind them is the real project.\n\nIf you don’t know HTML, an AI agent can make the changes.\n\n**HyperFrames fits videos you make again and again.** Compositing work stays in After Effects.",
   result:
-    "**Plan to export from the command line.** That made MP4s in our tests.\n\nIn the editor you install with Get, both our MP4 exports failed on a Mac, because version 0.10.42 couldn’t find Chrome or download its own copy.",
-  snag: "For command-line exports, HyperFrames lists FFmpeg and a browser as requirements.",
+    "**Plan to export from the command line.** That made MP4s in our tests.\n\nIn the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome.",
+  snag: "You’ll also need FFmpeg and a browser for command-line exports. If you’ve never used a terminal, ask an AI agent to set them up.",
   comparison: "Features",
   tradeoff:
-    "HyperFrames animates web graphics, including 3D scenes.\n\n**It has no green-screen keyer, no After Effects expressions and no way to open an .aep**, and we found tools for hands and faces but no general motion tracker. For compositing, it’s the wrong tool.",
+    "HyperFrames animates web graphics, including 3D scenes.\n\n**It has no green-screen keyer, no After Effects expressions and no way to open an .aep.** It can follow a hand or find a face, but not track anything you pick, so do your compositing elsewhere.",
   compatibility: {
     heading: "Can HyperFrames open After Effects projects?",
     table: {
@@ -37,7 +37,7 @@ export const hyperframes: AppGuide = {
           app: "After Effects project (.aep)",
           cells: [
             { status: "missing", text: "Cannot open" },
-            "HyperFrames 0.10.42, the command-line version and the Studio editor it opens, cannot open an After Effects project. On Ubuntu 24.04.5 we scanned its 762 installed files and found no .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page.",
+            "HyperFrames takes video, images, audio and fonts. Render what you want to keep in After Effects and place it in HyperFrames as footage, or rebuild the animation as a page.",
           ],
         },
         {
@@ -51,7 +51,7 @@ export const hyperframes: AppGuide = {
           app: "Project out as MP4 (command line)",
           cells: [
             { status: "partial", text: "Works; editor export failed" },
-            "You’ll need FFmpeg and a browser. Both MP4 exports failed on a Mac in the editor you install with Get, version 0.10.42.",
+            "You’ll need FFmpeg and a browser. Export failed on a Mac in the editor you install with Get.",
           ],
         },
       ],
@@ -63,7 +63,7 @@ export const hyperframes: AppGuide = {
     },
   },
   takeaway:
-    "**Choose HyperFrames if you keep making the same video with new words or numbers, or you already work with a coding agent.** Weekly charts, product updates and personalized intros suit it perfectly.\n\nStay with After Effects for one-off pieces you shape by hand and eye, and for anything with green screen or real compositing.",
+    "**Choose HyperFrames if you keep making the same video with new words or numbers, or you already work with a coding agent.** Weekly charts, product updates and personalized intros suit it well.\n\nStay with After Effects for one-off pieces you shape by hand and eye, and for anything with green screen or real compositing.",
   feedback:
     "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit footage on Linux.",
   original: "after-effects",
@@ -150,7 +150,7 @@ export const hyperframes: AppGuide = {
       id: "without-code",
       heading: "Can you change a title without touching the code?",
       blocks: [
-        { text: ["Yes, for simple changes."] },
+        { text: ["Yes, for simple changes to words and type."] },
         {
           text: [
             "**Click the title in the preview, and its settings open on the right.** You’ll find the words there, along with the font, size, weight and spacing.",
@@ -185,7 +185,7 @@ export const hyperframes: AppGuide = {
       "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac.",
+      "We checked HyperFrames features against its documentation and source code. We rendered short MP4s with its command-line tool and tried MP4 export twice in the editor Get installs, version 0.10.42, on a Mac. Both tries failed because it couldn’t find Chrome or download its own copy.",
     ],
     [
       "For After Effects projects, we scanned the 762 installed files of version 0.10.42 on Ubuntu 24.04.5 (x86_64) and found no .aep importer, checked that FFmpeg has no .aep reader, and opened the Studio editor, whose Assets import accepts only video, image, audio and fonts. That covers the command-line version and the Studio editor it opens, not the separate desktop app.",
@@ -196,7 +196,7 @@ export const hyperframes: AppGuide = {
   ],
   verdict: {
     intro:
-      "HyperFrames treats a video as a web page that you write, or describe to an AI agent, and turns it into a finished movie. If you’ve ever built a website, that will feel natural, but after years of dragging layers around it’ll feel like starting over.",
+      "HyperFrames turns web pages into finished videos. **Choose it if you make the same kind of video again and again**, such as a weekly chart or a personal intro, and want a new version just by changing the words or numbers.\n\nYou write the page or describe it to an AI agent. If you shape each shot by hand on a timeline, or work with green screen, stay with After Effects.",
     good: [
       "**Reuse a chart each week.** HyperFrames’ guide describes how to pass new values into a template. You can change the figures and keep the animation.",
       "**An agent can get you a long way in one go.** One person let theirs look around their app and asked for a demo video. It still needed a lot of polishing, but the first try did enough to make the video feel possible.",
@@ -217,7 +217,7 @@ export const hyperframes: AppGuide = {
     easing:
       "Use easing presets or the speed curve in the editor, or set the timing in code.",
     cameras: "HyperFrames uses Three.js for camera moves.",
-    mp4: "HyperFrames made MP4s from the command line. In the editor you install with Get, both our MP4 exports failed on a Mac because version 0.10.42 couldn’t find Chrome or download its own copy.",
+    mp4: "HyperFrames made MP4s from the command line. In the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome.",
     presets:
       "HyperFrames has ready-made titles, transitions and effects. It can’t load After Effects .ffx presets.",
     "plug-ins":

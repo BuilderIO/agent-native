@@ -12,7 +12,7 @@ export const abletonLive: GuideData = {
         id: "microphone",
         name: "Recording a microphone",
         values: ["verified", "partial", "missing"],
-        note: "The openDAW website can use a microphone. The Agent-Native version can’t.",
+        note: "openDAW can record one only on its website.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
@@ -23,7 +23,7 @@ export const abletonLive: GuideData = {
         id: "midi-keyboard",
         name: "Recording a MIDI keyboard",
         values: ["verified", "partial", "verified"],
-        note: "Press F12 to record in Helio. The openDAW website can use a keyboard. The Agent-Native version can’t.",
+        note: "Press F12 to record in Helio. openDAW can record a keyboard only on its website.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
@@ -45,7 +45,7 @@ export const abletonLive: GuideData = {
         id: "cut-clips",
         name: "Cut and trim clips",
         values: ["verified", "verified", "missing"],
-        note: "You can split, trim and move audio clips in the arrangement in Ableton Live and in openDAW, where the pieces on the timeline are called regions. Helio arranges note clips, not audio clips, so there is no audio clip to split, trim or move.",
+        note: "Ableton Live and openDAW let you split, trim and move audio on the timeline. Helio works with notes, not recordings.",
         sources: [
           "https://www.ableton.com/en/manual/arrangement-view/#splitting-clips",
           "https://github.com/andremichelle/openDAW/blob/8984bf5adf302d12e2da3a00200fc24e086d946e/packages/app/studio/src/ui/timeline/tracks/audio-unit/regions/RegionPointerTool.tsx#L256-L265",
@@ -100,7 +100,7 @@ export const abletonLive: GuideData = {
         id: "takes",
         name: "Recording several takes to choose from",
         values: ["verified", "partial", "missing"],
-        note: "Ableton Live lets you build one performance from the best parts of each take. The openDAW website keeps every take on its own track. The Agent-Native version can’t record.",
+        note: "Ableton Live lets you build one performance from the best parts of each take. openDAW keeps every take on its own track, and records only on its website.",
         sources: [
           "https://www.ableton.com/en/live/compare-editions/",
           "https://opendaw.studio/manuals/recording",
@@ -111,7 +111,7 @@ export const abletonLive: GuideData = {
         id: "controller",
         name: "Knobs and pads on a MIDI controller",
         values: ["verified", "partial", "missing"],
-        note: "In Ableton Live you can link a knob or pad to almost anything on screen. The openDAW website can link them too. The Agent-Native version can’t. Helio’s code passes knob and pad moves on to your instrument, but we found no way to link them to its own controls.",
+        note: "In Ableton Live you can link a knob or pad to almost anything on screen. openDAW can do it only on its website. Helio passes knob and pad moves on to your instrument, but we found no way to link them to its own controls.",
         sources: [
           "https://www.ableton.com/en/manual/midi-and-key-remote-control/",
           "https://github.com/BuilderIO/agent-native/blob/c1660ce0f86150cbca547f63f038046b572691e9/mods/opendaw/SOURCE.md#L7",
@@ -166,7 +166,7 @@ export const abletonLive: GuideData = {
         id: "phone",
         name: "Runs on a phone",
         values: ["missing", "missing", "verified"],
-        note: "openDAW’s source code shows a message on phones saying the app can’t run there.",
+        note: "openDAW needs a computer’s screen.",
         sources: [
           "https://www.ableton.com/en/shop/live/",
           "https://github.com/andremichelle/openDAW/blob/main/packages/app/studio/src/main.ts",
@@ -255,7 +255,7 @@ export const abletonLive: GuideData = {
     ],
     [
       "Can I record vocals in openDAW or Helio?",
-      "**On the openDAW website, yes. In Helio, no.**\n\nThe openDAW website can use your microphone and keeps every take on its own track. The Agent-Native version of openDAW can’t record.\n\nHelio works with notes, not recordings.",
+      "**On the openDAW website, yes. In Helio, no.**\n\nopenDAW’s website keeps every take on its own track, but the edition Get installs can’t record.\n\nHelio works with notes, not recordings.",
       "Recording in openDAW",
       "https://opendaw.studio/manuals/recording",
     ],
@@ -263,5 +263,5 @@ export const abletonLive: GuideData = {
   takeaway:
     "**Choose openDAW** if you make beats and arrangements with built-in sounds, teach music, or want something you can open in a browser on any computer.\n\n**Choose Helio** if you write melodies first and worry about production later.\n\n**Stay with Ableton Live** if you build a performance from the best parts of several takes.",
   method:
-    "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages.\n\nA feedback score needs 10 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored.",
+    "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nHelio has no Development grade, because we couldn’t verify release dates for the versions on its change list.\n\nWe read Helio 3.18’s code, which opens .helio and MIDI files, and found no reader for Live Sets. We built the app on a Mac but didn’t have a verified empty Live Set to try. openDAW refuses a Live Set.\n\nAbleton Live, openDAW and Helio were compared on what each can do, what people say about them, what they cost and how actively they’re developed. We checked features against source code and the makers’ help pages.\n\nA feedback score needs 10 firsthand reports. Bug trackers attract people with problems, so they’re quoted and never scored.",
 };

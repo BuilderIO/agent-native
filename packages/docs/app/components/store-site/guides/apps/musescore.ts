@@ -28,7 +28,7 @@ export const musescore: AppGuide = {
   ],
   verdict: {
     intro:
-      "MuseScore Studio is free even for a full orchestra, and you can prepare each player’s part from the same score. To bring a Sibelius score across, you’ll need a MusicXML export.",
+      "MuseScore Studio is a free app for writing sheet music, from a song to a full orchestral score. **It’s a good choice if you teach, arrange or write for a group**, because linked parts and printing cost nothing at any size.\n\nStay with Sibelius if a publisher expects its files or you need page turns placed for you. To bring a Sibelius score across, you’ll need a MusicXML export from a paid edition.",
     good: [
       "**Nothing is held back for a paid edition.** Orchestra-sized scores, linked parts, PDFs, audio and MusicXML are all in the one free app. The free Sibelius stops at eight staves and can’t export a PDF.",
       "**You can hear the score as you write.** One musician especially liked hearing notes as they entered them. That’s useful for catching a wrong pitch before rehearsal.",
@@ -47,7 +47,7 @@ export const musescore: AppGuide = {
   snag: "Zoom in on expression marks before you print an imported score. Words and dynamics can land on top of each other, and that’s easy to miss when the whole page is in view.",
   comparison: "Features",
   tradeoff:
-    "**You can write for a full orchestra and export the players’ parts for free.** Avid’s reference guide lists a limit of eight staves for Sibelius First.\n\nThe advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests.\n\nIn MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself.",
+    "**You can write for a full orchestra and export the players’ parts for free.** The free Sibelius stops at eight staves.\n\nThe advantage of Sibelius Ultimate comes at print time. It can place page breaks at rests.\n\nIn MuseScore Studio the Check page turns mod shows you where to look, and you move the breaks yourself.",
   compatibility: {
     heading: "Can I bring my Sibelius scores with me?",
     table: {
@@ -60,14 +60,14 @@ export const musescore: AppGuide = {
           app: ".sib scores",
           cells: [
             { status: "missing", text: "No direct open" },
-            "MuseScore Studio can’t open a .sib file directly. Export MusicXML from Sibelius Artist or Ultimate; Avid’s reference guide says Sibelius First can open MusicXML but can’t export it.",
+            "Export MusicXML from Sibelius Artist or Ultimate first. Avid says the free edition, Sibelius First, can’t export it.",
           ],
         },
         {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
             { status: "partial", text: "8 of 12 scores matched" },
-            "One score lost two lyric entries. MuseScore’s converter stopped on three other scores. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one. Compare lyrics with the original before rehearsal.",
+            "One lost a few words, and three opened only when we ignored warnings, with some note lengths changed. Compare the notes and lyrics with the original before rehearsal.",
           ],
         },
         {
@@ -89,8 +89,12 @@ export const musescore: AppGuide = {
     "**Choose MuseScore Studio if you teach, arrange for a school, church or community group, or are starting something new.** You’ll have everything you need to hand out parts.\n\n**Stay with Sibelius if a publisher or copyist expects Sibelius files**, if you rely on its automatic page layout, or if a concert is close and the parts are already on the stands. With a shelf of old scores, keep both for a while and move each piece when you next need it.",
   method: [
     [
-      "We opened 12 medieval scores exported from Sibelius 7.5.1 as MusicXML in MuseScore Studio 4.7.8 on Linux. We read the imported scores back as MusicXML and compared parts, measures, pitches, written rhythms and lyrics. We ignored rounding that left the written rhythm intact. We didn’t check layout, playback or sending edits back to Sibelius.",
+      "We opened 12 medieval scores exported from Sibelius 7.5.1 as MusicXML in MuseScore Studio 4.7.8 on Linux. We read the imported scores back as MusicXML and compared parts, measures, pitches, written rhythms and lyrics. We ignored rounding that left the written rhythm intact.",
     ],
+    [
+      "Eight of the 12 matched. One score lost two lyric entries. MuseScore’s converter stopped on the other three. When we told it to ignore score warnings, it changed some note lengths in all three and dropped 24 lyric entries in one.",
+    ],
+    ["We didn’t check layout, playback or sending edits back to Sibelius."],
     [
       "Sibelius is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
@@ -134,7 +138,7 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "page-turns",
       heading: "Can MuseScore Studio fix bad page turns?",
-      body: "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score.\n\nJump to a flagged turn and move the break to a longer rest. Avid’s reference guide says Sibelius Ultimate can look for rests and place the breaks for you.",
+      body: "**A mod can find them, but you move the breaks.** Run Check page turns on each player’s own part, not just the full score.\n\nJump to a flagged turn and move the break to a longer rest. Avid says Sibelius Ultimate can look for rests and place the breaks for you.",
       images: [
         {
           label: "MuseScore Studio",
