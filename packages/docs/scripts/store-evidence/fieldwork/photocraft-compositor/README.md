@@ -49,19 +49,19 @@ An independent reader then picked the start and end pictures of round 1 without 
 
 We measured that trace against the finished canvas in all three Compositor rounds:
 
-| Round | Strongest difference | Gone by |
-| ----- | -------------------: | ------- |
-| 1     |                 3.1% | the next saved picture, at most 53.3 ms later |
-| 2     |                 2.7% | the next saved picture, at most 48.9 ms later |
+| Round | Strongest difference | Gone by                                                                             |
+| ----- | -------------------: | ----------------------------------------------------------------------------------- |
+| 1     |                 3.1% | the next saved picture, at most 53.3 ms later                                       |
+| 2     |                 2.7% | the next saved picture, at most 48.9 ms later                                       |
 | 3     |                 0.8% | the next saved picture, 219 ms later and after the layer click, so we can’t date it |
 
 The timer allows a difference of 6 out of 255 (2.4%) in any color channel at any point. It compares with the picture from practice, while this table compares with the finished canvas, so the two percentages aren’t directly comparable.
 
-| Compositor opening time            | PhotoCraft score |
-| ---------------------------------- | ---------------: |
-| As timed                           |        74.66 (C) |
+| Compositor opening time             | PhotoCraft score |
+| ----------------------------------- | ---------------: |
+| As timed                            |        74.66 (C) |
 | Most we could add to rounds 1 and 2 |        74.79 (C) |
-| About 53 ms added to all three     |        75.15 (B) |
+| About 53 ms added to all three      |        75.15 (B) |
 
 A B needs round 3 to be too short as well, and the pictures don’t show that, so the C stands.
 
