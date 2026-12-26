@@ -16,7 +16,7 @@ export const librecad: AppGuide = {
     "LibreCAD suits 2D work you can finish on one sheet. You can draft from measurements and send a scaled PDF, but a client who expects an editable AutoCAD drawing back may need to change how you exchange files.",
   verdict: {
     intro:
-      "**LibreCAD is a free 2D drafting app for drawing plans in layers and printing them to scale.** If a client needs to edit layouts in AutoCAD, exchange a sample first because entire sheets can come back empty.",
+      "LibreCAD is a free app for drawing 2D plans to scale. **Will your client get the same sheets back** after you edit a floor plan?",
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",
@@ -165,7 +165,7 @@ export const librecad: AppGuide = {
     },
   ],
   takeaway:
-    "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** A readable plan doesn’t tell you what happened to the sheets. Keep the originals until the recipient has checked the copy.",
+    "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF. Its Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** Entire sheets can come back empty.\n\nExchange a sample first and keep the originals until the recipient has checked the copy.",
   feedback: "We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   method: [
     [

@@ -16,7 +16,7 @@ export const qcad: AppGuide = {
     "QCAD Community suits 2D work you can deliver as a DXF drawing or a scaled PDF. If a client needs an editable DWG or a set of linked sheets, keep AutoCAD for that job.",
   verdict: {
     intro:
-      "**QCAD Community is a free 2D drafting app for precise DXF plans and single-sheet PDFs.** If you need DWG files or linked drawings, the Professional trial includes tools you’ll lose when it ends.",
+      "QCAD lets you draw precise 2D plans and print them to scale. **Which tools can you keep using for free** when the Professional trial ends?",
     good: [
       "**Draft from measurements.** Enter lengths and angles directly instead of lining up each corner by eye.",
       "**Keep repeated details consistent.** A single change to a block updates every copy of that block.",
@@ -149,7 +149,7 @@ export const qcad: AppGuide = {
     },
   ],
   takeaway:
-    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** If symbols carry part numbers or the drawing has several layouts, check both in the receiving app before committing to a switch.",
+    "**Use QCAD Community for self-contained DXF drawings and single-sheet PDFs.** You can type coordinates, repeat details and set the scale yourself.\n\nDWG support and links to other drawings go away when the Professional trial ends.\n\nIts Features grade reflects the comparison with AutoCAD, including 3D modeling and sheet sets. You can do without those for a simple 2D plan.\n\n**Keep AutoCAD for jobs that have to come back as DWG.** If symbols carry part numbers or the drawing has several layouts, check both in the receiving app before committing to a switch.",
   feedback:
     "We built QCAD Community 27.1.0.0 from source on Linux (Debian 13.7) and made small changes for our Qt setup. We used a script to prepare our own starting drawings, then made the edits in QCAD’s window.",
   method: [

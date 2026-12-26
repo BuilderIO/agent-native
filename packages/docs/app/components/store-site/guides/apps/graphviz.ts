@@ -22,7 +22,7 @@ export const graphviz: AppGuide = {
     "Type the connections as a list and the layout is drawn for you. Moving a label or routing a line by hand is where the typed list stops helping.",
   verdict: {
     intro:
-      "**Choose Graphviz Online when you have a list of connections and want the app to arrange them for you.** If a line crosses a label, you can’t drag it clear.",
+      "Give Graphviz Online a list of connections and it draws the network for you. The tricky part is **keeping every route readable** as the lines multiply.",
     good: [
       "**One list gives you several pictures.** Type in some airline routes, and one menu turns them into a circle of cities, then a loose network. The circle makes each city’s routes easier to follow, and the network pulls neighbors together.",
       "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",
@@ -103,7 +103,7 @@ export const graphviz: AppGuide = {
     },
   },
   takeaway:
-    "**Use Graphviz Online when you already have a list of connections** in a spreadsheet or a script. Keep the DOT text alongside the picture so you can update it. **Stay with OmniGraffle for floor plans, wireframes and diagrams where every line needs to sit in a particular place.**",
+    "**Use Graphviz Online when you already have a list of connections** in a spreadsheet or a script. Keep the DOT text alongside the picture so you can update it.\n\nYou can’t drag a line clear of a label. **Stay with OmniGraffle for floor plans, wireframes and diagrams where every line needs to sit in a particular place.**",
   feedback:
     "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports.",
   method: [
