@@ -193,7 +193,7 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
           ],
         },
       ],
-      note: "We used PhotoCraft’s Mac app. We also added an empty layer to each file and saved it. All 22 copies matched the originals in Photoshop.",
+      note: "The chart shows how the files looked in PhotoCraft for Mac. After we added an empty layer to each file and saved it, all 22 copies looked like the originals when reopened in Photoshop.",
     },
     pictures: {
       title: "One-click background removal",
