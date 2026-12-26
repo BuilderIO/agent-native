@@ -73,6 +73,26 @@
       "ChartDB": "3 of 9 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. We left out a tenth file because it contained no tables."
     }
   },
+  "datagrip": {
+    "label": "Published SQL files opened in the query editor",
+    "total": 10,
+    "passed": {
+      "DbGate": 10
+    },
+    "notes": {
+      "DbGate": "10 of 10 published SQL files opened in DbGate 7.4.0 on Linux, opening only (December 26, 2026): dropping each file on the app opened it in a query tab with its full text, its first lines visible and, on the longest file, all 445 lines in the editor. Nothing was run and no database was connected. We chose the 10 files from public projects before we tested."
+    }
+  },
+  "tableplus": {
+    "label": "Published SQL files opened in the query editor",
+    "total": 10,
+    "passed": {
+      "DbGate": 10
+    },
+    "notes": {
+      "DbGate": "10 of 10 published SQL files opened in DbGate 7.4.0 on Linux, opening only (December 26, 2026): dropping each file on the app opened it in a query tab with its full text, its first lines visible and, on the longest file, all 445 lines in the editor. Nothing was run and no database was connected. We chose the 10 files from public projects before we tested."
+    }
+  },
   "audition": {
     "label": "Edited recordings that opened correctly in Audition",
     "total": 20,

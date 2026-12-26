@@ -474,11 +474,6 @@ export const gradeReasons: Partial<
       },
     },
     DbGate: {
-      Compatibility: {
-        sentence:
-          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for DbGate.",
@@ -1803,11 +1798,6 @@ export const gradeReasons: Partial<
       },
     },
     DbGate: {
-      Compatibility: {
-        sentence:
-          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for DbGate.",
