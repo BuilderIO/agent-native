@@ -31,7 +31,8 @@ export const acrobat: OriginalGuide = {
       alt: "Page thumbnails of Earth at Night in Acrobat Pro’s Organize pages view.",
     },
   ],
-  plans: "Acrobat Pro costs **$19.99 a month on a yearly plan billed monthly**.",
+  plans:
+    "Acrobat Pro costs **$19.99 a month on a yearly plan billed monthly**.",
   choices: [
     {
       name: "Preview",

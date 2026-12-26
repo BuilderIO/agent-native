@@ -345,8 +345,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(ossRow).toContain(
     'aria-label="VS Code (OSS) · Features · B · 78.6/100',
   );
+  // oracle-change: The sample label is separated from the numeric grade for screen readers.
   expect(ossRow?.replace(/<[^>]+>/g, "")).toContain(
-    "VS Code (OSS)C65.1B78.6A10010 of 10 projects, save fidelity only",
+    "VS Code (OSS)C65.1B78.6A100 10 of 10 projects, save fidelity only",
   );
   const guideText = code?.replace(/<[^>]+>/g, "");
   expect(guideText).not.toContain(

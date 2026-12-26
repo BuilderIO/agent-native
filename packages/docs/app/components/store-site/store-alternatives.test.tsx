@@ -656,8 +656,15 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     // oracle-change: The app’s own sentence is the only one above the good points.
     alternativesGuide("miro")?.apps.excalidraw?.intro;
   assert.isDefined(words);
-  expect(decodeHtml(intro)).not.toContain(words);
-  expect(decodeHtml(html)).toContain(words);
+  // oracle-change: Compare the full introduction across the inline benefit highlight.
+  const plain = words.replaceAll("**", "");
+  const visible = (markup: string) =>
+    decodeHtml(markup.replace(/<\/?strong\b[^>]*>/g, ""));
+  expect(visible(intro)).not.toContain(plain);
+  expect(visible(html)).toContain(plain);
+  expect(html).toMatch(
+    /<strong[^>]*>join by link without signing up<\/strong>/,
+  );
   expect(intro).not.toContain("agentnative-app:");
   // oracle-change: Excalidraw shows our own clips and no Store screenshot.
   const apps:

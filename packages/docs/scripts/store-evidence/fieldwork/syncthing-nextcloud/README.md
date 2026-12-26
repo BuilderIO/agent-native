@@ -8,14 +8,14 @@ Changing just 8 MiB in the middle of that file took almost as long as sending th
 
 ## Five rounds in seconds
 
-| App | Job | Fastest | Median | Slowest |
-| --- | --- | ---: | ---: | ---: |
-| Syncthing | Add 400 small files in 20 folders | 12.01 | 12.10 | 13.91 |
-| Syncthing | Add one 1 GiB file | 15.60 | 15.64 | 18.43 |
-| Syncthing | Change 8 MiB inside the synced 1 GiB file | 15.94 | 15.95 | 15.96 |
-| Nextcloud | Add 400 small files in 20 folders | 32.42 | 44.25 | 55.79 |
-| Nextcloud | Add one 1 GiB file | 30.13 | 42.01 | 54.12 |
-| Nextcloud | Change 8 MiB inside the synced 1 GiB file | 28.57 | 40.57 | 52.58 |
+| App       | Job                                       | Fastest | Median | Slowest |
+| --------- | ----------------------------------------- | ------: | -----: | ------: |
+| Syncthing | Add 400 small files in 20 folders         |   12.01 |  12.10 |   13.91 |
+| Syncthing | Add one 1 GiB file                        |   15.60 |  15.64 |   18.43 |
+| Syncthing | Change 8 MiB inside the synced 1 GiB file |   15.94 |  15.95 |   15.96 |
+| Nextcloud | Add 400 small files in 20 folders         |   32.42 |  44.25 |   55.79 |
+| Nextcloud | Add one 1 GiB file                        |   30.13 |  42.01 |   54.12 |
+| Nextcloud | Change 8 MiB inside the synced 1 GiB file |   28.57 |  40.57 |   52.58 |
 
 [Every counted wait](runs.csv) includes the round, order within the pair and idle time before each job. The timer used nanoseconds. The table rounds to hundredths of a second, and the scores use the original values.
 

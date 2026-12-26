@@ -509,7 +509,8 @@ function ranking(view: ReturnType<typeof show>) {
               score.querySelector("a")?.textContent ??
               score.firstElementChild?.textContent
             )?.replace(/^.* Score /, ""),
-          tested: score.lastElementChild?.textContent,
+          // oracle-change: The screen reader label starts with a separator after the score.
+          tested: score.lastElementChild?.textContent?.trim(),
         };
       })
   );
