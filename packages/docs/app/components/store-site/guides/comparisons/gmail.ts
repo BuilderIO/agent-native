@@ -12,7 +12,7 @@ export const gmail: GuideData = {
         id: "accounts",
         name: "All your accounts in one inbox",
         values: ["partial", "unknown", "verified"],
-        note: "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. A question mark means we couldn’t verify that feature in Agent-Native Mail. Thunderbird’s Unified Folders mode brings accounts together in one list.",
+        note: "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. Thunderbird’s Unified Folders mode brings accounts together in one list.",
         sources: [
           "https://support.google.com/mail/answer/6078445?hl=en",
           "",
