@@ -56,7 +56,7 @@ export const cadcraft: AppGuide = {
   compatibility: {
     heading: "Can a colleague carry on in AutoCAD?",
     table: {
-      rowLabel: "What you bring",
+      rowLabel: "AutoCAD round trip (18 DXFs, 2 DWGs)",
       takeaway:
         "Keep the original DWG and ask colleagues to check a sample DXF, one edit and every layout tab in AutoCAD before relying on it.",
       columns: ["Result", "What to expect"],
@@ -112,7 +112,7 @@ export const cadcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, for a plan you can deliver as a DXF or PDF.** AutoCAD users can keep drafting with typed commands. Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another.",
+            "**Yes, for a standalone plan you can deliver as a DXF or PDF.** AutoCAD users can keep drafting with typed commands. Put furniture and dimensions on separate layers to print a clean outline for one trade and a furnished plan for another.",
           ],
         },
         {

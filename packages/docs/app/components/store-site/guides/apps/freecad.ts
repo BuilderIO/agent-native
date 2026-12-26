@@ -71,7 +71,7 @@ export const freecad: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Ask for STEP, keep the SOLIDWORKS original, and check a known dimension before sending a STEP file on.",
+        "Ask for STEP, keep the SOLIDWORKS original, and check a known dimension before sending a STEP file on. We haven’t tested sending an edited part back to SOLIDWORKS.",
       columns: ["Result", "What to expect"],
       rows: [
         {
