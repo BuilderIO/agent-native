@@ -1196,6 +1196,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the session menu and choose Copy a handoff, or press Alt+Shift+E, edit the excerpt, and choose Copy.",
   },
+  "comfyui-compare-workflows": {
+    intro:
+      "Compare the open workflow with a saved JSON file and step through the matching differences. Seeds, steps, samplers and input links are checked node by node.",
+    points: [
+      "Checks seed, steps and sampler values on nodes with the same ID and type in both files.",
+      "Reports changed input links with current value against file value.",
+      "Previous and Next select and center each changed node in turn.",
+      "Other widget values are not compared, and nodes without a match are skipped.",
+    ],
+    howTo:
+      "Open Workflow and choose Compare workflows, then pick the JSON file to compare. Use Previous and Next in the dialog to move through the changes.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
