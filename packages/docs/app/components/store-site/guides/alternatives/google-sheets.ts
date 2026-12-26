@@ -254,7 +254,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
     libreoffice: {
       intro:
-        "The spreadsheet in LibreOffice, a free office suite. **It opens the Excel file you download from Google Sheets and keeps your sheets on your computer.**",
+        "The spreadsheet in LibreOffice, a free office suite. **It opens the Excel file you download from Google Sheets and keeps your sheets on your computer.** **We haven’t tried a Google Sheets download in LibreOffice Calc**, so check your own totals after the move.",
       slides: [
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
@@ -263,7 +263,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Much of the everyday spreadsheet work is there, but the sharing and Google services around a sheet are not. **We haven’t tried a Google Sheets download in LibreOffice Calc**, so check your own totals after the move.",
+          "Much of the everyday spreadsheet work is there, but the sharing and Google services around a sheet are not.",
         good: [
           "**You get a whole office suite for free,** with a word processor and slides beside the spreadsheet.",
           "**Everyday work is covered.** LibreOffice’s documentation covers formulas, sorting and filtering, freezing panes, conditional formatting, PivotTables and print choices.",
