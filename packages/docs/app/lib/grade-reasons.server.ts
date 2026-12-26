@@ -16,7 +16,7 @@ export const gradeReasons: Partial<
     Helio: {
       Compatibility: {
         sentence:
-          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
+          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
       Performance: {
@@ -305,7 +305,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
+          "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats.",
         status: "Not tested",
       },
       Performance: {
@@ -451,7 +451,7 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
         status: "Not tested",
       },
     },
@@ -1893,7 +1893,7 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
         status: "Not tested",
       },
     },
@@ -2098,7 +2098,7 @@ export const gradeReasons: Partial<
       },
       Compatibility: {
         sentence:
-          "We tested VSCodium, but the version of VS Code (OSS) available here uses code-server. We haven’t verified the same edits in that build.",
+          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
         status: "Not tested",
       },
     },
@@ -2444,7 +2444,7 @@ export const gradeReasons: Partial<
     Helio: {
       Compatibility: {
         sentence:
-          "We didn’t have MIDI files exported from Ableton Live to check how edits in Helio held up.",
+          "We didn’t have a verified empty Live Set or MIDI exports from Live to test in Helio.",
         status: "Can't test yet",
       },
       Performance: {
@@ -2834,7 +2834,7 @@ export const gradeReasons: Partial<
     "Open WebUI": {
       Compatibility: {
         sentence:
-          "We made 10 sample chats from published recipes but didn’t finish importing them into Open WebUI.",
+          "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats.",
         status: "Not tested",
       },
       Performance: {
