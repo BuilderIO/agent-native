@@ -20,7 +20,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
   ],
   lead: "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** None opens a Lucidchart file directly, so moving works best for new diagrams.",
   overview:
-    "**Excalidraw** is for quick sketching together, **Mermaid Live Editor** turns plain text into diagrams you can track in code, and **drawDB** is built solely for database tables. Keep **Lucidchart** if you need formal business diagrams or Visio export on a paid plan.",
+    "**Excalidraw** is for quick sketching together, **Mermaid Live Editor** turns plain text into diagrams you can track in code, and **drawDB** is built solely for database tables. **draw.io** is for formal diagrams that go to customers. Keep **Lucidchart** if you need its paid Visio export.",
   original: {
     intro:
       "Lucidchart is a web app for polished diagrams of almost every kind, built for teams.",
@@ -352,12 +352,75 @@ export const lucidchartAlternatives: AlternativesGuide = {
         ],
       },
     },
+    drawio: {
+      intro:
+        "draw.io is a free diagram app with formal shapes, made for finished diagrams rather than whiteboard sketches. We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages.",
+      review: {
+        intro:
+          "**draw.io is the closest fit here for finished diagrams.** We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages.",
+        good: [
+          "**Formal shapes that look finished.** draw.io is built around shape libraries and templates, so a flowchart or architecture diagram can look made for customers.",
+          "**Free, with the source open.** The desktop app is free to use, and the editor source is open, so you can run draw.io on your own computer instead of keeping every diagram in Lucidchart’s cloud.",
+          "**It can export by script.** The desktop app can export diagram files and folders from the command line without opening a window, which suits keeping finished diagrams with your documentation.",
+        ],
+        bad: [
+          "**The open-source edition doesn’t support simultaneous editing.**",
+          "**You can’t open a Lucidchart file directly.** Its makers say you can copy a diagram and paste it in. Check the connectors afterwards.",
+          "**SVG exports are for embedding, not for editing elsewhere.** draw.io’s makers warn that it is not an SVG editor and that SVG export is intended for embedding in web pages.",
+        ],
+        quotes: [
+          {
+            kind: "good",
+            text: "I love lucidchart but draw provides the same functionality for free",
+            source: "Hacker News, 2024",
+            url: "https://news.ycombinator.com/item?id=40258829",
+          },
+        ],
+        questions: [
+          {
+            q: "What is really free in draw.io, and where does it stop?",
+            a: "**The desktop app and the editor source are free to use.** Its makers sell a paid version to organizations that run draw.io as their own production service.",
+            sources: [
+              [
+                "draw.io editor collaboration and license",
+                "https://github.com/jgraph/drawio",
+              ],
+              [
+                "draw.io Desktop license",
+                "https://github.com/jgraph/drawio-desktop",
+              ],
+            ],
+          },
+          {
+            q: "Should I use the web app or the desktop app?",
+            a: "**Both run the same editor.** The makers run the web version, and Desktop wraps the core editor for Windows, Mac and Linux. Choose Desktop to keep working in files on your computer.",
+            sources: [
+              ["draw.io editor project", "https://github.com/jgraph/drawio"],
+              [
+                "draw.io Desktop project",
+                "https://github.com/jgraph/drawio-desktop",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
+  outside: [
+    {
+      id: "drawio",
+      name: "draw.io",
+      icon: "diagram.svg",
+      href: "https://www.drawio.com/",
+      action: "Visit draw.io",
+      ungraded: true,
+    },
+  ],
   compatibility: {
     heading: "Will your Lucidchart diagrams open?",
     table: {
       takeaway:
-        "None of the three opens a Lucidchart diagram directly, so keep the original and check anything you move.",
+        "None of the four opens a Lucidchart diagram directly, so keep the original and check anything you move.",
       columns: [
         "Lucidchart diagram in",
         "Database / SQL transfer",
@@ -388,11 +451,19 @@ export const lucidchartAlternatives: AlternativesGuide = {
             "Lucidchart's SQL export omits relationships, so keep the diagram to reconnect tables. Check for missing views too. A PostgreSQL file's view was left out after import.",
           ],
         },
+        {
+          app: "draw.io",
+          cells: [
+            { status: "unknown", text: "Copy and paste from Lucidchart" },
+            { status: "unknown", text: "Not checked" },
+            "draw.io’s makers say you can copy a Lucidchart diagram and paste it straight in. Keep the Lucidchart original until you have checked the shapes and connectors.",
+          ],
+        },
       ],
       caption:
-        "What we say about Lucidchart comes from Lucid’s documentation. We haven’t tried moving a Lucidchart diagram into any of the three.",
+        "What we say about Lucidchart comes from Lucid’s documentation. We haven’t tried moving a Lucidchart diagram into any of the four.",
     },
-    body: "**Moving either way usually means redrawing or exporting static pictures.** None of the three opens Lucidchart files, and going back with Mermaid requires a paid Lucidchart plan, whose 11 listed Mermaid types don’t include swimlanes.",
+    body: "**Moving either way usually means redrawing or exporting static pictures.** None of the four opens Lucidchart files directly, and going back with Mermaid requires a paid Lucidchart plan, whose 11 listed Mermaid types don’t include swimlanes.",
     evidence: {
       label: "Lucidchart on Mermaid",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",

@@ -302,6 +302,8 @@ export const lucidchart: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "draw.io isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "Lucidchart",
@@ -379,7 +381,7 @@ export const lucidchart: GuideData = {
     ],
     [
       "Which free app is closest to Lucidchart?",
-      "**On this page, Excalidraw**, because you drag shapes and draw together. Its look is much more casual. draw.io is closer in style, and it’s free too. We haven’t reviewed it yet.",
+      "**draw.io**, because it looks and works much more like Lucidchart: formal shapes and finished-looking diagrams, and it is free too. On this page, Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
       "draw.io",
       "https://www.drawio.com/",
     ],

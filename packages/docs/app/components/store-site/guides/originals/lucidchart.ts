@@ -9,11 +9,6 @@ export const lucidchart: OriginalGuide = {
   plans: "Lucidchart’s free plan lets you edit three diagrams.",
   choices: [
     {
-      name: "draw.io",
-      href: "https://www.drawio.com/",
-      fit: "for a free app that looks and works much more like Lucidchart",
-    },
-    {
       name: "Microsoft Visio",
       href: "https://www.microsoft.com/microsoft-365/visio/flowchart-software",
       fit: "for offices that trade Visio files every day",
