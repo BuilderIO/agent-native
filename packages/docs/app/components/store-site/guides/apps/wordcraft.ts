@@ -3,6 +3,9 @@ import {
   wordcraftAlign,
   wordcraftItalic,
   wordcraftList,
+  wordcraftLetter,
+  wordcraftReportFull,
+  wordcraftTable,
 } from "../clips";
 import type { AppGuide } from "../types";
 import { wordPerformance } from "../word-performance";
@@ -36,6 +39,9 @@ export const wordcraft: AppGuide = {
       alt: "A newsletter in WordCraft with a wide photo and two columns of text.",
       credit: { text: "NASA, ESA, CSA and STScI" },
     },
+    clipSlide(wordcraftReportFull),
+    clipSlide(wordcraftTable),
+    clipSlide(wordcraftLetter),
   ],
   verdict: {
     intro:
@@ -145,7 +151,7 @@ export const wordcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check the copy you send back in Word.** Only four of 12 documents looked right in both apps. Five looked right in WordCraft’s web edition and nine looked right back in Word after a small edit.\n\nA page count can hide smaller shifts, but long tables can change the length of the whole document. In a separate PDF test with WordCraft’s command-line tool, a 44-page budget grew to 53 pages. It stayed at 44 in ONLYOFFICE.",
+            "**WordCraft is risky when the layout has to match Word exactly.** Check the copy you send back in Word. Only four of 12 documents looked right in both apps. Five looked right in WordCraft’s web edition and nine looked right back in Word after a small edit.\n\nA page count can hide smaller shifts, but long tables can change the length of the whole document. In a separate PDF test with WordCraft’s command-line tool, a 44-page budget grew to 53 pages. It stayed at 44 in ONLYOFFICE.",
           ],
         },
       ],
@@ -175,7 +181,7 @@ export const wordcraft: AppGuide = {
       kind: "images",
       id: "pictures-and-tables",
       heading: "Can WordCraft lay out pictures and tables?",
-      body: "For a report or a newsletter, yes. WordCraft lets you merge cells, sort rows and repeat a table’s heading on each page. You can put a wide photo above two columns of text. WordCraft’s documentation explains how to wrap text around a picture and says **you can view a chart from Word, but you can’t edit it**. People have reported trouble changing table styles and keeping column widths in place. If brochures or forms are most of your work, build one real page in WordCraft before you cancel anything.",
+      body: "**WordCraft can handle a report or newsletter, but complex tables need a closer look.** You can merge cells, sort rows and repeat a table’s heading on each page. You can put a wide photo above two columns of text. WordCraft’s documentation explains how to wrap text around a picture and says **you can view a chart from Word, but you can’t edit it**. People have reported trouble changing table styles and keeping column widths in place. If brochures or forms are most of your work, build one real page in WordCraft before you cancel anything.",
       images: [
         {
           label: "WordCraft",

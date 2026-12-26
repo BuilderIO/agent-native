@@ -83,7 +83,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Do I need to draw every tile by hand?",
-      body: "**No. Build one repeating pattern.** We made this green glaze with eight connected blocks in MaterialCraft 0.5.0. Two FX-Map blocks laid out the pattern, a blur softened the edges and a gradient map added color. We built and rendered it with the Mac command-line tool, then opened the project in the Mac app.\n\nFor a quicker start, try a library pattern at the size you need. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels. The other 17 failed.",
+      body: "**No. You can change the color of every tile at once.** In this glazed pattern, one block controls the color and another softens the edges. We built and rendered the pattern with MaterialCraft’s Mac command-line tool (0.5.0), then opened the project in the Mac app.\n\nFor a quicker start, try a library pattern at the size you need. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels. The other 17 failed.",
       images: [
         {
           label: "MaterialCraft, Mac editor",
@@ -106,12 +106,12 @@ export const materialcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Drag the model in the 3D preview to see how the light catches its edges.** In MaterialCraft’s web edition, the Atomic sample shows a rounded cube beside a flat preview of the same material.",
+            "**The 3D preview makes it easy to judge the shine along an edge.** MaterialCraft’s web edition shows the same material flat and wrapped around a rounded cube. As the cube turns, you can see how the light catches the corners.",
           ],
         },
         {
           text: [
-            "Use the flat view to check the pattern and the cube to judge the shine. Before you settle on a finish, check it on your own model under the lighting in your scene.",
+            "The flat view is better for checking the pattern. For a final decision, try the finish on your own model under the lighting in your scene.",
           ],
         },
       ],

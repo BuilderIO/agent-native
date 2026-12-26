@@ -118,7 +118,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     wordcraft: {
       keepsWindow: true,
       intro:
-        "WordCraft is a free, open-source word processor for your computer, written from scratch to look and work like Word.",
+        "WordCraft is a free, open-source word processor for writing on your own computer. Reviewers take turns editing copies.",
       slides: [
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),

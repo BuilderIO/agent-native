@@ -124,7 +124,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "arpeggios",
       heading: "Can Helio turn chords into arpeggios?",
-      body: "**Yes, once you give Helio a pattern.** Create one from selected notes or use the Arpeggio patterns mod to add five. Select a chord of at least three notes, open Arpeggiate and press A to hear the choices. Undo brings the chord back. Live’s arpeggiator comes with the app.",
+      body: "**Yes, but Ableton Live is easier to start with.** Live’s arpeggiator comes with the app. Helio needs a pattern first, which you make from your own notes or get from our Arpeggio patterns mod, shown here with five to choose from. Your chord needs at least three notes, and undo brings it back.",
       images: [
         {
           label: "Helio with the Arpeggio patterns mod",
@@ -136,8 +136,8 @@ export const helio: AppGuide = {
     {
       kind: "images",
       id: "saving",
-      heading: "Does Helio keep my work when I close it?",
-      body: "**Yes. On a Mac, our edited melody was still there after we quit and reopened Helio.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
+      heading: "How safe is your work in Helio?",
+      body: "**Our edited melody was still there after we quit and reopened Helio on a Mac.** You can also save versions inside a project, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies. Keep a backup of the project somewhere else too.",
       images: [
         {
           label: "Helio, before we closed it",

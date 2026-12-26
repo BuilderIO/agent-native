@@ -1,4 +1,4 @@
-import { clipSlide, photocraftBrightness } from "../clips";
+import { clipSlide, photocraftBrightness, photocraftBrushClip } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -46,6 +46,7 @@ export const photocraft: AppGuide = {
       src: "/store-preview/guides/photocraft/photocraft-cutout.webp",
       alt: "An owl with much of its background still visible in PhotoCraft",
     },
+    clipSlide(photocraftBrushClip),
   ],
   pairs: {
     windows: [
