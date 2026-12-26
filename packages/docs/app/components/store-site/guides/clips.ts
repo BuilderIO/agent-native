@@ -102,6 +102,15 @@ export const graphvizLayout: StudyClip = {
   alt: "A made-up list of ferry routes in Graphviz Online. Choosing circo in the Engine menu redraws the map with Harbor in the middle and the other stops around it. The map is moved and put back, then dot brings back the first layout.",
 };
 
+export const graphvizFormat: StudyClip = {
+  src: "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4?v=cc5efe1645",
+  poster:
+    "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp?v=7e80bf83e3",
+  width: 1280,
+  height: 800,
+  alt: "Graphviz Online with its text hidden, showing a circle of cities and their airline routes. The format changes from SVG to PNG, which shows the picture much larger, then changes back.",
+};
+
 export const kdenlivePlay: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-play-clip.mp4?v=98182d4c76",
   poster: "/store-preview/guides/kdenlive/kdenlive-play-clip.webp?v=03c86ae1c9",
@@ -248,7 +257,6 @@ export const excalidrawMermaid: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Mermaid text typed into Excalidraw becomes a flowchart for planning an event. The box Book the hall is moved and renamed Reserve the hall, and its arrows stay attached.",
-  caption: "The plan is made up.",
 };
 
 export const pdfcraftRotate: StudyClip = {

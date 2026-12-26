@@ -297,12 +297,12 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "openpencil-remap-fonts": {
-    src: "/store-preview/mods/openpencil-remap-fonts.mp4?v=9c429c6204",
+    src: "/store-preview/mods/openpencil-remap-fonts.mp4?v=3ecb2f701b",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/openpencil-remap-fonts-result.webp?v=a46304f45e",
+        "/store-preview/mods/openpencil-remap-fonts-result.webp?v=ffa6ca91ca",
       alt: "A Mountain Weather poster in OpenPencil. The Remap fonts dialog changes the handwritten title to Inter, then Undo restores it.",
     },
   },

@@ -661,6 +661,10 @@ note(
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp",
+  "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4",
+  "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp",
+  "/store-preview/mods/openpencil-remap-fonts.mp4",
+  "/store-preview/mods/openpencil-remap-fonts-result.webp",
 );
 note(
   "store.exampleAnswer",
