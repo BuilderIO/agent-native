@@ -107,7 +107,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   compositor: [
     "Compositor is a free photo editor for making posters, covers and other layered graphics on a Mac.",
     "For a concert series, put the band photo, venue and date on separate layers. Save the Compositor project so you can swap in next week’s photo and change the date without rebuilding the poster.",
-    "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor. Keep the original project if you export a Photoshop file, since text can turn into pixels.",
+    "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor.",
+    "Keep the original project if you export a Photoshop file, since text can turn into pixels.",
   ],
   designcraft: [
     "DesignCraft is a free layout app for people making newsletters, magazines and reports to share as PDFs. Get installs the web edition.",
