@@ -1217,6 +1217,8 @@ export type SnapshotAdoptionDecision =
   | "already-adopted"
   | "stale"
   | "refuse-and-mark"
+  /** Commits `update`, built on `committed`, in place of the proposal. */
+  | { decision: "allow"; update: Uint8Array }
   | {
       decision: "refuse-and-mark";
       stampBase?: { revision: string; body: string } | null;
@@ -1614,6 +1616,7 @@ async function adoptProposal(
             return answer("stale");
           }
 
+          let update = adoptionUpdate;
           if (options.beforeCommit) {
             const rawDecision = await options.beforeCommit({
               committed,
@@ -1631,10 +1634,12 @@ async function adoptProposal(
               typeof rawDecision === "string"
                 ? rawDecision
                 : rawDecision.decision;
+            if (typeof rawDecision !== "string" && "update" in rawDecision)
+              update = rawDecision.update;
             const stampBase =
-              typeof rawDecision === "string"
-                ? null
-                : (rawDecision.stampBase ?? null);
+              typeof rawDecision !== "string" && "stampBase" in rawDecision
+                ? (rawDecision.stampBase ?? null)
+                : null;
             if (decision === "already-adopted") {
               return answer("already-adopted");
             }
@@ -1698,7 +1703,7 @@ async function adoptProposal(
             (entry) => entry !== revision,
           );
           committed.transact(() => {
-            Y.applyUpdate(committed, adoptionUpdate);
+            Y.applyUpdate(committed, update);
             const marker = committed.getMap(SNAPSHOT_ADOPTION_MAP);
             marker.set("revision", revision);
             if (options.body === undefined) marker.delete("body");

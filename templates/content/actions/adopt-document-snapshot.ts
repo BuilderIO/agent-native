@@ -19,6 +19,10 @@ import {
 } from "../server/lib/document-revision.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
 import {
+  livePageWithUnseenWrites,
+  updateToPage,
+} from "../server/lib/live-page.js";
+import {
   bodyHoldsChanges,
   withoutChange,
 } from "../shared/document-intent-merge.js";
@@ -680,8 +684,12 @@ export default defineAction({
     id: z.string().min(1),
     revision: z.string().min(1).max(200),
     adoptionUpdateBase64: z.string().min(1).max(16_000_000),
+    // Lets the server take the saved body in itself, whenever it can prove what
+    // the live copy hasn't seen. Otherwise "first" goes on to judge the
+    // proposal, and "only" answers "stale".
+    mergeOnServer: z.enum(["first", "only"]).optional(),
   }),
-  run: async ({ id, revision, adoptionUpdateBase64 }, ctx) => {
+  run: async ({ id, revision, adoptionUpdateBase64, mergeOnServer }, ctx) => {
     if (ctx?.caller !== "frontend") {
       throw Object.assign(
         new Error("This operation belongs to the browser editor."),
@@ -880,6 +888,34 @@ export default defineAction({
           ) {
             decisionReason = "live_plus_outside_writes";
             return "allow";
+          }
+
+          if (
+            mergeOnServer &&
+            liveBase !== null &&
+            liveBefore.kind === "body"
+          ) {
+            const page = await livePageWithUnseenWrites({
+              db: getDb(),
+              ownerEmail: doc.ownerEmail,
+              documentId: id,
+              live: liveBefore.markdown,
+              marker: liveBase,
+              current: {
+                content: currentSavedBody,
+                bodyRevision: doc.bodyRevision,
+              },
+            });
+            const update = page === null ? null : updateToPage(committed, page);
+            if (update) {
+              decisionReason = "live_plus_unseen_writes";
+              return { decision: "allow", update };
+            }
+          }
+
+          if (mergeOnServer === "only") {
+            decisionReason = "server_merge_unproven";
+            return "stale";
           }
 
           const hasVerifiedBase =

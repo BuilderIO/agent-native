@@ -4712,9 +4712,12 @@ describe("saves authored in a collaborative editor", () => {
         historySessionId: session,
         browserSaveAttemptId: nextId("attempt"),
       };
-      return async () => {
+      return async (authoredLiveSnapshotBase64?: string) => {
         await runWithRequestContext({ userEmail }, () =>
-          updateDocumentAction.run(request, { caller: "frontend", userEmail }),
+          updateDocumentAction.run(
+            { ...request, authoredLiveSnapshotBase64 },
+            { caller: "frontend", userEmail },
+          ),
         );
         return read();
       };
@@ -4729,6 +4732,12 @@ describe("saves authored in a collaborative editor", () => {
       capture,
       type: async (content: string) =>
         collab.applyUpdate(id, replace(await open(), content)),
+      proof: async () => {
+        const doc = await open();
+        const snapshot = Y.encodeSnapshot(Y.snapshot(doc));
+        doc.destroy();
+        return Buffer.from(snapshot).toString("base64");
+      },
     };
   }
 
@@ -5320,6 +5329,165 @@ describe("saves authored in a collaborative editor", () => {
     expect(await page.propose(saved.content)).toMatchObject({
       status: "adopted",
     });
+  });
+
+  describe.each([
+    ["the live copy ahead and proven", true, true],
+    ["the live copy equal, from a page that sends no proof", true, false],
+    ["the live copy behind, from a page that sends no proof", false, false],
+  ])("with %s", (_, reachesLive, proves) => {
+    const words = async (id: string) =>
+      (
+        await getDb()
+          .select({ content: schema.documentVersions.content })
+          .from(schema.documentVersions)
+          .where(eq(schema.documentVersions.documentId, id))
+      ).map((row: { content: string }) => row.content);
+
+    it.each([
+      [
+        "deletes words beside the agent's",
+        "Plan: review budget and schedule",
+        "Plan: review schedule",
+        ["budget", "budget (approved)"],
+      ],
+      [
+        "replaces the word the agent replaces",
+        "Plan: review budget",
+        "Plan: review costs",
+        ["budget", "spending"],
+      ],
+      [
+        "deletes the line the agent edits",
+        "Plan: review budget",
+        null,
+        ["budget", "budget (approved)"],
+      ],
+    ])(
+      "repeats no line when a person %s and types on",
+      async (_name, plan, edited, [find, put]) => {
+        const page = await openPage(`Intro\n${plan}\nClosing`);
+        const start = edited === null ? "Intro" : `Intro\n${edited}`;
+        const saves = [];
+        for (const [index, closing] of [
+          "Closing",
+          "Closing one",
+          "Closing one two",
+          "Closing one two three",
+        ].entries())
+          saves.push({
+            body: `${start}\n${closing}`,
+            save: await page.capture(`${start}\n${closing}`, "a", index + 1),
+          });
+        await page.changeBudget(find, put);
+        for (const { body, save } of saves) {
+          if (reachesLive) await page.type(body);
+          const proof = proves ? await page.proof() : undefined;
+          if (proves) await page.type(`${body} more`);
+          await save(proof);
+        }
+        const { content } = await page.read();
+        for (const word of ["Intro", "Closing", "one", "two", "three"])
+          expect(content.split(word).length - 1).toBeLessThanOrEqual(1);
+        expect(content.split("Plan").length - 1).toBeLessThanOrEqual(1);
+        const kept = [content, ...(await words(page.id))];
+        expect(kept).toContainEqual(expect.stringContaining("one two three"));
+        expect(kept).toContainEqual(expect.stringContaining(put));
+      },
+    );
+
+    it("saves a word once after its tab saved it on an older body", async () => {
+      const page = await openPage("P1 alpha\nP2 beta");
+      const outside = await page.changeBudget("P1 alpha", "P1 alpha approved");
+      expect(await page.propose(outside.content)).toMatchObject({
+        status: "adopted",
+      });
+      const tracker = {
+        ...createAuthoredContentBase(),
+        base: () => ({ ...outside, observed: undefined }),
+      };
+      const first = await page.capture(
+        "P1 alpha today\nP2 beta",
+        "c",
+        1,
+        tracker,
+      );
+      const final = "P1 alpha now approved today\nP2 beta ready";
+      const second = await page.capture(final, "c", 2, tracker);
+      if (reachesLive)
+        await page.type("P1 alpha approved today\nP2 beta ready");
+      await first(proves ? await page.proof() : undefined);
+      if (reachesLive) await page.type(final);
+      const { content } = await second(proves ? await page.proof() : undefined);
+      expect(reachesLive ? content : final).toBe(final);
+      for (const word of ["alpha", "now", "approved", "today", "ready"])
+        expect(content.split(word)).toHaveLength(2);
+    });
+
+    it("keeps a deletion when the tab's earlier saves arrive one after another", async () => {
+      const page = await openPage("Plan\nBudget");
+      const typed = await page.capture("Plan today\nBudget", "c", 1);
+      const more = await page.capture("Plan today\nBudget approved", "c", 2);
+      const removed = await page.capture("Plan\nBudget approved", "c", 3);
+      if (reachesLive) await page.type("Plan\nBudget approved");
+      for (const save of [typed, more])
+        await save(proves ? await page.proof() : undefined);
+      expect(
+        (await removed(proves ? await page.proof() : undefined)).content,
+      ).toBe("Plan\nBudget approved");
+    });
+  });
+
+  it("doesn't take a proof the live copy doesn't hold", async () => {
+    const page = await openPage("Plan\nBudget");
+    await page.changeBudget();
+    const save = await page.capture("Plan mine\nBudget", "a");
+    const ahead = await page.open();
+    ahead.getXmlFragment("default").delete(1, 1);
+    const proof = Buffer.from(Y.encodeSnapshot(Y.snapshot(ahead))).toString(
+      "base64",
+    );
+    ahead.destroy();
+    expect((await save(proof)).content).toBe("Plan mine\nBudget approved");
+  });
+
+  it("merges as before when the proof can't be read", async () => {
+    const page = await openPage("Plan\nBudget");
+    await page.changeBudget();
+    const save = await page.capture("Plan mine\nBudget", "a");
+    expect((await save("AAAA////")).content).toBe("Plan mine\nBudget approved");
+  });
+
+  it("never counts an agent's write as taken in because a tab proved its typing", async () => {
+    const page = await openPage("Plan\nBudget");
+    const save = await page.capture("Plan mine\nBudget", "a");
+    const next = await page.capture("Plan mine more\nBudget", "a", 2);
+    await page.type("Plan mine\nBudget");
+    await save(await page.proof());
+    await page.changeBudget();
+    await page.type("Plan mine more\nBudget");
+    expect((await next(await page.proof())).content).toBe(
+      "Plan mine more\nBudget approved",
+    );
+  });
+
+  it("doesn't repeat words saved before saves recorded their proof", async () => {
+    const page = await openPage("Plan\nBudget");
+    await page.changeBudget();
+    for (const [index, word] of ["one", "two", "three"].entries()) {
+      const save = await page.capture(`Plan ${word}\nBudget`, `old${index}`);
+      await page.type(`Plan ${word}\nBudget`);
+      await save();
+      await getDb()
+        .update(schema.documentBodyIntents)
+        .set({ liveSynced: false })
+        .where(eq(schema.documentBodyIntents.documentId, page.id));
+    }
+    const save = await page.capture("Plan three four\nBudget", "new");
+    await page.type("Plan three four now\nBudget");
+    const { content } = await save(await page.proof());
+    for (const word of ["Plan", "three", "four", "Budget", "approved"])
+      expect(content.split(word)).toHaveLength(2);
   });
 
   it("keeps different words typed in two tabs", async () => {

@@ -277,6 +277,37 @@ export function addsOnlyTo(earlier: string, body: string): boolean {
   );
 }
 
+/** Whether `after` is `before` with only text taken out. */
+export function deletesOnly(before: string, after: string): boolean {
+  return textHunks(before, after).every((hunk) => !hunk.insert);
+}
+
+/** The pieces of text the change from `before` to `after` put in. */
+function addedTexts(before: string, after: string): string[] {
+  return textHunks(before, after)
+    .map((hunk) => hunk.insert.trim())
+    .filter(Boolean);
+}
+
+function occurrences(body: string, text: string): number {
+  return body.split(text).length - 1;
+}
+
+/** Whether `body` shows text the change from `before` to `after` put in. */
+export function showsAddedText(
+  body: string,
+  before: string,
+  after: string,
+  which: "any" | "all",
+): boolean {
+  const added = addedTexts(before, after);
+  const shows = (text: string) =>
+    occurrences(body, text) > occurrences(before, text);
+  return which === "any"
+    ? added.some(shows)
+    : added.length > 0 && added.every(shows);
+}
+
 /**
  * `body` with the change from `before` to `after` taken back out. Text around
  * it can have changed since, so these are attempts, by the change's own words

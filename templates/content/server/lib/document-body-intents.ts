@@ -49,10 +49,25 @@ export async function readDocumentBodyIntents(args: {
 
 const MAX_SAVED_BODY_ROWS = 128;
 
+function savedFromEditor(row: {
+  groupKind: string | null;
+  actorKind: string | null;
+  origin: string | null;
+}): boolean | null {
+  if (row.groupKind === "agent_run" || row.groupKind === "operation")
+    return false;
+  return row.groupKind === "human_session" &&
+    row.actorKind === "human" &&
+    row.origin === "frontend"
+    ? true
+    : null;
+}
+
 /**
- * The bodies saved at `revisions`, and whether a person's editor saved each.
- * A page's first body has only the row written before its first change, which
- * doesn't say who saved it.
+ * The bodies saved at `revisions`, and whether a person's editor saved each;
+ * false only where History names an agent or an operation such as an import or
+ * a restore. A page's first body has only the row written before its first
+ * change, which doesn't say who saved it.
  */
 export async function readSavedBodies(args: {
   db: ContentDb;
@@ -94,12 +109,7 @@ export async function readSavedBodies(args: {
     if (row.revision === null || bodies.has(row.revision)) continue;
     bodies.set(row.revision, {
       content: row.content,
-      fromEditor:
-        row.kind !== "after"
-          ? null
-          : row.groupKind === "human_session" &&
-            row.actorKind === "human" &&
-            row.origin === "frontend",
+      fromEditor: row.kind === "after" ? savedFromEditor(row) : null,
     });
   }
   return bodies;

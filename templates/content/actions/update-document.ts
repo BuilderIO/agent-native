@@ -66,7 +66,10 @@ import {
   liveBodyWriterGateForRow,
   liveBodyWriterPageColumns,
 } from "../server/lib/live-body-writer.js";
-import { livePageWithUnseenWrites } from "../server/lib/live-page.js";
+import {
+  liveCopyHeld,
+  livePageWithUnseenWrites,
+} from "../server/lib/live-page.js";
 import {
   syncPrivateBodyReferences,
   syncPrivateIconReference,
@@ -84,6 +87,7 @@ import {
   addsOnlyTo,
   bodyHoldsChanges,
   mergeDocumentBodyIntents,
+  showsAddedText,
   withoutChange,
   changedBlocksBetween,
 } from "../shared/document-intent-merge.js";
@@ -333,6 +337,7 @@ function liveCopyShows(collabState: Uint8Array, body: string): boolean {
   }
 }
 
+const MAX_LIVE_SNAPSHOT = 1_000_000;
 const MAX_OUTSIDE_COMMITS = 6;
 const MAX_SHOWN_BODIES = 4;
 const MAX_REBUILT_BODIES = 256;
@@ -854,9 +859,9 @@ const updateDocumentAction = defineAction({
       ),
     authoredBaseRevision: z.string().optional(),
     authoredBaseObserved: z.literal(true).optional(),
-    // The server's live copy took in all of the editor's typing up to this
-    // body before the editor sent it.
-    authoredLiveSynced: z.literal(true).optional(),
+    // The editor's own doc once it held this body, as a Yjs snapshot. The
+    // server checks that its live copy holds all of it, deletions included.
+    authoredLiveSnapshotBase64: z.string().max(MAX_LIVE_SNAPSHOT).optional(),
     // Body copies take any length `content` takes. A tighter cap here refused
     // every editor save of a longer page, so the editor retried until closed.
     authoredBaseContent: z.string().optional(),
@@ -1013,7 +1018,7 @@ const updateDocumentAction = defineAction({
       ];
       if (
         (args.authoredBaseObserved ||
-          args.authoredLiveSynced ||
+          args.authoredLiveSnapshotBase64 !== undefined ||
           authoredFields.some((value) => value !== undefined)) &&
         (authoredFields.some((value) => value === undefined) ||
           args.content === undefined ||
@@ -1894,6 +1899,8 @@ const updateDocumentAction = defineAction({
           const observed =
             ctx?.caller === "frontend" && args.authoredBaseObserved === true;
           let usedMarkerFallback = false;
+          // The page shows a write whose arrival there was in doubt.
+          let showsDisputedWrite = false;
           const versions = schema.documentVersions;
           const dbTx = tx as ReturnType<typeof getDb>;
           const pageVersions = and(
@@ -1932,7 +1939,14 @@ const updateDocumentAction = defineAction({
             if (live?.kind === "body") {
               const parity = compareLiveBody(live, authoredCandidateContent);
               const same = parity === "match" || parity === "equivalent";
-              liveSynced = same || args.authoredLiveSynced === true;
+              liveSynced =
+                same ||
+                (args.authoredLiveSnapshotBase64 !== undefined &&
+                  liveCopyHeld(
+                    collabAdoptionState.state,
+                    Buffer.from(args.authoredLiveSnapshotBase64, "base64"),
+                    authoredCandidateContent,
+                  ));
               if (
                 liveSynced &&
                 collabAdoptionState.adoptedRevision &&
@@ -1942,7 +1956,10 @@ const updateDocumentAction = defineAction({
                   db: dbTx,
                   ownerEmail,
                   documentId: id,
-                  writerId: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
+                  writer: {
+                    id: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
+                    generation: args.editorEditGeneration as number,
+                  },
                   live: same ? authoredCandidateContent : live.markdown,
                   marker: {
                     revision: collabAdoptionState.adoptedRevision,
@@ -2034,6 +2051,12 @@ const updateDocumentAction = defineAction({
                   authoredCandidateContent,
                   args.authoredBaseContent,
                 ) &&
+                !(showsDisputedWrite = showsAddedText(
+                  authoredCandidateContent,
+                  prior.content,
+                  args.authoredBaseContent,
+                  "all",
+                )) &&
                 liveHoldsOutsideWrite(
                   state.state,
                   prior.content,
@@ -2128,7 +2151,8 @@ const updateDocumentAction = defineAction({
                 )));
             const writerId = `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`;
             const mergeBase =
-              protectConcurrent && priorIntents.length > 0
+              (protectConcurrent || showsDisputedWrite) &&
+              priorIntents.length > 0
                 ? await queuedEditBase({
                     db: dbTx,
                     ownerEmail,
@@ -2508,7 +2532,7 @@ const updateDocumentAction = defineAction({
                 historyBefore.bodyRevision + (lockedContentChanged ? 1 : 0),
               changedBlockIndexes: intentMerge.changedBlockIndexes,
               canonicalChanged: lockedContentChanged,
-              liveSynced: livePage !== null,
+              liveSynced,
               displacedCheckpointId,
               now: updatedAt,
             });
