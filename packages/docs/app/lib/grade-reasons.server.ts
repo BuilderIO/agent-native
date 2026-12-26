@@ -632,7 +632,7 @@ export const gradeReasons: Partial<
     FilmCraft: {
       Compatibility: {
         sentence:
-          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+          "We couldn’t find 10 published Final Cut projects with their footage to try in FilmCraft.",
         status: "Not tested",
       },
       Performance: {
@@ -649,11 +649,6 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
-      Compatibility: {
-        sentence:
-          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
@@ -1653,7 +1648,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
         status: "Not tested",
       },
     },
@@ -1667,7 +1662,7 @@ export const gradeReasons: Partial<
     "LilyPond and Frescobaldi": {
       Performance: {
         sentence:
-          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
+          "We haven’t run our speed test on LilyPond with Frescobaldi and MuseScore Studio, because LilyPond builds a score from typed text: Frescobaldi opens a MusicXML file as text with no engraved score, and its PDF and MIDI come only from engraving that text.",
         status: "Not tested",
       },
     },
@@ -2911,7 +2906,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
         status: "Not tested",
       },
     },

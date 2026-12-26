@@ -68,7 +68,7 @@ export const googleChrome: GuideData = {
         note: "Chrome keeps bookmarks, history and sign-ins separate. Brave profiles each keep their own bookmarks, history and sign-ins too. Firefox profiles keep bookmarks, passwords, settings, add-ons and history apart; containers in one profile separate only cookies, logins and site data. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t tested Zen sign-ins on real sites or switched Zen profiles from a menu.",
         sources: [
           "https://taboverview.com/blog/chrome-profiles",
-          "https://community.brave.app/t/can-we-use-two-instances-of-the-brave-browser-app-on-a-single-laptop-with-linux-mint-22-as-the-only-operating-system-for-work-purposes/592636",
+          "https://community.brave.app/t/is-it-possible-to-run-complete-separate-brave-instances-not-at-same-time/227357",
           "",
           "https://support.mozilla.org/en-US/kb/profile-management",
         ],

@@ -141,9 +141,11 @@
     "label": "Projects from other editors",
     "total": 1,
     "passed": {
+      "Kdenlive": 0,
       "Shotcut": 0
     },
     "instead": {
+      "Kdenlive": "No way to open Final Cut Pro projects",
       "Shotcut": "No way to open Final Cut Pro projects"
     }
   },
