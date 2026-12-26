@@ -486,7 +486,7 @@ export const gridcraft: AppGuide = {
           text: "… I have almost 2000 fonts on my system but GridCraft can't list them. I see only a few default fonts in font picker.",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/gridcraft/issues/5077",
-          emphasis: "GridCraft can't list them",
+          emphasis: "I see only a few default fonts",
         },
       ],
     },

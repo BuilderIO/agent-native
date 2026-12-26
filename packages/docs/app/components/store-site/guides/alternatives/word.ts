@@ -71,7 +71,7 @@ export const wordAlternatives: AlternativesGuide = {
           text: "…MS Office started to become worse, not better, in its user interface, so LibreOffice Writer became better than MS Word for what I need…",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=50829104",
-          emphasis: "LibreOffice Writer became better than MS Word",
+          emphasis: "MS Office started to become worse, not better",
         },
       ],
       questions: [

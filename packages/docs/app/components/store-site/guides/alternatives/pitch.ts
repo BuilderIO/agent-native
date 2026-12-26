@@ -53,7 +53,6 @@ export const pitchAlternatives: AlternativesGuide = {
           text: "In Pitch, from one button you could create a link to share with any external party.",
           source: "Figma Forum, 2025",
           url: "https://forum.figma.com/suggest-a-feature-11/easier-sharing-of-presentation-46596",
-          emphasis: "from one button you could create a link",
         },
       ],
       link: ["Visit Pitch", "https://pitch.com/"],
@@ -134,7 +133,7 @@ export const pitchAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "Transitions appear stuttery, laggy, and less fluid than expected.",
-            source: "GitHub, 2026 (not included in the count)",
+            source: "GitHub, 2026",
             url: "https://github.com/storytold/deckcraft/issues/1624",
             emphasis: "Transitions appear stuttery, laggy",
           },
@@ -221,14 +220,14 @@ export const pitchAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "When several people review a deck on the same self-hosted Open Slide instance, it’s hard to tell who left each comment.",
-            source: "GitHub, 2026 (not included in the count)",
+            source: "GitHub, 2026",
             url: "https://github.com/open-slide/open-slide/issues/643",
             emphasis: "hard to tell who left each comment",
           },
           {
             kind: "bad",
             text: "Current export is fine visually, it just makes tables hard to edit after .pptx generation…",
-            source: "GitHub, 2026 (not included in the count)",
+            source: "GitHub, 2026",
             url: "https://github.com/open-slide/open-slide/issues/731",
             emphasis: "makes tables hard to edit",
           },
