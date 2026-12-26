@@ -141,7 +141,7 @@ export const lightcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, if you like to choose by eye.** Put two similar shots side by side in LightCraft for Mac and zoom in. Both move together, so the softer one gives itself away, just as in Lightroom. LightCraft’s makers say it can also group similar shots and spot blurry ones, but it can’t tell when someone’s eyes are closed. For weddings and group portraits, you’d still check every face.\n\n**Mark your picks with stars.** They go into the exported JPEG, while our Pick flag didn’t turn up there. Before you export, click just the one you want, because flagging a favorite can leave both photos selected. In the Agent-Native version, the optional Blink Compare mod switches between two shots at the same zoom.",
+            "**Yes, especially for comparing focus.** In LightCraft for Mac, two photos zoom together just as they do in Lightroom, making a soft shot easier to spot.\n\nLightCraft’s makers say it groups similar shots and spots blur, but it can’t detect closed eyes. Check every face in group portraits.\n\n**Use stars if you want the rating to travel with a JPEG.** Our stars survived export, but the Pick flag didn’t.\n\nFlagging one photo can leave both selected, so select just your favorite before exporting. The optional Blink Compare mod in Agent-Native switches between two shots at the same zoom.",
           ],
         },
         {
@@ -198,6 +198,12 @@ export const lightcraft: AppGuide = {
     },
   ],
   questions: [
+    [
+      "Can a developer automate photo exports?",
+      "LightCraft’s separate command-line app can run an MCP server so an AI assistant can develop and export photos without opening a window. We checked the code without running the server.",
+      "MCP server code",
+      "https://github.com/storytold/lightcraft/blob/4ddea79fae78d10b3d2b86ac108a26fa9ed01581/crates/mcp/src/lib.rs",
+    ],
     [
       "Is LightCraft really free?",
       "Yes. It's open source and you don't need a subscription. Its makers also sell optional plans for making AI pictures and video, and you can edit photos without one.",

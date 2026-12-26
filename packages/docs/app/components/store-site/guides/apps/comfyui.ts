@@ -7,6 +7,8 @@ export const comfyui: AppGuide = {
   name: "ComfyUI",
   path: "/apps/reviews/comfyui/",
   title: "ComfyUI review: Is it worth leaving Midjourney for in 2027?",
+  intro:
+    "A prompt still works, but ComfyUI gives you the steps Midjourney normally handles for you. That extra setup pays off when you want to repeat an edit.",
   description:
     "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?",
   edition: "Checked December 2026 · ComfyUI 0.49.0 documentation",
@@ -29,7 +31,7 @@ export const comfyui: AppGuide = {
     },
   ],
   headline: "How does ComfyUI feel next to Midjourney?",
-  body: "In Midjourney, you start with a sentence. ComfyUI is a workbench. Each job sits in its own box, with lines carrying the result from one to the next. **Start with a template.** Change the words first, then follow the lines to see where the picture gets its size and style.",
+  body: "**Start with a template if you’re used to typing a prompt in Midjourney.** In ComfyUI, each box handles part of the job and the lines show how the result moves from one step to the next.",
   result:
     "If a ComfyUI PNG already contains the recipe, you can pick up where you left off. Drag the picture onto the canvas and the steps come back, ready to edit.",
   snag: "The Agent-Native edition’s starter example needs no model. To turn words into pictures, you’ll need to supply the model files.",
@@ -99,11 +101,11 @@ export const comfyui: AppGuide = {
     {
       kind: "story",
       id: "boxes",
-      heading: "What do all the boxes do?",
+      heading: "How hard is it to change a workflow?",
       blocks: [
         {
           text: [
-            "Read them from left to right. The first box opens a photo of a butterfly. The second, called Upscale Image, sets the new size, and the third shows the result. **Change the width or height in the middle box, then press Run to make the picture again.**",
+            "**Changing one step is easy once you know which box controls it.** In this three-step workflow, you can change the butterfly photo’s size in the middle box and keep the same input and preview.",
           ],
         },
         {
@@ -144,7 +146,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. A script can queue the same steps for each photo. **Check the results before you post them.** A square crop that frames a pair of shoes nicely might cut the handles off a handbag.",
+            "**Yes, with a script to queue the steps for each photo.** Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag.",
           ],
         },
       ],
@@ -156,7 +158,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "Suppose you want to change the color of a coat. **Paint over the coat in the mask editor** to mark the area. The mask tells ComfyUI where to work. You still need a separate step to change the color.",
+            "**Yes, but marking the area and changing it are separate jobs.** For example, a mask tells ComfyUI where the coat is, and another step gives it a new color.",
           ],
         },
       ],
