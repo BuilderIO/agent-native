@@ -105,13 +105,16 @@ export const graphviz: AppGuide = {
   takeaway:
     "**Use Graphviz Online when you already have a list of connections** in a spreadsheet or a script. Keep the DOT text alongside the picture so you can update it. **Stay with OmniGraffle for floor plans, wireframes and diagrams where every line needs to sit in a particular place.**",
   feedback:
-    "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports. Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback sources are listed with its reports.",
+    "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports.",
   method: [
+    [
+      "Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback sources are listed with its reports.",
+    ],
     [
       "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a rented Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try.",
+      "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try.",
     ],
     [
       "Pictures: Graphviz Online can draw a flowchart, though the lines take long detours.",

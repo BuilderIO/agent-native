@@ -31,7 +31,7 @@ export const clips: AppGuide = {
   },
   slides: [],
   headline: "Does Agent-Native Clips feel like Loom?",
-  body: "As in Loom, you record your screen, stop and send a link.\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
+  body: "As in Loom, **you record your screen, stop and send a link.**\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
     "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra.",
   snag: "We found no dedicated Clips phone app for screen recording; its release notes only describe recording camera video in the Agent-Native mobile app.",
@@ -92,6 +92,18 @@ export const clips: AppGuide = {
     ["We didn’t test audio, uploads or Loom links."],
   ],
   original: "loom",
+  reports: [
+    {
+      name: "Agent-Native Clips",
+      quotes: [
+        {
+          text: "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys).",
+          source: "GitHub issue, September 26, 2026",
+          href: "https://github.com/BuilderIO/agent-native/issues/6031",
+        },
+      ],
+    },
+  ],
   notes: {
     length:
       "Loom’s free plan allows 25 videos of up to five minutes each. Clips lets you record for longer, and we found no 25-video limit with connected storage. We haven’t tried a long recording.",

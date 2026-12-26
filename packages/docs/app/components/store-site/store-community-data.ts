@@ -1,6 +1,7 @@
 import counts from "../../../scripts/store-evidence/community/december/counts.json";
 import recounts from "../../../scripts/store-evidence/community/december/feedback-counts.json";
 import enUS from "../../i18n/en-US";
+import { photoshopReports } from "./guides/review-quotes";
 import type { Feedback, Fieldwork } from "./store-fieldwork";
 import { display, letterGrade } from "./store-grade";
 import { evidenceUrl } from "./store-photo-report-data";
@@ -46,8 +47,8 @@ const apps: Record<Id, [string, string, string, string]> = {
   photoshop: [
     "Photoshop",
     "brands/photoshop.png",
-    "Tools for professional work. Several people rate Photoshop well above GIMP. One likes **generative fill** for “routine things like adding an extra row of bricks to a wall”.",
-    "A **simpler interface** and a lower price. One person describes “Menus nested in menus nested in dialogue boxes”. Another is “really tired of shelling out $90/month for Photoshop, Illustrator and Acrobat”.",
+    photoshopReports.love,
+    photoshopReports.miss,
   ],
   figcraft: [
     "FigCraft",

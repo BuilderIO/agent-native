@@ -6,7 +6,7 @@ export const photoshopAlternatives: AlternativesGuide = {
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "Get installs PhotoCraft’s web edition. Most examples below show what you can do in its Mac app.",
-  lead: "PhotoCraft and Compositor open layered PSDs, but layers can look right and still lose editability. GIMP is the free desktop option with its own plug-in system.",
+  lead: "PhotoCraft keeps Photoshop’s shortcuts and panels, Compositor gives the picture more room, and GIMP has its own plug-ins. **A layered PSD can look right in a free editor and still lose the parts a client needs to edit.**",
   overview:
     "Compositor flattened the Smart Objects in both small sample files that had them. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections.",
   original: {
@@ -98,7 +98,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     photocraft: {
       keepsWindow: true,
       intro:
-        "PhotoCraft keeps Photoshop’s panels, shortcuts and layer controls but is an early alpha without plug-ins.",
+        "PhotoCraft feels closest to Photoshop, but this early release doesn’t run Photoshop plug-ins. Developers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app.",
       review: {
         intro:
           "Open PhotoCraft and **you’ll find most things where Photoshop puts them**. Try one of your own layered projects first and keep the original: Get installs the web edition, most of our examples come from the Mac app, and PhotoCraft is still in early alpha.",
@@ -209,7 +209,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     compositor: {
       keepsWindow: true,
       intro:
-        "Compositor gives the canvas more room, but you need an Apple silicon Mac running macOS 26 or later.",
+        "Compositor leaves more room for the canvas on Apple silicon Macs running macOS 26 or later. Its optional MCP connection lets an AI assistant edit the open project.",
       review: {
         intro: "Compositor is free, and one person maintains it.",
         good: [
@@ -290,7 +290,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     },
     gimp: {
       intro:
-        "GIMP is a free photo editor for Linux, Windows and macOS with its own plug-ins and scripting. We tried GIMP 3.2.2 on Linux. The Mac and Windows versions weren’t tried.",
+        "GIMP has its own plug-ins and scripting on Linux, Windows and macOS. We tried GIMP 3.2.2 on Linux only.",
       review: {
         intro:
           "**GIMP is the established free choice if you want a desktop photo editor and do not want a subscription.**",

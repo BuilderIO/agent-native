@@ -155,7 +155,6 @@ const jaJP = {
     cliTerminal: "ターミナル",
     cliSkills: "エージェントスキル",
     macApp: "Mac版アプリ。",
-    ownBuild: "MODを加えた独自ビルドです。",
     exampleAnswer: "回答は例です。",
     fullComparison: "詳しい比較を見る",
     modsIntro:
@@ -4424,17 +4423,17 @@ const jaJP = {
     lightroomClassicTimed:
       "速度を計測したのは、同じAdobeプランに含まれるデスクトップアプリのLightroom Classicです。新しい方のLightroomアプリは、サインイン中のアカウント自身のライブラリを開くため、計測していません。Lightroom Classicの速度のグレードは、Lightroomの総合スコアに反映されます。",
     lightroomClassicGrade:
-      "darktableはC、Lightroom ClassicとRawTherapeeはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示にはLightroom Classicがほかの2つよりはるかに長くかかり、写真を明るくする処理と書き出しにはRawTherapeeがはるかに長くかかりました。",
+      "darktableはC、Lightroom Classic、RawTherapee、LightCraftはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示はLightroom Classicが、写真を明るくする処理はRawTherapeeが最も長くかかり、書き出しはLightCraftがずば抜けて長くかかりました。",
     designAppsTimed:
-      "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftはレンタルしたMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
+      "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftはMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
     whiteboardAppsTimed:
       "自作のローカルテストページで、各座席表に3,240席を配置して、tldraw と Excalidraw だけをテストしました。AFFiNE は今回のテストに含まれていません。",
     drawioTimed:
       "draw.io はぎりぎりで A 評価でした。初回を除くと B 評価になります。1 回ずつ除いて計算したスコアは 89.9～93.0 点でした。各3,240席の座席表8枚で draw.io を Excalidraw と比較して評価しました。どちらもローカル環境でオフラインで実行し、Lucidchart は今回のテストに含めていません。Excalidraw の A 評価は tldraw と比較した別のテストの結果です。",
     databaseAppsTimed:
-      "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらもレンタルしたMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
+      "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらもMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
     noteAppsTimed:
-      "AppFlowyとAFFiNEの速度のグレードは、レンタルした同じMacで架空の長い文書を使い、この2つのアプリだけを比べたものです。Notionはこのテストに含まれていません。",
+      "AppFlowyとAFFiNEの速度のグレードは、同じMacで架空の長い文書を使い、この2つのアプリだけを比べたものです。Notionはこのテストに含まれていません。",
   },
   grades: {
     app: "アプリ",

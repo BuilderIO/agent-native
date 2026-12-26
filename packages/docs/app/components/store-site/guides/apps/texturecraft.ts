@@ -175,9 +175,28 @@ export const texturecraft: AppGuide = {
   ],
   takeaway:
     "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. Start with a model the size you normally work on. Save the project, reopen it and check an export in the app where you’ll use it.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
-  feedback:
-    "We checked the same 16 features for Painter and TextureCraft. We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac. We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.\n\nFull support earns one point and partial support earns half. We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown. Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux. It rejected all 12. We didn’t repeat this test in the web edition. We timed TextureCraft 0.7.4 against Material Maker 1.8 on Linux with an NVIDIA L4 graphics card. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test.\n\nBug reports illustrate problems and don’t count toward user feedback grades.",
+  feedback: "We checked the same 16 features for Painter and TextureCraft.",
   method: [
+    [
+      "We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac.",
+    ],
+    [
+      "We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.",
+    ],
+    ["Full support earns one point and partial support earns half."],
+    [
+      "We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown.",
+    ],
+    [
+      "Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux.",
+    ],
+    ["It rejected all 12. We didn’t repeat this test in the web edition."],
+    [
+      "We timed TextureCraft 0.7.4 against Material Maker 1.8 on Linux with an NVIDIA L4 graphics card. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test.",
+    ],
+    [
+      "Bug reports illustrate problems and don’t count toward user feedback grades.",
+    ],
     [
       {
         text: "TextureCraft’s file and painting tools",
@@ -298,6 +317,13 @@ export const texturecraft: AppGuide = {
     },
     {
       name: "Substance 3D Painter",
+      quotes: [
+        {
+          text: "With 16GB I can easily run out of VRAM and encounter serious slow downs when working with multiple 4K texture sets in Substance Painter.",
+          source: "Hacker News, September 21, 2022",
+          href: "https://news.ycombinator.com/item?id=32924959",
+        },
+      ],
     },
   ],
 };

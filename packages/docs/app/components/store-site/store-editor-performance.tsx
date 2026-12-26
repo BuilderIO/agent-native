@@ -78,18 +78,25 @@ export function EditorPerformance({
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
       <GradedHeading value={score}>{copy.title}</GradedHeading>
-      <p className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text={summary} />
-      </p>
+      {summary.split("\n\n").map((paragraph, index) => (
+        <p
+          key={index}
+          className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]"
+        >
+          <Highlights text={paragraph} />
+        </p>
+      ))}
       {trial.apart && <ApartGrades trial={trial} />}
       {gradedExtras.map((extra) => (
         <div
           key={extra.source}
           className="mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]"
         >
-          <p className="mt-0 mb-2">
-            <Highlights text={extra.summary} />
-          </p>
+          {extra.summary.split("\n\n").map((paragraph, index) => (
+            <p key={index} className="mt-0 mb-2">
+              <Highlights text={paragraph} />
+            </p>
+          ))}
           {extra.apart && (
             <>
               <ApartGrades trial={extra} />

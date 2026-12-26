@@ -105,7 +105,6 @@ const noteText = (note: PictureNote, { store }: Messages) =>
   ({
     "store.exampleAnswer": store.exampleAnswer,
     "store.modDetail.spedUp": store.modDetail.spedUp,
-    "store.ownBuild": store.ownBuild,
   })[note];
 const creditMarkdown = (
   { credits, note }: ReturnType<typeof slideCredits>,

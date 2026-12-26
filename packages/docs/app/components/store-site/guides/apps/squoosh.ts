@@ -9,6 +9,8 @@ export const squoosh: AppGuide = {
   name: "Squoosh",
   path: "/apps/reviews/squoosh/",
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
+  intro:
+    "Like TinyPNG, Squoosh lets you drop a picture into a browser. The difference is that you can see what the smaller file will look like before you save it.",
   description:
     "Squoosh lets you shrink a photo in your browser and see how much detail you lose before you save it. TinyPNG handles up to 20 pictures per free session.",
   verdict: {
@@ -29,9 +31,9 @@ export const squoosh: AppGuide = {
   choice: "A free, open-source TinyPNG alternative that works in your browser",
   reason:
     "Squoosh shows what you lose before you save, and your picture stays on your computer. One picture at a time is the price of that control.",
-  slides: [clipSlide(squooshQuality), clipSlide(squooshResize)],
+  slides: [clipSlide(squooshResize)],
   headline: "How much control do you want over file size?",
-  body: "TinyPNG picks the settings for you. In Squoosh, **adjust the quality and compare the two versions** before you save. MozJPEG saves a JPEG and OxiPNG saves a PNG. For a very large photo, try Browser PNG if OxiPNG stalls. On squoosh.app, OxiPNG gave us no file within three minutes on either of two tries with a 51-megapixel photo.",
+  body: "**TinyPNG chooses the settings for you.** Squoosh lets you compare the compressed picture with the original as you adjust the quality.\n\nFor very large PNGs, try Browser PNG if OxiPNG stalls. With a 51-megapixel photo on squoosh.app, OxiPNG gave us no file within three minutes on either try.",
   result:
     "If a photo is wider than your page needs, try resizing it before lowering the quality. Check fine details at the size people will see.",
   snag: "Squoosh opens one picture at a time, so a folder of fifty means fifty rounds of the same clicks.",
@@ -98,10 +100,11 @@ export const squoosh: AppGuide = {
       kind: "story",
       id: "quality",
       heading: "How small can you make a photo before it looks blurry?",
+      clip: squooshQuality,
       blocks: [
         {
           text: [
-            "**Start with the width you need on the page.** If the original is wider, resize it first. Then lower the quality and watch a sharp edge, such as a roof against the sky. If it starts to blur, move the slider back a little.",
+            "**Stop when fine edges start to break up.** On the lighthouse photo, lowering JPEG quality from 75 to 11 cut the file from 374 kB to 48.8 kB, but the image turned blocky.",
           ],
         },
         {
@@ -118,7 +121,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. Choose OxiPNG or WebP to keep the background transparent.** JPEG can’t store transparency. If you turn on Reduce palette for a smaller PNG, check the edges of the logo and any soft shadows before you save.",
+            "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and reducing a PNG’s palette can change soft shadows, so check the edges before saving.",
           ],
         },
       ],
@@ -130,7 +133,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**TinyPNG is easier for a batch.** Its free website takes up to 20 pictures per session. Squoosh’s web app opens one at a time. In Agent-Native, the free Compress multiple images mod lets you check several pictures and save them together, but only as JPEGs. For transparent logos, stick to individual exports.",
+            "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh’s web app takes one at a time.\n\nThe optional Compress multiple images mod in Agent-Native saves several pictures together, but only as JPEGs. Export transparent logos one at a time.",
           ],
         },
         {

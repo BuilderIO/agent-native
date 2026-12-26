@@ -1,4 +1,5 @@
 import { clipSlide, photocraftBrightness, photocraftBrushClip } from "../clips";
+import { photoshopReports } from "../review-quotes";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -11,7 +12,7 @@ export const photocraft: AppGuide = {
   description:
     "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts.",
   intro:
-    "PhotoCraft mirrors Photoshop’s panels and shortcuts in a free editor, with early-alpha tradeoffs in plug-ins, cutouts, hard-brush curves and complex PSD layers.",
+    "Photoshop users can keep their brush and move shortcuts, and the layers and masks are where you expect them. Try a copy of a layered file before trusting PhotoCraft with a client handoff.",
   verdict: {
     intro:
       "Photoshop users will recognize the panels and shortcuts. **PhotoCraft covers everyday edits, but lacks Photoshop plug-ins and Generative Fill.** Its makers call it early alpha. Get installs the web edition. Most editing examples here use the Mac app.",
@@ -164,6 +165,7 @@ export const photocraft: AppGuide = {
   activity:
     "The activity chart includes automated code changes. It doesn’t tell you how many new features shipped.",
   original: "photoshop",
+  reports: [photoshopReports],
   stories: [
     {
       kind: "story",
@@ -339,7 +341,7 @@ export const photocraft: AppGuide = {
   ],
   studies: {
     "color-adjustments": {
-      heading: "Color adjustments",
+      heading: "Will a color adjustment look the same in Photoshop?",
       body: "**Check adjustment layers before handing a PSD back.** In the Mac apps, one Hue/Saturation adjustment looked nearly identical, but another file showed a visible color difference.",
       images: [
         {

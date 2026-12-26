@@ -9,6 +9,8 @@ export const vectorcraft: AppGuide = {
   name: "VectorCraft",
   path: "/apps/reviews/vectorcraft/",
   title: "VectorCraft review: Can it replace Illustrator in 2027?",
+  intro:
+    "Illustrator users will recognize the tools, panels and Pathfinder controls. The harder part is sending someone a drawing they can still edit in Illustrator.",
   description:
     "VectorCraft is a free, open-source drawing app with Illustrator’s layout, tools and shortcuts for logos, icons, posters and maps. Its makers say it opens many .ai files, but layers and live effects may not survive saving back to .ai.",
   edition:
@@ -147,7 +149,7 @@ export const vectorcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and it’s a better free choice for a new logo than SVG-Edit.** Every part stays its own shape, so moving one piece or changing one color doesn’t mean redrawing the rest. When you want a single outline, Pathfinder joins shapes together or cuts one out of another, which SVG-Edit can’t do. The panel has the name Illustrator users will look for.",
+            "**VectorCraft is the better choice for building a new logo from shapes.** The pieces stay separate until you use Pathfinder to join them or cut one from another, a step SVG-Edit can’t do.",
           ],
         },
         {
@@ -172,7 +174,7 @@ export const vectorcraft: AppGuide = {
       kind: "images",
       id: "trace-a-photo",
       heading: "Is image tracing good enough to use?",
-      body: "**Yes for a stylized illustration, no for a faithful copy.** Our butterfly photo was 2,000 pixels wide. At 16 colors, the orange turned brown and fine details looked speckled. Expand lets you recolor individual shapes, but that’s slow on a busy photo. Start with a simple picture. VectorCraft recommends a width of 1,500 pixels or less.",
+      body: "**Yes for a stylized illustration, no for a faithful copy.** With 16 colors, the orange on our 2,000-pixel butterfly turned brown and the fine details looked speckled.\n\nExpand lets you recolor the shapes individually, but that’s slow on a busy photo. VectorCraft recommends starting with an image no wider than 1,500 pixels.",
       images: [
         {
           label: "After Image Trace",
@@ -190,13 +192,19 @@ export const vectorcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Don’t rely on it yet.** On VectorCraft’s public bug list, people report pens that don’t click or don’t change the width of a line, though one Linux user says a later update fixed theirs. If you draw letters or illustrations by hand, spend an afternoon with your own tablet before you move any work. It matters much less for logos and icons you build from shapes with a mouse. We’re going by those reports, because we haven’t tried a tablet ourselves.",
+            "**Try your tablet before moving a lettering or illustration job.** People on VectorCraft’s bug tracker report missed clicks and lines that ignore pressure, though one Linux user says an update fixed theirs.\n\nWe haven’t tested a tablet ourselves. For logos built with a mouse, this matters much less.",
           ],
         },
       ],
     },
   ],
   questions: [
+    [
+      "Can a developer automate a drawing?",
+      "VectorCraft’s separate command-line app includes an MCP server so an AI assistant can draw and inspect artwork. We checked the code without running the server.",
+      "MCP server code",
+      "https://github.com/storytold/vectorcraft/blob/c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d/crates/mcp/src/lib.rs",
+    ],
     [
       "Can VectorCraft open my .ai files?",
       "VectorCraft’s makers list .ai support. Some brushes and effects turn into plain shapes, so keep your originals.",

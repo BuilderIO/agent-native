@@ -1,3 +1,4 @@
+import { sibeliusPerformance } from "../sibelius-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -8,6 +9,7 @@ export const sibelius: OriginalGuide = {
   plans:
     "Sibelius First is free for scores with up to eight staves. Editing larger scores takes a paid edition, and Avid’s own page has the current prices. Checked December 2026.",
   guideLink: "See the free Sibelius alternative",
+  performance: sibeliusPerformance,
   slides: [
     {
       src: "/store-preview/guides/sibelius-alternatives/sibelius-ultimate-main.webp",

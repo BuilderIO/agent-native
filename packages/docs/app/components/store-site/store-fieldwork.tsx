@@ -6,6 +6,7 @@ import {
   validSeries,
   medianMs,
   missingTimings,
+  performanceReading,
 } from "./store-performance-reading";
 import type { FeatureGrid } from "./store-photo-report-data";
 
@@ -103,6 +104,17 @@ export function trialNames(fieldwork?: Fieldwork) {
     return fieldwork.trial.runs.map(({ app }) => app);
   return (
     fieldwork?.grid?.apps ?? fieldwork?.trial?.runs.map((run) => run.app) ?? []
+  );
+}
+
+export function primaryTimingNames(fieldwork?: Fieldwork) {
+  const names = trialNames(fieldwork);
+  const extra = fieldwork?.additionalTrials;
+  if (!extra?.length) return names;
+  return names.filter(
+    (name) =>
+      performanceReading(name, fieldwork?.trial) ||
+      !extra.some((trial) => performanceReading(name, trial)),
   );
 }
 

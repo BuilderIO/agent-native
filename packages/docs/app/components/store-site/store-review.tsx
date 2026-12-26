@@ -5,7 +5,12 @@ import { Button } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { outsideApp, reviewOriginal, reviewSections } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
-import { ClipFigure, GuideStudies, InlineText } from "./guides/studies";
+import {
+  ClipFigure,
+  GuideStudies,
+  InlineText,
+  paragraphs,
+} from "./guides/studies";
 import { reviewPictures, reviewWindows } from "./guides/study-pictures";
 import { switchingFor } from "./guides/switching";
 import { appClip } from "./store-app-clips";
@@ -65,6 +70,14 @@ const creditedBelow = new Set([
   "syncthing",
   "vectorcraft",
 ]);
+
+function ReviewParagraphs({ value }: { value: string }) {
+  return value.split("\n\n").map((part, index) => (
+    <p key={index} className={text}>
+      <Highlights text={part} />
+    </p>
+  ));
+}
 
 export function StoreReview({
   review,
@@ -282,9 +295,7 @@ export function StoreReview({
           />
           <section id="interface" className={section}>
             <h2 className={heading}>{review.headline}</h2>
-            <p className={text}>
-              <Highlights text={review.body} />
-            </p>
+            <ReviewParagraphs value={review.body} />
             {galleries.length > 0 && (
               <div
                 className={
@@ -308,22 +319,14 @@ export function StoreReview({
                 {original.interfaceLink.text}
               </a>
             )}
-            <p className={text}>
-              <Highlights text={review.result} />
-            </p>
-            <p className={text}>
-              <Highlights text={review.snag} />
-            </p>
+            <ReviewParagraphs value={review.result} />
+            <ReviewParagraphs value={review.snag} />
           </section>
           <FeatureReport
             slug={review.original}
             intro={
               <div className="grid gap-3">
-                {review.tradeoff.split("\n\n").map((part) => (
-                  <p key={part} className={text}>
-                    <Highlights text={part} />
-                  </p>
-                ))}
+                <ReviewParagraphs value={review.tradeoff} />
                 <Link
                   to={`/apps/alternatives/${review.original}/`}
                   className={link}
@@ -399,8 +402,12 @@ export function StoreReview({
           />
           <HowWeGrade original={original.name}>
             <p className={text}>{review.edition}</p>
-            {review.feedback && <p className={text}>{review.feedback}</p>}
-            {review.method?.map((parts, i) => (
+            {review.feedback?.split("\n\n").map((part, i) => (
+              <p key={i} className={text}>
+                {part}
+              </p>
+            ))}
+            {review.method?.flatMap(paragraphs).map((parts, i) => (
               <p
                 key={i}
                 className={text + " [&_a]:underline! [&_a]:underline-offset-4"}

@@ -6,6 +6,8 @@ export const immich: AppGuide = {
   name: "Immich",
   path: "/apps/reviews/immich/",
   title: "Immich review: Can it replace Google Photos in 2027?",
+  intro:
+    "If you use Google Photos, the timeline and albums will look familiar. With the full version of Immich, your family also needs someone to run the server.",
   description:
     "The full version of Immich backs up phone photos to a server you run and lets you find them by face or description.",
   edition: "December 2026 · Immich 4.0.1 · Full version, from its guides",
@@ -15,7 +17,7 @@ export const immich: AppGuide = {
     "The full version puts your originals on a drive you own. You can give each family member a separate library on the same server.",
   verdict: {
     intro:
-      "**Immich suits a family with a large photo collection and someone willing to look after it.** You supply the storage, install updates and keep backups. For phone backup and search by face or description, choose the full version. The Agent-Native edition is for browsing on one Linux computer.",
+      "**Immich suits a family with a lot of photos and someone willing to manage storage, updates and backups.** Choose the full version for phone backup and face search, or the Agent-Native edition for browsing on one Linux computer.",
     good: [
       "**You can find a photo without remembering the date.** Immich’s guides describe how to name a face or search for a scene on your own server.",
       "**There’s no subscription for storage on your own drive.** As your library grows, you can add more space. Allow for the cost of the computer, the drives and the electricity.",
@@ -113,7 +115,7 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "**The full version can find people and scenes.** Immich’s guides say you can name a face or search for a scene like “sunrise on the beach”. The Agent-Native edition has both features turned off. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”",
+            "**The full version can find people and scenes.** Immich’s guides say you can name a face or search for a scene like “sunrise on the beach”.\n\nThe Agent-Native edition has both features turned off. On supported phones, Google’s Ask Photos can also answer questions like “Where did we eat in Lisbon?”",
           ],
         },
         {
@@ -136,7 +138,7 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but don’t assume last night’s photos are safe.** Immich’s backup guide says new photos go up when you open the app and now and then in the background, over Wi-Fi unless you change it. iPhones decide when background apps may run, and some Android phones stop them to save battery. Open Immich every so often, especially after a trip and before you clear space on your phone. You choose which albums to back up.",
+            "**Yes, but check that the latest photos have arrived before clearing your phone.** Immich’s guide says the app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default.\n\nAn iPhone decides when background apps can run, and some Android phones suspend them to save power. Open Immich after a trip and check the backup count.",
           ],
         },
         {

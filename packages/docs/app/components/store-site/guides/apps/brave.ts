@@ -19,7 +19,7 @@ export const brave: AppGuide = {
   choice:
     "A free, open-source browser that works like Chrome, with ad blocking",
   reason:
-    "Brave blocks third-party ads from the start and takes Chrome extensions.",
+    "Brave says it blocks third-party ads from the start, and it takes Chrome extensions.",
   slides: [clipSlide(braveScroll)],
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
@@ -32,7 +32,7 @@ export const brave: AppGuide = {
     "google-account-passwords-bookmarks-and-tabs":
       "Brave links devices with a private code.",
     "ads-blocked-from-the-start":
-      "Chrome blocks only very intrusive ads. Brave blocks third-party ads.",
+      "Chrome blocks only very intrusive ads. Brave says Shields blocks third-party ads.",
     "the-original-ublock-origin":
       "Brave supplies its own copy of the extension.",
     "built-in-ai-assistant": "Chrome has Gemini. Brave has Leo.",
@@ -100,7 +100,10 @@ export const brave: AppGuide = {
   studies: {},
   method: [
     [
-      "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes.\n\nOur answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
+      "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes.",
+    ],
+    [
+      "Our answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
@@ -113,6 +116,9 @@ export const brave: AppGuide = {
     libraryOfCongress("https://www.loc.gov/item/2011630340/"),
     {
       text: "Brave’s Shields panel shows 0 blocked because this is our own test page.",
+    },
+    {
+      text: "Brave (MPL-2.0) for the start page picture.",
     },
   ],
   stories: [
@@ -202,6 +208,18 @@ export const brave: AppGuide = {
         {
           text: [
             "**The browser itself can still show ads.** One person left Brave over ads on the start page.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Brave",
+              detail: "Start page",
+              src: "/store-preview/guides/google-chrome/brave-newtab.webp",
+              alt: "Brave’s start page with a plain background and a search box. Stats below show 0 trackers and ads blocked, and a Rewards panel offers rewards that stay off until you start them",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
       ],

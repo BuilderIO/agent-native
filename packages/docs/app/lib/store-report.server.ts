@@ -299,7 +299,7 @@ function sharedSpeed(slug: string, name: string) {
       source: "word",
       note: "ONLYOFFICE Document Editor got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
     };
-  if (slug === "final-cut-pro" && (name === "Kdenlive" || name === "Shotcut"))
+  if (slug === "final-cut-pro" && name === "Shotcut")
     return {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. The letter covers several jobs, and the export times on this page are a separate measurement. ${capcutLimit()}`,
@@ -318,6 +318,11 @@ function sharedSpeed(slug: string, name: string) {
     return {
       source: "pitch",
       note: "DeckCraft’s web edition got this speed letter in our test with Open Slide. PowerPoint wasn’t in that test, and the letter doesn’t cover DeckCraft for Mac.",
+    };
+  if ((slug === "apple-notes" || slug === "onenote") && name === "AFFiNE")
+    return {
+      source: "notion",
+      note: "This grade comes from a separate test against AppFlowy, on pages of about 90,000 words. No other app on this page was in that test, and short notes may feel much closer. The times are in our Notion comparison.",
     };
   if (slug === "powerpoint" && name === "Open Slide")
     return {

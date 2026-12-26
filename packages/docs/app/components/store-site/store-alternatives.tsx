@@ -74,7 +74,7 @@ import {
   type Fieldwork,
   type Trial,
   hasGuideTimings,
-  trialNames,
+  primaryTimingNames,
   WorkflowTrial,
   MeasurementsDownload,
 } from "./store-fieldwork";
@@ -1640,7 +1640,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           {page.fieldwork?.trial && (
             <WorkflowTrial
               trial={page.fieldwork.trial}
-              names={trialNames(page.fieldwork)}
+              names={primaryTimingNames(page.fieldwork)}
               score={
                 scores.length === 1 ? (scores[0]?.performance ?? null) : null
               }

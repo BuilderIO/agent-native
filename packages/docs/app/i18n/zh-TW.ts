@@ -123,7 +123,6 @@ const messages = {
     cliTerminal: "終端機",
     cliSkills: "代理技能",
     macApp: "Mac 版應用。",
-    ownBuild: "我們自行建置並加入模組的版本。",
     exampleAnswer: "範例回答。",
     fullComparison: "查看完整比較",
     modsIntro: "你可以透過模組新增功能，或改變應用程式的外觀和操作方式。",
@@ -4209,17 +4208,17 @@ const messages = {
     lightroomClassicTimed:
       "我們測速的是 Lightroom Classic，也就是同一個 Adobe 方案所包含的桌面應用程式。較新的 Lightroom 應用程式會開啟已登入帳號自己的圖庫，因此沒有測速。Lightroom Classic 的速度評分計入 Lightroom 的總分。",
     lightroomClassicGrade:
-      "darktable 的評分是 C，Lightroom Classic 和 RawTherapee 的評分都是 D。調亮照片時 darktable 最快，匯出照片時 Lightroom Classic 最快。顯示新資料夾時，Lightroom Classic 花的時間比另外兩款長得多；調亮和匯出照片時，RawTherapee 花的時間長得多。",
+      "darktable 的評分是 C，Lightroom Classic、RawTherapee 和 LightCraft 的評分都是 D。調亮照片時 darktable 最快，匯出照片時 Lightroom Classic 最快。顯示新資料夾時 Lightroom Classic 花的時間最長，調亮照片時 RawTherapee 花的時間最長，而匯出照片時 LightCraft 花的時間遠遠最長。",
     designAppsTimed:
-      "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是一台租用的 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
+      "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是一台 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
     whiteboardAppsTimed:
       "我們在自建的本機測試頁面中只測試了 tldraw 和 Excalidraw，每張座位圖有 3,240 個座位。AFFiNE 未納入這次測試。",
     drawioTimed:
       "draw.io 剛好達到 A 級。去掉第一輪後就會降至 B 級。每次去掉一輪，分數介於 89.9 到 93.0 之間。我們用 8 張各有 3,240 個座位的座位圖，將 draw.io 與 Excalidraw 比較，為 draw.io 評分。兩款編輯器都在本機離線執行。Lucidchart 未參與這次測試。Excalidraw 的 A 級評分來自另一次與 tldraw 的比較測試。",
     databaseAppsTimed:
-      "drawDB 和 ChartDB 的速度評分只比較這兩款應用程式，測試用的是一個虛構的、有 2,000 張資料表的資料庫。兩者都在瀏覽器中執行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 沒有參加這項測試。",
+      "drawDB 和 ChartDB 的速度評分只比較這兩款應用程式，測試用的是一個虛構的、有 2,000 張資料表的資料庫。兩者都在瀏覽器中執行，使用的是一台 Mac 上的副本。dbdiagram.io 沒有參加這項測試。",
     noteAppsTimed:
-      "AppFlowy 和 AFFiNE 的速度評分只比較這兩款應用程式，測試時在同一台租用的 Mac 上使用虛構的長文件。Notion 沒有參加這項測試。",
+      "AppFlowy 和 AFFiNE 的速度評分只比較這兩款應用程式，測試時在同一台 Mac 上使用虛構的長文件。Notion 沒有參加這項測試。",
   },
   grades: {
     app: "應用程式",

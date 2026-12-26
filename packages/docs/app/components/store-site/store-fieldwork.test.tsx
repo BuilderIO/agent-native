@@ -805,6 +805,7 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
 });
 
 // oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.
+// oracle-change: LightCraft joined on December 26 and has five rounds, like the other apps.
 it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const guide = alternatives.find((page) => page.slug === "lightroom");
   assert(guide);
@@ -815,22 +816,25 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("darktable")).toBeCloseTo(67.8991, 4);
-  expect(speed("lightcraft")).toBeNull();
+  expect(speed("lightcraft")).toBeCloseTo(7.3048, 4);
   assert(fieldwork?.trial);
-  const names = ["darktable", "Lightroom Classic", "RawTherapee"];
+  const names = ["darktable", "Lightroom Classic", "RawTherapee", "LightCraft"];
   expect(
     matchedTasks(names, fieldwork.trial).map(({ values }) => values),
   ).toEqual([
-    [495, 5579, 196],
-    [1527, 2592, 16574],
-    [16073, 8314, 66213],
+    [495, 5579, 196, 4447],
+    [1527, 2592, 16574, 5975],
+    [16073, 8314, 66213, 391252],
   ]);
   const review = reviews.find((item) => item.id === "lightcraft");
   assert(review);
   const report = reviewReport(review);
-  expect(report.score.performance).toBeNull();
-  expect(report.originalScores.performanceNote).toBe(
-    "This speed grade is for Lightroom Classic, which we timed beside darktable and RawTherapee. It counts toward Lightroom’s overall score. LightCraft wasn’t in that test.",
+  expect(report.score.performance).toBeCloseTo(7.3048, 4);
+  expect(report.score.performanceNote).toContain(
+    "exporting 20 full-size JPEGs in Google Chrome 159.0.8154.113 took about six and a half minutes",
+  );
+  expect(report.originalScores.performanceNote).toContain(
+    "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D.",
   );
 });
 
@@ -1142,27 +1146,37 @@ it("keeps the old database timings out of the archive and the guide", () => {
   expect(data.additionalTrials).toBeUndefined();
 });
 
-it("shows the Final Cut Pro guide's times without a grade and leaves it out of opening", () => {
+// oracle-change: Three shared jobs now grade Final Cut Pro and Kdenlive. The older export and opening times stay ungraded.
+it("grades Final Cut Pro and Kdenlive on three jobs and leaves the older times ungraded", () => {
   const data = storeFieldwork("en-US", "final-cut-pro");
   assert.isDefined(data?.trial);
-  assert.isDefined(data.grid);
-  const opening = data.additionalTrials?.[0];
+  const [exporting, opening] = data.additionalTrials ?? [];
+  assert.isDefined(exporting);
   assert.isDefined(opening);
-  const { apps } = data.grid;
-  // oracle-change: The guide no longer shows FilmCraft’s times, so three editors share the export.
-  const timed = ["Final Cut Pro", "Kdenlive", "Shotcut"];
+  const timed = ["Final Cut Pro", "Kdenlive"];
   expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);
   expect(matchedTasks(timed, data.trial).map(({ values }) => values)).toEqual([
+    [4873.2, 5118.1],
+    [3407.3, 2240.1],
+    [9319.3, 13937.3],
+  ]);
+  const editors = ["Final Cut Pro", "Kdenlive", "Shotcut"];
+  expect(exporting.unranked).toBe(true);
+  expect(matchedTasks(editors, exporting).map(({ values }) => values)).toEqual([
     [42800, 98700, 186100],
   ]);
   const free = ["Kdenlive", "Shotcut"];
+  expect(opening.unranked).toBe(true);
   expect(opening.runs.map(({ app }) => app)).toEqual(free);
   expect(matchedTasks(free, opening).map(({ values }) => values)).toEqual([
     [1167, 1084],
   ]);
-  expect(speedRatios(apps, data.trial, data.additionalTrials)).toEqual(
-    apps.map(() => null),
-  );
+  const guide = alternatives.find((page) => page.slug === "final-cut-pro");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(96.27, 2);
+  const kdenlive = rows.find((row) => row.app === "Kdenlive");
+  expect(kdenlive?.performance).toBeCloseTo(86.92, 2);
 });
 
 it("uses the same PSD import and PNG write observations for all three native editors", () => {

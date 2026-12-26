@@ -1,4 +1,5 @@
 import speed from "../../../../../scripts/store-evidence/fieldwork/media/video-speed.json";
+import { finalCutProTrial } from "../final-cut-pro-performance";
 import type { GuideData } from "./types";
 
 const speedNotes =
@@ -259,18 +260,19 @@ export const finalCutPro: GuideData = {
       ],
     },
   ],
-  trial: {
-    unranked: true,
-    metric: "Exporting a finished film",
-    summary:
-      "**Final Cut Pro is much faster at exporting.** A five-minute film took 43 seconds, compared with 99 in Kdenlive and 186 in Shotcut.",
-    method:
-      "December 22, 2026 · Three rounds each in Final Cut Pro 13.0.1, Kdenlive 26.12.0 and Shotcut 26.11.15 on an M5 Pro MacBook Pro.",
-    source: speedNotes,
-    runs: speed.shared.filter(({ app }) => app !== "FilmCraft"),
-    images: [],
-  },
+  trial: finalCutProTrial,
   additionalTrials: [
+    {
+      unranked: true,
+      metric: "Exporting a finished film",
+      summary:
+        "**Final Cut Pro is much faster at exporting.** A five-minute film took 43 seconds, compared with 99 in Kdenlive and 186 in Shotcut.",
+      method:
+        "December 22, 2026 · Three rounds each in Final Cut Pro 13.0.1, Kdenlive 26.12.0 and Shotcut 26.11.15 on an M5 Pro MacBook Pro.",
+      source: speedNotes,
+      runs: speed.shared.filter(({ app }) => app !== "FilmCraft"),
+      images: [],
+    },
     {
       unranked: true,
       metric: "Opening a project",

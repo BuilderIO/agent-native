@@ -166,7 +166,6 @@ const frFR = {
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
     macApp: "App Mac.",
-    ownBuild: "Notre propre version, avec des mods.",
     exampleAnswer: "Réponse d’exemple.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:
@@ -4516,17 +4515,17 @@ const frFR = {
     lightroomClassicTimed:
       "Nous avons chronométré Lightroom Classic, l’application de bureau comprise dans le même abonnement Adobe. Nous n’avons pas chronométré la nouvelle application Lightroom, car elle ouvre la bibliothèque du compte connecté. La note de vitesse de Lightroom Classic compte dans le score global de Lightroom.",
     lightroomClassicGrade:
-      "darktable a obtenu un C, Lightroom Classic et RawTherapee un D. darktable a été le plus rapide pour éclaircir les photos, et Lightroom Classic pour les exporter. Lightroom Classic a mis beaucoup plus de temps que les autres à afficher un nouveau dossier, et RawTherapee a mis beaucoup plus de temps à éclaircir et à exporter les photos.",
+      "darktable a obtenu un C, Lightroom Classic, RawTherapee et LightCraft un D. darktable a été le plus rapide pour éclaircir les photos, et Lightroom Classic pour les exporter. Lightroom Classic a été le plus long à afficher un nouveau dossier, RawTherapee le plus long à éclaircir les photos, et LightCraft de loin le plus long à les exporter.",
     designAppsTimed:
-      "Nos notes de vitesse pour FigCraft et OpenPencil comparent uniquement ces deux applications, avec un seul grand design de 9 704 calques. Avec un petit fichier, l’écart peut paraître bien plus faible. FigCraft tournait dans le navigateur à partir d’une copie sur un Mac loué, ses temps n’incluent donc pas le chargement de l’application web. Figma et Agent-Native Design ne faisaient pas partie de ce test.",
+      "Nos notes de vitesse pour FigCraft et OpenPencil comparent uniquement ces deux applications, avec un seul grand design de 9 704 calques. Avec un petit fichier, l’écart peut paraître bien plus faible. FigCraft tournait dans le navigateur à partir d’une copie sur un Mac, ses temps n’incluent donc pas le chargement de l’application web. Figma et Agent-Native Design ne faisaient pas partie de ce test.",
     whiteboardAppsTimed:
       "Nous avons testé uniquement tldraw et Excalidraw dans nos propres pages de test locales, avec 3 240 places par plan de salle. AFFiNE ne faisait pas partie du test.",
     drawioTimed:
       "draw.io a obtenu un A de justesse. Sans le premier tour, il aurait eu un B. En écartant un tour à la fois, nous avons obtenu des scores de 89,9 à 93,0. Nous avons évalué draw.io face à Excalidraw sur huit plans de salle de 3 240 places chacun. Les deux éditeurs fonctionnaient en local, hors ligne. Lucidchart ne faisait pas partie du test. La note A d’Excalidraw vient d’un autre test avec tldraw.",
     databaseAppsTimed:
-      "Nos notes de vitesse pour drawDB et ChartDB comparent uniquement ces deux applications, avec une seule base de données inventée de 2 000 tables. Les deux tournaient dans le navigateur à partir de copies sur un Mac loué. dbdiagram.io ne faisait pas partie de ce test.",
+      "Nos notes de vitesse pour drawDB et ChartDB comparent uniquement ces deux applications, avec une seule base de données inventée de 2 000 tables. Les deux tournaient dans le navigateur à partir de copies sur un Mac. dbdiagram.io ne faisait pas partie de ce test.",
     noteAppsTimed:
-      "Nos notes de vitesse pour AppFlowy et AFFiNE comparent uniquement ces deux applications, avec de longs documents inventés sur le même Mac loué. Notion ne faisait pas partie de ce test.",
+      "Nos notes de vitesse pour AppFlowy et AFFiNE comparent uniquement ces deux applications, avec de longs documents inventés sur le même Mac. Notion ne faisait pas partie de ce test.",
   },
   grades: {
     app: "Application",

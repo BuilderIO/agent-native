@@ -45,7 +45,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**WordCraft suits a letter or report you write on your own.** If someone asks you to check the table on page 12, search for its title instead. Line breaks can differ from Word’s even when the page count is the same, so you may be looking at different pages.",
+      "**WordCraft has Word’s familiar tabs and suits a letter or report you write on your own.** Line breaks can differ even when page counts match, so if someone points you to a table on page 12, search for its title.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
       "**Most documents kept their page count.** In a separate test, we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. The page counts matched for 18 of 22 documents.",
@@ -64,7 +64,7 @@ export const wordcraft: AppGuide = {
   snag: "Switching is harder if your team shares a single draft. In WordCraft, you’ll have to combine everyone’s edits yourself.",
   comparison: "Features",
   tradeoff:
-    "**You can review changes offline in the desktop app.** WordCraft says that edition can also compare two drafts. If you automate work in Word, check which macros you need. WordCraft says it preserves Word macros but can run only its own.",
+    "**You can review changes offline in the desktop app.** WordCraft says that edition can also compare two drafts.\n\nIf you automate work in Word, check which macros you need.\n\nWordCraft says it preserves Word macros but can run only its own.",
   performance: wordPerformance.summary,
   compatibility: {
     heading: "What does WordCraft keep when you save a Word file?",
@@ -97,7 +97,7 @@ export const wordcraft: AppGuide = {
         },
       ],
     },
-    body: "**We found the text, comments, footnotes, tables and tracked changes inside files saved by WordCraft’s command-line tool.** We didn’t open those files in Word. That doesn’t guarantee the same layout. WordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
+    body: "**We found the text, comments, footnotes, tables and tracked changes inside files saved by WordCraft’s command-line tool.** We didn’t open those files in Word.\n\nThat doesn’t guarantee the same layout.\n\nWordCraft replaced theme fonts with fixed ones, so changing the theme later may leave the old font in place.",
     evidence: {
       label: "WordCraft’s own list of what it can’t do yet",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -160,7 +160,7 @@ export const wordcraft: AppGuide = {
       kind: "images",
       id: "reviewing",
       heading: "Can WordCraft handle comments and tracked changes?",
-      body: "**Yes, for a contract or an essay with a few reviewers.** Each person’s edits get their own color, and you can accept or reject each change. Crowded documents are harder: one reviewer reported that comments covered the text, so it was hard to tell which passage each note referred to.\n\n**Reviewers have to take turns.** In Word or Google Docs, they can work in the same file together. WordCraft passes copies around, and it says you need its desktop app to compare two drafts if someone forgot to track their edits.",
+      body: "**Yes, for a contract or an essay with a few reviewers.** Each person’s edits get their own color, and you can accept or reject each change.\n\nCrowded documents are harder: one reviewer reported that comments covered the text, so it was hard to tell which passage each note referred to.\n\n**Reviewers have to take turns.** In Word or Google Docs, they can work in the same file together.\n\nWordCraft passes copies around, and it says you need its desktop app to compare two drafts if someone forgot to track their edits.",
       images: [
         {
           label: "WordCraft",
@@ -181,7 +181,7 @@ export const wordcraft: AppGuide = {
       kind: "images",
       id: "pictures-and-tables",
       heading: "Can WordCraft lay out pictures and tables?",
-      body: "**WordCraft can handle a report or newsletter, but complex tables need a closer look.** You can merge cells, sort rows and repeat a table’s heading on each page. You can put a wide photo above two columns of text. WordCraft’s documentation explains how to wrap text around a picture and says **you can view a chart from Word, but you can’t edit it**. People have reported trouble changing table styles and keeping column widths in place. If brochures or forms are most of your work, build one real page in WordCraft before you cancel anything.",
+      body: "**WordCraft can handle a report or newsletter, but complex tables need a closer look.** You can merge cells, sort rows and repeat a table’s heading on each page.\n\nYou can put a wide photo above two columns of text.\n\nWordCraft’s documentation explains how to wrap text around a picture and says **you can view a chart from Word, but you can’t edit it**. People have reported trouble changing table styles and keeping column widths in place.\n\nIf brochures or forms are most of your work, build one real page in WordCraft before you cancel anything.",
       images: [
         {
           label: "WordCraft",
@@ -210,7 +210,7 @@ export const wordcraft: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can WordCraft handle a thesis or a long report?",
-      body: "**It has the tools, but don’t move a nearly finished thesis.** WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations. Its documentation lists APA, MLA, Chicago and IEEE citation styles.\n\n**Check your reference manager first.** WordCraft says it works with Zotero, but not with EndNote or Mendeley. Size matters too, because one user reported that a book full of figures was too large to open. Try your longest chapter with its figures in place before you decide.",
+      body: "**It has the tools, but don’t move a nearly finished thesis.** WordCraft builds a contents list from your headings, numbers your footnotes and captions, and sets equations.\n\nIts documentation lists APA, MLA, Chicago and IEEE citation styles.\n\n**Check your reference manager first.** WordCraft says it works with Zotero, but not with EndNote or Mendeley.\n\nSize matters too, because one user reported that a book full of figures was too large to open.\n\nTry your longest chapter with its figures in place before you decide.",
       images: [
         {
           label: "A report",

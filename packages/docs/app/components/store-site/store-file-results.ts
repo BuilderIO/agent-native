@@ -34,6 +34,7 @@ type FileResults = Partial<
           {
             method: string;
             format?: string;
+            sampleLabel?: string;
             passed: number;
             total: number;
             label: string;
@@ -68,12 +69,15 @@ export function fileGrade(
 ): FileResult | undefined {
   const calcFromExcel = slug === "google-sheets" && app === "LibreOffice Calc";
   const test = tests[calcFromExcel ? "excel" : slug];
-  const separate = (
-    slug === "cursor" && app === "VS Code (OSS)" ? tests["vs-code"] : test
-  )?.separate?.[app];
+  const editorTest =
+    slug === "cursor" && (app === "VS Code (OSS)" || app === "Zed")
+      ? tests["vs-code"]
+      : test;
+  const separate = editorTest?.separate?.[app];
   if (separate) {
     const { method, ...sample } = separate;
-    if (method !== "open" && method !== "save") return undefined;
+    if (method !== "open" && method !== "save" && method !== "return")
+      return undefined;
     return {
       ...sample,
       separate: true,
@@ -84,10 +88,10 @@ export function fileGrade(
     };
   }
   const passed = test?.passed[app];
-  const count = test?.counts?.[app];
+  const count = editorTest?.counts?.[app];
   // Without a total there is no grade, only the note.
-  if (test && passed === undefined && count)
-    return { passed: 0, total: 0, label: test.label, note: count };
+  if (editorTest && passed === undefined && count)
+    return { passed: 0, total: 0, label: editorTest.label, note: count };
   return test && passed !== undefined
     ? {
         passed,

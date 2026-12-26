@@ -1,3 +1,4 @@
+import { photoshopReports } from "../review-quotes";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -7,11 +8,13 @@ export const compositor: AppGuide = {
   name: "Compositor",
   path: "/apps/reviews/compositor/",
   title: "Compositor review: A free Mac photo editor compared with Photoshop",
+  intro:
+    "If you know Photoshop, you’ll recognize the tools on the left and layers on the right. Compositor leaves more space for the picture.",
   description:
     "Compositor suits people with a newer Mac who want a simple photo editor and mostly share finished images. Keep Photoshop if you trade layered PSDs.",
   verdict: {
     intro:
-      "Compositor is a free photo editor for people who like how Photoshop works but not how crowded it gets. It suits posters, podcast covers and other graphics you make yourself on a recent Mac. **Keep the whole project in Compositor and it’s a pleasant place to work.** When you send a layered file back to Photoshop, some parts can’t be edited anymore.",
+      "**Compositor is a good fit for posters and covers you’ll keep editing on a recent Mac.** If you need to hand the layers back to a Photoshop user, some will no longer be editable.",
     good: [
       "**A design is easy to rework.** Headlines and layers stay editable after you close and reopen a Compositor project. You can keep one project for a series of posters and export a fresh image for each.",
       "**The controls you need are close by.** Pick a headline and its size and alignment appear in the bar above the canvas. There are far fewer panels than in Photoshop, so the photo gets most of the window.",
@@ -27,7 +30,7 @@ export const compositor: AppGuide = {
     "Tested December 2026 · Compositor 2.1.1, with some checks from 1.9.5 · Apple silicon, macOS 26 or later",
   choice: "A free, open-source Photoshop alternative for Mac",
   reason:
-    "Compositor takes a more Mac-like approach. There’s less to learn around the canvas, and its own projects keep text and images easy to revise. You’ll need Apple silicon and macOS 26 or later.",
+    "Compositor keeps the canvas uncluttered and the text in its own projects editable. You need Apple silicon and macOS 26 or later.",
   window: {
     src: "/store-preview/samples/lake-compositor.webp",
     width: 1300,
@@ -93,10 +96,10 @@ export const compositor: AppGuide = {
     },
   },
   headline: "How does Compositor feel next to Photoshop?",
-  body: "**There’s less to learn than in Photoshop.** You get a familiar strip of tools on the left and a layer stack on the right, with far fewer panels in between, so the photo has more room. The options above the canvas change with the tool, so type size and alignment are right there when you select a headline.",
+  body: "**Photoshop’s tool strip and layer stack are easy to find here.** Select a headline and its size and alignment appear above the canvas.",
   result:
     "Moving artwork around a poster feels much like Photoshop, and layers are easy to pick out in the panel. Use Import rather than Open Project to open a PSD file.",
-  snag: "Smart Objects turn into ordinary image layers, though Compositor warns you first. You can still move the artwork, but replacing a logo across a set of mockups becomes a manual job. PhotoCraft kept them in the two small sample files we tried.",
+  snag: "Compositor warns you when it turns Smart Objects into ordinary image layers, so replacing a logo across mockups becomes a manual job. PhotoCraft kept Smart Objects in both small samples we tried.",
   proof: "changing-a-word-in-a-saved-compositor-project",
   comparison: "Features",
   tradeoff:
@@ -128,6 +131,7 @@ export const compositor: AppGuide = {
     ],
   ],
   original: "photoshop",
+  reports: [photoshopReports],
   stories: [
     {
       kind: "story",
@@ -206,17 +210,27 @@ export const compositor: AppGuide = {
       blocks: [
         {
           text: [
-            "**You don’t need to, so leave it until you have a reason.** Compositor’s documentation says ChatGPT or Claude can edit an open project for you, but we haven’t tried it. The price is some access to your AI apps: the standard Mac app has ",
+            "**You only need the connection if you want an assistant to edit the open project.** We checked Compositor’s MCP server code for layer inspection and editing without connecting ChatGPT or Claude.",
+          ],
+        },
+        {
+          text: [
+            "The standard Mac app has ",
             {
               text: "permission to change ChatGPT’s settings folder and read some of Claude’s settings",
               href: "https://github.com/robbietilton/Compositor/blob/v2.1.1/Config/Compositor.entitlements",
             },
-            ". That’s for the ",
+            ". The app uses those permissions for the ",
             {
               text: "Connect buttons in Settings",
               href: "https://github.com/robbietilton/Compositor/blob/v2.1.1/docs/mcp.md",
             },
-            ". If you’d rather keep those private, you can do everything else in this review without connecting either one.",
+            ".",
+          ],
+        },
+        {
+          text: [
+            "You can do everything else in this review without connecting either one.",
           ],
         },
       ],
@@ -224,7 +238,7 @@ export const compositor: AppGuide = {
   ],
   studies: {
     "color-adjustments": {
-      heading: "Color adjustments",
+      heading: "Will Photoshop colors survive the move?",
       body: "**Finish color work in the app where you started it.** Compositor 1.9.5 kept all 12 layers of a Photoshop nebula photo, yet green shadows around the bright clouds turned mustard yellow. The exported picture contained no blue at all. Compositor warns before import that color adjustments may differ. For layout work, bring in a flat copy once the colors are right.",
     },
     "template-test": {

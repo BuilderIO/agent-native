@@ -1,9 +1,4 @@
-import {
-  clipSlide,
-  figcraftCards,
-  figcraftResize,
-  lightcraftNightfall,
-} from "./guides/clips";
+import { clipSlide, figcraftCards, lightcraftNightfall } from "./guides/clips";
 import type { GuideSlide, StudyClip } from "./guides/types";
 import { libraryOfCongress, works } from "./guides/works";
 import type { App } from "./store-content";
@@ -12,8 +7,7 @@ import type { App } from "./store-content";
 
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
-  /** Said with the credits: our own build with mods, or the Mac app when Get installs the web edition. */
-  note?: "ownBuild" | "macApp";
+  note?: "macApp";
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
 };
@@ -26,10 +20,7 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * credits at the bottom.
  */
 const pictures: Record<string, AppPicture[]> = {
-  figcraft: [
-    { ...clipSlide(figcraftCards), note: "ownBuild" },
-    { ...clipSlide(figcraftResize), note: "ownBuild" },
-  ],
+  figcraft: [clipSlide(figcraftCards)],
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
@@ -340,11 +331,10 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   openpencil: [
     {
-      note: "ownBuild",
       src: "/store-preview/guides/figma-alternatives/mountain-weather-openpencil.webp?v=695a910b36",
       width: 2880,
       height: 1800,
-      alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. Pages and layers are on the left, design settings on the right.",
+      alt: "OpenPencil with three designs side by side on the canvas: an exhibition programme, a poster and a ticket, all showing Hokusai's print of Mount Fuji. The optional Export sets mod adds the PNG 1×, 2×, 3× and SVG button on the right.",
     },
   ],
   t3: [

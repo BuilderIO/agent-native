@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pixelmatorAlternatives: AlternativesGuide = {
   slug: "pixelmator",
-  lead: "Pixelmator Pro for Mac can be bought outright or rented with Apple Creator Studio. **Compositor** and **PhotoCraft** are free, but neither lists support for Pixelmator’s PXD files. What happens to the work you already have?",
+  lead: "Compositor feels familiar if you like Pixelmator Pro’s uncluttered Mac workspace. PhotoCraft puts more tools in view and also runs on Windows and Linux.",
   overview:
-    "**Neither free editor opened any of our 10 Pixelmator Pro files.** Keep your original files. If you already have a Photoshop copy, open it in the free app and check the type and colors before you switch. Compositor suits posters on a recent Mac; PhotoCraft also runs on Windows and Linux.",
+    "**Neither free editor opened any of our 10 Pixelmator Pro files.** Keep the originals, and if you have PSD copies, check their type and colors before switching.",
   original: {
     intro:
       "Apple sells Pixelmator Pro for Mac on its own and also includes it in Apple Creator Studio.",
@@ -105,7 +105,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
   apps: {
     compositor: {
       intro:
-        "Compositor is a free Mac editor for combining photos, text and effects, with a small set of tools and a lot of room for the picture.",
+        "Compositor combines photos, text and effects on a Mac. Its optional MCP connection lets an AI assistant edit layers in the project you have open.",
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
       good: "You get layers, masks, live text and color adjustments. Its documentation also lists background removal, a tool for bending a layer and light and color controls for RAW photos. **It says Compositor's own projects keep your text and images editable.**",
@@ -191,7 +191,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
     },
     photocraft: {
       intro:
-        "PhotoCraft is a free editor for Mac, Windows and Linux, laid out so a Photoshop user can sit down and start.",
+        "PhotoCraft’s Photoshop-style panels suit layered work. Developers can inspect documents over MCP using its separate command-line app.",
       unique:
         "In **PhotoCraft’s Mac app**, we changed the city name on a poster and saved a PSD. The text was still editable in Photoshop.",
       good: "PhotoCraft’s documentation describes how to edit in CMYK for print and run recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",

@@ -15,9 +15,9 @@ export const tinypngAlternatives: AlternativesGuide = {
       text: "Squoosh butterfly clip: we set the right side to eight colors on purpose.",
     },
   ],
-  lead: "**If you want free batch compression without uploading files or hitting a 5 MB cap, MAZANOKE replaces TinyPNG’s website on your own device.** **Squoosh** is better when you want to inspect quality on one hero image before saving, while **TinyPNG** still wins for automated WordPress uploads.",
+  lead: "**MAZANOKE gives you TinyPNG’s batch workflow without uploading the pictures or hitting a 5 MB limit.** Squoosh is better for deciding how much detail to sacrifice in one image.",
   overview:
-    "**TinyPNG** picks the compression settings for you and adds a WordPress plug-in. **MAZANOKE** shrinks whole batches locally in your browser with a target size or quality slider. **Squoosh** gives you a side-by-side preview and newer formats like AVIF and JPEG XL.",
+    "Keep TinyPNG for automatic WordPress uploads. For a website where you control the image formats, Squoosh lets you preview AVIF or JPEG XL before saving.",
   original: {
     intro:
       "A website that shrinks a batch of pictures for you, with nothing to set.",

@@ -90,15 +90,10 @@ export const gradeReasons: Partial<
       },
     },
     PostHog: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested how well past events, charts and settings move between these tools.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
-        status: "Can't test yet",
+          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
+        status: "Not graded",
       },
     },
     Umami: {
@@ -109,8 +104,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
-        status: "Not tested",
+          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -120,13 +115,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/apple-notes": {
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We tried AFFiNE and Memos on Linux. Only pasting and importing notes took long enough to time, and we need three such jobs for a grade.",
-        status: "Not graded",
-      },
-    },
     "Apple Notes": {
       Compatibility: {
         sentence:
@@ -261,11 +249,6 @@ export const gradeReasons: Partial<
       },
     },
     "Open WebUI": {
-      Compatibility: {
-        sentence:
-          "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
@@ -350,8 +333,7 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Compatibility: {
-        sentence:
-          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
+        sentence: "We haven’t tested whether T3 Code keeps edits.",
         status: "Not tested",
       },
       Performance: {
@@ -404,13 +386,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
         status: "Can't test yet",
-      },
-    },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
       },
     },
   },
@@ -579,13 +554,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Final Cut Pro": {
-      Performance: {
-        sentence:
-          "We haven’t finished a fair speed test of Final Cut Pro and Kdenlive yet.",
-        status: "Not graded",
-      },
-    },
   },
   "alternatives/finder": {
     Finder: {
@@ -615,7 +583,7 @@ export const gradeReasons: Partial<
     muCommander: {
       Compatibility: {
         sentence:
-          "All ten of our test copies stopped partway in muCommander. We don't know whether the app or our test Mac caused it, so we haven't graded it.",
+          "All ten file copies we tried in muCommander stopped partway. We don’t know why, so we haven’t graded it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -915,11 +883,6 @@ export const gradeReasons: Partial<
           "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
-        status: "Not graded",
-      },
     },
     darktable: {
       Compatibility: {
@@ -981,8 +944,7 @@ export const gradeReasons: Partial<
     },
     Lucidchart: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
       },
       Development: {
@@ -1124,8 +1086,7 @@ export const gradeReasons: Partial<
     },
     Miro: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        sentence: "We haven’t tested this. It needs a Miro account.",
         status: "Not tested",
       },
       Performance: {
@@ -1184,13 +1145,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/onenote": {
-    AFFiNE: {
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
-        status: "Can't test yet",
-      },
-    },
     "Microsoft OneNote": {
       Compatibility: {
         sentence:
@@ -1396,18 +1350,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/sibelius": {
-    "MuseScore Studio": {
-      Compatibility: {
-        sentence:
-          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
     Sibelius: {
       Development: {
         sentence:
@@ -1417,13 +1359,6 @@ export const gradeReasons: Partial<
       Performance: {
         sentence:
           "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
-    "LilyPond and Frescobaldi": {
-      Performance: {
-        sentence:
-          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
         status: "Not tested",
       },
     },
@@ -1471,7 +1406,7 @@ export const gradeReasons: Partial<
     "Substance 3D Designer": {
       Performance: {
         sentence:
-          "We haven’t timed Substance 3D Designer, because we don’t have a second signed-in copy for a fair test.",
+          "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
         status: "Not tested",
       },
     },
@@ -1674,7 +1609,7 @@ export const gradeReasons: Partial<
     MarkText: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
         status: "Not tested",
       },
     },
@@ -1735,13 +1670,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/warp": {
     Ghostty: {
@@ -1759,11 +1687,6 @@ export const gradeReasons: Partial<
       },
     },
     iTerm2: {
-      Compatibility: {
-        sentence:
-          "We couldn’t use iTerm2’s menus on our test Mac to check all 18 colors in each theme.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for iTerm2.",
@@ -2116,8 +2039,7 @@ export const gradeReasons: Partial<
     },
     Miro: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because our test account could only join an existing Miro team.",
+        sentence: "We haven’t tested this. It needs a Miro account.",
         status: "Not tested",
       },
       Performance: {
@@ -2347,11 +2269,6 @@ export const gradeReasons: Partial<
           "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "In Chrome, LightCraft’s web edition (0.23.0) stopped while exporting a batch of 20 raw photos and again with 12. We couldn’t grade its speed.",
-        status: "Not graded",
-      },
     },
   },
   "reviews/mail": {
@@ -2440,14 +2357,14 @@ export const gradeReasons: Partial<
     MarkText: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
         status: "Not tested",
       },
     },
     Typora: {
       Performance: {
         sentence:
-          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected it, so we didn’t time it.",
         status: "Not tested",
       },
       Development: {
@@ -2472,7 +2389,7 @@ export const gradeReasons: Partial<
     "Substance 3D Designer": {
       Performance: {
         sentence:
-          "We haven’t timed Substance 3D Designer, because we don’t have a second signed-in copy for a fair test.",
+          "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
         status: "Not tested",
       },
     },
@@ -2516,8 +2433,7 @@ export const gradeReasons: Partial<
   "reviews/mermaid": {
     Lucidchart: {
       Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
+        sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
       },
       Development: {
@@ -2545,18 +2461,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/musescore": {
-    "MuseScore Studio": {
-      Compatibility: {
-        sentence:
-          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
-        status: "Not tested",
-      },
-    },
     Sibelius: {
       Development: {
         sentence:
@@ -2613,11 +2517,6 @@ export const gradeReasons: Partial<
       },
     },
     "Open WebUI": {
-      Compatibility: {
-        sentence:
-          "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
@@ -2784,22 +2683,17 @@ export const gradeReasons: Partial<
       },
     },
     PostHog: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested how well past events, charts and settings move between these tools.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
-        status: "Can't test yet",
+          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
+        status: "Not graded",
       },
     },
     Umami: {
       Performance: {
         sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
-        status: "Not tested",
+          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
+        status: "Not graded",
       },
     },
   },
@@ -3014,8 +2908,7 @@ export const gradeReasons: Partial<
     },
     "T3 Code": {
       Compatibility: {
-        sentence:
-          "We couldn’t test whether T3 Code kept our edits because it wasn’t installed on our test Mac.",
+        sentence: "We haven’t tested whether T3 Code keeps edits.",
         status: "Not tested",
       },
       Performance: {
@@ -3089,13 +2982,6 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
         status: "Not graded",
-      },
-    },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
       },
     },
     Cursor: {

@@ -15,7 +15,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       text: "The clips show PdfCraft’s web edition, the pictures its Mac app.",
     },
   ],
-  lead: "Acrobat Pro charges a subscription for tools like combining PDFs and blacking out names. **PdfCraft** and **ONLYOFFICE** offer both for free. Which one suits your PDFs, and what happens to the rest of the page when you remove a name?",
+  lead: "**PdfCraft for Mac lets you rearrange pages by thumbnail, much like Acrobat Pro.** Both PdfCraft and ONLYOFFICE offer free redaction, but a name hidden on the page can survive elsewhere in a PDF.",
   overview:
     "**Organize pages gives you a thumbnail of each page** in Acrobat Pro and PdfCraft for Mac, so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
   original: {

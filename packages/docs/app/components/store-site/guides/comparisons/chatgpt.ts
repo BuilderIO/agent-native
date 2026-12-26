@@ -184,8 +184,8 @@ export const chatgpt: GuideData = {
     },
     {
       name: "Open WebUI",
-      love: "One person calls it “a better ChatGPT interface than ChatGPT”. A parent who runs it at home says their teenager has “their own account they can use on our home network”. A team that uses it with its own models says it “is easy to stand up and maintain”.",
-      miss: "It is heavy for a chat window. One person gave up “after the first 12 gigabytes” of downloads. Another saw it use “a whopping 960 MB” of memory with every model hosted elsewhere.",
+      love: "One person calls it “a better ChatGPT interface than ChatGPT”. A parent who runs it at home says their teenager has “their own account they can use on our home network”.\n\nA team that uses it with its own models says it “is easy to stand up and maintain”.",
+      miss: "It is heavy for a chat window. One person gave up “after the first 12 gigabytes” of downloads.\n\nAnother saw it use “a whopping 960 MB” of memory with every model hosted elsewhere.",
       quotes: [
         {
           text: "a better ChatGPT interface than ChatGPT",
@@ -213,7 +213,7 @@ export const chatgpt: GuideData = {
   questions: [
     [
       "Do I need an account to run Open WebUI at home?",
-      "By default, the first person to set up Open WebUI creates an administrator account on that server. We didn’t create one, so we couldn’t check the chat import ourselves.",
+      "We created a local administrator account on an offline server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT. This separate grade doesn’t affect the rankings.",
       "Open WebUI’s account setup screen",
       "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
     ],

@@ -86,6 +86,11 @@ export const zen: AppGuide = {
     "**Try Zen if you want your Arc sidebar back.** Start with one project and check the sites and sign-ins you need for it.\n\nKeep a second browser if you watch protected video on Mac or Windows or need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
   feedback:
     "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
+  credits: [
+    {
+      text: "Zen (MPL-2.0). The Trail Notes pages in the glance picture are our own sample pages.",
+    },
+  ],
   original: "arc",
   studies: {},
   method: [
@@ -99,8 +104,9 @@ export const zen: AppGuide = {
       },
       " shows which tabs it skips.",
     ],
+    ["Last updated December 2026. This review covers Zen 1.27.1b for Mac."],
     [
-      "Last updated December 2026. This review covers Zen 1.27.1b for Mac.\n\nWe used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
+      "We used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
     ],
   ],
   stories: [
@@ -118,6 +124,18 @@ export const zen: AppGuide = {
         {
           text: [
             "Zen says the containers still share your history and extensions. If work has to stay completely separate, use another browser for it.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Zen",
+              detail: "Spaces",
+              src: "/store-preview/guides/arc/zen-spaces.webp",
+              alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
       ],
@@ -211,6 +229,18 @@ export const zen: AppGuide = {
         {
           text: [
             "In an ordinary tab, you have to hold Shift while you click. From a pinned tab, links to other sites open this way by themselves.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Zen",
+              detail: "Glance",
+              src: "/store-preview/guides/arc/zen-glance.webp",
+              alt: "A Zen glance panel over a trail guide article, showing a hand-drawn Cedar Ridge loop map while the article stays visible behind it",
+              width: 1440,
+              height: 900,
+            },
           ],
         },
       ],

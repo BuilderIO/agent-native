@@ -286,6 +286,12 @@ const questions: Partial<Record<string, Question[]>> = {
   ],
   photocraft: [
     [
+      "Can a developer export individual layers automatically?",
+      "PhotoCraft’s separate command-line app has an MCP server that lets an AI assistant inspect a document and export its layers. We checked the code without running the server.",
+      "MCP server code",
+      "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/crates/automation/tests/it/mcp.rs",
+    ],
+    [
       "Can I send a PhotoCraft file to someone who uses Photoshop?",
       "**Send a PSD and a reference image.** The PSD gives your colleague layers to edit. A PNG gives them a way to spot a shifted headline or a change in color before they start.",
       "See the travel poster",

@@ -75,6 +75,26 @@ export function ClipFigure({ clip }: { clip: StudyClip }) {
   );
 }
 
+export function paragraphs(parts: Inline[]): Inline[][] {
+  const all: Inline[][] = [];
+  let current: Inline[] = [];
+  for (const part of parts) {
+    if (typeof part !== "string") {
+      current.push(part);
+      continue;
+    }
+    part.split("\n\n").forEach((segment, i) => {
+      if (i > 0) {
+        all.push(current);
+        current = [];
+      }
+      if (segment) current.push(segment);
+    });
+  }
+  all.push(current);
+  return all.filter((part) => part.length);
+}
+
 type Pictures = Extract<StoryStudy["blocks"][number], { images: unknown }>;
 /** Each run of text with the pictures that follow it. */
 function turns(blocks: StoryStudy["blocks"]) {
@@ -107,7 +127,7 @@ function StorySection({ study }: { study: StoryStudy }) {
           <div key={i} className={pictured ? beside : column}>
             <div className={column}>
               {i === 0 && <h3 className={heading}>{study.heading}</h3>}
-              {text.map((parts, at) => (
+              {text.flatMap(paragraphs).map((parts, at) => (
                 <p
                   key={at}
                   className={

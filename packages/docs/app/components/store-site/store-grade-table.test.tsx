@@ -39,6 +39,7 @@ import {
   defaults,
   featureScore,
   fileNotes,
+  fileSample,
   fitScore,
   gradeColumns,
   gradeNotesMarkdown,
@@ -576,6 +577,12 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["vs-code", "VS Code (OSS)", 10, 10, false],
     ["cursor", "VS Code (OSS)", 10, 10, false],
     ["claude-code", "OpenCode", 10, 10, false],
+    // oracle-change: ONLYOFFICE has a return-only grade on the Word guide.
+    ["word", "ONLYOFFICE Document Editor", 9, 12, false],
+    ["amplitude", "PostHog", 10, 10, true],
+    ["chatgpt", "Open WebUI", 10, 10, true],
+    ["sibelius", "MuseScore Studio", 8, 12, true],
+    ["warp", "iTerm2", 20, 20, false],
   ] as const) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);
@@ -594,6 +601,28 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     expect(scored.counted).not.toContain("Compatibility");
     expect(rankApps([scored], [0, 100, 0, 0, 0]).ranked[0]?.rank).toBeNull();
   }
+  // oracle-change: An extra blank line tests Zed’s newline setting.
+  for (const slug of ["cursor", "vs-code"])
+    expect(fileGrade(slug, "Zed")).toMatchObject({
+      total: 0,
+      note: expect.stringContaining("0 of 10 projects"),
+    });
+  const scores = fileGrade("sibelius", "MuseScore Studio");
+  assert(scores);
+  expect(fileSample(scores)).toBe("8 of 12 · opening MusicXML files only");
+  expect(scores.note).toContain("Karen Desmond, CC BY 3.0 US");
+  const themes = fileGrade("warp", "iTerm2");
+  assert(themes);
+  expect(fileSample(themes)).toBe("20 of 20 themes, saved colors only");
+  const chats = fileGrade("chatgpt", "Open WebUI");
+  assert(chats);
+  expect(fileSample(chats)).toBe("10 of 10 chats, JSON import only");
+  const parser = fileGrade("amplitude", "PostHog");
+  assert(parser);
+  expect(fileSample(parser)).toBe("10 of 10 events, parser only");
+  const returned = fileGrade("word", "ONLYOFFICE Document Editor");
+  assert(returned);
+  expect(fileSample(returned)).toBe("9 of 12 documents, return to Word only");
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
     passed: 2,
     total: 16,

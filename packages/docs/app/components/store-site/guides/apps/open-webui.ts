@@ -30,10 +30,10 @@ export const openWebui: AppGuide = {
     "**You choose which model answers your questions**, whether running locally on your computer or through a hosted provider.",
   slides: [],
   originalLead: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
-  headline: "What happens when you ask two models at once?",
-  body: "You can send one prompt to two models side by side, then **pick the reply you want to build on** before asking a follow-up.",
+  headline: "Does Open WebUI feel familiar if you use ChatGPT?",
+  body: "**Yes. Its chat window will feel familiar, and its answers offer the same kind of second try.** Open an answer’s menu to try again, add detail or make it more concise, and step between versions with the arrows beside the count.",
   result:
-    "The next message continues from the selected reply, giving both models that answer as context.",
+    "You can also send one prompt to two models side by side and pick the reply you want to build on. The next message then continues from that answer, with both models given it as context.",
   snag: "An administrator can turn off multi-model chats.",
   comparison: "Features: can Open WebUI replace ChatGPT?",
   tradeoff:
@@ -55,20 +55,20 @@ export const openWebui: AppGuide = {
         {
           images: [
             {
-              label: "Open WebUI",
-              detail: "asking again",
-              src: "/store-preview/guides/open-webui/open-webui-retry.webp",
+              label: "Asking again",
+              detail: "the Suggest a change menu",
+              src: "/store-preview/guides/open-webui/open-webui-retry-menu.webp",
               alt: "Open WebUI’s ‘Suggest a change’ menu, listing Try Again, Add Details and More Concise",
-              width: 1860,
-              height: 830,
+              width: 465,
+              height: 310,
             },
             {
-              label: "Open WebUI",
-              detail: "both versions kept",
-              src: "/store-preview/guides/open-webui/open-webui-versions.webp",
+              label: "Both versions kept",
+              detail: "the 2/2 counter",
+              src: "/store-preview/guides/open-webui/open-webui-versions-counter.webp",
               alt: "A 2/2 counter between two arrows under the second answer in Open WebUI; the first answer is not visible",
-              width: 1860,
-              height: 830,
+              width: 730,
+              height: 100,
             },
           ],
         },
@@ -142,10 +142,10 @@ export const openWebui: AppGuide = {
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "Personal ChatGPT export (ZIP)",
+          app: "Personal ChatGPT history",
           cells: [
-            { status: "unknown", text: "Documented, untested" },
-            "Documented ZIP import turns edited messages and regenerated replies into branches; pictures and attachments don’t transfer.",
+            { status: "verified", text: "10 of 10 sample chats" },
+            "Unzip your export and choose conversations.json under Settings → Data Controls → Import Chats. Our test covered text only.",
           ],
         },
         {
@@ -181,7 +181,7 @@ export const openWebui: AppGuide = {
         text: "default setup screen",
         href: "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
       },
-      " asks the first person to create an administrator account. We didn’t create one, so the chat import details come from the documentation.",
+      " asks the first person to create an administrator account. We created one on an offline Linux server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT.",
     ],
     [
       "The features and limits here come from Open WebUI’s and OpenAI’s documentation. The examples of how people use the apps come from Hacker News.",

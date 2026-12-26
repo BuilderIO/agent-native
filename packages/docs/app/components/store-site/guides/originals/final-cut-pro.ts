@@ -1,3 +1,4 @@
+import { finalCutProPerformance } from "../final-cut-pro-performance";
 import type { OriginalGuide } from "../types";
 import { works } from "../works";
 
@@ -56,19 +57,6 @@ export const finalCutPro: OriginalGuide = {
     },
   ],
   guideLink: "Best free Final Cut Pro alternatives in 2027",
-  performance: {
-    summary:
-      "**Final Cut Pro is much faster at exporting.** A five-minute film took 43 seconds, compared with 99 in Kdenlive and 186 in Shotcut.",
-    scope:
-      "We ran each task three times on one M5 Pro MacBook Pro. A speed grade takes three comparable tasks. We have only one for these three editors.",
-    method:
-      "We prepared the test projects beforehand. These projects are for speed only. They say nothing about how well files move between apps. We restarted each app before every round and changed the order each time. An export ends when the finished file stops growing. Opening starts once the file is chosen and confirmed, and ends when the picture and the timeline are on screen. That doesn’t tell you when an app was ready for a click.",
-    limits:
-      "Final Cut Pro switched to a project in an open library, so we left it out of the opening times. Kdenlive and Shotcut each opened a file and drew about the first minute of the timeline. Kdenlive’s loading box took about 1.2 to 1.3 seconds to fade away. All three exported H.264 at about 20 Mb/s. Your times may differ on another Mac or another film.",
-    evidence: "Test details and measurements",
-    shortLabels: {
-      "Export a five-minute film": "Export",
-    },
-  },
+  performance: finalCutProPerformance,
   studies: [],
 };

@@ -57,6 +57,37 @@ it.each(reviews)(
   },
 );
 
+it("shows Brave story breaks as separate paragraphs", () => {
+  const brave = reviewFor("brave");
+  assert(brave);
+  const { container } = render(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreReview {...reviewReport(brave)} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const paragraphs = [...container.querySelectorAll("p")].map(
+    (node) => node.textContent,
+  );
+  const separate = (first: string, second: string) =>
+    paragraphs.some((text) => text.includes(first)) &&
+    paragraphs.some((text) => text.includes(second)) &&
+    !paragraphs.some((text) => text.includes(first) && text.includes(second));
+  expect(
+    separate(
+      "nothing extra to install",
+      "You may still see ads on Brave’s own start page",
+    ),
+  ).toBe(true);
+  expect(
+    separate(
+      "Last updated December 2026",
+      "Our answers about importing bookmarks",
+    ),
+  ).toBe(true);
+});
+
 it("shows Brave’s Performance grade beside the heading", () => {
   const brave = reviewFor("brave");
   assert(brave);

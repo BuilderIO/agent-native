@@ -4,9 +4,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "**Google Photos is still the easiest way to keep a family’s pictures backed up and searchable.** **Ente Photos** and **Immich** offer the same kind of search with more control: Ente encrypts your library and can store it for you, and Immich keeps everything on a server you look after.",
+  lead: "The timeline, albums and face groups in Ente Photos and Immich will feel familiar if you use Google Photos. **The biggest choice is who looks after your originals.**",
   overview:
-    "**Ente is the easier move, because it can host your library for you, with 10 GB free.** Immich always needs your own server and suits big libraries kept by someone comfortable looking after one.",
+    "Ente can host an encrypted library for you with 10 GB free. For the full version of Immich, you supply a server and keep it backed up.",
   original: {
     intro:
       "Google's photo library for your phone and the web, with search that can find a picture from a half-remembered detail.",
@@ -199,7 +199,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
     },
     immich: {
       intro:
-        "A free photo library you run on your own server, with phone apps, face search and shared albums. This guide covers the full version from immich.app. The Agent-Native version runs on one Intel or AMD Linux computer with Docker. Photo search by description, face groups and the map are turned off. It isn’t set up for other devices to connect. We haven’t tried phone backup or shared albums in the Agent-Native version.",
+        "The full version from immich.app offers phone backup, face search and shared albums on your own server. The Agent-Native edition works on one Intel or AMD Linux computer with Docker and has no face groups, map or search by description.",
       slides: [
         {
           src: "/store-preview/apps/immich.webp?v=fa76fa589052",
@@ -283,7 +283,7 @@ export const googlePhotosAlternatives: AlternativesGuide = {
           },
           {
             q: "Does the Agent-Native version of Immich back up my phone?",
-            a: "We haven’t tried phone backup in the Agent-Native version. It runs on one computer and isn’t set up to accept connections from your phone.",
+            a: "We haven’t tried phone backup or shared albums in the Agent-Native version. It runs on one computer and isn’t set up to accept connections from your phone.",
             sources: [
               [
                 "Network settings for the bundled server",

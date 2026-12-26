@@ -111,6 +111,7 @@ export const pixelmator: GuideData = {
           "https://github.com/robbietilton/Compositor#readme",
           "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/camera-raw-web.md",
         ],
+        tested: [2],
       },
       {
         id: "clone-stamp",
