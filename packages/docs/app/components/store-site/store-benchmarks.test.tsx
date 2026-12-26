@@ -851,22 +851,34 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(value("PostHog")).toBe(development("PostHog")?.score);
   slide("Compatibility");
   expect(weights()).toEqual([0, 100, 0, 0, 0]);
-  // oracle-change: Apps without a file grade have no rank at this weight.
-  // oracle-change: PdfCraft has a file count without a grade now, so SoundCraft’s 20 of 20 checks the value.
-  expect(value("SoundCraft")).toBeCloseTo(100, 0);
-  // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
-  // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
-  // oracle-change: Brave isn’t listed now, so PostHog stands in for it.
-  for (const app of ["FigCraft", "PostHog"])
-    expect(find(app)).toMatchObject({ rank: "—", app, score: "No score" });
-  // oracle-change: Compatibility alone ranks GridCraft by its Excel result.
-  expect(value("GridCraft")).toBeCloseTo(30, 0);
-  expect(value("VectorCraft")).toBe(55);
+  // oracle-change: A tested zero (FigCraft) earns a rank. A count alone (PostHog) does not.
+  function expectUnranked(
+    entry: ReturnType<typeof find>,
+    bars: ReturnType<typeof chart>,
+    app: string,
+  ) {
+    expect(entry).toMatchObject({ rank: "—", app, score: "No score" });
+    expect(bars).not.toContain(app);
+  }
+  const compatibility = ranking(view);
+  const bars = chart(view);
+  for (const row of rows.map(guideScore)) {
+    const grade = row.values[1];
+    const entry = compatibility.find((item) => item.app === row.app);
+    if (grade == null || row.features === null) {
+      expectUnranked(entry, bars, row.app);
+      continue;
+    }
+    expect(entry?.rank).toMatch(/^\d+$/);
+    expect(entry?.score).toBe(letterGrade(grade) + display(grade));
+  }
+  expect(value("FigCraft")).toBe(0);
+  expect(find("PostHog")?.score).toBe("No score");
   const ranks = ranking(view).map(({ rank }) => rank);
   expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(
     true,
   );
-  expect(chart(view)).not.toContain("FigCraft");
+
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
   // oracle-change: Reset restores every original score and rank.

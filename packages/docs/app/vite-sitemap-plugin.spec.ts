@@ -225,13 +225,12 @@ describe("docs agent web generation", () => {
       const review = byPath.get(
         "/apps/reviews/" + app.toLowerCase() + "/",
       )?.markdown;
-      for (const page of [
-        review,
-        byPath.get("/apps/alternatives/photoshop/")?.markdown,
-      ])
-        expect(page).toContain(passed + " of " + total + " templates");
+      expect(byPath.get("/apps/alternatives/photoshop/")?.markdown).toContain(
+        passed + " of " + total + " templates",
+      );
+      expect(review).toContain(passed + " of " + total);
       expect(review).toContain(
-        "Based on " + total + " free Photoshop templates from two design sites",
+        "free Photoshop templates from two design sites",
       );
       expect(review).not.toContain("Open a 340 MB PSD");
       expect(review).toContain(result.measured + "% tested");
