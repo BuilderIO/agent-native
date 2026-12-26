@@ -148,6 +148,14 @@ export const openWebui: AppGuide = {
     "**Open WebUI gets steady work, and more of it lately.** Its public code changed at least 400 times in every month from June to November 2026, and more than 1,200 times in both October and November. The count includes automated changes.",
   method: [
     [
+      "Open WebUI’s ",
+      {
+        text: "default setup screen",
+        href: "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
+      },
+      " asks the first person to create an administrator account. We didn’t create one, so the chat import details come from the documentation.",
+    ],
+    [
       "The features and limits here come from Open WebUI’s and OpenAI’s documentation. The examples of how people use the apps come from Hacker News.",
     ],
     [

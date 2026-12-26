@@ -212,6 +212,12 @@ export const chatgpt: GuideData = {
   ],
   questions: [
     [
+      "Do I need an account to run Open WebUI at home?",
+      "By default, the first person to set up Open WebUI creates an administrator account on that server. We didn’t create one, so we couldn’t check the chat import ourselves.",
+      "Open WebUI’s account setup screen",
+      "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
+    ],
+    [
       "Is Open WebUI really free?",
       "Yes. You can run Open WebUI for free on your computer or server. If more than 50 distinct people use it directly in any rolling 30 days, removing its branding requires written permission or an enterprise license. Hosted models and rented servers cost extra.",
       "Open WebUI license",
