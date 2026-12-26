@@ -317,7 +317,7 @@ function sharedSpeed(slug: string, name: string) {
   if (slug === "powerpoint" && name === "DeckCraft")
     return {
       source: "pitch",
-      note: "DeckCraft’s web edition got this speed letter in our test with Open Slide. PowerPoint wasn’t in that test, and we haven’t timed DeckCraft for Mac.",
+      note: "DeckCraft’s web edition got this speed letter in our test with Open Slide. PowerPoint wasn’t in that test, and the letter doesn’t cover DeckCraft for Mac.",
     };
   if (slug === "powerpoint" && name === "Open Slide")
     return {
