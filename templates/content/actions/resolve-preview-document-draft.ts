@@ -1,14 +1,23 @@
 import { ActionContractError } from "@agent-native/core";
 import { defineAction } from "@agent-native/core/action";
 import {
+  withPreparedYDocMutation,
+  type PreparedYDocMutationLease,
+} from "@agent-native/core/collab";
+import { getDbExec } from "@agent-native/core/db";
+import {
   getRequestOrgId,
   getRequestUserEmail,
 } from "@agent-native/core/server";
 import { assertAccess } from "@agent-native/core/sharing";
 import { and, eq, inArray } from "drizzle-orm";
+import * as Y from "yjs";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
+import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
+import { updateToPage } from "../server/lib/live-page.js";
+import { compareLiveBody, materializeLiveBody } from "../shared/live-body.js";
 import { withContentRecoverySaveContext } from "./_content-save-outcomes.js";
 import {
   assertAgentsMayEditPageText,
@@ -55,6 +64,34 @@ function conflict(message: string, details?: Record<string, unknown>): never {
     statusCode: 409,
     details,
   });
+}
+
+function readsAs(live: Y.Doc, content: string): boolean {
+  try {
+    return compareLiveBody(materializeLiveBody(live), content) === "match";
+  } catch {
+    // coercion-ok: a live copy that can't be read isn't known to be the draft
+    return false;
+  }
+}
+
+/** Brings a live copy that reads `draft` to `saved`; null if that fails. */
+function updateFromDraft(
+  live: Y.Doc,
+  draft: string,
+  saved: string,
+): Uint8Array | null {
+  const update = updateToPage(live, draft, saved);
+  if (!update) return null;
+  const copy = new Y.Doc();
+  try {
+    Y.applyUpdate(copy, Y.encodeStateAsUpdate(live));
+    Y.applyUpdate(copy, update);
+    const after = compareLiveBody(materializeLiveBody(copy), saved);
+    return after === "match" || after === "equivalent" ? update : null;
+  } finally {
+    copy.destroy();
+  }
 }
 
 function firstRow<T>(rows: readonly T[]): T | undefined {
@@ -314,7 +351,7 @@ export default defineAction({
     };
     // Recovery locks rows in one order, page, claim, settlement, draft, so a
     // choice, its retry and the tab's own draft writes can't deadlock.
-    const claimExactDraft = async () =>
+    const claimExactDraft = async (live?: PreparedYDocMutationLease) =>
       db.transaction(async (tx) => {
         const currentDocument = await tx
           .select()
@@ -444,6 +481,29 @@ export default defineAction({
             status: "document_conflict" as const,
             document: currentDocument ?? null,
           };
+        }
+        // A peer can save the shared text after we fence the draft's writer.
+        // Retire the reviewed Yjs items in the same transaction as the claim.
+        // A retry must never retire new typing that happens to read the same.
+        if (
+          live &&
+          !claim &&
+          draft.content !== currentDocument.content &&
+          readsAs(live.doc, draft.content)
+        ) {
+          await assertAccess("document", args.documentId, "editor");
+          assertAgentsMayEditPageText(currentDocument, ctx);
+          // The choice stands without this too, so a page it can't be done on
+          // is no reason to refuse the choice.
+          const update = updateFromDraft(
+            live.doc,
+            draft.content,
+            currentDocument.content,
+          );
+          if (update) {
+            Y.applyUpdate(live.doc, update);
+            await live.persist(getDbExec(), currentDocument.content);
+          }
         }
         const now = new Date().toISOString();
         if (!claim) {
@@ -959,7 +1019,15 @@ export default defineAction({
     }
 
     if (args.choice === "use_saved") {
-      const claimed = await claimExactDraft();
+      const claimed =
+        input.choice === "use_saved" &&
+        !(await isLiveBodyWriterPage(args.documentId))
+          ? await withPreparedYDocMutation(
+              args.documentId,
+              undefined,
+              claimExactDraft,
+            )
+          : await claimExactDraft();
       if (claimed.status === "document_conflict") return claimed;
       if (claimed.status === "resolved")
         return { status: "resolved" as const, choice: args.choice };

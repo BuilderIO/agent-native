@@ -1280,13 +1280,21 @@ test.describe(
           await expect(
             a.getByRole("button", { name: "Keep my version", exact: true }),
           ).toHaveCount(0);
-          s.textCheckedElsewhere = true;
+          // oracle-change: Use saved version keeps the draft in History only.
+          // Check SQL and both editors again after the peer settles and reloads.
+          expect(filed.content).toBe(beforeChoice.content);
+          s.markers.remove(aMarker);
           s.notes.failedCollabUpdates = failedCollabUpdates;
           s.notes.filedTitle = peerTitle;
           s.expectedNoise = [
             'A showed "This page changed elsewhere. Your edits aren\u2019t saved yet."',
             'A showed "Choose which version to keep"',
             'A showed "Your edits were saved to Version History"',
+            // oracle-change: B can still be saving the draft A just filed.
+            // Allow one preservation notice, but never the rejected body.
+            'B showed "Your latest page edits could not be saved."',
+            'B toasted "Your latest page edits could not be saved. Try again before leaving this page."',
+            "B had 1 saves preserved-to-history",
           ];
         },
       );

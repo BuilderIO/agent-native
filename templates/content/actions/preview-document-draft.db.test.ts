@@ -4,9 +4,20 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { ActionContractError } from "@agent-native/core";
+import { applyUpdate, getState } from "@agent-native/core/collab";
 import { runWithRequestContext } from "@agent-native/core/server";
 import { and, eq } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import * as Y from "yjs";
+
+import { updateToPage } from "../server/lib/live-page.js";
+import { materializeLiveBody } from "../shared/live-body.js";
+import { pageState } from "./_adopt-document-snapshot.test-fixture.js";
+
+vi.mock("../server/lib/live-page.js", async (original) => {
+  const module = await original<typeof import("../server/lib/live-page.js")>();
+  return { ...module, updateToPage: vi.fn(module.updateToPage) };
+});
 
 function found<T>(value: T | null | undefined): T {
   if (value == null) throw new Error("Expected the fixture to have it");
@@ -259,6 +270,135 @@ function expectRecoveryLockOrder(queries: string[]) {
 }
 
 describe("private preview document drafts", () => {
+  it("Use saved version still files the draft when the live copy can't be changed", async () => {
+    const documentId = await createDocument();
+    const content = "Server body with typing";
+    const draft = { ...payload(content), deferredReason: "conflict" as const };
+    await asUser(OWNER, () =>
+      updateDraft.run({
+        operation: "upsert",
+        documentId,
+        expectedVersion: null,
+        draft,
+      }),
+    );
+    await applyUpdate(documentId, pageState(content));
+    vi.mocked(updateToPage).mockReturnValueOnce(null);
+    expect(
+      await asUser(OWNER, () =>
+        resolveDraft.run({
+          choice: "use_saved",
+          documentId,
+          expectedDraftVersion: 1,
+          expectedDraftTitle: draft.title,
+          expectedDraftContent: content,
+          expectedDocumentUpdatedAt: documentUpdatedAt(documentId),
+        }),
+      ),
+    ).toMatchObject({ status: "resolved" });
+    const live = new Y.Doc();
+    Y.applyUpdate(live, await getState(documentId));
+    expect(materializeLiveBody(live)).toMatchObject({ markdown: content });
+    const filed = await getDb()
+      .select({ content: schema.documentVersions.content })
+      .from(schema.documentVersions)
+      .where(eq(schema.documentVersions.documentId, documentId));
+    expect(filed).toEqual([{ content }]);
+  });
+
+  it.each(["", " and a peer edit"])(
+    "Use saved version retires only the reviewed typing (extra %j)",
+    async (extra) => {
+      const documentId = await createDocument();
+      const content = "Server body with typing";
+      const draft = {
+        ...payload(content),
+        deferredReason: "conflict" as const,
+        editorSessionId: "draft-writer",
+        editGeneration: 1,
+      };
+      await asUser(OWNER, () =>
+        updateDraft.run({
+          operation: "upsert",
+          documentId,
+          expectedVersion: null,
+          draft,
+        }),
+      );
+      const choose = () =>
+        asUser(OWNER, () =>
+          resolveDraft.run({
+            choice: "use_saved",
+            documentId,
+            expectedDraftVersion: 1,
+            expectedDraftTitle: draft.title,
+            expectedDraftContent: content,
+            expectedDocumentUpdatedAt: documentUpdatedAt(documentId),
+          }),
+        );
+      const open = async () => {
+        const doc = new Y.Doc();
+        Y.applyUpdate(doc, await getState(documentId));
+        return doc;
+      };
+      const base = await authoredSaveBase(documentId, content);
+      const save = (doc: Y.Doc, generation: number) =>
+        asUser(OWNER, () =>
+          updateDocument.run(
+            {
+              id: documentId,
+              content,
+              ...base,
+              liveCopyAware: true,
+              authoredBaseObserved: true,
+              authoredLiveSnapshotBase64: Buffer.from(
+                Y.encodeSnapshot(Y.snapshot(doc)),
+              ).toString("base64"),
+              editorSessionId: "peer",
+              editorEditGeneration: generation,
+              browserSaveAttemptId: `peer-${documentId}-${generation}`,
+              reuseLabels: [],
+            },
+            { caller: "frontend", userEmail: OWNER },
+          ),
+        );
+      const original = pageState(content + extra);
+      await applyUpdate(documentId, original);
+      const peer = await open();
+      expect(await choose()).toMatchObject({ status: "resolved" });
+      // The same update can arrive again even after the choice succeeded.
+      await applyUpdate(documentId, original);
+      const current = await open();
+      expect(materializeLiveBody(current)).toMatchObject({
+        kind: "body",
+        markdown: extra ? content + extra : base.authoredBaseContent,
+      });
+      const filed = await getDb()
+        .select({ content: schema.documentVersions.content })
+        .from(schema.documentVersions)
+        .where(eq(schema.documentVersions.documentId, documentId));
+      expect(filed).toEqual([{ content }]);
+      if (extra) return;
+      const late = await save(peer, 1);
+      expect(late).toMatchObject({ preservationRequired: true });
+      expect((await documentRowForDraftTest(documentId)).content).toBe(
+        base.authoredBaseContent,
+      );
+
+      // Fresh Yjs items with the same words are a new edit. Replaying the
+      // choice must not remove them a second time.
+      await applyUpdate(
+        documentId,
+        pageState(content, Y.encodeStateAsUpdate(current)),
+      );
+      expect(await choose()).toMatchObject({ status: "resolved" });
+      const again = await open();
+      expect(materializeLiveBody(again)).toMatchObject({ markdown: content });
+      await save(again, 2);
+      expect((await documentRowForDraftTest(documentId)).content).toBe(content);
+    },
+  );
+
   it.each(
     (["use_saved", "save_separately", "keep_mine"] as const).flatMap((choice) =>
       (["claim", "settled"] as const).map((phase) => ({ choice, phase })),
