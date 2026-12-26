@@ -284,6 +284,11 @@
     "note": "Free self-hosted edition. You supply the server, storage and backups.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Inkscape": {
+    "label": "Free",
+    "note": "Inkscape is free and open source.",
+    "url": "https://github.com/inkscape/inkscape/blob/master/README.md"
+  },
   "InvokeAI": {
     "label": "Free",
     "note": "InvokeAI is free and open source on your own computer, with no paid plan. Each model has its own license, and some limit commercial use. Outside provider models are billed by that provider for each request.",
