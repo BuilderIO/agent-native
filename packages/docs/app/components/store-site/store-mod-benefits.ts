@@ -145,7 +145,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Give a wide photo more room by floating the editing panels over a dark canvas.",
     points: [
       "Move Layers and Color Adjustments away from the part you’re retouching.",
-      "The layout opens automatically the first time. You can switch back to docked panels afterward.",
+      "The layout opens automatically the first time. You can dock the panels again without losing your adjustments.",
     ],
     howTo:
       "Choose Window → Workspace → Essentials to return to the docked layout.",

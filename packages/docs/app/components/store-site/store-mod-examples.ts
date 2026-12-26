@@ -204,20 +204,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "The list shows six of the 24 regions, and Next takes you through the rest. Click “Light halo · 1140 px”, pick the paintbrush, third from the top on the left, and the − button beside Size. Paint along that edge, then check whether the region is still listed. If you trim too much, switch to + and paint it back.",
   },
-  "photocraft-darkroom": {
-    intro:
-      "A dark workspace gives the photo more room by floating the Layers and Color Adjustments panels over the canvas.",
-    heading: "Compare workspaces without changing the photo", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Use Darkroom when you need to see more of a wide landscape. Move the floating panels away from the horizon as you edit, then switch back to Essentials to dock them again. Your adjustments stay in place.",
-  },
-  "photocraft-separate-texture": {
-    intro:
-      "Frequency separation puts fine detail and broad areas of color on two editable layers above the original photo.",
-    heading: "Even out a patch of color without smoothing the peel", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "To brighten a shadow on an orange, edit the Tone layer and leave Texture alone. The dimples in the peel stay visible. If the outline of the fruit appears in the Texture preview, try a smaller radius.",
-  },
         "svgedit-merge-shades": {
     intro:
       "Group nearly identical solid fills in an SVG and choose which groups should share a color.",
