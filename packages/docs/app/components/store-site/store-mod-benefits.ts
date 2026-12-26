@@ -541,6 +541,23 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Paste a relative path in Ignore Patterns to see the first matching rule before saving.",
   },
+  "memos-carry-unfinished": {
+    intro:
+      "Start the next memo with only the tasks you didn’t finish, linked back to the memo they came from.",
+    points: [
+      "Checked tasks stay behind; only unchecked ones are copied into the new memo.",
+    ],
+    howTo:
+      "Run Carry unfinished on a memo to copy its unchecked tasks into a new linked memo.",
+  },
+  "memos-split-headings": {
+    intro:
+      "Turn one long memo into a linked memo per Markdown heading, after reviewing what will be created.",
+    points: [
+      "Each heading gets its own memo, linked to the original, instead of one long scroll.",
+    ],
+    howTo: "Review the headings, then create a linked memo for each one.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
