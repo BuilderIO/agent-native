@@ -76,7 +76,7 @@ export const freecad: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Ask for STEP, keep the SOLIDWORKS original, and check a known dimension before sending a STEP file on. We haven’t tested sending an edited part back to SOLIDWORKS.",
+        "Ask for STEP, keep the SOLIDWORKS original, and check a known dimension before sending a STEP file on. We haven’t tested sending an edited part back to SOLIDWORKS. The Compatibility grade measures only that SOLIDWORKS trip, so it stays untested; the rows below are our own checks, not a graded score.",
       columns: ["Result", "What to expect"],
       rows: [
         {
