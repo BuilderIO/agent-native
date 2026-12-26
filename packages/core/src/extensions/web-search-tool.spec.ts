@@ -218,11 +218,55 @@ describe("createWebSearchToolEntry", () => {
       RequestInit,
     ];
     expect(url).toBe("https://api.keenable.ai/v1/search");
-    expect(new Headers(init.headers).get("X-API-Key")).toBe("keenable-key");
+    expect(init.method).toBe("POST");
+    expect(init.headers).toEqual({
+      "Content-Type": "application/json",
+      "X-API-Key": "keenable-key",
+      "X-Keenable-Title": "Agent-Native",
+    });
     expect(JSON.parse(String(init.body))).toEqual({
       query: "current docs",
       max_results: 3,
     });
+  });
+
+  it("reports a Keenable error status instead of returning results", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("invalid key", { status: 401 })),
+    );
+    const tool = createWebSearchToolEntry({
+      resolveSecret: vi.fn(async (key: string) =>
+        key === "KEENABLE_API_KEY" ? "keenable-key" : null,
+      ),
+    })["web-search"];
+
+    const result = await tool.run({ query: "current docs" });
+
+    expect(result).toContain(
+      "Web search failed (Keenable error 401: invalid key)",
+    );
+  });
+
+  it("handles Keenable responses with missing results or fields", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("{}", { status: 200 }))
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ results: [{}] }), { status: 200 }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+    const tool = createWebSearchToolEntry({
+      resolveSecret: vi.fn(async (key: string) =>
+        key === "KEENABLE_API_KEY" ? "keenable-key" : null,
+      ),
+    })["web-search"];
+
+    expect(await tool.run({ query: "current docs" })).toBe(
+      'No results found for "current docs" (backend: Keenable).',
+    );
+    const lines = String(await tool.run({ query: "current docs" })).split("\n");
+    expect(lines.slice(2, 5)).toEqual(["1. ", "   URL: ", ""]);
   });
 
   it("prefers Firecrawl over Keenable when both keys are set", async () => {
@@ -256,6 +300,7 @@ describe("createWebSearchToolEntry", () => {
     expect(result).toContain("No web-search backend configured");
     expect(result).toContain("Connect Builder.io");
     expect(result).toContain("BRAVE_SEARCH_API_KEY");
+    expect(result).toContain("KEENABLE_API_KEY");
   });
 
   it("does not bypass resolveSecret policy with raw env fallback", async () => {
