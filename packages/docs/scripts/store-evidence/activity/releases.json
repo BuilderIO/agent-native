@@ -275,10 +275,11 @@
     "released": 5
   },
   "Finder": {
-    "source": "https://support.apple.com/en-us/100100",
+    "source": "https://en.wikipedia.org/wiki/MacOS_Tahoe",
+    "secondSource": "https://en.wikipedia.org/wiki/MacOS_Golden_Gate",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 7,
+    "unknown": 4
   },
   "Firefox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/f/firefox.rb",
