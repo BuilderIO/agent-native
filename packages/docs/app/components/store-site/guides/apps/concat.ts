@@ -221,7 +221,7 @@ export const concat: AppGuide = {
           app: "CapCut project",
           cells: [
             { status: "partial", text: "One-way import" },
-            "On a Mac, Concat opened a CapCut 10.0.0 project with three clips in order. On Linux, an edited title survived reopening in a separate script-made CapCut-format project. Its five shots, two sound clips and six text blocks came in too.",
+            "On a Mac, Concat opened a CapCut 10.0.0 project with three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Its five shots, two sound clips and six text blocks came in too.",
           ],
         },
         {
@@ -322,7 +322,7 @@ export const concat: AppGuide = {
     watermark:
       "CapCut says a free 4K web export may carry a watermark. We saw none at the start, middle or end of a film exported from Concat on a Mac with the default settings. We didn’t check a 4K export for one.",
     exchange:
-      "On a Mac, Concat opened a CapCut 10.0.0 project with three clips in order. On Linux, an edited title survived reopening in a separate script-made CapCut-format project. We found no way to send an editable timeline back to CapCut.",
+      "On a Mac, Concat opened a CapCut 10.0.0 project with three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send an editable timeline back to CapCut.",
     srt: "CapCut documents SRT import on desktop and web. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",
     vertical:
       "Concat switches between vertical, square and wide layouts and exports vertical video; check framing shot by shot.",
