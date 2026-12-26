@@ -27,7 +27,7 @@ function statIfPresent(path: string) {
     return lstatSync(path);
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
-    if (code === "ENOENT" || code === "ENOTDIR") return undefined;
+    if (code === "ENOENT") return undefined;
     throw error;
   }
 }
@@ -35,13 +35,24 @@ function statIfPresent(path: string) {
 function directories(path: string, warnings: string[]) {
   try {
     const stat = statIfPresent(path);
-    if (!stat || !stat.isDirectory()) return [];
-    return readdirSync(path, { withFileTypes: true })
-      .filter(
-        (entry) =>
-          entry.isDirectory() && slug(entry.name) && entry.name.length <= 80,
-      )
-      .map((entry) => entry.name);
+    if (!stat) return [];
+    if (stat.isSymbolicLink() || !stat.isDirectory()) {
+      warnings.push(path + ": Unexpected non-directory Desktop registry entry");
+      return [];
+    }
+    const result: string[] = [];
+    for (const entry of readdirSync(path, { withFileTypes: true })) {
+      if (entry.isSymbolicLink()) {
+        warnings.push(
+          join(path, entry.name) + ": Unexpected symlink in Desktop registry",
+        );
+        continue;
+      }
+      if (entry.isDirectory() && slug(entry.name) && entry.name.length <= 80) {
+        result.push(entry.name);
+      }
+    }
+    return result;
   } catch (error) {
     warnings.push(path + ": " + String(error));
     return [];
@@ -53,7 +64,14 @@ export function desktopApps(warnings: string[], only?: string) {
   const apps = new Map<string, DesktopApp>();
   let base: string;
   try {
-    if (!statIfPresent(folder)) return [];
+    const folderStat = statIfPresent(folder);
+    if (!folderStat) return [];
+    if (folderStat.isSymbolicLink() || !folderStat.isDirectory()) {
+      warnings.push(
+        folder + ": Unexpected non-directory Desktop registry root",
+      );
+      return [];
+    }
     base = realpathSync(folder);
   } catch (error) {
     warnings.push(folder + ": " + String(error));

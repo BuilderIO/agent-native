@@ -206,6 +206,7 @@ export interface CargoReportedTarget {
 export interface CargoBuildResult {
   executable: string;
   reportedFiles: string[];
+  bundleFiles?: string[];
   buildScriptOutDirs: string[];
   reportedTargets?: CargoReportedTarget[];
 }
@@ -237,7 +238,8 @@ export function figCraftLaunch(
       const bundled = macBundle(target, built.executable);
       return {
         executable: bundled.executable,
-        reportedFiles: [...built.reportedFiles, ...bundled.bundleFiles],
+        reportedFiles: built.reportedFiles,
+        bundleFiles: bundled.bundleFiles,
         buildScriptOutDirs: built.buildScriptOutDirs,
         ...(built.reportedTargets
           ? { reportedTargets: built.reportedTargets }

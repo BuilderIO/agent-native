@@ -34,6 +34,10 @@ import {
   retireOwnedJsonFile,
 } from "../src/apps.ts";
 import { rootOf, withLease } from "../src/runtime.ts";
+import {
+  captureVerifiedScratchIndex,
+  removeVerifiedLeaseScratchIndex,
+} from "../src/transaction.ts";
 
 const cli = join(import.meta.dirname, "..", "src", "cli.ts");
 const liveProcessInspection = collectRunningUsage() !== undefined;
@@ -86,6 +90,7 @@ function setupFixture(t, extraFiles = {}, extraModes = {}) {
     JSON.stringify(stockProductJson, null, 2) + "\n",
   );
   for (const [rel, content] of Object.entries(extraFiles)) {
+    mkdirSync(join(repo, rel, ".."), { recursive: true });
     writeFileSync(join(repo, rel), content);
     if (process.platform !== "win32" && extraModes[rel] !== undefined) {
       chmodSync(join(repo, rel), extraModes[rel]);
@@ -2360,11 +2365,12 @@ test("pruneUnusedLaunchCopies rejects cross-crate fingerprints, corrupt-schema m
   );
   assert.equal(existsSync(positiveTargets.cwd), false);
 
-  // Isolated negatives: cross-package target .fingerprint/app-bin-.../bin-app-bin.json
-  // AND wrong target kind .fingerprint/app-bin-.../lib-editor.json (only bin reported) must be rejected.
+  // Isolated negatives: cross-package target, wrong target kind, AND hyphen/underscore package
+  // name collision (.fingerprint/app_bin-.../bin-editor.json when package is "app-bin") must be rejected.
   for (const badFpRel of [
     "target/release/.fingerprint/app-bin-0123456789abcdef/bin-app-bin.json",
     "target/release/.fingerprint/app-bin-0123456789abcdef/lib-editor.json",
+    "target/release/.fingerprint/app_bin-0123456789abcdef/bin-editor.json",
   ]) {
     const crossPackage = runTargetsFixture(badFpRel);
     const crossReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
@@ -2901,4 +2907,264 @@ test("pruneUnusedLaunchCopies handles consecutive in-process leases, preexisting
   assert.equal(unblocked.status, 0, unblocked.stderr || unblocked.stdout);
   assert.deepEqual(JSON.parse(unblocked.stdout).pruned, [applied.commit]);
   assert.equal(existsSync(copySwitch), false);
+});
+
+test("pruneUnusedLaunchCopies protects scratch-index replacements, bundle .d sidecars, replaced tracked/admin dirs, Desktop registry anomalies, non-Git stock revisions, and same-inode receipt rewrites", (t) => {
+  const { root, home, repo, env, makeMod, call, createLauncherCopy } =
+    setupFixture(t, { "nested/file.txt": "tracked-nested\n" });
+  const modDir = makeMod("r14");
+  const added = call(["add", modDir, "--repo", repo]);
+  const removed = call(["remove", "r14", "--repo", repo]);
+  const { common } = rootOf(repo);
+  const ownersDir = join(common, "agent-native", "launch-owners");
+  const receiptPath = join(ownersDir, added.commit + ".json");
+
+  // 1. Scratch index cleanup must reject both a valid-looking replacement Git DIRC index
+  //    AND a substituted writer/ directory inode.
+  const leaseDir = join(root, "lease-writer");
+  mkdirSync(leaseDir, { mode: 0o700 });
+  const leaseDirStat = lstatSync(leaseDir, { bigint: true });
+  const leaseDirIdentity = { dev: leaseDirStat.dev, ino: leaseDirStat.ino };
+  const scratchName = "test.index";
+  const scratchPath = join(leaseDir, scratchName);
+  const origDirc = Buffer.from("DIRC\x00\x00\x00\x02\x00\x00\x00\x00");
+  writeFileSync(scratchPath, origDirc);
+  const captured = captureVerifiedScratchIndex(
+    leaseDir,
+    leaseDirIdentity,
+    scratchName,
+  );
+  assert.ok(captured);
+
+  // (a) Replace with another valid single-link DIRC file -> must refuse and preserve replacement.
+  const replacementDirc = Buffer.from("DIRC\x00\x00\x00\x02\x00\x00\x00\x01");
+  rmSync(scratchPath);
+  writeFileSync(scratchPath, replacementDirc);
+  assert.equal(
+    removeVerifiedLeaseScratchIndex(
+      leaseDir,
+      leaseDirIdentity,
+      scratchName,
+      captured,
+    ),
+    false,
+  );
+  assert.deepEqual(readFileSync(scratchPath), replacementDirc);
+
+  // (b) Substitute leaseDir with a new directory inode containing the original DIRC file -> must refuse.
+  rmSync(scratchPath);
+  writeFileSync(scratchPath, origDirc);
+  const capturedForSwap = captureVerifiedScratchIndex(
+    leaseDir,
+    leaseDirIdentity,
+    scratchName,
+  );
+  assert.ok(capturedForSwap);
+  const movedLeaseDir = join(root, "moved-lease-writer");
+  renameSync(leaseDir, movedLeaseDir);
+  mkdirSync(leaseDir, { mode: 0o700 });
+  renameSync(join(movedLeaseDir, scratchName), scratchPath);
+  assert.equal(
+    removeVerifiedLeaseScratchIndex(
+      leaseDir,
+      leaseDirIdentity,
+      scratchName,
+      capturedForSwap,
+    ),
+    false,
+  );
+  assert.deepEqual(readFileSync(scratchPath), origDirc);
+
+  // 2. Bundle files (Info.plist) are accepted at exact path only; Info.plist.d sidecar is rejected.
+  const binRel =
+    process.platform === "win32"
+      ? "target/release/app-bin.exe"
+      : "target/release/app-bin";
+  const runBundleFixture = (includeSidecar) => {
+    const prep = prepareLaunchWorktree(repo, added.commit);
+    const appBin = join(prep.cwd, binRel);
+    const infoPlist = join(
+      prep.cwd,
+      "target",
+      "My FigCraft.app",
+      "Contents",
+      "Info.plist",
+    );
+    mkdirSync(join(appBin, ".."), { recursive: true });
+    mkdirSync(join(infoPlist, ".."), { recursive: true });
+    writeFileSync(appBin, "bin\n");
+    writeFileSync(infoPlist, "<plist/>\n");
+    const sidecar = infoPlist + ".d";
+    if (includeSidecar) writeFileSync(sidecar, "stray sidecar\n");
+    prep.recordArtifacts({
+      kind: "cargo",
+      reportedFiles: [appBin],
+      bundleFiles: [infoPlist],
+      buildScriptOutDirs: [],
+    });
+    prep.release();
+    return { cwd: prep.cwd, sidecar };
+  };
+  const bundleOk = runBundleFixture(false);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [added.commit],
+  );
+  assert.equal(existsSync(bundleOk.cwd), false);
+
+  const bundleBadSidecar = runBundleFixture(true);
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(bundleBadSidecar.sidecar), true);
+  git(repo, "worktree", "remove", "--force", bundleBadSidecar.cwd);
+
+  // 3. Replacing a tracked subdirectory (nested/) with a new inode containing identical tracked files,
+  //    OR introducing an empty <adminDir>/refs/bisect not present at creation, must prevent pruning.
+  const copyDirs = createLauncherCopy(added.commit);
+  const nestedDir = join(copyDirs, "nested");
+  const movedNested = join(root, "moved-tracked-nested");
+  renameSync(nestedDir, movedNested);
+  mkdirSync(nestedDir, { mode: 0o700 });
+  cpSync(join(movedNested, "file.txt"), join(nestedDir, "file.txt"));
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(copyDirs), true);
+  rmSync(nestedDir, { recursive: true, force: true });
+  renameSync(movedNested, nestedDir);
+
+  const dirsReceipt = JSON.parse(readFileSync(receiptPath, "utf8"));
+  const adminRefsDir = join(dirsReceipt.gitDir, "refs");
+  const hadAdminRefs = existsSync(adminRefsDir);
+  const bisectDir = join(adminRefsDir, "bisect");
+  mkdirSync(bisectDir, { recursive: true });
+  assert.deepEqual(
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned,
+    [],
+  );
+  assert.equal(existsSync(copyDirs), true);
+  assert.equal(existsSync(bisectDir), true);
+  rmSync(hadAdminRefs ? bisectDir : adminRefsDir, {
+    recursive: true,
+    force: true,
+  });
+
+  // 4. Same-inode receipt rewrite during post-quarantine revalidation (raw-byte SHA-256 change)
+  //    must fail closed and preserve both worktree and receipt.
+  const origReceiptBytes = readFileSync(receiptPath);
+  let receiptRewriteCalls = 0;
+  const receiptRewriteRes = pruneUnusedLaunchCopies(repo, {
+    keepCommit: removed.commit,
+    runningProcesses: () => {
+      receiptRewriteCalls += 1;
+      if (receiptRewriteCalls === 2) {
+        writeFileSync(
+          receiptPath,
+          Buffer.concat([origReceiptBytes, Buffer.from("\n")]),
+        );
+      }
+      return { commands: [], cwds: [] };
+    },
+  });
+  assert.deepEqual(receiptRewriteRes.pruned, []);
+  assert.equal(existsSync(copyDirs), true);
+  writeFileSync(receiptPath, origReceiptBytes);
+
+  // 5. Desktop registry anomalies (editor-stock replaced by a regular file; symlink in native-apps)
+  //    AND valid non-Git Desktop editor-stock referencing added.commit must all block pruning.
+  const fakeLauncherRoot = join(
+    home,
+    ".agent-native-desktop",
+    "userdata",
+    "launcher-packages",
+  );
+  const runPruneIsolated = () =>
+    spawnSync(
+      process.execPath,
+      [
+        "--input-type=module",
+        "-e",
+        `import { pruneUnusedLaunchCopies } from ${JSON.stringify(new URL("../src/apps.ts", import.meta.url).href)};
+         const res = pruneUnusedLaunchCopies(${JSON.stringify(repo)}, {
+           keepCommit: ${JSON.stringify(removed.commit)},
+           runningProcesses: () => ({ commands: [], cwds: [] }),
+         });
+         console.log(JSON.stringify(res));`,
+      ],
+      { env, encoding: "utf8" },
+    );
+
+  // (a) launcher-packages/editor-stock replaced by a regular file -> warning -> preserved.
+  mkdirSync(fakeLauncherRoot, { recursive: true });
+  const editorStockPath = join(fakeLauncherRoot, "editor-stock");
+  writeFileSync(editorStockPath, "not-a-directory\n");
+  const fileStockRes = runPruneIsolated();
+  assert.equal(
+    fileStockRes.status,
+    0,
+    fileStockRes.stderr || fileStockRes.stdout,
+  );
+  assert.deepEqual(JSON.parse(fileStockRes.stdout).pruned, []);
+  assert.equal(existsSync(copyDirs), true);
+  rmSync(editorStockPath);
+
+  // (b) Symlink inside launcher-packages/native-apps -> warning -> preserved.
+  if (process.platform !== "win32") {
+    const nativeAppsDir = join(fakeLauncherRoot, "native-apps");
+    const realTarget = join(root, "symlinked-desktop-target");
+    mkdirSync(nativeAppsDir, { recursive: true });
+    mkdirSync(realTarget, { recursive: true });
+    symlinkSync(realTarget, join(nativeAppsDir, "linked-app"));
+    const symRes = runPruneIsolated();
+    assert.equal(symRes.status, 0, symRes.stderr || symRes.stdout);
+    assert.deepEqual(JSON.parse(symRes.stdout).pruned, []);
+    assert.equal(existsSync(copyDirs), true);
+    rmSync(nativeAppsDir, { recursive: true, force: true });
+  }
+
+  // (c) Valid NON-GIT Desktop editor-stock install referencing added.commit via stock.json revision
+  //     must protect added.commit even with no .git directory inside the stock folder.
+  const stockSha = "b".repeat(64);
+  const stockAppDir = join(editorStockPath, "non-git-editor");
+  const stockRevDir = join(stockAppDir, stockSha);
+  mkdirSync(stockRevDir, { recursive: true });
+  writeFileSync(
+    join(stockAppDir, "active.json"),
+    JSON.stringify({ sha256: stockSha }),
+  );
+  writeFileSync(
+    join(stockRevDir, "stock.json"),
+    JSON.stringify({ revision: added.commit, version: "1.0.0" }),
+  );
+  assert.equal(existsSync(join(stockRevDir, ".git")), false);
+  const nonGitStockRes = runPruneIsolated();
+  assert.equal(
+    nonGitStockRes.status,
+    0,
+    nonGitStockRes.stderr || nonGitStockRes.stdout,
+  );
+  assert.deepEqual(JSON.parse(nonGitStockRes.stdout).pruned, []);
+  assert.equal(existsSync(copyDirs), true);
+  rmSync(editorStockPath, { recursive: true, force: true });
+
+  // Once Desktop anomalies and references are removed, the intact copy prunes cleanly.
+  const finalPruned = runPruneIsolated();
+  assert.equal(finalPruned.status, 0, finalPruned.stderr || finalPruned.stdout);
+  assert.deepEqual(JSON.parse(finalPruned.stdout).pruned, [added.commit]);
+  assert.equal(existsSync(copyDirs), false);
 });

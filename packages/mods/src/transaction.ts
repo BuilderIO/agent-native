@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import {
   closeSync,
   constants,
@@ -10,7 +10,6 @@ import {
   mkdirSync,
   openSync,
   readFileSync,
-  readSync,
   realpathSync,
   readdirSync,
   renameSync,
@@ -55,16 +54,32 @@ function lockIndex(scratch: string, pending: string) {
   }
 }
 
-function removeVerifiedLeaseScratchIndex(directory: string, name: string) {
+export interface VerifiedScratchIndexIdentity {
+  dev: bigint;
+  ino: bigint;
+  size: bigint;
+  mtimeNs: bigint;
+  ctimeNs: bigint;
+  mode: bigint;
+  sha256: string;
+}
+
+export function captureVerifiedScratchIndex(
+  directory: string,
+  expectedDir: { dev: bigint; ino: bigint },
+  name: string,
+): VerifiedScratchIndexIdentity | undefined {
   let fd: number | undefined;
   try {
-    const dirStat = lstatSync(directory);
+    const dirStat = lstatSync(directory, { bigint: true });
     if (
       dirStat.isSymbolicLink() ||
       !dirStat.isDirectory() ||
+      dirStat.dev !== expectedDir.dev ||
+      dirStat.ino !== expectedDir.ino ||
       realpathSync(directory) !== directory
     )
-      return;
+      return undefined;
     const scratchPath = join(directory, name);
     fd = openSync(scratchPath, constants.O_RDONLY | constants.O_NOFOLLOW);
     const fdStat = fstatSync(fd, { bigint: true });
@@ -78,29 +93,35 @@ function removeVerifiedLeaseScratchIndex(directory: string, name: string) {
       pathStat.nlink !== 1n ||
       fdStat.size < 12n
     )
-      return;
-    const magic = Buffer.alloc(4);
-    const bytesRead = readSync(fd, magic, 0, 4, 0);
+      return undefined;
+    const raw = readFileSync(fd);
+    const endStat = fstatSync(fd, { bigint: true });
     closeSync(fd);
     fd = undefined;
     // Git index files always begin with the 4-byte "DIRC" signature.
-    if (bytesRead !== 4 || magic.toString("ascii") !== "DIRC") return;
-    const liveStat = lstatSync(scratchPath, { bigint: true });
     if (
-      liveStat.isSymbolicLink() ||
-      !liveStat.isFile() ||
-      liveStat.dev !== fdStat.dev ||
-      liveStat.ino !== fdStat.ino ||
-      liveStat.size !== fdStat.size ||
-      liveStat.mtimeNs !== fdStat.mtimeNs ||
-      liveStat.ctimeNs !== fdStat.ctimeNs ||
-      liveStat.mode !== fdStat.mode ||
-      liveStat.nlink !== 1n
+      raw.length < 12 ||
+      BigInt(raw.length) !== fdStat.size ||
+      raw.subarray(0, 4).toString("ascii") !== "DIRC" ||
+      endStat.size !== fdStat.size ||
+      endStat.mtimeNs !== fdStat.mtimeNs ||
+      endStat.ctimeNs !== fdStat.ctimeNs ||
+      endStat.mode !== fdStat.mode ||
+      endStat.nlink !== 1n
     )
-      return;
-    unlinkSync(scratchPath);
+      return undefined;
+    return {
+      dev: fdStat.dev,
+      ino: fdStat.ino,
+      size: fdStat.size,
+      mtimeNs: fdStat.mtimeNs,
+      ctimeNs: fdStat.ctimeNs,
+      mode: fdStat.mode,
+      sha256: createHash("sha256").update(raw).digest("hex"),
+    };
   } catch {
-    // coercion-ok: preserve any scratch index whose Git header or single-link identity cannot be verified
+    // coercion-ok: return undefined when scratch index does not exist or cannot be verified
+    return undefined;
   } finally {
     if (fd !== undefined) {
       try {
@@ -109,6 +130,55 @@ function removeVerifiedLeaseScratchIndex(directory: string, name: string) {
         // coercion-ok: ignore close failure on scratch index descriptor
       }
     }
+  }
+}
+
+export function removeVerifiedLeaseScratchIndex(
+  directory: string,
+  expectedDir: { dev: bigint; ino: bigint },
+  name: string,
+  expectedFile: VerifiedScratchIndexIdentity,
+) {
+  const live = captureVerifiedScratchIndex(directory, expectedDir, name);
+  if (
+    !live ||
+    live.dev !== expectedFile.dev ||
+    live.ino !== expectedFile.ino ||
+    live.size !== expectedFile.size ||
+    live.mtimeNs !== expectedFile.mtimeNs ||
+    live.ctimeNs !== expectedFile.ctimeNs ||
+    live.mode !== expectedFile.mode ||
+    live.sha256 !== expectedFile.sha256
+  )
+    return false;
+  try {
+    const dirStat = lstatSync(directory, { bigint: true });
+    if (
+      dirStat.isSymbolicLink() ||
+      !dirStat.isDirectory() ||
+      dirStat.dev !== expectedDir.dev ||
+      dirStat.ino !== expectedDir.ino
+    )
+      return false;
+    const scratchPath = join(directory, name);
+    const liveStat = lstatSync(scratchPath, { bigint: true });
+    if (
+      liveStat.isSymbolicLink() ||
+      !liveStat.isFile() ||
+      liveStat.dev !== expectedFile.dev ||
+      liveStat.ino !== expectedFile.ino ||
+      liveStat.size !== expectedFile.size ||
+      liveStat.mtimeNs !== expectedFile.mtimeNs ||
+      liveStat.ctimeNs !== expectedFile.ctimeNs ||
+      liveStat.mode !== expectedFile.mode ||
+      liveStat.nlink !== 1n
+    )
+      return false;
+    unlinkSync(scratchPath);
+    return true;
+  } catch {
+    // coercion-ok: preserve any scratch index whose verified identity changed before unlink
+    return false;
   }
 }
 
@@ -658,7 +728,12 @@ export function project(dir: string) {
       next: "resolve " + o.id + " --verify",
     });
   }
-  function apply(o: Operation, scratch: string, mode?: "verify" | "commit") {
+  function apply(
+    o: Operation,
+    scratch: string,
+    mode?: "verify" | "commit",
+    onScratch?: (present: boolean) => void,
+  ) {
     const resolving = mode === "commit";
     const dir = o.workspace;
     guard(o);
@@ -671,6 +746,7 @@ export function project(dir: string) {
       if (!mode && !applyPatch(dir, step.patch)) reportConflict(o, step);
       const resolution = mode ? resolutionIndex(o) : undefined;
       const after = verify(o, step, adapted, scratch);
+      onScratch?.(true);
       if (
         !adapted &&
         mod?.proof &&
@@ -679,6 +755,7 @@ export function project(dir: string) {
       ) {
         git(dir, ["read-tree", after], undefined, scratch);
         git(dir, ["update-index", "--force-remove", lock], undefined, scratch);
+        onScratch?.(true);
         check(
           git(dir, ["write-tree"], undefined, scratch) === mod.proof.payload,
           "Source tree does not match the recorded recipe",
@@ -711,6 +788,7 @@ export function project(dir: string) {
         const { index, prepared, pending } = resolution;
         const original = readFileSync(index);
         writeFileSync(scratch, original);
+        onScratch?.(true);
         const staged = (args: string[]) => git(dir, args, undefined, scratch);
         const stagedAgainst = (base: string) =>
           staged([
@@ -742,9 +820,13 @@ export function project(dir: string) {
           );
           const actual = entries();
           rmSync(scratch);
+          onScratch?.(false);
           staged(["read-tree", o.cursor]);
+          onScratch?.(true);
+          const replayFailed = !applyPatch(dir, step.patch, scratch);
+          onScratch?.(true);
           check(
-            !applyPatch(dir, step.patch, scratch) &&
+            replayFailed &&
               staged(["ls-files", "--unmerged", "-z"]) &&
               actual === entries(),
             message,
@@ -754,8 +836,10 @@ export function project(dir: string) {
         // Copying the index advances its timestamp. Discard cached file
         // stats so same-size edits within one clock tick are read again.
         rmSync(scratch);
+        onScratch?.(false);
         staged(["read-tree", o.cursor]);
         stage(dir, o.cursor, scratch);
+        onScratch?.(true);
         check(
           staged(["write-tree"]) === after,
           "Candidate changed. Verify it again.",
@@ -763,6 +847,7 @@ export function project(dir: string) {
         );
         // Only the finished index needs a stable path for crash recovery.
         renameSync(scratch, prepared);
+        onScratch?.(false);
         try {
           lockIndex(prepared, pending);
         } catch (error) {
@@ -818,6 +903,7 @@ export function project(dir: string) {
     }
     git(dir, ["read-tree", o.cursor], undefined, scratch);
     git(dir, ["update-index", "--force-remove", lock], undefined, scratch);
+    onScratch?.(true);
     o.stack.payload = git(dir, ["write-tree"], undefined, scratch);
     const blob = git(
       dir,
@@ -830,6 +916,7 @@ export function project(dir: string) {
       undefined,
       scratch,
     );
+    onScratch?.(true);
     const result = commit(
       git(dir, ["write-tree"], undefined, scratch),
       o.cursor,
@@ -892,7 +979,7 @@ export function project(dir: string) {
       rmSync(join(common, "agent-native", id + ".index"), { force: true });
   }
   function change(mods: Mod[], remove: string[] = [], plan = false) {
-    return withLease(common, (id, directory) => {
+    return withLease(common, (id, directory, directoryIdentity) => {
       const { expected, stack, base } = state();
       const sources = checkoutSources({ root, common });
       const steps: Change[] = [];
@@ -988,8 +1075,18 @@ export function project(dir: string) {
           discardInterrupted(abandoned, base);
       git(root, ["worktree", "add", "--quiet", "--detach", workspace, base]);
       const scratchName = id + ".index";
+      let lastScratch: VerifiedScratchIndexIdentity | undefined;
+      const onScratch = (present: boolean) => {
+        lastScratch = present
+          ? captureVerifiedScratchIndex(
+              directory,
+              directoryIdentity,
+              scratchName,
+            )
+          : undefined;
+      };
       try {
-        return apply(op, join(directory, scratchName));
+        return apply(op, join(directory, scratchName), undefined, onScratch);
       } catch (e) {
         if (
           !(e instanceof Failure && e.code === 4) &&
@@ -1001,7 +1098,14 @@ export function project(dir: string) {
         }
         throw e;
       } finally {
-        removeVerifiedLeaseScratchIndex(directory, scratchName);
+        if (lastScratch) {
+          removeVerifiedLeaseScratchIndex(
+            directory,
+            directoryIdentity,
+            scratchName,
+            lastScratch,
+          );
+        }
       }
     });
   }
@@ -1010,7 +1114,7 @@ export function project(dir: string) {
       /^[0-9a-f-]{36}$/.test(id) && existsSync(journal(id)),
       "Unknown operation",
     );
-    return withLease(common, (attempt, directory) => {
+    return withLease(common, (attempt, directory, directoryIdentity) => {
       const o: Operation = json(journal(id));
       if (o.head !== head) state();
       check(
@@ -1032,6 +1136,16 @@ export function project(dir: string) {
       }
       const scratchName = attempt + ".index";
       const scratch = join(directory, scratchName);
+      let lastScratch: VerifiedScratchIndexIdentity | undefined;
+      const onScratch = (present: boolean) => {
+        lastScratch = present
+          ? captureVerifiedScratchIndex(
+              directory,
+              directoryIdentity,
+              scratchName,
+            )
+          : undefined;
+      };
       try {
         if (o.retry) {
           guard(o);
@@ -1042,7 +1156,10 @@ export function project(dir: string) {
             // Git may have applied the next patch before the writer stopped.
             // Reproduce its staged state independently before accepting it on retry.
             git(dir, ["read-tree", o.cursor], undefined, scratch);
-            if (!applyPatch(dir, next.patch, scratch)) {
+            onScratch(true);
+            const appliedRetryPatch = applyPatch(dir, next.patch, scratch);
+            onScratch(true);
+            if (!appliedRetryPatch) {
               // A conflict has no tree. Compare all merge stages and the
               // staged delta, without reapplying over a user's resolution.
               const stages = (index?: string) =>
@@ -1078,8 +1195,10 @@ export function project(dir: string) {
                 const resolved = [...names(conflicts)].filter(
                   (file) => !pending.has(file),
                 );
-                if (resolved.length)
+                if (resolved.length) {
                   git(dir, ["add", "--", ...resolved], undefined, scratch);
+                  onScratch(true);
+                }
               }
               check(
                 conflicts &&
@@ -1107,9 +1226,16 @@ export function project(dir: string) {
         }
         // A killed Git child can leave a lock. Scope staging to this writer
         // attempt so a retry never reuses or breaks another writer's lock.
-        return apply(o, scratch, mode);
+        return apply(o, scratch, mode, onScratch);
       } finally {
-        removeVerifiedLeaseScratchIndex(directory, scratchName);
+        if (lastScratch) {
+          removeVerifiedLeaseScratchIndex(
+            directory,
+            directoryIdentity,
+            scratchName,
+            lastScratch,
+          );
+        }
       }
     });
   }

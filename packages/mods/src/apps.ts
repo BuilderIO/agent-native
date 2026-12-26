@@ -513,6 +513,7 @@ export async function openApp(
       artifactProvenance = {
         kind: "cargo",
         reportedFiles: built.reportedFiles,
+        ...(built.bundleFiles ? { bundleFiles: built.bundleFiles } : {}),
         buildScriptOutDirs: built.buildScriptOutDirs,
         ...(built.reportedTargets
           ? { reportedTargets: built.reportedTargets }
@@ -595,6 +596,7 @@ export type BuildArtifactProvenance =
   | {
       kind: "cargo";
       reportedFiles: string[];
+      bundleFiles?: string[];
       buildScriptOutDirs: string[];
       reportedTargets?: CargoReportedTarget[];
     };
@@ -618,6 +620,8 @@ interface LaunchOwnerReceipt {
   adminCommondir: string;
   adminOrigHead: string | null;
   adminLogsHeadSha256: string | null;
+  trackedDirs: Record<string, [string, string]>;
+  adminSubdirs: Record<string, [string, string]>;
 }
 
 interface AdminOwnerMarker {
@@ -633,6 +637,8 @@ interface AdminOwnerMarker {
   adminCommondir: string;
   adminOrigHead: string | null;
   adminLogsHeadSha256: string | null;
+  trackedDirs: Record<string, [string, string]>;
+  adminSubdirs: Record<string, [string, string]>;
 }
 
 interface ActiveLaunchMarker {
@@ -825,6 +831,67 @@ function isStrictLaunchArtifactManifest(
   return true;
 }
 
+function isValidRelativeDirPath(rel: unknown) {
+  if (typeof rel !== "string" || !rel) return false;
+  if (
+    rel.startsWith("/") ||
+    rel.endsWith("/") ||
+    rel.includes("\\") ||
+    rel.includes("\0")
+  )
+    return false;
+  for (const seg of rel.split("/")) {
+    if (!seg || seg === "." || seg === ".." || isForbiddenArtifactName(seg))
+      return false;
+  }
+  return true;
+}
+
+function isValidAdminSubdirKey(key: unknown) {
+  if (typeof key !== "string") return false;
+  if (key === "logs" || key === "refs") return true;
+  if (key.startsWith("refs/")) {
+    const sub = key.slice("refs/".length);
+    return allowedWorktreeRefsSubdirs.has(sub);
+  }
+  return false;
+}
+
+function isValidDirIdentityMap(
+  value: unknown,
+  isAllowedKey: (key: string) => boolean,
+): value is Record<string, [string, string]> {
+  if (!isPlainObject(value)) return false;
+  for (const [k, tuple] of Object.entries(value)) {
+    if (!isAllowedKey(k)) return false;
+    if (!Array.isArray(tuple) || tuple.length !== 2) return false;
+    const [dev, ino] = tuple as unknown[];
+    if (
+      typeof dev !== "string" ||
+      !decimalIntRe.test(dev) ||
+      typeof ino !== "string" ||
+      !decimalIntRe.test(ino)
+    )
+      return false;
+  }
+  return true;
+}
+
+function dirIdentityMapsEqual(
+  a: Record<string, [string, string]>,
+  b: Record<string, [string, string]>,
+) {
+  const keysA = Object.keys(a);
+  if (keysA.length !== Object.keys(b).length) return false;
+  for (const k of keysA) {
+    if (!Object.hasOwn(b, k)) return false;
+    const ta = a[k];
+    const tb = b[k];
+    if (!ta || !tb || ta[0] !== tb[0] || ta[1] !== tb[1]) return false;
+  }
+  return true;
+}
+
 const adminOwnerMarkerKeys = new Set([
   "schemaVersion",
   "kind",
@@ -838,6 +905,8 @@ const adminOwnerMarkerKeys = new Set([
   "adminCommondir",
   "adminOrigHead",
   "adminLogsHeadSha256",
+  "trackedDirs",
+  "adminSubdirs",
 ]);
 
 const launchOwnerReceiptKeys = new Set([
@@ -854,6 +923,8 @@ const launchOwnerReceiptKeys = new Set([
   "adminCommondir",
   "adminOrigHead",
   "adminLogsHeadSha256",
+  "trackedDirs",
+  "adminSubdirs",
 ]);
 
 function isStrictLaunchOwnerReceipt(
@@ -891,7 +962,9 @@ function isStrictLaunchOwnerReceipt(
       receipt.adminOrigHead !== expectedCommit) ||
     (receipt.adminLogsHeadSha256 !== null &&
       (typeof receipt.adminLogsHeadSha256 !== "string" ||
-        !/^[0-9a-f]{64}$/.test(receipt.adminLogsHeadSha256)))
+        !/^[0-9a-f]{64}$/.test(receipt.adminLogsHeadSha256))) ||
+    !isValidDirIdentityMap(receipt.trackedDirs, isValidRelativeDirPath) ||
+    !isValidDirIdentityMap(receipt.adminSubdirs, isValidAdminSubdirKey)
   )
     return false;
   const worktreesPrefix = join(common, "worktrees") + sep;
@@ -1266,6 +1339,8 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
           adminCommondir: string;
           adminOrigHead: string | null;
           adminLogsHeadSha256: string | null;
+          trackedDirs: Record<string, [string, string]>;
+          adminSubdirs: Record<string, [string, string]>;
         }
       | undefined;
     let recorded = false;
@@ -1324,6 +1399,69 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
         "Launch worktree reflog could not be hashed",
         3,
       );
+      const trackedInit = trackedPathIndex(cwd, gitDir);
+      check(
+        trackedInit,
+        "Launch worktree tracked directories could not be enumerated",
+        3,
+      );
+      const trackedDirs: Record<string, [string, string]> = {};
+      const sortedTrackedDirs = Array.from(
+        trackedInit.trackedAncestorDirs,
+      ).sort((a, b) => a.split("/").length - b.split("/").length);
+      for (const rel of sortedTrackedDirs) {
+        const segs = rel.split("/");
+        const name = segs.at(-1);
+        check(name, "Invalid tracked directory path", 3);
+        const parentAbs =
+          segs.length > 1 ? join(cwd, ...segs.slice(0, -1)) : cwd;
+        const abs = join(parentAbs, name);
+        const id = inspectNoFollowDirectoryHandle(parentAbs, name, abs);
+        check(id, "Tracked directory identity could not be verified", 3);
+        trackedDirs[rel] = [id.dev, id.ino];
+      }
+      const adminSubdirs: Record<string, [string, string]> = {};
+      const adminEntries = readStrictUtf8Entries(gitDir);
+      check(
+        adminEntries,
+        "Launch worktree administrative entries could not be enumerated",
+        3,
+      );
+      for (const entryName of adminEntries) {
+        const entryPath = join(gitDir, entryName);
+        const entryStat = lstatSync(entryPath, { bigint: true });
+        if (!entryStat.isDirectory() || entryStat.isSymbolicLink()) continue;
+        if (entryName === "logs" || entryName === "refs") {
+          const id = inspectNoFollowDirectoryHandle(
+            gitDir,
+            entryName,
+            entryPath,
+          );
+          check(id, "Admin subdirectory identity could not be verified", 3);
+          adminSubdirs[entryName] = [id.dev, id.ino];
+          if (entryName === "refs") {
+            const refSubs = readStrictUtf8Entries(entryPath);
+            check(refSubs, "Admin refs entries could not be enumerated", 3);
+            for (const refSub of refSubs) {
+              if (!allowedWorktreeRefsSubdirs.has(refSub)) continue;
+              const subPath = join(entryPath, refSub);
+              const subStat = lstatSync(subPath, { bigint: true });
+              if (!subStat.isDirectory() || subStat.isSymbolicLink()) continue;
+              const subId = inspectNoFollowDirectoryHandle(
+                entryPath,
+                refSub,
+                subPath,
+              );
+              check(
+                subId,
+                "Admin refs subdirectory identity could not be verified",
+                3,
+              );
+              adminSubdirs["refs/" + refSub] = [subId.dev, subId.ino];
+            }
+          }
+        }
+      }
       generation = randomUUID();
       adminMeta = {
         adminDirDev: adminDirIdentity.dev,
@@ -1331,6 +1469,8 @@ export function prepareLaunchWorktree(appRoot: string, commit: string) {
         adminCommondir,
         adminOrigHead,
         adminLogsHeadSha256,
+        trackedDirs,
+        adminSubdirs,
       };
       const adminMarker: AdminOwnerMarker = {
         schemaVersion: 1,
@@ -2007,6 +2147,8 @@ function verifyAdminOwnerMarker(
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
+    trackedDirs: Record<string, [string, string]>;
+    adminSubdirs: Record<string, [string, string]>;
   },
 ) {
   const adminFile = ownedRegularFile(gitDir, adminOwnerFileName);
@@ -2053,12 +2195,22 @@ function verifyAdminOwnerMarker(
     (marker.adminLogsHeadSha256 === null ||
       (typeof marker.adminLogsHeadSha256 === "string" &&
         sha256HexRe.test(marker.adminLogsHeadSha256))) &&
+    isValidDirIdentityMap(marker.trackedDirs, isValidRelativeDirPath) &&
+    isValidDirIdentityMap(marker.adminSubdirs, isValidAdminSubdirKey) &&
     (!expectedAdminMeta ||
       (marker.adminDirDev === expectedAdminMeta.adminDirDev &&
         marker.adminDirIno === expectedAdminMeta.adminDirIno &&
         marker.adminCommondir === expectedAdminMeta.adminCommondir &&
         marker.adminOrigHead === expectedAdminMeta.adminOrigHead &&
-        marker.adminLogsHeadSha256 === expectedAdminMeta.adminLogsHeadSha256))
+        marker.adminLogsHeadSha256 === expectedAdminMeta.adminLogsHeadSha256 &&
+        dirIdentityMapsEqual(
+          marker.trackedDirs,
+          expectedAdminMeta.trackedDirs,
+        ) &&
+        dirIdentityMapsEqual(
+          marker.adminSubdirs,
+          expectedAdminMeta.adminSubdirs,
+        )))
   );
 }
 
@@ -2583,10 +2735,6 @@ function toTargetRelativePath(cwd: string, absPath: string) {
   return rel;
 }
 
-function normalizeCargoCrateName(name: string) {
-  return name.toLowerCase().replaceAll("-", "_");
-}
-
 function cargoFingerprintKindPrefix(kind: string): string | undefined {
   if (
     kind === "lib" ||
@@ -2605,6 +2753,15 @@ function cargoFingerprintKindPrefix(kind: string): string | undefined {
   )
     return kind;
   return undefined;
+}
+
+function cargoFingerprintTargetFileName(
+  kindPrefix: string,
+  targetName: string,
+) {
+  // Cargo converts hyphens to underscores in library crate names, while preserving exact
+  // case and exact hyphens for binary/test/example/bench target names.
+  return kindPrefix === "lib" ? targetName.replaceAll("-", "_") : targetName;
 }
 
 function extractCargoProfileRoot(rel: string): string | undefined {
@@ -2631,8 +2788,9 @@ function isVerifiedCargoArtifactFile(
   rel: string,
   fullPath: string,
   reportedRelFiles: Set<string>,
+  reportedBundleRelFiles: Set<string>,
   reportedProfileRoots: Set<string>,
-  reportedProfileCrateKeys: Set<string>,
+  reportedIncrementalCrateKeys: Set<string>,
   allowedFingerprintTargetsByPkg: Map<string, Set<string>>,
   reportedDepStemsByProfile: Map<string, Set<string>>,
   reportedBuildCratesByProfile: Set<string>,
@@ -2670,6 +2828,8 @@ function isVerifiedCargoArtifactFile(
       return false;
     }
   }
+  // Launcher-created macOS bundle files (Info.plist, executable) match exact paths only — never .d or .dSYM.
+  if (reportedBundleRelFiles.has(rel)) return true;
   if (reportedRelFiles.has(rel)) return true;
   if (rel.endsWith(".d") && reportedRelFiles.has(rel.slice(0, -2))) return true;
   const dsymIdx = rel.indexOf(".dSYM/Contents/");
@@ -2730,19 +2890,19 @@ function isVerifiedCargoArtifactFile(
     if (rest.length !== 2) return false;
     const [pkg, file] = rest;
     if (!pkg || !file || !cargoHashedPkgRe.test(pkg)) return false;
-    const normalizedPkg = normalizeCargoCrateName(pkg.slice(0, -17));
-    const crateKey = profileRoot + "\0" + normalizedPkg;
-    const allowedTargets = allowedFingerprintTargetsByPkg.get(crateKey);
+    const exactPkg = pkg.slice(0, -17);
+    const pkgKey = profileRoot + "\0" + exactPkg;
+    const allowedTargets = allowedFingerprintTargetsByPkg.get(pkgKey);
     if (!allowedTargets) return false;
     if (file === "invoked.timestamp") return true;
     const targetMatch = cargoFingerprintTargetFileRe.exec(file);
     if (targetMatch?.[1] && targetMatch[2]) {
       const kindPrefix = targetMatch[1];
-      const targetNorm = normalizeCargoCrateName(targetMatch[2]);
-      return allowedTargets.has(kindPrefix + ":" + targetNorm);
+      const exactTarget = targetMatch[2];
+      return allowedTargets.has(kindPrefix + ":" + exactTarget);
     }
     if (cargoFingerprintBuildScriptFiles.has(file)) {
-      return reportedBuildCratesByProfile.has(crateKey);
+      return reportedBuildCratesByProfile.has(pkgKey);
     }
     return false;
   }
@@ -2776,10 +2936,9 @@ function isVerifiedCargoArtifactFile(
     if (rest.length === 2) {
       const [pkg, file] = rest;
       if (!pkg || !file || !cargoHashedPkgRe.test(pkg)) return false;
-      const crateKey =
-        profileRoot + "\0" + normalizeCargoCrateName(pkg.slice(0, -17));
+      const crateKey = profileRoot + "\0" + pkg.slice(0, -17);
       return (
-        reportedProfileCrateKeys.has(crateKey) &&
+        reportedIncrementalCrateKeys.has(crateKey) &&
         cargoIncrementalLockRe.test(file)
       );
     }
@@ -2787,10 +2946,9 @@ function isVerifiedCargoArtifactFile(
       const [pkg, session, file] = rest;
       if (!pkg || !session || !file || !cargoHashedPkgRe.test(pkg))
         return false;
-      const crateKey =
-        profileRoot + "\0" + normalizeCargoCrateName(pkg.slice(0, -17));
+      const crateKey = profileRoot + "\0" + pkg.slice(0, -17);
       return (
-        reportedProfileCrateKeys.has(crateKey) &&
+        reportedIncrementalCrateKeys.has(crateKey) &&
         cargoIncrementalSessionRe.test(session) &&
         cargoIncrementalSessionFileRe.test(file)
       );
@@ -2832,6 +2990,8 @@ function recordLauncherArtifacts(
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
+    trackedDirs: Record<string, [string, string]>;
+    adminSubdirs: Record<string, [string, string]>;
   },
   provenance: BuildArtifactProvenance,
 ) {
@@ -2887,8 +3047,9 @@ function recordLauncherArtifacts(
     if (!tracked) return;
 
     const reportedRelFiles = new Set<string>();
+    const reportedBundleRelFiles = new Set<string>();
     const reportedProfileRoots = new Set<string>();
-    const reportedProfileCrateKeys = new Set<string>();
+    const reportedIncrementalCrateKeys = new Set<string>();
     const allowedFingerprintTargetsByPkg = new Map<string, Set<string>>();
     const reportedDepStemsByProfile = new Map<string, Set<string>>();
     const reportedBuildCratesByProfile = new Set<string>();
@@ -2904,45 +3065,55 @@ function recordLauncherArtifacts(
     };
     const addAllowedFingerprintTarget = (
       profileRoot: string,
-      pkgNorm: string,
-      targetNorm: string,
+      exactPkg: string,
+      kindAndTarget: string,
     ) => {
-      const crateKey = profileRoot + "\0" + pkgNorm;
-      reportedProfileCrateKeys.add(crateKey);
-      let set = allowedFingerprintTargetsByPkg.get(crateKey);
+      const pkgKey = profileRoot + "\0" + exactPkg;
+      let set = allowedFingerprintTargetsByPkg.get(pkgKey);
       if (!set) {
         set = new Set<string>();
-        allowedFingerprintTargetsByPkg.set(crateKey, set);
+        allowedFingerprintTargetsByPkg.set(pkgKey, set);
       }
-      set.add(targetNorm);
+      set.add(kindAndTarget);
     };
     if (provenance.kind === "cargo") {
+      if (provenance.bundleFiles) {
+        for (const file of provenance.bundleFiles) {
+          const rel = toTargetRelativePath(cwd, file);
+          if (rel) reportedBundleRelFiles.add(rel);
+        }
+      }
       if (provenance.reportedTargets) {
         for (const entry of provenance.reportedTargets) {
-          const pkgNorm = normalizeCargoCrateName(entry.packageName);
-          const tgtNorm = normalizeCargoCrateName(entry.targetName);
+          const exactPkg = entry.packageName;
           for (const file of entry.files) {
             const rel = toTargetRelativePath(cwd, file);
             if (!rel) continue;
             const profileRoot = extractCargoProfileRoot(rel);
             if (!profileRoot) continue;
             reportedProfileRoots.add(profileRoot);
-            const crateKey = profileRoot + "\0" + pkgNorm;
-            reportedProfileCrateKeys.add(crateKey);
+            const pkgKey = profileRoot + "\0" + exactPkg;
             for (const kind of entry.kinds) {
               if (kind === "custom-build") {
-                reportedBuildCratesByProfile.add(crateKey);
-                if (!allowedFingerprintTargetsByPkg.has(crateKey)) {
-                  allowedFingerprintTargetsByPkg.set(crateKey, new Set());
+                reportedBuildCratesByProfile.add(pkgKey);
+                if (!allowedFingerprintTargetsByPkg.has(pkgKey)) {
+                  allowedFingerprintTargetsByPkg.set(pkgKey, new Set());
                 }
                 continue;
               }
               const kindPrefix = cargoFingerprintKindPrefix(kind);
               if (kindPrefix) {
+                const exactTargetName = cargoFingerprintTargetFileName(
+                  kindPrefix,
+                  entry.targetName,
+                );
                 addAllowedFingerprintTarget(
                   profileRoot,
-                  pkgNorm,
-                  kindPrefix + ":" + tgtNorm,
+                  exactPkg,
+                  kindPrefix + ":" + exactTargetName,
+                );
+                reportedIncrementalCrateKeys.add(
+                  profileRoot + "\0" + exactTargetName,
                 );
               }
             }
@@ -2965,21 +3136,9 @@ function recordLauncherArtifacts(
                 ? stemMatch[1].slice(3)
                 : stemMatch[1];
               addProfileDepStem(profileRoot, unprefixed);
-              reportedProfileCrateKeys.add(
-                profileRoot +
-                  "\0" +
-                  normalizeCargoCrateName(unprefixed.slice(0, -17)),
+              reportedIncrementalCrateKeys.add(
+                profileRoot + "\0" + unprefixed.slice(0, -17),
               );
-            } else {
-              const plainBase = baseName.replace(
-                /\.(?:exe|dll|dylib|so|rlib|rmeta|a)$/,
-                "",
-              );
-              if (plainBase && cargoProfileNameRe.test(plainBase)) {
-                reportedProfileCrateKeys.add(
-                  profileRoot + "\0" + normalizeCargoCrateName(plainBase),
-                );
-              }
             }
           }
           const buildDirMatch =
@@ -2988,14 +3147,13 @@ function recordLauncherArtifacts(
             );
           if (buildDirMatch?.[1] && buildDirMatch[2] && buildDirMatch[3]) {
             const buildProfileRoot = buildDirMatch[2];
-            const pkgNorm = normalizeCargoCrateName(buildDirMatch[3]);
-            const crateKey = buildProfileRoot + "\0" + pkgNorm;
+            const exactPkg = buildDirMatch[3];
+            const pkgKey = buildProfileRoot + "\0" + exactPkg;
             reportedProfileRoots.add(buildProfileRoot);
             reportedBuildPkgDirs.add(buildDirMatch[1]);
-            reportedProfileCrateKeys.add(crateKey);
-            reportedBuildCratesByProfile.add(crateKey);
-            if (!allowedFingerprintTargetsByPkg.has(crateKey)) {
-              allowedFingerprintTargetsByPkg.set(crateKey, new Set());
+            reportedBuildCratesByProfile.add(pkgKey);
+            if (!allowedFingerprintTargetsByPkg.has(pkgKey)) {
+              allowedFingerprintTargetsByPkg.set(pkgKey, new Set());
             }
           }
         }
@@ -3008,15 +3166,14 @@ function recordLauncherArtifacts(
           );
         if (rel && outMatch?.[1] && outMatch[2] && outMatch[3]) {
           const buildProfileRoot = outMatch[2];
-          const pkgNorm = normalizeCargoCrateName(outMatch[3]);
-          const crateKey = buildProfileRoot + "\0" + pkgNorm;
+          const exactPkg = outMatch[3];
+          const pkgKey = buildProfileRoot + "\0" + exactPkg;
           reportedOutDirs.push(rel);
           reportedProfileRoots.add(buildProfileRoot);
           reportedBuildPkgDirs.add(outMatch[1]);
-          reportedProfileCrateKeys.add(crateKey);
-          reportedBuildCratesByProfile.add(crateKey);
-          if (!allowedFingerprintTargetsByPkg.has(crateKey)) {
-            allowedFingerprintTargetsByPkg.set(crateKey, new Set());
+          reportedBuildCratesByProfile.add(pkgKey);
+          if (!allowedFingerprintTargetsByPkg.has(pkgKey)) {
+            allowedFingerprintTargetsByPkg.set(pkgKey, new Set());
           }
         }
       }
@@ -3066,8 +3223,9 @@ function recordLauncherArtifacts(
               rel,
               full,
               reportedRelFiles,
+              reportedBundleRelFiles,
               reportedProfileRoots,
-              reportedProfileCrateKeys,
+              reportedIncrementalCrateKeys,
               allowedFingerprintTargetsByPkg,
               reportedDepStemsByProfile,
               reportedBuildCratesByProfile,
@@ -3206,7 +3364,11 @@ function inspectWorktreeCleanlinessAndBuildPlan(
   gitDir: string,
   common: string,
   ownersRoot: string,
-  info: { generation: string; launchDir: string },
+  info: {
+    generation: string;
+    launchDir: string;
+    trackedDirs: Record<string, [string, string]>;
+  },
   commit: string,
   expectedParentIdentity?: DirectoryIdentity,
   expectedManifestSnapshot?: ManifestSnapshot,
@@ -3364,8 +3526,16 @@ function inspectWorktreeCleanlinessAndBuildPlan(
         const stat = lstatSync(fullPath, { bigint: true });
         if (stat.isDirectory()) {
           if (stat.isSymbolicLink()) return undefined;
-          let expectedArtifactDirIdentity: DirectoryIdentity | undefined;
-          if (!tracked.trackedAncestorDirs.has(rel)) {
+          let expectedDirIdentity: DirectoryIdentity | undefined;
+          if (tracked.trackedAncestorDirs.has(rel)) {
+            if (!Object.hasOwn(info.trackedDirs, rel)) return undefined;
+            const expectedTuple = info.trackedDirs[rel];
+            if (!expectedTuple) return undefined;
+            expectedDirIdentity = {
+              dev: expectedTuple[0],
+              ino: expectedTuple[1],
+            };
+          } else {
             if (topRoot !== "target") return undefined;
             if (
               !loadedManifest ||
@@ -3374,7 +3544,7 @@ function inspectWorktreeCleanlinessAndBuildPlan(
               return undefined;
             const expectedTuple = loadedManifest.manifest.dirs[rel];
             if (!expectedTuple) return undefined;
-            expectedArtifactDirIdentity = {
+            expectedDirIdentity = {
               dev: expectedTuple[0],
               ino: expectedTuple[1],
             };
@@ -3383,7 +3553,7 @@ function inspectWorktreeCleanlinessAndBuildPlan(
             current.abs,
             name,
             fullPath,
-            expectedArtifactDirIdentity,
+            expectedDirIdentity,
           );
           if (!childIdentity) return undefined;
           planDirs.push({
@@ -3602,6 +3772,7 @@ function inspectWorktreeAdminDir(
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
+    adminSubdirs: Record<string, [string, string]>;
   },
 ): VerifiedDeletionPlan | undefined {
   try {
@@ -3681,10 +3852,14 @@ function inspectWorktreeAdminDir(
         });
       } else if (st.isDirectory()) {
         if (name === "logs") {
+          if (!Object.hasOwn(expected.adminSubdirs, "logs")) return undefined;
+          const expectedLogs = expected.adminSubdirs.logs;
+          if (!expectedLogs) return undefined;
           const logsIdentity = inspectNoFollowDirectoryHandle(
             gitDir,
             "logs",
             fullPath,
+            { dev: expectedLogs[0], ino: expectedLogs[1] },
           );
           if (!logsIdentity) return undefined;
           dirs.push({
@@ -3733,10 +3908,14 @@ function inspectWorktreeAdminDir(
             });
           }
         } else if (name === "refs") {
+          if (!Object.hasOwn(expected.adminSubdirs, "refs")) return undefined;
+          const expectedRefs = expected.adminSubdirs.refs;
+          if (!expectedRefs) return undefined;
           const refsIdentity = inspectNoFollowDirectoryHandle(
             gitDir,
             "refs",
             fullPath,
+            { dev: expectedRefs[0], ino: expectedRefs[1] },
           );
           if (!refsIdentity) return undefined;
           dirs.push({
@@ -3751,7 +3930,14 @@ function inspectWorktreeAdminDir(
           const refEntries = readStrictUtf8Entries(fullPath);
           if (!refEntries) return undefined;
           for (const refSub of refEntries) {
-            if (!allowedWorktreeRefsSubdirs.has(refSub)) return undefined;
+            const subKey = "refs/" + refSub;
+            if (
+              !allowedWorktreeRefsSubdirs.has(refSub) ||
+              !Object.hasOwn(expected.adminSubdirs, subKey)
+            )
+              return undefined;
+            const expectedSub = expected.adminSubdirs[subKey];
+            if (!expectedSub) return undefined;
             const subPath = join(fullPath, refSub);
             const subStat = lstatSync(subPath, { bigint: true });
             if (subStat.isSymbolicLink() || !subStat.isDirectory())
@@ -3760,6 +3946,7 @@ function inspectWorktreeAdminDir(
               fullPath,
               refSub,
               subPath,
+              { dev: expectedSub[0], ino: expectedSub[1] },
             );
             if (!subIdentity) return undefined;
             const subEntries = readStrictUtf8Entries(subPath);
@@ -4034,6 +4221,8 @@ function verifyOwnedLaunchWorktree(
     adminCommondir: receipt.adminCommondir,
     adminOrigHead: receipt.adminOrigHead,
     adminLogsHeadSha256: receipt.adminLogsHeadSha256,
+    trackedDirs: receipt.trackedDirs,
+    adminSubdirs: receipt.adminSubdirs,
   };
   if (
     !inspectNoFollowDirectoryHandle(launchRoot, commit, launchDir, dirIdentity)
@@ -4096,6 +4285,8 @@ function verifyOwnedLaunchWorktree(
     adminCommondir: receipt.adminCommondir,
     adminOrigHead: receipt.adminOrigHead,
     adminLogsHeadSha256: receipt.adminLogsHeadSha256,
+    trackedDirs: receipt.trackedDirs,
+    adminSubdirs: receipt.adminSubdirs,
     receiptName,
     receiptDev,
     receiptIno,
@@ -4116,6 +4307,8 @@ function verifyReceiptUnchanged(
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
+    trackedDirs: Record<string, [string, string]>;
+    adminSubdirs: Record<string, [string, string]>;
     receiptName: string;
     receiptDev: bigint;
     receiptIno: bigint;
@@ -4143,7 +4336,11 @@ function verifyReceiptUnchanged(
     receipt.adminDirIno === info.adminDirIno &&
     receipt.adminCommondir === info.adminCommondir &&
     receipt.adminOrigHead === info.adminOrigHead &&
-    receipt.adminLogsHeadSha256 === info.adminLogsHeadSha256
+    receipt.adminLogsHeadSha256 === info.adminLogsHeadSha256 &&
+    isValidDirIdentityMap(receipt.trackedDirs, isValidRelativeDirPath) &&
+    isValidDirIdentityMap(receipt.adminSubdirs, isValidAdminSubdirKey) &&
+    dirIdentityMapsEqual(receipt.trackedDirs, info.trackedDirs) &&
+    dirIdentityMapsEqual(receipt.adminSubdirs, info.adminSubdirs)
   );
 }
 
@@ -4287,6 +4484,9 @@ function referencedCommits(
   // Any unreadable app registration creates uncertainty about whether another install shares this repo.
   if (cli.warnings.length || desktopWarnings.length) return undefined;
   for (const inst of [...cli.apps, ...desktop]) {
+    if ("base" in inst && inst.base && oid(inst.base)) {
+      keep.add(inst.base);
+    }
     if (probePath(inst.root) !== "present") return undefined;
     const inspected = inspectGitRepo(inst.root);
     if (inspected.kind === "error") return undefined;
@@ -4566,6 +4766,8 @@ function retireOwnedReceipt(
     adminCommondir: string;
     adminOrigHead: string | null;
     adminLogsHeadSha256: string | null;
+    trackedDirs: Record<string, [string, string]>;
+    adminSubdirs: Record<string, [string, string]>;
     fileIdentity: { dev: bigint; ino: bigint; sha256: string };
   },
 ) {
@@ -4592,7 +4794,15 @@ function retireOwnedReceipt(
       parsed.adminDirIno === expected.adminDirIno &&
       parsed.adminCommondir === expected.adminCommondir &&
       parsed.adminOrigHead === expected.adminOrigHead &&
-      parsed.adminLogsHeadSha256 === expected.adminLogsHeadSha256,
+      parsed.adminLogsHeadSha256 === expected.adminLogsHeadSha256 &&
+      dirIdentityMapsEqual(
+        parsed.trackedDirs as Record<string, [string, string]>,
+        expected.trackedDirs,
+      ) &&
+      dirIdentityMapsEqual(
+        parsed.adminSubdirs as Record<string, [string, string]>,
+        expected.adminSubdirs,
+      ),
     { expectedFileIdentity: expected.fileIdentity },
   );
 }
@@ -4654,6 +4864,8 @@ export function pruneUnusedLaunchCopies(
           adminCommondir: string;
           adminOrigHead: string | null;
           adminLogsHeadSha256: string | null;
+          trackedDirs: Record<string, [string, string]>;
+          adminSubdirs: Record<string, [string, string]>;
           receiptName: string;
           receiptDev: bigint;
           receiptIno: bigint;
@@ -4735,6 +4947,8 @@ export function pruneUnusedLaunchCopies(
           adminCommondir: info.adminCommondir,
           adminOrigHead: info.adminOrigHead,
           adminLogsHeadSha256: info.adminLogsHeadSha256,
+          trackedDirs: info.trackedDirs,
+          adminSubdirs: info.adminSubdirs,
         };
         const initialWorktreePlan =
           inspectNoFollowDirectoryHandle(
@@ -5081,6 +5295,8 @@ export function pruneUnusedLaunchCopies(
                   adminCommondir: info.adminCommondir,
                   adminOrigHead: info.adminOrigHead,
                   adminLogsHeadSha256: info.adminLogsHeadSha256,
+                  trackedDirs: info.trackedDirs,
+                  adminSubdirs: info.adminSubdirs,
                   fileIdentity: {
                     dev: info.receiptDev,
                     ino: info.receiptIno,

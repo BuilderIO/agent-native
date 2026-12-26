@@ -334,6 +334,7 @@ function acquireLease(common: string) {
   return {
     id,
     directory: lock,
+    directoryIdentity: leaseDirIdentity,
     release() {
       try {
         const lockStat = lstatSync(lock, { bigint: true });
@@ -372,11 +373,15 @@ function acquireLease(common: string) {
 }
 export function withLease<T>(
   common: string,
-  fn: (id: string, directory: string) => T,
+  fn: (
+    id: string,
+    directory: string,
+    directoryIdentity: { dev: bigint; ino: bigint },
+  ) => T,
 ) {
   const lease = acquireLease(common);
   try {
-    return fn(lease.id, lease.directory);
+    return fn(lease.id, lease.directory, lease.directoryIdentity);
   } finally {
     lease.release();
   }
