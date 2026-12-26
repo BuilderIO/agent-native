@@ -1,5 +1,6 @@
 import { getAppConfig } from "../app-config/index.js";
 import { BUILDER_MODEL_CONFIG } from "./model-config.js";
+import { BUILDER_RETIRED_MODEL_ALIASES } from "./model-version.js";
 
 const DEFAULT_BUILDER_GATEWAY_BASE_URL =
   "https://api.builder.io/agent-native/gateway/v1";
@@ -92,7 +93,13 @@ export function parseBuilderGatewayDiscoverResponse(
   for (const entry of body["models"]) {
     if (!isRecord(entry) || typeof entry["publicId"] !== "string") continue;
     const publicId = entry["publicId"].trim();
-    if (!isValidModelId(publicId) || seen.has(publicId)) continue;
+    if (
+      !isValidModelId(publicId) ||
+      Object.hasOwn(BUILDER_RETIRED_MODEL_ALIASES, publicId) ||
+      seen.has(publicId)
+    ) {
+      continue;
+    }
     seen.add(publicId);
     const label =
       typeof entry["label"] === "string" && entry["label"].trim()
