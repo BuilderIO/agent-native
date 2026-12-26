@@ -90,11 +90,6 @@ export const gradeReasons: Partial<
       },
     },
     PostHog: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested how well past events, charts and settings move between these tools.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
@@ -403,13 +398,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
         status: "Can't test yet",
-      },
-    },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
       },
     },
   },
@@ -1727,13 +1715,6 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/warp": {
     Ghostty: {
@@ -2768,11 +2749,6 @@ export const gradeReasons: Partial<
       },
     },
     PostHog: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested how well past events, charts and settings move between these tools.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
@@ -3072,13 +3048,6 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
         status: "Not graded",
-      },
-    },
-    Zed: {
-      Compatibility: {
-        sentence:
-          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
-        status: "Not tested",
       },
     },
     Cursor: {

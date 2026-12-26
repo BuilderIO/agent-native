@@ -304,11 +304,6 @@ Clip on the Figma comparison page, recorded by us on Dec 24, 2026. The poster is
   /store-preview/guides/figma-alternatives/figcraft-sun-clip.mp4, figcraft-sun-clip.webp
   Artwork by us.
 
-Clip in the FigCraft review, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
-  /store-preview/guides/figcraft/figcraft-resize-clip.mp4, figcraft-resize-clip.webp
-  Painting: Frederic Edwin Church, Twilight in the Wilderness, 1860. Cleveland Museum of Art, CC0 (1965.233). Cropped.
-  https://clevelandart.org/art/1965.233
-
 Pictures in the FigCraft review of a design before and after a trip through FigCraft
 HackRPI 2024 mobile app design
 Copyright (c) 2024 HackRPI

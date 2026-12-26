@@ -163,7 +163,6 @@ const deDE = {
     cliTerminal: "Terminal",
     cliSkills: "Agenten-Skills",
     macApp: "Mac-App.",
-    ownBuild: "Unser eigener Build mit Mods.",
     exampleAnswer: "Beispielantwort.",
     fullComparison: "Vollständigen Vergleich lesen",
     modsIntro:

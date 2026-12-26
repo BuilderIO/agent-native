@@ -166,7 +166,6 @@ const frFR = {
     cliTerminal: "Terminal",
     cliSkills: "Compétences de l’agent",
     macApp: "App Mac.",
-    ownBuild: "Notre propre version, avec des mods.",
     exampleAnswer: "Réponse d’exemple.",
     fullComparison: "Lire le comparatif complet",
     modsIntro:

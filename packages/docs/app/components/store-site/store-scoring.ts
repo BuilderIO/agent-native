@@ -31,6 +31,7 @@ export type FileResult = {
   returnOnly?: boolean;
   separate?: boolean;
   format?: string;
+  sampleLabel?: string;
   total: number;
   label: string;
   /** What the count leaves out. Always shown with it. */
@@ -736,10 +737,12 @@ export const fileSample = ({
   openingOnly,
   returnOnly,
   format,
+  sampleLabel,
   separate,
   instead,
-}: FileResult) =>
-  instead
+}: FileResult) => {
+  if (separate && sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
+  return instead
     ? openingOnly
       ? "Opening only · no import"
       : undefined
@@ -750,6 +753,7 @@ export const fileSample = ({
         : separate
           ? `${passed} of ${total} ${openingOnly ? "files, opening files only" : "projects, save fidelity only"}`
           : `${passed} of ${total} files${openingOnly ? ", opening only" : ""}`;
+};
 
 export function gradeSample({ value, fileResult, count }: GradeValue) {
   if (count) return count + (count === 1 ? " report" : " reports");

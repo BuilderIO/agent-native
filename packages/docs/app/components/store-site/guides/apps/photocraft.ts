@@ -99,14 +99,6 @@ export const photocraft: AppGuide = {
     "Curves, masks and blend modes cover most everyday color work. **Batch retouching is harder to move.** Photoshop plug-ins won’t load, and actions can stop at a command PhotoCraft doesn’t support.",
   takeaway:
     "**Switch if you edit photos for yourself and can live with an early alpha.** Save often, because people still report crashes. PhotoCraft can also be a second editor for PSDs. Keep the original and check how each one looks first.\n\n**Stay with Photoshop if you depend on plug-ins, clean cutouts, Generative Fill or warped Smart Objects.** When we swapped a picture in a warped Smart Object in PhotoCraft’s Mac app, the new picture came out flat. A free editor gets expensive quickly if you have to redo that work by hand.",
-  questions: [
-    [
-      "Can a developer export individual layers automatically?",
-      "PhotoCraft’s separate command-line app has an MCP server that lets an AI assistant inspect a document and export its layers. We checked the code without running the server.",
-      "MCP server code",
-      "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/crates/automation/tests/it/mcp.rs",
-    ],
-  ],
   method: [
     [
       "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",

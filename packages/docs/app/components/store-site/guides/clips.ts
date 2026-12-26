@@ -76,15 +76,6 @@ export const figcraftCards: StudyClip = {
   alt: "A travel page in FigCraft with a title card and six trip cards. The page narrows, the cards wrap into fewer columns, then the page widens again.",
 };
 
-export const figcraftResize: StudyClip = {
-  src: "/store-preview/guides/figcraft/figcraft-resize-clip.mp4?v=0c1ecb3038",
-  poster:
-    "/store-preview/guides/figcraft/figcraft-resize-clip.webp?v=05491a5af7",
-  width: 1280,
-  height: 800,
-  alt: "FigCraft with a dark red page called Red hour and a painting of a red evening sky over a river. The pointer drags the corner of the painting until it sits behind the headline, then drags it back.",
-};
-
 export const graphvizEdit: StudyClip = {
   src: "/store-preview/apps/graphviz-clip.mp4?v=b6c3777a07",
   poster: "/store-preview/apps/graphviz-clip.webp?v=77e5ddb6a1",

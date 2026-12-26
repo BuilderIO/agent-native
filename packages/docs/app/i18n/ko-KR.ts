@@ -153,7 +153,6 @@ const koKR = {
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
     macApp: "Mac 앱입니다.",
-    ownBuild: "모드를 추가한 자체 빌드입니다.",
     exampleAnswer: "예시 답변입니다.",
     fullComparison: "전체 비교 보기",
     modsIntro:

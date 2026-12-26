@@ -145,7 +145,6 @@ const arSA = {
     cliTerminal: "الطرفية",
     cliSkills: "مهارات الوكيل",
     macApp: "تطبيق Mac.",
-    ownBuild: "نسخة بنيناها بأنفسنا وأضفنا إليها تعديلات.",
     exampleAnswer: "إجابة على سبيل المثال.",
     fullComparison: "اقرأ المقارنة الكاملة",
     modsIntro:
