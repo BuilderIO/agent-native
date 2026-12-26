@@ -12,7 +12,7 @@ export const googleCalendar: GuideData = {
         id: "views",
         name: "Day, week and month views",
         values: ["verified", "unknown", "verified"],
-        note: "Google Calendar offers all three views. Thunderbird offers day, week, multiweek and month views. A question mark means we couldn’t verify that feature in Agent-Native Calendar.",
+        note: "Google Calendar offers all three views. Thunderbird offers day, week, multiweek and month views.",
         sources: [
           "https://support.google.com/calendar/answer/6110849?hl=en",
           "",
