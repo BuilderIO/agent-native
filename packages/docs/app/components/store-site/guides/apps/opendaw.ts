@@ -27,11 +27,11 @@ export const opendaw: AppGuide = {
     bad: [
       "**Your VST plug-ins won’t load.** openDAW runs browser WebCLAP plug-ins instead, so songs built around VST synths need audio bounces or replacements.",
       "**The Agent-Native version blocks hardware input.** Microphone and MIDI keyboard recording work only on the openDAW website.",
-      "**The website and the Agent-Native version keep separate copies.** The Agent-Native version saves projects in its own profile. Save a project bundle (.odb) to keep a copy of your own.",
+      "**The website and the Agent-Native version keep separate copies.** Save a project bundle (.odb) to keep a copy of your own.",
     ],
   },
   headline: "How does openDAW work next to Ableton Live?",
-  body: "Like Ableton Live’s Session View, **openDAW lets you arrange parts as clips and launch groups of clips together**, so you can test competing bass lines against a drum pattern and plan which parts come in at the chorus.",
+  body: "**If you launch clips in Ableton Live, openDAW will feel familiar.** As in Session View, you arrange parts as clips and start groups of them together, so you can test competing bass lines against a drum pattern and plan which parts come in at the chorus.",
   result:
     "Finished mixes export as audio, while keeping the openDAW project preserves editable notes, key and tempo.",
   snag: "VST instruments don’t appear in openDAW; it uses browser WebCLAP plug-ins instead.",
@@ -77,7 +77,7 @@ export const opendaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose openDAW for beats and arrangements built around its own instruments.** Use the website to record a voice or play a MIDI keyboard. **Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
+    "**Choose openDAW for beats and arrangements built around its own instruments.** Use the website to record a voice or play a MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
     [
       "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -97,7 +97,12 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. Drums, synths and effects come with openDAW.** Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below. If your beats rely on a VST synth you already own, stay with Ableton Live, because openDAW can’t load it.",
+            "**Yes. Drums, synths and effects come with openDAW.** Here drums, sub bass and keys sit on the timeline, with the drum notes open in the editor below.",
+          ],
+        },
+        {
+          text: [
+            "**Stay with Ableton Live if your beats rely on a VST synth you already own.** openDAW can’t load it.",
           ],
         },
         {
@@ -121,7 +126,17 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can fix a wrong note without playing the whole part again.** Each note’s pitch, timing and loudness can change on its own. That only works for parts made of notes. A recorded voice or guitar is audio, so you can trim or move it but not change its notes. If you build vocals from the best parts of several takes, Ableton Live is the better choice.",
+            "**You can fix a wrong note without playing the whole part again.** Each note’s pitch, timing and loudness can change on its own.",
+          ],
+        },
+        {
+          text: [
+            "That only works for parts made of notes. A recorded voice or guitar is audio, so you can trim or move it but not change its notes.",
+          ],
+        },
+        {
+          text: [
+            "If you build vocals from the best parts of several takes, Ableton Live is the better choice because it can combine them into one.",
           ],
         },
         {
@@ -145,7 +160,17 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Bring your sound and notes over.** The Import menu lists audio files, zipped stems and DAWproject files, among others. It has no entry for Ableton Live projects. Export each track from Live as audio, all from the same starting point, to keep a synth’s sound. For parts you want to rewrite, export MIDI too, and add it from a track’s own menu in openDAW. To change the original synth patch, go back to the Live Set.",
+            "**You can bring your sound and notes, but not the Live project itself.** The Import menu lists audio files, zipped stems and DAWproject files, among others, with no entry for Ableton Live projects.",
+          ],
+        },
+        {
+          text: [
+            "To keep a synth’s sound, export each track from Live as audio, all from the same starting point.",
+          ],
+        },
+        {
+          text: [
+            "For parts you want to rewrite, export MIDI too, and add it from a track’s own menu in openDAW. To change the original synth patch, go back to the Live Set.",
           ],
         },
         {
@@ -160,9 +185,7 @@ export const opendaw: AppGuide = {
           ],
         },
       ],
-      credit: [
-        "openDAW Studio (AGPL-3.0-or-later). Our two openDAW mods were loaded in this build.",
-      ],
+      credit: ["openDAW Studio (AGPL-3.0-or-later)"],
     },
     {
       kind: "story",
@@ -171,7 +194,17 @@ export const opendaw: AppGuide = {
       blocks: [
         {
           text: [
-            "Save the song as a project bundle (.odb). The openDAW website and the Agent-Native Mac app can both do that, and the notes stay editable. The Agent-Native version otherwise keeps projects and imported sounds in its own profile. We haven’t checked whether a bundle opens with its sounds on another Mac, so save a finished audio mix too.",
+            "**Save it as a project bundle (.odb).** The openDAW website and the Agent-Native Mac app can both do that, and the notes stay editable.",
+          ],
+        },
+        {
+          text: [
+            "The Agent-Native version otherwise keeps projects and imported sounds in its own profile.",
+          ],
+        },
+        {
+          text: [
+            "We haven’t checked whether a bundle opens with its sounds on another Mac, so save a finished audio mix too.",
           ],
         },
       ],
