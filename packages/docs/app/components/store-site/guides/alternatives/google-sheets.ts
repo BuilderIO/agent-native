@@ -43,24 +43,28 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           text: "… google sheets is so much easier if you have more than one person interacting with the data. It just works, easily, every time.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45437467",
+          emphasis: "so much easier",
         },
         {
           kind: "good",
           text: "It Just Works: There's zero fuss. I don't need to install anything, I don't need to save it, and I don't need to worry about the format. It's always there, and it saves automatically.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45438432",
+          emphasis: "There's zero fuss",
         },
         {
           kind: "bad",
           text: "My current issue with Google Sheets is that it gets really slow when I connect tries to load data from dozens of sheets into a single one using multiple importrange.",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=39557348",
+          emphasis: "it gets really slow",
         },
         {
           kind: "bad",
           text: "I’ve always found it unbelievable how bad Gemini’s Google Sheets interaction is. Copying the sheets into Claude and then modifying them there and copying them back actually outperforms it.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=47788461",
+          emphasis: "how bad Gemini’s Google Sheets interaction is",
         },
       ],
       link: [
@@ -132,15 +136,17 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
-            text: "I used gridcraft and it worked incredibly well for my needs.",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50662657",
+            text: "Very fast app, much better than LibreOffice",
+            source: "Linux app store reviews, 2026",
+            url: "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.gridcraft#684907",
+            emphasis: "Very fast app",
           },
           {
             kind: "bad",
             text: "i can't save the file, i've tried save as then save it to my Desktop and still doesn't work at all",
             source: "GitHub, 2026, about a CSV file",
             url: "https://github.com/storytold/gridcraft/issues/5331",
+            emphasis: "i can't save the file",
           },
         ],
         questions: [
@@ -220,6 +226,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
             text: "My experience with it has been that it's very powerful, but quite difficult to use due to the boilerplate involved, the lacking documentation, and the fact that it seems to be developed mainly for the Chinese market.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=42099219",
+            emphasis: "very powerful, but quite difficult to use",
           },
         ],
         questions: [
@@ -275,12 +282,14 @@ export const googleSheetsAlternatives: AlternativesGuide = {
             text: "For my use case, mainly science stuff, works like a charm. I find Calc better because I could never get used to the ribbon, and it's also way faster.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50490446",
+            emphasis: "works like a charm",
           },
           {
             kind: "bad",
             text: "Calc is a poor man's version of Excel: I've found it slow with many rows of data and crash-prone (Office is surprisingly solid).",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44257684",
+            emphasis: "slow with many rows of data and crash-prone",
           },
         ],
         questions: [
@@ -341,7 +350,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Opens, some formulas frozen" },
             { status: "missing", text: "No live editing" },
-            "Rewrite formulas that must update. QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed. FILTER with two conditions gave a wrong total without warning. SORT returned an error when sorting from high to low.",
+            "Rewrite formulas that must update. QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed. FILTER with two conditions **gave a wrong total without warning**. SORT returned an error when sorting from high to low.",
           ],
         },
         {
@@ -357,7 +366,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Excel files tested separately" },
             { status: "partial", text: "Shared file, saved changes" },
-            "In Google Sheets, download your spreadsheet as a Microsoft Excel file, then open the .xlsx file in Calc. Sharing, version history and Apps Script stay with the Google original, so check the totals and a saved copy.",
+            "In Google Sheets, download your spreadsheet as a Microsoft Excel file, then open the .xlsx file in Calc. **Sharing, version history and Apps Script stay with the Google original**, so check the totals and a saved copy.",
           ],
         },
       ],

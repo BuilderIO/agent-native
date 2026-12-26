@@ -310,16 +310,19 @@ export const tableplus: GuideData = {
       miss: "**The free version’s limits annoy some people.** Others asked to work with cells as they would in a spreadsheet, and TablePlus for Mac now lets you select, copy and paste a block of them.",
       quotes: [
         {
+          emphasis: "Well designed and fast",
           text: "I've been using TablePlus for some years now and really like it. Well designed and fast.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36629497",
         },
         {
+          emphasis: "I used to love table plus",
           text: "I used to love table plus. My favorite part was that you could hook a query up to a chart.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=42324003",
         },
         {
+          emphasis: "the free version has annoying limitations",
           text: "the free version has annoying limitations (how many tabs you can open at the same time) but it’s more than enough if you’re just getting started.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36919915",
@@ -332,21 +335,25 @@ export const tableplus: GuideData = {
       miss: "**DBeaver can feel cluttered.** People complain about popups and too many clicks. One person finds it dated.",
       quotes: [
         {
+          emphasis: "it was extremely pleasing",
           text: "On a project with very little documentation, it was extremely pleasing to point it to the staging database and be able to visualize the relationships between various entities.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39665106",
         },
         {
+          emphasis: "sorta stopped making unrecoverable mistakes",
           text: "I sorta stopped making unrecoverable mistakes.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36735789",
         },
         {
+          emphasis: "a million clicks to do basic things",
           text: "It takes a million clicks to do basic things",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37498810",
         },
         {
+          emphasis: "cannot stop all the frustrating popups",
           text: "Absolutely cannot stop all the frustrating popups.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44162371",

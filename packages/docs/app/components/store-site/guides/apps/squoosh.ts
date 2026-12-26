@@ -53,7 +53,7 @@ export const squoosh: AppGuide = {
           app: "iPhone HEIC photo in",
           cells: [
             { status: "partial", text: "Browser-dependent" },
-            "Squoosh relies on your browser to open HEIC photos. If a photo won’t open in Chrome, try Safari before converting it to JPEG.",
+            "Squoosh relies on your browser to open HEIC photos. If a photo won’t open in Chrome, **try Safari before converting it to JPEG**.",
           ],
         },
         {
@@ -67,7 +67,7 @@ export const squoosh: AppGuide = {
           app: "Transparent picture out",
           cells: [
             { status: "verified", text: "OxiPNG/WebP keep transparency" },
-            "JPEG cannot keep a transparent background. If Reduce palette is on, check edges and colors before saving.",
+            "**JPEG cannot keep a transparent background**. If Reduce palette is on, check edges and colors before saving.",
           ],
         },
       ],
@@ -204,11 +204,13 @@ export const squoosh: AppGuide = {
       quotes: [
         {
           text: "Tinypng consistently creates better looking jpg and ping files than the Photoshop’s exporting algorithm- at the same filesize.",
+          emphasis: "consistently creates better looking jpg and ping files",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=36964597",
         },
         {
           text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
+          emphasis: "Works pretty well",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=39563382",
         },
@@ -221,21 +223,25 @@ export const squoosh: AppGuide = {
       quotes: [
         {
           text: "I love squoosh! It’s been one of the few PWAs I have installed and actually use regularly.",
+          emphasis: "I love squoosh",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46279333",
         },
         {
           text: "https://squoosh.app/ has long been my go-to. UI is fantastic for letting me do the thing I most often am looking for, shrinking down large image files.",
+          emphasis: "UI is fantastic",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45696722",
         },
         {
           text: "Squoosh is great but for average user dealing with so many peremeters feels overwhelming and provides odd results.",
+          emphasis: "dealing with so many peremeters feels overwhelming",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43600446",
         },
         {
           text: "Since their departure from Google, the CLI project was abandoned and it feels like the web app is as well.",
+          emphasis: "the CLI project was abandoned",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46279343",
         },

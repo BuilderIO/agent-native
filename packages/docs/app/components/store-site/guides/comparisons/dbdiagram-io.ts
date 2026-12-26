@@ -309,16 +309,19 @@ export const dbdiagramIo: GuideData = {
       miss: "**Export and layout.** One user reported needing to sign in to export. Another said the layout sometimes changed unexpectedly.",
       quotes: [
         {
+          emphasis: "enjoyed learning dbml",
           text: "I enjoyed learning dbml with dbdiagram.io.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43827863",
         },
         {
+          emphasis: "sometimes messes up the organization",
           text: "that one is kinda slow and sometimes messes up the organization just because it felt like it.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38528314",
         },
         {
+          emphasis: "requires login to export",
           text: "dbdiagram.io requires login to export.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43810270",
@@ -330,6 +333,7 @@ export const dbdiagramIo: GuideData = {
       miss: "**Importing can go wrong.** On drawDB’s GitHub page, people report SQL files that wouldn’t open. Keeping one diagram open in two tabs can also erase newer work.",
       quotes: [
         {
+          emphasis: "happy with what it offers",
           text: "But I have been happy with what it offers so far.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44078255",

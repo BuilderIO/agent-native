@@ -162,21 +162,25 @@ export const chatgpt: GuideData = {
       quotes: [
         {
           text: "just so far ahead",
+          emphasis: "just so far ahead",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=41987016",
         },
         {
           text: "it felt like a breeze",
+          emphasis: "it felt like a breeze",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=41757440",
         },
         {
           text: "1+ second delay from keypress to input",
+          emphasis: "1+ second delay from keypress to input",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50310485",
         },
         {
           text: "The sidebar is jungle, and trying to find chats is tough",
+          emphasis: "trying to find chats is tough",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49948888",
         },
@@ -189,6 +193,7 @@ export const chatgpt: GuideData = {
       quotes: [
         {
           text: "a better ChatGPT interface than ChatGPT",
+          emphasis: "a better ChatGPT interface than ChatGPT",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44740421",
         },
@@ -199,6 +204,7 @@ export const chatgpt: GuideData = {
         },
         {
           text: "is easy to stand up and maintain",
+          emphasis: "is easy to stand up and maintain",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44741098",
         },

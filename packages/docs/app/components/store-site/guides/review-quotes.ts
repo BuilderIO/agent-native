@@ -11,11 +11,13 @@ export const photoshopReports = {
   quotes: [
     {
       text: generativeFill,
+      emphasis: "come in handy constantly",
       source: "Hacker News, April 11, 2025",
       href: "https://news.ycombinator.com/item?id=43654878",
     },
     {
       text: generativeAiTrial,
+      emphasis: "slow, unreliable and crashed multiple times",
       source: "Hacker News, July 8, 2024",
       href: "https://news.ycombinator.com/item?id=40909120",
     },

@@ -184,16 +184,19 @@ export const pitch: GuideData = {
           text: "Default going into Pitch are beautiful slides, which are fun to work on because it makes it easy to make them beautiful.",
           source: "Hacker News, 2020",
           href: "https://news.ycombinator.com/item?id=24840535",
+          emphasis: "easy to make them beautiful",
         },
         {
           text: "pitch.com changed the way we do collobarative presentations and was really well received from CEO to Intern because of the ease of use",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=29932432",
+          emphasis: "really well received from CEO to Intern",
         },
         {
           text: "In Pitch, from one button you could create a link to share with any external party.",
           source: "Figma Forum, 2025",
           href: "https://forum.figma.com/suggest-a-feature-11/easier-sharing-of-presentation-46596",
+          emphasis: "from one button you could create a link",
         },
         {
           text: "Connecting two shapes using an arrow/line should be possible from the shape on the canvas",
@@ -211,17 +214,20 @@ export const pitch: GuideData = {
           text: "Hello, thanks for this great slide framework.",
           source: "GitHub, 2026 (not included in the count)",
           href: "https://github.com/open-slide/open-slide/issues/65",
+          emphasis: "thanks for this great slide framework",
         },
         {
           text: "open-slide's PDF exporter is genuinely good at these",
           source:
             "GitHub, 2026, on fonts and shadows (not included in the count)",
           href: "https://github.com/open-slide/open-slide/issues/404",
+          emphasis: "PDF exporter is genuinely good",
         },
         {
           text: "Current export is fine visually, it just makes tables hard to edit after .pptx generation",
           source: "GitHub, 2026 (not included in the count)",
           href: "https://github.com/open-slide/open-slide/issues/731",
+          emphasis: "makes tables hard to edit",
         },
       ],
     },
@@ -234,11 +240,13 @@ export const pitch: GuideData = {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50820435",
+          emphasis: "Deckcraft runs much better than LibreOffice",
         },
         {
           text: "Thank you for DeckCraft, and for making the CLI so easy to script.",
           source: "GitHub, 2026 (not included in the count)",
           href: "https://github.com/storytold/deckcraft/issues/1595",
+          emphasis: "making the CLI so easy to script",
         },
         {
           text: "When I am presenting with presenter mode and share only the screen dedicated for my slides, it also shows in the shared screen the presenter notes window…",

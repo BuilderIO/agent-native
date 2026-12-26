@@ -59,7 +59,7 @@ export const designcraft: AppGuide = {
           app: "Layouts sent back as IDML",
           cells: [
             { status: "partial", text: "5 of 16 passed" },
-            "Colors shifted, text broke across different lines and two layouts lost their first page. One file crashed InDesign each time we opened it.",
+            "Colors shifted, text broke across different lines and **two layouts lost their first page**. One file crashed InDesign each time we opened it.",
           ],
         },
         {
@@ -282,6 +282,7 @@ export const designcraft: AppGuide = {
       quotes: [
         {
           text: "All the documents I created in InDesign are as good as gone. I still have the files, but they're locked behind proprietary software that I couldn't use even if I wanted to.",
+          emphasis: "locked behind proprietary software",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=30521882",
         },
@@ -294,16 +295,19 @@ export const designcraft: AppGuide = {
       quotes: [
         {
           text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",
+          emphasis: "Seems pretty cool",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50053116",
         },
         {
           text: "DesignCraft is also a portable app. It works fine, behaves really good.",
+          emphasis: "It works fine",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50004632",
         },
         {
           text: "When inserting images and text the app starts to freeze and moving boxes are literally impossible.",
+          emphasis: "the app starts to freeze",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/designcraft/issues/2855",
         },

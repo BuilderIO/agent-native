@@ -73,14 +73,14 @@ export const appflowy: AppGuide = {
           app: "Markdown pages (local)",
           cells: [
             { status: "partial", text: "Opens; images missing" },
-            "Give each picture its full file path. Our local pictures stayed on “Loading image…” until we did.",
+            "**Give each picture its full file path**. Our local pictures stayed on “Loading image…” until we did.",
           ],
         },
         {
           app: "CSV tables (local)",
           cells: [
             { status: "partial", text: "Imports; dates shifted" },
-            "Check deadlines. On a Mac set to US Pacific time, March 4 became March 3. Formulas arrive as results, so you’ll need to rebuild them.",
+            "Check deadlines. On a Mac set to US Pacific time, **March 4 became March 3**. Formulas arrive as results, so you’ll need to rebuild them.",
           ],
         },
         {
@@ -210,11 +210,13 @@ export const appflowy: AppGuide = {
           text: "The collaborative components feel really powerful.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43378851",
+          emphasis: "collaborative components feel really powerful",
         },
         {
           text: "Everything is in your face and navigation seems clunky when you organise things one under the other.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45214412",
+          emphasis: "navigation seems clunky",
         },
       ],
     },

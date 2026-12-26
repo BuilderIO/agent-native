@@ -331,14 +331,14 @@ export const gridcraft: AppGuide = {
           app: "Excel macros in an edited file",
           cells: [
             { status: "partial", text: "Depends on the file format" },
-            "Keep Excel for running macros. The web edition’s .xlsx copy of one calculator lost its macros. The command-line tool kept them in all six .xlsm files we could edit.",
+            "Keep Excel for running macros. The web edition’s .xlsx copy of one calculator **lost its macros**. The command-line tool kept them in all six .xlsm files we could edit.",
           ],
         },
         {
           app: "Password-protected workbook",
           cells: [
             { status: "partial", text: "Opens; protection lost on save" },
-            "GridCraft’s documentation says a workbook opens with its password, but the saved copy loses that protection. Add the password again in Excel before sharing anything private.",
+            "GridCraft’s documentation says a workbook opens with its password, but **the saved copy loses that protection**. Add the password again in Excel before sharing anything private.",
           ],
         },
         {
@@ -468,21 +468,25 @@ export const gridcraft: AppGuide = {
           text: "I used gridcraft and it worked incredibly well for my needs.",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50662657",
+          emphasis: "worked incredibly well for my needs",
         },
         {
           text: "… it went through a slightly tougher test since I saved SUM, AVERAGE and MAX formulas in my workbook but without their results. Well, it recalculated them on its own without a single error!",
           source: "Korben, 2026",
           href: "https://korben.info/en/i-tested-the-12-free-clones-of-adobe-and-microsoft.html",
+          emphasis: "without a single error",
         },
         {
           text: "I tried GridCraft, a free Excel look-alike, but it had no print option, so I'm back to Numbers.",
           source: "jamin labs, 2026",
           href: "https://jaminlabs.com/stack/",
+          emphasis: "it had no print option",
         },
         {
           text: "… I have almost 2000 fonts on my system but GridCraft can't list them. I see only a few default fonts in font picker.",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/gridcraft/issues/5077",
+          emphasis: "GridCraft can't list them",
         },
       ],
     },
@@ -500,6 +504,7 @@ export const gridcraft: AppGuide = {
           text: 'Works okay until someone opens the file in Excel, writes "2-9" into a cell, and saves it without realising it\'s been changed to "02/09/2025" behind the scenes.',
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45195622",
+          emphasis: "without realising it's been changed",
         },
       ],
     },

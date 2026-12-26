@@ -43,12 +43,14 @@ export const googleCalendarAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "works way better than prior solutions",
           text: "Now we use a shared Google calendar, which works way better than prior solutions.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43647404",
         },
         {
           kind: "bad",
+          emphasis: "synchronising them through HTTP is completely unreliable",
           text: "I have Outlook (at work) and Google Calendar (at home) and synchronising them through HTTP is completely unreliable.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43644178",

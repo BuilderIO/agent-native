@@ -26,7 +26,7 @@ export const miroAlternatives: AlternativesGuide = {
           app: "Mermaid Live Editor",
           cells: [
             { status: "verified", text: "Opens .mmd files" },
-            "Open a Miro .mmd export with Open MMD file and the diagram renders for editing as text. All 10 published .mmd flowcharts we tried opened this way. A link still gives each person a separate copy to change alone.",
+            "Open a Miro .mmd export with Open MMD file and the diagram renders for editing as text. All 10 published .mmd flowcharts we tried opened this way. A link still gives each person **a separate copy to change alone**.",
           ],
         },
       ],
@@ -58,18 +58,21 @@ export const miroAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "a swiss-army knife type tool",
           text: "It was basically a swiss-army knife type tool which could be applied in so many situations.",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=49644282",
         },
         {
           kind: "good",
+          emphasis: "particularly helpful for us as a remote team",
           text: "It's been particularly helpful for us as a remote team.",
           source: "Hacker News, 2022",
           url: "https://news.ycombinator.com/item?id=33537679",
         },
         {
           kind: "good",
+          emphasis: "love endless canvas tools like Miro",
           text: "I love endless canvas tools like Miro because I can actually work with ideas.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=36724454",
@@ -82,6 +85,7 @@ export const miroAlternatives: AlternativesGuide = {
         },
         {
           kind: "bad",
+          emphasis: "way too slow and clunky",
           text: "Miro is way too slow and clunky.",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=40053536",
@@ -142,18 +146,21 @@ export const miroAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "No login required",
             text: "No login required, so I've used it a lot for remote job interviews.",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=38002948",
           },
           {
             kind: "good",
+            emphasis: "drawing sessions with my peers in realtime",
             text: "I can do back-of-the-napkin drawing sessions with my peers in realtime…",
             source: "Hacker News, 2023",
             url: "https://news.ycombinator.com/item?id=38504997",
           },
           {
             kind: "bad",
+            emphasis: "really a very basic drawing program",
             text: "Yeah I used Excalidraw for a while, but once the novelty of the sketchy look wears off it's really a very basic drawing program.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40804699",
@@ -235,6 +242,7 @@ export const miroAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "I can version control them",
             text: "…it lets me generate my diagrams in code rather than drawing them out by hand, which means I can version control them…",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=43351613",

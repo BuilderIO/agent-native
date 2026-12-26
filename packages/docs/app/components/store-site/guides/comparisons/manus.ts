@@ -155,6 +155,7 @@ export const manus: GuideData = {
         },
         {
           text: "Of course Manus has a wrapper around this w some token system, but it ends up being expensive",
+          emphasis: "but it ends up being expensive",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49260781",
         },
@@ -167,21 +168,25 @@ export const manus: GuideData = {
       quotes: [
         {
           text: "now it uses about 25¢ per week",
+          emphasis: "now it uses about 25¢ per week",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50891691",
         },
         {
           text: "send one message from my phone and it does something probably productive",
+          emphasis: "it does something probably productive",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49516474",
         },
         {
           text: "it seems to fall apart when you give it any real work",
+          emphasis: "it seems to fall apart",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50367571",
         },
         {
           text: "it costs me ~$500",
+          emphasis: "it costs me ~$500",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47606364",
         },

@@ -7,6 +7,7 @@ export const designcraftHighlights: ReviewQuote[] = [
   {
     kind: "good",
     text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",
+    emphasis: "Seems pretty cool",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=50053116",
   },

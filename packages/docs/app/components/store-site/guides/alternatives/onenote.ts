@@ -35,18 +35,21 @@ export const onenoteAlternatives: AlternativesGuide = {
           text: "I've never gotten OneNote to work for me. I can't get organized within it. It seems to always turn into a mess, and I've tried many times",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=41001980",
+          emphasis: "I can't get organized within it",
         },
         {
           kind: "bad",
           text: "I used OneNote for some time but I realized there is a lock-in because it saves its notes in its proprietary format.",
           source: "Hacker News, 2024",
           url: "https://news.ycombinator.com/item?id=40956193",
+          emphasis: "there is a lock-in",
         },
         {
           kind: "good",
           text: "My life is in there - 20 years worth of todos, lists, thoughts, ideas, etc.. always evolving, perfectly synchronized across computers and mobile",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=46236948",
+          emphasis: "perfectly synchronized across computers and mobile",
         },
       ],
       questions: [
@@ -135,12 +138,14 @@ export const onenoteAlternatives: AlternativesGuide = {
             text: "I've finally found an alternative to OneNote. Unfortunately, I can't really use it yet because the touch and pen support isn't working properly",
             source: "GitHub, 2026",
             url: "https://github.com/AlienTechSoftware/notecraft/issues/901",
+            emphasis: "touch and pen support isn't working properly",
           },
           {
             kind: "good",
             text: "I am loving notecraft and all the development and enhacements made over one note so far.",
             source: "GitHub, 2026",
             url: "https://github.com/AlienTechSoftware/notecraft/issues/314",
+            emphasis: "I am loving notecraft",
           },
           {
             kind: "bad",
@@ -153,6 +158,7 @@ export const onenoteAlternatives: AlternativesGuide = {
             text: "OneNote allows Left/Center/Right/Justification, I use it and I miss it here.",
             source: "GitHub, 2026",
             url: "https://github.com/AlienTechSoftware/notecraft/issues/934",
+            emphasis: "I miss it here",
           },
         ],
         questions: [
@@ -251,7 +257,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "5 of 5 converted" },
             { status: "missing", text: "No editable return found" },
-            "The import reported missing pictures or files in two notebooks. In the one we opened, underlines and highlights sat about two lines above their words on both pages we checked.",
+            "The import reported missing pictures or files in two notebooks. In the one we opened, **underlines and highlights sat about two lines above their words** on both pages we checked.",
           ],
         },
         {
