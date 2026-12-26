@@ -205,12 +205,16 @@ export function isDuplicateEventError(err: unknown): boolean {
   );
 }
 
-export async function getPendingTask(id: string): Promise<PendingTask | null> {
+export async function getPendingTask(
+  id: string,
+  options?: { waitForUpdate?: boolean },
+): Promise<PendingTask | null> {
   await ensureTable();
   const client = getDbExec();
   const { rows } = await client.execute({
-    sql: `SELECT id, platform, external_thread_id, payload, owner_email, org_id, status, attempts, dispatch_attempts, last_dispatch_at, last_dispatch_outcome, dispatch_scope, error_message, created_at, updated_at, completed_at
-          FROM integration_pending_tasks WHERE id = ? LIMIT 1`,
+    sql: options?.waitForUpdate
+      ? "SELECT * FROM integration_pending_tasks WHERE id = ? LIMIT 1 FOR UPDATE"
+      : "SELECT * FROM integration_pending_tasks WHERE id = ? LIMIT 1",
     args: [id],
   });
   if (rows.length === 0) return null;
@@ -405,6 +409,78 @@ export async function getNextPendingTaskForThread(
     : null;
 }
 
+export async function listPendingTasksForThread(
+  platform: string,
+  externalThreadId: string,
+): Promise<PendingTask[]> {
+  await ensureTable();
+  const { rows } = await getDbExec().execute({
+    sql: `SELECT id, platform, external_thread_id, payload, owner_email, org_id, status, attempts, dispatch_attempts, last_dispatch_at, last_dispatch_outcome, dispatch_scope, error_message, created_at, updated_at, completed_at
+      FROM integration_pending_tasks
+      WHERE platform = ? AND external_thread_id = ? AND status = 'pending'
+        AND created_at >= ?
+      ORDER BY created_at ASC, id ASC LIMIT 50`,
+    args: [
+      platform,
+      externalThreadId,
+      Date.now() - MAX_RECOVERABLE_PENDING_TASK_AGE_MS,
+    ],
+  });
+  return rows.map((row) => rowToTask(row as Record<string, unknown>));
+}
+
+/**
+ * Fold still-pending tasks into the turn of a task that is processing, in one
+ * transaction: each folded task is closed and the processing task's payload
+ * is replaced together. A task that is no longer pending is skipped, so two
+ * turns never take the same message. If the processing task is no longer
+ * processing, or a write fails, nothing changes and the queued tasks keep
+ * their own turns. Returns the ids of the folded tasks.
+ */
+export async function absorbPendingTasksIntoTask(
+  task: Pick<PendingTask, "id" | "attempts" | "payload">,
+  pendingTaskIds: readonly string[],
+  payloadFor: (absorbedTaskIds: readonly string[]) => string,
+): Promise<string[]> {
+  await ensureTable();
+  const db = getDbExec();
+  if (!db.transaction) {
+    throw new Error(
+      "Folding queued messages into one turn requires database transactions.",
+    );
+  }
+  return db.transaction(async (tx) => {
+    const now = Date.now();
+    const absorbed: string[] = [];
+    for (const id of pendingTaskIds) {
+      const { rows } = await tx.execute({
+        sql: `UPDATE integration_pending_tasks
+              SET status = ?, updated_at = ?, completed_at = ?, payload = ?
+              WHERE id = ? AND status = 'pending'
+              RETURNING id`,
+        args: ["completed", now, now, "{}", id],
+      });
+      if (rows.length > 0) absorbed.push(id);
+    }
+    if (absorbed.length === 0) return absorbed;
+    const payload = payloadFor(absorbed);
+    validatePendingTaskPayload(payload);
+    const { rows } = await tx.execute({
+      sql: `UPDATE integration_pending_tasks
+            SET payload = ?, updated_at = ?
+            WHERE id = ? AND status = 'processing' AND attempts = ? AND payload = ?
+            RETURNING id`,
+      args: [payload, now, task.id, task.attempts, task.payload],
+    });
+    if (rows.length === 0) {
+      throw new Error(
+        `Task ${task.id} is no longer processing, so its queued messages stay queued.`,
+      );
+    }
+    return absorbed;
+  });
+}
+
 export async function markTaskCompleted(id: string): Promise<void> {
   await ensureTable();
   const client = getDbExec();
@@ -420,17 +496,32 @@ export async function markTaskCompleted(id: string): Promise<void> {
 export async function markTaskRetryable(
   id: string,
   errorMessage: string,
-  options?: { resetAttempts?: boolean },
+  options?:
+    | { resetAttempts?: boolean; expectedAttempts?: never }
+    | { expectedAttempts: number; resetAttempts?: never },
 ): Promise<void> {
   await ensureTable();
   const client = getDbExec();
   const now = Date.now();
-  const attempts = options?.resetAttempts ? ", attempts = 0" : "";
+  const args = ["pending", now, errorMessage.slice(0, 2000), id];
+  if (options?.expectedAttempts !== undefined) {
+    await client.execute({
+      sql: `UPDATE integration_pending_tasks
+            SET status = ?, updated_at = ?, error_message = ?
+            WHERE id = ? AND status = 'processing' AND attempts = ?`,
+      args: [...args, options.expectedAttempts],
+    });
+    return;
+  }
   await client.execute({
-    sql: `UPDATE integration_pending_tasks
-          SET status = ?${attempts}, updated_at = ?, error_message = ?
-          WHERE id = ? AND status = 'processing'`,
-    args: ["pending", now, errorMessage.slice(0, 2000), id],
+    sql: options?.resetAttempts
+      ? `UPDATE integration_pending_tasks
+         SET status = ?, attempts = 0, updated_at = ?, error_message = ?
+         WHERE id = ? AND status = 'processing'`
+      : `UPDATE integration_pending_tasks
+         SET status = ?, updated_at = ?, error_message = ?
+         WHERE id = ? AND status = 'processing'`,
+    args,
   });
 }
 

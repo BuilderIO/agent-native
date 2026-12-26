@@ -140,6 +140,7 @@ import {
   rememberForIntegrationScope,
 } from "./integration-memory.js";
 import { extractBearerToken, verifyInternalToken } from "./internal-token.js";
+import { MessageGroupStateUnknownError } from "./message-group.js";
 import {
   setMountedChannels,
   type MountedChannels,
@@ -2674,6 +2675,7 @@ export function createIntegrationsPlugin(
                 return "delivery-retry" as const;
               }
               if (
+                result.status === "superseded" ||
                 result?.status === "campaign-pending" ||
                 result?.status === "campaign-active"
               ) {
@@ -2834,6 +2836,10 @@ export function createIntegrationsPlugin(
                 "[integrations] Failed to contain delivery retry transition failure:",
                 transitionError,
               );
+            });
+          } else if (err instanceof MessageGroupStateUnknownError) {
+            await markTaskRetryable(taskId, errorMessage, {
+              expectedAttempts: task.attempts,
             });
           } else if (task.attempts >= MAX_PENDING_TASK_ATTEMPTS) {
             const notice = await queueIntegrationFailureNotice(
@@ -3009,7 +3015,10 @@ export function createIntegrationsPlugin(
             id: taskId,
             platform: incoming.platform,
             externalThreadId: incoming.externalThreadId,
-            payload: JSON.stringify({ incoming }),
+            payload: JSON.stringify({
+              incoming,
+              userHistoryText: incoming.text,
+            }),
             ownerEmail: control.ownerEmail,
             orgId: control.orgId,
             externalEventKey: `control:${control.id}`,
