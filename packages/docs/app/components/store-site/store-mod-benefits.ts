@@ -1747,8 +1747,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "jsoncrack-create-patch": {
     intro:
       "Turn a current JSON document and a pasted target version into a standard RFC 6902 JSON Patch. The patch lists add, remove and replace operations you can reuse in other tools.",
-    points: [
-      "Live operation count and patch preview as you edit the target JSON.",
+        points: [
+      "You see a live operation count and patch preview as you edit the target JSON.",
       "Copy the patch to the clipboard or download it as patch.json.",
       "Identical documents produce an empty patch, and invalid JSON in either pane shows an error instead of a patch.",
     ],
