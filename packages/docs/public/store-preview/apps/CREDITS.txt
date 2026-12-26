@@ -2810,7 +2810,7 @@ affine-clip.mp4
 affine-clip.webp
 affine-clip-640.webp
 affine-clip-960.webp
-  Recorded in AFFiNE (MIT core, web app on a local development server), with a made-up Harbor Ferry Ops workspace. We trimmed static pauses and added the pointer.
+  Recorded in AFFiNE (MIT core, web app run from its source code at revision b809da93, not a numbered release), with a made-up Harbor Ferry Ops workspace. We trimmed static pauses and added the pointer.
 
 materialcraft-clip.mp4
 materialcraft-clip.webp

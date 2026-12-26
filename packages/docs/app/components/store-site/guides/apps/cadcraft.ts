@@ -36,7 +36,6 @@ export const cadcraft: AppGuide = {
     alt: "Our sample plate in CADCraft with the left circle selected and its radius of 49 shown on the right",
   },
   slides: [
-    clipSlide(cadcraftMenu),
     {
       src: "/store-preview/guides/cadcraft/twin-vent.png",
       width: 1440,
@@ -45,6 +44,7 @@ export const cadcraft: AppGuide = {
       caption:
         "Sample two-vent plate in CADCraft’s web edition, with the selected circle’s radius shown in Properties.",
     },
+    clipSlide(cadcraftMenu),
   ],
   headline: "Which DXF version should I ask for?",
   body: "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it.",

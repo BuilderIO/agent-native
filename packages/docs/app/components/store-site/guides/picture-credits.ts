@@ -2759,7 +2759,7 @@ for (const file of [
     maker: "AFFiNE",
     href: "https://github.com/toeverything/AFFiNE",
     suffix:
-      " (MIT core, web app on a local development server), with a made-up Harbor Ferry Ops workspace. We trimmed static pauses and added the pointer.",
+      " (MIT core, web app run from its source code at revision b809da93, not a numbered release), with a made-up Harbor Ferry Ops workspace. We trimmed static pauses and added the pointer.",
   });
 }
 for (const file of [
