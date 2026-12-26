@@ -522,14 +522,16 @@
     "label": "Todoist CSV files opened with their task titles right (opening only)",
     "total": 10,
     "passed": {
-      "Vikunja": 10
-    },
-    "counts": {
-      "Super Productivity": "0 of 10 Todoist CSV files opened in Super Productivity 20.4.0 (opening only). We have not graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we did not try it. Its Import from File takes its own JSON backup: a Todoist CSV was refused with Import failed: Invalid JSON, on Linux on Dec 26 and on Mac 14 on Dec 24."
+      "Vikunja": 10,
+      "Super Productivity": 0
     },
     "note": "Graded on 10 published Todoist CSV templates by other people, opening only: does the app open the file with its task titles right?",
     "notes": {
-      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test."
+      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test.",
+      "Super Productivity": "Super Productivity 20.4.0 reads its own JSON backups. On Linux, Import from File rejected the first Todoist CSV as invalid JSON, so we stopped there. We didn’t try connecting a Todoist account."
+    },
+    "instead": {
+      "Super Productivity": "Super Productivity can’t import Todoist CSV files"
     }
   },
   "amplitude": {

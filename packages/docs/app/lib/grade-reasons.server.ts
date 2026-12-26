@@ -1882,11 +1882,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/todoist": {
     "Super Productivity": {
-      Compatibility: {
-        sentence:
-          "We haven’t graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we didn’t try it.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
@@ -3239,11 +3234,6 @@ export const gradeReasons: Partial<
   },
   "reviews/super-productivity": {
     "Super Productivity": {
-      Compatibility: {
-        sentence:
-          "We haven’t graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we didn’t try it.",
-        status: "Not tested",
-      },
       Performance: {
         sentence: "We haven’t timed these apps.",
         status: "Not tested",
