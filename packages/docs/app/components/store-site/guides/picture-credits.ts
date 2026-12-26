@@ -5,7 +5,9 @@ import { libraryOfCongress, works } from "./works";
 
 /** A few words for a picture that would mislead without them. */
 export type PictureNote =
-  "store.exampleAnswer" | "store.modDetail.spedUp" | "store.ownBuild";
+  | "store.exampleAnswer"
+  | "store.modDetail.spedUp"
+  | "store.ownBuild";
 type PictureCredit = { credits: Credit[]; note?: PictureNote };
 
 /**
