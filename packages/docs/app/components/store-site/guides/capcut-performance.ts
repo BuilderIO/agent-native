@@ -6,13 +6,20 @@ const capcutNote =
 const shotcutNote =
   "Shotcut’s time to open includes its “Opening” message, which stays up for several seconds after the project appears. Without that message, Shotcut would get a C (52.9) instead of a D.";
 
+export const filmcraftNote =
+  "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
+
 export const startScreens =
   "CapCut starts on its home screen and has to build its editor. FilmCraft, Shotcut and Kdenlive start with an empty editor already open.";
 
 export const capcutTrial: Trial = {
   fullGroup: true,
   pairedGradeNotice: capcutNote + " " + shotcutNote,
-  gradeNotes: { CapCut: capcutNote, Shotcut: shotcutNote },
+  gradeNotes: {
+    CapCut: capcutNote,
+    Shotcut: shotcutNote,
+    FilmCraft: filmcraftNote,
+  },
   ownSession: ["Kdenlive", "FilmCraft"],
   scope:
     "Median times for four jobs, three rounds each in CapCut, Shotcut, Kdenlive and FilmCraft · December 24 to 26, 2026",

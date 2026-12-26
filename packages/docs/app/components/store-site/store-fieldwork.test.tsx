@@ -677,6 +677,9 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
     (row) => row.app === "FilmCraft",
   );
   assert(source && source.performance !== null);
+  const macApp =
+    "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
+  expect(source.performanceNote).toBe(macApp);
   for (const slug of ["premiere-pro", "final-cut-pro"]) {
     const guide = alternatives.find((page) => page.slug === slug);
     assert(guide);
@@ -685,13 +688,15 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
     );
     expect(row?.performance).toBe(source.performance);
     expect(row?.performanceNote).toContain(startScreens);
-    expect(row?.performanceNote).toContain("its Mac app");
+    // Once, not again from the CapCut test’s own note.
+    expect(row?.performanceNote?.split(macApp)).toHaveLength(2);
   }
   const review = reviews.find((item) => item.id === "filmcraft");
   assert(review);
   const { score } = reviewReport(review);
   expect(score.performance).toBe(source.performance);
   expect(score.performanceNote).toContain(startScreens);
+  expect(score.performanceNote?.split(macApp)).toHaveLength(2);
 });
 
 it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {

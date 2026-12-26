@@ -836,6 +836,9 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
   for (const text of [introduction, en.markdown]) {
     expect(text).toContain("Without the opening job, CapCut would get a B.");
     expect(text).toContain("Shotcut would get a C (52.9) instead of a D.");
+    expect(text).toContain(
+      "We timed FilmCraft’s Mac app, not the web edition that Get installs.",
+    );
   }
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
     const { html, markdown, headers, performance } = await renderGuide(locale);
