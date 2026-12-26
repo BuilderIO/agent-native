@@ -337,6 +337,11 @@ function sharedSpeed(slug: string, name: string) {
       source: "notion",
       note: "This grade comes from a separate test. No other app on this page was in that test. The times are in our Notion comparison.",
     };
+  if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
+    return {
+      source: "outlook",
+      note: `Thunderbird got its speed letter in our test with MailCraft. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
+    };
   if (slug === "powerpoint" && name === "Open Slide")
     return {
       source: "pitch",
