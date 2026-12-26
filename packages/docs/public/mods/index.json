@@ -427,11 +427,11 @@
       "id": "mailcraft",
       "name": "MailCraft",
       "repo": "UCSLabs/mailcraft",
-      "base": "6fb3439400eccf50ff2627dd4f4383fc1e433c46",
+      "base": "04be4d35179ec6f015729dfd952b5d5ad43f08c3",
       "recipe": [
         {
           "file": "001-save-mailbox-web.patch",
-          "digest": "3dc743ed3e09bbc5c0e3912a7de9b1568f9d0298278932e645ead5b73dd91137"
+          "digest": "18357efbd34b020e90733bab6a632228cad5f7b2e1c959a491ccc9fbaa2a7b08"
         }
       ]
     },
@@ -2988,11 +2988,11 @@
       "status": "source",
       "source": {
         "id": "mailcraft-split-inbox",
-        "version": 1,
-        "base": "6fb3439400eccf50ff2627dd4f4383fc1e433c46",
-        "manifest": "5d9237351fbb69260ca72eafb0a8f4a86b0712e2418d44fe460e8484910b00d2",
-        "patch": "d1289fb176461c0d4f8b5b618154fd2592e23b23d40b21d198fb124f4ab508ea",
-        "identity": "d1289fb176461c0d4f8b5b618154fd2592e23b23d40b21d198fb124f4ab508ea"
+        "version": 2,
+        "base": "04be4d35179ec6f015729dfd952b5d5ad43f08c3",
+        "manifest": "520fa225fc9c0c1d203270429b3fadfd0b9616b815984500dccba6770f5adbbc",
+        "patch": "206b403566b8dcb035fe7ff1e0c36e4042a8c70a0db2f19ee10142298f8e1b20",
+        "identity": "206b403566b8dcb035fe7ff1e0c36e4042a8c70a0db2f19ee10142298f8e1b20"
       }
     },
     {
@@ -3004,11 +3004,11 @@
       "status": "source",
       "source": {
         "id": "mailcraft-check-audience",
-        "version": 2,
-        "base": "6fb3439400eccf50ff2627dd4f4383fc1e433c46",
-        "manifest": "b53d9ff6724789bed1de8420c2c067bfb67bc3c9b53d80fb63eb956ad4966168",
-        "patch": "e1c3137c1c6e12a772cdc74b81493ae27135c3f8d1125f52f9d034e2664df67b",
-        "identity": "e1c3137c1c6e12a772cdc74b81493ae27135c3f8d1125f52f9d034e2664df67b"
+        "version": 3,
+        "base": "04be4d35179ec6f015729dfd952b5d5ad43f08c3",
+        "manifest": "b9b277e527b38d47f1d4ebea0ac7ef09c43be0bdd6f14dfec36debcd382af6ce",
+        "patch": "676b12079ae3f2ae7766d01f46d825c680ef18ca68fc85cc634d82bbac6c25c9",
+        "identity": "676b12079ae3f2ae7766d01f46d825c680ef18ca68fc85cc634d82bbac6c25c9"
       }
     },
     {
