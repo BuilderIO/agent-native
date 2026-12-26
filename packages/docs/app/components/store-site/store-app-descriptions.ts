@@ -92,7 +92,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   soundcraft: [
     "SoundCraft is a free, open-source mixing studio for podcasts, spoken shows and music. Each voice and instrument gets its own track and its own strip in the mixer.",
     "Bring in two clean voice recordings and a theme tune. Balance the voices, draw the music down whenever someone speaks and use the maximizer to make a quiet episode louder.",
-    "SoundCraft’s makers still call it pre-alpha. Get installs the web edition, which can’t record from a microphone, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
+    "SoundCraft’s makers still call it pre-alpha. It can’t record from a microphone here, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
   ],
   pireel: [
     "Pireel is an open-source video editor for trimming clips and adding captions on your Mac. The transcript, preview and timeline sit together, so you can see where each caption lands.",
