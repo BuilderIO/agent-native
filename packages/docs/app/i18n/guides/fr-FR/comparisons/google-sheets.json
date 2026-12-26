@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "773ba5549497",
-      "t": "**Gardez Google Sheets si votre équipe modifie le même tableur partagé.** GridCraft et LibreOffice Calc vous permettent de travailler sur un fichier Excel téléchargé, mais vérifiez vos formules avant de vous fier à cette copie."
+      "h": "1bfdeca4eef2",
+      "t": "**GridCraft et LibreOffice Calc conviennent aux tableurs que vous gardez sur votre ordinateur.** Gardez Google Sheets pour les budgets partagés, les mises à jour en direct depuis d’autres fichiers ou une équipe qui doit pouvoir annuler des modifications."
     },
     "alt:google-sheets:overview": {
-      "h": "f75bec5aadea",
-      "t": "**GridCraft** convient aux tableurs que vous utilisez seul et que vous gardez au format Excel sur votre ordinateur. **Univer Sheets** s’adresse aux développeurs qui veulent intégrer un tableur à leur propre application. **LibreOffice Calc** est le tableur gratuit de la suite LibreOffice, pour les fichiers Excel que vous gardez vous-même."
+      "h": "a2ccc71a5d70",
+      "t": "GridCraft convient aux tableurs que vous utilisez seul et que vous gardez sous forme de fichiers Excel sur votre ordinateur. **Univer Sheets s’adresse aux développeurs qui veulent intégrer un tableur à leur application.** LibreOffice Calc est le tableur gratuit de la suite LibreOffice, pour les fichiers Excel que vous gardez de votre côté."
     },
     "alt:google-sheets:orig.intro": {
       "h": "eba7c53ae658",
@@ -113,8 +113,8 @@
       "t": "Google sur la confidentialité dans Docs et Sheets"
     },
     "alt:google-sheets:app:gridcraft.intro": {
-      "h": "7779a0793718",
-      "t": "GridCraft est gratuit et open source. **Get installe l’édition web**, qui enregistre votre travail sous forme de fichiers Excel."
+      "h": "24774b22775a",
+      "t": "GridCraft est un éditeur gratuit pour les tableurs personnels. L’enregistrement télécharge un fichier Excel, donc **vos modifications ne mettront pas à jour la feuille Google d’origine**."
     },
     "alt:google-sheets:app:gridcraft.slides[0].alt": {
       "h": "ba253aa2f50e",
@@ -145,8 +145,8 @@
       "t": "Un tableau croisé dynamique dans l’édition web de GridCraft, avec des ventes fictives pour quatre régions. Déplacer Month de Rows vers Columns transforme la longue liste en un petit tableau avec une colonne par mois, puis Month est replacé dans Rows."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "cae353e7ff09",
-      "t": "GridCraft convient aux tableurs du quotidien que vous gardez pour vous, mais les formules propres à Google ne continuent pas de fonctionner après le transfert."
+      "h": "b98c614d3fcc",
+      "t": "Une liste de ventes ou un budget peut très bien fonctionner dans un fichier séparé. Vérifiez les totaux qui dépendent des formules de Google avant de les utiliser."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
@@ -161,8 +161,8 @@
       "t": "**Vous pouvez récapituler les ventes par région ou par mois.** L’application Mac distincte de GridCraft a produit les mêmes totaux de tableau croisé dynamique qu’Excel."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "d0a3a5453bd0",
-      "t": "**Un total peut sembler juste et être quand même faux.** Dans notre exemple, l’outil en ligne de commande de GridCraft a conservé l’ancien résultat de QUERY sans avertissement après la modification d’une valeur. Un FILTER à deux conditions a également donné un total erroné."
+      "h": "b76951fc07dc",
+      "t": "**Un total peut sembler correct tout en étant faux.** L’outil en ligne de commande de GridCraft a conservé un ancien résultat de QUERY sans avertissement et a renvoyé un total incorrect pour un FILTER à deux conditions."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -189,12 +189,12 @@
       "t": "GitHub, 2026, à propos d’un fichier CSV"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].q": {
-      "h": "a3c3a9ba1a42",
-      "t": "Que deviennent les formules QUERY et IMPORTRANGE dans GridCraft ?"
+      "h": "ec48e940ec41",
+      "t": "Les formules Google continueront-elles à se mettre à jour ?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "7699060b6058",
-      "t": "Dans notre exemple de classeur, l’outil en ligne de commande de GridCraft a conservé l’ancien résultat de QUERY au lieu de le mettre à jour. La documentation de GridCraft indique qu’il faut s’attendre au même comportement avec IMPORTRANGE. Réécrivez les formules qui doivent être mises à jour. **Vérifiez aussi FILTER et SORT.** Dans le même outil, un filtre à deux conditions a donné un total erroné, et le tri du plus grand au plus petit a généré une erreur."
+      "h": "58cb0ad10281",
+      "t": "**Réécrivez les formules qui doivent rester à jour.** L’outil en ligne de commande de GridCraft a conservé l’ancien résultat de QUERY après la modification d’une valeur, et GridCraft indique qu’il faut s’attendre au même comportement avec IMPORTRANGE.\n\n**Vérifiez aussi FILTER et SORT.** Le filtrage selon deux conditions a donné un total incorrect, et le tri du plus grand au plus petit a renvoyé une erreur."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -237,8 +237,8 @@
       "t": "Ce que GridCraft prend en charge pour le moment"
     },
     "alt:google-sheets:app:univer.intro": {
-      "h": "7dbc9c06cd01",
-      "t": "Univer Sheets est un tableur gratuit et open source destiné aux développeurs qui créent une application web. La modification en direct est payante."
+      "h": "27ab83091e8e",
+      "t": "Univer Sheets est un tableur gratuit et open source destiné aux développeurs qui créent une application web. **La modification en direct est payante.**"
     },
     "alt:google-sheets:app:univer.slides[0].alt": {
       "h": "351d46e28291",
@@ -321,16 +321,16 @@
       "t": "Les prix d’Univer"
     },
     "alt:google-sheets:app:libreoffice.intro": {
-      "h": "164df6907bf5",
-      "t": "**LibreOffice Calc est un tableur gratuit qui ouvre les fichiers Excel sur votre ordinateur.** Les notes de Calc pour les fichiers et la vitesse proviennent de nos tests Excel. Nous n’avons pas essayé de téléchargement Google Sheets dans Calc : vérifiez vos totaux avant de changer d’outil."
+      "h": "4d7f1047a7ab",
+      "t": "LibreOffice Calc est une application de tableur gratuite qui ouvre les fichiers Excel sur votre ordinateur. Les notes de Calc pour les fichiers et la vitesse sont issues de nos tests Excel. Nous n’avons pas essayé d’ouvrir dans Calc un téléchargement de Google Sheets, alors **vérifiez vos totaux avant de changer d’outil**."
     },
     "alt:google-sheets:app:libreoffice.slides[0].alt": {
       "h": "2f79dc43ed50",
       "t": "Un fichier Project Planner ouvert dans LibreOffice Calc"
     },
     "alt:google-sheets:app:libreoffice.rev.intro": {
-      "h": "346734c6e9c1",
-      "t": "Une bonne partie du travail courant sur un tableur est possible, mais pas le partage ni les services Google associés à une feuille."
+      "h": "158f44c30805",
+      "t": "Calc vous offre des formules, des tableaux croisés dynamiques et des options d’impression dans un seul tableur gratuit. Vous aurez besoin d’une autre méthode pour travailler à plusieurs, car la copie téléchargée ne suit plus le lien Google."
     },
     "alt:google-sheets:app:libreoffice.rev.good[0]": {
       "h": "01e1eed9c122",
@@ -421,12 +421,12 @@
       "t": "Visiter LibreOffice Calc"
     },
     "alt:google-sheets:compat.heading": {
-      "h": "68974ec51222",
-      "t": "Que devient une feuille Google Sheets téléchargée ?"
+      "h": "e718b63697f7",
+      "t": "Que conserve-t-on après un téléchargement ?"
     },
     "alt:google-sheets:compat.body": {
-      "h": "8cfd60e10496",
-      "t": "**Le transfert convient à une feuille terminée ou que vous utilisez seul.** Une feuille d’équipe active perd son partage, son historique des versions et ses macros Apps Script, car le téléchargement Excel n’est qu’une copie."
+      "h": "63c1c913116d",
+      "t": "**Ne transférez une feuille personnelle qu’après avoir vérifié les totaux.** Un téléchargement Excel laisse le partage, l’historique des versions et les macros Apps Script dans Google.\n\nNos notes pour les fichiers sont basées sur des classeurs Excel et ne permettent donc pas de savoir si vos formules Google Sheets seront conservées."
     },
     "alt:google-sheets:compat.evidence": {
       "h": "6f15281d3e63",
@@ -497,12 +497,12 @@
       "t": "Modèle Excel : Microsoft"
     },
     "cmp:google-sheets:gridIntro": {
-      "h": "fbc83689e445",
-      "t": "Les quatre outils gèrent les formules, le tri et les filtres. Si vous travaillez à plusieurs, Google Sheets affiche les modifications au fur et à mesure de la saisie. LibreOffice Calc regroupe les modifications quand vous enregistrez un fichier partagé."
+      "h": "2cca75cea4c7",
+      "t": "Les quatre outils gèrent les formules, le tri et le filtrage. Si vous travaillez à plusieurs, **Google Sheets affiche les modifications au fur et à mesure de la saisie.** LibreOffice Calc regroupe les modifications lorsque vous enregistrez un fichier partagé."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "33e000ab6dbc",
-      "t": "**Oui, pour les feuilles de calcul que vous utilisez seul, et GridCraft est le meilleur point de départ.** Gardez Google Sheets quand d’autres personnes modifient le fichier, car aucune de ces trois solutions ne propose à une équipe le même lien partagé, les mêmes autorisations et le même historique."
+      "h": "2cbbe36a334f",
+      "t": "Essayez GridCraft ou Calc si vous gérez le fichier seul. **Gardez Sheets pour les liens partagés, les autorisations et l’historique des versions.**"
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",
@@ -681,8 +681,8 @@
       "t": "Qu’est-ce que je perds en transférant une feuille ?"
     },
     "cmp:google-sheets:qa[1][1]": {
-      "h": "31d9a40b3372",
-      "t": "**Tout ce qui dépend de Google.** Les personnes avec qui vous avez partagé la feuille, ses versions antérieures et son Apps Script restent avec l’original. Dans GridCraft, les formules propres à Google conservent leur dernier résultat, et certaines formules FILTER et SORT ont échoué dans l’outil en ligne de commande de GridCraft."
+      "h": "ac08fd811887",
+      "t": "**Le partage, les versions précédentes et Apps Script restent dans le fichier d’origine.** Les formules propres à Google peuvent conserver des résultats obsolètes, et certaines formules FILTER et SORT ont échoué dans l’outil en ligne de commande de GridCraft."
     },
     "cmp:google-sheets:qa[1][2]": {
       "h": "f91b5c4b7c07",
@@ -693,8 +693,8 @@
       "t": "Une feuille Google Sheets lente sera-t-elle plus rapide dans GridCraft ?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "bc1274580795",
-      "t": "Nous n’avons pas testé cela, alors ne changez pas d’outil uniquement pour gagner en vitesse. Certaines personnes disent que GridCraft ralentit ou se fige aussi avec les gros fichiers. Vous pouvez essayer avec votre propre fichier : téléchargez-le au format Excel et ouvrez-le dans GridCraft. Vérifiez les totaux ainsi que la vitesse."
+      "h": "95ceb8011fd6",
+      "t": "**Nous n’avons pas chronométré Google Sheets, alors ne changez pas d’outil pour la vitesse seule.** Les notes de vitesse ici sont basées sur des classeurs Excel, et certains utilisateurs signalent des ralentissements ou des blocages avec les fichiers volumineux dans GridCraft.\n\nTéléchargez une copie Excel et vérifiez les totaux ainsi que le temps d’attente."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -729,8 +729,8 @@
       "t": "Sur quels ordinateurs fonctionnent-elles ?"
     },
     "cmp:google-sheets:qa[5][1]": {
-      "h": "a59586d9559b",
-      "t": "Google Sheets fonctionne dans tout navigateur moderne et propose des applications pour iPhone et Android. LibreOffice Calc fonctionne sous Windows, Mac et Linux. GridCraft propose des applications de bureau pour Windows, Mac et Linux. Agent-Native installe sa version web. Univer Sheets est conçu pour le navigateur, et la version Agent-Native est une application Mac."
+      "h": "a98600c80a78",
+      "t": "Google Sheets fonctionne dans un navigateur récent et propose des applications pour iPhone et Android. Calc et GridCraft proposent des applications de bureau pour Windows, Mac et Linux.\n\nUniver Sheets fonctionne dans un navigateur. Agent-Native propose Univer sur Mac et installe l’éditeur web de GridCraft."
     },
     "cmp:google-sheets:qa[5][2]": {
       "h": "c17c11ee8f82",

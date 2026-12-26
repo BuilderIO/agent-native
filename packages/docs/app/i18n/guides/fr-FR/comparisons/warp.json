@@ -45,8 +45,8 @@
       "t": "**Vérifiez ce que vous partagez.** Warp indique que « Help improve Warp » peut collecter les chats IA et le contenu du terminal en plus des données d'utilisation. Les rapports de plantage ont un interrupteur séparé."
     },
     "alt:warp:orig.rev.bad[2]": {
-      "h": "232c6564bb14",
-      "t": "**L'utilisation de mémoire a rebuté une personne.** Elle est revenue à iTerm en 2025 après avoir vu Warp utiliser régulièrement plus de 1 GB."
+      "h": "246fce923770",
+      "t": "**La consommation de mémoire a rebuté une personne.** Elle est retournée sur iTerm après avoir constaté que Warp utilisait régulièrement plus de 1 GB."
     },
     "alt:warp:orig.rev.q[0].text": {
       "h": "4a2b58be942a",
@@ -205,8 +205,8 @@
       "t": "Ghostty fonctionne-t-il bien en SSH ?"
     },
     "alt:warp:app:ghostty.rev.qa[0].a": {
-      "h": "613e861131be",
-      "t": "**Oui, après une correction unique sur certains serveurs.** Un serveur sans description de terminal Ghostty répond avec « missing or unsuitable terminal: xterm-ghostty ». Dans Ghostty 1.4, tapez ghostty +ssh -- suivi de l'adresse du serveur. Ghostty essaie d'installer la description et retombe sur un type de terminal plus courant s'il ne peut pas."
+      "h": "682a2f288bdf",
+      "t": "**Oui, après une correction unique sur certains serveurs.** Un serveur qui ne dispose pas de la description de terminal de Ghostty répond par “missing or unsuitable terminal: xterm-ghostty”. Saisissez ghostty +ssh -- suivi de l’adresse du serveur : Ghostty essaie d’installer la description et bascule vers un type de terminal plus courant s’il n’y parvient pas."
     },
     "alt:warp:app:ghostty.rev.qa[0].sources[0]": {
       "h": "d125f882cede",
@@ -321,8 +321,8 @@
       "t": "Puis-je toujours partager la sortie et retrouver d'anciennes commandes ?"
     },
     "alt:warp:compat.body": {
-      "h": "d6e33e8d8a16",
-      "t": "**L'ancienne sortie reste à portée dans les deux cas.** Les notes de version de Ghostty indiquent que la version 1.4 a relevé la limite d'historique par défaut de 10 MB à 50 MB par terminal, et iTerm2 peut chercher seule dans la sortie d'une commande."
+      "h": "95b8d182ca49",
+      "t": "**Dans les deux applications, l’ancienne sortie reste accessible.** Les notes de version de Ghostty indiquent que la limite d’historique par défaut est de 50 MB par terminal, et iTerm2 peut rechercher la sortie d’une commande à lui seul."
     },
     "alt:warp:compat.evidence": {
       "h": "a4422632d5b4",
@@ -509,8 +509,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:warp:trial.summary": {
-      "h": "d49a2e431c64",
-      "t": "Ghostty a traversé un énorme journal de serveur en environ une minute. Warp a pris plus de six minutes. Ghostty a aussi terminé plus tôt la sortie colorée et le texte japonais, tout en mode plein écran sans scrollback."
+      "h": "828dcdaa0b0b",
+      "t": "**Ghostty a parcouru un énorme journal de serveur en environ une minute.** Warp a mis plus de six minutes. Ghostty a aussi terminé plus vite l’affichage en couleur et du texte japonais, le tout en plein écran sans défilement vers l’historique."
     },
     "cmp:warp:trial.method": {
       "h": "40c9f253ba93",
@@ -521,8 +521,8 @@
       "t": "Warp a traversé nos trois tests de sortie énorme plus vite qu'iTerm2. L'écart était le plus large avec 134 millions de lignes de texte japonais : un peu plus de 2 minutes dans Warp, environ 37 dans iTerm2. Cela compte si vous envoyez de très gros journaux dans votre terminal. Nous n'avons pas chronométré la frappe ni le démarrage des applications."
     },
     "cmp:warp:add[0].method": {
-      "h": "4b84bfa7b1cd",
-      "t": "Nous avons chronométré Warp 0.2026.12.16.08.18.00 le 23 décembre et iTerm2 3.7.10 le 25 décembre 2026, sur le même Mac mini (M4, 16 GB de mémoire, macOS 26.6.2). Les deux fenêtres montraient 128 colonnes et 47 lignes dans la même police et ont reçu exactement le même texte. Chaque application a fait chaque tâche trois fois et le temps médian compte. L'horloge démarre avec le premier bloc de texte et s'arrête quand le terminal répond à une question envoyée après la dernière ligne. Chaque application obtient un dixième de seconde par tâche sans déduction. Les temps de Warp sont ceux de son test avec Ghostty, et sa note vient de ce test. Les deux comparaisons sont séparées, le score d'iTerm2 ne peut donc pas être comparé à celui de Ghostty. Un round iTerm2 a été jeté et répété en entier, car le journal de connexion du Mac ne pouvait pas prouver que personne d'autre ne s'était connecté pendant. Nous n'avons jamais regardé ses temps. Un round Warp a été répété à cause d'une activité de notification. iTerm2 garde jusqu'à 1 000 lignes qui défilent en haut. Warp ne le fait pas dans ce mode. Les deux ont été laissés à leurs valeurs par défaut. Nous n'avons pas mesuré ce que cela coûte. La barre latérale d'onglets de Warp a été masquée pour que les deux zones de texte aient la même taille. La charge des autres programmes différait de moins d'un point de pourcentage entre les applications. Nous n'avons pas enregistré l'utilisation de notre propre moniteur d'arrière-plan. C'était le même moniteur pour les deux applications. Les temps d'iTerm2 devraient être environ trois fois plus courts pour une meilleure note. Sans un round quelconque, iTerm2 obtient 16.3 à 16.6, toujours un D."
+      "h": "d49be7403296",
+      "t": "Nous avons chronométré Warp 0.2026.12.16.08.18.00 le 23 décembre et iTerm2 3.7.10 le 25 décembre 2026, sur le même Mac mini (M4, 16 GB de mémoire, macOS 26.6.2). Les deux fenêtres affichaient 128 colonnes et 47 lignes avec la même police, et ont reçu exactement le même texte. Chaque application a effectué chaque tâche trois fois, et nous avons retenu le temps médian. Le chronomètre démarre avec le premier bloc de texte et s’arrête quand le terminal répond à une question envoyée après la dernière ligne. Chaque application dispose d’un dixième de seconde par tâche, sans pénalité. Les temps de Warp sont ceux de son test avec Ghostty, et sa note provient de ce test. Les deux comparaisons sont distinctes : le score d’iTerm2 ne peut donc pas être comparé à celui de Ghostty. Une série de mesures d’iTerm2 a été écartée et entièrement répétée, car le journal de connexion du Mac ne permettait pas de prouver que personne d’autre ne s’était connecté pendant cette série. Nous n’avons jamais consulté ses temps. Une série de Warp a été répétée en raison de notifications. iTerm2 conserve jusqu’à 1,000 lignes qui défilent au-dessus de l’écran. Warp ne le fait pas dans ce mode. Les deux applications ont gardé leurs réglages par défaut. Nous n’avons pas mesuré le coût de ces réglages. La barre latérale des onglets de Warp était masquée afin que les deux zones de texte aient la même taille. La charge des autres programmes variait de moins d’un point de pourcentage entre les applications. Nous n’avons pas mesuré la consommation de notre propre moniteur en arrière-plan. C’était le même moniteur pour les deux applications. Les temps d’iTerm2 devraient être environ trois fois plus courts pour obtenir une meilleure note."
     },
     "cmp:warp:qa[0][0]": {
       "h": "82be352bf5a5",

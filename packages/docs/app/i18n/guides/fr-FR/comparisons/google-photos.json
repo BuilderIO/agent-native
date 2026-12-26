@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "f934f7f59835",
-      "t": "La chronologie, les albums et les groupes de visages d’Ente Photos et d’Immich vous sembleront familiers si vous utilisez Google Photos. **Le choix le plus important est de savoir qui héberge vos originaux.**"
+      "h": "9f9aad7be804",
+      "t": "**Choisissez Ente Photos pour sauvegarder les photos de votre famille de manière chiffrée** sans gérer de serveur, ou Immich si vous souhaitez stocker les originaux sur vos propres disques. Ces deux applications complètes proposent des chronologies, des albums et des groupes de visages familiers."
     },
     "alt:google-photos:overview": {
-      "h": "c545618bd813",
-      "t": "Ente peut héberger pour vous une bibliothèque chiffrée avec 10 GB gratuits. Pour utiliser la version complète d’Immich, vous devez fournir un serveur et en assurer les sauvegardes."
+      "h": "ea445216d57e",
+      "t": "Ente héberge gratuitement jusqu’à 10 GB. La version complète d’Immich nécessite qu’une personne fasse fonctionner le serveur et conserve une deuxième copie de la photothèque."
     },
     "alt:google-photos:orig.intro": {
-      "h": "08445a376195",
-      "t": "La bibliothèque photo de Google pour votre téléphone et le web, avec une recherche qui peut retrouver une image à partir d'un détail à moitié oublié."
+      "h": "91f36df39653",
+      "t": "La photothèque de Google pour votre téléphone et le Web, avec une **recherche capable de retrouver une photo à partir d’un détail dont vous vous souvenez vaguement**."
     },
     "alt:google-photos:orig.slides[0].alt": {
       "h": "edff80f58fc6",
@@ -21,12 +21,12 @@
       "t": "La page Documents dans Google Photos, avec des groupes pour les reçus, les notes et les recettes"
     },
     "alt:google-photos:orig.rev.intro": {
-      "h": "61b509383518",
-      "t": "Google Photos ne vous demande presque rien : une fois la sauvegarde activée, les nouvelles photos quittent votre téléphone toutes seules, et **vous pouvez les chercher sans trier un seul album.**"
+      "h": "73d49c96be1c",
+      "t": "Une fois la sauvegarde activée, Google Photos importe automatiquement les nouvelles photos. **La recherche vous permet de les retrouver sans trier le moindre album.**"
     },
     "alt:google-photos:orig.rev.good[0]": {
-      "h": "00d641a6b19f",
-      "t": "**La recherche est la raison pour laquelle les gens restent.** Tapez un lieu ou un sujet comme « beach » et il retrouve l'image. Quand les groupes de visages sont disponibles, vous pouvez nommer un visage et chercher cette personne."
+      "h": "b10d2adbfc42",
+      "t": "**Recherchez par lieu, sujet ou personne.** Saisissez « plage » pour retrouver un voyage, ou indiquez le nom d’un visage lorsque les groupes de visages sont disponibles."
     },
     "alt:google-photos:orig.rev.good[1]": {
       "h": "3f946885a324",
@@ -37,8 +37,8 @@
       "t": "**Le partage familial peut fonctionner tout seul.** Un parent partage un album qui ajoute automatiquement des photos de sa fille et les envoie aux cadres photo de ses grands-parents."
     },
     "alt:google-photos:orig.rev.bad[0]": {
-      "h": "60419a7c44bd",
-      "t": "**Manquer d'espace peut arrêter vos e-mails.** Photos partage 15 gigabytes gratuits avec Gmail et Drive. Remplissez-le et les sauvegardes s'arrêtent, et Gmail aussi."
+      "h": "78a2662e7afa",
+      "t": "**Le manque d’espace peut interrompre votre messagerie.** Si vous remplissez les 15 GB gratuits partagés avec Gmail et Drive, les sauvegardes de photos s’arrêtent, et Gmail peut aussi être interrompu."
     },
     "alt:google-photos:orig.rev.bad[1]": {
       "h": "8fe774b78011",
@@ -105,8 +105,8 @@
       "t": "Google supprimera-t-il mes photos si j'arrête de payer pour le stockage ?"
     },
     "alt:google-photos:orig.rev.qa[1].a": {
-      "h": "ed7a5eaecb26",
-      "t": "Cela dépend de ce que vous avez stocké. Si vous dépassez les 15 GB gratuits, les nouvelles photos cessent d'être sauvegardées. Restez au-dessus pendant deux ans et Google peut supprimer ce qu'il y a. Il indique qu'il vous avertira au moins trois mois avant."
+      "h": "d29cf824dd87",
+      "t": "Si vous dépassez les 15 GB gratuits, la sauvegarde des nouvelles photos s’arrête. Après deux ans au-dessus de la limite, Google peut supprimer des fichiers existants et indique qu’il vous avertira au moins trois mois à l’avance."
     },
     "alt:google-photos:orig.rev.qa[1].sources[0]": {
       "h": "4bd2d4396d3a",
@@ -117,8 +117,8 @@
       "t": "Puis-je tout télécharger depuis Google Photos d'un coup ?"
     },
     "alt:google-photos:orig.rev.qa[2].a": {
-      "h": "dc6b4cedcce9",
-      "t": "Oui. Sélectionnez Google Photos dans Google Takeout. Une personne a récupéré toute sa bibliothèque et une autre a signalé des images manquantes."
+      "h": "06a2c3ed43bc",
+      "t": "Sélectionnez Google Photos dans Google Takeout pour demander une copie de toute votre photothèque. Une personne a tout récupéré, mais une autre a signalé des photos manquantes."
     },
     "alt:google-photos:orig.rev.qa[2].sources[0]": {
       "h": "aafc93253ae5",
@@ -133,8 +133,8 @@
       "t": "Un autre article Hacker News"
     },
     "alt:google-photos:app:ente.intro": {
-      "h": "183de27b4966",
-      "t": "Une bibliothèque photo chiffrée avec sauvegarde depuis le téléphone, groupes de visages et albums partagés, hébergée par Ente ou exécutée sur votre propre serveur."
+      "h": "6dd24cfd6d72",
+      "t": "**Une photothèque chiffrée avec sauvegarde depuis votre téléphone**, groupes de visages et albums partagés, hébergée par Ente ou installée sur votre propre serveur."
     },
     "alt:google-photos:app:ente.slides[0].alt": {
       "h": "fe8a84cb08c2",
@@ -173,36 +173,36 @@
       "t": "Ente Photos se rapproche le plus du côté sans prise de tête de Google Photos, car **Ente peut héberger votre bibliothèque pour vous et la garder chiffrée.**"
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e0d3b961a2e5",
-      "t": "**Vous pouvez choisir quels albums sauvegarder.** Ente indique qu'il téléverse les nouvelles photos en qualité originale en arrière-plan. Sur iPhone et certains téléphones Android, ces téléversements peuvent être irréguliers."
+      "h": "e9116f34eea3",
+      "t": "**Choisissez les albums à sauvegarder.** Ente indique importer les originaux en arrière-plan, mais les importations peuvent être irrégulières sur les iPhone et certains téléphones Android."
     },
     "alt:google-photos:app:ente.rev.good[1]": {
-      "h": "3cbd2b9edf15",
-      "t": "**La recherche ressemble à celle de Google.** La recherche magique trouve des objets, des scènes et des couleurs à partir d'une description que vous tapez, et les visages similaires sont regroupés pour que vous puissiez nommer des personnes. Les deux commencent par un paramètre que vous activez dans l'application téléphone ou bureau."
+      "h": "9494b78185d1",
+      "t": "**Retrouvez une photo par personne, objet, scène ou couleur.** Activez les groupes de visages et Magic search dans l’application mobile ou de bureau."
     },
     "alt:google-photos:app:ente.rev.good[2]": {
       "h": "0dd5ebad6a98",
       "t": "**La famille peut ajouter à un album.** Les personnes avec des comptes Ente peuvent contribuer leurs propres photos à un album partagé en tant que collaborateurs, et tout le monde peut le voir depuis un lien."
     },
     "alt:google-photos:app:ente.rev.bad[0]": {
-      "h": "9c0321c94fee",
-      "t": "**L'espace gratuit est limité.** Le plan gratuit contient 10 GB au total. Au-delà, vous payez, ou vous exécutez votre propre serveur et disque."
+      "h": "8be9edfc5f15",
+      "t": "**L’offre gratuite comprend 10 GB.** Au-delà, payez pour du stockage ou utilisez votre propre serveur et disque."
     },
     "alt:google-photos:app:ente.rev.bad[1]": {
       "h": "7f3d90d08afe",
       "t": "**L'application web en fait moins.** Les groupes de visages et la recherche magique fonctionnent dans les applications téléphone et bureau, pas dans l'application web hébergée."
     },
     "alt:google-photos:app:ente.rev.bad[2]": {
-      "h": "fafbeeb7b0a1",
-      "t": "**L'édition est basique.** Vous pouvez recadrer, redresser, ajuster la lumière et la couleur, et ajouter des dessins, du texte ou des stickers, enregistrés comme une copie. Il n'y a aucun outil pour flouter juste une partie d'une photo."
+      "h": "f96b0cc6e5cc",
+      "t": "**Les retouches de base sont enregistrées sous forme de copie.** Vous pouvez recadrer, redresser, régler la lumière et les couleurs, et ajouter des dessins, du texte ou des autocollants, mais vous ne pouvez pas flouter une seule zone."
     },
     "alt:google-photos:app:ente.rev.qa[0].q": {
       "h": "a3d9c9338a5f",
       "t": "Puis-je partager une photo avec quelqu'un qui n'a pas de compte Ente ?"
     },
     "alt:google-photos:app:ente.rev.qa[0].a": {
-      "h": "ce0acb3053bd",
-      "t": "Oui. Ente vous permet de partager des photos par un lien que tout le monde peut ouvrir dans un navigateur, sans application ni compte. Vous pouvez aussi ajouter un mot de passe au lien et fixer une date de fin, après laquelle le lien cesse de fonctionner."
+      "h": "dabe4cff61a9",
+      "t": "Oui, toute personne disposant d’un lien peut l’ouvrir dans un navigateur sans installer d’application ni se connecter. Vous pouvez protéger le lien par un mot de passe et définir une date d’expiration."
     },
     "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
       "h": "76006d8657c9",
@@ -229,8 +229,8 @@
       "t": "Qui voit ce que je cherche, ou mes groupes de visages ?"
     },
     "alt:google-photos:app:ente.rev.qa[2].a": {
-      "h": "bee077fa3cbb",
-      "t": "La recherche magique et la reconnaissance faciale fonctionnent sur votre appareil après que vous avez activé les fonctionnalités de reconnaissance dans l'application téléphone ou bureau et les avez laissés terminer le parcours de vos photos sur l'appareil. Elles ne sont pas dans l'application web. Les guides d'Ente indiquent que vos photos et vos mots de recherche ne quittent jamais votre appareil sous forme non chiffrée."
+      "h": "cf69b7d6e459",
+      "t": "Magic search et la reconnaissance faciale fonctionnent localement une fois activés sur votre téléphone ou ordinateur et le traitement de vos photos terminé. Ente indique que vos photos et termes de recherche ne quittent jamais l’appareil sans être chiffrés."
     },
     "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
       "h": "e5cf5f32873f",
@@ -245,16 +245,16 @@
       "t": "Puis-je déplacer ma bibliothèque Google Photos dans Ente Photos ?"
     },
     "alt:google-photos:app:ente.rev.qa[3].a": {
-      "h": "ed9b0b088d5f",
-      "t": "Oui, dans l'application de bureau d'Ente ou sur son site web, mais pas dans ses applications téléphone. Dézippez chaque partie de votre téléchargement Google Takeout dans un seul dossier et gardez les sous-dossiers tels quels. Ente a besoin que chaque photo se trouve à côté du fichier de détail que Google a créé pour elle."
+      "h": "589136652185",
+      "t": "Utilisez l’application de bureau ou le site Web d’Ente, car les applications mobiles ne peuvent pas importer Takeout. Décompressez toutes les parties dans un même dossier, sans déplacer les sous-dossiers, afin que chaque photo reste à côté de son fichier de détails."
     },
     "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
       "h": "75445a775127",
       "t": "Ente Photos sur les métadonnées Google Takeout"
     },
     "alt:google-photos:app:immich.intro": {
-      "h": "201db297b245",
-      "t": "La version complète, disponible sur immich.app, propose la sauvegarde du téléphone, la recherche par visage et les albums partagés sur votre propre serveur. L’édition Agent-Native fonctionne sur un seul ordinateur Linux Intel ou AMD avec Docker. Elle ne propose ni groupes de visages, ni carte, ni recherche par description."
+      "h": "d60ed0ab77f1",
+      "t": "La version complète disponible sur immich.app propose **la sauvegarde depuis votre téléphone, la recherche par visage et les albums partagés sur votre propre serveur**. L’édition Agent-Native fonctionne sur un seul ordinateur Linux Intel ou AMD avec Docker et ne propose ni groupes de visages, ni carte, ni recherche par description."
     },
     "alt:google-photos:app:immich.slides[0].alt": {
       "h": "1a77d108cf62",
@@ -273,20 +273,20 @@
       "t": "Immich vous donne les conforts de Google Photos sur un disque que vous contrôlez, mais **vous devenez la personne qui garde le serveur en marche.**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "85ee7f7cece1",
-      "t": "**Retrouver des photos semble familier.** Les guides d'Immich décrivent la recherche par visage ou par sujet et la navigation sur une carte. Un utilisateur garde Google Photos juste pour l'édition."
+      "h": "45d0f1a26158",
+      "t": "**La recherche de photos est familière.** Les guides d’Immich expliquent comment rechercher par visage ou sujet et parcourir une carte, même si une personne continue d’utiliser Google Photos pour les retouches."
     },
     "alt:google-photos:app:immich.rev.good[1]": {
-      "h": "d2f5eb1ebbcf",
-      "t": "**Vous pouvez ajouter du stockage sans nouvel abonnement.** Immich ne facture aucun frais mensuel pour l'espace sur vos propres disques. Prévoyez l'ordinateur, l'électricité et une deuxième copie de votre bibliothèque."
+      "h": "15bd0c845828",
+      "t": "**Vos propres disques n’entraînent pas de frais de stockage mensuels.** Prévoyez le coût d’un ordinateur, de l’électricité et d’une deuxième copie de la photothèque."
     },
     "alt:google-photos:app:immich.rev.good[2]": {
       "h": "c17ed9a3cecc",
       "t": "**Les amis peuvent ajouter leurs photos sans rejoindre.** Le guide de partage d'Immich indique que vous pouvez activer les téléversements invités pour un lien d'album."
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
-      "h": "94ec7d5c7959",
-      "t": "**Vous vous occupez du logiciel.** Immich recommande Linux, et vous installez les mises à jour vous-même après avoir lu les notes de version. Plusieurs utilisateurs ont trouvé les mises à jour délicates."
+      "h": "ea3fd8ec3867",
+      "t": "**Vous gérez les mises à jour, ce que plusieurs utilisateurs ont trouvé compliqué.** Immich recommande Linux et vous demande de lire les notes de version avant toute mise à jour."
     },
     "alt:google-photos:app:immich.rev.bad[1]": {
       "h": "53160140b46e",
@@ -353,8 +353,8 @@
       "t": "Ai-je besoin d'un ordinateur coûteux pour Immich ?"
     },
     "alt:google-photos:app:immich.rev.qa[1].a": {
-      "h": "a42ddfbdb01f",
-      "t": "Les créateurs d'Immich recommandent 8 GB de mémoire. Ils en demandent au moins 6 GB, même si 4 GB peuvent fonctionner avec des fonctionnalités comme la reconnaissance faciale désactivées. Prévoyez aussi de l'espace pour une sauvegarde."
+      "h": "0b9ecfee8dd1",
+      "t": "Les créateurs recommandent 8 GB et demandent au moins 6 GB, même si 4 GB peuvent suffire en désactivant des fonctionnalités comme la reconnaissance faciale. Prévoyez aussi de la place pour une sauvegarde."
     },
     "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
       "h": "b1ceb1d77bab",
@@ -385,16 +385,16 @@
       "t": "Pouvez-vous emporter votre bibliothèque Google Photos avec vous ?"
     },
     "alt:google-photos:compat.body": {
-      "h": "1ee33a929f01",
-      "t": "**Ente est le passage le plus facile, puisque son application de bureau ou son site web importe lui-même un téléchargement Takeout.** Immich exige un outil en ligne de commande séparé, ce qui convient aux personnes déjà à l'aise pour exploiter un serveur."
+      "h": "4103aa34ea19",
+      "t": "Le passage à Ente est plus simple, car son application de bureau ou son site Web importe directement une archive Takeout. Immich nécessite un outil en ligne de commande distinct, adapté aux personnes déjà à l’aise avec la gestion d’un serveur."
     },
     "alt:google-photos:compat.evidence": {
       "h": "589bd0d31ed8",
       "t": "Immich sur l'import avec immich-go"
     },
     "alt:google-photos:compat.table.takeaway": {
-      "h": "2426b2c29278",
-      "t": "Gardez la copie Google jusqu'à ce que les dates, légendes et albums soient vérifiés dans la nouvelle bibliothèque."
+      "h": "8e19c5e9b1da",
+      "t": "**Conservez la copie Google jusqu’à ce que les dates, légendes et albums soient vérifiés** dans la nouvelle photothèque."
     },
     "alt:google-photos:compat.table.caption": {
       "h": "eb307b0c1bed",
@@ -445,8 +445,8 @@
       "t": "**Chercher un visage ou une phrase comme « red car » dépend de l'édition.** Les deux fonctionnalités sont désactivées dans la version Agent-Native d'Immich. Ente Photos offre les deux dans ses applications téléphone et bureau une fois la reconnaissance activée, et Google Photos n'offre pas le regroupement de visages dans toutes les régions."
     },
     "cmp:google-photos:takeaway": {
-      "h": "d4b6d0ea3a65",
-      "t": "**Restez avec Google Photos si vous voulez l'oublier.** Si la famille compte sur vous et que vous ne voulez pas être celui qui répare les choses la nuit, quelques dollars par mois sont un échange équitable.\n\n**Choisissez Ente Photos si vous voulez votre téléphone sauvegardé sans exploiter un serveur dès le premier jour.** Son plan hébergé commence avec 10 GB gratuits, et vous pouvez passer plus tard à votre propre serveur. **Choisissez Immich si vous avez beaucoup de photos et êtes à l'aise avec les ordinateurs.** Les grosses bibliothèques, beaucoup de vidéos ou le souhait de posséder vos souvenirs pointent tous ici. Prévoyez dès le premier jour une deuxième copie à un autre endroit.\n\n**Utilisez Google Photos à côté de l'un d'eux un moment.** Laissez l'application que vous ouvrez le plus décider."
+      "h": "91e34835e1e3",
+      "t": "Restez sur Google Photos si vous souhaitez des sauvegardes automatiques sans avoir à gérer un serveur. Si votre famille compte sur vous et que vous ne voulez pas devoir régler les problèmes en pleine nuit, quelques euros par mois sont un bon compromis.\n\nChoisissez Ente Photos si vous souhaitez sauvegarder votre téléphone sans gérer de serveur dès le départ. Son offre hébergée commence avec 10 GB gratuits, et vous pourrez passer à votre propre serveur plus tard. Choisissez Immich si vous avez beaucoup de photos et êtes à l’aise avec l’informatique. Une grande photothèque, de nombreuses vidéos ou l’envie de garder vos souvenirs en votre possession sont autant de raisons de le choisir. Prévoyez dès le départ une deuxième copie dans un autre endroit.\n\n**Utilisez Google Photos en parallèle de l’une de ces applications pendant quelque temps.** L’application que vous ouvrez le plus souvent vous aidera à faire votre choix."
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",

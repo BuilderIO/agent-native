@@ -165,8 +165,8 @@
       "t": "Présenté avec notre mod Unanswered questions."
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "47894e720982",
-      "t": "**Cette page couvre la nouvelle application Web Agent-Native Mail, distincte de l'ancienne version open source ; traitez-le comme un premier alpha à essayer, pas encore un remplacement complet de Superhuman.**"
+      "h": "ee6361c225a5",
+      "t": "**Cela concerne la nouvelle application web, distincte de l’ancienne version open source : une version alpha précoce à essayer en complément de Superhuman, qui ne le remplace pas encore.**"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -201,8 +201,8 @@
       "t": "Pouvez-vous couper son accès à votre Gmail plus tard ?"
     },
     "alt:superhuman:app:mail.rev.qa[1].a": {
-      "h": "ecbfb1f87361",
-      "t": "**Oui, mais cela seul n'efface rien.** Ouvrez votre compte Google, recherchez-le dans la liste des applications liées et choisissez Supprimer l'accès, ce qui l'empêche de lire votre courrier. Tout ce qu'il a déjà stocké reste jusqu'à ce que vous demandiez sa suppression, et la politique de confidentialité indique comment."
+      "h": "6c1883b90430",
+      "t": "**Oui, mais cela n’efface rien à lui seul.** Ouvrez votre compte Google, recherchez l’application dans les applications associées et révoquez son accès pour l’empêcher de lire vos e-mails. Les données stockées restent présentes jusqu’à ce que vous en demandiez la suppression, comme l’indique la politique de confidentialité."
     },
     "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -221,8 +221,8 @@
       "t": "Captures d’écran d’Agent-Native Mail : présentées avec nos mods Priority Inbox et Unanswered questions."
     },
     "cmp:superhuman:takeaway": {
-      "h": "6dabae77975e",
-      "t": "**Essayez d'abord Thunderbird si vous souhaitez une boîte de réception de bureau gratuite.** Conservez Superhuman si vous comptez sur sa routine de clavier ou ses accusés de lecture. **Essayez Agent-Native Mail avec Thunderbird ou Superhuman si vous utilisez Gmail et souhaitez une boîte de réception Web gratuite.**"
+      "h": "189a023a2816",
+      "t": "**Essayez d’abord Thunderbird si vous voulez une boîte de réception gratuite sur ordinateur.** Gardez Superhuman si vous comptez sur ses raccourcis clavier ou ses accusés de lecture.\n\n**Essayez Agent-Native Mail en complément de Thunderbird ou de Superhuman si vous utilisez Gmail et souhaitez une boîte de réception web gratuite.**"
     },
     "cmp:superhuman:method": {
       "h": "577fe5f19335",

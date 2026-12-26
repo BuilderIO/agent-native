@@ -173,8 +173,8 @@
       "t": "Affiché avec notre mod Unanswered questions."
     },
     "alt:gmail:app:mail.rev.intro": {
-      "h": "a7df3ef1a82c",
-      "t": "Cette page couvre la nouvelle application web Agent-Native Mail. Elle est distincte de l'ancienne version open source."
+      "h": "d0629f5a6629",
+      "t": "Cela concerne la nouvelle application web Agent-Native Mail, **distincte de son ancienne version open source**."
     },
     "alt:gmail:app:mail.rev.good[0]": {
       "h": "3b267525af68",
@@ -197,8 +197,8 @@
       "t": "Utiliser Agent-Native Mail libérera-t-il mon stockage Gmail ?"
     },
     "alt:gmail:app:mail.rev.qa[0].a": {
-      "h": "5cffb2987a5b",
-      "t": "Non. Vos messages restent dans Gmail, ils comptent donc toujours dans votre stockage Google. Un compte personnel gratuit inclut jusqu'à 15 GB, partagés entre Gmail, Drive et Photos. Pour récupérer de l'espace, supprimez les gros messages, ou les fichiers dans Drive et Photos, puis videz la corbeille."
+      "h": "c3c05baf4c68",
+      "t": "Non. Vos e-mails restent dans Gmail et comptent dans votre limite de stockage Google (15 GB gratuits, partagés avec Drive et Photos). Supprimez les messages volumineux ou les fichiers dans Drive et Photos, puis videz la corbeille."
     },
     "alt:gmail:app:mail.rev.qa[0].sources[0]": {
       "h": "8eef8af50958",
@@ -209,8 +209,8 @@
       "t": "Puis-je couper son accès à mon Gmail plus tard ?"
     },
     "alt:gmail:app:mail.rev.qa[1].a": {
-      "h": "cfa6f02fc107",
-      "t": "Oui. Ouvrez votre compte Google, retrouvez-la dans la liste des applications liées et choisissez Retirer l'accès. Cela l'empêche de lire vos messages. Cela ne supprime pas ce que l'application a déjà stocké, demandez donc aussi cette suppression. La politique de confidentialité explique comment faire."
+      "h": "d6aab5ce2ed0",
+      "t": "Oui. Ouvrez votre compte Google, recherchez l’application dans les applications associées et révoquez son accès pour l’empêcher de lire vos e-mails. Demandez aussi la suppression des données stockées, comme indiqué dans la politique de confidentialité."
     },
     "alt:gmail:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -229,8 +229,8 @@
       "t": "Images d'Agent-Native Mail : affichées avec nos mods Priority Inbox et Unanswered questions."
     },
     "cmp:gmail:takeaway": {
-      "h": "07d66622c079",
-      "t": "**Essayez d'abord Thunderbird si vous voulez une application de bureau gratuite pour votre compte Gmail.** Elle fonctionne hors ligne et réunit les comptes. **Essayez Agent-Native Mail si vous voulez une autre vue web de la même boîte de réception.** Restez dans Gmail si vous comptez sur ses applications téléphone."
+      "h": "929eba3e34fa",
+      "t": "**Essayez d’abord Thunderbird si vous cherchez une application de bureau gratuite pour votre compte Gmail.** Elle fonctionne hors ligne et regroupe vos comptes.\n\n**Essayez Agent-Native Mail si vous souhaitez consulter la même boîte de réception dans une interface web différente.** Restez sur Gmail si vous utilisez ses applications mobiles."
     },
     "cmp:gmail:method": {
       "h": "03d9d08dcf4e",

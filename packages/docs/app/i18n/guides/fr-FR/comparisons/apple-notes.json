@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "c41d8ba45d89",
-      "t": "**Gardez Apple Notes si vous numérisez des reçus ou partagez des listes de courses avec votre famille.** Pour prendre des notes sur votre propre serveur, Memos rassemble vos notes rapides dans un fil, tandis qu’AFFiNE associe la rédaction à un tableau blanc."
+      "h": "e003a049f853",
+      "t": "**Memos convient aux notes courtes que vous organisez avec des étiquettes**, tandis qu’AFFiNE transforme une page en tableau blanc pour planifier un projet. Gardez Apple Notes si vous numérisez des reçus, écrivez à la main ou partagez des listes familiales."
     },
     "alt:apple-notes:overview": {
       "h": "950b98862ec1",
       "t": "Memos vous offre un flux de notes rapides sur un ordinateur que vous contrôlez. AFFiNE vous permet de transformer une page en tableau blanc. **Apple Notes est celui qui numérise le papier et partage des listes avec la famille**, et il enregistre les notes au format Markdown une seule à la fois, donc déplacer une grande collection prend un certain temps."
     },
     "alt:apple-notes:orig.intro": {
-      "h": "6adcd38923b1",
-      "t": "Apple Notes est l'application de notes fournie avec tous les Mac, iPhone et iPad."
+      "h": "b5f5860972d7",
+      "t": "Apple Notes est inclus sur vos appareils Apple. Sur un iPhone, **vous pouvez numériser des reçus directement dans une note**."
     },
     "alt:apple-notes:orig.slides[0].alt": {
       "h": "cb6c18b819ae",
@@ -73,8 +73,8 @@
       "t": "Le guide d'Apple"
     },
     "alt:apple-notes:app:affine.intro": {
-      "h": "8ef98c433e4b",
-      "t": "AFFiNE est un espace de travail gratuit où une page peut se transformer en tableau blanc et inversement."
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE est un espace de travail gratuit où **une page peut se transformer en tableau blanc, puis redevenir une page**."
     },
     "alt:apple-notes:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -89,8 +89,8 @@
       "t": "AFFiNE associe des documents à un tableau blanc : les pages contiennent les détails et les tableaux esquissent comment ils s'emboîtent."
     },
     "alt:apple-notes:app:affine.rev.good[0]": {
-      "h": "7761cc35a7b8",
-      "t": "**AFFiNE fonctionne sous Windows, Linux et Android.** Il propose également des applications Mac et iPhone."
+      "h": "7ffb7d967ead",
+      "t": "**Vos notes peuvent vous suivre en dehors des appareils Apple.** AFFiNE propose des applications pour Windows, Linux et Android, ainsi que pour Mac et iPhone."
     },
     "alt:apple-notes:app:affine.rev.good[1]": {
       "h": "a631c66c431f",
@@ -109,8 +109,8 @@
       "t": "Puis-je importer mes Apple Notes dans AFFiNE ?"
     },
     "alt:apple-notes:app:affine.rev.qa[0].a": {
-      "h": "42d53bab3387",
-      "t": "Sur un Mac, vous pouvez enregistrer des notes au format Markdown, une à la fois. Aucune des 20 notes que nous avons testées n’a réussi. Pour réussir, une note devait apparaître correctement dans AFFiNE, conserver une petite modification et revenir directement dans Apple Notes. D’une part, AFFiNE n’a créé aucun document. Essayez-en quelques-uns d’abord et conservez les originaux dans Apple Notes."
+      "h": "828a8eabd8cb",
+      "t": "**Gardez les originaux dans Apple Notes.** Sur Mac, vous pouvez enregistrer les notes une par une au format Markdown, mais aucune de nos notes n’a été transférée intacte dans les deux sens.\n\nDans un cas, AFFiNE n’a créé aucun document. Essayez avec quelques notes avant d’en déplacer davantage."
     },
     "alt:apple-notes:app:affine.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -145,8 +145,8 @@
       "t": "Page de téléchargement d'AFFiNE"
     },
     "alt:apple-notes:app:memos.intro": {
-      "h": "34e2839c6211",
-      "t": "Memos conserve de courtes notes dans un fil où vous pouvez les rechercher. C’est gratuit, et la version Agent-Native garde vos notes sur un seul Mac."
+      "h": "1beee08963db",
+      "t": "**Memos regroupe les notes courtes dans un fil consultable.** C’est gratuit, et la version Agent-Native conserve vos notes sur un seul Mac."
     },
     "alt:apple-notes:app:memos.slides[0].alt": {
       "h": "234bdb17270d",
@@ -221,8 +221,8 @@
       "t": "Puis-je déplacer mes Apple Notes vers Memos ?"
     },
     "alt:apple-notes:app:memos.rev.qa[0].a": {
-      "h": "137d3bfd428f",
-      "t": "Pas directement. La page d'importation de Memos demande un fichier ZIP exporté par Memos, et nous n'avons trouvé aucun moyen d'importer Apple Notes dans sa documentation. Pour quelques notes, choisissez Édition > Copier en tant que Markdown dans Apple Notes sur un Mac et collez le texte dans un nouveau mémo. Déplacez les photos et autres pièces jointes séparément."
+      "h": "b532965800db",
+      "t": "**Pas directement.** Memos attend un fichier ZIP qu’il a lui-même exporté, et nous n’avons trouvé aucune fonction d’importation depuis Apple Notes dans sa documentation.\n\nPour quelques notes, essayez Edit > Copy as Markdown dans Apple Notes sur un Mac, puis collez le texte dans un nouveau mémo. Nous n’avons pas essayé cette méthode, et vous devrez déplacer les photos et autres pièces jointes séparément."
     },
     "alt:apple-notes:app:memos.rev.qa[0].sources[0]": {
       "h": "49c271078dc4",
@@ -233,8 +233,8 @@
       "t": "Puis-je lire mes notes Memos sur mon téléphone ?"
     },
     "alt:apple-notes:app:memos.rev.qa[1].a": {
-      "h": "bd32bd24c39a",
-      "t": "Oui, dans son navigateur, à condition que le téléphone puisse atteindre l'ordinateur sur lequel Memos est exécuté. Si cet ordinateur est à la maison et éteint, vos notes le sont aussi. La version Agent-Native reste sur un Mac et n’atteindra donc pas votre téléphone."
+      "h": "1b171be50567",
+      "t": "**Uniquement si votre téléphone peut accéder à l’ordinateur qui exécute Memos.** Vous pouvez utiliser un navigateur tant que cet ordinateur est allumé, mais la version installée avec Get conserve les notes sur un seul Mac."
     },
     "alt:apple-notes:app:memos.rev.qa[1].sources[0]": {
       "h": "49c271078dc4",
@@ -312,9 +312,13 @@
       "h": "698f6a0605ce",
       "t": "Memos attend un fichier ZIP créé par Memos. Pour quelques Apple Notes, choisissez Édition > Copier en tant que Markdown sur un Mac et collez le texte dans un nouveau mémo. Nous n’avons pas essayé cela. Conservez vos propres copies des pièces jointes."
     },
+    "cmp:apple-notes:gridIntro": {
+      "h": "901beb181dd0",
+      "t": "Memos organise les notes courtes avec des étiquettes. **Apple Notes peut numériser du papier directement dans une note**, tandis qu’AFFiNE vous permet d’esquisser à côté de votre texte."
+    },
     "cmp:apple-notes:takeaway": {
-      "h": "86cb2f0d40e2",
-      "t": "**Passez à Memos** si vous souhaitez un flux privé de notes sur votre propre serveur et profitez-en.\n\n**Passez à AFFiNE** si vous utilisez également Windows ou Android, ou si vos notes continuent de se transformer en projets.\n\n**Qui devrait rester avec Apple Notes ?** La plupart des utilisateurs possèdent un iPhone et un Mac. C’est gratuit, c’est déjà là, et il scanne, enregistre et prend l’écriture manuscrite. Nous n'avons rien trouvé ici qui fasse tout cela. Si votre seul souci est d'être verrouillé, exportez vos notes les plus importantes au format Markdown plusieurs fois par an."
+      "h": "52ddc2ef440a",
+      "t": "Choisissez Memos pour des notes courtes sur un serveur que vous contrôlez. Choisissez AFFiNE si vos notes deviennent des projets ou si vous travaillez aussi sur Windows ou Android.\n\n**Gardez Apple Notes pour réunir numérisation, enregistrements et écriture manuscrite.** Si vous craignez de devoir changer plus tard, exportez les notes importantes au format Markdown quelques fois par an."
     },
     "cmp:apple-notes:method": {
       "h": "6d4a7cb20c83",
@@ -485,8 +489,8 @@
       "t": "Quelle est la meilleure alternative gratuite à Apple Notes ?"
     },
     "cmp:apple-notes:qa[3][1]": {
-      "h": "31fe07d9524c",
-      "t": "Cela dépend de vos appareils. AFFiNE fonctionne sur Windows, Linux et Android, et son forfait gratuit synchronise trois appareils. Choisissez Memos pour conserver de courtes notes sur votre propre serveur."
+      "h": "31aa97cbff50",
+      "t": "**Essayez AFFiNE si vous avez besoin de retrouver les mêmes notes sur plusieurs appareils.** Son offre gratuite synchronise trois appareils, tandis que Memos convient aux notes rapides sur votre propre serveur."
     },
     "cmp:apple-notes:qa[3][2]": {
       "h": "1b553d8db552",
@@ -497,8 +501,8 @@
       "t": "Ai-je besoin d’un serveur pour Memos ?"
     },
     "cmp:apple-notes:qa[4][1]": {
-      "h": "38ba113a8575",
-      "t": "Il vous faut un ordinateur pour l’exécuter. Le vôtre suffit si vous l’utilisez uniquement dessus. La version Agent-Native garde les notes sur un seul Mac, sans serveur à gérer. Son bouton d’exportation peut ne pas fonctionner dans cette version ; vérifiez donc que le fichier a bien été créé."
+      "h": "5a518045df26",
+      "t": "**Vous pouvez exécuter Memos sur votre propre ordinateur.** La version installée avec Get fonctionne sur un seul Mac, sans serveur à gérer.\n\nVérifiez le dossier Downloads après l’exportation, car le fichier ZIP peut ne pas s’y trouver."
     },
     "cmp:apple-notes:qa[4][2]": {
       "h": "4432453aa03f",

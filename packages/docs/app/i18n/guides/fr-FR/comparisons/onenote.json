@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "a2bbc68cb711",
-      "t": "**L’application de bureau de NoteCraft conserve les blocs-notes et les sections familiers de OneNote, mais les traits de stylet se sont décalés lorsque nous avons déplacé des pages.** Gardez OneNote si un soulignement doit rester sous les bons mots, ou essayez AFFiNE pour découvrir un nouveau tableau blanc."
+      "h": "48373d21c35f",
+      "t": "**NoteCraft convient aux personnes qui veulent retrouver les blocs-notes et les sections de OneNote dans des dossiers qu’elles peuvent sauvegarder.** Essayez AFFiNE pour démarrer un nouveau projet mêlant croquis et texte, ou gardez OneNote si vous partagez des blocs-notes ou si vous comptez sur la précision du stylet."
     },
     "alt:onenote:overview": {
-      "h": "4662bf76c11d",
-      "t": "L'application de bureau propre à NoteCraft place un bloc-notes façon OneNote sur des dossiers ordinaires, vos pages restent donc lisibles sans lui. Les marques au crayon peuvent se décaler pendant le déplacement, et nous n'avons trouvé aucun retour vers un bloc-notes OneNote modifiable. AFFiNE est plutôt un nouveau départ qu'un déplacement : écriture et tableau blanc sur une même page, sans structure de bloc-notes à transporter. Dans les deux cas, les originaux restent dans OneNote tant qu'une page déplacée n'a pas été vérifiée."
+      "h": "a3b47bcdb58d",
+      "t": "L’application de bureau de NoteCraft reprend l’organisation de OneNote dans des dossiers ordinaires, afin que vos pages restent lisibles même sans l’application. **Les tracés au stylet peuvent se décaler lors du transfert**, et nous n’avons trouvé aucun moyen de récupérer un bloc-notes OneNote modifiable. AFFiNE permet de repartir de zéro plutôt que de transférer vos notes : écriture et tableau blanc sur une même page, sans structure de bloc-notes à reprendre. Dans les deux cas, gardez les originaux dans OneNote jusqu’à ce que vous ayez vérifié les pages transférées."
     },
     "alt:onenote:orig.intro": {
-      "h": "ca1b2dfc97a9",
-      "t": "Microsoft OneNote organise les notes en bloc-notes, sections et pages. L'application web est gratuite avec un compte Microsoft."
+      "h": "35c1ce8d838d",
+      "t": "Microsoft OneNote organise les notes en blocs-notes, sections et pages. **L’application web est gratuite avec un compte Microsoft.**"
     },
     "alt:onenote:orig.slides[0].alt": {
       "h": "5a8ee2771aa1",
@@ -109,8 +109,8 @@
       "t": "La page d'aide de Microsoft"
     },
     "alt:onenote:app:notecraft.intro": {
-      "h": "d91b0797e2c8",
-      "t": "L'application de bureau propre à NoteCraft place une mise en page OneNote familière sur des dossiers ordinaires de votre ordinateur."
+      "h": "0462cdbb9f33",
+      "t": "L’application de bureau de NoteCraft reprend l’organisation familière de OneNote dans **des dossiers ordinaires sur votre ordinateur**."
     },
     "alt:onenote:app:notecraft.slides[0].alt": {
       "h": "1abf500756b4",
@@ -145,28 +145,28 @@
       "t": "NoteCraft avec cinq résultats de recherche pour « mountain » à côté d’une page"
     },
     "alt:onenote:app:notecraft.rev.intro": {
-      "h": "7345cb0b8e8c",
-      "t": "**Dans Agent-Native Desktop, NoteCraft garde vos notes sur votre Mac entre les démarrages.** Elles restent dans l'application, pas dans des fichiers que vous pouvez ouvrir."
+      "h": "9bb5dd17011b",
+      "t": "Le choix de l’application compte si vous voulez une sauvegarde. L’application de bureau de NoteCraft stocke des fichiers ordinaires, tandis que la version installée via Get conserve les notes dans l’application entre les redémarrages."
     },
     "alt:onenote:app:notecraft.rev.good[0]": {
-      "h": "4f06c2101bcd",
-      "t": "**Vous pouvez importer d'anciens bloc-notes.** L'outil Mac de NoteCraft a converti les cinq bloc-notes OneNote que nous avons essayés. Il a signalé des images ou fichiers manquants dans deux d'entre eux, alors vérifiez les pages dont vous dépendez."
+      "h": "02357a7fec57",
+      "t": "**Vous pouvez importer d’anciens blocs-notes.** NoteCraft a converti tous les nôtres, mais a signalé que des images ou des fichiers pouvaient manquer. Vérifiez donc les pages importantes en les comparant aux originaux."
     },
     "alt:onenote:app:notecraft.rev.good[1]": {
       "h": "099423544e3c",
       "t": "**Vous pouvez lire vos notes sans NoteCraft.** L'application de bureau propre à NoteCraft enregistre chaque page dans un dossier avec son texte et ses images."
     },
     "alt:onenote:app:notecraft.rev.good[2]": {
-      "h": "5c56d8eeb24d",
-      "t": "**Vous choisissez où garder chaque bloc-notes.** Dans l'application de bureau propre à NoteCraft, vous pouvez garder le dossier sur un ordinateur ou le synchroniser via Dropbox ou iCloud. Vous n'avez pas besoin d'un compte NoteCraft."
+      "h": "9e51053bc3aa",
+      "t": "**Vous choisissez où conserver le dossier.** Gardez-le sur un seul ordinateur ou synchronisez-le avec Dropbox ou iCloud sans compte NoteCraft."
     },
     "alt:onenote:app:notecraft.rev.bad[0]": {
-      "h": "1dd038ae0742",
-      "t": "**L'écriture manuscrite peut arriver au mauvais endroit.** Dans l'application Mac, les soulignements et surlignages se trouvaient environ deux lignes au-dessus de leurs mots sur les deux pages vérifiées dans un bloc-notes importé."
+      "h": "59da8859b498",
+      "t": "**L’écriture manuscrite peut se retrouver au mauvais endroit.** Dans le bloc-notes que nous avons ouvert, les soulignements et les surlignages apparaissaient environ deux lignes au-dessus des mots concernés."
     },
     "alt:onenote:app:notecraft.rev.bad[1]": {
-      "h": "709f94672096",
-      "t": "**Choisissez l'application de bureau propre à NoteCraft si vous avez besoin de vos pages sous forme de fichiers.** Dans Agent-Native Desktop, NoteCraft 0.0.34 s'est bloqué quand nous avons ouvert File et n'a pas exporté de bloc-notes. Le menu File a fonctionné dans la version web 0.0.42."
+      "h": "cd493a547552",
+      "t": "**Ne comptez pas sur l’exportation comme seule sauvegarde.** Dans Agent-Native, le menu File s’est figé et nous n’avons pas pu exporter de bloc-notes."
     },
     "alt:onenote:app:notecraft.rev.bad[2]": {
       "h": "477933db0414",
@@ -213,8 +213,8 @@
       "t": "Tout passe-t-il de OneNote à NoteCraft ?"
     },
     "alt:onenote:app:notecraft.rev.qa[0].a": {
-      "h": "5f86a6c0da22",
-      "t": "Non. L'application de bureau propre à NoteCraft ignore les sections protégées par mot de passe et les dates de pages. Les tags peuvent disparaître dans les sections avec images, fichiers ou écriture manuscrite. Lisez les messages d'importation et comparez les pages dont vous avez besoin avec les originaux."
+      "h": "3c674b8301b6",
+      "t": "**Non.** L’importateur de NoteCraft ignore les sections protégées par mot de passe et les dates d’origine des pages.\n\nLes étiquettes peuvent disparaître des sections contenant des images, des fichiers ou de l’écriture manuscrite. Lisez les messages d’importation et comparez les pages importantes aux originaux."
     },
     "alt:onenote:app:notecraft.rev.qa[0].sources[0]": {
       "h": "6b374f23f2c2",
@@ -249,8 +249,8 @@
       "t": "La documentation de NoteCraft"
     },
     "alt:onenote:app:affine.intro": {
-      "h": "8ef98c433e4b",
-      "t": "AFFiNE est un espace de travail gratuit où une page peut se transformer en tableau blanc et revenir en arrière."
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE est un espace de travail gratuit où **une page peut se transformer en tableau blanc, puis redevenir une page**."
     },
     "alt:onenote:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -313,12 +313,12 @@
       "t": "Visiter AFFiNE"
     },
     "alt:onenote:compat.heading": {
-      "h": "685bf0111fa9",
-      "t": "Pouvez-vous déplacer un bloc-notes OneNote vers NoteCraft ou AFFiNE ?"
+      "h": "c8e384c7b290",
+      "t": "Mes blocs-notes seront-ils transférés ?"
     },
     "alt:onenote:compat.body": {
-      "h": "058e05dd54bb",
-      "t": "**Lisez les messages d'importation de NoteCraft** et comparez les pages dont vous avez besoin avec les originaux."
+      "h": "fb24725d1249",
+      "t": "Lisez les messages d’importation de NoteCraft et **comparez les pages dont vous avez besoin aux originaux**."
     },
     "alt:onenote:compat.evidence": {
       "h": "fcf030439991",
@@ -368,13 +368,17 @@
       "h": "24896010701e",
       "t": "AFFiNE n'a pas de bloc-notes divisés en sections. Essayez-le avec une copie, et attendez-vous à reconstruire l'ordre avec des dossiers, tags et liens."
     },
+    "cmp:onenote:gridIntro": {
+      "h": "a4db40791f55",
+      "t": "NoteCraft peut importer des blocs-notes OneNote, mais **les images et les tracés au stylet peuvent changer lors du transfert**. AFFiNE indique que l’importation depuis OneNote est expérimentale."
+    },
     "cmp:onenote:takeaway": {
-      "h": "7190911432b8",
-      "t": "**Passez à l'application de bureau propre à NoteCraft** si vous voulez vos notes sous forme de fichiers sur votre propre ordinateur, ou si vous avez besoin d'ouvrir d'anciens bloc-notes OneNote. La version Agent-Native garde plutôt vos notes dans l'application. Gardez les originaux tant que vous ne faites pas confiance à la copie.\n\n**Passez à AFFiNE** si vous repartez de zéro et aimez croquer autant qu'écrire.\n\n**Qui devrait rester avec OneNote ?** Restez si vous écrivez à la main ou partagez des bloc-notes avec d'autres personnes. Si vos bloc-notes appartiennent à votre école ou votre employeur, vérifiez si vous pouvez en emporter une copie avant de changer."
+      "h": "45269439bac0",
+      "t": "Choisissez l’application de bureau NoteCraft pour ouvrir d’anciens blocs-notes et stocker les pages sous forme de fichiers. **Gardez les originaux jusqu’à ce que vous ayez confiance dans la copie.**\n\nChoisissez AFFiNE pour un nouveau projet mêlant écriture et croquis. Gardez OneNote pour l’écriture manuscrite ou les blocs-notes partagés.\n\nVérifiez auprès de votre établissement scolaire ou de votre employeur avant de copier un bloc-notes qui leur appartient."
     },
     "cmp:onenote:method": {
-      "h": "2f1a42655fa9",
-      "t": "Nous avons utilisé des guides universitaires et la documentation pour importer des blocs-notes OneNote. Nous n’avons pas pu confirmer qu’il est possible de démarrer la version actuelle sans compte.\n\nNoteCraft obtient un C pour les Fonctionnalités. Dans Agent-Native Desktop, NoteCraft 0.0.34 a affiché une erreur lorsque nous avons essayé d’exporter depuis Send Page. Nous n’avons donc pas pu récupérer de bloc-notes. L’édition que nous proposons ne dispose pas non plus de l’enregistrement audio ni du verrouillage des sections.\n\nHomebrew répertorie une nouvelle version de OneNote pour Mac pour chacun des 12 mois que nous avons vérifiés.\n\nLa note de Développement d’AFFiNE est passée de C à D après que nous avons exclu les versions préliminaires, les mises à jour mobiles et les numéros de version sans notes de mise à jour.\n\nNous avons utilisé NoteCraft 0.0.42 sur un Mac avec nos propres notes. Nous avons également lancé son outil d’importation sur cinq vrais blocs-notes de cours partagés publiquement par des étudiants, et nous en avons ouvert un dans NoteCraft. Comme ces blocs-notes appartiennent à d’autres personnes, nous ne les montrons pas. Pour AFFiNE, nous avons utilisé son code et sa documentation publiés. Nous avons créé nous-mêmes le tableau et la page AFFiNE visibles sur les images, dans la version 0.27.4 sur un Mac. Le 24 décembre 2026, nous avons essayé NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099 sur un Mac. Nous avons quitté l’application, l’avons rouverte, cliqué sur File et tenté d’exporter un bloc-notes. Nous ne nous sommes pas connectés à OneNote. Nous avons exclu du tableau des fonctionnalités le tri des notes en blocs-notes et en sections, car nous n’avons pas pu le vérifier dans OneNote. L’image de OneNote est celle de Microsoft.\n\nChaque avis est le témoignage d’une personne sur sa propre utilisation. Les sources d’avis des utilisateurs de chaque application sont indiquées avec les avis correspondants. Le score compte les avis positifs comme un point et les avis mitigés comme un demi-point. Un score de 100 signifierait donc que tout le monde est satisfait. Une application n’obtient une note qu’après avoir reçu 10 avis à son sujet. Les listes de signalements de bugs ne sont jamais prises en compte, car on s’y rend quand quelque chose ne fonctionne pas.\n\nL’exposition visible sur nos images est un plan d’exemple. Les gravures sont des œuvres authentiques de Katsushika Hokusai, issues de la collection Open Access du Met."
+      "h": "720cbf47a36e",
+      "t": "Le menu File fonctionnait dans la version web 0.0.42 de NoteCraft, mais s’est figé dans la version 0.0.34 d’Agent-Native Desktop.\n\nNous avons consulté des guides universitaires et de la documentation sur l’importation de blocs-notes OneNote. Nous n’avons pas pu confirmer s’il est possible de démarrer la version actuelle sans compte.\n\nNoteCraft obtient un C en Fonctionnalités. Dans Agent-Native Desktop, NoteCraft 0.0.34 a affiché une erreur lorsque nous avons essayé d’exporter depuis Send Page. Nous n’avons donc pas pu récupérer de bloc-notes. La version que nous proposons ne dispose pas non plus de l’enregistrement audio ni du verrouillage des sections.\n\nHomebrew répertorie une nouvelle version de OneNote pour Mac pour chacun des 12 mois que nous avons vérifiés.\n\nLa note de développement d’AFFiNE est passée de C à D après exclusion des aperçus, des mises à jour mobiles et des numéros de version sans notes de publication.\n\nNous avons utilisé NoteCraft 0.0.42 sur un Mac avec nos propres notes. Nous avons aussi lancé son outil d’importation sur cinq vrais blocs-notes de cours que des étudiants avaient partagés publiquement, puis ouvert l’un des cinq dans NoteCraft. Comme ces blocs-notes appartiennent à d’autres personnes, nous ne les montrons pas. Pour AFFiNE, nous avons consulté le code et la documentation publiés. Nous avons créé nous-mêmes le tableau et la page AFFiNE visibles sur les images, avec la version 0.27.4 sur un Mac. Le 24 décembre 2026, nous avons essayé NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099 sur un Mac. Nous avons quitté l’application, l’avons rouverte, cliqué sur File et tenté d’exporter un bloc-notes. Nous ne nous sommes pas connectés à OneNote. Nous avons exclu du tableau des fonctionnalités le tri des notes en blocs-notes et en sections, car nous n’avons pas pu le vérifier dans OneNote. L’image de OneNote appartient à Microsoft.\n\nChaque avis est le témoignage d’une personne sur son propre usage. Les sources d’avis des utilisateurs de chaque application sont indiquées avec ses avis. Le score compte les avis positifs comme un point et les avis partagés comme un demi-point ; 100 signifierait que tout le monde est satisfait. Une application n’obtient une note qu’à partir de 10 avis la concernant. Les listes de signalements de bugs ne sont jamais prises en compte, car on les consulte quand quelque chose ne fonctionne pas.\n\nL’exposition visible sur nos images est un exemple de plan. Les estampes sont des œuvres authentiques de Katsushika Hokusai, issues de la collection Open Access du Met."
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -417,8 +421,8 @@
       "t": "Sur Mac, l'outil d'importation de NoteCraft a converti les cinq bloc-notes que nous lui avons donnés mais a signalé des images ou fichiers manquants dans deux d'entre eux. Les marques au crayon se trouvaient environ deux lignes trop haut sur les deux pages vérifiées. AFFiNE liste l'import OneNote comme expérimental dans son application de bureau. Nous ne l'avons pas essayé."
     },
     "cmp:onenote:row:take-out.note": {
-      "h": "a7c703ab2e9c",
-      "t": "L'export web de OneNote ne fonctionne que pour les bloc-notes dans un OneDrive personnel. Dans l'application de bureau propre à NoteCraft, chaque page a son propre dossier de fichiers. Dans Agent-Native Desktop, NoteCraft 0.0.34 s'est bloqué quand nous avons ouvert File et a donné une erreur quand nous avons essayé d'exporter depuis Send Page. Le menu File a fonctionné dans la version web 0.0.42. AFFiNE enregistre les pages uniques comme des fichiers ordinaires, et son application de bureau peut sauvegarder un espace de travail entier."
+      "h": "d4d77260f6c5",
+      "t": "L’exportation web de OneNote nécessite un compte OneDrive personnel. L’application de bureau de NoteCraft stocke les pages dans des dossiers, mais Send Page a échoué dans Agent-Native. AFFiNE enregistre les pages individuellement et permet de sauvegarder tout un espace de travail sur ordinateur."
     },
     "cmp:onenote:row:phone.note": {
       "h": "7ebf18a1cf14",
@@ -553,8 +557,8 @@
       "t": "NoteCraft est-il sûr pour des notes importantes ?"
     },
     "cmp:onenote:qa[4][1]": {
-      "h": "694843215643",
-      "t": "Gardez une sauvegarde, car c'est un logiciel précoce et ses créateurs le disent. C'est plus facile dans l'application de bureau propre à NoteCraft, qui stocke vos notes comme des fichiers ordinaires que vous pouvez copier. La version Agent-Native les garde dans l'application, et nous n'avons pas pu en exporter un bloc-notes."
+      "h": "cf24f21a08c5",
+      "t": "**Gardez une sauvegarde, comme le recommandent les créateurs de NoteCraft.** Leur application de bureau enregistre des fichiers que vous pouvez copier, mais nous n’avons pas pu exporter de bloc-notes depuis Agent-Native."
     },
     "cmp:onenote:qa[4][2]": {
       "h": "6108bf063147",
@@ -577,8 +581,8 @@
       "t": "Pas encore testable"
     },
     "gr:alternatives/onenote:NoteCraft:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "Nous ne l'avons pas chronométré, car nous n'avons pas le même bloc-notes configuré dans chaque application."
+      "h": "4056fd6d012b",
+      "t": "Nous avons collé une note de 90,000 mots dans NoteCraft et AFFiNE sous Linux, mais nous n’avons pas trouvé trois tâches que nous puissions chronométrer équitablement dans les deux applications."
     },
     "gr:alternatives/onenote:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

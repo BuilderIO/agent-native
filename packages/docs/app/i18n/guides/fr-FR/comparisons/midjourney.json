@@ -1,28 +1,28 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "dbf0525fcde2",
-      "t": "Si vous aimez commencer par un prompt dans Midjourney, InvokeAI vous offre un espace familier pour saisir du texte et un canevas pour apporter des corrections. Choisissez ComfyUI si vous souhaitez modifier les étapes et les réutiliser pour l’image suivante."
+      "h": "ed227ea342d3",
+      "t": "**Choisissez InvokeAI pour créer et retoucher des images à partir d’une consigne**, ou ComfyUI pour réutiliser une suite de modifications. Les deux vous permettent de travailler en local si vous fournissez le modèle et une puissance de calcul suffisante."
     },
     "alt:midjourney:overview": {
-      "h": "58f3c9bd17b4",
-      "t": "Dans Midjourney, vous écrivez une phrase et choisissez parmi les résultats. Dans InvokeAI, vous remplissez un panneau et corrigez des parties de l’image sur un canevas. Dans ComfyUI, vous pouvez voir chaque étape, des premiers mots au fichier fini. **InvokeAI est le premier pas plus doux sur votre propre ordinateur. ComfyUI offre plus à changer, et plus à apprendre.**"
+      "h": "477e8489253a",
+      "t": "Midjourney s’occupe de la configuration pour que vous puissiez vous concentrer sur le choix des images. InvokeAI vous propose un formulaire et un canevas pour apporter des corrections, tandis que ComfyUI vous permet de modifier chaque étape, de la consigne au fichier final."
     },
     "alt:midjourney:orig.intro": {
-      "h": "3bd5c87a9259",
-      "t": "Décrivez la scène en une phrase et laissez Midjourney remplir les détails."
+      "h": "41af392b883d",
+      "t": "Décrivez la scène en une phrase et **laissez Midjourney en préciser les détails**."
     },
     "alt:midjourney:orig.unique": {
       "h": "6afff6d8b9e3",
       "t": "Midjourney a un aspect qui lui est propre, et il peut apprendre le vôtre. **Classement d’images pour construire un profil de style** que vous pouvez utiliser avec de nouvelles invites."
     },
     "alt:midjourney:orig.good": {
-      "h": "786498625862",
-      "t": "**Vous pouvez partir d’une idée vague.** Essayez « a blue enamel kettle in soft window light ». Vous n’avez pas à configurer un modèle d’abord."
+      "h": "73a159932902",
+      "t": "**Vous pouvez commencer avec une idée vague.** Décrivez une scène, par exemple une bouilloire en émail bleu dans la lumière douce d’une fenêtre, sans configurer de modèle au préalable."
     },
     "alt:midjourney:orig.bad": {
-      "h": "4693f9fe67bd",
-      "t": "**Obtenir un détail exact peut demander plusieurs essais.** Une image de référence donne à Midjourney de l’inspiration. Nous n’avons pas testé dans quelle mesure il la suit."
+      "h": "39db7a855df7",
+      "t": "**Il faudra peut-être plusieurs essais pour obtenir un détail précis.** Une image de référence inspire Midjourney, mais nous n’avons pas testé à quel point il la suit fidèlement."
     },
     "alt:midjourney:orig.slides[0].alt": {
       "h": "451d1f1fb3a1",
@@ -69,8 +69,8 @@
       "t": "**Vous pouvez corriger une partie d’une image.** Si le château est juste mais que la tour est fausse, effacez seulement la tour dans l’éditeur et réessayez."
     },
     "alt:midjourney:orig.rev.bad[0]": {
-      "h": "d48c1403449c",
-      "t": "**Il n’écoute pas toujours.** Demandez trois chaises rouges près d’une fenêtre et vous pourrez aimer la lumière mais manquer toujours d’une chaise. Un utilisateur a trouvé que d’autres modèles suivaient les détails d’une invite de plus près."
+      "h": "f9b49aefbabd",
+      "t": "**Certains petits détails peuvent manquer.** Un utilisateur a trouvé que d’autres modèles suivaient la consigne de plus près. Vérifiez donc les détails comme le nombre de chaises dans une pièce."
     },
     "alt:midjourney:orig.rev.bad[1]": {
       "h": "a50178e8eed0",
@@ -121,8 +121,8 @@
       "t": "Puis-je utiliser une image comme point de départ dans Midjourney ?"
     },
     "alt:midjourney:orig.rev.qa[0].a": {
-      "h": "f861cd3ff0b1",
-      "t": "Oui. Donnez à Midjourney une image de référence et décrivez ce que vous voulez créer. Il utilise l’image comme inspiration, laissez donc de la place aux détails pour changer."
+      "h": "bfbe7a797332",
+      "t": "Donnez à Midjourney une image de référence et décrivez la scène. Attendez-vous à ce que certains détails changent, car l’image sert d’inspiration."
     },
     "alt:midjourney:orig.rev.qa[0].sources[0]": {
       "h": "24b14ad59a22",
@@ -133,8 +133,8 @@
       "t": "Puis-je agrandir une image Midjourney ?"
     },
     "alt:midjourney:orig.rev.qa[1].a": {
-      "h": "c9ecec789934",
-      "t": "Oui. Midjourney offre un agrandissement créatif. Comparez les deux versions avant d’en envoyer une à l’impression."
+      "h": "6302d5371120",
+      "t": "Oui, Midjourney propose un agrandissement créatif. Comparez les deux versions avant d’en envoyer une à l’impression."
     },
     "alt:midjourney:orig.rev.qa[1].sources[0]": {
       "h": "8fa3a904b3a6",
@@ -153,20 +153,20 @@
       "t": "La personnalisation Midjourney"
     },
     "alt:midjourney:app:invokeai.intro": {
-      "h": "fbbd5a1999e2",
-      "t": "Un créateur d’images gratuit et open source qui tourne sur votre propre ordinateur, avec un formulaire pour créer des images et un canevas pour les corriger."
+      "h": "bd1d61fd1e57",
+      "t": "InvokeAI vous propose une zone de consigne pour créer des images et **un canevas pour modifier uniquement les parties de votre choix**. L’application est gratuite et open source."
     },
     "alt:midjourney:app:invokeai.unique": {
       "h": "8f4e2ea14af3",
       "t": "Chaque image conserve ses propres paramètres dans le fichier. **Recall all ramène son modèle, ses mots et son numéro de départ**, prêts à changer une chose."
     },
     "alt:midjourney:app:invokeai.good": {
-      "h": "4a3f2420387d",
-      "t": "**Vous partez d’un formulaire, pas d’un schéma de câblage.** Choisissez un modèle, écrivez l’invite et définissez la taille, puis appuyez sur Invoke. Son Model Manager installe un modèle de démarrage pour vous."
+      "h": "c74240f7226c",
+      "t": "**Commencez avec un formulaire.** Choisissez un modèle, décrivez l’image et définissez sa taille."
     },
     "alt:midjourney:app:invokeai.bad": {
-      "h": "770284a1be72",
-      "t": "**Il y a toujours un modèle à télécharger d’abord.** Tant qu’un modèle capable de générer n’est pas installé, InvokeAI ne peut pas créer d’image pour vous. Un pack de démarrage s’installe en un clic, mais les grands modèles prennent du temps."
+      "h": "e050d8d0bdb5",
+      "t": "**Téléchargez un modèle avant de créer votre première image.** Model Manager propose un pack de démarrage en un clic, mais le téléchargement de fichiers volumineux prend du temps."
     },
     "alt:midjourney:app:invokeai.slides[0].alt": {
       "h": "c539f7d61682",
@@ -193,16 +193,16 @@
       "t": "**Le travail client peut rester sur votre ordinateur.** Avec un modèle local, invites et images restent sur votre machine, et Internet n’est nécessaire que pour télécharger le modèle."
     },
     "alt:midjourney:app:invokeai.rev.bad[0]": {
-      "h": "ee6974a06496",
-      "t": "**Attendez-vous à une connexion sur votre propre ordinateur.** La version 7 demande par défaut un compte administrateur local. Le compte reste sur votre propre serveur, et l’email peut rester vide."
+      "h": "5651daab4d50",
+      "t": "**Prévoyez une connexion locale par défaut.** Le compte administrateur reste sur votre serveur et ne nécessite pas d’adresse e-mail."
     },
     "alt:midjourney:app:invokeai.rev.bad[1]": {
-      "h": "f2751741175b",
-      "t": "**Votre ordinateur donne le rythme.** Tous les Mac Apple silicon fonctionnent, avec 16 GB de mémoire ou plus recommandés, et les modèles plus grands en exigent davantage. Ses créateurs appellent sa nouvelle fonction vidéo un prototype."
+      "h": "d33ed586909c",
+      "t": "**Prévoyez suffisamment de mémoire.** Les créateurs recommandent au moins 16 GB sur les Mac avec puce Apple, et davantage pour les modèles plus volumineux. Ils présentent la prise en charge de la vidéo comme un prototype."
     },
     "alt:midjourney:app:invokeai.rev.bad[2]": {
-      "h": "05c9ede24ef4",
-      "t": "**Un fichier de style est à vous d’ajouter.** Midjourney peut construire un aspect à partir d’images que vous classez. Dans InvokeAI, choisissez un fichier de style (un concept ou LoRA) conçu pour votre famille de modèles."
+      "h": "de69aaaef6c8",
+      "t": "**Choisissez un fichier de style adapté à votre famille de modèles.** Au lieu de classer des images comme dans Midjourney, ajoutez un concept ou un LoRA compatible."
     },
     "alt:midjourney:app:invokeai.rev.qa[0].q": {
       "h": "534072b0dfb5",
@@ -221,8 +221,8 @@
       "t": "Ai-je besoin d’un compte pour InvokeAI ?"
     },
     "alt:midjourney:app:invokeai.rev.qa[1].a": {
-      "h": "24ae34fd8b4e",
-      "t": "La version 7 vous demande de créer un compte administrateur local la première fois que vous l’ouvrez, puis de vous connecter avec un nom d’utilisateur ou un email et un mot de passe. Le compte vit sur votre propre serveur, pas chez un fournisseur, et l’email peut rester vide. Ses créateurs décrivent aussi un mode mono-utilisateur auquel vous pouvez revenir."
+      "h": "d2c60516b79a",
+      "t": "InvokeAI 7 vous demande généralement de créer un compte administrateur local, puis de vous connecter avec un nom d’utilisateur ou une adresse e-mail et un mot de passe. L’adresse e-mail est facultative, et ses créateurs expliquent comment revenir au mode mono-utilisateur."
     },
     "alt:midjourney:app:invokeai.rev.qa[1].sources[0]": {
       "h": "0f18c0398604",
@@ -237,8 +237,8 @@
       "t": "Où vont les paramètres d’une image lorsque je l’enregistre ?"
     },
     "alt:midjourney:app:invokeai.rev.qa[2].a": {
-      "h": "39fd55de72b1",
-      "t": "Ils voyagent dans le fichier. Chaque image InvokeAI stocke les paramètres utilisés pour la créer dans le fichier lui-même, les mots et paramètres viennent donc avec elle lorsque vous la téléchargez, et Recall all peut les ramener."
+      "h": "f293c5addc07",
+      "t": "Le fichier inclut votre consigne et vos paramètres lorsque vous le téléchargez. Recall all peut les restaurer. Vérifiez donc ce que vous partagez avant d’envoyer l’image."
     },
     "alt:midjourney:app:invokeai.rev.qa[2].sources[0]": {
       "h": "09af763e1320",
@@ -249,16 +249,16 @@
       "t": "InvokeAI peut-il agrandir une image ?"
     },
     "alt:midjourney:app:invokeai.rev.qa[3].a": {
-      "h": "d9cfc3f25262",
-      "t": "Oui. Son panneau Upscale agrandit d’abord une image avec un modèle d’agrandissement. En mode Refine, un modèle principal exécute ensuite un court passage sur le résultat pour ajouter des détails adaptés à votre invite."
+      "h": "13dca87b927d",
+      "t": "Oui, Upscale agrandit l’image à l’aide d’un modèle dédié. Refine peut ensuite ajouter des détails à partir de votre consigne."
     },
     "alt:midjourney:app:invokeai.rev.qa[3].sources[0]": {
       "h": "531a54b5c923",
       "t": "L’agrandissement InvokeAI"
     },
     "alt:midjourney:app:comfyui.intro": {
-      "h": "e8a0b266ce3f",
-      "t": "Une application gratuite et open source qui vous laisse choisir le modèle et connecter les étapes qui transforment vos mots en une image."
+      "h": "f0c521134f21",
+      "t": "Une application gratuite et open source qui vous permet de **choisir le modèle et de relier les étapes** qui transforment vos mots en image."
     },
     "alt:midjourney:app:comfyui.unique": {
       "h": "eacf9a8987e9",
@@ -281,8 +281,8 @@
       "t": "Aucun modèle IA utilisé."
     },
     "alt:midjourney:app:comfyui.rev.intro": {
-      "h": "247b10e45026",
-      "t": "ComfyUI ressemble à un schéma de câblage. **Suivez les lignes pour voir comment l’image se compose.**"
+      "h": "112e6ca4990d",
+      "t": "**Suivez les lignes pour voir comment l’image se construit.** Vous pouvez modifier une étape et conserver les autres pour l’image suivante."
     },
     "alt:midjourney:app:comfyui.rev.good[0]": {
       "h": "637570c354d0",
@@ -297,16 +297,16 @@
       "t": "**Le travail client peut rester sur votre ordinateur.** Une fois le modèle et les fichiers nécessaires obtenus, vous pouvez travailler hors ligne."
     },
     "alt:midjourney:app:comfyui.rev.bad[0]": {
-      "h": "b340e0b2891f",
-      "t": "**Le premier canevas peut dérouter.** Commencez par un modèle. Il liste les fichiers de modèle dont vous aurez besoin pour créer l’image."
+      "h": "cb635134fd0b",
+      "t": "**Commencez avec un modèle.** Il montre comment les étapes sont reliées et répertorie les fichiers de modèle nécessaires."
     },
     "alt:midjourney:app:comfyui.rev.bad[1]": {
       "h": "80ccb1b1fcf8",
       "t": "**Votre ordinateur donne le rythme.** Avant de promettre à un client un jeu entier d’illustrations, essayez d’en créer une à la taille que vous livrerez."
     },
     "alt:midjourney:app:comfyui.rev.bad[2]": {
-      "h": "f3ae03b1a29e",
-      "t": "**Une mise à jour peut interrompre un travail.** Un utilisateur Windows a signalé des problèmes avec les mises à jour ComfyUI. Si un délai est proche, terminez d’abord le travail."
+      "h": "6fe1151f337f",
+      "t": "**Attendez la fin d’une échéance pour faire les mises à jour.** Un utilisateur Windows a signalé des problèmes lors de la mise à jour de ComfyUI."
     },
     "alt:midjourney:app:comfyui.rev.q[0].text": {
       "h": "f872d1a0c12f",
@@ -353,8 +353,8 @@
       "t": "Ai-je besoin d’une carte graphique NVIDIA pour ComfyUI ?"
     },
     "alt:midjourney:app:comfyui.rev.qa[0].a": {
-      "h": "e06e7b38147e",
-      "t": "Non. ComfyUI prend aussi en charge certaines cartes AMD et Intel. Sur un Mac, ComfyUI Desktop a besoin d’une puce Apple et d’au moins 8 GB de mémoire. ComfyUI recommande 16 GB. Les modèles plus grands peuvent en exiger davantage."
+      "h": "f1d39eb9dcfb",
+      "t": "Certaines cartes AMD et Intel fonctionnent aussi. Sur Mac, ComfyUI Desktop nécessite une puce Apple et au moins 8 GB de mémoire. 16 GB sont recommandés, et il en faut davantage pour les modèles plus volumineux."
     },
     "alt:midjourney:app:comfyui.rev.qa[0].sources[0]": {
       "h": "663b077264fe",
@@ -369,8 +369,8 @@
       "t": "Puis-je copier la recette ComfyUI de quelqu’un d’autre ?"
     },
     "alt:midjourney:app:comfyui.rev.qa[1].a": {
-      "h": "6a2d24a10cf8",
-      "t": "Oui, si la recette est toujours dans le PNG. Déposez-la sur le canevas pour ouvrir les étapes. Si rien n’apparaît, demandez le fichier de flux de travail. Vous aurez aussi besoin des modèles et extensions qu’il utilise."
+      "h": "c7cc7f5d54ff",
+      "t": "Déposez le PNG sur le canevas pour récupérer le flux de travail qui y est enregistré. Si rien ne s’affiche, demandez le fichier du flux de travail et vérifiez que vous avez aussi les modèles et modules complémentaires nécessaires."
     },
     "alt:midjourney:app:comfyui.rev.qa[1].sources[0]": {
       "h": "27200461804a",
@@ -381,8 +381,8 @@
       "t": "ComfyUI peut-il créer des vidéos ?"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].a": {
-      "h": "5f8372512b7e",
-      "t": "Oui, avec un modèle vidéo. Prévoyez largement du temps et de la mémoire. Une personne a utilisé presque toute la mémoire de l’ordinateur pour transformer une photo en clip. Une autre a passé plus d’une heure à créer neuf secondes de vidéo sur un MacBook Pro."
+      "h": "d01d0ca6be51",
+      "t": "Oui, mais les modèles vidéo demandent du temps et de la mémoire. Un utilisateur a failli manquer de mémoire en animant une photo, et un autre a passé plus d’une heure à créer neuf secondes de vidéo sur un MacBook Pro."
     },
     "alt:midjourney:app:comfyui.rev.qa[2].sources[0]": {
       "h": "e866c9eddf22",
@@ -401,16 +401,16 @@
       "t": "Pouvez-vous emporter vos images Midjourney avec vous ?"
     },
     "alt:midjourney:compat.body": {
-      "h": "7ae96cd7d9f0",
-      "t": "**Gardez l’invite en plus de l’image.** Si vous partagez un fichier InvokeAI ou ComfyUI, le destinataire peut voir les paramètres stockés dedans."
+      "h": "7ab6437e5dac",
+      "t": "Conservez la consigne avec l’image. Si vous partagez un fichier InvokeAI ou ComfyUI, la personne qui le reçoit peut voir les paramètres qui y sont enregistrés."
     },
     "alt:midjourney:compat.evidence": {
       "h": "b1764008c2b5",
       "t": "Comment ComfyUI enregistre un flux de travail"
     },
     "alt:midjourney:compat.table.takeaway": {
-      "h": "1726a0684daa",
-      "t": "Emportez l’invite et les paramètres avec l’image, et attendez-vous à reconstruire les étapes dans le nouvel outil."
+      "h": "4f7f48ff1986",
+      "t": "**Joignez la consigne et les paramètres à l’image**, et prévoyez de recréer les étapes dans le nouvel outil."
     },
     "alt:midjourney:compat.table.caption": {
       "h": "05ce46b4f201",
@@ -469,8 +469,8 @@
       "t": "Image ComfyUI : aucun modèle IA utilisé."
     },
     "cmp:midjourney:gridIntro": {
-      "h": "eae133d872bf",
-      "t": "Les trois créent des images à partir de mots et en modifient des parties. Midjourney n’exige aucune configuration locale. InvokeAI offre un départ plus doux sur votre propre ordinateur, tandis que ComfyUI vous permet de réutiliser les mêmes étapes pour une autre image."
+      "h": "faa2ab46c2c2",
+      "t": "Les trois applications créent des images à partir de mots et permettent d’en modifier certaines parties. **Midjourney ne nécessite aucune configuration locale.** InvokeAI offre une prise en main plus simple sur votre ordinateur, tandis que ComfyUI vous permet de réutiliser les mêmes étapes pour une autre image."
     },
     "cmp:midjourney:takeaway": {
       "h": "024b98fdac9f",
@@ -601,12 +601,12 @@
       "t": "Hacker News, 2025"
     },
     "cmp:midjourney:trial.summary": {
-      "h": "fd81fc7d1269",
-      "t": "InvokeAI a créé la première image en 95 secondes, environ 13 secondes devant ComfyUI avec le même modèle. Sur ce Mac, chaque image a toujours pris au moins une minute dans les deux. Quatre autres ont pris environ 6½ minutes dans InvokeAI et 6¾ dans ComfyUI. Les deux ont pris environ une minute pour changer une image existante. Les notes comparent uniquement ces deux applications sur le même Mac. Nous avons envoyé des demandes directement à chaque application, nous n’avons donc pas mesuré la rapidité de réponse des contrôles."
+      "h": "76e28c65c12a",
+      "t": "**Prévoyez au moins une minute par image dans chaque application sur un Mac comme le nôtre.** InvokeAI a produit la première image environ 13 secondes plus vite que ComfyUI, mais la modification d’une image existante a pris à peu près le même temps dans les deux applications.\n\nNous avons chronométré la génération et la modification d’images, pas la réactivité des commandes. La comparaison exclut Midjourney et la copie modifiée de ComfyUI installée par Get."
     },
     "cmp:midjourney:trial.method": {
-      "h": "dfe0ff945f08",
-      "t": "Nous avons chronométré InvokeAI 7.0.1 et ComfyUI le 25 déc. 2026, sur le même Mac mini (M4, 10 cores, 16 GB de mémoire, macOS 26.6.2). Nous avons chronométré ComfyUI à partir du code public propre de son créateur du 16 déc. 2026, qui se dit version 0.49.0, et non la copie modifiée que notre bouton Get installe. Les deux ont utilisé le même fichier de modèle (Juggernaut XL v9), la même invite, une taille de 1024 x 1024 et 20 étapes pour chaque nouvelle image. Changer une image a pris 12 étapes dans les deux. Chaque application a fait chaque tâche trois fois, à tour de rôle, et le temps médian compte. Aucune tâche n’a varié de plus de 2% entre les séries. Chaque application obtient un dixième de seconde par tâche sans déduction. La première image va de la demande jusqu’à ce que l’image finie soit sur le disque, chargement du modèle inclus. L’ouverture de l’application n’est pas chronométrée. Quatre images supplémentaires signifie quatre nouvelles images d’affilée, jusqu’à ce que le dernier fichier soit complet. Changer une image signifie une nouvelle version d’une image donnée, jusqu’à ce que le fichier soit complet. Changer une image a utilisé la même image d’entrée dans les deux. Les images des deux applications ne sont pas identiques, bien que les paramètres le soient. Nous n’avons pas noté leur aspect. InvokeAI dessine toujours de petits aperçus pendant qu’il travaille, nous avons donc activé le même type d’aperçu dans ComfyUI. Avant chaque départ, nous avons lu tout le fichier du modèle une fois, aucune application n’a donc gagné parce que l’autre l’avait utilisé. Chaque image a reçu une nouvelle graine, aucune application n’a donc pu réutiliser une image antérieure. L’invite était la même, et nous avons laissé la propre façon de chaque application de réutiliser les étapes antérieures activée. Le journal de ComfyUI montre qu’il a réutilisé l’invite déjà lue. Les enregistrements d’InvokeAI ne disent pas s’il l’a fait. La fenêtre d’InvokeAI était ouverte pendant le test, alors que ComfyUI tournait sans fenêtre. Nous n’avons pas mesuré l’importance de cet écart. Tout le reste est resté au réglage par défaut propre à chaque application. InvokeAI a tourné en mode mono-utilisateur, sans compte."
+      "h": "2945080445e4",
+      "t": "Nous avons chronométré InvokeAI 7.0.1 et ComfyUI le Dec 25, 2026, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2). Pour ComfyUI, nous avons utilisé le code public d’origine des créateurs, daté du Dec 16, 2026, qui se présente comme la version 0.49.0, et non la copie modifiée installée par notre bouton Get. Les deux applications ont utilisé le même fichier de modèle (Juggernaut XL v9), la même consigne, une taille de 1024 x 1024 et 20 étapes pour chaque nouvelle image. La modification d’une image comportait 12 étapes dans les deux applications. Nous avons envoyé les demandes directement à chaque application. InvokeAI a pris 95 secondes pour la première image, puis environ 6½ minutes pour en produire quatre autres, contre 6¾ minutes avec ComfyUI. La modification d’une image a pris environ une minute dans chaque application. Chaque application a effectué chaque tâche trois fois, à tour de rôle, et nous avons retenu le temps médian. Aucune tâche n’a varié de plus de 2% entre les essais. Chaque application reçoit un dixième de seconde par tâche, sans déduction. Pour la première image, le chronométrage commence à l’envoi de la demande et s’arrête quand l’image terminée est enregistrée sur le disque. Le chargement du modèle est inclus. L’ouverture de l’application n’est pas chronométrée. La production de quatre images supplémentaires correspond à quatre nouvelles images créées à la suite, jusqu’à ce que le dernier fichier soit terminé. La modification d’une image correspond à la création d’une nouvelle version d’une image donnée, jusqu’à ce que le fichier soit terminé. Pour cette tâche, les deux applications ont utilisé la même image source. Les images produites par les deux applications ne sont pas identiques, même si les paramètres sont les mêmes. Nous n’avons pas évalué leur qualité. InvokeAI affiche toujours de petits aperçus pendant le traitement ; nous avons donc activé le même type d’aperçu dans ComfyUI. Avant chaque démarrage, nous avons lu une fois l’intégralité du fichier de modèle pour éviter qu’une application ne profite du fait que l’autre l’avait déjà utilisé. Chaque image a reçu une nouvelle valeur de seed pour éviter qu’une application ne réutilise une image précédente. La consigne était la même, et nous avons laissé activée la méthode propre à chaque application pour réutiliser les étapes précédentes. Le journal de ComfyUI indique qu’il a réutilisé la consigne déjà lue. Les journaux d’InvokeAI ne précisent pas s’il l’a fait. La fenêtre d’InvokeAI était ouverte pendant le test, tandis que ComfyUI fonctionnait sans fenêtre. Nous n’avons pas mesuré l’incidence de cette différence. Tous les autres paramètres sont restés à leur valeur par défaut dans chaque application. InvokeAI fonctionnait en mode mono-utilisateur, sans compte."
     },
     "cmp:midjourney:trial.gn[Midjourney]": {
       "h": "a05270e27e46",

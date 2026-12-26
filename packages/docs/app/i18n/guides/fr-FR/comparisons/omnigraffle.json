@@ -133,8 +133,8 @@
       "t": "La politique de remboursement d’Omni"
     },
     "alt:omnigraffle:app:excalidraw.intro": {
-      "h": "2357ee7508d0",
-      "t": "Excalidraw est un tableau blanc gratuit dans le navigateur pour dessiner avec des collègues sur n’importe quel ordinateur."
+      "h": "24ce551b48f8",
+      "t": "Excalidraw est un tableau blanc gratuit pour faire des croquis avec vos collègues. Ils peuvent participer depuis un navigateur sans créer de compte."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -149,8 +149,8 @@
       "t": "Excalidraw troque la précision et les finitions d’OmniGraffle contre une collaboration multiplateforme immédiate, sans inscription."
     },
     "alt:omnigraffle:app:excalidraw.rev.good[0]": {
-      "h": "c30bacc2c923",
-      "t": "**N’importe qui peut participer immédiatement depuis n’importe quel ordinateur.** Aucun compte n’est nécessaire, et Excalidraw indique que la collaboration en direct chiffrée de bout en bout est incluse dans son offre gratuite."
+      "h": "dc3c6aa5a355",
+      "t": "**Les invités peuvent dessiner sans compte.** Excalidraw propose la collaboration en direct chiffrée de bout en bout dans son offre gratuite."
     },
     "alt:omnigraffle:app:excalidraw.rev.good[1]": {
       "h": "0911424c1b82",
@@ -249,8 +249,8 @@
       "t": "Les offres d’Excalidraw"
     },
     "alt:omnigraffle:app:graphviz.intro": {
-      "h": "804e1d890f43",
-      "t": "Graphviz Online est une page gratuite qui transforme une liste de connexions en un schéma terminé."
+      "h": "4f5e425064a2",
+      "t": "Graphviz Online organise gratuitement un réseau à partir d’une liste de liens. Il convient aux diagrammes que vous pouvez décrire avec du texte, surtout si vous avez déjà un tableur."
     },
     "alt:omnigraffle:app:graphviz.slides[0].alt": {
       "h": "a8b942d410af",
@@ -361,8 +361,8 @@
       "t": "Le code de Graphviz Online"
     },
     "alt:omnigraffle:compat.heading": {
-      "h": "966c30f38cec",
-      "t": "Peut-on continuer à modifier un dessin OmniGraffle après avoir changé d’outil ?"
+      "h": "2a0b731a4110",
+      "t": "Puis-je continuer à modifier mes dessins OmniGraffle ?"
     },
     "alt:omnigraffle:compat.body": {
       "h": "7f179ab1bd27",
@@ -416,9 +416,13 @@
       "h": "6de4e544c153",
       "t": "Vous ne pouvez pas faire glisser les boîtes dans Graphviz Online. Modifiez le texte DOT ou essayez une autre mise en page. OmniGraffle indique une prise en charge partielle de DOT, mais le seul fichier que nous avons essayé sans compte ne s’est pas ouvert."
     },
+    "cmp:omnigraffle:gridIntro": {
+      "h": "4c1aca148f1b",
+      "t": "**Gardez OmniGraffle pour les dessins à l’échelle.** Excalidraw vous permet de réorganiser un croquis à la main. Graphviz Online organise la mise en page pour vous."
+    },
     "cmp:omnigraffle:takeaway": {
-      "h": "af79a52f9c79",
-      "t": "**Passez à Excalidraw** si vous utilisez OmniGraffle pour créer rapidement des organigrammes et des maquettes sommaires, ou si vos collègues n’ont pas tous un Mac.\n\n**Passez à Graphviz Online** si vous cartographiez surtout des connexions, comme des systèmes, des itinéraires ou des arbres généalogiques, et que taper du texte ne vous dérange pas.\n\n**Restez sur OmniGraffle** si vous dessinez à l’échelle ou si vous tenez à maîtriser la jonction de chaque ligne. Aucun outil présenté ici ne l’égale sur ce point."
+      "h": "a6ef466e60ae",
+      "t": "Passez à Excalidraw si vous utilisez OmniGraffle pour créer rapidement des organigrammes et des maquettes filaires approximatives, ou si tous vos collègues n’utilisent pas un Mac.\n\nPassez à Graphviz Online si vous cartographiez surtout des liens, par exemple entre des systèmes, des itinéraires ou des membres d’une famille, et que taper du texte ne vous dérange pas.\n\n**Gardez OmniGraffle si vous dessinez à l’échelle** ou si vous tenez à la façon dont chaque ligne rejoint les autres. Rien sur cette page ne lui arrive à la cheville pour cela."
     },
     "cmp:omnigraffle:method": {
       "h": "d7df39fd7b30",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "c7f0df7fbc61",
-      "t": "Manus affirme pouvoir poursuivre une recherche dans le cloud pendant que votre ordinateur portable est fermé. **Hermes Agent** et **OpenClaw** fonctionnent sur l’ordinateur de votre choix : c’est vous qui décidez lequel reste allumé."
+      "h": "82fd755ea604",
+      "t": "Manus indique pouvoir poursuivre un travail de recherche dans le cloud même lorsque votre ordinateur portable est fermé. Hermes Agent et OpenClaw s’exécutent sur l’ordinateur de votre choix, donc **vous décidez quel ordinateur reste allumé**."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
@@ -189,8 +189,8 @@
       "t": "Conversation OpenClaw avec un tableau comparant le coût de Victoria et de Vancouver, puis une alerte indiquant que les tarifs ont baissé"
     },
     "alt:manus:app:openclaw.rev.intro": {
-      "h": "40a72f25bd17",
-      "t": "**OpenClaw peut gérer à peu de frais de petites tâches récurrentes si vous êtes prêt à mettre les mains dans le cambouis, mais l’édition Agent-Native ne comprend pas les applications de messagerie et les programmations décrites ci-dessous.**"
+      "h": "c7896c14db36",
+      "t": "OpenClaw peut gérer à moindre coût de petites tâches récurrentes si vous aimez mettre les mains dans le cambouis, mais **la version installée par Get ne comprend pas ses applications de chat ni ses tâches planifiées**."
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -213,8 +213,8 @@
       "t": "**Vérifiez ses autorisations avant de commencer.** Le guide d’OpenClaw indique que même l’option “Ask me” lui permet de modifier des fichiers dans son dossier de travail."
     },
     "alt:manus:app:openclaw.rev.bad[2]": {
-      "h": "5b729f52d06d",
-      "t": "**Les grosses tâches peuvent mal tourner.** Une personne qui a abandonné explique qu’OpenClaw avait du mal avec le travail concret et demandait trop de réglages. Une autre dit qu’il s’est embrouillé au sujet de ses propres tâches programmées."
+      "h": "95b76e63fe87",
+      "t": "**Les gros travaux peuvent mal tourner.** Une personne qui a abandonné dit qu’il avait du mal avec le travail réel et demandait trop de réglages ; une autre dit qu’il s’embrouillait au sujet de ses propres tâches planifiées."
     },
     "alt:manus:app:openclaw.rev.q[0].text": {
       "h": "925ec93ae9ad",
@@ -245,8 +245,8 @@
       "t": "Pouvez-vous suivre les coûts d’OpenClaw ?"
     },
     "alt:manus:app:openclaw.rev.qa[0].a": {
-      "h": "e92385ac4e55",
-      "t": "**En gros.** OpenClaw peut afficher une estimation du coût sous chaque réponse lorsqu’il connaît le prix du modèle. C’est une indication, pas votre facture. Si vous vous connectez avec un forfait que vous payez déjà, vous verrez généralement seulement la quantité de texte utilisée, comptée en jetons."
+      "h": "5b1ecd4e51b3",
+      "t": "**À peu près.** Il peut afficher un coût estimé sous chaque réponse lorsqu’il connaît le prix du modèle, mais c’est une indication, pas votre facture ; avec un forfait que vous payez déjà, vous ne verrez généralement que le nombre de tokens utilisés."
     },
     "alt:manus:app:openclaw.rev.qa[0].sources[0]": {
       "h": "b618dc1965b0",
@@ -293,8 +293,8 @@
       "t": "Hermes Agent et l’importation d’autres agents"
     },
     "alt:manus:compat.table.takeaway": {
-      "h": "c5abef2727db",
-      "t": "Gardez vos propres copies et installez les assistants que vous exécutez vous-même sur une machine qui reste allumée."
+      "h": "bad8a2736b48",
+      "t": "Gardez vos propres copies et **installez les assistants que vous exécutez vous-même sur un ordinateur qui reste allumé**."
     },
     "alt:manus:compat.table.caption": {
       "h": "9088ed47d731",
@@ -421,12 +421,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "f2cb758a98ca",
-      "t": "De petites tâches quotidiennes et une mémoire qui leur appartient. Une personne l’utilise pour des listes de tâches et du vocabulaire chinois, et « maintenant, ça me coûte environ 25¢ par semaine ». Une autre le laisse tourner sur un ancien MacBook pour obtenir des résumés hebdomadaires et apprécie de pouvoir « envoyer un message depuis mon téléphone et lui faire faire quelque chose de probablement utile »."
+      "h": "04817b7a3843",
+      "t": "De petites tâches quotidiennes et une mémoire qui leur appartient. Une personne l’utilise pour des listes de tâches et du vocabulaire chinois, et « maintenant, ça me coûte environ 25¢ par semaine ».\n\nUne autre le laisse sur un vieux MacBook pour obtenir des résumés hebdomadaires et apprécie de pouvoir « envoyer un seul message depuis mon téléphone et il fait quelque chose de probablement productif »."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "3b2ffa1c93ef",
-      "t": "Fiabilité et retenue. Une personne qui a abandonné cet outil et Hermes, un agent similaire, dit qu’« il semble s’effondrer dès qu’on lui confie un vrai travail ». À propos d’une première journée avec un modèle coûteux, une autre personne dit : « ça me coûte environ $500 »."
+      "h": "763de9dd0200",
+      "t": "Fiabilité et retenue. Une personne qui a abandonné cet outil et Hermes, un agent similaire, dit : « il semble s’écrouler dès qu’on lui confie un vrai travail ».\n\nÀ propos de sa première journée avec un modèle coûteux, une autre personne dit : « ça me coûte environ 500 $ »."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

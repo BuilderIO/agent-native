@@ -5,12 +5,12 @@
       "t": "Arc n’ouvre plus les sites web sur Mac ou PC Windows, mais vous avez peut-être encore des années d’onglets sur votre ordinateur. **Zen** ou **Brave** peuvent-ils vous permettre de retrouver vos habitudes ?"
     },
     "alt:arc:overview": {
-      "h": "71eea09a638a",
-      "t": "Zen indique pouvoir importer vos espaces, dossiers et onglets épinglés. Brave vous permet d’utiliser les extensions Chrome, mais vos espaces sont importés sous forme de groupes d’onglets à recréer vous-même. **La liste de liens d’Arc reste la solution de secours pour les deux**, avec les onglets qu’aucun des deux outils n’importe."
+      "h": "a3e0034bd980",
+      "t": "Zen indique pouvoir importer vos espaces, dossiers et onglets épinglés. Brave permet d’utiliser les extensions Chrome, mais **les espaces réapparaissent sous forme de groupes d’onglets à recréer vous-même**. **La liste de liens d’Arc sert de solution de secours pour les deux**, avec les onglets qu’aucun des deux outils n’importe."
     },
     "alt:arc:orig.intro": {
-      "h": "2e3f3c9a629e",
-      "t": "Arc plaçait les onglets dans une barre latérale et les répartissait en espaces. **Les applications Mac et Windows ont cessé de fonctionner le 22 décembre 2026.**"
+      "h": "b01a337216a0",
+      "t": "Arc plaçait les onglets dans une barre latérale et les répartissait en espaces. **Les applications Mac et Windows ne fonctionnent plus.**"
     },
     "alt:arc:orig.good": {
       "h": "8d45e3499570",
@@ -137,8 +137,8 @@
       "t": "Un navigateur open source basé sur Firefox, avec une barre latérale, des espaces et des aperçus de liens que les utilisateurs d’Arc reconnaîtront."
     },
     "alt:arc:app:zen.good": {
-      "h": "0a7441c86289",
-      "t": "**Vos projets peuvent garder leurs espaces.** Zen indique importer les espaces, onglets épinglés, dossiers et noms d’onglets d’Arc. Vous pouvez utiliser des identifiants différents dans chaque espace et ouvrir un lien par-dessus la page que vous lisez."
+      "h": "ce90a2bcaae1",
+      "t": "**Vos projets peuvent conserver leurs espaces.** Zen indique importer les espaces, onglets épinglés, dossiers et noms d’onglets d’Arc. Zen indique que vous pouvez utiliser des identifiants différents dans chaque espace et ouvrir un lien par-dessus la page que vous lisez."
     },
     "alt:arc:app:zen.bad": {
       "h": "76efd4044e10",
@@ -593,8 +593,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen a affiché une page de vignettes plus de trois fois plus vite que Chrome et Brave. Il a aussi terminé le long manuel et le grand tableau en premier. Chrome et Brave étaient proches sur les trois tests, malgré leurs notes différentes."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen a affiché une page de miniatures plus de trois fois plus vite** que Chrome et Brave. Il a aussi terminé en premier le long manuel et le grand tableau. Chrome et Brave étaient proches sur les trois tests, malgré leurs notes différentes."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",
