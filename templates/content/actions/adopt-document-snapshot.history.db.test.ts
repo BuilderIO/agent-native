@@ -23,6 +23,7 @@ import {
 } from "vitest";
 import * as Y from "yjs";
 
+import { materializeLiveBody } from "../shared/live-body.js";
 import { pageState } from "./_adopt-document-snapshot.test-fixture.js";
 
 const TEST_DB_PATH = join(
@@ -248,13 +249,24 @@ async function restore(versionId: string) {
   );
 }
 
+function snapshotOf(live: Uint8Array): string {
+  const doc = new Y.Doc();
+  try {
+    Y.applyUpdate(doc, live);
+    return uint8ArrayToBase64(Y.encodeSnapshot(Y.snapshot(doc)));
+  } finally {
+    doc.destroy();
+  }
+}
+
 async function saveTyping(
   base: Awaited<ReturnType<typeof savedPage>>,
   content: string,
+  live?: Uint8Array,
 ) {
   const { default: update } = await import("./update-document.js");
   const revision = documentRevisionToken(base.bodyRevision, base.content);
-  await runWithRequestContext({ userEmail: OWNER }, () =>
+  return runWithRequestContext({ userEmail: OWNER }, () =>
     update.run(
       {
         id: DOCUMENT_ID,
@@ -263,6 +275,12 @@ async function saveTyping(
         authoredBaseRevision: revision,
         authoredBaseContent: base.content,
         authoredCandidateContent: content,
+        ...(live
+          ? {
+              liveCopyAware: true as const,
+              authoredLiveSnapshotBase64: snapshotOf(live),
+            }
+          : {}),
         editorSessionId: DOCUMENT_ID,
         editorEditGeneration: 1,
         historySessionId: DOCUMENT_ID,
@@ -274,6 +292,187 @@ async function saveTyping(
 }
 
 describe("History before snapshot adoption", () => {
+  async function serverMerge(mode: "replace" | "delete") {
+    const { default: edit } = await import("./edit-document.js");
+    const base = "Outside paragraph.\nMiddle unchanged.\nBudget pending.";
+    await getDb()
+      .update(schema.documents)
+      .set({ content: base })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+    const baseRow = await savedPage();
+    const revision = await currentRevision();
+    const initial = await adopt({
+      revision,
+      adoptionUpdateBase64: uint8ArrayToBase64(pageState(base)),
+    });
+    const content = base.replace(
+      "Outside paragraph.",
+      "Outside paragraph. " + UNSAVED,
+    );
+    const live = pageState(content, Buffer.from(initial.stateBase64, "base64"));
+    await applyUpdate(DOCUMENT_ID, live);
+    const replacement =
+      mode === "delete"
+        ? "Middle unchanged.\nBudget approved."
+        : "New paragraph.\nMiddle unchanged.\nBudget approved.";
+    await runWithRequestContext({ userEmail: OWNER }, () =>
+      edit.run(
+        {
+          id: DOCUMENT_ID,
+          baseRevision: revision,
+          idempotencyKey: DOCUMENT_ID,
+          contextModeOverride: "off",
+          edits: [{ find: base, replace: replacement }],
+        },
+        { caller: "mcp", userEmail: OWNER },
+      ),
+    );
+    // The browser proposal is unchanged. Only the server's update can
+    // cause a replacement, and that update can depend on the live state.
+    const input = {
+      revision: await currentRevision(),
+      adoptionUpdateBase64: uint8ArrayToBase64(live),
+      mergeOnServer: "only" as const,
+    };
+    return { input, content, baseRow, live, replacement };
+  }
+
+  async function checkServerMerge({
+    input,
+    content,
+  }: Awaited<ReturnType<typeof serverMerge>>) {
+    const result = await adopt(input);
+    expect(result.status).toBe("adopted");
+    expect(body(result.stateBase64)).toContain("Budget approved.");
+    expect((await adopt(input)).status).toBe("already-adopted");
+    const checkpoints = await getDb()
+      .select()
+      .from(schema.documentVersions)
+      .where(eq(schema.documentVersions.documentId, DOCUMENT_ID));
+    expect(
+      checkpoints.filter((row) => row.checkpointKind === "recovery"),
+    ).toMatchObject([{ content }]);
+  }
+
+  it("backs up the live page once before a server merge (replace)", async () => {
+    await checkServerMerge(await serverMerge("replace"));
+  });
+
+  it("lets the save report a deletion of the line being edited", async () => {
+    const { input, content, baseRow, live, replacement } =
+      await serverMerge("delete");
+    const before = await loadYDocState(DOCUMENT_ID);
+    const recoveries = async () =>
+      (
+        await getDb()
+          .select()
+          .from(schema.documentVersions)
+          .where(eq(schema.documentVersions.documentId, DOCUMENT_ID))
+      ).filter((row) => row.checkpointKind === "recovery");
+    // oracle-change: Decision A keeps the edited line and reports the deletion on save.
+    expect((await adopt(input)).status).toBe("stale");
+    expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
+    expect(await recoveries()).toEqual([]);
+
+    const saved = await saveTyping(baseRow, content, live);
+    const outcome =
+      "bodyIntentOutcome" in saved ? saved.bodyIntentOutcome : undefined;
+    expect(outcome).toMatchObject({
+      status: "applied",
+      setAsideCheckpointId: expect.any(String),
+    });
+    const displaced = await recoveries();
+    expect(displaced).toMatchObject([
+      { operation: "update-document-set-aside", content: replacement },
+    ]);
+    expect(outcome).toMatchObject({ setAsideCheckpointId: displaced[0].id });
+    const merged = content.replace("Budget pending.", "Budget approved.");
+    expect((await savedPage()).content).toBe(merged);
+    const result = await adopt({ ...input, revision: await currentRevision() });
+    expect(result.status).toBe("adopted");
+    const doc = new Y.Doc();
+    try {
+      Y.applyUpdate(doc, Buffer.from(result.stateBase64, "base64"));
+      expect(materializeLiveBody(doc)).toMatchObject({
+        kind: "body",
+        markdown: merged,
+      });
+    } finally {
+      doc.destroy();
+    }
+    // Each original has its own checkpoint. Neither one is copied twice.
+    const after = await recoveries();
+    expect(
+      after.map(({ operation, content }) => ({ operation, content })),
+    ).toEqual(
+      expect.arrayContaining([
+        { operation: "update-document-set-aside", content: replacement },
+        { operation: "collab-before-adopt", content },
+      ]),
+    );
+    expect(after).toHaveLength(2);
+  });
+
+  it("keeps the original after an unreadable server update and backs it up once on retry", async () => {
+    const scenario = await serverMerge("replace");
+    const { input } = scenario;
+    const module = await import("../server/lib/live-page.js");
+    const before = await loadYDocState(DOCUMENT_ID);
+    const update = vi
+      .spyOn(module, "updateToPage")
+      .mockReturnValueOnce(Uint8Array.of(255));
+    try {
+      await expect(adopt(input)).rejects.toMatchObject({
+        statusCode: 422,
+        errorCode: "unreadable_live_body",
+      });
+      expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
+    } finally {
+      update.mockRestore();
+    }
+    await checkServerMerge(scenario);
+  });
+
+  it("recovers newer typing before an older editor replaces the live page", async () => {
+    const initial = await adopt({
+      revision: await currentRevision(),
+      adoptionUpdateBase64: proposal(10),
+    });
+    const saved = "Outside edit.";
+    await getDb()
+      .update(schema.documents)
+      .set({ content: saved, bodyRevision: 1 })
+      .where(eq(schema.documents.id, DOCUMENT_ID));
+
+    // The user typed after the outside save. The old editor sends no
+    // merge preference and its proposal replaces this newer live text.
+    const live = pageState(UNSAVED, Buffer.from(initial.stateBase64, "base64"));
+    await applyUpdate(DOCUMENT_ID, live);
+    const input = {
+      revision: await currentRevision(),
+      adoptionUpdateBase64: uint8ArrayToBase64(pageState(saved, live)),
+    };
+    const before = await loadYDocState(DOCUMENT_ID);
+    await getDb().execute(
+      sql`ALTER TABLE document_versions ADD CONSTRAINT reject_legacy_backup CHECK (false) NOT VALID`,
+    );
+    try {
+      await expect(adopt(input)).rejects.toMatchObject({ statusCode: 503 });
+      expect(await loadYDocState(DOCUMENT_ID)).toEqual(before);
+    } finally {
+      await getDb().execute(
+        sql`ALTER TABLE document_versions DROP CONSTRAINT reject_legacy_backup`,
+      );
+    }
+
+    const result = await adopt(input);
+    expect(result.status).toBe("adopted");
+    expect(body(result.stateBase64)).toContain(saved);
+    expect(body(result.stateBase64)).not.toContain(UNSAVED);
+    expect((await adopt(input)).status).toBe("already-adopted");
+    expect(await versions()).toEqual([{ content: UNSAVED }]);
+  });
+
   it("keeps active typing live and saves it alongside the outside edit", async () => {
     const { default: edit } = await import("./edit-document.js");
     const base = await savedPage();
@@ -292,16 +491,29 @@ describe("History before snapshot adoption", () => {
         { caller: "mcp", userEmail: OWNER },
       ),
     );
-    const result = await adopt({
+    const input = {
       revision: await currentRevision(),
       adoptionUpdateBase64: uint8ArrayToBase64(
         pageState("Outside edit.", live),
       ),
-    });
-    expect(result.status).toBe("stale");
+      mergeOnServer: "first" as const,
+    };
+    const result = await adopt(input);
+    // oracle-change: A current editor merges both edits instead of refusing adoption.
+    expect(result.status).toBe("adopted");
+    expect(body(result.stateBase64)).toContain("Outside edit.");
     expect(body(result.stateBase64)).toContain(UNSAVED);
-    await saveTyping(base, content);
+
+    // The waiting save has the text and proof from before adoption.
+    await saveTyping(base, content, live);
     expect((await savedPage()).content).toBe("Outside edit.\n" + UNSAVED);
+    const rows = await getDb()
+      .select()
+      .from(schema.documentVersions)
+      .where(eq(schema.documentVersions.documentId, DOCUMENT_ID));
+    expect(
+      rows.filter((row) => row.checkpointKind === "recovery"),
+    ).toMatchObject([{ operation: "collab-before-adopt", content }]);
   });
 
   it.each([
