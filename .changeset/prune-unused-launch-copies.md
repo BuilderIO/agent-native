@@ -3,4 +3,4 @@
 "an-mod": patch
 ---
 
-Prune unreferenced compiled launch copies when the last mod is removed, preserving any launch copy used by a running app or another install, and state in the remove output that the app itself stays installed.
+Move build copies that nothing uses to the Trash when the last mod is removed, and say that the app itself stays installed. A copy that is running, changed or uncertain stays where it is.

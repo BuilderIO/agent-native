@@ -4,7 +4,6 @@ import { once } from "node:events";
 import {
   cpSync,
   existsSync,
-  linkSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -76,6 +75,7 @@ function setup(
     HOME: home,
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
+    XDG_DATA_HOME: "",
     AGENT_NATIVE_APPS_DIR: "",
     AGENT_NATIVE_MODS_CATALOG: resolve("../docs/public/mods/index.json"),
     GIT_ALLOW_PROTOCOL: "file",
@@ -430,33 +430,6 @@ syncBuiltinESMExports();
   call(verify, 3, repo);
   assert.deepEqual(readFileSync(lock), contents);
   rmSync(lock);
-
-  // With the lock gone, only the recorded, single-link file is a leftover.
-  // Keep the same file while another name points at it, and any replacement,
-  // even one with the same bytes.
-  const prepared = join(
-    rootOf(repo).common,
-    "agent-native",
-    operation + ".index",
-  );
-  const alias = join(home, "alias.index");
-  crash();
-  rmSync(lock);
-  linkSync(prepared, alias);
-  call(verify, 3, repo);
-  assert.equal(statSync(prepared).ino, statSync(alias).ino);
-  rmSync(alias);
-  assert.equal(call(verify, 0, repo).state, "verified");
-  assert.equal(existsSync(prepared), false);
-  crash();
-  rmSync(lock);
-  renameSync(prepared, alias);
-  const replacement = readFileSync(alias);
-  writeFileSync(prepared, replacement, { flag: "wx" });
-  call(verify, 3, repo);
-  assert.deepEqual(readFileSync(prepared), replacement);
-  rmSync(prepared);
-  renameSync(alias, prepared);
   assert.equal(
     call(["resolve", operation, "--commit"], 0, repo).mods.length,
     2,

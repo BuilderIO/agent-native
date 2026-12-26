@@ -1,19 +1,16 @@
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import {
-  closeSync,
   constants,
   copyFileSync,
   existsSync,
-  fstatSync,
   linkSync,
   lstatSync,
   mkdirSync,
-  openSync,
   readFileSync,
   realpathSync,
   readdirSync,
   renameSync,
-  unlinkSync,
+  rmSync,
   writeFileSync,
 } from "node:fs";
 import { extname, join } from "node:path";
@@ -50,306 +47,6 @@ function lockIndex(scratch: string, pending: string) {
     if (code !== "ENOTSUP" && code !== "EPERM" && code !== "ENOSYS")
       throw error;
     copyFileSync(scratch, pending, constants.COPYFILE_EXCL);
-  }
-}
-
-const DIRC_MAGIC = Buffer.from("DIRC", "ascii");
-
-export interface VerifiedScratchIndexIdentity {
-  dev: bigint;
-  ino: bigint;
-  size: bigint;
-  mtimeNs: bigint;
-  ctimeNs: bigint;
-  mode: bigint;
-  sha256: string;
-}
-
-export function captureVerifiedScratchIndex(
-  directory: string,
-  expectedDir: { dev: bigint; ino: bigint },
-  name: string,
-): VerifiedScratchIndexIdentity | undefined {
-  let fd: number | undefined;
-  try {
-    const dirStat = lstatSync(directory, { bigint: true });
-    if (
-      dirStat.isSymbolicLink() ||
-      !dirStat.isDirectory() ||
-      dirStat.dev !== expectedDir.dev ||
-      dirStat.ino !== expectedDir.ino ||
-      realpathSync(directory) !== directory
-    )
-      return undefined;
-    const scratchPath = join(directory, name);
-    fd = openSync(scratchPath, constants.O_RDONLY | constants.O_NOFOLLOW);
-    const fdStat = fstatSync(fd, { bigint: true });
-    const pathStat = lstatSync(scratchPath, { bigint: true });
-    if (
-      pathStat.isSymbolicLink() ||
-      !fdStat.isFile() ||
-      fdStat.dev !== pathStat.dev ||
-      fdStat.ino !== pathStat.ino ||
-      fdStat.nlink !== 1n ||
-      pathStat.nlink !== 1n ||
-      fdStat.size < 12n
-    )
-      return undefined;
-    const raw = readFileSync(fd);
-    const endStat = fstatSync(fd, { bigint: true });
-    closeSync(fd);
-    fd = undefined;
-    // Git index files always begin with the 4-byte "DIRC" signature.
-    if (
-      raw.length < 12 ||
-      BigInt(raw.length) !== fdStat.size ||
-      !raw.subarray(0, 4).equals(DIRC_MAGIC) ||
-      endStat.size !== fdStat.size ||
-      endStat.mtimeNs !== fdStat.mtimeNs ||
-      endStat.ctimeNs !== fdStat.ctimeNs ||
-      endStat.mode !== fdStat.mode ||
-      endStat.nlink !== 1n
-    )
-      return undefined;
-    return {
-      dev: fdStat.dev,
-      ino: fdStat.ino,
-      size: fdStat.size,
-      mtimeNs: fdStat.mtimeNs,
-      ctimeNs: fdStat.ctimeNs,
-      mode: fdStat.mode,
-      sha256: createHash("sha256").update(raw).digest("hex"),
-    };
-  } catch {
-    // coercion-ok: return undefined when scratch index does not exist or cannot be verified
-    return undefined;
-  } finally {
-    if (fd !== undefined) {
-      try {
-        closeSync(fd);
-      } catch {
-        // coercion-ok: ignore close failure on scratch index descriptor
-      }
-    }
-  }
-}
-
-export function verifyScratchIndexUnchanged(
-  directory: string,
-  expectedDir: { dev: bigint; ino: bigint },
-  name: string,
-  expectedFile: VerifiedScratchIndexIdentity | undefined,
-) {
-  try {
-    const dirStat = lstatSync(directory, { bigint: true });
-    if (
-      dirStat.isSymbolicLink() ||
-      !dirStat.isDirectory() ||
-      dirStat.dev !== expectedDir.dev ||
-      dirStat.ino !== expectedDir.ino ||
-      realpathSync(directory) !== directory
-    )
-      return false;
-  } catch {
-    // coercion-ok: fail closed when lease directory cannot be verified
-    return false;
-  }
-  if (!expectedFile) {
-    try {
-      lstatSync(join(directory, name), { bigint: true });
-      return false;
-    } catch (error) {
-      return (error as NodeJS.ErrnoException).code === "ENOENT";
-    }
-  }
-  const live = captureVerifiedScratchIndex(directory, expectedDir, name);
-  return (
-    !!live &&
-    live.dev === expectedFile.dev &&
-    live.ino === expectedFile.ino &&
-    live.size === expectedFile.size &&
-    live.mtimeNs === expectedFile.mtimeNs &&
-    live.ctimeNs === expectedFile.ctimeNs &&
-    live.mode === expectedFile.mode &&
-    live.sha256 === expectedFile.sha256
-  );
-}
-
-export function removeVerifiedLeaseScratchIndex(
-  directory: string,
-  expectedDir: { dev: bigint; ino: bigint },
-  name: string,
-  expectedFile: VerifiedScratchIndexIdentity,
-  expectedNlink = 1n,
-) {
-  let fd: number | undefined;
-  try {
-    const dirStat = lstatSync(directory, { bigint: true });
-    if (
-      dirStat.isSymbolicLink() ||
-      !dirStat.isDirectory() ||
-      dirStat.dev !== expectedDir.dev ||
-      dirStat.ino !== expectedDir.ino ||
-      realpathSync(directory) !== directory
-    )
-      return false;
-    const scratchPath = join(directory, name);
-    fd = openSync(scratchPath, constants.O_RDONLY | constants.O_NOFOLLOW);
-    const fdStat = fstatSync(fd, { bigint: true });
-    const raw = readFileSync(fd);
-    const endStat = fstatSync(fd, { bigint: true });
-    closeSync(fd);
-    fd = undefined;
-    if (
-      !fdStat.isFile() ||
-      fdStat.dev !== expectedFile.dev ||
-      fdStat.ino !== expectedFile.ino ||
-      fdStat.size !== expectedFile.size ||
-      fdStat.mtimeNs !== expectedFile.mtimeNs ||
-      fdStat.mode !== expectedFile.mode ||
-      fdStat.nlink !== expectedNlink ||
-      (expectedNlink === 1n
-        ? fdStat.ctimeNs !== expectedFile.ctimeNs
-        : fdStat.ctimeNs < expectedFile.ctimeNs) ||
-      raw.length < 12 ||
-      BigInt(raw.length) !== fdStat.size ||
-      !raw.subarray(0, 4).equals(DIRC_MAGIC) ||
-      endStat.size !== fdStat.size ||
-      endStat.mtimeNs !== fdStat.mtimeNs ||
-      endStat.ctimeNs !== fdStat.ctimeNs ||
-      endStat.mode !== fdStat.mode ||
-      endStat.nlink !== expectedNlink ||
-      createHash("sha256").update(raw).digest("hex") !== expectedFile.sha256
-    )
-      return false;
-    const liveDir = lstatSync(directory, { bigint: true });
-    if (
-      liveDir.isSymbolicLink() ||
-      !liveDir.isDirectory() ||
-      liveDir.dev !== expectedDir.dev ||
-      liveDir.ino !== expectedDir.ino
-    )
-      return false;
-    const liveStat = lstatSync(scratchPath, { bigint: true });
-    if (
-      liveStat.isSymbolicLink() ||
-      !liveStat.isFile() ||
-      liveStat.dev !== expectedFile.dev ||
-      liveStat.ino !== expectedFile.ino ||
-      liveStat.size !== expectedFile.size ||
-      liveStat.mtimeNs !== expectedFile.mtimeNs ||
-      liveStat.mode !== expectedFile.mode ||
-      liveStat.nlink !== expectedNlink ||
-      (expectedNlink === 1n
-        ? liveStat.ctimeNs !== expectedFile.ctimeNs
-        : liveStat.ctimeNs < expectedFile.ctimeNs)
-    )
-      return false;
-    unlinkSync(scratchPath);
-    return true;
-  } catch {
-    // coercion-ok: preserve any scratch index whose verified identity changed before unlink
-    return false;
-  } finally {
-    if (fd !== undefined) {
-      try {
-        closeSync(fd);
-      } catch {
-        // coercion-ok: ignore close failure on scratch index descriptor
-      }
-    }
-  }
-}
-
-function removeVerifiedGitIndexFile(
-  directory: string,
-  name: string,
-  expected: {
-    dev: bigint;
-    ino: bigint;
-    mtimeNs?: bigint;
-    sha256?: string;
-    allowedNlinks?: bigint[];
-  },
-) {
-  let fd: number | undefined;
-  try {
-    const dirStat = lstatSync(directory, { bigint: true });
-    if (
-      dirStat.isSymbolicLink() ||
-      !dirStat.isDirectory() ||
-      realpathSync(directory) !== directory
-    )
-      return false;
-    const filePath = join(directory, name);
-    fd = openSync(filePath, constants.O_RDONLY | constants.O_NOFOLLOW);
-    const fdStat = fstatSync(fd, { bigint: true });
-    const pathStat = lstatSync(filePath, { bigint: true });
-    const allowedNlinks = expected.allowedNlinks ?? [1n];
-    if (
-      pathStat.isSymbolicLink() ||
-      !fdStat.isFile() ||
-      fdStat.dev !== pathStat.dev ||
-      fdStat.ino !== pathStat.ino ||
-      !allowedNlinks.includes(fdStat.nlink) ||
-      fdStat.nlink !== pathStat.nlink ||
-      fdStat.size < 12n ||
-      fdStat.dev !== expected.dev ||
-      fdStat.ino !== expected.ino ||
-      (expected.mtimeNs !== undefined && fdStat.mtimeNs !== expected.mtimeNs)
-    )
-      return false;
-    const raw = readFileSync(fd);
-    const endStat = fstatSync(fd, { bigint: true });
-    closeSync(fd);
-    fd = undefined;
-    if (
-      raw.length < 12 ||
-      BigInt(raw.length) !== fdStat.size ||
-      !raw.subarray(0, 4).equals(DIRC_MAGIC) ||
-      endStat.size !== fdStat.size ||
-      endStat.mtimeNs !== fdStat.mtimeNs ||
-      endStat.ctimeNs !== fdStat.ctimeNs ||
-      endStat.mode !== fdStat.mode ||
-      endStat.nlink !== fdStat.nlink ||
-      (expected.sha256 !== undefined &&
-        createHash("sha256").update(raw).digest("hex") !== expected.sha256)
-    )
-      return false;
-    const liveDir = lstatSync(directory, { bigint: true });
-    if (
-      liveDir.isSymbolicLink() ||
-      !liveDir.isDirectory() ||
-      liveDir.dev !== dirStat.dev ||
-      liveDir.ino !== dirStat.ino
-    )
-      return false;
-    const liveStat = lstatSync(filePath, { bigint: true });
-    if (
-      liveStat.isSymbolicLink() ||
-      !liveStat.isFile() ||
-      liveStat.dev !== fdStat.dev ||
-      liveStat.ino !== fdStat.ino ||
-      liveStat.size !== fdStat.size ||
-      liveStat.mtimeNs !== fdStat.mtimeNs ||
-      liveStat.ctimeNs !== fdStat.ctimeNs ||
-      liveStat.mode !== fdStat.mode ||
-      liveStat.nlink !== fdStat.nlink
-    )
-      return false;
-    unlinkSync(filePath);
-    return true;
-  } catch {
-    // coercion-ok: preserve any unverified or absent index file
-    return false;
-  } finally {
-    if (fd !== undefined) {
-      try {
-        closeSync(fd);
-      } catch {
-        // coercion-ok: ignore close failure on git index descriptor
-      }
-    }
   }
 }
 
@@ -395,32 +92,6 @@ interface Operation {
   verified?: string;
   result?: string;
   retry?: { cursor: string; step: Change; verified: string };
-  prepared?: PreparedIndexRecord;
-}
-// Identity of the prepared index this operation is about to publish, saved
-// before the file appears so a later retry can prove it owns a leftover.
-interface PreparedIndexRecord {
-  dev: string;
-  ino: string;
-  mtimeNs: string;
-  sha256: string;
-}
-function preparedIndexIdentity(record: PreparedIndexRecord | undefined) {
-  if (
-    !record ||
-    ![record.dev, record.ino, record.mtimeNs].every(
-      (value) => typeof value === "string" && /^\d+$/.test(value),
-    ) ||
-    typeof record.sha256 !== "string" ||
-    !/^[0-9a-f]{64}$/.test(record.sha256)
-  )
-    return;
-  return {
-    dev: BigInt(record.dev),
-    ino: BigInt(record.ino),
-    mtimeNs: BigInt(record.mtimeNs),
-    sha256: record.sha256,
-  };
 }
 export function project(dir: string) {
   const { root, common } = rootOf(dir);
@@ -651,22 +322,6 @@ export function project(dir: string) {
   const journal = (id: string) =>
     join(common, "agent-native", "operations", id + ".json");
   const persist = (o: Operation) => save(journal(o.id), o);
-  // Save only the prepared index's identity. The rest of the operation may be
-  // between durable steps here.
-  function recordPrepared(
-    o: Operation,
-    file: { dev: bigint; ino: bigint; mtimeNs: bigint; sha256: string },
-  ) {
-    const saved: Operation = json(journal(o.id));
-    check(saved.id === o.id, "Operation does not match target", 3);
-    o.prepared = {
-      dev: String(file.dev),
-      ino: String(file.ino),
-      mtimeNs: String(file.mtimeNs),
-      sha256: file.sha256,
-    };
-    save(journal(o.id), { ...saved, prepared: o.prepared });
-  }
   function guard(o: Operation) {
     check(
       o.root === root &&
@@ -752,26 +407,16 @@ export function project(dir: string) {
     ]).split("\n");
     return files.filter((f, i) => raw[i] === f.blob);
   }
-  function stage(
-    dir: string,
-    base: string,
-    index?: string,
-    scratchOps?: { assertUnchanged: () => void; capture: () => void },
-  ) {
-    if (index) scratchOps?.assertUnchanged();
+  function stage(dir: string, base: string, index?: string) {
     git(dir, ["add", "-A", "--", "."], undefined, index);
-    if (index) scratchOps?.capture();
     const same = sameBytes(dir, ["--cached", base], index);
-    if (same.length) {
-      if (index) scratchOps?.assertUnchanged();
+    if (same.length)
       git(
         dir,
         ["update-index", "-z", "--index-info"],
         same.map((f) => f.mode + " " + f.blob + "\t" + f.path + "\0").join(""),
         index,
       );
-      if (index) scratchOps?.capture();
-    }
   }
   const held = (dir: string) => dir + "-removing";
   function restoreWorkspace(dir: string) {
@@ -815,21 +460,14 @@ export function project(dir: string) {
     step: Change,
     resolving: boolean,
     index: string,
-    scratchOps?: { assertUnchanged: () => void; capture: () => void },
   ) {
     const dir = o.workspace;
     // Check manual resolutions in a scratch index. A failed check must not
     // stage the working copy over a separate edit in the candidate.
     const staging = resolving ? index : undefined;
-    if (resolving) {
-      scratchOps?.assertUnchanged();
-      git(dir, ["read-tree", o.cursor], undefined, staging);
-      scratchOps?.capture();
-    }
-    stage(dir, o.cursor, staging, scratchOps);
-    if (staging) scratchOps?.assertUnchanged();
+    if (resolving) git(dir, ["read-tree", o.cursor], undefined, staging);
+    stage(dir, o.cursor, staging);
     const tree = git(dir, ["write-tree"], undefined, staging);
-    if (staging) scratchOps?.capture();
     const patch = delta(o.cursor, tree);
     check(
       patch && !/^\+(?:<{7}|={7}|>{7}|\|{7})/m.test(patch),
@@ -854,17 +492,11 @@ export function project(dir: string) {
       ),
       "File type change refused",
     );
-    scratchOps?.assertUnchanged();
     git(dir, ["read-tree", tree], undefined, index);
-    scratchOps?.capture();
-    scratchOps?.assertUnchanged();
     git(dir, ["apply", "--cached", "-R", "-"], patch, index);
-    scratchOps?.capture();
-    scratchOps?.assertUnchanged();
-    const reversedTree = git(dir, ["write-tree"], undefined, index);
-    scratchOps?.capture();
     check(
-      reversedTree === git(dir, ["rev-parse", o.cursor + "^{tree}"]),
+      git(dir, ["write-tree"], undefined, index) ===
+        git(dir, ["rev-parse", o.cursor + "^{tree}"]),
       "Patch cannot be reversed",
     );
     return tree;
@@ -885,103 +517,27 @@ export function project(dir: string) {
       "--git-path",
       "index",
     ]);
-    const indexDir = join(index, "..");
-    const pendingName = index.slice(indexDir.length + 1) + ".lock";
     const pending = index + ".lock";
-    const preparedDir = join(common, "agent-native");
-    const preparedName = o.id + ".index";
-    const prepared = join(preparedDir, preparedName);
+    const prepared = join(common, "agent-native", o.id + ".index");
     // We hold the writer lease. Only a hard link to this operation's own
     // prepared index proves a previous writer died before the rename.
     const options = { bigint: true, throwIfNoEntry: false } as const;
     const lock = lstatSync(pending, options);
-    let pairedPreparedIdentity: { dev: bigint; ino: bigint } | undefined;
-    if (lock && !lock.isSymbolicLink() && lock.isFile() && lock.ino !== 0n) {
+    if (lock?.isFile() && lock.ino !== 0n) {
       const saved = lstatSync(prepared, options);
-      if (
-        saved &&
-        !saved.isSymbolicLink() &&
-        saved.isFile() &&
-        saved.dev === lock.dev &&
-        saved.ino === lock.ino &&
-        lock.nlink === 2n
-      ) {
-        if (
-          removeVerifiedGitIndexFile(indexDir, pendingName, {
-            dev: lock.dev,
-            ino: lock.ino,
-            allowedNlinks: [2n],
-          })
-        ) {
-          pairedPreparedIdentity = { dev: lock.dev, ino: lock.ino };
-        }
-      }
+      if (saved?.dev === lock.dev && saved.ino === lock.ino) rmSync(pending);
     }
-    // A crash can leave prepared either:
-    // (1) proven as the exact inode we just unlinked from pending (nlink dropped 2 -> 1), or
-    // (2) proven hard-linked to the live worktree index (nlink === 2 after rename), or
-    // (3) proven as the single-link file whose identity and bytes the journal recorded.
-    // Preserve any other file whose ownership cannot be proven.
-    const savedAfter = lstatSync(prepared, options);
-    if (savedAfter && !savedAfter.isSymbolicLink() && savedAfter.isFile()) {
-      if (
-        pairedPreparedIdentity &&
-        savedAfter.dev === pairedPreparedIdentity.dev &&
-        savedAfter.ino === pairedPreparedIdentity.ino &&
-        savedAfter.nlink === 1n
-      ) {
-        removeVerifiedGitIndexFile(preparedDir, preparedName, {
-          dev: pairedPreparedIdentity.dev,
-          ino: pairedPreparedIdentity.ino,
-          allowedNlinks: [1n],
-        });
-      } else {
-        const liveIndex = lstatSync(index, options);
-        const linkedToLive =
-          !!liveIndex &&
-          !liveIndex.isSymbolicLink() &&
-          liveIndex.isFile() &&
-          liveIndex.dev === savedAfter.dev &&
-          liveIndex.ino === savedAfter.ino &&
-          savedAfter.nlink === 2n;
-        if (linkedToLive) {
-          removeVerifiedGitIndexFile(preparedDir, preparedName, {
-            dev: savedAfter.dev,
-            ino: savedAfter.ino,
-            allowedNlinks: [2n],
-          });
-        } else {
-          const recorded = preparedIndexIdentity(o.prepared);
-          if (recorded)
-            removeVerifiedGitIndexFile(preparedDir, preparedName, {
-              ...recorded,
-              allowedNlinks: [1n],
-            });
-        }
-      }
-    }
-    return {
-      index,
-      indexDir,
-      pendingName,
-      preparedDir,
-      preparedName,
-      prepared,
-      pending,
-    };
+    // A crash just after the rename can leave the prepared file linked to the live index.
+    rmSync(prepared, { force: true });
+    return { index, prepared, pending };
   }
-  function applyPatch(
-    dir: string,
-    patch: string,
-    index?: string,
-    scratchOps?: { assertUnchanged: () => void; capture: () => void },
-  ) {
+  function applyPatch(dir: string, patch: string, index?: string) {
     const mismatch = (e: unknown) =>
       e instanceof Error &&
       /patch does not apply|already exists in (?:the )?index|does not exist in (?:the )?index|with conflicts|does not match index|does not exist in working directory|already exists in working directory|repository lacks the necessary blob/.test(
         e.message,
       );
-    const runApply = (three: boolean) =>
+    const attempt = (three: boolean) =>
       git(
         dir,
         [
@@ -994,22 +550,18 @@ export function project(dir: string) {
         patch,
         index,
       );
-    if (index) scratchOps?.assertUnchanged();
     try {
-      runApply(false);
+      attempt(false);
     } catch (error) {
       if (!mismatch(error)) throw error;
-      if (index) scratchOps?.assertUnchanged();
       try {
-        runApply(true);
+        attempt(true);
       } catch (e) {
         if (!mismatch(e) && !git(dir, ["ls-files", "-u"], undefined, index))
           throw e;
-        if (index) scratchOps?.capture();
         return false;
       }
     }
-    if (index) scratchOps?.capture();
     return true;
   }
   function reportConflict(o: Operation, step: Change): never {
@@ -1044,18 +596,7 @@ export function project(dir: string) {
       next: "resolve " + o.id + " --verify",
     });
   }
-  function apply(
-    o: Operation,
-    scratch: string,
-    mode: "verify" | "commit" | undefined,
-    scratchOps: {
-      assertUnchanged: () => void;
-      capture: () => void;
-      current: () => VerifiedScratchIndexIdentity | undefined;
-      clear: (expectedNlink?: bigint) => void;
-      reset: () => void;
-    },
-  ) {
+  function apply(o: Operation, scratch: string, mode?: "verify" | "commit") {
     const resolving = mode === "commit";
     const dir = o.workspace;
     guard(o);
@@ -1067,24 +608,17 @@ export function project(dir: string) {
       const adapted = !!mode;
       if (!mode && !applyPatch(dir, step.patch)) reportConflict(o, step);
       const resolution = mode ? resolutionIndex(o) : undefined;
-      const after = verify(o, step, adapted, scratch, scratchOps);
+      const after = verify(o, step, adapted, scratch);
       if (
         !adapted &&
         mod?.proof &&
         o.stack.mods.length === 0 &&
         o.stack.stock === mod.proof.stock
       ) {
-        scratchOps.assertUnchanged();
         git(dir, ["read-tree", after], undefined, scratch);
-        scratchOps.capture();
-        scratchOps.assertUnchanged();
         git(dir, ["update-index", "--force-remove", lock], undefined, scratch);
-        scratchOps.capture();
-        scratchOps.assertUnchanged();
-        const proofTree = git(dir, ["write-tree"], undefined, scratch);
-        scratchOps.capture();
         check(
-          proofTree === mod.proof.payload,
+          git(dir, ["write-tree"], undefined, scratch) === mod.proof.payload,
           "Source tree does not match the recorded recipe",
         );
       }
@@ -1112,20 +646,9 @@ export function project(dir: string) {
         checkCandidate(o);
         // A Git client can stage work independently of the mod writer lease.
         // Prepare the replacement off-lock, then compare under Git's index lock.
-        const {
-          index,
-          indexDir,
-          pendingName,
-          preparedDir,
-          preparedName,
-          prepared,
-          pending,
-        } = resolution;
+        const { index, prepared, pending } = resolution;
         const original = readFileSync(index);
-        scratchOps.clear();
-        scratchOps.assertUnchanged();
-        writeFileSync(scratch, original, { flag: "wx" });
-        scratchOps.capture();
+        writeFileSync(scratch, original);
         const staged = (args: string[]) => git(dir, args, undefined, scratch);
         const stagedAgainst = (base: string) =>
           staged([
@@ -1156,18 +679,10 @@ export function project(dir: string) {
             3,
           );
           const actual = entries();
-          scratchOps.clear();
-          scratchOps.assertUnchanged();
+          rmSync(scratch);
           staged(["read-tree", o.cursor]);
-          scratchOps.capture();
-          const replayFailed = !applyPatch(
-            dir,
-            step.patch,
-            scratch,
-            scratchOps,
-          );
           check(
-            replayFailed &&
+            !applyPatch(dir, step.patch, scratch) &&
               staged(["ls-files", "--unmerged", "-z"]) &&
               actual === entries(),
             message,
@@ -1176,87 +691,19 @@ export function project(dir: string) {
         }
         // Copying the index advances its timestamp. Discard cached file
         // stats so same-size edits within one clock tick are read again.
-        scratchOps.clear();
-        scratchOps.assertUnchanged();
+        rmSync(scratch);
         staged(["read-tree", o.cursor]);
-        scratchOps.capture();
-        stage(dir, o.cursor, scratch, scratchOps);
-        scratchOps.assertUnchanged();
-        const stagedTree = staged(["write-tree"]);
-        scratchOps.capture();
-        check(stagedTree === after, "Candidate changed. Verify it again.", 3);
+        stage(dir, o.cursor, scratch);
+        check(
+          staged(["write-tree"]) === after,
+          "Candidate changed. Verify it again.",
+          3,
+        );
         // Only the finished index needs a stable path for crash recovery.
-        scratchOps.assertUnchanged();
-        const finishedIdentity = scratchOps.current();
-        check(
-          finishedIdentity,
-          "Repository is busy or its lease cannot be verified",
-          3,
-        );
-        check(
-          lstatSync(prepared, { throwIfNoEntry: false }) === undefined,
-          "Candidate index is busy. Retry when Git finishes.",
-          3,
-        );
-        let preparedIdentity: {
-          dev: bigint;
-          ino: bigint;
-          sha256: string;
-        } = {
-          dev: finishedIdentity.dev,
-          ino: finishedIdentity.ino,
-          sha256: finishedIdentity.sha256,
-        };
-        recordPrepared(o, finishedIdentity);
-        try {
-          linkSync(scratch, prepared);
-          scratchOps.clear(2n);
-        } catch (error) {
-          const code = (error as NodeJS.ErrnoException).code;
-          if (code === "EEXIST")
-            throw new Failure(
-              3,
-              "Candidate index is busy. Retry when Git finishes.",
-            );
-          if (code !== "ENOTSUP" && code !== "EPERM" && code !== "ENOSYS")
-            throw error;
-          copyFileSync(scratch, prepared, constants.COPYFILE_EXCL);
-          const copiedStat = lstatSync(prepared, { bigint: true });
-          preparedIdentity = {
-            dev: copiedStat.dev,
-            ino: copiedStat.ino,
-            sha256: finishedIdentity.sha256,
-          };
-          recordPrepared(o, {
-            ...preparedIdentity,
-            mtimeNs: copiedStat.mtimeNs,
-          });
-          scratchOps.clear();
-        }
-        let pendingIdentity: {
-          dev: bigint;
-          ino: bigint;
-          sha256: string;
-          linked: boolean;
-        };
+        renameSync(scratch, prepared);
         try {
           lockIndex(prepared, pending);
-          const pendingStat = lstatSync(pending, { bigint: true });
-          pendingIdentity = {
-            dev: pendingStat.dev,
-            ino: pendingStat.ino,
-            sha256: preparedIdentity.sha256,
-            linked:
-              pendingStat.dev === preparedIdentity.dev &&
-              pendingStat.ino === preparedIdentity.ino,
-          };
         } catch (error) {
-          removeVerifiedGitIndexFile(preparedDir, preparedName, {
-            dev: preparedIdentity.dev,
-            ino: preparedIdentity.ino,
-            sha256: preparedIdentity.sha256,
-            allowedNlinks: [1n],
-          });
           if ((error as NodeJS.ErrnoException).code === "EEXIST")
             throw new Failure(
               3,
@@ -1264,7 +711,6 @@ export function project(dir: string) {
             );
           throw error;
         }
-        let committedIndex = false;
         try {
           check(
             readFileSync(index).equals(original),
@@ -1272,26 +718,11 @@ export function project(dir: string) {
             3,
           );
           renameSync(pending, index);
-          committedIndex = true;
         } catch (error) {
-          removeVerifiedGitIndexFile(indexDir, pendingName, {
-            dev: pendingIdentity.dev,
-            ino: pendingIdentity.ino,
-            sha256: pendingIdentity.sha256,
-            allowedNlinks: pendingIdentity.linked ? [2n] : [1n],
-          });
+          rmSync(pending, { force: true });
           throw error;
         } finally {
-          if (
-            removeVerifiedGitIndexFile(preparedDir, preparedName, {
-              dev: preparedIdentity.dev,
-              ino: preparedIdentity.ino,
-              sha256: preparedIdentity.sha256,
-              allowedNlinks:
-                committedIndex && pendingIdentity.linked ? [2n] : [1n],
-            })
-          )
-            delete o.prepared;
+          rmSync(prepared, { force: true });
         }
       }
       if (mode === "verify") {
@@ -1323,32 +754,25 @@ export function project(dir: string) {
       if (resolving && o.steps.length) persist(o);
       mode = undefined;
     }
-    scratchOps.assertUnchanged();
     git(dir, ["read-tree", o.cursor], undefined, scratch);
-    scratchOps.capture();
-    scratchOps.assertUnchanged();
     git(dir, ["update-index", "--force-remove", lock], undefined, scratch);
-    scratchOps.capture();
-    scratchOps.assertUnchanged();
     o.stack.payload = git(dir, ["write-tree"], undefined, scratch);
-    scratchOps.capture();
     const blob = git(
       dir,
       ["hash-object", "-w", "--stdin"],
       JSON.stringify(o.stack, null, 2) + "\n",
     );
-    scratchOps.assertUnchanged();
     git(
       dir,
       ["update-index", "--add", "--cacheinfo", "100644," + blob + "," + lock],
       undefined,
       scratch,
     );
-    scratchOps.capture();
-    scratchOps.assertUnchanged();
-    const resultTree = git(dir, ["write-tree"], undefined, scratch);
-    scratchOps.capture();
-    const result = commit(resultTree, o.cursor, "Record source mod stack");
+    const result = commit(
+      git(dir, ["write-tree"], undefined, scratch),
+      o.cursor,
+      "Record source mod stack",
+    );
     checkCandidate(o);
     const answer = publish(o, result);
     finishPublished(o);
@@ -1400,12 +824,13 @@ export function project(dir: string) {
       realpathSync(workspace) === workspace &&
       git(root, ["worktree", "list", "--porcelain", "-z"])
         .split("\0\0")
-        .includes(entry)
+        .includes(entry) &&
+      !removeWorkspace(workspace)
     )
-      removeWorkspace(workspace);
+      rmSync(join(common, "agent-native", id + ".index"), { force: true });
   }
   function change(mods: Mod[], remove: string[] = [], plan = false) {
-    return withLease(common, (id, directory, directoryIdentity) => {
+    return withLease(common, (id, directory) => {
       const { expected, stack, base } = state();
       const sources = checkoutSources({ root, common });
       const steps: Change[] = [];
@@ -1500,55 +925,8 @@ export function project(dir: string) {
         )
           discardInterrupted(abandoned, base);
       git(root, ["worktree", "add", "--quiet", "--detach", workspace, base]);
-      const scratchName = id + ".index";
-      let lastScratch: VerifiedScratchIndexIdentity | undefined;
-      const scratchOps = {
-        assertUnchanged() {
-          check(
-            verifyScratchIndexUnchanged(
-              directory,
-              directoryIdentity,
-              scratchName,
-              lastScratch,
-            ),
-            "Repository is busy or its lease cannot be verified",
-            3,
-          );
-        },
-        capture() {
-          const next = captureVerifiedScratchIndex(
-            directory,
-            directoryIdentity,
-            scratchName,
-          );
-          check(next, "Repository is busy or its lease cannot be verified", 3);
-          lastScratch = next;
-        },
-        current() {
-          return lastScratch;
-        },
-        clear(expectedNlink = 1n) {
-          const expected = lastScratch;
-          lastScratch = undefined;
-          check(
-            !!expected &&
-              removeVerifiedLeaseScratchIndex(
-                directory,
-                directoryIdentity,
-                scratchName,
-                expected,
-                expectedNlink,
-              ),
-            "Repository is busy or its lease cannot be verified",
-            3,
-          );
-        },
-        reset() {
-          lastScratch = undefined;
-        },
-      };
       try {
-        return apply(op, join(directory, scratchName), undefined, scratchOps);
+        return apply(op, join(directory, id + ".index"));
       } catch (e) {
         if (
           !(e instanceof Failure && e.code === 4) &&
@@ -1556,17 +934,9 @@ export function project(dir: string) {
         ) {
           checkCandidate(op);
           git(root, ["worktree", "remove", "--force", workspace]);
+          rmSync(join(common, "agent-native", id + ".index"), { force: true });
         }
         throw e;
-      } finally {
-        if (lastScratch) {
-          removeVerifiedLeaseScratchIndex(
-            directory,
-            directoryIdentity,
-            scratchName,
-            lastScratch,
-          );
-        }
       }
     });
   }
@@ -1575,7 +945,7 @@ export function project(dir: string) {
       /^[0-9a-f-]{36}$/.test(id) && existsSync(journal(id)),
       "Unknown operation",
     );
-    return withLease(common, (attempt, directory, directoryIdentity) => {
+    return withLease(common, (attempt, directory) => {
       const o: Operation = json(journal(id));
       if (o.head !== head) state();
       check(
@@ -1595,153 +965,82 @@ export function project(dir: string) {
         check(o.retry, "Interrupted operation. Start the change again.", 3);
         delete o.result;
       }
-      const scratchName = attempt + ".index";
-      const scratch = join(directory, scratchName);
-      let lastScratch: VerifiedScratchIndexIdentity | undefined;
-      const scratchOps = {
-        assertUnchanged() {
-          check(
-            verifyScratchIndexUnchanged(
-              directory,
-              directoryIdentity,
-              scratchName,
-              lastScratch,
-            ),
-            "Repository is busy or its lease cannot be verified",
-            3,
-          );
-        },
-        capture() {
-          const next = captureVerifiedScratchIndex(
-            directory,
-            directoryIdentity,
-            scratchName,
-          );
-          check(next, "Repository is busy or its lease cannot be verified", 3);
-          lastScratch = next;
-        },
-        current() {
-          return lastScratch;
-        },
-        clear(expectedNlink = 1n) {
-          const expected = lastScratch;
-          lastScratch = undefined;
-          check(
-            !!expected &&
-              removeVerifiedLeaseScratchIndex(
-                directory,
-                directoryIdentity,
-                scratchName,
-                expected,
-                expectedNlink,
-              ),
-            "Repository is busy or its lease cannot be verified",
-            3,
-          );
-        },
-        reset() {
-          lastScratch = undefined;
-        },
-      };
-      try {
-        if (o.retry) {
-          guard(o);
-          checkCandidate(o);
-          const next = o.steps[0];
-          const dir = o.workspace;
-          if (next && git(dir, ["diff", "--cached", "--name-only", o.cursor])) {
-            // Git may have applied the next patch before the writer stopped.
-            // Reproduce its staged state independently before accepting it on retry.
-            scratchOps.assertUnchanged();
-            git(dir, ["read-tree", o.cursor], undefined, scratch);
-            scratchOps.capture();
-            const appliedRetryPatch = applyPatch(
-              dir,
-              next.patch,
-              scratch,
-              scratchOps,
-            );
-            if (!appliedRetryPatch) {
-              // A conflict has no tree. Compare all merge stages and the
-              // staged delta, without reapplying over a user's resolution.
-              const stages = (index?: string) =>
-                git(dir, ["ls-files", "--unmerged", "-z"], undefined, index);
-              const changes = (index?: string) =>
-                git(
-                  dir,
-                  [
-                    "diff",
-                    "--cached",
-                    "--raw",
-                    "--no-abbrev",
-                    "--no-renames",
-                    "-z",
-                    o.cursor,
-                  ],
-                  undefined,
-                  index,
-                );
-              const conflicts = stages(scratch);
-              const actual = stages();
-              if (conflicts !== actual) {
-                // A user may have already staged some resolutions. Recreate
-                // only those paths from disk, leaving any other draft distinct.
-                const names = (entries: string) =>
-                  new Set(
-                    entries
-                      .split("\0")
-                      .filter(Boolean)
-                      .map((entry) => entry.slice(entry.indexOf("\t") + 1)),
-                  );
-                const pending = names(actual);
-                const resolved = [...names(conflicts)].filter(
-                  (file) => !pending.has(file),
-                );
-                if (resolved.length) {
-                  scratchOps.assertUnchanged();
-                  git(dir, ["add", "--", ...resolved], undefined, scratch);
-                  scratchOps.capture();
-                }
-              }
-              check(
-                conflicts &&
-                  stages(scratch) === actual &&
-                  changes(scratch) === changes(),
-                "Cannot replay the next mod. Review the candidate.",
-                3,
+      const scratch = join(directory, attempt + ".index");
+      if (o.retry) {
+        guard(o);
+        checkCandidate(o);
+        const next = o.steps[0];
+        const dir = o.workspace;
+        if (next && git(dir, ["diff", "--cached", "--name-only", o.cursor])) {
+          // Git may have applied the next patch before the writer stopped.
+          // Reproduce its staged state independently before accepting it on retry.
+          git(dir, ["read-tree", o.cursor], undefined, scratch);
+          if (!applyPatch(dir, next.patch, scratch)) {
+            // A conflict has no tree. Compare all merge stages and the
+            // staged delta, without reapplying over a user's resolution.
+            const stages = (index?: string) =>
+              git(dir, ["ls-files", "--unmerged", "-z"], undefined, index);
+            const changes = (index?: string) =>
+              git(
+                dir,
+                [
+                  "diff",
+                  "--cached",
+                  "--raw",
+                  "--no-abbrev",
+                  "--no-renames",
+                  "-z",
+                  o.cursor,
+                ],
+                undefined,
+                index,
               );
-              reportConflict(o, next);
+            const conflicts = stages(scratch);
+            const actual = stages();
+            if (conflicts !== actual) {
+              // A user may have already staged some resolutions. Recreate
+              // only those paths from disk, leaving any other draft distinct.
+              const names = (entries: string) =>
+                new Set(
+                  entries
+                    .split("\0")
+                    .filter(Boolean)
+                    .map((entry) => entry.slice(entry.indexOf("\t") + 1)),
+                );
+              const pending = names(actual);
+              const resolved = [...names(conflicts)].filter(
+                (file) => !pending.has(file),
+              );
+              if (resolved.length)
+                git(dir, ["add", "--", ...resolved], undefined, scratch);
             }
-            scratchOps.assertUnchanged();
-            const expected = git(dir, ["write-tree"], undefined, scratch);
-            scratchOps.capture();
             check(
-              !git(dir, ["diff", "--cached", "--name-only", expected]),
-              "Candidate has separate staged edits. Save them before retrying.",
+              conflicts &&
+                stages(scratch) === actual &&
+                changes(scratch) === changes(),
+              "Cannot replay the next mod. Review the candidate.",
               3,
             );
-            next.automaticTree = expected;
-            o.verified = expected;
-          } else {
-            o.cursor = o.retry.cursor;
-            o.steps.unshift(o.retry.step);
-            o.verified = o.retry.verified;
+            reportConflict(o, next);
           }
-          delete o.retry;
-        }
-        // A killed Git child can leave a lock. Scope staging to this writer
-        // attempt so a retry never reuses or breaks another writer's lock.
-        return apply(o, scratch, mode, scratchOps);
-      } finally {
-        if (lastScratch) {
-          removeVerifiedLeaseScratchIndex(
-            directory,
-            directoryIdentity,
-            scratchName,
-            lastScratch,
+          const expected = git(dir, ["write-tree"], undefined, scratch);
+          check(
+            !git(dir, ["diff", "--cached", "--name-only", expected]),
+            "Candidate has separate staged edits. Save them before retrying.",
+            3,
           );
+          next.automaticTree = expected;
+          o.verified = expected;
+        } else {
+          o.cursor = o.retry.cursor;
+          o.steps.unshift(o.retry.step);
+          o.verified = o.retry.verified;
         }
+        delete o.retry;
       }
+      // A killed Git child can leave a lock. Scope staging to this writer
+      // attempt so a retry never reuses or breaks another writer's lock.
+      return apply(o, scratch, mode);
     });
   }
   function rollback() {

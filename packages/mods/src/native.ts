@@ -392,123 +392,7 @@ const myEditorLogo = `<svg width="96" height="96" viewBox="0 0 96 96" fill="none
 
 // Only the detached launch checkout gets a new identity, so My Editor never shares
 // a name, bundle ID, data folder or keychain entry with the person's own Zed.
-
-function zedBrandingChanges(data: string): [string, string, string][] {
-  return [
-    [
-      "paths/src/paths.rs",
-      'pub const APP_NAME: &str = "Zed";',
-      'pub const APP_NAME: &str = "My-Editor";',
-    ],
-    [
-      "release_channel/src/lib.rs",
-      'ReleaseChannel::Dev => "Zed Dev",',
-      'ReleaseChannel::Dev => "My Editor",',
-    ],
-    [
-      "release_channel/src/lib.rs",
-      'ReleaseChannel::Dev => "dev.zed.Zed-Dev",',
-      'ReleaseChannel::Dev => "com.agentnative.myeditor",',
-    ],
-    [
-      "zed_credentials_provider/src/zed_credentials_provider.rs",
-      "if use_development_provider {",
-      'if use_development_provider || paths::APP_NAME == "My-Editor" {',
-    ],
-    [
-      "zed/src/main.rs",
-      "= args.user_data_dir.as_deref() {",
-      "= args.user_data_dir.as_deref().or(Some(" +
-        JSON.stringify(data) +
-        ")) {",
-    ],
-    ["zed/Cargo.toml", 'default-run = "zed"', 'default-run = "my-editor"'],
-    ["zed/Cargo.toml", '[[bin]]\nname = "zed"', '[[bin]]\nname = "my-editor"'],
-    ["zed/src/zed.rs", 'Some("About Zed".into())', 'Some("About".into())'],
-    [
-      "zed/src/zed.rs",
-      "img(self.app_icon.clone()).size_16()",
-      "img(self.app_icon.clone()).size_0()",
-    ],
-    [
-      "zed/src/zed/app_menus.rs",
-      'name: "Zed".into()',
-      'name: "My Editor".into()',
-    ],
-    ["zed/src/zed/app_menus.rs", '"About Zed"', '"About"'],
-    ["zed/src/zed/app_menus.rs", '"Hide Zed"', '"Hide My Editor"'],
-    ["zed/src/zed/app_menus.rs", '"Quit Zed"', '"Quit My Editor"'],
-    [
-      "onboarding/src/onboarding.rs",
-      '"Welcome to Zed"',
-      '"Welcome to My Editor"',
-    ],
-    ["workspace/src/welcome.rs", '"Welcome to Zed"', '"Welcome to My Editor"'],
-    [
-      "workspace/src/welcome.rs",
-      '"Welcome back to Zed"',
-      '"Welcome back to My Editor"',
-    ],
-  ];
-}
-
-export function isExpectedNativeBranding(
-  cwd: string,
-  common: string,
-  rel: string,
-  gitDir?: string,
-) {
-  const path = join(cwd, rel);
-  const gitShow = (spec: string) =>
-    command(
-      cwd,
-      "git",
-      gitDir ? ["--git-dir", gitDir, "show", spec] : ["show", spec],
-    );
-  try {
-    const st = lstatSync(path);
-    if (st.isSymbolicLink() || !st.isFile() || realpathSync(path) !== path)
-      return false;
-    if (rel === "product.json") {
-      try {
-        lstatSync(join(cwd, "product.overrides.json"));
-        return false;
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== "ENOENT") return false;
-      }
-      const original = JSON.parse(gitShow("HEAD:product.json")) as Record<
-        string,
-        unknown
-      >;
-      const stockMatch = Object.entries(stockCodeIdentity).every(
-        ([key, value]) => original[key] === value,
-      );
-      if (!stockMatch) return false;
-      const expected =
-        JSON.stringify({ ...original, ...codeIdentity }, null, 2) + "\n";
-      return readFileSync(path).equals(Buffer.from(expected, "utf8"));
-    }
-    if (rel === "assets/images/zed_logo.svg") {
-      return readFileSync(path).equals(Buffer.from(myEditorLogo, "utf8"));
-    }
-    if (!rel.startsWith("crates/")) return false;
-    const sub = rel.slice("crates/".length);
-    const data = join(common, "agent-native", "zed", "data");
-    const edits = zedBrandingChanges(data).filter(([file]) => file === sub);
-    if (!edits.length) return false;
-    let expected = gitShow("HEAD:" + rel);
-    for (const [, stock, branded] of edits) {
-      if (!expected.includes(stock)) return false;
-      expected = expected.replace(stock, () => branded);
-    }
-    return readFileSync(path).equals(Buffer.from(expected, "utf8"));
-  } catch {
-    // coercion-ok: fail closed when native branding cannot be verified against HEAD
-    return false;
-  }
-}
-
-function checkZedProduct(cwd: string, data: string, prepare: boolean) {
+function zedChanges(data: string) {
   const changes: [string, string, string][] = [
     // Zed checks at compile time that this matches the program's file name.
     [
@@ -569,7 +453,29 @@ function checkZedProduct(cwd: string, data: string, prepare: boolean) {
       '"Welcome back to My Editor"',
     ],
   ];
-  for (const [file, stock, branded] of changes) {
+  return changes;
+}
+
+/** The launcher's version of a VS Code or Zed file, or undefined for a file it never edits. */
+export function brandedNative(common: string, file: string, original: string) {
+  if (file === "product.json")
+    return (
+      JSON.stringify({ ...JSON.parse(original), ...codeIdentity }, null, 2) +
+      "\n"
+    );
+  if (file === "assets/images/zed_logo.svg") return myEditorLogo;
+  const edits = zedChanges(join(common, "agent-native", "zed", "data")).filter(
+    ([name]) => "crates/" + name === file,
+  );
+  if (!edits.length) return undefined;
+  return edits.reduce(
+    (text, [, stock, branded]) => text.replace(stock, () => branded),
+    original,
+  );
+}
+
+function checkZedProduct(cwd: string, data: string, prepare: boolean) {
+  for (const [file, stock, branded] of zedChanges(data)) {
     const path = join(cwd, "crates", file);
     check(realpathSync(path) === path, "Redirected My Editor source file");
     const text = read(path);

@@ -1,4 +1,4 @@
-import { lstatSync, readdirSync, realpathSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -22,73 +22,21 @@ const desktopHome = () =>
   resolve(process.env.T3CODE_HOME?.trim() || defaultHome());
 const digest = (value: unknown) =>
   typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
-function statIfPresent(path: string) {
-  try {
-    return lstatSync(path);
-  } catch (error) {
-    const code = (error as NodeJS.ErrnoException).code;
-    if (code === "ENOENT") return undefined;
-    throw error;
-  }
-}
+const directories = (path: string) =>
+  existsSync(path) && lstatSync(path).isDirectory()
+    ? readdirSync(path, { withFileTypes: true })
+        .filter(
+          (entry) =>
+            entry.isDirectory() && slug(entry.name) && entry.name.length <= 80,
+        )
+        .map((entry) => entry.name)
+    : [];
 
-function directories(path: string, warnings: string[], strict = false) {
-  try {
-    const stat = statIfPresent(path);
-    if (!stat) return [];
-    if (stat.isSymbolicLink() || !stat.isDirectory()) {
-      warnings.push(path + ": Unexpected non-directory Desktop registry entry");
-      return [];
-    }
-    const result: string[] = [];
-    for (const entry of readdirSync(path, { withFileTypes: true })) {
-      if (entry.isSymbolicLink()) {
-        warnings.push(
-          join(path, entry.name) + ": Unexpected symlink in Desktop registry",
-        );
-        continue;
-      }
-      if (entry.isDirectory() && slug(entry.name) && entry.name.length <= 80) {
-        result.push(entry.name);
-      } else if (strict) {
-        warnings.push(
-          join(path, entry.name) +
-            ": Unexpected non-directory or invalid Desktop registry entry",
-        );
-      }
-    }
-    return result;
-  } catch (error) {
-    warnings.push(path + ": " + String(error));
-    return [];
-  }
-}
-
-export function desktopApps(
-  warnings: string[],
-  only?: string,
-  options?: { deduplicate?: boolean; strict?: boolean },
-) {
-  const deduplicate = options?.deduplicate !== false;
-  const strict = options?.strict === true;
+export function desktopApps(warnings: string[], only?: string) {
   const folder = join(desktopHome(), "userdata", "launcher-packages");
   const apps = new Map<string, DesktopApp>();
-  const allApps: DesktopApp[] = [];
-  let base: string;
-  try {
-    const folderStat = statIfPresent(folder);
-    if (!folderStat) return [];
-    if (folderStat.isSymbolicLink() || !folderStat.isDirectory()) {
-      warnings.push(
-        folder + ": Unexpected non-directory Desktop registry root",
-      );
-      return [];
-    }
-    base = realpathSync(folder);
-  } catch (error) {
-    warnings.push(folder + ": " + String(error));
-    return [];
-  }
+  if (!existsSync(folder)) return [];
+  const base = realpathSync(folder);
   function register(id: string, root: string, info: Partial<DesktopApp>) {
     check(
       lstatSync(root).isDirectory() && realpathSync(root) === root,
@@ -104,7 +52,7 @@ export function desktopApps(
       ...info,
     };
     const usage = join(base, "usage", id + ".json");
-    if (statIfPresent(usage) && realpathSync(usage) === usage) {
+    if (existsSync(usage) && realpathSync(usage) === usage) {
       const { lastOpenedAt } = json(usage);
       if (
         typeof lastOpenedAt === "string" &&
@@ -112,12 +60,11 @@ export function desktopApps(
       )
         app.lastOpenedAt = lastOpenedAt;
     }
-    allApps.push(app);
     apps.set(id, app);
   }
   function scan(parent: string, read: (id: string, dir: string) => void) {
     const dir = join(base, parent);
-    for (const id of directories(dir, warnings, strict)) {
+    for (const id of directories(dir)) {
       if (only && only !== id) continue;
       try {
         read(id, join(dir, id));
@@ -129,7 +76,7 @@ export function desktopApps(
   }
   scan("", (id, dir) => {
     const file = join(dir, "installed.json");
-    if (!statIfPresent(file)) return;
+    if (!existsSync(file)) return;
     const meta = json(file);
     check(
       typeof meta.version === "string" &&
@@ -142,17 +89,9 @@ export function desktopApps(
   });
   scan("native-apps", (id, dir) => {
     const file = join(dir, "state.json");
-    if (!statIfPresent(file)) return;
+    if (!existsSync(file)) return;
     const state = json(file);
-    check(
-      state !== null && typeof state === "object" && !Array.isArray(state),
-      "Invalid native app state",
-    );
-    if (state.installedAt === undefined || state.installedAt === null) return;
-    check(
-      Number.isSafeInteger(state.installedAt),
-      "Invalid native app installedAt",
-    );
+    if (!Number.isSafeInteger(state.installedAt)) return;
     check(
       Array.isArray(state.enabledMods) && state.enabledMods.every(slug),
       "Invalid native mods",
@@ -186,40 +125,12 @@ export function desktopApps(
     const flags = Object.hasOwn(switches, id) && switches[id];
     if (!flags) return;
     const file = join(dir, "state.json");
-    const hasState = !!statIfPresent(file);
-    const state = hasState ? json(file) : {};
-    if (hasState) {
-      check(
-        state !== null && typeof state === "object" && !Array.isArray(state),
-        "Invalid native app state",
-      );
-      if (state.installedAt !== undefined && state.installedAt !== null) {
-        check(
-          Number.isSafeInteger(state.installedAt),
-          "Invalid native app installedAt",
-        );
-      }
-    }
+    const state = existsSync(file) ? json(file) : {};
     const pointer = join(dir, "source", "editions.json");
-    const hasPointer =
-      (id === "dbeaver" || id === "appflowy") && !!statIfPresent(pointer);
-    const editionData = hasPointer ? json(pointer) : undefined;
-    if (hasPointer) {
-      check(
-        editionData !== null &&
-          typeof editionData === "object" &&
-          !Array.isArray(editionData),
-        "Invalid native editions manifest",
-      );
-      if (editionData.active !== undefined && editionData.active !== null) {
-        check(
-          typeof editionData.active === "string" &&
-            /^[a-f0-9-]{36}$/.test(editionData.active),
-          "Invalid native edition",
-        );
-      }
-    }
-    const edition = editionData?.active;
+    const edition =
+      (id === "dbeaver" || id === "appflowy") && existsSync(pointer)
+        ? json(pointer).active
+        : undefined;
     if (!Number.isSafeInteger(state.installedAt) && !edition) return;
     const mods = Object.entries(flags)
       .filter(([flag]) => state[flag] === true)
@@ -231,9 +142,7 @@ export function desktopApps(
         "Invalid native edition",
       );
       const src = join(dir, "source", "src", id === "dbeaver" ? "dbeaver" : "");
-      root = statIfPresent(src)
-        ? src
-        : join(dir, "source", "editions", edition);
+      root = existsSync(src) ? src : join(dir, "source", "editions", edition);
     }
     register(id, root, {
       mods,
@@ -244,7 +153,7 @@ export function desktopApps(
   });
   scan("editor-stock", (id, dir) => {
     const file = join(dir, "active.json");
-    if (!statIfPresent(file)) return;
+    if (!existsSync(file)) return;
     const { sha256 } = json(file);
     check(digest(sha256), "Invalid Desktop stock pointer");
     const root = join(dir, sha256);
@@ -256,12 +165,7 @@ export function desktopApps(
     register(id, root, { base: revision, version });
   });
   scan("projects", (id, dir) => {
-    if (!/^app-[a-f0-9]{24}$/.test(id)) {
-      if (strict) {
-        warnings.push(dir + ": Unexpected Desktop project directory name");
-      }
-      return;
-    }
+    if (!/^app-[a-f0-9]{24}$/.test(id)) return;
     const state = json(join(dir, "editions.json"));
     check(Number.isSafeInteger(state.updatedAt), "Invalid Desktop project");
     if (!state.saved) return;
@@ -279,7 +183,7 @@ export function desktopApps(
   });
   function edition(id: string, dir: string) {
     const file = join(dir, "editions.json");
-    if (!statIfPresent(file)) return;
+    if (!existsSync(file)) return;
     const { active, saved } = json(file);
     const workspace = active?.id ?? (id === "t3" ? "workspace" : undefined);
     check(
@@ -294,7 +198,7 @@ export function desktopApps(
         "Invalid saved edition",
       );
       const receipts = join(dir, saved.id, "adapted.json");
-      if (statIfPresent(receipts)) {
+      if (existsSync(receipts)) {
         check(
           realpathSync(receipts) === receipts,
           "Invalid Desktop receipt path",
@@ -321,30 +225,13 @@ export function desktopApps(
   scan("editor-source", edition);
   if (!only || only === "t3") {
     try {
-      const t3Dir = join(base, "t3-source");
-      const t3Stat = statIfPresent(t3Dir);
-      if (t3Stat) {
-        check(
-          !t3Stat.isSymbolicLink() && t3Stat.isDirectory(),
-          "Unexpected non-directory Desktop t3-source entry",
-        );
-        if (strict && !statIfPresent(join(t3Dir, "editions.json"))) {
-          const unexpected = readdirSync(t3Dir);
-          if (unexpected.length > 0) {
-            warnings.push(
-              t3Dir +
-                ": Unexpected entries in Desktop t3-source without editions.json",
-            );
-          }
-        }
-        edition("t3", t3Dir);
-      }
+      edition("t3", join(base, "t3-source"));
     } catch (error) {
       if (only) throw error;
       warnings.push("t3: " + String(error));
     }
   }
-  return deduplicate ? [...apps.values()] : allApps;
+  return [...apps.values()];
 }
 
 export function openDesktop(app: DesktopApp) {
