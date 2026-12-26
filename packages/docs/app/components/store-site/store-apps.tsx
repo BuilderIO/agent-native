@@ -53,7 +53,7 @@ import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
 import { reviewLinkLabel } from "./store-review-data";
 import { InsideReview, ReviewTextLink } from "./store-review-sample";
-import { reviewSamples } from "./store-review-samples";
+import { reviewFeatureCount, reviewSamples } from "./store-review-samples";
 import { matchesSearch, useModSearch } from "./store-search";
 import { StoreSearchBox } from "./store-search-box";
 import { StoreSectionNav } from "./store-section-nav";
@@ -606,7 +606,11 @@ export function AppDetail({ app }: { app: App }) {
             </Shelf>
           )}
           {readingPath && sample && (
-            <InsideReview sample={sample} to={storePath(readingPath)} />
+            <InsideReview
+              sample={sample}
+              count={reviewFeatureCount(sample, review.original)}
+              to={storePath(readingPath)}
+            />
           )}
           <StoreMods appId={app.id} />
           {relatedGuides.length > 0 && (

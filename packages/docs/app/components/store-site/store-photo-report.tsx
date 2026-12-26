@@ -113,6 +113,16 @@ export function FeatureReport({
   useEffect(() => {
     function reveal() {
       const hash = location.hash;
+      if (hash === "#feature-table") {
+        setMore(true);
+        requestAnimationFrame(() => {
+          const table = document.getElementById("feature-table");
+          // The next Tab continues in the table.
+          table?.parentElement?.focus({ preventScroll: true });
+          table?.scrollIntoView({ block: "start" });
+        });
+        return;
+      }
       const id = hash.slice("#matrix-".length);
       if (
         (hash === "#additional-features" && combined) ||
@@ -128,8 +138,13 @@ export function FeatureReport({
       }
     }
     reveal();
+    // Following a link to the current hash again only fires popstate.
     window.addEventListener("hashchange", reveal);
-    return () => window.removeEventListener("hashchange", reveal);
+    window.addEventListener("popstate", reveal);
+    return () => {
+      window.removeEventListener("hashchange", reveal);
+      window.removeEventListener("popstate", reveal);
+    };
   }, [rows, combined]);
   if (!report || (!english && !resolvedNames)) return null;
   const { apps } = report;
@@ -209,7 +224,7 @@ export function FeatureReport({
               <table
                 id="feature-table"
                 aria-labelledby="matrix-heading"
-                className="w-full table-fixed border-separate border-spacing-0 text-sm"
+                className="w-full scroll-mt-36 table-fixed border-separate border-spacing-0 text-sm"
                 style={
                   apps.length > 3
                     ? { minWidth: 120 + apps.length * 100 }

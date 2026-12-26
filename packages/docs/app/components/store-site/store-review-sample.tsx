@@ -1,4 +1,4 @@
-import { IconArrowRight, IconArrowUpRight } from "@tabler/icons-react";
+import { IconArrowUpRight, IconChevronRight } from "@tabler/icons-react";
 import { Link } from "react-router";
 
 import { buttonClassName } from "../website-redesign/ds/button";
@@ -6,6 +6,7 @@ import { Mark } from "./store-photo-report";
 import { labels } from "./store-photo-report-data";
 import { creditText } from "./store-picture-credit";
 import {
+  allFeaturesPath,
   releasesByMonth,
   reviewSampleCopy as copy,
   type ReviewSample,
@@ -26,7 +27,15 @@ const tones = {
   poor: "bg-rose-400",
 };
 
-function Features({ sample }: { sample: ReviewSample }) {
+function Features({
+  sample,
+  count,
+  to,
+}: {
+  sample: ReviewSample;
+  count: number;
+  to: string;
+}) {
   return (
     <div className="grid gap-3">
       <table className="my-0 w-full table-fixed border-collapse text-start text-[15px]">
@@ -74,6 +83,12 @@ function Features({ sample }: { sample: ReviewSample }) {
           ))}
         </tbody>
       </table>
+      <Link
+        to={allFeaturesPath(to)}
+        className={"w-fit text-sm " + muted + " " + link}
+      >
+        {copy.all(count)}
+      </Link>
       <p className={small}>{sample.featuresNote}</p>
     </div>
   );
@@ -205,15 +220,18 @@ function Releases({ releases }: Pick<ReviewSample, "releases">) {
 /** A zoomed-out look at the review, between About and the app's mods. */
 export function InsideReview({
   sample,
+  count,
   to,
 }: {
   sample: ReviewSample;
+  /** Rows in the review's whole feature table. */
+  count: number;
   to: string;
 }) {
   return (
     <Shelf title={copy.heading(sample.apps[0])}>
       <div className="grid gap-10">
-        <Features sample={sample} />
+        <Features sample={sample} count={count} to={to} />
         <div
           className={
             "grid gap-10 lg:grid-cols-2 lg:gap-0 lg:*:first:pe-12 lg:*:last:border-s lg:*:last:ps-12 " +
@@ -229,11 +247,13 @@ export function InsideReview({
         <Link
           to={to}
           className={buttonClassName({
-            className: "justify-self-center px-6! py-4! text-base!",
+            variant: "secondary",
+            className:
+              "max-w-full justify-self-center whitespace-normal! px-6! py-4! text-base!",
           })}
         >
-          {copy.explore}
-          <IconArrowRight size={18} aria-hidden />
+          {copy.more(sample.apps[0])}
+          <IconChevronRight size={18} className="shrink-0" aria-hidden />
         </Link>
       </div>
     </Shelf>

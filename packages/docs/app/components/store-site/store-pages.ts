@@ -44,7 +44,11 @@ import {
 } from "./store-mods-data";
 import { labels } from "./store-photo-report-data";
 import { reviewLinkLabel } from "./store-review-data";
-import { reviewSampleMarkdown, reviewSamples } from "./store-review-samples";
+import {
+  reviewFeatureCount,
+  reviewSampleMarkdown,
+  reviewSamples,
+} from "./store-review-samples";
 import type { useStorePath } from "./store-site-flag";
 
 export const modsIntroId = "what-are-mods";
@@ -363,7 +367,12 @@ export function buildStorePages(storeFlag: string | undefined) {
               "",
             ]
           : []),
-        ...(sample ? reviewSampleMarkdown(sample, labels) : []),
+        ...(sample
+          ? reviewSampleMarkdown(sample, labels, {
+              path: review.path,
+              count: reviewFeatureCount(sample, review.original),
+            })
+          : []),
         ...(related.length
           ? [
               "## " + enUS.guides.mods,

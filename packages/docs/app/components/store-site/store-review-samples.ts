@@ -1,4 +1,8 @@
-import type { Status } from "./store-photo-report-data";
+import {
+  assembleFeatureRows,
+  featureReport,
+  type Status,
+} from "./store-photo-report-data";
 
 // i18n-raw-literal-disable-file: Only English pages link to the reviews.
 type Bar = {
@@ -93,7 +97,7 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
       },
     ],
     featuresNote:
-      "5 of the 15 features we compare, mostly based on each app’s documentation. Checked in December 2026.",
+      "Mostly based on each app’s documentation. Checked in December 2026.",
     chart: {
       title: "Performance on one large design",
       groups: [
@@ -101,7 +105,7 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
         seconds("Copy everything on the page", 0.6, 4.5),
         seconds("Export a frame as a PNG", 1.2, 2),
       ],
-      note: "Middle times for a design with 9,704 layers on the same Mac. Shorter is faster, and a small file may feel much closer. FigCraft ran in Chrome from a local copy, so loading the web app isn’t included. OpenPencil ran as a Mac app. We didn’t time Figma.",
+      note: "Middle times for a design with 9,704 layers on the same Mac. A shorter bar means less waiting, and small files may feel much closer. FigCraft ran in Chrome from a local copy, so loading the web app isn’t included. OpenPencil ran as a Mac app. We didn’t time Figma.",
     },
     releases: {
       since: "October 10, 2026",
@@ -281,9 +285,10 @@ export const reviewSamples: Partial<Record<string, ReviewSample>> = {
 };
 
 export const reviewSampleCopy = {
-  heading: (name: string) => `Inside our ${name} review`,
+  heading: (name: string) => `Inside our full ${name} review`,
   link: (name: string) => `Read our full ${name} review`,
-  explore: "Explore the full review",
+  more: (name: string) => `Read the full ${name} review`,
+  all: (count: number) => `See all ${count} features`,
   features: "Features",
   development: "Active development",
   notes: "Release notes",
@@ -304,10 +309,23 @@ export function releasesByMonth({ dates }: ReviewSample["releases"]) {
   return [...months].map(([month, count]) => ({ month, count }));
 }
 
+/** How many rows the review's own table has once it's fully open. */
+export function reviewFeatureCount({ apps }: ReviewSample, original: string) {
+  const report = featureReport(original);
+  const table =
+    report && assembleFeatureRows(original, { ...report, apps: [...apps] });
+  if (!table) throw new Error("Missing feature table: " + original);
+  return table.rows.length;
+}
+
+/** Opens the review with every row of its table showing. */
+export const allFeaturesPath = (review: string) => review + "#feature-table";
+
 /** The same sample for the page's Markdown edition. */
 export function reviewSampleMarkdown(
   { apps, features, featuresNote, chart, releases }: ReviewSample,
   labels: Record<Status, string>,
+  all: { path: string; count: number },
 ) {
   const copy = reviewSampleCopy;
   return [
@@ -319,6 +337,8 @@ export function reviewSampleMarkdown(
       ({ name, values, note }) =>
         `| ${[name + (note ? `. ${note}` : ""), ...values.map((value) => labels[value])].join(" | ")} |`,
     ),
+    "",
+    `[${copy.all(all.count)}](${allFeaturesPath(all.path)})`,
     "",
     featuresNote,
     "",
