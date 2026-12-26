@@ -196,7 +196,7 @@
       "h": "f62a7c101105",
       "t": "Não tudo. A documentação do Brave explica como importar favoritos e instalar extensões da Chrome Web Store. \n\n**Sua Conta do Google não vai sincronizar os dois navegadores**, porém. Para compartilhar abas e senhas com o celular, instale o Brave nele e vincule os dispositivos com um código privado de sincronização."
     },
-    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
       "t": "Você pode manter o Chrome enquanto experimenta o Brave. Comece com alguns sites que usa todos os dias e confira se consegue entrar neles e se o gerenciador de senhas funciona."
     },
@@ -208,19 +208,19 @@
       "h": "24ab24cb1846",
       "t": "**Você não precisa instalar mais nada.** O Shields bloqueia anúncios e rastreadores de terceiros por padrão. Clique no leão na barra de endereço para ver o que foi bloqueado na página aberta. \n\nTalvez você ainda veja anúncios na página inicial do Brave."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
       "t": "Brave com o painel do Shields aberto sobre a página local Larkhollow Journal, mostrando o Shields ativado e 0 rastreadores, anúncios e outros itens bloqueados"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "t": "Shields ativado"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
       "t": "Brave com as opções avançadas do Shields abertas sobre a página local Larkhollow Journal, mostrando controles para rastreadores e anúncios, atualização para HTTPS, scripts, impressão digital do navegador e cookies de terceiros"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
       "t": "Opções avançadas"
     },
@@ -228,11 +228,11 @@
       "h": "88d8b3b41d9a",
       "t": "Se uma página parar de funcionar, desative o Shields para esse site e tente de novo. Nas opções avançadas, você pode alterar um item por vez, como scripts ou cookies de terceiros. \n\nPara ter mais controle, o Brave também oferece uma cópia própria do uBlock Origin, bloqueador que o Chrome já não executa."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
       "h": "4fd522c2f398",
       "t": "Uma pessoa que usa o Brave percebeu mais interrupções durante a navegação. Ela escreveu, "
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
       "t": "“Muitos sites que não me mostravam aqueles captchas e camadas de proteção do Cloudflare começaram a exibi-los com frequência.”"
     },

@@ -4,21 +4,61 @@
       "h": "a4deb1175129",
       "t": "Avis sur FigCraft 2027 : peut-il remplacer Figma ?"
     },
-    "rev:figcraft:desc": {
-      "h": "d0f28a27dc4e",
-      "t": "FigCraft est une application de design gratuite et open source qui fonctionne hors ligne. Elle permet de dessiner, de créer des prototypes et de transmettre des éléments aux développeurs, mais une copie Figma peut perdre des commentaires et des remplissages à motif."
-    },
     "rev:figcraft:edition": {
       "h": "7e475123c125",
       "t": "Testé en décembre 2026 · Édition web de FigCraft 0.20.0 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "fb3e8a7286f1",
-      "t": "Si vous connaissez Figma, dessiner un cadre et le relier à l’écran suivant vous semblera familier dans FigCraft. La vraie question, c’est de savoir si votre équipe pourra travailler avec les fichiers que vous lui renverrez."
+      "h": "55ed79ec3338",
+      "t": "FigCraft vous permet de concevoir des sites web et de prototyper des applications hors ligne, gratuitement. L’outil convient surtout aux projets individuels pour lesquels personne n’a besoin d’un fichier Figma modifiable."
+    },
+    "rev:figcraft:choice": {
+      "h": "49a6d049000b",
+      "t": "Une alternative gratuite et open source à Figma"
+    },
+    "rev:figcraft:reason": {
+      "h": "50246142f937",
+      "t": "Les guides de FigCraft expliquent comment dessiner un écran, le relier au suivant et transmettre les mesures et le code à un développeur. Vous pouvez concevoir hors ligne."
+    },
+    "rev:figcraft:headline": {
+      "h": "1fdb2a1b8b3e",
+      "t": "Comment FigCraft se compare-t-il à Figma ?"
+    },
+    "rev:figcraft:body": {
+      "h": "5cf2e198cc2a",
+      "t": "**Si vous connaissez Figma, vous serez à l’aise pour dessiner des cadres et relier des écrans.** Sélectionnez un bouton pour voir sa taille, sa position et le rayon de ses coins dans le panneau de droite."
+    },
+    "rev:figcraft:result": {
+      "h": "e2b893e9c305",
+      "t": "Partager votre travail demande un peu plus d’organisation qu’avec Figma. Lorsque vous vous échangez des fichiers, mettez-vous d’accord sur la personne qui détient la version à jour."
+    },
+    "rev:figcraft:snag": {
+      "h": "33b1d4071c95",
+      "t": "FigCraft est encore en alpha. Gardez des copies de sauvegarde de tout ce qu’un client attend."
+    },
+    "rev:figcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:figcraft:tradeoff": {
+      "h": "bf4cbe0c1450",
+      "t": "**FigCraft permet de dessiner, de créer des composants et de gérer la mise en page, mais ne propose pas tous les outils du Dev Mode.** Son assistant IA nécessite l’application de bureau et n’est donc pas disponible dans l’édition web Agent-Native."
+    },
+    "rev:figcraft:takeaway": {
+      "h": "5dc0a15e6557",
+      "t": "**Passez à FigCraft si vous travaillez seul et commencez un nouveau projet.** Un portfolio, un projet personnel ou une idée d’application sont de bons points de départ.\n\n**Restez sur Figma si vous dépendez de plugins, si votre équipe partage une bibliothèque ou si un client attend un fichier Figma à la fin.**"
+    },
+    "rev:figcraft:feedback": {
+      "h": "6371f99bd47f",
+      "t": "Un évaluateur retrouvait facilement les outils à l’endroit où Figma les place."
+    },
+    "rev:figcraft:desc": {
+      "h": "d0f28a27dc4e",
+      "t": "FigCraft est une application de design gratuite et open source qui fonctionne hors ligne. Elle permet de dessiner, de créer des prototypes et de transmettre des éléments aux développeurs, mais une copie Figma peut perdre des commentaires et des remplissages à motif."
     },
     "rev:figcraft:v.intro": {
-      "h": "0ffc2a01c132",
-      "t": "Si vous connaissez Figma, les outils vous sembleront familiers et vous pourrez concevoir hors ligne. **Le plus grand changement se fait sentir quand vous partagez votre travail avec une équipe ou renvoyez vos créations vers Figma.**"
+      "h": "e05f89020051",
+      "t": "FigCraft est une application gratuite qui permet de concevoir des sites web et de créer des prototypes cliquables hors ligne. **Elle convient mieux aux designers qui travaillent seuls qu’aux équipes** qui doivent modifier des fichiers ensemble ou partager des composants entre plusieurs fichiers."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -37,20 +77,12 @@
       "t": "**Une copie Figma peut perdre une partie du design.** Des icônes peuvent disparaître, et FigCraft indique que son export Figma exclut les commentaires, les mesures, les notes pour les développeurs et les remplissages à motif."
     },
     "rev:figcraft:v.bad[1]": {
-      "h": "b4452a5b84ae",
-      "t": "**Ne comptez pas sur la collaboration en direct dans l’édition web Agent-Native.** FigCraft indique que son édition web ne peut pas héberger de session et que la version Agent-Native bloque les serveurs externes."
+      "h": "07bea257504e",
+      "t": "**Vous devrez travailler à tour de rôle.** La version installée avec Get ne peut pas héberger de session en direct ni se connecter à un serveur d’équipe externe."
     },
     "rev:figcraft:v.bad[2]": {
       "h": "e0aa99369b10",
       "t": "**Les plugins Figma ne fonctionneront pas.** Avant de changer d’outil, vérifiez comment vous effectuerez les tâches pour lesquelles vous les utilisez."
-    },
-    "rev:figcraft:choice": {
-      "h": "e29991056442",
-      "t": "Une alternative gratuite et open source à Figma pour Mac, Windows et Linux"
-    },
-    "rev:figcraft:reason": {
-      "h": "50246142f937",
-      "t": "Les guides de FigCraft expliquent comment dessiner un écran, le relier au suivant et transmettre les mesures et le code à un développeur. Vous pouvez concevoir hors ligne."
     },
     "rev:figcraft:slides[0].alt": {
       "h": "7a6a036a9def",
@@ -76,41 +108,9 @@
       "h": "d2cd4e4e2472",
       "t": "Écran de l’article Pot of House Filter ouvert dans le lecteur de prototypes de FigCraft"
     },
-    "rev:figcraft:headline": {
-      "h": "1fdb2a1b8b3e",
-      "t": "Comment FigCraft se compare-t-il à Figma ?"
-    },
-    "rev:figcraft:body": {
-      "h": "6d9fa5e95ea8",
-      "t": "**Pour travailler ensemble, il faut s’échanger des fichiers.** Dans l’édition web Agent-Native, il n’y a pas de canevas partagé ouvert par tout le monde. Mettez-vous donc d’accord sur la personne qui détient la version à jour."
-    },
-    "rev:figcraft:result": {
-      "h": "ff2d35a1c342",
-      "t": "Une bibliothèque de composants partagée n’est pas non plus disponible."
-    },
-    "rev:figcraft:snag": {
-      "h": "33b1d4071c95",
-      "t": "FigCraft est encore en alpha. Gardez des copies de sauvegarde de tout ce qu’un client attend."
-    },
-    "rev:figcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "Fonctionnalités"
-    },
-    "rev:figcraft:tradeoff": {
-      "h": "bf4cbe0c1450",
-      "t": "**FigCraft permet de dessiner, de créer des composants et de gérer la mise en page, mais ne propose pas tous les outils du Dev Mode.** Son assistant IA nécessite l’application de bureau et n’est donc pas disponible dans l’édition web Agent-Native."
-    },
-    "rev:figcraft:takeaway": {
-      "h": "5dc0a15e6557",
-      "t": "**Passez à FigCraft si vous travaillez seul et commencez un nouveau projet.** Un portfolio, un projet personnel ou une idée d’application sont de bons points de départ.\n\n**Restez sur Figma si vous dépendez de plugins, si votre équipe partage une bibliothèque ou si un client attend un fichier Figma à la fin.**"
-    },
-    "rev:figcraft:feedback": {
-      "h": "6371f99bd47f",
-      "t": "Un évaluateur retrouvait facilement les outils à l’endroit où Figma les place."
-    },
     "rev:figcraft:perf": {
-      "h": "7b69ff45fc48",
-      "t": "FigCraft a ouvert notre grand design en environ 1.5 seconde, contre environ 12.6 pour OpenPencil. La copie de tous les éléments de la page a pris 0.6 seconde avec FigCraft et 4.5 avec OpenPencil. L’export d’un cadre en grand PNG a pris 1.2 seconde contre 2 secondes. Vous le remarquerez surtout à l’ouverture de gros fichiers. Ce test portait sur un seul design de 9,704 calques ; un petit fichier pourrait donc sembler beaucoup plus rapide. FigCraft a fonctionné dans le navigateur à partir d’une copie sur un Mac loué, et ses temps n’incluent donc pas le chargement de l’application web. Figma et Agent-Native Design ne faisaient pas partie de ce test."
+      "h": "0a64fb53a228",
+      "t": "Si vous passez toute la journée d’un gros fichier à l’autre, FigCraft vous fait gagner le plus de temps à l’ouverture. Notre création s’est ouverte en environ 1.5 seconde dans FigCraft et en 12.6 secondes dans OpenPencil.\n\nFigCraft a aussi copié la page plus rapidement, mais l’écart était plus faible pour l’export PNG. Figma et Agent-Native Design n’ont pas été inclus dans ce test."
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -261,8 +261,8 @@
       "t": "Page de voyage dans FigCraft avec une carte de titre et six cartes de séjour. La page se rétrécit, les cartes passent à un nombre inférieur de colonnes, puis la page s’élargit à nouveau."
     },
     "rev:figcraft:story:change-every-button.heading": {
-      "h": "6baaaa7b82ba",
-      "t": "Est-il facile de mettre à jour un design ?"
+      "h": "49eaa7fd47d4",
+      "t": "Pouvez-vous modifier un bouton partout où il apparaît ?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
       "h": "0f8eb3d5825d",
@@ -361,8 +361,8 @@
       "t": "FigCraft fonctionne-t-il hors ligne ?"
     },
     "rev:figcraft:qa[1][1]": {
-      "h": "5955dff7faa5",
-      "t": "**Oui.** Vous pouvez concevoir hors ligne et conserver vos fichiers sur votre ordinateur. Le partage en ligne envoie des informations à un serveur."
+      "h": "a7a9fca720cd",
+      "t": "**Oui, vous pouvez concevoir hors ligne et conserver vos fichiers sur votre ordinateur.** Le partage en ligne envoie des informations à un serveur."
     },
     "rev:figcraft:qa[1][2]": {
       "h": "8911fbf7e60e",
@@ -517,16 +517,16 @@
       "t": "pour les équipes qui veulent un serveur de conception open source et des prototypes"
     },
     "orig:figma:perf.summary": {
-      "h": "7b69ff45fc48",
-      "t": "FigCraft a ouvert notre grande maquette en environ 1.5 seconde, contre environ 12.6 secondes pour OpenPencil. La copie de tout le contenu de la page a pris 0.6 seconde dans FigCraft et 4.5 dans OpenPencil. L’exportation d’un cadre en grand format PNG a pris 1.2 seconde contre 2 secondes. La différence se remarque surtout à l’ouverture de gros fichiers. Nous avons utilisé une seule maquette de 9,704 calques ; un petit fichier pourrait donc donner des résultats beaucoup plus proches. FigCraft s’exécutait dans le navigateur depuis une copie sur un Mac loué, ses temps n’incluent donc pas le chargement de l’application web. Figma et Agent-Native Design ne faisaient pas partie de ce test."
+      "h": "0a64fb53a228",
+      "t": "Si vous passez toute la journée d’un gros fichier à l’autre, FigCraft vous fait gagner le plus de temps à l’ouverture. Notre création s’est ouverte en environ 1.5 seconde dans FigCraft et en 12.6 secondes dans OpenPencil.\n\nFigCraft a aussi copié la page plus rapidement, mais l’écart était plus faible pour l’export PNG. Figma et Agent-Native Design n’ont pas été inclus dans ce test."
     },
     "orig:figma:perf.scope": {
       "h": "4caf44f3fb55",
       "t": "Temps médians pour trois tâches sur une maquette · 25 décembre 2026"
     },
     "orig:figma:perf.method": {
-      "h": "8deb3152cb41",
-      "t": "Nous avons chronométré OpenPencil 0.18.0 (son application Mac) et FigCraft 0.20.0 (dans Chrome 159) le 25 déc. 2026, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2), sans connexion Internet. Les deux applications ont ouvert la même maquette publique de 9,704 calques et 36 images. Chaque application a effectué chaque tâche trois fois. Les temps d’ouverture d’OpenPencil étaient très éloignés les uns des autres, alors les deux applications ont ouvert la maquette deux fois de plus. Nous avons retenu le temps du milieu. Chaque application reçoit un dixième de seconde par tâche sans pénalité."
+      "h": "c44c71bc7fdc",
+      "t": "Nous avons chronométré OpenPencil 0.18.0 (son application Mac) et FigCraft 0.20.0 (dans Chrome 159) le 25 déc. 2026, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2), sans connexion Internet. Le test portait sur une création de 9,704 calques et 36 images : les petits fichiers peuvent donc donner des résultats plus proches. FigCraft a été lancé depuis une copie locale ; les temps n’incluent donc pas le chargement de l’application web. Chaque application a effectué chaque tâche trois fois. Les temps d’ouverture d’OpenPencil étaient très éloignés, alors les deux applications ont ouvert la création deux fois de plus. Le temps médian est retenu. Chaque application reçoit un dixième de seconde par tâche, sans déduction."
     },
     "orig:figma:perf.limits": {
       "h": "3a7538203c91",
@@ -545,8 +545,8 @@
       "t": "Non testé"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "42aeeae76c56",
-      "t": "La version de production d’Agent-Native Design nécessite une base de données hébergée et des paramètres de connexion. Nous n’avons donc pas pu mesurer son exécution en local comme pour FigCraft et OpenPencil."
+      "h": "d35216f65392",
+      "t": "Nous n’avons pas encore chronométré Agent-Native Design. Nous vérifions encore qu’il peut effectuer les trois mêmes tâches que FigCraft et OpenPencil."
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
       "h": "51e3a01219f2",

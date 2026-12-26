@@ -196,7 +196,7 @@
       "h": "f62a7c101105",
       "t": "Pas tout. La documentation de Brave explique comment importer des favoris et installer des extensions depuis le Chrome Web Store. \n\n**Votre compte Google ne synchronisera pas les deux navigateurs**, cependant. Pour partager des onglets et des mots de passe avec votre téléphone, installez Brave sur celui-ci et associez vos appareils à l’aide d’un code de synchronisation privé."
     },
-    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
       "t": "Vous pouvez garder Chrome pendant que vous essayez Brave. Commencez par quelques sites que vous utilisez tous les jours, puis vérifiez que vous pouvez vous y connecter et que votre gestionnaire de mots de passe fonctionne."
     },
@@ -208,19 +208,19 @@
       "h": "24ab24cb1846",
       "t": "**Vous n’avez rien à installer en plus.** Shields bloque par défaut les publicités et les traqueurs tiers. Cliquez sur le lion dans la barre d’adresse pour voir ce qu’il a bloqué sur la page que vous consultez. \n\nVous pouvez toujours voir des publicités sur la page de démarrage de Brave."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
       "t": "Brave avec le panneau Shields ouvert sur la page locale Larkhollow Journal, affichant Shields activé et 0 traqueur, publicité ou autre élément bloqué"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "t": "Shields activé"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
       "t": "Brave avec les options avancées de Shields ouvertes sur la page locale Larkhollow Journal, affichant les réglages des traqueurs et publicités, des mises à niveau HTTPS, des scripts, de l’empreinte numérique et des cookies tiers"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
       "t": "Options avancées"
     },
@@ -228,11 +228,11 @@
       "h": "88d8b3b41d9a",
       "t": "Si une page ne fonctionne plus, désactivez Shields pour ce site et réessayez. Les options avancées vous permettent de modifier un seul réglage à la fois, comme les scripts ou les cookies tiers. \n\nPour plus de contrôle, Brave propose aussi sa propre version d’uBlock Origin, le bloqueur que Chrome n’exécute plus."
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
       "h": "4fd522c2f398",
       "t": "Une personne qui utilise Brave a remarqué davantage d’interruptions pendant sa navigation. Elle a écrit : "
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
       "t": "« De nombreux sites web qui ne m’affichaient pas ces captchas et ces couches de protection Cloudflare ont commencé à les faire apparaître régulièrement. »"
     },
