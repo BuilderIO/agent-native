@@ -1,4 +1,3 @@
-// i18n-raw-literal-disable-file: English feedback shared by reviews of the same original.
 export const photoshopReports = {
   name: "Photoshop",
   love: "Tools for professional work. Several people rate Photoshop well above GIMP. One likes **generative fill** for “routine things like adding an extra row of bricks to a wall”.",
