@@ -1,8 +1,10 @@
+import { notionTrial } from "../notion-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notion: GuideData = {
   slug: "notion",
+  trial: notionTrial,
   grid: {
     apps: ["Notion", "AppFlowy", "AFFiNE"],
     rows: [

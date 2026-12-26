@@ -4503,6 +4503,8 @@ const deDE = {
       "Wir haben nur tldraw und Excalidraw getestet. Beide liefen in unseren eigenen lokalen Testseiten mit je 3.240 Plätzen pro Sitzplan. AFFiNE war bei diesem Test nicht dabei.",
     databaseAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von drawDB und ChartDB vergleichen nur diese beiden Apps, mit einer erfundenen Datenbank aus 2.000 Tabellen. Beide liefen im Browser von Kopien auf einem gemieteten Mac. dbdiagram.io war nicht Teil dieses Tests.",
+    noteAppsTimed:
+      "Unsere Bewertungen für die Geschwindigkeit von AppFlowy und AFFiNE vergleichen nur diese beiden Apps, mit langen erfundenen Dokumenten auf demselben gemieteten Mac. Notion war nicht Teil dieses Tests.",
   },
   grades: {
     app: "App",

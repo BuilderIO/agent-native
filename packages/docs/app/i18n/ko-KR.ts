@@ -4393,6 +4393,8 @@ const koKR = {
       "직접 만든 로컬 테스트 페이지에서 tldraw와 Excalidraw만 테스트했습니다. 좌석 배치도마다 3,240석을 배치했습니다. AFFiNE은 이번 테스트에서 제외했습니다.",
     databaseAppsTimed:
       "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 임대한 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
+    noteAppsTimed:
+      "AppFlowy와 AFFiNE의 속도 등급은 임대한 같은 Mac에서 가상의 긴 문서로 이 두 앱만 비교한 결과입니다. Notion은 이 테스트에 포함되지 않았습니다.",
   },
   grades: {
     app: "앱",
