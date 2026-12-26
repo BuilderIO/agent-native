@@ -1117,6 +1117,14 @@ it("shows User feedback when only the original has that grade, and says why the 
   expect(column(ungraded, product("Compositor", null, "few"))).toBe(false);
 });
 
+it("grades feedback without a feature column and keeps the sample size", () => {
+  const product = appGrades(app, app.name, undefined, undefined, "reports");
+  const feedback = product.cells[3];
+  expect(feedback?.value).toBeTypeOf("number");
+  expect(feedback?.count).toBeGreaterThanOrEqual(10);
+  expect(product.cells[0]?.value).toBeUndefined();
+});
+
 it("shows ungraded user feedback from the first reports on", () => {
   const product = appGrades(
     app,
