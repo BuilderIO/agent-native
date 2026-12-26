@@ -56,6 +56,7 @@ import {
   gradesMarkdown,
   originalValues,
 } from "../components/store-site/store-scoring";
+import { loadGuideI18n } from "./guides-i18n.server";
 import { ownReports } from "./store-fieldwork.server";
 import { guideScores, reviewGrid } from "./store-report.server";
 
@@ -201,6 +202,9 @@ export function buildReviewPages(
     markdown: reviewsDirectoryMarkdown(siteUrl),
   };
   const pages = reviews.map((review) => {
+    // Stage 2 loader (PR 0: load-only; real locale arrives with the reviews route change).
+    const i18nBundle = loadGuideI18n("en-US", "review", review.id);
+    void i18nBundle;
     const canonical = new URL(review.path, siteUrl);
     const original = reviewOriginal(review);
     const windows = reviewWindows(review);

@@ -22,6 +22,7 @@ import { separateTests } from "../components/store-site/store-fieldwork";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
+import { loadGuideI18n } from "../lib/guides-i18n.server";
 import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
 import { guideScores, pageOrders } from "../lib/store-report.server";
@@ -44,6 +45,11 @@ export async function loader({
     guide && locale !== "en-US"
       ? localizedFeatureRows(locale, guide.slug, report?.fieldwork?.grid)
       : {};
+  // Stage 2 loader (PR 0: load-only, no behavior change until locale JSON lands).
+  const i18nBundle = guide
+    ? loadGuideI18n(locale, "comparison", guide.slug)
+    : null;
+  void i18nBundle;
   return {
     card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide, pageOrders()),
