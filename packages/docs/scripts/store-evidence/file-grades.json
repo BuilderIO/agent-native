@@ -61,16 +61,16 @@
     "label": "Published designs that came back complete",
     "total": 20,
     "passed": {
-      "drawDB": 2
-    },
-    "counts": {
-      "ChartDB": "1 of 20 diagrams came back complete. Seven didn’t open, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": 2,
+      "ChartDB": 3
     },
     "totals": {
-      "drawDB": 16
+      "drawDB": 16,
+      "ChartDB": 10
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people.",
+      "ChartDB": "3 of 10 published DBML designs opened in ChartDB 1.21.0 on Linux, opening only (December 26, 2026): every table in each file appeared in the diagram. The other seven did not open completely: one file held no tables, one file lost a table (55 of its 56 tables imported), two were refused for an invalid relationship, and three were refused by the DBML validator. We chose the 10 designs from public projects before we tested. This test opens a file; it does not save an edited copy back into dbdiagram.io."
     }
   },
   "audition": {
