@@ -2,6 +2,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import {
+  type Stats,
   closeSync,
   constants,
   cpSync,
@@ -1199,7 +1200,7 @@ function containsForbiddenArtifactEntry(dir: string): boolean {
 
 function walkStrictFiles(
   dir: string,
-  allowFile: (name: string, stat: ReturnType<typeof lstatSync>) => boolean,
+  allowFile: (name: string, stat: Stats) => boolean,
 ) {
   const stack = [dir];
   while (stack.length) {
