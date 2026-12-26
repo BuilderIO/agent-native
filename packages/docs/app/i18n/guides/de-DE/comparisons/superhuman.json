@@ -13,8 +13,8 @@
       "t": "Superhuman ist eine Premium-Mail-App für Gmail und Microsoft 365, die dafür entwickelt wurde, sie von der Tastatur aus zu steuern."
     },
     "alt:superhuman:orig.rev.intro": {
-      "h": "7e34b0250314",
-      "t": "**Superhuman ist für Menschen gebaut, die ihre E-Mails von der Tastatur aus abarbeiten möchten, und sein Preis schreckt manche von ihnen ab.**"
+      "h": "105024bfa0fc",
+      "t": "**Superhuman ist für Menschen gemacht, die ihre E-Mails per Tastatur abarbeiten möchten**, und der Preis hält einige davon ab."
     },
     "alt:superhuman:orig.rev.good[0]": {
       "h": "27fd5a408b65",
@@ -93,8 +93,8 @@
       "t": "Das Fenster Filterregeln von Thunderbird, eingestellt, um Nachrichten über Bestellungen in einen Ordner zu verschieben und zu markieren"
     },
     "alt:superhuman:app:thunderbird.rev.intro": {
-      "h": "3592e2069060",
-      "t": "**Thunderbird kann die Aufteilungen von Superhuman mit Filtern und gespeicherten Suchen nachbilden, aber nicht seine auf die Tastatur ausgerichtete Routine.**"
+      "h": "9a3223202e86",
+      "t": "**Thunderbird kann Superhumans Bereiche mit Filtern und gespeicherten Suchen nachbilden**, aber nicht die Tastatur-zuerst-Arbeitsweise."
     },
     "alt:superhuman:app:thunderbird.rev.good[0]": {
       "h": "7b287587ee2a",
@@ -165,8 +165,8 @@
       "t": "Mit unserem Unanswered questions-Mod."
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "ee6361c225a5",
-      "t": "**Das bezieht sich auf die neuere Web-App, getrennt von der älteren Open-Source-Version: eine frühe Alpha-Version zum Ausprobieren neben Superhuman, noch kein Ersatz.**"
+      "h": "15a77e4ffec6",
+      "t": "Hier geht es um die neuere Web-App, getrennt von der älteren Open-Source-Version: **eine frühe Alpha-Version zum Ausprobieren neben Superhuman, noch kein Ersatz**."
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -219,6 +219,26 @@
     "alt:superhuman:cred[0].text": {
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail-Bilder: mit unseren Mods Priority Inbox und Unanswered questions."
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail hat keinen kostenlosen Tarif. Starter kostet $30 pro Person und Monat oder bei jährlicher Abrechnung $25 pro Monat. Business kostet $40 oder bei jährlicher Abrechnung $33 pro Monat und bietet zusätzlich automatische Entwürfe und Antworten auf Fragen zu Ihren E-Mails. Preise für die USA, geprüft im Dezember 2026."
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "Kostenlose Alternativen zu Superhuman ansehen"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "Superhuman auf der Website ansehen"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "für einen Posteingang rund um KI"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "für eine schnelle Gmail-App für den Mac"
     },
     "cmp:superhuman:takeaway": {
       "h": "189a023a2816",
@@ -457,14 +477,6 @@
       "t": "Wir haben die Geschwindigkeit dieser Apps nicht gemessen. Superhuman erfordert einen kostenpflichtigen Tarif."
     },
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "a4ec961004e9",
-      "t": "Wir haben Thunderbird nicht mit Superhuman verglichen, dessen Nutzung einen kostenpflichtigen Tarif erfordert."
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },

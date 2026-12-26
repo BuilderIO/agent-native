@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "660792e3217e",
-      "t": "Der kostenlose Tarif von Amplitude deckt doppelt so viele Ereignisse ab wie **PostHogs**, und Umami berechnet nichts, wenn Sie es selbst betreiben. Wenn Anmeldungen fallen, welches hilft Ihnen herauszufinden, ob ein Fehler im Weg stand?"
+      "h": "cc6a070dcde5",
+      "t": "Der kostenlose Tarif von Amplitude deckt doppelt so viele Events ab wie der von PostHog. Wenn Sie Umami selbst betreiben, zahlen Sie nichts. Wenn die Zahl der Anmeldungen sinkt: **Welches Tool hilft Ihnen herauszufinden, ob ein Fehler die Ursache war?**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
@@ -13,8 +13,8 @@
       "t": "Amplitude ist ein Produktanalyse-Dienst für Teams, die wissen möchten, was Menschen tun, bevor sie sich anmelden, bleiben oder gehen."
     },
     "alt:amplitude:orig.rev.intro": {
-      "h": "4a17b3998433",
-      "t": "**Amplitude passt zu Teams, in denen Produktmanager und Marketer den größten Teil der Recherche machen, aber die Diagrammgrenze des kostenlosen Tarifs kann zuschlagen, bevor Ihnen die Ereignisse ausgehen.**"
+      "h": "8836905e2cf1",
+      "t": "**Amplitude eignet sich für Teams, in denen Produktmanager und Marketingmitarbeiter den Großteil der Analysen übernehmen**, doch die Begrenzung der Diagramme im kostenlosen Tarif kann zum Problem werden, bevor Ihr Event-Limit erreicht ist."
     },
     "alt:amplitude:orig.rev.good[0]": {
       "h": "f0050e327a68",
@@ -121,8 +121,8 @@
       "t": "Beispieldaten."
     },
     "alt:amplitude:app:posthog.rev.intro": {
-      "h": "ab5902887d50",
-      "t": "**PostHog ist die nähere Wahl für die meisten Teams, die Amplitude verlassen, besonders wenn Entwickler es betreiben, aber seine Menüs und Abrechnung brauchen mehr Sorgfalt.**"
+      "h": "d5de2cd781f9",
+      "t": "**PostHog passt für die meisten Teams, die von Amplitude wechseln, besser, besonders wenn die Entwickler es betreiben**, doch bei den Menüs und der Abrechnung ist mehr Sorgfalt nötig."
     },
     "alt:amplitude:app:posthog.rev.good[0]": {
       "h": "14feaba0c2f5",
@@ -245,8 +245,8 @@
       "t": "Beispieldaten."
     },
     "alt:amplitude:app:umami.rev.intro": {
-      "h": "84d0f6ac034b",
-      "t": "**Umami passt zu einer Seite, die Trichter und Aufzeichnungen auf ihrem eigenen Server ohne Ereignisrechnung möchte, aber seine Retentions- und Journey-Berichte sind gegenüber Amplitudes grundlegend.**"
+      "h": "58bebc307e78",
+      "t": "**Umami eignet sich für Websites, die Funnels und Aufzeichnungen auf dem eigenen Server nutzen möchten, ohne für Events zu zahlen**, doch seine Berichte zu Nutzerbindung und Nutzerpfaden sind im Vergleich zu Amplitude einfach gehalten."
     },
     "alt:amplitude:app:umami.rev.good[0]": {
       "h": "58b4b6d6fe6b",
@@ -383,6 +383,38 @@
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "t": "PostHog-Bilder: die selbst gehostete Version, nicht PostHog Cloud."
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitude ist **bis zu 2 Millionen Events pro Monat kostenlos**. Enthalten sind 10,000 Sitzungsaufzeichnungen, 10 gespeicherte Diagramme und unbegrenzt viele Teammitglieder. Für Plus ist eine Karte erforderlich, die ersten 2 Millionen Events bleiben kostenlos. Bei 5 Millionen Events pro Monat kostet es $281 pro Monat oder bei jährlicher Zahlung $225 pro Monat. Für Growth und Enterprise erhalten Sie ein individuelles Angebot. Preise geprüft im Dezember 2026."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "Alternativen zu Amplitude vergleichen"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "für ein weiteres gehostetes Tool, das auf Produktfragen ausgerichtet ist"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "für Website-Statistiken auf Ihrem eigenen Server"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "für einfache Website-Kennzahlen ohne Cookies"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "Warum kann eine Conversion aus einem Funnel verschwinden?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "Nehmen wir an, jemand meldet sich am Freitag an und führt am Samstag ein Upgrade durch. **Ein am Freitag endender PostHog-Funnel erfasst das Upgrade nicht.** Erweitern Sie den Zeitraum bis Samstag, bevor Sie die Gesamtzahlen mit Ihrem Amplitude-Diagramm vergleichen."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Amplitude-Illustration eines Conversion-Funnels von einer Willkommensseite bis zum Upgrade."
     },
     "cmp:amplitude:gridIntro": {
       "h": "2176e0aaf616",

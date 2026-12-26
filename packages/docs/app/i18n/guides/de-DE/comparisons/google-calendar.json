@@ -240,6 +240,34 @@
       "h": "851a3db30e64",
       "t": "Agent-Native-Calendar-Abbildung: mit unserem Focus Blocks Mod angezeigt."
     },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar ist mit einem Google-Konto kostenlos und enthält eine Buchungsseite, die mit einem Kalender abgeglichen wird. Google Workspace Business Starter hat dieselbe Begrenzung, und in den Tarifen Frontline und Essentials gibt es keine Buchungsseiten. Mehrere Kalender abzugleichen, Erinnerungen zu senden und Zahlungen anzunehmen, ist mit Business Standard möglich. Der Tarif kostet bei jährlicher Abrechnung $14 pro Person und Monat oder bei monatlicher Abrechnung $16.80. Google One Premium und Google AI Pro enthalten die ersten beiden Funktionen, aber keine Zahlungen. US-Preise, geprüft im Dezember 2026."
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "Kostenlose Alternativen zu Google Calendar ansehen"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Illustration von Google zum Festlegen buchbarer Zeiten in Google Calendar"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Illustration von Google zum Teilen einer Google Calendar-Buchungsseite"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "für einen verschlüsselten Kalender"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "für Buchungsseiten, die Zahlungen annehmen"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "für Google-, Outlook- und iCloud-Kalender zusammen"
+    },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",
       "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie einen kostenlosen Desktop-Kalender für Ihre Google-Termine suchen. Probieren Sie Agent-Native Calendar aus, wenn Sie sich für die Mods interessieren und ein Google-Konto ohne wichtige Inhalte haben. Bleiben Sie bei Google Calendar, wenn Kunden Termine mit Ihnen vereinbaren, Sie für Termine Geld verlangen oder Ihre Planung am Smartphone erledigen."

@@ -25,8 +25,8 @@
       "t": "Manus-Automatisierungsbildschirm mit Optionen für einen Zeitplan, eine ausgelöste Aufgabe und eine erweiterte Automatisierung"
     },
     "alt:manus:orig.rev.intro": {
-      "h": "288955338cdf",
-      "t": "**Manus ist von den drei Optionen am einfachsten für Recherchen, die mit Folien oder einer Website enden, aber die Credits können schneller aufgebraucht sein als erwartet.**"
+      "h": "8fabcf1ecb6d",
+      "t": "**Manus ist am einfachsten zu bedienen, wenn Ihre Recherche in Folien oder einer Website münden soll**, aber die Credits können schneller aufgebraucht sein als erwartet."
     },
     "alt:manus:orig.rev.good[0]": {
       "h": "690c2364c484",
@@ -113,8 +113,8 @@
       "t": "Eine Beispielroutine, nie ausgeführt."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
-      "h": "05386e37d470",
-      "t": "**Hermes Agent deckt mehr von Manus’ Aufgaben ab als OpenClaw, einschließlich Zeitplänen und Chat-Apps. Den Rechner und das Modell stellen Sie jedoch selbst bereit.**"
+      "h": "7f75ad87d206",
+      "t": "**Hermes Agent deckt mehr Aufgaben von Manus ab als OpenClaw, einschließlich Zeitplänen und Chat-Apps**, aber Sie müssen den Rechner und das Modell selbst bereitstellen."
     },
     "alt:manus:app:hermes-agent.rev.good[0]": {
       "h": "5b6c6acd820b",
@@ -335,6 +335,58 @@
     "alt:manus:compat.table.row[1].c[2]": {
       "h": "eed0b118d041",
       "t": "Die vollständige Version verbindet sich mit Chat-Apps und unterstützt Zeitpläne. In der Agent-Native-Version fehlen diese Funktionen."
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manus ist mit 300 Credits pro Tag und bis zu 1.500 pro Monat kostenlos. Das gilt für das einfachste Modell. Pro kostet ab $20 pro Monat und umfasst 4,000 Credits. Bei jährlicher Zahlung gibt es 17% Rabatt. Stand: Dezember 2026."
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "Alternativen zu Manus ansehen"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus mit einer Liste fertiger Dateien links und einem Video von zwei Personen in einem Garten rechts"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "Das Manus-Modellmenü mit vier Optionen neben einer Liste externer Modellanbieter, die Sie verbinden können"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus-Automatisierungsbildschirm mit Optionen für einen Zeitplan, eine ausgelöste Aufgabe und eine erweiterte Automatisierung"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "Können Sie Anweisungen aus einem Manus-Skill wiederverwenden?"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "Beide Anbieter dokumentieren das SKILL.md-Format. **Einfache Anweisungen lassen sich auf OpenClaw übertragen.** Prüfen Sie, ob Aufrufe von Tools enthalten sind, die nur Manus bereitstellt. Diese Teile müssen neu geschrieben werden."
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus-Skills-Seite mit einem Menü mit den Optionen Build with Manus, Upload a skill, Add from official und Import from GitHub"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "So funktionieren OpenClaw-Skills"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Mit Manus können Sie einen Skill erstellen, indem Sie ihn beschreiben, oder einen Skill hochladen"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:manus:gridIntro": {
       "h": "14d91b7a0155",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "a15f1cf8115f",
-      "t": "In **Warp** können Sie einem Teammitglied einen Link zu einem fehlgeschlagenen Befehl und seiner Ausgabe senden. **Ghostty** deckt in unserer Tabelle mehr ab und läuft auf Mac und Linux, und **iTerm2** ist für Mac-Nutzer, die Einstellungen anklicken möchten. Weder Ghostty noch iTerm2 sendet einen sichtbarmachbaren Link zu Ihrer Ausgabe."
+      "h": "da21c7b3edef",
+      "t": "Einen fehlgeschlagenen Befehl tief in einem Terminalprotokoll zu finden, ist mühsam, wenn Sie ihn weitergeben möchten. Warp zeigt jeden Befehl zusammen mit seiner Ausgabe an. **Was würden Sie tun, wenn etwas schiefgeht, und das fehlt?**"
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",
@@ -21,8 +21,8 @@
       "t": "Ein Find-Befehl umbricht in Warps Textfeld unter den bakery notes auf eine zweite Zeile"
     },
     "alt:warp:orig.rev.intro": {
-      "h": "34b9258bff55",
-      "t": "**Warp tut von den dreien am meisten für das Bearbeiten langer Befehle und das Teilen von Ergebnissen, aber es wird ebenso sehr zu einem KI-Arbeitsbereich wie zu einem Terminal.**"
+      "h": "266997a00d1a",
+      "t": "**Warp bietet von den drei Apps die meisten Möglichkeiten, lange Befehle zu bearbeiten und Ergebnisse zu teilen**, entwickelt sich aber zunehmend zu einem KI-Arbeitsbereich und ist immer weniger nur ein Terminal."
     },
     "alt:warp:orig.rev.good[0]": {
       "h": "7b3c0417653c",
@@ -149,8 +149,8 @@
       "t": "Ein Ghostty-Fenster mit einem Git-Log links, einer Liste geänderter Dateien oben rechts und git status darunter"
     },
     "alt:warp:app:ghostty.rev.intro": {
-      "h": "9d7dd4230024",
-      "t": "**Ghostty ist die beste Wahl, wenn Sie möchten, dass Ihr Terminal sich im Hintergrund hält, solange Sie gern eine Textdatei für Einstellungen bearbeiten.**"
+      "h": "5c0c3578998d",
+      "t": "**Ghostty passt am besten, wenn Ihr Terminal nicht im Weg sein soll**, sofern Sie Einstellungen gern in einer Textdatei bearbeiten."
     },
     "alt:warp:app:ghostty.rev.good[0]": {
       "h": "5954c6082a4c",
@@ -253,8 +253,8 @@
       "t": "Ein iTerm2-Fenster mit zwei Bereichen, einem Git-Log und einem Testlauf links und den Details eines Commits rechts"
     },
     "alt:warp:app:iterm2.rev.intro": {
-      "h": "05a94ea53787",
-      "t": "**Auf dem Papier kommt iTerm2 Warps Blöcken am nächsten, aber nur auf einem Mac und nur, nachdem Sie seine Shell-Integration installiert haben.**"
+      "h": "b072de766030",
+      "t": "**Auf dem Papier kommt iTerm2 Warps Blöcken am nächsten**, aber nur auf einem Mac und erst, nachdem Sie die Shell-Integration installiert haben."
     },
     "alt:warp:app:iterm2.rev.good[0]": {
       "h": "adf28a927e70",
@@ -321,8 +321,8 @@
       "t": "Kann ich Ausgabe weiter teilen und alte Befehle finden?"
     },
     "alt:warp:compat.body": {
-      "h": "95b8d182ca49",
-      "t": "**Alte Ausgaben bleiben bei beiden erreichbar.** Laut den Versionshinweisen von Ghostty beträgt das Standardlimit für den Verlauf 50 MB pro Terminal. In iTerm2 lässt sich die Ausgabe eines einzelnen Befehls separat durchsuchen."
+      "h": "f5d0cb5275e1",
+      "t": "**Ältere Ausgaben bleiben bei beiden leicht zugänglich.** Laut den Versionshinweisen von Ghostty beträgt das standardmäßige Verlaufslimit 50 MB pro Terminal. iTerm2 kann die Ausgabe eines einzelnen Befehls gezielt durchsuchen. Keine der beiden Apps zeigt jeden Befehl in einem eigenen Kasten an."
     },
     "alt:warp:compat.evidence": {
       "h": "a4422632d5b4",
@@ -372,9 +372,105 @@
       "h": "c4f6f318ecd8",
       "t": "iTerm2-Bild: braucht Shell-Integration."
     },
+    "orig:warp:plans": {
+      "h": "3780f1b84c94",
+      "t": "Warps Terminal ist kostenlos. Der Build-Tarif inklusive KI-Nutzung kostet $20 im Monat oder bei jährlicher Zahlung $18 im Monat. Stand: Dezember 2026."
+    },
+    "orig:warp:guideLink": {
+      "h": "6cf963135322",
+      "t": "Alternativen zu Warp ansehen"
+    },
+    "orig:warp:slides[0].alt": {
+      "h": "d71ec782ea31",
+      "t": "Warp hebt den Befehl cat bakery-notes.txt und seine Ausgabe neben dem geöffneten Blockmenü hervor"
+    },
+    "orig:warp:slides[1].alt": {
+      "h": "b90a070ba56b",
+      "t": "Ein find-Befehl wird im Textfeld von Warp unterhalb der Bäckerei-Notizen auf eine zweite Zeile umgebrochen"
+    },
+    "orig:warp:ch[0].fit": {
+      "h": "aedd196adac1",
+      "t": "für alle, die unter Mac oder Linux viel im Terminal arbeiten"
+    },
+    "orig:warp:ch[1].fit": {
+      "h": "c4117b38f8ed",
+      "t": "für ein Terminal auf Mac, Linux und Windows"
+    },
+    "orig:warp:perf.summary": {
+      "h": "828dcdaa0b0b",
+      "t": "**Ghostty hat ein riesiges Serverprotokoll in etwa einer Minute verarbeitet.** Warp brauchte über sechs Minuten. Ghostty zeigte auch die farbige Ausgabe und den japanischen Text schneller an, jeweils im Vollbildmodus ohne Scrollback."
+    },
+    "orig:warp:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "Drei Aufgaben, jeweils drei Durchläufe auf einem Mac mini."
+    },
+    "orig:warp:perf.method": {
+      "h": "66fcfe249c60",
+      "t": "23. Dezember 2026 · Wir haben gemessen, wie lange die Terminals für drei riesige Textmengen brauchten: ein Serverprotokoll mit etwa 403 Millionen Zeilen (31.8 GB), farbige Testausgabe (6.8 GB) und eine japanische Produktliste (12.9 GB). Beide liefen im Vollbildmodus, in dem das Terminal frühere Zeilen nicht zum Zurückscrollen speichert. Warp zeigt Ausgaben normalerweise in Blöcken an. Das haben wir nicht gemessen. Kurze Ausgaben, Tippen, Scrollen und Startzeit haben wir ebenfalls nicht gemessen. Die Tests liefen auf einem Mac mini mit M4, 16 GB und macOS 26.6.2. Warp 0.2026.12.16.08.18.00 und Ghostty 1.4.0 waren abgemeldet. Es gab drei Durchläufe, wobei sich abwechselte, welche App zuerst startete. Die Zeitmessung begann mit dem ersten an das Terminal gesendeten Text und endete mit der Antwort nach der letzten Zeile. Das bedeutet nicht, dass die vollständige Darstellung auf dem Bildschirm abgeschlossen war. Beide Apps hatten denselben Textbereich mit 128 Spalten und 47 Zeilen. Dafür blendeten wir in Warp die Seitenleiste mit den Tabs aus und passten die Fenstergröße an. Das Warp-Fenster war 63 Pixel höher. Ein Durchlauf wurde für beide Apps verworfen und wiederholt, weil macOS währenddessen Aktivität in seinen Mitteilungen aufzeichnete. Nach einem Fehler in unserer Methode wiederholten wir einen Probelauf."
+    },
+    "orig:warp:perf.limits": {
+      "h": "bb2f3b0a872b",
+      "t": "Während des dritten gewerteten Durchlaufs zeichnete macOS Aktualisierungsaktivität auf. Unsere Aufzeichnungen zeigen nicht, bei welcher Aufgabe das geschah. Warp öffnete standardmäßig einen zweiten, inaktiven Tab. Die Prozessorauslastung dieses Tabs haben wir nicht separat gemessen. Eine frühere Serie mit drei Durchläufen wurde verworfen, bevor jemand die Zeiten geprüft hatte, weil sich zwei macOS-Mitteilungen mit einem Rand von Warps Textbereich überschnitten."
+    },
+    "orig:warp:perf.evidence": {
+      "h": "951bf020461f",
+      "t": "Alle Terminal-Zeitmessungen ansehen"
+    },
+    "orig:warp:perf.short[d13fe89e6130]": {
+      "h": "5d6f6973ac58",
+      "t": "Serverprotokoll"
+    },
+    "orig:warp:perf.short[5fa9be506336]": {
+      "h": "36554d621d22",
+      "t": "Farbige Testausgabe"
+    },
+    "orig:warp:perf.short[332169e4a632]": {
+      "h": "a11eea1593a6",
+      "t": "Japanischer Text"
+    },
+    "orig:warp:st:ghostty-output.heading": {
+      "h": "d3a151668403",
+      "t": "Kann ein Teammitglied das Ergebnis lesen, ohne den Befehl auszuführen?"
+    },
+    "orig:warp:st:ghostty-output.body": {
+      "h": "ab456702eb7a",
+      "t": "**Warp kann einen Befehl samt Ausgabe auf einer Seite bereitstellen, die jede Person mit dem Link lesen kann.** Prüfen Sie die Ausgabe vorher auf vertrauliche Angaben. In Ghostty können Sie dank der Shell-Integration die Ausgabe eines Befehls markieren und kopieren, um sie an sich selbst zu senden."
+    },
+    "orig:warp:st:ghostty-output.img[0].alt": {
+      "h": "55c06dc392eb",
+      "t": "Die Ausgabe eines Git-Protokolls in Ghostty, mit grünen und roten Markierungen neben jeder geänderten Datei und der Eingabeaufforderung am unteren Rand"
+    },
+    "orig:warp:st:ghostty-output.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "orig:warp:st:ghostty-output.credit[1]": {
+      "h": "243c86238fe1",
+      "t": "Ausgabe in Ghostty markieren"
+    },
+    "orig:warp:st:ghostty-output.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[3]": {
+      "h": "e97b7d3d6d64",
+      "t": "Farben beim Kopieren in Ghostty beibehalten"
+    },
+    "orig:warp:st:ghostty-output.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:warp:st:ghostty-output.credit[5]": {
+      "h": "de18a6c007bd",
+      "t": "Einen Block aus Warp teilen"
+    },
+    "orig:warp:st:ghostty-output.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:warp:gridIntro": {
-      "h": "0113090845d9",
-      "t": "**Ein sichtbarer Link zu Ihrer Ausgabe ist der Verlust, den keine Alternative abdeckt.** Ghostty kann Ausgabe in eine Datei speichern. iTerm2 lässt Sie die Ausgabe eines Befehls auswählen oder einen Link senden, der eine andere Person einlädt, den Befehl auszuführen. Ghostty und iTerm2 geben nicht jedem Befehl Warps Block und Textfeld. Wenn Sie meist kurze Befehle ausführen, bemerken Sie es vielleicht nicht. Wenn Sie Ihren Tag damit verbringen, Ergebnisse an andere Menschen weiterzugeben, werden Sie es bemerken."
+      "h": "401f9edbda9b",
+      "t": "**Keine der beiden Alternativen bietet einen Link, über den andere Ihre Ausgabe ansehen können.** Ghostty kann Ausgaben in einer Datei speichern.\n\niTerm2 lässt Sie die Ausgabe eines einzelnen Befehls markieren oder einen Link senden, über den jemand anderes aufgefordert wird, den Befehl auszuführen. Ghostty und iTerm2 bieten nicht für jeden Befehl Warps Block mit Textfeld.\n\nWenn Sie meist kurze Befehle ausführen, fällt Ihnen das vielleicht nicht auf. Wenn Sie den ganzen Tag Ergebnisse an andere weitergeben, schon."
     },
     "cmp:warp:takeaway": {
       "h": "160dfd15f188",

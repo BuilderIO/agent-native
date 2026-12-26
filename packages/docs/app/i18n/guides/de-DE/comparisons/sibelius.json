@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "bac526e4d145",
-      "t": "**MuseScore Studio ist für die meisten, die Sibelius verlassen, die kostenlose Wahl.** Sie klicken Noten auf eine Seite oder spielen sie ein, und jeder Spieler bekommt weiterhin eine verknüpfte Stimme. LilyPond passt zu Ihnen, wenn Sie Ihre Musik lieber eintippen und vor allem Wert auf das Aussehen der gedruckten Seite legen."
+      "h": "7ba73b941a7f",
+      "t": "Sibelius ist kostenlos, bis Ihre Partitur mehr als acht Systeme benötigt. MuseScore Studio und LilyPond haben diese Beschränkung nicht. **Wenn Sie wechseln, stehen Ihre alten Partituren, die Stimmen Ihrer Musikerinnen und Musiker und die Seitenumbrüche auf dem Spiel**."
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",
@@ -312,9 +312,61 @@
       "h": "fe6cd8d8370b",
       "t": "Sibelius ist eine Marke von Avid. Avid ist nicht mit diesem Leitfaden verbunden."
     },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "t": "Sibelius First ist für Partituren mit bis zu acht Systemen kostenlos. Zum Bearbeiten größerer Partituren benötigen Sie eine kostenpflichtige Version. Die aktuellen Preise finden Sie auf der Seite von Avid. Stand: Dezember 2026."
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "t": "Kostenlose Sibelius-Alternative ansehen"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "Sibelius Ultimate mit einer geöffneten Partitur für zwei Gitarren, die Noten und Tabulatur unter den Notationstools zeigt"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun."
+    },
+    "orig:sibelius:perf.summary": {
+      "h": "d5131903ea16",
+      "t": "**MuseScore Studio hält beim Bearbeiten mit Ihrem Tempo mit.** Eine lange Partitur wurde in etwa einer Sekunde geöffnet, und die Tonart des ganzen Stücks war in etwa einem Drittel einer Sekunde geändert.\n\nLilyPond berechnet nach jeder Änderung alle Seiten neu. Bei derselben Partitur dauerte es mehr als zehn Sekunden, bis die neue Tonart angezeigt wurde. Rechnen Sie also mit einer Pause, wenn Sie eine Korrektur prüfen möchten.\n\nKürzere Stücke gehen möglicherweise schneller, aber wir haben das nicht gemessen. Sibelius haben wir ebenfalls nicht gemessen."
+    },
+    "orig:sibelius:perf.scope": {
+      "h": "03bc245795bc",
+      "t": "Medianzeiten für drei Aufgaben, jeweils drei Durchläufe · 26. Dezember 2026"
+    },
+    "orig:sibelius:perf.method": {
+      "h": "5e039434bd14",
+      "t": "Wir haben MuseScore Studio 4.7.8 und LilyPond 2.24.3 mit Frescobaldi 3.3.0 am 26. Dezember 2026 auf demselben Linux-Rechner (8 Kerne) gemessen. Jede App lief nach nicht gewerteten Übungsdurchläufen drei Runden. Dabei wechselten wir ab, welche App zuerst startete. Gewertet wurde jeweils die mittlere Zeit. Für jede Aufgabe erhält eine App eine Zehntelsekunde, sofern sie nicht abgewertet wird. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Beim Öffnen messen wir ab der bestätigenden Eingabe (Run beim MusicXML-Import in Frescobaldi, Return im Öffnen-Dialog von MuseScore Studio), bis die fertigen Seiten in einer Bildschirmaufnahme erstmals erscheinen und anschließend zwei Sekunden lang unverändert bleiben. Diese zwei Sekunden werden nicht mitgezählt. Beim Transponieren messen wir ab OK im Transponieren-Dialog beider Apps bis zum gleichen Bildschirm-Endpunkt. In Frescobaldi zählt der zusätzliche Klick auf Engrave nach der Neuberechnung mit. Beim MIDI-Export messen wir ab dem letzten Klick, bis sich die exportierte Datei nicht mehr ändert. Wir haben die fertigen Seiten in jeder Runde geprüft und sichergestellt, dass jede MIDI-Datei dieselben 7,680 transponierten Noten enthielt."
+    },
+    "orig:sibelius:perf.limits": {
+      "h": "1604d52e925b",
+      "t": "Beim Transponieren in Frescobaldi ist ein zusätzlicher Klick auf Engrave nötig, bevor die neuen Seiten erscheinen. Dieser Klick zählt zur gemessenen Aufgabe. Während der ersten beiden Aufgaben in beiden Apps lief eine Bildschirmaufnahme. Dadurch dauerte das Setzen der Noten in Frescobaldi etwa 6% länger. Ohne diesen Effekt läge die Bewertung bei 6.1, weiterhin bei D."
+    },
+    "orig:sibelius:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "t": "Was sollten Sie vor dem Drucken einer Stimme prüfen?"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "0dc4330a06d8",
+      "t": "**Vergrößern Sie die Ansicht der Texte und Dynamikangaben.** Bögen und Dynamikangaben blieben beim MusicXML-Import in MuseScore Studio erhalten, aber das Wort „sempre“ landete über „pp“. Diese Partitur stammte aus einer früheren Version von MuseScore. Eine Partitur aus Sibelius haben wir nicht ausprobiert."
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "Erste Seite der Grosse Fuge in MuseScore Studio"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "Überlappende sempre- und pp-Angaben in MuseScore Studio"
+    },
     "cmp:sibelius:takeaway": {
-      "h": "746987e87684",
-      "t": "**Wählen Sie MuseScore Studio, wenn Sie unterrichten, für eine Schul- oder Gemeinschaftsgruppe arrangieren oder für mehr als acht Notensysteme schreiben** und dafür nichts bezahlen möchten. Ein neues Stück dort zu beginnen, ist der einfache Einstieg.\n\nWählen Sie LilyPond mit Frescobaldi, wenn Sie Ihre Musik gern als Text eingeben, eine Datei viele Male überarbeiten und vor allem Wert auf das Aussehen des gedruckten Scores und der Stimmen legen. Das ist eine echte Umstellung gegenüber dem Klicken auf Noten in Sibelius und keine ähnliche Oberfläche.\n\nFür neue Scores eignet es sich besser als für alte, denn die meisten Scores, die wir dorthin übertragen haben, mussten repariert werden.\n\nBleiben Sie bei Sibelius, wenn ein Verlag, Notenkopist oder Ensemble Sibelius-Dateien erwartet oder Ihre Stimmen bereits freigegeben sind und geprobt werden.\n\nBehalten Sie Sibelius noch eine Weile, wenn Sie ein Regal voller alter Scores haben. Exportieren Sie jeden davon als MusicXML, solange Sie noch eine kostenpflichtige Edition nutzen, und zusätzlich als PDF, falls Ihre Edition das kann."
+      "h": "12f9aa221094",
+      "t": "**Wählen Sie MuseScore Studio, wenn Sie unterrichten, für eine Schul- oder Gemeindegruppe arrangieren oder für mehr als acht Systeme schreiben** und dafür nichts bezahlen möchten. Am einfachsten beginnen Sie dort mit einem neuen Stück.\n\nWählen Sie LilyPond mit Frescobaldi, wenn Sie Ihre Musik gern als Text eingeben, eine Datei viele Male überarbeiten und vor allem Wert darauf legen, wie die gedruckte Partitur und die Stimmen aussehen. Das ist eine echte Umstellung gegenüber dem Anklicken von Noten in Sibelius und keine Nachahmung davon.\n\nFür neue Partituren eignet es sich besser als für alte, denn die meisten Partituren, die wir dorthin übertragen haben, mussten überarbeitet werden.\n\nBleiben Sie bei Sibelius, wenn ein Verlag, ein Kopist oder ein Ensemble Sibelius-Dateien erwartet oder Ihre Stimmen bereits freigegeben sind und geprobt werden. Keine der beiden kostenlosen Apps öffnet Sibelius-Dateien.\n\nBehalten Sie Sibelius noch eine Weile, wenn Sie viele alte Partituren haben. Exportieren Sie jede davon als MusicXML, solange Sie noch eine kostenpflichtige Version nutzen, und zusätzlich als PDF, wenn Ihre Version das unterstützt."
     },
     "cmp:sibelius:method": {
       "h": "df1eb76655ae",
@@ -420,7 +472,7 @@
       "h": "ea528d36eca6",
       "t": "Wir haben MuseScore Studio 4.7.8 und LilyPond 2.24.3 mit Frescobaldi 3.3.0 am December 26, 2026, auf demselben Linux-Rechner (8 Kerne) gemessen. Nach ungemessenen Übungsdurchläufen lief jede App in drei Durchgängen; dabei wechselte sich ab, welche App zuerst startete. Gewertet wurde jeweils die mittlere Zeit. Für jeden Vorgang erhält jede App ein Zehntel einer Sekunde ohne Abzug, und ein Vorgang wird nur gewertet, wenn mindestens eine App eine Sekunde oder länger brauchte. Die Öffnungszeit reicht von der Bestätigung der Eingabe (Run beim MusicXML-Import in Frescobaldi, Return im Öffnen-Dialog von MuseScore Studio) bis zu dem Moment, in dem die fertigen Seiten in einer Bildschirmaufnahme erstmals erscheinen und anschließend zwei Sekunden lang unverändert bleiben; diese zwei Sekunden werden nicht mitgezählt. Die Transpositionszeit reicht in beiden Apps von OK im Transpositionsdialog bis zum selben Bildschirm-Endpunkt; in Frescobaldi zählt der zusätzliche Klick auf Engrave nach dem Neusetzen dazu. Beim MIDI-Export reicht die Zeit vom letzten Klick bis die exportierte Datei sich nicht mehr ändert. Wir haben in jedem Durchgang die fertigen Seiten und geprüft, dass jede MIDI-Datei dieselben 7,680 transponierten Noten enthielt. Für eine Transposition in Frescobaldi ist vor dem Erscheinen der neuen Seiten ein weiterer Klick auf Engrave nötig, der in der gemessenen Zeit enthalten ist. Während der ersten beiden Vorgänge in beiden Apps wurde der Bildschirm aufgenommen. Dadurch dauerte das Setzen in Frescobaldi etwa 6% länger. Ohne diesen Effekt läge die Bewertung bei 6.1, weiterhin bei D."
     },
-    "cmp:sibelius:trial.gn[LilyPond and Frescobaldi]": {
+    "cmp:sibelius:trial.dn[LilyPond and Frescobaldi]": {
       "h": "ffb9620ccf73",
       "t": "Für unseren Geschwindigkeitstest haben wir LilyPond 2.24.3 verwendet. Für die MusicXML-Dateiprüfung auf dieser Seite kam LilyPond 2.24.4 zum Einsatz."
     },

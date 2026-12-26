@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "3aa24b53755b",
-      "t": "VS Code ist bereits kostenlos. Sie entscheiden, ob Sie beim vertrauten Layout bleiben oder Änderungen auf eine andere Art prüfen möchten."
+      "h": "3ecb7a746ac7",
+      "t": "VS Code ist bereits kostenlos. Ein neuer Editor muss Ihnen also einen anderen Grund für den Wechsel bieten. **Sie würden ein Layout aufgeben, das Ihre Hände bereits kennen.**"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -536,9 +536,173 @@
       "h": "45f92c2741fe",
       "t": "Cursor importiert VS-Code-Einstellungen, Tastenkürzel und Erweiterungen mit einem Klick und ersetzt dabei Ihre aktuelle Einrichtung. Einige Microsoft-Erweiterungen sind nicht verfügbar."
     },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code ist für Windows, macOS und Linux kostenlos. KI-Tarife sind optional. Geprüft im Dezember 2026."
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "Alternativen zu VS Code vergleichen"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "VS Code mit dem Scheduling-Projekt links und round-robin.ts rechts geöffnet"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "Das Scheduling-Projekt und round-robin.ts in VS Code"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "VS Code mit geöffnetem Projekt."
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "Änderungen in VS Code überprüfen."
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "In VS Code debuggen."
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "Terminal in VS Code."
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "für eine Desktop-App, die auf demselben Open Core basiert"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "32cbd392755e",
+      "t": "**VS Code schloss „Replace All“ bei großen Dateien als Erstes ab.** Zed war beim Sortieren von mehr als einer Million Zeilen mehrere Sekunden schneller und lag auch bei gleichzeitigen Änderungen vorn. VS Code (OSS) in Agent-Native brauchte bei allen drei Aufgaben am längsten."
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "fce4f140907e",
+      "t": "Drei Aufgaben, jeweils fünf Durchläufe auf einem Mac mini."
+    },
+    "orig:vs-code:perf.method": {
+      "h": "94c50d7966e5",
+      "t": "24. Dezember 2026 · VS Code (OSS) lief in Agent-Native, wo es über den Store installiert wird, und nicht als separate Desktop-App. Wir verwendeten ausgedachte Textdateien mit etwa 47 und 95 MB. Die Ergebnisse sagen nichts über die Arbeit mit kleinen Dateien im Alltag aus. Wir haben weder den App-Start noch das Öffnen von Dateien, Tippen, Erweiterungen oder Projekte mit vielen Dateien gemessen. Getestet wurde auf einem Mac mini mit M4, 16 GB und macOS 26.6.2. Verwendet wurden VS Code 1.151.1, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Bei allen waren wir abgemeldet, nutzten neue Profile, hatten keine zusätzlichen Erweiterungen installiert und KI sowie Updates ausgeschaltet. Fünf Durchläufe, abwechselnd mit der jeweils ersten App. Jeder Durchlauf reichte vom ersten Tastendruck bis zur fertigen Datei auf der Festplatte. Ein Skript drückte die Tasten. Dieser Test ersetzt unsere früheren Bewertungen von VS Code und Zed vom 23. Dezember."
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "29591fd50d52",
+      "t": "VS Code (OSS) öffnet und speichert Dateien über einen kleinen lokalen Server, die anderen beiden arbeiten direkt mit der Datei. Die gemessenen Zeiten umfassen diesen Vorgang und die eigene Arbeit von Agent-Native. VS Code (OSS) verwendet code-server 4.150.0, das nicht derselben Version entspricht wie VS Code 1.151.1. Die App-Fenster waren gleich groß, aber nicht der Textbereich. In Agent-Native war er viel schmaler. Wir haben nicht gemessen, ob sich das auf die Zeit auswirkt. In beiden VS-Code-Versionen haben wir das Limit für große Dateien erhöht und allen drei Editoren für die Aufgaben dieselben Tastenkürzel zugewiesen. Vor den Aufgaben in jeder App klickten wir einmal in den Textbereich. Ohne diesen Klick übernahm VS Code (OSS) die Tastatureingaben nach dem App-Wechsel nicht wieder. Für die Bewertung dürfen die Editoren höchstens 0,1 Sekunden langsamer als die Bestzeit pro Aufgabe sein. So zählen winzige Abstände nicht. Würden wir stattdessen 0,1 Sekunden pro Tastendruck erlauben, käme VS Code auf 50.0 (C), VS Code (OSS) auf 19.2 (D) und Zed auf 92.7 (A). Die Reihenfolge bliebe gleich."
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "So bewerten wir die Geschwindigkeit"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "390,000 ersetzen"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "1,560,000 Zeilen sortieren"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "10,000 auf einmal ändern"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "Was passiert, wenn zwei Personen dieselbe Zeile ändern?"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**VS Code bietet mehr Hilfe bei einem unübersichtlichen Konflikt.** Die beiden Versionen werden nebeneinander angezeigt, das Ergebnis darunter. So können Sie Teile aus beiden übernehmen. Zed markiert den Konflikt direkt in der Datei und bietet drei Schaltflächen: eine Version beibehalten, die andere beibehalten oder beide beibehalten. Das geht schneller, wenn klar ist, welche Seite stimmt."
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "Merge-Editor in VS Code."
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Ein Merge-Konflikt in Zed."
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "Können Sie Ihre Änderungen vor dem Commit überprüfen?"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "Ja, in beiden. Der Unterschied zeigt sich, wenn Sie mehrere Dateien geändert haben. VS Code kann ebenfalls mehrere geänderte Dateien zusammen anzeigen, hier ist jedoch eine Datei geöffnet, mit den alten Zeilen links und den neuen rechts. **Zed zeigt alle geänderten Dateien auf einer Seite**, sodass Sie vom README direkt zum Code scrollen können."
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "Änderungen in VS Code überprüfen."
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Änderungen in Zed überprüfen."
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "Können Sie Ihren Code anhalten und sich umsehen?"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "Ja. Wir haben dasselbe Skript in beiden Editoren in derselben Zeile angehalten. **Zed zeigt den Debugger in einem Bereich unter Ihrem Code an.** VS Code teilt die Ansicht auf: Der Aufrufstapel und die Haltepunkte stehen links, die Konsole darunter."
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "In VS Code debuggen."
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "In Zed debuggen."
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "Können Sie Befehle ausführen, ohne den Editor zu verlassen?"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "Ja. Beide öffnen ein Terminal unter Ihrem Code. Beide führten ein kleines Skript aus, und das Ergebnis erscheint direkt unter der bearbeiteten Datei."
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "Terminal in VS Code."
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Terminal in Zed."
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "Können Sie eine Datei anhand einiger Buchstaben ihres Namens finden?"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "Geben Sie in einem der beiden Editoren einige Buchstaben des Namens ein. **Zed sucht weiter gefasst.** Bei „slot“ listete VS Code fünf Dateien auf. Die Liste von Zed war länger und enthielt weniger genaue Treffer wie time.ts. Die gesuchte Datei slots.ts stand bei VS Code an erster Stelle und bei Zed an zweiter, unter der bereits geöffneten Datei."
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "Datei in VS Code finden."
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "Datei in Zed finden."
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "Können Sie zwei Dateien nebeneinander geöffnet halten?"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "Ja. Teilen Sie das Fenster, dann erhält jede Seite eigene Tabs. So können Sie auf der einen Seite die Regeln lesen und auf der anderen den Code ändern, der sie verwendet."
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "Geteilte Ansichten in VS Code."
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Geteilte Ansichten in Zed."
+    },
     "cmp:vs-code:gridIntro": {
-      "h": "7fb68cf9f830",
-      "t": "**Zed bietet die meisten Funktionen von VS Code, ohne dessen Code zu übernehmen.** Sie verzichten auf die Erweiterungen von VS Code, die nebeneinander angezeigte Ansicht von Merge-Konflikten und die Arbeit im Browser. Notebooks sind nur eingeschränkt nutzbar. Dafür eignet sich Zed besser zum gleichzeitigen Bearbeiten vieler Dateien. **VS Code (OSS) nutzt denselben Open-Source-Kern wie VS Code.** Get installiert code-server 4.150.0 in Agent-Native. Live-Zusammenarbeit, Dev-Container und Tastenkürzel erfordern etwas mehr Einrichtung. **Cursor bietet die meisten dieser Funktionen.** Merge-Konflikte, Live-Zusammenarbeit, Portweiterleitung und die Arbeit im Browser werden nur teilweise unterstützt. Der Quellcode ist geschlossen."
+      "h": "9990a312e28a",
+      "t": "**Zed bietet fast alles, was VS Code kann, ohne dessen Code zu übernehmen.** Verzichten müssen Sie auf die Erweiterungen von VS Code, eine nebeneinander angeordnete Ansicht von Merge-Konflikten und die Arbeit im Browser. Notebooks sind nur eingeschränkt verfügbar.\n\nDafür ist Zed besser darin, viele Dateien auf einmal zu bearbeiten. **VS Code (OSS) nutzt denselben Open-Source-Kern wie VS Code.**\n\nLive-Zusammenarbeit, Entwicklungscontainer und Tastenkürzel erfordern lediglich mehr Einrichtung. **Cursor deckt den Großteil derselben Funktionen ab.** Merge-Konflikte, Live-Zusammenarbeit, Portweiterleitung und die Arbeit im Browser werden nur teilweise unterstützt, und der Code ist geschlossen."
     },
     "cmp:vs-code:takeaway": {
       "h": "c261e3a3faa7",

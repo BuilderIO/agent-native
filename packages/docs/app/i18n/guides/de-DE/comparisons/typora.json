@@ -29,8 +29,8 @@
       "t": "Typora mit übereinstimmenden Dateien in der Seitenleiste und dem hervorgehobenen Suchwort im geöffneten Dokument"
     },
     "alt:typora:orig.rev.intro": {
-      "h": "da0f91b6107c",
-      "t": "**Typora ist immer noch der ausgereifteste einseitige Markdown-Editor hier für einmalig $14.99, obwohl er den Export von Büchern mit mehreren Kapiteln und eingebaute Zitate auslässt.**"
+      "h": "54a04062deba",
+      "t": "**Typora ist hier für einmalig $14.99 immer noch der ausgereifteste Markdown-Editor für einzelne Seiten**, bietet aber keinen Export mehrerer Buchkapitel und keine integrierten Zitate."
     },
     "alt:typora:orig.rev.good[0]": {
       "h": "547bc4986363",
@@ -368,6 +368,70 @@
       "h": "f86a07f3ecce",
       "t": "Unter Linux ließ das Ändern einer Überschrift den Rest der Datei intakt. Versuchen Sie ein Kapitel mit Bildern und Tabellen, bevor Sie wechseln."
     },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora kostet einmalig $14.99 vor Steuern, für eine Person auf drei Geräten. Es ist 15 Tage kostenlos. Stand: Dezember 2026."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Alternativen zu Typora ansehen"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora mit einem Ausstellungsplan mit dem Titel Sechsunddreißig Ansichten des Berges Fuji, Hokusaïs Großer Welle und einer Checkliste"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora mit einer Tabelle mit acht Drucken von Hokusai, ihren Größen, Räumen und ihrem Status"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora mit Hokusaïs Roter Fuji über der Bildbeschriftung und einer nummerierten Liste von Räumen"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora mit passenden Dateien in der Seitenleiste und hervorgehobenem Suchbegriff im geöffneten Dokument"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "für verknüpfte Notizen, wenn Ihnen Open Source nicht wichtig ist"
+    },
+    "orig:typora:perf.summary": {
+      "h": "a2fe9e31d281",
+      "t": "Unter Linux **hat Zettlr das Buch am schnellsten gekürzt und gespeichert, während MarkText HTML und PDF am schnellsten exportiert hat.** Zettlr hat in etwa 0.3 Sekunden gekürzt und gespeichert, gegenüber etwa 3.6 Sekunden bei MarkText. MarkText hat HTML in weniger als einer halben Sekunde exportiert, gegenüber etwa 4.6 Sekunden bei Zettlr, und PDF in etwa 1.8 Sekunden, gegenüber etwa 5.7 Sekunden bei Zettlr. Bei beiden Exporten hat jede App jeden Buchstaben des Buchs beibehalten; nach dem Kürzen blieb wie vorgesehen nur die letzte Zeile des Buchs übrig."
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "t": "MarkText und Zettlr unter Linux, jeweils drei Durchläufe. Typora war nicht Teil dieses Tests."
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "t": "Am 26. Dezember 2026 haben wir MarkText 0.24.0 und Zettlr 4.11.1 auf einem Linux-Computer (Ubuntu 24.04, 8 virtuelle CPUs, 16 GB Arbeitsspeicher) gemessen. Beide liefen mit offiziellen Linux-Versionen, ohne Konto oder Anmeldung. Zettlr verwendete das mitgelieferte Pandoc; MarkText benötigte zum Starten eine zusätzliche Systembibliothek. Wir haben in beiden Apps dasselbe Markdown-Buch verwendet: den Text von Moby-Dick mit zwei hinzugefügten Zeilen, 1,828,228 Bytes, mit jeweils drei Durchläufen und wechselnder Start-App pro Durchlauf. Für jeden Vorgang zählt die mittlere Zeit, mit einer Zehntelsekunde pro Vorgang ohne Abzug. Ein Vorgang wird nur berücksichtigt, wenn mindestens eine App eine Sekunde oder länger brauchte. Beim Kürzen wird alles außer einer abschließenden End-Zeile ausgewählt, dann ausgeschnitten und gespeichert. In beiden Apps gab es dieselbe festgelegte Pause von 230 ms zwischen den Tasten für Ausschneiden und Speichern; mit abgezogener Pause sind die Zeiten gleich. Für den HTML-Export wurde der jeweils app-eigene HTML-Export verwendet. Für PDF kam Zettlrs Simple-PDF-Profil und MarkTexts PDF-Export zum Einsatz. Die Exportzeitmessung beginnt mit dem letzten Klick. Danach wartet die Messung eine weitere Sekunde, um zu bestätigen, dass sich die fertige Datei nicht mehr verändert. Diese Sekunde wird von jeder Exportzeit abgezogen. Unser Timer suchte 0.3 Sekunden nach dem Klick erstmals nach der Datei, daher würde auch ein kürzerer Export mindestens so lang angezeigt. MarkTexts HTML-Export kann also kürzer sein als angegeben. Wir haben den Inhalt jeder exportierten Datei mit dem Buch verglichen: jeden Buchstaben in der richtigen Reihenfolge, einschließlich der Kapitelnummer, die Pandoc als Listennummerierung ausgibt."
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "t": "Gemessen wurden nur MarkText und Zettlr unter Linux. Typora war nicht Teil dieses Tests und erhält hier daher keine Geschwindigkeitsbewertung."
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen und alle Durchläufe"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "Kann man mehrere Kapitel als ein Dokument exportieren?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**In Zettlr können Sie die Kapitel und ihre Reihenfolge auswählen.** Notizen können im selben Ordner bleiben, ohne im Export aufzutauchen. Wenn Sie ein Kapitel hinzufügen oder umbenennen, müssen Sie die Liste von Hand aktualisieren. Die Anfrage für diese Funktion in Typora ist noch offen."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr in der Vorschau mit vier Kapiteln links und dem Inhaltsverzeichnis des geöffneten Kapitels rechts"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "So richten Sie ein Projekt in Zettlr ein"
+    },
     "cmp:typora:takeaway": {
       "h": "c8fc48c5aae7",
       "t": "**Wechseln Sie zu MarkText**, wenn Ihnen gefällt, wie Typora arbeitet, und Sie Open Source möchten. Versuchen Sie es zuerst an Kopien, wenn Ihre Dateien Tabellen haben.\\n\\n**Wechseln Sie zu Zettlr**, wenn Sie eine Dissertation, ein Buch oder irgendetwas mit Quellen schreiben.\\n\\n**Wer sollte bei Typora bleiben?** Bleiben Sie, wenn Sie es gekauft haben und es genießen. Es ist ausgereift, wird immer noch aktualisiert, und Ihre Dateien sind nie eingesperrt. Sie können Ihre Meinung an jedem Tag ändern."
@@ -500,17 +564,9 @@
       "h": "bbbc057c39df",
       "t": "Wo Typora läuft"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "8f4e771be97e",
-      "t": "In den Versionshinweisen von MarkText steht, dass der Mac-Download nicht signiert ist. Die eigene Prüfung über die Kommandozeile auf einem Mac hat ihn abgelehnt, daher haben wir keine Zeitmessung durchgeführt."
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:alternatives/typora:Typora:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "Wir haben Typora und Zettlr nicht für eine Note zeitlich gemessen. In einer einmaligen Prüfung mit einem 1.8 MB Buch sahen wir etwa 1.25 Sekunden nach jedem Befehl nach. Bis dahin hatten beide Editoren den Text eingefügt und ein Wort im ganzen Buch ersetzt. Zettlr hatte den ganzen Text auch ausgeschnitten. Typora arbeitete noch an diesem Schritt. Typora öffnete unsere 3.7 MB Datei nicht."
+      "h": "540d487adeea",
+      "t": "Wir haben Typora für eine Bewertung nicht gemessen. Bei einem einmaligen Test mit einem 1.8-MB-Buch haben wir etwa 1.25 Sekunden nach jedem Befehl nachgesehen. Bis dahin hatten beide Editoren den Text eingefügt und ein Wort im ganzen Buch ersetzt. Zettlr hatte außerdem den gesamten Text gekürzt. Typora arbeitete an diesem Schritt noch. Typora hat unsere 3.7-MB-Datei nicht geöffnet."
     },
     "gr:alternatives/typora:Typora:Performance.st": {
       "h": "51e3a01219f2",
@@ -523,14 +579,6 @@
     "gr:alternatives/typora:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "Kein öffentlicher Nachweis"
-    },
-    "gr:alternatives/typora:Zettlr:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "Wir haben Typora und Zettlr nicht für eine Note zeitlich gemessen. In einer einmaligen Prüfung mit einem 1.8 MB Buch sahen wir etwa 1.25 Sekunden nach jedem Befehl nach. Bis dahin hatten beide Editoren den Text eingefügt und ein Wort im ganzen Buch ersetzt. Zettlr hatte den ganzen Text auch ausgeschnitten. Typora arbeitete noch an diesem Schritt. Typora öffnete unsere 3.7 MB Datei nicht."
-    },
-    "gr:alternatives/typora:Zettlr:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     }
   }
 }

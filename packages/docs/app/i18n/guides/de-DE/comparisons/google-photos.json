@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "9f9aad7be804",
-      "t": "**Wählen Sie Ente Photos für verschlüsselte Familiensicherungen**, ohne einen Server verwalten zu müssen, oder Immich, wenn Sie die Originale auf Ihren eigenen Laufwerken speichern möchten. Beide vollständigen Apps bieten vertraute Zeitleisten, Alben und Gesichtsgruppen."
+      "h": "cc8c3d87aee8",
+      "t": "Jahrelange Familienfotos aus Google Photos herauszuholen, ist nur der erste Schritt. **Wer sorgt dafür, dass die Backups weiterlaufen**, und findet jeder weiterhin sein Lieblingsfoto?"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -173,8 +173,8 @@
       "t": "Ente Photos kommt Googles Photos Erfahrung am nächsten, die man nicht anfassen muss, weil **Ente Ihre Bibliothek für Sie hosten und verschlüsselt halten kann.**"
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e9116f34eea3",
-      "t": "**Wählen Sie aus, welche Alben gesichert werden sollen.** Ente zufolge werden die Originale im Hintergrund hochgeladen. Auf iPhones und einigen Android-Smartphones können die Uploads jedoch unzuverlässig sein."
+      "h": "d9b904f76735",
+      "t": "**Wählen Sie aus, welche Alben gesichert werden sollen.** Ente lädt die Originale im Hintergrund hoch, aber auf iPhones und einigen Android-Smartphones funktionieren die Uploads nicht immer zuverlässig."
     },
     "alt:google-photos:app:ente.rev.good[1]": {
       "h": "9494b78185d1",
@@ -273,16 +273,16 @@
       "t": "Immich gibt Ihnen Googles Photos Annehmlichkeiten auf einer Festplatte, die Sie kontrollieren, aber **Sie werden die Person, die den Server am Laufen hält.**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "45d0f1a26158",
-      "t": "**Die Fotosuche fühlt sich vertraut an.** In den Anleitungen von Immich wird beschrieben, wie Sie nach Gesichtern oder Motiven suchen und eine Karte durchstöbern können. Eine Person behält Google Fotos dennoch zum Bearbeiten."
+      "h": "42b9948fe314",
+      "t": "**Auf Ihrem eigenen Server können Sie nach Gesichtern oder Motiven suchen.** Außerdem können Sie eine Karte Ihrer Fotos durchstöbern. Ein Nutzer verwendet Google Photos weiterhin zum Bearbeiten."
     },
     "alt:google-photos:app:immich.rev.good[1]": {
       "h": "15bd0c845828",
       "t": "**Für Speicherplatz auf Ihren eigenen Laufwerken fällt keine monatliche Gebühr an.** Planen Sie Kosten für einen Computer, Strom und eine zweite Kopie der Mediathek ein."
     },
     "alt:google-photos:app:immich.rev.good[2]": {
-      "h": "c17ed9a3cecc",
-      "t": "**Freunde können ihre Fotos hinzufügen, ohne beizutreten.** Immichs Teilungsanleitung sagt, Sie könnten Gast-Hochladungen für einen Albumlink einschalten."
+      "h": "8fbf279a9b75",
+      "t": "**Freunde können Fotos zu Ihrem Server hinzufügen, ohne beizutreten.** Aktivieren Sie Gast-Uploads für einen Album-Link."
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
       "h": "ea3fd8ec3867",
@@ -440,13 +440,49 @@
       "h": "351cb7e54b99",
       "t": "Immich-Fotos: Library of Congress"
     },
+    "orig:google-photos:plans": {
+      "h": "611a4c5f65d0",
+      "t": "Google bietet **15 GB kostenlos**, gemeinsam mit Gmail und Drive.\n\nIn den USA kosten 100 GB $1.99 pro Monat und 5 TB $19.99. Stand: Dezember 2026."
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "t": "Die kostenlose Alternative zu Google Photos im Vergleich"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "t": "Der Startbildschirm von Google Photos auf einem Smartphone, mit Erinnerungen über den neuesten Fotos"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "Der Startbildschirm von Google Photos auf einem Smartphone, mit Erinnerungen über den neuesten Fotos"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "Die Dokumente-Seite in Google Photos mit Gruppen für Belege, Notizen und Rezepte"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "t": "Können Verwandte Fotos ohne Konto hinzufügen?"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "t": "Laut der Anleitung von Immich können Gäste über einen geteilten Link Fotos hochladen. **Gast-Uploads sind zunächst deaktiviert, und jeder muss Ihren Server erreichen können.** Sie können den Link mit einem Passwort und einem Ablaufdatum versehen. Die Agent-Native-Edition ist nicht dafür eingerichtet, dass andere Geräte eine Verbindung herstellen. Verwandte können sie daher nicht auf diese Weise nutzen."
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "Ein geteiltes Immich-Album mit einem Pfeil, der auf die Schaltfläche „Share“ oben zeigt"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
     "cmp:google-photos:gridIntro": {
-      "h": "2acb5cd3d2b1",
-      "t": "**Die Suche nach einem Gesicht oder einer Phrase wie „rotes Auto“ hängt von der Ausgabe ab.** Beide Funktionen sind in der Agent-Native-Version von Immich ausgeschaltet. Ente Photos bietet beides in seinen Handy- und Desktop-Apps, sobald die Erkennung aktiviert ist, und Google Photos bietet Gesichtsgruppierung nicht in jeder Region."
+      "h": "6d42e593c7bb",
+      "t": "**Die Suche nach Gesichtern oder Motiven hängt von der installierten App ab.** In der hier gezeigten Immich-Version sind die Gesichtssuche und Suchen wie „rotes Auto“ deaktiviert.\n\nEnte Photos bietet beides in den Smartphone- und Desktop-Apps, sobald Sie die Erkennung aktivieren. Google Photos bietet die Gruppierung nach Gesichtern nicht in allen Regionen an."
     },
     "cmp:google-photos:takeaway": {
-      "h": "91e34835e1e3",
-      "t": "Bleiben Sie bei Google Fotos, wenn Sie automatische Sicherungen möchten, ohne einen Server zu warten. Wenn sich Ihre Familie auf Sie verlässt und Sie nachts nicht die Person sein möchten, die Probleme behebt, sind ein paar Euro im Monat ein fairer Tausch.\n\nWählen Sie Ente Photos, wenn Sie Ihr Smartphone sichern möchten, ohne gleich einen Server zu betreiben. Der gehostete Tarif beginnt mit 10 GB kostenlos, und später können Sie auf Ihren eigenen Server umsteigen. Wählen Sie Immich, wenn Sie viele Fotos haben und sich mit Computern auskennen. Eine große Mediathek, viele Videos oder der Wunsch, Ihre Erinnerungen selbst zu besitzen, sprechen dafür. Planen Sie von Anfang an eine zweite Kopie an einem anderen Ort ein.\n\n**Nutzen Sie Google Fotos eine Weile parallel zu einer der beiden Apps.** Lassen Sie die App, die Sie am häufigsten öffnen, die Entscheidung treffen."
+      "h": "cbf76ece46f2",
+      "t": "**Behalten Sie Google Photos für automatische Familien-Backups**, wenn Sie gern für Speicherplatz bezahlen und möchten, dass jemand anderes den Betrieb übernimmt.\n\nWählen Sie Ente Photos für verschlüsselte Backups, ohne einen Server verwalten zu müssen. Der gehostete Tarif beginnt mit 10 GB kostenlos, und später können Sie zu Ihrem eigenen Server wechseln.\n\nWählen Sie Immich, wenn Sie eine große Foto- und Videosammlung auf Ihren eigenen Laufwerken speichern möchten. Planen Sie vom ersten Tag an eine zweite Kopie an einem anderen Ort ein.\n\nBeide vollständigen Apps bieten vertraute Zeitleisten, Alben und Gesichtsgruppen. Nutzen Sie Ihre Wahl einige Monate parallel zu Google Photos, bevor Sie sich entscheiden."
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",
@@ -697,8 +733,8 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "32ffbabfc537",
-      "t": "In unserem Test hat Immich alle 520 Fotos hochgeladen. Im Album wurden jedoch Fehler angezeigt, bis wir es nach Abschluss der Erstellung der Vorschaubilder durch Immich neu geladen haben. Die Upload-Geschwindigkeiten konnten wir nicht vergleichen, da der selbst gehostete Ente-Server nicht die gesamte Gruppe angenommen hat."
+      "h": "d3cc1a521557",
+      "t": "Bei einem Probelauf mit 300 Fotos luden Immich und Ente die Bibliothek jeweils in weniger als einer Sekunde erneut. Das ist zu schnell, um die Apps in unserem Test fair zu vergleichen. Daher hatten wir nur zwei der drei Aufgaben, die wir für eine Leistungsbewertung benötigen."
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
@@ -713,8 +749,8 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "932f2fd1ce72",
-      "t": "In einem nicht zeitlich gemessenen Test hat ein selbst gehosteter Ente-Server mit der standardmäßigen Ratenbegrenzung 400 von 520 Fotos in einem Durchgang angenommen. Die übrigen 120 wurden wegen zu vieler Anfragen abgelehnt. Der Code der Web-App kennzeichnet diese Uploads als fehlgeschlagen und versucht es nur auf Aufforderung erneut. Die Upload-Geschwindigkeiten konnten wir nicht mit Immich vergleichen."
+      "h": "2e58365efe0c",
+      "t": "Ein selbst gehosteter Ente-Server mit der standardmäßigen Ratenbegrenzung nahm in einem Durchgang nur 400 von 520 Fotos an. Deshalb haben wir mit 300 geübt. Bei dieser Anzahl luden Ente und Immich die Bibliothek jeweils in weniger als einer Sekunde erneut. Das ist zu schnell, um die Apps in unserem Test fair zu vergleichen. Daher hatten wir nur zwei der drei Aufgaben, die wir für eine Leistungsbewertung benötigen."
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
       "h": "f83d298e6751",
