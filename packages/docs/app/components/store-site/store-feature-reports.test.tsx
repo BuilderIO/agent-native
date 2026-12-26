@@ -708,7 +708,8 @@ it("distinguishes the tested button handoff from full design system support", as
   expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
   for (const [id, values] of [
     ["vscode-extensions", ["verified", "partial", "missing"]],
-    // oracle-change: The new VS Code checks confirm all three features in the OSS build.
+    // oracle-change: The VS Code revision in code-server 4.150.0 implements webview panels,
+    // an .ipynb editor and a three-way merge editor. Running notebook cells remains unchecked.
     ["panels", ["verified", "verified", "missing"]],
     ["notebooks", ["verified", "verified", "partial"]],
     ["merge", ["verified", "verified", "partial"]],
@@ -760,8 +761,9 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
   expect(handoff.tested).toEqual([0, 1]);
-  // oracle-change: GIMP is the fourth editor. Masks survive but text becomes pixels.
+  // oracle-change: GIMP exports masks but the edited text reopened as pixels.
   expect(handoff.values).toEqual(["partial", "verified", "partial", "partial"]);
+  expect(handoff.sources[3]).toContain("plug-ins/file-psd/psd-export.c");
   for (const source of handoff.sources.slice(0, 2))
     expect(source).toContain(
       "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
