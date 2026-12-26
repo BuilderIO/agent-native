@@ -22,12 +22,6 @@ export const memos: AppGuide = {
       width: 2880,
       height: 1800,
     },
-    {
-      src: "/store-preview/guides/memos/memos-search.webp",
-      alt: "Memos inside Agent-Native filtered to “notebook”, showing matching stationery-shop notes with the term highlighted and tags in the sidebar",
-      width: 1572,
-      height: 1012,
-    },
   ],
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
@@ -97,6 +91,17 @@ export const memos: AppGuide = {
         {
           text: [
             "**Yes, if you can remember a detail about it.** Suppose you want a recipe that used lentils. Search within #dinner for the ingredient and you can ignore the rest of your notes. Apple Notes also lets you use tags, so that alone is little reason to switch.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Memos in Agent-Native",
+              src: "/store-preview/guides/memos/memos-search.webp",
+              alt: "Memos inside Agent-Native filtered to “notebook”, showing matching stationery-shop notes with the term highlighted and tags in the sidebar",
+              width: 1572,
+              height: 1012,
+            },
           ],
         },
         {

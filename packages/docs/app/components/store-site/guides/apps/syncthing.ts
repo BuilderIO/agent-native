@@ -53,14 +53,6 @@ export const syncthing: AppGuide = {
       alt: "Restore Versions lists Captions.txt and Red Dunes.jpg with neither selected",
       caption: "We didn’t restore either file.",
     },
-    {
-      src: "/store-preview/guides/dropbox/syncthing-dec23-receive-only.png",
-      width: 1110,
-      height: 946,
-      alt: "Earth from Above in Receive Only mode with one local addition and Studio Mac listed as the other device",
-      caption:
-        "A draft added to the receive-only folder on Laptop was absent from Studio eleven seconds later.",
-    },
   ],
   headline: "How do I share a folder?",
   body: "**Start with the two computers you want to connect.** Syncthing’s setup guide says to add the laptop’s device ID on the desktop and the desktop’s ID on the laptop. Share a folder from one computer, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
@@ -244,7 +236,18 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. A receive-only folder keeps your local edits from spreading to the other computers.** It still takes updates from those devices.",
+            "**Yes. A receive-only folder keeps your local edits from spreading while it still takes updates from your other computers.** In our test, a draft added on Laptop was absent from Studio eleven seconds later.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Syncthing",
+              src: "/store-preview/guides/dropbox/syncthing-dec23-receive-only.png",
+              alt: "Earth from Above in Receive Only mode with one local addition and Studio Mac listed as the other device",
+              width: 1110,
+              height: 946,
+            },
           ],
         },
         {
