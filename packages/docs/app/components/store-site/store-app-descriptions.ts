@@ -1,7 +1,7 @@
 // English editorial edition. Other locales use the translated Store listing.
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   excalidraw: [
-    "Excalidraw is a shared whiteboard for sketches, flowcharts and wireframes. Its hand-drawn lines give even a neatly organized diagram the feel of a work in progress.",
+    "Excalidraw is a **shared whiteboard for sketches, flowcharts and wireframes**. Its hand-drawn lines give even a neatly organized diagram the feel of a work in progress.",
     "In a design review, teammates can rearrange a flowchart together and the arrows follow the boxes. Save an editable copy if you’ll need it after the session.",
   ],
   openpencil: [
@@ -40,7 +40,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
   ],
   drawdb: [
-    "drawDB is a free, open-source diagram editor for planning a database. Draw tables on a canvas or start with the SQL that creates them.",
+    "drawDB is a free, open-source diagram editor for planning a database. **Draw tables on a canvas or start with the SQL that creates them**.",
     "For an online shop, link each order to a customer, then add a table for the items in each order. Inspect the SQL that drawDB generates to see how the tables fit together.",
     "You can work without an account, but editing together in real time requires a paid plan. Your diagrams stay in this Agent-Native Desktop profile, so export a copy before switching computers.",
   ],
@@ -50,7 +50,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, but Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account. Streaming sites had trouble in the version we reviewed. Newer versions have a fix, which we haven’t tested.",
   ],
   dbeaver: [
-    "DBeaver Community is a free, open-source SQL editor for working with several databases in one window. You can browse tables, run queries and move data between PostgreSQL, MySQL, SQLite and other databases.",
+    "DBeaver Community is a free, open-source SQL editor for **working with several databases in one window**. You can browse tables, run queries and move data between PostgreSQL, MySQL, SQLite and other databases.",
     "To find a customer’s orders, follow the line between the two tables in the diagram to see which columns to join. If you spot a mistake in a row, you can preview the SQL for your edit before saving it.",
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
   ],
@@ -154,41 +154,41 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "To draw a tiny game character, zoom in until you can place each pixel with the pencil. Fill the outline with a color from the palette, then zoom back out to see whether the face is still easy to read.",
   ],
   cadcraft: [
-    "CADCraft is a free, open-source drafting app for 2D plans and technical drawings. You can place each line by its coordinates and add dimensions for the person building the part.",
+    "CADCraft is a free, open-source drafting app for 2D plans and technical drawings. You can **place each line by its coordinates** and add dimensions for the person building the part.",
     "A hatch pattern can fill a panel while leaving the mounting holes clear. You can still adjust the pattern after reopening the DXF.",
     "Agent-Native installs the pre-alpha web edition, which can’t open DWGs or link other drawings. Ask for a DXF and save before closing the tab because there’s no autosave.",
   ],
   graphviz: [
-    "Graphviz Online maps connections automatically, which is handy for tracing dependencies in a software project. You describe the connections in DOT text, and Graphviz decides where the boxes and arrows go.",
+    "Graphviz Online **maps connections automatically**, which is handy for tracing dependencies in a software project. You describe the connections in DOT text, and Graphviz decides where the boxes and arrows go.",
     "To map a software release, connect the build step to the tests and the tests to the release. If two sets of tests can run in parallel, give each its own arrow from the build step.",
     "Keep a copy of your DOT text. Fix any error before reloading or you can lose your latest changes without warning.",
   ],
   materialcraft: [
-    "MaterialCraft is a free, open-source tool for making repeating textures for 3D models. Connect blocks that generate patterns and adjust them with sliders.",
+    "MaterialCraft is a free, open-source tool for **making repeating textures for 3D models**. Connect blocks that generate patterns and adjust them with sliders.",
     "For a stone wall, try smaller stones and watch the pattern update across the model. Once the scale looks right, render the images or share the project so someone else can adjust it.",
     "Agent-Native installs the web edition. Anyone can open the project in a browser without an account, but MaterialCraft can’t export an SBSAR file for use in other apps.",
   ],
   mermaid: [
-    "Mermaid Live Editor turns text into diagrams for documentation. Write the steps in a flowchart or the messages in a sequence diagram, and the editor lays them out as you type.",
+    "Mermaid Live Editor **turns text into diagrams** for documentation. Write the steps in a flowchart or the messages in a sequence diagram, and the editor lays them out as you type.",
     "In a password reset diagram, you can add a step for an expired link and the editor makes room for it. You can download a PNG or SVG without an account.",
     "Keep the text alongside the picture for future edits. A typo can leave the previous diagram on screen, dimmed, so fix the marked line before sharing it.",
   ],
   solidcraft: [
-    "SolidCraft is a free, open-source CAD app for designing mechanical parts to 3D print. Start with a measured sketch and give it thickness to make a solid.",
+    "SolidCraft is a free, open-source CAD app for **designing mechanical parts to 3D print**. Start with a measured sketch and give it thickness to make a solid.",
     "If a bracket’s mounting holes are too close together, change the spacing in the sketch and the model updates. SolidCraft lists STL and 3MF export, so check the dimensions in your slicer before printing.",
     "Keep a copy with Download design in the File menu. In Firefox and Safari, clearing browser data can erase saved designs.",
   ],
   texturecraft: [
-    "TextureCraft is a free, open-source app for painting directly on 3D models. Layers and masks let you decide where each material shows through.",
+    "TextureCraft is a free, open-source app for **painting directly on 3D models**. Layers and masks let you decide where each material shows through.",
     "For a well-used camera, add a metal layer, hide it with a black mask and apply the edge wear generator. Metal peeks through around the lens rim without you tracing every edge by hand.",
     "Agent-Native installs the web edition, which is still in alpha and can’t open Substance 3D Painter’s SPP files. Start with a project you can afford to redo.",
   ],
   jsoncrack: [
-    "JSON Crack turns nested data into an interactive diagram. If you work with web services, you can follow the branches of a long JSON response to see which values belong together.",
+    "JSON Crack **turns nested data into an interactive diagram**. If you work with web services, you can follow the branches of a long JSON response to see which values belong together.",
     "Suppose a shop returns several orders, each with a list of items. Follow one branch to see whether the discount field sits on the order or inside an individual item.",
   ],
   storybook: [
-    "Storybook lets developers and designers look at one interface component at a time. Each example, called a story, shows the component in a particular state, such as a button waiting for a payment to finish.",
+    "Storybook lets developers and designers **look at one interface component at a time**. Each example, called a story, shows the component in a particular state, such as a button waiting for a payment to finish.",
     "Open a button story with a label control, try a longer translation and narrow the preview to phone width. You can see whether the text wraps without going through checkout.",
     "You’ll need a Storybook running locally. Enter its address in Agent-Native to open it in a separate tab beside your coding agent.",
   ],
