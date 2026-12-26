@@ -1,3 +1,4 @@
+import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import excelUniver from "../../scripts/store-evidence/fieldwork/office/excel-univer.json";
 import powerpointOpenSlide from "../../scripts/store-evidence/fieldwork/office/powerpoint-open-slide.json";
 import sharedOffice from "../../scripts/store-evidence/fieldwork/office/shared.json";
@@ -8141,6 +8142,9 @@ export function storeFieldwork(
 }
 
 function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
+  if (locale === "en-US" && slug === "photoshop") {
+    return { trial: gimpTrial };
+  }
   const own = locale === "en-US" ? guideData(slug) : undefined;
   if (own) {
     const recorded = own.recordedTimings && recordedFieldwork(slug)?.trial;
