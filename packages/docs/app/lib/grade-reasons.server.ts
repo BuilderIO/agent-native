@@ -1294,7 +1294,7 @@ export const gradeReasons: Partial<
     SOLIDWORKS: {
       Development: {
         sentence:
-          "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates.",
+          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
         status: "No public record",
       },
       Performance: {
@@ -2002,7 +2002,7 @@ export const gradeReasons: Partial<
     SOLIDWORKS: {
       Development: {
         sentence:
-          "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates.",
+          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
         status: "No public record",
       },
       Performance: {
@@ -2619,7 +2619,7 @@ export const gradeReasons: Partial<
     SOLIDWORKS: {
       Development: {
         sentence:
-          "We couldn’t open the SOLIDWORKS service pack calendar and found no other complete list of its update dates.",
+          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
         status: "No public record",
       },
       Performance: {
