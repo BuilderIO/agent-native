@@ -106,6 +106,29 @@ export const clips: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "who-can-watch",
+      heading: "Who can watch my recording?",
+      blocks: [
+        {
+          text: [
+            "**Anyone with the link, unless you or an admin change the setting.** Open Share before you send it. There you can invite people by email, limit the video to your team or add a password for free.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Agent-Native Clips",
+              src: "/store-preview/guides/clips/clips-share-panel.webp",
+              alt: "The sharing options in Agent-Native Clips, set to anyone with the link, with a switch for a password",
+              width: 2880,
+              height: 1800,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "comments",
       heading: "Can people comment on one moment in your video?",
       blocks: [
