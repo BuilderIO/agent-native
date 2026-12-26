@@ -409,6 +409,8 @@ export function prepareCreatedDraftReplay(
                   authoredBaseRevision: baseRevision,
                   authoredBaseContent: created.content,
                   authoredCandidateContent: snapshot.content,
+                  priorAuthoredCandidateContent: undefined,
+                  priorAuthoredEditGeneration: undefined,
                 }
               : {}),
         }
@@ -448,6 +450,18 @@ export function prepareCreatedDraftReplay(
             authoredBaseRevision: replaySnapshot.authoredBaseRevision,
             authoredBaseContent: replaySnapshot.authoredBaseContent,
             authoredCandidateContent: replaySnapshot.authoredCandidateContent,
+            ...(replaySnapshot.priorAuthoredCandidateContent !== undefined
+              ? {
+                  priorAuthoredCandidateContent:
+                    replaySnapshot.priorAuthoredCandidateContent,
+                }
+              : {}),
+            ...(replaySnapshot.priorAuthoredEditGeneration !== undefined
+              ? {
+                  priorAuthoredEditGeneration:
+                    replaySnapshot.priorAuthoredEditGeneration,
+                }
+              : {}),
           }
         : {}),
     },
