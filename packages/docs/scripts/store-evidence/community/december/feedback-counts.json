@@ -398,12 +398,20 @@
       }
     ]
   },
+  "Agent-Native Calendar": {
+    "finalCheck": true,
+    "sources": []
+  },
   "Agent-Native Clips": {
     "finalCheck": true,
     "sources": [],
     "bugReports": {
       "GitHub": 1
     }
+  },
+  "Agent-Native Mail": {
+    "finalCheck": true,
+    "sources": []
   },
   "Amplitude": {
     "finalCheck": true,
@@ -1630,6 +1638,21 @@
       }
     ]
   },
+  "DbGate": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "G2",
+        "counts": [2, 13, 0],
+        "href": "https://www.g2.com/products/dbgate/reviews"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 2, 0],
+        "href": "https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=dbgate&sort=byDate&type=comment"
+      }
+    ]
+  },
   "DeckCraft": {
     "finalCheck": true,
     "sources": [
@@ -2571,6 +2594,11 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [0, 3, 2],
+        "href": "https://apps.apple.com/us/app/helio-sequencer/id6502380900?see-all=reviews"
       }
     ],
     "bugReports": {
@@ -5803,12 +5831,27 @@
       "GitHub": 62
     }
   },
+  "iTerm2": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [17, 4, 17],
+        "href": "https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=iterm2&sort=byDate&type=comment"
+      },
+      {
+        "label": "G2",
+        "counts": [1, 3, 0],
+        "href": "https://www.g2.com/products/iterm2/reviews"
+      }
+    ]
+  },
   "openDAW": {
     "finalCheck": true,
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 0, 1],
+        "counts": [0, 1, 1],
         "href": "https://news.ycombinator.com/"
       },
       {

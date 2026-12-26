@@ -274,10 +274,11 @@
     "released": 5
   },
   "Finder": {
-    "source": "https://support.apple.com/en-us/100100",
+    "source": "https://en.wikipedia.org/wiki/MacOS_Tahoe",
+    "secondSource": "https://en.wikipedia.org/wiki/MacOS_Golden_Gate",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 7,
+    "unknown": 4
   },
   "Firefox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/f/firefox.rb",
@@ -307,6 +308,11 @@
     "source": "https://ghostty.org/docs/install/release-notes",
     "counted": 12,
     "released": 2
+  },
+  "GIMP": {
+    "source": "https://www.gimp.org/news/",
+    "counted": 12,
+    "released": 5
   },
   "Gmail": {
     "source": "https://workspaceupdates.googleblog.com/search/label/Gmail",
@@ -384,6 +390,11 @@
     "source": "https://github.com/immich-app/immich/releases",
     "counted": 12,
     "released": 9
+  },
+  "Inkscape": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/master/Casks/i/inkscape.rb",
+    "counted": 12,
+    "released": 2
   },
   "InvokeAI": {
     "source": "https://github.com/invoke-ai/InvokeAI/releases",
@@ -644,11 +655,17 @@
     "counted": 12,
     "released": 8
   },
+  "RawTherapee": {
+    "source": "https://github.com/RawTherapee/RawTherapee/releases",
+    "counted": 12,
+    "released": 1
+  },
   "RustyFiles": {
-    "source": "https://github.com/gelenmedya/rustyfiles/releases/tag/v0.3.2",
+    "source": "https://github.com/gelenmedya/rustyfiles/releases",
     "first": "2026-11-08",
     "counted": 0,
-    "released": 0
+    "released": 1,
+    "updates": ["2026-11-13", "2026-11-30"]
   },
   "Scribus": {
     "source": "https://github.com/scribusproject/scribus/blob/ee8a92217bca87f25f70949d93923df0b59c0365/ChangeLog",
