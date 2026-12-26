@@ -379,6 +379,12 @@ it("keeps the open grade panel when the page scrolls under a resting mouse", () 
   fireEvent.pointerOut(overall, { ...mouse, relatedTarget: document.body });
   wait();
   expect(open()).toEqual(["false", "false"]);
+  // A tap right after the mouse reached another grade keeps its own panel.
+  fireEvent.pointerMove(overall, mouse);
+  fireEvent.pointerDown(speed, { pointerType: "touch" });
+  fireEvent.click(speed);
+  wait();
+  expect(open()).toEqual(["false", "true"]);
 });
 
 it.each([
