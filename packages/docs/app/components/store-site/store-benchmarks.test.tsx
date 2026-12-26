@@ -325,11 +325,13 @@ it("says a file count without a letter is not part of the Overall", () => {
   // oracle-change: Four of the 12 published documents passed both checks.
   expect(line("WordCraft")).toContain("4 of 12 files");
   expect(line("WordCraft")).not.toContain(outsideOverall);
-  // oracle-change: AFFiNE opened ten published pages. AppFlowy still has a count for pages we wrote.
+  // oracle-change: Both apps opened ten published pages. ChartDB still has a count without a letter.
   expect(line("AFFiNE")).toContain("10 of 10 files");
   expect(line("AFFiNE")).not.toContain(outsideOverall);
-  expect(line("AppFlowy")).toContain("0 of 12 pages");
-  expect(line("AppFlowy")).toContain(outsideOverall);
+  expect(line("AppFlowy")).toContain("10 of 10 files");
+  expect(line("AppFlowy")).not.toContain(outsideOverall);
+  expect(line("ChartDB")).toContain("4 of 10 published DBML designs");
+  expect(line("ChartDB")).toContain(outsideOverall);
   // GridCraft’s file grade has a letter, so it does count.
   expect(line("GridCraft")).not.toContain(outsideOverall);
 });

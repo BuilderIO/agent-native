@@ -431,17 +431,14 @@
     "label": "Pages that opened in the app, opening only",
     "total": 10,
     "passed": {
-      "AFFiNE": 10
-    },
-    "counts": {
-      "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves. There’s no grade, because we don’t have 10 by other people that we’re allowed to use."
+      "AFFiNE": 10,
+      "AppFlowy": 10
     },
     "openingOnly": true,
-    "totals": {
-      "AFFiNE": 10,
-      "AppFlowy": 12
-    },
-    "note": "We put ten published Markdown files in a ZIP ourselves, following the layout of a Notion export. AFFiNE 0.27.4 on Linux imported all ten pages with the expected titles and text previews. We didn’t export them from Notion or send them back."
+    "notes": {
+      "AFFiNE": "We put ten published Markdown files in a ZIP ourselves, following the layout of a Notion export. AFFiNE 0.27.4 on Linux imported all ten pages with the expected titles and text previews. We didn’t export them from Notion or send them back.",
+      "AppFlowy": "AppFlowy 0.15.3 on a Mac opened ten Markdown pages from a published Notion handbook export without an account. We matched text at the start and end of each page. File IDs appeared in the titles. We didn’t grade formatting, pictures or the trip back to Notion."
+    }
   },
   "apple-notes": {
     "label": "Notes that looked right in the app and back in Apple Notes",
