@@ -62,7 +62,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       good: [
         "**Find a shot by describing it.** Apple says you can search for an action in the picture or a phrase in the dialogue on a Mac with Apple silicon. Apple lists Visual Search in U.S. English only.",
         "**Try another take in place.** Apple’s guide shows how to use Auditions to compare several shots in the same spot on the timeline.",
-        "**Get finished videos out quickly.** Final Cut Pro exported our five-minute film in 43 seconds. The next app, Kdenlive, took 99.",
+        "**Get finished videos out quickly.** A five-minute film took 43 seconds to export. The next fastest app, Kdenlive, took 99.",
         "**Buy the Mac app outright.** Apple still sells Final Cut Pro for Mac separately for $299.99 in the U.S.",
       ],
       bad: [
@@ -93,7 +93,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I move a shot without moving the music?",
-          a: "Yes. Apple's release notes say pressing the grave accent key while moving a shot in the primary storyline keeps connected clips in place.",
+          a: "Yes. Apple’s release notes say pressing the grave accent key while moving a shot in the primary storyline keeps connected clips in place.",
           sources: [
             [
               "Final Cut Pro release notes",
@@ -247,7 +247,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft is a track-based editor its makers still call an alpha. Get installs the web edition, and our clip and pictures show FilmCraft 0.21.1 for Mac.",
+        "FilmCraft is a track-based editor its makers still call an alpha. Get installs the web edition. The clip and pictures here show FilmCraft 0.21.1 for Mac.",
       slides: [
         clipSlide(filmcraftDesktop),
         {
@@ -291,7 +291,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         bad: [
           "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML.",
           "**Check gradual slowdowns.** In our test, a clip set to slow gradually from 100% to 25% over eight seconds in FilmCraft 0.21.1’s web edition came out at normal speed, in the preview and in the exported MOV.",
-          "**Bring your captions.** FilmCraft’s documentation says speech recognition is off in 0.21.1. In our test, its web edition imported two captions and saved both in a new SRT file.",
+          "**Bring your captions.** FilmCraft’s documentation says speech recognition is off in 0.21.1. Its web edition can import an SRT file instead, and it saved both captions we brought in to a new one.",
         ],
         quotes: [
           {
@@ -316,7 +316,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will FilmCraft preserve a title I made in Final Cut Pro?",
-            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles. When we used FilmCraft’s command-line tool to export and reopen its own FCPXML, the title was gone. Keep a finished movie for reference.",
+            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles. The title was gone when FilmCraft’s command-line tool exported an edit as FCPXML and reopened it. Keep a finished movie for reference.",
             sources: [
               [
                 "FilmCraft’s XML importer",
@@ -480,8 +480,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
           app: "Shotcut",
           cells: [
             { status: "missing", text: "No importer in code" },
-            { status: "missing", text: "Sample file didn't open" },
-            "The one sample FCPXML file we tried didn’t open in Shotcut 26.11.15 on Linux. To change individual shots, plan to rebuild the edit.",
+            { status: "missing", text: "Sample file didn’t open" },
+            "Shotcut 26.11.15 on Linux didn’t open the one sample FCPXML file we tried. To change individual shots, plan to rebuild the edit.",
           ],
         },
       ],
