@@ -825,22 +825,22 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
   );
   const en = await renderGuide("en-US");
   expect(en.headers).toContain("Performance");
-  expect(en.markdown).toContain("Performance · C");
+  expect(en.markdown).toContain("Performance · A");
   expect(en.markdown).toContain("Performance · D");
+  // oracle-change: The summary explains the message now, not the name of the step.
+  expect(en.markdown).toContain(
+    "Shotcut’s opening time includes that message.",
+  );
   // oracle-change: The explanation is in “About these grades”, right under the table.
   const introduction = en.html.slice(
     en.html.indexOf("</table>"),
     en.html.indexOf('id="interface"'),
   );
-  // oracle-change: FilmCraft joined, so the notes say why CapCut has a C and what the message costs Shotcut.
-  for (const text of [introduction, en.markdown]) {
-    expect(text).toContain("Without the opening job, CapCut would get a B.");
-    expect(text).toContain("Shotcut would get a C (52.9) instead of a D.");
-  }
+  for (const text of [introduction, en.markdown])
+    expect(text).toContain("B for CapCut and C for Shotcut");
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
     const { html, markdown, headers, performance } = await renderGuide(locale);
-    // oracle-change: Translated pages list FilmCraft but not Kdenlive or Shotcut, so its grade now brings the column, with CapCut’s C.
-    expect(headers).toContain(performance);
+    expect(headers).not.toContain(performance);
     expect(markdown).not.toContain("## Grades");
     expect(markdown).not.toContain(performance + " ·");
     for (const text of [html, markdown])
