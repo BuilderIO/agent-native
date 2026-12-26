@@ -1,0 +1,41 @@
+app,task,round,ms,counts
+AppFlowy,"Import a 90,000-word page and open it",1,1498.2,yes
+AppFlowy,"Import a 90,000-word page and open it",2,1512.8,yes
+AppFlowy,"Import a 90,000-word page and open it",3,1494.1,yes
+AppFlowy,"Import a 90,000-word page and open it",4,1489.4,yes
+AppFlowy,"Import a 90,000-word page and open it",5,1527.0,yes
+AppFlowy,"Open a 90,000-word page",1,349.2,yes
+AppFlowy,"Open a 90,000-word page",2,372.1,yes
+AppFlowy,"Open a 90,000-word page",3,345.2,yes
+AppFlowy,"Open a 90,000-word page",4,354.9,yes
+AppFlowy,"Open a 90,000-word page",5,353.2,yes
+AppFlowy,"Jump to the end of a 90,000-word page",1,1260.8,yes
+AppFlowy,"Jump to the end of a 90,000-word page",2,1264.0,yes
+AppFlowy,"Jump to the end of a 90,000-word page",3,1277.4,yes
+AppFlowy,"Jump to the end of a 90,000-word page",4,1257.4,yes
+AppFlowy,"Jump to the end of a 90,000-word page",5,1255.9,yes
+AppFlowy,"Find a word in a 90,000-word page",1,748.5,no
+AppFlowy,"Find a word in a 90,000-word page",2,776.4,no
+AppFlowy,"Find a word in a 90,000-word page",3,786.9,no
+AppFlowy,"Find a word in a 90,000-word page",4,779.4,no
+AppFlowy,"Find a word in a 90,000-word page",5,771.7,no
+AFFiNE,"Import a 90,000-word page and open it",1,7503.5,yes
+AFFiNE,"Import a 90,000-word page and open it",2,7382.1,yes
+AFFiNE,"Import a 90,000-word page and open it",3,7490.6,yes
+AFFiNE,"Import a 90,000-word page and open it",4,7439.4,yes
+AFFiNE,"Import a 90,000-word page and open it",5,7316.8,yes
+AFFiNE,"Open a 90,000-word page",1,5737.2,yes
+AFFiNE,"Open a 90,000-word page",2,5959.9,yes
+AFFiNE,"Open a 90,000-word page",3,5796.7,yes
+AFFiNE,"Open a 90,000-word page",4,5861.5,yes
+AFFiNE,"Open a 90,000-word page",5,5975.4,yes
+AFFiNE,"Jump to the end of a 90,000-word page",1,581.2,yes
+AFFiNE,"Jump to the end of a 90,000-word page",2,562.6,yes
+AFFiNE,"Jump to the end of a 90,000-word page",3,612.7,yes
+AFFiNE,"Jump to the end of a 90,000-word page",4,606.9,yes
+AFFiNE,"Jump to the end of a 90,000-word page",5,631.3,yes
+AFFiNE,"Find a word in a 90,000-word page",1,983.1,no
+AFFiNE,"Find a word in a 90,000-word page",2,1127.7,no
+AFFiNE,"Find a word in a 90,000-word page",3,1116.0,no
+AFFiNE,"Find a word in a 90,000-word page",4,997.4,no
+AFFiNE,"Find a word in a 90,000-word page",5,998.5,no

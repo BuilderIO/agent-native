@@ -4216,6 +4216,8 @@ const messages = {
       "我們在自建的本機測試頁面中只測試了 tldraw 和 Excalidraw，每張座位圖有 3,240 個座位。AFFiNE 未納入這次測試。",
     databaseAppsTimed:
       "drawDB 和 ChartDB 的速度評分只比較這兩款應用程式，測試用的是一個虛構的、有 2,000 張資料表的資料庫。兩者都在瀏覽器中執行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 沒有參加這項測試。",
+    noteAppsTimed:
+      "AppFlowy 和 AFFiNE 的速度評分只比較這兩款應用程式，測試時在同一台租用的 Mac 上使用虛構的長文件。Notion 沒有參加這項測試。",
   },
   grades: {
     app: "應用程式",

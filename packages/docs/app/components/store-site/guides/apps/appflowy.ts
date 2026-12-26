@@ -1,4 +1,5 @@
 import { appflowyCrew, clipSlide } from "../clips";
+import { notionPerformance } from "../notion-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -59,6 +60,7 @@ export const appflowy: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Decide who needs access before you move.** Notion’s free plan lets you invite up to ten guests. AppFlowy’s free cloud plan is for one person. Its separate free server allows up to three guests, but it doesn’t work with the desktop or mobile apps.",
+  performance: notionPerformance.summary,
   compatibility: {
     heading: "Can you bring your Notion pages into AppFlowy?",
     table: {
