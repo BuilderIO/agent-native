@@ -630,7 +630,7 @@ export const gradeReasons: Partial<
     "Final Cut Pro": {
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
+          "We couldn’t finish a fair speed test of Final Cut Pro on December 24.",
         status: "Not graded",
       },
     },
@@ -1518,7 +1518,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Premiere Pro and FilmCraft. We timed only two small steps, and a grade needs three shared jobs.",
+          "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not graded",
       },
     },
@@ -2534,7 +2534,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
+        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not tested",
       },
     },
@@ -3078,7 +3078,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of these apps.",
+        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
         status: "Not tested",
       },
     },
