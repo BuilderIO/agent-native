@@ -294,7 +294,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       caption:
         "Each column covers the same 23 files edited in PdfCraft’s web edition. Three started as PDFs and 20 came from published presentations we saved as PDFs. We compared pictures of 91 of the 886 pages. A file had to pass all three checks to count.",
     },
-    body: "**Yes, for 10 of the 23 PDFs we tried.** PdfCraft’s web edition rotated the first page and deleted the second. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell.\n\n**Keep the signed original.** In a separate check, changing pages with PdfCraft’s command-line tool invalidated one document’s certification in Acrobat. Make changes before anyone signs.\n\nCheck text changes, forms and redactions separately. These edits were in PdfCraft’s web edition, the edition Get installs.",
+    body: "**Yes, for 10 of the 23 PDFs we tried.** PdfCraft’s web edition, which Get installs, rotated the first page and deleted the second. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell.\n\n**Keep the signed original.** In a separate check with the command-line version, Acrobat marked one document’s certification invalid because we’d changed its pages. Make changes before anyone signs.\n\nCheck text changes, forms and redactions separately.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",

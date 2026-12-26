@@ -52,14 +52,14 @@ export const filmcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "FilmCraft’s trim tools should look familiar if you know Premiere. The web edition can’t open Premiere projects directly. It opened our exported timelines, but the footage stayed offline.",
+      "FilmCraft’s trim tools should look familiar if you know Premiere. The web edition can’t open Premiere projects directly, and timelines exported from Premiere open with their footage offline.",
     good: [
       "**Your source and your cut stay in view.** FilmCraft has separate monitors for both, with the timeline below. The makers list familiar ripple, roll, slip and slide tools.",
       "**Keep a separate subtitle file.** FilmCraft’s web edition can import and save SRT subtitles. In the standalone Mac app, you can reopen the project and keep editing your corrections.",
       "**You can adjust the mix as you listen.** FilmCraft’s guide describes recording fader moves during playback, then editing them on the timeline.",
     ],
     bad: [
-      "**A timeline export can leave you rebuilding the edit.** FilmCraft’s web edition (0.21.1) can’t open .prproj files, and the clips in our exported timelines stayed offline. Save a reference movie while you still have access to Premiere.",
+      "**A timeline export can leave you rebuilding the edit.** FilmCraft’s web edition (0.21.1) can’t open .prproj files, and the clips stayed offline in all 12 timelines we exported from Premiere. Save a reference movie while you still have access to Premiere.",
       "**Check your camera settings.** FilmCraft’s makers list camera RAW as unsupported. They say 10-bit 4:2:2 H.264 and HEVC files need a compatible Mac in this release.",
       "**The makers still call it an alpha.** Try a complete video with your own footage before taking on paid work.",
     ],
@@ -67,7 +67,7 @@ export const filmcraft: AppGuide = {
   headline: "What will feel familiar from Premiere Pro?",
   body: "**You can compare the source clip with your edit side by side, just as in Premiere.** The Vertical workspace gives phone footage more room, and the Color workspace lets you check the scopes alongside the shot.",
   result:
-    "**Leave time to retry a 4K export.** FilmCraft’s web edition, version 0.21.1, stopped twice while we worked with 4K clips: once as we jumped along the timeline, and once at the end of an H.264 export that left no file. Both worked on another try.",
+    "**Leave time to retry a 4K export.** FilmCraft’s web edition 0.21.1 stopped twice while we worked with 4K clips: once as we jumped along the timeline, and once at the end of an H.264 export that left no file. Both worked on another try.",
   snag: "We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash, so start with a short project and keep copies.",
   comparison: "Features",
   tradeoff:
@@ -84,26 +84,26 @@ export const filmcraft: AppGuide = {
           app: "Premiere project (.prproj)",
           cells: [
             { status: "missing", text: "Not supported" },
-            "FilmCraft web 0.21.1 says it doesn’t recognize the format. Its makers describe partial support in a later test build we haven’t tried.",
+            "FilmCraft’s web edition 0.21.1 doesn’t recognize Premiere projects. Its makers describe partial support in a later test build we haven’t tried.",
           ],
         },
         {
           app: "Exported timeline (OpenTimelineIO)",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "The web edition opened all 12 timelines but couldn’t link the footage. We made these timelines ourselves, so they don’t count toward the grade.",
+            "All 12 timelines opened, but the web edition couldn’t link the footage. The timelines are our own, so they don’t count toward the grade.",
           ],
         },
         {
           app: "Subtitles (.srt)",
           cells: [
             { status: "verified", text: "Works" },
-            "We imported and saved subtitles on the web. In the standalone Mac app, corrections stayed editable after reopening the project.",
+            "The web edition can import and save subtitles. In the standalone Mac app, corrections stayed editable after reopening the project.",
           ],
         },
       ],
     },
-    body: "**Check where each replacement shot starts.** Replacing a missing clip with From Bin can start it at the beginning instead of at your cut. FilmCraft’s Match Frame command gets it right once you set the position.\n\n**Save a reference movie alongside the original footage.** FilmCraft lists Final Cut Pro 7 XML, AAF and OpenTimelineIO for moving edits. Even with FilmCraft’s own command-line tool, a title disappeared when we exported and reopened an edit as XML or AAF. XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Watch the transitions if you’re coming from Kdenlive.** FilmCraft’s command-line tool turned three unfamiliar transitions into crossfades. The footage and music came through, but the titles were missing and Kdenlive had already left out the color adjustments.",
+    body: "**Check where each replacement shot starts.** Replacing a missing clip with From Bin can start it at the beginning instead of at your cut. FilmCraft’s Match Frame command gets it right once you set the position.\n\n**Save a reference movie alongside the original footage.** FilmCraft lists Final Cut Pro 7 XML, AAF and OpenTimelineIO for moving edits. But a title disappeared when FilmCraft’s own command-line tool saved an edit as XML or AAF and reopened it. XML kept the cuts, dissolves, speed change, zoom, music level and basic color adjustments. AAF also lost the speed change, zoom and color adjustments.\n\n**Watch the transitions if you’re coming from Kdenlive.** In the one Kdenlive film we tried, FilmCraft’s command-line tool turned three unfamiliar transitions into crossfades. The footage and music came through, but the titles were missing and Kdenlive had already left out the color adjustments.",
     evidence: {
       label: "FilmCraft’s timeline formats",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216-L224",

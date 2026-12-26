@@ -139,7 +139,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "WordCraft gives you Word’s familiar tabs and page tools for free. Get installs the web edition. The page count below comes from its Mac command-line tool.",
+          "We checked files with WordCraft’s command-line tool on a Mac. Get installs the web edition.",
         good: [
           "**You get Word’s page tools without paying.** Its documentation lists numbered captions, a list of figures and clauses you can restart at any number. That’s the kind of finishing people leave Docs for.",
           "**You can review a draft on your own.** WordCraft shows tracked edits in different colors and puts comments in the margin. Save a separate copy for each round of edits.",

@@ -64,7 +64,7 @@ export const audacity: AppGuide = {
           app: "WAV edits back to Audition",
           cells: [
             { status: "verified", text: "20 of 20 passed" },
-            "All 20 short mono WAV edits opened in Audition with edits intact, with very faint noise added outside the edited second, too small to see in Audition’s normal view.",
+            "The edits were intact when Audition opened all 20 short mono WAV files. Audacity added very faint noise outside the edited second, too small to see in Audition’s normal view.",
           ],
         },
         {
@@ -76,7 +76,7 @@ export const audacity: AppGuide = {
         },
       ],
       caption:
-        "WAV check used 20 five-second mono recordings edited in Audacity 4.0.2 on Linux and inspected visually in Audition.",
+        "These results cover 20 five-second mono WAV files edited in Audacity 4.0.2 on Linux. We checked how they looked in Audition, not how they sound.",
     },
     body: "**Drop exported Audition tracks at the start of a new Audacity project** to line them up. The faint noise Audacity added didn’t appear in copies edited the same way in SoundCraft.",
     evidence: {

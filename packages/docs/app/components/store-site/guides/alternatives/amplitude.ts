@@ -188,7 +188,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           "**Umami suits a site that wants funnels and recordings on its own server without an event bill, but its retention and journey reports are basic next to Amplitude’s.**",
         good: [
           "**Your data stays on your server for free.** Umami’s makers say self-hosting is always free, and the self-hosted version includes funnels, journeys, retention, simple cohorts and replays.",
-          "**Recordings hide private details by default.** Umami masks every form field, and its strict setting masks all text on the page as well. You can also block whole sections from recording.",
+          "**Umami masks form fields by default.** Turn on strict masking to hide other text on the page, which can also contain private details. You can also block whole sections from recording.",
           "**It’s simpler to run.** Umami needs one database, and it counts visits without cookies.",
         ],
         bad: [

@@ -45,7 +45,7 @@ export const pdfcraft: AppGuide = {
       "**PdfCraft is most useful when you need to move whole pages.** Changing what’s on a page is less predictable. A one-word correction with PdfCraft’s command-line tool shifted the surrounding text. Get installs the web edition, which runs on your computer.",
     good: [
       "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. Combine two PDFs with the command-line tool and each gets a bookmark, with its original bookmarks underneath.",
-      "**You can fill in ordinary forms.** Three forms filled in with PdfCraft’s Mac command-line tool kept their answers in another reader. We didn’t check them in Acrobat, so do that if it’s what the recipient uses.",
+      "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. We tried three forms and didn’t check them in Acrobat, so do that if it’s what the recipient uses.",
       "**The desktop app works offline.** You don’t need an account, and the makers say they collect no usage data. There are versions for Mac, Windows and Linux.",
       "**The web edition leaves your original alone.** Save puts a new copy in Downloads. We checked this with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099.",
     ],

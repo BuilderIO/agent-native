@@ -177,7 +177,7 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+          "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
         status: "Not graded",
       },
       Development: {
@@ -1181,7 +1181,7 @@ export const gradeReasons: Partial<
     Cap: {
       Compatibility: {
         sentence:
-          "We added Cap on December 24, 2026, and haven’t checked whether its Loom imports and exported files open cleanly in the other apps yet.",
+          "We haven’t checked yet whether Cap’s Loom imports work, or whether its exported files open cleanly in the other apps.",
         status: "Not tested",
       },
       Performance: {
@@ -3080,7 +3080,7 @@ export const gradeReasons: Partial<
     "Apple Notes": {
       Compatibility: {
         sentence:
-          "We could export only 13 of the 20 notes needed for a grade because Apple Notes didn’t import every file.",
+          "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
         status: "Not graded",
       },
       Development: {

@@ -72,7 +72,7 @@ export const solidcraft: AppGuide = {
           app: ".sc file from the web version (Mac)",
           cells: [
             { status: "verified", text: "Reopens as solid body" },
-            "In Agent-Native, ⌘S keeps the design inside SolidCraft. Choose File > Download design to save a .sc file on your Mac. We reopened ours and saw the solid body we’d made.",
+            "In Agent-Native, ⌘S saves inside SolidCraft. For a .sc file on your Mac, choose File > Download design. The solid body was still there when we reopened our file.",
           ],
         },
       ],

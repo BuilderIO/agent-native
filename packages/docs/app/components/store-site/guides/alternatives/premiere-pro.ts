@@ -54,7 +54,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**You keep paying between jobs.** Adobe’s US individual plan costs $22.99 a month with a yearly commitment, billed monthly.",
-        "**Even Premiere’s own exports lose work.** When it reopened its own OpenTimelineIO and AAF files, the color adjustments were gone, so keep the original project.",
+        "**Even Premiere’s own exports lose work.** Color adjustments disappeared when it reopened its own OpenTimelineIO and AAF exports, so keep the original project.",
       ],
       quotes: [
         {
@@ -207,7 +207,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft is a free editor with a Premiere-style timeline and mixer. Get installs the web edition, and our clip and pictures show FilmCraft 0.21.1 for Mac.",
+        "FilmCraft is a free editor with a Premiere-style timeline and mixer. Get installs the web edition. The clip and pictures here show FilmCraft 0.21.1 for Mac.",
       slides: [
         clipSlide(filmcraftDesktop),
         {
@@ -238,10 +238,10 @@ export const premiereProAlternatives: AlternativesGuide = {
         good: [
           "**Trim from the keyboard.** FilmCraft’s manual lists Q and W for ripple trims and a monitor that shows both sides of the cut.",
           "**Music can sit under a voice.** The makers describe a mixer that records fader moves during playback so you can adjust them later.",
-          "**Burned-in captions held up.** FilmCraft’s web edition can burn subtitles into the picture, and our MP4 and MOV exports kept both the words and the sound.",
+          "**You can burn captions into the picture.** In FilmCraft’s web edition, exported MP4 and MOV files kept both the words and the sound.",
         ],
         bad: [
-          "**Check the clips before taking over an edit.** FilmCraft’s makers call it an alpha. Its web edition couldn’t link the clips in any of the 12 timelines we exported from Premiere.",
+          "**Check the clips before taking over an edit.** FilmCraft’s makers call it an alpha. Its web edition opened all 12 timelines we exported from Premiere but couldn’t link the footage.",
           "**There are no automatic captions yet.** FilmCraft 0.21.1 can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
           "**Effects that rely on plug-ins stay behind.** The makers say this release can’t load VST3, Audio Units or OpenFX plug-ins, so keep a finished copy of any shot that depends on one.",
         ],
@@ -322,7 +322,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "No. Shotcut on Linux couldn’t open our Premiere projects, and its code has no importer for them. You can trim an exported movie, but you won’t have separate tracks.",
+            a: "No. Shotcut has no importer for Premiere projects, and the ones we tried on Linux didn’t open. You can trim an exported movie, but you won’t have separate tracks.",
             sources: [
               [
                 "Shotcut’s supported formats",
@@ -368,7 +368,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported on Mac" },
             { status: "missing", text: "0 of 12 intact" },
-            "Nine sequences looked wrong on arrival. The other three came back to Premiere with smaller pictures.",
+            "Nine sequences opened with a missing title, a missing fade or a picture at the wrong size or place. The other three came back to Premiere with smaller pictures.",
           ],
         },
         {
@@ -389,9 +389,9 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We made the 12 exported timelines ourselves, so those results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
+        "The 12 timelines are our own, so these results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
-    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. The title disappeared when FilmCraft’s command-line tool saved one of its own edits as XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",

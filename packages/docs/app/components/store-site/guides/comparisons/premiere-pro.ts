@@ -155,7 +155,7 @@ export const premierePro: GuideData = {
         id: "exchange",
         name: "Timelines to and from other editors",
         values: ["verified", "partial", "partial", "partial"],
-        note: "Premiere opened an XML file made outside Premiere, and its own AAF and OpenTimelineIO exports. Both exports lost color, and AAF also lost titles and changed the picture shape. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. Separately, FilmCraft’s command-line tool opened one Kdenlive OpenTimelineIO export. The tool reported missing titles, and Kdenlive left out the color adjustments. None of the 12 timelines we exported from Premiere came back right after a small edit in Kdenlive. Nine already looked wrong when Kdenlive opened them, and the other three only failed back in Premiere, where their shots were smaller. Shotcut documents EDL export for a basic list of cuts.",
+        note: "Premiere opened an XML file made outside Premiere, and its own AAF and OpenTimelineIO exports. Both exports lost color, and AAF also lost titles and changed the picture shape. None of the 12 timelines we exported from Premiere opened correctly in FilmCraft’s web edition. It opened them but couldn’t link their clips. Separately, FilmCraft’s command-line tool opened one Kdenlive OpenTimelineIO export. The tool reported missing titles, and Kdenlive left out the color adjustments. None of the 12 timelines we exported from Premiere survived a small edit in Kdenlive intact. Nine already looked wrong when Kdenlive opened them, and the other three came back to Premiere with smaller shots. Shotcut documents EDL export for a basic list of cuts.",
         sources: [
           "https://developer.adobe.com/premiere/uxp/ppro-reference/classes/projectconverter",
           "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
@@ -173,7 +173,7 @@ export const premierePro: GuideData = {
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L55",
           "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
         ],
-        note: "FilmCraft web 0.21.1 says it doesn’t recognize the format. Shotcut has no importer for Premiere projects, and none opened on Linux. Kdenlive 26.12.0 on a Mac refused the three we tried. FilmCraft’s makers describe partial import in a later test build we haven’t tried.",
+        note: "FilmCraft’s web edition 0.21.1 doesn’t recognize Premiere projects. Shotcut has no importer for them, and none opened on Linux. Kdenlive 26.12.0 on a Mac refused the three we tried. FilmCraft’s makers describe partial import in a later test build we haven’t tried.",
       },
       {
         id: "linux",

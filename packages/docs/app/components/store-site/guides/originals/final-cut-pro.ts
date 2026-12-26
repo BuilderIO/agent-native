@@ -58,7 +58,7 @@ export const finalCutPro: OriginalGuide = {
   guideLink: "Best free Final Cut Pro alternatives in 2027",
   performance: {
     summary:
-      "**Final Cut Pro exported our five-minute film in 43 seconds.** Kdenlive took 99 seconds and Shotcut took 186.",
+      "**Final Cut Pro is much faster at exporting.** A five-minute film took 43 seconds, compared with 99 in Kdenlive and 186 in Shotcut.",
     scope:
       "We ran each task three times on one M5 Pro MacBook Pro. A speed grade takes three comparable tasks. We have only one for these three editors.",
     method:

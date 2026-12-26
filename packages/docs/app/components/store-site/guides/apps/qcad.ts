@@ -24,7 +24,7 @@ export const qcad: AppGuide = {
     ],
     bad: [
       "**DWG needs the paid edition.** Our free build reported that it couldn’t find a DWG importer. QCAD lists DWG support under Professional, so opening a client file during the trial can give you the wrong impression.",
-      "**A drawing can look right and lose information.** On a build plate, five attributes were still in the saved DXF but no longer belonged to their block. Check the values attached to symbols before using them in a parts list.",
+      "**Check the values attached to symbols before making a parts list.** On a build plate, all five attributes stayed in the saved DXF but lost their connection to the block.",
       "**Keep the original sheets.** Plan images disappeared from both paper spaces after saving and reopening the DXF. Sheet viewports require Professional.",
     ],
   },
@@ -51,10 +51,10 @@ export const qcad: AppGuide = {
   body: "**Hide layers to clear the view or lock them to protect finished parts of the drawing.** The Property Editor lets you check a selected line’s dimensions before you make the next cut.",
   result:
     "**AutoCAD shortcuts don’t always carry over.** TR starts a rectangular selection instead of trimming a line. Use the Trim tool for the cut, C2 for a circle and LP for a parallel line.",
-  snag: "If Undo leaves the drawing untouched, check where you’re typing. With the cursor in the command box, Ctrl+Z left our lines alone. Clicking back on the drawing let us undo them.",
+  snag: "Click back on the drawing if Ctrl+Z seems to do nothing. With the cursor in the command box, our lines stayed put. Clicking the drawing let us undo them.",
   comparison: "Features",
   tradeoff:
-    "**The free edition covers a single drawing best.** We could trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
+    "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center. QCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy. Many of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   compatibility: {
     heading: "Can I send an edited drawing back to AutoCAD?",
     table: {
@@ -67,7 +67,7 @@ export const qcad: AppGuide = {
           app: "DWG drawing from a client",
           cells: [
             { status: "missing", text: "No importer in the free edition" },
-            "None of the R14 DWGs opened, even on a second attempt. QCAD lists DWG as a Professional feature.",
+            "Ask for a DXF copy. None of the R14 DWGs opened in Community, even on a second try. QCAD lists DWG support under Professional.",
           ],
         },
         {
@@ -167,7 +167,7 @@ export const qcad: AppGuide = {
     ],
     [
       "Will dimensions follow a stretched part?",
-      "**Include the dimension points in your selection.** Two measurements updated when the end of a part was stretched with those points selected. Whether they follow an edit on their own is untested.",
+      "**Select the dimension points when stretching a part.** Both measurements updated when we included those points. We didn’t check whether they would follow the edit on their own.",
       "QCAD’s drawing tools",
       "https://qcad.org/en/features/",
     ],
@@ -186,7 +186,7 @@ export const qcad: AppGuide = {
   ],
   notes: {
     "dwg-files":
-      "None of the R14 DWGs opened, even on a second attempt. QCAD lists DWG as a Professional feature.",
+      "Ask for a DXF copy. None of the R14 DWGs opened in Community, even on a second try. QCAD lists DWG support under Professional.",
     hatches:
       "Select both circles to hatch a ring without filling the hole. Automatic fills for complex boundaries require Professional.",
     "formatted-notes":

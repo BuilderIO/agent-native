@@ -214,7 +214,7 @@ export const warpAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Mac only.** iTerm2 works on Macs, so there is no Linux or Windows version. Ghostty runs on Mac and Linux, and Warp also runs on Windows and Linux.",
-          "**A shared link runs a command; it does not show output.** The Share button on a selected command makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command. To show them your error, copy the output instead.",
+          "**A shared link offers to run the command without showing your output.** The Share button on a selected command makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command. To show them your error, copy the output instead.",
           "**The best tricks need shell integration.** Click-to-select a command, output selection and typed suggestions depend on installing iTerm2’s shell integration in your shell first.",
         ],
         questions: [
@@ -271,7 +271,7 @@ export const warpAlternatives: AlternativesGuide = {
         {
           app: "iTerm2",
           cells: [
-            { status: "missing", text: "Link only runs the command" },
+            { status: "missing", text: "Link offers to run the command" },
             {
               status: "verified",
               text: "Command history, with shell integration",

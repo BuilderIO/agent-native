@@ -42,7 +42,7 @@ export const wordcraft: AppGuide = {
       "**WordCraft suits a letter or report you write on your own.** If someone asks you to check the table on page 12, search for its title instead. Line breaks can differ from Word’s even when the page count is the same, so you may be looking at different pages.",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
-      "**Most documents kept their page count.** In a separate comparison, PDFs from WordCraft’s Mac command-line tool matched the length of the authors’ PDFs from Word in 18 of 22 cases.",
+      "**Most documents kept their page count.** In a separate test, we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. The page counts matched for 18 of 22 documents.",
       "**You can organize a thesis by chapter.** WordCraft builds a contents list from your headings. Its documentation lists APA and MLA citations and support for Zotero. Try one chapter before moving a whole thesis.",
     ],
     bad: [

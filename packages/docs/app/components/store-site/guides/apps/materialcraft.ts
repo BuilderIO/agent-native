@@ -49,7 +49,7 @@ export const materialcraft: AppGuide = {
   body: "**A change to one block can affect the whole surface.** You can see the result on a model and turn a setting into a slider for later adjustments.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "Check the pattern at the size you need. With MaterialCraft’s command-line tool on Mac, Dirt 4 gave us an error at 1024 pixels. Try a smaller size or another pattern before building the rest of the material.",
+  snag: "Check the pattern at the size you need. Dirt 4 gave an error at 1024 pixels with the Mac command-line tool. Try a smaller size or another pattern before building the rest of the material.",
   comparison: "Features",
   tradeoff:
     "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts.",
@@ -68,7 +68,7 @@ export const materialcraft: AppGuide = {
               status: "partial",
               text: "7 of 12 kept our change, 4 looked right",
             },
-            "We tried 12 Designer projects in the web edition. All 12 opened, 7 of the 12 saved copies reopened in Designer with our change and no repair, and 4 of those 7 looked right to both of our AI readers. The five that came back without our change are metals built from the same blocks.",
+            "All 12 projects opened in MaterialCraft’s web edition. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The five that lost our change were metals built from the same blocks.",
           ],
         },
         {
@@ -80,7 +80,7 @@ export const materialcraft: AppGuide = {
         },
       ],
     },
-    body: "**MaterialCraft’s makers don’t promise you can take every change back to Designer.** Check the pattern at the size you need: with the Mac command-line tool, Dirt 4 gave an error at 1024 pixels.",
+    body: "**Keep your original Designer project.** MaterialCraft’s makers don’t promise that every change will transfer back. Check the pattern at the size you need. Dirt 4 gave an error at 1024 pixels with the Mac command-line tool.",
     evidence: {
       label: "MaterialCraft’s file formats",
       href: "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
@@ -91,7 +91,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Can I start from something ready-made?",
-      body: "**Yes, and most of it works.** Start with a library pattern or combine blocks to make your own. At 1024 pixels, 163 of 180 library items worked with the Mac command-line tool, and the other 17 didn’t.\n\nTo make a tile from scratch, repeat shapes with FX-Maps, then add color and soften the edges with a blur.",
+      body: "**Yes, and most of it works.** Start with a library pattern or combine blocks to make your own. The Mac command-line tool rendered 163 of 180 library items at 1024 pixels. The other 17 failed.\n\nTo make a tile from scratch, repeat shapes with FX-Maps, then add color and soften the edges with a blur.",
       images: [
         {
           label: "MaterialCraft, Mac command-line render",
