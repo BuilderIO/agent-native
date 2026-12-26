@@ -8,7 +8,7 @@ export const tldrawAlternatives: AlternativesGuide = {
   overview:
     "Keep several pages in one tldraw drawing or turn a typed flowchart into movable boxes in Excalidraw. AFFiNE keeps your drawing and written notes together in one document.",
   compatibility: {
-    heading: "Can I keep editing a tldraw board if I paste it into Excalidraw?",
+    heading: "Can I paste an editable board into Excalidraw?",
     table: {
       takeaway: "Keep editing the original board in tldraw.",
       columns: ["Pasted board", "What to expect"],
@@ -119,7 +119,7 @@ export const tldrawAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard that opens without an account. It gets a C overall, held back because it can’t open tldraw files.",
+        "Excalidraw is a free whiteboard for sketching together without accounts. Keep existing boards in tldraw because Excalidraw can’t open its files.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro: "",
@@ -202,7 +202,7 @@ export const tldrawAlternatives: AlternativesGuide = {
     },
     affine: {
       intro:
-        "AFFiNE is a free workspace where each doc can switch between a page and a whiteboard, and the board keeps your notes, pictures and links together.",
+        "AFFiNE lets you keep notes and sketches together for free. Switch the same document between a page and a whiteboard.",
       slides: [
         {
           src: "/store-preview/guides/tldraw/board-affine.webp",
