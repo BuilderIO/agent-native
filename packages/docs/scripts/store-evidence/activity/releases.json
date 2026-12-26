@@ -758,10 +758,9 @@
     "released": 12
   },
   "Typora": {
-    "source": "https://support.typora.io/what%27s-new/",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/t/typora.rb",
     "counted": 12,
-    "released": 2,
-    "unknown": 10
+    "released": 9
   },
   "Umami": {
     "source": "https://github.com/umami-software/umami/releases",
