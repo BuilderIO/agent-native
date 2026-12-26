@@ -6,9 +6,14 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor } from "./guides";
+import { highlightsFor } from "./guides/highlights";
 import { AppDetail } from "./store-apps";
+import {
+  feedbackFor,
+  feedbackSummary,
+  reportKinds,
+} from "./store-community-data";
 import { storeApps } from "./store-content";
-import { development } from "./store-development";
 import { psdGrade } from "./store-file-fidelity";
 import { buildStorePages } from "./store-pages";
 import { FeatureReport } from "./store-photo-report";
@@ -63,7 +68,8 @@ it("matches each listing to its review and the dated release record", () => {
   for (const id of samples) {
     const review = reviewFor(id);
     if (!review) throw new Error("Missing review: " + id);
-    const { grid } = reviewReport(review);
+    const report = reviewReport(review);
+    const { grid } = report;
     const sample = sampleOf(id);
     expect(sample.apps).toEqual(grid.apps);
     expect(sample.count).toBe(
@@ -80,8 +86,24 @@ it("matches each listing to its review and the dated release record", () => {
     )?.markdown;
     expect(markdown).toContain(reviewSampleCopy.more(review.name));
     expect(markdown).toContain(review.path + "#feature-table");
-    const { chart, releases } = sample;
+    const { chart, releases, note } = sample;
+    const reports =
+      note?.heading === "What users say"
+        ? feedbackFor(report, review.name)
+        : undefined;
+    const counts = reports && feedbackSummary(reports).counts;
+    expect(note?.anchor).toBe(reports ? "#reports-" + id : undefined);
+    expect(note?.reports && feedbackSummary(note.reports).counts).toEqual(
+      counts,
+    );
     const captions = [
+      ...(reports
+        ? ["[Read more from users](" + review.path + "#reports-" + id + ")"]
+        : []),
+      ...(counts
+        ? [counts.map((n, i) => n + " " + reportKinds[i]).join(", ")]
+        : []),
+      ...(note ? [note.heading, note.text] : []),
       ...(releases ? [reviewSampleCopy.count(releases)] : []),
       ...(chart ? [chart.label] : []),
     ];
@@ -89,16 +111,51 @@ it("matches each listing to its review and the dated release record", () => {
   }
 });
 
-const months = samples.flatMap((id) => {
-  const { apps, releases } = sampleOf(id);
-  return releases && "counted" in releases ? [{ name: apps[0], releases }] : [];
+// oracle-change: Only individual release dates support a sparkline.
+// A monthly proportion gives way to feedback or advice from the verdict.
+it("keeps only dated release charts and uses one compact note elsewhere", () => {
+  expect(samples.filter((id) => sampleOf(id).releases).sort()).toEqual([
+    "figcraft",
+    "photocraft",
+  ]);
+  const notes = samples.filter((id) => sampleOf(id).note);
+  expect(notes).toHaveLength(44);
+  for (const id of notes) {
+    const { note, releases } = sampleOf(id);
+    expect(releases).toBeUndefined();
+    const review = reviewFor(id);
+    const source =
+      note?.heading === "What users say"
+        ? highlightsFor(id).length || review?.feedback
+        : review?.verdict;
+    expect(source).toBeTruthy();
+  }
 });
-it.each(months)(
-  "matches the release record for $name",
-  ({ name, releases }) => {
-    expect(development(name)?.releases).toMatchObject(releases);
-  },
-);
+
+it.each([
+  ["vectorcraft", "What users say", "missed pen strokes"],
+  ["audacity", "Best for / Watch for", "fan noise"],
+])("shows the review’s short note for %s", (id, heading, detail) => {
+  open(id);
+  expect(screen.getByRole("heading", { name: heading })).toBeTruthy();
+  expect(screen.getByText(new RegExp(detail))).toBeTruthy();
+  expect(
+    screen.queryByRole("heading", { name: reviewSampleCopy.development }),
+  ).toBeNull();
+});
+
+it("links to VectorCraft’s feedback and labels the three counted outcomes", () => {
+  open("vectorcraft");
+  const more = screen.getByRole("link", { name: "Read more from users" });
+  expect(more.getAttribute("href")).toBe(
+    "/apps/reviews/vectorcraft/#reports-vectorcraft",
+  );
+  expect(
+    screen.getByRole("img", {
+      name: "24 feedback.barPositive, 13 feedback.barMixed, 9 feedback.barNegative",
+    }),
+  ).toBeTruthy();
+});
 
 function chartOf(id: string) {
   const { chart } = sampleOf(id);

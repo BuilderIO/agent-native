@@ -3,6 +3,7 @@ import { useId } from "react";
 import { Link } from "react-router";
 
 import { buttonClassName } from "../website-redesign/ds/button";
+import { FeedbackBar } from "./store-community";
 import { Mark } from "./store-photo-report";
 import { labels } from "./store-photo-report-data";
 import {
@@ -111,21 +112,7 @@ function Releases({
     <div className="grid content-start gap-3">
       <h3 className={heading}>{copy.development}</h3>
       <p className="m-0 text-[15px] leading-snug">{copy.count(releases)}</p>
-      {"dates" in releases ? (
-        <MonthlyReleases months={releasesByMonth(releases)} />
-      ) : (
-        <div
-          aria-hidden
-          className="flex h-3 overflow-hidden rounded-sm bg-[var(--b-border-subtle)]"
-        >
-          <span
-            className="bg-[var(--b-text-primary)]"
-            style={{
-              width: (100 * releases.released) / releases.counted + "%",
-            }}
-          />
-        </div>
-      )}
+      <MonthlyReleases months={releasesByMonth(releases)} />
     </div>
   );
 }
@@ -168,38 +155,54 @@ export function InsideReview({
 }) {
   const id = useId();
   return (
-    <section className="grid gap-4" aria-labelledby={id}>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <h2
-          id={id}
-          className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
-        >
-          {copy.heading(sample.apps[0])}
-        </h2>
-        <Link
-          to={to}
-          className={buttonClassName({
-            variant: "secondary",
-            className: "max-w-full whitespace-normal! text-start",
-          })}
-        >
-          {copy.more(sample.apps[0])}
-          <IconChevronRight size={16} className="shrink-0" aria-hidden />
-        </Link>
-      </div>
+    <section className="grid gap-5" aria-labelledby={id}>
+      <h2
+        id={id}
+        className="m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]"
+      >
+        {copy.heading(sample.apps[0])}
+      </h2>
+
       <div
         className={
           "grid gap-8 lg:gap-0 lg:*:px-8 lg:*:first:ps-0 lg:*:last:pe-0 " +
           "lg:*:not-first:border-s lg:*:not-first:border-[var(--b-border-subtle)] " +
-          (sample.chart && sample.releases
+          (sample.chart && (sample.releases || sample.note)
             ? "lg:grid-cols-[1.5fr_1.1fr_.8fr]"
             : "lg:grid-cols-[1.5fr_1.1fr]")
         }
       >
         <Features sample={sample} to={to} />
         {sample.chart && <Chart chart={sample.chart} />}
+        {sample.note && (
+          <div className="grid content-start gap-2">
+            <h3 className={heading}>{sample.note.heading}</h3>
+            <p className="m-0 text-[15px] leading-snug">{sample.note.text}</p>
+            {sample.note.reports && (
+              <FeedbackBar reports={sample.note.reports} compact />
+            )}
+            {sample.note.anchor && (
+              <Link
+                to={to + sample.note.anchor}
+                className={"w-fit text-sm " + muted + " " + link}
+              >
+                {copy.users}
+              </Link>
+            )}
+          </div>
+        )}
         {sample.releases && <Releases releases={sample.releases} />}
       </div>
+      <Link
+        to={to}
+        className={buttonClassName({
+          variant: "secondary",
+          className: "w-fit max-w-full whitespace-normal! text-start",
+        })}
+      >
+        {copy.more(sample.apps[0])}
+        <IconChevronRight size={16} className="shrink-0" aria-hidden />
+      </Link>
     </section>
   );
 }
