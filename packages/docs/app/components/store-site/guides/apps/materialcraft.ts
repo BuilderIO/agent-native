@@ -1,4 +1,5 @@
 import { clipSlide, materialcraftAtomic } from "../clips";
+import { substance3dDesignerPerformance } from "../substance-3d-designer-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -53,6 +54,7 @@ export const materialcraft: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**MaterialCraft has the basic tools and a big library of ready-made parts.** Designer still wins on what happens afterward. Its SBSAR files carry your sliders into other apps. It also gives you more freedom with fonts.",
+  performance: substance3dDesignerPerformance.summary,
   compatibility: {
     heading: "Can it open my Designer projects?",
     table: {
