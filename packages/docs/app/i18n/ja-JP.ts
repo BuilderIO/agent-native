@@ -4429,6 +4429,8 @@ const jaJP = {
       "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftはレンタルしたMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
     whiteboardAppsTimed:
       "自作のローカルテストページで、各座席表に3,240席を配置して、tldraw と Excalidraw だけをテストしました。AFFiNE は今回のテストに含まれていません。",
+    drawioTimed:
+      "draw.io はぎりぎりで A 評価でした。初回を除くと B 評価になります。1 回ずつ除いて計算したスコアは 89.9～93.0 点でした。各3,240席の座席表8枚で draw.io を Excalidraw と比較して評価しました。どちらもローカル環境でオフラインで実行し、Lucidchart は今回のテストに含めていません。Excalidraw の A 評価は tldraw と比較した別のテストの結果です。",
     databaseAppsTimed:
       "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらもレンタルしたMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
     noteAppsTimed:

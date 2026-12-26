@@ -1,8 +1,10 @@
+import { lucidchartTrial } from "../lucidchart-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchart: GuideData = {
   slug: "lucidchart",
+  trial: lucidchartTrial,
   grid: {
     apps: [
       "Lucidchart",

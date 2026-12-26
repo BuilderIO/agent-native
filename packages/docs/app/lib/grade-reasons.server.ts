@@ -993,8 +993,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
+          "We timed draw.io and Excalidraw offline on local copies. Lucidchart runs online and needs an account, so it wasn’t in that test.",
+        status: "Not tested",
       },
     },
     "Mermaid Live Editor": {
@@ -1007,13 +1007,6 @@ export const gradeReasons: Partial<
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
-      },
-    },
-    "draw.io": {
-      Performance: {
-        sentence:
-          "We haven’t timed draw.io on the same diagrams as Lucidchart.",
-        status: "Not tested",
       },
     },
     drawDB: {
