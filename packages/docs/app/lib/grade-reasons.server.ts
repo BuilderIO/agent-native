@@ -320,6 +320,11 @@ export const gradeReasons: Partial<
           "We couldn’t confirm which months Google released Gemini updates to everyone.",
         status: "No public record",
       },
+      Performance: {
+        sentence:
+          "Gemini’s answers come from AI models on Google’s servers, so a time would measure those servers, not the app.",
+        status: "Can't test yet",
+      },
     },
     Jan: {
       Compatibility: {
@@ -549,6 +554,13 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
+    "Google Drive": {
+      Performance: {
+        sentence:
+          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
+        status: "Can't test yet",
+      },
+    },
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
@@ -585,7 +597,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We left Agent-Native Design out of the speed test, because its picture export failed when we checked it earlier.",
+          "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
         status: "Not tested",
       },
       "User feedback": {
@@ -596,7 +608,7 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
+          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1173,7 +1185,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1185,7 +1197,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1202,7 +1214,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -2275,7 +2287,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -2292,14 +2304,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
     "Mermaid Live Editor": {
       Performance: {
         sentence:
-          "We haven’t timed this, because our test account could only join an existing Miro team.",
+          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -2308,7 +2320,14 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
+          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
+        status: "Not tested",
+      },
+    },
+    "Agent-Native Design": {
+      Performance: {
+        sentence:
+          "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
         status: "Not tested",
       },
     },
@@ -2806,6 +2825,13 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
+    Gemini: {
+      Performance: {
+        sentence:
+          "Gemini’s answers come from AI models on Google’s servers, so a time would measure those servers, not the app.",
+        status: "Can't test yet",
+      },
+    },
   },
   "reviews/openclaw": {
     Manus: {
@@ -2886,7 +2912,7 @@ export const gradeReasons: Partial<
     Figma: {
       Performance: {
         sentence:
-          "Figma needs a signed-in account, and we didn’t have one on the computer we used for the speed test.",
+          "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
       },
     },
@@ -2895,6 +2921,13 @@ export const gradeReasons: Partial<
         sentence:
           "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
         status: "Too few reports",
+      },
+    },
+    "Agent-Native Design": {
+      Performance: {
+        sentence:
+          "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
+        status: "Not tested",
       },
     },
   },
@@ -3167,6 +3200,13 @@ export const gradeReasons: Partial<
         sentence:
           "Nextcloud keeps its copy on a server you run or pay for, so a sync time would mostly measure that server and your connection.",
         status: "Not tested",
+      },
+    },
+    "Google Drive": {
+      Performance: {
+        sentence:
+          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
+        status: "Can't test yet",
       },
     },
   },
