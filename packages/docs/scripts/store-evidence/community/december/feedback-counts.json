@@ -422,6 +422,11 @@
         "label": "X",
         "counts": [5, 0, 2],
         "href": "https://x.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [0, 0, 1],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -1620,7 +1625,7 @@
       },
       {
         "label": "YouTube",
-        "counts": [1, 0, 0],
+        "counts": [4, 0, 0],
         "href": "https://www.youtube.com/"
       },
       {
@@ -2070,7 +2075,7 @@
     "sources": [
       {
         "label": "YouTube",
-        "counts": [1, 1, 3],
+        "counts": [6, 2, 11],
         "href": "https://www.youtube.com/"
       }
     ],
@@ -2551,6 +2556,11 @@
         "label": "X",
         "counts": [2, 1, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 0],
+        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -3031,13 +3041,18 @@
       },
       {
         "label": "YouTube",
-        "counts": [1, 3, 8],
+        "counts": [3, 6, 18],
         "href": "https://www.youtube.com/"
       },
       {
         "label": "X",
         "counts": [8, 1, 1],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [1, 0, 0],
+        "href": "https://lemmy.world/"
       }
     ],
     "bugReports": {
@@ -3150,13 +3165,23 @@
       },
       {
         "label": "YouTube",
-        "counts": [3, 0, 2],
+        "counts": [5, 0, 4],
         "href": "https://www.youtube.com/"
       },
       {
         "label": "X",
         "counts": [3, 1, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [13, 4, 4],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "YunoHost Forum",
+        "counts": [0, 0, 2],
+        "href": "https://forum.yunohost.org/"
       }
     ],
     "bugReports": {
@@ -3822,6 +3847,21 @@
         "label": "Level1Techs",
         "counts": [2, 0, 0],
         "href": "https://forum.level1techs.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [0, 0, 1],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [15, 8, 12],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "YunoHost Forum",
+        "counts": [0, 0, 1],
+        "href": "https://forum.yunohost.org/"
       }
     ],
     "bugReports": {
@@ -4004,7 +4044,7 @@
       },
       {
         "label": "YouTube",
-        "counts": [1, 0, 0],
+        "counts": [1, 0, 3],
         "href": "https://www.youtube.com/"
       },
       {
@@ -4270,7 +4310,13 @@
   },
   "Pitch": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 0],
+        "href": "https://www.youtube.com/"
+      }
+    ],
     "bugReports": {
       "Figma Forum": 1
     }
@@ -4717,7 +4763,7 @@
       },
       {
         "label": "YouTube",
-        "counts": [7, 6, 16],
+        "counts": [9, 6, 22],
         "href": "https://www.youtube.com/"
       },
       {
@@ -4747,6 +4793,16 @@
         "label": "X",
         "counts": [1, 0, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [5, 3, 3],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [11, 1, 1],
+        "href": "https://lemmy.world/"
       }
     ],
     "bugReports": {
@@ -4984,7 +5040,13 @@
   },
   "TextureCraft": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 1],
+        "href": "https://www.youtube.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 27
     }
@@ -5404,8 +5466,13 @@
       },
       {
         "label": "YouTube",
-        "counts": [0, 1, 1],
+        "counts": [7, 5, 1],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [25, 6, 4],
+        "href": "https://lemmy.world/"
       }
     ]
   },
@@ -5687,6 +5754,11 @@
         "label": "Hacker News",
         "counts": [3, 0, 2],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 0, 1],
+        "href": "https://lemmy.world/"
       }
     ],
     "bugReports": {
@@ -5710,6 +5782,16 @@
         "label": "X",
         "counts": [19, 0, 1],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [1, 0, 0],
+        "href": "https://lemmy.world/"
+      },
+      {
+        "label": "Obsidian Forum",
+        "counts": [1, 0, 0],
+        "href": "https://forum.obsidian.md/"
       }
     ],
     "bugReports": {
@@ -5726,13 +5808,18 @@
       },
       {
         "label": "YouTube",
-        "counts": [1, 2, 0],
+        "counts": [3, 4, 11],
         "href": "https://www.youtube.com/"
       },
       {
         "label": "X",
         "counts": [7, 1, 3],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [0, 1, 1],
+        "href": "https://lemmy.world/"
       }
     ],
     "bugReports": {

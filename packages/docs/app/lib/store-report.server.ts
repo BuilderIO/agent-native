@@ -215,6 +215,11 @@ const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
 
 /** Apps whose posts on X all come from a day or two. */
 const xDates = new Map([["Codex CLI", " from December 20 and 21, 2026"]]);
+/** The source without which an app would have too few reports for a grade. */
+const neededSources = new Map([
+  ["ONLYOFFICE Spreadsheet Editor", "Lemmy"],
+  ["SoundCraft", "YouTube"],
+]);
 /** Sources whose reports change an app’s letter. */
 const decidingSources = new Map([
   ["darktable", { label: "Cameraderie", text: "Cameraderie" }],
@@ -243,6 +248,10 @@ function feedbackSource(
     return `All ${singleSource.total} reports come from ${singleSource.label}.`;
   const reports = (items: Feedback["sources"]) =>
     items.flatMap(({ counts }) => counts).reduce((a, b) => a + b, 0);
+  const needed = neededSources.get(name);
+  const fromNeeded = reports(sources.filter(({ label }) => label === needed));
+  if (fromNeeded > 0 && total - fromNeeded < reportsNeeded)
+    return `${fromNeeded} of the ${total} reports come from ${needed}. Without them, there wouldn’t be enough for a grade.`;
   const onX = reports(sources.filter(({ label }) => label === "X"));
   if (onX > 0 && total - onX < reportsNeeded)
     return onX === 1

@@ -212,11 +212,6 @@ export const gradeReasons: Partial<
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We couldn’t verify the 40 firsthand opinions about Memos needed for a user feedback grade.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/arc": {
@@ -272,13 +267,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
-      },
-    },
-    SoundCraft: {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -3224,11 +3212,6 @@ export const gradeReasons: Partial<
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We couldn’t verify the 40 firsthand opinions about Memos needed for a user feedback grade.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/mermaid": {
@@ -3671,13 +3654,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
-      },
-    },
-    SoundCraft: {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
