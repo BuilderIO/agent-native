@@ -1402,22 +1402,12 @@ export const gradeReasons: Partial<
   },
   "alternatives/pixelmator": {
     Compositor: {
-      Compatibility: {
-        sentence:
-          "We found only three published Pixelmator Pro files to test and we need ten before we can give a grade.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
       },
     },
     PhotoCraft: {
-      Compatibility: {
-        sentence:
-          "We found only three published Pixelmator Pro files to test and we need ten before we can give a grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence: "PhotoCraft wasn’t part of our Pixelmator Pro speed test.",
         status: "Not tested",
@@ -1587,11 +1577,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/substance-3d-painter": {
     ArmorPaint: {
-      Compatibility: {
-        sentence:
-          "We didn’t have a copy of ArmorPaint available to try opening a Painter project.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We tried our own build of ArmorPaint on Linux. We haven’t bought the Mac app or timed it against Painter.",
@@ -1612,11 +1597,6 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
-      Compatibility: {
-        sentence:
-          "TextureCraft lists no support for Painter projects, and we couldn’t get a project we had permission to test.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
@@ -3245,11 +3225,6 @@ export const gradeReasons: Partial<
       },
     },
     TextureCraft: {
-      Compatibility: {
-        sentence:
-          "TextureCraft lists no support for Painter projects, and we couldn’t get a project we had permission to test.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
