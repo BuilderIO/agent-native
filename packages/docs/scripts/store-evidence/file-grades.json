@@ -682,6 +682,20 @@
       }
     }
   },
+  "conductor": {
+    "label": "Projects that kept the exact edit",
+    "total": 10,
+    "passed": {},
+    "separate": {
+      "T3 Code": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the exact edit",
+        "detail": "T3 Code 0.1.18 saved the exact edit in all 10 published npm projects. We used its Files editor in Chromium on Ubuntu 24.04 to add “Example ” at the start of each package description. We checked all 74 files and found no other changes. We didn’t use an AI agent or reopen the projects in another editor."
+      }
+    }
+  },
   "claude-code": {
     "label": "Package folders whose package.json kept our edit",
     "total": 10,
