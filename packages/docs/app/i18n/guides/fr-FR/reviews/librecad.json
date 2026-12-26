@@ -1,0 +1,516 @@
+{
+  "units": {
+    "rev:librecad:title": {
+      "h": "cf437c371492",
+      "t": "Avis sur LibreCAD : peut-il remplacer AutoCAD ?"
+    },
+    "rev:librecad:desc": {
+      "h": "f69efa9c2117",
+      "t": "LibreCAD permet de dessiner des plans et des pièces en 2D, à échanger au format DXF et à imprimer en PDF à l’échelle. Découvrez comment les feuilles, les unités et le texte résistent à un aller-retour."
+    },
+    "rev:librecad:edition": {
+      "h": "7ef990e10587",
+      "t": "Testé en décembre 2026 · LibreCAD 2.2.1.6 sous Linux (Debian 13.7)"
+    },
+    "rev:librecad:v.intro": {
+      "h": "dc356a2c6a90",
+      "t": "**Mettez-vous d’accord d’abord sur le format de livraison.** Si le destinataire doit modifier des présentations dans AutoCAD, échangez un dessin et vérifiez ensemble le résultat avant de transférer le reste."
+    },
+    "rev:librecad:v.good[0]": {
+      "h": "1d68cf3d45b4",
+      "t": "**Vous pouvez imprimer uniquement ce qui compte.** Masquez les meubles pendant que vous travaillez sur les murs, ou excluez un calque entier de l’impression. Réactivez-le et tout réapparaît."
+    },
+    "rev:librecad:v.good[1]": {
+      "h": "db5d3e31ce8f",
+      "t": "**Gardez des symboles cohérents.** Les copies d’un même bloc se mettent à jour ensemble, même après avoir fermé puis rouvert le dessin."
+    },
+    "rev:librecad:v.good[2]": {
+      "h": "6388893324b8",
+      "t": "**Imprimez un plan à l’échelle.** Sur un dessin en millimètres, une longueur connue dans le PDF au 1:50 correspondait à la longueur attendue au millimètre près."
+    },
+    "rev:librecad:v.bad[0]": {
+      "h": "1edfd86706f3",
+      "t": "**Procurez-vous un DXF avant de commencer et vérifiez le fichier au retour.** Aucun des cinq fichiers DWG que nous avons essayés ne s’est ouvert. LibreCAD enregistre vos modifications au format DXF, mais aucun des 20 dessins publics testés n’a réussi notre aller-retour avec AutoCAD, même si 12 semblaient corrects dans les deux applications."
+    },
+    "rev:librecad:v.bad[1]": {
+      "h": "c8c512087f33",
+      "t": "**Conservez vos feuilles d’origine.** Un plan a résisté à l’enregistrement dans LibreCAD, mais une présentation vide a remplacé les deux feuilles nommées."
+    },
+    "rev:librecad:v.bad[2]": {
+      "h": "983603229ee1",
+      "t": "**Relisez les numéros de pièces.** LibreCAD affichait « Arial » dans les étiquettes d’un plan de découpe. Sur un dessin électrique distinct, les lettres cyrilliques apparaissaient sous forme de losanges sur notre système."
+    },
+    "rev:librecad:choice": {
+      "h": "6313f0e3ea08",
+      "t": "Une alternative gratuite et open source à AutoCAD pour les plans et les pièces en 2D"
+    },
+    "rev:librecad:reason": {
+      "h": "ae7285ed5d72",
+      "t": "LibreCAD convient aux travaux en 2D que vous pouvez terminer sur une seule feuille. Vous pouvez dessiner à partir de mesures et envoyer un PDF à l’échelle, mais si votre client attend un dessin AutoCAD modifiable en retour, vous devrez peut-être revoir votre façon d’échanger les fichiers."
+    },
+    "rev:librecad:win.alt": {
+      "h": "96644ed64e72",
+      "t": "Une maison de trois chambres avec des pièces étiquetées et un abri pour voiture dans LibreCAD, avec le vitrage mis en évidence dans l’arborescence des calques"
+    },
+    "rev:librecad:slides[0].alt": {
+      "h": "96644ed64e72",
+      "t": "Une maison de trois chambres avec des pièces étiquetées et un abri pour voiture dans LibreCAD, avec le vitrage mis en évidence dans l’arborescence des calques"
+    },
+    "rev:librecad:slides[0].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "contributeurs de floorplan-suite"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "bec412a1564f",
+      "t": "LibreCAD affiche le plan meublé de River House en vert et cyan, à côté de l’arborescence des calques"
+    },
+    "rev:librecad:headline": {
+      "h": "647660b42609",
+      "t": "Puis-je continuer à dessiner au clavier ?"
+    },
+    "rev:librecad:body": {
+      "h": "f7496c90a6f3",
+      "t": "**Si vous dessinez avec des mesures dans AutoCAD, le clavier vous semblera familier.** Vous pouvez saisir un point par rapport au précédent avec @ et accrocher les cotes aux extrémités.\n\nCertains raccourcis changent de sens. Dans LibreCAD, saisir « tr » lance un outil de cercle. Utilisez « tm » pour ajuster."
+    },
+    "rev:librecad:result": {
+      "h": "a0cdb4a0dde9",
+      "t": "Pour un dessin avec de nombreux calques, l’arborescence des calques regroupe les commandes utiles. Vous pouvez masquer les meubles avec l’icône en forme d’œil ou verrouiller une section pour sélectionner ce qui se trouve dessous."
+    },
+    "rev:librecad:snag": {
+      "h": "ef09c4424baa",
+      "t": "Accrochez-vous aux deux extrémités avant d’ajouter une cote. À l’œil, nous avons obtenu 111 pour une section qui mesurait 110 avec les extrémités sélectionnées."
+    },
+    "rev:librecad:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:librecad:tradeoff": {
+      "h": "a7570e13d394",
+      "t": "**LibreCAD nous a surtout été utile lorsque nous pouvions terminer le travail sur une seule feuille.** Nous avons modifié des blocs, accroché des cotes aux extrémités et rempli des anneaux sans masquer leurs trous. Nos copies enregistrées ont perdu les présentations papier, et LibreCAD ne dispose pas d’outil pour placer plusieurs vues à l’échelle sur une feuille. La plupart des fonctionnalités manquantes sont des outils AutoCAD pour la 3D, les fichiers liés et les projets comportant de nombreuses feuilles. Pour un plan d’étage ou une pièce plate, commencez par examiner les calques, les blocs, les accrochages et le DXF."
+    },
+    "rev:librecad:takeaway": {
+      "h": "2b9ce087b57c",
+      "t": "**Nous utiliserions LibreCAD pour annoter un plan d’étage DXF ou dessiner une pièce destinée à une seule feuille.** Vous pouvez travailler par coordonnées, garder des symboles cohérents et vérifier une dimension connue dans le PDF exporté. Sa note en fonctionnalités est faible, car nous la comparons aux outils professionnels d’AutoCAD, notamment la modélisation 3D et les jeux de feuilles. Si vous n’avez besoin que de dessins 2D simples, vous pouvez vous passer de nombreux outils.\n\n**Nous garderions AutoCAD si le contrat exige des fichiers DWG ou un ensemble de présentations modifiables.** Un plan lisible ne vous dit pas ce qu’il est advenu des feuilles. Gardez les originaux jusqu’à ce que le destinataire ait vérifié la copie."
+    },
+    "rev:librecad:feedback": {
+      "h": "b8141015d212",
+      "t": "Nous avons testé LibreCAD 2.2.1.6 sous Linux. Un script a préparé nos dessins de départ. Nous avons effectué les modifications avec les outils de dessin, notamment les accrochages, les calques, les blocs, les hachures et les copies circulaires. Les fonctionnalités d’AutoCAD sont tirées de la documentation d’Autodesk. Les autres détails proviennent de la documentation de LibreCAD et de son code source public.\n\nDans notre première série de 20 dessins, nous avons ajouté un calque à chaque DXF que nous pouvions ouvrir, puis ajouté une note à une nouvelle copie de chacun. Les 18 DXF lisibles ont conservé la note. Quatre présentaient des problèmes de lettrage ou de présentation. Six fichiers supplémentaires incluaient la maison de trois chambres. Les cinq fichiers DWG testés n’ont pas pu être ouverts. Nous avons essayé chacun au moins deux fois. Nous avons inspecté les dessins rouverts dans LibreCAD et utilisé des scripts pour vérifier les notes, les objets et les présentations.\n\nPour la compatibilité, nous avons utilisé 20 dessins publics. Un dessin devait s’afficher correctement dans LibreCAD puis dans AutoCAD. Nous n’avons compté que les copies qui conservaient notre modification sans aucun autre changement. Les éléments inutilisés qu’une application ajoute ou supprime, comme un calque vide ou un type de ligne supplémentaire, comptent comme des changements. LibreCAD a ajouté des types de ligne inutilisés aux 18 copies enregistrées et n’a pas pu ouvrir les deux DWG : aucun des 20 dessins n’a donc réussi le test. AutoCAD n’a pas pu ouvrir l’une des copies enregistrées par LibreCAD. Dans 12 cas, le dessin lui-même semblait correct dans les deux applications. LibreCAD a aussi modifié les unités dans trois de ces 12 dessins et perdu les onglets de page dans quatre des 18 copies. À la première ouverture de deux autres copies, seul un coin était visible, et nous n’avons donc pas pu juger leur apparence. AutoCAD étant la référence pour son propre format, nous ne l’avons pas testé séparément. Il obtient la note maximale en évaluation globale.\n\nPour vérifier l’échelle 1:50, un script a mesuré une longueur de 13.5 m à 270.065 mm dans le PDF A3, au lieu des 270 mm attendus.\n\nLa note en fonctionnalités compare LibreCAD aux outils professionnels d’AutoCAD et accorde le même poids à chaque ligne. Elle n’évalue pas la capacité de LibreCAD à gérer un dessin 2D simple. Les commentaires cités ici viennent de Hacker News. Dernière mise à jour : décembre 2026."
+    },
+    "rev:librecad:perf": {
+      "h": "fd64d92ba47d",
+      "t": "Sous Linux, CADCraft a ouvert le dessin en 3.4 secondes et l’a ajusté à l’écran quatre fois en 1.6 secondes. LibreCAD a déplacé tous les éléments le plus rapidement, en 4.4 secondes, contre 7 secondes pour CADCraft et près de 2 minutes pour QCAD Community."
+    },
+    "rev:librecad:perfText.summary": {
+      "h": "fd64d92ba47d",
+      "t": "Sous Linux, CADCraft a ouvert le dessin en 3.4 secondes et l’a ajusté à l’écran quatre fois en 1.6 secondes. LibreCAD a déplacé tous les éléments le plus rapidement, en 4.4 secondes, contre 7 secondes pour CADCraft et près de 2 minutes pour QCAD Community."
+    },
+    "rev:librecad:perfText.scope": {
+      "h": "5fb123218d91",
+      "t": "Temps médians pour trois tâches dans un dessin de 300,000 objets, trois essais chacune · 26 décembre 2026"
+    },
+    "rev:librecad:perfText.method": {
+      "h": "b8d3eaaeda2e",
+      "t": "Le 26 décembre 2026, nous avons exécuté chaque tâche trois fois sur un ordinateur cloud Ubuntu 24.04 doté de 16 processeurs virtuels et d’une NVIDIA L4. Nous avons compilé LibreCAD 2.2.1.7 et QCAD Community 3.33.1 à partir du code public de leurs éditeurs. Les deux utilisaient Qt 5.15.13. Nous avons utilisé le même fichier DXF de 28.8 MB contenant 300,000 objets répartis sur six calques. Pour mesurer l’ouverture, nous avons chronométré le temps jusqu’à l’affichage complet du dessin, y compris la commande Zoom Auto supplémentaire de LibreCAD. Pour l’ajustement à l’écran, nous avons additionné les temps de quatre ajustements depuis des vues rapprochées. Pour le déplacement, nous avons additionné les temps nécessaires pour tout sélectionner, choisir Move, saisir les points de départ et d’arrivée, puis confirmer, y compris l’ouverture du menu de LibreCAD. Nous avons déplacé tous les éléments de 420 unités vers la droite et de 297 vers le haut. Nous avons arrêté le chronomètre après le dernier changement visible suivant chaque commande. Nous avons exécuté CADCraft 0.21.0 dans Chrome for Testing 159.0.8154.112 sur la même machine Linux. QCAD et CADCraft ont affiché le dessin entier à l’ouverture."
+    },
+    "rev:librecad:perfText.limits": {
+      "h": "26700de2da76",
+      "t": "Les trois essais ont été pris en compte. Cette mesure porte sur un grand dessin."
+    },
+    "rev:librecad:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tâches et chaque essai"
+    },
+    "rev:librecad:perfText.short[cf892898046e]": {
+      "h": "2ae0db4c2931",
+      "t": "Ouvrir le dessin"
+    },
+    "rev:librecad:perfText.short[213e31f31244]": {
+      "h": "1bd1afb26bd3",
+      "t": "Ajuster à l’écran quatre fois"
+    },
+    "rev:librecad:perfText.short[05c15222c29f]": {
+      "h": "1ce303a3b27f",
+      "t": "Déplacer tous les éléments"
+    },
+    "rev:librecad:compat.heading": {
+      "h": "f1e9c9a94ca1",
+      "t": "Ouverture et retour de dessins AutoCAD"
+    },
+    "rev:librecad:compat.body": {
+      "h": "46b667cfc66c",
+      "t": "**Vérifiez la copie retournée à l’aide du PDF :** noms des feuilles, unités, cotes et texte. LibreCAD nous a avertis que la prise en charge du DWG était incomplète."
+    },
+    "rev:librecad:compat.evidence": {
+      "h": "51d83cbdef06",
+      "t": "Conseils de LibreCAD pour échanger des dessins"
+    },
+    "rev:librecad:compat.table.rowLabel": {
+      "h": "532eaabd9574",
+      "t": "Test"
+    },
+    "rev:librecad:compat.table.takeaway": {
+      "h": "11c43ae1f8a1",
+      "t": "Demandez un DXF, envoyez un PDF de référence avec vos modifications et demandez au destinataire de vérifier une copie retournée avant de vous engager sur un projet."
+    },
+    "rev:librecad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:librecad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "rev:librecad:compat.table.row[0].c[0]": {
+      "h": "da60322eafde",
+      "t": "0 sur 5 ouverts"
+    },
+    "rev:librecad:compat.table.row[0].c[1]": {
+      "h": "640361804af1",
+      "t": "Demandez un DXF, même pour les dessins anciens. Nous avons essayé chacun des cinq DWG au moins deux fois. Aucun ne s’est ouvert, y compris les deux fichiers R14."
+    },
+    "rev:librecad:compat.table.row[1].c[0]": {
+      "h": "734233f14d7d",
+      "t": "0 copie exacte sur 20"
+    },
+    "rev:librecad:compat.table.row[1].c[1]": {
+      "h": "2ff928d4df88",
+      "t": "LibreCAD a ouvert 18 des 20 dessins publics. Les deux autres étaient des DWG. Dans 12 cas, le dessin semblait correct dans LibreCAD et AutoCAD, mais aucune copie ne contenait uniquement notre modification. LibreCAD a ajouté des types de ligne inutilisés à chaque copie, modifié les unités dans trois de ces 12 dessins et perdu les onglets de page dans quatre copies. AutoCAD n’a pas pu ouvrir l’une des copies."
+    },
+    "rev:librecad:compat.table.row[2].c[0]": {
+      "h": "1a838798cc2c",
+      "t": "Les feuilles peuvent être perdues"
+    },
+    "rev:librecad:compat.table.row[2].c[1]": {
+      "h": "d9aeb1c42e03",
+      "t": "Enregistrez un PDF de chaque feuille. La maison était toujours là à la réouverture de notre dessin, mais une présentation vide a remplacé les deux feuilles nommées."
+    },
+    "rev:librecad:story:repeated-symbols.heading": {
+      "h": "0c0c68b21a88",
+      "t": "Puis-je modifier toutes les copies d’un symbole en même temps ?"
+    },
+    "rev:librecad:story:repeated-symbols.body": {
+      "h": "8d3c06d184a2",
+      "t": "**Oui, à condition que les copies partagent un bloc.** Vous pouvez ainsi modifier facilement un symbole dans tout un plan. Le manuel de LibreCAD prévient que chaque insertion depuis le navigateur de bibliothèque crée un bloc indépendant. Placez les copies suivantes depuis la liste des blocs pour qu’elles restent liées."
+    },
+    "rev:librecad:story:repeated-symbols.img[0].alt": {
+      "h": "c798c622822f",
+      "t": "Le navigateur de bibliothèque dans LibreCAD, à côté d’un plan avec trois symboles ronds de plantations dans la marge de droite"
+    },
+    "rev:librecad:story:repeated-symbols.credit[0]": {
+      "h": "3268969f4808",
+      "t": "Guide de LibreCAD sur les blocs liés"
+    },
+    "rev:librecad:story:stretch-dimensions.heading": {
+      "h": "d6816fbc92d1",
+      "t": "Les cotes suivront-elles une modification ?"
+    },
+    "rev:librecad:story:stretch-dimensions.body": {
+      "h": "3c858c781407",
+      "t": "**Vérifiez séparément la forme et la cote.** Incluez les points de cote lorsque vous étirez une pièce. Même si la nouvelle mesure s’affiche, des bords auparavant perpendiculaires peuvent se retrouver inclinés. Nous n’avons pas pu confirmer que les cotes suivent automatiquement les modifications."
+    },
+    "rev:librecad:story:stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "La section à droite dans LibreCAD comporte une marche verticale et une cote de 37"
+    },
+    "rev:librecad:story:stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "La section dans LibreCAD indique maintenant 47, avec des côtés inclinés à l’endroit où la marche était auparavant perpendiculaire"
+    },
+    "rev:librecad:story:print-a-plan.heading": {
+      "h": "9f30865cd7eb",
+      "t": "Puis-je exporter un plan d’étage à l’échelle ?"
+    },
+    "rev:librecad:story:print-a-plan.body": {
+      "h": "b1690830e2d5",
+      "t": "**Oui, pour une seule feuille.** L’échelle était correcte dans le PDF exporté une fois les unités du dessin réglées correctement. Une confusion entre mètres et millimètres peut malgré tout sembler convaincante dans l’aperçu. Pour une copie papier, imprimez à la taille réelle et vérifiez une longueur connue avec une règle. Nous avons vérifié uniquement le PDF."
+    },
+    "rev:librecad:story:print-a-plan.img[0].alt": {
+      "h": "b990baea857f",
+      "t": "L’aperçu monochrome de LibreCAD montre le plan meublé de River House sur une seule feuille"
+    },
+    "rev:librecad:story:print-a-plan.img[1].alt": {
+      "h": "71b8f7f105be",
+      "t": "LibreCAD affiche le dessin de River House sans les meubles après l’enregistrement de l’exemple à deux feuilles"
+    },
+    "rev:librecad:story:part-labels.heading": {
+      "h": "878d0be1272e",
+      "t": "Les étiquettes resteront-elles compréhensibles ?"
+    },
+    "rev:librecad:story:part-labels.body": {
+      "h": "d4fe648728de",
+      "t": "**Relisez les étiquettes avant d’envoyer un dessin à un atelier.** Des instructions de police sont apparues comme du texte supplémentaire sur un plan de découpe, et certaines étiquettes cyrilliques s’affichaient sous forme de losanges sur notre système. Demandez un PDF de référence pour distinguer un problème d’affichage d’un numéro de pièce erroné."
+    },
+    "rev:librecad:story:part-labels.img[0].alt": {
+      "h": "d47b4c71d6a2",
+      "t": "LibreCAD affiche Arial à côté des codes de pièce sur une rangée de panneaux bleus étroits"
+    },
+    "rev:librecad:story:part-labels.credit[0]": {
+      "h": "586b536772cc",
+      "t": "wikihouseproject"
+    },
+    "rev:librecad:story:part-labels.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:librecad:story:part-labels.credit[2]": {
+      "h": "5975213b61b0",
+      "t": "CC BY-SA 3.0"
+    },
+    "rev:librecad:qa[0][0]": {
+      "h": "365155926f99",
+      "t": "Quelles versions DWG posent problème à LibreCAD ?"
+    },
+    "rev:librecad:qa[0][1]": {
+      "h": "0dfd44d0e23f",
+      "t": "**R14, 2007, 2013 et 2018.** Nous avons essayé deux dessins R14 et un dessin de chacune des autres versions. LibreCAD décrit sa prise en charge du DWG comme basique. Demandez une copie DXF avant de commencer."
+    },
+    "rev:librecad:qa[0][2]": {
+      "h": "ef32298e7428",
+      "t": "FAQ de LibreCAD sur la prise en charge du DWG"
+    },
+    "rev:librecad:qa[1][0]": {
+      "h": "67916937e726",
+      "t": "Puis-je envoyer un plan annoté au format SVG ?"
+    },
+    "rev:librecad:qa[1][1]": {
+      "h": "1023d1a0f7ea",
+      "t": "**Utilisez le PDF si le lettrage compte.** À l’affichage, nos exports SVG CAM/plain ont perdu les noms des pièces, les cotes et le titre. Un script a détecté la géométrie, mais aucun élément de texte. Le PNG a conservé le lettrage."
+    },
+    "rev:librecad:qa[1][2]": {
+      "h": "7f520ddfd338",
+      "t": "Comment LibreCAD prépare une feuille à imprimer"
+    },
+    "rev:librecad:qa[2][0]": {
+      "h": "232d4526cf6f",
+      "t": "Comment garder le trou dégagé lorsque je hachure un anneau ?"
+    },
+    "rev:librecad:qa[2][1]": {
+      "h": "12118a285af1",
+      "t": "**Sélectionnez les deux cercles avant de lancer la hachure.** Les ouvertures sont restées dégagées après la réouverture, avec les deux remplissages que nous avons essayés : une couleur unie et un motif diagonal."
+    },
+    "rev:librecad:qa[2][2]": {
+      "h": "764ac5975d34",
+      "t": "Les outils de dessin de LibreCAD"
+    },
+    "rev:librecad:qa[3][0]": {
+      "h": "adee79847ff1",
+      "t": "Puis-je récupérer des modifications non enregistrées dans LibreCAD ?"
+    },
+    "rev:librecad:qa[3][1]": {
+      "h": "bfbdba3b0422",
+      "t": "**Si LibreCAD se ferme inopinément, cherchez à côté du fichier d’origine un nom de fichier commençant par #.** Ouvrez ce fichier enregistré automatiquement et enregistrez-en une nouvelle copie. Nous avons ainsi récupéré notre dernier cercle après avoir forcé la fermeture de l’application."
+    },
+    "rev:librecad:qa[3][2]": {
+      "h": "88685ae92e90",
+      "t": "Comment LibreCAD nomme les fichiers enregistrés automatiquement"
+    },
+    "rev:librecad:qa[4][0]": {
+      "h": "1bc9c269bf15",
+      "t": "Que faire si le texte est bien dans le fichier, mais que je vois des losanges ?"
+    },
+    "rev:librecad:qa[4][1]": {
+      "h": "6b7780d46981",
+      "t": "**Vérifiez les polices disponibles sur votre machine avant de retaper les libellés.** Notre schéma électrique affichait des losanges à la place des lettres cyrilliques, mais un script a trouvé les chaînes d’origine intactes. Nous n’avons pas déterminé la cause."
+    },
+    "rev:librecad:qa[4][2]": {
+      "h": "35207cdba655",
+      "t": "Polices incluses avec LibreCAD"
+    },
+    "rev:librecad:rep:fb[0].love": {
+      "h": "3813888f4ad1",
+      "t": "Un utilisateur d’AutoCAD apprécie particulièrement **le dessin au clavier**."
+    },
+    "rev:librecad:rep:fb[0].miss": {
+      "h": "31cdc1e6854b",
+      "t": "Un autre s’est senti dépassé après deux jours de tutoriels."
+    },
+    "rev:librecad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "J’adore personnellement l’intégration du clavier et de la ligne de commande dans AutoCAD : elle rend le travail efficace et « tactile »"
+    },
+    "rev:librecad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:librecad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "J’ai essayé d’apprendre les bases d’AutoCAD, mais après 2 jours de tutoriels, je me sentais toujours dépassé."
+    },
+    "rev:librecad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:librecad:rep:fb[1].love": {
+      "h": "0fbf03af1de5",
+      "t": "Les utilisateurs racontent **dessiner des plans de maison** et ajouter des mesures à un dessin téléchargé, sans compte."
+    },
+    "rev:librecad:rep:fb[1].miss": {
+      "h": "1911a4efa084",
+      "t": "Un utilisateur n’a pas pu ouvrir le DWG d’un architecte. Un autre souhaitait **de meilleurs outils pour les blocs et le texte**."
+    },
+    "rev:librecad:rep:fb[1].q[0].text": {
+      "h": "44f15dd0b33c",
+      "t": "Aucun compte, aucun service en arrière-plan, entièrement gratuit."
+    },
+    "rev:librecad:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:librecad:rep:fb[1].q[1].text": {
+      "h": "16c5d151b662",
+      "t": "Par ailleurs, librecad est excellent pour le travail en 2D, les plans de maison, les vues de profil projetées, etc."
+    },
+    "rev:librecad:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:librecad:rep:fb[1].q[2].text": {
+      "h": "9f0cb18d40f9",
+      "t": "LibreCAD n’a même pas pu ouvrir mon fichier dwg, car il s’agissait d’une version plus récente."
+    },
+    "rev:librecad:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:librecad:rep:fb[1].q[3].text": {
+      "h": "4369ae094330",
+      "t": "LibreCAD ne dispose toujours pas de fonctions puissantes de regroupement et de gestion des blocs, et le texte pourrait être amélioré par rapport à DTEXT/MTEXT d’AutoCAD."
+    },
+    "rev:librecad:rep:fb[1].q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:librecad:note:dwg-files": {
+      "h": "d02e6f087203",
+      "t": "LibreCAD dispose d’un importateur DWG de base, mais aucun des cinq fichiers que nous avons essayés ne s’est ouvert. Nous avons essayé chacun au moins deux fois."
+    },
+    "rev:librecad:note:hatches": {
+      "h": "075bc4a0f37e",
+      "t": "Nous avons rempli les anneaux et gardé les trous dégagés en sélectionnant les deux cercles. Nous n’avons pas testé le remplissage automatique de contours complexes."
+    },
+    "rev:librecad:note:formatted-notes": {
+      "h": "797b717dc79f",
+      "t": "Nous avons ajouté des notes multilignes. Vous pouvez modifier les polices et l’interligne, mais l’éditeur ne propose aucun réglage pour les tabulations, les retraits ou les colonnes."
+    },
+    "rev:librecad:note:linked-tables": {
+      "h": "4b3eb8e6cacb",
+      "t": "LibreCAD peut importer des points depuis un fichier texte. Nous n’avons trouvé aucun moyen de garder un tableau lié à une feuille de calcul."
+    },
+    "rev:librecad:note:plot-styles": {
+      "h": "38c77ce1d1f1",
+      "t": "Nous avons exporté un PDF monochrome. LibreCAD ne propose aucune commande pour charger les styles de tracé CTB ou STB d’AutoCAD."
+    },
+    "rev:librecad:note:path-arrays": {
+      "h": "b12d52ce4f89",
+      "t": "LibreCAD peut répéter un bloc en lignes et en colonnes, mais ne peut pas répartir des copies le long d’un tracé."
+    },
+    "rev:librecad:note:reusable-blocks": {
+      "h": "c41f168268a9",
+      "t": "La modification d’un bloc a mis à jour trois copies. LibreCAD ne peut pas créer de blocs dynamiques."
+    },
+    "rev:librecad:note:object-snaps": {
+      "h": "b4d27dadba32",
+      "t": "Nous avons utilisé l’accrochage aux extrémités en 2D. LibreCAD propose aussi l’accrochage au milieu, au centre et aux intersections. Son manuel signale une limite pour les intersections avec des polylignes."
+    },
+    "rev:librecad:note:sheet-set-manager": {
+      "h": "77177a8a2958",
+      "t": "LibreCAD ne propose aucun outil pour organiser des feuilles sur plusieurs dessins."
+    },
+    "rev:librecad:note:trace-overlays": {
+      "h": "9e71d280c267",
+      "t": "LibreCAD ne propose pas de calque distinct pour les marques de révision. Les annotations sur un nouveau calque modifient tout de même le dessin."
+    },
+    "rev:librecad:note:drawing-packages": {
+      "h": "8a7d1065ad96",
+      "t": "LibreCAD ne propose aucune commande pour regrouper un dessin et ses fichiers liés dans un seul paquet."
+    },
+    "rev:librecad:note:3d-modeling": {
+      "h": "ac48ba462423",
+      "t": "LibreCAD est une application de dessin 2D."
+    },
+    "rev:librecad:note:layer-controls": {
+      "h": "61caa396cd62",
+      "t": "Nous avons masqué et verrouillé des calques, et exclu l’un d’eux de l’aperçu avant impression. LibreCAD propose aussi l’option Show Active Layer Only pour isoler un calque."
+    },
+    "rev:librecad:note:dimension-styles": {
+      "h": "b63581cc5045",
+      "t": "Nous avons modifié l’échelle et la précision du dessin. LibreCAD ne peut pas enregistrer des styles de cote nommés ni passer de l’un à l’autre."
+    },
+    "rev:librecad:note:geometric-constraints": {
+      "h": "ea8e76241a9d",
+      "t": "LibreCAD peut tracer une ligne parallèle, mais ne maintient pas le parallélisme lorsque vous en faites pivoter une."
+    },
+    "rev:librecad:note:sheet-layouts": {
+      "h": "a0ded8f31894",
+      "t": "Nos copies enregistrées ont perdu les présentations papier nommées. LibreCAD peut mettre une impression à l’échelle, mais ne propose aucun outil pour placer des vues à l’échelle sur une feuille."
+    },
+    "rev:librecad:note:linked-drawings": {
+      "h": "384cedfa3cc9",
+      "t": "Importer un dessin comme bloc le copie dans votre fichier. LibreCAD ne peut pas joindre un dessin externe et le recharger."
+    },
+    "rev:librecad:note:dxf-files": {
+      "h": "d077a8a04b4c",
+      "t": "LibreCAD a enregistré nos modifications au format DXF 2007, mais deux feuilles nommées ont disparu d’un dessin enregistré."
+    },
+    "rev:librecad:note:grid-and-circle-copies": {
+      "h": "ca7c72e0691a",
+      "t": "LibreCAD peut créer les deux types de motifs, mais ne peut pas modifier ensuite le nombre et l’espacement d’un motif circulaire, car les copies sont des objets distincts. Vous pouvez modifier le nombre de lignes, de colonnes et l’espacement d’un bloc répété en grille."
+    },
+    "rev:librecad:note:drawing-comparison": {
+      "h": "d7e7cf1eb1a1",
+      "t": "LibreCAD ne propose aucun outil pour mettre en évidence les différences entre deux dessins."
+    },
+    "orig:autocad:plans": {
+      "h": "a86823428aaa",
+      "t": "Autodesk affiche AutoCAD à $2,095 par an ou $260 par mois pour une licence américaine, avec un essai de 15 jours. Vérifié en décembre 2026."
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "Voir les alternatives gratuites à AutoCAD"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Un plan d’étage de bureau dans AutoCAD pour Mac, avec des rangées de bureaux, des chaises vertes sélectionnées et une palette de formes répétées"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ed32492c5f41",
+      "t": "CADCraft a été plus rapide qu’AutoCAD pour les quatre tâches mesurées sur un dessin volumineux de 300,000 lignes et formes. La différence la plus perceptible concerne le déplacement de tout le dessin : environ deux secondes dans CADCraft, contre environ onze dans AutoCAD. Le zoom arrière et la création d’un PDF ont pris environ une seconde de plus chacun dans AutoCAD, tandis que l’ouverture du fichier a pris environ une seconde dans les deux applications."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "Temps médians pour quatre tâches dans un dessin de 300,000 objets, trois essais chacune · 25 décembre 2026"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "Nous avons chronométré les deux applications sur le même MacBook Pro (M5 Pro, 48 GB de mémoire, macOS 27.2) le 25 décembre 2026 : AutoCAD 2027 (26.0.119.246, version d’essai) et CADCraft 0.21.0 dans une version de test de Chrome avec un profil vierge. Le dessin est un fichier DXF de 28.8 MB comprenant 300,000 lignes, cercles, arcs et cadres fermés répartis sur six calques, créé par notre propre script. Chaque application a effectué chaque tâche trois fois ; le temps médian est retenu. Le chronomètre s’arrête quand l’image cesse de changer ou que le fichier est terminé. Chaque application bénéficie d’un dixième de seconde par tâche sans pénalité, et une tâche n’est prise en compte que si au moins une application a mis une seconde ou plus. Une personne a vérifié les images sans connaître les temps et confirmé le moment où notre chronomètre s’arrêtait. Pour l’ouverture, le chronométrage commence quand on clique sur Open dans la fenêtre de fichiers et se termine quand le dessin entier a fini de s’afficher. Pour le zoom arrière, il commence par un clic sur la commande d’ajustement à l’écran et s’arrête quand l’image a fini de changer. Pour le déplacement, nous additionnons les temps d’attente après chaque action : tout sélectionner, choisir Move, cliquer sur un point de départ, puis sur le point d’arrivée. Le PDF affiche le dessin déplacé ; le chronométrage commence au dernier clic ou à la touche Return et s’arrête quand le fichier est entièrement écrit. Nous avons aussi enregistré le dessin déplacé au format DXF. Les deux applications ont mis bien moins d’une seconde, donc cette tâche n’est pas prise en compte."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "La longue attente d’AutoCAD pendant le déplacement survient après le clic sur le point de départ : environ neuf de ses onze secondes. Tout sélectionner a pris environ une demi-seconde dans AutoCAD et une seconde dans CADCraft. Nous ne savons pas pourquoi le point de départ demande autant de temps. Nous avons choisi Move dans le menu d’AutoCAD, car le bouton de sa barre d’outils affichait une infobulle sur le dessin lors de notre premier essai. L’ouverture de ce menu a pris moins d’un millième de seconde, et la note d’AutoCAD reste la même sans ce temps. Lors du zoom arrière, AutoCAD glisse vers la nouvelle vue, ce qui représente la majeure partie de ses 1.2 secondes. CADCraft passe directement à cette vue. Nous avons conservé les réglages tels quels. Même sans compter le temps de transition, AutoCAD obtiendrait toujours un D. CADCraft n’a pas affiché le dessin entier juste après l’ouverture. Il a fallu cliquer une fois de plus pour l’ajuster à l’écran, et ce clic est comptabilisé. AutoCAD a affiché le dessin entier d’un seul coup. CADCraft a continué à travailler entre les étapes du déplacement lors de l’essai 2, pendant 1.9 secondes. Si l’on ajoutait ces 1.9 secondes à l’essai 2, la médiane et les deux notes resteraient inchangées. Un autre programme a supprimé des fichiers sur ce Mac jusqu’à 30 secondes avant l’essai 2 de CADCraft. La charge des autres programmes est restée dans notre limite, donc l’essai est pris en compte. Nos propres vérifications ont tourné pendant une partie de l’ouverture dans les deux applications, environ 8% du temps dans AutoCAD et 5% dans CADCraft. Sans ces vérifications, les notes restent les mêmes. Aucun essai n’a été écarté et aucune des deux applications n’a planté pendant un essai pris en compte. Les lettres comparent uniquement ces deux applications. Lors des trois essais d’AutoCAD, le test de zoom a commencé avec la vue rapprochée de la partie du dessin située juste au-dessus de celle prévue. Nous n’avons pas mesuré si cela modifie le temps. La liste des fenêtres n’a été enregistrée qu’au début du test de chaque essai, et non en continu."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tâches et chaque essai"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "Ouvrir un dessin de 300,000 objets"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "Une nouvelle mesure permet-elle toujours à la pièce de s’ajuster ?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**Vérifiez le contour ainsi que la valeur.** Notre premier étirement dans LibreCAD a laissé l’ancienne mesure en place. Le suivant l’a fait passer de 37 à 47, mais les bords verticaux sont devenus inclinés. Lors de la sélection des éléments à étirer, incluez les points qui définissent la cote."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "La partie droite dans LibreCAD comporte une marche verticale et une cote de 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "La valeur de la partie dans LibreCAD est maintenant 47, avec des côtés inclinés à la place de la marche à angle droit"
+    }
+  }
+}
