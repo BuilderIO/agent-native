@@ -1749,6 +1749,16 @@ export const gradeReasons: Partial<
           "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
         status: "No public record",
       },
+      Features: {
+        sentence:
+          "We couldn't confirm a few of its features, and they could change the grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t grade Superhuman’s features or development, so it has no overall grade.",
+        status: "Can't test yet",
+      },
       Performance: {
         sentence:
           "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
