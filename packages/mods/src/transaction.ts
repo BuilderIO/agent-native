@@ -1154,9 +1154,12 @@ export function project(dir: string) {
           };
           scratchOps.clear();
         }
-        let pendingIdentity:
-          | { dev: bigint; ino: bigint; sha256: string; linked: boolean }
-          | undefined;
+        let pendingIdentity: {
+          dev: bigint;
+          ino: bigint;
+          sha256: string;
+          linked: boolean;
+        };
         try {
           lockIndex(prepared, pending);
           const pendingStat = lstatSync(pending, { bigint: true });
@@ -1192,14 +1195,12 @@ export function project(dir: string) {
           renameSync(pending, index);
           committedIndex = true;
         } catch (error) {
-          if (pendingIdentity) {
-            removeVerifiedGitIndexFile(indexDir, pendingName, {
-              dev: pendingIdentity.dev,
-              ino: pendingIdentity.ino,
-              sha256: pendingIdentity.sha256,
-              allowedNlinks: pendingIdentity.linked ? [2n] : [1n],
-            });
-          }
+          removeVerifiedGitIndexFile(indexDir, pendingName, {
+            dev: pendingIdentity.dev,
+            ino: pendingIdentity.ino,
+            sha256: pendingIdentity.sha256,
+            allowedNlinks: pendingIdentity.linked ? [2n] : [1n],
+          });
           throw error;
         } finally {
           removeVerifiedGitIndexFile(preparedDir, preparedName, {
@@ -1207,7 +1208,7 @@ export function project(dir: string) {
             ino: preparedIdentity.ino,
             sha256: preparedIdentity.sha256,
             allowedNlinks:
-              committedIndex && pendingIdentity?.linked ? [2n] : [1n],
+              committedIndex && pendingIdentity.linked ? [2n] : [1n],
           });
         }
       }
