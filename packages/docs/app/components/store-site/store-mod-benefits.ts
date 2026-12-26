@@ -99,6 +99,72 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Select one auto-layout frame and choose View → Preview breakpoints. Press Escape to return to editing.",
   },
+  "vscode-canvas": {
+    intro:
+      "Spread your open tabs across a zoomable canvas where each card is a real editor. Follow an import line to the file it loads and edit it there.",
+    points: [
+      "Unsaved changes and undo history stay with each file when you move between the canvas and tabs.",
+      "You can open a definition from Explorer or Go to Definition straight onto the canvas beside its caller.",
+      "Double-click a card to zoom in, and its label to return to tabs with that editor selected.",
+    ],
+    howTo:
+      "Press Control-Command-M on Mac (Ctrl+Alt+Space elsewhere), or choose View → Appearance → Toggle Canvas. Press the same shortcut to return to tabs.",
+  },
+  "vscode-live-component": {
+    intro:
+      "See your React component rendered just below its JSX tag. Hold Command and drag a number to change the result live, without saving first.",
+    points: [
+      "The whole drag becomes a single edit, so one undo reverses it.",
+      "Escape cancels a drag and keeps the original value.",
+      "Undo and redo in the editor update the preview too.",
+    ],
+    howTo:
+      "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette. Then hold Command and drag a number left or right.",
+  },
+  "vscode-agent-workbench": {
+    intro:
+      "Keep chat beside your code in a compact dark layout, and browse agent sessions in their own Agents window. Switch between the two with one shortcut.",
+    points: [
+      "Selected code attaches to chat without leaving the editor.",
+      "Turning the look off in Settings restores the standard look and settings without a rebuild.",
+      "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make.",
+    ],
+    howTo:
+      "Press Command-I to open chat and Command-L to attach selected code. Press Command-E to switch to the Agents window, and use Agents Window in the title bar to go back.",
+  },
+  "vscode-code-move": {
+    intro:
+      "Code moved to another file normally reads as a large deletion plus a large addition. Watch the block travel to its new place, then read only what is left.",
+    points: [
+      "Moved runs fold into a row in both files that says where the code went and how many lines it holds.",
+      "Lines that were also edited stay visible in both files.",
+      "Pressing the shortcut again brings every line back.",
+    ],
+    howTo:
+      "Open changes from several files in one diff and press Option-F7 (Alt+F7 elsewhere), or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
+  },
+  "vscode-pr-map": {
+    intro:
+      "See every file changed in a pull request as a tile, grouped by folder, with bigger changes in bigger tiles. Click a tile to open its diff.",
+    points: [
+      "Clicking a name highlights the files that use it on added lines.",
+      "Mark files reviewed and step to the next unreviewed one without returning to the map each time.",
+      "An LCOV coverage report can color lines by whether a test ran them.",
+    ],
+    howTo:
+      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then press Control-Command-M to see the map. Press Option-Command-R to mark a file reviewed.",
+  },
+  "vscode-peel-stack": {
+    intro:
+      "See a stack of pull requests as one combined diff, then pull out any single layer to see what it changed by itself.",
+    points: [
+      "A pulled-out layer still shows lines that a later pull request replaced.",
+      "Point at a changed line to see which layer changed it last.",
+      "Notes and edits stay in a review copy inside the editor, tied to the same commits in the same order.",
+    ],
+    howTo:
+      "Choose Git: Peel the Stack in the Command Palette and enter a public pull request from the stack, revisions such as main..HEAD, or an ordered branch list. Press Enter for the combined diff, then pull a number right and drag up or down to move through the layers.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
