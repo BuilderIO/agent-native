@@ -299,7 +299,7 @@ export function useEditorScreenRendering({
     previewColorScheme,
     screenReloadNonces,
     handleModeChange,
-    appScreenId,
+    liveFrameIds,
     editLiveFrame,
   } = editorModes;
   const { exportPreviewScreenId } = editorExportAndHandoff;
@@ -382,8 +382,8 @@ export function useEditorScreenRendering({
         breakpointWidthPx?: number;
       } = {},
     ) => {
-      if (intent && screenId === appScreenId) {
-        editLiveFrame();
+      if (intent && liveFrameIds.has(screenId)) {
+        editLiveFrame(screenId);
         return;
       }
       const currentSelection = selectedElementRef.current;
@@ -405,7 +405,7 @@ export function useEditorScreenRendering({
       }
       handleScreenElementSelect(screenId, info, intent, options);
     },
-    [handleScreenElementSelect, appScreenId, editLiveFrame],
+    [handleScreenElementSelect, liveFrameIds, editLiveFrame],
   );
 
   const handleIframeHotkey = useCallback((payload: IframeHotkeyPayload) => {
@@ -1077,8 +1077,8 @@ export function useEditorScreenRendering({
             });
           }}
           onElementMarqueeSelect={(infos, intent) => {
-            if (intent && screen.id === appScreenId) {
-              editLiveFrame();
+            if (intent && liveFrameIds.has(screen.id)) {
+              editLiveFrame(screen.id);
               return;
             }
             activateResponsiveScope();
@@ -1275,7 +1275,7 @@ export function useEditorScreenRendering({
       hiddenLayerIds,
       handleIframeElementSelect,
       handleScreenElementMarqueeSelect,
-      appScreenId,
+      liveFrameIds,
       editLiveFrame,
       handleScreenElementHover,
       handleEditorDragStateChange,

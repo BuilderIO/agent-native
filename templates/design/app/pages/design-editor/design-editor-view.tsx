@@ -1054,7 +1054,7 @@ export function useDesignEditorView(editor: {
     .filter(
       (frame) =>
         selectedScreenIds.includes(frame.id) &&
-        frame.id !== editorModes.appScreenId,
+        !editorModes.liveFrameIds.has(frame.id),
     )
     .map((frame) => ({
       id: frame.id,

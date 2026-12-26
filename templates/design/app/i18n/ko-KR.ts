@@ -1733,6 +1733,7 @@ export default {
       building: "빌드 중",
       locked: "라이브 앱입니다. 편집할 수 없습니다.",
       makeCopy: "사본 만들기",
+      duplicateBlocked: "라이브 앱은 복제할 수 없습니다. 대신 사본을 만드세요.",
       inspectorTitle: "라이브 · {{route}}",
       inspectorBody:
         "실행 중인 앱입니다. 앱이 바뀔 때마다 업데이트됩니다. 인터랙트에서 둘러볼 수 있지만 편집할 수는 없습니다.",

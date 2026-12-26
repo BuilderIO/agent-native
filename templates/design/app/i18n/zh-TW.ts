@@ -1909,6 +1909,7 @@ export default {
       building: "建置中",
       locked: "這是即時應用程式，無法編輯。",
       makeCopy: "建立副本",
+      duplicateBlocked: "無法複製即時應用程式，請改為建立副本。",
       inspectorTitle: "即時 · {{route}}",
       inspectorBody:
         "正在執行的應用程式。應用程式每次變更時都會更新。可在互動模式中操作，但無法編輯。",

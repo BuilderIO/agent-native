@@ -243,6 +243,46 @@ describe("runDuplicateScreen", () => {
     );
   });
 
+  it("refuses to duplicate the live app frame", async () => {
+    const createFileAsync = vi.fn().mockResolvedValue({ id: "copy" });
+    const args = duplicateArgs({
+      createFileAsync,
+      designDataJsonRef: {
+        current: {
+          screenMetadata: { source: { sourceType: "fusion" } },
+        },
+      },
+    });
+
+    await expect(runDuplicateScreen(args, "source")).resolves.toBeUndefined();
+
+    expect(createFileAsync).not.toHaveBeenCalled();
+  });
+
+  it("duplicates a hand-made screen in a Fusion design", async () => {
+    const createFileAsync = vi.fn().mockResolvedValue({ id: "copy" });
+    const args = duplicateArgs({
+      files: [
+        {
+          id: "source",
+          filename: "index.html",
+          fileType: "html",
+          content: "<main><span>Hand-made</span></main>",
+          createdAt: "",
+          updatedAt: "",
+        },
+      ],
+      createFileAsync,
+      designDataJsonRef: {
+        current: { sourceType: "fusion", screenMetadata: {} },
+      },
+    });
+
+    await runDuplicateScreen(args, "source");
+
+    expect(createFileAsync).toHaveBeenCalledTimes(1);
+  });
+
   it("falls back to the selected file when current content is unavailable", async () => {
     const createFileAsync = vi.fn().mockResolvedValue({ id: "copy" });
     const args = duplicateArgs({

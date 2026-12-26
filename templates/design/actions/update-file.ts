@@ -38,6 +38,7 @@ import {
 import {
   affectedRowCount,
   getDesignSourceMutationExec,
+  assertLiveFrameWritable,
   lockDesignFilesTable,
   readLiveSourceFile,
   readPreparedSourceText,
@@ -450,6 +451,11 @@ export default defineAction({
     let storedLegacyEmailIds: ReadonlySet<string> = new Set();
     const runMutation = (lease?: PreparedYDocMutationLease) =>
       withDesignSourceMutationTransaction(file.designId, async (tx) => {
+        await assertLiveFrameWritable(tx, {
+          designId: file.designId,
+          fileId: id,
+          filename: file.filename,
+        });
         // An explicit frame type commits with the content write, so a failed
         // write leaves neither behind. A skipped write passes null for
         // previousContent: its request lost to a newer one, so its type must

@@ -1773,6 +1773,8 @@ export default {
       building: "Construction",
       locked: "C'est l'app en direct. Elle ne peut pas être modifiée.",
       makeCopy: "Faire une copie",
+      duplicateBlocked:
+        "L'app en direct ne peut pas être dupliquée. Faites plutôt une copie.",
       inspectorTitle: "En direct · {{route}}",
       inspectorBody:
         "L'app en cours d'exécution. Elle se met à jour à chaque changement de l'app. Parcourez-la dans Interagir ; elle ne peut pas être modifiée.",

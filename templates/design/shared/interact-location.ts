@@ -1,4 +1,8 @@
 import type { FrameCaptureScope, FrameLocation } from "./app-frames.js";
+import {
+  designScreenSourceTypeFromData,
+  normalizeDesignSourceType,
+} from "./source-mode";
 
 export const INTERACT_LOCATION_KEY = "design-interact-location";
 export const STATE_PARAM = "an-state";
@@ -69,6 +73,33 @@ export function appFrameScope(metadata: unknown): FrameCaptureScope | null {
     typeof (scope as { nodeId?: unknown }).nodeId === "string"
     ? { nodeId: (scope as { nodeId: string }).nodeId }
     : null;
+}
+
+// The server guards writes on the screen's own type. The editor's check,
+// isLiveAppScreen, also covers address-only screens that inherit the type.
+export function isLiveAppFrame(metadata: unknown): boolean {
+  const sourceType = normalizeDesignSourceType(
+    (metadata as { sourceType?: unknown } | null)?.sourceType,
+  );
+  return sourceType === "fusion" && appFrameScope(metadata) === null;
+}
+
+// Only a screen holding an app address inherits the design's type, so hand-made
+// HTML screens stay editable. The server still accepts writes to inherited
+// address-only screens; the editor locks them so a duplicate can't become a second live screen.
+export function isLiveAppScreen(
+  data: Record<string, unknown>,
+  screen: { id: string; content: string },
+): boolean {
+  const screens = data.screenMetadata;
+  const metadata =
+    screens && typeof screens === "object"
+      ? (screens as Record<string, Record<string, unknown>>)[screen.id]
+      : undefined;
+  const sourceType = URL.canParse(screen.content)
+    ? designScreenSourceTypeFromData(data, screen.id)
+    : metadata?.sourceType;
+  return isLiveAppFrame({ ...metadata, sourceType });
 }
 
 export function frameRoute(

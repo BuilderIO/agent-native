@@ -197,7 +197,8 @@ in `get-design-snapshot`, then edit the copy with `edit-design`. The copy is of
 the page the preview shows; if that isn't the page the user meant, ask them to
 open it in Interact and copy again. Don't edit the
 app code for a visual change unless the user asks to build it. Copies never
-update on their own.
+update on their own. Outside AN Studio, a copy can't be refreshed or built back
+into the app, so tell the user that before they make edits on one.
 
 ### Building Edits Made On Captured Frames
 

@@ -1754,6 +1754,8 @@ export default {
       building: "ビルド中",
       locked: "これはライブアプリです。編集できません。",
       makeCopy: "コピーを作成",
+      duplicateBlocked:
+        "ライブアプリは複製できません。代わりにコピーを作成してください。",
       inspectorTitle: "ライブ · {{route}}",
       inspectorBody:
         "実行中のアプリです。アプリが変わるたびに更新されます。インタラクトで操作できますが、編集はできません。",

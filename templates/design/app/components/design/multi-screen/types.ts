@@ -200,8 +200,8 @@ export interface MultiScreenCanvasProps {
   outOfDateScreenIds?: ReadonlySet<string>;
   onReloadOutOfDateScreen?: (screenId: string) => void;
   liveBuilding?: boolean;
-  liveFrameId?: string | null;
-  onEditLiveFrame?: () => void;
+  liveFrameIds?: ReadonlySet<string>;
+  onEditLiveFrame?: (frameId: string) => void;
   interactMode?: boolean;
   interactScreenId?: string | null;
   focusedInteractViewport?: { width: number; height: number } | null;

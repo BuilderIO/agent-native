@@ -25,6 +25,7 @@ import {
 } from "../shared/html-integrity.js";
 import { assertHubSpotEmailFileType } from "../shared/hubspot-email-authoring.js";
 import { isHubSpotEmailHtml } from "../shared/hubspot-email.js";
+import { isLiveAppFrame } from "../shared/interact-location.js";
 import { assertLockedLayersPreserved } from "../shared/locked-layers.js";
 import {
   SOURCE_FILE_NOT_FOUND_ERROR_CODE,
@@ -59,7 +60,10 @@ import {
   LegacyEmailFrameTypeNotStoredError,
   writeWithLegacyEmailFrameTypes,
 } from "./lib/legacy-email-frame-type.js";
-import { readDesignDataForUpdate } from "./lib/screen-frame-type-store.js";
+import {
+  parseStoredDesignData,
+  readDesignDataForUpdate,
+} from "./lib/screen-frame-type-store.js";
 import "./db/index.js";
 
 type LegacyEmailIds = ReadonlySet<string>;
@@ -610,6 +614,41 @@ export async function writeInlineSourceFile(
   return { ...result, skipped };
 }
 
+/**
+ * A live frame is the Fusion app itself. Writing it would be overwritten by
+ * the next capture, so edits go to a copy.
+ */
+export async function assertLiveFrameWritable(
+  tx: DesignSourceMutationTransaction,
+  input: {
+    designId: string;
+    fileId: string;
+    filename: string | null | undefined;
+  },
+): Promise<void> {
+  if (isBoardFile(input.filename ?? "")) return;
+  refuseLiveFrameWrite(
+    await readDesignDataForUpdate(tx, input.designId),
+    input.fileId,
+  );
+}
+
+function refuseLiveFrameWrite(
+  data: Record<string, unknown>,
+  fileId: string,
+): void {
+  const screenMetadata = data.screenMetadata;
+  const metadata =
+    screenMetadata && typeof screenMetadata === "object"
+      ? (screenMetadata as Record<string, unknown>)[fileId]
+      : undefined;
+  if (!isLiveAppFrame(metadata)) return;
+  fail(
+    "This is the live app and can't be edited. Copy it first: call navigate with copyLiveFrame: true, then edit the copy.",
+    { errorCode: "live_frame_locked", statusCode: 409 },
+  );
+}
+
 async function writeInlineSourceFileContent(
   req: {
     designId: string;
@@ -655,6 +694,11 @@ async function writeInlineSourceFileContent(
       if (!currentFile) {
         throw new Error("Source file not found.");
       }
+      await assertLiveFrameWritable(tx, {
+        designId: req.designId,
+        fileId: req.file.id,
+        filename: currentFile.filename,
+      });
       let hasCollaborationState = false;
       try {
         hasCollaborationState = await hasCollabState(req.file.id);
@@ -1277,6 +1321,25 @@ async function writeInlineSourceFilesBatchContent(
 
       await transaction(async (tx) => {
         await lockDesignSourceMutation(tx, args.designId);
+        const liveFrameFiles = args.files.filter(
+          ({ file }) => !isBoardFile(file.filename),
+        );
+        if (liveFrameFiles.length > 0) {
+          const designRows = await tx.execute({
+            sql: "SELECT data FROM designs WHERE id = ? FOR UPDATE",
+            args: [args.designId],
+          });
+          if (designRows.rows.length === 0) {
+            throw new Error(`Design "${args.designId}" not found.`);
+          }
+          const designData = parseStoredDesignData(
+            args.designId,
+            (designRows.rows[0] as { data: string | null }).data,
+          );
+          for (const { file } of liveFrameFiles) {
+            refuseLiveFrameWrite(designData, file.id);
+          }
+        }
         if (args.expectedHtmlFileIds !== undefined) {
           const currentHtmlFiles = await tx.execute({
             sql: "SELECT id FROM design_files WHERE design_id = ? AND LOWER(file_type) = 'html' ORDER BY id FOR UPDATE",

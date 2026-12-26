@@ -11,6 +11,7 @@ import {
   getDuplicateScreenGeometry,
   getFirstFreeDuplicateGeometry,
 } from "@shared/duplicate-screen-geometry";
+import { isLiveAppScreen } from "@shared/interact-location";
 import { annotateScreenHtmlForPersist } from "@shared/screen-annotation";
 import {
   screenFrameTypeForCopy,
@@ -432,6 +433,13 @@ export function runDuplicateScreen(
   if (!id || !canEditDesign) return Promise.resolve(undefined);
   const source = files.find((file) => file.id === screenId);
   if (!source) return Promise.resolve(undefined);
+  if (isLiveAppScreen(designDataJsonRef.current, source)) {
+    toast.add({
+      id: "live-frame-duplicate-blocked",
+      title: t("designEditor.liveFrame.duplicateBlocked"),
+    });
+    return Promise.resolve(undefined);
+  }
   const canvasFrameGeometryById = {
     ...displayedCanvasFrameGeometryById,
     ...request?.canvasFrameGeometryById,

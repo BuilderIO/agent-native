@@ -730,6 +730,8 @@ export default defineAction({
               height: frameSize.height,
               heightMode: fixedHeight ? "fixed" : "hug",
               heightPinned: fixedHeight,
+              // Typed inline so the copy renders as a snapshot, not as the design's Fusion app frame.
+              ...(refreshed ? {} : { sourceType: "inline" }),
               ...(savedCapture
                 ? {
                     appCapture: {

@@ -1768,6 +1768,8 @@ export default {
       building: "Compilando",
       locked: "Esta es la app en vivo. No se puede editar.",
       makeCopy: "Hacer una copia",
+      duplicateBlocked:
+        "La app en vivo no se puede duplicar. Haz una copia en su lugar.",
       inspectorTitle: "En vivo · {{route}}",
       inspectorBody:
         "La app en ejecución. Se actualiza cada vez que cambia la app. Navégala en Interactuar; no se puede editar.",

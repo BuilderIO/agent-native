@@ -168,6 +168,7 @@ vi.mock("../server/db/index.js", () => {
     );
     return Object.assign(Promise.resolve(rows), {
       limit: (n: number) => Promise.resolve(rows.slice(0, n)),
+      for: () => Promise.resolve([{ data: "{}" }]),
     });
   };
   const db = {

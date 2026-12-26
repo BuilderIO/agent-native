@@ -469,6 +469,7 @@ const EMPTY_SELECTED_LAYER_SELECTOR_GROUPS_BY_SCREEN: Record<
   string[][]
 > = {};
 const EMPTY_SCREEN_IDS: readonly string[] = [];
+const EMPTY_LIVE_FRAME_IDS: ReadonlySet<string> = new Set();
 const EMPTY_TWEAK_VALUES: Record<string, string> = {};
 const STATIC_PREVIEW_TWEAK_BRIDGE = `<script data-agent-native-tweak-bridge>${tweakBridgeScript}</script>`;
 const MIN_ZOOM = DEFAULT_CANVAS_MIN_ZOOM;
@@ -896,7 +897,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
   outOfDateScreenIds,
   onReloadOutOfDateScreen,
   liveBuilding = false,
-  liveFrameId = null,
+  liveFrameIds = EMPTY_LIVE_FRAME_IDS,
   onEditLiveFrame,
   review: {
     pendingReviewScreenIds = EMPTY_SCREEN_IDS,
@@ -5951,8 +5952,8 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
         "shiftKey" | "metaKey" | "ctrlKey"
       >,
     ) => {
-      if (id === liveFrameId && onEditLiveFrame) {
-        onEditLiveFrame();
+      if (liveFrameIds.has(id) && onEditLiveFrame) {
+        onEditLiveFrame(id);
         return;
       }
       const point = getCanvasPoint(clientX, clientY);
@@ -6012,7 +6013,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     [
       collectLayerMarqueeCandidates,
       getCanvasPoint,
-      liveFrameId,
+      liveFrameIds,
       onEditLiveFrame,
       onLayerMarqueeSelectionChange,
       updateSelectedDraftIds,
@@ -13799,7 +13800,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
               appFramePreview={appFrameLabels?.[screen.id]?.preview}
               outOfDate={outOfDateScreenIds?.has(screen.id) ?? false}
               onReloadOutOfDate={onReloadOutOfDateScreen}
-              isLive={screen.id === liveFrameId}
+              isLive={liveFrameIds.has(screen.id)}
               liveBuilding={liveBuilding}
               isDirectlyHovered={screen.id === directlyHoveredScreenId}
               isFileDragOver={

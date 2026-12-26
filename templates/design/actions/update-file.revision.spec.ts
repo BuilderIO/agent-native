@@ -129,6 +129,7 @@ vi.mock("@agent-native/core/sharing", () => ({
 }));
 
 vi.mock("../server/source-workspace.js", () => ({
+  assertLiveFrameWritable: async () => undefined,
   affectedRowCount: (result: unknown) => {
     if (updateControl.sqlCasMisses > 0) {
       updateControl.sqlCasMisses -= 1;

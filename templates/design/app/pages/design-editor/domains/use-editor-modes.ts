@@ -8,6 +8,7 @@ import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import {
   appFrameScope,
+  isLiveAppScreen,
   frameRoute,
   routeWithState,
 } from "@shared/interact-location";
@@ -57,10 +58,7 @@ import {
   getScreenFrameOriginCanvas,
   shouldPopToOverviewOnZoomChange,
 } from "../overview-camera";
-import {
-  discardPendingLiveEditCollections,
-  resolveOverviewScreenSourceType,
-} from "../pending-edits";
+import { discardPendingLiveEditCollections } from "../pending-edits";
 import { cancelPrototypeNavigationTransition } from "../prototype-navigation-transition";
 import {
   computeInteractZoomToFit,
@@ -664,14 +662,19 @@ export function useEditorModes({
     setLiveRoutePath: handleLiveRoutePathChange,
     focusScreen: focusOverviewScreen,
   });
+  const liveFrameIds = useMemo(
+    () =>
+      new Set(
+        overviewScreens
+          .filter((screen) => isLiveAppScreen(designDataJson, screen))
+          .map((screen) => screen.id),
+      ),
+    [overviewScreens, designDataJson],
+  );
   const appScreenId = useMemo(
     () =>
-      overviewScreens.find(
-        (screen) =>
-          resolveOverviewScreenSourceType(screen, designSourceType) ===
-            "fusion" && !appFrameScope(screenMetadata[screen.id]),
-      )?.id ?? null,
-    [overviewScreens, designSourceType, screenMetadata],
+      overviewScreens.find((screen) => liveFrameIds.has(screen.id))?.id ?? null,
+    [overviewScreens, liveFrameIds],
   );
   const openAppFrameInInteract = useCallback(
     (frameId: string) => {
@@ -703,12 +706,17 @@ export function useEditorModes({
     },
     [openAppFrameInInteract],
   );
+  const copyLiveFrameScreen = useCallback(
+    (frameId: string) => {
+      toast.close("live-frame-locked");
+      setPendingRefreshFrameId(frameId);
+      navigateInteractToScreen(frameId);
+    },
+    [navigateInteractToScreen],
+  );
   const copyLiveFrame = useCallback(() => {
-    if (!appScreenId) return;
-    toast.close("live-frame-locked");
-    setPendingRefreshFrameId(appScreenId);
-    navigateInteractToScreen(appScreenId);
-  }, [appScreenId, navigateInteractToScreen]);
+    if (appScreenId) copyLiveFrameScreen(appScreenId);
+  }, [appScreenId, copyLiveFrameScreen]);
   // The agent's request can land before the overview screens load, so it waits for the live frame.
   useEffect(() => {
     if (!liveFrameCopyRequested || !appScreenId) return;
@@ -720,18 +728,21 @@ export function useEditorModes({
     copyLiveFrame,
     setLiveFrameCopyRequested,
   ]);
-  const editLiveFrame = useCallback(() => {
-    toast.add({
-      id: "live-frame-locked",
-      title: t("designEditor.liveFrame.locked"),
-      actionProps: canEditDesign
-        ? {
-            children: t("designEditor.liveFrame.makeCopy"),
-            onClick: copyLiveFrame,
-          }
-        : undefined,
-    });
-  }, [canEditDesign, copyLiveFrame, t]);
+  const editLiveFrame = useCallback(
+    (frameId: string) => {
+      toast.add({
+        id: "live-frame-locked",
+        title: t("designEditor.liveFrame.locked"),
+        actionProps: canEditDesign
+          ? {
+              children: t("designEditor.liveFrame.makeCopy"),
+              onClick: () => copyLiveFrameScreen(frameId),
+            }
+          : undefined,
+      });
+    },
+    [canEditDesign, copyLiveFrameScreen, t],
+  );
   const capturedFrames = useMemo(
     () =>
       interactLocationEnabled
@@ -1657,8 +1668,8 @@ export function useEditorModes({
     appFrameRefresh,
     appFrameLabels,
     capturedFrames,
-    // The live-frame lock is a studio behavior; other fusion designs keep drill-in.
-    appScreenId: interactLocationEnabled ? appScreenId : null,
+    appScreenId,
+    liveFrameIds,
     suppressOverviewPopForExplicitZoomRef,
     handleModeChange,
     handleOverviewFrameAction,

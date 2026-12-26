@@ -343,7 +343,7 @@ export function renderOverviewCanvas({
         outOfDateScreenIds={outOfDateFileIds}
         onReloadOutOfDateScreen={reloadOutOfDateScreen}
         liveBuilding={editorModes.liveBuilding}
-        liveFrameId={editorModes.appScreenId}
+        liveFrameIds={editorModes.liveFrameIds}
         onEditLiveFrame={editorModes.editLiveFrame}
         pixelGridEnabled={pixelGrid}
         snapToPixelGrid={snapToPixelGrid}
