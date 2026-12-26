@@ -902,7 +902,8 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed these editors against Google Docs.",
+        sentence:
+          "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
         status: "Not tested",
       },
     },
@@ -918,8 +919,9 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We couldn’t find a fair way to time these apps against each other. Google Docs works with Google’s servers, so our times would partly measure the internet connection.",
+        status: "Can't test yet",
       },
     },
     "LibreOffice Writer": {
@@ -2859,7 +2861,8 @@ export const gradeReasons: Partial<
     },
     Typora: {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "MarkText’s release notes say the Mac download is unsigned, and a Mac’s own command-line check rejected our copy, so we didn’t time it.",
         status: "Not tested",
       },
       Development: {
