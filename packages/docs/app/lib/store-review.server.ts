@@ -95,7 +95,6 @@ export function reviewReport(review: AppGuide) {
   const has = (trial: { runs: { app: string }[] }) =>
     trial.runs.some((run) => run.app === review.name);
   const apart = fieldwork?.additionalTrials?.find((trial) => trial.apart);
-  // The main test stays off the review of an app only the other test timed.
   const timedApart = apart && has(apart) && !(shared && has(shared));
   const everyTrial = review.performance
     ? [

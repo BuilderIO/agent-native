@@ -424,7 +424,6 @@ function PerformancePanel({
   const other = timed.find(
     (item) => item !== original && (!original || together(item, original)),
   );
-  // An app timed away from the original shows that test’s apps.
   const apart =
     product !== original && !(original && together(product, original))
       ? trials.find(
@@ -435,7 +434,6 @@ function PerformancePanel({
             ),
         )
       : undefined;
-  // Four names don’t fit in the panel, so it then shows this app and the original.
   const group =
     apart ?? trials.find((trial) => trial.fullGroup && trial.runs.length < 4);
   const columns = group

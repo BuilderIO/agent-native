@@ -54,7 +54,6 @@ export function fileGrade(
   app: string,
   tests: FileResults = fileGrades,
 ) {
-  // Calc used the Excel round trip, not the opening-only test on the Sheets page.
   const calcFromExcel = slug === "google-sheets" && app === "LibreOffice Calc";
   const test = tests[calcFromExcel ? "excel" : slug];
   const passed = test?.passed[app];
