@@ -713,7 +713,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/wordcraft-check-acronyms-result.webp?v=49c79994a1",
-      alt: "The Open Studio Handbook in WordCraft. Check acronyms opens a side panel and highlights an API that’s never spelled out, then the panel closes.",
+      alt: "The Open Studio Handbook in WordCraft. Check acronyms opens a side panel and highlights the acronym API, which is never spelled out, then the panel closes.",
     },
   },
   "effectcraft-find-gaps": {
