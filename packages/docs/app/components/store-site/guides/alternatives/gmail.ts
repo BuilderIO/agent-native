@@ -10,7 +10,7 @@ export const gmailAlternatives: AlternativesGuide = {
   ],
   lead: "Gmail sorts promotions and social updates into tabs. **Would a free app on your computer suit you better, or a quieter inbox in the browser?**",
   overview:
-    "Thunderbird is a free desktop app that connects to your Gmail account, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha. If you rely on Gmail’s phone apps, there’s less reason to leave.",
+    "Thunderbird is a free desktop app that connects to your Gmail account, works offline and brings several accounts together. Agent-Native Mail is the lighter web option, and it is still in alpha.\n\nIf you rely on Gmail’s phone apps, there’s less reason to leave.",
   original: {
     intro:
       "Gmail is Google’s free mail, with spam filtering, labels and automatic sorting built in.",
@@ -82,7 +82,7 @@ export const gmailAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Thunderbird runs on Windows, Mac and Linux. You keep your Gmail address: it connects to your Gmail account and reads your Gmail labels. Its own tags, filters and saved search folders are how you sort mail.",
+          "Thunderbird runs on Windows, Mac and Linux. You keep your Gmail address: it connects to your Gmail account and reads your Gmail labels.\n\nIts own tags, filters and saved search folders are how you sort mail.",
         good: [
           "**Several accounts in one place, on this computer.** Unified Folders brings accounts together into one list, and tags and saved search folders split mail back into groups you choose.",
           "**It keeps working when the connection drops.** Thunderbird stores copies of your mail on your computer and can start offline. Messages you write offline wait to be sent.",

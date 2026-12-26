@@ -1147,7 +1147,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
+          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
         status: "Not tested",
       },
     },
@@ -1346,7 +1346,7 @@ export const gradeReasons: Partial<
     "Google Slides": {
       Compatibility: {
         sentence:
-          "We couldn’t open the PowerPoint files in Google Slides because we didn’t have a Google test account signed in.",
+          "We didn’t open the PowerPoint files in Google Slides, which needs a Google account.",
         status: "Can't test yet",
       },
       Development: {
@@ -1480,29 +1480,18 @@ export const gradeReasons: Partial<
     ArmorPaint: {
       Performance: {
         sentence:
-          "We tried our own build of ArmorPaint on Linux. We haven’t bought the Mac app or timed it against Painter.",
-        status: "Not tested",
-      },
-    },
-    "Material Maker": {
-      Performance: {
-        sentence: "We haven’t timed these apps on the same model.",
+          "On our Linux test machine, ArmorPaint saved a solid black shading map from our 4K test, so we couldn’t compare its speed.",
         status: "Not tested",
       },
     },
     "Substance 3D Painter": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Painter, because we don’t have a second signed-in copy for a fair test.",
         status: "Not tested",
       },
     },
     TextureCraft: {
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
@@ -1532,8 +1521,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
+        sentence: "We haven’t timed these apps. Superhuman needs a paid plan.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1554,15 +1542,14 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a paid Superhuman account for testing.",
+        sentence: "We haven’t timed these apps. Superhuman needs a paid plan.",
         status: "Not tested",
       },
     },
     Thunderbird: {
       Performance: {
         sentence:
-          "We haven’t timed Thunderbird against Superhuman, because we don’t have a paid Superhuman account for testing.",
+          "We haven’t timed Thunderbird against Superhuman, which needs a paid plan.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1806,7 +1793,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Notion, because we don’t have a Notion test account signed in on a Mac we can use for timing.",
+          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
         status: "Not tested",
       },
     },
@@ -3041,16 +3028,11 @@ export const gradeReasons: Partial<
     "Substance 3D Painter": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Painter, because we don’t have a second signed-in copy for a fair test.",
         status: "Not tested",
       },
     },
     TextureCraft: {
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
