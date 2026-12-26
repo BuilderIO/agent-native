@@ -362,5 +362,17 @@
       "Syncthing": "10 of 10 files, opening only. Syncthing 1.27.2 on Ubuntu 24.04 Linux brought the whole plain folder to a second copy on the same machine (loopback only), byte for byte, including a subfolder with a space in its name.",
       "Nextcloud": "10 of 10 files, opening only. Nextcloud 31.0.14 on Ubuntu 24.04 Linux (our own scratch server on that machine) took the whole plain folder over WebDAV and handed every file back byte for byte, including a subfolder with a space in its name."
     }
+  },
+  "sibelius": {
+    "label": "MusicXML scores that opened correctly, opening only",
+    "total": 20,
+    "openingOnly": true,
+    "note": "Graded on 20 MusicXML scores published by other people (OpenScore Lieder on GitHub, CC0; the scores were written in MuseScore and MuseScore Studio 4.7.8 exported them to MusicXML). Opening only: LilyPond had to open each MusicXML file and produce the same score. Sending an edited score back to Sibelius was not tested, because the Sibelius trial did not activate in our setup.",
+    "passed": {
+      "LilyPond and Frescobaldi": 1
+    },
+    "notes": {
+      "LilyPond and Frescobaldi": "1 of 20 files, opening only. LilyPond 2.24.4 on Debian 13 Linux (aarch64) read each MusicXML file with its musicxml2ly converter; Frescobaldi imports MusicXML with the same LilyPond tool. One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page because the converter stopped or wrote LilyPond text it could not read. No audio was used or checked."
+    }
   }
 }

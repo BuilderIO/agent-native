@@ -1759,11 +1759,6 @@ export const gradeReasons: Partial<
       },
     },
     "LilyPond and Frescobaldi": {
-      Compatibility: {
-        sentence:
-          "We haven’t tested sending scores back to Sibelius, because the trial didn’t activate in our setup. On the way into LilyPond, one of 20 MusicXML scores came out right.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
