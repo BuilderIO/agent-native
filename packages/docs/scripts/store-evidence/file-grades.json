@@ -22,6 +22,22 @@
       "Compositor": "10 of 19 templates looked right in Compositor 1.9.5, opened in Photoshop with our edit in place, and still looked right there. All 10 came back less editable, because their Smart Objects had become ordinary pictures. Based on 19 free Photoshop templates from two design sites. None had a separate text layer, and we didn’t test photo edits or paintings."
     }
   },
+  "figma": {
+    "label": "Designs that looked right in both editors and kept the edit",
+    "total": 21,
+    "totals": {
+      "FigCraft": 18,
+      "OpenPencil": 12
+    },
+    "passed": {
+      "FigCraft": 0,
+      "OpenPencil": 0
+    },
+    "notes": {
+      "FigCraft": "0 of 18 designs passed. We tried 21. For three, the copy looked right in Figma but we couldn’t check the first view in FigCraft.",
+      "OpenPencil": "0 of 12 designs passed. We tried 21. For nine, the copy looked right in Figma but we couldn’t check the first view in OpenPencil."
+    }
+  },
   "after-effects": {
     "label": "Projects that opened correctly",
     "total": 20,
@@ -435,5 +451,34 @@
     "notes": {
       "Agent-Native Calendar": "We ran the files through the same calendar reader its Import command uses, on Linux, without signing in. All 15 files opened and every event kept its title and times: 17 of 17 events in the Thunderbird files and the single event in each of the other 10. Nothing was sent or shared."
     }
+  },
+  "todoist": {
+    "label": "Todoist CSV files opened with their task titles right (opening only)",
+    "total": 10,
+    "passed": {
+      "Vikunja": 10
+    },
+    "counts": {
+      "Super Productivity": "0 of 10 Todoist CSV files opened in Super Productivity 20.4.0 (opening only). We have not graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we did not try it. Its Import from File takes its own JSON backup: a Todoist CSV was refused with Import failed: Invalid JSON, on Linux on Dec 26 and on Mac 14 on Dec 24."
+    },
+    "note": "Graded on 10 published Todoist CSV templates by other people, opening only: does the app open the file with its task titles right?",
+    "notes": {
+      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test."
+    }
+  },
+  "amplitude": {
+    "label": "Amplitude events brought over",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Umami": 0
+    },
+    "counts": {
+      "PostHog": "10 of 10 events we made in Amplitude's Export API format passed through PostHog's own importer parser on Linux, keeping their names, times and properties (page views became $pageview events). We made the events ourselves, so we show only the count, and we did not run a PostHog server to check them stored there. PostHog's cloud import needs a paid plan, and charts and cohorts have to be made again."
+    },
+    "instead": {
+      "Umami": "Umami has no way to import Amplitude events"
+    },
+    "note": "Tested on Linux on December 26, 2026, opening only. We fixed a set of 10 events in Amplitude's Export API format before running anything: page views, sign-ups, purchases and other actions with properties. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away."
   }
 }
