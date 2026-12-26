@@ -9,13 +9,13 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "It’s especially useful for reusable interface elements. A button can have several states, and a change to a shared color or spacing value carries through the design. If your team relies on Figma’s cloud libraries, keep the shared file in Figma.",
   ],
   photocraft: [
-    "PhotoCraft is a layered photo editor for retouching portraits, combining images and making graphics. For a poster, put the subject and background on separate layers. Use a mask to hide the original background, then refine the edges of the subject as you try different backdrops.",
-    "Use curves to adjust the contrast. To check whether you’ve lost detail in the shadows, add the optional History wipe mod. Pin an earlier version and drag a divider across the image to compare the same area before and after your edit.",
-    "Working with a layered PSD? Keep the original and test a copy in Photoshop before handing it off. PhotoCraft is in early alpha and some files can look different or fail to reopen in Photoshop.",
+    "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can change one part of a composition without rebuilding the rest.",
+    "Give a portrait a softer look, bring detail back into a landscape or create a series of posters with the same artwork and different headlines. PhotoCraft gives you control over everything from the color of the whole image to the edge of a single mask.",
+    "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files can look different in Photoshop.",
   ],
   figcraft: [
-    "FigCraft lets you try out a website or app before you write code. Lay out the screens side by side, then connect them into a clickable prototype. Walk through sign-up from the first button to the welcome screen and see where a step is missing.",
-    "For a second pass, add the optional Stress test text mod. It puts a copy with longer labels beside the original so you can see which buttons might wrap after translation. The Check tap zones mod flags controls that may be hard to hit on a phone.",
+    "FigCraft is a free, open-source design tool for websites and apps. Lay out screens, design icons and bring your typography, colors and spacing together on one canvas.",
+    "See how an entire product fits together, from a sign-up form to the dashboard people use every day. FigCraft works offline, and your designs live on your computer. You can start without an account.",
   ],
   hyperframes: [
     "HyperFrames combines video, sound and captions with motion graphics you build in HTML, CSS and JavaScript. If you make a product demo every release, you can reuse the animation and change the data behind it.",
@@ -59,5 +59,17 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Auto layout for frames that resize with their contents",
     "Component variants for states like hover and disabled",
     "Design tokens for shared colors and spacing",
+  ],
+  photocraft: [
+    "Adjust contrast and bring out shadow detail with curves.",
+    "Blend photos with masks that hide parts of a layer without erasing them.",
+    "Retouch small distractions with the Clone Stamp.",
+    "Paint light and shade with soft brushes.",
+  ],
+  figcraft: [
+    "Keep buttons, menus and cards consistent with reusable components.",
+    "Draw custom icons and illustrations with vector tools.",
+    "Link screens into a clickable prototype to try out a flow.",
+    "Share measurements and code with developers.",
   ],
 };

@@ -52,6 +52,8 @@ import { listingGuides } from "./store-pages";
 import { StoreDisclaimer } from "./store-parts";
 import { Rail } from "./store-rail";
 import { reviewLinkLabel } from "./store-review-data";
+import { InsideReview, ReviewTextLink } from "./store-review-sample";
+import { reviewSamples } from "./store-review-samples";
 import { matchesSearch, useModSearch } from "./store-search";
 import { StoreSearchBox } from "./store-search-box";
 import { StoreSectionNav } from "./store-section-nav";
@@ -442,6 +444,7 @@ export function AppDetail({ app }: { app: App }) {
     app.id,
     locale,
   );
+  const sample = review && reviewSamples[app.id];
   // A guide can also cover tools suited to only one part of the workflow.
   const peers = comparisonGuide?.apps.filter(
     (peer) =>
@@ -578,7 +581,10 @@ export function AppDetail({ app }: { app: App }) {
                   </ul>
                 )}
               </div>
-              {readingPath && (
+              {readingPath && sample && (
+                <ReviewTextLink name={app.name} to={storePath(readingPath)} />
+              )}
+              {readingPath && !sample && (
                 <Link
                   to={storePath(readingPath)}
                   className={buttonClassName({
@@ -598,6 +604,9 @@ export function AppDetail({ app }: { app: App }) {
                 </Link>
               )}
             </Shelf>
+          )}
+          {readingPath && sample && (
+            <InsideReview sample={sample} to={storePath(readingPath)} />
           )}
           <StoreMods appId={app.id} />
           {relatedGuides.length > 0 && (
