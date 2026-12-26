@@ -183,11 +183,6 @@ export const gradeReasons: Partial<
       },
     },
     Memos: {
-      Compatibility: {
-        sentence:
-          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
@@ -728,11 +723,6 @@ export const gradeReasons: Partial<
       },
     },
     Thunderbird: {
-      Compatibility: {
-        sentence:
-          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed Thunderbird, because we have no test mailbox with the same mail in all the apps.",
@@ -794,11 +784,6 @@ export const gradeReasons: Partial<
       },
     },
     Thunderbird: {
-      Compatibility: {
-        sentence:
-          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a move to Thunderbird.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We only tried Thunderbird on Linux, so we couldn’t compare it fairly with Google Calendar on a Mac.",
@@ -1288,11 +1273,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/onenote": {
     AFFiNE: {
-      Compatibility: {
-        sentence:
-          "We found a way to import OneNote sections, but no way to send an editable notebook back.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -1312,11 +1292,6 @@ export const gradeReasons: Partial<
       },
     },
     NoteCraft: {
-      Compatibility: {
-        sentence:
-          "We found a way to import OneNote sections, but no way to send an editable notebook back.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",
@@ -1360,11 +1335,6 @@ export const gradeReasons: Partial<
       },
     },
     Thunderbird: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed Thunderbird against Outlook, because we don’t have a separate Microsoft mailbox for testing.",
@@ -1719,11 +1689,6 @@ export const gradeReasons: Partial<
       },
     },
     Thunderbird: {
-      Compatibility: {
-        sentence:
-          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed Thunderbird against Superhuman, because we don’t have a paid Superhuman account for testing.",
@@ -2726,11 +2691,6 @@ export const gradeReasons: Partial<
       },
     },
     Memos: {
-      Compatibility: {
-        sentence:
-          "Memos’ import page asks for a ZIP file exported by Memos. We found no way there to bring in a note from Apple Notes.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
@@ -2809,11 +2769,6 @@ export const gradeReasons: Partial<
       },
     },
     NoteCraft: {
-      Compatibility: {
-        sentence:
-          "We found a way to import OneNote sections, but no way to send an editable notebook back.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "We haven’t timed this, because we don’t have the same notebook set up in each app.",

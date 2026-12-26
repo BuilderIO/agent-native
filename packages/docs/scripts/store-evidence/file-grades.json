@@ -381,23 +381,52 @@
     }
   },
   "notion": {
-    "label": "Pages that looked right in the app and back in Notion",
-    "total": 22,
-    "passed": {},
+    "label": "Pages that opened in the app, opening only",
+    "total": 10,
+    "passed": {
+      "AFFiNE": 10
+    },
     "counts": {
-      "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves. A letter needs files made by other people.",
       "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves. There’s no grade, because we don’t have 10 by other people that we’re allowed to use."
-    }
+    },
+    "openingOnly": true,
+    "totals": {
+      "AFFiNE": 10,
+      "AppFlowy": 12
+    },
+    "note": "We put ten published Markdown files in a ZIP ourselves, following the layout of a Notion export. AFFiNE 0.27.4 on Linux imported all ten pages with the expected titles and text previews. We didn’t export them from Notion or send them back."
   },
   "apple-notes": {
     "label": "Notes that looked right in the app and back in Apple Notes",
     "total": 20,
     "passed": {
-      "AFFiNE": 0
+      "AFFiNE": 0,
+      "Memos": 0
     },
     "note": "Graded on 20 articles published by other people, each imported into Apple Notes first.",
     "notes": {
-      "AFFiNE": "For one of them, the import into AFFiNE finished and there was no document."
+      "AFFiNE": "For one of them, the import into AFFiNE finished and there was no document.",
+      "Memos": "Memos 26.11.3 accepts only its own ZIP backups. On Linux it rejected all ten Markdown files we tried and accepted a Memos backup. Pasting one note at a time kept the text in both examples we checked."
+    },
+    "totals": {
+      "Memos": 10
+    },
+    "instead": {
+      "Memos": "Memos can’t import Apple Notes Markdown files"
+    }
+  },
+  "onenote": {
+    "label": "OneNote files that opened with their content right, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "NoteCraft": 10,
+      "AFFiNE": 7
+    },
+    "note": "We checked the page content in nine .one sections and one .onepkg notebook package from published test collections. We used NoteCraft 0.0.44 and AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
+    "notes": {
+      "AFFiNE": "AFFiNE rejected one section as malformed and found no documents in the notebook package. A handwritten page came through empty. Two other files kept the text but lost ink, and some text appeared clipped in another.",
+      "NoteCraft": "We used NoteCraft’s command-line importer and checked the text it extracted from each file."
     }
   },
   "word": {
@@ -515,47 +544,70 @@
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "Agent-Native Mail": 0
+      "Agent-Native Mail": 0,
+      "Thunderbird": 15
     },
     "instead": {
       "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
     },
-    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. We opened them on Linux without signing in anywhere. Opening only, because no copy had to go back into Gmail. Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message."
+    "note": "We checked opening only, using published mail samples from Mozilla on Linux. We used fresh local profiles, signed in nowhere and sent no mail.",
+    "totals": {
+      "Thunderbird": 15
+    },
+    "notes": {
+      "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
+      "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    }
   },
   "superhuman": {
     "label": "Mail files opened",
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "Agent-Native Mail": 0
+      "Agent-Native Mail": 0,
+      "Thunderbird": 15
     },
     "instead": {
       "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
     },
-    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. We opened them on Linux without signing in anywhere. Opening only, because no copy had to go back into Superhuman. Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message."
+    "note": "We checked opening only, using published mail samples from Mozilla on Linux. We used fresh local profiles, signed in nowhere and sent no mail.",
+    "totals": {
+      "Thunderbird": 15
+    },
+    "notes": {
+      "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
+      "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    }
   },
   "outlook": {
     "label": "Mail files opened",
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "MailCraft": 10
+      "MailCraft": 10,
+      "Thunderbird": 15
     },
-    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. Opening only, because no copy had to go back into Outlook.",
+    "note": "We checked opening only, using published mail samples from Mozilla on Linux. We used fresh local profiles, signed in nowhere and sent no mail.",
     "notes": {
-      "MailCraft": "MailCraft 0.17.1 on Linux opened all 10 files with the right subject, sender and body, through the same reader its Import command uses. The same 10 messages in one mbox file opened as 10 messages too. We signed in nowhere and sent nothing; each file was opened in a fresh local test only."
+      "MailCraft": "MailCraft 0.17.1 on Linux opened all 10 files with the right subject, sender and body, through the same reader its Import command uses. The same 10 messages in one mbox file opened as 10 messages too. We signed in nowhere and sent nothing; each file was opened in a fresh local test only.",
+      "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    },
+    "totals": {
+      "Thunderbird": 15
     }
   },
   "google-calendar": {
-    "label": "Calendar files opened",
+    "label": "Calendar files and invitations opened",
     "total": 15,
     "openingOnly": true,
     "passed": {
-      "Agent-Native Calendar": 15
+      "Agent-Native Calendar": 15,
+      "Thunderbird": 15
     },
-    "note": "Graded on 15 published calendar files: 5 files holding 17 events from Thunderbird's own test samples, and 10 event files from an open-source calendar library's test samples. Opening only, because no copy had to go back into Google Calendar.",
+    "note": "We checked opening only on Linux. Each app had a different set of 15 published files.",
     "notes": {
-      "Agent-Native Calendar": "We ran the files through the same calendar reader its Import command uses, on Linux, without signing in. All 15 files opened and every event kept its title and times: 17 of 17 events in the Thunderbird files and the single event in each of the other 10. Nothing was sent or shared."
+      "Agent-Native Calendar": "Five files came from Mozilla’s test collection and ten from an open-source calendar library. We ran the files through the same calendar reader its Import command uses, on Linux, without signing in. All 15 files opened and every event kept its title and times: 17 of 17 events in the Thunderbird files and the single event in each of the other 10. Nothing was sent or shared.",
+      "Thunderbird": "Thunderbird 153.9.0esr showed the expected titles and dates for 13 event entries in four ICS files in its import preview. It also showed the event and status in 11 invitation emails, including cancellations and changes to recurring events. All 15 files came from Mozilla’s published tests. We didn’t add events or reply."
     }
   },
   "todoist": {
