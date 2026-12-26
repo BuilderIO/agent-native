@@ -458,8 +458,8 @@ export function ComparisonQuestions({
   heading,
 }: {
   slug: string;
-  items?: Question[];
-  heading?: string;
+  items?: Question[] | undefined;
+  heading?: string | undefined;
 }) {
   const items = override ?? questionsFor(slug);
   if (!items) return null;

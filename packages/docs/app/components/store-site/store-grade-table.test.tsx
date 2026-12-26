@@ -586,6 +586,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["chatgpt", "Open WebUI", 10, 10, true],
     ["sibelius", "MuseScore Studio", 8, 12, true],
     ["warp", "iTerm2", 20, 20, false],
+    ["conductor", "T3 Code", 10, 10, false],
   ] as const) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);

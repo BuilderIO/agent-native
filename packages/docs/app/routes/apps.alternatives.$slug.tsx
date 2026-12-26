@@ -11,6 +11,11 @@ import {
   docsLocaleFromSegment,
   sitePathForLocale,
 } from "../components/docs-locale";
+import {
+  alternativesGuide,
+  originalGuide,
+} from "../components/store-site/guides";
+import { guideData } from "../components/store-site/guides/comparisons";
 import { searchTitles } from "../components/store-site/search-titles";
 import { StoreAlternatives } from "../components/store-site/store-alternatives";
 import {
@@ -18,15 +23,16 @@ import {
   alternativesPath,
 } from "../components/store-site/store-alternatives-data";
 import { comparisonPage } from "../components/store-site/store-comparison";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { separateTests } from "../components/store-site/store-fieldwork";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
-import { alternativesGuide, originalGuide } from "../components/store-site/guides";
-import { guideData } from "../components/store-site/guides/comparisons";
-import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
-import { applyComparisonBundle, loadGuideI18nAsync } from "../lib/guides-i18n.server";
+import {
+  applyComparisonBundle,
+  loadGuideI18nAsync,
+} from "../lib/guides-i18n.server";
 import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
 import { guideScores, pageOrders } from "../lib/store-report.server";
@@ -64,8 +70,12 @@ export async function loader({
     const alt = alternativesGuide(guide.slug);
     const orig = originalGuide(guide.slug);
     const rawCmp = guideData(guide.slug);
-    const fallbackQs = !rawCmp?.questions?.length ? questionsFor(guide.slug) : undefined;
-    const cmpInput = rawCmp
+    const fallbackQs = !rawCmp?.questions.length
+      ? questionsFor(guide.slug)
+      : undefined;
+    const cmpInput:
+      | (Partial<NonNullable<typeof rawCmp>> & { slug: string })
+      | undefined = rawCmp
       ? rawCmp
       : fallbackQs?.length
         ? { slug: guide.slug, questions: fallbackQs }
@@ -80,17 +90,26 @@ export async function loader({
       stage2 = {
         words: applied.alt,
         original: applied.orig,
-        questions: applied.cmp?.questions,
-        verdict: applied.cmp?.takeaway,
-        method: applied.cmp?.method,
-        gridIntro: applied.cmp?.gridIntro,
-        links: applied.cmp?.links,
+        ...(applied.cmp?.questions ? { questions: applied.cmp.questions } : {}),
+        ...(applied.cmp?.takeaway ? { verdict: applied.cmp.takeaway } : {}),
+        ...(applied.cmp?.method ? { method: applied.cmp.method } : {}),
+        ...(applied.cmp?.gridIntro ? { gridIntro: applied.cmp.gridIntro } : {}),
+        ...(applied.cmp?.links ? { links: applied.cmp.links } : {}),
       };
       if (report?.fieldwork && applied.cmp) {
         localizedFieldwork = {
           ...report.fieldwork,
           ...(applied.cmp.grid ? { grid: applied.cmp.grid } : {}),
-          ...(applied.cmp.feedback ? { feedback: applied.cmp.feedback } : {}),
+          ...(report.fieldwork.feedback
+            ? {
+                feedback: report.fieldwork.feedback.map((row) => {
+                  const translated = applied.cmp?.feedback?.find(
+                    (item) => item.name === row.name,
+                  );
+                  return translated ? { ...row, ...translated } : row;
+                }),
+              }
+            : {}),
           ...(applied.cmp.trial ? { trial: applied.cmp.trial } : {}),
           ...(applied.cmp.additionalTrials
             ? { additionalTrials: applied.cmp.additionalTrials }

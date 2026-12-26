@@ -153,7 +153,9 @@ type Page = ReturnType<typeof comparisonPage> & {
   stage2?: {
     words: ReturnType<typeof alternativesGuide>;
     original: ReturnType<typeof originalGuide>;
-    questions?: ReturnType<typeof import("./store-comparison-questions").questionsFor>;
+    questions?: ReturnType<
+      typeof import("./store-comparison-questions").questionsFor
+    >;
     verdict?: string;
     method?: string;
     gridIntro?: string;
@@ -162,7 +164,8 @@ type Page = ReturnType<typeof comparisonPage> & {
 };
 const isRich = (page: Page) => page.locale === "en-US" || Boolean(page.stage2);
 const pageWords = (page: Page, slug: string) =>
-  page.stage2?.words ?? (page.locale === "en-US" ? alternativesGuide(slug) : undefined);
+  page.stage2?.words ??
+  (page.locale === "en-US" ? alternativesGuide(slug) : undefined);
 const pageOriginal = (page: Page, slug: string) =>
   page.stage2?.original ?? originalGuide(slug);
 const panel =
@@ -1638,9 +1641,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           <DiagramTrial reverse={page.reverse} />
         )}
       {desktopEditors && <EditorTiming />}
-      {original?.performance &&
-      english &&
-      page.fieldwork?.trial ? (
+      {original?.performance && english && page.fieldwork?.trial ? (
         <EditorPerformance
           trial={page.fieldwork.trial}
           extras={page.fieldwork.additionalTrials ?? []}
@@ -1974,19 +1975,25 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               </Link>
             ))}
             {english &&
-              (page.stage2?.links ?? guideData(guide.slug)?.links ?? []).map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {item.label}
-                </a>
-              ))}
+              (page.stage2?.links ?? guideData(guide.slug)?.links ?? []).map(
+                (item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {item.label}
+                  </a>
+                ),
+              )}
           </nav>
           {english &&
-            (page.stage2?.method ?? guideData(guide.slug)?.method ?? page.originalScores?.standard)
+            (
+              page.stage2?.method ??
+              guideData(guide.slug)?.method ??
+              page.originalScores?.standard
+            )
               ?.split("\n\n")
               .map((paragraph) => (
                 <p key={paragraph} className="m-0 max-w-[80ch] leading-relaxed">

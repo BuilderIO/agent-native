@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { assert, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   applyComparisonBundle,
@@ -36,7 +36,11 @@ describe("guides-i18n.server", () => {
     expect(resolveUnit(bundle(), "u:text", "Hello!")).toBeNull();
     expect(resolveUnit(null, "u:text", "Hello")).toBeNull();
     expect(
-      resolveUnit(bundle({ "u:text": { h: sourceHash("Hello"), t: "  " } }), "u:text", "Hello"),
+      resolveUnit(
+        bundle({ "u:text": { h: sourceHash("Hello"), t: "  " } }),
+        "u:text",
+        "Hello",
+      ),
     ).toBeNull();
   });
 
@@ -45,12 +49,19 @@ describe("guides-i18n.server", () => {
     expect(m.loadGuideI18n("en-US", "comparison", "finder")).toBeNull();
     expect(m.loadGuideI18n("de-DE", "comparison", "../shared")).toBeNull();
     expect(m.loadGuideI18n("de-DE", "review", "a/b")).toBeNull();
-    expect(m.loadGuideI18n("../../etc" as never, "comparison", "finder")).toBeNull();
+    expect(
+      m.loadGuideI18n("../../etc" as never, "comparison", "finder"),
+    ).toBeNull();
     expect(fsMock.readFileSync).not.toHaveBeenCalled();
   });
 
   it("enforces completeness gate in applyComparisonBundle and applyReviewBundle", () => {
-    const alt = { slug: "demo", lead: "Hello world", original: { intro: "Intro" }, apps: {} };
+    const alt = {
+      slug: "demo",
+      lead: "Hello world",
+      original: { intro: "Intro" },
+      apps: {},
+    };
     const good: GuideI18nBundle = {
       "alt:demo:lead": { h: sourceHash("Hello world"), t: "Hallo Welt" },
       "alt:demo:orig.intro": { h: sourceHash("Intro"), t: "Einleitung" },
@@ -72,8 +83,16 @@ describe("guides-i18n.server", () => {
     };
     const rRes = applyReviewBundle(revGood, null, "app1", { rev });
     expect(rRes?.rev.title).toBe("App1 Test");
-    expect(isPageTranslationComplete(revGood, [{ id: "rev:app1:title", en: "App1 Review" }])).toBe(true);
-    expect(resolveLocalizedMap(revGood, [{ id: "rev:app1:title", en: "App1 Review" }])).toEqual({
+    expect(
+      isPageTranslationComplete(revGood, [
+        { id: "rev:app1:title", en: "App1 Review" },
+      ]),
+    ).toBe(true);
+    expect(
+      resolveLocalizedMap(revGood, [
+        { id: "rev:app1:title", en: "App1 Review" },
+      ]),
+    ).toEqual({
       "rev:app1:title": "App1 Test",
     });
   });
@@ -85,10 +104,12 @@ describe("live de-DE and es-ES review bundle integration", () => {
   it("loads localized German and Spanish reviews for brave with translated titles and no em-dashes", async () => {
     for (const seg of ["de-de", "es-es"] as const) {
       const res = await loadLocalizedReview(seg, "brave");
-      expect(res).not.toBeNull();
-      expect(res!.review.title).not.toContain("Is it worth switching from Chrome?");
-      expect(res!.review.title).toContain("Brave");
-      expect(res!.review.title).not.toContain("\u2014");
+      assert(res);
+      expect(res.review.title).not.toContain(
+        "Is it worth switching from Chrome?",
+      );
+      expect(res.review.title).toContain("Brave");
+      expect(res.review.title).not.toContain("\u2014");
     }
   });
 });

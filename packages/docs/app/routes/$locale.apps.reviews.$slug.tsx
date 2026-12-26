@@ -10,9 +10,6 @@ import { redirectLocalizedSiteContent } from "./localized-site-content-redirect"
 
 export { default, meta } from "./apps.reviews.$slug";
 
-// A review is served in a language only when its Stage 2 translation bundle is
-// 100% complete and hash-matched. Until then its localized address temporarily
-// redirects (302, never 301) to the English review.
 export async function loader(args: LoaderFunctionArgs) {
   const { params, request } = args;
   const review = reviewFor(params.slug);

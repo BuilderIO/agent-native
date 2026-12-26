@@ -11,16 +11,16 @@ import {
 } from "../components/docs-locale";
 import { reviewFor, reviewOriginal } from "../components/store-site/guides";
 import { highlightsFor } from "../components/store-site/guides/highlights";
+import { makerWindows } from "../components/store-site/guides/maker-windows";
+import { searchTitles } from "../components/store-site/search-titles";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
+import { StoreReview } from "../components/store-site/store-review";
+import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { gradeReasons } from "../lib/grade-reasons.server";
 import {
   applyReviewBundle,
   loadGuideI18nAsync,
 } from "../lib/guides-i18n.server";
-import { makerWindows } from "../components/store-site/guides/maker-windows";
-import { searchTitles } from "../components/store-site/search-titles";
-import { StoreReview } from "../components/store-site/store-review";
-import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { socialCard } from "../lib/social-card.server";
 import { reviewReport } from "../lib/store-review.server";
 import {
@@ -53,7 +53,9 @@ export async function loadLocalizedReview(
     loadGuideI18nAsync(locale, "review", review.id),
     loadGuideI18nAsync(locale, "comparison", review.original),
   ]);
-  const fallbackQs = !review.questions?.length ? questionsFor(review.id) : undefined;
+  const fallbackQs = !review.questions?.length
+    ? questionsFor(review.id)
+    : undefined;
   const applied = applyReviewBundle(revBundle, origBundle, review.id, {
     rev: fallbackQs?.length ? { ...review, questions: fallbackQs } : review,
     orig: reviewOriginal(review),
@@ -67,7 +69,7 @@ export async function loadLocalizedReview(
     review: applied.rev,
     original: applied.orig ?? reviewOriginal(review),
     highlights: applied.hl ?? base.highlights,
-    questions: applied.rev?.questions,
+    questions: applied.rev.questions,
     locale,
     card: socialCard(review.path),
   };

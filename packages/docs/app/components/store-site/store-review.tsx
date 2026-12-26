@@ -95,7 +95,9 @@ export function StoreReview({
   questions: localizedQuestions,
 }: ReturnType<typeof reviewReport> & {
   original?: ReturnType<typeof reviewOriginal>;
-  questions?: ReturnType<typeof import("./store-comparison-questions").questionsFor>;
+  questions?: ReturnType<
+    typeof import("./store-comparison-questions").questionsFor
+  >;
 }) {
   const listed = storeApps.find((entry) => entry.id === review.id);
   // An app that isn't in the Store links to its own website instead.
