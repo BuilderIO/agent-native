@@ -526,6 +526,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Turn on Custom scale to add an editable blues scale to the scale picker, then adjust it.",
   },
+  "syncthing-sync-help": {
+    intro:
+      "Copy a sync report to share when something is wrong, after checking exactly what it contains.",
+    points: ["Folder names, paths and device IDs stay private in the report."],
+    howTo: "Open Help, review the report, then copy it.",
+  },
+  "syncthing-test-ignores": {
+    intro:
+      "See which ignore rule matches a path before you save it, instead of finding out from the next sync gone wrong.",
+    points: [
+      "Paste relative paths into Ignore Patterns and the first matching rule is shown.",
+    ],
+    howTo:
+      "Paste a relative path in Ignore Patterns to see the first matching rule before saving.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
