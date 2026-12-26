@@ -1,3 +1,4 @@
+import { clipSlide, dbeaverFerries } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -130,6 +131,7 @@ export const datagripAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/datagrip/plan-dbeaver.webp",
           alt: "A query plan shown as a tree with costs in DBeaver.",
         },
+        clipSlide(dbeaverFerries),
       ],
       review: {
         intro:
