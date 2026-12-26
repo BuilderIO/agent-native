@@ -4,7 +4,7 @@ export const appsQuestions: Record<string, Question[]> = {
   outlook: [
     [
       "Can this edition of MailCraft read my live Outlook inbox?",
-      "**The Agent-Native version works offline.** You can explore a sample inbox, calendar, contacts and tasks. It can’t connect to a live mail provider. The separate native MailCraft app lists Microsoft 365, Outlook.com and IMAP support.",
+      "**The Agent-Native version works offline.** You can explore a sample inbox, calendar, contacts and tasks, and import mail you saved on this computer (.eml or .mbox files) alongside the sample inbox. It can’t connect to a live mail provider. The separate native MailCraft app lists Microsoft 365, Outlook.com and IMAP support.",
       "MailCraft beta and account support",
       "https://github.com/UCSLabs/mailcraft/tree/v0.17.1#readme",
     ],
