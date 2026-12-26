@@ -249,7 +249,7 @@ export const lucidchart: GuideData = {
         id: "ai",
         name: "Ask AI to draw",
         values: ["verified", "partial", "partial", "partial", "partial"],
-        note: "Lucidchart includes AI on every plan for now. Excalidraw allows ten free requests a day, Mermaid Live Editor asks you to make an account, and drawDB’s assistant needs Solo Pro. In draw.io, the Generate button appears only when an AI service is available.",
+        note: "Lucidchart includes AI on every plan for now. Excalidraw allows ten free requests a day, Mermaid Live Editor asks you to make an account, and drawDB’s assistant needs Solo Pro. The draw.io web editor can use a hosted AI service. The desktop app can only pass prompts to another app through the clipboard if you enable that option.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
           "https://plus.excalidraw.com/pricing",
