@@ -8,7 +8,8 @@ export const gradeReasons: Partial<
   "alternatives/ableton-live": {
     "Ableton Live": {
       Performance: {
-        sentence: "We haven’t timed Ableton Live, so there’s no speed grade.",
+        sentence:
+          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
         status: "Can't test yet",
       },
     },
@@ -1354,7 +1355,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
+          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
@@ -2154,7 +2155,8 @@ export const gradeReasons: Partial<
   "reviews/helio": {
     "Ableton Live": {
       Performance: {
-        sentence: "We haven’t timed Ableton Live, so there’s no speed grade.",
+        sentence:
+          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
         status: "Can't test yet",
       },
     },
@@ -2465,7 +2467,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
+          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
         status: "Not tested",
       },
     },
@@ -2591,7 +2593,8 @@ export const gradeReasons: Partial<
   "reviews/opendaw": {
     "Ableton Live": {
       Performance: {
-        sentence: "We haven’t timed Ableton Live, so there’s no speed grade.",
+        sentence:
+          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
         status: "Can't test yet",
       },
     },
