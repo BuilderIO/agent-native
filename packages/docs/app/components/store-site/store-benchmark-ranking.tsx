@@ -519,7 +519,7 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
       ? [
           files.total > 0 &&
             `${files.label}: ${files.passed} of ${files.total}.`,
-          files.detail,
+          !files.separate && files.detail,
           files.note,
           value === null && r.score !== null && outsideOverall,
         ]

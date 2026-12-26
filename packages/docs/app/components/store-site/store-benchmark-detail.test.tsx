@@ -346,7 +346,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     'aria-label="VS Code (OSS) · Features · B · 78.6/100',
   );
   expect(ossRow?.replace(/<[^>]+>/g, "")).toContain(
-    "VS Code (OSS) Overall C65.1",
+    "VS Code (OSS)C65.1B78.6A10010 of 10 projects, save fidelity only",
   );
   const guideText = code?.replace(/<[^>]+>/g, "");
   expect(guideText).not.toContain(

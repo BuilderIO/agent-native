@@ -66,6 +66,8 @@ const copy = {
     "We compare the others with {{app}}. We haven’t tested the copies it saves, so it has no grade of its own.",
   tested: "We tested it with {{format}} files.",
   noTimes: "{{app}} has no speed grade.",
+  separateTimes: "{{app}}’s speed grade comes from a separate test.",
+  separateWith: "{{app}} was timed in a separate test with {{others}}.",
   times: "How long each task took",
   faster: "Lower is faster.",
   fewReports: fewReports,
@@ -409,33 +411,34 @@ function PerformancePanel({
   trials: readonly Trial[];
   taskLabels: Record<string, string>;
 }) {
-  const timed = products.filter(({ name, listed }) =>
-    trials.some(({ runs }) =>
-      runs.some(({ app }) => app === name || app === listed),
-    ),
+  const hasApp = (trial: Trial, item: { name: string; listed: string }) =>
+    trial.runs.some(({ app }) => app === item.name || app === item.listed);
+  const timed = products.filter((item) =>
+    trials.some((trial) => hasApp(trial, item)),
   );
   const original = timed.find(({ id }) => !id);
   const together = (...pair: GradedProduct[]) =>
-    trials.some(({ runs }) =>
-      pair.every(({ name, listed }) =>
-        runs.some(({ app }) => app === name || app === listed),
-      ),
-    );
+    trials.some((trial) => pair.every((item) => hasApp(trial, item)));
   const other = timed.find(
     (item) => item !== original && (!original || together(item, original)),
   );
   const apart =
     product !== original && !(original && together(product, original))
       ? trials.find(
-          (trial) =>
-            trial.apart &&
-            trial.runs.some(
-              ({ app }) => app === product.name || app === product.listed,
-            ),
+          (trial) => (trial.apart || trial.graded) && hasApp(trial, product),
         )
       : undefined;
+  const ownTrial =
+    product === original && !other
+      ? trials.find((trial) => hasApp(trial, product) && trial.runs.length >= 2)
+      : undefined;
   const group =
-    apart ?? trials.find((trial) => trial.fullGroup && trial.runs.length < 4);
+    apart ??
+    ownTrial ??
+    trials.find(
+      (trial) =>
+        trial.fullGroup && trial.runs.length < 4 && hasApp(trial, product),
+    );
   const columns = group
     ? group.runs.map(({ app }) => ({
         name: app,
@@ -447,30 +450,49 @@ function PerformancePanel({
           item === original ||
           item === (product === original ? other : product),
       );
-  const rows = trials.flatMap((trial) => {
+  const rows = (group ? [group] : trials).flatMap((trial) => {
     const names = columns.flatMap(
       ({ name, listed }) =>
         trial.runs.find(({ app }) => app === name || app === listed)?.app ?? [],
     );
     return names.length === columns.length ? matchedTasks(names, trial) : [];
   });
+  const hasGrade = product.cells.at(2)?.value != null;
+  const gradeNote = trials
+    .flatMap((trial) => [
+      trial.gradeNotes?.[product.name],
+      trial.gradeNotes?.[product.listed],
+    ])
+    .find(Boolean);
   if (!timed.includes(product)) {
+    if (hasGrade)
+      return (
+        <p className={line}>
+          {gradeNote ?? about(copy.separateTimes, product)}
+        </p>
+      );
     // An untimed app’s grade note says why there is no timing to show.
-    const note = trials
-      .flatMap((trial) => [
-        trial.gradeNotes?.[product.name],
-        trial.gradeNotes?.[product.listed],
-      ])
-      .find(Boolean);
     return (
       <p className={line}>
         {about(copy.noTimes, product)}
-        {note ? " " + note : ""}
+        {gradeNote ? " " + gradeNote : ""}
       </p>
     );
   }
-  if (columns.length < 2 || !rows.length)
-    return <p className={line}>{about(copy.noTimes, product)}</p>;
+  if (columns.length < 2 || !rows.length) {
+    return (
+      <p className={line}>
+        {hasGrade
+          ? (gradeNote ?? about(copy.separateTimes, product))
+          : about(copy.noTimes, product)}
+      </p>
+    );
+  }
+  const separateOthers = ownTrial
+    ? ownTrial.runs
+        .map(({ app }) => app)
+        .filter((app) => app !== product.name && app !== product.listed)
+    : [];
   return (
     <>
       <p className="m-0 font-medium">{copy.times}</p>
@@ -508,6 +530,14 @@ function PerformancePanel({
           ))}
         </tbody>
       </table>
+      {separateOthers.length > 0 && (
+        <p className={line + " mt-2"}>
+          {about(copy.separateWith, product).replace(
+            "{{others}}",
+            list(separateOthers),
+          )}
+        </p>
+      )}
     </>
   );
 }
@@ -581,7 +611,11 @@ function OverallPanel({
       (reason ?? <p className={line}>{about(copy.gone, product)}</p>)
     );
   }
-  const counted = grades.filter(({ label }) => weightOf[label] !== undefined);
+  const counted = grades.filter(
+    ({ label }) =>
+      weightOf[label] !== undefined &&
+      !(label === "Compatibility" && product.cells[1]?.fileResult?.separate),
+  );
   const weights = counted.map(({ label, value }) =>
     value === null ? 0 : (weightOf[label] ?? 0),
   );
@@ -694,27 +728,29 @@ export function gradePanels({
       <p className={line}>
         {compatibility?.instead
           ? compatibility.instead + "."
-          : compatibility?.total
-            ? [
-                (
-                  (compatibility.openingOnly
-                    ? "{{passed}} of {{total}} files, opening only."
-                    : fileTests[row?.slug ?? ""]) ??
-                  compatibility.label + ": {{passed}} of {{total}}."
-                )
-                  .replace("{{passed}}", String(compatibility.passed))
-                  .replace("{{total}}", String(compatibility.total)),
-                tested && copy.tested.replace("{{format}}", tested),
-                compatibility.detail,
-                "A grade needs 10 published files with clear results. Small samples are less certain.",
-              ]
-                .filter(Boolean)
-                .join(" ")
-            : files?.standard
-              ? files.standard
-              : (files?.note ??
-                compatibility?.note ??
-                about(product.id ? copy.noFiles : copy.untested, product))}
+          : compatibility?.separate
+            ? compatibility.note
+            : compatibility?.total
+              ? [
+                  (
+                    (compatibility.openingOnly
+                      ? "{{passed}} of {{total}} files, opening only."
+                      : fileTests[row?.slug ?? ""]) ??
+                    compatibility.label + ": {{passed}} of {{total}}."
+                  )
+                    .replace("{{passed}}", String(compatibility.passed))
+                    .replace("{{total}}", String(compatibility.total)),
+                  tested && copy.tested.replace("{{format}}", tested),
+                  compatibility.detail,
+                  "A grade needs 10 published files with clear results. Small samples are less certain.",
+                ]
+                  .filter(Boolean)
+                  .join(" ")
+              : files?.standard
+                ? files.standard
+                : (files?.note ??
+                  compatibility?.note ??
+                  about(product.id ? copy.noFiles : copy.untested, product))}
       </p>
     ),
     Performance: (
@@ -782,7 +818,15 @@ export function gradePanels({
                   reports={reports}
                 />
               ) : (
-                !performanceHref && panels[label]
+                (!performanceHref ||
+                  (label === "Performance" &&
+                    trials.some((trial) =>
+                      trial.runs.some(
+                        ({ app }) =>
+                          app === product.name || app === product.listed,
+                      ),
+                    ))) &&
+                panels[label]
               )}
               {note && <p className={line + " mt-1.5"}>{note}</p>}
               {range && (

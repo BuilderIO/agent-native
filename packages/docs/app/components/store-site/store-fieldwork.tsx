@@ -16,6 +16,7 @@ export type Trial = {
   unranked?: boolean;
   /** On an additional trial: its tasks count, and an app that skipped them isn’t graded. */
   graded?: boolean;
+  platform?: "mac" | "linux";
   apart?: boolean;
   scope?: string;
   metric?: string;
@@ -443,22 +444,69 @@ function sampleCount({ ms, attempts }: Measurement) {
       ].join(" ");
 }
 
+function joinNames(items: readonly string[]) {
+  if (items.length <= 1) return items[0] ?? "";
+  return items.slice(0, -1).join(", ") + " and " + items.at(-1);
+}
+
+const platformPhrase: Record<
+  NonNullable<Trial["platform"]>,
+  [string, string]
+> = {
+  mac: ["on a Mac", "the Mac"],
+  linux: ["on Linux", "Linux"],
+};
+
 export function separateTests(trial: Trial, extras: Trial[]) {
-  const names = trial.runs.map((r) => r.app);
-  const graded = extras.filter((t) => t.graded && !t.apart);
-  const shared = names.find((name) =>
+  const graded = separateTestExtras(trial, extras);
+  if (!graded.length) return null;
+  const mainApps = trial.runs
+    .map((r) => r.app)
+    .filter((app) => !trial.timesOnly?.includes(app));
+  const mainSet = new Set(trial.runs.map((r) => r.app));
+  const extraApps = [
+    ...new Set(
+      graded.flatMap((t) =>
+        t.runs
+          .map((r) => r.app)
+          .filter((app) => !mainSet.has(app) && !t.timesOnly?.includes(app)),
+      ),
+    ),
+  ];
+  const first = mainApps.at(0);
+  if (!first || !extraApps.length) return null;
+  const sharedApps = mainApps.filter((name) =>
     graded.some((t) => t.runs.some((r) => r.app === name)),
   );
-  const other = names.find((name) => name !== shared);
-  const extra = graded
-    .flatMap((t) => t.runs.map((r) => r.app))
-    .find((name) => !names.includes(name));
-  if (!shared || !other || !extra) return null;
+  const shared = sharedApps.at(0);
+  const other = mainApps.find((name) => !sharedApps.includes(name));
+  const count = 1 + graded.length;
+  const countWord = count === 2 ? "two" : count === 3 ? "three" : String(count);
+  const mainPlatform = trial.platform;
+  const extraPlatforms = [
+    ...new Set(graded.map((t) => t.platform).filter(Boolean)),
+  ];
+  const extraPlatform =
+    extraPlatforms.length === 1 ? extraPlatforms[0] : undefined;
+  const verb = extraApps.length === 1 ? "was" : "were";
+  let detail: string;
+  if (mainPlatform && extraPlatform && mainPlatform !== extraPlatform) {
+    const [mainOn, mainFrom] = platformPhrase[mainPlatform];
+    const [extraOn] = platformPhrase[extraPlatform];
+    const bridge = sharedApps.length
+      ? ` ${joinNames(sharedApps)} ran in ${count === 2 ? "both" : "more than one test"}, and ${sharedApps.length === 1 ? "its grade comes" : "their grades come"} from ${mainFrom}.`
+      : "";
+    detail = `${joinNames(extraApps)} ${verb} tested ${extraOn}, ${joinNames(mainApps)} ${mainOn}.${bridge}`;
+  } else if (shared && other) {
+    detail = `${shared} appears in ${count === 2 ? "both tests" : "more than one test"}; its grade comes from the one with ${other}.`;
+  } else {
+    detail = `${joinNames(extraApps)} ${verb} timed separately from ${joinNames(mainApps)}.`;
+  }
   return {
-    shared,
-    other,
-    extra,
-    sentence: `${shared} appears in two comparisons. Its grade comes from the one with ${other}. ${extra} gets its grade from a separate comparison with ${shared}.`,
+    shared: shared ?? first,
+    other: other ?? first,
+    extra: joinNames(extraApps),
+    sentence: `Speed grades here come from ${countWord} separate tests, so they can’t all be compared with each other. ${detail}`,
   };
 }
 

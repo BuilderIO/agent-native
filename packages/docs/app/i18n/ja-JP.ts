@@ -1,4 +1,5 @@
 import type { PluralLocaleMessages } from "./en-US";
+export { default as about } from "./guides/ja-JP/app-about.json";
 
 const jaJP = {
   alternatives: {
@@ -192,9 +193,9 @@ const jaJP = {
         alt: "Everyday Card で、映画館、ガソリンスタンド、食料品店への同じ支払いが3組表示されています。",
       },
       "mailcraft-split-inbox": {
-        task: "個人宛てのメールを先に、ニュースレターは後で読む",
+        task: "MailCraft のサンプル受信トレイで別々のタブを試す",
         workflow:
-          "メッセージ一覧の上にある By Date メニューを開き、Split inbox を選びます。受信トレイの上部で Direct と Lists を切り替えられます。まず個人宛てのメッセージを読み、その後でニュースレターや自動通知を確認しましょう。Esc を押すと、すべてまとめた表示に戻ります。メッセージが移動することはありません。",
+          "サンプル受信トレイで By Date メニューを開き、Split inbox を選択します。メッセージの上部で Direct と Lists を切り替えます。Esc を押すと、サンプルメッセージを移動せずにすべてまとめて再表示できます。",
         alt: "MailCraft のサンプル受信トレイ。Direct タブに同僚からのメッセージが並び、ニュースレターは表示されていない。",
         detailAlt:
           "同じ受信トレイの Lists タブ。ニュースレターと自動通知が並んでいる。",
@@ -890,7 +891,7 @@ const jaJP = {
       "notecraft-find-broken-links":
         "ノートブックの検索中の範囲で、存在しないページへのリンクを見つけられます。",
       "mailcraft-split-inbox":
-        "受信トレイ内でメーリングリストや自動通知を直接のやり取りから分けます。",
+        "MailCraft のサンプル受信トレイで Direct と Lists タブを試せます。保存済みの .eml および .mbox ファイルはインポートできますが、ここでライブの受信トレイを接続することはできません。",
       "mailcraft-check-audience":
         "全員に返信する際、前回の返信以降に追加された宛先を外部・類似アドレス確認と合わせて強調表示します。",
       "figcraft-explode-layers":

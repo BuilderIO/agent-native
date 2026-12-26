@@ -371,7 +371,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       caption:
         "DeckCraft’s web edition cannot use your computer’s fonts. In a separate comparison with its command-line tool, the words matched in 25 of 26 decks and speaker notes matched in all 26. All 1,108 animations remained, but the files stored some of them differently in five decks.",
     },
-    body: "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. Google Slides opened a separate set of 11 decks, and we could reach the last slide in each. We didn’t check the layout or reopen edits in PowerPoint, so we haven’t graded Slides.",
+    body: "**DeckCraft opened our PowerPoint files, but 7 of 19 published decks had layout or symbol problems in the web edition.** Open Slide can’t import them. Google Slides opened a separate set of 11 decks, and we could reach the last slide in each. The Slides grade covers opening files only. We didn’t check the layout or reopen edits in PowerPoint.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",

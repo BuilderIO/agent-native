@@ -229,7 +229,7 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade.",
+          "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media.",
         status: "Not graded",
       },
       Performance: {
@@ -406,11 +406,6 @@ export const gradeReasons: Partial<
           "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
         status: "Can't test yet",
       },
-      Compatibility: {
-        sentence:
-          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
-        status: "Not tested",
-      },
     },
     Zed: {
       Compatibility: {
@@ -552,11 +547,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/figma": {
     "Agent-Native Design": {
-      Compatibility: {
-        sentence:
-          "Agent-Native Design opened all 21 published Figma designs with their heading text intact, but we didn’t check how they looked or send copies back to Figma, so there is no grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "Agent-Native Design’s production version needs a hosted database and sign-in settings, so we couldn’t time it running locally like FigCraft and OpenPencil.",
@@ -626,7 +616,7 @@ export const gradeReasons: Partial<
     muCommander: {
       Compatibility: {
         sentence:
-          "Two folder copies stalled in muCommander. When we tried again, its file panes wouldn’t open the test folders.",
+          "All ten of our test copies stopped partway in muCommander. We don't know whether the app or our test Mac caused it, so we haven't graded it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1022,6 +1012,18 @@ export const gradeReasons: Partial<
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
+      },
+    },
+    "draw.io": {
+      Performance: {
+        sentence:
+          "We haven’t timed draw.io on the same diagrams as Lucidchart.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We haven’t verified enough firsthand reports to grade draw.io.",
+        status: "Too few reports",
       },
     },
     drawDB: {
@@ -1489,22 +1491,11 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/substance-3d-designer": {
-    "Material Maker": {
-      Performance: {
-        sentence: "We haven’t timed these apps on the same material.",
-        status: "Not tested",
-      },
-    },
     MaterialCraft: {
       Development: {
         sentence:
           "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence: enUS.feedback.noneFound,
@@ -1514,7 +1505,7 @@ export const gradeReasons: Partial<
     "Substance 3D Designer": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Designer, because we don’t have a second signed-in copy for a fair test.",
         status: "Not tested",
       },
     },
@@ -1783,11 +1774,6 @@ export const gradeReasons: Partial<
           "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
         status: "Can't test yet",
       },
-      Compatibility: {
-        sentence:
-          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
-        status: "Not tested",
-      },
     },
     "Visual Studio Code": {
       Compatibility: {
@@ -1988,11 +1974,6 @@ export const gradeReasons: Partial<
           "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
         status: "Can't test yet",
       },
-      Compatibility: {
-        sentence:
-          "In code-server 4.150.0 on Ubuntu 24.04, all 10 published projects kept our added blank line in package.json. We couldn’t reopen them in Visual Studio Code to finish the test.",
-        status: "Not tested",
-      },
     },
     "Visual Studio Code": {
       Compatibility: {
@@ -2074,7 +2055,7 @@ export const gradeReasons: Partial<
     Concat: {
       Compatibility: {
         sentence:
-          "We tried one MP4 from Concat in CapCut with captions we supplied separately, too little to give a grade.",
+          "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media.",
         status: "Not graded",
       },
       Performance: {
@@ -2541,11 +2522,6 @@ export const gradeReasons: Partial<
           "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
       },
-      Performance: {
-        sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noneFound,
         status: "Too few reports",
@@ -2554,7 +2530,7 @@ export const gradeReasons: Partial<
     "Substance 3D Designer": {
       Performance: {
         sentence:
-          "We haven’t timed these apps, because we don’t have a second signed-in copy of Substance for a fair test.",
+          "We haven’t timed Substance 3D Designer, because we don’t have a second signed-in copy for a fair test.",
         status: "Not tested",
       },
     },

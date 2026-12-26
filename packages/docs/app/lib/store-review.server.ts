@@ -94,8 +94,15 @@ export function reviewReport(review: AppGuide) {
   // Without performance text the page has no timing section, so Markdown skips it too.
   const has = (trial: { runs: { app: string }[] }) =>
     trial.runs.some((run) => run.app === review.name);
-  const apart = fieldwork?.additionalTrials?.find((trial) => trial.apart);
-  const timedApart = apart && has(apart) && !(shared && has(shared));
+  const apart = fieldwork?.additionalTrials?.find(
+    (trial) => (trial.apart || trial.graded) && has(trial),
+  );
+  const timedApart = Boolean(apart && !(shared && has(shared)));
+  const panelTrials = [
+    ...(shared ? [shared] : []),
+    ...(fieldwork?.additionalTrials ?? []),
+  ];
+  const originalName = reviewOriginal(review).name;
   const everyTrial = review.performance
     ? [
         ...(shared && !timedApart
@@ -183,12 +190,28 @@ export function reviewReport(review: AppGuide) {
           : [];
       }),
   ];
+  const originalInReviewTrials = trials.some((trial) =>
+    trial.runs.some((run) => run.app === originalName),
+  );
+  const originalSpeedHref =
+    originalScores.performance !== null && !originalInReviewTrials
+      ? guide.path + "#performance"
+      : undefined;
+  const separateSpeedNotice =
+    timedApart &&
+    score.performance !== null &&
+    originalScores.performance !== null
+      ? `${review.name} and ${originalName} were timed in separate tests, so their speed grades can’t be compared directly.`
+      : undefined;
   return {
     review,
     score,
     originalScores,
     grid: pair,
     trials,
+    panelTrials,
+    originalSpeedHref,
+    separateSpeedNotice,
     feedback: [
       ...(review.features || review.table
         ? []

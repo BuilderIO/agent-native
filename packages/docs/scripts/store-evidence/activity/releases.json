@@ -213,6 +213,11 @@
     "counted": 1,
     "released": 1
   },
+  "draw.io": {
+    "source": "https://github.com/jgraph/drawio/releases",
+    "counted": 12,
+    "released": 12
+  },
   "drawDB": {
     "source": "https://github.com/drawdb-io/drawdb/releases",
     "secondSource": "https://github.com/drawdb-io/drawdb/releases/tag/v1.9.0",

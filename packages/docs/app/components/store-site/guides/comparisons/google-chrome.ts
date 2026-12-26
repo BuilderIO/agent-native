@@ -65,13 +65,13 @@ export const googleChrome: GuideData = {
       {
         id: "profiles",
         name: "Keep people or work apart",
-        values: ["verified", "verified", "verified", "unknown"],
-        note: "Chrome keeps bookmarks, history and sign-ins separate. Brave profiles each keep their own bookmarks, history and sign-ins too. We couldn’t confirm how Firefox profiles keep bookmarks, history and sign-ins apart. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t tested Zen sign-ins on real sites or switched Zen profiles from a menu.",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "Chrome keeps bookmarks, history and sign-ins separate. Brave profiles each keep their own bookmarks, history and sign-ins too. Firefox gives each profile its own profile directory, and that profile’s data is stored there. In Zen, each profile had its own bookmarks and history, and a made-up sign-in on a local page stayed separate in each profile after a restart. We haven’t tested Zen sign-ins on real sites or switched Zen profiles from a menu.",
         sources: [
           "https://taboverview.com/blog/chrome-profiles",
           "https://community.brave.app/t/is-it-possible-to-run-complete-separate-brave-instances-not-at-same-time/227357",
           "",
-          "",
+          "https://github.com/mozilla-firefox/firefox/blob/main/toolkit/profile/nsIToolkitProfileService.idl",
         ],
         tested: [2],
       },
@@ -114,13 +114,13 @@ export const googleChrome: GuideData = {
       {
         id: "netflix-and-other-protected-video",
         name: "Netflix and other protected video",
-        values: ["verified", "verified", "verified", "unknown"],
-        note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Zen says 1.28b plays protected video. We couldn’t confirm whether Firefox plays protected video, and we haven’t tested playback in any of them.",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Zen says 1.28b plays protected video. Google lists Firefox Browser as supporting Widevine. We haven’t tested playback in any of them.",
         sources: [
           "https://developers.google.com/widevine/drm/overview",
           "https://brave.com/blog/native-arm64-windows-support/",
           "https://github.com/zen-browser/desktop/releases/tag/1.28b",
-          "",
+          "https://developers.google.com/widevine/drm/overview",
         ],
       },
       {
@@ -186,13 +186,13 @@ export const googleChrome: GuideData = {
       {
         id: "the-original-ublock-origin",
         name: "The original uBlock Origin",
-        values: ["missing", "verified", "verified", "unknown"],
-        note: "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup. We couldn’t confirm whether the original uBlock Origin is available for Firefox.",
+        values: ["missing", "verified", "verified", "verified"],
+        note: "Brave: from Brave’s own settings. Zen offers to install the full uBlock Origin during setup. Firefox: install the original uBlock Origin from Mozilla’s add-on site.",
         sources: [
           "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline",
           "https://brave.com/blog/brave-shields-manifest-v3/",
           "https://github.com/zen-browser/desktop/blob/1.27.1b/locales/en-US/browser/browser/zen-welcome.ftl#L26-L29",
-          "",
+          "https://github.com/gorhill/uBlock",
         ],
       },
       {

@@ -308,7 +308,7 @@ it("opens the reason for MAZANOKE’s speed grade from its letter", () => {
   expect(row?.nextElementSibling?.textContent).toContain(reason);
 });
 
-it("says a file count without a letter is not part of the Overall", () => {
+it("labels separate opening grades outside Overall", () => {
   const view = show(
     <Ranking rows={benchmarkRows().map(guideScore)} notes={[]}>
       {null}
@@ -325,13 +325,15 @@ it("says a file count without a letter is not part of the Overall", () => {
   // oracle-change: Four of the 12 published documents passed both checks.
   expect(line("WordCraft")).toContain("4 of 12 files");
   expect(line("WordCraft")).not.toContain(outsideOverall);
-  // oracle-change: Both apps opened ten published pages. ChartDB still has a count without a letter.
+  // oracle-change: ChartDB’s opening grade stays separate from round trips.
   expect(line("AFFiNE")).toContain("10 of 10 files");
   expect(line("AFFiNE")).not.toContain(outsideOverall);
   expect(line("AppFlowy")).toContain("10 of 10 files");
   expect(line("AppFlowy")).not.toContain(outsideOverall);
   expect(line("ChartDB")).toContain("4 of 10 published DBML designs");
-  expect(line("ChartDB")).toContain(outsideOverall);
+  expect(line("ChartDB")).toContain(
+    "This separate test doesn’t count toward Overall or the rankings.",
+  );
   // GridCraft’s file grade has a letter, so it does count.
   expect(line("GridCraft")).not.toContain(outsideOverall);
 });
@@ -869,7 +871,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   for (const row of rows.map(guideScore)) {
     const grade = row.values[1];
     const entry = compatibility.find((item) => item.app === row.app);
-    if (grade == null || row.features === null) {
+    if (grade == null || row.features === null || row.compatibility?.separate) {
       expectUnranked(entry, bars, row.app);
       continue;
     }

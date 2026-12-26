@@ -343,10 +343,10 @@ export const lucidchartAlternatives: AlternativesGuide = {
     },
     drawio: {
       intro:
-        "draw.io is a free diagram app with shape libraries and templates. We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages.",
+        "draw.io is a free diagram app with shape libraries and templates. We tried opening 10 older Lucidchart exports in Visio XML format (.vdx). draw.io rejected all 10.",
       review: {
         intro:
-          "**draw.io is the closest fit here for finished diagrams.** We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages.",
+          "**draw.io is the closest fit here for finished diagrams.** We tried opening 10 older Lucidchart exports in Visio XML format (.vdx). draw.io rejected all 10.",
         good: [
           "**Formal shapes that look finished.** draw.io is built around shape libraries and templates, so a flowchart or architecture diagram can look made for customers.",
           "**Free, with the source open.** The desktop app is free to use, and the editor source is open, so you can run draw.io on your own computer instead of keeping every diagram in Lucidchart’s cloud.",
@@ -402,7 +402,6 @@ export const lucidchartAlternatives: AlternativesGuide = {
       icon: "diagram.svg",
       href: "https://www.drawio.com/",
       action: "Visit draw.io",
-      ungraded: true,
     },
   ],
   compatibility: {
@@ -452,14 +451,14 @@ export const lucidchartAlternatives: AlternativesGuide = {
         {
           app: "draw.io",
           cells: [
-            { status: "unknown", text: "Copy and paste from Lucidchart" },
+            { status: "missing", text: "0 of 10 VDX files opened" },
             { status: "unknown", text: "Not checked" },
-            "draw.io’s makers say you can copy a Lucidchart diagram and paste it straight in. Keep the Lucidchart original until you have checked the shapes and connectors.",
+            "draw.io reported “Unsupported file format” for every VDX file. Its makers recommend copying and pasting from Lucidchart. We didn’t test that route, JSON or the newer VSDX format.",
           ],
         },
       ],
       caption:
-        "What we say about Lucidchart comes from Lucid’s documentation. We tested opening published Mermaid .mmd files in Excalidraw and Mermaid Live Editor, and published SQL files in drawDB (opening only). We haven’t moved a Lucidchart-made diagram into any of the four, and we didn’t use Lucid’s MCP conversion.",
+        "What we say about Lucidchart comes from Lucid’s documentation. We tested opening published Mermaid .mmd files in Excalidraw and Mermaid Live Editor, and published SQL files in drawDB (opening only). For draw.io, we used 10 published VDX diagrams exported from Lucidchart. We didn’t use Lucid’s MCP conversion.",
     },
     body: "**Expect some rework when you move.** With draw.io, you can try copying and pasting the diagram. Going back, Lucidchart can import draw.io files, but editing them requires a paid plan. Going back with Mermaid also requires a paid plan, and Lucidchart’s 11 listed Mermaid types don’t include swimlanes.",
     evidence: {

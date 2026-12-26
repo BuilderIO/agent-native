@@ -91,12 +91,40 @@ export const solidcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Treat the assistant as a starting point for a design.** One user reports turning a sketch and a short description into a model with Codex. SolidCraft’s ",
+            "**You can ask for a first draft in the desktop app.** One user gave Codex a photo of a pencil sketch and a paragraph and got a 3D model back. SolidCraft’s ",
             {
               text: "desktop guide",
               href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
             },
-            " lists Claude Code, Codex and local models, and says you can undo an entire request. We haven’t checked the resulting geometry ourselves.",
+            " lists Claude Code, Codex and local models. You can undo a whole request. We haven’t tried the assistant ourselves, so check the dimensions before you make the part.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "inspect-a-section",
+      heading: "How can I see inside a part before I print it?",
+      blocks: [
+        {
+          text: [
+            "**Choose Inspect > Section to see a slice through the part.** In SolidCraft’s web edition (0.62.0), we saved a section through our bearing plate. The striped areas show where the slice cuts through solid material.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "SolidCraft",
+              src: "/store-preview/guides/solidworks/cutaway-solidcraft.webp",
+              alt: "A section through a bearing plate in SolidCraft, with diagonal lines across the cut faces",
+              width: 1559,
+              height: 899,
+            },
+          ],
+        },
+        {
+          text: [
+            "Use a section to check whether a hole goes all the way through. If you need to know whether a bolt will fit, measure the hole as well.",
           ],
         },
       ],

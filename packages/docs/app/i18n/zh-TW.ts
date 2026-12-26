@@ -1,3 +1,4 @@
+export { default as about } from "./guides/zh-TW/app-about.json";
 const messages = {
   alternatives: {
     intro:
@@ -156,9 +157,9 @@ const messages = {
         alt: "Everyday Card 篩選出付給電影院、加油站和食品店的三組相同付款。",
       },
       "mailcraft-split-inbox": {
-        task: "先讀私人郵件，稍後再看電子報",
+        task: "在 MailCraft 範例收件匣中試用分頁標籤",
         workflow:
-          "開啟郵件清單上方的 By Date 選單，選擇 Split inbox。接著在收件匣頂端切換 Direct 和 Lists。先讀私人郵件，再看電子報和自動通知。按 Esc 即可重新顯示所有郵件。郵件的位置不會改變。",
+          "在範例收件匣中開啟 By Date 選單，選擇 Split inbox。在郵件上方切換 Direct 和 Lists。按 Esc 即可在不移動郵件的情況下重新一起檢視所有範例郵件。",
         alt: "MailCraft 範例收件匣的 Direct 分頁，只有同事寄來的郵件，沒有電子報。",
         detailAlt: "同一收件匣的 Lists 分頁，顯示電子報和自動通知。",
       },
@@ -829,7 +830,7 @@ const messages = {
       "notecraft-find-broken-links":
         "在筆記本的目前搜尋範圍內，找出指向遺失頁面的連結。",
       "mailcraft-split-inbox":
-        "在收件箱中將郵件列表和自動通知與直接對話清晰分開。",
+        "在 MailCraft 範例收件匣中試用 Direct 和 Lists 分頁。你可以匯入已儲存的 .eml 和 .mbox 檔案，但無法在此連線即時收件匣。",
       "mailcraft-check-audience":
         "在全部回復時醒目標示顯示自上次回復以來新增的收件人，並同時呈現外部和仿冒地址檢查結果。",
       "figcraft-explode-layers":

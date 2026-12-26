@@ -19,6 +19,7 @@ const linuxLimits =
   "All three rounds counted. This measures one large drawing.";
 
 export const autocadTrial: Trial = {
+  platform: "mac",
   summary,
   method: method + " " + limits,
   source:
@@ -96,6 +97,7 @@ const fit = "Fit the drawing on screen four times";
 const move = "Move all 300,000 objects";
 
 export const linuxCadTrial: Trial = {
+  platform: "linux",
   graded: true,
   apart: true,
   gradeNotes: { CADCraft: linuxNote },

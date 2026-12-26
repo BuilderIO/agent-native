@@ -182,7 +182,6 @@ function isTimed(row: RankingRows[number], fieldwork: Fieldwork | undefined) {
 }
 
 function filesAnchor({ slug }: RankingRows[number]) {
-  if (slug === "vs-code") return "extension-catalog";
   return slug === "photoshop" ? "file-compatibility" : "scoring";
 }
 
@@ -204,6 +203,7 @@ export function GradeTable({
   products,
   panels,
   matrixLive,
+  notice,
   notes = [],
 }: {
   products: GradedProduct[];
@@ -211,6 +211,7 @@ export function GradeTable({
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
   /** The feature table renders on this translated page, so its links are live. */
   matrixLive?: boolean;
+  notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
   notes?: string[];
 }) {
@@ -329,6 +330,11 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
+      {notice && (
+        <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
+          {notice}
+        </p>
+      )}
       {((english && about) || everyNote.length > 0) && (
         <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">
@@ -477,28 +483,29 @@ function Row({
             product.ungraded &&
             i > 0 &&
             !(reference && column === "Compatibility");
-          const sample = english
-            ? gradeSample(item)
-            : item.count
-              ? t(
-                  item.count === 1
-                    ? "feedback.reportsCountOne"
-                    : "feedback.reportsCount",
-                  { total: item.count },
-                )
-              : gradeSample(item) && item.fileResult
-                ? item.fileResult.instead
-                  ? t("grades.noImport")
-                  : t(
-                      item.fileResult.openingOnly
-                        ? "grades.openingCount"
-                        : "grades.fileCount",
-                      {
-                        passed: item.fileResult.passed,
-                        total: item.fileResult.total,
-                      },
-                    )
-                : undefined;
+          const sample =
+            english || item.fileResult?.separate
+              ? gradeSample(item)
+              : item.count
+                ? t(
+                    item.count === 1
+                      ? "feedback.reportsCountOne"
+                      : "feedback.reportsCount",
+                    { total: item.count },
+                  )
+                : gradeSample(item) && item.fileResult
+                  ? item.fileResult.instead
+                    ? t("grades.noImport")
+                    : t(
+                        item.fileResult.openingOnly
+                          ? "grades.openingCount"
+                          : "grades.fileCount",
+                        {
+                          passed: item.fileResult.passed,
+                          total: item.fileResult.total,
+                        },
+                      )
+                  : undefined;
           const mark = dash ? (
             <span className={plain}>
               <span aria-hidden>—</span>
