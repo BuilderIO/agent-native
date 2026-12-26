@@ -2740,6 +2740,12 @@ musescore-clip-640.webp
 musescore-clip-960.webp
   Recorded in MuseScore Studio 4.7.8 (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.
 
+/store-preview/guides/google-chrome/brave-tabs.webp
+  Captured in Brave 1.101.68 with Larkhollow Journal, a fictional magazine we built for the browser comparison and served locally.
+
+/store-preview/guides/amplitude/dashboard-posthog.webp
+  Captured on our own server running PostHog's demo project with sample data. The Store version connects to PostHog Cloud.
+
 zed-clip.mp4
 zed-clip.webp
 zed-clip-640.webp

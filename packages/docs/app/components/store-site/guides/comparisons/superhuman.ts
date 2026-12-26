@@ -244,13 +244,13 @@ export const superhuman: GuideData = {
     ],
     [
       "Will my Superhuman splits come with me?",
-      "**Don’t count on it.** We haven’t confirmed that your splits can come across. Check whether you can recreate the ones you rely on before you cancel.",
+      "**Don’t count on it.** We haven’t confirmed that your splits can come across, so check whether you can recreate the ones you rely on.",
       "Try Agent-Native Mail",
       "https://mail.agent-native.com",
     ],
     [
       "What can Agent-Native Mail do with my mail?",
-      "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings, with your permission.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models. You can take the access away in your Google Account.",
+      "**Our privacy policy says our Mail app can read your messages and attachments, send mail you write, and change labels and Gmail settings, with your permission.** It doesn’t say which version it means. It says that information isn’t sold, used for ads or used to train general AI models.",
       "How Agent-Native handles Google data",
       "https://www.agent-native.com/privacy",
     ],

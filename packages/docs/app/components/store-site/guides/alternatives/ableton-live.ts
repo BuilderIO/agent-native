@@ -114,7 +114,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           "**Tempo isn’t locked.** Its manual covers tempo automation to speed up a chorus or slow down an ending.",
         ],
         bad: [
-          "**The website and Agent-Native editions don’t share project bundles yet.** The Agent-Native Mac app can’t save a song as an .odb bundle yet, and blocks microphones, MIDI keyboards and live rooms.",
+          "**The website and Agent-Native editions keep separate copies.** You can save a song as an .odb bundle in both, but we haven’t checked whether it opens with its sounds on another Mac. The Agent-Native version blocks microphones, MIDI keyboards and live rooms.",
           "**Your VST synths stay in Live.** openDAW uses browser WebCLAP plug-ins instead of VSTs, so parts that depend on a VST need exporting as audio first.",
           "**Heavy modulation gets cluttered.** One contributor noted that its global modulation page becomes hard to sort through once you have 20 modulators.",
         ],

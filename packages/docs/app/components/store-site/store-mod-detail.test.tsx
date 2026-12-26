@@ -102,7 +102,9 @@ it.each(mods.filter((mod) => modDetail(mod) && !needsTerminal(mod)))(
     ).toBe(isReleasedMod(mod) ? "/download/#store=mod/" + mod.id : undefined);
     // oracle-change: Linked narration plays its clip in place of its two pictures.
     const alone = modVideo(mod)?.alone;
-    if (alone) expect(heroes[0]?.getAttribute("src")).toBe(alone.poster);
+    expect(alone ? heroes[0]?.getAttribute("src") : undefined).toBe(
+      alone?.poster,
+    );
   },
 );
 

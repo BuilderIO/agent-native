@@ -1221,15 +1221,10 @@ const unreleased = new Set([
   "figcraft-explode-layers",
   "notecraft-find-broken-links",
   "notecraft-show-backlinks",
-  "zed-test-screenshot",
 ]);
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
 // stay. Remove an ID once a Desktop release installs the fixed version.
-const paused = new Map([
-  ["lightcraft", "store.getPaused"],
-  ["opendaw", "store.getPausedSaving"],
-  ["svgedit", "store.getPausedSaving"],
-]);
+const paused = new Map([["lightcraft", "store.getPaused"]]);
 export const isPaused = (id: string) => paused.has(id);
 export const pauseReason = (id: string) => paused.get(id);
 export const englishTextExplainsPause = (id: string) =>

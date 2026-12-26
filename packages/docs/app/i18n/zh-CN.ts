@@ -136,7 +136,7 @@ const zhCN = {
       intro:
         "模组可以为应用添加功能或改变外观。在下方获取一个，或告诉你的 AI 智能体你想要什么。",
       all: "全部",
-      title: "模组可以改变应用的外观和操作方式",
+      title: "用模组自定义开源应用",
       body: "添加别人制作的模组，或描述你想要的改动，让智能体来完成。你可以随时移除模组，也可以分享自己的模组供他人使用。“应用和模组”中的许多免费开源应用都支持模组。",
       developers: "对开发者来说，它就像一个管理应用源代码改动的包管理器。",
       guide: "模组的工作方式",
@@ -1139,6 +1139,7 @@ const zhCN = {
     tagline:
       "免费开源应用，打造成你自己的样子。告诉你的 AI 智能体要改什么，或安装社区模组。可用你现有的 Claude 或 ChatGPT 套餐。",
     demo: "安装两个 FigCraft 模组，然后让 Claude 添加只编辑文字的工具。",
+    appsPageTitle: "可自定义的免费开源应用",
     browseAll: "浏览所有应用",
     mods: "免费模组",
     framework:
@@ -1254,6 +1255,8 @@ const zhCN = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI 智能体实用指南",
+    articlesPage: "第 {{page}} 页",
     recipeWhen: "何时使用",
     howOften: "使用频率",
     filterRole: "角色",
@@ -1375,6 +1378,7 @@ const zhCN = {
     label: "主题：{{theme}}",
   },
   docs: {
+    app: "应用",
     navigateAria: "浏览文档",
     pages: "页面",
     onThisPage: "本页内容",
@@ -3457,6 +3461,9 @@ const zhCN = {
     },
   },
   downloadPage: {
+    metaTitle: "下载 Agent-Native 桌面版",
+    metaDescription:
+      "安装开源应用，使用模组自定义功能和外观。查看 Mac、Windows 和 Linux 桌面版的发布情况。",
     getApp: "获取 {{app}}",
     alreadyInstalled: "已安装 Agent-Native？",
     makeMod: "制作自己的模组",

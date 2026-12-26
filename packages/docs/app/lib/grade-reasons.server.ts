@@ -104,11 +104,6 @@ export const gradeReasons: Partial<
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
         status: "Not compared",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for EffectCraft.",
-        status: "Too few reports",
-      },
     },
     HyperFrames: {
       Compatibility: {
@@ -288,13 +283,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/autocad": {
-    CADCraft: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
-        status: "Too few reports",
-      },
-    },
     LibreCAD: {
       Performance: {
         sentence:
@@ -708,11 +696,6 @@ export const gradeReasons: Partial<
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FigCraft.",
-        status: "Too few reports",
-      },
     },
     Figma: {
       Performance: {
@@ -990,11 +973,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these editors against Google Docs.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions about GenOffice Docs needed to grade user feedback.",
-        status: "Too few reports",
-      },
     },
     "Google Docs": {
       Compatibility: {
@@ -1008,8 +986,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1042,8 +1019,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1334,11 +1310,6 @@ export const gradeReasons: Partial<
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Mermaid Live Editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     drawDB: {
       Compatibility: {
@@ -1398,11 +1369,6 @@ export const gradeReasons: Partial<
         sentence:
           "Manus and Hermes Agent can take different steps each time they tackle a task. How long they take also depends on the AI models they use.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Hermes Agent.",
-        status: "Too few reports",
       },
     },
   },
@@ -1497,11 +1463,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed this, because our test account could only join an existing Miro team.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Mermaid Live Editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     Miro: {
@@ -2380,11 +2341,6 @@ export const gradeReasons: Partial<
           "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions about GenOffice Docs needed to grade user feedback.",
-        status: "Too few reports",
-      },
     },
     "LibreOffice Writer": {},
     "Microsoft Word": {
@@ -2447,13 +2403,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/cadcraft": {
-    CADCraft: {
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
-        status: "Too few reports",
-      },
-    },
     AutoCAD: {},
   },
   "reviews/calendar": {
@@ -2780,11 +2729,6 @@ export const gradeReasons: Partial<
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
         status: "Not compared",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for EffectCraft.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/excalidraw": {
@@ -2844,11 +2788,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FigCraft.",
-        status: "Too few reports",
       },
     },
     Figma: {
@@ -3336,11 +3275,6 @@ export const gradeReasons: Partial<
           "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Mermaid Live Editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/musescore": {
@@ -3783,11 +3717,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for StackEdit.",
-        status: "Too few reports",
       },
     },
     Typora: {

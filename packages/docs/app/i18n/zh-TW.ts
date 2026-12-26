@@ -135,7 +135,7 @@ const messages = {
       intro:
         "模組可以為應用程式新增功能或改變外觀。在下方取得一個，或告訴你的 AI 代理程式你想要什麼。",
       all: "全部",
-      title: "模組可以改變應用程式的外觀和操作方式",
+      title: "用模組自訂開放原始碼應用程式",
       body: "加入別人製作的模組，或描述你想要的變更，讓代理程式來完成。你可以隨時移除模組，也可以分享自己的模組供他人使用。「應用程式與模組」中的許多免費開源應用程式都支援模組。",
       developers:
         "對開發者來說，它就像一個管理應用程式原始碼變更的套件管理工具。",
@@ -1153,6 +1153,7 @@ const messages = {
     tagline:
       "免費開源應用程式，打造成你自己的樣子。告訴你的 AI 代理要改什麼，或安裝社群模組。可搭配你現有的 Claude 或 ChatGPT 方案。",
     demo: "安裝兩個 FigCraft 模組，再請 Claude 加入只編輯文字的工具。",
+    appsPageTitle: "可自訂的免費開放原始碼應用程式",
     browseAll: "瀏覽所有應用程式",
     mods: "免費模組",
     framework:
@@ -1268,6 +1269,8 @@ const messages = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI 代理程式實用指南",
+    articlesPage: "第 {{page}} 頁",
     recipeWhen: "何時使用",
     howOften: "使用頻率",
     filterRole: "角色",
@@ -1390,6 +1393,7 @@ const messages = {
     label: "主題：{{theme}}",
   },
   docs: {
+    app: "應用程式",
     navigateAria: "瀏覽檔案",
     pages: "頁面",
     onThisPage: "本頁面內容",
@@ -3473,6 +3477,9 @@ const messages = {
     },
   },
   downloadPage: {
+    metaTitle: "下載 Agent-Native 桌面版",
+    metaDescription:
+      "安裝開放原始碼應用程式，使用模組自訂功能與外觀。查看 Mac、Windows 和 Linux 桌面版的發布情況。",
     getApp: "取得 {{app}}",
     alreadyInstalled: "已安裝 Agent-Native？",
     makeMod: "製作自己的模組",
