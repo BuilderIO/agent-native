@@ -44,8 +44,7 @@ export const codeServer: AppGuide = {
   snag: "An iPad takes some patience. Adding the editor to the home screen brought back Cmd+N for one person, but switching back from Safari left their keyboard unresponsive.",
   comparison: "Features: can VS Code (OSS) replace VS Code?",
   tradeoff:
-    "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it. Open VSX didn’t list Microsoft’s Dev Containers extension.",
-    "**If you just want to edit from a browser now and then, Microsoft offers a web version too.** VS Code (OSS) is the one to host when your terminal and debugger have to come with you.
+    "**Start with the extensions you use every day.** If you work in a container, you’ll need to set it up yourself and run code-server inside it.\n\nOpen VSX didn’t list Microsoft’s Dev Containers extension. If you just want to edit from a browser now and then, Microsoft offers a web version too.",
   stories: [
     {
       kind: "story",
