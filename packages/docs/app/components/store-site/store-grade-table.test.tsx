@@ -841,11 +841,10 @@ it("credits only the original row, including when the app is an alternative else
     // oracle-change: Arc shut down before the migration check and gets no reference credit.
     const reference =
       guide.slug !== "arc" && guide.slug !== "tinypng" && !cell?.fileResult;
-    expect(cell?.standard).toEqual(
-      reference
-        ? expect.stringContaining("We didn’t test compatibility separately.")
-        : undefined,
+    const notice = expect.stringContaining(
+      "We didn’t test compatibility separately.",
     );
+    expect(cell?.standard).toEqual(reference ? notice : undefined);
     expect(!reference || cell?.value === 100).toBe(true);
   }
   expect(standardFor("arc", "Arc")).toBeUndefined();
