@@ -117,7 +117,7 @@ export const openpencil: AppGuide = {
         },
       ],
     },
-    body: "OpenPencil’s guide warns that colors, text and parts of components can change in complex designs even if you didn’t edit them.",
+    body: "OpenPencil’s guide warns that **colors, text and parts of components can change** in complex designs even if you didn’t edit them.",
     evidence: {
       label: "OpenPencil’s note on Figma files",
       href: op + "reference/file-format",

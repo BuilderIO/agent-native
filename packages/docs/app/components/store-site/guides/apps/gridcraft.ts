@@ -350,7 +350,7 @@ export const gridcraft: AppGuide = {
         },
       ],
     },
-    body: "One person saw a repair prompt in Excel for a workbook with pictures. In someone else’s test, Excel couldn’t open some files saved by an early version of GridCraft’s command-line tool.\n\nGridCraft’s documentation says it drops slicers and timelines when it saves.",
+    body: "One person saw **a repair prompt in Excel for a workbook with pictures**. In someone else’s test, Excel couldn’t open some files saved by an early version of GridCraft’s command-line tool.\n\nGridCraft’s documentation says it drops slicers and timelines when it saves.",
     evidence: {
       label: "How we checked the workbooks",
       href: "#scoring",
@@ -387,7 +387,7 @@ export const gridcraft: AppGuide = {
   ],
   credits: [{ text: "Excel template: Microsoft" }],
   activity:
-    "GridCraft first came out in October 2026. Check the release notes before you update in the middle of important work.",
+    "GridCraft first came out in October 2026. **Check the release notes before you update** in the middle of important work.",
   original: "excel",
   studies: {},
   notes: {

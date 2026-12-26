@@ -80,7 +80,7 @@ export const openclaw: AppGuide = {
         },
       ],
     },
-    body: "Check permissions and read any third-party skill before turning it on, and test one recurring routine before moving the rest.",
+    body: "**Check permissions and read any third-party skill** before turning it on, and test one recurring routine before moving the rest.",
     evidence: {
       label: "How OpenClaw skills work",
       href: "https://docs.openclaw.ai/tools/skills",

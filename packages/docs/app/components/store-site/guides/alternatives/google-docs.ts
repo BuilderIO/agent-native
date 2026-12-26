@@ -15,10 +15,10 @@ export const googleDocsAlternatives: AlternativesGuide = {
   ],
   lead: "**Keep Google Docs if you rely on sharing a link and editing a draft together.** ONLYOFFICE can do that with a connected service, while LibreOffice Writer and WordCraft give solo writers more control over the printed page.",
   overview:
-    "**ONLYOFFICE** offers live editing through a shared online service. For solo work, **LibreOffice Writer** can organize a thesis, **WordCraft** has familiar Word tabs and **GenOffice Docs** offers an AI assistant. All four work without a Google Account.",
+    "**ONLYOFFICE offers live editing through a shared online service.** For solo work, LibreOffice Writer can organize a thesis, WordCraft has familiar Word tabs and GenOffice Docs offers an AI assistant. All four work without a Google Account.",
   original: {
     intro:
-      "Google Docs is a free word processor in the browser, made for several people working on the same page.",
+      "Google Docs is a free word processor in the browser, made for **several people working on the same page**.",
     slides: [
       {
         src: "/store-preview/guides/google-docs/editor-google-docs.webp",
@@ -118,7 +118,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     wordcraft: {
       keepsWindow: true,
       intro:
-        "WordCraft is a free, open-source word processor for writing on your own computer. Reviewers take turns editing copies.",
+        "WordCraft is a free, open-source word processor for writing on your own computer. **Reviewers take turns editing copies.**",
       slides: [
         clipSlide(wordcraftReport),
         clipSlide(wordcraftItalic),
@@ -200,7 +200,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     },
     "libreoffice-writer": {
       intro:
-        "LibreOffice Writer is the long-established free word processor for books, theses and other long work.",
+        "LibreOffice Writer is the long-established free word processor **for books, theses and other long work**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-libreoffice-writer.webp",
@@ -293,7 +293,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     },
     onlyoffice: {
       intro:
-        "ONLYOFFICE is a free office suite for your computer that can also connect to a cloud service or your own server.",
+        "ONLYOFFICE is a free office suite for your computer that can also **connect to a cloud service or your own server**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-onlyoffice.webp",
@@ -380,7 +380,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     },
     "genoffice-docs": {
       intro:
-        "GenOffice Docs is a free word processor for your computer with an AI assistant that edits the document itself.",
+        "GenOffice Docs is a free word processor for your computer with **an AI assistant that edits the document itself**.",
       slides: [
         {
           src: "/store-preview/guides/word/report-genoffice-docs.webp",

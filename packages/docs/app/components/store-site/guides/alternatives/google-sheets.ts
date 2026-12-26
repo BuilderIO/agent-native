@@ -19,7 +19,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   ],
   lead: "**GridCraft and LibreOffice Calc suit spreadsheets you keep on your own computer.** Stay with Google Sheets for shared budgets, live updates from other files or a team that needs to undo changes.",
   overview:
-    "**GridCraft** suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets** is for developers who want a spreadsheet inside their own app. **LibreOffice Calc** is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
+    "GridCraft suits spreadsheets only you use, kept as Excel files on your computer. **Univer Sheets is for developers who want a spreadsheet inside their own app.** LibreOffice Calc is the free spreadsheet in the LibreOffice suite, for Excel files you keep yourself.",
   original: {
     intro:
       "The spreadsheet from Google that **a whole team can open from one link**.",
@@ -104,7 +104,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   apps: {
     gridcraft: {
       intro:
-        "GridCraft is a free editor for personal spreadsheets. Saving downloads an Excel file, so your changes won’t update the original Google Sheet.",
+        "GridCraft is a free editor for personal spreadsheets. Saving downloads an Excel file, so **your changes won’t update the original Google Sheet**.",
       slides: [
         clipSlide(gridcraftEdit),
         clipSlide(gridcraftFill),
@@ -191,7 +191,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
     univer: {
       intro:
-        "Univer Sheets is a free, open-source spreadsheet for developers building a web app. Live editing costs extra.",
+        "Univer Sheets is a free, open-source spreadsheet for developers building a web app. **Live editing costs extra.**",
       slides: [
         {
           src: "/store-preview/workflows/office-univer.webp",
@@ -249,7 +249,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
     libreoffice: {
       intro:
-        "**LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer.** Calc’s file and speed grades come from our Excel tests. We haven’t tried a Google Sheets download in Calc, so check your totals before you switch.",
+        "LibreOffice Calc is a free spreadsheet app that opens Excel files on your computer. Calc’s file and speed grades come from our Excel tests. We haven’t tried a Google Sheets download in Calc, so **check your totals before you switch**.",
       slides: [
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",

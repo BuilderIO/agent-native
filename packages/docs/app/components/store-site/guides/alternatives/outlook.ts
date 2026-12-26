@@ -216,7 +216,7 @@ export const outlookAlternatives: AlternativesGuide = {
     heading: "Can you move your Outlook mail and archives?",
     table: {
       takeaway:
-        "Keep the original .pst until the copy is checked, and test sending before you rely on a work account.",
+        "Keep the original .pst until the copy is checked, and **test sending before you rely on a work account**.",
       columns: [
         "Old .pst archive",
         "Server mail (Microsoft 365 / Gmail)",

@@ -35,7 +35,7 @@ export const shotcut: AppGuide = {
   ],
   verdict: {
     intro:
-      "Shotcut is a free editor for tutorials, talking heads and family films you’ll finish yourself. Keep Premiere Pro if people send you projects or you film with several cameras.",
+      "Shotcut is a free editor for **tutorials, talking heads and family films you’ll finish yourself**. Keep Premiere Pro if people send you projects or you film with several cameras.",
     good: [
       "**You can open a clip and start cutting.** Shotcut’s feature list describes editing without an import step and mixing sizes and frame rates on one timeline.",
       "**Captions are included.** Its makers say Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. You can fix the words, then burn them into the picture or save them as a separate file.",
@@ -329,7 +329,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "We found no multicam switcher, so you cut between angles by hand on separate tracks. That’s fine for a short interview.",
+            "We found no multicam switcher, so **you cut between angles by hand** on separate tracks. That’s fine for a short interview.",
           ],
         },
         {

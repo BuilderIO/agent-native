@@ -77,7 +77,7 @@ export const svgedit: AppGuide = {
     gradients: "SVG-Edit offers linear and radial gradients.",
   },
   tradeoff:
-    "SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
+    "SVG-Edit covers shapes, curves, text, layers and gradients. **It can't cut one shape out of another**, trace a picture or work on several artboards. For a new logo, use VectorCraft or Illustrator.",
   performance: illustratorPerformance.summary,
   compatibility: {
     heading: "Can SVG-Edit open an Illustrator file?",
@@ -117,7 +117,7 @@ export const svgedit: AppGuide = {
         },
       ],
     },
-    body: "For print, use Illustrator or VectorCraft because SVG-Edit’s PDF holds a flat picture.",
+    body: "**For print, use Illustrator or VectorCraft** because SVG-Edit’s PDF holds a flat picture.",
     evidence: {
       label: "The code SVG-Edit uses to open files",
       href: "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/extensions/ext-opensave/ext-opensave.js",

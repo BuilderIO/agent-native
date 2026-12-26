@@ -47,7 +47,7 @@ export const filmcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "FilmCraft is a free video editor for people who already know their way around Premiere Pro. Choose it for new videos you’ll finish yourself, not for Premiere projects you still need to work on, because it can’t open them.",
+      "FilmCraft is a free video editor for people who already know their way around Premiere Pro. Choose it for **new videos you’ll finish yourself**, not for Premiere projects you still need to work on, because it can’t open them.",
     good: [
       "**Your source and your cut stay in view.** FilmCraft has separate monitors for both, with the timeline below. The makers list familiar ripple, roll, slip and slide tools.",
       "**Your captions stay editable.** You can import an SRT file, correct the words and save them as a separate file again.",

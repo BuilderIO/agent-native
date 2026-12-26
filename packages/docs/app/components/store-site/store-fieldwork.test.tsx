@@ -799,8 +799,9 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("invokeai")).toBeCloseTo(99.87, 2);
   expect(speed("comfyui")).toBeCloseTo(94.476, 2);
+  // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
   expect(fieldwork?.trial?.summary).toContain(
-    "On this Mac, each picture still took at least a minute in both.",
+    "at least a minute per picture in either app on a Mac like ours",
   );
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);

@@ -132,7 +132,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "scaled-sheets",
       heading: "Can you rely on a PDF for a scale drawing?",
-      body: "QCAD kept the scale accurate on a single-sheet PDF, but a fixed scale can push the drawing beyond the printable margins. Check the frame before sending it to print.",
+      body: "**QCAD kept the scale accurate on a single-sheet PDF**, but a fixed scale can push the drawing beyond the printable margins. Check the frame before sending it to print.",
       images: [
         {
           label: "QCAD, A3 print preview",

@@ -15,12 +15,12 @@ export const acrobatAlternatives: AlternativesGuide = {
       text: "The clips show PdfCraft’s web edition, the pictures its Mac app.",
     },
   ],
-  lead: "**PdfCraft and ONLYOFFICE are free PDF editors for combining files, filling forms and rearranging pages.** Keep Acrobat for trusted signing timestamps, and check redactions carefully because a hidden name can survive in the file.",
+  lead: "PdfCraft and ONLYOFFICE are free PDF editors for combining files, filling forms and rearranging pages. Keep Acrobat for trusted signing timestamps, and check redactions carefully because **a hidden name can survive in the file**.",
   overview:
     "**Organize pages gives you a thumbnail of each page** in Acrobat Pro and PdfCraft for Mac, so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
   original: {
     intro:
-      "Adobe’s paid PDF editor lets you browse a book by chapter and black out names across many pages.",
+      "Adobe’s paid PDF editor lets you browse a book by chapter and black out names across many pages. **Check hidden descriptions for names too**.",
     slides: [
       {
         src: "/store-preview/guides/acrobat/document-acrobat.webp",
@@ -106,7 +106,7 @@ export const acrobatAlternatives: AlternativesGuide = {
   apps: {
     pdfcraft: {
       intro:
-        "PdfCraft is a free, open-source PDF editor that runs locally without an account.",
+        "PdfCraft is a free, open-source PDF editor that **runs locally without an account**.",
       slides: [
         clipSlide(pdfcraftRotate),
         clipSlide(pdfcraftPageJump),
@@ -207,7 +207,7 @@ export const acrobatAlternatives: AlternativesGuide = {
     },
     onlyoffice: {
       intro:
-        "ONLYOFFICE Document Editor is the free desktop suite whose PDF Editor edits text, fills forms, redacts and rearranges pages.",
+        "ONLYOFFICE Document Editor is the free desktop suite whose PDF Editor **edits text, fills forms, redacts and rearranges pages**.",
       slides: [
         {
           src: "/store-preview/guides/acrobat/edit-onlyoffice.webp",
@@ -302,7 +302,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       caption:
         "Each column covers the same 23 files edited in PdfCraft’s web edition. Three started as PDFs and 20 came from published presentations we saved as PDFs. We compared pictures of 91 of the 886 pages. A file had to pass all three checks to count.",
     },
-    body: "**Open the saved copy in Acrobat before sending it.** Every PDF kept our rotation and page deletion, but some pages looked different and others were too close to call.\n\n**Make changes before anyone signs and keep the signed original.** In a separate check with the command-line tool, Acrobat marked a document’s certification invalid after we changed its pages.\n\nCheck text changes, forms and redactions separately.",
+    body: "Open the saved copy in Acrobat before sending it. Every PDF kept our rotation and page deletion, but some pages looked different and others were too close to call.\n\n**Make changes before anyone signs and keep the signed original.** In a separate check with the command-line tool, Acrobat marked a document’s certification invalid after we changed its pages.\n\nCheck text changes, forms and redactions separately.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",

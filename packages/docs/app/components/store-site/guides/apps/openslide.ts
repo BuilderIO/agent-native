@@ -64,7 +64,7 @@ export const openslide: AppGuide = {
         },
       ],
     },
-    body: "For sharing a finished deck without PowerPoint, Open Slide’s export guide covers building a small web page or saving a PDF from Chrome (Safari can’t make the PDF).",
+    body: "For sharing a finished deck without PowerPoint, Open Slide’s export guide covers **building a small web page or saving a PDF** from Chrome (Safari can’t make the PDF).",
     evidence: {
       label: "How Open Slide loads a deck",
       href: "https://github.com/open-slide/open-slide/blob/f6fbfe2424429b030f761a2e2cea269550c639cf/packages/core/src/vite/open-slide-plugin.ts#L29-L38",
@@ -225,8 +225,7 @@ export const openslide: AppGuide = {
     "editable-pptx-files":
       "We found no PowerPoint importer in Open Slide’s code, though its release notes describe editable PowerPoint exports.",
     "live-editing": "With Open Slide, take turns with the files.",
-    "macro-decks":
-      "We found no PowerPoint importer in Open Slide’s code.",
+    "macro-decks": "We found no PowerPoint importer in Open Slide’s code.",
     "slide-layouts":
       "Open Slide uses themes instead of layouts with placeholders.",
     "presenter-view": "Open Slide’s presenter view includes speaker notes.",
