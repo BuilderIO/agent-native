@@ -300,7 +300,7 @@ export function featureReport(
       if (!related) throw new Error(`Missing related feature: ${slug}/${id}`);
       const [support, extra, source] = related;
       const gimp =
-        slug === "photoshop" ? relatedFeatures.gimp?.[id] : undefined;
+        slug === "photoshop" ? relatedFeatures.gimp[id] : undefined;
       if (slug === "photoshop" && !gimp)
         throw new Error("Missing GIMP feature: " + id);
       const tested =
