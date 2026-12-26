@@ -476,6 +476,12 @@ it("indexes each pinned source mod once and routes unlisted packages to GitHub",
     source ? [app + "/" + source.id] : [],
   );
   expect(packages.sort()).toEqual(Object.keys(sourceLock).sort());
+  const brush = "photocraft-smooth-brush";
+  expect(isReleased(brush)).toBe(true);
+  expect(commandMods).toContain(brush);
+  const entry = index.mods.find((mod) => mod.id === brush);
+  expect(entry?.status).toBe("source");
+  expect(entry?.source?.version).toBeGreaterThanOrEqual(2);
   expect(new Set(index.mods.map(({ id }) => id)).size).toBe(index.mods.length);
   for (const entry of index.mods.slice(mods.length)) {
     expect(entry).toMatchObject({
