@@ -1,0 +1,460 @@
+{
+  "units": {
+    "rev:immich:title": {
+      "h": "faf3388cb38f",
+      "t": "Avaliação do Immich: ele pode substituir o Google Fotos em 2027?"
+    },
+    "rev:immich:desc": {
+      "h": "7791f69dd1d7",
+      "t": "A versão completa do Immich faz backup das fotos do celular em um servidor que você administra e permite encontrá-las por rosto ou descrição."
+    },
+    "rev:immich:edition": {
+      "h": "64afc787af5a",
+      "t": "Dezembro de 2026 · Immich 4.0.1 · Versão completa, com base nos guias do app"
+    },
+    "rev:immich:v.intro": {
+      "h": "69b3469c8496",
+      "t": "**O Immich é uma boa opção para uma família com muitas fotos e alguém disposto a cuidar do sistema.** Você fornece o armazenamento, instala as atualizações e mantém backups. Para fazer backup do celular e buscar por rosto ou descrição, escolha a versão completa. A edição Agent-Native serve para navegar pelas fotos em um único computador Linux."
+    },
+    "rev:immich:v.good[0]": {
+      "h": "0047c644a081",
+      "t": "**Você pode encontrar uma foto sem lembrar a data.** Os guias do Immich explicam como dar nome a um rosto ou buscar uma cena no seu próprio servidor."
+    },
+    "rev:immich:v.good[1]": {
+      "h": "54806af98c46",
+      "t": "**Não há assinatura para armazenar fotos em um disco seu.** Você pode adicionar mais espaço à medida que sua biblioteca cresce. Considere o custo do computador, dos discos e da eletricidade."
+    },
+    "rev:immich:v.good[2]": {
+      "h": "f7ab360ff8c1",
+      "t": "**Dê uma biblioteca a cada pessoa.** Cada membro da família pode ter uma conta no mesmo servidor. Se você ativar o compartilhamento com parceiro no Immich, compartilhará toda a sua biblioteca. O Google Fotos também permite limitar o que o parceiro vê por data ou por quem aparece na foto."
+    },
+    "rev:immich:v.bad[0]": {
+      "h": "014c00dbb1a2",
+      "t": "**Você cuida das atualizações.** Um usuário só conseguiu ver as fotos novamente depois de restaurar um backup do banco de dados e voltar para uma versão mais antiga do Immich."
+    },
+    "rev:immich:v.bad[1]": {
+      "h": "90c39ad4581f",
+      "t": "**Faça backup dos álbuns também.** O Immich guarda álbuns e nomes de pessoas em um banco de dados. Faça backup dele também, além dos arquivos no seu disco."
+    },
+    "rev:immich:v.bad[2]": {
+      "h": "c7f702ebac0c",
+      "t": "**A edição é limitada.** O editor na web tem controles para cortar, girar e inverter. O Google Fotos também permite ajustar a luz e as cores."
+    },
+    "rev:immich:choice": {
+      "h": "4d72c5faaeaa",
+      "t": "Uma alternativa gratuita e de código aberto ao Google Fotos, executada no seu próprio computador"
+    },
+    "rev:immich:reason": {
+      "h": "deff31a9b9fd",
+      "t": "A versão completa armazena os originais em um disco seu. Você pode dar a cada membro da família uma biblioteca separada no mesmo servidor."
+    },
+    "rev:immich:slides[0].alt": {
+      "h": "1a77d108cf62",
+      "t": "Immich com fotos de paisagens agrupadas por dia e álbuns, favoritos e arquivo na barra lateral"
+    },
+    "rev:immich:slides[1].alt": {
+      "h": "6824363fc8da",
+      "t": "Um álbum de destaques de viagem no Immich com fotos de um farol e do deserto agrupadas por dia"
+    },
+    "rev:immich:slides[2].alt": {
+      "h": "e9213fdc05d7",
+      "t": "Um farol em um cabo arborizado aberto no visualizador de fotos do Immich"
+    },
+    "rev:immich:headline": {
+      "h": "da2971d0db0c",
+      "t": "Do que você precisa para executar o Immich?"
+    },
+    "rev:immich:body": {
+      "h": "9b445c4fc972",
+      "t": "**A versão completa do Immich é executada em um servidor que você administra.** A versão Agent-Native serve para navegar por cópias das suas fotos em um único computador Linux."
+    },
+    "rev:immich:result": {
+      "h": "5ac7aac23bbb",
+      "t": "O Immich permite armazenar os originais nos seus próprios discos. O Google oferece 15 GB grátis, compartilhados com o Gmail e o Drive."
+    },
+    "rev:immich:snag": {
+      "h": "9f2203849c60",
+      "t": "Com o Immich, você cuida do servidor, das atualizações e de uma segunda cópia de tudo."
+    },
+    "rev:immich:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:immich:tradeoff": {
+      "h": "062511dfdbfa",
+      "t": "Os guias do Immich explicam como fazer backup do celular, buscar por descrição, agrupar rostos e compartilhar álbuns. **O Google Fotos oferece mais recursos de edição e busca.** Você pode remover objetos de uma foto ou fazer perguntas sobre suas fotos em celulares compatíveis com o Ask Photos."
+    },
+    "rev:immich:takeaway": {
+      "h": "3f03eea2d0f6",
+      "t": "**Escolha o Immich se você tem uma biblioteca grande, um computador para executá-lo e um plano de backup.** Fique com o Google Fotos se não quiser se preocupar com nada disso. Usar os dois por alguns meses é uma forma prática de descobrir qual funciona melhor para você."
+    },
+    "rev:immich:feedback": {
+      "h": "97d0ad13ef5e",
+      "t": "Esta avaliação se baseia nos guias e nas notas de versão do Immich e em relatos de usuários. As imagens do celular, dos rostos e do álbum compartilhado são do Immich. Fizemos as imagens da linha do tempo, do álbum e do farol no nosso próprio servidor de teste."
+    },
+    "rev:immich:method[0][0]": {
+      "h": "2563d97d3ad6",
+      "t": "Um modelo Gemini ajudou a organizar as avaliações de usuários desta página. A empresa que o criou, o Google, também é responsável pelo Google Fotos."
+    },
+    "rev:immich:method[1][0]": {
+      "h": "63cff3f95dfd",
+      "t": "Google Fotos é uma marca registrada da Google LLC. Esta avaliação não é endossada nem afiliada ao Google de nenhuma forma."
+    },
+    "rev:immich:cred[0].text": {
+      "h": "351cb7e54b99",
+      "t": "Fotos do Immich: Library of Congress"
+    },
+    "rev:immich:compat.heading": {
+      "h": "81485bd997bf",
+      "t": "É possível transferir sua biblioteca do Google Fotos para o Immich?"
+    },
+    "rev:immich:compat.body": {
+      "h": "0f83578bc332",
+      "t": "**Confira cada download antes de excluir qualquer coisa.** O Takeout pode dividir uma biblioteca grande em vários arquivos. Compare as datas e as legendas das fotos editadas e procure algumas fotos antigas que você não gostaria de perder."
+    },
+    "rev:immich:compat.evidence": {
+      "h": "b8373b0a951a",
+      "t": "As orientações do Immich sobre exportações do Google"
+    },
+    "rev:immich:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você traz"
+    },
+    "rev:immich:compat.table.takeaway": {
+      "h": "f0e19e03f2b4",
+      "t": "Mantenha o Google Fotos até confirmar que suas fotos, seus álbuns e suas legendas foram transferidos. Não testamos a transferência."
+    },
+    "rev:immich:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:immich:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:immich:compat.table.row[0].c[0]": {
+      "h": "ec7b429bab74",
+      "t": "Migração não testada"
+    },
+    "rev:immich:compat.table.row[0].c[1]": {
+      "h": "143981289a65",
+      "t": "Mantenha os arquivos extras junto das suas fotos. O Google Takeout pode colocar comentários neles. O Immich recomenda o immich-go, uma ferramenta de linha de comando separada que lê a exportação."
+    },
+    "rev:immich:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "rev:immich:compat.table.row[1].c[1]": {
+      "h": "bc0f6b1f0f80",
+      "t": "Não verificamos se esses dados são transferidos. Os álbuns e nomes que você cria no Immich ficam no banco de dados do app. Faça backup dele junto com as fotos."
+    },
+    "rev:immich:story:find-a-photo.heading": {
+      "h": "69b95343022f",
+      "t": "O Immich consegue encontrar uma foto por rosto ou descrição?"
+    },
+    "rev:immich:story:find-a-photo.b[0].t[0]": {
+      "h": "07a5fb89f1be",
+      "t": "**A versão completa consegue encontrar pessoas e cenas.** Os guias do Immich dizem que você pode dar nome a um rosto ou buscar uma cena, como “nascer do sol na praia”. Na edição Agent-Native, os dois recursos ficam desativados. Em celulares compatíveis, o Ask Photos do Google também pode responder a perguntas como “Onde comemos em Lisboa?”"
+    },
+    "rev:immich:story:find-a-photo.b[1].img[0].alt": {
+      "h": "b3dc0d448a93",
+      "t": "Uma foto de grupo no Immich com um rosto contornado e os nomes de três pessoas listados ao lado"
+    },
+    "rev:immich:story:phone-backup.heading": {
+      "h": "2794c297f8f3",
+      "t": "O Immich faz backup automático das fotos do celular?"
+    },
+    "rev:immich:story:phone-backup.b[0].t[0]": {
+      "h": "e125ceaa6484",
+      "t": "**Sim, mas não presuma que as fotos da noite passada estão protegidas.** O guia de backup do Immich diz que as fotos novas são enviadas quando você abre o app e de vez em quando em segundo plano, por Wi-Fi, a menos que você mude essa configuração. Os iPhones decidem quando os apps em segundo plano podem funcionar, e alguns celulares Android os interrompem para economizar bateria. Abra o Immich de vez em quando, especialmente depois de uma viagem e antes de liberar espaço no celular. Você escolhe quais álbuns serão incluídos no backup."
+    },
+    "rev:immich:story:phone-backup.b[1].img[0].alt": {
+      "h": "a05ffe85b937",
+      "t": "Três telas do Immich no celular: a linha do tempo de fotos, uma foto e a página de backup mostrando todas as fotos copiadas"
+    },
+    "rev:immich:story:share-an-album.heading": {
+      "h": "9b2de7e3cb02",
+      "t": "É possível compartilhar um álbum do Immich com amigos e familiares?"
+    },
+    "rev:immich:story:share-an-album.b[0].t[0]": {
+      "h": "244f76e03975",
+      "t": "**É fácil compartilhar com pessoas no seu servidor e mais difícil com todo mundo.** O guia de compartilhamento do Immich diz que pessoas com uma conta podem adicionar as próprias fotos a um álbum. Para as outras, você cria um link com senha e data de validade e pode permitir que enviem fotos por ele. Mesmo assim, elas precisam conseguir acessar seu servidor, e configurar isso com segurança exige algum conhecimento. Se você costuma enviar álbuns para parentes, o Google Fotos é mais simples, porque não há um servidor para administrar."
+    },
+    "rev:immich:story:share-an-album.b[1].img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "Um álbum compartilhado do Immich com uma seta apontando para o botão Share na parte superior"
+    },
+    "rev:immich:story:share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
+    "rev:immich:qa[0][0]": {
+      "h": "3e569e738b4e",
+      "t": "O Immich é mesmo gratuito?"
+    },
+    "rev:immich:qa[0][1]": {
+      "h": "182b103a31d4",
+      "t": "Sim. Os criadores do Immich dizem que o software é gratuito e que as contribuições são opcionais. Você fornece o computador, os discos e a eletricidade."
+    },
+    "rev:immich:qa[0][2]": {
+      "h": "d21407f28600",
+      "t": "A promessa do Immich de continuar gratuito"
+    },
+    "rev:immich:qa[1][0]": {
+      "h": "2039965bde9e",
+      "t": "De que tipo de computador o Immich precisa?"
+    },
+    "rev:immich:qa[1][1]": {
+      "h": "432007333b5c",
+      "t": "Os criadores do Immich recomendam um computador Linux com 8 GB de memória. Eles pedem pelo menos 6 GB, embora 4 GB possam funcionar se você desativar recursos como o reconhecimento de rostos. Um Mac ou PC com Windows pode executar o Immich pelo Docker, mas os criadores não recomendam essa opção e oferecem pouca ajuda para ela."
+    },
+    "rev:immich:qa[1][2]": {
+      "h": "ec0739761dd6",
+      "t": "Requisitos do Immich"
+    },
+    "rev:immich:qa[2][0]": {
+      "h": "654c000a8333",
+      "t": "As atualizações do Immich podem causar problemas?"
+    },
+    "rev:immich:qa[2][1]": {
+      "h": "88a316e19563",
+      "t": "Podem. Um usuário conta que uma atualização o impediu de visualizar as fotos. Ele restaurou um backup do banco de dados e voltou para a versão anterior do Immich para fazer a biblioteca funcionar de novo. **Leia as notas de versão e faça backup das fotos e do banco de dados antes de atualizar.**"
+    },
+    "rev:immich:qa[2][2]": {
+      "h": "5edfd10c4fc6",
+      "t": "Guia de atualização do Immich"
+    },
+    "rev:immich:qa[3][0]": {
+      "h": "3dcf04680ccb",
+      "t": "O que acontece com minhas fotos do Immich se o computador parar de funcionar?"
+    },
+    "rev:immich:qa[3][1]": {
+      "h": "e6440607797e",
+      "t": "Você perde tudo que estiver armazenado somente nesse computador. Mantenha outra cópia fora de casa. **Faça backup do banco de dados junto com as fotos** para também poder restaurar os álbuns e os nomes das pessoas."
+    },
+    "rev:immich:qa[3][2]": {
+      "h": "a64a4afe5334",
+      "t": "Guia de backup e restauração do Immich"
+    },
+    "rev:immich:qa[4][0]": {
+      "h": "ccb447dc1d9e",
+      "t": "Posso usar o Immich quando estiver fora de casa?"
+    },
+    "rev:immich:qa[4][1]": {
+      "h": "18161c861b02",
+      "t": "Sim, se você configurar o acesso remoto. O guia do Immich explica como usar uma rede privada, como o Tailscale. **Seus amigos também precisam de uma forma de acessar seu servidor** para abrir um álbum compartilhado."
+    },
+    "rev:immich:qa[4][2]": {
+      "h": "0be77e0d3a5c",
+      "t": "Acessar o Immich fora de casa"
+    },
+    "rev:immich:qa[5][0]": {
+      "h": "c0817c08e691",
+      "t": "A versão do Immich para Agent-Native é a versão completa?"
+    },
+    "rev:immich:qa[5][1]": {
+      "h": "90892ac49ab7",
+      "t": "Não. A versão do Agent-Native precisa do Docker em um computador Linux com Intel ou AMD. A busca de fotos por descrição, os grupos de rostos e o mapa ficam desativados. Ela não está configurada para conexão com outros dispositivos. **Não testamos o backup do celular nem os álbuns compartilhados nesta edição.**"
+    },
+    "rev:immich:qa[5][2]": {
+      "h": "5f82c8293a8e",
+      "t": "Diferenças da versão do Agent-Native"
+    },
+    "rev:immich:rep:fb[0].love": {
+      "h": "494f60eec7eb",
+      "t": "**Encontrar fotos antigas e compartilhar com a família.** O álbum de um dos pais adiciona automaticamente fotos da filha."
+    },
+    "rev:immich:rep:fb[0].miss": {
+      "h": "f0ecd7a635eb",
+      "t": "**Exportar a biblioteca inteira.** O Google Takeout pode dividi-la em vários downloads. Uma pessoa relatou que faltaram fotos."
+    },
+    "rev:immich:rep:fb[0].q[0].text": {
+      "h": "37177798052b",
+      "t": "Tenho um álbum do Google Fotos (compartilhado com alguns familiares próximos) que adiciona automaticamente fotos da minha filha e as sincroniza com os porta-retratos Aura dos avós dela."
+    },
+    "rev:immich:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:immich:rep:fb[0].q[1].text": {
+      "h": "649b447d7238",
+      "t": "no Google Fotos, consigo voltar até 2007, quando comecei minha coleção de fotos digitais"
+    },
+    "rev:immich:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:immich:rep:fb[0].q[2].text": {
+      "h": "1c4974099ff5",
+      "t": "Estou tentando tirar minhas fotos do Google Fotos para fazer backup em outro lugar, mas o Takeout deixa de fora algo como 20%-30% delas."
+    },
+    "rev:immich:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:immich:rep:fb[1].love": {
+      "h": "cc3cc485cd76",
+      "t": "**Ser dono das próprias fotos sem perder a busca.** Agora, uma pessoa usa o Google Fotos só para editar."
+    },
+    "rev:immich:rep:fb[1].miss": {
+      "h": "d8801e7c5dda",
+      "t": "**Atualizações em que as pessoas podem confiar.** As atualizações podem exigir algum conhecimento técnico. Uma pessoa também achou complicado compartilhar fotos com amigos sem deixar o servidor público."
+    },
+    "rev:immich:rep:fb[1].q[0].text": {
+      "h": "ec9fb30b3f9b",
+      "t": "Ainda mantenho o app Google Fotos por causa dos recursos de edição, mas, fora isso, o app Immich faz tudo de que preciso."
+    },
+    "rev:immich:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:immich:rep:fb[1].q[1].text": {
+      "h": "04af4c5f2303",
+      "t": "Sem conexão com a nuvem, e permite buscar imagens na biblioteca descrevendo-as, por exemplo, uma criança com uma jaqueta vermelha em uma bicicleta... E aparece a foto que você queria"
+    },
+    "rev:immich:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:immich:rep:fb[1].q[2].text": {
+      "h": "611841a0015f",
+      "t": "a migração de dados corrompeu meu banco de dados e nenhuma imagem era exibida. Por sorte, eu tinha feito backup do banco de dados antigo, então o restaurei, voltei para a versão anterior do Immich e tudo voltou ao normal."
+    },
+    "rev:immich:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:immich:rep:fb[1].q[3].text": {
+      "h": "73c48b6376c8",
+      "t": "compartilhar é um dos grandes problemas do Immich. Você precisa expor toda a sua instalação para que os links compartilhados possam ser acessados publicamente … ou criar contas de usuário para as pessoas com quem quer compartilhar"
+    },
+    "rev:immich:rep:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "orig:google-photos:plans": {
+      "h": "7339c4a85fec",
+      "t": "O Google oferece 15 GB grátis, compartilhados com o Gmail e o Drive. Nos EUA, 100 GB custam $1.99 por mês e 5 TB custam $19.99. Valores verificados em dezembro de 2026."
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "t": "Compare a alternativa grátis ao Google Fotos"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "t": "Tela inicial do Google Fotos em um celular, com lembranças acima das fotos recentes"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "Tela inicial do Google Fotos em um celular, com lembranças acima das fotos recentes"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "Página Documentos no Google Fotos, com grupos para recibos, anotações e receitas"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "t": "Familiares podem adicionar fotos sem ter uma conta?"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "t": "O guia do Immich diz que você pode permitir que convidados enviem fotos por um link compartilhado. **O envio por convidados vem desativado, e todos precisam ter uma forma de acessar seu servidor.** Você pode proteger o link com uma senha e definir uma data de expiração. A edição do Agent-Native não está configurada para conexão com outros dispositivos, então os familiares não podem usar esse recurso."
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "Um álbum compartilhado no Immich com uma seta apontando para o botão Share na parte superior"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
+    "hl:immich[0].text": {
+      "h": "5032ee64c954",
+      "t": "É ótimo ter a tranquilidade de fazer backup no meu NAS e não precisar administrar meus 15GB de armazenamento grátis (nem pagar mais ao Google)."
+    },
+    "hl:immich[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[1].text": {
+      "h": "4d21181f5ade",
+      "t": "Uma das coisas mais legais que descobri no Immich é que dá para compartilhar o link de um álbum com um grupo de amigos, e todos podem enviar e baixar fotos nesse álbum sem criar uma conta."
+    },
+    "hl:immich[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[2].text": {
+      "h": "4ec8e24315bc",
+      "t": "Quando mudei para o Immich, os apps para celular eram meio instáveis, mas melhoraram recentemente e agora estão ótimos."
+    },
+    "hl:immich[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[3].text": {
+      "h": "bf7dbceaf35f",
+      "t": "Pois é, compartilhar é um dos grandes problemas do Immich. Você precisa expor toda a sua instalação para que os links compartilhados possam ser acessados publicamente (e não há como proteger contas de usuário com 2FA) ou criar contas de usuário para as pessoas com quem quer compartilhar…"
+    },
+    "hl:immich[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[4].text": {
+      "h": "90791c865f94",
+      "t": "O Synology Photos concluiu a sincronização inicial em algumas horas, enquanto o Immich levou vários dias."
+    },
+    "hl:immich[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "gr:reviews/immich:Google Photos:Compatibility.s": {
+      "h": "8b14a03eeb66",
+      "t": "Não verificamos se o Google Fotos mantém as datas e legendas quando fotos exportadas são adicionadas novamente."
+    },
+    "gr:reviews/immich:Google Photos:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/immich:Google Photos:Development.s": {
+      "h": "d9a62324b4c7",
+      "t": "As datas de lançamento para dispositivos móveis não indicam quando o Google Fotos mudou na web, e não conseguimos confirmar um histórico completo da versão web."
+    },
+    "gr:reviews/immich:Google Photos:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sem registro público"
+    },
+    "gr:reviews/immich:Google Photos:Performance.s": {
+      "h": "0ebb75d23793",
+      "t": "Não cronometramos esses dois apps porque não temos a mesma biblioteca de fotos configurada em ambos."
+    },
+    "gr:reviews/immich:Google Photos:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/immich:Immich:Compatibility.s": {
+      "h": "ceeb718f9fb5",
+      "t": "Não conseguimos configurar uma biblioteca isolada do Immich para o teste de importação do Google Fotos."
+    },
+    "gr:reviews/immich:Immich:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/immich:Immich:Performance.s": {
+      "h": "0ebb75d23793",
+      "t": "Não cronometramos esses dois apps porque não temos a mesma biblioteca de fotos configurada em ambos."
+    },
+    "gr:reviews/immich:Immich:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/immich:Ente Photos:Performance.s": {
+      "h": "c5427337f2f6",
+      "t": "Não cronometramos o Ente Photos porque não temos a mesma biblioteca de fotos configurada nos dois apps."
+    },
+    "gr:reviews/immich:Ente Photos:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    }
+  }
+}

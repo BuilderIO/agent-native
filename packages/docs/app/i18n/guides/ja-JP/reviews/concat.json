@@ -1,0 +1,572 @@
+{
+  "units": {
+    "rev:concat:title": {
+      "h": "16bb1d8c37c2",
+      "t": "Concat レビュー 2027：字幕付きショート動画の編集にCapCutの代わりとして使える？"
+    },
+    "rev:concat:desc": {
+      "h": "01c19b2547ee",
+      "t": "自分で動画をカットして字幕を付けたい方には、無料で使えるConcatが向いています。iPhoneで編集する方や、すぐ使えるテンプレートから始めたい方は、CapCutを使い続けるのがおすすめです。"
+    },
+    "rev:concat:edition": {
+      "h": "a05840673254",
+      "t": "2026年12月にテスト · Debian 13.7 Linux と Mac で Concat 0.2.14 beta"
+    },
+    "rev:concat:v.intro": {
+      "h": "e51dbeae2050",
+      "t": "Concatは、ショート動画のカットや字幕付けができる無料のデスクトップ編集アプリです。**字幕を一つずつ手で動かさなくても、ナレーションの再生速度を変えられます**。iPhoneで既製のテンプレートから編集を始めるなら、CapCutのモバイルギャラリーを使うとスムーズです。"
+    },
+    "rev:concat:v.good[0]": {
+      "h": "b45d0b8a2937",
+      "t": "**字幕をほかのアプリでも使えます。**動画の横にある字幕一覧で誤りを直し、修正したテキストとタイミングをSRTファイルに書き出せば、Concat以外でも使えます。"
+    },
+    "rev:concat:v.good[1]": {
+      "h": "f8a3ac2f448a",
+      "t": "**料金を払わずに動画を完成できます。**Concatのドキュメントによるとアカウントは不要です。Macで初期設定のまま書き出した動画にも透かしはありませんでした。4Kは確認していません。CapCutでは、書き出し時に一部の字幕オプションでProへの案内が表示されることがあります。"
+    },
+    "rev:concat:v.good[2]": {
+      "h": "35b63c79413a",
+      "t": "**ファイルを移動しても、編集をやり直す必要はありません。**移動した動画を使っているクリップはConcatが示してくれます。一度場所を指定すれば、それらのクリップが再接続されます。"
+    },
+    "rev:concat:v.bad[0]": {
+      "h": "77b54c5b7b1c",
+      "t": "**最後の映像が終わっても字幕が続くことがあります。**読み込んだ字幕ファイルが編集より長いと、画面が黒くなった後も書き出しが続く場合があります。36秒の編集が140秒の動画になりました。書き出す前に、最後の映像より後の字幕行を削除してください。"
+    },
+    "rev:concat:v.bad[1]": {
+      "h": "f47aafdca90a",
+      "t": "**自動字幕には校正が必要です。**聞き取りやすいコンピューター音声でも、Tiny English音声モデルは「universe」を「university」、「waits」を「weights」と認識しました。投稿前に字幕一覧をすべて確認してください。"
+    },
+    "rev:concat:v.bad[2]": {
+      "h": "11db9fe15a91",
+      "t": "**最初のレイアウトは自分で作る必要があります。**Concatのテンプレートギャラリーは空ですが、自分のプロジェクトをテンプレートとして保存できます（再利用はテストしていません）。CapCutのテンプレートギャラリーはスマートフォンで使えます。ConcatはAndroid版を掲載していますが、現在iPhone版はありません。"
+    },
+    "rev:concat:choice": {
+      "h": "629fdc8d90b4",
+      "t": "字幕付きショート動画に使える無料のオープンソースCapCut代替アプリ"
+    },
+    "rev:concat:reason": {
+      "h": "dfd9ab29781d",
+      "t": "Concatなら、パソコン上でナレーションから字幕を作成できます。テキストを修正し、タイミングを調整して、別の字幕ファイルとして無料で保存できます。"
+    },
+    "rev:concat:win.alt": {
+      "h": "29ac68a539f3",
+      "t": "Linux版Concat。店舗の通路に字幕が表示され、タイムラインには5つの動画クリップが並んでいます"
+    },
+    "rev:concat:slides[0].alt": {
+      "h": "bdad3e1496d6",
+      "t": "Concatに映る倉庫作業員の後ろ姿、ピンクの字幕、青い映像、2つの緑色の効果音"
+    },
+    "rev:concat:slides[1].alt": {
+      "h": "9779903ce01d",
+      "t": "Concatで白い食器が並ぶ映像に「From stockroom to shelf」という字幕が表示されています"
+    },
+    "rev:concat:slides[1].credit.text": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:slides[2].alt": {
+      "h": "77f77531749b",
+      "t": "黄色いヘルメットの上に「IN TRANSIT」の文字があり、左側にConcatのタイトルスタイルが表示されています"
+    },
+    "rev:concat:slides[2].credit.text": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:slides[3].alt": {
+      "h": "59362b753bac",
+      "t": "Concatで赤いピーマンが白いリングの左側に転がっています。「Position X」と「Y」の横にあるダイヤモンドで、リングのキーフレームを設定できます。"
+    },
+    "rev:concat:slides[3].credit.text": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:slides[4].alt": {
+      "h": "353ec0239e04",
+      "t": "Mac版Concat。凍った滝の映像の横に「Lift」「Gamma」「Gain」のカラーホイールが表示されています"
+    },
+    "rev:concat:headline": {
+      "h": "49928a1466df",
+      "t": "Concatでショート動画を編集すると、どんな感じ？"
+    },
+    "rev:concat:body": {
+      "h": "ec466e64d1b9",
+      "t": "ショート動画全体を一度に確認できます。**字幕、音声、映像はそれぞれ色分けされている**ので、字幕が表示されるタイミングも見つけやすいです。音声を選ぶと、音量やフェードの設定が映像の横に表示されます。字幕の読みやすさを確認したいときは、そのパネルを閉じられます。"
+    },
+    "rev:concat:result": {
+      "h": "90a4002ef509",
+      "t": "クリップを分割すると、色の調整は編集した側だけに適用されます。"
+    },
+    "rev:concat:snag": {
+      "h": "f272630824c8",
+      "t": "Deleteキーを押す前に、どのブロックが選択されているか確認してください。トランジションを消すつもりでタイトルを削除してしまうことがあります。Undoで元に戻せますが、書き出すまで誤りに気づかないこともあります。"
+    },
+    "rev:concat:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:concat:tradeoff": {
+      "h": "8e9ecd745321",
+      "t": "CapCutのガイドでは、ラベルを動く被写体に自動で追従させる方法を紹介しています。Concatでは、**位置を自分でキーフレーム設定する必要があります**。設定しないと、被写体が動いてもラベルはその場に残ります。「Text」の「Tracking」設定で変わるのは文字間隔だけです。"
+    },
+    "rev:concat:takeaway": {
+      "h": "6c5557cbc706",
+      "t": "**ナレーションを中心にした新しいショート動画なら、Concatに乗り換えるのがおすすめです。**字幕を修正して画面に表示し、次の版に使える字幕ファイルも保存できます。完成したミックスを聴いたり、ノイズ低減の効果を耳で確かめたり、リップシンクを確認したりはしていないため、まずは自分の声を録音して試してください。\n\n**iPhoneで編集する方、スマートフォン向けテンプレートを活用している方、自動モーショントラッキングが必要な方、CapCutユーザーと編集可能なプロジェクトを共有する方は、CapCutを使い続けてください。**シリーズの途中なら、残りを移す前に新しいエピソード1本でConcatを試してみましょう。"
+    },
+    "rev:concat:feedback": {
+      "h": "b023c41e06fe",
+      "t": "編集とファイル確認には、Debian 13.7 LinuxのConcatデスクトップ版を使いました。自動字幕、字幕ファイル、速度カーブ、キーフレーム、ディゾルブ、縦型書き出しを試しました。Macではスクリプトで作成したプロジェクトを開き、テンプレートギャラリーとカラーホイールを確認して、旅行動画を書き出しました。その他の機能とCapCutについては、開発元のドキュメントを参照しました。"
+    },
+    "rev:concat:activity": {
+      "h": "7b5aeea2a083",
+      "t": "Concatは2026年8月に初公開されました。9月、10月、11月に一般公開されました。いずれも公開後最初の3か月です。ベータ版としては、まだ歴史が浅いアプリです。"
+    },
+    "rev:concat:method[0][0]": {
+      "h": "fd0efa54d649",
+      "t": "Linuxでは、ツールを使ってConcatにマウスクリックとキー入力を送りました。別のサンプルプロジェクトで素材ファイルを1つ移動し、「Locate」で2か所の参照先を再接続しました。公開されている20個のファイルについて、編集を開き直し、アプリ内で書き出し結果を確認しました。スクリプトで各動画のフレーム、書き出し時間、4つの効果音の波形を確認しました。動画素材6本には音声トラックがなく、別の6本には無音のトラックがありました。Linuxマシンには音声出力がありませんでした。フェードを設定し、音楽とナレーションをミックスして「Reduce noise」を有効にしましたが、ミックスを聴いたり、ノイズ低減の効果を判断したりはできませんでした。"
+    },
+    "rev:concat:method[1][0]": {
+      "h": "6f7fe7e2992b",
+      "t": "Linuxで、タイトル、ステッカー、マスクの各コントロールをConcatの公開ソースコードと照合しました。Concatでテンプレートを保存できることも確認しました。また、pycapcutを使ったスクリプトで作成した、暗号化されていないCapCut形式のプロジェクトを1つ読み込みました。CapCutでは開いていません。一方向の読み込み結果は、「機能」の評価に一部反映しています。その後、MacでConcat 0.2.14とCapCut 10.0.0を使い、書き出した動画を1往復させて確認しました。ConcatのMP4を字幕ファイルと一緒にCapCutに読み込み、1秒トリミングして音量を変更し、戻したMP4をConcatで開きました。字幕ファイルは別途用意したため、この確認からはConcatの字幕書き出しについて分かりません。また、編集可能なプロジェクトはどちらのアプリにも渡していません。"
+    },
+    "rev:concat:method[2][0]": {
+      "h": "dfcb3a963bff",
+      "t": "Mac版アプリには「No templates yet」と表示され、プロジェクトをテンプレートとして保存する選択肢がありました。初期設定で書き出し、動画の冒頭、中間、最後に透かしがないことを確認しました。ユーザーからの評価はまだ採点していません。GitHubのissueやディスカッションは、ユーザーからの評価には含めません。"
+    },
+    "rev:concat:method[3][0]": {
+      "h": "42224031d599",
+      "t": "「In Transit」の字幕行を作成して読み込みました。この動画では、トリミングと色調整をした映像を使用しています。"
+    },
+    "rev:concat:method[3][1]": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:method[3][2]": {
+      "h": "32ebb1abcc1c",
+      "t": "（"
+    },
+    "rev:concat:method[3][3]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:concat:method[3][4]": {
+      "h": "d734478fe7a5",
+      "t": "）。senorstudyのヘリコプター録音とcognito perceptuの雨音は、"
+    },
+    "rev:concat:method[3][5]": {
+      "h": "e0d92170fd62",
+      "t": "Karol J. PiczakのESC-10コレクション"
+    },
+    "rev:concat:method[3][6]": {
+      "h": "32ebb1abcc1c",
+      "t": "（"
+    },
+    "rev:concat:method[3][7]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:concat:method[3][8]": {
+      "h": "a024fc155a92",
+      "t": "）から入手しました。最初の編集では、両方の音声を分割しました。「Arctic Norway」では、anotherviewが編集した映像（CC BY 3.0）と、"
+    },
+    "rev:concat:method[3][9]": {
+      "h": "235fec2440bf",
+      "t": "Kevin MacLeod作曲のFrost Waltz"
+    },
+    "rev:concat:method[3][10]": {
+      "h": "042c1f12d0d8",
+      "t": "（CC BY 4.0）を使用しています。"
+    },
+    "rev:concat:compat.heading": {
+      "h": "318dc01cc810",
+      "t": "CapCutのプロジェクトをConcatで引き続き編集できますか？"
+    },
+    "rev:concat:compat.body": {
+      "h": "19e426e892eb",
+      "t": "**元のCapCutプロジェクトは残しておいてください。**引き継げるのは基本的なカット編集までと考えてください。Concatの読み込みコードは、エフェクト、フィルター、トランジション、ステッカー、キーフレーム、マスクを読み込みません。Macでは、シンプルなCapCut 10.0.0のプロジェクトから3つのクリップすべてが順番どおりに読み込まれました。中央のクリップを削除すると、タイムラインに空白が残りました。\n\n**プロジェクトのフォルダを個別に選択してください。**その親フォルダを選ぶとエラーになります。"
+    },
+    "rev:concat:compat.evidence": {
+      "h": "c2e260c1f9ba",
+      "t": "読み込み時にConcatから引き継がれないもの"
+    },
+    "rev:concat:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "引き継げるもの"
+    },
+    "rev:concat:compat.table.takeaway": {
+      "h": "1a90c634a0bf",
+      "t": "完成した動画は2つのアプリ間で移動できますが、編集可能なタイムラインをCapCutに戻す方法は見つかりませんでした。"
+    },
+    "rev:concat:compat.table.caption": {
+      "h": "3f63017aa8a9",
+      "t": "CapCutから読み込んだプロジェクトは、テストした中では18秒の編集1本だけでした。Linuxのサンプルはスクリプトで作成しました。CapCutでは開いていません。元の素材がそろった公開プロジェクトを10個見つけられなかったため、この読み込み機能は採点していません。MP4のやり取りも採点しておらず、暗号化または複雑なプロジェクト、スマートフォンで撮影した縦型動画、4Kカメラ映像、HDRもテストしていません。"
+    },
+    "rev:concat:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:concat:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "想定される動作"
+    },
+    "rev:concat:compat.table.row[0].c[0]": {
+      "h": "608334939b99",
+      "t": "一方向の読み込み"
+    },
+    "rev:concat:compat.table.row[0].c[1]": {
+      "h": "534c8f003c29",
+      "t": "Macでは、CapCut 10.0.0のプロジェクトを開くと、3つのクリップすべてがConcatに順番どおりに読み込まれました。Linuxでは、スクリプトで作成した別のCapCut形式のプロジェクトで、編集したタイトルが再度開いても残っていました。映像5本、音声クリップ2つ、テキストブロック6つも読み込まれました。"
+    },
+    "rev:concat:compat.table.row[1].c[0]": {
+      "h": "01aa68a7f543",
+      "t": "20件中20件"
+    },
+    "rev:concat:compat.table.row[1].c[1]": {
+      "h": "5ee6e52ca20d",
+      "t": "動画12本、写真3枚、音声ファイル4つ、字幕ファイル1つの編集内容は、ファイルを開き直した後も残っており、書き出したMP4にも反映されていました。動画に使用できる音声はありませんでした。ご自身の映像で同期を確認してください。"
+    },
+    "rev:concat:compat.table.row[2].c[0]": {
+      "h": "bffc39ae5c8b",
+      "t": "一度確認"
+    },
+    "rev:concat:compat.table.row[2].c[1]": {
+      "h": "431012641c3d",
+      "t": "Macで、Concatの22秒の動画をCapCutで開きました。CapCutでトリミングと音量変更をしてから、Concatでもう一度開けました。Concatの動画書き出し画面には字幕ファイルを別に書き出すオプションがないため、CapCutにはこちらで用意した字幕を読み込みました。"
+    },
+    "rev:concat:story:correct-captions.heading": {
+      "h": "df5f3fdc3f4f",
+      "t": "自動字幕の修正にどれくらい手間がかかる？"
+    },
+    "rev:concat:story:correct-captions.body": {
+      "h": "ca71c59fc6bb",
+      "t": "**Concatが同じ単語を繰り返し間違えるなら、修正の手間はあまりかかりません。**「Replace all」を使えば該当箇所を一度にすべて直せます。修正した字幕はSRTファイルとして保存し、別のアプリで使えます。\n\n字幕を大きくしたり、後ろに暗い帯を付けたりすることもできます。「Text」パネルでスタイルを調整してください。字幕生成パネルで新しいスタイルを作っても、すでにある字幕には反映されません。"
+    },
+    "rev:concat:story:correct-captions.img[0].alt": {
+      "h": "25ab5a0ec1f0",
+      "t": "ロケットの横に修正済みの字幕が4つ並び、その上に「すべて置換」、左側に「SRTを書き出す」が表示されています"
+    },
+    "rev:concat:story:correct-captions.img[1].alt": {
+      "h": "01b75c0dab6b",
+      "t": "ロケットに重なる暗く半透明の帯に、修正後の「universe」が大きく表示されています"
+    },
+    "rev:concat:story:correct-captions.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:concat:story:speed-curves.heading": {
+      "h": "610c16d7c0be",
+      "t": "クリップの速度を変えると、編集内容はどうなりますか？"
+    },
+    "rev:concat:story:speed-curves.body": {
+      "h": "bd8ae05d0af2",
+      "t": "**字幕は音声に合わせて動きますが、クリップ間の隙間は手動で詰める必要があります。** ナレーションの速度を上げたり下げたりすると、字幕もそれに合わせて移動しました。耳で聞いてタイミングを確認してはいません。\n\nクリップが短くなっても、次のクリップは前に詰まりません。あるクリップの後に空白ができたため、次のクリップをドラッグして位置を調整する必要がありました。"
+    },
+    "rev:concat:story:speed-curves.img[0].alt": {
+      "h": "e1fb65883fb8",
+      "t": "打ち上げ台に重なる字幕が選択され、横のHero速度カーブは中央で下がっています"
+    },
+    "rev:concat:story:speed-curves.img[1].alt": {
+      "h": "9bdd275f90d9",
+      "t": "選択中の青い動画が最後の紫色の写真より前に終わり、右側にMontageカーブが開いています"
+    },
+    "rev:concat:story:speed-curves.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:concat:story:vertical-video.heading": {
+      "h": "64425a3e5b77",
+      "t": "TikTokとYouTubeの両方に使える動画を作れますか？"
+    },
+    "rev:concat:story:vertical-video.body": {
+      "h": "44c08eb9bd9f",
+      "t": "**はい。ただし、ショットごとに構図を調整する必要があります。** 横長の動画では、縦向きのクリップを拡大しないと両側に黒帯が表示されます。ショット内でズームやパンを使い、被写体を画面に収められます。\n\n書き出したのは縦向きのバージョンだけで、アニメーション写真から作成しました。乗り換える前に、ご自身のスマートフォンで撮影した動画を試してみてください。"
+    },
+    "rev:concat:story:vertical-video.img[0].alt": {
+      "h": "f5648d129376",
+      "t": "銀河の狭い表示の横に、ScaleとPosition Xのダイヤモンドとタイムライン上の2つのキーフレームがあります"
+    },
+    "rev:concat:story:vertical-video.img[1].alt": {
+      "h": "68f7dfdc3d18",
+      "t": "拡大した銀河の写真が横長のフレームいっぱいに表示され、選択中の音声トラックではReduce noiseが有効です"
+    },
+    "rev:concat:story:vertical-video.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:concat:story:background-removal.heading": {
+      "h": "3973a62dea2b",
+      "t": "Concatで動画の上に画像を重ねられますか？"
+    },
+    "rev:concat:story:background-removal.body": {
+      "h": "a1f0e1d3d173",
+      "t": "**シンプルなワイプ表示ならできます。** マスクで写真を円形に切り抜き、ショットの上に重ねられます。プロジェクトを開き直しても、画像はそのまま残っていました。ウェブカメラ映像など、2つ目の動画を重ねる使い方は試していません。\n\n**背景のムラをきれいに置き換えられるとは限りません。** 青空の大部分は消せましたが、打ち上げ塔の周りに筋が残りました。本物のグリーンスクリーンや人物の自動切り抜きは試していません。"
+    },
+    "rev:concat:story:background-removal.img[0].alt": {
+      "h": "3c84f964edc5",
+      "t": "ロケットの上に銀河の円形画像が重なり、青空はそのまま残っています"
+    },
+    "rev:concat:story:background-removal.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:concat:qa[0][0]": {
+      "h": "250ffbbaae8d",
+      "t": "CapCutの字幕をConcatに取り込めますか？"
+    },
+    "rev:concat:qa[0][1]": {
+      "h": "4156077ec881",
+      "t": "**CapCutの字幕をSRTファイルとして書き出し**（デスクトップ版で利用できる場合）て、そのSRTをConcatのCaptionsパネルから読み込みます。CapCutではテキストオーバーレイや、一部の読み込んだトラックが含まれないことがあるため、元の字幕ファイルも保管してください。"
+    },
+    "rev:concat:qa[0][2]": {
+      "h": "e4b69b94dc6b",
+      "t": "字幕の保存方法に関するCapCutのガイド"
+    },
+    "rev:concat:qa[1][0]": {
+      "h": "01ac77985bcf",
+      "t": "Concatはオフラインで動画に字幕を付けられますか？"
+    },
+    "rev:concat:qa[1][1]": {
+      "h": "c5a94d377bd1",
+      "t": "**音声モデルをダウンロードすれば、端末上で文字起こしできます**（ドキュメントに記載）。テストでは、Tiny Englishモデルが明瞭な合成音声の2語を聞き間違えました。投稿前に、名前や似た響きの言葉を確認してください。"
+    },
+    "rev:concat:qa[1][2]": {
+      "h": "bc672dce0bfd",
+      "t": "Concatで字幕を作成する方法"
+    },
+    "rev:concat:qa[2][0]": {
+      "h": "9b8fc7e1846c",
+      "t": "横長のショットを縦向きのショート動画に収めるには？"
+    },
+    "rev:concat:qa[2][1]": {
+      "h": "5bc9ed8e6405",
+      "t": "端を切り取れる場合は**Fill**を使うか、ショット全体を縦向きのフレーム内に収めて、背景をぼかします。人物が切り抜き範囲から外れていないか確認してください。"
+    },
+    "rev:concat:qa[2][2]": {
+      "h": "07c5a689e2d7",
+      "t": "Concatの縦向き動画ガイド"
+    },
+    "rev:concat:qa[3][0]": {
+      "h": "1bc24589a117",
+      "t": "動画素材を移動すると、Concatでの編集内容は失われますか？"
+    },
+    "rev:concat:qa[3][1]": {
+      "h": "7ace03988c24",
+      "t": "**移動したファイルが残っていれば、失われません。** テストでは、移動した動画の場所を変更したところ、その動画を使っていた2つのクリップが復元されました。保存してプロジェクトを開き直した後もリンクは維持されていました。"
+    },
+    "rev:concat:qa[3][2]": {
+      "h": "bbb6989ae972",
+      "t": "編集内容の確認方法"
+    },
+    "rev:concat:qa[4][0]": {
+      "h": "4c6cdc53bbb9",
+      "t": "Concatはスマートフォンやパソコンで使えますか？"
+    },
+    "rev:concat:qa[4][1]": {
+      "h": "da51fcd1d720",
+      "t": "Concatの対応OSはWindows、Mac、Linux、Androidです。**現在、iPhone版はありません。**"
+    },
+    "rev:concat:qa[4][2]": {
+      "h": "284a6c61cab8",
+      "t": "Concatのシステム要件"
+    },
+    "rev:concat:rep:fb[0].love": {
+      "h": "ba885aa28d7b",
+      "t": "あるデスクトップ版の動画編集者は、**インターフェース**を特に高く評価しました。"
+    },
+    "rev:concat:rep:fb[0].miss": {
+      "h": "390600153c5d",
+      "t": "別の編集者は、**スマートフォン版のツールをもっとデスクトップ版でも使いたい**と話していました。CapCutのヘルプによると、デスクトップ版のテンプレートは種類が少なめです。"
+    },
+    "rev:concat:rep:fb[0].q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "今まで使った動画編集ソフトの中で、UIが一番いいと思います"
+    },
+    "rev:concat:rep:fb[0].q[0].source": {
+      "h": "99ffa7c937f3",
+      "t": "Hacker News、2025年7月"
+    },
+    "rev:concat:rep:fb[0].q[1].text": {
+      "h": "bc81440d8b69",
+      "t": "デスクトップアプリには、モバイルアプリにある機能がかなり欠けている"
+    },
+    "rev:concat:rep:fb[0].q[1].source": {
+      "h": "27d663b72438",
+      "t": "Hacker News、2025年10月"
+    },
+    "rev:concat:rep:fb[1].love": {
+      "h": "79808b25a23d",
+      "t": "ある編集者は、**古いパソコンでもConcatがスムーズに動くこと**を評価しました。"
+    },
+    "rev:concat:rep:fb[1].miss": {
+      "h": "56f5599f756c",
+      "t": "同じ編集者は、SNS動画向けの**すぐ使えるアニメーションをもっと増やしてほしい**と話していました。"
+    },
+    "rev:concat:rep:fb[1].q[0].text": {
+      "h": "eca8f1422328",
+      "t": "とても速くて軽く、古いハードウェアでもスムーズに動く"
+    },
+    "rev:concat:rep:fb[1].q[0].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub、2026年12月"
+    },
+    "rev:concat:note:captions": {
+      "h": "a08f05ce39db",
+      "t": "Concatの自動字幕では、合成音声の2語を修正する必要がありました。CapCutによると、一部の字幕機能にはProが必要です。無料プランでCapCutの自動字幕を確認したことはありません。"
+    },
+    "rev:concat:note:templates": {
+      "h": "625bc0997088",
+      "t": "CapCutではスマートフォンで全ギャラリーを利用でき、デスクトップでは公式テンプレートを使えます。Concatのギャラリーは最初は空ですが、プロジェクトをテンプレートとして保存できます。再利用は試していません。"
+    },
+    "rev:concat:note:ramps": {
+      "h": "760ba8c557cf",
+      "t": "ConcatのHero速度カーブでは、ナレーションが短くなり、字幕も自動で移動しました。Montageカーブではクリップが短くなり、次の写真までに隙間ができました。"
+    },
+    "rev:concat:note:green": {
+      "h": "0c3437668c47",
+      "t": "どちらもグリーンスクリーンの除去に対応しています。Concatのカラーキーではムラのある青空に筋が残りました。本物のグリーンスクリーンでは試していません。"
+    },
+    "rev:concat:note:cutout": {
+      "h": "5f5d1bea6259",
+      "t": "どちらも背景の自動除去に対応しています（人物では未検証）。"
+    },
+    "rev:concat:note:color": {
+      "h": "9d864435b8e2",
+      "t": "どちらもカラーホイールに対応しています（ConcatのAdjustにはLift、Gamma、Gainがあります）。どちらのアプリでもスコープは確認できませんでした。"
+    },
+    "rev:concat:note:noise": {
+      "h": "ea66bdaa507b",
+      "t": "どちらもノイズ除去に対応しています。ConcatではReduce noiseを有効にしましたが、効果は聞いて確認していません。"
+    },
+    "rev:concat:note:steady": {
+      "h": "14f30d5dc7d0",
+      "t": "どちらも手ぶれ補正に対応しています（手持ち映像では未検証）。"
+    },
+    "rev:concat:note:tracking": {
+      "h": "854e537594cb",
+      "t": "ConcatのTracking設定で変わるのは文字間隔だけです。ステッカー、タイトル、マスクの自動モーショントラッキングは見つからなかったため、位置のキーフレームを使ってください。"
+    },
+    "rev:concat:note:tts": {
+      "h": "54ca0fcfdc59",
+      "t": "どちらもテキスト読み上げに対応しています（両アプリとも未検証）。"
+    },
+    "rev:concat:note:phone": {
+      "h": "9e6242e1445c",
+      "t": "CapCutにはiPhone版とAndroid版があります。ConcatのガイドにはAndroid版が記載され、iPhone版のビルドは0.2.12を最後に終了したとあります。"
+    },
+    "rev:concat:note:watermark": {
+      "h": "07231c758841",
+      "t": "CapCutによると、無料プランでウェブから4K動画を書き出すと透かしが入る場合があります。MacのConcatから初期設定で書き出した動画では、冒頭、途中、最後のいずれにも透かしは見当たりませんでした。CapCutの4K書き出しは確認していません。"
+    },
+    "rev:concat:note:exchange": {
+      "h": "a954c68903d0",
+      "t": "Macでは、ConcatでCapCut 10.0.0のプロジェクトを開くと、3つのクリップがすべて順番どおりに表示されました。Linuxでは、スクリプトで作成した別のCapCut形式プロジェクトで、編集したタイトルが開き直した後も残っていました。編集可能なタイムラインをCapCutに戻す方法は見つかりませんでした。"
+    },
+    "rev:concat:note:srt": {
+      "h": "2442a43181a3",
+      "t": "CapCutのドキュメントには、デスクトップ版とウェブ版でのSRT読み込みが記載されています。Concatでは編集済みSRTを読み込んだり書き出したりできます。最後のショットより後の行を削除しないと、黒画面の後も書き出しが続きます。"
+    },
+    "rev:concat:note:vertical": {
+      "h": "027ce7bac7f3",
+      "t": "Concatでは縦向き、正方形、横長のレイアウトを切り替えて、縦向き動画を書き出せます。ショットごとに構図を確認してください。"
+    },
+    "rev:concat:note:dissolves": {
+      "h": "eb525868b357",
+      "t": "どちらもディゾルブに対応しています（Concatで確認済み）。"
+    },
+    "rev:concat:note:keyframes": {
+      "h": "f453991593b0",
+      "t": "どちらも位置とスケールのキーフレームに対応しており、ショットをまたいだズームやパンができます（Concatで確認済み）。"
+    },
+    "orig:capcut:plans": {
+      "h": "33fe6fce48f9",
+      "t": "CapCutには無料プランがあります。2026年12月22日、あるときはProが月額$17.99または年額$149.99、別のときは月額$19.99または年額$179.99と表示されました。料金はサインインしてご確認ください。"
+    },
+    "orig:capcut:guideLink": {
+      "h": "672d3b79a336",
+      "t": "2027年版 CapCut のおすすめ無料代替アプリ"
+    },
+    "orig:capcut:slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "プレビューにスケートボーダー、左側にクリップ、右側に設定、下部にタイムラインが表示された CapCut のデスクトップエディター"
+    },
+    "orig:capcut:slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "女性が話す映像に字幕が重なり、右側に字幕リストが拡大表示された CapCut"
+    },
+    "orig:capcut:ch[0].fit": {
+      "h": "766c3c92273a",
+      "t": "長時間の録画を画質を落とさずにトリミングしたい方に"
+    },
+    "orig:capcut:ch[1].fit": {
+      "h": "6cc83702008b",
+      "t": "ベータ版でも問題なければ、デスクトップブラウザーで編集したい方に"
+    },
+    "orig:capcut:ch[2].fit": {
+      "h": "fb2893e3e94f",
+      "t": "Linux で本格的なエディターを使いたい方に"
+    },
+    "orig:capcut:ch[3].fit": {
+      "h": "8766844a389f",
+      "t": "ブラウザーエディターの書き直しを追いたい方に。以前の動作版はアーカイブされています"
+    },
+    "orig:capcut:ch[4].fit": {
+      "h": "e9fb167cfa5b",
+      "t": "Windows、Linux、Intel 搭載 Mac をお使いの方に。プロジェクトによると、Apple シリコン版はまだ調整が必要です"
+    },
+    "orig:capcut:st:concat-correct-captions.heading": {
+      "h": "b065e0584a4c",
+      "t": "字幕の修正は、開き直した後も残りますか？"
+    },
+    "orig:capcut:st:concat-correct-captions.body": {
+      "h": "033ea6b9b12f",
+      "t": "Concat は2つの単語を聞き間違えましたが、「すべて置換」で両方修正できました。字幕の1行を拡大し、その背後に半透明の背景を追加しました。**プロジェクトを開き直しても、どちらの変更も残っていました。** 別途 SRT を書き出すと、修正した単語とタイミングが反映されます。"
+    },
+    "orig:capcut:st:concat-correct-captions.img[0].alt": {
+      "h": "01b75c0dab6b",
+      "t": "ロケットに重なる暗い半透明の帯に、大きな文字で表示された修正後の単語「universe」"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "gr:reviews/concat:CapCut:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "書き出した動画や字幕を CapCut に戻したとき、編集内容が保持されるかは確認していません。"
+    },
+    "gr:reviews/concat:CapCut:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/concat:CapCut:Performance.s": {
+      "h": "154d7688d836",
+      "t": "Concat と CapCut の処理時間は計測していません。"
+    },
+    "gr:reviews/concat:CapCut:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/concat:Concat:Compatibility.s": {
+      "h": "29e951f6f47c",
+      "t": "CapCut で作成したプロジェクトを1件テストしました。評価には、オリジナルのメディアを使って他の人が公開したプロジェクトが10件必要です。"
+    },
+    "gr:reviews/concat:Concat:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:reviews/concat:Concat:Performance.s": {
+      "h": "154d7688d836",
+      "t": "Concat と CapCut の処理時間は計測していません。"
+    },
+    "gr:reviews/concat:Concat:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/concat:Concat:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "最近の実体験に基づく報告を2件見つけましたが、評価には不十分です。"
+    },
+    "gr:reviews/concat:Concat:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が不十分です"
+    }
+  }
+}

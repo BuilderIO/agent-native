@@ -1,0 +1,900 @@
+{
+  "units": {
+    "rev:code-server:title": {
+      "h": "d182a327b2b6",
+      "t": "VS Code (OSS) レビュー 2027：Visual Studio Code の代わりになる？"
+    },
+    "rev:code-server:desc": {
+      "h": "c11ccdb86d89",
+      "t": "VS Code (OSS) は、既存のプロジェクトを Agent-Native で開けますが、拡張機能カタログには Microsoft の人気ツールがいくつかありません。"
+    },
+    "rev:code-server:edition": {
+      "h": "20ba1dfddf55",
+      "t": "2026年12月 · Agent-Native の VS Code (OSS) · code-server 4.150.0"
+    },
+    "rev:code-server:v.intro": {
+      "h": "82988c48476a",
+      "t": "**コードの移行は簡単です。ツールの置き換えには苦労するかもしれません。** どちらのエディターでも同じフォルダーと Git リポジトリを開けます。\n\nVS Code (OSS) では Mod を使ってレイアウトを変更できますが、拡張機能は Microsoft の Marketplace ではなく Open VSX から入手します。"
+    },
+    "rev:code-server:v.good[0]": {
+      "h": "826225407806",
+      "t": "**Coder のドキュメントには、VS Code の設定とショートカットをコピーする方法が載っています。** 移行後にどれが使えるかは確認していません。"
+    },
+    "rev:code-server:v.good[1]": {
+      "h": "b706811ad377",
+      "t": "**複数のデバイスで同じ環境を使えます。** code-server を自分でホストすれば、別のノートパソコンやキーボード付き iPad からツールにアクセスできます。"
+    },
+    "rev:code-server:v.good[2]": {
+      "h": "6914a8eac1c2",
+      "t": "**エディター自体を変更できます。** Coder は code-server のソースコードを公開しているため、変更して独自のコピーをホストできます。"
+    },
+    "rev:code-server:v.bad[0]": {
+      "h": "740932564edc",
+      "t": "**まず拡張機能を確認しましょう。** 調べた VS Code のインストール数上位 50 個のうち、Open VSX に掲載されていたのは 36 個でした。Pylance、Live Share、Microsoft の C# と C++ のツールはありませんでした。"
+    },
+    "rev:code-server:v.bad[1]": {
+      "h": "3e4d3c961ae8",
+      "t": "**自分でホストする場合は、サーバーの管理が必要です。** アクセスできる人は誰でも、そのコンピューターでコマンドを実行できます。パスワードを有効にし、自宅の外からアクセスするときは SSH または暗号化された Web アドレスを使いましょう。"
+    },
+    "rev:code-server:v.bad[2]": {
+      "h": "3bd8e8069379",
+      "t": "**ブラウザーのタブが邪魔になることがあります。** code-server を自分でホストする場合、ブラウザーが一部のショートカットを横取りすることがあります。iPad では、Safari に切り替えるとエディターが一時停止する場合があります。"
+    },
+    "rev:code-server:choice": {
+      "h": "ab3e9897c6f7",
+      "t": "レイアウトまでカスタマイズできるオープンソースの VS Code"
+    },
+    "rev:code-server:reason": {
+      "h": "fc597d52605c",
+      "t": "VS Code (OSS) は同じオープンソースのコードをもとに作られているため、使い慣れたエディターと見た目も操作感も似ています。Agent-Native 版はコンピューター上で動作します。\n\ncode-server を自分でホストすれば、ノートパソコンやタブレットから同じファイル、ターミナル、拡張機能にアクセスできます。"
+    },
+    "rev:code-server:win.alt": {
+      "h": "41e26b92442c",
+      "t": "エディターでノートブックを開いた VS Code (OSS)"
+    },
+    "rev:code-server:slides[0].alt": {
+      "h": "101195dd15c5",
+      "t": "VS Code (OSS) で開いた TypeScript ファイル。「morning」を検索すると、1 行目と 4 行目でハイライトされます。下部にコメントを入力して削除すると、ファイルは元の状態に戻ります。"
+    },
+    "rev:code-server:slides[0].clip.alt": {
+      "h": "101195dd15c5",
+      "t": "VS Code (OSS) で開いた TypeScript ファイル。「morning」を検索すると、1 行目と 4 行目でハイライトされます。下部にコメントを入力して削除すると、ファイルは元の状態に戻ります。"
+    },
+    "rev:code-server:slides[1].alt": {
+      "h": "a1393e3ab1ca",
+      "t": "VS Code (OSS) で開いた TypeScript ファイル。6 行目の plan 関数に移動して折りたたむと、7 行目の関数本体が非表示になります。展開すると 7 行目が再び表示され、その後カーソルが 1 行目に戻ります。"
+    },
+    "rev:code-server:slides[1].clip.alt": {
+      "h": "a1393e3ab1ca",
+      "t": "VS Code (OSS) で開いた TypeScript ファイル。6 行目の plan 関数に移動して折りたたむと、7 行目の関数本体が非表示になります。展開すると 7 行目が再び表示され、その後カーソルが 1 行目に戻ります。"
+    },
+    "rev:code-server:headline": {
+      "h": "1e94fb57d93d",
+      "t": "VS Code と比べて、VS Code (OSS) の使い心地は？"
+    },
+    "rev:code-server:body": {
+      "h": "6015331c46d8",
+      "t": "**同じオープンソースのコアをもとに作られているため、使い慣れた VS Code と同じように使えます。** プロジェクトや Git リポジトリはそのまま開けます。\n\n変わるのはエディターの実行場所です。Agent-Native 版はコンピューター上で code-server を動かし、Agent-Native 内でプロジェクトを開きます。または code-server を自分でホストして、別のデバイスのブラウザーから接続できます。"
+    },
+    "rev:code-server:result": {
+      "h": "41304d05e349",
+      "t": "自分のサーバーを使えば、プロジェクトを二重に設定せずにノートパソコンとタブレットを行き来できます。ある開発者は自宅のサーバーで何年も使い、どこからでも編集できました。"
+    },
+    "rev:code-server:snag": {
+      "h": "8ee5660c9be7",
+      "t": "iPad では少し工夫が必要です。ある人はエディターをホーム画面に追加すると Cmd+N が使えるようになりましたが、Safari から戻るとキーボードが反応しなくなりました。"
+    },
+    "rev:code-server:comparison": {
+      "h": "bb24a775688d",
+      "t": "機能：VS Code (OSS) は VS Code の代わりになる？"
+    },
+    "rev:code-server:tradeoff": {
+      "h": "41059ce24e43",
+      "t": "**まず、毎日使う拡張機能を確認しましょう。** コンテナーで作業する場合は、自分で設定し、その中で code-server を実行する必要があります。\n\nOpen VSX には Microsoft の Dev Containers 拡張機能がありませんでした。ときどきブラウザーから編集したいだけなら、Microsoft にも Web 版があります。"
+    },
+    "rev:code-server:takeaway": {
+      "h": "6637d5c39cb8",
+      "t": "**Agent-Native 内でエディターをカスタマイズしたいなら、VS Code (OSS) を試してみましょう。** 先に、よく使う 5 つの拡張機能が Open VSX にあるか確認してください。**Pylance や Microsoft の C# または C++ ツールが欠かせないなら、VS Code を使い続けましょう。** ノートパソコンとタブレットで同じプロジェクトを使うには、code-server を自分でホストできます。"
+    },
+    "rev:code-server:feedback": {
+      "h": "755ad6ec6b4a",
+      "t": "各プロジェクトのドキュメント、公開コード、Open VSX の掲載情報を確認しました。AI サービスにはサインインしていません。\n\n開発状況は、2025年12月から2026年11月までの日付入り公開リリースを月ごとに記録しています。"
+    },
+    "rev:code-server:perf": {
+      "h": "18995b96abce",
+      "t": "大きなファイルでの「すべて置換」は VS Code が最速でした。100 万行を超えるデータの並べ替えでは Zed が数秒速く、同時編集でも最速でした。Agent-Native 内の VS Code (OSS) は、3 つすべてで最も時間がかかりました。"
+    },
+    "rev:code-server:method[0][0]": {
+      "h": "a3742b73d0e5",
+      "t": "Get からインストールされるバージョンで十分な機能を確認できなかったため、VS Code (OSS) の「機能」と「総合」の評価を取り下げました。不明とした機能も、使える可能性はあります。"
+    },
+    "rev:code-server:method[1][0]": {
+      "h": "86cd4ebc3157",
+      "t": "Claude がレビューの下書きを作成し、GPT が編集しました。ユーザーの報告の整理には Gemini と Muse が協力しました。各社の Anthropic、OpenAI、Google、Meta は、GitHub Copilot と競合するコーディングツールを提供しています。"
+    },
+    "rev:code-server:compat.heading": {
+      "h": "94c51479f24e",
+      "t": "VS Code の環境設定は VS Code (OSS) でも使える？"
+    },
+    "rev:code-server:compat.body": {
+      "h": "e31b8051f06b",
+      "t": "**拡張機能が見つからない場合は、.vsix パッケージがあるか確認しましょう。** 依存している拡張機能が Open VSX にない場合は、提供元がほかのエディター向けに .vsix をダウンロード提供しているか確認してください。"
+    },
+    "rev:code-server:compat.evidence": {
+      "h": "8e4e08c32862",
+      "t": "VS Code の設定を引き継ぐ"
+    },
+    "rev:code-server:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "引き継げるもの"
+    },
+    "rev:code-server:compat.table.takeaway": {
+      "h": "1e496e70300c",
+      "t": "プロジェクトのファイルはそのまま使えますが、一部の拡張機能が見つからないことがあります。"
+    },
+    "rev:code-server:compat.table.caption": {
+      "h": "97d6ebf2e1ad",
+      "t": "Open VSX の掲載数を数えました。Agent-Native 版で拡張機能が動くかどうかはテストしていません。"
+    },
+    "rev:code-server:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:code-server:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認しておきたいこと"
+    },
+    "rev:code-server:compat.table.row[0].c[0]": {
+      "h": "6005f723ea55",
+      "t": "同じファイル"
+    },
+    "rev:code-server:compat.table.row[0].c[1]": {
+      "h": "552cab5da6a2",
+      "t": "どちらのエディターでも、プロジェクトファイルを変換せずに同じローカルフォルダーと Git リポジトリを開けます。"
+    },
+    "rev:code-server:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "ドキュメントで確認、動作は未検証"
+    },
+    "rev:code-server:compat.table.row[1].c[1]": {
+      "h": "bc1a2dec2710",
+      "t": "Coder のガイドでは VS Code から設定をコピーする方法を説明しています。自分でホストしたエディターをブラウザーのタブで開くと、一部のショートカットが横取りされることがあります。"
+    },
+    "rev:code-server:compat.table.row[2].c[0]": {
+      "h": "afa18d17d255",
+      "t": "50 個中 36 個が掲載"
+    },
+    "rev:code-server:compat.table.row[2].c[1]": {
+      "h": "6bdb171cbc36",
+      "t": "調べた VS Code のインストール数上位 50 個のうち、Open VSX に掲載されていたのは 36 個でした（GitLens、Prettier、ESLint を含む）。Pylance、Live Share、Remote SSH、Dev Containers、Microsoft の C#/C++ はありませんでした。"
+    },
+    "rev:code-server:story:extensions.heading": {
+      "h": "81f552705129",
+      "t": "VS Code の拡張機能は VS Code (OSS) でも使える？"
+    },
+    "rev:code-server:story:extensions.b[0].t[0]": {
+      "h": "d51d6dce4cda",
+      "t": "**VS Code を使い続ける最も大きな理由になりそうなのは、拡張機能です。** VS Code (OSS) は、Microsoft とは別のカタログである Open VSX から拡張機能を入手します。調べた VS Code のインストール数上位 50 個のうち、GitLens、Prettier、ESLint など 36 個が掲載されていました。"
+    },
+    "rev:code-server:story:extensions.b[1].t[0]": {
+      "h": "041d33fdda86",
+      "t": "Pylance、Microsoft の C# と C++ のツール、Live Share、Remote SSH はありませんでした。仕事でそのどれかが必要なら、判断の決め手になるかもしれません。"
+    },
+    "rev:code-server:story:extensions.b[2].img[0].alt": {
+      "h": "bb689ad47a87",
+      "t": "VS Code (OSS) の拡張機能サイドバーで python.vscode-pylance を検索し、「拡張機能が見つかりません」と表示されている画面"
+    },
+    "rev:code-server:story:extensions.b[3].t[0]": {
+      "h": "7cf1320125e1",
+      "t": "掲載されていても、このエディターで動くとは限りません。移行する前に、毎日使う拡張機能を試してみましょう。"
+    },
+    "rev:code-server:story:extensions.b[4].t[0]": {
+      "h": "923093b7b233",
+      "t": "Agents パネルでは、エージェント間で作業を引き継いだり、データベースやチケット管理ツール用の MCP サーバーに接続したりできます。VS Code (OSS) は MCP サーバーの設定を直接読み込み、エージェントは拡張機能を通じて接続します。"
+    },
+    "rev:code-server:story:extensions.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "rev:code-server:story:extensions.credit[1]": {
+      "h": "0bbdf12a6a0a",
+      "t": "Microsoft のカタログを使えない理由"
+    },
+    "rev:code-server:story:extensions.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:extensions.credit[3]": {
+      "h": "6d61c7eb084b",
+      "t": "Open VSX を検索"
+    },
+    "rev:code-server:story:extensions.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:extensions.credit[5]": {
+      "h": "e0ab21abdb06",
+      "t": "VS Code を選んだ理由"
+    },
+    "rev:code-server:story:extensions.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:code-server:story:feel.heading": {
+      "h": "475a989d665d",
+      "t": "VS Code のショートカットを引き継げる？"
+    },
+    "rev:code-server:story:feel.b[0].t[0]": {
+      "h": "d23dd762393b",
+      "t": "Coder はショートカットのコピー方法を説明していますが、どれが使えるかは確認していません。**エディターを自分でホストする場合、ブラウザーが一部のショートカットを受け取ります**。タブを閉じるショートカットなどが該当します。"
+    },
+    "rev:code-server:story:feel.b[1].img[0].alt": {
+      "h": "d9f008db502a",
+      "t": "TypeScript ファイルの上に、slots.ts、SlotPicker.tsx、slots.test.ts を並べた Quick Open を表示する VS Code (OSS)"
+    },
+    "rev:code-server:story:feel.b[2].t[0]": {
+      "h": "75b26a1e3484",
+      "t": "Chrome で VS Code (OSS) をアプリとしてインストールすれば、この問題を避けられます。ほかのブラウザーでは、一部の操作に別のショートカットを割り当てる必要があるかもしれません。"
+    },
+    "rev:code-server:story:feel.b[3].t[0]": {
+      "h": "d3fee2557d91",
+      "t": "誰もが困るわけではありません。ブラウザーでエディターを使っているある人は、ショートカットも問題なく使えると言っています。"
+    },
+    "rev:code-server:story:feel.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "rev:code-server:story:feel.credit[1]": {
+      "h": "5ae4de05aa62",
+      "t": "キーボードショートカットの修正"
+    },
+    "rev:code-server:story:feel.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:feel.credit[3]": {
+      "h": "42d5e90c18ff",
+      "t": "ショートカットは使えます"
+    },
+    "rev:code-server:story:feel.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:feel.credit[5]": {
+      "h": "8e4e08c32862",
+      "t": "VS Code の設定を再利用する"
+    },
+    "rev:code-server:story:feel.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:code-server:story:own-server.heading": {
+      "h": "e6386f53be8f",
+      "t": "自分のサーバーで VS Code (OSS) を実行できますか？"
+    },
+    "rev:code-server:story:own-server.b[0].t[0]": {
+      "h": "a9ad121337ee",
+      "t": "**サーバーの管理に慣れている方に向いています。**どの画面を使っても、コードとターミナルはそのコンピューター上にあります。開発元は、SSH 経由で接続する方法を推奨しています。iPad で使う場合は、暗号化された Web アドレスから接続できます。"
+    },
+    "rev:code-server:story:own-server.b[1].t[0]": {
+      "h": "37c22c55f198",
+      "t": "簡単な編集なら、Microsoft の Web 版 VS Code を使えばこうした設定は不要です。ターミナルやデバッガーを使うには、VS Code を実行しているコンピューターへのトンネルが必要です。"
+    },
+    "rev:code-server:story:own-server.b[2].t[0]": {
+      "h": "41424a50b00c",
+      "t": "まず、Windows、Mac、Linux のコンピューターに code-server をインストールし、ブラウザーでそのアドレスを開いて、生成されたパスワードを入力します。自宅のサーバーやレンタルサーバーで運用する人もいれば、コンテナーで実行する人もいます。"
+    },
+    "rev:code-server:story:own-server.b[3].t[0]": {
+      "h": "1e40bb4c223d",
+      "t": "チームでの共有を想定したものではありません。パスワードは1つで、個別のアカウントはないため、使う人ごとに環境が必要です。"
+    },
+    "rev:code-server:story:own-server.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "rev:code-server:story:own-server.credit[1]": {
+      "h": "57a9c553b110",
+      "t": "安全に設定する"
+    },
+    "rev:code-server:story:own-server.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:own-server.credit[3]": {
+      "h": "fa6047f1ba74",
+      "t": "サーバーのパスワードと共有"
+    },
+    "rev:code-server:story:own-server.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:own-server.credit[5]": {
+      "h": "fbccda060e95",
+      "t": "自宅で使う"
+    },
+    "rev:code-server:story:own-server.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:own-server.credit[7]": {
+      "h": "b071d710f4bf",
+      "t": "レンタルサーバーで使う"
+    },
+    "rev:code-server:story:own-server.credit[8]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:own-server.credit[9]": {
+      "h": "93d63c121b35",
+      "t": "コンテナーで使う"
+    },
+    "rev:code-server:story:own-server.credit[10]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:code-server:story:tablet.heading": {
+      "h": "7d7c7ffe97d6",
+      "t": "iPad で VS Code (OSS) を使ってコーディングできますか？"
+    },
+    "rev:code-server:story:tablet.b[0].t[0]": {
+      "h": "f546cb222b1e",
+      "t": "できますが、長時間使うならノートパソコンも用意しましょう。**Safari は別の画面に切り替えるとエディターを一時停止することがあります**。数か月試したあと、使うのをやめた人もいます。"
+    },
+    "rev:code-server:story:tablet.b[1].t[0]": {
+      "h": "0a288bf4a235",
+      "t": "問題なく使えている人もいます。ある開発者は、レンタルサーバーに接続し、バスで長距離通勤する間に8インチの iPad でコーディングしていました。"
+    },
+    "rev:code-server:story:tablet.b[2].t[0]": {
+      "h": "80ccae181f40",
+      "t": "キーボードを用意して、code-server をホーム画面に追加しましょう。画面を広く使えて、より多くのショートカットも使えるようになります。"
+    },
+    "rev:code-server:story:tablet.b[3].img[0].alt": {
+      "h": "b6601e3eb0e1",
+      "t": "タブレット幅で表示した code-server。左側にファイルエクスプローラーがあり、エディターで Express lib/view.js を開いている"
+    },
+    "rev:code-server:story:tablet.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "rev:code-server:story:tablet.credit[1]": {
+      "h": "6ccfb129b811",
+      "t": "iPad で使う VS Code (OSS)"
+    },
+    "rev:code-server:story:tablet.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:tablet.credit[3]": {
+      "h": "abcd00b5f4f1",
+      "t": "バスでの通勤中に使う"
+    },
+    "rev:code-server:story:tablet.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:tablet.credit[5]": {
+      "h": "f1ef9365fee4",
+      "t": "iPad で使うのをやめた"
+    },
+    "rev:code-server:story:tablet.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:code-server:story:tablet.credit[7]": {
+      "h": "08954c4fa39f",
+      "t": "iPad のショートカット"
+    },
+    "rev:code-server:story:tablet.credit[8]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:code-server:story:open-files.heading": {
+      "h": "2d90a17401aa",
+      "t": "開いているファイルをすべて一覧で確認できますか？"
+    },
+    "rev:code-server:story:open-files.b[0].t[0]": {
+      "h": "924897297952",
+      "t": "**たくさんのファイルを開いたままにする方におすすめです。**上部にタブが並ぶと、すぐに混み合って名前が読みにくくなります。Vertical Tabs Mod を使うと、ファイルが画面の横に一覧表示され、名前全体を確認できます。\n\n開いているファイルが少なければ、通常のタブで十分です。"
+    },
+    "rev:code-server:story:open-files.b[1].t[0]": {
+      "h": "6bb8b21d9b44",
+      "t": "ウィンドウを分割すると、一覧が表示場所ごとにまとまるので、各ファイルがどちら側にあるか分かります。一覧内を検索することもできます。"
+    },
+    "rev:code-server:story:open-files.b[2].img[0].alt": {
+      "h": "6a6b22c55235",
+      "t": "Vertical Tabs Mod を使った VS Code (OSS)。コードの横に、開いている6つのファイルが2つのグループに分かれて表示されている"
+    },
+    "rev:code-server:qa[0][0]": {
+      "h": "c45358a4da99",
+      "t": "VS Code (OSS) は VS Code と同じですか？"
+    },
+    "rev:code-server:qa[0][1]": {
+      "h": "5ac00bc61aa4",
+      "t": "**どちらも同じオープンソースのコアを使っています。**Microsoft は VS Code に独自のカタログ、拡張機能、ライセンスを追加しています。Agent-Native 版の VS Code (OSS) は、Agent-Native 内で Coder の code-server を実行します。"
+    },
+    "rev:code-server:qa[0][2]": {
+      "h": "68a2614d0416",
+      "t": "2つの違い"
+    },
+    "rev:code-server:qa[1][0]": {
+      "h": "94300d0a7cf5",
+      "t": "VS Code (OSS) は無料ですか？"
+    },
+    "rev:code-server:qa[1][1]": {
+      "h": "07748a14a429",
+      "t": "**はい。**VS Code も無料です。Agent-Native 版はお使いのコンピューター上で動作します。\n\ncode-server をレンタルサーバーでホストする場合は、ホスティング会社への支払いが必要です。"
+    },
+    "rev:code-server:qa[1][2]": {
+      "h": "31408e4629bb",
+      "t": "ライセンス"
+    },
+    "rev:code-server:qa[2][0]": {
+      "h": "eb6b405fed64",
+      "t": "小型のコンピューターや古いコンピューターでも動きますか？"
+    },
+    "rev:code-server:qa[2][1]": {
+      "h": "21a09f4194cd",
+      "t": "**プロジェクトによります。**code-server を実行するコンピューターには、エディターとツールを動かすための十分なメモリが必要です。より高性能なマシンでホストすれば、タブレットや古いコンピューターから接続できます。"
+    },
+    "rev:code-server:qa[2][2]": {
+      "h": "2ba4b43ad788",
+      "t": "必要な環境"
+    },
+    "rev:code-server:qa[3][0]": {
+      "h": "0b807ba00464",
+      "t": "Claude Code や Codex を使えますか？"
+    },
+    "rev:code-server:qa[3][1]": {
+      "h": "603a0e10b6eb",
+      "t": "**Open VSX には、どちらの拡張機能も掲載されています。**Get からインストールするバージョンで動作するかは確認できていません。普段使っているものを、頼りにする前に試してみてください。"
+    },
+    "rev:code-server:qa[3][2]": {
+      "h": "394a1ac6f79e",
+      "t": "Open VSX の Claude Code"
+    },
+    "rev:code-server:qa[4][0]": {
+      "h": "02caa9f32819",
+      "t": "Windows で code-server をホストできますか？"
+    },
+    "rev:code-server:qa[4][1]": {
+      "h": "09ce3afc8f4c",
+      "t": "**はい。**Coder は2026年9月に Windows 版のダウンロードを追加しました。Coder の GitHub リリースページで Windows 版を探してください。\n\nWindows から macOS または Linux を実行するホストに接続することもできます。"
+    },
+    "rev:code-server:qa[4][2]": {
+      "h": "effb102ab0db",
+      "t": "Windows 版の初回リリース"
+    },
+    "rev:code-server:qa[5][0]": {
+      "h": "de693ef6adaa",
+      "t": "VS Code はブラウザーでも使えますか？"
+    },
+    "rev:code-server:qa[5][1]": {
+      "h": "b09cb32c6e9c",
+      "t": "**はい。**Microsoft の無料 Web エディターは、軽い編集に使えます。ターミナルやデバッガーを使うには、トンネル経由で VS Code を実行しているコンピューターに接続できます。"
+    },
+    "rev:code-server:qa[5][2]": {
+      "h": "091be4ed83ba",
+      "t": "Web 版 VS Code"
+    },
+    "rev:code-server:rep:fb[0].love": {
+      "h": "967f507781cd",
+      "t": "**タブレットやブラウザーからコーディングできること**が好評です。実際の処理は別のコンピューターで行います。自分でホストしている人も複数います。"
+    },
+    "rev:code-server:rep:fb[0].miss": {
+      "h": "6cf6a5636809",
+      "t": "**VS Code の豊富な拡張機能。** iPad を使っている人からは、タブを切り替えるとキーボードショートカットが使えなくなったり、接続が切れたりするという声もあります。"
+    },
+    "rev:code-server:rep:fb[0].q[0].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Bluetooth キーボードをつないで Boox タブレットでよく使っていますが、とても快適です。"
+    },
+    "rev:code-server:rep:fb[0].q[0].source": {
+      "h": "65a1770de07e",
+      "t": "Hacker News、2023年8月"
+    },
+    "rev:code-server:rep:fb[0].q[1].text": {
+      "h": "74e1e14ee97f",
+      "t": "コンピューターの処理をクラウドに任せて、負荷の高いグラフィック作業をしないなら、性能の低いタブレットでも日常使いしやすくなります。"
+    },
+    "rev:code-server:rep:fb[0].q[1].source": {
+      "h": "a4d76d13e029",
+      "t": "Hacker News、2024年8月"
+    },
+    "rev:code-server:rep:fb[0].q[2].text": {
+      "h": "30787c34c8c4",
+      "t": "iOS の Safari は、バックグラウンドのタブを積極的に一時停止します。"
+    },
+    "rev:code-server:rep:fb[0].q[2].source": {
+      "h": "bf0c4d114e7a",
+      "t": "Hacker News、2023年6月"
+    },
+    "rev:code-server:rep:fb[1].love": {
+      "h": "7ce42f9606f4",
+      "t": "**別の言語への対応をすばやく追加できること**や、SSH 経由でサーバー上のプロジェクトを開けることが好評です。"
+    },
+    "rev:code-server:rep:fb[1].miss": {
+      "h": "9fb4caf8a4f8",
+      "t": "**軽快に動き続けるエディター。** VS Code でコンピューターの動作が遅くなると、数日間 Sublime Text に切り替える開発者もいます。"
+    },
+    "rev:code-server:rep:fb[1].q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "正直、SSH 経由で使う VSCode はかなりいいです。いつもサーバーで使っています。"
+    },
+    "rev:code-server:rep:fb[1].q[0].source": {
+      "h": "2c058b693e88",
+      "t": "Hacker News、2025年12月"
+    },
+    "rev:code-server:rep:fb[1].q[1].text": {
+      "h": "b1bbafe1efe6",
+      "t": "拡張機能をインストールすれば、ほとんどの言語をすぐに使えるようになりました"
+    },
+    "rev:code-server:rep:fb[1].q[1].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News、2024年4月"
+    },
+    "rev:code-server:rep:fb[1].q[2].text": {
+      "h": "2ec9f19fc437",
+      "t": "…ときどき、動作が重くなってシステムに負荷がかかるのが本当に困ります。"
+    },
+    "rev:code-server:rep:fb[1].q[2].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News、2024年4月"
+    },
+    "rev:code-server:note:vscode-extensions": {
+      "h": "b34a0b72c039",
+      "t": "VS Code (OSS) は Open VSX を使います。インストール数上位50個の VS Code 拡張機能のうち、36個が掲載されていることを確認しました。"
+    },
+    "rev:code-server:note:panels": {
+      "h": "44145d36deaf",
+      "t": "VS Code の拡張機能を使うと、データベースブラウザーやライブプレビューなどのパネルを追加できます。"
+    },
+    "rev:code-server:note:notebooks": {
+      "h": "36383416d55b",
+      "t": "VS Code では無料の拡張機能を使って Jupyter ノートブックを開けます。Open VSX に Jupyter が掲載されていますが、VS Code (OSS) で動作するかは確認できませんでした。"
+    },
+    "rev:code-server:note:merge": {
+      "h": "a0c84715eef5",
+      "t": "同じ行を変更すると、VS Code では検索結果の上に2つのバージョンを表示できます。"
+    },
+    "rev:code-server:note:browser": {
+      "h": "295405f3bfed",
+      "t": "code-server を自分でホストすると、ブラウザーで VS Code (OSS) を使えます。ブラウザーから VS Code にフルアクセスするには、電源を入れたままのコンピューターにトンネルを設定します。"
+    },
+    "rev:code-server:note:multi-file": {
+      "h": "0802f762b7be",
+      "t": "VS Code では、変更した複数のファイルをまとめて編集できます。検索結果からファイルを直接編集することはできません。"
+    },
+    "rev:code-server:note:web-requests": {
+      "h": "888f20f52732",
+      "t": "VS Code には無料の httpYac 拡張機能があります。Open VSX にも掲載されていますが、VS Code (OSS) で動作するかは確認できませんでした。"
+    },
+    "rev:code-server:note:collab": {
+      "h": "2c8e29d3e276",
+      "t": "VS Code のライブ共同編集は確認できませんでした。VS Code (OSS) は CodeTogether に対応していると案内されています。無料セッションは最長1時間です。"
+    },
+    "rev:code-server:note:containers": {
+      "h": "be1e0cde1131",
+      "t": "VS Code ではプロジェクトをコンテナー内で開けます。Open VSX に Microsoft の拡張機能は掲載されていませんでした。\n\nVS Code (OSS) では、先にコンテナーを設定して、その中で code-server を実行します。"
+    },
+    "rev:code-server:note:tests": {
+      "h": "3e69cb329e10",
+      "t": "VS Code ではサイドバーにテストと結果が表示されます。Agent-Native 版の VS Code (OSS) でテストを実行してデバッグできるかは確認できませんでした。"
+    },
+    "rev:code-server:note:shortcuts": {
+      "h": "ad692943856b",
+      "t": "どちらのエディターでもショートカットを変更できます。code-server を自分でホストする場合、ブラウザーが一部のショートカットを使うことがあります。\n\nChrome でウェブアプリとしてインストールすると、ショートカットが使えるようになります。"
+    },
+    "rev:code-server:note:extensions": {
+      "h": "b55e6693b7e6",
+      "t": "VS Code は Microsoft のより大規模なカタログを使います。VS Code (OSS) は Open VSX を使います。"
+    },
+    "rev:code-server:note:terminal": {
+      "h": "fcc12cf4080d",
+      "t": "どちらにもターミナルがあります。VS Code (OSS) では、エディターをホストしているコンピューター上でコマンドが実行されます。"
+    },
+    "rev:code-server:note:git": {
+      "h": "77ec6659c242",
+      "t": "どちらのエディターでも変更を確認してコミットできます。"
+    },
+    "rev:code-server:note:compare": {
+      "h": "1c53efdb8163",
+      "t": "VS Code では2つのファイルを選んで差分を確認できます。"
+    },
+    "rev:code-server:note:refactoring": {
+      "h": "fabc50bfa280",
+      "t": "VS Code ではプロジェクト全体でシンボル名を変更したり、コードのブロックを関数にしたりできます。選べる操作は言語によって異なります。"
+    },
+    "rev:code-server:note:debugging": {
+      "h": "686339a9643b",
+      "t": "VS Code ではブレークポイントを設定できます。Open VSX に Python デバッガーが掲載されていますが、VS Code (OSS) でデバッグできるかは確認できませんでした。"
+    },
+    "rev:code-server:note:ai": {
+      "h": "636e1dcdebf3",
+      "t": "Microsoft の VS Code には Copilot が含まれています。Agent-Native 版の VS Code (OSS) に含まれているかは確認できませんでした。"
+    },
+    "rev:code-server:note:predictions": {
+      "h": "325340cbf945",
+      "t": "Microsoft の VS Code では、Copilot が次の編集を提案します。"
+    },
+    "rev:code-server:note:review-ai": {
+      "h": "8eaa71d867c7",
+      "t": "VS Code では、エージェントによる変更のうち1つを残し、ほかを破棄できます。"
+    },
+    "rev:code-server:note:agents": {
+      "h": "c90266c2aba1",
+      "t": "VS Code は Claude Code と Codex に対応しています。Open VSX に両方の拡張機能が掲載されていますが、VS Code (OSS) で動作するかは確認できませんでした。"
+    },
+    "rev:code-server:note:parallel": {
+      "h": "d0c164256ab2",
+      "t": "VS Code では複数のエージェントを同時に実行できます。"
+    },
+    "rev:code-server:note:models": {
+      "h": "f6c7eff4f93e",
+      "t": "VS Code ではモデルを切り替えられます。VS Code (OSS) で提案機能を使う場合、無料の Twinny 拡張機能が Mistral、DeepSeek、OpenRouter に対応しています。\n\nプロバイダーによっては利用料がかかります。"
+    },
+    "rev:code-server:note:local-models": {
+      "h": "061e29702cd6",
+      "t": "どちらのエディターでも、Ollama などのツールで実行中のモデルを利用できます。VS Code (OSS) では、無料の Cline 拡張機能を使うと、エディターをホストしているコンピューター上のモデルに接続できます。"
+    },
+    "rev:code-server:note:ai-off": {
+      "h": "0ba846ba0a0c",
+      "t": "VS Code では、設定を1つ変えるだけで組み込みの AI ツールを非表示にできます。"
+    },
+    "rev:code-server:note:remote": {
+      "h": "eff71338a906",
+      "t": "VS Code では SSH 経由でプロジェクトを開けます。VS Code (OSS) でリモート作業をするには、リモートコンピューター上で code-server をホストし、ブラウザーから接続します。"
+    },
+    "rev:code-server:note:ports": {
+      "h": "70fe2b8b1cc3",
+      "t": "どちらのエディターでも、別のコンピューターで実行中のサイトを開けます。"
+    },
+    "rev:code-server:note:vim": {
+      "h": "5d7b60edf706",
+      "t": "VS Code には無料の Vim 拡張機能があります。Open VSX に Vim が掲載されていますが、VS Code (OSS) で動作するかは確認できませんでした。"
+    },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code は Windows、macOS、Linux 向けに無料で利用できます。AI プランは任意です。2026年12月確認。"
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "VS Code の代替アプリを比較"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "左側にスケジュール管理プロジェクト、右側に round-robin.ts を開いた VS Code"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "VS Code で開いたスケジュール管理プロジェクトと round-robin.ts"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "プロジェクトを開いた VS Code。"
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "VS Code で変更を確認中。"
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "VS Code でデバッグ中。"
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code のターミナル。"
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "同じオープンコアから作られたデスクトップアプリとして"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "18995b96abce",
+      "t": "大きなファイルでの「すべて置換」は VS Code が最速でした。100万行を超えるファイルの並べ替えでは Zed が数秒短縮し、同時編集でも最速でした。Agent-Native 内の VS Code (OSS) は、3つの作業すべてで最も時間がかかりました。"
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "6cb58f3d51d7",
+      "t": "1台のレンタル Mac mini で、3つの作業を各5回実施しました。"
+    },
+    "orig:vs-code:perf.method": {
+      "h": "ac99ccd099b8",
+      "t": "2026年12月24日 · VS Code (OSS) は別のデスクトップアプリとしてではなく、Store からインストールした Agent-Native 内で実行しました。約47 MB と95 MBの架空のテキストファイルを使いました。この結果は、普段扱う小さなファイルでの動作を示すものではありません。アプリの起動、ファイルを開く操作、入力、拡張機能、ファイル数の多いプロジェクトは計測していません。手元の Mac ではなく、レンタルした Mac でテストしました。使用したのは M4、16 GB、macOS 26.6.2 搭載の Mac mini です。VS Code 1.151.1、Zed 1.33.0、Agent-Native 0.2.2050 内の VS Code (OSS) を使いました。VS Code (OSS) は code-server 4.150.0 です。すべてサインアウトした状態で、新しいプロファイルを使い、拡張機能は追加せず、AI とアップデートをオフにしました。先に実行するアプリを交代しながら5回ずつ実施しました。各回の計測は、最初のキー入力から完成したファイルがディスクに保存されるまでです。スクリプトでキーを押しました。テスト中の画面は撮影していません。代わりに、独立した確認者が練習時の記録を確認し、スクリプトですべての保存ファイルを期待する内容と照合しました。このテストにより、12月23日時点の VS Code と Zed の以前の評価を更新しました。今回のテスト結果を得る前に、更新を決めていました。"
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "628721c5629e",
+      "t": "VS Code (OSS) は小さなローカルサーバーを通じてファイルを開いて保存しますが、残り2つはファイルを直接操作します。VS Code (OSS) の計測時間には、その処理と Agent-Native 自体の処理が含まれます。VS Code (OSS) は code-server 4.150.0 を実行しており、VS Code 1.151.1 と同じバージョンではありません。アプリのウィンドウサイズはそろえましたが、テキスト領域のサイズは異なりました。Agent-Native 内ではかなり狭くなっていました。それが計測時間に影響するかは測定していません。両方の VS Code で大きなファイルの上限を引き上げ、3つのエディターすべてで作業用のショートカットをそろえました。各アプリの作業を始める前に、テキスト領域を一度クリックしました。クリックしないと、アプリを切り替えた後に VS Code (OSS) がキーボード入力を受け取れませんでした。最初の計測回の前に、テストを5回中断してやり直しました。接続切れ、開始時刻の読み取りが1秒ずれたこと、検索ボックスを開いたままでは保存ショートカットが動かなかったこと、キー入力カウンターの確認条件が厳しすぎたこと、読み込み表示のためこちらの確認が遅れたことが原因です。すべて設定上の問題で、計測開始前に修正しました。スコアは各作業の最速タイムに0.1秒を加えた範囲を許容し、それより小さな差はカウントしません。この基準は最初の計測回より前に決めました。代わりにキー入力1回ごとに0.1秒を許容した場合、VS Code は50.0 (C)、VS Code (OSS) は19.2 (D)、Zed は92.7 (A) になります。順位は変わりません。各作業でほかのプログラムの使用量が Mac の処理能力の40%以下で、同じ作業におけるアプリ間の差が10ポイント以内の場合に限り、その回を有効としました。最大値は1.5%でした。5回を有効として数えました。3回実施した時点で、10,000件の一致箇所を変更する VS Code の最も遅いタイムは最速タイムを52% (0.6秒) 上回っていました。15%を超えたため、基準に従って2回追加しました。macOS が作業中に時計を調整したため、1回分は3つのアプリすべてで無効にしました。タイムを見ずにやり直しました。4回目の実施中、レンタル会社の管理プログラムが macOS にアップデート設定を問い合わせました。計測対象の実施中に、macOS がアップデートを確認したりダウンロードしたりすることはありませんでした。"
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "速度の評価方法"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "390,000件を置換"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "1,560,000行を並べ替え"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "10,000件を一括変更"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "2人が同じ行を変更したらどうなりますか？"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**VS Code は、複雑な競合の解決をより細かくサポートします。**2つのバージョンを並べて表示し、その下に結果を表示するので、それぞれから必要な部分を選べます。Zed はファイル内で競合箇所を示し、「片方を採用」「もう片方を採用」「両方を採用」の3つのボタンを表示します。どちらが正しいか明らかな場合は、こちらのほうがすばやく解決できます。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "VS Code のマージエディター。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed のマージ競合。"
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "コミットする前に変更を確認できますか？"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "はい、どちらでもできます。違いが出るのは、複数のファイルを変更したときです。VS Code でも複数の変更ファイルをまとめて表示できますが、ここでは1つのファイルを開き、左に変更前の行、右に変更後の行を表示しています。**Zed は変更したすべてのファイルを1つのページに表示する**ので、README からコードへそのままスクロールできます。"
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "VS Code で変更を確認。"
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Zed で変更を確認。"
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "コードを一時停止して、周りを確認できますか？"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "はい。どちらのエディターでも同じスクリプトを同じ行で停止しました。**Zed はデバッガーをコードの下にある1つのパネルにまとめます。**VS Code では表示が分かれ、コールスタックとブレークポイントは左側、コンソールは下側に表示されます。"
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "VS Code でデバッグ。"
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "Zed でデバッグ。"
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "エディターを離れずにコマンドを実行できますか？"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "はい。どちらもコードの下にターミナルを開けます。どちらでも簡単なスクリプトを実行でき、編集中のファイルのすぐ下に結果が表示されます。"
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code のターミナル。"
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Zed のターミナル。"
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "ファイル名の一部からファイルを探せますか？"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "どちらでも、ファイル名の一部を入力します。**Zed はより幅広く検索します。**「slot」で検索すると、VS Code では5つのファイルが表示されました。Zed の一覧はより長く、time.ts のような緩やかな一致も含まれていました。探していた slots.ts は、VS Code では最初、Zed ではすでに開いていたファイルの下に2番目に表示されました。"
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "VS Code でファイルを検索。"
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "Zed でファイルを検索。"
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "2つのファイルを並べて開けますか？"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "はい。ウィンドウを分割すると、それぞれの側に独自のタブが表示されます。一方でルールを読みながら、もう一方でそのルールを使うコードを変更できます。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "VS Code の分割ペイン。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Zed の分割ペイン。"
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "パソコンをクラウドに移し、グラフィックを多用する作業がなければ、性能の低いタブレットでも日常的にとても使いやすくなります。"
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Boox タブレットと Bluetooth キーボードでよく使っていますが、とても快適です。"
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "…どこから接続しても、ほとんど同じ使い心地です。"
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "残念ながら、code-server や vscodium などでは独自拡張機能に関して問題が多すぎました。実際の開発マシンはクラウド上にあるので、Remote Dev 拡張機能に頼っています。"
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "エディターからウェブページに切り替えると、エディターが一時停止することがよくあります。戻ったときに再読み込みが必要になり、SSH 接続やデバッガーなど、実行中のものが切断されてしまいます。"
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "hl:code-server[5].text": {
+      "h": "04214d8b0bad",
+      "t": "iPad の Safari で code-server を使うと、Cmd+N などが使えず、貴重な画面スペースも Safari の UI に取られてしまいます。"
+    },
+    "hl:code-server[5].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Features.s": {
+      "h": "585f6e7e2cf3",
+      "t": "Get からインストールされるバージョンに Copilot が含まれるか、ノートブック、デバッグ、テストに対応しているかを確認できませんでした。"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできていません"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Overall.s": {
+      "h": "60e1b15656e9",
+      "t": "機能を評価できておらず、開発状況だけから総合評価を算出することもありません。"
+    },
+    "gr:reviews/code-server:VS Code (OSS):Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできていません"
+    },
+    "gr:reviews/code-server:Visual Studio Code:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "これらのエディターはソースファイルを直接編集します。プロジェクトや設定がどの程度引き継がれるかは評価していません。拡張機能の対応状況は機能の評価に含まれます。"
+    },
+    "gr:reviews/code-server:Visual Studio Code:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    },
+    "gr:reviews/code-server:Cursor:Performance.s": {
+      "h": "99703a5e9b19",
+      "t": "Cursor は現在 Grok Build になっており、利用前にサインインが必要なため、所要時間を計測できませんでした。"
+    },
+    "gr:reviews/code-server:Cursor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

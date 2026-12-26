@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "8d492c6635aa",
-      "t": "ChatGPT kommt mit einem Modell, das bereit ist, Ihre erste Frage zu beantworten. **Open WebUI** deckt fast alles in unserer Tabelle ab, mit einem einzurichtenden Server und einem zu verbindenden Modell. **Jan** ist eine normale Desktop-App, die Sie herunterladen und öffnen, mit einem Modell, das auf Ihrem eigenen Computer läuft."
+      "h": "87aced7a8455",
+      "t": "ChatGPT enthält bereits ein Modell, das Ihre erste Frage beantworten kann. **Open WebUI** deckt fast alles in unserer Tabelle ab. Dafür müssen Sie einen Server einrichten und ein Modell verbinden.\n\n**Jan** ist eine ganz normale Desktop-App, die Sie herunterladen und öffnen. Ein Modell, das auf Ihrem eigenen Computer läuft, ist bereits dabei."
     },
     "alt:chatgpt:overview": {
-      "h": "56f28f3c28c2",
-      "t": "OpenAI nennt **Websuche und Bilderzeugung** unter den eingebauten Werkzeugen von ChatGPT. Open WebUI kann beides, sobald Sie es einrichten, und es kann die Antworten zweier Modelle **nebeneinander vergleichen**. Die Projekte von Jan lassen jeden Chat darin nach denselben Dateien fragen."
+      "h": "aaf5963595a0",
+      "t": "OpenAI nennt **Websuche und Bilderstellung** als integrierte Tools von ChatGPT. Open WebUI kann beides, sobald Sie die Funktionen eingerichtet haben. Außerdem kann es **die Antworten zweier Modelle nebeneinander vergleichen**.\n\nIn Jan können Sie in jedem Chat eines Projekts nach denselben Dateien fragen."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -373,8 +373,8 @@
       "t": "Können Sie Ihre ChatGPT-Chats mitbringen?"
     },
     "alt:chatgpt:compat.body": {
-      "h": "6bf756fd2323",
-      "t": "**Fordern Sie Ihren Export früh an.** Es kann bis zu 7 Tage dauern, bis er ankommt, und der Link gilt 24 Stunden. ChatGPT-Business- und Enterprise-Konten haben keine Export-Schaltfläche."
+      "h": "3ceefa502e1d",
+      "t": "**Fordern Sie Ihren Datenexport frühzeitig an.** Es kann bis zu 7 Tage dauern, bis er ankommt, und der Link ist 24 Stunden gültig.\n\nBei ChatGPT Business- und Enterprise-Konten gibt es keine Schaltfläche für den Datenexport."
     },
     "alt:chatgpt:compat.evidence": {
       "h": "2c15fe7fcde2",
@@ -440,85 +440,65 @@
       "h": "0efdc7dfa3d5",
       "t": "Open-WebUI-Bild: eine von uns geschriebene Beispielantwort."
     },
-    "orig:chatgpt:plans": {
-      "h": "91a4a5147187",
-      "t": "ChatGPT ist kostenlos mit Grenzen. In den USA kostet Go $8 pro Monat und kann Werbung zeigen. Plus kostet $20 und Pro beginnt bei $100 pro Monat. Geprüft im Dezember 2026."
-    },
-    "orig:chatgpt:guideLink": {
-      "h": "6f087ec9dafd",
-      "t": "ChatGPT-Alternativen ansehen"
-    },
-    "orig:chatgpt:slides[0].alt": {
-      "h": "373852c23402",
-      "t": "Eine ChatGPT-Konversation mit einem Foto einer spanischen Speisekarte, einer Bitte, sie zu übersetzen, und den ersten Gerichten auf Englisch"
-    },
-    "orig:chatgpt:slides[1].alt": {
-      "h": "5b3f0204f55f",
-      "t": "Eine ChatGPT-Konversation mit einer erzeugten fremden Landschaft und darunter einem tropischen Strand, erstellt aus einer zweiten Bitte"
-    },
-    "orig:chatgpt:ch[0].fit": {
-      "h": "a416696adc3d",
-      "t": "für das Hosten einer Chat-App für eine Gruppe, mit vielen Modellunternehmen an einem Ort"
-    },
     "cmp:chatgpt:gridIntro": {
-      "h": "84acf8ed12f3",
-      "t": "ChatGPT hat **mehr, das einfach funktioniert**. Open WebUI hat **mehr, das Sie kontrollieren**, auf einem Server, den Sie betreiben. Jan hat **den einfachsten Start**: Laden Sie die App herunter, und ein Standardmodell kommt mit.\\n\\nWir haben den Deep-Research-Modus von ChatGPT oder die Fähigkeit von Open WebUI nicht verglichen, eine Frage an mehrere Modelle gleichzeitig zu senden. Gemini ist nicht in dieser Tabelle, weil wir es noch nicht Funktion für Funktion verglichen haben."
+      "h": "664b871b91df",
+      "t": "Bei ChatGPT **funktioniert mehr sofort**. Open WebUI bietet **mehr Kontrolle** über einen selbst betriebenen Server. Mit Jan gelingt **der einfachste Einstieg**: Laden Sie die App herunter, dann ist ein Standardmodell dabei.\n\nWir haben weder den Modus „Deep Research“ von ChatGPT noch die Möglichkeit von Open WebUI verglichen, eine Frage gleichzeitig an mehrere Modelle zu senden. Bei Gemini haben wir geprüft, was Google Erwachsenen mit persönlichen Konten anbietet."
     },
     "cmp:chatgpt:takeaway": {
       "h": "958abff86c2b",
       "t": "**Wechseln Sie zu Open WebUI**, wenn Sie die meisten Alltagswerkzeuge von ChatGPT auf einem Server möchten, den Sie betreiben, einschließlich Stimme, Gedächtnis über Chats hinweg und Prompts nach Zeitplan, oder Chat für eine Familie oder ein Team. \\n\\n**Wechseln Sie zu Jan**, wenn Sie eine App herunterladen und mit einem Modell auf Ihrem eigenen Computer chatten möchten, ohne einen Server zu betreiben. Chats mit seinem eigenen Modell bleiben auf Ihrem Computer, aber dieses Modell ist klein, prüfen Sie also die Fakten, die es Ihnen gibt.\\n\\n**Bleiben Sie bei ChatGPT**, wenn Sie ein einsatzbereites Modell möchten oder auf Bilderstellung, Live-Video oder eine Telefon-App angewiesen sind.\\n\\nSie können ChatGPT auch für eingebaute Werkzeuge verwenden und Open WebUI oder Jan mit einem lokalen Modell für Chats betreiben, die Sie auf Ihrem Computer behalten möchten."
     },
     "cmp:chatgpt:method": {
-      "h": "85afe593e071",
-      "t": "Wir haben Funktionen und Grenzen in der Dokumentation von OpenAI, Open WebUI und Jan geprüft. Die Funktionstabelle deckt die Vollversion von Open WebUI und die stabile Jan-Desktop-App ab. Wir haben auch Jan 0.8.8 mit seinem eigenen Modell auf einem Mac mini mit 16 GB Arbeitsspeicher ausprobiert.\\n\\nNutzer-Feedback. Die Quellen jeder App sind mit ihren Berichten aufgeführt. Ein positiver Bericht ist einen Punkt wert und ein gemischter einen halben.\\n\\nEntwicklung zählt Monate mit einem datierten Release der App.\\n\\nBilder. Die Bilder von ChatGPT sind die eigenen von OpenAI, von seiner App-Store-Seite. Beide Bilder von Jan sind unsere.\\n\\nOpenAI stellt ChatGPT und das GPT-Modell her, das diesen Guide bearbeitet hat. Anthropics Claude entwarf ihn, und zwei andere konkurrierende Assistenten, Googles Gemini und Metas Muse, halfen, Nutzerberichte zu sortieren."
+      "h": "d87cb461c72f",
+      "t": "Wir haben Funktionen und Einschränkungen anhand der Dokumentation von OpenAI, Open WebUI, Jan und Google geprüft. Die Funktionstabelle bezieht sich auf die vollständige Version von Open WebUI und die stabile Jan-Desktop-App. Außerdem haben wir Jan 0.8.8 mit dem eigenen Modell auf einem Mac mini mit 16 GB Arbeitsspeicher ausprobiert.\n\nNutzer-Feedback. Die Quellen zu jeder App sind bei den jeweiligen Berichten aufgeführt. Ein positiver Bericht zählt einen Punkt, ein gemischter einen halben.\n\nBei der Entwicklung zählen die Monate mit einer datierten Veröffentlichung der App. Wir konnten nicht bestätigen, in welchen Monaten Google Gemini-Updates für alle veröffentlicht hat.\n\nBilder. Die ChatGPT-Bilder stammen von OpenAI und von der App-Store-Seite. Beide Jan-Bilder haben wir selbst aufgenommen.\n\nOpenAI entwickelt ChatGPT und das GPT-Modell, mit dem diese Anleitung bearbeitet wurde. Anthropic’s Claude hat den Entwurf erstellt. Zwei weitere konkurrierende Assistenten, Google’s Gemini und Meta’s Muse, haben beim Sortieren der Nutzerberichte geholfen."
     },
     "cmp:chatgpt:row:web-search.note": {
-      "h": "65d5a382ffc6",
-      "t": "Ein Open-WebUI-Administrator muss die Websuche einschalten. Eine seiner Suchoptionen braucht keinen Schlüssel. Die Websuche von Jan ist von Anfang an eingeschaltet und braucht keinen Schlüssel, aber sie stoppte beide Male mit einem Fehler, als wir sie mit Jans eigenem Modell auf einem 16 GB Mac ausprobierten."
+      "h": "e8807c43fc7b",
+      "t": "Ein Administrator von Open WebUI muss die Websuche aktivieren. Eine der Suchoptionen benötigt keinen Schlüssel. Jans Websuche ist von Anfang an aktiviert und braucht keinen Schlüssel. Auf einem Mac mit 16 GB Arbeitsspeicher brach sie jedoch beide Male mit einem Fehler ab, als wir sie mit Jans eigenem Modell ausprobierten. Gemini Deep Research verwendet standardmäßig Google Search."
     },
     "cmp:chatgpt:row:ask-about-picture.note": {
-      "h": "916843c8ce3d",
-      "t": "Der Guide von Open WebUI sagt, Sie brauchen ein Modell, das Bilder sehen kann. Jan fügt eine Bild-Schaltfläche nur für ein Modell hinzu, das Bilder sehen kann."
+      "h": "64e1155bcdca",
+      "t": "Laut Anleitung von Open WebUI benötigen Sie ein Modell, das Bilder erkennen kann. Jan zeigt eine Bildschaltfläche nur bei einem Modell an, das Bilder erkennen kann. Melden Sie sich an, um Gemini Fragen zu einem Foto zu stellen."
     },
     "cmp:chatgpt:row:ask-documents.note": {
-      "h": "2f78baa0e278",
-      "t": "ChatGPT behält Referenzdateien in einem Projekt. Open WebUI behält sie in einer Wissensbasis. Die Punktzahl gilt für das vollständige Open WebUI; die Agent-Native-Version lässt die Dokumentensuche aus. Jan lädt Dokumente in ein Projekt hoch, teilt sie in Stücke und lässt jeden Chat in diesem Projekt nach ihnen fragen."
+      "h": "4a02c02b31c6",
+      "t": "ChatGPT speichert Referenzdateien in einem Projekt. Open WebUI legt sie in einer Wissensdatenbank ab. Die Bewertung gilt für die vollständige Version von Open WebUI. Bei der Agent-Native-Version fehlt die Dokumentensuche. In Jan laden Sie Dokumente in ein Projekt hoch. Jan teilt sie in Abschnitte auf, zu denen Sie in jedem Chat des Projekts Fragen stellen können. Gemini kann Fragen zu angehängten Dokumenten und Tabellen beantworten."
     },
     "cmp:chatgpt:row:make-images.note": {
-      "h": "bdc029580842",
-      "t": "ChatGPT begrenzt Bilder im kostenlosen Plan. Open WebUI erstellt Bilder, nachdem Sie einen Bilderdienst verbunden haben. Jan hat kein eingebautes Werkzeug zur Bilderstellung. Ein offener Wunsch bittet seine Hersteller darum."
+      "h": "020281386596",
+      "t": "Im kostenlosen ChatGPT-Tarif ist die Anzahl der Bilder begrenzt. Open WebUI erstellt Bilder, sobald Sie einen Bilddienst verbunden haben. Jan hat keine integrierte Funktion zur Bilderstellung. In einer offenen Anfrage wird diese Funktion von den Entwicklern gewünscht. Gemini kann Bilder im Chat erstellen und bearbeiten."
     },
     "cmp:chatgpt:row:voice.note": {
-      "h": "07d903ab22e5",
-      "t": "In ChatGPT braucht Live-Video, während Sie sprechen, Plus. Open WebUI kann Ihre Kamera als Standbilder teilen, mit einem Modell, das sehen kann. Jan hat in der stabilen Desktop-App keine Spracheingabe und keinen Vorlese-Chat. Ein offener Wunsch bittet seine Hersteller um Spracheingabe."
+      "h": "d04f3eaa39f1",
+      "t": "Bei ChatGPT benötigen Sie Plus, um während eines Gesprächs Live-Video zu nutzen. Open WebUI kann Kamerabilder als Standbilder teilen, wenn das Modell Bilder erkennen kann. In der stabilen Desktop-App von Jan gibt es weder Spracheingabe noch Vorlesen von Chats. In einer offenen Anfrage wird Spracheingabe von den Entwicklern gewünscht. Mit Gemini Live können Sie auf dem Smartphone ein Gespräch führen."
     },
     "cmp:chatgpt:row:phone.note": {
-      "h": "774eca915632",
-      "t": "Open WebUI öffnet sich im Browser des Telefons, wenn das Telefon Ihren Server erreichen kann. Die Downloads von Jan sind Desktop-Apps für Mac, Windows und Linux. Sein Hersteller bietet auch eine Browser-Version an, ohne Telefon-App."
+      "h": "64500e489745",
+      "t": "Open WebUI lässt sich im Browser des Smartphones öffnen, sofern das Smartphone auf Ihren Server zugreifen kann. Jan bietet Desktop-Downloads für Mac, Windows und Linux. Die Entwickler bieten auch eine Browserversion an, aber keine Smartphone-App. Google bietet eine Gemini-App für Mobilgeräte an."
     },
     "cmp:chatgpt:row:group-chats.note": {
-      "h": "1f9983523444",
-      "t": "ChatGPT nennt diese Projekte. Open WebUI nennt sie Ordner. Jan nennt sie ebenfalls Projekte. Chats in einem Projekt teilen sich dessen Assistenten und Dateien."
+      "h": "191124049afa",
+      "t": "ChatGPT nennt sie Projekte. Open WebUI nennt sie Ordner. Jan nennt sie ebenfalls Projekte. Chats in einem Projekt nutzen denselben Assistenten und dieselben Dateien. In Gemini können Sie mit Notebooks Chats, Dateien und Anweisungen bündeln."
     },
     "cmp:chatgpt:row:memory.note": {
-      "h": "cb5ce25924ed",
-      "t": "ChatGPT und Open WebUI lassen Sie prüfen und löschen, was sie sich merken. Die stabilen Desktop-Chats von Jan bleiben getrennt, ohne ein zwischen ihnen übertragenes Gedächtnis."
+      "h": "ffd337aca92e",
+      "t": "In ChatGPT und Open WebUI können Sie überprüfen und löschen, woran sich die Apps erinnern. In Jans stabiler Desktop-App bleiben Chats getrennt; Erinnerungen werden nicht zwischen ihnen übertragen. Bei Erwachsenen mit persönlichen Konten kann Gemini frühere Chats verwenden, wenn „Keep Activity“ aktiviert ist."
     },
     "cmp:chatgpt:row:run-python.note": {
-      "h": "f25adcf4d7c3",
-      "t": "Open WebUI führt Python im Browser aus, mit einem festen Satz von Paketen. Jan führt Code erst aus, nachdem Sie ein Werkzeug hinzugefügt haben, das Code ausführt."
+      "h": "776ac866816d",
+      "t": "Open WebUI führt Python im Browser mit einer festgelegten Auswahl an Paketen aus. Jan führt Code erst aus, wenn Sie ein entsprechendes Tool hinzugefügt haben. Gemini Canvas kann Python-Code an Google Colab senden, wo Sie ihn ausführen können."
     },
     "cmp:chatgpt:row:reusable-assistant.note": {
-      "h": "c10419df8113",
-      "t": "OpenAI stellte benutzerdefinierte GPTs auf Standardplänen am 11. Dezember 2026 ein und verweist Personen auf Plugins. Open WebUI lässt Sie ein Modell mit eigenem Prompt, eigenen Dateien und Werkzeugen speichern. Jan speichert einen Assistenten mit eigenen Anweisungen und Einstellungen, und Sie können in jedem Chat zu ihm wechseln oder ihn einem Projekt zuweisen."
+      "h": "2c28f757bcd8",
+      "t": "OpenAI hat benutzerdefinierte GPTs in Standardtarifen am December 11, 2026 eingestellt und verweist auf Plugins. In Open WebUI können Sie ein Modell mit eigenem Prompt, eigenen Dateien und Tools speichern. In Jan können Sie einen Assistenten mit eigenen Anweisungen und Einstellungen speichern. Sie können in jedem Chat zu ihm wechseln oder ihn einem Projekt zuweisen. Erwachsene mit persönlichen Konten können in Gemini Anweisungen als wiederverwendbare Skills speichern."
     },
     "cmp:chatgpt:row:scheduled-prompts.note": {
-      "h": "4d1e86adb20e",
-      "t": "Der kostenlose ChatGPT-Plan erlaubt drei aktive Aufgaben. Jan hat in der stabilen Desktop-App keine geplanten Prompts. Seine Hersteller nennen sie als Ziel."
+      "h": "9087a2c63478",
+      "t": "Im kostenlosen ChatGPT-Tarif sind drei aktive Aufgaben erlaubt. In der stabilen Desktop-App von Jan gibt es keine geplanten Prompts. Die Entwickler führen sie als Ziel auf. Google führt Zeitpläne noch für persönliche Konten ein. Bei Gemini sind mit aktiviertem „History“ zehn aktive Zeitpläne erlaubt."
     },
     "cmp:chatgpt:row:local-model.note": {
-      "h": "812796928649",
-      "t": "ChatGPT führt nur die gehosteten Modelle von OpenAI aus. Jan lädt beim ersten Start ein Standardmodell herunter, sodass ein Modell direkt nach der Installation auf Ihrem eigenen Computer laufen kann."
+      "h": "7c268c8b6be8",
+      "t": "ChatGPT führt nur von OpenAI gehostete Modelle aus. Jan lädt beim ersten Start ein Standardmodell herunter. Dadurch kann ein Modell direkt nach der Installation auf Ihrem eigenen Computer laufen. Die Mac-App von Gemini benötigt eine Internetverbindung."
     },
     "cmp:chatgpt:fb[0].love": {
       "h": "5a2a706489ec",
@@ -601,76 +581,88 @@
       "t": "Hacker News, 2026"
     },
     "cmp:chatgpt:qa[0][0]": {
+      "h": "cbd1dd5520e9",
+      "t": "Brauche ich ein Konto, um Open WebUI zu Hause zu nutzen?"
+    },
+    "cmp:chatgpt:qa[0][1]": {
+      "h": "9feb403d68ea",
+      "t": "Standardmäßig erstellt die erste Person, die Open WebUI einrichtet, ein Administratorkonto auf dem Server. Wir haben kein Konto erstellt und konnten den Chat-Import daher nicht selbst überprüfen."
+    },
+    "cmp:chatgpt:qa[0][2]": {
+      "h": "9b54a5bcb8cb",
+      "t": "Einrichtungsbildschirm für das Open-WebUI-Konto"
+    },
+    "cmp:chatgpt:qa[1][0]": {
       "h": "714b4fb3cca6",
       "t": "Ist Open WebUI wirklich kostenlos?"
     },
-    "cmp:chatgpt:qa[0][1]": {
+    "cmp:chatgpt:qa[1][1]": {
       "h": "c373f6dd3bd9",
-      "t": "Ja. Sie können Open WebUI kostenlos auf Ihrem Computer oder Server betreiben. Wenn mehr als 50 verschiedene Personen es in rollierenden 30 Tagen direkt verwenden, erfordert das Entfernen seiner Markenzeichen schriftliche Erlaubnis oder eine Enterprise-Lizenz. Gehostete Modelle und gemietete Server kosten extra."
+      "t": "Ja. Sie können Open WebUI kostenlos auf Ihrem Computer oder Server ausführen. Wenn innerhalb eines beliebigen Zeitraums von 30 Tagen mehr als 50 verschiedene Personen die App direkt nutzen, benötigen Sie eine schriftliche Genehmigung oder eine Enterprise-Lizenz, um die Markenkennzeichnung zu entfernen. Gehostete Modelle und gemietete Server kosten extra."
     },
-    "cmp:chatgpt:qa[0][2]": {
+    "cmp:chatgpt:qa[1][2]": {
       "h": "c6b2cf2ad1a9",
       "t": "Open-WebUI-Lizenz"
     },
-    "cmp:chatgpt:qa[1][0]": {
+    "cmp:chatgpt:qa[2][0]": {
       "h": "f2ff8ae0fa82",
       "t": "Ist Open WebUI privat?"
     },
-    "cmp:chatgpt:qa[1][1]": {
+    "cmp:chatgpt:qa[2][1]": {
       "h": "d9743aa90f5a",
-      "t": "Sie können einen Chat offline halten, wenn Sie sowohl die App als auch das Modell auf Ihrem Computer betreiben. Ein gehostetes Modell erhält Ihre Nachrichten, und auf einem gemeinsam genutzten Server können Administratoren vielleicht Chats lesen."
+      "t": "Wenn Sie sowohl die App als auch das Modell auf Ihrem Computer ausführen, können Sie Chats offline führen. Bei einem gehosteten Modell werden Ihre Nachrichten an den Anbieter gesendet. Auf einem gemeinsam genutzten Server können Administratoren möglicherweise Chats lesen."
     },
-    "cmp:chatgpt:qa[1][2]": {
+    "cmp:chatgpt:qa[2][2]": {
       "h": "f2607ec5e14a",
       "t": "Modelle mit Open WebUI verbinden"
     },
-    "cmp:chatgpt:qa[2][0]": {
+    "cmp:chatgpt:qa[3][0]": {
       "h": "50d7b5f51905",
       "t": "Funktioniert ChatGPT Plus in Open WebUI?"
     },
-    "cmp:chatgpt:qa[2][1]": {
+    "cmp:chatgpt:qa[3][1]": {
       "h": "221f29dc109f",
-      "t": "Nur zum Codieren. Open WebUI kann OpenAIs Codex-Agent mit Ihrer ChatGPT-Anmeldung ausführen, sobald Sie sein Open-Terminal-Add-on eingerichtet haben. Ihr ChatGPT-Plan deckt dort keine gewöhnlichen Chats ab. Der übliche Weg, die gehosteten Modelle von OpenAI zu verwenden, ist ein OpenAI-Entwicklerkonto, das gesondert abgerechnet wird."
+      "t": "Nur fürs Programmieren. Open WebUI kann den Codex-Agenten von OpenAI mit Ihrer ChatGPT-Anmeldung ausführen, sobald Sie das Add-on „Open Terminal“ eingerichtet haben. Ihr ChatGPT-Tarif deckt gewöhnliche Chats dort nicht ab. Üblicherweise nutzen Sie die gehosteten Modelle von OpenAI über ein OpenAI-Entwicklerkonto, das separat abgerechnet wird."
     },
-    "cmp:chatgpt:qa[2][2]": {
+    "cmp:chatgpt:qa[3][2]": {
       "h": "a5897d39b135",
       "t": "Codex in Open WebUI verwenden"
     },
-    "cmp:chatgpt:qa[3][0]": {
+    "cmp:chatgpt:qa[4][0]": {
       "h": "e7ad18e1228e",
       "t": "Welchen Computer braucht Open WebUI?"
     },
-    "cmp:chatgpt:qa[3][1]": {
+    "cmp:chatgpt:qa[4][1]": {
       "h": "f702d2543403",
-      "t": "Seine Desktop-App läuft auf macOS 12 oder neuer, Windows 10 oder neuer und Linux."
+      "t": "Die Desktop-App läuft unter macOS 12 oder neuer, Windows 10 oder neuer und Linux."
     },
-    "cmp:chatgpt:qa[3][2]": {
+    "cmp:chatgpt:qa[4][2]": {
       "h": "8b0db6534aa9",
       "t": "Open-WebUI-Desktop-App"
     },
-    "cmp:chatgpt:qa[4][0]": {
+    "cmp:chatgpt:qa[5][0]": {
       "h": "38fb85ab8611",
       "t": "Was ist mit meinen benutzerdefinierten GPTs passiert?"
     },
-    "cmp:chatgpt:qa[4][1]": {
+    "cmp:chatgpt:qa[5][1]": {
       "h": "53346caae688",
-      "t": "OpenAI stellte sie am 11. Dezember 2026 auf Standardplänen ein, und manche Enterprise- und FedRAMP-Arbeitsbereiche haben bis zum 28. Februar 2027 Zeit. Ihre alten Chats sind immer noch da."
+      "t": "OpenAI hat sie am December 11, 2026 in Standardtarifen eingestellt. Für einige Enterprise- und FedRAMP-Arbeitsbereiche gilt die Umstellung erst ab February 28, 2027. Ihre alten Chats sind weiterhin verfügbar."
     },
-    "cmp:chatgpt:qa[4][2]": {
+    "cmp:chatgpt:qa[5][2]": {
       "h": "99d655f062c0",
       "t": "OpenAI zu benutzerdefinierten GPTs"
     },
-    "cmp:chatgpt:qa[5][0]": {
+    "cmp:chatgpt:qa[6][0]": {
       "h": "6876924b760b",
-      "t": "Können Sie Ihre alten Chats mitbringen?"
+      "t": "Kann ich meine alten Chats übertragen?"
     },
-    "cmp:chatgpt:qa[5][1]": {
+    "cmp:chatgpt:qa[6][1]": {
       "h": "67aabc2d62fa",
-      "t": "In Open WebUI ja. ChatGPT lässt persönliche Konten ihren Verlauf als ZIP-Datei exportieren, und Open WebUI importiert die darin enthaltene conversations.json-Datei. Wir haben keinen Weg bestätigt, sie in Jan hereinzubringen."
+      "t": "Zu Open WebUI: ja. In ChatGPT können persönliche Konten den Chatverlauf als ZIP-Datei exportieren. Open WebUI importiert die darin enthaltene Datei conversations.json. Eine Möglichkeit, Chats zu Jan zu übertragen, konnten wir nicht bestätigen."
     },
-    "cmp:chatgpt:qa[5][2]": {
+    "cmp:chatgpt:qa[6][2]": {
       "h": "f784be46a2c8",
-      "t": "Ihren ChatGPT-Verlauf exportieren"
+      "t": "ChatGPT-Verlauf exportieren"
     },
     "gr:alternatives/chatgpt:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",
@@ -689,24 +681,48 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/chatgpt:Open WebUI:Compatibility.s": {
-      "h": "a3121b18696f",
-      "t": "Wir haben nicht getestet, wie gut vergangene Chats, Anweisungen und Einstellungen zwischen diesen Apps übertragen werden."
+      "h": "1f2f336c33f9",
+      "t": "Bei der Standardeinrichtung von Open WebUI werden Sie aufgefordert, ein Administratorkonto zu erstellen. Wir haben kein Konto erstellt und konnten deshalb den Import unserer 10 Beispielchats nicht testen."
     },
     "gr:alternatives/chatgpt:Open WebUI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
     "gr:alternatives/chatgpt:Open WebUI:Performance.s": {
-      "h": "b8b57c21fc3d",
-      "t": "Die beiden Apps können verschiedene KI-Modelle und Server verwenden, was ändert, wie lange Sie auf eine Antwort warten."
+      "h": "89796262c4e4",
+      "t": "ChatGPT-Antworten kommen von den Servern von OpenAI. Open WebUI wartet auf ein verbundenes Modell. Eine Zeitmessung würde daher die Geschwindigkeit des Modells messen, nicht die der App."
     },
     "gr:alternatives/chatgpt:Open WebUI:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
+    "gr:alternatives/chatgpt:Gemini:Compatibility.s": {
+      "h": "e71d3595c13f",
+      "t": "Wir konnten nicht prüfen, ob frühere Chats übernommen werden, da wir kein Google-Testkonto für Gemini hatten."
+    },
+    "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:alternatives/chatgpt:Gemini:Development.s": {
+      "h": "81694126b5e3",
+      "t": "Wir konnten nicht bestätigen, in welchen Monaten Google Gemini-Updates für alle veröffentlicht hat."
+    },
+    "gr:alternatives/chatgpt:Gemini:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Keine öffentlichen Angaben"
+    },
+    "gr:alternatives/chatgpt:Gemini:Performance.s": {
+      "h": "c8f8fea7ec23",
+      "t": "Gemini-Antworten kommen von KI-Modellen auf den Servern von Google. Eine Zeitmessung würde daher die Geschwindigkeit dieser Server messen, nicht die der App."
+    },
+    "gr:alternatives/chatgpt:Gemini:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
     "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "a3121b18696f",
-      "t": "Wir haben nicht getestet, wie gut vergangene Chats, Anweisungen und Einstellungen zwischen diesen Apps übertragen werden."
+      "h": "3068b9975ef3",
+      "t": "Die Entwickler von Jan bieten keine Möglichkeit, frühere Chats zu importieren. Daher konnten wir nicht testen, ob sich Rezept-Chats zu Jan übertragen lassen."
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.st": {
       "h": "51e3a01219f2",
@@ -721,8 +737,8 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/chatgpt:Jan:User feedback.s": {
-      "h": "01ebed9f153d",
-      "t": "Wir haben die 40 aus erster Hand stammenden Meinungen, die zur Benotung des Nutzer-Feedbacks für Jan nötig sind, nicht überprüft."
+      "h": "cbe8195fa1c4",
+      "t": "Wir konnten die 10 persönlichen Meinungen, die für eine Bewertung des Nutzer-Feedbacks zu Jan erforderlich sind, nicht verifizieren."
     },
     "gr:alternatives/chatgpt:Jan:User feedback.st": {
       "h": "a1854e1350e4",

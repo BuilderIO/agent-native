@@ -3,10 +3,8 @@ import {
   docsLocaleFromSegment,
 } from "../components/docs-locale";
 import { reviewFor, reviewOriginal } from "../components/store-site/guides";
-import { highlightsFor } from "../components/store-site/guides/highlights";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
-import { gradeReasons } from "./grade-reasons.server";
-import { applyReviewBundle, loadGuideI18nAsync } from "./guides-i18n.server";
+import { localizedReviewCopy } from "./localized-review-copy.server";
 import { socialCard } from "./social-card.server";
 import { reviewReport } from "./store-review.server";
 export async function loadLocalizedReview(
@@ -28,19 +26,7 @@ export async function loadLocalizedReview(
       card: socialCard(review.path),
     };
   }
-  const [revBundle, origBundle] = await Promise.all([
-    loadGuideI18nAsync(locale, "review", review.id),
-    loadGuideI18nAsync(locale, "comparison", review.original),
-  ]);
-  const fallbackQs = !review.questions?.length
-    ? questionsFor(review.id)
-    : undefined;
-  const applied = applyReviewBundle(revBundle, origBundle, review.id, {
-    rev: fallbackQs?.length ? { ...review, questions: fallbackQs } : review,
-    orig: reviewOriginal(review),
-    hl: highlightsFor(review.id),
-    gr: gradeReasons["reviews/" + review.id],
-  });
+  const applied = localizedReviewCopy(locale, review);
   if (!applied) return null;
   const base = reviewReport(review);
   return {

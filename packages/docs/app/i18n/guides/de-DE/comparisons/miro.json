@@ -365,8 +365,8 @@
       "t": "Behalten Sie das Original in Miro, solange irgendetwas noch verschoben werden muss; planen Sie, das Live-Board neu aufzubauen."
     },
     "alt:miro:compat.table.caption": {
-      "h": "1af0e21eda4d",
-      "t": "Dies wurde nicht mit Miros eigenen Dateien getestet, weil das Konto, das wir hatten, nur einem bestehenden Miro-Team beitreten konnte."
+      "h": "e2d4992d06d9",
+      "t": "Nur zum Öffnen: Wir haben veröffentlichte .mmd-Flussdiagramme getestet, das Format, in dem Miro Mermaid-Diagramme exportiert, und zwar in beiden Apps. Boards haben wir nicht direkt aus Miro exportiert, weil unser Testkonto nur einem bestehenden Miro-Team beitreten konnte. Den Rückweg haben wir nicht geprüft. Für allgemeine Miro-Boards gibt es weiterhin kein Umzugstool."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "edbcf263ca62",
@@ -377,48 +377,28 @@
       "t": "Was Sie erwartet"
     },
     "alt:miro:compat.table.row[0].c[0]": {
-      "h": "18c31bb0ea99",
-      "t": "Nicht mit Miro-Dateien getestet"
+      "h": "421cf21e99da",
+      "t": "Öffnet Miro-.mmd-Flussdiagramme"
     },
     "alt:miro:compat.table.row[0].c[1]": {
-      "h": "9c6b619804d3",
-      "t": "Kostenloses Excalidraw behält eine Zeichnung im Browser, speichern Sie also eine Datei pro Board. Werkzeuge zum Verschieben von Boards sind noch auf seiner Roadmap."
+      "h": "b1ab20914682",
+      "t": "Miro exportiert ein Mermaid-Diagramm als .mmd-Datei. Fügen Sie den Text in das Mermaid-Tool von Excalidraw ein und wählen Sie Insert. So erhalten Sie bearbeitbare Kästen und Pfeile. Alle 10 veröffentlichten .mmd-Flussdiagramme, die wir ausprobiert haben, ließen sich so öffnen."
     },
     "alt:miro:compat.table.row[1].c[0]": {
-      "h": "e10a13c6aaa4",
-      "t": "Nimmt Text, keine Boards"
+      "h": "9ba6793284e7",
+      "t": "Öffnet .mmd-Dateien"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "d48604622b7e",
-      "t": "Sie bauen die Schritte als Text neu auf. Ein Link gibt jeder Person eine separate Kopie zum alleinigen Ändern."
-    },
-    "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "t": "Miros kostenloser Tarif lässt Sie drei Boards bearbeiten. Miro führt Abstimmung und einen Timer in seinem kostenpflichtigen Starter-Tarif auf."
-    },
-    "orig:miro:guideLink": {
-      "h": "f9f8298ab311",
-      "t": "Miro-Alternativen ansehen"
-    },
-    "orig:miro:ch[0].fit": {
-      "h": "c7c0c3ab9e79",
-      "t": "für formale Diagramme, die an Kunden gehen"
-    },
-    "orig:miro:ch[1].fit": {
-      "h": "45ff9c66694b",
-      "t": "für ein weiteres schnelles Whiteboard, das ohne Konto öffnet"
-    },
-    "orig:miro:ch[2].fit": {
-      "h": "955d4c03e755",
-      "t": "für Teams, die bereits in Figma arbeiten"
+      "h": "9c8e0995e489",
+      "t": "Öffnen Sie einen .mmd-Export aus Miro mit Open MMD file. Das Diagramm wird zur Bearbeitung als Text angezeigt. Alle 10 veröffentlichten .mmd-Flussdiagramme, die wir ausprobiert haben, ließen sich so öffnen. Über einen Link erhält jede Person weiterhin eine eigene Kopie, die sie allein ändern kann."
     },
     "cmp:miro:takeaway": {
       "h": "06dabbd0f20c",
       "t": "**Wechseln Sie zu Excalidraw**, wenn Sie meist skizzieren, erklären und in kleinen Gruppen brainstormen.\n\n**Wechseln Sie zu Mermaid Live Editor**, wenn Ihre Diagramme neben Code oder Dokumenten gehören und sich oft ändern.\n\n**Nutzen Sie beide**, wenn Sie zuerst laut denken und es später aufschreiben. Excalidraw kann Mermaids Text öffnen.\n\n**Bleiben Sie bei Miro**, wenn Sie Workshops leiten, viele Gäste einladen oder langlebige Boards behalten, auf die ein ganzes Team sich verlässt. Seine Abstimmungen, Vorlagen und Verbindungen zu anderen Werkzeugen haben hier kein kostenloses Gegenstück."
     },
     "cmp:miro:method": {
-      "h": "e35f48a8b5b7",
-      "t": "Wir haben Miros Entwicklungsnote entfernt, weil wir Veröffentlichungen nur für acht der vergangenen 12 Monate überprüfen konnten.\n\nWir haben die kostenlosen Webversionen von Excalidraw und Mermaid Live Editor genutzt. Miros Funktionen haben wir von seinen eigenen Seiten geprüft. Zum Verschieben und Zoomen haben wir Miros öffentliche Ablaufdiagramm-Vorschau genutzt.\n\nWir konnten nicht überprüfen, ob Miro Sie ohne Konto zeichnen lässt, offline arbeitet oder Mermaid-Text in ein Diagramm verwandelt. Diese Antworten könnten seine Funktionsnote ändern, daher ließen wir Funktionen und Gesamt unbewertet."
+      "h": "4b9827e0baf2",
+      "t": "Miro erhielt in mindestens 11 der 12 Monate Updates. Homebrew verzeichnet Version 0.11.134 vom March 1, 2026. Januar konnten wir nicht verifizieren, aber so oder so lautet die Bewertung A.\n\nWir haben die kostenlosen Webversionen von Excalidraw und Mermaid Live Editor verwendet. Miros Funktionen haben wir anhand der eigenen Seiten geprüft. Zum Verschieben und Zoomen haben wir Miros öffentliche Flussdiagramm-Vorschau verwendet."
     },
     "cmp:miro:row:together.note": {
       "h": "8ebab6a2f1c6",
@@ -481,20 +461,20 @@
       "t": "Miro führt mehr als 250 Verbindungen auf. Excalidraw führt ein paar auf, darunter Notion und Obsidian."
     },
     "cmp:miro:row:from-text.note": {
-      "h": "881465a2ba2c",
-      "t": "Excalidraw kann Mermaid-Text in Formen verwandeln. Wir konnten nicht überprüfen, wie Miro Mermaid-Text behandelt."
+      "h": "214fcbd9c86e",
+      "t": "Alle drei können Mermaid-Text in ein Diagramm umwandeln. Miro und Excalidraw zeichnen Formen, die Sie verschieben können."
     },
     "cmp:miro:row:ai.note": {
       "h": "7f0daa21a6aa",
       "t": "Jeder kostenlose Tarif hat eine Grenze. Miro enthält eine kleine Testphase, Excalidraw erlaubt zehn Anfragen pro Tag, und Mermaid Live Editor bittet Sie, ein Konto zu erstellen."
     },
     "cmp:miro:row:offline.note": {
-      "h": "00484cde0812",
-      "t": "Excalidraws Hersteller sagen, seine Web-App arbeite offline. Mermaid Live Editor braucht seine eigene auf Ihrem Computer laufende Kopie."
+      "h": "cc7ea9e8774a",
+      "t": "Miro zufolge ist kein Offline-Modus geplant. Die Entwickler von Excalidraw sagen, dass ihre Web-App offline funktioniert. Mermaid Live Editor benötigt eine eigene Kopie, die auf Ihrem Computer läuft."
     },
     "cmp:miro:row:no-account.note": {
-      "h": "2a9994032dd1",
-      "t": "Wir konnten nicht überprüfen, ob Sie ein Miro-Board ohne Konto beginnen können."
+      "h": "7d0a489a747e",
+      "t": "Miross separates, einfacheres Web whiteboard benötigt kein Konto. Die Boards werden nach 24 Stunden gesperrt. Wenn Sie weiter daran arbeiten möchten, müssen Sie sich registrieren. Safari wird nicht unterstützt."
     },
     "cmp:miro:row:open-source.note": {
       "h": "afae4038c6dd",
@@ -660,14 +640,6 @@
       "h": "6731602c2a75",
       "t": "Alles in Miros Tarifen"
     },
-    "gr:alternatives/miro:Excalidraw:Compatibility.s": {
-      "h": "aac531aad987",
-      "t": "Wir haben Miro-Boards in Excalidraw nicht getestet, weil unser Testkonto nur einem bestehenden Miro-Team beitreten konnte."
-    },
-    "gr:alternatives/miro:Excalidraw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:alternatives/miro:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "t": "Die gefundenen datierten Veröffentlichungen decken Excalidraws Zeichenbibliothek und kostenpflichtigen Dienst ab und lassen keine datierte Aufzeichnung für die kostenlose Web-App."
@@ -675,22 +647,6 @@
     "gr:alternatives/miro:Excalidraw:Development.st": {
       "h": "987258b91c64",
       "t": "Keine datierten Veröffentlichungen"
-    },
-    "gr:alternatives/miro:Excalidraw:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "Wir haben dies nicht zeitlich gemessen, weil unser Testkonto nur einem bestehenden Miro-Team beitreten konnte."
-    },
-    "gr:alternatives/miro:Excalidraw:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "Wir haben dies nicht getestet, weil unser Testkonto nur einem bestehenden Miro-Team beitreten konnte."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
       "h": "7d8d5f6f4b7c",
@@ -701,8 +657,8 @@
       "t": "Keine datierten Veröffentlichungen"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "Wir haben dies nicht zeitlich gemessen, weil unser Testkonto nur einem bestehenden Miro-Team beitreten konnte."
+      "h": "d40c2b15478e",
+      "t": "Miro speichert seine Boards online. Eine Zeitmessung würde daher auch Miros Server und Ihre Internetverbindung einbeziehen."
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
       "h": "51e3a01219f2",
@@ -716,33 +672,9 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/miro:Miro:Development.s": {
-      "h": "3ae485f0acb2",
-      "t": "Wir haben Aktualisierungen jeden Monat von April durch November 2026 überprüft, einschließlich verschachtelter Rahmen im September, konnten aber die vorhergehenden vier Monate nicht prüfen."
-    },
-    "gr:alternatives/miro:Miro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Keine öffentliche Aufzeichnung"
-    },
-    "gr:alternatives/miro:Miro:Features.s": {
-      "h": "bbeb78a6ac39",
-      "t": "Wir konnten nicht überprüfen, ob Miro Sie ohne Konto zeichnen lässt, offline arbeitet oder Mermaid-Text in ein Diagramm verwandelt."
-    },
-    "gr:alternatives/miro:Miro:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/miro:Miro:Overall.s": {
-      "h": "749f44872cc3",
-      "t": "Wir konnten Miros Funktionen oder Dateikompatibilität nicht bewerten, sodass wir ihm keine Gesamtnote geben können."
-    },
-    "gr:alternatives/miro:Miro:Overall.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "gr:alternatives/miro:Miro:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "Wir haben dies nicht zeitlich gemessen, weil unser Testkonto nur einem bestehenden Miro-Team beitreten konnte."
+      "h": "6b2c0a7ce7e1",
+      "t": "Miro speichert seine Boards online. Eine Zeitmessung würde daher auch Miros Server und Ihre Internetverbindung einbeziehen."
     },
     "gr:alternatives/miro:Miro:Performance.st": {
       "h": "51e3a01219f2",

@@ -1,0 +1,540 @@
+{
+  "units": {
+    "rev:brave:title": {
+      "h": "96d3bf12df9d",
+      "t": "Brave Browser 리뷰 2027: Chrome에서 바꿀 만할까요?"
+    },
+    "rev:brave:desc": {
+      "h": "c4864ca7decb",
+      "t": "Chrome처럼 사용하면서 광고 차단 기능을 기본으로 쓰고 Chrome 웹 스토어에도 접속하고 싶다면 Brave가 잘 맞습니다. Google로 기기 동기화를 이용하고 있다면 Chrome을 계속 사용하세요."
+    },
+    "rev:brave:edition": {
+      "h": "1798002edeb1",
+      "t": "2026년 12월 · Mac용 Brave 1.101.67 · 문서와 1.101.68 속도 테스트를 바탕으로 작성"
+    },
+    "rev:brave:intro": {
+      "h": "fe6ba23a0b63",
+      "t": "Brave는 Chrome 사용자에게 기본 광고 차단 기능을 제공하지만, Brave Sync로 휴대폰과 탭 및 비밀번호를 공유하려면 두 기기 모두에 Brave를 설치해야 합니다."
+    },
+    "rev:brave:v.intro": {
+      "h": "bf7441191557",
+      "t": "**광고를 줄이고 Chrome의 사용 방식이 마음에 든다면 Brave를 사용해 볼 만합니다.** 기본 브라우저로 바꾸기 전에 컴퓨터에서 페이지를 열고 휴대폰에서도 이어서 볼 수 있는지 확인하세요. Google에 로그인하는 것만으로는 동기화되지 않습니다."
+    },
+    "rev:brave:v.good[0]": {
+      "h": "383dc2b79a25",
+      "t": "**광고 차단은 처음부터 켜져 있습니다.** Shields가 별도 설정 없이 서드파티 광고와 추적기를 차단합니다."
+    },
+    "rev:brave:v.good[1]": {
+      "h": "efb7b182cb0e",
+      "t": "**uBlock Origin 정식 버전도 계속 사용할 수 있습니다.** Chrome에서는 더 이상 실행되지 않지만, Brave는 확장 프로그램 설정에서 자체 사본을 제공해 Chrome 웹 스토어와 함께 세부적으로 제어할 수 있습니다."
+    },
+    "rev:brave:v.good[2]": {
+      "h": "cb266c26f7c8",
+      "t": "**북마크를 가져올 수 있습니다.** Brave 문서에서 Chrome의 북마크를 가져오는 방법을 안내합니다. 자주 이용하는 사이트를 확인하는 동안 두 브라우저를 모두 설치해 두세요."
+    },
+    "rev:brave:v.good[3]": {
+      "h": "1a8ddc064137",
+      "t": "**계정 없이도 휴대폰과 동기화할 수 있습니다.** 휴대폰에 Brave를 설치한 다음 비공개 코드로 기기를 연결하세요. Brave에 따르면 북마크, 비밀번호, 열린 탭이 동기화됩니다."
+    },
+    "rev:brave:v.bad[0]": {
+      "h": "32f3f07b899d",
+      "t": "**시작 페이지에는 광고가 계속 표시될 수 있습니다.** 한 사용자는 그 때문에 Brave를 떠났다고 합니다. 암호화폐 지갑과 리워드 프로그램은 직접 켜기 전까지 비활성화되어 있습니다."
+    },
+    "rev:brave:v.bad[1]": {
+      "h": "42646f2b0a0e",
+      "t": "**일부 사이트에서 추가 확인을 요구할 수 있습니다.** 한 사용자는 예전에는 바로 열리던 사이트에서 이제 사람인지 확인하라는 요청을 받는다고 합니다."
+    },
+    "rev:brave:v.bad[2]": {
+      "h": "0e63101752b2",
+      "t": "**Google 계정으로 두 브라우저를 동기화할 수 없습니다.** Brave를 기본 브라우저로 바꾸기 전에 업무용 사이트에 로그인할 수 있는지 확인하세요."
+    },
+    "rev:brave:v.bad[3]": {
+      "h": "c0305b399838",
+      "t": "**탭 그룹 기능에는 한계가 있습니다.** 이름을 붙인 탭 그룹을 위쪽이나 사이드바에 표시할 수 있습니다. 프로젝트마다 별도의 공간을 원한다면 Zen을 살펴보세요."
+    },
+    "rev:brave:choice": {
+      "h": "e08cc72466cb",
+      "t": "광고 차단 기능을 갖춘 무료 오픈 소스 브라우저로 Chrome처럼 사용할 수 있습니다"
+    },
+    "rev:brave:reason": {
+      "h": "28d579500d3f",
+      "t": "Brave는 처음부터 서드파티 광고를 차단하고 Chrome 확장 프로그램을 지원합니다."
+    },
+    "rev:brave:slides[0].alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave에 표시된 Harbor 피크닉 메모 페이지의 가상 화면입니다. 페이지가 아래로 스크롤되며 색색의 카드를 지나 잠시 멈춘 다음 위로 돌아옵니다."
+    },
+    "rev:brave:slides[0].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave에 표시된 Harbor 피크닉 메모 페이지의 가상 화면입니다. 페이지가 아래로 스크롤되며 색색의 카드를 지나 잠시 멈춘 다음 위로 돌아옵니다."
+    },
+    "rev:brave:headline": {
+      "h": "7a46078a3a15",
+      "t": "Chrome에서 무엇을 가져올 수 있나요?"
+    },
+    "rev:brave:body": {
+      "h": "d3e35f5ecd0b",
+      "t": "**탭 그룹은 Brave에서도 Chrome과 비슷하게 사용할 수 있습니다.** Chrome처럼 그룹에 이름을 붙이고 탭을 사이드바로 옮기거나 두 페이지를 나란히 표시할 수 있습니다."
+    },
+    "rev:brave:result": {
+      "h": "d9b705a72b16",
+      "t": "Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다. 전체 설정을 옮기기 전에 자주 쓰는 확장 프로그램을 확인해 보세요."
+    },
+    "rev:brave:snag": {
+      "h": "2297df2ec097",
+      "t": "Google 계정을 통해 Brave에서 비밀번호나 탭을 동기화할 수 없습니다. Brave 자체 동기화 서비스를 사용합니다."
+    },
+    "rev:brave:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:brave:tradeoff": {
+      "h": "1ac0cd87e221",
+      "t": "**가장 큰 차이는 광고 차단 프로그램을 설치하기 전부터 나타납니다.** Chrome은 가장 거슬리는 광고를 걸러냅니다. Shields는 기본적으로 서드파티 광고와 추적기를 차단합니다."
+    },
+    "rev:brave:takeaway": {
+      "h": "0741099b928b",
+      "t": "**Chrome의 레이아웃이 마음에 들고 광고를 줄이고 싶다면 Brave를 사용해 보세요.** 로그인 정보와 업무용 사이트를 확인하는 동안 Chrome도 설치해 두세요. 직장에서 Chrome을 관리하거나 Google을 통해 휴대폰과 컴퓨터 간 탭 공유를 계속 이용하려면 Chrome을 사용하세요.  \n\n프로젝트마다 별도의 공간을 원하고 Firefox 부가 기능을 사용할 수 있다면 Zen을 사용해 보세요."
+    },
+    "rev:brave:feedback": {
+      "h": "2f465d2421f3",
+      "t": "이 리뷰에서는 Brave와 Google Chrome을 비교합니다. Arc 가이드에는 다른 체크리스트를 사용합니다."
+    },
+    "rev:brave:perf": {
+      "h": "0392e07bbe1e",
+      "t": "Zen은 썸네일 페이지를 Chrome과 Brave보다 세 배 넘게 빨리 표시했습니다. 긴 매뉴얼과 큰 표도 가장 먼저 열었습니다. 등급은 달랐지만 Chrome과 Brave는 세 가지 항목 모두에서 비슷했습니다."
+    },
+    "rev:brave:method[0][0]": {
+      "h": "0d2d29699dbc",
+      "t": "2026년 12월에 업데이트했습니다. 브라우저 문서와 출시 노트를 바탕으로 Mac용 Brave 1.101.67과 Google Chrome 159.0.8154.113을 비교했습니다. \n\n북마크 가져오기, 기기 동기화, 광고 차단에 관한 내용은 Brave 자료를 바탕으로 작성했습니다. Netflix 계정으로 재생되는지는 확인하지 않았습니다."
+    },
+    "rev:brave:method[1][0]": {
+      "h": "36e091155fba",
+      "t": "이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Chrome도 만듭니다."
+    },
+    "rev:brave:method[2][0]": {
+      "h": "c6255beb4b62",
+      "t": "Google Chrome은 Google LLC의 상표입니다. 이 리뷰는 Google의 보증을 받지 않으며 Google과 제휴 관계도 없습니다."
+    },
+    "rev:brave:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "rev:brave:cred[1].text": {
+      "h": "2a3cf956b3d0",
+      "t": "테스트용 자체 페이지라 Brave의 Shields 패널에는 차단된 항목이 0개로 표시됩니다."
+    },
+    "rev:brave:compat.heading": {
+      "h": "778f0f17cfb3",
+      "t": "Chrome에서 전환하기"
+    },
+    "rev:brave:compat.body": {
+      "h": "c331f34fd633",
+      "t": "**저장한 사이트를 Brave에서 열고 로그인할 수 있을 때까지 Chrome을 설치해 두세요.**"
+    },
+    "rev:brave:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "Google의 비밀번호 내보내기 안내"
+    },
+    "rev:brave:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 수 있는 항목"
+    },
+    "rev:brave:compat.table.takeaway": {
+      "h": "69253ca8f5ac",
+      "t": "Google 계정은 비밀번호와 탭을 Brave로 가져오지 않으므로 전환 전에 대비하세요."
+    },
+    "rev:brave:compat.table.caption": {
+      "h": "4c935c30d17a",
+      "t": "Brave 1.101.67 및 Google Chrome 문서를 바탕으로 작성했습니다. Chrome 프로필을 옮겨 보지는 않았습니다."
+    },
+    "rev:brave:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:brave:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 사항"
+    },
+    "rev:brave:compat.table.row[0].c[0]": {
+      "h": "8c53bee43430",
+      "t": "가져오기가 문서에 안내됨"
+    },
+    "rev:brave:compat.table.row[0].c[1]": {
+      "h": "5c693c8c0f11",
+      "t": "Brave 문서에는 Chrome 북마크를 가져올 수 있다고 안내되어 있습니다. 직접 가져오기를 테스트하지는 않았습니다."
+    },
+    "rev:brave:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "문서에 안내됨, 테스트하지 않음"
+    },
+    "rev:brave:compat.table.row[1].c[1]": {
+      "h": "360acbc2d208",
+      "t": "Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다. uBlock Origin 자체 사본도 제공합니다."
+    },
+    "rev:brave:compat.table.row[2].c[0]": {
+      "h": "ff52fa105c22",
+      "t": "Chrome에서 내보내기"
+    },
+    "rev:brave:compat.table.row[2].c[1]": {
+      "h": "4794c96a9eac",
+      "t": "Google 안내에서 Chrome 비밀번호를 내보내는 방법을 설명합니다. 파일을 열면 누구나 비밀번호를 읽을 수 있으니 작업을 마친 뒤 삭제하세요."
+    },
+    "rev:brave:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "지원되지 않음"
+    },
+    "rev:brave:compat.table.row[3].c[1]": {
+      "h": "9713d7b8a4ad",
+      "t": "Brave는 Google 대신 자체 비공개 동기화 코드를 사용합니다. 탭과 비밀번호를 공유하려면 휴대폰에도 Brave를 설치하세요."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
+      "h": "e0ad109b6952",
+      "t": "Chrome의 모든 항목을 가져올 수 있나요?"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
+      "h": "f62a7c101105",
+      "t": "모든 항목을 가져올 수 있는 것은 아닙니다. Brave 문서에는 북마크를 가져오고 Chrome 웹 스토어에서 확장 프로그램을 설치하는 방법이 안내되어 있습니다. \n\n**Google 계정으로 두 브라우저를 동기화할 수는 없습니다.** 휴대폰과 탭 및 비밀번호를 공유하려면 휴대폰에도 Brave를 설치하고 비공개 동기화 코드로 기기를 연결하세요."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
+      "h": "68785a721717",
+      "t": "사용해 보는 동안 Chrome을 계속 사용할 수 있습니다. 매일 이용하는 사이트 몇 곳부터 확인하고 로그인할 수 있는지, 비밀번호 관리자가 작동하는지 살펴보세요."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
+      "h": "f7aab2348dd4",
+      "t": "설정 없이 광고를 차단할 수 있나요?"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
+      "h": "24ab24cb1846",
+      "t": "**추가로 설치할 것은 없습니다.** Shields는 기본적으로 서드파티 광고와 추적기를 차단합니다. 주소 표시줄의 사자 아이콘을 클릭하면 현재 페이지에서 차단한 항목을 확인할 수 있습니다. \n\nBrave 시작 페이지에는 광고가 표시될 수 있습니다."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
+      "h": "24924880501c",
+      "t": "로컬 Larkhollow Journal 페이지 위에 Shields 패널이 열린 Brave 화면입니다. Shields가 켜져 있고 추적기, 광고 등을 차단한 수가 0으로 표시됩니다"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
+      "h": "106bd5433860",
+      "t": "Shields 켜짐"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
+      "h": "46833aaba8a3",
+      "t": "로컬 Larkhollow Journal 페이지 위에 Shields 고급 옵션이 열린 Brave 화면입니다. 추적기와 광고, HTTPS 업그레이드, 스크립트, 지문 수집, 서드파티 쿠키 제어 항목이 표시됩니다"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
+      "h": "9443ff69463e",
+      "t": "고급 옵션"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
+      "h": "88d8b3b41d9a",
+      "t": "페이지가 제대로 작동하지 않으면 해당 사이트에서 Shields를 끄고 다시 시도하세요. 고급 옵션에서는 스크립트나 서드파티 쿠키처럼 한 번에 한 항목씩 설정을 바꿀 수 있습니다. \n\n더 세밀하게 제어하고 싶다면 Chrome에서 더 이상 실행되지 않는 uBlock Origin의 Brave 자체 사본도 사용할 수 있습니다."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
+      "h": "4fd522c2f398",
+      "t": "Brave 사용자 한 명은 웹을 둘러볼 때 방해가 더 많아졌다고 했습니다. 다음과 같이 썼습니다. "
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
+      "h": "7e6d88d73c57",
+      "t": "“예전에는 보이지 않던 캡차와 Cloudflare 보호 페이지가 이제 많은 웹사이트에서 자주 나타나기 시작했습니다.”"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.heading": {
+      "h": "6715b3dc8346",
+      "t": "암호화폐 기능을 꼭 사용해야 하나요?"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
+      "h": "f4b6861fbb1d",
+      "t": "아니요. Brave는 지갑과 리워드 프로그램을 사용자가 직접 켜기 전까지 비활성 상태로 유지한다고 안내합니다."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
+      "h": "cb34d10fc239",
+      "t": "한 사용자는 원치 않는 추가 기능을 끄는 데 걸린 시간이 "
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[1]": {
+      "h": "394f2c2d4b54",
+      "t": "“약 20초”"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "라고 말합니다."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[2].t[0]": {
+      "h": "45fe48114449",
+      "t": "**브라우저 자체에는 광고가 계속 표시될 수 있습니다.** 한 사용자는 시작 페이지 광고 때문에 Brave를 떠났습니다."
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.heading": {
+      "h": "a54e54b30dc7",
+      "t": "탭을 화면 옆에 놓을 수 있나요?"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[0].t[0]": {
+      "h": "4ab7198c895a",
+      "t": "**위쪽 탭을 완전히 포기하지 않고 사이드바를 써 볼 수 있습니다.** Brave에서는 다시 전환할 수 있습니다. Chrome도 두 레이아웃을 모두 지원하므로 세로 탭만으로 브라우저를 바꿀 이유는 부족합니다."
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[1].img[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "왼쪽 사이드바에 탭 5개가 있는 Brave. 호수가, 산봉우리가, 해안 등대가 담긴 사진과 가상의 잡지 Larkhollow Journal이 표시되어 있습니다"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[0]": {
+      "h": "f22fb44b5cc8",
+      "t": "프로젝트마다 별도의 탭 모음을 원한다면 "
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[1]": {
+      "h": "f4eb42636513",
+      "t": "Zen 리뷰"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "를 확인해 보세요."
+    },
+    "rev:brave:qa[0][0]": {
+      "h": "c79ac0535f03",
+      "t": "Brave는 Google을 통해 동기화되나요?"
+    },
+    "rev:brave:qa[0][1]": {
+      "h": "cfd7c3f61cde",
+      "t": "아니요. Brave는 북마크, 비밀번호, 열린 탭을 자체 동기화 기능으로 동기화합니다. Google 계정 대신 비공개 코드로 기기를 연결합니다."
+    },
+    "rev:brave:qa[0][2]": {
+      "h": "be1c23558fab",
+      "t": "Brave Sync 작동 방식"
+    },
+    "rev:brave:qa[1][0]": {
+      "h": "231bac2adf15",
+      "t": "Chrome에 저장한 비밀번호를 어떻게 옮기나요?"
+    },
+    "rev:brave:qa[1][1]": {
+      "h": "06bf2ae5f64a",
+      "t": "Chrome의 비밀번호 관리자에서 저장된 비밀번호를 일반 텍스트 파일로 내보내고 Brave로 가져오세요. 파일을 열면 누구나 모든 비밀번호를 읽을 수 있으므로 가져온 직후 파일을 삭제하세요."
+    },
+    "rev:brave:qa[1][2]": {
+      "h": "a732a82b4c33",
+      "t": "Google의 비밀번호 내보내기 안내"
+    },
+    "rev:brave:qa[2][0]": {
+      "h": "a42981acb529",
+      "t": "Brave는 어떤 광고를 차단하나요?"
+    },
+    "rev:brave:qa[2][1]": {
+      "h": "2e78c8c32aab",
+      "t": "Shields는 기본적으로 타사 광고와 추적기를 차단합니다. 모든 광고가 사라지는 것은 아닙니다. 한 사용자는 시작 페이지 광고 때문에 Brave를 떠났습니다."
+    },
+    "rev:brave:qa[2][2]": {
+      "h": "a9fd1524e655",
+      "t": "Brave Shields 작동 방식"
+    },
+    "rev:brave:qa[3][0]": {
+      "h": "10ec572c9bbc",
+      "t": "Chrome 확장 프로그램을 사용할 수 있나요?"
+    },
+    "rev:brave:qa[3][1]": {
+      "h": "04c2f6bb8118",
+      "t": "**Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다.** 개별 확장 프로그램은 테스트하지 않았습니다. 업무에 사용하는 확장 프로그램, 특히 비밀번호 관리자를 확인해 보세요."
+    },
+    "rev:brave:qa[3][2]": {
+      "h": "148dd6e284c7",
+      "t": "Brave와 Chrome 비교"
+    },
+    "rev:brave:qa[4][0]": {
+      "h": "dd6cda23fa25",
+      "t": "Netflix를 사용할 수 있나요?"
+    },
+    "rev:brave:qa[4][1]": {
+      "h": "f13d4ea3627c",
+      "t": "보호된 동영상 재생에 필요한 추가 기능인 Widevine을 설치하라는 안내가 Brave에 표시됩니다. Netflix 계정으로 재생은 테스트하지 않았습니다."
+    },
+    "rev:brave:qa[4][2]": {
+      "h": "49309385a3e5",
+      "t": "Brave의 Widevine 설치 안내"
+    },
+    "rev:brave:rep:fb[0].love": {
+      "h": "9e6e50514c6f",
+      "t": "**신경 쓸 일이 얼마나 적은지.**"
+    },
+    "rev:brave:rep:fb[0].miss": {
+      "h": "b948cf04d165",
+      "t": "**광고와 방해 요소가 줄어듭니다.** 한 사용자는 시작 화면 광고 때문에 떠났습니다. 다른 사용자는 본인 인증 확인이 더 자주 표시된다고 했습니다."
+    },
+    "rev:brave:rep:fb[0].q[0].text": {
+      "h": "897ae0565cdf",
+      "t": "Brave를 쓴 뒤로 광고를 하나도 못 봤어요. 기능이 내장되어 있어서 신경 쓸 필요도 없어요."
+    },
+    "rev:brave:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:brave:rep:fb[0].q[1].text": {
+      "h": "899461998427",
+      "t": "예전에는 캡차와 Cloudflare 보호 화면이 뜨지 않던 많은 웹사이트에서 이제 이런 화면이 자주 나타나기 시작했어요."
+    },
+    "rev:brave:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:brave:rep:fb[0].q[2].text": {
+      "h": "ddc98a9e3d26",
+      "t": "시작 화면에 광고를 밀어 넣기 시작한 뒤로"
+    },
+    "rev:brave:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:brave:rep:fb[1].love": {
+      "h": "0cb195343ca9",
+      "t": "**웹사이트가 잘 작동하는 점을 좋아합니다.** 한 사용자는 비밀번호 동기화 때문에 계속 사용합니다."
+    },
+    "rev:brave:rep:fb[1].miss": {
+      "h": "af47186501af",
+      "t": "**광고 차단 기능과 컴퓨터에 부담을 덜 주는 점 때문입니다.**"
+    },
+    "rev:brave:rep:fb[1].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "요즘은 Google 계정으로 비밀번호를 계속 동기화할 수 있어서 사용하고 있어요"
+    },
+    "rev:brave:rep:fb[1].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "rev:brave:rep:fb[1].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "Mac이 많이 뜨거워졌어요"
+    },
+    "rev:brave:rep:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:brave:rep:fb[1].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "ublock origin을 계속 쓰려고 chrome에서 edge로 옮겼어요"
+    },
+    "rev:brave:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:brave:note:chrome-web-store-extensions": {
+      "h": "544ec56dffdd",
+      "t": "Brave에서는 Chrome 웹 스토어의 확장 프로그램을 설치할 수 있습니다."
+    },
+    "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
+      "h": "d36aeeda95f6",
+      "t": "Brave는 비공개 코드로 기기를 연결합니다."
+    },
+    "rev:brave:note:ads-blocked-from-the-start": {
+      "h": "200e22f4ef7d",
+      "t": "Chrome은 매우 방해가 심한 광고만 차단합니다. Brave는 타사 광고를 차단합니다."
+    },
+    "rev:brave:note:the-original-ublock-origin": {
+      "h": "2d07649b41e2",
+      "t": "Brave는 자체 사본의 확장 프로그램을 제공합니다."
+    },
+    "rev:brave:note:built-in-ai-assistant": {
+      "h": "423e0a91bd33",
+      "t": "Chrome에는 Gemini가 있습니다. Brave에는 Leo가 있습니다."
+    },
+    "rev:brave:note:netflix-and-other-protected-video": {
+      "h": "7e1040821a9f",
+      "t": "Netflix 같은 보호된 동영상을 재생하려면 Widevine 설치를 안내합니다(문서로 확인했으며 Netflix 계정으로는 테스트하지 않았습니다)."
+    },
+    "rev:brave:note:sync-between-computers": {
+      "h": "65b6ed1294a4",
+      "t": "Chrome은 Google 계정을 사용합니다. Brave는 비공개 동기화 코드를 사용합니다."
+    },
+    "rev:brave:note:vertical-tabs": {
+      "h": "780e98056b77",
+      "t": "두 브라우저 모두 탭 사이드바를 제공합니다."
+    },
+    "rev:brave:note:two-pages-side-by-side": {
+      "h": "4c87ebba7fe6",
+      "t": "두 브라우저 모두 분할 보기를 지원합니다."
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome은 컴퓨터와 휴대전화에서 무료입니다. 일부 Gemini 기능을 사용하려면 유료 Google AI 요금제가 필요합니다. 2026년 12월 확인."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome의 최고의 대안"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "위쪽에 탭 5개가 있는 Google Chrome. 그중 3개는 파란색 Winter trip 탭 그룹에 있습니다. 해안 등대 사진이 담긴 가상의 Larkhollow Journal 기사가 표시되어 있습니다"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen은 썸네일 페이지를 Chrome과 Brave보다 3배 넘게 빠르게 그렸습니다. 긴 설명서와 큰 표 작업도 가장 먼저 마쳤습니다. 등급은 서로 달랐지만 Chrome과 Brave의 결과는 세 작업 모두 비슷했습니다."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "작업 3개, 각각 3회씩, 대여한 Mac mini 한 대에서 진행했습니다."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1accdc762480",
+      "t": "2026년 12월 23일 · 이 테스트는 자체 기기가 아닌 대여한 Mac, 즉 M4, 16 GB, macOS 26.6.2가 설치된 Mac mini에서 진행했습니다. Chrome 159.0.8154.113, Brave 1.101.68, Zen 1.27.1b에서 Mac에 저장된 자체 테스트 페이지를 로그인하지 않은 새 프로필로 열었습니다. 각 브라우저에서 일반 탭 하나를 사용했습니다. Zen 창은 나머지 두 브라우저보다 작았지만, 측정한 영역은 세 브라우저에서 같은 크기로 모두 보였습니다. 각 작업 직전과 직후에 측정한 창 영역을 가리는 것이 없는지 확인했습니다. Zen은 Mac에 저장된 페이지를 열 때 개발자 모드를 자동으로 켭니다. 테스트 페이지에서는 이 기능을 껐습니다. 테스트 중 macOS 알림이 화면에 표시되었을 가능성이 있습니다. 알림은 세 브라우저 창 바깥에 있었습니다. 소프트웨어 업데이터가 실행 중이어서 한 회차를 다시 진행했습니다. 세 브라우저 모두에서 업데이터 실행 여부를 같은 방식으로 확인했습니다. Chrome과 Brave에서는 업데이터 자체 로그가 바뀌었는지도 확인했습니다. Zen에서는 이 두 번째 확인을 하지 못했습니다. 브라우저 테스트를 두 번 진행했습니다. 첫 번째 실행에서는 Zen이 작은 창으로 페이지를 열고 팁이 페이지 일부를 가렸기 때문에 두 번째 실행 결과만 사용했습니다."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "측정 시간에는 브라우저 시작, 웹사이트 로딩, 탭 전환이 포함되지 않습니다. 한 회차에서는 소프트웨어 업데이터가 실행 중이어서 Chrome 이후 테스트를 중단했습니다. 해당 회차의 시간은 집계하지 않고 전체 회차를 다시 진행했습니다."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "브라우저별 테스트 시간 모두 보기"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "설명서 열기"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "검색 및 정렬"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "썸네일 그리기"
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "빠르고 배터리를 많이 소모하지 않아요. Brave를 사용한 뒤로 광고를 한 번도 보지 못했어요."
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "제가 아는 한, UBlock Origin에 중요한 Manifest V2를 계속 지원하는 Chromium 기반 브라우저는 Brave뿐이에요."
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:brave[2].text": {
+      "h": "899461998427",
+      "t": "예전에는 캡차나 Cloudflare 보호 화면이 뜨지 않던 여러 웹사이트에서 이제 이런 화면이 자주 나타나기 시작했어요."
+    },
+    "hl:brave[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "Brave가 스플래시 화면에 광고를 넣기 시작한 뒤 사용을 중단했어요."
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "gr:reviews/brave:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "이 브라우저들 사이에서 북마크, 비밀번호, 확장 프로그램, 설정이 얼마나 잘 옮겨지는지는 테스트하지 않았어요."
+    },
+    "gr:reviews/brave:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "이 브라우저들 사이에서 북마크, 비밀번호, 확장 프로그램, 설정이 얼마나 잘 옮겨지는지는 테스트하지 않았어요."
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

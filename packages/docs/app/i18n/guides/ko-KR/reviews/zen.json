@@ -1,0 +1,596 @@
+{
+  "units": {
+    "rev:zen:title": {
+      "h": "0cc7fab56329",
+      "t": "Zen 리뷰 2027: 새로운 Arc일까요?"
+    },
+    "rev:zen:desc": {
+      "h": "9491b69dd003",
+      "t": "Zen은 Arc처럼 스페이스에 탭을 모아 정리합니다. Zen에 따르면 가져오기 기능은 고정되지 않은 탭을 건너뛰며, 리뷰한 Mac 및 Windows 버전에서는 보호된 동영상을 재생할 수 없습니다."
+    },
+    "rev:zen:edition": {
+      "h": "a144b89d4754",
+      "t": "2026년 12월 · Mac용 Zen 1.27.1b · 문서와 속도 테스트를 바탕으로 작성"
+    },
+    "rev:zen:intro": {
+      "h": "322ce3f27e3a",
+      "t": "Zen은 Arc를 쓰던 분들에게 익숙한 사이드바를 제공하지만, 모든 탭을 옮기려면 한 단계 더 거쳐야 합니다."
+    },
+    "rev:zen:v.intro": {
+      "h": "095d3c1c5dc4",
+      "t": "**Arc의 스페이스를 중심으로 하루를 정리해 왔다면 Zen이 잘 맞습니다.** 릴리스 노트와 코드에는 폴더와 고정된 탭을 가져오는 방법이 나와 있습니다. 가져오기를 직접 시도해 보지는 못했습니다. \n\n고정되지 않은 링크는 따로 저장하고, Chrome 확장 프로그램의 Firefox 버전을 찾아보세요."
+    },
+    "rev:zen:v.good[0]": {
+      "h": "e99f996d961e",
+      "t": "**프로젝트마다 스페이스를 만들 수 있습니다.** Zen에 따르면 각 프로젝트의 탭, 고정된 항목, 폴더를 한곳에 모아둘 수 있습니다. 각 스페이스에 별도의 컨테이너를 지정하면 업무용과 개인용 로그인을 분리할 수 있습니다."
+    },
+    "rev:zen:v.good[1]": {
+      "h": "7d7d08bb5145",
+      "t": "**읽던 페이지를 유지하면서 링크를 미리 볼 수 있습니다.** Glance를 사용하면 읽고 있는 페이지 위에 링크가 패널로 열립니다. 일반 탭에서는 Shift를 누른 채 클릭하세요. \n\n고정된 탭에서는 단축키 없이도 다른 사이트 링크가 이렇게 열립니다."
+    },
+    "rev:zen:v.good[2]": {
+      "h": "454696fa27ad",
+      "t": "**한 창에서 페이지를 비교할 수 있습니다.** Zen의 분할 보기에서는 페이지를 최대 네 개까지 볼 수 있습니다. 초안 두 개를 나란히 읽으려면 두 개부터 시작하세요."
+    },
+    "rev:zen:v.good[3]": {
+      "h": "4f2f14f5dd87",
+      "t": "**광고 차단기를 설치하고 시작할 수 있습니다.** Zen은 설정 중에 uBlock Origin 전체 버전을 설치할지 묻습니다. 사용 가능한 경우 미리 선택되어 있으며, 원하지 않으면 선택을 해제할 수 있습니다."
+    },
+    "rev:zen:v.bad[0]": {
+      "h": "8edfd7784a2f",
+      "t": "**스트리밍에는 다른 브라우저가 필요할 수 있습니다.** Zen에 따르면 리뷰한 Mac 및 Windows 버전에서는 Netflix, Disney+, Prime Video, Spotify 웹 플레이어가 작동하지 않습니다."
+    },
+    "rev:zen:v.bad[1]": {
+      "h": "5be408a9d911",
+      "t": "**Chrome 확장 프로그램은 작동하지 않습니다.** 옮기기 전에 필요한 확장 프로그램마다 Firefox 버전이 있는지 찾아보세요. 대부분은 있지만 모두 있는 것은 아닙니다."
+    },
+    "rev:zen:v.bad[2]": {
+      "h": "aa85458d472d",
+      "t": "**Zen 휴대폰 앱은 없습니다.** Zen에 따르면 휴대폰의 Firefox에서 Mozilla 계정으로 Zen과 북마크, 비밀번호, 방문 기록을 공유할 수 있습니다."
+    },
+    "rev:zen:v.bad[3]": {
+      "h": "ae37695c299f",
+      "t": "**메모리 사용량과 사이트 오류 때문에 불편을 겪는 분들도 있습니다.** 한 사용자는 메모리를 많이 사용한다고 전했습니다. 또 다른 사용자는 대화형 사이트가 제대로 표시되지 않아 Arc로 돌아갔습니다. \n\n계속 사용하기 전에 평소처럼 탭을 열어 Zen을 써 보세요."
+    },
+    "rev:zen:choice": {
+      "h": "dcfd15cb73ba",
+      "t": "Arc처럼 사용할 수 있는 무료 오픈 소스 브라우저"
+    },
+    "rev:zen:reason": {
+      "h": "2f998d568422",
+      "t": "Zen에서는 프로젝트마다 별도의 스페이스에 탭을 모으고 업무용과 개인용 로그인을 분리할 수 있습니다."
+    },
+    "rev:zen:slides[0].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "왼쪽 사이드바에 탭이 표시된 Zen의 가상 Harbor Home 페이지입니다. 페이지가 아래로 스크롤되며 번호가 매겨진 메모를 보여준 뒤 잠시 멈추고 맨 위로 돌아옵니다."
+    },
+    "rev:zen:slides[0].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "왼쪽 사이드바에 탭이 표시된 Zen의 가상 Harbor Home 페이지입니다. 페이지가 아래로 스크롤되며 번호가 매겨진 메모를 보여준 뒤 잠시 멈추고 맨 위로 돌아옵니다."
+    },
+    "rev:zen:headline": {
+      "h": "b346db9df19a",
+      "t": "Arc에서처럼 탭을 정리할 수 있나요?"
+    },
+    "rev:zen:body": {
+      "h": "8b0a86f97dbd",
+      "t": "**프로젝트마다 스페이스를 만들 수 있습니다.** Zen은 탭을 옆으로 표시하고, 고정한 페이지는 폴더에 넣어 정리합니다. 다른 창을 열지 않고도 업무 프로젝트와 주말 계획을 분리할 수 있습니다."
+    },
+    "rev:zen:result": {
+      "h": "523f6968f279",
+      "t": "Zen의 릴리스 노트에 따르면 가져오기를 통해 고정된 탭을 옮길 수 있습니다. 나머지는 Arc의 로그아웃 화면에서 링크 목록을 저장하세요."
+    },
+    "rev:zen:snag": {
+      "h": "2a52955c2dfe",
+      "t": "위쪽에 탭 줄이 없으며 다시 표시하는 설정도 없습니다."
+    },
+    "rev:zen:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:zen:tradeoff": {
+      "h": "fb6ffdb132fb",
+      "t": "Zen은 스페이스, 폴더, 분할 보기, 링크 미리 보기를 제공합니다. Chrome 확장 프로그램 대신 Firefox 부가 기능을 사용해야 하며, Zen에 따르면 리뷰한 Mac 및 Windows 버전에서는 보호된 동영상을 재생할 수 없습니다."
+    },
+    "rev:zen:takeaway": {
+      "h": "5f77d0aea5ba",
+      "t": "**Arc 사이드바를 다시 쓰고 싶다면 Zen을 사용해 보세요.** 프로젝트 하나로 시작해 필요한 사이트와 로그인이 작동하는지 확인하세요. Mac 또는 Windows에서 보호된 동영상을 보거나 Firefox에 해당 버전이 없는 Chrome 확장 프로그램이 필요하다면 다른 브라우저도 함께 사용하세요.  \n\n휴대폰과 컴퓨터에서 같은 브라우저를 쓰고 싶다면 Brave를 사용해 보세요."
+    },
+    "rev:zen:feedback": {
+      "h": "a34696b769fd",
+      "t": "Zen의 기능 등급은 Arc와 비교한 결과입니다. Chrome 가이드는 다른 기준표를 사용합니다."
+    },
+    "rev:zen:perf": {
+      "h": "0392e07bbe1e",
+      "t": "Zen은 썸네일 페이지를 Chrome과 Brave보다 세 배 넘게 빠르게 그렸습니다. 긴 매뉴얼과 큰 표도 가장 먼저 표시했습니다. 등급은 서로 달랐지만 Chrome과 Brave의 세 가지 테스트 결과는 비슷했습니다."
+    },
+    "rev:zen:method[0][0]": {
+      "h": "da6c92f1be96",
+      "t": "The Browser Company에 따르면 Arc는 2026년 12월 22일 Mac 및 Windows에서 작동을 중단했습니다. "
+    },
+    "rev:zen:method[0][1]": {
+      "h": "da64c2dcf342",
+      "t": "The Browser Company"
+    },
+    "rev:zen:method[0][2]": {
+      "h": "dda8cfb59c02",
+      "t": ". Zen의 "
+    },
+    "rev:zen:method[0][3]": {
+      "h": "5a1ccd682e33",
+      "t": "가져오기 코드"
+    },
+    "rev:zen:method[0][4]": {
+      "h": "5c41fcb2ac3e",
+      "t": "에서 건너뛰는 탭을 확인할 수 있습니다."
+    },
+    "rev:zen:method[1][0]": {
+      "h": "050098af3fbb",
+      "t": "2026년 12월 업데이트. 이 리뷰는 Mac용 Zen 1.27.1b를 다룹니다. \n\n로그인과 스트리밍에 관한 내용은 Zen 문서와 릴리스 노트를 참고했습니다. Arc에서 가져오는 항목과 설정 중 uBlock Origin을 제안하는 방식을 확인하기 위해 코드를 살펴봤습니다."
+    },
+    "rev:zen:compat.heading": {
+      "h": "f59913f62bbb",
+      "t": "Arc 또는 Chrome에서 항목 가져오기"
+    },
+    "rev:zen:compat.body": {
+      "h": "5971299b1593",
+      "t": "**Zen에서 스페이스와 로그인을 확인할 때까지 Arc를 설치된 상태로 두세요.**"
+    },
+    "rev:zen:compat.evidence": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 릴리스 노트"
+    },
+    "rev:zen:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져오는 항목"
+    },
+    "rev:zen:compat.table.takeaway": {
+      "h": "a394949b7dcb",
+      "t": "Zen 가져오기 기능은 고정된 탭을 옮기므로, 고정되지 않은 링크는 따로 저장하세요."
+    },
+    "rev:zen:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:zen:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 내용"
+    },
+    "rev:zen:compat.table.row[0].c[0]": {
+      "h": "6b2779a9c75a",
+      "t": "문서로 확인했으며 직접 시도하지 않음"
+    },
+    "rev:zen:compat.table.row[0].c[1]": {
+      "h": "8f53189f306e",
+      "t": "Zen의 릴리스 노트와 코드에 가져오기 방법이 나와 있습니다. 둘 이상의 프로필을 사용했다면 “All profiles”를 선택하세요. \n\n가져오기를 직접 시도해 보지는 못했습니다."
+    },
+    "rev:zen:compat.table.row[1].c[0]": {
+      "h": "015492db8f77",
+      "t": "가져오기에서 제외됨"
+    },
+    "rev:zen:compat.table.row[1].c[1]": {
+      "h": "679e3f0a382c",
+      "t": "Arc의 로그아웃 화면에서 링크 목록도 저장하고, 필요한 사이트에 로그인할 수 있는지 확인하세요."
+    },
+    "rev:zen:compat.table.row[2].c[0]": {
+      "h": "6b2779a9c75a",
+      "t": "문서로 확인했으며 직접 시도하지 않음"
+    },
+    "rev:zen:compat.table.row[2].c[1]": {
+      "h": "26b8889c4913",
+      "t": "Zen에 따르면 Chrome에서 북마크와 방문 기록을 가져올 수 있습니다. Chrome 확장 프로그램은 옮겨지지 않으므로 Firefox 버전을 찾아보세요."
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
+      "h": "7088b6df6c07",
+      "t": "업무와 개인용을 분리할 수 있나요?"
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
+      "h": "4376f34a5c8f",
+      "t": "**한 창에서 같은 사이트에 두 번 로그인할 수 있습니다.** 업무용 스페이스와 개인용 스페이스에 별도의 컨테이너를 지정하세요. 그러면 한 스페이스에서는 업무 메일함을 열고 다른 스페이스에서는 개인 메일함을 열 수 있습니다."
+    },
+    "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
+      "h": "d868314d0e16",
+      "t": "Zen에 따르면 컨테이너끼리 방문 기록과 확장 프로그램은 공유합니다. 업무를 완전히 분리해야 한다면 업무용으로 다른 브라우저를 사용하세요."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.heading": {
+      "h": "dab2f3a86138",
+      "t": "페이지 두 개를 동시에 볼 수 있나요?"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[0].t[0]": {
+      "h": "a6ae96faf3a3",
+      "t": "**분할 보기는 페이지 두 개를 비교할 때 가장 유용합니다.** 초안 두 개를 나란히 배치하면 두 페이지의 탭이 사이드바에서 한 줄을 공유합니다."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen에서 지구 전체 사진이 있는 페이지와 달 위의 지구 사진이 있는 페이지를 나란히 표시한 모습입니다. 왼쪽 사이드바에 탭이 보입니다."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].detail": {
+      "h": "7f9fdf55349f",
+      "t": "1.27b"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
+      "h": "62a6dc6a8656",
+      "t": "Zen 가이드에 따르면 한 창에서 페이지를 최대 네 개까지 볼 수 있습니다. 노트북에서는 각 페이지를 표시할 공간이 부족할 수 있습니다."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo 17 승무원"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
+      "h": "8a02cbb790af",
+      "t": " · 출처: "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
+      "h": "619c53b816ea",
+      "t": "Zen 분할 보기 가이드"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zen:story:links-in-the-right-space.heading": {
+      "h": "73d308c17a03",
+      "t": "링크를 원하는 스페이스에서 열 수 있나요?"
+    },
+    "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
+      "h": "5973355a69fa",
+      "t": "**Zen의 릴리스 노트에는 작업 탭과 작업 링크를 함께 관리하는 방법이 나와 있어요.** Arc의 Air Traffic Control을 사용해 봤다면 거의 같은 방식이에요."
+    },
+    "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
+      "h": "e69f20ec70fe",
+      "t": "Zen의 라우팅 패널. 선택한 주소가 포함된 링크를 Studio라는 스페이스에서 열어요"
+    },
+    "rev:zen:story:links-in-the-right-space.b[1].img[0].detail": {
+      "h": "1a57ab5c6428",
+      "t": "1.28b"
+    },
+    "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
+      "h": "f6837d6d75c8",
+      "t": "웹 주소의 일부와 일치하는 링크를 열 스페이스를 선택해요. 예시에는 Zen 1.28b가 표시되어 있어요. \n\n1.27.1b에서는 확인하지 않았어요."
+    },
+    "rev:zen:story:links-in-the-right-space.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "rev:zen:story:links-in-the-right-space.credit[1]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen의 릴리스 노트"
+    },
+    "rev:zen:story:links-in-the-right-space.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.heading": {
+      "h": "6997159c5a9e",
+      "t": "페이지를 떠나지 않고 링크를 미리 볼 수 있나요?"
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[0].t[0]": {
+      "h": "9fbc14b39324",
+      "t": "**Glance를 사용하면 현재 위치를 잃지 않고 참고 자료를 확인할 수 있어요.** 링크가 글 위에 패널로 열려요. 패널을 닫으면 보던 곳으로 돌아와요."
+    },
+    "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[1].t[0]": {
+      "h": "5e7b229c7a4b",
+      "t": "일반 탭에서는 Shift를 누른 채 클릭해야 해요. 고정 탭에서는 다른 사이트로 연결되는 링크가 자동으로 이렇게 열려요."
+    },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "Netflix를 재생할 수 있나요?"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "864f47160d2a",
+      "t": "**Mac이나 Windows에서 Netflix를 보려면 브라우저를 하나 더 사용하세요.** Zen의 FAQ에 따르면 검토한 릴리스에서는 Netflix나 Prime Video의 보호된 동영상을 재생할 수 없어요. 릴리스 노트에는 미리 보기 버전에서 이 문제를 해결했다고 나와 있어요. \n\n직접 확인해 보지는 않았어요."
+    },
+    "rev:zen:qa[0][0]": {
+      "h": "795aa8d4bf97",
+      "t": "Arc에서 고정하지 않은 탭을 복구하려면 어떻게 하나요?"
+    },
+    "rev:zen:qa[0][1]": {
+      "h": "b76ce62d3922",
+      "t": "Arc를 열고 로그아웃 화면에서 링크 목록을 내보내세요. 새 스페이스를 확인하는 동안 이 목록을 보관해 두세요. \n\n비밀번호는 목록에 포함되지 않으니 필요한 사이트에 로그인할 수 있는지도 확인하세요."
+    },
+    "rev:zen:qa[0][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company의 안내"
+    },
+    "rev:zen:qa[1][0]": {
+      "h": "b4d5e6fff026",
+      "t": "Chrome에서 옮겨 오시나요?"
+    },
+    "rev:zen:qa[1][1]": {
+      "h": "855969095668",
+      "t": "Zen의 릴리스 노트에 따르면 Chrome 북마크와 방문 기록을 가져올 수 있어요. Google 동기화로 열린 탭을 관리한다면 전환하기 전에 휴대전화와 탭을 공유할 방법을 확인하세요."
+    },
+    "rev:zen:qa[1][2]": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome 대안 추천"
+    },
+    "rev:zen:qa[2][0]": {
+      "h": "21257b8d52fd",
+      "t": "Zen에도 Firefox 보안 업데이트가 적용되나요?"
+    },
+    "rev:zen:qa[2][1]": {
+      "h": "a36c4fbb25da",
+      "t": "네. Zen의 릴리스 노트에는 Firefox에서 가져온 보안 수정 사항이 나와 있어요. 이 수정 사항을 받으려면 Zen을 최신 상태로 유지하세요."
+    },
+    "rev:zen:qa[2][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen의 릴리스 노트"
+    },
+    "rev:zen:qa[3][0]": {
+      "h": "6dae736d8951",
+      "t": "Chrome 확장 프로그램을 사용할 수 있나요?"
+    },
+    "rev:zen:qa[3][1]": {
+      "h": "31e07df02e0c",
+      "t": "아니요. Zen은 Firefox 부가 기능을 사용해요. 전환하기 전에 비밀번호 관리자와 업무에 필요한 확장 프로그램이 있는지 확인하세요."
+    },
+    "rev:zen:qa[3][2]": {
+      "h": "f93ac185fd14",
+      "t": "Zen의 FAQ"
+    },
+    "rev:zen:qa[4][0]": {
+      "h": "a2715db94775",
+      "t": "동기화되나요?"
+    },
+    "rev:zen:qa[4][1]": {
+      "h": "d89d4aa21b31",
+      "t": "Zen의 FAQ에 따르면 Mozilla 계정을 사용해 휴대전화의 Firefox와 북마크, 비밀번호, 방문 기록을 공유할 수 있어요. Zen의 릴리스 노트에는 컴퓨터 간에 스페이스와 폴더를 동기화하는 옵션도 나와 있어요."
+    },
+    "rev:zen:qa[4][2]": {
+      "h": "f93ac185fd14",
+      "t": "Zen의 FAQ"
+    },
+    "rev:zen:rep:fb[0].love": {
+      "h": "166f29574c6a",
+      "t": "**하루를 정리하는 방식.**"
+    },
+    "rev:zen:rep:fb[0].miss": {
+      "h": "e8604d542931",
+      "t": "**속도와 넉넉한 메모리.** 한 사용자는 Zen이 가끔 메모리를 전부 차지한다고 해요. 또 다른 사용자는 너무 느려서 예전 브라우저로 돌아갔어요."
+    },
+    "rev:zen:rep:fb[0].q[0].text": {
+      "h": "f215e80968e7",
+      "t": "내게 필요한 기능은 거의 다 갖춰져 있었고, 그 뒤로는 다시 돌아보지 않았어요."
+    },
+    "rev:zen:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[0].q[1].text": {
+      "h": "29bea4c8bc1c",
+      "t": "지금까지 써 본 브라우저 중 단연 가장 마음에 들어요"
+    },
+    "rev:zen:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[0].q[2].text": {
+      "h": "9dec1045ba05",
+      "t": "Zen이 정말 마음에 들었으면 하는데 가끔 RAM을 전부 차지해요."
+    },
+    "rev:zen:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[1].love": {
+      "h": "bd22666ddc63",
+      "t": "**탭을 바라보는 방식.**"
+    },
+    "rev:zen:rep:fb[1].miss": {
+      "h": "381f383c96dc",
+      "t": "**한 사용자는 긴 프로젝트를 진행하는 동안 탭이 사라지는 점을 싫어해요.**"
+    },
+    "rev:zen:rep:fb[1].q[0].text": {
+      "h": "99b2dfb87a4a",
+      "t": "처음 알게 됐을 때 정말 새로운 경험이었어요."
+    },
+    "rev:zen:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:zen:rep:fb[1].q[1].text": {
+      "h": "e323376c7b4e",
+      "t": "탭 관리 기능이 정말 많이 그리웠어요"
+    },
+    "rev:zen:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:zen:rep:fb[1].q[2].text": {
+      "h": "1017d716fb9c",
+      "t": "오래 진행 중인 프로젝트가 너무 많아요"
+    },
+    "rev:zen:rep:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:zen:note:your-arc-spaces-imported": {
+      "h": "1f61529c8f11",
+      "t": "Zen에는 가져오기 방법이 안내되어 있어요. 여기에는 Arc가 설치되어 있지 않아 직접 확인하지 못했어요."
+    },
+    "rev:zen:note:a-space-for-each-project": {
+      "h": "58ad0f324c31",
+      "t": "Zen 스페이스마다 탭, 고정 탭, 폴더를 따로 관리해요."
+    },
+    "rev:zen:note:different-sign-ins-side-by-side": {
+      "h": "f0100b4f7e57",
+      "t": "Zen 스페이스마다 다른 컨테이너를 선택하세요."
+    },
+    "rev:zen:note:folders-for-tabs": {
+      "h": "13bcf3effb95",
+      "t": "Zen은 사이드바에 폴더를 보관해요."
+    },
+    "rev:zen:note:old-tabs-cleared-away": {
+      "h": "aaac4dfabb6d",
+      "t": "Zen에서 이 기능을 사용하려면 Archive idle tabs 모드가 필요해요."
+    },
+    "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
+      "h": "df0584cf738a",
+      "t": "Zen에서는 이 기능을 Glance라고 불러요."
+    },
+    "rev:zen:note:links-that-open-in-the-right-space": {
+      "h": "b07c037ed836",
+      "t": "Zen의 릴리스 노트에는 사이트를 원하는 스페이스로 보내는 방법이 나와 있어요. Arc의 Air Traffic Control과 거의 비슷해요."
+    },
+    "rev:zen:note:change-how-a-site-looks": {
+      "h": "858a8781abd2",
+      "t": "Zen에서는 Boosts라고도 불러요."
+    },
+    "rev:zen:note:netflix-and-other-protected-video": {
+      "h": "1c5aa8e49e6d",
+      "t": "검토한 릴리스에서는 Mac이나 Windows에서 보호된 동영상이 재생되지 않는다고 Zen에서 안내해요. Arc에서는 확인되지 않았어요."
+    },
+    "rev:zen:note:pinned-tabs-that-stay-put": {
+      "h": "9cb493f10909",
+      "t": "Zen으로 가져오면 고정 탭도 포함돼요."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc는 무료였어요. The Browser Company에 따르면 2026년 12월 22일에 Mac과 Windows용 개발을 중단했어요."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Arc 대안 추천"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "Downloads를 선택하고 사이드바에 Easels, Spaces, Boosts가 표시된 Arc의 Library"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "Downloads를 선택하고 사이드바에 Easels, Spaces, Boosts가 표시된 Arc의 Library"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "Arc 제작사가 만든 도구로 스페이스와 비밀번호 가져오기 지원"
+    },
+    "orig:arc:perf.summary": {
+      "h": "0392e07bbe1e",
+      "t": "Zen은 Chrome과 Brave보다 3배 이상 빠르게 썸네일 페이지를 그렸어요. 긴 매뉴얼과 대용량 표도 가장 먼저 처리했어요. Chrome과 Brave는 등급은 달랐지만 세 가지 작업 모두에서 비슷한 결과를 보였어요."
+    },
+    "orig:arc:perf.scope": {
+      "h": "7e2b39bc003a",
+      "t": "대여한 Mac mini 한 대에서 세 가지 작업을 각각 세 차례 진행했어요."
+    },
+    "orig:arc:perf.method": {
+      "h": "1accdc762480",
+      "t": "2026년 12월 23일 · 이 테스트는 보유 중인 Mac이 아니라 대여한 Mac에서 진행했습니다. M4, 16 GB, macOS 26.6.2 사양의 Mac mini였습니다. Chrome 159.0.8154.113, Brave 1.101.68, Zen 1.27.1b에서 해당 Mac에 저장된 자체 테스트 페이지를 새 로그아웃 프로필로 열었습니다. 각 브라우저에서 일반 탭을 하나씩 사용했습니다. Zen 창은 나머지 두 브라우저보다 작았지만, 테스트한 영역은 세 브라우저에서 같은 크기로 완전히 보였습니다. 각 작업 직전과 직후에 측정한 창 영역을 가리는 것이 없는지 확인했습니다. Zen은 Mac에 저장된 페이지에서 개발자 모드를 자동으로 켭니다. 테스트 페이지에서는 이 모드를 껐습니다. 테스트 중 macOS 알림이 화면에 표시되었을 가능성이 있습니다. 알림은 세 브라우저 창 바깥에 있었습니다. 소프트웨어 업데이트 프로그램이 실행 중이어서 한 차례 테스트를 반복했습니다. 세 브라우저 모두 같은 방식으로 업데이트 프로그램이 실행 중인지 확인했습니다. Chrome과 Brave에서는 업데이트 프로그램 자체 로그가 바뀌었는지도 확인했습니다. Zen에서는 이 추가 확인을 하지 못했습니다. 브라우저별로 시간을 두 차례 측정했습니다. 첫 번째 측정에서 Zen은 페이지를 작은 창으로 열었고 팁이 페이지 일부를 가렸기 때문에 두 번째 측정 결과만 사용합니다."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "측정 시간에는 브라우저 시작, 웹사이트 로드, 탭 전환이 포함되지 않습니다. 한 차례 측정은 소프트웨어 업데이트 프로그램이 실행 중이어서 Chrome 이후 중단했습니다. 해당 시간은 집계하지 않고 전체 측정을 다시 진행했습니다."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "브라우저별 측정 시간 보기"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "사용 설명서 열기"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "검색 및 정렬"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "썸네일 그리기"
+    },
+    "hl:zen[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "Firefox 기반이지만 Arc를 거의 그대로 대체할 수 있어 적극 추천합니다."
+    },
+    "hl:zen[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[1].text": {
+      "h": "ebf48108fc57",
+      "t": "Zen은 제가 써 본 브라우저 중 단연 가장 마음에 듭니다. 1994년 Netscape 시절부터 웹을 사용해 왔어요."
+    },
+    "hl:zen[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[2].text": {
+      "h": "b80b16b55b99",
+      "t": "…Zen으로 바꿨는데 제가 필요로 하는 기능은 거의 다 갖춰져 있어서 다시 돌아갈 생각이 없습니다."
+    },
+    "hl:zen[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[3].text": {
+      "h": "9dec1045ba05",
+      "t": "Zen이 정말 마음에 들었으면 좋겠는데, 가끔 RAM을 전부 잡아먹어요."
+    },
+    "hl:zen[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[4].text": {
+      "h": "c9f837c67544",
+      "t": "대안으로 Zen 브라우저를 써 보려 했지만 기능이 많이 빠져 있었습니다."
+    },
+    "hl:zen[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/zen:Arc:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc는 2026년 12월 22일에 서비스가 종료되었습니다. 북마크와 설정을 옮겨 테스트할 설치본이 없었습니다."
+    },
+    "gr:reviews/zen:Arc:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/zen:Arc:Development.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc는 2026년 12월 22일 Mac과 Windows에서 작동을 멈췄습니다."
+    },
+    "gr:reviews/zen:Arc:Development.st": {
+      "h": "4bc7f76d36ad",
+      "t": "더 이상 사용할 수 없음"
+    },
+    "gr:reviews/zen:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc는 2026년 12월 22일 Mac과 Windows에서 작동을 멈췄습니다."
+    },
+    "gr:reviews/zen:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "t": "더 이상 사용할 수 없음"
+    },
+    "gr:reviews/zen:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc는 2026년 12월 22일 Mac과 Windows에서 작동을 멈췄습니다."
+    },
+    "gr:reviews/zen:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "t": "더 이상 사용할 수 없음"
+    },
+    "gr:reviews/zen:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "t": "Arc는 2026년 12월 22일에 작동을 멈춰서 측정할 수 없었습니다."
+    },
+    "gr:reviews/zen:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "t": "더 이상 사용할 수 없음"
+    },
+    "gr:reviews/zen:Zen:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc는 2026년 12월 22일에 서비스가 종료되었습니다. 북마크와 설정을 옮겨 테스트할 설치본이 없었습니다."
+    },
+    "gr:reviews/zen:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    }
+  }
+}

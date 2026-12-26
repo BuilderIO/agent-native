@@ -1,0 +1,368 @@
+{
+  "units": {
+    "rev:svgedit:title": {
+      "h": "75f2f75ddeea",
+      "t": "SVG-Editレビュー：2027年にSVGファイルを手軽に無料で修正"
+    },
+    "rev:svgedit:desc": {
+      "h": "48099a51f9c7",
+      "t": "SVG-Editは、アイコンやロゴを手早く修正できる、ブラウザー上で使える無料のシンプルなSVGエディターです。新しい作品の制作や.aiファイル、印刷物の作成では、高機能なエディターとの差が出ます。"
+    },
+    "rev:svgedit:edition": {
+      "h": "cf5a3925a492",
+      "t": "2026年12月にテスト · SVG-Edit 7.5.0"
+    },
+    "rev:svgedit:v.intro": {
+      "h": "a8745ea22528",
+      "t": "SVG-Editは、ブラウザー上で動作し、Webサイトのアイコンやロゴによく使われるSVGファイルを編集できる無料のエディターです。**ちょっとした修正向けです**。色の間違いや曲線のゆがみ、誤字などを直せます。すぐに使い方を覚えられますが、すぐに機能の限界にも達します。"
+    },
+    "rev:svgedit:v.good[0]": {
+      "h": "1653cc53bd26",
+      "t": "**色を1か所だけ変更できます。**「Open」でSVGを開けば、ほかの図形の色を変えずに、1つの図形だけ色を変えられます。"
+    },
+    "rev:svgedit:v.good[1]": {
+      "h": "659da72be815",
+      "t": "**コードはボタン1つで開けます。**上部の「SVG」を押し、数値や色を変更して「Apply Changes」を選ぶと、結果を確認できます。開発者からブランドカラーの指定があれば、その色を直接貼り付けられます。"
+    },
+    "rev:svgedit:v.bad[0]": {
+      "h": "6211c9c84b63",
+      "t": "**ロゴ制作を始めるには向いていません。**図形を別の図形から切り抜いたり、画像を図形に変換したり、1つのファイルで複数のアートボードを扱ったりできません。PDFにも描画の平坦化された画像が保存されるため、印刷物にはIllustratorかVectorCraftを使いましょう。"
+    },
+    "rev:svgedit:v.bad[1]": {
+      "h": "de85362d5082",
+      "t": "**まずIllustratorからSVGのコピーを書き出してください。**SVG-Editでは.aiファイルを開けません。編集したコピーをIllustratorで開き直したら、色や陰影を確認してください。20点中、正しく戻せたのは13点でした。"
+    },
+    "rev:svgedit:v.bad[2]": {
+      "h": "eb9ec9bea851",
+      "t": "**今後、誰が管理するのかはわかりません。**メンテナーは2026年12月、退任することと、引き継ぐ人を探していることを伝えました。ちょっとした修正なら大きな問題にはなりません。自分のWebサイトやビジネスに組み込む場合は注意が必要です。"
+    },
+    "rev:svgedit:choice": {
+      "h": "66997c5ce0c7",
+      "t": "ブラウザー上で使えるシンプルな無料SVGエディター"
+    },
+    "rev:svgedit:reason": {
+      "h": "ea71dd3c9855",
+      "t": "ブラウザーでアイコンを開き、間違った色を直せます。インストールもアカウント作成も不要です。"
+    },
+    "rev:svgedit:win.alt": {
+      "h": "52351815a487",
+      "t": "SVG-Editで作成した、夕暮れのヨットのポスター"
+    },
+    "rev:svgedit:slides[0].alt": {
+      "h": "52351815a487",
+      "t": "SVG-Editで作成した、夕暮れのヨットのポスター"
+    },
+    "rev:svgedit:slides[1].alt": {
+      "h": "15e8e93dc7b7",
+      "t": "SVG-Edit 7.5.0で作成した架空のキャンプ場のイラスト。大きな緑のテントを選択し、湖のほうへ右に動かしてから元の位置に戻します。"
+    },
+    "rev:svgedit:slides[1].clip.alt": {
+      "h": "15e8e93dc7b7",
+      "t": "SVG-Edit 7.5.0で作成した架空のキャンプ場のイラスト。大きな緑のテントを選択し、湖のほうへ右に動かしてから元の位置に戻します。"
+    },
+    "rev:svgedit:headline": {
+      "h": "8ff587759236",
+      "t": "Illustratorと比べて、SVG-Editの使い心地は？"
+    },
+    "rev:svgedit:body": {
+      "h": "9db112eba0f3",
+      "t": "**アイコンの色変更は簡単です。**選択した図形に合わせて設定が表示され、画面下部には色の一覧があります。試してみるまで用途がわかりにくいボタンもあります。"
+    },
+    "rev:svgedit:result": {
+      "h": "8e958769a046",
+      "t": "図形を選んで新しい色を選ぶと、アイコンのほかの部分はそのまま残ります。"
+    },
+    "rev:svgedit:snag": {
+      "h": "1c38ad26bc5f",
+      "t": "SVG-Editでは.aiファイルを開けません。Illustratorのファイルを受け取ったら、SVGのコピーを依頼しましょう。"
+    },
+    "rev:svgedit:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:svgedit:tradeoff": {
+      "h": "df37185d8d1c",
+      "t": "SVG-Editでは、図形、曲線、テキスト、レイヤー、グラデーションを扱えます。図形を別の図形から切り抜いたり、画像をトレースしたり、複数のアートボードで作業したりはできません。新しいロゴを作るなら、VectorCraftかIllustratorを使いましょう。"
+    },
+    "rev:svgedit:takeaway": {
+      "h": "001d44433fc4",
+      "t": "**色や曲線、アイコン内の文字など、ちょっとした修正にSVG-Editを使いましょう。**メンテナーが退任し、引き継ぐ人を探しているため、ビジネスの基盤にするのは避けましょう。今後も編集を続ける新しい作品にはVectorCraftを、クライアントのファイルや印刷物にはIllustratorを選びましょう。"
+    },
+    "rev:svgedit:feedback": {
+      "h": "be12ddf9acb9",
+      "t": "見つかったSVG-Editの評価の多くは、古いバージョンについてのものです。たまに使うなら便利だという声がある一方、操作しにくいと感じる人もいます。図形を結合するツールがないという意見もありました。"
+    },
+    "rev:svgedit:perf": {
+      "h": "611cc2a25e85",
+      "t": "35 MBの地図を開くのに、IllustratorとVectorCraftでは約3.5秒、SVG-Editでは4.6秒かかりました。SVGとして保存する時間は3つとも2.5秒未満で、最速のVectorCraftは1.7秒でした。今回の地図は、特に細かく描き込まれたものです。シンプルなロゴでは使い心地が異なる可能性があります。VectorCraftとSVG-EditはWeb版を使用しました。"
+    },
+    "rev:svgedit:method[0][0]": {
+      "h": "4b9fcecc5b6f",
+      "t": "Illustratorは独自の形式を扱う基準となるため、別途テストしていません。総合評価では満点として扱います。"
+    },
+    "rev:svgedit:method[1][0]": {
+      "h": "ecfda50dfd10",
+      "t": "ファイルテストでは、公開済みの図面21点をIllustratorからSVGとして書き出しました。それぞれSVG-Editで開いて表示を確認し、一部を変更して保存しました。その後、Illustratorで修復を求められず、編集内容が反映され、表示も正しい状態で開き直せるか確認しました。1点はすでに失敗していたため、Illustratorでは開いていません。Illustrator自身がSVGを表示したときにも生じる違いは数えませんでした。その基準で2点を除外しました。2つの異なるAIモデルで画像を比較し、意見が分かれたものは、最初のモデルの1つと同じモデルを使って別の確認者が判断しました。セット内の別の図面にも含まれていた1点を除き、最終的に20点を評価しました。"
+    },
+    "rev:svgedit:compat.heading": {
+      "h": "22587656045c",
+      "t": "SVG-EditでIllustratorのファイルを開けますか？"
+    },
+    "rev:svgedit:compat.body": {
+      "h": "898a5698a370",
+      "t": "印刷物を作るなら、別のソフトから始めましょう。"
+    },
+    "rev:svgedit:compat.evidence": {
+      "h": "f38c1e3ba983",
+      "t": "SVG-Editがファイルを開くときに使うコード"
+    },
+    "rev:svgedit:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "用意するもの"
+    },
+    "rev:svgedit:compat.table.takeaway": {
+      "h": "5e1ec0451113",
+      "t": "まずSVGのコピーを依頼し、編集可能なテキストが残った元ファイルも保管しましょう。"
+    },
+    "rev:svgedit:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:svgedit:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "知っておきたいこと"
+    },
+    "rev:svgedit:compat.table.row[0].c[0]": {
+      "h": "3340a18108ef",
+      "t": ".aiを開けない"
+    },
+    "rev:svgedit:compat.table.row[0].c[1]": {
+      "h": "9cd680861792",
+      "t": "先にIllustratorからSVGを書き出してください。"
+    },
+    "rev:svgedit:compat.table.row[1].c[0]": {
+      "h": "50628b2c64de",
+      "t": ".aiとして保存できない"
+    },
+    "rev:svgedit:compat.table.row[1].c[1]": {
+      "h": "b4f53cd3a7b3",
+      "t": "PDFも代わりにはなりません。図面の平坦化された画像が保存され、PDF/Xにも対応していません。"
+    },
+    "rev:svgedit:compat.table.row[2].c[0]": {
+      "h": "64179a42ad31",
+      "t": "フォントによって異なる"
+    },
+    "rev:svgedit:compat.table.row[2].c[1]": {
+      "h": "9ed66bcfc7e7",
+      "t": "フォントがない場合は別のフォントで表示されます。ロゴの場合は、書き出す前にIllustratorで文字をアウトライン化し、編集可能なテキストが残ったコピーも保管しましょう。"
+    },
+    "rev:svgedit:compat.table.row[3].c[0]": {
+      "h": "97152657a9f5",
+      "t": "20点中13点が合格"
+    },
+    "rev:svgedit:compat.table.row[3].c[1]": {
+      "h": "52fb58abae1e",
+      "t": "まず色や陰影を確認してください。不合格だった図面の多くで、これらに問題がありました。編集前から不合格だった図面も1点ありました。"
+    },
+    "rev:svgedit:story:recolor-icon.heading": {
+      "h": "9470431e392e",
+      "t": "SVG-Editでアイコンの色を変えられますか？"
+    },
+    "rev:svgedit:story:recolor-icon.body": {
+      "h": "3d63a0847d9f",
+      "t": "**はい。それがSVG-Editを使う一番の理由です。**パーツをクリックし、画面下部の色を選びます。アイコン1つの修正なら、IllustratorをインストールしたりVectorCraftを覚えたりするより速く済みます。ファイルを開くときは「Import」ではなく「Open」を使いましょう。"
+    },
+    "rev:svgedit:story:recolor-icon.img[0].alt": {
+      "h": "1d9b62f3b503",
+      "t": "SVG-Edit 7.5.0で緑の手前のテントを選択した画面。下部にカラーパレットが表示されています。"
+    },
+    "rev:svgedit:story:edit-code.heading": {
+      "h": "c9f1f5ade255",
+      "t": "SVG-EditでSVGのコードを編集できますか？"
+    },
+    "rev:svgedit:story:edit-code.body": {
+      "h": "74d560dc575b",
+      "t": "**はい。ブランドカラーを正確に指定したいときに便利です。**カラーコードを貼り付けて「Apply Changes」を選ぶと、結果を確認できます。コード内の該当行を見つける必要があるため、大体の色でよければ色の一覧から選びましょう。その後、表示倍率が100%に戻るので、「Fit」を使ってアイコン全体を表示してください。"
+    },
+    "rev:svgedit:story:edit-code.img[0].alt": {
+      "h": "e6e525c0309b",
+      "t": "SVG-Edit 7.5.0の画面。「Apply Changes」と「Cancel」の下にあるコードウィンドウに、テントの塗りつぶし色が表示されています。"
+    },
+    "rev:svgedit:qa[0][0]": {
+      "h": "ba47ed310432",
+      "t": "SVG-Editで図面全体が選択されるとき、ラベルだけを編集するには？"
+    },
+    "rev:svgedit:qa[0][1]": {
+      "h": "189d0f8daf6f",
+      "t": "グループを右クリックして「Ungroup Elements」を選びます。次にラベルをダブルクリックして編集します。"
+    },
+    "rev:svgedit:qa[0][2]": {
+      "h": "9956e1f2622e",
+      "t": "SVG-Editのツール名とメニュー名"
+    },
+    "rev:svgedit:qa[1][0]": {
+      "h": "195ca3bcbac2",
+      "t": "SVG-Editでテキストは同じように表示されますか？"
+    },
+    "rev:svgedit:qa[1][1]": {
+      "h": "a417c1b4efa4",
+      "t": "フォントによって異なります。フォントがない場合は別のフォントで表示されます。ロゴの場合は、SVGを保存する前にIllustratorで文字をアウトライン化しましょう。あとから文字を打ち直せなくなるため、編集可能なテキストが残ったコピーも保管してください。"
+    },
+    "rev:svgedit:qa[1][2]": {
+      "h": "426874587a52",
+      "t": "テキストのアウトライン化についてのAdobeの説明"
+    },
+    "rev:svgedit:qa[2][0]": {
+      "h": "3bcec35cdaac",
+      "t": "SVG-Editで印刷用のPDFを作れますか？"
+    },
+    "rev:svgedit:qa[2][1]": {
+      "h": "230cf85a1c74",
+      "t": "SVG-Editでは、図面の平坦化された画像がPDFに埋め込まれるため、拡大すると輪郭がぼやけることがあります。その状態で問題ないか印刷会社に確認するか、VectorCraftかIllustratorでPDFを作成しましょう。"
+    },
+    "rev:svgedit:qa[2][2]": {
+      "h": "b4b8fa8908db",
+      "t": "SVG-EditのPDFコード"
+    },
+    "rev:svgedit:qa[3][0]": {
+      "h": "0462d0266b79",
+      "t": "SVG-Editだけでロゴを作れますか？"
+    },
+    "rev:svgedit:qa[3][1]": {
+      "h": "1cdb9260e916",
+      "t": "いいえ。ゼロから作るには向いていません。図形を別の図形から切り抜けないため、ロゴ制作ではいずれ困ることがあります。すでにあるロゴの修正には適しています。VectorCraftも無料で、必要なツールがそろっています。"
+    },
+    "rev:svgedit:qa[3][2]": {
+      "h": "fe58869ef74f",
+      "t": "SVG-Editのツール一覧"
+    },
+    "rev:svgedit:note:open-ai-files": {
+      "h": "697177e88664",
+      "t": "SVG-Editで編集するには、.aiの図面をSVGとして書き出したコピーが必要です。"
+    },
+    "rev:svgedit:note:save-an-ai-file-someone-else-can-edit": {
+      "h": "9704dea32c00",
+      "t": "SVG-Edit は SVG 形式で保存でき、PNG またはフラットな PDF として書き出せます。.ai 形式では保存できません。"
+    },
+    "rev:svgedit:note:combine-and-cut-shapes": {
+      "h": "0c5b54e0047c",
+      "t": "図形をグループ化できますが、別の図形から一部を切り抜くことはできません。"
+    },
+    "rev:svgedit:note:gradient-mesh": {
+      "h": "89fd8d3a1ef3",
+      "t": "SVG-Edit には線形グラデーションと円形グラデーションがあります。メッシュで面に陰影を付けることはできません。"
+    },
+    "rev:svgedit:note:turn-a-picture-into-vector-shapes": {
+      "h": "6282c7e0ae79",
+      "t": "SVG-Edit には自動トレースツールがありません。代わりに Path ツールで輪郭を描きます。"
+    },
+    "rev:svgedit:note:text-styles-you-can-reuse": {
+      "h": "21673ab4c485",
+      "t": "SVG-Edit では、テキストごとに個別に書式を設定します。"
+    },
+    "rev:svgedit:note:see-each-ink-before-printing": {
+      "h": "ea21723e3f19",
+      "t": "スポットカラーと呼ばれる調合済みインクに便利です。また、誤ったインクで印刷されるテキストを見つけるのにも役立ちます。"
+    },
+    "rev:svgedit:note:pdf-x-files-for-printers": {
+      "h": "60ca3a3aed61",
+      "t": "SVG-Edit は PDF にフラットな画像を配置します。PDF/X オプションはありません。"
+    },
+    "rev:svgedit:note:3d-shapes": {
+      "h": "b5a7c87607d7",
+      "t": "SVG-Edit には 3D 図形を作成するツールがありません。"
+    },
+    "rev:svgedit:note:draw-from-a-written-description": {
+      "h": "869d0dbe850c",
+      "t": "SVG-Edit には、テキストの指示から描画する組み込みツールがありません。"
+    },
+    "rev:svgedit:note:share-a-link-for-comments": {
+      "h": "a48ea3f3f708",
+      "t": "コメント用にコピーを送信します。SVG-Edit には組み込みのレビュー用リンクがありません。"
+    },
+    "rev:svgedit:note:edit-svg-files": {
+      "h": "0d0a1fda5637",
+      "t": "SVG-Edit で、保存していないコピーのラベルを変更するため、図をグループ解除しました。"
+    },
+    "rev:svgedit:note:draw-and-reshape-curves": {
+      "h": "7f1fc59b7a75",
+      "t": "SVG-Edit では、ペンは Path ツールと呼ばれています。"
+    },
+    "rev:svgedit:note:gradients": {
+      "h": "1f963bb89af9",
+      "t": "SVG-Edit には線形グラデーションと円形グラデーションがあります。"
+    },
+    "orig:illustrator:plans": {
+      "h": "b7e6fa8904a8",
+      "t": "米国では、Illustrator の年間プランは月額 $22.99 で、7日間の無料トライアルが付いています。2026年12月確認。"
+    },
+    "orig:illustrator:guideLink": {
+      "h": "7a6114a516fd",
+      "t": "Illustrator の無料代替アプリをすべて比較"
+    },
+    "orig:illustrator:perf.summary": {
+      "h": "611cc2a25e85",
+      "t": "35 MB の地図を開くのに、Illustrator と VectorCraft では約 3.5 秒、SVG-Edit では 4.6 秒かかりました。SVG として保存する時間は3つとも 2.5 秒未満で、VectorCraft が最速の 1.7 秒でした。これは、非常に細かく描かれた地図を使った結果です。シンプルなロゴでは違った結果になるかもしれません。VectorCraft と SVG-Edit はウェブ版を使用しました。"
+    },
+    "orig:illustrator:perf.scope": {
+      "h": "e54cb4173b8e",
+      "t": "1つの地図で3つの作業を行った際の中央値。各5回 · 2026年12月24日、25日"
+    },
+    "orig:illustrator:perf.method": {
+      "h": "199d2fedc476",
+      "t": "2026年12月24日、M4 チップ、10コア、16 GB 搭載の Mac mini で、macOS 26.6.2 と Chrome 159 を使い、VectorCraft 0.25.3（ウェブ版）と SVG-Edit 7.5.0 の時間を計りました。どちらも同じ Mac 上の小さなサーバーから Chrome で実行し、交互に作業しました。12月25日には、同じモデルで同じ macOS を搭載した別の Mac mini で Adobe Illustrator 31.0.1 の時間を計りました。各アプリで各作業を5回行い、中央の時間を採用しました。35 MB の地図のコピーを毎回新しく用意し、地図を開く、島を1つ黒くする、地図を SVG として保存する、という3つの作業を個別に計測しました。画面上のコマンドをクリックし、アプリの起動時間は計測していません。地図は、8,100 × 5,400 の島の生成画像で、112点からなる不規則なパッチが19,529個と、四隅に正方形のマークがあります。この地図は一般的なロゴやアイコンよりもはるかに細かく描かれています。開く時間は、最初にメニューをクリックしてから、地図全体をウィンドウに収め、パッチを1つ選択し、選択を解除するまでを計測しました。テスト用の地図を開いた後、別の地図も開きました。テスト用の地図を最後に開いたときの時間だけを採用しました。色の変更時間は、島をドラッグして選択してから、塗りを変更し、選択を解除して、変更したパッチを1つ選び、選択を解除するまでを計測しました。保存時間は、保存メニューを最初にクリックしてから、オプションを選び、ファイルへの最後の変更が終わるまでを計測しました。ファイルが完成したことを確認するために待つ2秒と、編集内容の確認のためにファイルを開き直す時間は計測に含めていません。保存したコピーは元の色のままです。地図の島を1つグループ化する作業も行いました。3つのアプリすべてで1秒未満だったため、計測には含めていません。SVG-Edit で開く時間には、描画をウィンドウに収めるための2回のクリックが含まれます。VectorCraft は自動でウィンドウに収めます。最速の時間との差が0.1秒以内なら満点とし、それを超えた待ち時間だけを計算します。"
+    },
+    "orig:illustrator:perf.limits": {
+      "h": "dfef344e1bd0",
+      "t": "3つのアプリで同じ回を1つずつ除外すると、SVG-Edit のスコアは73.4から81.1の範囲でした。VectorCraft の1回目、3回目、4回目をそれぞれ個別に除外すると、SVG-Edit のスコアは73.2から73.6の範囲で、評価はCでした。どの回を1つ除外しても、Illustrator のB評価（77.0から85.4）は変わりません。Illustrator を別の Mac で実行したことによる補正として5%を減点または加点すると、Illustrator は81.0から87.0、VectorCraft は99.1から100、SVG-Edit は79.2から81.1です。評価はどれも変わりません。3つのアプリはすべて、結果が表示された後も、作業の合間にプロセッサを使い続けていました。各作業の結果が表示された時点で計測を止めました。1回の作業全体で、このバックグラウンド処理に使われたプロセッサ時間は、Illustrator が約28から30秒、VectorCraft が23から25秒、SVG-Edit が10から11秒でした。各作業に0.1秒の余裕を設けています。クリックごとに計測した場合は、3つのアプリすべてがA評価になります。VectorCraft は2回で約2.1秒、残りの3回で3.5秒かけて地図を開きました。理由はわかりません。こちらでの確認にかかった時間を除くと、Illustrator は85.5、VectorCraft は99.6、SVG-Edit は80.5で、評価は同じです。別の読者に時間を見せずに画像を確認してもらいました。計測終了時刻の代わりに読者が見た画像を基準にしても、評価は変わりません（Illustrator は82.0から84.1、SVG-Edit は78.7から84.0、VectorCraft は100）。開く作業の一部で macOS の「開く」ウィンドウをもう一度確認しました。計測では、そのウィンドウのボタン列だけを見ていたためです。別の読者は、その変化が作業に含まれると判断しました。Illustrator の一部の作業では、最後の画像の明るさが255段階中1段階または2段階だけ異なっていました。これは計測の許容範囲内です。最後の画像が安定したと確認できない作業すべてで、3つのアプリの計測時間に57ミリ秒を足した場合、Illustrator と SVG-Edit はどちらもB評価のままです。一部のアプリだけに足した場合、Illustrator は78.4から93.4、SVG-Edit は77.1から90.7となり、どちらもA評価になる可能性がありますが、B評価を下回ることはありません。"
+    },
+    "orig:illustrator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.heading": {
+      "h": "b648c9305a01",
+      "t": "写真をトレースした後、1色だけ編集できますか？"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
+      "h": "6ed41a43bf00",
+      "t": "**トレースを展開すると、個々のパッチを編集できました。** VectorCraft で、蝶の羽のパッチを1つ変更しました。16色のトレースではオレンジ色が茶色に変わり、細部に斑点ができました。使用した写真の幅は2,000ピクセルで、アプリの推奨値である1,500ピクセルを上回っていました。"
+    },
+    "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
+      "h": "d12dbbf84d84",
+      "t": "上の羽に茶色のパッチがある、トレース済みの蝶を表示した VectorCraft 0.25.3"
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "古いプロジェクトですが、SVG を描く必要があるとき（あまりありません）は、かなり快適に使えています。"
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News、2015年"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "ベクター描画にとても便利なオンラインツールです。"
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News、2013年"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "…SVG Edit のインターフェースは、あまり使いやすくありません。"
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum、2023年"
+    },
+    "gr:reviews/svgedit:SVG-Edit:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "最近の実体験に基づく報告を2件見つけましたが、評価を付けるには少なすぎます。"
+    },
+    "gr:reviews/svgedit:SVG-Edit:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    }
+  }
+}

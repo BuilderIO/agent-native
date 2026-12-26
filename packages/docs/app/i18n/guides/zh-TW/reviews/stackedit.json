@@ -1,0 +1,412 @@
+{
+  "units": {
+    "rev:stackedit:title": {
+      "h": "25fd8f39916d",
+      "t": "StackEdit 評測：2027 年它仍是值得使用的免費 Typora 替代品嗎？"
+    },
+    "rev:stackedit:desc": {
+      "h": "027ceffe2e52",
+      "t": "StackEdit 是一款在瀏覽器中使用的免費 Markdown 編輯器，文字和完成後的頁面會並排顯示。處理長篇文件和存放在文章旁的圖片時，就能看出它和 Typora 的差異。"
+    },
+    "rev:stackedit:edition": {
+      "h": "977c3789bc2a",
+      "t": "測試日期：2026 年 12 月 22 日和 23 日 · 在 Mac 上登出帳戶後使用網頁版 StackEdit"
+    },
+    "rev:stackedit:intro": {
+      "h": "d27f889d6778",
+      "t": "StackEdit 是一款在瀏覽器中執行的免費 Markdown 編輯器。和 Typora 不同，它會將編輯區和完成後的頁面並排顯示。"
+    },
+    "rev:stackedit:v.intro": {
+      "h": "b2c3f6e1caa8",
+      "t": "**StackEdit 適合在瀏覽器分頁中就能完成的短篇內容。**較長的文件請保留原始檔。\n\n我們匯入的兩個檔案在第 250,000 個字元之後的內容都不見了，儲存副本也無法找回遺失的結尾。"
+    },
+    "rev:stackedit:v.good[0]": {
+      "h": "e3017edfc008",
+      "t": "**您可以並排查看文字和完成後的頁面。**預覽會隨著輸入即時更新，兩側也會同步捲動，因此很容易發現錯誤。"
+    },
+    "rev:stackedit:v.good[1]": {
+      "h": "75db7dd2bf70",
+      "t": "**不必安裝，也能不登入帳戶直接開始使用。**編輯和儲存為 Markdown 或網頁都免費。儲存為 PDF 或 Word 文件則需要登入 Google 帳戶並贊助，三個月 $5 起；Typora 則是一次付費 $14.99。"
+    },
+    "rev:stackedit:v.good[2]": {
+      "h": "c3d856f87c30",
+      "t": "**您可以在文字旁撰寫方程式。**StackEdit 的數學擴充功能會將 LaTeX 指令轉成預覽中的公式。"
+    },
+    "rev:stackedit:v.bad[0]": {
+      "h": "6df04a5df360",
+      "t": "**長檔案的結尾可能會遺失。**StackEdit 的程式碼將文件限制在 250,000 個字元，我們有兩個檔案在此處被截斷。取代原始檔前，請先檢查最後一段。"
+    },
+    "rev:stackedit:v.bad[1]": {
+      "h": "9bb4c85a5a28",
+      "t": "**圖表、公式和部分連結可能會顯示錯誤。**依賴副本之前，請先逐一和原始檔比對。"
+    },
+    "rev:stackedit:v.bad[2]": {
+      "h": "b3a71d93719e",
+      "t": "**別指望問題能很快修好。**StackEdit 從 2025 年 12 月到 2026 年 11 月沒有發布任何版本。有使用者回報在 2025 年遺失筆記，另一位使用者則在 2026 年回報字母重複和空格消失。"
+    },
+    "rev:stackedit:v.bad[3]": {
+      "h": "be2139443bd4",
+      "t": "**請確認備份可正常使用。**有人回報 Google 封鎖了雲端硬碟的存取權。請先試著同步一則即使遺失也無妨的短筆記，再確認能否開啟副本。"
+    },
+    "rev:stackedit:choice": {
+      "h": "7568466eeccd",
+      "t": "在瀏覽器中使用的免費開源 Typora 替代品"
+    },
+    "rev:stackedit:reason": {
+      "h": "954caae38173",
+      "t": "StackEdit 可直接在瀏覽器中開啟，不必安裝或建立帳戶。長篇手稿和附有圖片的檔案較難妥善保存在其中。"
+    },
+    "rev:stackedit:headline": {
+      "h": "2b6be2dbab7a",
+      "t": "StackEdit 用起來和 Typora 有什麼不同？"
+    },
+    "rev:stackedit:body": {
+      "h": "fb1490384dac",
+      "t": "Typora 的指南展示了格式如何在您輸入時取代 Markdown 符號，並呈現在單一頁面上。StackEdit 則提供兩個編輯窗格。\n\n**在 StackEdit 中，輸入的文字會留在完成後的頁面旁邊，因此更容易發現錯誤。**兩側會同步捲動。\n\n如果您覺得符號很礙眼，Typora 的畫面更清爽。"
+    },
+    "rev:stackedit:result": {
+      "h": "7c8b963a05e9",
+      "t": "在瀏覽器分頁中開啟 StackEdit，就能開始輸入。"
+    },
+    "rev:stackedit:snag": {
+      "h": "b132bcf6a784",
+      "t": "匯入 Markdown 檔案時，存放在檔案旁的圖片不會一起匯入。"
+    },
+    "rev:stackedit:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:stackedit:tradeoff": {
+      "h": "bdb0a3d8c2cf",
+      "t": "**如果您常常要編輯表格，Typora 用起來更方便。**它的指南展示了如何直接編輯儲存格。StackEdit 可以插入空白表格，但您必須在直線符號之間輸入內容。"
+    },
+    "rev:stackedit:takeaway": {
+      "h": "e3b920b06e9e",
+      "t": "**如果您要撰寫短篇內容並另存到其他地方，請選擇 StackEdit**，例如 README、部落格文章或數學筆記。若您會將圖片和檔案放在一起，或經常處理長篇手稿，繼續使用 Typora 會更適合。"
+    },
+    "rev:stackedit:method[0][0]": {
+      "h": "d6a7c1732d9c",
+      "t": "我們在 2026 年 12 月，透過 Mac 上無可見視窗的自動化瀏覽器，測試託管於 stackedit.io 的版本，並且沒有登入帳戶。網站當時使用的版本號不明。腳本在每個檔案中做了一項小修改，將檔案匯出為 Markdown，再重新匯入。我們也在 Mac 上已登出的 Chrome 可見視窗中重複匯出三次。三次結果和腳本產生的副本逐位元完全相同。StackEdit 的評分涵蓋 20 個開源專案的公開檔案。這組檔案和我們測試 MarkText、Zettlr 及 Typora 時使用的不同。它們的統計只涵蓋這 20 個檔案中的 18 個，未包含後來新增的兩個檔案。新增的兩個檔案取代了另一個檔案的中文和阿拉伯文翻譯版本，那個檔案是 Vue 入門介紹。挑選時我們尚未得知任何測試結果。其中一個 20 個檔案之一只是簡短的註腳範例。若 StackEdit 閱讀檢視中的檔案顯示正確、儲存的副本包含我們的修改且沒有其他文字或畫面變動，而且該副本在 Typora 1.14.18 中看起來至少和原始檔一樣好，這個檔案才算通過。在 StackEdit 中，我們會計入看得見的問題，例如文字、表格、連結和程式碼遺失或錯誤，即使 Typora 也有相同問題。我們不計入字型、顏色或間距差異、檔案未附帶或無法在線上載入的圖片、{width=200px} 這類圖片設定，以及 ::: 區塊這類網站專用標記，GitHub 也會將這些標記顯示為純文字。我們使用兩種不同的 AI 模型評估每個檔案的圖片。兩者意見不一致時，由第三種模型或我們撰寫的規則判定。對多數檔案，模型也會將儲存的文字和原始檔比較。對兩個非常長的檔案，我們沒有 StackEdit 畫面經 AI 判讀的紀錄，也沒有完整文字檢查紀錄。在 Typora 中檢查儲存副本時，兩種模型查看了五個位置的圖片，沒有查看文字檔；兩個檔案都因 StackEdit 在 250,000 個字元後截斷內容而未通過。我們以不同方式處理新增的兩個檔案。每個檔案各改了一個字，另外 18 個檔案則是在標題中加入額外的字。對這兩個檔案，我們在 StackEdit 載入完成後封鎖網路，避免網頁圖片出現在畫面中。在 Typora 中沒有封鎖網路，因此我們開啟兩個檔案的檢視用副本，並以相同方式替換圖片網址。針對這兩個檔案，比對 Typora 中儲存副本與原始檔的兩種模型來自同一家公司。它們都看到了兩個版本的所有圖片和文字。我們在看到初步結果後，調整了部分評分規則細節。最初檢查 StackEdit 時，我們漏掉了 Typora 也有的問題，因此重新檢查了所有檔案。統計 Typora 的結果時，我們只採用較早的 18 個檔案。在 Mac 上使用 Typora 1.14.18 免費試用版時，我們逐一開啟檔案、修改第一個標題、儲存，再重新開啟。"
+    },
+    "rev:stackedit:method[1][0]": {
+      "h": "df7484b42ae0",
+      "t": "12 月 23 日，我們在 Mac 上已登出的 Chrome 視窗中，重新檢查了較早 18 個檔案中的兩個在 StackEdit 閱讀檢視中的顯示結果。功能表格的資料來自 StackEdit 公開的程式碼、網站和問題追蹤頁。我們沒有確認網站是否執行完全相同的程式碼。"
+    },
+    "rev:stackedit:compat.heading": {
+      "h": "0ced9c5dd9da",
+      "t": "StackEdit 能開啟我的 Typora 檔案嗎？"
+    },
+    "rev:stackedit:compat.evidence": {
+      "h": "7df42c3badc3",
+      "t": "StackEdit 的匯入和匯出選單"
+    },
+    "rev:stackedit:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "匯入內容"
+    },
+    "rev:stackedit:compat.table.takeaway": {
+      "h": "dfb3f699491d",
+      "t": "先試著匯入單頁副本，並將工作中的檔案保存在瀏覽器以外的地方。"
+    },
+    "rev:stackedit:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:stackedit:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用時的情況"
+    },
+    "rev:stackedit:compat.table.row[0].c[0]": {
+      "h": "ce9f1a9cf898",
+      "t": "20 個檔案中有 11 個通過"
+    },
+    "rev:stackedit:compat.table.row[0].c[1]": {
+      "h": "d13607a1dc03",
+      "t": "每個檔案都修改一次、匯出為 Markdown，然後重新開啟；副本在 Typora 中看起來至少和原始檔一樣好才算通過。這次檢查使用 20 個檔案；Typora、MarkText 和 Zettlr 的統計則涵蓋其中 18 個。"
+    },
+    "rev:stackedit:compat.table.row[1].c[0]": {
+      "h": "50848386a3ec",
+      "t": "在 250,000 個字元處截斷"
+    },
+    "rev:stackedit:compat.table.row[1].c[1]": {
+      "h": "f32bd83e32d6",
+      "t": "已登出時，兩個長檔案只保留前 250,000 個字元（2026 年 12 月 22 日，預設設定）。取代原始檔前，請檢查文件結尾。"
+    },
+    "rev:stackedit:compat.table.row[2].c[0]": {
+      "h": "3a574e3ebd11",
+      "t": "圖片不會一起匯入"
+    },
+    "rev:stackedit:compat.table.row[2].c[1]": {
+      "h": "01fa3a070def",
+      "t": "StackEdit 一次只匯入一個 Markdown 檔案。單獨提供的檔案中，圖片沒有顯示。"
+    },
+    "rev:stackedit:compat.table.row[3].c[0]": {
+      "h": "99b932b3068a",
+      "t": "測試檔案出現多項問題"
+    },
+    "rev:stackedit:compat.table.row[3].c[1]": {
+      "h": "39218e195288",
+      "t": "其中一個檔案裡，四個 Mermaid 圖表都顯示成程式碼。一個公式被錯誤訊息取代，GitHub 備註方塊則顯示原始標記。(c) 變成 ©，兩個點變成三個點。有些 HTML 連結看起來像純文字，其中一個按鈕範例也不見了。"
+    },
+    "rev:stackedit:compat.table.row[4].c[0]": {
+      "h": "c72e877439d8",
+      "t": "免費儲存為 Markdown 或網頁"
+    },
+    "rev:stackedit:compat.table.row[4].c[1]": {
+      "h": "6c773219f27f",
+      "t": "儲存為 PDF 或 Word 需要登入 Google 帳戶並贊助，三個月 $5 起。有人回報 Google 封鎖了雲端硬碟的存取權，請確認備份副本能否開啟。"
+    },
+    "rev:stackedit:story:preview-while-you-write.heading": {
+      "h": "622c5fae5fb7",
+      "t": "您可以邊寫邊看完成後的頁面嗎？"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[0].t[0]": {
+      "h": "41824043aa86",
+      "t": "**可以，而且兩側會同步捲動。**您在左側輸入 Markdown，完成後的頁面會在右側更新。**存放在 Markdown 檔案旁的圖片不會一起匯入**，因此分享前請先檢查含有圖片的頁面。"
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "5e4505cae4b4",
+      "t": "StackEdit 左側顯示 Markdown 筆記，右側顯示格式化後的頁面。兩側一起捲動到一份檢查清單，其中一個項目會加上更多文字和勾選記號。接著復原修改，將頁面捲回頂端。"
+    },
+    "rev:stackedit:story:preview-in-stackedit.heading": {
+      "h": "d9d47916fa32",
+      "t": "StackEdit 適合含有圖片和圖表的頁面嗎？"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
+      "h": "6bc0084dcb62",
+      "t": "**如果圖片和圖表會影響頁面呈現，就不適合。**StackEdit 一次只匯入一個 Markdown 檔案，不會帶入存放在旁邊的圖片。Mermaid 圖表可能會顯示成程式碼，我們其中一個檔案的四個圖表都是如此。分享前請先檢查閱讀檢視。如果您會將圖片放在文章旁，Typora 更適合您。"
+    },
+    "rev:stackedit:story:math-in-stackedit.heading": {
+      "h": "0aad27820f4c",
+      "t": "StackEdit 能顯示數學公式嗎？"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
+      "h": "35d215123c56",
+      "t": "**可以，但分享數學內容前請先檢查顯示結果。**StackEdit 的數學擴充功能會將 LaTeX 指令轉成文字旁的公式。其中一個檔案的公式位置出現了錯誤訊息。也有使用者回報，在一個公式中定義的快捷鍵無法用在下一個公式。"
+    },
+    "rev:stackedit:story:sync-in-stackedit.heading": {
+      "h": "8970c63d5362",
+      "t": "StackEdit 能和 Google 雲端硬碟或 Dropbox 同步嗎？"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
+      "h": "be66691e5193",
+      "t": "**StackEdit 列出這兩種服務，但依賴同步功能前，請先檢查第一個副本。**它的歡迎頁面說，每份文件都要選擇「儲存至」。選單列出 Google 雲端硬碟、Dropbox、GitHub 和 GitLab。有些使用者回報 Google 封鎖了雲端硬碟的存取權。請先從目的地開啟一則短筆記，再移動更多工作內容。"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
+      "h": "73d6ee88c451",
+      "t": "我的筆記放在 StackEdit 安全嗎？"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
+      "h": "5ce32336cf15",
+      "t": "**只有備份包含完整文件時，才有備份的幫助。**StackEdit 的公開程式碼設定了 250,000 個字元上限，我們匯出的兩個檔案都剛好在此處結束。取代原始檔前，請將最後一段和原始檔比對。\n\nStackEdit 會將筆記保存在您撰寫時使用的瀏覽器中。清除瀏覽器資料或更換電腦前，請先將 Markdown 副本儲存到其他地方。"
+    },
+    "rev:stackedit:qa[0][0]": {
+      "h": "2fe508e79a04",
+      "t": "StackEdit 免費嗎？"
+    },
+    "rev:stackedit:qa[0][1]": {
+      "h": "8a66c60458ba",
+      "t": "是的，而且它是開源軟體。要直接從 StackEdit 儲存為 PDF 或 Word 文件，必須贊助，三個月 $5 或一年 $15，並登入 Google 帳戶。儲存為 Markdown 或網頁則免費。"
+    },
+    "rev:stackedit:qa[0][2]": {
+      "h": "5f9f678b75b9",
+      "t": "GitHub 上的 StackEdit"
+    },
+    "rev:stackedit:qa[1][0]": {
+      "h": "42b4baa8f301",
+      "t": "StackEdit 最近有發布新版本嗎？"
+    },
+    "rev:stackedit:qa[1][1]": {
+      "h": "88854d3cc132",
+      "t": "StackEdit 公開的版本紀錄顯示，從 2025 年 12 月到 2026 年 11 月沒有發布任何版本。如果遇到妨礙使用的錯誤，移動筆記前請先確認是否有其他處理方式。"
+    },
+    "rev:stackedit:qa[1][2]": {
+      "h": "cb48ac38eb5f",
+      "t": "StackEdit 的版本"
+    },
+    "rev:stackedit:qa[2][0]": {
+      "h": "f76238eb735c",
+      "t": "StackEdit 把我的文件存在哪裡？"
+    },
+    "rev:stackedit:qa[2][1]": {
+      "h": "6ee928a47314",
+      "t": "StackEdit 會將文件保存在您撰寫時使用的瀏覽器中。清除該瀏覽器的資料前，請先將每份文件另存為 Markdown 檔案或同步到其他地方。"
+    },
+    "rev:stackedit:qa[2][2]": {
+      "h": "7579ce99e61b",
+      "t": "StackEdit 官方歡迎頁面"
+    },
+    "rev:stackedit:qa[3][0]": {
+      "h": "272f494ade03",
+      "t": "StackEdit 可以離線使用嗎？"
+    },
+    "rev:stackedit:qa[3][1]": {
+      "h": "0f3bfeac0e56",
+      "t": "StackEdit 網站表示可以離線書寫。清除瀏覽器資料前，請先儲存一份 Markdown 副本。"
+    },
+    "rev:stackedit:qa[3][2]": {
+      "h": "2259dd0cb22f",
+      "t": "StackEdit 網站"
+    },
+    "rev:stackedit:qa[4][0]": {
+      "h": "20d4385b28c6",
+      "t": "Agent-Native 版的 StackEdit 有什麼不同？"
+    },
+    "rev:stackedit:qa[4][1]": {
+      "h": "3c80ccfa67cb",
+      "t": "有兩個可選的附加元件，稱為模組，可讓您將試算表儲存格貼成表格，並找出失效的標題連結。"
+    },
+    "rev:stackedit:qa[4][2]": {
+      "h": "8a2df1622564",
+      "t": "「應用程式與模組」中的 StackEdit"
+    },
+    "rev:stackedit:rep:fb[0].love": {
+      "h": "1cbacec22f66",
+      "t": "**有位使用者喜歡在 StackEdit 裡一邊寫文字、一邊查看完成的頁面**。其他人則喜歡它簡單好用。有幾位使用者用它處理數學內容，或讓筆記與 Google Drive 或 GitHub 保持同步。"
+    },
+    "rev:stackedit:rep:fb[0].miss": {
+      "h": "3e99bf824131",
+      "t": "**有些寫作者在同步筆記時遇到問題。** 他們回報無法存取 Google Drive，或文字出現在不對的位置。"
+    },
+    "rev:stackedit:rep:fb[0].q[0].text": {
+      "h": "c9338d31988f",
+      "t": "StackEdit 已完全取代我所有用 Markdown 寫筆記的方式。這款免費的小型 PWA 很棒，使用簡單又能完成工作。"
+    },
+    "rev:stackedit:rep:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "rev:stackedit:rep:fb[0].q[1].text": {
+      "h": "5fefdfcb1791",
+      "t": "以瀏覽器為基礎，容易使用，也容易與 git 儲存庫同步。"
+    },
+    "rev:stackedit:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "rev:stackedit:rep:fb[0].q[2].text": {
+      "h": "e7801b840331",
+      "t": "因為在手機上編輯時遇到錯誤，所以不再使用。而且它基本上已經有 2 年沒有維護了"
+    },
+    "rev:stackedit:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "rev:stackedit:rep:fb[0].q[3].text": {
+      "h": "7c8bc8eb00d4",
+      "t": "我寫的新文字總是被插入到不連貫的位置。"
+    },
+    "rev:stackedit:rep:fb[0].q[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub，2025"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora 一次性費用為 $14.99，未含稅，供一人於三部裝置上使用。可免費試用 15 天。查詢日期：2026 年 12 月。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "查看 Typora 替代方案"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora 展示一份名為《富嶽三十六景》的展覽計畫，包含葛飾北齋的《神奈川沖浪裏》和一份檢查清單"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora 展示一張列有八幅葛飾北齋版畫、尺寸、展間和狀態的表格"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora 展示葛飾北齋的《赤富士》，下方是作品說明牌和展間編號清單"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora 側邊欄顯示相符的檔案，開啟的文件中則標示出搜尋字詞"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "適合用來整理連結筆記，如果您不在意是否為開源軟體"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "可以將多個章節匯出成一份文件嗎？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr 可讓您選擇章節及其順序。** 筆記可以留在同一個資料夾中，而不會出現在匯出內容裡。若新增或重新命名章節，請手動更新清單。Typora 的這項功能需求仍未結案。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr 的預覽畫面，左側有四個章節，右側顯示目前章節的目錄"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "如何在 Zettlr 設定專案"
+    },
+    "hl:stackedit[0].text": {
+      "h": "c9338d31988f",
+      "t": "StackEdit 已完全取代我所有用 Markdown 寫筆記的方式。這款免費的小型 PWA 很棒，使用簡單又能完成工作。"
+    },
+    "hl:stackedit[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "hl:stackedit[1].text": {
+      "h": "6275e1b5d7a0",
+      "t": "…以瀏覽器為基礎，容易使用，也容易與 git 儲存庫同步。我會為 D&D 團體記錄每次聚會的筆記，並自動轉成 GitHub Pages。"
+    },
+    "hl:stackedit[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "hl:stackedit[2].text": {
+      "h": "50d8bf44ac50",
+      "t": "我很喜歡 StackEdit，它會與您的 google drive 同步，支援 Markdown、多個資料夾，以及資料夾中的資料夾。"
+    },
+    "hl:stackedit[2].source": {
+      "h": "79d55aa63f58",
+      "t": "Hacker News，2018"
+    },
+    "hl:stackedit[3].text": {
+      "h": "e074792642c6",
+      "t": "…因為在手機上編輯時遇到錯誤，所以不再使用。而且它基本上已經有 2 年沒有維護了…"
+    },
+    "hl:stackedit[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "hl:stackedit[4].text": {
+      "h": "80495703bae9",
+      "t": "已停止開發，我遇到不少錯誤。"
+    },
+    "hl:stackedit[4].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News，2017"
+    },
+    "gr:reviews/stackedit:StackEdit:Performance.s": {
+      "h": "851d61e668e5",
+      "t": "我們沒有為這些應用程式評定速度。試跑時使用了接近 StackEdit 可接受的最長文字，但無法公平地計時每項工作。"
+    },
+    "gr:reviews/stackedit:StackEdit:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    },
+    "gr:reviews/stackedit:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typora 在 2026 年 4 月發布 1.13 版，並於 7 月發布 1.14 版，但其版本清單中有些更新沒有標註日期。"
+    },
+    "gr:reviews/stackedit:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:reviews/stackedit:Typora:Performance.s": {
+      "h": "851d61e668e5",
+      "t": "我們沒有為這些應用程式評定速度。試跑時使用了接近 StackEdit 可接受的最長文字，但無法公平地計時每項工作。"
+    },
+    "gr:reviews/stackedit:Typora:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    }
+  }
+}

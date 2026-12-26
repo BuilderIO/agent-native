@@ -168,7 +168,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though the Agent-Native edition leaves out the chat apps and schedules described below.**",
+          "**OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though the version Get installs leaves out its chat apps and schedules.**",
         good: [
           "**You can ask from your phone.** One person used OpenClaw to post a daily itinerary in a WhatsApp group on a trip.",
           "**You can edit its memory.** One user keeps OpenClaw’s notes in files they can read, change and track over time.",
@@ -177,7 +177,7 @@ export const manusAlternatives: AlternativesGuide = {
         bad: [
           "**Model bills can add up quickly.** One person’s first try with a top model cost about $500. Set a spending limit first.",
           "**Check its permissions before you start.** OpenClaw’s guide says even “Ask me” lets it change files in its working folder.",
-          "**Big jobs can fall apart.** One person who gave up says it struggled with real work and needed too much tinkering. Another says it got muddled about its own scheduled tasks.",
+          "**Big jobs can fall apart.** One person who gave up says it struggled with real work and needed too much tinkering; another says it got muddled about its own scheduled tasks.",
         ],
         quotes: [
           {
@@ -202,7 +202,7 @@ export const manusAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can you keep track of what OpenClaw costs?",
-            a: "**Roughly.** It can show an estimated cost under each reply when it knows the model’s price, which is a guide, not your bill. If you sign in with a plan you already pay for, you’ll usually see only how much text was used, counted in tokens.",
+            a: "**Roughly.** It can show an estimated cost under each reply when it knows the model’s price, a guide rather than your bill; on a plan you already pay for, you’ll usually see only tokens used.",
             sources: [
               [
                 "OpenClaw on costs",

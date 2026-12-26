@@ -196,7 +196,7 @@
       "h": "f62a7c101105",
       "t": "सब कुछ नहीं। Brave के दस्तावेज़ों में बुकमार्क इंपोर्ट करने और Chrome Web Store से एक्सटेंशन इंस्टॉल करने का तरीका दिया गया है। \n\n**आपका Google Account दोनों ब्राउज़र को सिंक नहीं रखेगा।** अपने फ़ोन के साथ टैब और पासवर्ड साझा करने के लिए वहाँ Brave इंस्टॉल करें और निजी सिंक कोड से अपने डिवाइस लिंक करें।"
     },
-    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
       "t": "आज़माते समय आप Chrome भी रख सकते हैं। रोज़ इस्तेमाल की जाने वाली कुछ साइटों से शुरू करें और जाँचें कि आप उनमें साइन इन कर सकते हैं और आपका पासवर्ड मैनेजर काम करता है।"
     },
@@ -208,19 +208,19 @@
       "h": "24ab24cb1846",
       "t": "**कुछ और इंस्टॉल करने की ज़रूरत नहीं है।** Shields डिफ़ॉल्ट रूप से थर्ड-पार्टी विज्ञापनों और ट्रैकर्स को ब्लॉक करता है। आप जो पेज पढ़ रहे हैं, उस पर क्या ब्लॉक हुआ है यह देखने के लिए एड्रेस बार में शेर के आइकन पर क्लिक करें। \n\nBrave के अपने स्टार्ट पेज पर फिर भी विज्ञापन दिख सकते हैं।"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
       "t": "स्थानीय Larkhollow Journal पेज पर Shields पैनल खुला हुआ Brave, जिसमें Shields चालू हैं और 0 ट्रैकर, विज्ञापन और अन्य चीज़ें ब्लॉक हुई दिख रही हैं"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "t": "Shields चालू"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
       "t": "स्थानीय Larkhollow Journal पेज पर Shields के ऐडवांस विकल्प खुले हुए Brave, जिसमें ट्रैकर्स और विज्ञापनों, HTTPS अपग्रेड, स्क्रिप्ट, फ़िंगरप्रिंटिंग और थर्ड-पार्टी कुकीज़ के कंट्रोल दिख रहे हैं"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
       "t": "ऐडवांस विकल्प"
     },
@@ -228,11 +228,11 @@
       "h": "88d8b3b41d9a",
       "t": "अगर कोई पेज काम करना बंद कर दे, तो उस साइट के लिए Shields बंद करके फिर कोशिश करें। ऐडवांस विकल्पों में आप एक बार में एक चीज़ बदल सकते हैं, जैसे स्क्रिप्ट या थर्ड-पार्टी कुकीज़। \n\nज़्यादा नियंत्रण के लिए Brave, uBlock Origin की अपनी कॉपी भी देता है, जिसे Chrome अब नहीं चलाता।"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
       "h": "4fd522c2f398",
       "t": "Brave के एक उपयोगकर्ता ने ब्राउज़ करते समय पहले से ज़्यादा रुकावटें देखीं। उन्होंने लिखा, "
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
       "t": "“कई वेबसाइटें जहाँ मुझे वे कैप्चा और Cloudflare सुरक्षा परतें नहीं दिखती थीं, वहाँ अब वे नियमित रूप से दिखने लगी हैं।”"
     },

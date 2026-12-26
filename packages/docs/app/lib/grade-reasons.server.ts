@@ -1245,11 +1245,6 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because the PowerPoint export we’d need is part of a paid Pitch plan.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "Pitch has no speed grade, because we couldn’t time its picture job reliably.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the Pitch presentation app, so we haven’t graded user feedback.",

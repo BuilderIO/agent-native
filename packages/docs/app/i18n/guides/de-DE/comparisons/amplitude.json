@@ -369,64 +369,32 @@
       "t": "PostHogs Anleitung deckt den Ereignisimport ab. Sie brauchen einen kostenpflichtigen PostHog-Tarif, um ihn auszuführen, auch wenn der Import selbst kostenlos ist. Kohorten müssen auch erneut erstellt werden."
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
-      "h": "bc1c29a467ae",
-      "t": "Nicht bestätigt"
+      "h": "1e6b7d9ee1db",
+      "t": "Kein Import von Events"
     },
     "alt:amplitude:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "Nicht bestätigt"
+      "h": "0351bc0e60db",
+      "t": "Erneut erstellen"
     },
     "alt:amplitude:compat.table.row[1].c[2]": {
-      "h": "0522a19605af",
-      "t": "Wir haben keinen Weg bestätigt, Amplitude-Daten in Umami zu bringen. Planen Sie, Ihre Ereignisse hinzuzufügen und Ihre Trichter erneut zu bauen."
+      "h": "459da7df2838",
+      "t": "Umami kann frühere Amplitude-Events nicht importieren. Richten Sie das Tracking in Umami ein und erstellen Sie Ihre Funnels dort neu. Nutzen Sie Amplitude weiterhin für Ihre bisherigen Berichte."
     },
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "t": "PostHog-Bilder: die selbst gehostete Version, nicht PostHog Cloud."
     },
-    "orig:amplitude:plans": {
-      "h": "bd48281ab276",
-      "t": "Amplitude ist **bis zu 2 Millionen Ereignisse pro Monat kostenlos**, mit 10.000 Sitzungsaufzeichnungen, 10 gespeicherten Diagrammen und ohne Grenze für Teammitglieder. Plus braucht eine Karte und hält die ersten 2 Millionen Ereignisse kostenlos. Bei 5 Millionen Ereignissen pro Monat kostet es $281 pro Monat oder $225 pro Monat bei jährlicher Zahlung. Growth und Enterprise werden per Angebot bepreist. Preise geprüft im Dezember 2026."
-    },
-    "orig:amplitude:guideLink": {
-      "h": "3e003fd8af8d",
-      "t": "Amplitude-Alternativen vergleichen"
-    },
-    "orig:amplitude:ch[0].fit": {
-      "h": "6b54e26bb213",
-      "t": "für ein anderes gehostetes Werkzeug rund um Produktfragen"
-    },
-    "orig:amplitude:ch[1].fit": {
-      "h": "bd31ca516bb2",
-      "t": "für Webseitenstatistiken auf Ihrem eigenen Server"
-    },
-    "orig:amplitude:ch[2].fit": {
-      "h": "648138eddaba",
-      "t": "für einfache Webseitenzahlen ohne Cookies"
-    },
-    "orig:amplitude:st:posthog-funnels.heading": {
-      "h": "ce050cf9e470",
-      "t": "Warum könnte eine Conversion aus einem Trichter verschwinden?"
-    },
-    "orig:amplitude:st:posthog-funnels.body": {
-      "h": "f29ab7a11f59",
-      "t": "Angenommen, jemand meldet sich am Freitag an und upgradet am Samstag. **Ein PostHog-Trichter, der am Freitag endet, verpasst das Upgrade.** Erweitern Sie den Datumsbereich, um den Samstag einzuschließen, bevor Sie die Summen mit Ihrem Amplitude-Diagramm vergleichen."
-    },
-    "orig:amplitude:st:posthog-funnels.img[0].alt": {
-      "h": "a9f5c4554728",
-      "t": "Amplitudes Illustration eines Conversion-Trichters von einer Willkommensseite zu einem Upgrade."
-    },
     "cmp:amplitude:gridIntro": {
-      "h": "5435fe22bebf",
-      "t": "Umamis Funktionen stammen aus seiner Dokumentation und haben keine Testnote."
+      "h": "6920d78e3741",
+      "t": "Umamis kostenlose, selbst gehostete Edition umfasst Funnels, Retention-Berichte und Sitzungsaufzeichnungen."
     },
     "cmp:amplitude:takeaway": {
       "h": "12c97cf7cbb8",
       "t": "**Bleiben Sie bei Amplitude**, wenn Produktmanager und Marketer den größten Teil der Recherche machen, wenn Sie in den kostenlosen Tarif passen oder wenn Ihr Team seinen Diagrammen bereits vertraut. Dieses Vertrauen neu aufzubauen dauert länger als die Daten zu verschieben.\n\n**Wählen Sie PostHog**, wenn Entwickler es betreiben, wenn Sie einen Fehlerverfolger neben Ihren Diagrammen möchten oder wenn Sie Feature Flags brauchen. Für die meisten Teams, die Amplitude verlassen, ist PostHog die nähere Wahl: seine Kohorten und Retentionsdiagramme sind flexibler, und es hat Flags. **Wählen Sie Umami**, wenn Sie ein leichteres Werkzeug auf Ihrem eigenen Server möchten, mit Trichtern, einfachen Kohorten, Fehlerproblemen und Aufzeichnungen und ohne Ereignisrechnung. Seine Retentionsdiagramme zählen nur tägliche Rückkehr nach einem ersten Besuch, und es hat keine Feature Flags, koppeln Sie es also mit einem separaten Flags-Werkzeug, wenn Sie sie brauchen.\n\n**Wenn Sie nur wegen des Preises gehen,** schätzen Sie zuerst Amplitudes und PostHogs Rechnungen mit der Ereigniszahl des letzten Monats. Die Antwort könnte Sie überraschen."
     },
     "cmp:amplitude:method": {
-      "h": "5327f701b455",
-      "t": "Funktionen, Grenzen und Preise stammen aus der eigenen Dokumentation und der Preisseite jedes Unternehmens. Wir haben nicht dieselben Ereignisse in die Apps geladen.\n\nDas meiste Nutzer-Feedback zu PostHog stammt von Hacker News. Supportbeiträge und Fehlerberichte zählen nicht zu einer Note. Die Rechnung bei 5 Millionen Ereignissen nutzt die veröffentlichten Raten von Amplitude und PostHog. Umamis Zeilen stammen aus seiner eigenen Dokumentation, seiner Preisseite und seinem Code in Version 3.5.1. Für Umamis Bilder haben wir Version 3.5.1 selbst betrieben und sie mit erfundenen Besuchen gefüllt. Wir haben seine Fehlererfassung oder Aufzeichnungen nicht ausprobiert. PostHogs Bilder zeigen einen Build vom Dezember 2026, den wir am 23. Dezember 2026 auf unserem eigenen Server mit den mitgelieferten Demodaten betrieben haben. Der Leitfaden beschreibt PostHog Cloud, mit der sich die Version unseres Stores verbindet."
+      "h": "40535378a6fe",
+      "t": "Funktionen, Limits und Preise stammen aus der Dokumentation und der Preisseite des jeweiligen Unternehmens. Um zu prüfen, ob sich der Verlauf übertragen lässt, haben wir 10 Events im Format der Amplitude Export API erstellt und am 26. Dezember 2026 unter Linux getestet. Der Importer von PostHog hat alle 10 konvertiert und dabei Zeitangaben und Eigenschaften beibehalten. Da wir die Events selbst erstellt haben, ist das eine Anzahl und kein Buchstabe, und wir haben keinen PostHog-Server betrieben, um zu prüfen, ob sie dort gespeichert wurden. Umami bietet keine Möglichkeit, Amplitude-Events zu importieren.\n\nDas Nutzer-Feedback zu PostHog stammt größtenteils von Hacker News. Support-Beiträge und Fehlerberichte fließen nicht in die Bewertung ein. Die Kosten für 5 Millionen Events basieren auf den veröffentlichten Preisen von Amplitude und PostHog. Die Angaben zu Umami stammen aus der eigenen Dokumentation, der Preisseite und dem Code der Version 3.5.1. Für die Abbildungen von Umami haben wir Version 3.5.1 selbst ausgeführt und mit erfundenen Besuchen befüllt. Die Fehlererfassung und Aufzeichnungen haben wir nicht getestet. Die Abbildungen von PostHog zeigen einen Build vom Dezember 2026, den wir am 23. Dezember 2026 auf unserem eigenen Server mit den enthaltenen Demo-Daten ausgeführt haben. Die Anleitung beschreibt PostHog Cloud, mit dem sich unsere Store-Version verbindet."
     },
     "cmp:amplitude:row:event-charts.note": {
       "h": "d3b2f7f74974",
@@ -449,8 +417,8 @@
       "t": "Messen Sie für einen Vergleich mit Umami die tägliche Rückkehr nach einem ersten Besuch. Umami lässt Sie nicht das Start-Ereignis oder eine wöchentliche Periode wählen."
     },
     "cmp:amplitude:row:export-data.note": {
-      "h": "c239a6ec51b2",
-      "t": "Amplitude und PostHog exportieren die Zahlen eines Diagramms als CSV-Datei. Umami Cloud exportiert die Rohdaten einer Seite. Wir haben keinen Export der Zahlen hinter einem einzelnen Diagramm bestätigt."
+      "h": "e04f228a00a9",
+      "t": "Amplitude und PostHog exportieren die Zahlen eines Diagramms als CSV-Datei. In Umami können Sie einen aufgeschlüsselten Bericht oder eine erweiterte Metrik-Tabelle als CSV herunterladen."
     },
     "cmp:amplitude:row:user-paths.note": {
       "h": "06a5344f53b7",
@@ -621,16 +589,16 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/amplitude:Amplitude:Performance.s": {
-      "h": "ae2d1fd28358",
-      "t": "Wir haben dies nicht zeitlich gemessen, weil wir nicht dieselben Ereignisse in beide geladen haben."
+      "h": "7f80c4798cba",
+      "t": "Amplitude funktioniert nur in einem angemeldeten Online-Konto. Deshalb haben wir die Leistung nicht mit PostHog verglichen."
     },
     "gr:alternatives/amplitude:Amplitude:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/amplitude:Amplitude:User feedback.s": {
-      "h": "fccd79279c00",
-      "t": "Wir konnten die 40 aus erster Hand stammenden Meinungen zu Amplitude, die für eine Nutzer-Feedback-Note nötig sind, nicht überprüfen."
+      "h": "addbaad9f29b",
+      "t": "Wir konnten die 10 persönlichen Meinungen zu Amplitude, die für eine Bewertung des Nutzer-Feedbacks erforderlich sind, nicht verifizieren."
     },
     "gr:alternatives/amplitude:Amplitude:User feedback.st": {
       "h": "a1854e1350e4",
@@ -645,8 +613,8 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/amplitude:PostHog:Performance.s": {
-      "h": "ae2d1fd28358",
-      "t": "Wir haben dies nicht zeitlich gemessen, weil wir nicht dieselben Ereignisse in beide geladen haben."
+      "h": "7f80c4798cba",
+      "t": "Amplitude funktioniert nur in einem angemeldeten Online-Konto. Deshalb haben wir die Leistung nicht mit PostHog verglichen."
     },
     "gr:alternatives/amplitude:PostHog:Performance.st": {
       "h": "6cd49c0652e4",
@@ -661,16 +629,16 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/amplitude:Umami:Performance.s": {
-      "h": "7099a540daba",
-      "t": "Wir haben Umami nicht zeitlich gemessen, weil wir kein Amplitude-Konto mit denselben Ereignissen zum Vergleichen haben."
+      "h": "7ee2e2e4d64b",
+      "t": "Amplitude funktioniert nur in einem angemeldeten Online-Konto. Deshalb haben wir die Leistung nicht mit Umami verglichen."
     },
     "gr:alternatives/amplitude:Umami:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
     "gr:alternatives/amplitude:Umami:User feedback.s": {
-      "h": "a34f179608c8",
-      "t": "Wir haben die 40 aus erster Hand stammenden Meinungen, die für die Bewertung des Nutzer-Feedbacks für Umami nötig sind, noch nicht überprüft."
+      "h": "956fa1a94073",
+      "t": "Wir konnten die 10 persönlichen Meinungen, die für eine Bewertung des Nutzer-Feedbacks zu Umami erforderlich sind, nicht verifizieren."
     },
     "gr:alternatives/amplitude:Umami:User feedback.st": {
       "h": "a1854e1350e4",

@@ -111,38 +111,6 @@ export const audacity: AppGuide = {
   stories: [
     {
       kind: "story",
-      id: "voice-and-music",
-      heading: "Can you mix a voice with music in Audacity?",
-      blocks: [
-        {
-          text: [
-            "Yes. Give the voice one track and each piece of music its own.",
-          ],
-        },
-        {
-          text: [
-            "In the episode pictured near the top of this page, the narrator, the theme, the background music and the closing music each have a track and a color.",
-          ],
-        },
-        {
-          text: [
-            "**You can turn the music down under the voice right on the clip**, then bring it back up when the talking stops.",
-          ],
-        },
-        {
-          text: [
-            "Audacity has no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview.",
-          ],
-        },
-        {
-          text: [
-            "For a show with twenty tracks, Audition is easier to manage.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
       id: "steady-noise",
       heading: "Can Audacity clean up a noisy recording?",
       blocks: [
@@ -181,6 +149,38 @@ export const audacity: AppGuide = {
           href: "https://www.audacityteam.org/manual/effects/noise-removal-and-repair/noise-reduction/",
         },
         ".",
+      ],
+    },
+    {
+      kind: "story",
+      id: "voice-and-music",
+      heading: "Can you mix a voice with music in Audacity?",
+      blocks: [
+        {
+          text: [
+            "Yes. Give the voice one track and each piece of music its own.",
+          ],
+        },
+        {
+          text: [
+            "In the episode pictured near the top of this page, the narrator, the theme, the background music and the closing music each have a track and a color.",
+          ],
+        },
+        {
+          text: [
+            "**You can turn the music down under the voice right on the clip**, then bring it back up when the talking stops.",
+          ],
+        },
+        {
+          text: [
+            "Audacity has no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview.",
+          ],
+        },
+        {
+          text: [
+            "For a show with twenty tracks, Audition is easier to manage.",
+          ],
+        },
       ],
     },
     {

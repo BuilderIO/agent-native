@@ -196,7 +196,12 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "Check the last paragraph against the original before replacing it.\n\nStackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers.",
+            "Check the last paragraph against the original before replacing it.",
+          ],
+        },
+        {
+          text: [
+            "StackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers.",
           ],
         },
       ],

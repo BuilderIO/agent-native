@@ -1,0 +1,788 @@
+{
+  "units": {
+    "rev:dbeaver:title": {
+      "h": "f904bd4ea88a",
+      "t": "DBeaver レビュー: DataGrip や TablePlus の代わりになる？"
+    },
+    "rev:dbeaver:desc": {
+      "h": "1d4d89ebaefd",
+      "t": "DBeaver Community は、複数のデータベースを1つのウィンドウで扱える無料の SQL エディターです。テーブル間のつながりを図で示し、編集を実行する前に SQL でプレビューできます。複数のクエリにまたがる列名の変更には注意が必要です。クエリ結果のグラフ表示は有料機能です。"
+    },
+    "rev:dbeaver:edition": {
+      "h": "4e0600d6f6c9",
+      "t": "テスト日: 2026年12月 · DBeaver Community 26.3.1 · Mac、PostgreSQL でテスト"
+    },
+    "rev:dbeaver:intro": {
+      "h": "9b15c151d8ba",
+      "t": "DBeaver Community では、2つのテーブルと、それらを結合するクエリを開いておけます。無料版の TablePlus よりタブを1つ多く使えます。DataGrip から乗り換える場合、複数のクエリにまたがって列名を変更するときはどうなるでしょうか？"
+    },
+    "rev:dbeaver:v.intro": {
+      "h": "4c2de97f79e0",
+      "t": "**アプリを切り替えずに、PostgreSQL データベースを調べ、行を編集し、クエリプランを確認できます。** DBeaver Community なら、この3つを無料で行えます。データベースの構造をよく変更する場合や、クエリ結果をグラフにする場合は、選ぶのが難しくなります。"
+    },
+    "rev:dbeaver:v.good[0]": {
+      "h": "07918c6c7162",
+      "t": "**関連するテーブルを開いたままにできます。** 3つ目のタブでクエリを作業しながら、結合する両方のテーブルを確認できます。無料版の TablePlus ではタブは2つまでです。"
+    },
+    "rev:dbeaver:v.good[1]": {
+      "h": "0e755735458d",
+      "t": "**初めて使うデータベースの構成を把握できます。** DBeaver は関連するテーブルを線で結びます。PostgreSQL では、クエリの実行時にデータベースが行う処理の手順も確認できます。"
+    },
+    "rev:dbeaver:v.good[2]": {
+      "h": "73965435af4b",
+      "t": "**保存する前に間違いを見つけられます。** SQL プレビューでは、SET に新しい値が表示され、WHERE で対象の行がわかります。変更がデータベースに反映される前に、両方を確認できます。"
+    },
+    "rev:dbeaver:v.bad[0]": {
+      "h": "bce333bebbb5",
+      "t": "**画面が込み入っています。** SQL エディターと結果の周囲にツールバーがあります。TablePlus のようにクエリの表示領域を広く取りたい場合は、あまり使わないボタンを非表示にしてみてください。"
+    },
+    "rev:dbeaver:v.bad[1]": {
+      "h": "7fc033bc4362",
+      "t": "**使い慣れた機能の一部は有料です。** クエリ結果のグラフ表示と MongoDB のサポートは Lite に含まれ、年額は $113 です。2つのテーブル全体の行を比較するには、年額 $255 の Enterprise または Ultimate が必要です。"
+    },
+    "rev:dbeaver:v.bad[2]": {
+      "h": "e75aff11cf34",
+      "t": "**列名の変更には注意が必要です。** JetBrains の説明では、DataGrip は列名の変更が影響するクエリを一覧表示します。DBeaver では同等の機能を見つけられなかったため、保存済みの SQL を検索して古い列名が残っていないか確認してください。"
+    },
+    "rev:dbeaver:choice": {
+      "h": "b969bf86b8b2",
+      "t": "Mac、Windows、Linux 向けの無料オープンソースな DataGrip、TablePlus 代替アプリ"
+    },
+    "rev:dbeaver:reason": {
+      "h": "e9f6cacf8610",
+      "t": "DBeaver ではテーブル間のつながりを図で確認でき、保存前に編集内容をチェックできます。ウィンドウは TablePlus より込み入っていて、クエリにまたがる変更の確認は DataGrip のほうが便利です。"
+    },
+    "rev:dbeaver:win.alt": {
+      "h": "9c2f70b2998c",
+      "t": "DBeaver で航空路線を収益順に並べるクエリと、その下に表示された結果。"
+    },
+    "rev:dbeaver:slides[0].alt": {
+      "h": "9f1e4d3c35be",
+      "t": "DBeaver で航空会社のデータベースにある9つのテーブルを表示。関連するテーブルは線で結ばれています。"
+    },
+    "rev:dbeaver:slides[1].alt": {
+      "h": "619bbab5e782",
+      "t": "DBeaver で、1便のステータスを Delayed に変更する SQL を表示したウィンドウ。"
+    },
+    "rev:dbeaver:slides[2].alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver で作成したフェリーのサンプルテーブル。bikes_left 列が 3 以上の行だけを残すクエリと、すべてのフェリーを表示する2つ目のクエリ。"
+    },
+    "rev:dbeaver:slides[2].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver で作成したフェリーのサンプルテーブル。bikes_left 列が 3 以上の行だけを残すクエリと、すべてのフェリーを表示する2つ目のクエリ。"
+    },
+    "rev:dbeaver:headline": {
+      "h": "d25c9b5c21a3",
+      "t": "DataGrip や TablePlus と比べて、DBeaver の使い心地は？"
+    },
+    "rev:dbeaver:body": {
+      "h": "c3ed689f37d3",
+      "t": "**クエリとその結果を同時に表示できます。** DBeaver ではそれぞれに操作機能があるため、TablePlus よりウィンドウが込み入って感じられます。"
+    },
+    "rev:dbeaver:result": {
+      "h": "ad3262a6a76f",
+      "t": "使い慣れていないデータベースでは、図から確認を始めると便利です。2つのテーブルを結ぶ線をたどると、結合に使う列がわかります。"
+    },
+    "rev:dbeaver:snag": {
+      "h": "016f65c5228b",
+      "t": "結果をよくグラフにするなら、TablePlus ではグリッドの横にその機能があります。DBeaver ではクエリ結果のグラフ表示は有料版の機能です。"
+    },
+    "rev:dbeaver:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:dbeaver:tradeoff": {
+      "h": "e5a96e7430bb",
+      "t": "**比較したい内容をよく確認してください。** DBeaver のガイドによると、Community では2つのスキーマの違いを確認できます。それらを一致させるスクリプトの生成や、テーブルの行が同じかどうかの確認には Enterprise または Ultimate が必要です。JetBrains の説明では、DataGrip にはどちらの機能もあります。"
+    },
+    "rev:dbeaver:takeaway": {
+      "h": "6310a5f6dfd3",
+      "t": "**DBeaver Community に乗り換える**のは、普段のクエリや編集でタブを2つより多く使いたい場合や、仕事でデータベースを調べる無料の方法が必要な場合です。\n\n**DataGrip を使い続ける**のは、複数のクエリにまたがる列名の変更や、テーブル全体の比較をよく行う場合です。非商用利用なら無料です。\n\n**TablePlus を使い続ける**のは、シンプルなレイアウトが好みの場合や、クエリ結果をよくグラフにする場合です。"
+    },
+    "rev:dbeaver:feedback": {
+      "h": "d141e59bd007",
+      "t": "このレビューでは Mac 版の DBeaver Community を取り上げています。バージョン 26.3.1 で上限を 200 から引き上げた後、50,000 行がどう表示されるかを確認しました。PostgreSQL で1回、SQLite で2回、一時停止時間を測定しました。機能比較では DataGrip を基準にしています。DBeaver に関するユーザーの評価の多くは Hacker News から集めました。"
+    },
+    "rev:dbeaver:perf": {
+      "h": "d92dfbd07c60",
+      "t": "PostgreSQL では、DBeaver は200万行を CSV にエクスポートするのに約16秒かかりました。DataGrip は閲覧用に50,000行を読み込むのに約19秒かかりました。"
+    },
+    "rev:dbeaver:method[0][0]": {
+      "h": "4a2958369d36",
+      "t": "DBeaver の有料版でのみ使える機能は、DBeaver Community の評価でそれぞれ0.5点として扱います。"
+    },
+    "rev:dbeaver:compat.heading": {
+      "h": "066b96f71f90",
+      "t": "DataGrip や TablePlus の設定を DBeaver に引き継げますか？"
+    },
+    "rev:dbeaver:compat.body": {
+      "h": "869babd4c5b0",
+      "t": "DBeaver のガイドによると、プロジェクトフォルダから DataGrip のプロジェクトをインポートできます。"
+    },
+    "rev:dbeaver:compat.evidence": {
+      "h": "e5783224508d",
+      "t": "DBeaver での接続のインポート方法"
+    },
+    "rev:dbeaver:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "引き継ぐ内容"
+    },
+    "rev:dbeaver:compat.table.takeaway": {
+      "h": "131e030bb62d",
+      "t": "データはデータベースに保存されるため、接続の設定が終わるまでは現在のアプリと DBeaver を併用できます。"
+    },
+    "rev:dbeaver:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:dbeaver:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認しておくこと"
+    },
+    "rev:dbeaver:compat.table.row[0].c[0]": {
+      "h": "e872bdd3db14",
+      "t": "DBeaver のインポートガイドに記載あり"
+    },
+    "rev:dbeaver:compat.table.row[0].c[1]": {
+      "h": "6450af89c13c",
+      "t": "ガイドで説明されているのは接続です。パスワードと SSH キーは別途入力する必要があります。インポートは試していません。"
+    },
+    "rev:dbeaver:compat.table.row[1].c[0]": {
+      "h": "7623b3d1fa6b",
+      "t": "インポート対象の一覧に記載なし"
+    },
+    "rev:dbeaver:compat.table.row[1].c[1]": {
+      "h": "ad7154e5d23e",
+      "t": "これらの接続は DBeaver で再設定する予定を立ててください。"
+    },
+    "rev:dbeaver:compat.table.row[2].c[0]": {
+      "h": "3c906fe83e60",
+      "t": "影響を受けるクエリの一覧は見つかりませんでした"
+    },
+    "rev:dbeaver:compat.table.row[2].c[1]": {
+      "h": "1384bc6f2223",
+      "t": "保存済みの SQL を検索して、古い列名を自分で探してください。"
+    },
+    "rev:dbeaver:qa[0][0]": {
+      "h": "554cbe80a9a0",
+      "t": "DBeaver は仕事でも本当に無料ですか？"
+    },
+    "rev:dbeaver:qa[0][1]": {
+      "h": "02a3d3693d15",
+      "t": "**はい。DBeaver Community は、商用利用も含めて無料で使えるオープンソースソフトウェアです。** 有料版ではクエリ結果のグラフ表示などの機能が追加されます。サブスクリプションなしで Community を使い続けられます。"
+    },
+    "rev:dbeaver:qa[0][2]": {
+      "h": "ec8678a81bf0",
+      "t": "DBeaver のエディションと料金"
+    },
+    "rev:dbeaver:qa[1][0]": {
+      "h": "a83676d0cdd8",
+      "t": "DBeaver で MongoDB や Redis を使えますか？"
+    },
+    "rev:dbeaver:qa[1][1]": {
+      "h": "27edf9a17c2b",
+      "t": "**DBeaver では、どちらも Lite 以上のエディションで利用できます。** DataGrip で MongoDB を使っている場合や、TablePlus でどちらかのデータベースを使っている場合は、乗り換え前に DBeaver の有料ライセンスも考慮してください。"
+    },
+    "rev:dbeaver:qa[1][2]": {
+      "h": "a7dd111f914d",
+      "t": "DBeaver のエディション"
+    },
+    "rev:dbeaver:qa[2][0]": {
+      "h": "b5b809fb9854",
+      "t": "DBeaver は SQLite や DuckDB のファイルに使えますか？"
+    },
+    "rev:dbeaver:qa[2][1]": {
+      "h": "9533b81912b2",
+      "t": "**DBeaver Community では、どちらも開けます。** あるユーザーは DuckDB に接続し、CSV と Excel のファイルを SQL で結合したと説明しています。SQLite では、変更を確認するために接続を更新する必要があったというユーザーの報告があります。"
+    },
+    "rev:dbeaver:qa[2][2]": {
+      "h": "c5e90b0c1539",
+      "t": "SQLite に関するユーザーの体験"
+    },
+    "rev:dbeaver:qa[3][0]": {
+      "h": "5eba7380abbc",
+      "t": "DBeaver の画面をすっきりさせられますか？"
+    },
+    "rev:dbeaver:qa[3][1]": {
+      "h": "58646df7eba5",
+      "t": "**はい。使わないツールバーボタンは非表示にできます。** DBeaver のガイドでは、Window メニューから Customize Perspective を開く方法を紹介しています。"
+    },
+    "rev:dbeaver:qa[3][2]": {
+      "h": "ad872c01678b",
+      "t": "DBeaver のツールバーをカスタマイズ"
+    },
+    "rev:dbeaver:qa[4][0]": {
+      "h": "eb7095dd905b",
+      "t": "DBeaver に SQL を作成してもらえますか？"
+    },
+    "rev:dbeaver:qa[4][1]": {
+      "h": "30431ff06d67",
+      "t": "**AI サービスまたはローカルモデルに接続すれば可能です。** DBeaver のガイドでは、質問を SQL に変換する方法として OpenAI、GitHub Copilot、Ollama を紹介しています。"
+    },
+    "rev:dbeaver:qa[4][2]": {
+      "h": "73c89f0891d6",
+      "t": "DBeaver の AI チャット"
+    },
+    "rev:dbeaver:qa[5][0]": {
+      "h": "388afddf8d3c",
+      "t": "Mod で DBeaver にどんな機能を追加できますか？"
+    },
+    "rev:dbeaver:qa[5][1]": {
+      "h": "6aa6cc5ba1ab",
+      "t": "**Compare results を使うと、開いている2つの結果の違いを確認できます。** すでに読み込まれた行のみが対象です。どちらの結果でも、値が重複せず null もない列を選んでください。Copy Mermaid は、選択したテーブルとそのつながりを図に変換します。README に貼り付けて使えます。"
+    },
+    "rev:dbeaver:qa[5][2]": {
+      "h": "1347c93b2abc",
+      "t": "DBeaver の Mod"
+    },
+    "rev:dbeaver:rep:fb[0].love": {
+      "h": "af9cc54a3a75",
+      "t": "**DataGrip は SQL の補完機能が高く評価されています。**"
+    },
+    "rev:dbeaver:rep:fb[0].miss": {
+      "h": "1b79e35003dc",
+      "t": "**DataGrip の起動は、古い車のエンジンをかけるようだというユーザーがいます。**"
+    },
+    "rev:dbeaver:rep:fb[0].q[0].text": {
+      "h": "737f51d6d168",
+      "t": "DBeaver から DataGrip に乗り換えましたが、とても満足しています。"
+    },
+    "rev:dbeaver:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:dbeaver:rep:fb[0].q[1].text": {
+      "h": "b7618a3cdc4e",
+      "t": "でも、DataGrip を開くのは本当に嫌です。40年代の車をクランクで始動しようとしているような感じです。"
+    },
+    "rev:dbeaver:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:dbeaver:rep:fb[1].love": {
+      "h": "a6ad2c77df0f",
+      "t": "**TablePlus のデザインと動作の速さを評価するユーザーがいます。**"
+    },
+    "rev:dbeaver:rep:fb[1].miss": {
+      "h": "d37013cccf48",
+      "t": "**無料版のタブ数制限を不便に感じるユーザーがいます。**"
+    },
+    "rev:dbeaver:rep:fb[1].q[0].text": {
+      "h": "65a167ec0b46",
+      "t": "TablePlus を何年か使っていますが、とても気に入っています。デザインがよく、動作も速いです。"
+    },
+    "rev:dbeaver:rep:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "rev:dbeaver:rep:fb[1].q[1].text": {
+      "h": "a9de117e1683",
+      "t": "無料版には同時に開けるタブ数などの不便な制限がありますが、使い始めたばかりなら十分です。"
+    },
+    "rev:dbeaver:rep:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "rev:dbeaver:rep:fb[2].love": {
+      "h": "4d1735fab123",
+      "t": "**DBeaver でさまざまなデータベースに接続できる点を気に入っているユーザーがいます。**"
+    },
+    "rev:dbeaver:rep:fb[2].miss": {
+      "h": "d35b8c57071e",
+      "t": "**DBeaver は画面がごちゃついて感じられることがあります。**ポップアップが多く、クリック数が多すぎるという声があります。"
+    },
+    "rev:dbeaver:rep:fb[2].q[0].text": {
+      "h": "f1c0bc1c6401",
+      "t": "DataGrip は以前も今も、おそらく非常に高機能で、補完機能も優れています。今は DBeaver を使っていますが、とても安定しています。"
+    },
+    "rev:dbeaver:rep:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:dbeaver:rep:fb[2].q[1].text": {
+      "h": "8c40f6518eb9",
+      "t": "DBeaver は少し扱いにくいところがありますが、どのデータベースにアクセスする場合でも使える万能ツールなので、私にとっては小さな欠点です。"
+    },
+    "rev:dbeaver:rep:fb[2].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:dbeaver:rep:fb[2].q[2].text": {
+      "h": "7a5c9de539f1",
+      "t": "基本的な操作をするだけなのに、クリックがものすごく多い"
+    },
+    "rev:dbeaver:rep:fb[2].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "rev:dbeaver:rep:fb[2].q[3].text": {
+      "h": "227c20f09665",
+      "t": "煩わしいポップアップをどうしても止められません。"
+    },
+    "rev:dbeaver:rep:fb[2].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:dbeaver:st:everyday-query.heading": {
+      "h": "12aaa773da4a",
+      "t": "DBeaver で日常的なクエリを処理できますか？"
+    },
+    "rev:dbeaver:st:everyday-query.body": {
+      "h": "23ea51d8dc59",
+      "t": "はい。**SQL エディターを離れずに結果を確認でき**、DBeaver のガイドでは入力中にテーブル名や列名の候補を表示する方法も説明されています。**50,000 行を表示すると、アプリが一時停止することがあります。**通常の 200 行から上限を引き上げたところ、PostgreSQL では約 20 秒、SQLite では約 8 秒停止した後、自動的に復帰しました。必要な分だけ上限を引き上げてください。"
+    },
+    "rev:dbeaver:st:everyday-query.img[0].alt": {
+      "h": "ea0e567894db",
+      "t": "DBeaver で収益順に並べた航空路線。"
+    },
+    "rev:dbeaver:st:everyday-query.img[1].alt": {
+      "h": "a7516eeb28f1",
+      "t": "同じ航空路線を DataGrip で収益順に並べたもの。"
+    },
+    "rev:dbeaver:st:everyday-query.img[2].alt": {
+      "h": "26e67a69308b",
+      "t": "同じ航空路線を TablePlus で収益順に並べたもの。"
+    },
+    "rev:dbeaver:st:everyday-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "rev:dbeaver:st:everyday-query.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:dbeaver:st:everyday-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "rev:dbeaver:st:everyday-query.credit[3]": {
+      "h": "83c109bee29f",
+      "t": "。それぞれ単独で実行したもので、比較ではありません。"
+    },
+    "rev:dbeaver:st:fixing-data.heading": {
+      "h": "888e7d893508",
+      "t": "DBeaver で本番データを誤って壊さずに済みますか？"
+    },
+    "rev:dbeaver:st:fixing-data.body": {
+      "h": "64d27bd47c74",
+      "t": "どのデータベースが本番環境かを設定しておけば、大いに役立ちます。変更したセルは保存するまで反映されず、実行前に SQL を確認できます。**DBeaver のガイドによると、接続を Production に設定すると赤色で表示され、変更時に確認を求められます。**この方法で作業している人は、「取り返しのつかないミスをほとんどしなくなりました」と話しています。本番データを編集する前に、接続の種類を確認してください。DataGrip と TablePlus でも、テーブルの編集内容は送信するまで反映されません。"
+    },
+    "rev:dbeaver:st:fixing-data.img[0].alt": {
+      "h": "6221ed6a6099",
+      "t": "DBeaver でフライトを Delayed に変更しました。まだ保存していません。"
+    },
+    "rev:dbeaver:st:fixing-data.img[1].alt": {
+      "h": "ab7b7385d9a0",
+      "t": "同じ変更を実行する前の SQL。DBeaver で表示。"
+    },
+    "rev:dbeaver:st:fixing-data.img[2].alt": {
+      "h": "867a73d6c44b",
+      "t": "DataGrip でフライトを Delayed に変更しました。まだ送信していません。"
+    },
+    "rev:dbeaver:st:fixing-data.img[3].alt": {
+      "h": "03f4abb8164f",
+      "t": "TablePlus でフライトを Delayed に変更しました。まだコミットしていません。"
+    },
+    "rev:dbeaver:st:fixing-data.credit[0]": {
+      "h": "8fd614114cb6",
+      "t": "引用元は"
+    },
+    "rev:dbeaver:st:fixing-data.credit[1]": {
+      "h": "392b53c9669d",
+      "t": "Hacker News のコメント"
+    },
+    "rev:dbeaver:st:fixing-data.credit[2]": {
+      "h": "a641ebf185e0",
+      "t": "です。Production と Development の設定については、"
+    },
+    "rev:dbeaver:st:fixing-data.credit[3]": {
+      "h": "316c78f67dd0",
+      "t": "DBeaver の接続種類に関するガイド"
+    },
+    "rev:dbeaver:st:fixing-data.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "をご覧ください。"
+    },
+    "rev:dbeaver:st:fixing-data.credit[5]": {
+      "h": "a1e0bccdacd7",
+      "t": "航空会社のデモデータベースは、"
+    },
+    "rev:dbeaver:st:fixing-data.credit[6]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "rev:dbeaver:st:fixing-data.credit[7]": {
+      "h": "f435a0332168",
+      "t": "が提供するものを MIT ライセンスで使用しています。乗客は架空の人物です。"
+    },
+    "rev:dbeaver:st:database-diagram.heading": {
+      "h": "9366763f3502",
+      "t": "DBeaver でテーブル同士のつながりを確認できますか？"
+    },
+    "rev:dbeaver:st:database-diagram.body": {
+      "h": "36ab3b75524e",
+      "t": "はい。**線をたどると、2 つのテーブルでどの列同士がつながっているか確認できます。**JOIN を書くときに迷わずに済みます。DataGrip と TablePlus でも同様のつながりを図で表示できます。"
+    },
+    "rev:dbeaver:st:database-diagram.img[0].alt": {
+      "h": "0b1014596609",
+      "t": "DBeaver で表示した航空会社のテーブルと、そのつながり。"
+    },
+    "rev:dbeaver:st:database-diagram.img[1].alt": {
+      "h": "ee6dc3cf36b9",
+      "t": "DataGrip で表示した航空会社のテーブルと、そのつながり。"
+    },
+    "rev:dbeaver:st:database-diagram.img[2].alt": {
+      "h": "70d135a62082",
+      "t": "航空会社のテーブル同士を線でつないだ TablePlus の図。"
+    },
+    "rev:dbeaver:st:database-diagram.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "rev:dbeaver:st:database-diagram.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:dbeaver:st:database-diagram.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "rev:dbeaver:st:slow-query.heading": {
+      "h": "187dfcb437f4",
+      "t": "DBeaver でクエリが遅い原因を確認できますか？"
+    },
+    "rev:dbeaver:st:slow-query.body": {
+      "h": "18032fb78739",
+      "t": "調べる場所を見つけるのに役立ちます。DBeaver では PostgreSQL が使う予定の実行計画を表示できますが、**各ステップに表示されるコストは推定値です。**DataGrip でも同様のツリーを表示できます。TablePlus では、クエリプランを図で表示する機能はまだ要望段階です。DBeaver のガイドによると、SQL Server と ClickHouse の実行計画を表示するには有料版が必要です。"
+    },
+    "rev:dbeaver:st:slow-query.img[0].alt": {
+      "h": "b16871462549",
+      "t": "DBeaver で表示したクエリの各ステップとコスト。"
+    },
+    "rev:dbeaver:st:slow-query.img[1].alt": {
+      "h": "5d3e4473bb48",
+      "t": "DataGrip で表示した別のクエリの各ステップとコスト。"
+    },
+    "rev:dbeaver:st:slow-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "rev:dbeaver:st:slow-query.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:dbeaver:st:slow-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "rev:dbeaver:st:slow-query.credit[3]": {
+      "h": "9a15cf4e0b78",
+      "t": "。異なるクエリなので、数値を比較しないでください。"
+    },
+    "orig:datagrip:plans": {
+      "h": "7857affc0efc",
+      "t": "DataGrip は**非商用利用なら無料**です。商用利用の場合、個人向けサブスクリプションは初年度が $109、2年目が $87、それ以降は年 $65、または月 $10.90 です。JetBrains は 2027年2月1日からの新料金を発表しました。料金は 2026年12月に確認しました。"
+    },
+    "orig:datagrip:guideLink": {
+      "h": "2a2e35c569ee",
+      "t": "DataGrip の代替アプリを比較"
+    },
+    "orig:datagrip:win.alt": {
+      "h": "a2cc1bf54d36",
+      "t": "DataGrip で収益順に航空路線を並べるクエリと、その下に表示された結果"
+    },
+    "orig:datagrip:slides[0].alt": {
+      "h": "988bedd08304",
+      "t": "条件を入力中に、一致する4つの列を DataGrip が候補として表示しています。"
+    },
+    "orig:datagrip:slides[1].alt": {
+      "h": "0915f242cc9a",
+      "t": "DataGrip のテーブルエディターで、フライトのステータスが Delayed に変更され、ハイライトされています。"
+    },
+    "orig:datagrip:slides[2].alt": {
+      "h": "8948693df838",
+      "t": "DataGrip が描画した、航空会社データベースのテーブルと相互のつながり"
+    },
+    "orig:datagrip:slides[3].alt": {
+      "h": "d324fe5ba657",
+      "t": "DataGrip にツリー形式で表示された、コスト付きのクエリプラン"
+    },
+    "orig:datagrip:ch[0].fit": {
+      "h": "ccb0de48650e",
+      "t": "クエリと、そのクエリが返す行をシンプルに確認したい場合に"
+    },
+    "orig:datagrip:ch[1].fit": {
+      "h": "a02ffa75ab4b",
+      "t": "PostgreSQL がクエリを実行する仕組みを図で確認したい場合に"
+    },
+    "orig:datagrip:ch[2].fit": {
+      "h": "5a9b8e653fc9",
+      "t": "次の行に移るときに変更を保存しても問題ない場合に、MySQL のテーブルを編集する用途に"
+    },
+    "orig:datagrip:perf.summary": {
+      "h": "d92dfbd07c60",
+      "t": "PostgreSQL では、200万行の CSV エクスポートで DBeaver のほうが約16秒速く、50,000行を読み込んで表示する処理では DataGrip のほうが約19秒速く完了しました。"
+    },
+    "orig:datagrip:perf.scope": {
+      "h": "43021d06ddcf",
+      "t": "1台の Mac で4つの作業を各5回実施しました。"
+    },
+    "orig:datagrip:perf.method": {
+      "h": "31dc2503f59b",
+      "t": "2026年12月24日 · 同じ PostgreSQL 16.4 データベースで4つの作業にかかる時間を計測しました。結合クエリの実行、50,000行の読み込み、2,000,000行の CSV エクスポート、5,000個のテーブル一覧表示です。アプリの起動、クエリの入力、データの編集、その他のデータベースは計測していません。DataGrip 2026.3.2 と DBeaver 26.3.1 を、M2 Pro、16 GB、macOS 26.5.2 搭載の MacBook Pro で実行しました。各作業を先に実行するアプリを交替しながら5回ずつ計測しています。毎回、クリックまたはキー入力から結果が画面に表示されるまでを測り、エクスポートはファイルの完成までを計測しました。"
+    },
+    "orig:datagrip:perf.limits": {
+      "h": "abac97792b47",
+      "t": "結合クエリでは、DataGrip は最初に500行、DBeaver は最大50,000行を読み込みました。50,000行の作業では、両方とも読み込み行数を50,000に設定しました。5,000個のテーブル一覧表示には、どちらのアプリもデータベースへの接続時間が含まれます。エクスポートの設定とファイル名の入力にかかる時間は含めていません。独自の確認作業も含め、DataGrip ではエクスポート1回あたり約8秒、DBeaver では約14秒が除外されています。エクスポートの終了時点は、アプリにメッセージが表示されたときではなく、ファイルが完成したときです。DataGrip は時間を小数点以下6桁、DBeaver は3桁で書き込むため、2つのファイルのサイズには約3%の差があります。どちらも正しい2,000,000行を含んでいました。DataGrip に同梱された AI プラグインはオフにしました。3回の計測後、DBeaver の最も遅いエクスポートは最速のエクスポートより17%（1.0秒）遅くなりました。差が15%を超え、かつ0.25秒を超えた場合に、さらに2回計測するルールを設けています。5回すべての計測結果を採用しました。追加の2回は、最初の3回の結果を見てから実施順を決めました。このルール自体は1回目の計測前に決めていました。3回目と4回目の間に、同じ Mac で別のデータベーステストを実行しました。それ以前の2回は、テストキットの不具合で中断したため、計測時間を確認せずに両方のアプリで除外しました。確認用の画像では、カバーが DBeaver の結果の一部を隠していましたが、画像読み取りツールは40枚すべてを認識しました。各手順で確認したのは1回だけです。"
+    },
+    "orig:datagrip:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "すべての計測結果を見る"
+    },
+    "orig:datagrip:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "t": "結合クエリを実行"
+    },
+    "orig:datagrip:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "t": "50,000行を読み込む"
+    },
+    "orig:datagrip:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "t": "CSV にエクスポート"
+    },
+    "orig:datagrip:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "t": "5,000個のテーブルを一覧表示"
+    },
+    "orig:datagrip:st:everyday-query.heading": {
+      "h": "fc574aa632e5",
+      "t": "それぞれのアプリで、普段の作業はどのように進みますか？"
+    },
+    "orig:datagrip:st:everyday-query.body": {
+      "h": "8d2b850cbbb0",
+      "t": "**テーブル、SQL、結果をまとめて確認できます。** Mac では、DataGrip と DBeaver Community のどちらも、クエリの下に結果の行を表示します。Beekeeper Studio は周囲にゆとりがあります。HeidiSQL の例では、より小さな MySQL のコピーを使い、収益ではなく便数で路線を並べています。"
+    },
+    "orig:datagrip:st:everyday-query.img[0].alt": {
+      "h": "db0cd099ef40",
+      "t": "DataGrip で収益順に並べた航空路線"
+    },
+    "orig:datagrip:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "t": "DBeaver で収益順に並べた航空路線"
+    },
+    "orig:datagrip:st:everyday-query.img[2].alt": {
+      "h": "6d293cbc06de",
+      "t": "Beekeeper Studio で収益順に並べた航空路線"
+    },
+    "orig:datagrip:st:everyday-query.img[3].alt": {
+      "h": "aba7bc54dea5",
+      "t": "DbGate で収益順に並べた航空路線"
+    },
+    "orig:datagrip:st:everyday-query.img[4].alt": {
+      "h": "32f951960b82",
+      "t": "pgAdmin で収益順に並べた航空路線"
+    },
+    "orig:datagrip:st:everyday-query.img[5].alt": {
+      "h": "5e183cf8b5b9",
+      "t": "HeidiSQL で便数順に並べた航空路線"
+    },
+    "orig:datagrip:st:everyday-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:everyday-query.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:datagrip:st:everyday-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:datagrip:st:fixing-data.heading": {
+      "h": "4e6aeb2bd1dc",
+      "t": "データを壊さずに修正できますか？"
+    },
+    "orig:datagrip:st:fixing-data.body": {
+      "h": "8c21128996af",
+      "t": "**DataGrip と DBeaver Community では、誤操作に気づく余地があります。** テーブルでフライトのステータスを変更すると、送信または保存するまで編集箇所がハイライトされます。Beekeeper Studio、DbGate、pgAdmin でも編集内容は保持されます。HeidiSQL では、別の行に移動すると変更が保存されます。"
+    },
+    "orig:datagrip:st:fixing-data.img[0].alt": {
+      "h": "73eef96b2a08",
+      "t": "DataGrip で変更され、送信を待っているフライト"
+    },
+    "orig:datagrip:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "t": "DBeaver で変更され、保存を待っているフライト"
+    },
+    "orig:datagrip:st:fixing-data.img[2].alt": {
+      "h": "d5959b35e7aa",
+      "t": "Beekeeper Studio で変更され、Apply を待っているフライト"
+    },
+    "orig:datagrip:st:fixing-data.img[3].alt": {
+      "h": "266fa515699f",
+      "t": "DbGate で変更され、保存を待っているフライト"
+    },
+    "orig:datagrip:st:fixing-data.img[4].alt": {
+      "h": "9f0e48519187",
+      "t": "pgAdmin で変更され、保存を待っているフライト"
+    },
+    "orig:datagrip:st:fixing-data.img[5].alt": {
+      "h": "29b6fd6fedf1",
+      "t": "次の行に移動すると保存される直前の、HeidiSQL で変更したフライト"
+    },
+    "orig:datagrip:st:fixing-data.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:fixing-data.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:datagrip:st:fixing-data.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:datagrip:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "t": "データベースの構成を確認できますか？"
+    },
+    "orig:datagrip:st:database-diagram.body": {
+      "h": "057b5d03b979",
+      "t": "**データベースを引き継いだら、まず図で確認しましょう。** DataGrip、DBeaver Community、DbGate、pgAdmin は、関連するテーブルを線で結んで表示します。下の無料版 Beekeeper Studio と HeidiSQL の画面では、1つのテーブルの列が表示されています。"
+    },
+    "orig:datagrip:st:database-diagram.img[0].alt": {
+      "h": "118194652ce7",
+      "t": "DataGrip で図にした航空会社データベース"
+    },
+    "orig:datagrip:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "t": "DBeaver で図にした航空会社データベース"
+    },
+    "orig:datagrip:st:database-diagram.img[2].alt": {
+      "h": "f66a8d998288",
+      "t": "DbGate で図にした航空会社データベース"
+    },
+    "orig:datagrip:st:database-diagram.img[3].alt": {
+      "h": "77fa644435fa",
+      "t": "pgAdmin で図にした航空会社データベース"
+    },
+    "orig:datagrip:st:database-diagram.img[4].alt": {
+      "h": "1a067fd3ee95",
+      "t": "Beekeeper Studio で一覧表示した1つのテーブルの列"
+    },
+    "orig:datagrip:st:database-diagram.img[5].alt": {
+      "h": "6e8e27889c43",
+      "t": "HeidiSQL のテーブルエディターで開いた flights テーブル"
+    },
+    "orig:datagrip:st:database-diagram.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:database-diagram.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:datagrip:st:database-diagram.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:datagrip:st:slow-query.heading": {
+      "h": "c843b92f96ee",
+      "t": "クエリが遅い原因を調べられますか？"
+    },
+    "orig:datagrip:st:slow-query.body": {
+      "h": "2f8dcd18efa0",
+      "t": "**DataGrip と DBeaver Community では、クエリプランをツリー形式で確認できます。** 各ステップの推定値を参考に、調査する箇所を判断できます。pgAdmin は図で表示し、DbGate と Beekeeper Studio はテキストで表示します。クエリが異なるため、コストではなく表示方法を比較してください。"
+    },
+    "orig:datagrip:st:slow-query.img[0].alt": {
+      "h": "60bb04c54825",
+      "t": "DataGrip でツリー形式に表示したクエリプラン"
+    },
+    "orig:datagrip:st:slow-query.img[1].alt": {
+      "h": "859044ef03ba",
+      "t": "DBeaver でツリー形式に表示したクエリプラン"
+    },
+    "orig:datagrip:st:slow-query.img[2].alt": {
+      "h": "f8961fc7df79",
+      "t": "pgAdmin でステップを線でつないで図にしたクエリプラン"
+    },
+    "orig:datagrip:st:slow-query.img[3].alt": {
+      "h": "8eee56f02578",
+      "t": "DbGate でテキスト表示したクエリプラン"
+    },
+    "orig:datagrip:st:slow-query.img[4].alt": {
+      "h": "ce3b4309f0f8",
+      "t": "Beekeeper Studio でテキスト表示したクエリプラン"
+    },
+    "orig:datagrip:st:slow-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:slow-query.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:datagrip:st:slow-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "hl:dbeaver[0].text": {
+      "h": "9bcf86b83e30",
+      "t": "DBeaver で DuckDB セッションを使うと、ディスク上のファイルをテーブルのように選択、射影、結合できます。手間も時間も大幅に省けます"
+    },
+    "hl:dbeaver[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:dbeaver[1].text": {
+      "h": "2175fe278c1e",
+      "t": "DBeaver ではテーブル間のリレーション図を表示できます。それが、DBeaver を使い続けている一番の理由です。"
+    },
+    "hl:dbeaver[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:dbeaver[2].text": {
+      "h": "6bad4233cc9c",
+      "t": "思いつく限りの機能がそろっていて、整理もかなり行き届いています。"
+    },
+    "hl:dbeaver[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "hl:dbeaver[3].text": {
+      "h": "ec525f810602",
+      "t": "…データを見るだけなのに、ツリーを3〜4階層もたどる必要があって、かなり面倒です…"
+    },
+    "hl:dbeaver[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "hl:dbeaver[4].text": {
+      "h": "f11b7d214504",
+      "t": "数年間 DBeaver を使っていましたが、マシンのリソースの50%を使われるのに疲れて TablePlus に乗り換えました。今はとても満足しています。"
+    },
+    "hl:dbeaver[4].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "gr:reviews/dbeaver:DBeaver:Compatibility.s": {
+      "h": "fa8ef19e4319",
+      "t": "どちらも、すでにお使いのデータベースに接続できます。保存済みの接続、クエリ、設定がどの程度引き継がれるかはテストしていません。"
+    },
+    "gr:reviews/dbeaver:DBeaver:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/dbeaver:DataGrip:Compatibility.s": {
+      "h": "fa8ef19e4319",
+      "t": "どちらも、すでにお使いのデータベースに接続できます。保存済みの接続、クエリ、設定がどの程度引き継がれるかはテストしていません。"
+    },
+    "gr:reviews/dbeaver:DataGrip:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

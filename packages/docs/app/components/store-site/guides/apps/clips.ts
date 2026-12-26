@@ -14,13 +14,16 @@ export const clips: AppGuide = {
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "Agent-Native Clips records your screen and creates a shareable page with comments and reactions. **You can trim recordings and add passwords for free, but you have to connect storage for your videos yourself.** We make Agent-Native Clips; this review covers the beta based on its documentation and public code.",
+      "Agent-Native Clips records your screen and gives you a page to share, with comments and reactions. **It’s a good fit if you only pay Loom to trim or add passwords**, because both are free here.\n\nYou have to connect storage for your videos yourself, and it’s still in beta. We make Agent-Native Clips.",
     good: [
       "**You can undo a cut.** The timeline lets you adjust either end of a cut or redo an edit.",
       "**You choose where to keep your recordings.** Connect Builder.io, which has a free tier, or use your own storage, such as Amazon S3.",
+      "**Feedback stays next to the video.** People can comment at a particular moment, and you can mark each comment as resolved.",
     ],
     bad: [
       "**New recordings are public by default** unless an admin changes the setting. You can limit a video to your team or make it private.",
+      "**You can’t record your phone’s screen.** We found no Clips phone app for that, so keep Loom for phone demos.",
+      "**Transcripts aren’t as simple as in Loom.** Clips tries to make them on your device and may need AI credits when that fails.",
     ],
   },
   window: {
@@ -34,7 +37,7 @@ export const clips: AppGuide = {
   body: "As in Loom, **you record your screen, stop and send a link.**\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
     "You can trim and split recordings on the timeline for free. Storage and AI features can cost extra.",
-  snag: "We found no dedicated Clips phone app for screen recording; its release notes only describe recording camera video in the Agent-Native mobile app.",
+  snag: "We found no Clips phone app for recording your screen.",
   comparison: "Features",
   tradeoff:
     "Loom stores your videos for you.\n\n**Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
@@ -69,7 +72,7 @@ export const clips: AppGuide = {
         },
       ],
       caption:
-        "Clips’ beta file reader opened all 10 published screen recordings we tried. They were MP4s from Microsoft’s VS Code documentation, not from Loom. The Loom options above come from the documentation, and we haven’t tried them.",
+        "Clips opened the ordinary MP4 screen recordings we tried, but none came from Loom. The Loom options above come from the documentation, and we haven’t tried them.",
     },
     body: "**Keep the original video in Loom** whenever Clips can only embed it rather than copy an MP4 into your storage.",
     evidence: {
@@ -80,14 +83,23 @@ export const clips: AppGuide = {
   takeaway:
     "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch.",
   feedback:
-    "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We haven’t used a Loom account or checked its price list ourselves. We make Agent-Native Clips, and used its public documentation and code.",
+    "One person who keeps recordings in their own Amazon S3 storage reported that none of them would play. If you plan to use your own storage, test playback before you share a link.",
   method: [
+    [
+      "This review covers the beta, based on its public documentation and code. We make Agent-Native Clips.",
+    ],
+    [
+      "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We haven’t used a Loom account or checked its price list ourselves.",
+    ],
+    [
+      "Clips’ release notes describe recording camera video in the Agent-Native mobile app, but we found no Clips phone app for screen recording.",
+    ],
     [
       "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.",
     ],
     ["We haven’t graded Loom on Customization."],
     [
-      "We opened the 10 published MP4s in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file.",
+      "We opened 10 MP4s published in Microsoft’s VS Code documentation in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file.",
     ],
     ["We didn’t test audio, uploads or Loom links."],
   ],
@@ -247,8 +259,8 @@ export const clips: AppGuide = {
       "https://github.com/BuilderIO/agent-native/blob/main/packages/core/src/shared/app-status.ts",
     ],
     [
-      "Does Agent-Native Clips work on Windows and Linux?",
-      "**Yes, Clips has desktop apps for both.** The Linux app can record your microphone but can’t capture the computer’s own sound.",
+      "Can I use Agent-Native Clips on Linux?",
+      "**Yes, there’s a desktop app, as there is for Windows.** The Linux app can record your microphone but can’t capture the computer’s own sound.",
       "What the Linux app can’t do yet",
       "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/desktop/README.md",
     ],
