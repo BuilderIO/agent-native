@@ -709,10 +709,10 @@
     "released": 1
   },
   "SOLIDWORKS": {
-    "source": "https://3dswym.3dexperience.3ds.com/post/solidworks-news-info/solidworks-2026-fd02-is-here-it-s-delivery-day_WZmTuHjXQYSoNQxZNWKo-Q",
+    "source": "https://www.solidworks.com/sw/support/CustomerBulletins.html?atime=365",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 5,
+    "unknown": 7
   },
   "SoundCraft": {
     "source": "https://github.com/storytold/soundcraft/releases",
