@@ -18,7 +18,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       text: "Excalidraw launch-plan clip: The launch plan is made up.",
     },
   ],
-  lead: "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** None opens a Lucidchart file directly, so moving works best for new diagrams.",
+  lead: "**Lucidchart covers meetings, formal docs and databases in one app, while the free choices here each do one of those jobs well.** draw.io can import Lucidchart JSON, but that file can be hard to get. Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards.",
   overview:
     "**Excalidraw** is for quick sketching together, **Mermaid Live Editor** turns plain text into diagrams you can track in code, and **drawDB** is built solely for database tables. **draw.io** is for formal diagrams that go to customers. Keep **Lucidchart** if you need its paid Visio export.",
   original: {
@@ -365,7 +365,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The open-source edition doesn’t support simultaneous editing.**",
-          "**You can’t open a Lucidchart file directly.** Its makers say you can copy a diagram and paste it in. Check the connectors afterwards.",
+          "**draw.io can import Lucidchart JSON, but that file can be hard to get.** Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards.",
           "**SVG exports are for embedding, not for editing elsewhere.** draw.io’s makers warn that it is not an SVG editor and that SVG export is intended for embedding in web pages.",
         ],
         quotes: [
@@ -420,7 +420,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     heading: "Will your Lucidchart diagrams open?",
     table: {
       takeaway:
-        "None of the four opens a Lucidchart diagram directly, so keep the original and check anything you move.",
+        "draw.io can import Lucidchart JSON, but that file can be hard to get. Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards.",
       columns: [
         "Lucidchart diagram in",
         "Database / SQL transfer",
@@ -463,7 +463,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
       caption:
         "What we say about Lucidchart comes from Lucid’s documentation. We haven’t tried moving a Lucidchart diagram into any of the four.",
     },
-    body: "**Moving either way usually means redrawing or exporting static pictures.** None of the four opens Lucidchart files directly, and going back with Mermaid requires a paid Lucidchart plan, whose 11 listed Mermaid types don’t include swimlanes.",
+    body: "**Moving either way usually means redrawing or exporting static pictures.** draw.io can import Lucidchart JSON, but that file can be hard to get. Its makers recommend copying and pasting the diagram with keyboard shortcuts. Check the connectors afterwards. Going back with Mermaid requires a paid Lucidchart plan, whose 11 listed Mermaid types don’t include swimlanes.",
     evidence: {
       label: "Lucidchart on Mermaid",
       href: "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
