@@ -5,7 +5,9 @@ import { libraryOfCongress, works } from "./works";
 
 /** A few words for a picture that would mislead without them. */
 export type PictureNote =
-  "store.exampleAnswer" | "store.modDetail.spedUp" | "store.ownBuild";
+  | "store.exampleAnswer"
+  | "store.modDetail.spedUp"
+  | "store.ownBuild";
 type PictureCredit = { credits: Credit[]; note?: PictureNote };
 
 /**
@@ -28,6 +30,16 @@ function note(text: PictureNote, ...files: string[]) {
 credit(
   { text: "Ableton", href: "https://www.ableton.com/en/press/" },
   "/store-preview/guides/ableton-live/ableton-live-main.webp",
+);
+credit(
+  { text: "PdfCraft", href: "https://github.com/storytold/pdfcraft" },
+  "/store-preview/mods/pdfcraft-agent-mentions.mp4",
+  "/store-preview/mods/pdfcraft-agent-mentions-result.webp",
+);
+credit(
+  { text: "FigCraft", href: "https://github.com/storytold/figcraft" },
+  "/store-preview/mods/figcraft-classic-tools.mp4",
+  "/store-preview/mods/figcraft-classic-tools-result.webp",
 );
 credit(
   {

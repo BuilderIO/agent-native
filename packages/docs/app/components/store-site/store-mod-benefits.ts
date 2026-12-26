@@ -251,6 +251,242 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox.",
   },
+  "openpencil-merge-shades": {
+    intro:
+      "Turn near-matching shades in your selection into one consistent color. Each group takes its most used shade, so icons and shapes stop drifting apart by a few values.",
+    points: [
+      "Only visible solid fills and strokes at matching opacity change. Locked layers, gradients, shared styles and variable colors stay intact.",
+      "Colors inside a selected frame are included, so a whole set can be unified at once.",
+      "One Undo restores every original shade if a subtle difference was intentional.",
+    ],
+    howTo:
+      "Select layers or a frame and choose Edit → Merge shades.",
+  },
+  "openpencil-remap-fonts": {
+    intro:
+      "Replace a typeface across your selection or page in one pass, with a chosen fallback for any weight the new family lacks.",
+    points: [
+      "Matching weights stay as they are. Missing weights get the nearest available face suggested, and you can change any row before applying, so missing Semibold can map to Medium while Bold stays for headings.",
+      "The dialog shows the affected layer count to check before you apply. If a replacement fails to load, pick another or retry first.",
+      "Only fonts available in OpenPencil can be used. One Undo restores the original fonts.",
+    ],
+    howTo:
+      "Choose Text → Remap fonts, set the scope to Selection or Page, pick the new family and check the weight mappings, then click Apply.",
+  },
+  "openpencil-simulate-colorblindness": {
+    intro:
+      "Preview your design as it appears with different color vision, so color-only distinctions become visible before you ship.",
+    points: [
+      "Red and green chart lines that merge into similar olive and brown shades stand out immediately.",
+      "The preview changes only how the canvas looks. Fills, strokes, swatches and exports stay untouched.",
+      "Switch between Protanopia, Deuteranopia, Tritanopia and Achromatopsia, then choose Normal to bring the colors back.",
+    ],
+    howTo:
+      "Choose View → Color vision and pick a vision type. Choose Normal to restore the original view.",
+  },
+  "openpencil-spacing-guides": {
+    intro:
+      "See the exact pixel gap between neighboring shapes, with the odd one out flagged before you nudge anything.",
+    points: [
+      "Matching gaps show gray labels. When most gaps match, any gap that differs shows in red.",
+      "Works on freely positioned sibling layers in a row or column, or on the layers inside a frame.",
+      "Measurements hide on Escape or when you clear the selection. Nothing moves until you move it.",
+    ],
+    howTo:
+      "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Press Escape to hide the measurements.",
+  },
+  "openpencil-stress-test-text": {
+    intro:
+      "See whether your layout survives longer translated labels, using a temporary copy stretched by about 35% with accented text.",
+    points: [
+      "Clipped buttons, extra wrapped lines and spacing shifts show up on the copy before real translations arrive.",
+      "Only the copy changes. The comparison stays out of saved files, exports and undo history.",
+      "Dismiss it with Escape or the same command. Editing the document or switching pages clears it too.",
+    ],
+    howTo:
+      "Select one frame and choose Text → Stress test text, or press Alt+Shift+T.",
+  },
+  "openpencil-preview-breakpoints": {
+    intro:
+      "Compare one auto-layout frame at phone, tablet and desktop widths side by side, before a button wraps or stacks badly.",
+    points: [
+      "Phone at 390 px, tablet at 768 px and desktop at 1280 px use your current text, fonts and layout rules.",
+      "One row, two rows or one column at each width shows exactly where the layout breaks.",
+      "The preview leaves the file, exports and undo history unchanged. Scroll across to see all three on a smaller screen.",
+    ],
+    howTo:
+      "Select one auto-layout frame and choose View → Preview breakpoints. Press Escape to return to editing.",
+  },
+  "vscode-canvas": {
+    intro:
+      "Spread your open tabs across a zoomable canvas where each card is a real editor. Follow an import line to the file it loads and edit it there.",
+    points: [
+      "Unsaved changes and undo history stay with each file when you move between the canvas and tabs.",
+      "You can open a definition from Explorer or Go to Definition straight onto the canvas beside its caller.",
+      "Double-click a card to zoom in, and its label to return to tabs with that editor selected.",
+    ],
+    howTo:
+      "Press Control-Command-M on Mac (Ctrl+Alt+Space elsewhere), or choose View → Appearance → Toggle Canvas. Press the same shortcut to return to tabs.",
+  },
+  "vscode-live-component": {
+    intro:
+      "See your React component rendered just below its JSX tag. Hold Command and drag a number to change the result live, without saving first.",
+    points: [
+      "The whole drag becomes a single edit, so one undo reverses it.",
+      "Escape cancels a drag and keeps the original value.",
+      "Undo and redo in the editor update the preview too.",
+    ],
+    howTo:
+      "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette. Then hold Command and drag a number left or right.",
+  },
+  "vscode-agent-workbench": {
+    intro:
+      "Keep chat beside your code in a compact dark layout, and browse agent sessions in their own Agents window. Switch between the two with one shortcut.",
+    points: [
+      "Selected code attaches to chat without leaving the editor.",
+      "Turning the look off in Settings restores the standard look and settings without a rebuild.",
+      "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make.",
+    ],
+    howTo:
+      "Press Command-I to open chat and Command-L to attach selected code. Press Command-E to switch to the Agents window, and use Agents Window in the title bar to go back.",
+  },
+  "vscode-code-move": {
+    intro:
+      "Code moved to another file normally reads as a large deletion plus a large addition. Watch the block travel to its new place, then read only what is left.",
+    points: [
+      "Moved runs fold into a row in both files that says where the code went and how many lines it holds.",
+      "Lines that were also edited stay visible in both files.",
+      "Pressing the shortcut again brings every line back.",
+    ],
+    howTo:
+      "Open changes from several files in one diff and press Option-F7 (Alt+F7 elsewhere), or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
+  },
+  "vscode-pr-map": {
+    intro:
+      "See every file changed in a pull request as a tile, grouped by folder, with bigger changes in bigger tiles. Click a tile to open its diff.",
+    points: [
+      "Clicking a name highlights the files that use it on added lines.",
+      "Mark files reviewed and step to the next unreviewed one without returning to the map each time.",
+      "An LCOV coverage report can color lines by whether a test ran them.",
+    ],
+    howTo:
+      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then press Control-Command-M to see the map. Press Option-Command-R to mark a file reviewed.",
+  },
+  "vscode-peel-stack": {
+    intro:
+      "See a stack of pull requests as one combined diff, then pull out any single layer to see what it changed by itself.",
+    points: [
+      "A pulled-out layer still shows lines that a later pull request replaced.",
+      "Point at a changed line to see which layer changed it last.",
+      "Notes and edits stay in a review copy inside the editor, tied to the same commits in the same order.",
+    ],
+    howTo:
+      "Choose Git: Peel the Stack in the Command Palette and enter a public pull request from the stack, revisions such as main..HEAD, or an ordered branch list. Press Enter for the combined diff, then pull a number right and drag up or down to move through the layers.",
+  },
+  "squoosh-crop-freely": {
+    intro:
+      "Crop both Squoosh outputs to the part you want, then compare the two encoders on that same image. The crop stays reversible until you remove it.",
+    points: [
+      "Draw, move, or resize by edge or corner on the zoomed canvas.",
+      "Watch the pixel size beside Crop before you commit.",
+      "With Resize on, height follows the crop shape when width was set.",
+    ],
+    howTo:
+      "In the Edit panel, click Crop, drag the frame, then press Enter or click Apply to keep it on both sides. Press Escape to cancel, or click Crop again, then Reset and Apply to bring back the whole photo.",
+  },
+  "squoosh-limit-size": {
+    intro:
+      "Set a file-size ceiling and Squoosh lowers quality until the export fits.",
+    points: [
+      "Highest fitting quality for MozJPEG, lossy WebP, or AVIF below quality 100.",
+      "Whole KB only, minimum 1 KB, where 1 KB is 1,000 bytes.",
+      "Each side keeps its own target.",
+    ],
+    howTo:
+      "Choose MozJPEG, lossy WebP, or AVIF, enter Limit size in KB, and click Fit. If even the lowest quality exceeds the limit, resize the image and try again.",
+  },
+  "squoosh-presets": {
+    intro:
+      "Start from a named compression recipe instead of setting format and quality by hand.",
+    points: [
+      "Web hero uses AVIF at quality 48 and Avatar uses WebP at quality 80.",
+      "Social JPG uses MozJPEG at quality 82 and Retina WebP uses WebP at quality 90.",
+      "Tiny PNG uses OxiPNG with palette quantization on, and Resize settings stay as they are.",
+    ],
+    howTo:
+      "Open the Compression recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG, or Retina WebP, then fine-tune Quality on that side only.",
+  },
+  "ghostty-tag-agent": {
+    intro:
+      "On an Apple silicon Mac, at an empty Ghostty Tag prompt, tag your signed-in agent to explain a terminal error and place one suggested command at the prompt. Nothing runs until you press Return to run it.",
+    points: [
+      "Press Command-R to ask for a different command, or edit the suggestion in place.",
+      "Screen sharing stops at the last 200 rows and history at the last four exchanges in the same shell.",
+      "Agents cannot open files directly, get at most one project text file up to 8 KiB, and must return one command up to 1,000 bytes.",
+      "Check every command first, since terminal text can mislead and one command can still damage files.",
+    ],
+    howTo:
+      "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command. Press Command-R to ask for a change instead.",
+  },
+  "ghostty-toggle-tabs": {
+    intro:
+      "With Agent-Native open, Command-B jumps Ghostty back to your previous tab in the same window, and again to return.",
+    points: [
+      "Works while a command or log stream is running in either tab.",
+      "Command-9 still selects the rightmost tab, and Control-Tab still moves one tab.",
+      "Needs macOS Accessibility permission on macOS with Ghostty 1.4.0 or later.",
+      "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles.",
+    ],
+    howTo:
+      "Visit two tabs in one Ghostty window, then press Command-B to switch to the previous tab and press Command-B again to switch back.",
+  },
+  "vectorcraft-compare-gaps": {
+    intro:
+      "Compare gaps finds the odd space in a selected row or column. It marks that one gap on the canvas with its size beside the typical size.",
+    points: [
+      "Needs three or more selected shapes, so there are at least two gaps to compare.",
+      "A gap counts as uneven only when it differs from the typical gap by more than 0.5 document units.",
+      "When several gaps differ, only the one that differs most is banded, and the status bar counts how many differ.",
+      "It changes nothing in the document or the selection. Press Escape, change the selection, or edit the document to clear the mark.",
+    ],
+    howTo:
+      "Select three or more shapes in a row or column, then choose Object → Align → Compare Gaps.",
+  },
+  "vectorcraft-flag-fractional-edges": {
+    intro:
+      "Flag fractional edges checks whether shape edges land on whole output pixels at the saved export scale. It outlines the shapes that do not, so you can fix them before exporting.",
+    points: [
+      "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel, measured from its artboard corner at the saved export scale (1x when none is saved).",
+      "With nothing selected it checks visible objects, up to 10000. At most 500 are outlined and 12 get labels on the canvas.",
+      "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped.",
+      "It moves and snaps nothing. Press Escape, change the selection, or edit the document to clear the marks.",
+    ],
+    howTo:
+      "Choose File → Export → Flag Fractional Edges, with a selection to limit the check or with nothing selected to check the whole drawing.",
+  },
+  "openslide-print-handouts": {
+    intro:
+      "Make handouts with three slides beside ruled note space on each A4 page, with eight lines for notes beside each slide. Save a PDF first to check small chart labels, then print copies for the room.",
+    points: [
+      "A short final page keeps the same space for writing.",
+      "Each page carries the deck title and a page number such as 1 / 4.",
+      "Regular PDF export stays unchanged.",
+    ],
+    howTo:
+      "Choose Print handouts next to regular PDF export, or find it in the command menu.",
+  },
+  "hyperframes-linked-narration": {
+    intro:
+      "Audition a new take for a spoken line, then replace its caption and audio together. One Undo restores the caption and audio together.",
+    points: [
+      "Takes that run past the next cue or the end of the composition are blocked, with the overrun shown in seconds.",
+      "Pick a .wav, .mp3, .m4a, .ogg or .webm file, and choose another file if it conflicts with an existing take.",
+      "Word timings under Estimated word timings are a proportional estimate, not a measured alignment.",
+      "Only the selected cue changes, so neighboring clips and other assets stay as they are.",
+    ],
+    howTo:
+      "Open Narration in a composition with linked captions, select a cue and choose Choose audio. Play original and Play new take to compare them, edit Caption if needed, then select Replace narration.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
