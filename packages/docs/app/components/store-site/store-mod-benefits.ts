@@ -487,6 +487,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Write your reply with Unanswered questions on; anything it flags is something to answer or drop deliberately.",
   },
+  "opencode-review": {
+    intro:
+      "Work through an agent’s changes file by file, marking each one reviewed so you always know what is left.",
+    points: [
+      "Marking a file reviewed jumps you to the next unreviewed file, with progress shown after your first mark.",
+      "Marks are kept for the session across restarts, and a file’s mark clears when the agent changes it again.",
+      "The diff, comments and file tree stay as they are.",
+    ],
+    howTo:
+      "In the review panel, mark each changed file reviewed as you finish it.",
+  },
+  "opencode-diff-bookmarks": {
+    intro:
+      "Pin the files and diff hunks you keep coming back to, and see reviewed progress per workspace at a glance.",
+    points: [
+      "Press B for the bookmark toggle, or M to toggle the reviewed-progress count such as 3/7 reviewed.",
+      "The slim jump rail appears only when bookmarks exist and disappears when empty.",
+      "Bookmarks and reviewed marks persist locally per workspace and clear automatically when a file’s diff changes.",
+    ],
+    howTo:
+      "Pin a file or hunk with Bookmark (B) in the review toolbar, then jump back to it from the rail.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
