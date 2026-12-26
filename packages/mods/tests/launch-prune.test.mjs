@@ -1468,6 +1468,25 @@ test("process resource coverage fails closed on lsof error annotations, missing 
   assert.equal(parsedPs.sameUserZombiePids.has(201), true);
   assert.equal(parsedPs.sameUserZombiePids.has(200), false);
 
+  // Commands can span lines. Later lines stay searchable, and none can stand in for a real row.
+  const psRows = (...rows) =>
+    parsePsSnapshot(
+      ["  100 1000 S node cli.ts", ...rows, ""].join("\n"),
+      100,
+      1000,
+    );
+  const multiLine = psRows("  200 1000 S sh -c cd /srv", "/launch/app --run");
+  assert.deepEqual(multiLine?.sameUserLivePids, [200]);
+  assert.equal(multiLine.commands.includes("/launch/app --run"), true);
+  for (const rows of [
+    ["  200 1000 S sh -c x", "200 1000 Z done"],
+    ["  200 1000 S sh -c x", "100 1000 S /launch/app"],
+    ["  200 1000 S sh -c x", "999 1000 /launch/app run"],
+    ["  200 1000 S sh -c x", "  201 1000 S"],
+  ]) {
+    assert.equal(psRows(...rows), undefined);
+  }
+
   // Linux /proc: surviving same-user PID appearing in /proc AFTER ps (not in sameUserLivePids)
   // that lacks exe (ENOENT) must also be reconciled and fail closed.
   assert.equal(
@@ -3869,6 +3888,10 @@ test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-priv
     ({ binDepPath }) => {
       writeFileSync(binDepPath, binDepPath + ": other.txt\n\nother.txt:\n");
     },
+    // A folder counts as a dependency only when the launched commit tracks it.
+    ({ binDepPath }) => {
+      writeFileSync(binDepPath, binBase + ": other.txt target\n");
+    },
     // Only this exact dep-info path counts as its own rule.
     ({ binDepPath }) => {
       writeFileSync(
@@ -4166,6 +4189,112 @@ test("pruneUnusedLaunchCopies supports real Cargo output, protects worktree-priv
   git(repo, "worktree", "remove", "--force", forgedPrep.cwd);
 });
 
+test("an empty build-script folder goes with its launch copy only when Cargo named it and it stays empty", (t) => {
+  const { root, repo, makeMod, call } = setupFixture(t);
+  const added = call(["add", makeMod("first"), "--repo", repo]);
+  const removed = call(["remove", "first", "--repo", repo]);
+  const outside = join(root, "outside");
+  mkdirSync(outside);
+  const run = ({ before, after }, expectPruned) => {
+    const prep = prepareLaunchWorktree(repo, added.commit);
+    const bin = join(prep.cwd, "target/release/app-bin");
+    const unit = join(prep.cwd, "target/release/build/dep/0123456789abcdef");
+    const out = join(unit, "out");
+    mkdirSync(join(unit, "run"), { recursive: true });
+    mkdirSync(out);
+    writeFileSync(bin, "bin\n");
+    writeFileSync(
+      join(unit, "run", "invoked.timestamp"),
+      "This file has an mtime of when this was started.",
+    );
+    before?.(out);
+    prep.recordArtifacts({
+      kind: "cargo",
+      reportedFiles: [bin],
+      buildScriptOutDirs: [out],
+      reportedTargets: [
+        {
+          packageName: "app-bin",
+          targetName: "app-bin",
+          kinds: ["bin"],
+          files: [bin],
+        },
+      ],
+    });
+    prep.release();
+    after?.(out);
+    const { pruned } = pruneUnusedLaunchCopies(repo, {
+      keepCommit: removed.commit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    });
+    assert.deepEqual(pruned, expectPruned ? [added.commit] : []);
+    assert.equal(existsSync(bin), !expectPruned);
+    return { cwd: prep.cwd, out };
+  };
+  const keeps = (tamper, check) => {
+    const { cwd, out } = run(tamper, false);
+    check?.(out);
+    git(repo, "worktree", "remove", "--force", cwd);
+  };
+
+  // Named by Cargo and still empty.
+  assert.equal(existsSync(run({}, true).cwd), false);
+
+  // Empty, but not the folder Cargo named.
+  keeps({ before: (out) => mkdirSync(join(out, "..", "extra")) });
+  keeps({ before: (out) => mkdirSync(join(out, "nested")) });
+
+  // Gained something after recording.
+  keeps(
+    { after: (out) => writeFileSync(join(out, "notes.txt"), "mine\n") },
+    (out) =>
+      assert.equal(readFileSync(join(out, "notes.txt"), "utf8"), "mine\n"),
+  );
+  keeps({ after: (out) => mkdirSync(join(out, "nested")) });
+
+  // A link or a different folder in its place, before or after recording.
+  const link = (out) => {
+    renameSync(out, join(outside, "moved"));
+    symlinkSync(outside, out);
+  };
+  for (const tamper of [{ before: link }, { after: link }]) {
+    keeps(tamper, (out) => assert.equal(lstatSync(out).isSymbolicLink(), true));
+    rmSync(join(outside, "moved"), { recursive: true });
+    assert.equal(existsSync(outside), true);
+  }
+  keeps({
+    after: (out) => {
+      renameSync(out, join(outside, "moved"));
+      mkdirSync(out);
+    },
+  });
+
+  // A file that lands after the last check stops the plain rmdir.
+  const late = join(root, "late", "out");
+  mkdirSync(late, { recursive: true });
+  const id = (path) => {
+    const { dev, ino } = lstatSync(path, { bigint: true });
+    return { dev: String(dev), ino: String(ino) };
+  };
+  const plan = {
+    files: [],
+    dirs: [
+      {
+        parentParentDir: root,
+        parentName: "late",
+        parentDir: join(root, "late"),
+        parentIdentity: id(join(root, "late")),
+        name: "out",
+        dirPath: late,
+        dirIdentity: id(late),
+      },
+    ],
+  };
+  writeFileSync(join(late, "notes.txt"), "mine\n");
+  assert.equal(executeVerifiedDeletionPlan(plan), false);
+  assert.equal(readFileSync(join(late, "notes.txt"), "utf8"), "mine\n");
+});
+
 test("real unmodified cargo build --release --message-format=json output records and prunes cleanly", () => {
   const cargoCheck = spawnSync("cargo", ["--version"], { encoding: "utf8" });
   if (cargoCheck.status !== 0) return;
@@ -4175,7 +4304,23 @@ test("real unmodified cargo build --release --message-format=json output records
   mkdirSync(join(repo, "src"), { recursive: true });
   writeFileSync(
     join(repo, "Cargo.toml"),
-    `[workspace]\n\n[package]\nname = "demo-app"\nversion = "0.1.0"\nedition = "2021"\n`,
+    `[workspace]\n\n[package]\nname = "demo-app"\nversion = "0.1.0"\nedition = "2021"\n\n[dependencies]\nliblocal = { path = "liblocal" }\n`,
+  );
+  // A lib-prefixed dependency whose build script watches a folder and writes nothing.
+  mkdirSync(join(repo, "liblocal", "src"), { recursive: true });
+  mkdirSync(join(repo, "liblocal", "locales"));
+  writeFileSync(join(repo, "liblocal", "locales", "en.txt"), "ok\n");
+  writeFileSync(
+    join(repo, "liblocal", "Cargo.toml"),
+    `[package]\nname = "liblocal"\nversion = "0.1.0"\nedition = "2021"\n`,
+  );
+  writeFileSync(
+    join(repo, "liblocal", "build.rs"),
+    `fn main() { println!("cargo:rerun-if-changed=locales"); }\n`,
+  );
+  writeFileSync(
+    join(repo, "liblocal", "src", "lib.rs"),
+    `pub fn mark() -> char { '!' }\n`,
   );
   writeFileSync(
     join(repo, "build.rs"),
@@ -4187,7 +4332,7 @@ test("real unmodified cargo build --release --message-format=json output records
   );
   writeFileSync(
     join(repo, "src", "main.rs"),
-    `fn main() { println!("{}", demo_app::greeting()); }\n`,
+    `fn main() { println!("{}{}", demo_app::greeting(), liblocal::mark()); }\n`,
   );
   const lockRes = spawnSync("cargo", ["generate-lockfile", "--offline"], {
     cwd: repo,
@@ -4260,10 +4405,21 @@ test("real unmodified cargo build --release --message-format=json output records
   );
   assert.deepEqual(adminMarker.artifactManifest, receipt.artifactManifest);
 
-  const result = pruneUnusedLaunchCopies(repo, {
-    keepCommit,
-    runningProcesses: () => ({ commands: [], cwds: [] }),
-  });
-  assert.deepEqual(result.pruned, [commit]);
+  const prune = () =>
+    pruneUnusedLaunchCopies(repo, {
+      keepCommit,
+      runningProcesses: () => ({ commands: [], cwds: [] }),
+    }).pruned;
+  const emptyOutDir = parsed.buildScriptOutDirs.find(
+    (dir) => readdirSync(dir).length === 0,
+  );
+  assert.ok(emptyOutDir);
+  const stray = join(emptyOutDir, "notes.txt");
+  writeFileSync(stray, "mine\n");
+  assert.deepEqual(prune(), []);
+  assert.equal(readFileSync(stray, "utf8"), "mine\n");
+  assert.equal(existsSync(parsed.executable), true);
+  rmSync(stray);
+  assert.deepEqual(prune(), [commit]);
   assert.equal(existsSync(prep.cwd), false);
 });

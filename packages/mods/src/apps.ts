@@ -1964,12 +1964,19 @@ export function parsePsSnapshot(
   const commands: string[] = [];
   const sameUserLivePids: number[] = [];
   const sameUserZombiePids = new Set<number>();
+  const seenPids = new Set<number>();
   let seenSelfPs = false;
   for (const raw of stdout.split("\n")) {
-    const line = raw.trimStart();
+    const line = raw.trim();
     if (!line) continue;
     const match = /^(\d+)\s+(\d+)\s+(\S+)\s+(.+)$/.exec(line);
-    if (!match) return undefined;
+    if (!match) {
+      // A command can contain line breaks. Search its later lines like any other command, but
+      // refuse a process row without a command, or text before the first row.
+      if (!seenPids.size || /^\d+\s+\d+\s+\S+$/.test(line)) return undefined;
+      commands.push(line);
+      continue;
+    }
     const pid = Number(match[1]);
     const uid = Number(match[2]);
     const stat = match[3] ?? "";
@@ -1981,6 +1988,9 @@ export function parsePsSnapshot(
       !cmd
     )
       return undefined;
+    // A later line can imitate a row. Never let it stand in for a real process.
+    if (seenPids.has(pid) || match[3]?.includes("/")) return undefined;
+    seenPids.add(pid);
     if (pid === selfPid) {
       seenSelfPs = true;
       continue;
@@ -3177,11 +3187,37 @@ function isExistingRegularFilePath(worktreeDir: string, depPath: string) {
   }
 }
 
+// Cargo lists a build script's rerun-if-changed folders beside the source files. Accept one only
+// when it is a real folder that the launched commit itself tracks.
+function isTrackedSourceDir(
+  worktreeDir: string,
+  depPath: string,
+  trackedDirs: Set<string>,
+) {
+  const resolved = resolve(worktreeDir, depPath);
+  if (!resolved.startsWith(worktreeDir + sep)) return false;
+  const rel = resolved
+    .slice(worktreeDir.length + sep.length)
+    .split(sep)
+    .join("/");
+  try {
+    return (
+      trackedDirs.has(rel) &&
+      lstatSync(resolved).isDirectory() &&
+      realpathSync(resolved) === resolved
+    );
+  } catch {
+    // coercion-ok: treat missing or unreadable dependency folders as invalid
+    return false;
+  }
+}
+
 function isValidCargoDepInfoFile(
   fullPath: string,
   expectedTargetBase: string,
   worktreeDir: string,
   allowExtensionSuffix = false,
+  trackedDirs = new Set<string>(),
 ) {
   let fd: number | undefined;
   try {
@@ -3260,7 +3296,11 @@ function isValidCargoDepInfoFile(
           matchedPrimaryTarget = true;
         }
         for (const dep of rhsTokens) {
-          if (!isExistingRegularFilePath(worktreeDir, dep)) return false;
+          if (
+            !isExistingRegularFilePath(worktreeDir, dep) &&
+            !isTrackedSourceDir(worktreeDir, dep, trackedDirs)
+          )
+            return false;
           seenDeps.add(dep);
         }
       }
@@ -3637,6 +3677,7 @@ function isVerifiedCargoArtifactFile(
   rel: string,
   fullPath: string,
   worktreeDir: string,
+  trackedDirs: Set<string>,
   reportedRelFiles: Set<string>,
   reportedBundleRelFiles: Set<string>,
   reportedProfileRoots: Set<string>,
@@ -3687,7 +3728,13 @@ function isVerifiedCargoArtifactFile(
     const reportedTarget = rel.slice(0, -2);
     if (reportedRelFiles.has(reportedTarget)) {
       const targetBase = reportedTarget.split("/").at(-1) ?? "";
-      return isValidCargoDepInfoFile(fullPath, targetBase, worktreeDir, false);
+      return isValidCargoDepInfoFile(
+        fullPath,
+        targetBase,
+        worktreeDir,
+        false,
+        trackedDirs,
+      );
     }
     for (const ext of [
       ".rlib",
@@ -3700,9 +3747,24 @@ function isVerifiedCargoArtifactFile(
     ]) {
       if (reportedRelFiles.has(reportedTarget + ext)) {
         const targetBase = reportedTarget.split("/").at(-1) ?? "";
-        return isValidCargoDepInfoFile(fullPath, targetBase, worktreeDir, true);
+        return isValidCargoDepInfoFile(
+          fullPath,
+          targetBase,
+          worktreeDir,
+          true,
+          trackedDirs,
+        );
       }
     }
+    // rustc writes <crate>-<hash>.d beside lib<crate>-<hash>.rlib, also for crates named lib*.
+    const stem = basename(reportedTarget);
+    const libTarget = dirname(reportedTarget) + "/lib" + stem;
+    if (
+      /-[0-9a-f]{16}$/.test(stem) &&
+      (reportedRelFiles.has(libTarget + ".rlib") ||
+        reportedRelFiles.has(libTarget + ".rmeta"))
+    )
+      return isValidCargoDepInfoFile(fullPath, "lib" + stem, worktreeDir, true);
     // Fall through so target/<profile>/deps/<stem>.d and build/<pkg>/<hash>/out/*.d reach handlers below.
   }
   const dsymIdx = rel.indexOf(".dSYM/Contents/");
@@ -4449,6 +4511,7 @@ function recordLauncherArtifacts(
               rel,
               full,
               cwd,
+              tracked.trackedAncestorDirs,
               reportedRelFiles,
               reportedBundleRelFiles,
               reportedProfileRoots,
@@ -4481,11 +4544,25 @@ function recordLauncherArtifacts(
       }
     }
 
-    // Every recorded untracked directory must either contain a verified Cargo artifact or be a standard Cargo structural dir.
-    for (const dirRel of candidateDirs.keys()) {
+    // Every recorded untracked directory must contain a verified Cargo artifact, be a standard Cargo
+    // structural dir, or be an OUT_DIR that Cargo reported by exact path and its build script left empty.
+    // The manifest lists no entry inside that last kind, so anything found there later keeps the copy.
+    for (const [dirRel, [dev, ino]] of candidateDirs) {
       if (
-        !verifiedFileAncestors.has(dirRel) &&
-        !isAllowedCargoEmptyStructuralDir(dirRel, reportedProfileRoots)
+        verifiedFileAncestors.has(dirRel) ||
+        isAllowedCargoEmptyStructuralDir(dirRel, reportedProfileRoots)
+      )
+        continue;
+      const dirPath = join(cwd, dirRel);
+      if (
+        !reportedOutDirs.includes(dirRel) ||
+        !inspectNoFollowDirectoryHandle(
+          dirname(dirPath),
+          basename(dirPath),
+          dirPath,
+          { dev, ino },
+        ) ||
+        readStrictUtf8Entries(dirPath)?.length !== 0
       )
         return;
     }
