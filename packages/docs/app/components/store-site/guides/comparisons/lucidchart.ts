@@ -248,8 +248,6 @@ export const lucidchart: GuideData = {
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/pricing",
-          "https://help.lucid.co/hc/en-us/articles/16324571257492-Export-or-print-a-Lucid-document",
-          "https://github.com/jgraph/drawio/blob/v33.0.9/src/main/webapp/js/diagramly/EditorUi.js#L21275-L21305",
           "https://github.com/jgraph/drawio/blob/v33.0.9/src/main/webapp/js/diagramly/EditorUi.js#L52459-L52462",
         ],
       },
@@ -450,6 +448,16 @@ export const lucidchart: GuideData = {
   ],
   takeaway:
     "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files.",
+  links: [
+    {
+      label: "Lucidchart export options",
+      href: "https://help.lucid.co/hc/en-us/articles/16324571257492-Export-or-print-a-Lucid-document",
+    },
+    {
+      label: "Visio file handling in draw.io 33.0.9",
+      href: "https://github.com/jgraph/drawio/blob/v33.0.9/src/main/webapp/js/diagramly/EditorUi.js#L21275-L21305",
+    },
+  ],
   method:
     "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it.",
 };
