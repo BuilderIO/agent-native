@@ -33,6 +33,317 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "In the History panel, choose a step, click Pin Wipe and drag the divider. Press Escape to close the comparison.",
   },
+  "excalidraw-code-window": {
+    intro:
+      "Put a readable code sample next to the part of a diagram it explains.",
+    points: [
+      "Choose a language to color the syntax.",
+      "Change the window’s title or switch between light and dark code themes.",
+    ],
+    howTo:
+      "Choose Code window and paste your code. Double-click the window to edit it again.",
+  },
+  "excalidraw-slides": {
+    intro:
+      "Present a whiteboard one frame at a time, with the drawing tools out of sight.",
+    points: [
+      "Start with a selected frame to skip straight to the section you need.",
+      "Sort the slides from left to right without moving anything on the board.",
+    ],
+    howTo:
+      "Choose Present frames from the main menu. Use the arrow keys to move between slides and Escape to finish.",
+  },
+  "excalidraw-dark": {
+    intro: "Give your board a black canvas when Desktop switches to dark mode.",
+    points: [
+      "Photos keep their original colors.",
+      "The color picker shows the hex value you see on the dark canvas, so you can match a color on screen.",
+    ],
+    howTo:
+      "Switch Desktop to dark mode. Open Canvas background to check the displayed color.",
+  },
+  "excalidraw-export-grid": {
+    intro:
+      "Keep the scale visible when you share a floor plan drawn on graph paper.",
+    points: [
+      "A desk four squares wide measures 120 cm if your key says each square stands for 30 cm.",
+      "Check the grid in the preview before saving a PNG or SVG or copying the PNG.",
+    ],
+    howTo: "Open Export image and turn on Include grid.",
+  },
+  "excalidraw-highlight-words": {
+    intro:
+      "Mark a deadline in yellow without splitting the sentence into separate text boxes.",
+    points: [
+      "The mark follows the words as you edit the sentence.",
+      "Resizing the box keeps the highlight on the same words even when the line breaks move.",
+    ],
+    howTo:
+      "Double-click a text box, select the words and pick a color under Highlight.",
+  },
+  "excalidraw-insert-equation": {
+    intro:
+      "Put a typeset equation on the board and keep the LaTeX you need to change it later.",
+    points: [
+      "A fraction stays sharp as you zoom in.",
+      "Reopen a formula to change a single term without typing the whole expression again.",
+    ],
+    howTo:
+      "Choose More tools → Equation, enter LaTeX and press Enter. Right-click the result and choose Edit equation to revise it.",
+  },
+  "excalidraw-paste-table": {
+    intro: "Bring a spreadsheet range onto the board as a table you can edit.",
+    points: [
+      "Rows and columns stay together when you move the table.",
+      "Correct a figure in one cell without pasting the range again.",
+    ],
+    howTo:
+      "Copy the cells, paste on the canvas and choose Table. Double-click a cell and press Enter to edit it.",
+  },
+  "excalidraw-run-diagram": {
+    intro:
+      "Follow a pulse through a flowchart to see where each decision leads.",
+    points: [
+      "At a fork, the pulse follows both paths.",
+      "Each shape passes the pulse on only once, so a loop won’t keep the animation running.",
+    ],
+    howTo:
+      "Select a shape with an outgoing arrow and choose Run diagram from its context menu. Press Escape to stop.",
+  },
+  "excalidraw-select-branch": {
+    intro:
+      "Move one branch of a flowchart without pulling the rest of the diagram along.",
+    points: [
+      "Attached arrows lead the selection from one box to the next.",
+      "The selection stops before a box shared with another branch.",
+    ],
+    howTo:
+      "Right-click a single rectangle, diamond or ellipse with an outgoing arrow and choose Select branch. Drag the selection into place.",
+  },
+  "excalidraw-tidy-diagram": {
+    intro:
+      "Straighten a tangled flowchart into rows without reconnecting its arrows by hand.",
+    points: [
+      "Arrow direction tells the layout which shapes come first.",
+      "If a box stays behind, undo the change and snap the arrow end to the box before trying again.",
+    ],
+    howTo:
+      "Select the connected rectangles, diamonds or ellipses, then right-click and choose Tidy diagram.",
+  },
+  "excalidraw-agent-mentions": {
+    intro:
+      "Pin a request to the exact part of a diagram you want an agent to change.",
+    points: [
+      "Ask the agent to add a missing step beside the shape it belongs to. Posting the mention sends your request to that assistant.",
+      "Comments stay on this device and don’t appear in shared sessions or exported drawings.",
+    ],
+    howTo:
+      "Right-click a shape or blank area, choose Add comment and mention the agent with @.",
+  },
+  "photocraft-darkroom": {
+    intro:
+      "Give a wide photo more room by floating the editing panels over a dark canvas.",
+    points: [
+      "Move Layers and Color Adjustments away from the part you’re retouching.",
+      "The layout opens automatically the first time. You can switch back to docked panels afterward.",
+    ],
+    howTo:
+      "Choose Window → Workspace → Essentials to return to the docked layout.",
+  },
+  "photocraft-separate-texture": {
+    intro: "Retouch broad areas of color without smoothing away fine detail.",
+    points: [
+      "Brighten a shadow on the Tone layer while the Texture layer keeps the dimples in an orange peel.",
+      "The command works on the whole visible pixel layer in an 8-bit RGB photo. It leaves the original underneath.",
+    ],
+    howTo:
+      "Choose Image → Separate texture… and raise Radius until fine detail disappears from Tone. If large outlines appear in Texture, lower it before choosing Apply.",
+  },
+  "photocraft-check-fringes": {
+    intro:
+      "Spot pale or dark outlines around a cutout before you accept the mask.",
+    points: [
+      "A dark background makes light fringes easier to see. A light one reveals dark edges.",
+      "The colored outlines flag places to inspect in the preview. They don’t change the mask.",
+    ],
+    howTo:
+      "In Select and Mask, choose View Mode → Check fringes. Click a flagged area to inspect it.",
+  },
+  "photocraft-keep-the-warp": {
+    intro:
+      "Swap the artwork on a curved label without bending the new design by hand.",
+    points: [
+      "The replacement follows the smart object’s existing curve, even if the picture dimensions differ.",
+      "Undo the swap to compare the new design with the original.",
+    ],
+    howTo:
+      "Select the warped smart object in the PSD and choose Replace Contents.",
+  },
+  "photocraft-smooth-brush": {
+    intro:
+      "Round off the corners that can appear when you draw a quick curve with a small brush.",
+    points: [
+      "Compare a fast loop with a slow one to see where the stroke changes.",
+      "The Pencil keeps its own stroke behavior.",
+    ],
+    howTo:
+      "If you already have the mod, try a small hard brush with smoothing set to 10%.",
+  },
+  "photocraft-agent-mentions": {
+    intro:
+      "Ask an assistant about the layer you’re working on without copying its dimensions into a chat.",
+    points: [
+      "A tagged comment sends your words and the layer’s name, size, opacity and visibility to the assistant.",
+      "The request describes the layer without including its image pixels.",
+    ],
+    howTo:
+      "Type @ in a layer comment to see the connected assistants. Check what you’ve written before posting.",
+  },
+  "pdfcraft-compare-ocr": {
+    intro:
+      "Fix searchable text that doesn’t match a scanned page without changing the picture of the page.",
+    points: [
+      "Compare the PDF’s text with a fresh local OCR reading. A packing slip might show B104 where the text says BI04.",
+      "Zoom in on a mismatch and choose which corrections to apply. You can undo the batch in one step.",
+    ],
+    howTo:
+      "Open OCR Verify, review the differences and select only the replacements you want.",
+  },
+  "pdfcraft-find-blanks": {
+    intro:
+      "Find blank backs in a double-sided scan without deleting anything automatically.",
+    points: [
+      "PDFCraft checks the pages locally and selects likely blanks for review.",
+      "Check the thumbnails for faint initials or pencil marks before deleting pages.",
+    ],
+    howTo:
+      "Choose Edit → Pages → Find blank pages. Command-click a thumbnail on Mac or Ctrl-click it on Windows to keep that page.",
+  },
+  "pdfcraft-agent-mentions": {
+    intro:
+      "Ask a question beside the clause it concerns and keep the answer in the comment thread.",
+    points: [
+      "Highlight a renewal clause and ask when the notice period starts.",
+      "Posting a tagged comment sends its text, a short page excerpt and, for a reply, the parent comment to the assistant.",
+    ],
+    howTo:
+      "Type @ in the Comments panel and choose a connected assistant. Check the text before posting.",
+  },
+  "pdfcraft-interleave-scans": {
+    intro:
+      "Turn separate scans of the fronts and backs into one PDF in reading order.",
+    points: [
+      "If the backs came out last page first, the default setting reverses them for you.",
+      "Check the alternating thumbnails before combining. Extra pages from the longer stack go at the end.",
+    ],
+    howTo:
+      "Add both scans in Combine files and choose Order → Interleave scans.",
+  },
+  "pdfcraft-split-spreads": {
+    intro:
+      "Turn a scan of an open book into a PDF you can read one page at a time.",
+    points: [
+      "Drag the divider onto the binding and check the same cut on several spreads.",
+      "Pick left-to-right or right-to-left reading order. The original PDF stays intact.",
+    ],
+    howTo:
+      "In Organize pages, open More beside Crop pages and choose Split spreads.",
+  },
+  "actual-budget-check-balances": {
+    intro:
+      "Catch an account balance that doesn’t match its transactions before importing a YNAB budget.",
+    points: [
+      "The check reads a full plan JSON file up to 50 MB locally. It doesn’t import the plan.",
+      "Differences appear first. A balance of 50.00 against transactions totaling 48.00 gives you a gap of 2.00 to investigate.",
+    ],
+    howTo:
+      "Choose Import my budget → nYNAB → Check balances without importing and select the export.",
+  },
+  "actual-budget-find-repeats": {
+    intro:
+      "Find payments and deposits you may have entered twice without deleting anything.",
+    points: [
+      "Matches share an account, date, payee and amount.",
+      "Two identical payments can both be real. Check your receipts or bank statement before removing either one.",
+    ],
+    howTo:
+      "Clear the search and filters, then choose Find possible duplicates in the account menu.",
+  },
+  "lightcraft-focus-peaking": {
+    intro: "See where to zoom in to check the focus of a photo.",
+    points: [
+      "Amber marks pick out sharp edges in the Loupe preview without changing the photo.",
+      "Each photo is judged against its own edges. Even a soft shot can light up, so compare the same detail at 100%.",
+    ],
+    howTo: "In the Loupe, choose View → Loupe Overlay → Focus Peaking.",
+  },
+  "lightcraft-blink-compare": {
+    intro:
+      "Spot small differences in focus or exposure by alternating two photos in the same spot.",
+    points: [
+      "Both photos share the same zoom and position, so you can compare one edge without moving your eyes.",
+      "A label tells you whether you’re looking at the Select or the Candidate.",
+    ],
+    howTo: "In Compare, choose View → Before/After → Blink Compare.",
+  },
+  "dbeaver-copy-mermaid": {
+    intro:
+      "Turn database tables and their foreign keys into an editable Mermaid diagram for a README.",
+    points: [
+      "Select orders alone and a linked customers table still appears by name. Select both to include both sets of columns.",
+      "DBeaver reads column and constraint metadata from the connection. It doesn’t query the rows or send the schema to an assistant.",
+    ],
+    howTo:
+      "After restarting DBeaver, right-click the tables in the database navigator and choose Copy Mermaid.",
+  },
+  "dbeaver-assistant": {
+    intro: "Ask an assistant to explain one part of a long SQL query.",
+    points: [
+      "The request includes the selected SQL, the dialect and your question. It doesn’t automatically include results or connection details.",
+      "Check the selection for private values, including passwords and personal data, before sending it.",
+    ],
+    howTo:
+      "Select SQL in the editor, right-click and choose Ask assistant about selection. Review your question and choose Send.",
+  },
+  "dbeaver-query-studio": {
+    intro:
+      "Make more room for SQL and its results by hiding extra toolbar controls and icons.",
+    points: [
+      "Alternating row shading helps you follow one record across a wide grid.",
+      "Right-aligned numbers make it easier to compare amounts down a column.",
+    ],
+    howTo: "Restart DBeaver after changing Query studio to see the new layout.",
+  },
+  "dbeaver-compare-results": {
+    intro:
+      "Find added, removed and changed values across two open query results without running either query again.",
+    points: [
+      "Match rows by a column whose values are unique and never empty in either result.",
+      "The comparison is read-only. If a grid has loaded only some rows, the comparison covers only those rows.",
+    ],
+    howTo:
+      "Right-click the starting grid and choose Compare results. Pick the other result and the key column.",
+  },
+  "opendaw-strip-silence": {
+    intro:
+      "Cut quiet gaps out of a recording while keeping each phrase in time with the other tracks.",
+    points: [
+      "The shaded parts show what will go. Lower Threshold if a quiet syllable would be cut.",
+      "Raise Min gap to keep short pauses and use Fade to soften the cuts.",
+    ],
+    howTo:
+      "Right-click an audio region and choose Strip silence. Review the waveform before choosing Apply.",
+  },
+  "opendaw-select-alternates": {
+    intro:
+      "Soften every other hi-hat hit without picking out the offbeats one by one.",
+    points: [
+      "Start with one note to count hits of that pitch, or select a passage to limit the pattern.",
+      "Drag one selected point down in the Velocity lane to soften the selected hits together.",
+    ],
+    howTo:
+      "Right-click a hi-hat in the Piano Roll and choose Select alternates → Every 2nd.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
