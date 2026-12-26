@@ -554,7 +554,7 @@ export const gradeReasons: Partial<
     "GenOffice Sheets": {
       Performance: {
         sentence:
-          "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
+          "We haven’t timed GenOffice Sheets. In our 120,000-row workbook, the version we used on December 22, 2026, didn’t recalculate and refused to sort or refresh the PivotTable, so it couldn’t do the same jobs as Excel.",
         status: "Not tested",
       },
       "User feedback": {
