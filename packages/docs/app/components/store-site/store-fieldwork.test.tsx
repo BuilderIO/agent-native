@@ -960,8 +960,26 @@ it("grades Adobe Audition, Audacity and SoundCraft with the wait our timer misse
   ]);
 });
 
+// oracle-change: The December 26 long-note test replaces the missing Apple Notes trial and the borrowed AFFiNE score.
+it("uses the long-note test on Apple Notes and the Memos review", () => {
+  const guide = alternatives.find((page) => page.slug === "apple-notes");
+  const memo = reviews.find((item) => item.id === "memos");
+  assert(guide && memo);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(75.594, 3);
+  expect(rows.find((row) => row.id === "affine")?.performance).toBeCloseTo(
+    1.418,
+    3,
+  );
+  expect(rows.find((row) => row.id === "memos")?.performance).toBeCloseTo(
+    67.332,
+    3,
+  );
+  expect(reviewReport(memo).score.performance).toBeCloseTo(67.332, 3);
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat and Notion and Substance 3D Painter when their comparisons were timed on December 26.
-it.each(["amplitude", "apple-notes", "onenote", "powerpoint", "todoist"])(
+it.each(["amplitude", "onenote", "powerpoint", "todoist"])(
   "publishes no timing or speed grade for %s",
   (slug) => {
     const data = storeFieldwork("en-US", slug);
