@@ -708,12 +708,10 @@ it("distinguishes the tested button handoff from full design system support", as
   expect(editors.apps).toEqual(["VS Code", "VS Code (OSS)", "Zed"]);
   for (const [id, values] of [
     ["vscode-extensions", ["verified", "partial", "missing"]],
-    // oracle-change: The upstream VS Code source alone does not confirm extension panels in code-server 4.150.0.
-    ["panels", ["verified", "unknown", "missing"]],
-    // oracle-change: The Open VSX listing for Jupyter does not confirm notebook support in the installed build.
-    ["notebooks", ["verified", "unknown", "partial"]],
-    // oracle-change: We could not verify the merge editor in the VS Code revision bundled with code-server 4.150.0.
-    ["merge", ["verified", "unknown", "partial"]],
+    // oracle-change: The new VS Code checks confirm all three features in the OSS build.
+    ["panels", ["verified", "verified", "missing"]],
+    ["notebooks", ["verified", "verified", "partial"]],
+    ["merge", ["verified", "verified", "partial"]],
     ["browser", ["verified", "verified", "missing"]],
   ] as const)
     expect(editors.rows.find((row) => row.id === id)?.values).toEqual(values);
@@ -762,7 +760,8 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);
   expect(handoff.tested).toEqual([0, 1]);
-  expect(handoff.values).toEqual(["partial", "verified", "partial"]);
+  // oracle-change: GIMP is the fourth editor. Masks survive but text becomes pixels.
+  expect(handoff.values).toEqual(["partial", "verified", "partial", "partial"]);
   for (const source of handoff.sources.slice(0, 2))
     expect(source).toContain(
       "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
