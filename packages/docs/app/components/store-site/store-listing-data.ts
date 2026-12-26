@@ -173,7 +173,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   appflowy: {
     alternative: "Notion",
     overview:
-      "AppFlowy is a free, open-source alternative to Notion for keeping notes, documents and databases on your own Mac. No account or server is required, so everything you write stays private on your computer.",
+      "AppFlowy is a free, open-source workspace for people who want Notion-style pages and project boards on their own computer. You can start without an account or a server.",
     features: [
       "Write notes and documents on your Mac",
       "Organize information in databases",

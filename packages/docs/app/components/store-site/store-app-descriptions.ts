@@ -30,9 +30,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "T3 Code is still a beta. The desktop app is free, but agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default. To keep them apart, give a job its own copy of the project.",
   ],
   appflowy: [
-    "AppFlowy brings documents and databases together on your Mac. You can work locally without setting up an account or a server.",
-    "Keep meeting notes on a project page and track decisions, owners and deadlines in a database. You can save the notes as Markdown and the table as a CSV file.",
-    "Check deadlines after importing a CSV file. Dates can appear a day early on a Mac set to US Pacific time. Keep separate copies of your databases and attachments when exporting notes. Forms and timelines require an account, and a timeline in AppFlowy’s cloud also requires Pro.",
+    "AppFlowy gives you project pages, boards and calendars on your own computer. You can start offline without an account or a server.",
+    "Track decisions, owners and deadlines beside meeting notes. Save notes as Markdown and tables as CSV, and back up databases and attachments separately.",
+    "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
     "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. Different helpers can run different models, including a model on your own computer or free models to start.",
