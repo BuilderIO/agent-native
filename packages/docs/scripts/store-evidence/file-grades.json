@@ -81,10 +81,10 @@
       "drawDB": 16
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people. In a matched opening-only test on the same 10 published DBML designs (December 26, 2026), 7 opened in drawDB with every table in the diagram. One design lost a table (55 of 56 tables) in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
     },
     "counts": {
-      "ChartDB": "3 of 9 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. We left out a tenth file because it contained no tables."
+      "ChartDB": "4 of 10 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. One further published file held no tables, so we set it aside and froze a replacement schema with 4 tables before testing either app on it. In the same matched test drawDB opened 7 of the 10."
     }
   },
   "datagrip": {
