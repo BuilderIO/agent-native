@@ -57,21 +57,21 @@ export const compositor: AppGuide = {
           app: "Photoshop templates (19 checked)",
           cells: [
             { status: "partial", text: "10 of 19 passed" },
-            "In Compositor 1.9.5, 10 of 19 templates looked right and returned to Photoshop with our edit intact; others lost texture or shading (7) or shifted color (2).",
+            "Compositor 1.9.5 kept the appearance and our edit through the return to Photoshop in 10 of 19 templates. Seven lost texture or shading and two changed color.",
           ],
         },
         {
           app: "Sample PSDs (22 compared)",
           cells: [
             { status: "partial", text: "10 of 22 looked right" },
-            "In 2.1.1, 10 of 22 looked right (three 32-bit files and one artboard excluded); Brightness/Contrast, Exposure, Invert and Threshold layers were skipped, and Curves made no visible difference.",
+            "Check color adjustments first. Compositor 2.1.1 skipped Brightness/Contrast, Exposure, Invert and Threshold layers. Curves made no visible difference. We excluded three 32-bit files and one artboard.",
           ],
         },
         {
           app: "Sample PSDs sent back to Photoshop",
           cells: [
             { status: "partial", text: "9 of 10 looked right" },
-            "Of the 10 that looked right in 2.1.1 (with an empty layer added), five came back less editable; a separate 1.9.5 poster flattened its type to pixels.",
+            "After we added an empty layer in 2.1.1, nine of ten copies still looked right in Photoshop. Five of those nine were harder to edit. In a separate poster, version 1.9.5 turned type into pixels.",
           ],
         },
         {
@@ -249,12 +249,12 @@ export const compositor: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Color adjustments",
-      body: "**Finish color work in the app where you started it.** A layered space photo from Photoshop kept all 12 of its layers in Compositor, but the green shadows around the bright clouds turned mustard yellow, and the exported picture had no blue in it at all. Compositor warns you before importing that its color adjustments may not match. For a photo that’s already graded, bring in a flat copy instead and do the layout in Compositor.",
+      body: "**Finish color work in the app where you started it.** Compositor 1.9.5 kept all 12 layers of a Photoshop nebula photo, yet green shadows around the bright clouds turned mustard yellow. The exported picture contained no blue at all. Compositor warns before import that color adjustments may differ. For layout work, bring in a flat copy once the colors are right.",
     },
     "template-test": {
       heading: "Will your lettering come through?",
       result:
-        "**Proofread the end of every line before you publish.** On one poster, the last letter of a word vanished from the canvas and from the exported picture, even with the font installed. Photoshop and PhotoCraft showed the whole word, so try PhotoCraft first for a Photoshop poster with a lot of type.",
+        "**Check the last letter of every line before you publish.** Compositor 1.9.5 showed NICE as NIC and our replacement, LYON, as LYO. The letter was missing on the canvas and in the exported picture even with the font installed. Photoshop and PhotoCraft showed both words in full. Try PhotoCraft first for posters with lots of type.",
       advice:
         "If a letter is missing, drag the text box wider. That brought ours back, though the word then needed centering again. It’s a quick fix on one poster and a slow one across a set.",
       evidence: {

@@ -25,16 +25,16 @@ export const lightcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "LightCraft keeps your original photos on your computer and has no subscription fee. RAW colors can differ from Lightroom’s. **We’ve paused Get because the web edition crashed during large RAW exports.** Our edits were still there when we reopened it.",
+      "LightCraft stores your originals on your computer and has no subscription fee. Expect some RAW colors to differ from Lightroom’s. **Get is paused because large RAW exports crashed the web edition.** Our edits survived when we reopened it.",
     good: [
       "**You can check focus on two shots at once.** In LightCraft for Mac, zoom in on one photo and the other follows. You can rate your pick without leaving the comparison.",
       "**The desktop app can read Lightroom presets.** Its makers say it accepts both .xmp and .lrtemplate files. Check the color afterwards, especially if the preset needs a separate profile.",
       "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "**Exporting RAW photos crashed the web edition.** It crashed in 6 of 8 batches with a 42-megapixel photo and on every single export from 45 megapixels up. In a separate batch of 20 large RAW photos, none of five export attempts produced any files. A batch of 14 smaller photos worked both times.",
+      "**Try exporting a copy before moving a shoot.** In the web edition, six of eight batches containing a 42-megapixel photo crashed. So did all four single exports from 45 to 60 megapixels. In a separate test, five attempts to export 20 large RAW photos produced no files. A batch of 14 smaller photos worked both times.",
       "**Check the colors in RAW photos.** LightCraft’s makers say it estimates color for many cameras from the JPEG inside the RAW file. Matching Lightroom’s slider settings can give you a different picture.",
-      "**Check what the automatic masks select.** On a lake photo in the web edition, Sky included part of the mountains and Subject selected a soft patch in the middle.",
+      "**Check the edges of automatic masks.** In the web edition, Sky selected part of the mountains above a lake. Subject picked a soft patch in the middle of the photo.",
       "**You need your own backup.** LightCraft has no cloud library or shared web albums. Keep Lightroom if you want to start an edit on your phone and finish it on a laptop.",
     ],
   },
@@ -73,10 +73,10 @@ export const lightcraft: AppGuide = {
   body: "**You won’t have to relearn the basics.** In LightCraft for Mac, light, color, effects and detail follow much the same order as in Lightroom. Its makers still call it alpha software, so keep a second copy of anything you can’t reshoot.",
   result:
     "Star ratings stay put after you restart LightCraft for Mac, and they go into the exported JPEG too.",
-  snag: "Pick flags may not leave the Mac app’s library. We couldn’t find ours in the exported JPEG, so use stars if you want the rating in the file.",
+  snag: "Use stars if you want the rating to travel with a JPEG. We found the stars in the Mac app’s export, but couldn’t find the Pick flag.",
   comparison: "Features",
   tradeoff:
-    "LightCraft for Mac covers comparing, rating and developing photos on one computer. **Lightroom adds phone editing, cloud sync and shared web albums.** If you use those every day, switching means changing how you organize and share your work. The features grade is for LightCraft’s desktop app. Get installs the web edition, and we’ve only checked part of it there.",
+    "**Choose Lightroom for phone editing, cloud sync or shared web albums.** LightCraft for Mac lets you compare, rate and develop photos on one computer. The Features grade covers the desktop app. Get is paused for the web edition, where we’ve checked only some features.",
   compatibility: {
     heading: "Will your RAW photos look right in LightCraft?",
     table: {
@@ -89,7 +89,7 @@ export const lightcraft: AppGuide = {
           app: "RAW photos exported singly (web edition)",
           cells: [
             { status: "partial", text: "Full size up to 42 MP" },
-            "In LightCraft’s web edition 0.23.0, all five photos up to 42 megapixels exported individually at full size. All four from 45 to 60 megapixels crashed the app without warning.",
+            "In LightCraft’s web edition 0.23.0, all five photos up to 42 megapixels exported individually at full size. All four from 45 to 60 megapixels crashed the app without warning. They came from a Nikon D850, Canon EOS R5, Fujifilm GFX 50R and Sony a7R IV.",
           ],
         },
         {
@@ -97,9 +97,9 @@ export const lightcraft: AppGuide = {
           cells: [
             {
               status: "partial",
-              text: "Batches with a 42 MP photo crashed in 6 of 8 tries",
+              text: "6 of 8 batches with a 42 MP photo crashed",
             },
-            "Batches of 12 and 20 photos up to 30 megapixels exported. Leave larger photos out of a batch.",
+            "Keep larger files out of the batch. We could export sets of 12 and 20 photos when none exceeded 30 megapixels.",
           ],
         },
         {
@@ -109,7 +109,7 @@ export const lightcraft: AppGuide = {
               status: "unknown",
               text: "Read by the desktop app, per its makers",
             },
-            "LightCraft’s makers say it accepts both kinds of file. In the web edition, no file picker appeared when we chose Import Profiles & Presets. Check the color afterwards, especially presets that need a separate profile.",
+            "The makers list both formats for the desktop app. In the web edition, Import Profiles & Presets never opened a file picker. Check colors after import, especially if the preset needs a separate profile.",
           ],
         },
       ],
@@ -191,7 +191,7 @@ export const lightcraft: AppGuide = {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you fix one part of a photo in LightCraft?",
-      body: "**Yes for skies, but it’s slower for people.** Drag a gradient down from the top of the photo, as in Lightroom, and the effect fades out before it reaches whatever is below. A red overlay shows what will change.\n\n**Don’t count on one-click selections.** On a lake photo in the web edition, Sky took in part of the mountains. Lightroom can pick out each person, then just their hair or skin, while in LightCraft you’d brush over those by hand. That’s fine for a landscape and tiring across a set of portraits.",
+      body: "**A gradient works well for a sky.** Drag down from the top of the photo to fade the effect before it reaches the ground. A red overlay shows which areas will change.\n\n**Check the mask before applying it.** LightCraft’s web edition included part of the mountains when we selected the sky over a lake. For portraits, Lightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
       images: [
         {
           label: "LightCraft for Mac",
@@ -268,7 +268,7 @@ export const lightcraft: AppGuide = {
     ],
     [
       "Will my Lightroom presets work in LightCraft?",
-      "LightCraft’s makers say the desktop app reads Lightroom presets and substitutes its own version of Adobe Color. **A preset that needs a separate profile may have no visible effect in version 0.23.0.** In the web edition, no file picker appeared when we chose Import Profiles & Presets.",
+      "LightCraft’s makers say the desktop app reads Lightroom presets and substitutes its own version of Adobe Color. **A preset that relies on a separate profile may have no visible effect in 0.23.0.** In the web edition, Import Profiles & Presets didn’t open a file picker.",
       "The report about presets",
       "https://github.com/storytold/lightcraft/issues/1001",
     ],

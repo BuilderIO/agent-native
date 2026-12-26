@@ -179,7 +179,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my RAW photos look the same in darktable?",
-            a: "**Not exactly.** Photos came out darker than the preview saved in the file in 19 of 20 cases, one much darker. Part of that was our choice: we set exposure to +0.5, while darktable itself started at +0.7. Two also looked clearly less warm. Adjust one photo to your taste, then copy those edits to the rest of the shoot.",
+            a: "**Expect to adjust brightness first.** In darktable, 19 of 20 photos looked darker than their embedded previews, one much darker. We set exposure to +0.5 instead of darktable’s starting +0.7, which accounts for some of the difference. Two photos also looked noticeably cooler. Adjust one photo before copying edits to the rest of the shoot.",
             sources: [
               ["Where our RAW photos came from", "https://raw.pixls.us/"],
             ],
@@ -283,7 +283,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Check the edition, the camera model and the file format.** In LightCraft’s 0.23.0 web edition, 6 of 8 batches with a 42-megapixel RAW photo crashed, as did every export of a single RAW photo of 45 megapixels or more. Five smaller ones, up to 42 megapixels, exported one at a time. LightCraft for Mac opened our Canon ones. LightCraft’s camera list says Nikon High Efficiency files, uncompressed files from a few Nikon models, and compressed Olympus and OM System files open only as previews. Try a few RAW files from your camera before moving a whole shoot.",
+            a: "**Try your camera’s RAW files before moving a shoot.** LightCraft for Mac opened our Canon files. In the web edition (0.23.0), five photos up to 42 megapixels exported individually, but all four from 45 to 60 megapixels crashed the app. Even at 42 megapixels, six of eight batches containing that photo crashed. LightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files.",
             sources: [
               [
                 "LightCraft’s camera notes",

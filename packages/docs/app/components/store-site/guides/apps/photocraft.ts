@@ -13,9 +13,9 @@ export const photocraft: AppGuide = {
     "PhotoCraft mirrors Photoshop’s panels and shortcuts in a free editor, with early-alpha tradeoffs in plug-ins, cutouts, hard-brush curves and complex PSD layers.",
   verdict: {
     intro:
-      "If you’ve spent years in Photoshop, PhotoCraft won’t ask you to start again. **It covers everyday edits, but Photoshop plug-ins and Generative Fill are missing.** Its makers call it early alpha. Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
+      "Photoshop users will recognize the panels and shortcuts. **PhotoCraft covers everyday edits, but lacks Photoshop plug-ins and Generative Fill.** Its makers call it early alpha. Get installs the web edition. Most editing examples here use the Mac app.",
     good: [
-      "**Check how a PSD looks in both apps before handing it over.** Photoshop reopened all 26 small PSDs saved in PhotoCraft’s Mac app, but only 17 of the 22 we could compare looked right in both apps and kept the edit. That edit was just an empty layer. On a poster we edited in the Mac app, a teammate could still change the text in Photoshop. When a PSD comes to you, check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
+      "**A teammate can still edit your poster text in Photoshop.** The city name we changed in PhotoCraft’s Mac app stayed editable in the PSD. Photoshop also reopened all 26 small sample files, where our only edit was an empty layer. Of the 22 we could compare, 17 looked right in both apps and kept that layer. Check masks, pattern fills, Hue/Saturation layers, artboards, 32-bit color and clipped layers with blend modes. PhotoCraft may show them differently.",
       "**It costs nothing, and you don’t need an account.** With a year’s commitment, Photoshop is $22.99 a month in the US, or $19.99 in a plan with Lightroom. PhotoCraft is open source, with versions for Mac, Windows and Linux. Its documentation says it works offline too.",
     ],
     bad: [

@@ -112,7 +112,7 @@ export const lightroom: GuideData = {
         id: "compare-two-photos",
         name: "Compare two photos side by side",
         values: ["verified", "verified", "verified"],
-        note: "Adobe Lightroom can zoom the two photos together, and LightCraft on a Mac can too, which helps when you're checking focus. darktable's manual describes the same: all the photos in view zoom and move together.",
+        note: "Lightroom and LightCraft for Mac can zoom two photos together to compare focus. In darktable, the manual says all photos in view zoom and move together.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/compare-photos.html",
           "https://github.com/storytold/lightcraft/tree/v0.23.0#readme",

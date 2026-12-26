@@ -95,7 +95,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         },
         {
           q: "Can Pixelmator Pro open a layered Photoshop file?",
-          a: "**It opened our seven-layer poster.** In the subscription app, we could select the title, mask and Curves adjustment separately. We didn’t edit the poster or save a copy to try in Photoshop.",
+          a: "**Yes, in the subscription edition.** The title, mask and Curves adjustment on our seven-layer poster were separately selectable. We didn’t edit it or test a saved copy in Photoshop.",
           sources: [
             [
               "Our poster in Pixelmator Pro",
@@ -113,7 +113,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
       good: "You get layers, masks, live text and color adjustments. Its documentation also lists background removal, a tool for bending a layer and light and color controls for RAW photos. **It says Compositor's own projects keep your text and images editable.**",
-      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates and no pen tool for drawing logos. When you save a PSD for someone else, text turns into pixels and adjustment layers are left out. Check PSDs you open, too. In our tests, a word lost its last letter until we widened its text box, and a photo of a nebula turned yellow.",
+      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates or pen tool for logos. PSD export turns text into pixels and leaves out adjustment layers. Check imported colors and line endings, too. A nebula turned yellow and a word lost its last letter until we widened the text box.",
       slides: [
         {
           src: "/store-preview/samples/lake-compositor.webp",
@@ -134,7 +134,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It needs a recent Mac.** Compositor runs only on Apple silicon with macOS 26 or later.",
-          "**Photoshop files need checking.** In our tests, a word lost its last letter until we widened its text box, and a photo of a nebula turned yellow.",
+          "**Check colors and line endings in Photoshop files.** A nebula turned yellow, and we had to widen a text box to see the last letter of a word.",
           "**Logo work is limited.** Compositor’s guide lists rectangles, ellipses and lines, but no pen tool for drawing your own shapes.",
         ],
         quotes: [
@@ -197,7 +197,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       intro:
         "PhotoCraft is a free editor for Mac, Windows and Linux, laid out so a Photoshop user can sit down and start.",
       unique:
-        "In **PhotoCraft’s Mac app**, a changed city name on a poster saved as a PSD stayed editable in Photoshop.",
+        "The city name on our poster stayed editable in Photoshop after we changed it in **PhotoCraft’s Mac app** and saved a PSD.",
       good: "PhotoCraft’s documentation describes how to edit in CMYK for print and run recorded steps over a folder of images. **It also lists a pen tool for logos and a version for older Intel Macs.**",
       bad: "**Its makers call it early alpha, so save often and keep copies.** In the Mac app, one click left much of the background around an owl. There's also no AI enlarging. If you never learned Photoshop, all those panels can feel like more than you asked for.",
       slides: [
@@ -215,7 +215,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
         intro:
           "PhotoCraft looks and works a lot like Photoshop. We tested the Mac app. Get installs the web edition.",
         good: [
-          "**You can send editable type back to Photoshop.** A city name changed in PhotoCraft’s Mac app stayed as editable text in the saved PSD in Photoshop.",
+          "**A teammate can still edit your type in Photoshop.** We changed NICE to LYON in PhotoCraft’s Mac app and the saved PSD kept the city name as live text.",
           "**It does more for print and repeat work.** Its documentation covers editing in CMYK, and recording a set of steps to run over a folder. Some Photoshop actions won't load fully.",
           "**It runs almost anywhere.** There are versions for Windows, Linux and both Intel and Apple silicon Macs.",
         ],
@@ -264,7 +264,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**Partly.** PhotoCraft’s web edition, which is the one Get installs, opened a Canon CR2 photo, brightened it and saved it as a PSD. The RAW preview stayed blank, so we couldn’t see the change until we opened the photo in the editor. We tried one photo, so test one from your camera first. The command-line tool inside PhotoCraft’s Mac app developed all ten RAW files we tried, including Canon CR3. It lacked a color profile for one camera.",
+            a: "**Try a file from your camera first.** In the web edition Get installs, our one Canon CR2 photo opened, brightened and saved as a PSD. The RAW preview stayed blank until we moved to the editor to see the change. The command-line tool in PhotoCraft’s Mac app developed all ten files we tried, including Canon CR3, but lacked a color profile for one camera.",
             sources: [
               [
                 "Our RAW test in the web edition",
@@ -292,7 +292,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "No PXD support listed" },
             { status: "partial", text: "10 of 19 passed in 1.9.5" },
-            "We have not tested opening a .pxd file in Compositor; its documentation lists no PXD support. The PSD count is from version 1.9.5, and we haven’t repeated it in 2.1.1. All 10 came back less editable.",
+            "Keep your .pxd original. Compositor’s documentation lists no PXD support and we haven’t tried opening one. All ten PSDs that passed in 1.9.5 came back less editable. We haven’t repeated that test in 2.1.1.",
           ],
         },
         {

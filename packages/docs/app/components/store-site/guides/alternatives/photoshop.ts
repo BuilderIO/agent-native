@@ -12,7 +12,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     },
   ],
   heroNote:
-    "Get installs PhotoCraft’s web edition, while most of our editing examples come from the Mac app.",
+    "Get installs PhotoCraft’s web edition. Most examples below show what you can do in its Mac app.",
   lead: "Both apps open layered PSDs, but layers can look right and still lose editability.",
   overview:
     "Compositor flattened Smart Objects in the file we checked. Photoshop remains the stronger choice for plug-ins, actions and fine hair selections.",
@@ -116,9 +116,9 @@ export const photoshopAlternatives: AlternativesGuide = {
         intro:
           "Open PhotoCraft and **you’ll find most things where Photoshop puts them**. Try one of your own layered projects first and keep the original: Get installs the web edition, most of our examples come from the Mac app, and PhotoCraft is still in early alpha.",
         good: [
-          "**A teammate can carry on in Photoshop.** A city name changed on a poster in PhotoCraft’s Mac app stayed editable in Photoshop as a saved PSD, with its font, size and spacing intact.",
+          "**A teammate can still edit the type in Photoshop.** On a poster, we changed NICE to LYON in PhotoCraft’s Mac app. The PSD kept the font, size and spacing.",
           "**There’s no bill and no account.** It runs on Mac, Windows and Linux, and its documentation says it works offline.",
-          "**You can go back to a cutout.** In PhotoCraft’s Mac app, we reopened a saved project and painted on the same mask again.",
+          "**You can refine a cutout later.** The mask stayed editable when we reopened the project in PhotoCraft’s Mac app, so we could paint on it again.",
         ],
         bad: [
           "**Bugs can cost you time or work.** People report crashes, and one found that menus took seconds to open. Save often and keep the original.",
@@ -232,8 +232,8 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
-          "**A PSD can come in looking wrong.** In Compositor 2.1.1, a Hubble photo turned yellow and a poster’s city name lost its last letter. Check every import against the original.",
-          "**Keep the Compositor project for revisions.** Even a PSD that looks right in Photoshop can lose an adjustment or turn a shape into pixels. In our template, Smart Objects became ordinary pictures. When we exported a poster from Compositor 1.9.5, the headline became a picture, so fixing the spelling meant typing it again.",
+          "**Check colors and line endings after import.** Compositor 2.1.1 turned parts of a Hubble photo yellow and cut off the last letter of a city name on a poster.",
+          "**Keep the Compositor project for revisions.** A PSD can look right in Photoshop yet lose an adjustment or turn a shape into pixels. Our template’s Smart Objects became ordinary pictures. Compositor 1.9.5 turned a poster headline into pixels too, so correcting a spelling meant retyping it.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
         quotes: [
