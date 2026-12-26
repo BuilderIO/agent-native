@@ -890,7 +890,7 @@ credits.set("/store-preview/apps/deckcraft-clip.webp", {
 });
 credits.set("/store-preview/apps/pdfcraft-clip.mp4", {
   prefix:
-    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition organizing the TravelGuide photo pages (photos: Carol M. Highsmith Archive, Library of Congress; Matterhorn by Tingwei Zhang). We captured it frame by frame, sped it up and added the pointer. Photos: ",
+    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition organizing the TravelGuide photo pages. We captured it frame by frame, sped it up and added the pointer. Photos: ",
   ...heceta,
   more: [
     { prefix: ", ", ...montara },
@@ -906,7 +906,7 @@ credits.set("/store-preview/apps/pdfcraft-clip.mp4", {
 });
 credits.set("/store-preview/apps/pdfcraft-clip.webp", {
   prefix:
-    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition organizing the TravelGuide photo pages (photos: Carol M. Highsmith Archive, Library of Congress; Matterhorn by Tingwei Zhang). We captured it frame by frame, sped it up and added the pointer. Photos: ",
+    "Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition organizing the TravelGuide photo pages. We captured it frame by frame, sped it up and added the pointer. Photos: ",
   ...heceta,
   more: [
     { prefix: ", ", ...montara },
