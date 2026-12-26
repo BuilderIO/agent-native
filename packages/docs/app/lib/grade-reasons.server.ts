@@ -3835,7 +3835,7 @@ export const gradeReasons: Partial<
   },
 };
 
-function checkingAutoCAD(): GradeReasons["Performance"] {
+function checkingAutoCAD(): NonNullable<GradeReasons["Performance"]> {
   return {
     sentence:
       "We’re checking our speed test of AutoCAD and CADCraft again, so we’ve removed their speed grades for now.",

@@ -1704,7 +1704,10 @@ it("says in the open why AutoCAD’s and CADCraft’s Overall leaves speed out",
   const products = [
     originalValues(originalScores),
     ...rows.map((entry) => appValues(guideScore(entry))),
-  ];
+  ].map((product) => {
+    const name = product.name ?? "";
+    return { ...product, name, listed: name, icon: null };
+  });
   const coverage = gradeCoverage(products);
   const [note] = coverage.overallNotes;
   assert.isDefined(note);
