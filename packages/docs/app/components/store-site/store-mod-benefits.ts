@@ -89,7 +89,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Reopen a formula to change a single term without typing the whole expression again.",
     ],
     howTo:
-      "Choose More tools → Equation, enter LaTeX and press Enter. Right-click the result and choose Edit equation to revise it.",
+      "Choose More tools → Equation, replace the example with the sample below and press Enter. To revise it, right-click the result and choose Edit equation.",
   },
   "excalidraw-paste-table": {
     intro: "Bring a spreadsheet range onto the board as a table you can edit.",

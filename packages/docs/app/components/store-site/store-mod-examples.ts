@@ -60,13 +60,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
   },
-  "excalidraw-export-grid": {
-    intro:
-      "Include the background grid when you export a drawing or copy it as an image.",
-    heading: "Give a floor plan a scale", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Draw a desk four squares wide and add a key that says “One square = 30 cm.” With the grid in the exported image, anyone reading the plan can see that the desk needs 120 cm of wall space.",
-  },
   "excalidraw-highlight-words": {
     intro: "Add a background color to a few words inside an editable text box.",
     heading: "Make the deadline easy to spot", // i18n-ignore: English exercise, gated by modExample.
@@ -112,13 +105,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     heading: "Why does the last stop come up first?", // i18n-ignore: English exercise, gated by modExample.
     example:
       "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. Open Slides in the sidebar and choose Sort left to right. The frames stay where they are on the board. A frame you add later goes to the end, so sort again if it belongs earlier.",
-  },
-  "excalidraw-tidy-diagram": {
-    intro:
-      "Arrange connected shapes in rows while keeping their arrows attached.",
-    heading: "Why did one shape stay put?", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "If a shape stays behind, its arrow may only touch the edge of the box. Undo the layout, drag the end of the arrow until it snaps to the shape, then choose Tidy diagram again.",
   },
   "figcraft-compare-gaps": {
     intro:
