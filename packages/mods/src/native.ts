@@ -67,6 +67,14 @@ export function checkCodeProduct(cwd: string, prepare = false) {
   );
 }
 
+/** VS Code's product.json as the launcher writes it. */
+export const brandedProduct = (original: string) =>
+  JSON.stringify({ ...JSON.parse(original), ...codeIdentity }, null, 2) + "\n";
+
+/** My Editor is kept outside its launch copy, which must then keep its branded source. */
+export const zedBuild = (common: string, commit: string) =>
+  join(common, "agent-native", "zed", "built", commit);
+
 class Stopped extends Failure {}
 
 function buildStep(
@@ -571,7 +579,7 @@ function zedLaunch(cwd: string, common: string, env: NodeJS.ProcessEnv) {
   const home = join(profile, "home");
   const data = join(profile, "data");
   const target = join(profile, "target");
-  const app = join(profile, "built", basename(cwd), "My Editor.app");
+  const app = join(zedBuild(common, basename(cwd)), "My Editor.app");
   const bundle = join(app, "Contents");
   const executable = join(bundle, "MacOS/my-editor");
   const info = join(bundle, "Info.plist");
