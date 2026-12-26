@@ -1,3 +1,4 @@
+import { abletonLivePerformance } from "../ableton-live-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -7,6 +8,7 @@ export const abletonLive: OriginalGuide = {
   icon: "/store-preview/brands/ableton-live.png",
   plans:
     "Ableton Live 12 Intro normally costs $99 once and allows up to 16 tracks. Ableton listed a temporary price of $79 when we checked in December 2026. Standard and Suite are the other editions.",
+  performance: abletonLivePerformance,
   guideLink: "See every Ableton Live alternative",
   slides: [
     {

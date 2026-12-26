@@ -470,6 +470,21 @@ it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCA
   expect(originalScores.performanceNote).toBeUndefined();
 });
 
+// oracle-change: Helio and openDAW completed the December 26 MIDI and WAV test on Linux. Ableton Live wasn’t timed.
+it("grades Helio and openDAW on one 24,000-note MIDI song and leaves Ableton Live ungraded", () => {
+  const guide = alternatives.find((page) => page.slug === "ableton-live");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Helio")).toBeCloseTo(100, 2);
+  expect(speed("openDAW")).toBeCloseTo(4.76, 2);
+  expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
+    3, 3,
+  ]);
+});
+
 // oracle-change: Adobe Acrobat and PdfCraft completed the December 26 test. ONLYOFFICE wasn’t in it.
 it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and leaves ONLYOFFICE ungraded", () => {
   const guide = alternatives.find((page) => page.slug === "acrobat");
@@ -806,8 +821,8 @@ it.each([
   );
 });
 
-// oracle-change: InDesign and DesignCraft completed the December 25 test. Scribus wasn’t in it.
-it("grades InDesign and DesignCraft on one long book and leaves Scribus ungraded", () => {
+// oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.
+it("grades InDesign and DesignCraft on one long book and Scribus in a separate Linux test", () => {
   const guide = alternatives.find((page) => page.slug === "indesign");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -815,7 +830,7 @@ it("grades InDesign and DesignCraft on one long book and leaves Scribus ungraded
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("DesignCraft")).toBe(100);
-  expect(speed("Scribus")).toBeNull();
+  expect(speed("Scribus")).toBeCloseTo(34.331, 3);
   assert(fieldwork?.trial);
   expect(
     matchedTasks(["Adobe InDesign", "DesignCraft"], fieldwork.trial).map(

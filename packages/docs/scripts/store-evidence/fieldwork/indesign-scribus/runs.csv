@@ -1,0 +1,19 @@
+app,task,round,ms
+DesignCraft,Open a 240-page illustrated book,1,6467.9
+DesignCraft,Open a 240-page illustrated book,2,6206.9
+DesignCraft,Open a 240-page illustrated book,3,6242.1
+DesignCraft,Replace a word in 2,510 places,1,4209.0
+DesignCraft,Replace a word in 2,510 places,2,4150.9
+DesignCraft,Replace a word in 2,510 places,3,4187.4
+DesignCraft,Export all 240 pages as one PDF,1,1853.1
+DesignCraft,Export all 240 pages as one PDF,2,1840.4
+DesignCraft,Export all 240 pages as one PDF,3,1853.5
+Scribus,Open a 240-page illustrated book,1,10753.0
+Scribus,Open a 240-page illustrated book,2,10400.0
+Scribus,Open a 240-page illustrated book,3,10634.9
+Scribus,Replace a word in 2,510 places,1,9265.7
+Scribus,Replace a word in 2,510 places,2,6836.5
+Scribus,Replace a word in 2,510 places,3,8871.2
+Scribus,Export all 240 pages as one PDF,1,13984.7
+Scribus,Export all 240 pages as one PDF,2,13900.4
+Scribus,Export all 240 pages as one PDF,3,13911.0
