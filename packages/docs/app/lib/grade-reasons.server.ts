@@ -641,7 +641,7 @@ export const gradeReasons: Partial<
     "Final Cut Pro": {
       Performance: {
         sentence:
-          "We couldn’t finish a fair speed test of Final Cut Pro on December 24.",
+          "Kdenlive quit twice while we were setting up the speed test on December 24, and we don’t know why. The next day we tried another Mac, where we weren’t signed in to the App Store. Final Cut Pro asked for a subscription there, so we couldn’t grade its speed.",
         status: "Not graded",
       },
     },
