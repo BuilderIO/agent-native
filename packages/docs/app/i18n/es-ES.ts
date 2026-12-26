@@ -501,7 +501,7 @@ const esES = {
           "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, y Git. Las pull requests privadas no se abren desde su dirección. En ese caso, compara las ramas en tu Mac.",
         task: "Orientarte en una pull request grande",
         workflow:
-          "Elige Pull Request Map: Open Comparison en la paleta de comandos y pega la dirección de una pull request pública. Con la comparación abierta y Canvas desactivado, elige Pull Request Map: Toggle Map en la paleta. Haz clic en un recuadro para abrir su diff y pulsa Opción-Comando-R para marcar el archivo como revisado.",
+          "Elige Pull Request Map: Open Comparison en la Command Palette y pega la dirección de una pull request pública. Con la comparación abierta y Canvas desactivado, elige Pull Request Map: Toggle Map en la paleta. Haz clic en una tarjeta para abrir su diff y pulsa Option-Command-R para marcar el archivo como revisado.",
         alt: "Un mapa de los 192 archivos modificados en una pull request de VS Code, agrupados por carpeta. Está elegido el nombre throwIfCanceled y los archivos que lo usan siguen iluminados. Uno de ellos se abre como diff y después vuelve el mapa.",
       },
       "vscode-peel-stack": {
@@ -519,7 +519,7 @@ const esES = {
           "Solo para Mac. Requiere Xcode Command Line Tools, Node.js 22.18 o posterior, Git y 12 GB libres. La primera instalación tarda unos 5 minutos.",
         task: "Seguir una importación entre archivos abiertos",
         workflow:
-          "Elige View → Appearance → Toggle Canvas. Sigue la línea hasta el archivo importado y edítalo en su tarjeta. Vuelve a elegir Toggle Canvas para regresar a las pestañas.",
+          "Elige View → Appearance → Toggle Canvas. Sigue una línea hasta el archivo importado y edítalo en su tarjeta. Vuelve a elegir Toggle Canvas para regresar a las pestañas.",
         alt: "En VS Code, tres carteles de faros y tres archivos de código comparten un lienzo. Unas líneas unen index.html con los dos archivos que carga. La vista se acerca al cartel de Heceta Head y vuelve a alejarse.",
       },
       "openpencil-spacing-guides": {
@@ -1072,7 +1072,7 @@ const esES = {
       "figcraft-export-presets":
         "Añade a la vez exportaciones PNG de 1x, 2x y 3x a una capa o un marco.",
       "figcraft-merge-shades":
-        "Unifica los colores de relleno similares de la selección y conserva las diferencias intencionadas.",
+        "Combina colores de relleno similares en una selección conservando las diferencias intencionadas.",
       "figcraft-stress-test-text":
         "Alarga las etiquetas un 35 % para ver qué botones se descuadran al traducir el diseño.",
       "figcraft-swatch-pinning":

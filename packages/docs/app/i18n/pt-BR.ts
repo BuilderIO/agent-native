@@ -499,7 +499,7 @@ const ptBR = {
           "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, e Git. Pull requests privados não abrem pelo endereço. Nesse caso, compare os branches no seu Mac.",
         task: "Se localizar em um pull request grande",
         workflow:
-          "Escolha Pull Request Map: Open Comparison na paleta de comandos e cole o endereço de um pull request público. Com a comparação aberta e o Canvas desativado, escolha Pull Request Map: Toggle Map na paleta. Clique em um bloco para abrir o diff e pressione Option-Command-R para marcar o arquivo como revisado.",
+          "Escolha Pull Request Map: Open Comparison na Command Palette e cole o endereço de uma pull request pública. Com a comparação aberta e o Canvas desativado, escolha Pull Request Map: Toggle Map na paleta. Clique em um bloco para abrir o diff e pressione Option-Command-R para marcar o arquivo como revisado.",
         alt: "Um mapa dos 192 arquivos alterados em um pull request do VS Code, agrupados por pasta. O nome throwIfCanceled está escolhido e os arquivos que o usam continuam claros. Um deles abre como diff e depois o mapa volta.",
       },
       "vscode-peel-stack": {
@@ -517,7 +517,7 @@ const ptBR = {
           "Somente para Mac. Requer Xcode Command Line Tools, Node.js 22.18 ou mais recente, Git e 12 GB livres. A primeira instalação leva cerca de 5 minutos.",
         task: "Seguir uma importação entre arquivos abertos",
         workflow:
-          "Escolha View → Appearance → Toggle Canvas. Siga a linha até o arquivo importado e edite o código no cartão. Escolha Toggle Canvas novamente para voltar às abas.",
+          "Escolha View → Appearance → Toggle Canvas. Siga uma linha até o arquivo importado e edite-o no próprio cartão. Escolha Toggle Canvas novamente para voltar às abas.",
         alt: "No VS Code, três pôsteres de faróis e três arquivos de código ficam em uma única tela. Linhas ligam index.html aos dois arquivos que ele carrega. A visualização se aproxima do pôster de Heceta Head e depois se afasta.",
       },
       "openpencil-spacing-guides": {
@@ -1068,7 +1068,7 @@ const ptBR = {
       "figcraft-export-presets":
         "Adicione de uma vez exportações PNG em 1x, 2x e 3x a uma camada ou frame.",
       "figcraft-merge-shades":
-        "Unifique as cores de preenchimento semelhantes na seleção sem perder as diferenças intencionais.",
+        "Mescle cores de preenchimento semelhantes em uma seleção mantendo as diferenças intencionais.",
       "figcraft-stress-test-text":
         "Alongue os rótulos em 35% para ver quais botões quebram quando o design é traduzido.",
       "figcraft-swatch-pinning":

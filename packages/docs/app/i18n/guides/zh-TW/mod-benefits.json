@@ -657,8 +657,8 @@
       "t": "選取圖層或外框，點選 Export 旁的 +，然後開啟 Presets 並選擇 PNG 1x, 2x, 3x。點選 Export 儲存。"
     },
     "mod:figcraft-merge-shades:intro": {
-      "h": "c9b85b9f5e7e",
-      "t": "將一組相近的顏色合併成每組一個色調，避免檔案裡留著五種相同灰色的版本。"
+      "h": "ff8a8ef51c3c",
+      "t": "**合併選取範圍中相近的顏色**，同時保留你刻意做出的差異。"
     },
     "mod:figcraft-merge-shades:points.0": {
       "h": "27c77b52a79e",
@@ -713,8 +713,8 @@
       "t": "連按兩下卡片即可放大檢視；連按兩下卡片標籤則會返回分頁並選取該編輯器。"
     },
     "mod:vscode-canvas:howTo": {
-      "h": "a3e9ec117ff7",
-      "t": "在 Mac 上按 Control-Command-M（其他平台按 Ctrl+Alt+Space），或選擇 View → Appearance → Toggle Canvas。再按一次相同快捷鍵即可返回分頁。"
+      "h": "391ef6a6ba3c",
+      "t": "選擇 View → Appearance → Toggle Canvas。再選擇一次即可回到分頁。"
     },
     "mod:vscode-live-component:intro": {
       "h": "e309ecc4378f",
@@ -777,8 +777,8 @@
       "t": "只有至少十行且內容未變更的程式碼區段會折疊。超過 200,000 行或 12 million 個字元的比較內容太大，無法檢查；複製、重新縮排或更改行尾格式的程式碼不會標示為移動。"
     },
     "mod:vscode-code-move:howTo": {
-      "h": "0efdb7f2e647",
-      "t": "在同一個差異檢視中開啟多個檔案的變更，按 Option-F7（其他地區按 Alt+F7），或使用編輯器標題列中的箭頭按鈕。點選折疊列上的檔名即可跳到另一端。"
+      "h": "3f0a9a7280c8",
+      "t": "在同一個 diff 中開啟多個檔案的變更並按 Option-F7，或使用編輯器標題列中的箭頭按鈕。點擊摺疊列上的檔案名稱即可跳到另一端。"
     },
     "mod:vscode-pr-map:intro": {
       "h": "f76983e24cd8",
@@ -801,8 +801,8 @@
       "t": "LCOV 覆蓋率報告可依測試是否執行過某行來為它上色。"
     },
     "mod:vscode-pr-map:howTo": {
-      "h": "1a5ddfdffd49",
-      "t": "在 Command Palette 選擇 Pull Request Map: Open Comparison，貼上公開提取要求網址，或輸入 main...HEAD 這類版本範圍，然後按 Control-Command-M 查看地圖。按 Option-Command-R 可將檔案標記為已審查。"
+      "h": "4bb6d05ea3d7",
+      "t": "在 Command Palette 中選擇 Pull Request Map: Open Comparison，貼上公開 Pull Request 位址或輸入 main...HEAD 等修訂版本，然後開啟比對。在 Canvas 關閉的狀態下，從面板選擇 Pull Request Map: Toggle Map。按 Option-Command-R 可將檔案標記為已審閱。"
     },
     "mod:vscode-peel-stack:intro": {
       "h": "1351b8a011ca",
@@ -1025,20 +1025,20 @@
       "t": "照常送出。如果出現 Check before sending，選擇 Edit prompt 修改提示，或選擇 Send anyway 按原樣繼續。"
     },
     "mod:openclaw-session-brief-export:intro": {
-      "h": "3f4c163b3d2f",
-      "t": "複製交接內容會整理您的第一個請求和最近兩輪對話，轉成可編輯文字，方便貼到其他地方。複製前會將機密內容替換成 [REDACTED]。"
+      "h": "40bac7f3acfc",
+      "t": "Copy a handoff 會將你的第一個請求與最近兩輪對話整理成**分享前可編輯的摘錄**。它只會將符合已知模式的機密替換為 [REDACTED]。"
     },
     "mod:openclaw-session-brief-export:points.0": {
       "h": "d5e22c7069d8",
       "t": "每輪內容最多 600 個字元。"
     },
     "mod:openclaw-session-brief-export:points.1": {
-      "h": "9f85afdb1c5d",
-      "t": "複製前，請在 Copy a handoff 對話框中編輯摘錄。如果剪貼簿存取遭拒，文字會保持選取狀態，方便手動複製。"
+      "h": "5aeefa6496e3",
+      "t": "如果剪貼簿存取遭到拒絕，文字會維持選取狀態，方便手動複製。"
     },
     "mod:openclaw-session-brief-export:howTo": {
-      "h": "d11170f93520",
-      "t": "開啟工作階段選單並選擇 Copy a handoff，或按 Alt+Shift+E，編輯摘錄後選擇 Copy。"
+      "h": "cc81b93cf29c",
+      "t": "從工作階段選單選擇 Copy a handoff 或按 Alt+Shift+E。在選擇 Copy 之前，請先檢查摘錄中的私密資訊並將其移除。"
     },
     "mod:opencode-diff-bookmarks:intro": {
       "h": "92b75c212ded",

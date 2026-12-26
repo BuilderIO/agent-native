@@ -500,7 +500,7 @@ const deDE = {
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, und Git. Private Pull Requests lassen sich nicht über ihre Adresse öffnen. Vergleiche stattdessen die Branches auf deinem Mac.",
         task: "Dich in einem großen Pull Request zurechtfinden",
         workflow:
-          "Wähle in der Befehlspalette „Pull Request Map: Open Comparison“ und füge die Adresse eines öffentlichen Pull Requests ein. Lass den Vergleich geöffnet, schalte Canvas aus und wähle in der Befehlspalette „Pull Request Map: Toggle Map“. Klicke auf eine Kachel, um ihren Diff zu öffnen, und markiere die Datei mit Option-Command-R als geprüft.",
+          "Wählen Sie Pull Request Map: Open Comparison in der Command Palette und fügen Sie die Adresse eines öffentlichen Pull Requests ein. Wählen Sie bei geöffnetem Vergleich und ausgeschaltetem Canvas in der Palette Pull Request Map: Toggle Map. Klicken Sie auf eine Kachel, um ihren Diff zu öffnen, und drücken Sie dann Option-Command-R, um die Datei als geprüft zu markieren.",
         alt: "Eine Karte der 192 geänderten Dateien eines Pull Requests von VS Code, nach Ordnern gruppiert. Der Name throwIfCanceled ist ausgewählt, und die Dateien, die ihn verwenden, bleiben hell. Eine davon öffnet sich als Diff, danach erscheint wieder die Karte.",
       },
       "vscode-peel-stack": {
@@ -518,7 +518,7 @@ const deDE = {
           "Nur für Mac. Benötigt Xcode Command Line Tools, Node.js 22.18 oder neuer, Git und 12 GB freien Speicher. Die erste Installation dauert etwa 5 Minuten.",
         task: "Einem Import zur nächsten Datei folgen",
         workflow:
-          "Wähle View → Appearance → Toggle Canvas. Folge der Linie zur importierten Datei und bearbeite sie direkt auf der Karte. Wähle erneut Toggle Canvas, um zu den Tabs zurückzukehren.",
+          "Wählen Sie View → Appearance → Toggle Canvas. Folgen Sie einer Linie zur importierten Datei und bearbeiten Sie sie auf ihrer Karte. Wählen Sie Toggle Canvas erneut, um zu den Tabs zurückzukehren.",
         alt: "In VS Code liegen drei Leuchtturm-Poster und drei Codedateien auf einer Arbeitsfläche. Linien verbinden index.html mit den beiden Dateien, die sie lädt. Die Ansicht zoomt auf das Poster von Heceta Head und wieder heraus.",
       },
       "openpencil-spacing-guides": {
@@ -1071,7 +1071,7 @@ const deDE = {
       "figcraft-export-presets":
         "Füge einer Ebene oder einem Frame PNG-Exporte in 1x, 2x und 3x auf einmal hinzu.",
       "figcraft-merge-shades":
-        "Fasse ähnliche Füllfarben in der Auswahl zusammen und behalte gewollte Unterschiede bei.",
+        "Ähnliche Füllfarben in einer Auswahl zusammenführen und beabsichtigte Unterschiede beibehalten.",
       "figcraft-stress-test-text":
         "Verlängere Beschriftungen um 35 %, um zu sehen, welche Schaltflächen bei einer Übersetzung des Designs aus der Form geraten.",
       "figcraft-swatch-pinning":

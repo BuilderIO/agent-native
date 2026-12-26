@@ -657,8 +657,8 @@
       "t": "Sélectionnez un calque ou un cadre, cliquez sur + à côté de Export, puis ouvrez Presets et choisissez PNG 1x, 2x, 3x. Cliquez sur Export pour les enregistrer."
     },
     "mod:figcraft-merge-shades:intro": {
-      "h": "c9b85b9f5e7e",
-      "t": "Regroupez des couleurs presque identiques en une seule nuance par groupe, afin que le fichier ne contienne plus cinq variantes du même gris."
+      "h": "ff8a8ef51c3c",
+      "t": "**Fusionnez les couleurs similaires dans une sélection** tout en conservant les différences voulues."
     },
     "mod:figcraft-merge-shades:points.0": {
       "h": "27c77b52a79e",
@@ -713,8 +713,8 @@
       "t": "Double-cliquez sur une carte pour zoomer, puis sur son étiquette pour revenir aux onglets avec cet éditeur sélectionné."
     },
     "mod:vscode-canvas:howTo": {
-      "h": "a3e9ec117ff7",
-      "t": "Sur Mac, appuyez sur Control-Command-M (Ctrl+Alt+Space ailleurs), ou choisissez View → Appearance → Toggle Canvas. Appuyez de nouveau sur le même raccourci pour revenir aux onglets."
+      "h": "391ef6a6ba3c",
+      "t": "Choisissez View → Appearance → Toggle Canvas. Choisissez-le à nouveau pour revenir aux onglets."
     },
     "mod:vscode-live-component:intro": {
       "h": "e309ecc4378f",
@@ -777,8 +777,8 @@
       "t": "Seuls les blocs inchangés d’au moins dix lignes de code sont regroupés. Les comparaisons de plus de 200,000 lignes ou 12 million de caractères sont trop volumineuses. Le code copié, réindenté ou dont les fins de ligne ont changé n’est pas indiqué comme déplacé."
     },
     "mod:vscode-code-move:howTo": {
-      "h": "0efdb7f2e647",
-      "t": "Ouvrez les modifications de plusieurs fichiers dans un même diff et appuyez sur Option-F7 (Alt+F7 ailleurs), ou utilisez le bouton fléché dans la barre de titre de l’éditeur. Cliquez sur le nom d’un fichier dans une ligne regroupée pour accéder à l’autre extrémité."
+      "h": "3f0a9a7280c8",
+      "t": "Ouvrez les modifications de plusieurs fichiers dans un même diff et appuyez sur Option-F7, ou utilisez le bouton fléché dans la barre de titre de l'éditeur. Cliquez sur un nom de fichier dans une ligne repliée pour accéder à l'autre extrémité."
     },
     "mod:vscode-pr-map:intro": {
       "h": "f76983e24cd8",
@@ -801,8 +801,8 @@
       "t": "Un rapport de couverture LCOV peut colorer les lignes selon qu’un test les a exécutées ou non."
     },
     "mod:vscode-pr-map:howTo": {
-      "h": "1a5ddfdffd49",
-      "t": "Dans la palette de commandes, choisissez Pull Request Map: Open Comparison, collez l’adresse d’une pull request publique ou saisissez des révisions comme main...HEAD, puis appuyez sur Control-Command-M pour afficher la carte. Appuyez sur Option-Command-R pour marquer un fichier comme examiné."
+      "h": "4bb6d05ea3d7",
+      "t": "Choisissez Pull Request Map: Open Comparison dans la Command Palette, collez l'adresse d'une pull request publique ou saisissez des révisions comme main...HEAD, puis ouvrez la comparaison. Avec Canvas désactivé, choisissez Pull Request Map: Toggle Map dans la palette. Appuyez sur Option-Command-R pour marquer un fichier comme relu."
     },
     "mod:vscode-peel-stack:intro": {
       "h": "1351b8a011ca",
@@ -1025,20 +1025,20 @@
       "t": "Envoyez comme d’habitude. Si Check before sending s’affiche, choisissez Edit prompt pour modifier l’invite ou Send anyway pour l’envoyer telle quelle."
     },
     "mod:openclaw-session-brief-export:intro": {
-      "h": "3f4c163b3d2f",
-      "t": "L’option Copy a handoff rassemble votre première demande et les deux derniers échanges dans un texte modifiable que vous pouvez coller ailleurs. Les secrets sont remplacés par [REDACTED] avant la copie."
+      "h": "40bac7f3acfc",
+      "t": "Copy a handoff transforme votre première demande et les deux derniers échanges en **un extrait que vous pouvez modifier avant de le partager**. Seuls les secrets correspondant à des motifs reconnus sont remplacés par [REDACTED]."
     },
     "mod:openclaw-session-brief-export:points.0": {
       "h": "d5e22c7069d8",
       "t": "Chaque échange est limité à 600 caractères."
     },
     "mod:openclaw-session-brief-export:points.1": {
-      "h": "9f85afdb1c5d",
-      "t": "Modifiez l’extrait dans la boîte de dialogue Copy a handoff avant de le copier. Si l’accès au presse-papiers est refusé, le texte reste sélectionné pour que vous puissiez le copier manuellement."
+      "h": "5aeefa6496e3",
+      "t": "Si l'accès au presse-papiers est refusé, le texte reste sélectionné pour une copie manuelle."
     },
     "mod:openclaw-session-brief-export:howTo": {
-      "h": "d11170f93520",
-      "t": "Ouvrez le menu de la session et choisissez Copy a handoff, ou appuyez sur Alt+Shift+E, modifiez l’extrait, puis choisissez Copy."
+      "h": "cc81b93cf29c",
+      "t": "Choisissez Copy a handoff dans le menu de session ou appuyez sur Alt+Shift+E. Vérifiez l'extrait pour supprimer tout détail privé avant de choisir Copy."
     },
     "mod:opencode-diff-bookmarks:intro": {
       "h": "92b75c212ded",

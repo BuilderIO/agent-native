@@ -452,7 +452,7 @@ const messages = {
           "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git。私人提取要求無法透過網址開啟。請改為在你的 Mac 上比較分支。",
         task: "快速掌握大型提取要求",
         workflow:
-          "在命令選擇區中選擇 Pull Request Map: Open Comparison，然後貼上公開提取要求的網址。保持比較視窗開啟，關閉 Canvas，然後在命令選擇區中選擇 Pull Request Map: Toggle Map。點按方塊開啟差異，再按 Option-Command-R 將檔案標示為已審查。",
+          "在 Command Palette 中選擇 Pull Request Map: Open Comparison 並貼上公開 Pull Request 的位址。在開啟比對且關閉 Canvas 的狀態下，從面板選擇 Pull Request Map: Toggle Map。點擊方塊開啟其 diff，再按 Option-Command-R 將檔案標記為已審閱。",
         alt: "地圖上依資料夾排列著 VS Code 某個提取要求中變更的 192 個檔案。選取名稱 throwIfCanceled 後，使用它的檔案保持明亮。其中一個檔案以差異檢視開啟，接著回到地圖。",
       },
       "vscode-peel-stack": {
@@ -470,7 +470,7 @@ const messages = {
           "僅支援 Mac。需要 Xcode Command Line Tools、Node.js 22.18 或更新版本、Git 和 12 GB 可用空間。首次安裝約需 5 分鐘。",
         task: "沿著連線找到匯入的檔案",
         workflow:
-          "選擇 View → Appearance → Toggle Canvas。沿著連線找到匯入的檔案，直接在卡片上編輯。再次選擇 Toggle Canvas 即可回到分頁。",
+          "選擇 View → Appearance → Toggle Canvas。沿著連線找到匯入的檔案並在卡片上直接編輯。再次選擇 Toggle Canvas 即可回到分頁。",
         alt: "在 VS Code 中，三張燈塔海報和三個程式碼檔案排列在同一塊畫布上。連線將 index.html 與它載入的兩個檔案連在一起。畫面放大到 Heceta Head 海報，然後再縮小。",
       },
       "openpencil-spacing-guides": {
@@ -972,7 +972,7 @@ const messages = {
       "figcraft-compare-gaps": "找出一排卡片中那一處不均勻的間距。",
       "figcraft-export-presets":
         "為圖層或框架一次加入 1x、2x 和 3x 的 PNG 匯出。",
-      "figcraft-merge-shades": "合併選取範圍內相近的填色，保留刻意設定的色差。",
+      "figcraft-merge-shades": "合併選取範圍中相近的填色，同時保留刻意做出的差異。",
       "figcraft-stress-test-text":
         "將標籤加長 35%，查看設計翻譯後哪些按鈕會變形。",
       "figcraft-swatch-pinning":
