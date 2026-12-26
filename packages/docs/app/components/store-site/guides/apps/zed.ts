@@ -268,7 +268,7 @@ export const zed: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "You can open the same folder in both editors. In our save test, Zed dropped the extra blank line we added at the end of package.json in all 10 projects. Everything else stayed the same.",
+        "Your code needs no changes, so the same folder can stay open in both editors while you decide.",
       columns: ["Result", "What to expect"],
       rows: [
         {

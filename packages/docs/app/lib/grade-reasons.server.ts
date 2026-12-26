@@ -400,6 +400,13 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Zed: {
+      Compatibility: {
+        sentence:
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
+      },
+    },
   },
   "alternatives/datagrip": {
     DataGrip: {
@@ -1713,6 +1720,13 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
         status: "Not graded",
+      },
+    },
+    Zed: {
+      Compatibility: {
+        sentence:
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
   },
@@ -3048,6 +3062,13 @@ export const gradeReasons: Partial<
         sentence:
           "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
         status: "Not graded",
+      },
+    },
+    Zed: {
+      Compatibility: {
+        sentence:
+          "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
       },
     },
     Cursor: {
