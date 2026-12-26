@@ -1217,7 +1217,7 @@ const zhCN = {
       materialcraft: "用模块为 3D 模型制作可重复拼接的纹理。",
       solidcraft: "根据标注尺寸的草图设计 3D 打印零件。",
       notecraft: "记笔记，画草图。页面会保留在应用内。",
-      mailcraft: "离线浏览示例收件箱、日历和联系人。",
+      mailcraft: "试用示例邮件，或导入已保存的 .eml 和 .mbox 文件。",
       artcraft: "用 AI 生成图片和视频。",
       anicraft: "制作二维矢量动画。",
       fontcraft: "比较和管理字体。",

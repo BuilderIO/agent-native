@@ -1341,7 +1341,7 @@ const enUS = {
       materialcraft: "Build repeating textures for 3D models with blocks.",
       solidcraft: "Design parts for 3D printing from measured sketches.",
       notecraft: "Take notes and sketch. Your pages stay inside the app.",
-      mailcraft: "Explore a sample inbox, calendars and contacts offline.",
+      mailcraft: "Try sample mail, or import saved .eml and .mbox files.",
       artcraft: "Create images and video with AI.",
       anicraft: "Animate 2D vector artwork.",
       fontcraft: "Browse, compare and organize fonts.",

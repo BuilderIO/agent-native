@@ -1333,7 +1333,8 @@ const koKR = {
       materialcraft: "블록을 연결해 3D 모델용 반복 텍스처를 만드세요.",
       solidcraft: "치수를 넣은 스케치로 3D 프린팅용 부품을 설계하세요.",
       notecraft: "노트를 쓰고 스케치하세요. 페이지는 앱 안에 남습니다.",
-      mailcraft: "오프라인에서 예제 메일과 일정 및 연락처 탐색.",
+      mailcraft:
+        "예제 메일을 살펴보거나 저장해 둔 .eml 및 .mbox 파일을 가져오세요.",
       artcraft: "AI로 이미지와 동영상 생성.",
       anicraft: "2D 벡터 애니메이션 제작.",
       fontcraft: "글꼴 비교 및 관리.",

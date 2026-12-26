@@ -1370,7 +1370,8 @@ const deDE = {
       solidcraft: "Konstruiere Teile für den 3D-Druck aus bemaßten Skizzen.",
       notecraft:
         "Schreibe und skizziere Notizen. Deine Seiten bleiben in der App.",
-      mailcraft: "Erkunde Beispielpostfach, Kalender und Kontakte offline.",
+      mailcraft:
+        "Probiere Beispiel-Mails aus oder importiere gespeicherte .eml- und .mbox-Dateien.",
       artcraft: "Erstelle Bilder und Videos mit KI.",
       anicraft: "Animiere 2D-Vektorgrafiken.",
       fontcraft: "Vergleiche und ordne Schriften.",
