@@ -659,6 +659,8 @@ note(
   "/store-preview/guides/illustrator/campground-selection-svgedit-clip.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
+  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
+  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp",
 );
 note(
   "store.exampleAnswer",

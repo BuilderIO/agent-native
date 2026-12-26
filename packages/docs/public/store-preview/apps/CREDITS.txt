@@ -280,6 +280,10 @@ Clip on the Excalidraw app page, recorded by us on Dec 24, 2026. The poster is t
   /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
   Excalidraw as published, without our mods, on a sample launch plan board.
 
+Clip on the Excalidraw guide, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
+  /store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4, excalidraw-mermaid-clip.webp
+  Recorded in Excalidraw (MIT) web edition turning invented Mermaid text into a flowchart, moving and relabeling one node. We captured it frame by frame and sped it up.
+
 Clip on the WordCraft app page and the Word and Google Docs comparison pages, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/guides/word/wordcraft-report-clip.mp4, wordcraft-report-clip.webp
   Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). We captured it frame by frame and sped it up.

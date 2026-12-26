@@ -241,6 +241,16 @@ export const excalidrawStroke: StudyClip = {
   alt: "Two selected rounded boxes in Excalidraw. Clicking the blue stroke swatch turns both outlines blue, then clicking black turns them back.",
 };
 
+export const excalidrawMermaid: StudyClip = {
+  src: "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4?v=cd51865866",
+  poster:
+    "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp?v=34b876d135",
+  width: 1280,
+  height: 800,
+  alt: "Mermaid text typed into Excalidraw becomes a flowchart for planning an event. The box Book the hall is moved and renamed Reserve the hall, and its arrows stay attached.",
+  caption: "The plan is made up.",
+};
+
 export const pdfcraftRotate: StudyClip = {
   src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
   poster:
