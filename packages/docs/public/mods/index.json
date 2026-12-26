@@ -325,6 +325,10 @@
         {
           "file": "002-hidden-unsaved-document-bar.patch",
           "digest": "eed3422bbc938118f5cc8011d867cc701a1bce11acfe67bcc26f62122620b51d"
+        },
+        {
+          "file": "003-desktop-save-receipt.patch",
+          "digest": "22a3a4c60d01d1ba67708acd86119b9960bfdf1625128a306ac1fc14923a5a3d"
         }
       ]
     },
