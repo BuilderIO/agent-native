@@ -4890,12 +4890,15 @@ describe("saves authored in a collaborative editor", () => {
         await page.type(String(now));
         await aged(page.id, Number(ms));
         await page.fill(saved);
-        expect(["adopted", "already-adopted"]).toContain(
-          (await page.propose(saved)).status,
-        );
+        const taken = await page.propose(saved);
+        expect(["adopted", "already-adopted"]).toContain(taken.status);
+        expect(taken).not.toHaveProperty("typingInHistory");
         expect(await page.shown()).toBe(saved);
         expect((await page.read()).content).toBe(saved);
-        expect(await page.history("collab-before-adopt")).toEqual([]);
+        // oracle-change: Recovery keeps the nonempty text a deletion left behind.
+        expect(await page.history("collab-before-adopt")).toEqual(
+          now ? [now] : [],
+        );
       },
     );
 
@@ -5010,12 +5013,14 @@ describe("saves authored in a collaborative editor", () => {
           const page = await openPage(saved);
           await page.type(String(now));
           await page.changeBudget("Plan", "Plan now");
-          await (
-            await page.request("Plan now\nEnd", ask)
-          )();
+          const taken = await (await page.request("Plan now\nEnd", ask))();
+          expect(taken).not.toHaveProperty("typingInHistory");
           expect(await page.shown()).toBe(agents);
           expect((await page.read()).content).toBe(agents);
-          expect(await page.history("collab-before-adopt")).toEqual([]);
+          // oracle-change: Back up the nonempty original even after an agent write.
+          expect(await page.history("collab-before-adopt")).toEqual(
+            now ? [now] : [],
+          );
         },
       );
 

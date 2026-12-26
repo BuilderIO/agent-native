@@ -172,12 +172,23 @@ async function historyQuery<T>(query: () => PromiseLike<T>): Promise<T> {
   }
 }
 
-function materializeDocCopy(source: Y.Doc) {
+function materializeDocCopy(source: Y.Doc, update?: Uint8Array) {
   const copy = new Y.Doc();
   try {
     Y.applyUpdate(copy, Y.encodeStateAsUpdate(source));
-    return materializeLiveBody(copy);
+    if (update !== undefined) Y.applyUpdate(copy, update);
+    const body = materializeLiveBody(copy);
+    // Yjs can accept a partial update and defer it until dependencies arrive.
+    if (
+      update !== undefined &&
+      (copy.store.pendingStructs ||
+        copy.store.pendingDs ||
+        body.kind === "lossy")
+    )
+      unreadable(new Error("Incomplete or unreadable server update"));
+    return body;
   } catch (error) {
+    if (error instanceof ActionContractError) throw error;
     unreadable(error);
   } finally {
     copy.destroy();
@@ -850,7 +861,7 @@ export default defineAction({
     let page = access.resource;
     const savedBody = page.content ?? "";
     let decisionReason = "allowed";
-    const displaced = { typing: false };
+    const displaced = { typing: false, restoringDeletion: false };
     // Every permitted replacement goes through the same History check, while
     // the document lock still protects the exact state we inspected.
     const protect =
@@ -866,6 +877,7 @@ export default defineAction({
         ctx: SnapshotAdoptionBeforeCommitContext,
       ): Promise<SnapshotAdoptionDecision> => {
         displaced.typing = false;
+        displaced.restoringDeletion = false;
         if (ctx.isEmptyLiveDoc && !ctx.hasPriorWrites) {
           decisionReason = "empty_live_doc";
           return mergeOnServer === "only" ? "stale" : "allow";
@@ -888,14 +900,28 @@ export default defineAction({
             : extractFallbackPlainText(ctx.committed);
         if (lossy && !text.trim()) unreadable(new Error());
         const decision = await decide({ ...ctx, liveBefore, liveAfter });
+        const outcome =
+          typeof decision === "string" ? decision : decision.decision;
+        if (outcome !== "allow") return decision;
+        // A server merge commits its own update in place of the proposal.
+        // Inspect exactly that result before permitting the write.
+        const after =
+          typeof decision !== "string" && "update" in decision
+            ? materializeDocCopy(ctx.committed, decision.update)
+            : liveAfter;
         if (
-          decision !== "allow" ||
-          liveMatchesSaved(liveBefore, page.content ?? "")
+          liveMatchesSaved(liveBefore, page.content ?? "") ||
+          (after.kind === "body" &&
+            liveMatchesSaved(liveBefore, after.markdown))
         )
           return decision;
+        // Putting back a deleted line without taking anything out leaves the
+        // typing in place. A recovery entry would tell a delayed save otherwise.
         if (
-          liveAfter.kind === "body" &&
-          liveMatchesSaved(liveBefore, liveAfter.markdown)
+          displaced.restoringDeletion &&
+          liveBefore.kind === "body" &&
+          after.kind === "body" &&
+          addsOnlyTo(liveBefore.markdown, after.markdown)
         )
           return decision;
         if (isNonEmptyMarkdown(text)) {
@@ -1065,6 +1091,7 @@ export default defineAction({
               content !== liveBefore.markdown
                 ? updateToPage(context.committed, liveBefore.markdown, content)
                 : null;
+            displaced.restoringDeletion = !!update;
             decisionReason = update
               ? "unsaved_deletion_abandoned"
               : "unsaved_live_change_in_use";
