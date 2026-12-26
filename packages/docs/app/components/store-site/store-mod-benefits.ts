@@ -421,6 +421,25 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the site, save its type size and contrast setting, and the style is kept for that site.",
   },
+  "appflowy-assistant": {
+    intro:
+      "Ask an assistant about text you selected on a page, without copying it somewhere else first.",
+    points: [
+      "The question goes with the selection you picked, so the answer is about that passage rather than the whole page.",
+    ],
+    howTo: "Select text on a page and ask the assistant about it.",
+  },
+  "appflowy-agent-mentions": {
+    intro:
+      "Tag @Claude or @ChatGPT at the end of a paragraph or on a selected passage, and get the reply right beside your note.",
+    points: [
+      "Only the chosen text and your question go to the local assistant thread, and you check the recipient and text before choosing Ask.",
+      "Choose Copy reply or Insert below; Undo removes an inserted paragraph, and closing the dialog leaves your note untouched.",
+      "ChatGPT uses Codex when no assistant named ChatGPT is connected.",
+    ],
+    howTo:
+      "Type @ to pick a connected assistant, add your question, and press Command+Return. On a selection, highlight the passage first, then check the recipient and text and choose Ask.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
