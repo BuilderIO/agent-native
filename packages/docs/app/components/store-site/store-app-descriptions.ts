@@ -133,7 +133,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   svgedit: [
     "SVG-Edit is a free browser editor for quick changes to icons, logos and diagrams saved as SVG files.",
-    "To match an icon to your website, open the SVG and select the shape you want to recolor. You can also open the SVG code, paste in the exact brand color and see the result on the canvas.",
+    "To match an icon to your website, select a single shape and change its color without touching the others. You can also open the SVG code, paste in the exact brand color and see the result on the canvas.",
     "SVG-Edit can’t open Illustrator’s .ai files. Export an SVG copy first and check the colors and shading when you bring it back into Illustrator.",
   ],
   vectorcraft: [
