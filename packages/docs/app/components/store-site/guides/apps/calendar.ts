@@ -36,13 +36,13 @@ export const calendar: AppGuide = {
   body: "The weekly grid uses colored blocks much like Google Calendar. **The suggested times below it come from Focus Blocks**, an optional mod.",
   result:
     "Connecting your Google account gives the app access to your calendar. If your calendar belongs to an employer or a school, ask them first, because they can block outside apps and may have rules about who sees your meetings.",
-  snag: "If your week includes recurring meetings, keep Google Calendar handy. The four files we tried with repeating events all needed a different import route.",
+  snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar rejected all four sample files with repeating events and directed us to Google Calendar instead.",
   comparison: "Features",
   tradeoff:
     "**Google lets you ask guests questions when they book.** We couldn’t confirm that option or payment collection in Agent-Native Calendar. Google reserves reminders, payments and checks across several calendars for eligible paid plans. Working location and focus time need an eligible work or school Google Workspace account.",
   compatibility: {
     heading: "Can I bring in Outlook or iCloud calendars?",
-    body: "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there. The web version accepts only public links. Keep private calendars private. We couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is a separate question. Agent-Native Calendar accepted two files without recurring events. It rejected all four files we made with recurring events and directed us to import them in Google Calendar instead.",
+    body: "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there. The web version accepts only public links. Keep private calendars private. We couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is a separate question. Agent-Native Calendar accepted two files without recurring events. It rejected all four files with recurring events and directed imports to Google Calendar instead.",
     evidence: {
       label:
         "How Google Calendar’s phone apps work with Outlook and Apple calendars",
@@ -92,7 +92,7 @@ export const calendar: AppGuide = {
         },
       ],
       credit: [
-        "In our published picture, the Conflict Preview mod shows how the meeting would fit at 1 PM. No invitations have been sent. We haven’t tried the mod.",
+        "The Conflict Preview mod shows how the meeting would fit at 1 PM (published example, untried; no invitations sent).",
       ],
     },
     {
