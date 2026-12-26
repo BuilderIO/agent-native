@@ -21,3 +21,5 @@ Median times:
 For each job, we divide an app’s median by the fastest median plus a tenth of a second. If the result is below 1, we use 1. The score is 100 divided by the geometric mean of the three results.
 
 Scores: VectorCraft A (100), SVG-Edit B (80.895, shown rounded). SVG-Edit’s B is a close call. Leave out one of VectorCraft’s three slower rounds and it drops to a C. We give every job a tenth of a second of leeway. Counted for each click instead, SVG-Edit would get an A (90). The letters compare these two apps only. VectorCraft was faster at opening and at saving. We couldn’t tell which app was faster at turning the island black.
+
+The Mac’s system log still shows the logins during all five rounds, and their times fit the test’s own commands and its background job, but it no longer shows who made them.

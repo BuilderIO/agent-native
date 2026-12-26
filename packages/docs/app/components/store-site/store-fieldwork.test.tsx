@@ -518,6 +518,28 @@ it("grades VectorCraft and SVG-Edit on Illustrator and leaves Illustrator ungrad
   expect(timed[1]?.performance).toBeCloseTo(80.895, 2);
 });
 
+// oracle-change: Audacity and SoundCraft completed the December 25 test; Audition has not been timed yet.
+it("grades Audacity and SoundCraft on Audition with the wait our timer misses, and shows the measured times", () => {
+  const guide = alternatives.find((page) => page.slug === "audition");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("Audacity")).toBeCloseTo(96.203, 3);
+  expect(speed("SoundCraft")).toBeCloseTo(44.411, 3);
+  assert(fieldwork?.trial);
+  expect(
+    matchedTasks(["Audacity", "SoundCraft"], fieldwork.trial).map(
+      ({ values }) => values,
+    ),
+  ).toEqual([
+    [3202.74, 2751.61],
+    [6954.29, 49256.49],
+    [2841.57, 4688.76],
+  ]);
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD left this list when it was timed on December 25.
 it.each([
   "acrobat",

@@ -6,6 +6,11 @@ export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
   credits: [
     {
+      text: "Speed test: “Frost Waltz” and “Reawakening” by Kevin MacLeod (incompetech.com), CC BY 4.0, cut and mixed by us. The LibriVox reading of “Farthest North” by Charles Lanman.",
+      href: "https://incompetech.com",
+      license: "https://creativecommons.org/licenses/by/4.0/",
+    },
+    {
       text: "Audition spectral-editing picture: Narration: Farthest North, LibriVox, public domain.",
     },
     {

@@ -270,8 +270,7 @@ export const gradeReasons: Partial<
   "alternatives/audition": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed Audition yet.",
         status: "Not tested",
       },
       Development: {
@@ -281,22 +280,10 @@ export const gradeReasons: Partial<
       },
     },
     SoundCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
         status: "Too few reports",
-      },
-    },
-    Audacity: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -2440,21 +2427,13 @@ export const gradeReasons: Partial<
   "reviews/audacity": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed Audition yet.",
         status: "Not tested",
       },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
-      },
-    },
-    Audacity: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -3758,8 +3737,7 @@ export const gradeReasons: Partial<
   "reviews/soundcraft": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed Audition yet.",
         status: "Not tested",
       },
       Development: {
@@ -3769,11 +3747,6 @@ export const gradeReasons: Partial<
       },
     },
     SoundCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
