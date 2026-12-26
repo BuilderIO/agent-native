@@ -374,7 +374,7 @@
     "label": "Drawings that opened, kept our edit and reopened correctly",
     "total": 20,
     "counts": {
-      "Inkscape": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. All 11 had a PDF copy inside and matched our size and average color checks. An older PostScript file wouldn’t open. We didn’t take these files back to Illustrator."
+      "Inkscape": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. Six matched the reference dimensions exactly and five differed by one pixel. All 11 passed our average color check. An older PostScript file wouldn’t open. We didn’t take these files back to Illustrator."
     },
     "passed": {
       "SVG-Edit": 13,
