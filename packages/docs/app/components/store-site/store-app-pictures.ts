@@ -7,7 +7,6 @@ import type { App } from "./store-content";
 
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
-  /** Identify the Mac app when Get installs the web edition. */
   note?: "macApp";
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;

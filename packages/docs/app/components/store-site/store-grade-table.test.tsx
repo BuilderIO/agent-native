@@ -39,6 +39,7 @@ import {
   defaults,
   featureScore,
   fileNotes,
+  fileSample,
   fitScore,
   gradeColumns,
   gradeNotesMarkdown,
@@ -578,6 +579,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["claude-code", "OpenCode", 10, 10, false],
     // oracle-change: ONLYOFFICE has a return-only grade on the Word guide.
     ["word", "ONLYOFFICE Document Editor", 9, 12, false],
+    ["amplitude", "PostHog", 10, 10, true],
   ] as const) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);
@@ -602,6 +604,12 @@ it("shows separate file grades without changing Overall or file-only rankings", 
       total: 0,
       note: expect.stringContaining("0 of 10 projects"),
     });
+  const parser = fileGrade("amplitude", "PostHog");
+  assert(parser);
+  expect(fileSample(parser)).toBe("10 of 10 events, parser only");
+  const returned = fileGrade("word", "ONLYOFFICE Document Editor");
+  assert(returned);
+  expect(fileSample(returned)).toBe("9 of 12 documents, return to Word only");
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
     passed: 2,
     total: 16,
