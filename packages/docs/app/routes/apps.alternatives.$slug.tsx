@@ -31,7 +31,7 @@ import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
 import {
   applyComparisonBundle,
-  loadGuideI18nAsync,
+  loadGuideI18n,
 } from "../lib/guides-i18n.server";
 import { localeAlternates } from "../lib/site-content-seo";
 import { socialCard } from "../lib/social-card.server";
@@ -66,7 +66,7 @@ export async function loader({
   } | null = null;
   let localizedFieldwork = report?.fieldwork;
   if (guide && locale !== "en-US") {
-    const bundle = await loadGuideI18nAsync(locale, "comparison", guide.slug);
+    const bundle = loadGuideI18n(locale, "comparison", guide.slug);
     const alt = alternativesGuide(guide.slug);
     const orig = originalGuide(guide.slug);
     const rawCmp = guideData(guide.slug);
