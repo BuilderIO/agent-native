@@ -354,7 +354,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     },
     drawio: {
       intro:
-        "draw.io is a free diagram app with formal shapes, made for finished diagrams rather than whiteboard sketches. We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages.",
+        "draw.io is a free diagram app with shape libraries and templates. We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages.",
       review: {
         intro:
           "**draw.io is the closest fit here for finished diagrams.** We haven’t tried draw.io yet, so what follows comes from its makers’ own project pages.",

@@ -381,13 +381,13 @@ export const lucidchart: GuideData = {
     ],
     [
       "Which free app is closest to Lucidchart?",
-      "**draw.io**, because it looks and works much more like Lucidchart: formal shapes and finished-looking diagrams, and it is free too. On this page, Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
+      "**draw.io**, because it’s built around formal shapes and templates, and it’s free too. We haven’t tried it yet. Excalidraw is the pick when you want to sketch a flow together live, and its look is much more casual.",
       "draw.io",
       "https://www.drawio.com/",
     ],
     [
       "Can I open my Lucidchart files in a free app?",
-      "**Not directly in any of these three.** Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. draw.io, another free app, says you can copy a Lucidchart diagram and paste it straight in. We haven’t tried either. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer.",
+      "**Not directly in any of these four.** Lucid says an AI assistant connected to Lucidchart can turn a diagram into Mermaid text, which you could paste into Mermaid Live Editor or Excalidraw. draw.io’s makers say you can copy a Lucidchart diagram and paste it straight in. We haven’t tried either. Otherwise, save finished diagrams as PDF or SVG and redraw the ones you still change. Lucidchart exports SQL without relationships and drawDB reads SQL, but we haven’t verified the transfer.",
       "How to move Lucidchart diagrams to draw.io",
       "https://www.drawio.com/docs/manual/import/lucidchart-import/",
     ],
