@@ -4356,6 +4356,8 @@ const koKR = {
     sourceLink: "무료 오픈 소스",
   },
   speed: {
+    imageShrinkersTimed:
+      "Squoosh와 MAZANOKE의 속도는 5,100만 화소 사진으로 측정했으며, PNG 작업이 두 앱의 속도 등급을 결정했습니다. Squoosh는 약 2초, MAZANOKE는 약 1분 45초가 걸렸지만, Squoosh는 모든 픽셀을 유지하고 MAZANOKE는 색상 수를 줄입니다. 이 작업을 빼면 Squoosh는 C, MAZANOKE는 A가 되고, MAZANOKE의 종합 등급도 D가 아니라 C가 됩니다. 측정한 것은 squoosh.app이며, 저희 ‘받기’ 버튼으로 설치되는 조금 수정된 버전이 아닙니다. TinyPNG는 이 테스트에 포함되지 않았습니다.",
     pictureAppsTimed:
       "InvokeAI와 ComfyUI의 속도 등급은 같은 Mac에서 같은 모델로 이 두 앱만 비교한 결과입니다. 그래도 두 앱 모두 이미지 한 장에 최소 1분이 걸렸습니다. 측정한 것은 개발사가 공개한 2026년 12월 16일 자 코드의 ComfyUI이며, 저희 ‘받기’ 버튼으로 설치되는 수정된 버전이 아닙니다. Midjourney는 이 테스트에 포함되지 않았습니다.",
     separateTests:

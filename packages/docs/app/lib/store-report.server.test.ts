@@ -326,7 +326,8 @@ it("reviews an app from its guide's own feature list when the original has no co
 
 // oracle-change: Compositor has timings, so the review without any gets its own check.
 it("shows no timings on a review without performance text", () => {
-  const review = reviews.find(({ id }) => id === "squoosh");
+  // oracle-change: Squoosh was timed on December 25, so Immich stands in for it.
+  const review = reviews.find(({ id }) => id === "immich");
   assert.isDefined(review);
   expect(review.performance).toBeUndefined();
   expect(reviewReport(review).trials).toEqual([]);

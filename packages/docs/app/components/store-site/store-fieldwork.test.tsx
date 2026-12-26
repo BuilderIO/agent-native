@@ -448,7 +448,6 @@ it.each([
   // oracle-change: Gmail, Superhuman and Google Calendar tests covered older app versions and were removed.
   // oracle-change: The checked Loom and Outlook guides have no timing section.
   // oracle-change: The checked Manus guide has no timing section at all, which is tested below.
-  // oracle-change: The checked TinyPNG guide has no timing section, which is tested with the other photo guides.
 ])("keeps %s checks without publishing an ineligible timing", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
@@ -567,6 +566,29 @@ it("grades Illustrator, VectorCraft and SVG-Edit on one map", () => {
     "All three apps kept using the processor between steps",
   );
   expect(fieldwork?.trial?.method).not.toContain("SVG-Edit also kept working");
+});
+
+// oracle-change: Squoosh and MAZANOKE were timed on December 25. TinyPNG works on its own servers, so it stays untimed.
+it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
+  const guide = alternatives.find((page) => page.slug === "tinypng");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const app = (id: string) => rows.find((row) => row.id === id);
+  expect(app("squoosh")?.performance).toBeCloseTo(75.53, 1);
+  expect(app("mazanoke")?.performance).toBeCloseTo(27.65, 1);
+  const reason =
+    "The PNG job decides this grade. Without it, Squoosh would get a C and MAZANOKE an A.";
+  expect(app("squoosh")?.performanceNote).toContain(reason);
+  expect(app("mazanoke")?.performanceNote).toBe(
+    reason + " Without it, MAZANOKE’s Overall would be a C instead of a D.",
+  );
+  expect(fieldwork?.trial?.summary).toContain(
+    "Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size.",
+  );
+  const review = reviews.find((item) => item.id === "squoosh");
+  assert(review);
+  expect(reviewReport(review).score.performanceNote).toContain(reason);
 });
 
 // oracle-change: InvokeAI and ComfyUI were timed on December 25. Midjourney makes its pictures on its own servers, so it stays untimed.

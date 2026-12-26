@@ -4169,6 +4169,8 @@ const zhCN = {
     sourceLink: "免费且开源",
   },
   speed: {
+    imageShrinkersTimed:
+      "我们用一张 5100 万像素的照片测试了 Squoosh 和 MAZANOKE 的速度，PNG 这一项决定了两款应用的速度评分。Squoosh 用了约 2 秒，MAZANOKE 用了约 1 分 45 秒，但 Squoosh 保留每一个像素，而 MAZANOKE 会减少颜色数量。如果不算这一项，Squoosh 会得 C，MAZANOKE 会得 A，MAZANOKE 的总评也会是 C，而不是 D。我们测试的是 squoosh.app，而不是点击我们的“获取”按钮后安装的略有改动的版本。TinyPNG 没有参加这项测试。",
     pictureAppsTimed:
       "InvokeAI 和 ComfyUI 的速度评分只比较这两款应用，测试时在同一台 Mac 上使用同一个模型。即便如此，两款应用生成每张图片都至少用了一分钟。我们测试的 ComfyUI 来自其开发者 2026 年 12 月 16 日的公开代码，而不是点击我们的“获取”按钮后安装的修改版。Midjourney 没有参加这项测试。",
     separateTests:

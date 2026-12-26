@@ -849,6 +849,8 @@ function benchmarkPages() {
       const months =
         line.startsWith("- Development") && releaseMonths(row.project);
       const text = line.slice(2) + (months ? ` (a release in ${months})` : "");
+      if (row.performanceNote && line.startsWith("- Performance"))
+        return `${text} (${row.performanceNote})`;
       if (!row.reports || !line.startsWith("- User feedback")) return text;
       const count = ` (${row.reports} ${row.reports === 1 ? "report" : "reports"})`;
       return text.includes("/100")
