@@ -124,6 +124,6 @@ export function modIntro(appId: string, name: string) {
   if (!offersMods(appId)) return "";
   const idea = ideas[appId] ? ", such as " + ideas[appId] : "";
   return modTarget(appId)
-    ? `In the Agent-Native desktop app, you can ask AI for changes to ${name}${idea}. To use an existing mod, choose one below and select Get mod. Both need an AI account connected to the app.`
-    : "Choose a mod below and select Get mod in the Agent-Native desktop app. You’ll need an AI account connected to the app.";
+    ? `In the Agent-Native desktop app, you can ask AI for changes to ${name}${idea}. To use an existing mod, open one below and get it from its page. Both need an AI account connected to the app.`
+    : "Open a mod below and get it in the Agent-Native desktop app. You’ll need an AI account connected to the app.";
 }
