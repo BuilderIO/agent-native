@@ -11,7 +11,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
   ],
   lead: "**MuseScore Studio is the free choice for most people leaving Sibelius.** You still click or play notes onto a page, and each player still gets a linked part. LilyPond suits you if you’d rather type your music and care most about how the printed page looks.",
   overview:
-    "**MuseScore Studio** is free for a group of any size. **LilyPond** is free too, but it’s a much bigger change, and scores you move into it often need repair. **Stay with Sibelius if a publisher or copyist expects its files.** Neither free app opens them, and only a paid Sibelius edition can export the MusicXML you’d need to switch.",
+    "MuseScore Studio is free for a group of any size. LilyPond is free too, but it’s a much bigger change, and scores you move into it often need repair. **Stay with Sibelius if a publisher or copyist expects its files.** Neither free app opens them, and only a paid Sibelius edition can export the MusicXML you’d need to switch.",
   original: {
     intro:
       "Sibelius is Avid’s notation software. **You can change the full score and keep the players’ parts linked to it.** Which parts you can edit depends on your edition.",
@@ -150,7 +150,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
     },
     lilypond: {
       intro:
-        "LilyPond is a free, open-source program that engraves music from **text you type**, and Frescobaldi is an editor made for typing that text. **There is no clicking notes onto a staff.**",
+        "LilyPond is a free, open-source program that engraves music from text you type, and Frescobaldi is an editor made for typing that text. **There is no clicking notes onto a staff.**",
       slides: [
         {
           src: "/store-preview/guides/sibelius/score-frescobaldi.webp",
