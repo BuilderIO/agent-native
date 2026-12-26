@@ -321,7 +321,7 @@ export const illustratorAlternatives: AlternativesGuide = {
             { status: "partial", text: "Opens .ai (makers)" },
             { status: "partial", text: "Saves .ai, but not reliably" },
             { status: "partial", text: "11 of 20 drawings passed" },
-            "Some brushes and effects become plain shapes. In the SVG test, eight drawings failed and one was inconclusive.",
+            "Some brushes and effects turn into plain shapes. Eight SVGs failed and one result was unclear.",
           ],
         },
         {
@@ -347,9 +347,9 @@ export const illustratorAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "For the SVG counts, we edited 20 published drawings exported from Illustrator and reopened them there. What we say about .ai files in VectorCraft comes from its makers’ documentation.",
+        "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. VectorCraft’s .ai support comes from its documentation.",
     },
-    body: "If effects turn into plain shapes, only the original still lets you adjust them. In exported SVGs we tested, most of VectorCraft’s failures were pink boxes behind text or thin lines inside solid map areas. \n\n**Turn logo text into outlines before you save an SVG for SVG-Edit.** Keep a copy with live text.",
+    body: "**Keep the original .ai file.** Once an effect becomes a plain shape, you can’t adjust it as an effect. In VectorCraft, look for pink boxes behind text and thin lines across solid areas of maps. Those accounted for most SVG failures.\n\n**For SVG-Edit, turn logo text into outlines before exporting the SVG.** Keep a copy with editable text.",
     evidence: {
       label: "What VectorCraft reads and writes",
       href: "https://github.com/storytold/vectorcraft/blob/main/docs/file-format-parity.md",
