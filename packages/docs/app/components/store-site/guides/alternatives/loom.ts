@@ -202,7 +202,7 @@ export const loomAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Clips’ beta file reader opened all 10 published screen recordings we tried. They were MP4s from Microsoft’s VS Code documentation, not from Loom, and we haven’t tried either Loom importer. We couldn’t run Cap’s editor on the test machine.",
+        "Clips’ beta file reader opened all 10 MP4 recordings from Microsoft’s VS Code documentation. We tried one of those recordings in Cap and it opened without a sign-in. We didn’t test either app’s Loom importer.",
     },
     body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim.\n\nIf it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro.\n\nClips needs a server with storage you connect.",
     evidence: {

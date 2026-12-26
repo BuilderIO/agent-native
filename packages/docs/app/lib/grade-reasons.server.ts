@@ -914,11 +914,6 @@ export const gradeReasons: Partial<
       },
     },
     Cap: {
-      Compatibility: {
-        sentence:
-          "We couldn’t run Cap’s editor on the test machine to check whether it opened the same 10 MP4 recordings.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "Cap records on your computer, Loom stores videos on its servers, and Clips uses storage you connect yourself, so the wait would measure the connection and storage, not the app.",
