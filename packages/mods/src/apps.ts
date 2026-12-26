@@ -6,22 +6,27 @@ import {
   lstatSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
+  readFileSync,
+  readlinkSync,
   realpathSync,
   renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, isAbsolute, join } from "node:path";
+import { dirname, isAbsolute, join, sep } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 import { type App, type Catalog, payload } from "./catalog.ts";
+import { desktopApps } from "./desktop.ts";
 import { figCraftLaunch } from "./figcraft.ts";
 import { nativeLaunch } from "./native.ts";
 import { fetchRepo, origin, remoteRef } from "./packages.ts";
 import {
   type Installed,
+  cliApps,
   installed,
   opened,
   cargoCommands,
@@ -38,11 +43,13 @@ import {
   check,
   git,
   json,
+  oid,
   save,
   shellQuote,
   slug,
   command,
   rootOf,
+  withLease,
 } from "./runtime.ts";
 import { toolEnvironment } from "./toolchain.ts";
 import { project } from "./transaction.ts";
@@ -470,4 +477,443 @@ export async function openApp(
     commit: state.commit,
     lastOpenedAt,
   };
+}
+
+export interface RunningUsage {
+  commands: string[];
+  cwds: string[];
+}
+
+export interface PruneLaunchOptions {
+  keepCommit?: string;
+  runningProcesses?: () => RunningUsage | undefined;
+}
+
+const pathBefore = /[\s="'`:,]/;
+const pathAfter = /[/\\\s="'`:,]/;
+
+function realDirectory(path: string) {
+  if (!existsSync(path)) return false;
+  try {
+    const stat = lstatSync(path);
+    return (
+      !stat.isSymbolicLink() &&
+      stat.isDirectory() &&
+      realpathSync(path) === path
+    );
+  } catch {
+    return false;
+  }
+}
+
+// Walk every path segment from an owned base so no intermediate symlink can redirect us.
+function ownedSubdir(baseDir: string, ...segments: string[]) {
+  if (!realDirectory(baseDir)) return undefined;
+  let current = baseDir;
+  for (const segment of segments) {
+    if (
+      !segment ||
+      segment === "." ||
+      segment === ".." ||
+      segment.includes(sep)
+    )
+      return undefined;
+    const next = join(current, segment);
+    if (!next.startsWith(current + sep) || !realDirectory(next))
+      return undefined;
+    current = next;
+  }
+  return current;
+}
+
+function ownedRegularFile(dir: string, ...segments: string[]) {
+  if (!segments.length) return undefined;
+  const parent =
+    segments.length > 1 ? ownedSubdir(dir, ...segments.slice(0, -1)) : dir;
+  if (!parent || !realDirectory(parent)) return undefined;
+  const name = segments[segments.length - 1]!;
+  if (!name || name === "." || name === ".." || name.includes(sep))
+    return undefined;
+  const file = join(parent, name);
+  if (!file.startsWith(parent + sep) || !existsSync(file)) return undefined;
+  try {
+    const stat = lstatSync(file);
+    if (stat.isSymbolicLink() || !stat.isFile() || realpathSync(file) !== file)
+      return undefined;
+    return file;
+  } catch {
+    return undefined;
+  }
+}
+
+function oidDirectories(parent: string | undefined) {
+  if (!parent || !realDirectory(parent)) return [];
+  const commits: string[] = [];
+  for (const name of readdirSync(parent)) {
+    if (!oid(name)) continue;
+    if (ownedSubdir(parent, name)) commits.push(name);
+  }
+  return commits;
+}
+
+function commandMentionsPath(cmd: string, target: string) {
+  let from = 0;
+  while (true) {
+    const at = cmd.indexOf(target, from);
+    if (at === -1) return false;
+    const prev = at === 0 ? "" : cmd[at - 1]!;
+    const next = cmd[at + target.length] ?? "";
+    if ((!prev || pathBefore.test(prev)) && (!next || pathAfter.test(next)))
+      return true;
+    from = at + target.length;
+  }
+}
+
+function pathVariants(target: string) {
+  const paths = new Set<string>([target]);
+  try {
+    paths.add(realpathSync(target));
+  } catch {}
+  if (process.platform === "darwin") {
+    for (const p of Array.from(paths)) {
+      if (p.startsWith("/private/var/") || p.startsWith("/private/tmp/")) {
+        paths.add(p.slice("/private".length));
+      } else if (p.startsWith("/var/") || p.startsWith("/tmp/")) {
+        paths.add("/private" + p);
+      }
+    }
+  }
+  return Array.from(paths);
+}
+
+function pathMatchesProcess(target: string, usage: RunningUsage) {
+  for (const candidate of pathVariants(target)) {
+    const prefix = candidate + sep;
+    for (const cwd of usage.cwds) {
+      if (cwd === candidate || cwd.startsWith(prefix)) return true;
+    }
+    for (const cmd of usage.commands) {
+      if (commandMentionsPath(cmd, candidate)) return true;
+    }
+  }
+  return false;
+}
+
+function collectRunningUsage(): RunningUsage | undefined {
+  if (process.platform !== "darwin" && process.platform !== "linux")
+    return undefined;
+  const ps = spawnSync("/bin/ps", ["-axww", "-o", "pid=,command="], {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (ps.error || ps.status !== 0) return undefined;
+  const commands: string[] = [];
+  for (const raw of ps.stdout.split("\n")) {
+    const line = raw.trimStart();
+    if (!line) continue;
+    const space = line.search(/\s/);
+    if (space === -1) continue;
+    const pid = Number(line.slice(0, space));
+    if (pid === process.pid) continue;
+    const cmd = line.slice(space).trim();
+    if (cmd) commands.push(cmd);
+  }
+  const cwds: string[] = [];
+  if (process.platform === "darwin") {
+    const uid =
+      typeof process.getuid === "function"
+        ? String(process.getuid())
+        : undefined;
+    const lsofArgs = uid
+      ? ["-nP", "-a", "-u", uid, "-d", "cwd", "-F", "pn"]
+      : ["-nP", "-d", "cwd", "-F", "pn"];
+    const lsof = spawnSync("/usr/sbin/lsof", lsofArgs, {
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    if (lsof.error || lsof.status !== 0) return undefined;
+    let currentPid = -1;
+    for (const line of lsof.stdout.split("\n")) {
+      if (!line) continue;
+      if (line.startsWith("p")) {
+        currentPid = Number(line.slice(1));
+      } else if (line.startsWith("n") && currentPid !== process.pid) {
+        const dir = line.slice(1);
+        if (dir) cwds.push(dir);
+      }
+    }
+  } else {
+    const uid =
+      typeof process.getuid === "function" ? process.getuid() : undefined;
+    try {
+      for (const entry of readdirSync("/proc")) {
+        if (!/^\d+$/.test(entry) || Number(entry) === process.pid) continue;
+        let sameUser = false;
+        if (uid !== undefined) {
+          try {
+            sameUser = lstatSync("/proc/" + entry).uid === uid;
+          } catch {
+            continue;
+          }
+        }
+        for (const link of ["cwd", "exe"]) {
+          try {
+            cwds.push(readlinkSync("/proc/" + entry + "/" + link));
+          } catch (error) {
+            const code = (error as NodeJS.ErrnoException).code;
+            if (sameUser && code !== "ENOENT" && code !== "ESRCH")
+              return undefined;
+          }
+        }
+      }
+    } catch {
+      return undefined;
+    }
+  }
+  return { commands, cwds };
+}
+
+interface WorktreeEntry {
+  path: string;
+  canonical: string;
+  head: string;
+  detached: boolean;
+}
+
+function listWorktrees(repoRoot: string): WorktreeEntry[] | undefined {
+  try {
+    const porcelain = git(repoRoot, ["worktree", "list", "--porcelain"]);
+    const entries: WorktreeEntry[] = [];
+    for (const block of porcelain.split(/\n\n+/)) {
+      let wtPath = "";
+      let wtHead = "";
+      let detached = false;
+      for (const line of block.split("\n")) {
+        if (line.startsWith("worktree ")) wtPath = line.slice(9).trim();
+        else if (line.startsWith("HEAD ")) wtHead = line.slice(5).trim();
+        else if (line.trim() === "detached") detached = true;
+      }
+      if (!wtPath) continue;
+      let canonical = wtPath;
+      if (existsSync(wtPath)) {
+        try {
+          canonical = realpathSync(wtPath);
+        } catch {}
+      }
+      entries.push({ path: wtPath, canonical, head: wtHead, detached });
+    }
+    return entries;
+  } catch {
+    return undefined;
+  }
+}
+
+function isOwnedLaunchWorktree(
+  launchDir: string,
+  common: string,
+  worktrees: WorktreeEntry[],
+) {
+  const registered = worktrees.find(
+    (w) => w.detached && (w.path === launchDir || w.canonical === launchDir),
+  );
+  if (!registered) return false;
+  const dotGit = ownedRegularFile(launchDir, ".git");
+  if (!dotGit) return false;
+  const worktreesDir = ownedSubdir(common, "worktrees");
+  if (!worktreesDir) return false;
+  try {
+    const text = readFileSync(dotGit, "utf8").trim();
+    if (!text.startsWith("gitdir:")) return false;
+    const rawGitDir = text.slice(7).trim();
+    const gitDir = isAbsolute(rawGitDir)
+      ? rawGitDir
+      : join(launchDir, rawGitDir);
+    if (!realDirectory(gitDir)) return false;
+    return gitDir.startsWith(worktreesDir + sep);
+  } catch {
+    return false;
+  }
+}
+
+function isOwnedZedBundle(zedDir: string) {
+  try {
+    const entries = readdirSync(zedDir);
+    if (entries.length !== 1 || entries[0] !== "My Editor.app") return false;
+    const plist = ownedRegularFile(
+      zedDir,
+      "My Editor.app",
+      "Contents",
+      "Info.plist",
+    );
+    if (!plist) return false;
+    return readFileSync(plist, "utf8").includes("com.agentnative.myeditor");
+  } catch {
+    return false;
+  }
+}
+
+function referencedCommits(
+  repoRoot: string,
+  common: string,
+  launchRoot: string | undefined,
+  worktrees: WorktreeEntry[],
+  keepCommit?: string,
+) {
+  const keep = new Set<string>();
+  if (keepCommit && oid(keepCommit)) keep.add(keepCommit);
+  const head = git(repoRoot, ["rev-parse", "HEAD"]);
+  if (oid(head)) keep.add(head);
+  const refs = git(repoRoot, [
+    "for-each-ref",
+    "--format=%(objectname)",
+    "refs/heads/agent-native/mods/",
+  ]);
+  for (const line of refs.split("\n")) {
+    const commit = line.trim();
+    if (oid(commit)) keep.add(commit);
+  }
+  const launchPrefix = launchRoot ? launchRoot + sep : undefined;
+  for (const wt of worktrees) {
+    const inLaunch =
+      !!launchRoot &&
+      !!launchPrefix &&
+      (wt.path === launchRoot ||
+        wt.path.startsWith(launchPrefix) ||
+        wt.canonical === launchRoot ||
+        wt.canonical.startsWith(launchPrefix));
+    if (!inLaunch && oid(wt.head)) keep.add(wt.head);
+  }
+  const cli = cliApps({ all: true });
+  const desktopWarnings: string[] = [];
+  const desktop = desktopApps(desktopWarnings);
+  // Any unreadable app registration creates uncertainty about whether another install shares this repo.
+  if (cli.warnings.length || desktopWarnings.length) return undefined;
+  for (const inst of [...cli.apps, ...desktop]) {
+    if (!existsSync(inst.root)) continue;
+    let instRepo: { root: string; common: string };
+    try {
+      instRepo = rootOf(inst.root);
+    } catch {
+      continue;
+    }
+    if (instRepo.common !== common) continue;
+    try {
+      const instHead = git(instRepo.root, ["rev-parse", "HEAD"]);
+      if (oid(instHead)) keep.add(instHead);
+      const instCommit = project(instRepo.root).status().commit;
+      if (oid(instCommit)) keep.add(instCommit);
+    } catch {
+      return undefined;
+    }
+  }
+  return keep;
+}
+
+export function pruneUnusedLaunchCopies(
+  root: string,
+  options: PruneLaunchOptions = {},
+) {
+  const { root: repoRoot, common } = rootOf(root);
+  const launchRoot = ownedSubdir(common, "agent-native", "launch");
+  const zedBuiltRoot = ownedSubdir(common, "agent-native", "zed", "built");
+  const candidates = Array.from(
+    new Set([...oidDirectories(launchRoot), ...oidDirectories(zedBuiltRoot)]),
+  );
+  if (!candidates.length)
+    return { pruned: [] as string[], kept: [] as string[] };
+  try {
+    return withLease(common, () => {
+      const worktrees = listWorktrees(repoRoot);
+      if (!worktrees) return { pruned: [] as string[], kept: candidates };
+      const keep = referencedCommits(
+        repoRoot,
+        common,
+        launchRoot,
+        worktrees,
+        options.keepCommit,
+      );
+      if (!keep) return { pruned: [] as string[], kept: candidates };
+      const usage = (options.runningProcesses ?? collectRunningUsage)();
+      if (!usage) return { pruned: [] as string[], kept: candidates };
+      const pruned: string[] = [];
+      const kept: string[] = [];
+      for (const commit of candidates) {
+        if (keep.has(commit)) {
+          kept.push(commit);
+          continue;
+        }
+        const launchDir = launchRoot
+          ? ownedSubdir(launchRoot, commit)
+          : undefined;
+        const zedDir = zedBuiltRoot
+          ? ownedSubdir(zedBuiltRoot, commit)
+          : undefined;
+        const canRemoveLaunch =
+          !!launchDir && isOwnedLaunchWorktree(launchDir, common, worktrees);
+        const canRemoveZed = !!zedDir && isOwnedZedBundle(zedDir);
+        if (
+          (launchDir && !canRemoveLaunch) ||
+          (zedDir && !canRemoveZed) ||
+          (!canRemoveLaunch && !canRemoveZed)
+        ) {
+          kept.push(commit);
+          continue;
+        }
+        if (
+          (launchDir && pathMatchesProcess(launchDir, usage)) ||
+          (zedDir && pathMatchesProcess(zedDir, usage))
+        ) {
+          kept.push(commit);
+          continue;
+        }
+        if (launchDir && canRemoveLaunch) {
+          try {
+            git(repoRoot, ["worktree", "remove", "--force", launchDir]);
+          } catch {}
+          if (ownedSubdir(launchRoot!, commit) === launchDir) {
+            try {
+              rmSync(launchDir, { recursive: true, force: true });
+            } catch {}
+          }
+        }
+        if (zedDir && canRemoveZed) {
+          try {
+            rmSync(zedDir, { recursive: true, force: true });
+          } catch {}
+        }
+        if (
+          (!launchDir || !existsSync(launchDir)) &&
+          (!zedDir || !existsSync(zedDir))
+        ) {
+          for (const appId of ["vscode", "ghostty"]) {
+            const builtDir = ownedSubdir(
+              common,
+              "agent-native",
+              appId,
+              "built",
+            );
+            const marker = builtDir
+              ? ownedRegularFile(builtDir, commit)
+              : undefined;
+            if (!marker) continue;
+            try {
+              if (readFileSync(marker, "utf8").trim() === "true")
+                rmSync(marker, { force: true });
+            } catch {}
+          }
+          pruned.push(commit);
+        } else {
+          kept.push(commit);
+        }
+      }
+      if (pruned.length) {
+        try {
+          git(repoRoot, ["worktree", "prune"]);
+        } catch {}
+      }
+      return { pruned, kept };
+    });
+  } catch {
+    return { pruned: [] as string[], kept: candidates };
+  }
 }

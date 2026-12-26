@@ -128,17 +128,19 @@ function readApp(file: string, app: Installed) {
 }
 
 export function cliApps({
+  all,
   dir,
   id,
   include,
 }: {
+  all?: boolean | undefined;
   dir?: string | undefined;
   id?: string | undefined;
   include?: (app: Installed) => boolean;
 } = {}) {
   const apps: (Installed & { owner: "cli" })[] = [],
     warnings: string[] = [];
-  const parent = dir || process.env.AGENT_NATIVE_APPS_DIR;
+  const parent = all ? undefined : dir || process.env.AGENT_NATIVE_APPS_DIR;
   const scope = parent && appHome(parent);
   const canonical = scope && existsSync(scope) ? realpathSync(scope) : scope;
   if (existsSync(folder())) {

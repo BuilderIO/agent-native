@@ -6,6 +6,7 @@ import {
   cargoTools,
   install,
   openApp,
+  pruneUnusedLaunchCopies,
   requireCargo,
   shortcut,
 } from "./apps.ts";
@@ -427,7 +428,19 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     return targetRepo.resume(first, v.verify ? "verify" : "commit");
   }
   count(1, 100);
-  return targetRepo.change([], p);
+  const result = targetRepo.change([], p);
+  if (!result.mods.length) {
+    pruneUnusedLaunchCopies(root, { keepCommit: result.commit });
+    return {
+      ...result,
+      next:
+        "All mods removed. The app itself stays installed at " +
+        root +
+        ". " +
+        result.next,
+    };
+  }
+  return result;
 }
 
 async function prepareAdd(refs: string[], file?: string) {
