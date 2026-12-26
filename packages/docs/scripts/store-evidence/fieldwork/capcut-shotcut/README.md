@@ -88,7 +88,7 @@ Before anyone opened the counted times, a second AI model reviewed the test prog
 
 The timer ignores very small color differences, up to 6 of 255 levels. We checked what would happen if each visual step took another 17 or 57 milliseconds in either app or both. Neither grade changed.
 
-We switched off automatic updates in the Mac’s own settings, but the rental company’s management keeps update checks and downloads on. No update check ran during the counted rounds.
+We switched off automatic updates in the Mac’s own settings, but a management program on the Mac keeps update checks and downloads on. No update check ran during the counted rounds.
 
 During export, CapCut did 2.62, 2.61 and 2.60 seconds of background work between our steps in rounds 1, 2 and 3. That time is outside the score. We measured none in the other jobs or in Shotcut.
 
