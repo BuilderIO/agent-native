@@ -55,8 +55,9 @@ export const figcraft: AppGuide = {
     },
   ],
   headline: "How does FigCraft feel next to Figma?",
-  body: "**Working together means sending files.** In the Agent-Native web edition, there’s no shared canvas that everyone has open, so agree on who has the current copy.",
-  result: "A shared component library isn’t an option there either.",
+  body: "**If you know Figma, you’ll feel at home drawing frames and linking screens.** Select a button and you’ll find its size, position and corner radius in the panel on the right.",
+  result:
+    "The Agent-Native web edition has no live shared canvas or shared component library. You pass files back and forth, so agree on who has the current copy.",
   snag: "FigCraft is still an alpha. Keep backups of anything a client is waiting for.",
   comparison: "Features",
   tradeoff:
