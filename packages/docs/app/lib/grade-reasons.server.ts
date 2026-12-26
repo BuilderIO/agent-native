@@ -1094,7 +1094,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
+          "We tried to time Notion against AFFiNE. With a 90,000-word page, too few jobs took long enough to compare. With 180,000 words of plain lines, AFFiNE didn’t finish opening the page within about five minutes in either of two tries.",
         status: "Not tested",
       },
     },
@@ -1147,7 +1147,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
+          "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -1560,7 +1560,8 @@ export const gradeReasons: Partial<
   "alternatives/todoist": {
     "Super Productivity": {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
         status: "Not tested",
       },
     },
@@ -1571,7 +1572,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
         status: "Not tested",
       },
     },
@@ -1582,7 +1584,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
         status: "Not tested",
       },
     },
@@ -1698,7 +1701,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed AppFlowy and AFFiNE offline and without an account. Notion needs an account, so it wasn’t in that test.",
+          "We tried to time Notion against AFFiNE. With a 90,000-word page, too few jobs took long enough to compare. With 180,000 words of plain lines, AFFiNE didn’t finish opening the page within about five minutes in either of two tries.",
         status: "Not tested",
       },
     },
@@ -2473,7 +2476,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
+          "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both.",
         status: "Can't test yet",
       },
       "User feedback": {
@@ -2808,7 +2811,8 @@ export const gradeReasons: Partial<
   "reviews/super-productivity": {
     "Super Productivity": {
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
         status: "Not tested",
       },
     },
@@ -2819,7 +2823,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
         status: "Not tested",
       },
     },
@@ -2937,7 +2942,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
         status: "Not tested",
       },
     },
@@ -2948,7 +2954,8 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
+        sentence:
+          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
         status: "Not tested",
       },
     },

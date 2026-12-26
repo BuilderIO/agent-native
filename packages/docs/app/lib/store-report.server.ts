@@ -322,7 +322,7 @@ function sharedSpeed(slug: string, name: string) {
   if ((slug === "apple-notes" || slug === "onenote") && name === "AFFiNE")
     return {
       source: "notion",
-      note: "This grade comes from a separate test against AppFlowy, on pages of about 90,000 words. No other app on this page was in that test, and short notes may feel much closer. The times are in our Notion comparison.",
+      note: "This grade comes from a separate test. No other app on this page was in that test. The times are in our Notion comparison.",
     };
   if (slug === "powerpoint" && name === "Open Slide")
     return {
