@@ -1,0 +1,336 @@
+{
+  "units": {
+    "rev:super-productivity:title": {
+      "h": "1916a5dad4e5",
+      "t": "Super Productivity की समीक्षा: क्या Todoist जानता है कि आपका दिन कितना लंबा है?"
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd264397e2c8",
+      "t": "Super Productivity एक मुफ़्त टू-डू लिस्ट है, जिसमें टाइमर और डेली प्लानर है। प्लानर आपके अनुमानित समय को जोड़ता है। दिन भर फ़ोन से टास्क जोड़ना और साझा प्रोजेक्ट ऐसी बातें हैं जिनमें Todoist अलग है।"
+    },
+    "rev:super-productivity:edition": {
+      "h": "b6e9386a5b09",
+      "t": "Super Productivity · Mac, Windows, Linux, iPhone, iPad, Android और वेब"
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "f30774f04e86",
+      "t": "**Super Productivity उन लोगों के लिए सही है जो दिन के अंत में सोचते हैं कि घंटे कहाँ चले गए।** इसकी गाइड बताती है कि हर टास्क के साथ टाइमर जोड़ा जा सकता है, ताकि आप नियोजित समय की तुलना उसमें लगे समय से कर सकें।\n\nअगर आपको सिर्फ़ डेडलाइन की सूची चाहिए, तो Todoist इस्तेमाल करना आसान है।"
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "f6288d9b6604",
+      "t": "**आप अपने अनुमान की तुलना टास्क में लगे समय से कर सकते हैं।** Super Productivity की गाइड बताती है कि टास्क पर समय कैसे ट्रैक करें। अगर आप घंटे के हिसाब से बिल लेते हैं, तो यह मददगार है।"
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "0b3ece728d88",
+      "t": "**आप देख सकते हैं कि काम समय में पूरा होगा या नहीं।** प्लानर हर दिन के लिए आपके अनुमानित समय को जोड़ता है। किसी टास्क का समय अनुमानित न करें, तो आपको उसके लिए समय खुद रखना होगा।"
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "36740073df1d",
+      "t": "**किसी चीज़ का अतिरिक्त शुल्क नहीं है।** इसका कोई पेड वर्शन, विज्ञापन या अकाउंट नहीं है। आप हर टास्क के लिए रिमाइंडर का समय भी चुन सकते हैं। Todoist के मुफ़्त प्लान में एक सेटिंग तय करती है कि समय वाले टास्क के रिमाइंडर कितनी देर पहले आएँ। किसी एक टास्क के लिए अलग रिमाइंडर सेट करने के लिए Pro चाहिए।"
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "826bf7a5edbd",
+      "t": "**इसमें Todoist के लिए बना इम्पोर्टर है।** गाइड के मुताबिक, इससे प्रोजेक्ट, टास्क, लेबल और ड्यू डेट आ जाते हैं। अंग्रेज़ी में लिखे गए ज़्यादातर दोहराए जाने वाले टास्क आगे भी दोहराते रहते हैं। सेक्शन, रिमाइंडर और पूरे किए गए टास्क साथ नहीं आते। Todoist रद्द करने से पहले एक-दो प्रोजेक्ट जाँच लें।"
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**Agent-Native वर्शन में टास्क एक ही कंप्यूटर पर रहते हैं।** फ़ोन पर भी वही सूची देखने के लिए, इसके निर्माता से Super Productivity लें और हर डिवाइस पर सिंक सेट अप करें।"
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "76377e3ac66b",
+      "t": "**iPhone पर रिमाइंडर देर से आ सकता है।** Super Productivity की गाइड के मुताबिक, किसी दूसरे डिवाइस पर सेट किया गया रिमाइंडर पाने के लिए आपको पहले फ़ोन पर ऐप खोलना होगा।"
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**यह साझा प्रोजेक्ट के लिए नहीं है।** टीम फ़ीचर का टेस्ट वर्शन अलग सेवा पर निर्भर करता है। इसलिए अगर आप दूसरों के साथ काम की योजना बनाते हैं, तो Todoist इस्तेमाल करते रहें।"
+    },
+    "rev:super-productivity:choice": {
+      "h": "08de31679f00",
+      "t": "टाइमर वाला मुफ़्त, ओपन-सोर्स Todoist विकल्प"
+    },
+    "rev:super-productivity:reason": {
+      "h": "ce34abd5ae21",
+      "t": "हर टास्क के लिए समय का अनुमान दें। प्लानर उन्हें जोड़कर दिखाएगा, ताकि दिन शुरू होने से पहले आप देख सकें कि आपने बहुत ज़्यादा काम तो नहीं रख लिया।"
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity के Today व्यू में तीन काल्पनिक टास्क। Draft field report का डिटेल पैनल खोलने पर प्राथमिकता High पर सेट होती है, फिर None पर वापस आ जाती है और पैनल बंद हो जाता है।"
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity के Today व्यू में तीन काल्पनिक टास्क। Draft field report का डिटेल पैनल खोलने पर प्राथमिकता High पर सेट होती है, फिर None पर वापस आ जाती है और पैनल बंद हो जाता है।"
+    },
+    "rev:super-productivity:headline": {
+      "h": "5ac0303f8b3f",
+      "t": "टाइमर आपको ऐसा क्या बताता है जो टास्क लिस्ट नहीं बता सकती?"
+    },
+    "rev:super-productivity:body": {
+      "h": "f8bbd88ea1b0",
+      "t": "**टास्क समय पर पूरा हो सकता है, फिर भी उसमें आपके अनुमान से दोगुना समय लग सकता है।** मान लीजिए, आपने किसी प्रस्ताव की समीक्षा के लिए आधा घंटा रखा।\n\nटाइमर एक घंटे पर पहुँचने पर आपको पता चल जाएगा कि अतिरिक्त आधा घंटा कहाँ लगा।"
+    },
+    "rev:super-productivity:result": {
+      "h": "dcfdf08851d7",
+      "t": "अगली बार कोई प्रस्ताव आए, तो उस एक घंटे को शुरुआती अनुमान के तौर पर इस्तेमाल करें।"
+    },
+    "rev:super-productivity:snag": {
+      "h": "479fde5eb56b",
+      "t": "अगर आप शायद ही कभी अपने काम का समय तय करते या ट्रैक करते हैं, तो प्लानर के पास हिसाब लगाने के लिए बहुत कम जानकारी होगी।"
+    },
+    "rev:super-productivity:comparison": {
+      "h": "5697d03daef4",
+      "t": "सुविधाएँ"
+    },
+    "rev:super-productivity:tradeoff": {
+      "h": "580a97cb9d98",
+      "t": "Super Productivity में टाइमर, डेली प्लान और मुफ़्त रिमाइंडर हैं। Todoist साइन इन करने पर सिंक करता है और आपको दूसरे लोगों को टास्क सौंपने देता है।"
+    },
+    "rev:super-productivity:takeaway": {
+      "h": "fc74cd7588a9",
+      "t": "**अगर आप घंटे के हिसाब से बिल लेते हैं, अपने दिन में बहुत ज़्यादा काम रख लेते हैं या ज़्यादातर एक ही कंप्यूटर पर काम करते हैं, तो Super Productivity पर स्विच करें।** अगर आप दिन भर फ़ोन से टास्क जोड़ते हैं या दूसरों के साथ प्रोजेक्ट साझा करते हैं, तो Todoist इस्तेमाल करते रहें।"
+    },
+    "rev:super-productivity:method[0][0]": {
+      "h": "8f73792b6b9c",
+      "t": "Super Productivity के बारे में हमारी जानकारी इसकी गाइड से ली गई है। हमने Todoist का असली अकाउंट इस्तेमाल करके टास्क ट्रांसफ़र नहीं किए हैं।"
+    },
+    "rev:super-productivity:compat.heading": {
+      "h": "c679699442dc",
+      "t": "क्या आप अपने Todoist टास्क Super Productivity में ला सकते हैं?"
+    },
+    "rev:super-productivity:compat.body": {
+      "h": "d1a5d055b9bb",
+      "t": "इम्पोर्टर Todoist की सेटिंग से कॉपी की गई key के ज़रिए आपके अकाउंट से जुड़ता है। **उस key को पासवर्ड की तरह सुरक्षित रखें।**\n\nकुछ भी जोड़ने से पहले Super Productivity आपको दिखाता है कि उसे क्या मिला।"
+    },
+    "rev:super-productivity:compat.evidence": {
+      "h": "ec2e2d8646d8",
+      "t": "Todoist से Super Productivity में क्या इम्पोर्ट होता है"
+    },
+    "rev:super-productivity:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "आप क्या ला सकते हैं"
+    },
+    "rev:super-productivity:compat.table.takeaway": {
+      "h": "1c228903bfd7",
+      "t": "पहले एक प्रोजेक्ट आज़माएँ। Todoist इस्तेमाल करना बंद करने से पहले दोहराई जाने वाली तारीखें जाँचें और रिमाइंडर फिर से सेट करें।"
+    },
+    "rev:super-productivity:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "नतीजा"
+    },
+    "rev:super-productivity:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद रखें"
+    },
+    "rev:super-productivity:compat.table.row[0].c[0]": {
+      "h": "9c4e1702c712",
+      "t": "ज़्यादातर चीज़ें आ जाती हैं"
+    },
+    "rev:super-productivity:compat.table.row[0].c[1]": {
+      "h": "ba790b1760d1",
+      "t": "Super Productivity की गाइड के मुताबिक, सेक्शन, रिमाइंडर, अटैच की गई फ़ाइलें, पूरे किए गए टास्क और सबटास्क के लेबल साथ नहीं आते। प्राथमिकताएँ तभी आती हैं जब आप तरीका चुनें। इम्पोर्टर CSV फ़ाइलें नहीं पढ़ सकता।"
+    },
+    "rev:super-productivity:compat.table.row[1].c[0]": {
+      "h": "ce6cddc89cb0",
+      "t": "ज़्यादातर टास्क दोहराते रहते हैं"
+    },
+    "rev:super-productivity:compat.table.row[1].c[1]": {
+      "h": "aea2ea2307b1",
+      "t": "Super Productivity की गाइड में अंग्रेज़ी में लिखे दोहराए जाने वाले टास्क के लिए यह बताया गया है। हमने Todoist अकाउंट से इसे जाँचकर नहीं देखा है।"
+    },
+    "rev:super-productivity:compat.table.row[2].c[0]": {
+      "h": "3376bd93b5d9",
+      "t": "आज़माया नहीं गया"
+    },
+    "rev:super-productivity:compat.table.row[2].c[1]": {
+      "h": "866dda2052a8",
+      "t": "हमने असली अकाउंट से टास्क ट्रांसफ़र नहीं किए हैं। क्या ट्रांसफ़र होता है, इसकी सूची Super Productivity की गाइड से ली गई है।"
+    },
+    "rev:super-productivity:story:plan-a-day.heading": {
+      "h": "c23b110939bd",
+      "t": "क्या यह आपको बहुत ज़्यादा काम की योजना बनाने से रोकेगा?"
+    },
+    "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
+      "h": "03489847047a",
+      "t": "**यह ऐसा कर सकता है, बशर्ते आप काम का समय अनुमानित करें।** आठ घंटे के दिन में नौ घंटे के टास्क हों, तो किसी काम को कल के लिए टालना सही रहेगा। बिना समय अनुमान वाले टास्क कुल समय में कुछ नहीं जोड़ते, भले ही वे पूरी दोपहर लें।"
+    },
+    "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "004ea8d7199a",
+      "t": "Todoist में कम मेहनत लगती है। आप यह अंदाज़ा लगाए बिना देय कामों की सूची बना सकते हैं कि उनमें कितना समय लगेगा। लेकिन वहाँ टास्क के लिए समय तय करने हेतु Pro चाहिए।"
+    },
+    "rev:super-productivity:story:plan-a-day.clip.alt": {
+      "h": "17036628513b",
+      "t": "Super Productivity के Today व्यू में लगभग नौ घंटे के अनुमानित काम वाले तीन काल्पनिक टास्क। Order supplies को कल के लिए तय करने पर वह सूची से हट जाता है। अब दो टास्क और लगभग सात घंटे का काम बचता है।"
+    },
+    "rev:super-productivity:story:track-time.heading": {
+      "h": "b0674261b1cf",
+      "t": "क्या घंटे के हिसाब से बिल लेने पर यह काम का है?"
+    },
+    "rev:super-productivity:story:track-time.b[0].t[0]": {
+      "h": "ad036d079267",
+      "t": "**हाँ, इसी मामले में यह Todoist से बेहतर है।** Super Productivity की गाइड के मुताबिक, टाइमर इसमें पहले से मौजूद है, इसलिए टास्क और उस पर लगे घंटे एक ही जगह रहते हैं। Todoist में आपको Toggl Track ब्राउज़र एक्सटेंशन और उसका अकाउंट जोड़ना होगा। यह सिर्फ़ Todoist के वेब ऐप में काम करता है।"
+    },
+    "rev:super-productivity:story:use-on-a-phone.heading": {
+      "h": "0513e6033d1a",
+      "t": "क्या आप इसे फ़ोन से इस्तेमाल कर सकते हैं?"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
+      "h": "9fb4f70d67b0",
+      "t": "**अगर आप ज़्यादातर टास्क फ़ोन से जोड़ते हैं, तो Todoist चुनें।** Super Productivity के फ़ोन ऐप हैं, लेकिन हर डिवाइस पर सिंक आपको खुद सेट अप करना होगा। इसकी गाइड के मुताबिक, iPhone पर दूसरे डिवाइस में सेट किया गया रिमाइंडर तभी मिलता है जब आप ऐप खोलते हैं, इसलिए वह देर से आ सकता है।"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "a51021b084cc",
+      "t": "Agent-Native वर्शन में आपके टास्क एक ही कंप्यूटर पर रहते हैं और यह किसी सिंक सेवा से नहीं जुड़ सकता। फ़ोन पर भी वही सूची देखने के लिए इसके निर्माता से पूरा वर्शन लें।"
+    },
+    "rev:super-productivity:qa[0][0]": {
+      "h": "26793fb8b3f2",
+      "t": "क्या Super Productivity सचमुच मुफ़्त है?"
+    },
+    "rev:super-productivity:qa[0][1]": {
+      "h": "dccc122ad556",
+      "t": "हाँ। इसका कोई पेड वर्शन, विज्ञापन या अकाउंट नहीं है। पसंद आने पर लोग दान दे सकते हैं।"
+    },
+    "rev:super-productivity:qa[0][2]": {
+      "h": "5a6b4c6a1ee7",
+      "t": "Super Productivity के मूल्य"
+    },
+    "rev:super-productivity:qa[1][0]": {
+      "h": "ee0f81a478fb",
+      "t": "क्या Super Productivity इंटरनेट के बिना काम करता है?"
+    },
+    "rev:super-productivity:qa[1][1]": {
+      "h": "61a5aeb2f369",
+      "t": "हाँ। डेस्कटॉप ऐप आपके टास्क कंप्यूटर पर रखता है। सिंक करने या GitHub जैसी सेवाओं से काम लाने के लिए ही इंटरनेट कनेक्शन चाहिए।"
+    },
+    "rev:super-productivity:qa[1][2]": {
+      "h": "ec018a238ea7",
+      "t": "डेस्कटॉप और ब्राउज़र पर Super Productivity"
+    },
+    "rev:super-productivity:qa[2][0]": {
+      "h": "ac5606c6a786",
+      "t": "क्या Super Productivity Jira और GitHub के साथ काम करता है?"
+    },
+    "rev:super-productivity:qa[2][1]": {
+      "h": "f86392dca43b",
+      "t": "हाँ। यह दोनों से और इनके जैसे कई टूल से इश्यू ला सकता है।"
+    },
+    "rev:super-productivity:qa[2][2]": {
+      "h": "0b231b93ddc4",
+      "t": "Super Productivity जिन सेवाओं से जुड़ता है"
+    },
+    "rev:super-productivity:qa[3][0]": {
+      "h": "f1c4c9091266",
+      "t": "क्या Super Productivity मुझे किसी टास्क का रिमाइंडर दे सकता है?"
+    },
+    "rev:super-productivity:qa[3][1]": {
+      "h": "bc92a575ea55",
+      "t": "हाँ, मुफ़्त में, और समय आप चुनते हैं। iPhone पर, दूसरे डिवाइस में सेट किए गए रिमाइंडर ऐप खोलने के बाद ही आते हैं। Todoist में एक सेटिंग मुफ़्त में हर टास्क पर लागू होती है। किसी एक टास्क के लिए अलग रिमाइंडर सेट करने हेतु Pro चाहिए।"
+    },
+    "rev:super-productivity:qa[3][2]": {
+      "h": "224bb1be9799",
+      "t": "Super Productivity में रिमाइंडर"
+    },
+    "rev:super-productivity:qa[4][0]": {
+      "h": "976fde135be3",
+      "t": "Super Productivity के Agent-Native वर्शन में क्या अलग है?"
+    },
+    "rev:super-productivity:qa[4][1]": {
+      "h": "039052a7ad8d",
+      "t": "Agent-Native वर्शन में टास्क उसी कंप्यूटर पर रहते हैं जिस पर आप इसे इंस्टॉल करते हैं, और यह किसी सिंक सेवा से नहीं जुड़ सकता। फ़ोन पर भी वही सूची देखने के लिए पूरा वर्शन इस्तेमाल करें।"
+    },
+    "rev:super-productivity:qa[4][2]": {
+      "h": "471f3512531c",
+      "t": "Apps & Mods में Super Productivity"
+    },
+    "rev:super-productivity:note:time-tracking": {
+      "h": "e7a26a72dca3",
+      "t": "इसके लिए Todoist को Toggl Track ब्राउज़र एक्सटेंशन और एक अकाउंट की ज़रूरत है, और यह सिर्फ Todoist के वेब ऐप में काम करता है। Toggl का कहना है कि इसका इस्तेमाल करने के लिए उसके पेड प्लान की ज़रूरत नहीं है।"
+    },
+    "rev:super-productivity:note:plan-day": {
+      "h": "9f2acbe1488d",
+      "t": "Super Productivity हर दिन के लिए आपके अनुमानित समय को जोड़ता है। Todoist Pro में आप टास्क की अवधि तय करके उसे कैलेंडर में रख सकते हैं।"
+    },
+    "rev:super-productivity:note:focus-timer": {
+      "h": "a9d75332e1fb",
+      "t": "Todoist का 2day ऐड-ऑन किसी टास्क से 25-मिनट का फ़ोकस सेशन शुरू करता है और आपको ब्रेक लेने की याद दिलाता है। Super Productivity में पहले सेटिंग्स में Focus mode चालू करें।"
+    },
+    "rev:super-productivity:note:calendar": {
+      "h": "9508ffc7b85d",
+      "t": "Todoist का कैलेंडर इस्तेमाल करने के लिए Pro चाहिए। Super Productivity में पहले सेटिंग्स में Schedule चालू करें।"
+    },
+    "rev:super-productivity:note:custom-reminders": {
+      "h": "b3c1c1458acd",
+      "t": "Todoist के मुफ़्त प्लान में, समय वाला हर टास्क आपको रिमाइंडर देता है और एक सेटिंग तय करती है कि वे सभी रिमाइंडर कितनी देर पहले आएँ। किसी एक टास्क के लिए अलग रिमाइंडर चाहिए तो Pro लेना होगा।"
+    },
+    "rev:super-productivity:note:share-project": {
+      "h": "2f952ece7ed2",
+      "t": "Todoist के मुफ़्त प्लान में निजी प्रोजेक्ट में पाँच लोग और पाँच टीम प्रोजेक्ट में से हर एक में 250 तक लोग हो सकते हैं। Super Productivity का टीम फ़ीचर टेस्ट वर्शन है और इसके लिए अलग सेवा चाहिए।"
+    },
+    "rev:super-productivity:note:widget": {
+      "h": "996b71b525f9",
+      "t": "Super Productivity का iPhone विजेट दिसंबर 2026 में आया।"
+    },
+    "rev:super-productivity:note:import": {
+      "h": "2af2637db8cd",
+      "t": "Todoist CSV फ़ाइलें और Microsoft To Do सूचियाँ खोलता है। Super Productivity की गाइड में Todoist से इंपोर्ट करने का तरीका बताया गया है।"
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist पाँच निजी और पाँच टीम प्रोजेक्ट के साथ मुफ़्त है। Pro का खर्च सालाना भुगतान पर $5 प्रति माह या महीने-दर-महीने भुगतान पर $7 है। Business का खर्च सालाना भुगतान पर हर व्यक्ति के लिए $8 प्रति माह या महीने-दर-महीने भुगतान पर $10 है। टैक्स अलग से लगेगा। हर प्लान में एक प्रोजेक्ट में 300 खुले टास्क रखे जा सकते हैं। दिसंबर 2026 में जाँचा गया।"
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Todoist के विकल्प देखें"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Todoist की वेबसाइट पर देखें"
+    },
+    "hl:super-productivity[0].text": {
+      "h": "c16c57cdf797",
+      "t": "इससे मेरा समय ट्रैक करना और दिन की योजना बनाना बहुत आसान हो जाता है।"
+    },
+    "hl:super-productivity[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux ऐप स्टोर, 2026"
+    },
+    "hl:super-productivity[1].text": {
+      "h": "8eb8abd96e88",
+      "t": "मैं इसे एक हल्के प्रोजेक्ट मैनेजमेंट टूल के तौर पर इस्तेमाल करता हूँ। इससे मुझे अलग-अलग क्लाइंट और प्रोजेक्ट के काम की योजना बनाने और उन पर ध्यान लगाने में मदद मिलती है।"
+    },
+    "hl:super-productivity[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux ऐप स्टोर, 2026"
+    },
+    "hl:super-productivity[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "फ़ोकस मोड चालू होने पर, ऐप को मिनिमाइज़ करने से यह क्रैश होकर छिप जाता है।"
+    },
+    "hl:super-productivity[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux ऐप स्टोर, 2026"
+    },
+    "gr:reviews/super-productivity:Super Productivity:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "हमने इन ऐप्स का समय नहीं मापा है।"
+    },
+    "gr:reviews/super-productivity:Super Productivity:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "जाँचा नहीं गया"
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "हमने इसे ग्रेड नहीं दिया है। हमने Todoist में फ़ाइलें सेव करके फिर से खोलने की जाँच नहीं की।"
+    },
+    "gr:reviews/super-productivity:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "जाँचा नहीं गया"
+    },
+    "gr:reviews/super-productivity:Todoist:Performance.s": {
+      "h": "902a9a736dfb",
+      "t": "हमने इन ऐप्स का समय नहीं मापा है।"
+    },
+    "gr:reviews/super-productivity:Todoist:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "जाँचा नहीं गया"
+    }
+  }
+}
