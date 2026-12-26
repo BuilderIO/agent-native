@@ -736,8 +736,9 @@ it("calls the original the reference for its own file format, without a letter",
     pending: { waiting: ["Compatibility"] },
   });
   const standard = standardFor("photoshop", "Adobe Photoshop");
+  // oracle-change: The reason says the original’s Compatibility counts as 100 and that we didn’t test compatibility separately.
   expect(standard).toBe(
-    "PSD is Photoshop’s own format, so it’s the standard we compare the others with. We didn’t measure it.",
+    "PSD is Photoshop’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.",
   );
   // It counts as 100, and the other grades are still needed for a letter.
   const own = originalValues({ ...scores, standard });
@@ -871,8 +872,9 @@ it("records which files every guide compares", () => {
   expect(standardFor("after-effects", "Adobe After Effects")).toContain(
     "After Effects’ own format",
   );
+  // oracle-change: The same new ending, with Acrobat’s own reason.
   expect(standardFor("acrobat", "Adobe Acrobat")).toMatch(
-    /^Adobe created PDF, .* We didn’t measure it\.$/,
+    /^Adobe created PDF, .* We didn’t test compatibility separately\.$/,
   );
 });
 
