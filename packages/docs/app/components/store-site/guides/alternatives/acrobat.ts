@@ -15,7 +15,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       text: "The clips show PdfCraft’s web edition, the pictures its Mac app.",
     },
   ],
-  lead: "**PdfCraft for Mac lets you rearrange pages by thumbnail, much like Acrobat Pro.** Both PdfCraft and ONLYOFFICE offer free redaction, but a name hidden on the page can survive elsewhere in a PDF.",
+  lead: "**PdfCraft and ONLYOFFICE are free PDF editors for combining files, filling forms and rearranging pages.** Keep Acrobat for trusted signing timestamps, and check redactions carefully because a hidden name can survive in the file.",
   overview:
     "**Organize pages gives you a thumbnail of each page** in Acrobat Pro and PdfCraft for Mac, so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files. Agent-Native installs PdfCraft’s web edition, which runs on your computer.",
   original: {
@@ -41,16 +41,16 @@ export const acrobatAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "On a 200-page NASA book, finding every mention of Etna was straightforward. Removing just the name took more care.",
+        "Finding every mention of a name in a book was straightforward. Removing just the name took more care.",
       good: [
-        "**You can keep your place.** In Acrobat Pro for Mac, you can browse a book’s chapters in the bookmarks panel with the current page still in view.",
+        "**You can keep your place.** In Acrobat Pro, you can browse a book’s chapters in the bookmarks panel with the current page still in view.",
         "**It’s careful with scans.** Adobe’s documentation says Acrobat reads many languages and points out the words it wasn’t sure of, so you can check those first.",
-        "**You can mark a name throughout a PDF in one search.** Acrobat Pro found all 17 matches for “Etna” across eight pages, including a label on a photo, and marked them for redaction.",
+        "**One search can mark a whole book for redaction.** Acrobat found every mention of “Etna”, including a label on a photo.",
       ],
       bad: [
         "**Opening a PDF can come with interruptions.** One person describes an AI assistant prompt appearing as soon as the file opens.",
         "**The monthly price comes with a yearly commitment.** Check your plan’s cancellation terms before you subscribe.",
-        "**Redacting can change more than you expect.** Acrobat Pro for Mac kept the photo under a label but removed nearby words on other pages. With the default cleanup on, most pages of the book lost selectable text.",
+        "**Redacting can change more than you expect.** Acrobat Pro kept the photo under a label but removed nearby words on other pages. With the default cleanup on, most pages of the book lost selectable text.",
       ],
       quotes: [
         {
@@ -92,7 +92,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         },
         {
           q: "Does blacking out a name in Acrobat Pro remove it everywhere?",
-          a: "**Not with cleanup off.** The name can stay in hidden picture descriptions. With cleanup on, it disappeared everywhere we checked, but 155 of 200 pages lost selectable text.",
+          a: "**A name can survive in hidden picture descriptions if you turn cleanup off.** With cleanup on, the name disappeared everywhere we checked, but most pages lost selectable text.",
           sources: [
             [
               "Adobe on redaction and cleanup",
@@ -135,8 +135,8 @@ export const acrobatAlternatives: AlternativesGuide = {
         good: [
           "**Long documents are easy to navigate.** Combining two PDFs with PdfCraft’s command-line tool gives each its own bookmark.",
           "**You can work offline.** PdfCraft’s desktop app doesn’t require an upload or an account.",
-          "**Your original stays as it was.** On a Mac, PdfCraft’s web edition (0.23.2) in Agent-Native saved new copies to Downloads. Both copies kept our page deletion, including one from a PDF that PdfCraft had repaired.",
-          "**You can fill in ordinary forms.** Three forms filled in with PdfCraft’s Mac command-line tool kept their answers in another reader. We didn’t check them in Acrobat.",
+          "**The version Get installs saves a copy in Downloads.** It kept our page deletion even in a PDF it had repaired, leaving the original alone.",
+          "**You can fill in ordinary forms.** Answers saved with PdfCraft’s command-line tool appeared in another reader, but we didn’t check them in Acrobat.",
         ],
         bad: [
           "**Don’t rely on it to redact private details.** Blacking out a label in PdfCraft for Mac erased the entire photo behind it. In a copy made with its command-line tool, the word survived in hidden picture descriptions even after cleanup.",
@@ -233,7 +233,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         bad: [
           "**Reading a scan takes an extra plugin, and it does not run in the PDF Editor.** The scan reader its makers document belongs to Document Editor only and pulls text from a picture into a document. It does not add a searchable layer inside the PDF, so scanned PDFs stay made of pictures.",
           "**Signing is a picture, as far as its help shows.** You draw, type or upload a signature. We found no maker page about signing a PDF with a certificate or a trusted timestamp.",
-          "**Deleting a page in ONLYOFFICE won’t keep it secret.** All 23 saved PDFs still contained the complete original, so the deleted page could be recovered.",
+          "**Deleting a page in ONLYOFFICE won’t keep it secret.** Every saved PDF we checked still contained the complete original, so the deleted page could be recovered.",
           "**Working on a PDF together takes more setup.** Files on your computer open without an account, but shared editing needs a cloud account or your own server.",
         ],
         questions: [
@@ -289,7 +289,7 @@ export const acrobatAlternatives: AlternativesGuide = {
     },
   ],
   compatibility: {
-    heading: "Can you send a PDF from PdfCraft to someone who uses Acrobat?",
+    heading: "Will a PDF still look right in Acrobat?",
     table: {
       columns: [
         "Opens cleanly in Acrobat",
@@ -302,7 +302,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       caption:
         "Each column covers the same 23 files edited in PdfCraft’s web edition. Three started as PDFs and 20 came from published presentations we saved as PDFs. We compared pictures of 91 of the 886 pages. A file had to pass all three checks to count.",
     },
-    body: "**Yes, for 10 of the 23 PDFs we tried.** PdfCraft’s web edition, which Get installs, rotated the first page and deleted the second. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell.\n\n**Keep the signed original.** In a separate check with the command-line version, Acrobat marked one document’s certification invalid because we’d changed its pages. Make changes before anyone signs.\n\nCheck text changes, forms and redactions separately.",
+    body: "**Open the saved copy in Acrobat before sending it.** Every PDF kept our rotation and page deletion, but some pages looked different and others were too close to call.\n\n**Make changes before anyone signs and keep the signed original.** In a separate check with the command-line tool, Acrobat marked a document’s certification invalid after we changed its pages.\n\nCheck text changes, forms and redactions separately.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",
