@@ -851,6 +851,7 @@ export function project(dir: string) {
     // prepared index proves a previous writer died before the rename.
     const options = { bigint: true, throwIfNoEntry: false } as const;
     const lock = lstatSync(pending, options);
+    let pairedPreparedIdentity: { dev: bigint; ino: bigint } | undefined;
     if (lock && !lock.isSymbolicLink() && lock.isFile() && lock.ino !== 0n) {
       const saved = lstatSync(prepared, options);
       if (
@@ -861,32 +862,50 @@ export function project(dir: string) {
         saved.ino === lock.ino &&
         lock.nlink === 2n
       ) {
-        removeVerifiedGitIndexFile(indexDir, pendingName, {
-          dev: lock.dev,
-          ino: lock.ino,
-          allowedNlinks: [2n],
-        });
+        if (
+          removeVerifiedGitIndexFile(indexDir, pendingName, {
+            dev: lock.dev,
+            ino: lock.ino,
+            allowedNlinks: [2n],
+          })
+        ) {
+          pairedPreparedIdentity = { dev: lock.dev, ino: lock.ino };
+        }
       }
     }
-    // A crash just after the rename can leave the prepared file linked to the live index.
-    // Only unlink prepared when it is proven to share the exact inode of the live index
-    // (nlink === 2); preserve any unlinked file whose ownership cannot be proven.
+    // A crash can leave prepared either:
+    // (1) proven as the exact inode we just unlinked from pending (nlink dropped 2 -> 1), or
+    // (2) proven hard-linked to the live worktree index (nlink === 2 after rename).
+    // Preserve any other file whose ownership cannot be proven.
     const savedAfter = lstatSync(prepared, options);
     if (savedAfter && !savedAfter.isSymbolicLink() && savedAfter.isFile()) {
-      const liveIndex = lstatSync(index, options);
-      const linkedToLive =
-        !!liveIndex &&
-        !liveIndex.isSymbolicLink() &&
-        liveIndex.isFile() &&
-        liveIndex.dev === savedAfter.dev &&
-        liveIndex.ino === savedAfter.ino &&
-        savedAfter.nlink === 2n;
-      if (linkedToLive) {
+      if (
+        pairedPreparedIdentity &&
+        savedAfter.dev === pairedPreparedIdentity.dev &&
+        savedAfter.ino === pairedPreparedIdentity.ino &&
+        savedAfter.nlink === 1n
+      ) {
         removeVerifiedGitIndexFile(preparedDir, preparedName, {
-          dev: savedAfter.dev,
-          ino: savedAfter.ino,
-          allowedNlinks: [2n],
+          dev: pairedPreparedIdentity.dev,
+          ino: pairedPreparedIdentity.ino,
+          allowedNlinks: [1n],
         });
+      } else {
+        const liveIndex = lstatSync(index, options);
+        const linkedToLive =
+          !!liveIndex &&
+          !liveIndex.isSymbolicLink() &&
+          liveIndex.isFile() &&
+          liveIndex.dev === savedAfter.dev &&
+          liveIndex.ino === savedAfter.ino &&
+          savedAfter.nlink === 2n;
+        if (linkedToLive) {
+          removeVerifiedGitIndexFile(preparedDir, preparedName, {
+            dev: savedAfter.dev,
+            ino: savedAfter.ino,
+            allowedNlinks: [2n],
+          });
+        }
       }
     }
     return {

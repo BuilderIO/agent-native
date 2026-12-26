@@ -812,7 +812,12 @@ function isStructurallyAllowedArtifactFilePath(rel: string) {
   if (!cargoProfileNameRe.test(seg0)) return false;
   if (tail.length === 2) {
     const file = tail[1] ?? "";
-    return file === ".cargo-lock" || !file.startsWith(".");
+    return (
+      file === ".cargo-lock" ||
+      file === ".cargo-artifact-lock" ||
+      file === ".cargo-build-lock" ||
+      !file.startsWith(".")
+    );
   }
   const seg1 = tail[1] ?? "";
   if (cargoStandardProfileSubdirs.has(seg1)) return true;
@@ -821,7 +826,12 @@ function isStructurallyAllowedArtifactFilePath(rel: string) {
   if (cargoProfileNameRe.test(seg1) && tail.length >= 3) {
     const seg2 = tail[2] ?? "";
     if (tail.length === 3) {
-      return seg2 === ".cargo-lock" || !seg2.startsWith(".");
+      return (
+        seg2 === ".cargo-lock" ||
+        seg2 === ".cargo-artifact-lock" ||
+        seg2 === ".cargo-build-lock" ||
+        !seg2.startsWith(".")
+      );
     }
     if (cargoStandardProfileSubdirs.has(seg2)) return true;
     if (seg2.endsWith(".dSYM") && tail[3] === "Contents") return true;
@@ -1114,16 +1124,23 @@ function isStrictLaunchOwnerReceipt(
 const cargoProfileNameRe = /^[a-zA-Z0-9_-]+$/;
 const cargoHashedPkgRe = /^[a-zA-Z0-9_-]+-[0-9a-f]{16}$/;
 const cargoFingerprintTargetFileRe =
-  /^(?:dep-)?(lib|bin|test|example|bench)-([a-zA-Z0-9_-]+)(?:\.json)?$/;
+  /^(?:dep-|output-)?(lib|bin|test|example|bench)-([a-zA-Z0-9_-]+)(?:\.json)?$/;
 const cargoFingerprintBuildScriptFiles = new Set([
   "build-script-build-script-build",
   "build-script-build-script-build.json",
   "dep-build-script-build-script-build",
+  "output-build-script-build-script-build",
   "run-build-script-build-script-build",
   "run-build-script-build-script-build.json",
   "output-build-script-build",
   "root-build-script-build",
 ]);
+const cargoProfileLockFiles = new Set([
+  ".cargo-lock",
+  ".cargo-artifact-lock",
+  ".cargo-build-lock",
+]);
+const cargoUnitHashRe = /^[0-9a-f]{16}$/;
 const cargoDepInfoTargetExtRe =
   /^(?:\.(?:rlib|rmeta|d|o|a|dylib|so|dll|lib|pdb|exp|exe|rcgu\.o)|\.[a-z0-9]+\.rcgu\.o)$/;
 const cargoArArchiveMagic = Buffer.from("!<arch>\n", "ascii");
@@ -1135,6 +1152,7 @@ const cargoEncodedDepInfoMagic = Buffer.from([0x01, 0x00, 0x00, 0x00, 0xff]);
 const cargoBuildScriptMetaFiles = new Set([
   "invoked.timestamp",
   "output",
+  "stdout",
   "root-output",
   "stderr",
 ]);
@@ -3397,6 +3415,40 @@ function isValidCargoEncodedDepInfoFile(fullPath: string) {
   }
 }
 
+function isValidCargoMessageCacheFile(fullPath: string) {
+  let fd: number | undefined;
+  try {
+    fd = openSync(fullPath, constants.O_RDONLY | constants.O_NOFOLLOW);
+    const st = fstatSync(fd, { bigint: true });
+    if (!st.isFile() || st.nlink !== 1n || st.size > 16777216n) return false;
+    if (st.size === 0n) return true;
+    const text = strictUtf8Decoder.decode(readFileSync(fd));
+    const lines = text.split(/\r?\n/).filter((line) => line.trim().length > 0);
+    if (!lines.length) return false;
+    for (const line of lines) {
+      const parsed = JSON.parse(line) as unknown;
+      if (
+        !isPlainObject(parsed) ||
+        (typeof parsed.$message_type !== "string" &&
+          typeof parsed.rendered !== "string")
+      )
+        return false;
+    }
+    return true;
+  } catch {
+    // coercion-ok: reject non-Cargo compiler message cache files
+    return false;
+  } finally {
+    if (fd !== undefined) {
+      try {
+        closeSync(fd);
+      } catch {
+        // coercion-ok: ignore close failure after message cache inspection
+      }
+    }
+  }
+}
+
 function isValidHeaderMagicFile(
   fullPath: string,
   magic: Buffer,
@@ -3630,7 +3682,21 @@ function isVerifiedCargoArtifactFile(
       const targetBase = reportedTarget.split("/").at(-1) ?? "";
       return isValidCargoDepInfoFile(fullPath, targetBase, worktreeDir, false);
     }
-    // Fall through so target/<profile>/deps/<stem>.d reaches the deps/ handler below.
+    for (const ext of [
+      ".rlib",
+      ".rmeta",
+      ".so",
+      ".dylib",
+      ".dll",
+      ".a",
+      ".exe",
+    ]) {
+      if (reportedRelFiles.has(reportedTarget + ext)) {
+        const targetBase = reportedTarget.split("/").at(-1) ?? "";
+        return isValidCargoDepInfoFile(fullPath, targetBase, worktreeDir, true);
+      }
+    }
+    // Fall through so target/<profile>/deps/<stem>.d and build/<pkg>/<hash>/out/*.d reach handlers below.
   }
   const dsymIdx = rel.indexOf(".dSYM/Contents/");
   if (dsymIdx !== -1) {
@@ -3675,14 +3741,20 @@ function isVerifiedCargoArtifactFile(
       }
     }
   }
-  // .cargo-lock only at target/.cargo-lock or directly inside a reported profile root.
+  // Cargo lock files only at target/.cargo-lock or directly inside a reported profile root.
   if (rel === "target/.cargo-lock" && reportedProfileRoots.size > 0) {
     return isZeroByteRegularFile(fullPath);
   }
-  if (rel.endsWith("/.cargo-lock")) {
-    const lockParent = rel.slice(0, -"/.cargo-lock".length);
-    if (!reportedProfileRoots.has(lockParent)) return false;
-    return isZeroByteRegularFile(fullPath);
+  const lastSlash = rel.lastIndexOf("/");
+  if (lastSlash !== -1) {
+    const lockParent = rel.slice(0, lastSlash);
+    const lockName = rel.slice(lastSlash + 1);
+    if (
+      cargoProfileLockFiles.has(lockName) &&
+      reportedProfileRoots.has(lockParent)
+    ) {
+      return isZeroByteRegularFile(fullPath);
+    }
   }
   const parts = rel.split("/");
   const tail = parts.slice(1);
@@ -3704,17 +3776,17 @@ function isVerifiedCargoArtifactFile(
   if (!profile || !cargoProfileNameRe.test(profile) || !bucket) return false;
   const profileRoot = profilePrefix + "/" + profile;
   if (!reportedProfileRoots.has(profileRoot)) return false;
-  if (bucket === ".fingerprint") {
-    if (rest.length !== 2) return false;
-    const [pkg, file] = rest;
-    if (!pkg || !file || !cargoHashedPkgRe.test(pkg)) return false;
-    const exactPkg = pkg.slice(0, -17);
+  const verifyFingerprintEntry = (
+    exactPkg: string,
+    unitHash: string,
+    buildPkgDir: string,
+    fpDir: string,
+    file: string,
+    filePath: string,
+  ) => {
     const pkgKey = profileRoot + "\0" + exactPkg;
     const allowedTargets = allowedFingerprintTargetsByPkg.get(pkgKey);
     if (!allowedTargets) return false;
-    const unitHash = pkg.slice(-16);
-    const buildPkgDir = profileRoot + "/build/" + pkg;
-    const fpDir = dirname(fullPath);
     const checkFingerprintMember = (member: string, memberPath: string) => {
       const targetMatch = cargoFingerprintTargetFileRe.exec(member);
       if (targetMatch?.[1] && targetMatch[2]) {
@@ -3730,13 +3802,18 @@ function isVerifiedCargoArtifactFile(
         if (member.endsWith(".json")) {
           return isValidCargoFingerprintJsonFile(memberPath);
         }
-        const jsonSibling = join(
-          fpDir,
-          (member.startsWith("dep-") ? member.slice(4) : member) + ".json",
-        );
+        const baseMember = member.startsWith("dep-")
+          ? member.slice(4)
+          : member.startsWith("output-")
+            ? member.slice(7)
+            : member;
+        const jsonSibling = join(fpDir, baseMember + ".json");
         if (!isValidCargoFingerprintJsonFile(jsonSibling)) return false;
         if (member.startsWith("dep-")) {
           return isValidCargoEncodedDepInfoFile(memberPath);
+        }
+        if (member.startsWith("output-")) {
+          return isValidCargoMessageCacheFile(memberPath);
         }
         return isValidCargoFingerprintHashFile(memberPath);
       }
@@ -3771,6 +3848,13 @@ function isVerifiedCargoArtifactFile(
             ) && isValidCargoEncodedDepInfoFile(memberPath)
           );
         }
+        if (member === "output-build-script-build-script-build") {
+          return (
+            isValidCargoFingerprintJsonFile(
+              join(fpDir, "build-script-build-script-build.json"),
+            ) && isValidCargoMessageCacheFile(memberPath)
+          );
+        }
         return (
           isValidCargoFingerprintJsonFile(join(fpDir, member + ".json")) &&
           isValidCargoFingerprintHashFile(memberPath)
@@ -3779,7 +3863,7 @@ function isVerifiedCargoArtifactFile(
       return false;
     };
     if (file === "invoked.timestamp") {
-      if (!isValidCargoInvokedTimestampFile(fullPath)) return false;
+      if (!isValidCargoInvokedTimestampFile(filePath)) return false;
       const siblings = readStrictUtf8Entries(fpDir);
       if (!siblings) return false;
       return siblings.some(
@@ -3788,7 +3872,20 @@ function isVerifiedCargoArtifactFile(
           checkFingerprintMember(sib, join(fpDir, sib)),
       );
     }
-    return checkFingerprintMember(file, fullPath);
+    return checkFingerprintMember(file, filePath);
+  };
+  if (bucket === ".fingerprint") {
+    if (rest.length !== 2) return false;
+    const [pkg, file] = rest;
+    if (!pkg || !file || !cargoHashedPkgRe.test(pkg)) return false;
+    return verifyFingerprintEntry(
+      pkg.slice(0, -17),
+      pkg.slice(-16),
+      profileRoot + "/build/" + pkg,
+      dirname(fullPath),
+      file,
+      fullPath,
+    );
   }
   if (bucket === "deps") {
     if (rest.length !== 1) return false;
@@ -3830,7 +3927,105 @@ function isVerifiedCargoArtifactFile(
   if (bucket === "build") {
     if (rest.length < 2) return false;
     const [pkg, ...sub] = rest;
-    if (!pkg || !cargoHashedPkgRe.test(pkg)) return false;
+    if (!pkg) return false;
+    // New Cargo build-dir layout: target/<profile>/build/<pkg>/<16hex>/{fingerprint,out,run}/...
+    if (
+      cargoProfileNameRe.test(pkg) &&
+      sub.length >= 2 &&
+      cargoUnitHashRe.test(sub[0] ?? "")
+    ) {
+      const [unitHash, unitSub, ...unitRest] = sub;
+      if (!unitHash || !unitSub) return false;
+      const unitDir = profileRoot + "/build/" + pkg + "/" + unitHash;
+      if (unitSub === "fingerprint" && unitRest.length === 1 && unitRest[0]) {
+        return verifyFingerprintEntry(
+          pkg,
+          unitHash,
+          unitDir,
+          dirname(fullPath),
+          unitRest[0],
+          fullPath,
+        );
+      }
+      if (unitSub === "run" && unitRest.length === 1 && unitRest[0]) {
+        const metaFile = unitRest[0];
+        if (
+          !reportedBuildPkgDirs.has(unitDir) ||
+          !cargoBuildScriptMetaFiles.has(metaFile)
+        )
+          return false;
+        if (metaFile === "invoked.timestamp") {
+          return isValidCargoInvokedTimestampFile(fullPath);
+        }
+        if (metaFile === "root-output") {
+          return isValidCargoBuildScriptPathPointer(fullPath, unitDir + "/out");
+        }
+        return true;
+      }
+      if (unitSub === "out") {
+        if (reportedOutDirs.some((outDir) => rel.startsWith(outDir + "/")))
+          return true;
+        if (unitRest.length === 1 && unitRest[0]) {
+          const outFile = unitRest[0];
+          const pkgKey = profileRoot + "\0" + pkg;
+          const allowedTargets = allowedFingerprintTargetsByPkg.get(pkgKey);
+          if (outFile.endsWith(".d")) {
+            const stem = outFile.slice(0, -2);
+            const strippedHash = stem.replace(/-[0-9a-f]{16}$/, "");
+            const bareIdent = strippedHash.startsWith("lib")
+              ? strippedHash.slice(3)
+              : strippedHash;
+            const uplifted =
+              reportedUpliftedBinsByCrateKey.get(
+                profileRoot + "\0" + bareIdent,
+              ) ??
+              reportedUpliftedBinsByCrateKey.get(
+                profileRoot + "\0" + bareIdent.replaceAll("-", "_"),
+              );
+            const hasPkgTarget =
+              !!allowedTargets &&
+              Array.from(allowedTargets).some((spec) => {
+                const targetName = spec.slice(spec.indexOf(":") + 1);
+                return (
+                  targetName === bareIdent ||
+                  targetName.replaceAll("-", "_") === bareIdent
+                );
+              });
+            const hasBs =
+              reportedBuildScriptBinsByKey.has(unitDir + "\0" + bareIdent) ||
+              reportedBuildScriptBinsByKey.has(
+                unitDir + "\0" + bareIdent.replaceAll("-", "_"),
+              );
+            if (!uplifted?.length && !hasPkgTarget && !hasBs) return false;
+            return isValidCargoDepInfoFile(fullPath, stem, worktreeDir, true);
+          }
+          const outMatch =
+            /^(?:lib)?([a-zA-Z0-9_-]+?)(?:-[0-9a-f]{16})?(\.(?:exe|rlib|so|dylib|dll|a))?$/.exec(
+              outFile,
+            );
+          if (outMatch?.[1]) {
+            const ident = outMatch[1];
+            const ext = outMatch[2] ?? "";
+            const uplifted =
+              reportedUpliftedBinsByCrateKey.get(profileRoot + "\0" + ident) ??
+              reportedUpliftedBinsByCrateKey.get(
+                profileRoot + "\0" + ident.replaceAll("-", "_"),
+              );
+            if (matchesReportedBinaryIdentity(fullPath, ext, uplifted))
+              return true;
+            const bsBins =
+              reportedBuildScriptBinsByKey.get(unitDir + "\0" + ident) ??
+              reportedBuildScriptBinsByKey.get(
+                unitDir + "\0" + ident.replaceAll("-", "_"),
+              );
+            if (matchesReportedBinaryIdentity(fullPath, ext, bsBins))
+              return true;
+          }
+        }
+      }
+      return false;
+    }
+    if (!cargoHashedPkgRe.test(pkg)) return false;
     const buildPkgDir = profileRoot + "/build/" + pkg;
     if (sub.length === 1) {
       const file = sub[0] ?? "";
@@ -4006,7 +4201,8 @@ function recordLauncherArtifacts(
     ) => {
       const fp = fingerprintRegularFileWithStat(absFile);
       if (!fp) return;
-      const ext = absFile.endsWith(".exe") ? ".exe" : "";
+      const extMatch = /\.(?:exe|rlib|so|dylib|dll|a)$/.exec(absFile);
+      const ext = extMatch ? extMatch[0] : "";
       let list = map.get(key);
       if (!list) {
         list = [];
@@ -4073,17 +4269,21 @@ function recordLauncherArtifacts(
             reportedProfileRoots.add(profileRoot);
             const pkgKey = profileRoot + "\0" + exactPkg;
             const depHashMatch =
-              /\/deps\/(?:lib)?[a-zA-Z0-9_]+-([0-9a-f]{16})(?:\.|$)/.exec(rel);
+              /(?:\/deps\/(?:lib)?[a-zA-Z0-9_]+-([0-9a-f]{16})(?:\.|$)|\/build\/[a-zA-Z0-9_-]+\/([0-9a-f]{16})\/out\/)/.exec(
+                rel,
+              );
+            const extractedHash = depHashMatch?.[1] ?? depHashMatch?.[2];
             for (const kind of entry.kinds) {
               if (kind === "custom-build") {
                 if (!allowedFingerprintTargetsByPkg.has(pkgKey)) {
                   allowedFingerprintTargetsByPkg.set(pkgKey, new Set());
                 }
                 const bsDirMatch =
-                  /^((target\/(?:[a-zA-Z0-9_.-]+\/)?[a-zA-Z0-9_-]+)\/build\/[a-zA-Z0-9_-]+-[0-9a-f]{16})\/[^/]+$/.exec(
+                  /^((target\/(?:[a-zA-Z0-9_.-]+\/)?[a-zA-Z0-9_-]+)\/build\/(?:[a-zA-Z0-9_-]+-[0-9a-f]{16}|[a-zA-Z0-9_-]+\/[0-9a-f]{16}))\/(?:out\/)?[^/]+$/.exec(
                     rel,
                   );
                 if (bsDirMatch?.[1]) {
+                  reportedBuildPkgDirs.add(bsDirMatch[1]);
                   addBinaryIdentity(
                     reportedBuildScriptBinsByKey,
                     bsDirMatch[1] + "\0" + entry.targetName,
@@ -4108,16 +4308,15 @@ function recordLauncherArtifacts(
                 );
                 const targetSpec = kindPrefix + ":" + exactTargetName;
                 addAllowedFingerprintTarget(profileRoot, exactPkg, targetSpec);
-                if (depHashMatch?.[1]) {
+                if (extractedHash) {
                   addReportedUnitHash(
                     profileRoot,
                     exactPkg,
                     targetSpec,
-                    depHashMatch[1],
+                    extractedHash,
                   );
                 }
                 if (
-                  kindPrefix !== "lib" &&
                   rel.startsWith(profileRoot + "/") &&
                   !rel.slice(profileRoot.length + 1).includes("/")
                 ) {
@@ -4126,6 +4325,13 @@ function recordLauncherArtifacts(
                     profileRoot + "\0" + entry.targetName.replaceAll("-", "_"),
                     file,
                   );
+                  if (entry.targetName.includes("-")) {
+                    addBinaryIdentity(
+                      reportedUpliftedBinsByCrateKey,
+                      profileRoot + "\0" + entry.targetName,
+                      file,
+                    );
+                  }
                 }
                 reportedIncrementalCrateKeys.add(
                   profileRoot + "\0" + exactTargetName,
@@ -4175,12 +4381,12 @@ function recordLauncherArtifacts(
       for (const outDir of provenance.buildScriptOutDirs) {
         const rel = toTargetRelativePath(cwd, outDir);
         const outMatch =
-          /^((target\/(?:[a-zA-Z0-9_.-]+\/)?[a-zA-Z0-9_-]+)\/build\/([a-zA-Z0-9_-]+)-[0-9a-f]{16})\/out$/.exec(
+          /^((target\/(?:[a-zA-Z0-9_.-]+\/)?[a-zA-Z0-9_-]+)\/build\/(?:([a-zA-Z0-9_-]+)-[0-9a-f]{16}|([a-zA-Z0-9_-]+)\/[0-9a-f]{16}))\/out$/.exec(
             rel ?? "",
           );
-        if (rel && outMatch?.[1] && outMatch[2] && outMatch[3]) {
+        const exactPkg = outMatch?.[3] ?? outMatch?.[4];
+        if (rel && outMatch?.[1] && outMatch[2] && exactPkg) {
           const buildProfileRoot = outMatch[2];
-          const exactPkg = outMatch[3];
           const pkgKey = buildProfileRoot + "\0" + exactPkg;
           reportedOutDirs.push(rel);
           reportedProfileRoots.add(buildProfileRoot);
