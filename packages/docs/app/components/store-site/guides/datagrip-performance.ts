@@ -86,7 +86,7 @@ export const datagripPerformance = {
 };
 
 const dbgateTimes =
-  "DbGate finished all four PostgreSQL jobs sooner than DataGrip. The biggest difference came when exporting two million rows, where DbGate saved about 13 seconds.";
+  "DbGate finished all four PostgreSQL jobs sooner than DataGrip. **Large CSV exports saved the most time**, about 13 seconds in our test.";
 // These go right at the result.
 const dbgateTested =
   "We timed four jobs on the same PostgreSQL 16.4 database: running a join, loading 50,000 rows, exporting 2,000,000 rows to CSV and listing 5,000 tables. We didn’t time starting the apps, typing queries, editing data or other databases.";
