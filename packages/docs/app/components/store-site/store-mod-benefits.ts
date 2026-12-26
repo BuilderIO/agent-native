@@ -1613,10 +1613,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "super-productivity-freshstart": {
     intro:
       "Move selected missed day plans to today or a later date in one go, without changing any deadline. The selection bar shows how many selected tasks can move.",
-    points: [
-      "Tasks with a deadline, repeat rule, scheduled time or reminder stay put.",
-      "Choose Undo in the confirmation to restore the original dates. Tasks deleted, completed, rescheduled or given a fixed commitment since the move are skipped.",
-      "Date choices start at today.",
+        points: [
+      "You move only tasks that can move: anything with a deadline, repeat rule, scheduled time or reminder stays put.",
+      "You can choose Undo in the confirmation to restore the original dates, and tasks that were deleted, completed, rescheduled or given a fixed commitment since the move are skipped.",
+      "Date choices start at today, so you can only reschedule forward.",
     ],
     howTo:
       "In From previous days in Today, Command-click or Ctrl-click the flexible tasks, choose Reschedule in the selection bar, and pick today or a later date.",
