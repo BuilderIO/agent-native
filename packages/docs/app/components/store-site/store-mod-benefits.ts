@@ -240,6 +240,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the menu beside a page or space and choose Export Markdown, then pick a destination. For the whole workspace, use Settings → Manage data.",
   },
+  "mailcraft-split-inbox": {
+    intro:
+      "Read the mail from people first and leave newsletters and automated notices for later, without either pile getting lost.",
+    points: [
+      "Direct and Lists tabs carry live conversation counts, and your date headings stay in place in both.",
+      "Lists holds mailing lists, newsletters, billing notices and automated updates.",
+      "Your messages stay where they are, and Esc brings the unified inbox straight back.",
+    ],
+    howTo:
+      "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
