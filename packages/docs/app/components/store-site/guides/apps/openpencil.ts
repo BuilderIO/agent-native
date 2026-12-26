@@ -153,6 +153,59 @@ export const openpencil: AppGuide = {
     },
   ],
   original: "figma",
+  stories: [
+    {
+      kind: "story",
+      id: "edit-a-figma-file",
+      heading: "Can you fix something in a Figma file with OpenPencil?",
+      blocks: [
+        {
+          text: [
+            "**Good for a quick fix, but not for judging how a design looks.** You can open a local .fig file without an account, change some text and save it as a Figma file. In our file test, 19 of 20 designs still matched the original back in Figma, apart from our edit.",
+          ],
+        },
+        {
+          text: [
+            "What you see along the way can be off. All 11 designs we could judge looked different in OpenPencil’s command-line tool. If you have to approve spacing or color, do it in Figma. Use Save As either way, so the original stays untouched.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "design-system",
+      heading: "Can you run a design system in OpenPencil?",
+      blocks: [
+        {
+          text: [
+            "**It’s better at using a design system than building one.** OpenPencil’s guide says styles already in a file keep working, and variables cover colors and sizes. You can’t create new text or color styles yet, or search and replace text across a design.",
+          ],
+        },
+        {
+          text: [
+            "Figma’s shared libraries don’t connect either. If your team updates one library and expects every file to follow, stay with Figma.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "developer-handoff",
+      heading: "What can you hand to a developer?",
+      blocks: [
+        {
+          text: [
+            "**A starting point rather than a full set of measurements.** OpenPencil’s documentation lists code export for HTML, React and Vue, which could save someone retyping a simple layout. We haven’t tried the code it makes.",
+          ],
+        },
+        {
+          text: [
+            "There’s no full inspect view like Figma’s Dev Mode. If your developers measure everything themselves, Figma is easier for them, though the full Dev Mode needs a Dev or Full seat.",
+          ],
+        },
+      ],
+    },
+  ],
   studies: {},
   questions: [
     [

@@ -25,6 +25,7 @@ const published = [...reviews];
 const words = alternativesGuide("typora");
 const original = originalGuide("typora");
 assert(words && original);
+const { studies } = original;
 const sections = [words.original, ...Object.values(words.apps)];
 const slides = [original, ...sections].map(
   (item) => [item, item.slides] as const,
@@ -55,9 +56,12 @@ beforeEach(() => {
     ),
   );
   for (const [item] of slides) item.slides = [];
+  // oracle-change: A workflow’s pictures are in the app sections now.
+  original.studies = [];
 });
 afterEach(() => {
   reviews.splice(0, reviews.length, ...published);
+  original.studies = studies;
   for (const [item, before] of slides) {
     if (before) item.slides = before;
     else delete item.slides;

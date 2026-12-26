@@ -28,7 +28,7 @@ export function loader({ params }: LoaderFunctionArgs) {
   const locale = docsLocaleFromSegment(params.locale) ?? DEFAULT_DOCS_LOCALE;
   return {
     ...articlesPageData(articles, page, locale),
-    copy: articlesListCopy(locale),
+    copy: articlesListCopy(locale, page),
   };
 }
 export const meta = ({
@@ -51,7 +51,12 @@ export const meta = ({
           params?.locale,
           undefined,
           undefined,
-          enUS.siteContent.articles,
+          enUS.siteContent.articlesMetaTitle +
+            " · " +
+            enUS.siteContent.articlesPage.replace(
+              "{{page}}",
+              String(content.page),
+            ),
         ),
         ...localeAlternates(
           `${ARTICLES_BASE}/page/${content.page}/`,

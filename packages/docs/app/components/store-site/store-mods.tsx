@@ -31,6 +31,7 @@ import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
 import { modIntro } from "./store-mod-ideas";
+import { largeModCount, modsInOrder, rankPromos } from "./store-mod-order";
 import { ModOutline } from "./store-mod-outline";
 import { useModCopy } from "./store-mods-copy";
 import {
@@ -65,7 +66,9 @@ import {
 } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
-const reviewModSizes =
+type ModSummaries = Partial<Record<string, string>>;
+
+const largeModSizes =
   "(min-width: 1024px) 290px, (min-width: 640px) 48vw, 92vw";
 
 const t3 = apps.find((app) => app.id === "t3");
@@ -146,27 +149,6 @@ export function isPromoMod(mod: Mod) {
   );
 }
 
-// Lead with visually distinct tools on hosts that have many illustrated mods.
-const detailPicks = new Set([
-  "excalidraw-tidy-diagram",
-  "excalidraw-paste-table",
-  "excalidraw-export-grid",
-  "excalidraw-code-window",
-  "openpencil-remap-fonts",
-  "openpencil-spacing-guides",
-  "openpencil-preview-breakpoints",
-  "openpencil-simulate-colorblindness",
-  "figcraft-explode-layers",
-  "figcraft-merge-shades",
-  "figcraft-classic-tools",
-  "figcraft-check-tap-zones",
-  "figcraft-stress-test-text",
-  "photocraft-history-wipe",
-  "photocraft-darkroom",
-  "photocraft-separate-texture",
-  "photocraft-check-fringes",
-]);
-
 const hasManyMods = (appId: string) => modsForApp(appId).length >= 4;
 
 /** The large cards for an app's mods. One alone would leave half the row empty. */
@@ -179,24 +161,9 @@ function leadMods(list: readonly Mod[], limit: number) {
   return picks.slice(0, picks.length - (picks.length % 2));
 }
 
-/** Clips come first, then mods people can get, then the picks above. */
-function rankPromos(list: readonly Mod[]) {
-  const checks: ((mod: Mod) => boolean)[] = [
-    (mod) => !!modVideo(mod),
-    isReleasedMod,
-    (mod) => everydayMods.includes(mod),
-    (mod) => detailPicks.has(mod.id),
-    (mod) => !!modDetail(mod),
-  ];
-  return [...list].sort((a, b) => {
-    const decisive = checks.find((check) => check(a) !== check(b));
-    return decisive ? Number(decisive(b)) - Number(decisive(a)) : 0;
-  });
-}
-
 export function ModPromoGrid({ list }: { list: readonly Mod[] }) {
   return (
-    <div className={promoGrid}>
+    <div data-mods="large" className={promoGrid}>
       {list.map((mod) => (
         <div
           key={mod.id}
@@ -317,7 +284,7 @@ export function ModRows({
           alt=""
         />
       )}
-      <span className={"min-w-0 flex-1" + (summaries ? "" : " line-clamp-3")}>
+      <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-semibold">
           {copy.name(mod.id)}
         </span>
@@ -613,10 +580,149 @@ const reviewMods = {
 const modAction = (mod: Mod) =>
   isReleasedMod(mod) ? reviewMods.action : reviewMods.view;
 
-/** An app's mods in its review: a picture, what it does and a way to get it. */
-export function ReviewMods({ appId, name }: { appId: string; name: string }) {
+/** The mods an app leads with: a picture, what each does and a way to get it. */
+function LargeMods({
+  list,
+  summaries,
+}: {
+  list: readonly Mod[];
+  summaries?: ModSummaries | undefined;
+}) {
   const path = useStorePath();
   const copy = useModCopy();
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  return (
+    <div data-mods="large" className="grid gap-x-11 gap-y-8 lg:grid-cols-2">
+      {list.map((mod) => {
+        const action = english ? modAction(mod) : t("store.viewMod");
+        return (
+          <div
+            key={mod.id}
+            id={"mod-" + mod.id}
+            className="grid min-w-0 scroll-mt-32 items-center gap-4 sm:grid-cols-2 sm:gap-6"
+          >
+            <div className="relative rounded-[10px]">
+              <ModPreview mod={mod} sizes={largeModSizes}>
+                {modImage(mod) && "width" in mod ? (
+                  <StoreScreenshot
+                    hero={false}
+                    sizes={largeModSizes}
+                    width={mod.width}
+                    height={mod.height}
+                    src={modImage(mod)}
+                    alt=""
+                    className="block h-auto w-full rounded-[10px]"
+                  />
+                ) : (
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width={96}
+                    height={96}
+                    src={modIcon(mod)}
+                    alt=""
+                    className="mx-auto rounded-2xl"
+                  />
+                )}
+              </ModPreview>
+              <CornerBadge>
+                <AppBadge app={mod.app} size={36} />
+              </CornerBadge>
+            </div>
+            <div className="min-w-0">
+              <h3 className="m-0 text-[17px] font-medium">
+                {copy.name(mod.id)}
+              </h3>
+              <p className="mt-2 mb-3.5 text-[15px] leading-normal text-[var(--b-text-secondary)]">
+                {summaries?.[mod.id] ?? copy.summary(mod.id)}
+              </p>
+              <Link
+                to={modHref(path, mod)}
+                aria-label={action + " · " + copy.name(mod.id)}
+                className={buttonClassName({ variant: "secondary" })}
+              >
+                {action}
+              </Link>
+              {isLinuxOnly(mod.app) && (
+                <span className="ms-3 text-sm text-[var(--b-text-secondary)]">
+                  {english ? reviewMods.linux : t("store.linuxOnly")}
+                </span>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function ModIcons({
+  list,
+  summaries,
+}: {
+  list: readonly Mod[];
+  summaries?: ModSummaries | undefined;
+}) {
+  const path = useStorePath();
+  const copy = useModCopy();
+  return (
+    <ul
+      data-mods="icons"
+      className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))] gap-x-3 gap-y-5 p-0"
+    >
+      {list.map((mod) => (
+        <li key={mod.id} id={"mod-" + mod.id} className="scroll-mt-32">
+          <Link
+            data-an-prefetch="viewport"
+            to={modHref(path, mod)}
+            title={summaries?.[mod.id] ?? copy.summary(mod.id)}
+            className="flex flex-col items-center gap-2 text-center text-sm leading-snug font-medium text-[var(--b-text-primary)] no-underline [overflow-wrap:anywhere] hover:underline"
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              width={56}
+              height={56}
+              className="size-14 rounded-xl"
+              src={modIcon(mod)}
+              alt=""
+            />
+            {copy.name(mod.id)}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * One app's mods, on every page that lists them: the four strongest large, the
+ * others as icons. `few` is a page's own layout for an app with four or fewer.
+ */
+export function AppModList({
+  list,
+  summaries,
+  few,
+}: {
+  list: readonly Mod[];
+  summaries?: ModSummaries;
+  few?: ReactNode;
+}) {
+  if (list.length <= largeModCount)
+    return few ?? <LargeMods list={list} summaries={summaries} />;
+  const ranked = modsInOrder(list);
+  return (
+    <div className="flex flex-col gap-8">
+      <LargeMods list={ranked.slice(0, largeModCount)} summaries={summaries} />
+      <ModIcons list={ranked.slice(largeModCount)} summaries={summaries} />
+    </div>
+  );
+}
+
+/** An app's mods in its review. */
+export function ReviewMods({ appId, name }: { appId: string; name: string }) {
+  const path = useStorePath();
   const list = modsForApp(appId);
   if (!list.length) return null;
   const link = "underline! underline-offset-4";
@@ -648,63 +754,8 @@ export function ReviewMods({ appId, name }: { appId: string; name: string }) {
           <MakeModAction appId={appId} />
         </div>
       )}
-      <div className="mt-8 grid gap-x-11 gap-y-8 lg:grid-cols-2">
-        {list.map((mod) => (
-          <div
-            key={mod.id}
-            id={"mod-" + mod.id}
-            className="grid min-w-0 scroll-mt-32 items-center gap-4 sm:grid-cols-2 sm:gap-6"
-          >
-            <div className="relative rounded-[10px]">
-              <ModPreview mod={mod} sizes={reviewModSizes}>
-                {modImage(mod) && "width" in mod ? (
-                  <StoreScreenshot
-                    hero={false}
-                    sizes={reviewModSizes}
-                    width={mod.width}
-                    height={mod.height}
-                    src={modImage(mod)}
-                    alt=""
-                    className="block h-auto w-full rounded-[10px]"
-                  />
-                ) : (
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    width={96}
-                    height={96}
-                    src={modIcon(mod)}
-                    alt=""
-                    className="mx-auto rounded-2xl"
-                  />
-                )}
-              </ModPreview>
-              <CornerBadge>
-                <AppBadge app={mod.app} size={36} />
-              </CornerBadge>
-            </div>
-            <div className="min-w-0">
-              <h3 className="m-0 text-[17px] font-medium">
-                {copy.name(mod.id)}
-              </h3>
-              <p className="mt-2 mb-3.5 text-[15px] leading-normal text-[var(--b-text-secondary)]">
-                {copy.summary(mod.id)}
-              </p>
-              <Link
-                to={modHref(path, mod)}
-                aria-label={modAction(mod) + " · " + copy.name(mod.id)}
-                className={buttonClassName({ variant: "secondary" })}
-              >
-                {modAction(mod)}
-              </Link>
-              {isLinuxOnly(appId) && (
-                <span className="ms-3 text-sm text-[var(--b-text-secondary)]">
-                  {reviewMods.linux}
-                </span>
-              )}
-            </div>
-          </div>
-        ))}
+      <div className="mt-8">
+        <AppModList list={list} />
       </div>
     </section>
   );
@@ -752,8 +803,15 @@ export function StoreMods({
           )}
         </p>
       )}
-      {promos.length > 0 && <ModPromoGrid list={promos} />}
-      {compact.length > 0 && <ModRows list={compact} thumbnails />}
+      <AppModList
+        list={list}
+        few={
+          <>
+            {promos.length > 0 && <ModPromoGrid list={promos} />}
+            {compact.length > 0 && <ModRows list={compact} thumbnails />}
+          </>
+        }
+      />
       {!(current && needsTerminal(current)) && <MakeModAction appId={appId} />}
     </section>
   );

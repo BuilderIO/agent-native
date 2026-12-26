@@ -7,9 +7,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
-  lead: "It’s one thing to leave Premiere Pro after a final cut and another to leave halfway through a client’s revisions. How much of your edit can you take to Kdenlive, FilmCraft or Shotcut, and what will you have to rebuild?",
+  lead: "**Leaving Premiere Pro is easiest between projects, not halfway through a client’s revisions.** None of the three free editors here opened a Premiere project in the versions we checked, so the real question is how much of an edit you’re willing to rebuild.",
   overview:
-    "Kdenlive lets you switch camera angles as an interview plays, according to its manual. FilmCraft’s trim tools will feel familiar if you use Premiere. Even with an exported timeline, expect repairs in Kdenlive or FilmCraft. In Shotcut, plan to rebuild the edit.",
+    "**Kdenlive** suits a new interview or documentary you’ll finish yourself, **FilmCraft** feels most like Premiere if you make short videos, and **Shotcut** handles a straightforward cut from mixed footage.",
   original: {
     intro:
       "Premiere Pro is Adobe’s subscription video editor for Mac and Windows.",
@@ -60,15 +60,16 @@ export const premiereProAlternatives: AlternativesGuide = {
       },
     ],
     review: {
-      intro: "",
+      intro:
+        "Premiere is the safe choice whenever someone expects a Premiere project back, and its search and transcription save time on footage-heavy jobs.",
       good: [
-        "**Keep working in the client’s project.** Staying in Premiere avoids converting the timeline before you can make a revision.",
-        "**Find a shot by describing it.** Searching for “two people on a bridge” brought up the right clip in Premiere. You don’t need to remember the filename.",
-        "**Start with a transcript.** Premiere turned speech into captions we could correct. Some words needed a second pass.",
+        "**Revisions stay simple.** In Premiere, a client’s change is a quick edit, not a timeline conversion followed by repairs.",
+        "**Search finds shots by description.** Searching for “two people on a bridge” brought up the right clip, which beats scrolling through filenames on a big job.",
+        "**Captions start from a transcript.** Premiere turned speech into captions we could correct, though some words needed a second pass.",
       ],
       bad: [
-        "**The subscription continues between jobs.** Adobe’s US individual plan costs $22.99 a month with a yearly commitment, billed monthly.",
-        "**An exported timeline can lose work.** Even when Premiere reopened its own OpenTimelineIO and AAF files, the color adjustments were gone. Keep the original project.",
+        "**You keep paying between jobs.** Adobe’s US individual plan costs $22.99 a month with a yearly commitment, billed monthly.",
+        "**Even Premiere’s own exports lose work.** When it reopened its own OpenTimelineIO and AAF files, the color adjustments were gone, so keep the original project.",
       ],
       quotes: [
         {
@@ -190,15 +191,16 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro: "",
+        intro:
+          "Kdenlive is built for long projects you’ll finish yourself, with nested sequences and scopes that Premiere editors will recognize.",
         good: [
-          "**Cut an interview from several angles.** Kdenlive’s manual describes switching cameras during playback and using lighter copies of large clips for editing.",
-          "**Keep a sequence together.** The manual shows how to place one sequence inside another, so a recurring intro can live in one place.",
-          "**Check the picture as you grade.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
+          "**Its manual covers multi-camera editing and proxies.** It describes switching cameras during playback and editing with lighter copies of large clips. We haven’t tried either.",
+          "**Recurring pieces live in one place.** The manual shows how to place one sequence inside another, so an intro you reuse is edited once.",
+          "**Grading is well supported.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],
         bad: [
-          "**Plan the move out of Premiere.** Kdenlive 26.12.0 on Mac can’t open Premiere project files (.prproj). Its manual lists OpenTimelineIO import, but none of our 12 exported timelines came through intact, so try a short sequence first.",
-          "**Speech recognition takes setup.** Kdenlive’s manual calls for Python and a speech model. It gives Python instructions for Windows and Linux, with none for Mac.",
+          "**Moving a Premiere edit means repairs.** Kdenlive 26.12.0 on Mac can’t open Premiere project files (.prproj), and exported timelines arrived with missing titles or resized pictures, so it’s best for new work.",
+          "**Speech-to-text takes setup, especially on a Mac.** Kdenlive’s manual calls for Python and a speech model. It gives Python instructions for Windows and Linux, with none for Mac.",
         ],
         quotes: kdenliveHighlights,
         questions: [
@@ -278,15 +280,15 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you edit in Premiere Pro, FilmCraft’s trim tools will feel familiar. Its makers still call it an alpha.",
+          "FilmCraft feels the most like Premiere of the three, though its makers still call it an alpha.",
         good: [
           "**Trim from the keyboard.** FilmCraft’s manual lists Q and W for ripple trims and a monitor that shows both sides of the cut.",
-          "**Ride the music under a voice.** The makers describe a mixer that records fader moves during playback so you can adjust them later.",
-          "**Keep captions visible without a separate file.** FilmCraft’s web edition can burn subtitles into the picture. Our MP4 and MOV exports kept both the words and the sound.",
+          "**Music can sit under a voice.** The makers describe a mixer that records fader moves during playback so you can adjust them later.",
+          "**Burned-in captions held up.** FilmCraft’s web edition can burn subtitles into the picture, and our MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [
-          "**Bring your own captions.** FilmCraft 0.21.1 can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
-          "**Check your effects before switching.** The makers say this release can’t load VST3, Audio Units or OpenFX plug-ins. Keep a finished copy of any shot that depends on one.",
+          "**There are no automatic captions yet.** FilmCraft 0.21.1 can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
+          "**Effects that rely on plug-ins stay behind.** The makers say this release can’t load VST3, Audio Units or OpenFX plug-ins, so keep a finished copy of any shot that depends on one.",
         ],
         quotes: filmcraftHighlights,
         questions: [
@@ -319,7 +321,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free desktop editor. We couldn’t open our Premiere projects or bring in an editable Premiere timeline on Linux.",
+        "Shotcut is a free desktop editor for straightforward cuts, with speech-to-text built in.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
@@ -367,14 +369,15 @@ export const premiereProAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro: "",
+        intro:
+          "Shotcut is for new projects rather than old ones, since it couldn’t bring in our Premiere projects or an editable timeline on Linux.",
         good: [
-          "**Start with the footage you have.** Shotcut’s makers say it supports a wide range of audio and video formats with no import step. You can mix sizes and frame rates on one timeline.",
-          "**Make captions on your computer.** Shotcut’s documentation describes a speech model you can download inside the app.",
+          "**It takes mixed footage with no import step.** Shotcut’s makers say it supports a wide range of audio and video formats, and that you can mix sizes and frame rates on one timeline.",
+          "**Captions need no extra software.** Shotcut’s documentation describes a speech model you download inside the app, which is simpler than Kdenlive’s Python setup.",
         ],
         bad: [
-          "**Learn the filters.** Text, size and position are all filters, and one reviewer says the filters take some learning. They suggest a quick YouTube search for tasks like blurring a face.",
-          "**A list of cuts leaves a lot behind.** Shotcut’s guide says its edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
+          "**Simple jobs take some learning.** Text, size and position are all filters, and one reviewer says the filters take some learning. They suggest a quick YouTube search for tasks like blurring a face.",
+          "**Its edit list is too thin to hand off.** Shotcut’s guide says its edit decision list (EDL) holds a single video track and generally omits titles, effects and color adjustments.",
         ],
         quotes: shotcutHighlights,
         questions: [
@@ -449,7 +452,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       caption:
         "We made the 12 exported timelines ourselves, so those results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
-    body: "**Compare the result with your reference movie.** Look for missing titles, changes in framing and clips that start in the wrong place.\n\n**Check your titles in FilmCraft.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO. When FilmCraft’s command-line tool exported and reopened one of its own edits as XML or AAF, the title disappeared. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",

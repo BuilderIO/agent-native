@@ -5,6 +5,7 @@ import { Link } from "react-router";
 
 import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
 import { reviews } from "./guides";
+import type { Switching } from "./guides/switching";
 import type { Compatibility, Credit } from "./guides/types";
 import { BesideTable } from "./store-beside-table";
 import { directory, feedbackMeaning } from "./store-community-data";
@@ -13,13 +14,14 @@ import { storeApps } from "./store-content";
 import { DataDate } from "./store-data-date";
 import { storeDestination } from "./store-destination";
 import { FileTable } from "./store-file-table";
-import { Grade } from "./store-grade";
+import { Grade, GradedHeading } from "./store-grade";
 import type { GradedProduct } from "./store-grade-table";
 import { Highlights } from "./store-highlights";
 import { StoreActions } from "./store-open";
 import { creditText } from "./store-picture-credit";
 import { featuresText, weightsText } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
+import { SwitchingAnswer } from "./store-switching";
 
 const copy = {
   nav: "On this page",
@@ -29,7 +31,7 @@ const copy = {
   credits: "Credits",
   license: "License",
   feedback:
-    "The grade needs at least 40 firsthand reports. The bar shows the reports we counted. We never score bug trackers, support forums or reviews of a phone app we don’t compare.",
+    "A grade needs at least 40 firsthand reports. The bar shows how those reports break down. Bug trackers, support forums and reviews of phone apps outside this comparison don’t count.",
 };
 
 const section =
@@ -41,14 +43,14 @@ const sectionLabels = {
   matrix: "Features",
   "file-compatibility": "Compatibility",
   performance: "Performance",
-  workflows: "Workflows",
+  workflows: "What’s it like to use?",
   prices: "Price",
   reports: "User feedback",
   development: "Development",
   customization: "Customization",
   "editor-mods": "Mods",
   mods: "Mods",
-  recommendation: "Would we switch?",
+  recommendation: "Should you switch?",
   questions: "FAQs",
   scoring: "How we grade",
 };
@@ -390,11 +392,25 @@ export function FileCompatibility({
   table,
   body,
   evidence,
+  switching,
+  score,
   children,
 }: Omit<Compatibility, "samples"> & {
+  /** A review shows its app’s Compatibility grade. */
+  score?: number | null | undefined;
+  /** What people can bring along. It replaces the written answer for the same apps. */
+  switching?: Switching | undefined;
   /** More results, under the table. */
   children?: ReactNode;
 }) {
+  if (switching)
+    return (
+      <section id="file-compatibility" className={"grid gap-4 " + section}>
+        <SwitchingAnswer switching={switching} score={score}>
+          {children}
+        </SwitchingAnswer>
+      </section>
+    );
   const text = (
     <>
       {(body ? body.split("\n\n") : []).map((paragraph) => (
@@ -415,7 +431,9 @@ export function FileCompatibility({
   );
   return (
     <section id="file-compatibility" className={"grid gap-4 " + section}>
-      <h2 className={heading}>{title}</h2>
+      <GradedHeading value={score} field="Compatibility">
+        {title}
+      </GradedHeading>
       {table ? (
         <BesideTable
           fits={table.columns.length < 4}

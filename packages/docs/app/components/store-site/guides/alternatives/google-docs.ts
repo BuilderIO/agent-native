@@ -459,7 +459,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens .docx" },
             { status: "verified", text: "Accept or reject each one" },
-            "The web edition didn’t export to PDF in our test, though saving as .docx worked.",
+            "The web edition didn’t export to PDF, though saving as .docx worked.",
           ],
         },
         {

@@ -176,7 +176,8 @@ export const amplitudeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/amplitude/dashboard-umami.webp",
           alt: "A week of visitors and page views in Umami for an invented furniture shop",
-          caption: "The shop and its numbers are made up.",
+          caption:
+            "Umami with sample data. The shop and its numbers are made up.",
         },
         {
           src: "/store-preview/guides/amplitude/funnel-umami.webp",

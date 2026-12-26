@@ -174,7 +174,7 @@ export const capcutAlternatives: AlternativesGuide = {
         bad: [
           "**Check the last line before exporting.** Subtitles longer than the film can keep playing over a black screen after the last shot.",
           "**Plan to build your first layout yourself.** On a Mac, Concat showed an empty template gallery. You can save your own project as a template, but we haven’t tried reusing one.",
-          "**Check your device first.** macOS initially blocked our copy of Concat during its signing check. Concat’s guide lists Android for phones and says there’s no current iPhone build.",
+          "**Check your device first.** Concat’s guide lists Android for phones and says there’s no current iPhone build.",
         ],
         quotes: [
           {

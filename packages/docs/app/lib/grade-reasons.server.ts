@@ -104,11 +104,6 @@ export const gradeReasons: Partial<
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
         status: "Not compared",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for EffectCraft.",
-        status: "Too few reports",
-      },
     },
     HyperFrames: {
       Compatibility: {
@@ -217,11 +212,6 @@ export const gradeReasons: Partial<
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We couldn’t verify the 40 firsthand opinions about Memos needed for a user feedback grade.",
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/arc": {
@@ -270,8 +260,7 @@ export const gradeReasons: Partial<
   "alternatives/audition": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed Audition yet.",
         status: "Not tested",
       },
       Development: {
@@ -280,60 +269,23 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
     },
-    SoundCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
-    Audacity: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/autocad": {
-    CADCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
-        status: "Too few reports",
-      },
-    },
     LibreCAD: {
       Performance: {
         sentence:
-          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
+          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
     "QCAD Community": {
       Performance: {
         sentence:
-          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
+          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-    },
+    AutoCAD: {},
   },
   "alternatives/capcut": {
     CapCut: {
@@ -732,11 +684,6 @@ export const gradeReasons: Partial<
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FigCraft.",
-        status: "Too few reports",
-      },
     },
     Figma: {
       Performance: {
@@ -831,11 +778,6 @@ export const gradeReasons: Partial<
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for RustyFiles.",
-        status: "Too few reports",
       },
     },
     muCommander: {
@@ -1019,11 +961,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t timed these editors against Google Docs.",
         status: "Not tested",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions about GenOffice Docs needed to grade user feedback.",
-        status: "Too few reports",
-      },
     },
     "Google Docs": {
       Compatibility: {
@@ -1037,8 +974,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1071,8 +1007,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence:
-          "We couldn’t time opening, editing and exporting the same long report the same way in the browser and the desktop editors.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1363,11 +1298,6 @@ export const gradeReasons: Partial<
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
       },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Mermaid Live Editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
     },
     drawDB: {
       Compatibility: {
@@ -1427,11 +1357,6 @@ export const gradeReasons: Partial<
         sentence:
           "Manus and Hermes Agent can take different steps each time they tackle a task. How long they take also depends on the AI models they use.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for Hermes Agent.",
-        status: "Too few reports",
       },
     },
   },
@@ -1526,11 +1451,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t timed this, because our test account could only join an existing Miro team.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Mermaid Live Editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     Miro: {
@@ -2199,9 +2119,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
     TinyPNG: {
@@ -2228,9 +2147,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -2397,11 +2315,6 @@ export const gradeReasons: Partial<
           "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We added iTerm2 on December 24, 2026, and haven’t timed it yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for iTerm2.",
@@ -2415,11 +2328,6 @@ export const gradeReasons: Partial<
         sentence:
           "We left GenOffice Docs out of the speed test because we couldn’t reliably time any of the three jobs in practice.",
         status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions about GenOffice Docs needed to grade user feedback.",
-        status: "Too few reports",
       },
     },
     "LibreOffice Writer": {},
@@ -2456,21 +2364,13 @@ export const gradeReasons: Partial<
   "reviews/audacity": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed Audition yet.",
         status: "Not tested",
       },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
-      },
-    },
-    Audacity: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -2491,25 +2391,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/cadcraft": {
-    CADCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for CADCraft.",
-        status: "Too few reports",
-      },
-    },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We haven't timed the same drawing edits across these apps yet.",
-        status: "Not tested",
-      },
-    },
+    AutoCAD: {},
   },
   "reviews/calendar": {
     "Agent-Native Calendar": {
@@ -2835,11 +2717,6 @@ export const gradeReasons: Partial<
           "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
         status: "Not compared",
       },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for EffectCraft.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/excalidraw": {
@@ -2899,11 +2776,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for FigCraft.",
-        status: "Too few reports",
       },
     },
     Figma: {
@@ -3127,14 +2999,7 @@ export const gradeReasons: Partial<
     LibreCAD: {
       Performance: {
         sentence:
-          "We left LibreCAD out of the planned AutoCAD speed test, because its Mac app isn’t signed by its maker.",
-        status: "Not tested",
-      },
-    },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We didn’t time AutoCAD against LibreCAD because LibreCAD’s Mac app isn’t signed by its maker.",
+          "We left LibreCAD out of the AutoCAD speed test, because its Mac app isn’t signed by its maker.",
         status: "Not tested",
       },
     },
@@ -3347,11 +3212,6 @@ export const gradeReasons: Partial<
           "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
         status: "Not graded",
       },
-      "User feedback": {
-        sentence:
-          "We couldn’t verify the 40 firsthand opinions about Memos needed for a user feedback grade.",
-        status: "Too few reports",
-      },
     },
   },
   "reviews/mermaid": {
@@ -3397,11 +3257,6 @@ export const gradeReasons: Partial<
         sentence:
           "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
         status: "Can't test yet",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the Mermaid Live Editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -3707,14 +3562,7 @@ export const gradeReasons: Partial<
     "QCAD Community": {
       Performance: {
         sentence:
-          "We left QCAD out of the planned AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
-        status: "Not tested",
-      },
-    },
-    AutoCAD: {
-      Performance: {
-        sentence:
-          "We didn’t time AutoCAD against QCAD because QCAD’s download opens with a trial of the paid Professional version.",
+          "We left QCAD out of the AutoCAD speed test, because its download opens with a trial of the paid Professional version.",
         status: "Not tested",
       },
     },
@@ -3747,11 +3595,6 @@ export const gradeReasons: Partial<
         sentence:
           "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
         status: "New",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for RustyFiles.",
-        status: "Too few reports",
       },
     },
   },
@@ -3804,26 +3647,13 @@ export const gradeReasons: Partial<
   "reviews/soundcraft": {
     "Adobe Audition": {
       Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
+        sentence: "We haven’t timed Audition yet.",
         status: "Not tested",
       },
       Development: {
         sentence:
           "We couldn’t read a complete dated record of updates to Adobe Audition on desktop.",
         status: "No public record",
-      },
-    },
-    SoundCraft: {
-      Performance: {
-        sentence:
-          "We haven't timed editing and exporting the same audio recordings across these apps yet.",
-        status: "Not tested",
-      },
-      "User feedback": {
-        sentence:
-          "We verified fewer than 40 firsthand opinions about the SoundCraft audio editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -3835,9 +3665,8 @@ export const gradeReasons: Partial<
         status: "Doesn't apply",
       },
       Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
     TinyPNG: {
@@ -3864,11 +3693,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
         status: "Not graded",
-      },
-      "User feedback": {
-        sentence:
-          "We haven’t verified the 40 firsthand opinions needed to grade user feedback for StackEdit.",
-        status: "Too few reports",
       },
     },
     Typora: {

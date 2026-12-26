@@ -333,7 +333,7 @@ export const omnigraffle: GuideData = {
     ],
     [
       "Who should switch, and who should stay with OmniGraffle?",
-      "**Switch to Excalidraw for quick flowcharts and rough wireframes**, or if your colleagues aren’t all on a Mac. Switch to Graphviz Online if you mostly map connections and don’t mind typing. **Stay with OmniGraffle if you draw to scale** or care how every line meets.",
+      "**Cross-platform teams and quick sketches favor the free tools; precision and scale favor OmniGraffle.** If you need formal shapes on Windows as well as Mac, look at draw.io too, which is closer in style than either browser tool here.",
       "Everything in OmniGraffle Standard and Pro",
       "https://www.omnigroup.com/omnigraffle/specs/",
     ],

@@ -9,7 +9,7 @@ import { resolveOgFontFiles } from "../../core/src/server/og-fonts";
 import { Logo } from "../app/components/website-redesign/ds/logo";
 import type { SocialCard } from "./social-cards";
 
-const version = 3;
+const version = 4;
 const logo = renderToStaticMarkup(
   createElement(Logo, { width: 188, height: 22 }),
 ).replaceAll("currentColor", "#FAF9F5");
@@ -43,7 +43,7 @@ function measure(value: string, weight: number) {
   return width;
 }
 
-export function fitText(value: string, weight: 400 | 600) {
+export function fitText(value: string, weight: 400 | 600, column = 340) {
   const title = weight === 600;
   const paragraphs = value.split("\n").map((line) => line.trim().split(/\s+/));
   function wrap(limit: number) {
@@ -64,10 +64,10 @@ export function fitText(value: string, weight: 400 | 600) {
     return lines;
   }
   for (const size of title ? [72, 64, 58, 52, 48, 44, 40, 36] : [28, 26, 24]) {
-    let lines = wrap(34000 / size);
+    let lines = wrap((column * 100) / size);
     if (!lines || lines.length > (title ? 4 : 3)) continue;
     for (
-      let width = 339;
+      let width = column - 1;
       width > 0 && lines.length > paragraphs.length;
       width--
     ) {
@@ -137,35 +137,36 @@ export async function renderCard(
   pictures: Buffer[],
   icon?: Buffer,
 ) {
+  if (!pictures.length) throw new Error("Missing screenshot for " + card.path);
   const title = fitText(card.title, 600);
   const subtitle = card.subtitle ? fitText(card.subtitle, 400) : undefined;
-  const height =
-    (icon ? 102 : 0) + title.height + (subtitle ? 26 + subtitle.height : 0);
-  const top = Math.max(116, (630 - height) / 2);
-  if (top + height > 630) throw new Error("Text overflows card");
-  const y = top + (icon ? 102 : 0);
+  const height = title.height + (subtitle ? 26 + subtitle.height : 0);
+  const y = Math.max(116, (630 - height) / 2);
+  if (y + height > 630) throw new Error("Text overflows card");
   const layers: OverlayOptions[] = [];
-  if (icon) {
-    const { data, info } = await fitPicture(icon, 72, 72);
-    layers.push({
-      input: data,
-      left: 56 + Math.round((72 - info.width) / 2),
-      top: Math.round(top + (72 - info.height) / 2),
-    });
-  }
   let shadows = "";
   const grid = pictures.length === 4;
+  const pair = pictures.length === 2;
   for (const [i, input] of pictures.entries()) {
-    const w = grid ? 356 : 728,
-      h = grid ? 227 : 534,
+    const w = grid ? 356 : pair ? (i === 0 ? 512 : 592) : 728,
+      h = grid ? 227 : pair ? (i === 0 ? 320 : 370) : 534,
       r = grid ? 8 : 12;
     const {
       data,
       info: { width, height },
     } = await fitPicture(input, w, h);
-    const left = 432 + (i % 2) * 368 + Math.round((w - width) / (grid ? 2 : 1));
-    const top =
-      (grid ? 82 : 48) + Math.floor(i / 2) * 239 + Math.round((h - height) / 2);
+    const left = pair
+      ? i === 0
+        ? 432
+        : 564
+      : 432 + (i % 2) * 368 + Math.round((w - width) / (grid ? 2 : 1));
+    const top = pair
+      ? i === 0
+        ? 48
+        : 208
+      : (grid ? 82 : 48) +
+        Math.floor(i / 2) * 239 +
+        Math.round((h - height) / 2);
     const rect = `width="${width}" height="${height}" rx="${r}"`;
     shadows += `<rect x="${left}" y="${top + 14}" ${rect} fill="black" opacity=".5" filter="url(#shadow)"/>`;
     const mask = svg(`<rect ${rect}/>`, width, height).render().asPng();
@@ -181,6 +182,53 @@ export async function renderCard(
       top,
       input: await sharp(data)
         .composite([{ input: mask, blend: "dest-in" }, { input: border }])
+        .png()
+        .toBuffer(),
+    });
+  }
+  if (pair) {
+    // Trace the change in the open space between the two windows.
+    layers.push({
+      left: 957,
+      top: 72,
+      input: svg(
+        `<path d="M10 12 Q104 8 112 104 M83 83 L112 104 L134 75"
+          fill="none" stroke="#FAF9F5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+        146,
+        118,
+      )
+        .render()
+        .asPng(),
+    });
+  } else if (icon && !grid) {
+    // Straddle the window edge so the badge leaves the working area visible.
+    const { data, info } = await fitPicture(icon, 86, 86);
+    const mask = svg(
+      `<rect width="${info.width}" height="${info.height}" rx="18"/>`,
+      info.width,
+      info.height,
+    )
+      .render()
+      .asPng();
+    const mark = await sharp(data)
+      .composite([{ input: mask, blend: "dest-in" }])
+      .png()
+      .toBuffer();
+    const tile = svg(
+      '<rect x="2" y="2" width="104" height="104" rx="25" fill="white" stroke="#171717" stroke-width="4"/>',
+      108,
+      108,
+    )
+      .render()
+      .asPng();
+    const shot = layers.at(0);
+    if (shot?.left === undefined || shot.top === undefined)
+      throw new Error("Missing screenshot position for " + card.path);
+    layers.push({
+      left: shot.left - 22,
+      top: shot.top - 28,
+      input: await sharp(tile)
+        .composite([{ input: mark, gravity: "centre" }])
         .png()
         .toBuffer(),
     });

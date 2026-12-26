@@ -1,0 +1,25 @@
+app,task,round,ms
+AutoCAD,"Open a drawing with 300,000 objects (28.8 MB DXF)",1,1250.452917
+AutoCAD,"Open a drawing with 300,000 objects (28.8 MB DXF)",2,1220.716083
+AutoCAD,"Open a drawing with 300,000 objects (28.8 MB DXF)",3,1201.227208
+AutoCAD,"Zoom out to all 300,000 objects",1,1163.689708
+AutoCAD,"Zoom out to all 300,000 objects",2,1159.040542
+AutoCAD,"Zoom out to all 300,000 objects",3,1152.070208
+AutoCAD,"Select and move all 300,000 objects",1,11053.244292
+AutoCAD,"Select and move all 300,000 objects",2,10438.421833
+AutoCAD,"Select and move all 300,000 objects",3,11475.34025
+AutoCAD,Export the whole drawing as an A3 PDF,1,1578.532417
+AutoCAD,Export the whole drawing as an A3 PDF,2,1663.005083
+AutoCAD,Export the whole drawing as an A3 PDF,3,1620.829542
+CADCraft,"Open a drawing with 300,000 objects (28.8 MB DXF)",1,970.984083
+CADCraft,"Open a drawing with 300,000 objects (28.8 MB DXF)",2,1024.789125
+CADCraft,"Open a drawing with 300,000 objects (28.8 MB DXF)",3,962.304583
+CADCraft,"Zoom out to all 300,000 objects",1,116.302917
+CADCraft,"Zoom out to all 300,000 objects",2,120.971833
+CADCraft,"Zoom out to all 300,000 objects",3,113.103
+CADCraft,"Select and move all 300,000 objects",1,1928.446333
+CADCraft,"Select and move all 300,000 objects",2,2114.409208
+CADCraft,"Select and move all 300,000 objects",3,1972.299792
+CADCraft,Export the whole drawing as an A3 PDF,1,441.225292
+CADCraft,Export the whole drawing as an A3 PDF,2,476.678875
+CADCraft,Export the whole drawing as an A3 PDF,3,470.585208

@@ -35,7 +35,7 @@ export const miroAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We haven’t tested this with Miro’s own files, because our test account could only join an existing Miro team.",
+        "This hasn’t been tested with Miro’s own files, because the account we had could only join an existing Miro team.",
     },
     body: "**Save a copy of the finished board for sharing**, then start the live drawing again in the new tool.",
     evidence: {

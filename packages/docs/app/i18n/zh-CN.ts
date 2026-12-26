@@ -136,7 +136,7 @@ const zhCN = {
       intro:
         "模组可以为应用添加功能或改变外观。在下方获取一个，或告诉你的 AI 智能体你想要什么。",
       all: "全部",
-      title: "模组可以改变应用的外观和操作方式",
+      title: "用模组自定义开源应用",
       body: "添加别人制作的模组，或描述你想要的改动，让智能体来完成。你可以随时移除模组，也可以分享自己的模组供他人使用。“应用和模组”中的许多免费开源应用都支持模组。",
       developers: "对开发者来说，它就像一个管理应用源代码改动的包管理器。",
       guide: "模组的工作方式",
@@ -1139,6 +1139,7 @@ const zhCN = {
     tagline:
       "免费开源应用，打造成你自己的样子。告诉你的 AI 智能体要改什么，或安装社区模组。可用你现有的 Claude 或 ChatGPT 套餐。",
     demo: "安装两个 FigCraft 模组，然后让 Claude 添加只编辑文字的工具。",
+    appsPageTitle: "可自定义的免费开源应用",
     browseAll: "浏览所有应用",
     mods: "免费模组",
     framework:
@@ -1254,6 +1255,8 @@ const zhCN = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI 智能体实用指南",
+    articlesPage: "第 {{page}} 页",
     recipeWhen: "何时使用",
     howOften: "使用频率",
     filterRole: "角色",
@@ -1353,9 +1356,9 @@ const zhCN = {
     barPositive: "正面",
     barMixed: "褒贬不一",
     barNegative: "负面",
-    countedOne: "我们已计入一位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
+    countedOne: "目前有 1 条反馈。评分需要 {{reportsNeeded}} 条反馈。",
     countedMany:
-      "我们已计入 {{count}} 位用户的反馈。评分需要 {{reportsNeeded}} 条反馈。",
+      "目前有 {{count}} 条亲身使用反馈。评分需要 {{reportsNeeded}} 条反馈。",
     reportsCount: "{{total}} 条反馈",
     reportsCountOne: "{{total}} 条反馈",
     noReports: "此样本中没有计入任何反馈。",
@@ -1375,6 +1378,7 @@ const zhCN = {
     label: "主题：{{theme}}",
   },
   docs: {
+    app: "应用",
     navigateAria: "浏览文档",
     pages: "页面",
     onThisPage: "本页内容",
@@ -3457,6 +3461,9 @@ const zhCN = {
     },
   },
   downloadPage: {
+    metaTitle: "下载 Agent-Native 桌面版",
+    metaDescription:
+      "安装开源应用，使用模组自定义功能和外观。查看 Mac、Windows 和 Linux 桌面版的发布情况。",
     getApp: "获取 {{app}}",
     alreadyInstalled: "已安装 Agent-Native？",
     makeMod: "制作自己的模组",
@@ -4161,7 +4168,7 @@ const zhCN = {
   },
   speed: {
     separateTests:
-      "我们对 {{shared}} 测试了两次。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
+      "{{shared}} 出现在两项对比中。它的评分来自与 {{other}} 的测试。{{extra}} 的评分来自与 {{shared}} 对比的单独测试。",
   },
   grades: {
     app: "应用",
@@ -4208,12 +4215,12 @@ const zhCN = {
     interface: "各应用",
     editorMods: "模组",
     mods: "模组",
-    recommendation: "我们会切换吗？",
+    recommendation: "你该切换吗？",
     questions: "常见问题",
     matrix: "功能",
     fileCompatibility: "兼容性",
     performance: "性能",
-    workflows: "工作流程",
+    workflows: "用起来怎么样？",
     prices: "价格",
     reports: "用户反馈",
     development: "开发",
@@ -4234,11 +4241,11 @@ const zhCN = {
     unverified: "未验证",
     withMod: "可用模组实现",
     showSummary: "显示摘要",
-    seeFullReport: "查看完整报告",
+    seeFullReport: "查看所有功能",
     permalink: "链接到此功能",
     scroll: "左右滑动表格查看所有应用。",
-    method: "我们如何核实功能支持情况",
-    diagramTests: "图表库测试",
+    method: "我们如何检查功能支持情况",
+    diagramTests: "图表库结果",
     handsOn: "实际试用",
     source: "来源",
     mod: "模组",

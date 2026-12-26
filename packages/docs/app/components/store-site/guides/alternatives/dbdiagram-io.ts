@@ -37,7 +37,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "2 of 16 complete" },
             { status: "partial", text: "3 of 6 exports reopened" },
-            "In our test drawDB couldn’t open 10 of the 16 DBML files dbdiagram.io opened. Of 6 exports after a rename, 3 wouldn’t reopen in either editor and 1 lost named composite key definitions. In a separate test with 20 designs from our own apps, 5 didn’t open in the edition Get installs, 2 more couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete.",
+            "In DBML from the 16 published designs dbdiagram.io could open, drawDB couldn’t open 10; of the 6 exported after a rename, 3 wouldn’t reopen in either editor and 1 lost named composite key definitions. Across 20 app designs in the edition Get installs, 5 didn’t open, 2 couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete.",
           ],
         },
         {
@@ -45,12 +45,12 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "1 of 20 complete" },
             { status: "unknown", text: "Links untested" },
-            "7 of 20 designs from our own apps didn’t open in ChartDB, and 12 of the 13 that opened lost a setting that starts some text fields empty. None of those 13 had links between tables, so we can’t say whether links survive.",
+            "Across 20 app designs, 7 didn’t open in ChartDB, and 12 of the 13 that opened lost a setting that starts some text fields empty. None of those 13 had links between tables, so links remain untested.",
           ],
         },
       ],
     },
-    body: "**Keep a copy of your original DBML.** Table and column notes survive in drawDB’s DBML export; areas and sticky notes do not. In two drawDB exports an index still referred to a renamed column’s old name.",
+    body: "**Check column defaults and indexes after moving a DBML file.** In a sample DBML file, the drawDB edition installed by Agent-Native dropped an empty-string default on a text column while keeping a nonempty one. In two drawDB exports an index also still referred to a renamed column’s old name. Table and column notes survive in drawDB’s DBML export; areas and sticky notes do not.",
     evidence: {
       label: "How we check file compatibility",
       href: "/oss-benchmarks/methodology/#scoring",
@@ -62,7 +62,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "In dbdiagram.io, you describe tables and columns in a text format called DBML. The diagram shows **which tables depend on each other** as you add links.",
+        "**dbdiagram.io is still the cleanest choice if a small team edits DBML diagrams together or keeps them in VS Code, though grouping tables costs extra.**",
       good: [
         "**You can change the design during a meeting.** Add a table in the text and everyone watching your screen can see where it fits.",
         "**Viewers don’t need a paid seat.** dbdiagram.io lists unlimited viewers on its free plan and says new diagrams start out private.",
@@ -102,18 +102,18 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       link: ["Visit dbdiagram.io", "https://dbdiagram.io/"],
       questions: [
         {
-          q: "Is dbdiagram.io free?",
-          a: "Yes, for up to 10 diagrams that only you edit. Any number of people can view them, and you can import and export SQL. Personal Pro removes the limit of 10.",
+          q: "How far does dbdiagram.io’s free plan go?",
+          a: "**Far enough for small projects, as long as you edit alone.** You get up to 10 diagrams that only you edit, unlimited viewers, and SQL import and export. Personal Pro removes the 10-diagram limit.",
           sources: [["dbdiagram.io’s prices", "https://dbdiagram.io/pricing"]],
         },
         {
-          q: "Is dbdiagram.io free for students?",
-          a: "Yes. Students, teachers and researchers can apply for a free year of Personal Pro, and renew it while they’re still at school or university.",
+          q: "Can students get Personal Pro for free?",
+          a: "**Yes.** Students, teachers and researchers can apply for a free year of Personal Pro, and renew it while they’re still at school or university.",
           sources: [["dbdiagram.io’s prices", "https://dbdiagram.io/pricing"]],
         },
         {
-          q: "Can dbdiagram.io draw a database I already have?",
-          a: "Yes. Import the SQL that creates your tables. Its VS Code extension can also connect to a database.",
+          q: "Can dbdiagram.io start from an existing database?",
+          a: "**Yes, via SQL or VS Code.** Import the SQL that creates your tables, or use its VS Code extension to connect to a database.",
           sources: [
             ["dbdiagram.io’s prices", "https://dbdiagram.io/pricing"],
             [
@@ -148,11 +148,11 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Each card in drawDB is a table. The lines show how the tables connect. **You can type tables out as text.**",
+          "**drawDB is a good free choice for designing new schemas solo with DBML, but bringing an existing dbdiagram.io file across can drop parts of the schema.**",
         good: [
-          "**You can keep your table colors.** drawDB also read the notes on our tables and columns. Check groups and sticky notes separately, since ours didn’t come through.",
+          "**Table colors and notes came through in earlier web-editor examples.** drawDB’s web editor kept table colors and read table and column notes from DBML, though groups and sticky notes didn’t come through.",
           "**Colors, groups and notes are free.** Color a table, gather several into an area or leave yourself a note, all without paying or signing in.",
-          "**You can share a picture without an account.** We hid the link names in the View menu and saved a PNG.",
+          "**You can export a clean picture without an account.** Hide the link names in the View menu and save a PNG straight from the editor.",
         ],
         bad: [
           "**Editing together costs extra.** drawDB lists live editing at $17 per person a month on Team Pro. Online storage and version history start at $14 a month on Solo Pro.",
@@ -175,8 +175,8 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "What should I save before switching editors?",
-            a: "Keep your original DBML and save a drawDB project file too. Table and column notes come through in the exported DBML; areas and sticky notes do not.",
+            q: "What can you lose when moving between drawDB and dbdiagram.io?",
+            a: "**Areas, sticky notes and sometimes column defaults or keys.** Table and column notes come through in drawDB’s DBML export, while areas and sticky notes do not. Keep your original DBML and save a drawDB project file too.",
             sources: [
               [
                 "drawDB’s export code",
@@ -185,8 +185,8 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can drawDB draw a database I already have?",
-            a: "Yes. drawDB imported the two tables from our PostgreSQL file but left out the view. For a running database, drawDB’s instructions say to run a query yourself and paste back the result.",
+            q: "Can drawDB draw an existing database?",
+            a: "**For tables, yes, though views can be left out.** In a PostgreSQL import, drawDB brought in the tables and skipped a view. For a running database, drawDB’s instructions say to run a query yourself and paste back the result.",
             sources: [
               [
                 "drawDB’s prices and questions",
@@ -199,8 +199,8 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "How can I make a big diagram easier to read?",
-            a: "Try a layered layout and hide the link names in the View menu. To focus on just part of a database, you can gather related tables into a subject area and hide the area as a whole.",
+            q: "How well does drawDB handle large diagrams?",
+            a: "**Large table lists can get cluttered, though layout options help.** Try a layered layout and hide the link names in the View menu. To focus on part of a database, gather related tables into a subject area and hide the area as a whole.",
             sources: [
               ["drawDB", "https://www.drawdb.app/"],
               [
@@ -227,7 +227,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Paste SQL, import DBML or run one query in your database, and the tables appear linked.** The editor is free and open source. Editing together live and version history need a paid hosted plan.",
+          "**ChartDB suits developers who start from SQL or a live database and want SQL back without an account, but it’s a weaker match if you edit DBML live.**",
         good: [
           "**Start from SQL you already have.** Its import choices include SQL files that create tables, DBML text, and the result of one query you run in your own database.",
           "**Export SQL without an account or an API key.** For the kind of database you picked, its own code writes the script. Using AI to move a design to a different kind of database asks for your own key.",
@@ -240,13 +240,16 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Is ChartDB free?",
-            a: "The hosted free plan covers one database with up to 10 tables. Pro costs $25 a month for one person and allows up to 100 tables in a hosted database, and Team costs $59 a month for up to 200 tables. You can also run your own copy with Docker for free, without the hosted limits.",
-            sources: [["ChartDB’s prices", "https://chartdb.io/pricing"]],
+            q: "What does ChartDB cost if your database grows?",
+            a: "**Nothing if you self-host it, or $25 to $59 a month hosted.** The hosted free plan covers one database with up to 10 tables; Pro is $25 a month for one person and up to 100 tables, and Team is $59 a month for up to 200 tables. Running your own copy with Docker avoids the hosted limits.",
+            sources: [
+              ["ChartDB’s prices", "https://chartdb.io/pricing"],
+              ["ChartDB", "https://github.com/chartdb/chartdb"],
+            ],
           },
           {
-            q: "Do I need an account or an API key to export SQL?",
-            a: "No. For the same kind of database, ChartDB writes the SQL itself. AI export to a different kind of database asks you to configure your own OpenAI API key or endpoint.",
+            q: "Can you export SQL without an account or an AI key?",
+            a: "**Yes, as long as you stay on the same database type.** ChartDB writes the SQL itself for the database you picked. AI export to a different kind of database asks you to configure your own OpenAI API key or endpoint.",
             sources: [
               ["ChartDB", "https://github.com/chartdb/chartdb"],
               [
@@ -254,11 +257,6 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
                 "https://github.com/chartdb/chartdb/blob/ee95448d154cfdcf65264c45745f440c0480ef84/src/dialogs/export-sql-dialog/export-sql-dialog.tsx",
               ],
             ],
-          },
-          {
-            q: "Can I run ChartDB on my own server?",
-            a: "Yes. You can run the editor on your own computer with Docker.",
-            sources: [["ChartDB", "https://github.com/chartdb/chartdb"]],
           },
         ],
       },

@@ -162,6 +162,46 @@ const siteClips: Record<string, ModClip> = {
       alt: "In VectorCraft, an orange band marks the wide gap between two of six selected trail badges, labelled 48 pixels against a typical 24.",
     },
   },
+  "filmcraft-zoom-clicks": {
+    src: "/store-preview/mods/filmcraft-zoom-clicks.mp4?v=63abed0330",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/filmcraft-zoom-clicks-result.webp?v=63e534c1de",
+      alt: "In FilmCraft, Zoom clicks turns three pasted click positions into Position and Scale keyframes on a sunset clip. Then one undo takes them away again.",
+    },
+  },
+  "cadcraft-group-circles": {
+    src: "/store-preview/mods/cadcraft-group-circles.mp4?v=0cc1bdba14",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/cadcraft-group-circles-result.webp?v=f289c1e9af",
+      alt: "Three circles in a CADCraft drawing. Group circles in the Tools menu counts two of one diameter and one of another, with center coordinates. Then the window closes.",
+    },
+  },
+  "cadcraft-total-paths": {
+    src: "/store-preview/mods/cadcraft-total-paths.mp4?v=c0ee0a77ce",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/cadcraft-total-paths-result.webp?v=5c959d8aaa",
+      alt: "Three circles in a CADCraft drawing. Total paths in the Tools menu adds up their lengths to 24.515 drawing units and shows the total by layer. Then the window closes.",
+    },
+  },
+  "openpencil-stress-test-text": {
+    src: "/store-preview/mods/openpencil-stress-test-text.mp4?v=f79d914db8",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/openpencil-stress-test-text-result.webp?v=c82b5c0b5c",
+      alt: "A board with three trip cards in OpenPencil. Stress test text puts a copy beside it with longer words, so you can compare how they fit. Then the copy is dismissed.",
+    },
+  },
   "squoosh-batch-compression": {
     src: "/store-preview/mods/squoosh-batch-compression.mp4?v=73abc4e07a",
     width: 1280,
@@ -605,6 +645,65 @@ const siteClips: Record<string, ModClip> = {
       poster:
         "/store-preview/mods/materialcraft-trace-impact-result.webp?v=1cf9573467",
       alt: "A sample material graph in MaterialCraft with a 3D cube preview. Trace impact lists the two outputs the selected node affects, then highlights the path to Height.",
+    },
+  },
+  "pireel-correct-all": {
+    src: "/store-preview/mods/pireel-correct-all.mp4?v=ef4363d5eb",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster: "/store-preview/mods/pireel-correct-all-result.webp?v=6f00905960",
+      alt: "Made-up captions in Pireel with the typo “teh” in two places. Find and replace corrects both at once, then Undo brings the typos back.",
+    },
+  },
+  "excalidraw-insert-equation": {
+    src: "/store-preview/mods/excalidraw-insert-equation.mp4?v=1dbf393d8b",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/excalidraw-insert-equation-result.webp?v=abbe7ccc8b",
+      alt: "A standard deviation board in Excalidraw. The Equation box turns pasted LaTeX into a typeset formula on the board, then Undo removes it.",
+    },
+  },
+  "plannotator-check-overlaps": {
+    src: "/store-preview/mods/plannotator-check-overlaps.mp4?v=9ed0ca598f",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/plannotator-check-overlaps-result.webp?v=e602a754bc",
+      alt: "A made-up Harbor app plan in Plannotator. One edit and one comment touch the same words, and Check overlaps marks both cards. Then both are deleted.",
+    },
+  },
+  "plannotator-check-anchors": {
+    src: "/store-preview/mods/plannotator-check-anchors.mp4?v=95aa30307d",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/plannotator-check-anchors-result.webp?v=96ed32bed5",
+      alt: "A made-up Harbor app plan in Plannotator. Check anchors selects three links that go nowhere, one after another: #budgets, crew.md and notes/old.md.",
+    },
+  },
+  "memos-split-headings": {
+    src: "/store-preview/mods/memos-split-headings.mp4?v=22d5b87557",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/memos-split-headings-result.webp?v=f936973390",
+      alt: "A Morning run note in Memos. Split headings opens a preview of three new memos, then Cancel closes it. No memo is created in this clip.",
+    },
+  },
+  "memos-carry-unfinished": {
+    src: "/store-preview/mods/memos-carry-unfinished.mp4?v=04b6d2cee3",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/memos-carry-unfinished-result.webp?v=b765646383",
+      alt: "A Harbor week note in Memos. Carry unfinished creates a new memo with its three open tasks, then the new memo is deleted.",
     },
   },
 };

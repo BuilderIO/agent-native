@@ -11,7 +11,7 @@ import {
   type TablerIcon,
 } from "@tabler/icons-react";
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, type MetaFunction } from "react-router";
 
 import {
   releasesPage,
@@ -43,17 +43,23 @@ import {
   GridInner,
   PageSection,
 } from "../components/website-redesign/page-grid";
+import enUS from "../i18n/en-US";
+import type { loader as rootLoader } from "../root";
 import { withDefaultSocialImage } from "../seo";
 
-export const meta = () =>
-  withDefaultSocialImage([
-    { title: "Download - Agent-Native" },
-    {
-      name: "description",
-      content:
-        "Download Agent-Native for Mac. Try open source agentic apps for meetings, design, presentations, analytics, email, and more.",
-    },
+export const meta: MetaFunction<undefined, { root: typeof rootLoader }> = ({
+  matches,
+}) => {
+  const messages = matches.at(0)?.loaderData.messages as
+    | Pick<typeof enUS, "downloadPage">
+    | null
+    | undefined;
+  const copy = messages?.downloadPage ?? enUS.downloadPage;
+  return withDefaultSocialImage([
+    { title: copy.metaTitle },
+    { name: "description", content: copy.metaDescription },
   ]);
+};
 
 const OPEN_DESKTOP_URL = "agentnative://open";
 const CREATE_COMMAND = `npx @agent-native/core@latest create my-platform

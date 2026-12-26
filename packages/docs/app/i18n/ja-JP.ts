@@ -169,7 +169,7 @@ const jaJP = {
       intro:
         "Mod はアプリに機能を加えたり、見た目を変えたりします。下から選んで入手するか、変えたいことを AI エージェントに伝えてください。",
       all: "すべて",
-      title: "Mod でアプリの見た目や動作を変えられます",
+      title: "Mod でオープンソースアプリをカスタマイズ",
       body: "ほかの人が作った Mod を追加することも、変えたい点を説明してエージェントに作ってもらうこともできます。Mod はいつでも削除でき、自分の Mod を共有してほかの人に使ってもらうこともできます。Mod は、「アプリと Mod」にある無料のオープンソースアプリの多くで使えます。",
       developers:
         "開発者向けに言えば、アプリのソースコードの変更を扱うパッケージマネージャーのようなものです。",
@@ -1256,6 +1256,7 @@ const jaJP = {
     tagline:
       "自分仕様にできる、無料のオープンソースアプリ。AI エージェントに変更を頼むか、コミュニティの Mod を入れるだけ。お使いの Claude または ChatGPT のプランで使えます。",
     demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
+    appsPageTitle: "カスタマイズできる無料のオープンソースアプリ",
     browseAll: "すべてのアプリを見る",
     mods: "無料のモッド",
     framework:
@@ -1384,6 +1385,8 @@ const jaJP = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "AI エージェント活用ガイド",
+    articlesPage: "{{page}} ページ目",
     recipeWhen: "いつ",
     howOften: "頻度",
     filterRole: "役割",
@@ -1486,9 +1489,9 @@ const jaJP = {
     love: "ユーザーが評価する点",
     miss: "ユーザーが物足りなく感じる点",
     countedOne:
-      "1人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+      "レポートは現在1件です。評価には{{reportsNeeded}}件のレポートが必要です。",
     countedMany:
-      "{{count}}人のレポートを確認しました。評価には{{reportsNeeded}}件のレポートが必要です。",
+      "実体験のレポートは現在{{count}}件です。評価には{{reportsNeeded}}件のレポートが必要です。",
     reportsCount: "{{total}} 件のレポート",
     reportsCountOne: "{{total}} 件のレポート",
     noReports: "このサンプルで集計したレポートはありません。",
@@ -1508,6 +1511,7 @@ const jaJP = {
     label: "テーマ: {{theme}}",
   },
   docs: {
+    app: "アプリ",
     navigateAria: "ドキュメントを移動",
     pages: "ページ",
     onThisPage: "このページ",
@@ -3661,6 +3665,9 @@ const jaJP = {
     },
   },
   downloadPage: {
+    metaTitle: "Agent-Native デスクトップ版をダウンロード",
+    metaDescription:
+      "オープンソースアプリをインストールし、Mod でカスタマイズできます。Mac、Windows、Linux 向けのデスクトップ版の配信状況をご確認ください。",
     getApp: "{{app}} を入手",
     alreadyInstalled: "Agent-Native はインストール済みですか？",
     makeMod: "自分だけの Mod を作る",
@@ -4390,7 +4397,7 @@ const jaJP = {
   },
   speed: {
     separateTests:
-      "{{shared}}を2回テストしました。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
+      "{{shared}}は2つの比較に含まれています。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
   },
   grades: {
     app: "アプリ",
@@ -4438,14 +4445,14 @@ const jaJP = {
     matrix: "機能",
     fileCompatibility: "互換性",
     performance: "パフォーマンス",
-    workflows: "ワークフロー",
+    workflows: "使い心地は？",
     prices: "料金",
     reports: "ユーザーからの評価",
     development: "開発",
     customization: "カスタマイズ",
     editorMods: "Mod",
     mods: "Mod",
-    recommendation: "乗り換えるか？",
+    recommendation: "乗り換えるべき？",
     questions: "よくある質問",
     scoring: "評価方法",
   },
@@ -4463,11 +4470,11 @@ const jaJP = {
     unverified: "未検証",
     withMod: "Mod 付き",
     showSummary: "概要を表示",
-    seeFullReport: "全レポートを表示",
+    seeFullReport: "すべての機能を表示",
     permalink: "この機能へのリンク",
     scroll: "すべてのアプリを表示するには表を横にスワイプしてください。",
-    method: "機能の検証方法",
-    diagramTests: "図表ライブラリのテスト",
+    method: "機能の対応状況の確認方法",
+    diagramTests: "図表ライブラリの結果",
     handsOn: "実機確認済み",
     source: "出典",
     mod: "Mod",

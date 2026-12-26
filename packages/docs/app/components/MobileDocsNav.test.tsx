@@ -50,16 +50,16 @@ function pagesButton() {
   return screen.getByRole("button", { name: "Pages" });
 }
 
-// oracle-change: Every section uses the same three links and one Pages menu.
+// oracle-change: App names the single desktop client in the docs navigation.
 describe("MobileDocsNav", () => {
   it.each([
-    ["/docs/mods/", "Apps"],
+    ["/docs/mods/", "App"],
     ["/docs/mod-cli-reference/", "Skills"],
     ["/docs/docker/", "Framework"],
   ])("shows the same controls at %s with %s selected", (pathname, title) => {
     renderMobileNav(pathname);
     expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(
-      ["Apps", "Skills", "Framework"],
+      ["App", "Skills", "Framework"],
     );
     expect(screen.getByRole("link", { current: true }).textContent).toBe(title);
     expect(screen.getAllByRole("button")).toEqual([pagesButton()]);

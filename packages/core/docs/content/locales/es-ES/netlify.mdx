@@ -1,17 +1,13 @@
 ---
-title: "Netlify"
-description: "Implementa una aplicación independiente de Agent-Native en Netlify con la Netlify CLI y configura keep-warm para bases de datos con escalado a cero."
+title: "Despliega una app de chat con IA en Netlify"
+description: "Conecta una base de datos de producción y usa la CLI de Netlify para publicar la app en una dirección HTTPS."
 ---
 
-# Netlify
+# Despliega una app de chat con IA en Netlify {#netlify}
 
-Netlify aloja tu aplicación por ti, así que no hay ningún servidor que configurar ni mantener en ejecución.
-La compilación convierte la aplicación en archivos estáticos que Netlify sirve directamente y en funciones que
-Netlify ejecuta bajo demanda. Además, Netlify le da a la aplicación una dirección pública con HTTPS.
+La [plantilla Chat de Agent-Native](/docs/template-chat) incluye inicio de sesión, historial de conversaciones y una acción de ejemplo que puede ejecutar tu agente de IA.
 
-Esta guía explica cómo implementar una aplicación independiente desde cero. Vas a
-crear la aplicación, darle una base de datos de producción y dos secretos, crear un
-sitio de Netlify para ella, preparar la base de datos y, después, compilarla e implementarla.
+Conecta una base de datos de producción y usa la CLI de Netlify para publicar la app en una dirección HTTPS. Netlify sirve los archivos estáticos y ejecuta el código del servidor como funciones.
 
 <Callout tone="info">
 

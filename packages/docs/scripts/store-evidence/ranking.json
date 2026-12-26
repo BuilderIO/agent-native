@@ -50,6 +50,7 @@
     "claude-code",
     "google-chrome",
     "arc",
+    "audition",
     "warp",
     "datagrip",
     "tableplus",
@@ -57,6 +58,7 @@
     "capcut",
     "pitch",
     "illustrator",
-    "word"
+    "word",
+    "autocad"
   ]
 }

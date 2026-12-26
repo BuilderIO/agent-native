@@ -3,6 +3,8 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const amplitude: GuideData = {
   slug: "amplitude",
+  gridIntro:
+    "Umami’s features come from its documentation and have no test grade.",
   grid: {
     apps: ["Amplitude", "PostHog", "Umami"],
     rows: [
