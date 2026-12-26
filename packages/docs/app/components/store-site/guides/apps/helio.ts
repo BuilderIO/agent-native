@@ -27,7 +27,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Helio is a free app for writing melodies and chords, with every part on one grid. **It’s a good choice if you work out the tune first**, or want help staying in a scale you don’t know.\n\nIt’s more a composer’s notebook than a studio. You’ll need another app to record vocals or guitar and mix the song.",
+      "Helio is a free app for writing melodies and chords, with every part on one grid. It does much less than Ableton Live. **Would that help you finish the tune, or leave you stuck halfway through the song?**",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",
@@ -86,7 +86,7 @@ export const helio: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. It’s free, so it costs nothing to use it beside Ableton Live.\n\n**Stay with Ableton Live for audio recording, live performance or mixing.** If you want beats and built-in sounds without paying, openDAW is the better free choice.",
+    "**Choose Helio if you think in melodies and chords and want somewhere quiet to work them out**, if you use Linux, or if you’re curious about scales you’ve never played in. You’ll need another app to record vocals or guitar and mix the song.\n\nIt’s free, so it costs nothing to use it beside Ableton Live.\n\n**Stay with Ableton Live for audio recording, live performance or mixing.** If you want beats and built-in sounds without paying, openDAW is the better free choice.",
   method: [
     [
       "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",

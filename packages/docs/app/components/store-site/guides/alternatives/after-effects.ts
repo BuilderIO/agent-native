@@ -10,7 +10,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
-  lead: "**After Effects is still the app to keep if clients send you project files or your look depends on plug-ins.** For titles and graphics you make for yourself, EffectCraft offers a familiar timeline for free, and HyperFrames builds videos from web pages that an AI agent can write.",
+  lead: "After Effects keeps charging you between jobs. EffectCraft and HyperFrames are free and work in completely different ways, so **how much of your old work, and what you already know, could you take with you?**",
   overview:
     "EffectCraft works like After Effects on a timeline, with layers, keyframes and a speed graph. HyperFrames turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
   original: {
