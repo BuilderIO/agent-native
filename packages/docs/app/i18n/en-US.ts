@@ -4414,6 +4414,8 @@ const enUS = {
     reference: "Reference app",
     referenceNote:
       "Reference app (—). This app defines the file format. Its Compatibility score of 100 counts toward Overall, but it isn’t a test result and doesn’t count toward the percentage tested.",
+    recheckAutoCAD:
+      "Speed doesn’t count toward Overall for AutoCAD and CADCraft right now, because we’re checking that test again. That’s the only reason AutoCAD’s grade went up and CADCraft’s went down.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",

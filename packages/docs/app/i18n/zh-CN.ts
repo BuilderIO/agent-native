@@ -4183,7 +4183,9 @@ const zhCN = {
     lightroomClassicGrade:
       "darktable 的评分是 C，Lightroom Classic 和 RawTherapee 的评分都是 D。调亮照片时 darktable 最快，导出照片时 Lightroom Classic 最快。显示新文件夹时，Lightroom Classic 用时比另外两款长得多；调亮和导出照片时，RawTherapee 用时长得多。",
     designAppsTimed:
-      "FigCraft 和 OpenPencil 的速度评分只比较这两款应用，测试用的是一个有 9,704 个图层的大型设计文件。如果文件较小，两者的差距可能会小得多。FigCraft 在浏览器中运行，使用的是我们自己 Mac 上的副本，因此它的用时不包括加载网页应用的时间。Figma 和 Agent-Native Design 没有参加这项测试。",
+      "FigCraft 和 OpenPencil 的速度评分只比较这两款应用，测试用的是一个有 9,704 个图层的大型设计文件。如果文件较小，两者的差距可能会小得多。FigCraft 在浏览器中运行，使用的是一台租用的 Mac 上的副本，因此它的用时不包括加载网页应用的时间。Figma 和 Agent-Native Design 没有参加这项测试。",
+    databaseAppsTimed:
+      "drawDB 和 ChartDB 的速度评分只比较这两款应用，测试用的是一个虚构的、有 2,000 张表的数据库。两者都在浏览器中运行，使用的是一台租用的 Mac 上的副本。dbdiagram.io 没有参加这项测试。",
   },
   grades: {
     app: "应用",
@@ -4202,6 +4204,8 @@ const zhCN = {
     reference: "基准应用",
     referenceNote:
       "基准应用（—）：文件格式由这款应用定义。它在“兼容性”一项的 100 分会计入“总体”，但这不是测试结果，也不计入已测试的百分比。",
+    recheckAutoCAD:
+      "目前，“性能”不计入 AutoCAD和CADCraft 的“总体”评分，因为我们正在重新核对这项测试。这就是 AutoCAD 的等级上升、而 CADCraft 的等级下降的唯一原因。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",

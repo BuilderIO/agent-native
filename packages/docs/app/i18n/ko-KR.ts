@@ -4369,7 +4369,9 @@ const koKR = {
     lightroomClassicGrade:
       "darktable은 C, Lightroom Classic과 RawTherapee는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이 다른 두 앱보다 훨씬 오래 걸렸고, 사진을 밝게 하고 내보내는 데는 RawTherapee가 훨씬 오래 걸렸습니다.",
     designAppsTimed:
-      "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 저희 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
+      "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 임대한 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
+    databaseAppsTimed:
+      "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 임대한 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
   },
   grades: {
     app: "앱",
@@ -4388,6 +4390,8 @@ const koKR = {
     reference: "기준 앱",
     referenceNote:
       "기준 앱(—): 이 앱이 파일 형식을 정합니다. 호환성 점수 100점은 종합에 반영되지만, 테스트 결과가 아니므로 테스트한 비율에는 포함되지 않습니다.",
+    recheckAutoCAD:
+      "해당 테스트를 다시 확인하고 있어 현재 AutoCAD 및 CADCraft에서는 성능이 종합에 반영되지 않습니다. AutoCAD의 등급이 올라가고 CADCraft의 등급이 내려간 이유는 그것뿐입니다.",
     borderline: "경계선상",
     borderlineNote:
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",
