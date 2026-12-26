@@ -130,9 +130,8 @@ export const loomAlternatives: AlternativesGuide = {
           alt: "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it",
         },
         {
-          src: "/store-preview/guides/loom-alternatives/clips-copy-chapters.webp",
-          alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
-          caption: "Shown with our Copy chapters mod.",
+          src: "/store-preview/guides/clips/clips-cut.webp",
+          alt: "The Agent-Native Clips editor with the first and last parts of a recording grayed out on the timeline",
         },
       ],
       review: {

@@ -24,11 +24,10 @@ export const clips: AppGuide = {
     ],
   },
   window: {
-    src: "/store-preview/mods/clips-copy-chapters.webp",
-    width: 1184,
-    height: 740,
-    alt: "The Copy chapters mod in Agent-Native Clips showing a list of chapter times and names",
-    caption: "Shown with our Copy chapters mod.",
+    src: "/store-preview/guides/loom-alternatives/clips-recording.png",
+    width: 2880,
+    height: 1800,
+    alt: "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it",
   },
   slides: [],
   headline: "Does Agent-Native Clips feel like Loom?",
@@ -38,7 +37,7 @@ export const clips: AppGuide = {
   snag: "We found no dedicated Clips phone app for screen recording; its release notes only describe recording camera video in the Agent-Native mobile app.",
   comparison: "Features",
   tradeoff:
-    "Loom stores your videos for you. **Clips lets you trim recordings and add passwords for free.** Its free Chrome extension can include browser logs in bug reports. Loom charges for those features. Loom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
+    "Loom stores your videos for you. **Clips lets you trim recordings and add passwords for free.**\n\nIts free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
   compatibility: {
     heading: "Can I move my Loom videos to Agent-Native Clips?",
     table: {
@@ -84,13 +83,14 @@ export const clips: AppGuide = {
     "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We didn’t check Loom’s price list ourselves. For Agent-Native Clips we used its public documentation and code. We haven’t used a Loom account. We make Agent-Native Clips.",
   method: [
     [
-      "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization.",
+      "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026.",
     ],
+    ["We haven’t graded Loom on Customization."],
     [
-      "We opened the 10 published MP4s in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links.",
+      "We opened the 10 published MP4s in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file.",
     ],
+    ["We didn’t test audio, uploads or Loom links."],
   ],
-  credits: [{ text: "One picture is shown with our Copy chapters mod." }],
   original: "loom",
   notes: {
     length:
@@ -111,8 +111,16 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back. Loom charges for trimming. **A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that. The editor is still a preview that you have to switch on.",
+            "**Yes, and trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back. Loom charges for trimming.",
           ],
+        },
+        {
+          text: [
+            "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that.",
+          ],
+        },
+        {
+          text: ["The editor is still a preview that you have to switch on."],
         },
         {
           images: [
@@ -134,8 +142,16 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can draw a blurred box over it, but that alone isn’t enough.** Until you burn the box in, the video still shows everything, and Clips warns you about that. Burning it in makes a new video and deletes the original for good, so check that the box covers every address first. Watch the finished video before you share it. If you can, hide private details before you record.",
+            "**You can draw a blurred box over it, but that alone isn’t enough.** Until you burn the box in, the video still shows everything, and Clips warns you about that.",
           ],
+        },
+        {
+          text: [
+            "Burning it in makes a new video and deletes the original for good, so check that the box covers every address first. Watch the finished video before you share it.",
+          ],
+        },
+        {
+          text: ["If you can, hide private details before you record."],
         },
         {
           images: [
@@ -157,7 +173,12 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "**Anyone with the link, unless you or an admin change the setting.** Open Share before you send it. There you can invite people by email, limit the video to your team or add a password for free.",
+            "**Anyone with the link, unless you or an admin change the setting.** Open Share before you send it.",
+          ],
+        },
+        {
+          text: [
+            "There you can invite people by email, limit the video to your team or add a password for free.",
           ],
         },
         {
@@ -180,7 +201,12 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. **Each comment keeps its place in the recording**, so nobody has to describe which moment they mean. Markers on the timeline show where the comments are, and you can mark each one as resolved. We haven’t tried adding comments ourselves.",
+            "**Yes. Each comment keeps its place in the recording**, so nobody has to describe which moment they mean.",
+          ],
+        },
+        {
+          text: [
+            "Markers on the timeline show where the comments are, and you can mark each one as resolved. We haven’t tried adding comments ourselves.",
           ],
         },
         {
@@ -192,23 +218,6 @@ export const clips: AppGuide = {
               width: 2880,
               height: 1800,
             },
-          ],
-        },
-        {
-          text: [
-            "The chapters are listed below the video. If you write up a recording somewhere else, the Copy chapters mod puts their times and names on your clipboard. AI titles, summaries and chapters can use credits.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
-      id: "repeat",
-      heading: "Can you replay one part until you’ve got it?",
-      blocks: [
-        {
-          text: [
-            "Yes, with the Loop selection mod. Highlight a line of the transcript and **that part of the video repeats until you stop it.** It’s handy when you’re following steps or writing down exactly what someone said.",
           ],
         },
       ],
