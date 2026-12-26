@@ -35,7 +35,7 @@ export const cadcraft: AppGuide = {
     height: 900,
     alt: "Our sample plate in CADCraft with the left circle selected and Properties showing a radius of 49 and a diameter of 98",
   },
-  slides: [clipSlide(cadcraftPlan)],
+  slides: [clipSlide(cadcraftPlan), clipSlide(cadcraftMenu)],
   headline: "Which DXF version should I ask for?",
   body: "**Agree on a DXF version with the shop before you draw.** CADCraft lists DXF 2000 through 2018 as save options. If the shop needs R12, you’ll need another way to supply it.",
   result:
@@ -100,16 +100,16 @@ export const cadcraft: AppGuide = {
     {
       kind: "story",
       id: "check-a-hole",
-      heading: "How big is the hole in this drawing?",
+      heading: "Can I check dimensions before sending a drawing to the shop?",
       blocks: [
         {
           text: [
-            "**Select the circle and read Diameter in Properties.** In CADCraft’s web edition (0.21.0), the left opening on our two-vent plate measures 98 drawing units across.",
+            "**Yes. CADCraft shows the size of a hole even if the drawing has no dimension label for it.** In the web edition (0.21.0), we could read the diameter of the left opening on this plate directly from its properties.",
           ],
         },
         {
           text: [
-            "The radius is 49. If you give the shop that number as the diameter, the hole will be half as wide as you intended. Check the drawing units before quoting a size in millimeters.",
+            "The hole is 98 drawing units across. Before ordering a part with a 98 mm hole, check that the drawing uses millimeters.",
           ],
         },
         {
@@ -152,24 +152,6 @@ export const cadcraft: AppGuide = {
           ],
         },
       ],
-    },
-    {
-      kind: "story",
-      id: "save-a-drawing",
-      heading: "Will my drawing survive if I close the tab?",
-      blocks: [
-        {
-          text: [
-            "**Save a DXF before you close the tab.** CADCraft’s web edition has no autosave. Check that DXF is selected under File > Default Save Format, then choose File > Save As.",
-          ],
-        },
-        {
-          text: [
-            "The clip opens the File menu and highlights Save As, then closes the menu without saving. Make sure the file is on your computer before closing the drawing.",
-          ],
-        },
-      ],
-      clip: cadcraftMenu,
     },
   ],
   studies: {},
@@ -214,7 +196,7 @@ export const cadcraft: AppGuide = {
   questions: [
     [
       "Does CADCraft save my work automatically?",
-      "**Only the desktop app lists automatic DXF saves.** In the browser, save a copy as you work.",
+      "**The web edition has no autosave.** Save a DXF as you work and check that the file is on your computer before closing the tab. Only the desktop app lists automatic DXF saves.",
       "CADCraft's known gaps",
       "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/gaps.md",
     ],
