@@ -320,13 +320,13 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           app: "Inkscape",
           cells: [
-            { status: "unknown", text: "Listed for opening, not tried" },
+            { status: "partial", text: "11 of 12 .ai files opened" },
             { status: "missing", text: "No .ai in Save As list" },
             {
               status: "partial",
               text: "SVG reopened edited; Illustrator return not tested",
             },
-            "Keep the .ai original beside any copy you move. Exchange SVG or PDF.",
+            "All 11 files with a PDF copy inside opened. An older PostScript file didn’t. Keep the original and exchange SVG or PDF.",
           ],
         },
       ],

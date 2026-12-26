@@ -1272,9 +1272,9 @@ const ptBR = {
     modsShelf: "Mods grátis",
     title: "Apps que se adaptam a cada pessoa.",
     tagline:
-      "Apps gratuitos de código aberto que você pode deixar com a sua cara. Diga ao seu agente de IA o que mudar ou instale mods da comunidade. Funciona com seu plano do Claude ou do ChatGPT.",
+      "Apps gratuitos, incluindo apps de código aberto que você pode deixar com a sua cara. Diga ao seu agente de IA o que mudar ou instale mods da comunidade. Funciona com seu plano do Claude ou do ChatGPT.",
     demo: "Instale dois mods no FigCraft e peça ao Claude uma ferramenta para editar só o texto.",
-    appsPageTitle: "Apps gratuitos de código aberto que você pode personalizar",
+    appsPageTitle: "Apps gratuitos, a maioria de código aberto",
     browseAll: "Ver todos os aplicativos",
     mods: "Mods gratuitos",
     framework:
@@ -1283,7 +1283,7 @@ const ptBR = {
     apps: "Aplicativos",
     reviews: "Avaliações",
     intro:
-      "Explore apps gratuitos de código aberto em que você pode personalizar qualquer parte.",
+      "Explore apps gratuitos, a maioria de código aberto, e veja quais você pode mudar com mods.",
     search: "Buscar aplicativos",
     results: "Resultados",
     more: "Mais aplicativos",
@@ -1357,7 +1357,8 @@ const ptBR = {
       solidcraft:
         "Projete peças para impressão 3D a partir de esboços com medidas.",
       notecraft: "Escreva e desenhe notas. Suas páginas ficam no app.",
-      mailcraft: "Explore exemplos de e-mails, calendários e contatos offline.",
+      mailcraft:
+        "Experimente com e-mails de exemplo ou importe arquivos .eml e .mbox salvos.",
       artcraft: "Crie imagens e vídeos com IA.",
       anicraft: "Anime vetores 2D.",
       fontcraft: "Compare e organize fontes.",
@@ -1379,7 +1380,7 @@ const ptBR = {
         "Transforme texto DOT em diagramas que se atualizam enquanto você digita.",
       memos: "Faça anotações e encontre-as por tag.",
       "open-webui":
-        "Converse com os modelos de IA que você conectar, em um espaço privado.",
+        "Converse com modelos de IA no seu computador ou de um provedor que você conectar.",
       zen: "Um navegador baseado no Firefox com espaços de trabalho e visualizações divididas.",
       syncthing:
         "Mantenha suas pastas sincronizadas com seus outros dispositivos, de forma privada.",

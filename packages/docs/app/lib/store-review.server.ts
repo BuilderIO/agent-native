@@ -126,9 +126,11 @@ export function reviewReport(review: AppGuide) {
   // A grade comes from the whole group, so its review shows every task that counts.
   // Without one, a task that’s quick in both of these apps stays out.
   const speedGrade = score.performance ?? originalScores.performance;
-  // The page needs both texts to show the times behind this app’s grade.
+  // The page needs both texts to show the times behind this app’s grade. A grade
+  // from another guide’s test links to the times there instead.
   if (
     score.performance !== null &&
+    !score.performanceHref &&
     !(review.performance?.trim() && reviewOriginal(review).performance)
   )
     throw new Error("Missing performance text: " + review.id);

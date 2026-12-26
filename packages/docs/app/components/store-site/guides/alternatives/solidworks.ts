@@ -195,7 +195,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           "**Assemblies, threads and drawings are all included.** It handled exploded pin views, modeled threads and drawing sheets, though our drawing still needed hole callouts and pocket depth.",
         ],
         bad: [
-          "**Our SOLIDWORKS parts didn’t open in FreeCAD.** FreeCAD on Linux rejected all 10 published SLDPRT parts we tried, so ask for a STEP export while you still have SOLIDWORKS.",
+          "**Ask for a STEP export while you still have SOLIDWORKS.** In our rerun on Linux, FreeCAD 26.3.0 and SolidCraft 0.73.0 each opened 0 of 10 verified SLDPRT parts. Both opened the STEP file we used as a control. We tested opening only, with the built-in importers and no plugins.",
           "**Edits and add-ons can still break.** On Linux, resizing a motor mount dropped a rounded-edge reference, another file failed during migration, and the free SheetMetal add-on needed manual installation.",
           "**Random crashes and UX friction remain.** One user reports random crashes in version 1.0, and another prefers SOLIDWORKS’s polish and feel.",
         ],

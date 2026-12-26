@@ -528,11 +528,23 @@ it("grades the three timed apps on CapCut and explains the Opening message", () 
 });
 
 it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
+  const guide = alternatives.find((page) => page.slug === "capcut");
+  assert(guide);
+  const { rows, fieldwork } = guideScores(guide);
+  const limit = fieldwork?.trial?.scope;
+  assert(limit);
   for (const id of ["kdenlive", "shotcut"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
     const { score } = reviewReport(review);
-    expect([id, score.performance]).toEqual([id, null]);
+    // oracle-change: These reviews share the measured CapCut scores and identify the original test.
+    const source = rows.find((row) => row.app === review.name);
+    assert(source && source.performance !== null);
+    expect(score.performance).toBe(source.performance);
+    expect(score.performanceNote).toContain(
+      `${review.name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
+    );
+    expect(score.performanceNote).toContain(limit);
     const app = { id, name: review.name, icon: id + ".png" };
     const { container } = render(
       <MemoryRouter>
@@ -546,9 +558,10 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
     const link = container.querySelector(
       'a[href="/apps/alternatives/capcut/#performance"]',
     );
-    expect(link?.closest("p")?.textContent).toContain(
-      `We graded ${review.name}’s speed in our CapCut comparison.`,
+    expect(link?.getAttribute("aria-label")).toContain(
+      `${review.name} · Performance`,
     );
+    expect(link?.textContent).toContain(source.performance.toFixed(1));
   }
 });
 
@@ -789,10 +802,17 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
     [2728.1, 1635.7],
     [1191.1, 1501.9],
   ]);
-  // Compositor’s own review and rank come from the Photoshop comparison.
+  // oracle-change: The Photoshop review links to the measured Pixelmator version.
   const review = reviews.find(({ id }) => id === "compositor");
   assert(review);
-  expect(reviewReport(review).score.performance).toBeNull();
+  const { score } = reviewReport(review);
+  expect(score.performance).toBe(speed("Compositor"));
+  expect(score.performanceHref).toBe(
+    "/apps/alternatives/pixelmator/#performance",
+  );
+  expect(score.performanceNote).toContain(
+    "Compositor 1.9.5 got its speed letter in our test with Pixelmator Pro.",
+  );
 });
 
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {

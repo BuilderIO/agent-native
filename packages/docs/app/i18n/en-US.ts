@@ -201,9 +201,9 @@ const enUS = {
         alt: "Everyday Card filtered to three pairs of matching payments for a cinema, a fuel station and a grocer.",
       },
       "mailcraft-split-inbox": {
-        task: "Read personal mail first, newsletters later",
+        task: "Try separate tabs in MailCraft’s sample inbox",
         workflow:
-          "Open the By Date menu above your messages and choose Split inbox. Switch between Direct and Lists at the top of your inbox. Read personal messages first, then catch up on newsletters and automated notices. Press Esc to see everything together again. Your messages stay where they are.",
+          "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages. Press Esc to see all the sample messages together again without moving them.",
         alt: "A sample MailCraft inbox on the Direct tab, with messages from colleagues and no newsletters.",
         detailAlt:
           "The same inbox on the Lists tab, with newsletters and automated notices.",
@@ -901,7 +901,7 @@ const enUS = {
       "notecraft-find-broken-links":
         "Find links to missing pages in the part of your notebook you’re searching.",
       "mailcraft-split-inbox":
-        "Separate mailing lists and automated notices from direct conversations inside your Inbox.",
+        "Try Direct and Lists tabs in MailCraft’s sample inbox. You can import saved .eml and .mbox files, but you can’t connect a live inbox here.",
       "mailcraft-check-audience":
         "Highlight recipients added since the previous reply alongside external and lookalike checks on Reply All.",
       "figcraft-explode-layers":
@@ -1260,9 +1260,9 @@ const enUS = {
     modsShelf: "Free mods",
     title: "Apps that adapt to every person.",
     tagline:
-      "Free, open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
+      "Free apps, including open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
-    appsPageTitle: "Free Open-Source Apps You Can Customize",
+    appsPageTitle: "Free Apps, Most of Them Open Source",
     browseAll: "Browse all apps",
     mods: "Free mods",
     framework:
@@ -1270,7 +1270,8 @@ const enUS = {
     download: "Download for macOS",
     apps: "Apps",
     reviews: "Reviews",
-    intro: "Explore free, open-source apps you can customize any part of.",
+    intro:
+      "Browse free apps, most of them open source, and see which ones you can change with mods.",
     search: "Search apps",
     results: "Results",
     more: "More apps",
@@ -1340,7 +1341,7 @@ const enUS = {
       materialcraft: "Build repeating textures for 3D models with blocks.",
       solidcraft: "Design parts for 3D printing from measured sketches.",
       notecraft: "Take notes and sketch. Your pages stay inside the app.",
-      mailcraft: "Explore a sample inbox, calendars and contacts offline.",
+      mailcraft: "Try sample mail, or import saved .eml and .mbox files.",
       artcraft: "Create images and video with AI.",
       anicraft: "Animate 2D vector artwork.",
       fontcraft: "Browse, compare and organize fonts.",
@@ -1358,7 +1359,8 @@ const enUS = {
       jspaint: "Sketch and draw pixel art with classic Paint tools.",
       graphviz: "Turn DOT text into diagrams that update as you type.",
       memos: "Jot down notes and find them by tag.",
-      "open-webui": "Chat with AI models you connect, in a private workspace.",
+      "open-webui":
+        "Chat with AI models on your own computer or from a provider you connect.",
       zen: "A Firefox-based browser with workspaces and split views.",
       syncthing: "Keep folders in step with your other devices, privately.",
       openslide: "Build and present a widescreen slide deck.",

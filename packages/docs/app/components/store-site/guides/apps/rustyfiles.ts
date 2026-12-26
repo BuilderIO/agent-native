@@ -1,3 +1,4 @@
+import { clipSlide, rustyfilesRename } from "../clips";
 import { finderNotes, finderPerformance } from "../finder-performance";
 import type { AppGuide } from "../types";
 
@@ -20,6 +21,7 @@ export const rustyfiles: AppGuide = {
     alt: "RustyFiles, a folder of photographs beside the whole project",
   },
   slides: [
+    clipSlide(rustyfilesRename),
     {
       src: "/store-preview/guides/finder/rustyfiles-dual.webp",
       alt: "RustyFiles, a folder of photographs beside the whole project",

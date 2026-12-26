@@ -47,8 +47,8 @@ features:
       body: Clips saves console messages, errors and requests from up to five tabs, with each request's status, timing and whether it failed.
     - title: The 30 seconds before
       body: Clips reaches back up to 30 seconds before you pressed record, so an error from while the page loaded can still make the report.
-    - title: Secrets stay out
-      body: Clips never saves request bodies, headers, cookies or what you type, and blanks out values that look like tokens or passwords.
+    - title: Secrets stay out of the logs
+      body: The console and network logs leave out request bodies, headers, cookies and what you type, and blank out values that look like tokens or passwords. The video still shows whatever is on screen.
     - title: Jump straight to the error
       body: In the clip's Debug tab, click the time beside an error or failed request and the video jumps to that moment.
     - title: Search every bug report
@@ -87,10 +87,10 @@ other_uses:
   cards:
     - title: Get meeting notes without a bot in the call
       url: https://www.agent-native.com/use-cases/ai-meeting-notes/
-      body: Get a summary, notes and action items from every meeting, with no bot in the call.
+      body: Get a summary, notes and action items from your meetings, with no bot in the call. Other people's voices are captured on Mac only.
     - title: Dictate your prompts instead of typing them
       url: https://www.agent-native.com/use-cases/ai-dictation/
-      body: Talk instead of typing, and clean text lands in whatever app you are using.
+      body: On a Mac, talk instead of typing, and clean text lands in whatever app you are using.
 faqs:
   heading: Questions? We have answers
   items:
@@ -99,7 +99,7 @@ faqs:
     - q: What does Clips capture from my browser?
       a: The Clips Chrome extension captures [console messages, JavaScript errors and network requests](https://www.agent-native.com/docs/template-clips-features/#chrome-extension-browser-logs) from up to five tabs, reaching back up to 30 seconds before you pressed record. Each request keeps its address, status, timing and whether it failed. Editors see it all in the clip's Debug tab, and agents get it through the link.
     - q: Does Clips record passwords or private data?
-      a: Clips never saves request or response bodies, headers, cookies or the text you type, and it blanks out values that look like tokens, passwords or keys. You can turn developer logs off in the extension's settings. New recordings are public by link, so set a bug report to private or your organization when it shows internal data.
+      a: The video can, because it shows whatever is on screen, including text you type. Hide or close anything sensitive before you record. The console and network logs leave out request and response bodies, headers, cookies and the text you type, and blank out values that look like tokens, passwords or keys. You can turn developer logs off in the extension's settings. New recordings are public by link, so set a bug report to private or your organization when it shows internal data.
     - q: How do I give a bug recording to Claude Code, Cursor or Codex?
       a: Paste the clip's link into Claude Code, Cursor or Codex, and the agent [reads the transcript, frames and browser logs](https://www.agent-native.com/docs/template-clips-integrations/#agent-readable-clips) without downloading the video. For a private clip, click Copy agent prompt on the Share menu's Agents tab, which gives the agent a link that lasts two hours. That tab also opens the clip in Claude Code or Codex.
     - q: Does Clips capture logs in other browsers or the desktop app?

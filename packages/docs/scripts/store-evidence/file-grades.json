@@ -1,4 +1,15 @@
 {
+  "finder": {
+    "label": "Folders that matched Finder’s copies",
+    "total": 10,
+    "passed": {
+      "RustyFiles": 10
+    },
+    "note": "We put one published Markdown file in each of 10 folders and added tags, comments, links, a Finder alias and an app bundle. We used Finder’s copies as the reference.",
+    "notes": {
+      "RustyFiles": "RustyFiles 1.3.0 matched Finder on all 10 folders on an Apple silicon Mac running macOS 26.6.2. File contents, names, dates, permissions, tags, comments, link and alias targets and app bundles all matched."
+    }
+  },
   "warp": {
     "label": "Color themes that kept a change",
     "total": 20,
@@ -13,6 +24,9 @@
   "photoshop": {
     "label": "Photoshop templates that kept our edit and looked right",
     "total": 19,
+    "counts": {
+      "GIMP": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. We couldn’t grade these results because we didn’t reopen edited copies in Photoshop."
+    },
     "passed": {
       "PhotoCraft": 16,
       "Compositor": 10
@@ -67,10 +81,36 @@
       "drawDB": 16
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people. In a matched opening-only test on the same 10 published DBML designs (December 26, 2026), 7 opened in drawDB with every table in the diagram. One design lost a table (55 of 56 tables) in both editors, and two were refused at import in drawDB. ChartDB opened 4 of the same 10."
     },
     "counts": {
-      "ChartDB": "3 of 9 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. We left out a tenth file because it contained no tables."
+      "ChartDB": "4 of 10 published DBML designs opened with every table in ChartDB 1.21.0 on Linux, opening only. One design lost a table, two were refused for an invalid relationship and three failed validation. One further published file held no tables, so we set it aside and froze a replacement schema with 4 tables before testing either app on it. In the same matched test drawDB opened 7 of the 10."
+    }
+  },
+  "datagrip": {
+    "label": "Published SQL files opened in the query editor",
+    "openingOnly": true,
+    "total": 10,
+    "passed": {
+      "DbGate": 10,
+      "DBeaver": 10
+    },
+    "notes": {
+      "DbGate": "All 10 published SQL files opened in query tabs in DbGate 7.4.0 on Linux. We checked the first lines in each tab and verified that the longest file had all 445 lines. We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver Community 26.3.1 on Linux opened all 10 published SQL files in editor tabs. We checked the tabs and the app’s file-open log. We didn’t connect to a database or run the SQL."
+    }
+  },
+  "tableplus": {
+    "label": "Published SQL files opened in the query editor",
+    "openingOnly": true,
+    "total": 10,
+    "passed": {
+      "DbGate": 10,
+      "DBeaver": 10
+    },
+    "notes": {
+      "DbGate": "All 10 published SQL files opened in query tabs in DbGate 7.4.0 on Linux. We checked the first lines in each tab and verified that the longest file had all 445 lines. We didn’t connect to a database or run the SQL.",
+      "DBeaver": "DBeaver Community 26.3.1 on Linux opened all 10 published SQL files in editor tabs. We checked the tabs and the app’s file-open log. We didn’t connect to a database or run the SQL."
     }
   },
   "audition": {
@@ -121,6 +161,18 @@
       "FilmCraft": "FilmCraft’s web edition (0.21.1) doesn’t support Premiere Pro projects (.prproj)",
       "Kdenlive": "Kdenlive 26.12.0 on Mac doesn’t support opening Premiere Pro project files (.prproj) directly",
       "Shotcut": "No way to open Premiere Pro projects"
+    }
+  },
+  "loom": {
+    "label": "Local MP4 previews, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Clips": 10
+    },
+    "note": "Graded on 10 published MP4 screen recordings from Microsoft’s Visual Studio Code documentation (vscode-docs, Code Basics, CC BY 3.0 US). We checked local opening only. We didn’t test audio, uploads, Loom links or sending edited files back.",
+    "notes": {
+      "Agent-Native Clips": "In Chrome 159 on Ubuntu 24.04, the Clips beta file reader (bb9dbbb4) read every video’s dimensions and duration correctly. Three preview frames per video matched FFmpeg within our tolerance. In a separate check, 11 of 12 recordings we made passed. One preview frame differed. Those recordings don’t count toward the grade."
     }
   },
   "capcut": {
@@ -181,10 +233,12 @@
     "label": "Boards that stayed editable",
     "total": 20,
     "passed": {
-      "Excalidraw": 0
+      "Excalidraw": 0,
+      "AFFiNE": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open tldraw files"
+      "Excalidraw": "Can’t open tldraw files",
+      "AFFiNE": "Can’t open tldraw files"
     }
   },
   "powerpoint": {
@@ -202,6 +256,9 @@
     },
     "notes": {
       "DeckCraft": "12 of 19 PowerPoint files passed with DeckCraft’s web edition. Tested on 19 published decks. We don’t show 11 of them, because the rights to some of their pictures are unclear. Other people published the files."
+    },
+    "counts": {
+      "Google Slides": "11 of 11 published PowerPoint decks opened in Google Slides. We reached the expected last slide in each. We used a different set from DeckCraft and didn’t check the layout or reopen edits in PowerPoint, so there’s no grade."
     }
   },
   "pitch": {
@@ -327,6 +384,9 @@
   "illustrator": {
     "label": "Drawings that opened, kept our edit and reopened correctly",
     "total": 20,
+    "counts": {
+      "Inkscape": "11 of 12 published Illustrator files opened in Inkscape 1.2.2 on Ubuntu 24.04. Six matched the reference dimensions exactly and five differed by one pixel. All 11 passed our average color check. An older PostScript file wouldn’t open. We couldn’t grade these results because we didn’t reopen edited copies in Illustrator."
+    },
     "passed": {
       "SVG-Edit": 13,
       "VectorCraft": 11
@@ -338,34 +398,85 @@
     }
   },
   "notion": {
-    "label": "Pages that looked right in the app and back in Notion",
-    "total": 22,
-    "passed": {},
+    "label": "Pages that opened in the app, opening only",
+    "total": 10,
+    "passed": {
+      "AFFiNE": 10
+    },
     "counts": {
-      "AFFiNE": "0 of 22 pages looked right in the app and back in Notion. We made the pages ourselves. A letter needs files made by other people.",
       "AppFlowy": "0 of 12 pages looked right once they were back in Notion. We made the pages ourselves. There’s no grade, because we don’t have 10 by other people that we’re allowed to use."
-    }
+    },
+    "openingOnly": true,
+    "totals": {
+      "AFFiNE": 10,
+      "AppFlowy": 12
+    },
+    "note": "We put ten published Markdown files in a ZIP ourselves, following the layout of a Notion export. AFFiNE 0.27.4 on Linux imported all ten pages with the expected titles and text previews. We didn’t export them from Notion or send them back."
   },
   "apple-notes": {
     "label": "Notes that looked right in the app and back in Apple Notes",
     "total": 20,
     "passed": {
-      "AFFiNE": 0
+      "AFFiNE": 0,
+      "Memos": 0
     },
     "note": "Graded on 20 articles published by other people, each imported into Apple Notes first.",
     "notes": {
-      "AFFiNE": "For one of them, the import into AFFiNE finished and there was no document."
+      "AFFiNE": "For one of them, the import into AFFiNE finished and there was no document.",
+      "Memos": "Memos 26.11.3 accepts only its own ZIP backups. On Linux it rejected all ten Markdown files we tried and accepted a Memos backup. Pasting one note at a time kept the text in both examples we checked."
+    },
+    "totals": {
+      "Memos": 10
+    },
+    "instead": {
+      "Memos": "Memos can’t import Apple Notes Markdown files"
+    }
+  },
+  "onenote": {
+    "label": "OneNote files that opened with their content right, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "NoteCraft": 10,
+      "AFFiNE": 7
+    },
+    "note": "We checked the page content in nine .one sections and one .onepkg notebook package from published test collections. We used NoteCraft 0.0.44 and AFFiNE 0.27.4 on Linux. We didn’t send copies back to OneNote.",
+    "notes": {
+      "AFFiNE": "AFFiNE rejected one section as malformed and found no documents in the notebook package. A handwritten page came through empty. Two other files kept the text but lost ink, and some text appeared clipped in another.",
+      "NoteCraft": "We used NoteCraft’s command-line importer and checked the text it extracted from each file."
     }
   },
   "word": {
-    "label": "Documents that came back right in Word after one small edit",
+    "label": "Documents that looked right in the editor and came back right in Word",
     "total": 12,
-    "passed": {},
+    "passed": {
+      "WordCraft": 4,
+      "GenOffice Docs": 6
+    },
     "counts": {
-      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. The count covers the return to Word only. A grade also needs a visual check in the editor.",
-      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
-      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
-      "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. In GenOffice itself, 7 of the 12 originals looked the way they do in Word."
+      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We checked the originals on Linux with substitute fonts and tested the return on a Mac, so we haven’t combined those results.",
+      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself."
+    },
+    "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
+    "notes": {
+      "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
+      "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh."
+    }
+  },
+  "google-docs": {
+    "label": "DOCX files that kept their layout when opened",
+    "openingOnly": true,
+    "total": 12,
+    "passed": {
+      "GenOffice Docs": 7,
+      "LibreOffice Writer": 5,
+      "WordCraft": 5
+    },
+    "note": "Graded on opening only. We used 12 DOCX files published on GOV.UK, the same format Google Docs can download. These were original Word documents, not exports from Google Docs. We compared them with Word’s layout.",
+    "notes": {
+      "GenOffice Docs": "GenOffice Docs 0.15.259 on a Mac repeated some link text in one document and showed question marks in place of checkboxes in another.",
+      "LibreOffice Writer": "We compared PDFs made by LibreOffice Writer 26.8.4.1 on Linux without opening a window. The computer used substitute fonts, which can change line and page breaks. We checked layout, not the exact shape of the letters.",
+      "WordCraft": "We used WordCraft 0.21.0’s web edition on a Mac and loaded the Mac’s fonts from the toolbar."
     }
   },
   "indesign": {
@@ -383,35 +494,60 @@
       "DesignCraft": 16
     }
   },
+  "lightroom": {
+    "label": "RAW photos that opened and passed our export checks, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "darktable": 10,
+      "RawTherapee": 9,
+      "LightCraft": 8
+    },
+    "note": "Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04. We checked that each JPEG export opened, kept at least 97% of each dimension and matched the camera preview in orientation and pattern. We didn’t test Lightroom catalogs, XMP sidecars or edits.",
+    "notes": {
+      "darktable": "darktable 5.8.0 passed all 10 checks.",
+      "RawTherapee": "RawTherapee 5.13 exported all 10 photos. One Sony image fell just short of our threshold for matching the camera preview.",
+      "LightCraft": "LightCraft’s web edition 0.23.0 exported eight photos successfully. The browser closed during export of one Sony and one Fujifilm photo."
+    }
+  },
   "solidworks": {
     "label": "Published SOLIDWORKS parts that opened, opening only",
     "total": 10,
     "openingOnly": true,
-    "note": "Graded on 10 published SOLIDWORKS parts from other people (the FreeCAD parts library under CC BY 3.0, and two GitHub projects under the MIT and GPL licences). Opening only: each app had to open the part. We did not save a copy back into SOLIDWORKS. Tested on Linux x86_64.",
+    "note": "We repeated the opening test on Linux with 10 verified SOLIDWORKS parts from the FreeCAD parts library and two GitHub projects. We checked the three Git LFS downloads against their recorded sizes and SHA-256 checksums. We used only the built-in importers, with no plugins. Both apps opened our STEP control file. We didn’t test saving back to SOLIDWORKS.",
     "passed": {
       "FreeCAD": 0,
       "SolidCraft": 0
     },
     "notes": {
-      "FreeCAD": "FreeCAD 26.3.0 doesn’t support opening SOLIDWORKS parts (.sldprt): its code registers no handler for them, and it refused all 10 published parts we tried on Linux. An add-on importer needs the paid CAD Exchanger app, which we did not use.",
-      "SolidCraft": "SolidCraft 0.73.0 doesn’t support opening SOLIDWORKS parts: its file guide lists no .sldprt reader, and it refused all 10 published parts we tried on Linux. The free Dutchman workshop plugin, marked Unverified on Dec 24, 2026, partly converted the one part we tried on a Mac earlier."
+      "FreeCAD": "FreeCAD 26.3.0 opened 0 of 10 parts in the rerun. We didn’t use the add-on importer that requires the paid CAD Exchanger app.",
+      "SolidCraft": "SolidCraft 0.73.0 opened 0 of 10 parts in the rerun. We didn’t use the Dutchman workshop plugin, which partly converted one part in a separate Mac test."
+    }
+  },
+  "midjourney": {
+    "label": "Finished JPEG pictures, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {},
+    "counts": {
+      "ComfyUI": "10 of 10 published JPEGs from Poly Haven opened on Ubuntu 24.04. ComfyUI 0.50.0 opened and saved all 10 at their original dimensions, with color values changing by at most 3 levels out of 255. We used stock pictures instead of Midjourney downloads, so this check earns no grade.",
+      "InvokeAI": "10 of 10 published JPEGs from Poly Haven opened on Ubuntu 24.04. InvokeAI 7.0.1 returned all 10 from its gallery with identical pixels. We used stock pictures instead of Midjourney downloads, so this check earns no grade."
     }
   },
   "dropbox": {
     "openingOnly": true,
-    "label": "Plain-folder files that arrived complete, opening only",
-    "total": 10,
-    "note": "Graded on 10 files published by other people (pictures, a CSV and PDFs from open-source projects) in one plain folder, as a person moving from Dropbox would bring. Opening only: reaching a copy back inside Dropbox needs a Dropbox account, so we did not test that leg for any app here.",
+    "label": "Files that arrived unchanged, opening only",
+    "total": 17,
+    "note": "We checked 17 published files from Pillow, Matplotlib and PDF.js, including six versions of one photograph. We compared file contents and folder paths. We tested Syncthing and Nextcloud on one Ubuntu 24.04 computer and Google Drive in Chrome on a Mac. We didn’t test Dropbox links or version history.",
     "passed": {
-      "Syncthing": 10,
-      "Nextcloud": 10
+      "Syncthing": 17,
+      "Nextcloud": 17,
+      "Google Drive": 17
     },
     "notes": {
-      "Syncthing": "10 of 10 files, opening only. Syncthing 1.27.2 on Ubuntu 24.04 Linux brought the whole plain folder to a second copy on the same machine (loopback only), byte for byte, including a subfolder with a space in its name.",
-      "Nextcloud": "10 of 10 files, opening only. Nextcloud 31.0.14 on Ubuntu 24.04 Linux (our own scratch server on that machine) took the whole plain folder over WebDAV and handed every file back byte for byte, including a subfolder with a space in its name."
-    },
-    "counts": {
-      "Google Drive": "We didn’t move the 10 test files into Google Drive, because that needs a Google account sign-in and we have no approved test account for it, so there’s no file count or grade for Drive here."
+      "Syncthing": "17 of 17 files, opening only. Syncthing 1.27.2 synced the folder between two local instances. Every file arrived byte for byte at the same relative path.",
+      "Nextcloud": "17 of 17 files, opening only. We copied the folder to a local Nextcloud 31.0.14.1 server over WebDAV and read every file back. All paths and contents matched.",
+      "Google Drive": "17 of 17 files, opening only. We uploaded the folder to Google Drive and downloaded it as a ZIP. Every file kept its path and matched the original byte for byte."
     }
   },
   "sibelius": {
@@ -429,62 +565,85 @@
   "claude-code": {
     "label": "Package folders whose package.json kept our edit",
     "total": 10,
-    "note": "Graded on 10 published npm package folders from npm 11.20.0. In each working copy the app read the name and version, added one trailing blank line to package.json, and reread it. The rest of the project had to stay unchanged.",
-    "passed": {
-      "Codex CLI": 10,
-      "OpenCode": 9
+    "note": "We asked each app to read the name and version in 10 published npm packages, add one blank line at the end of package.json and leave all other files unchanged. We ran them offline on Ubuntu 24.04 with scripted replies.",
+    "counts": {
+      "OpenCode": "OpenCode 1.19.6 kept the edit in all 9 valid tests. Our script asked for the wrong edit in the tenth package, agent-base, leaving too few files to grade.",
+      "Codex CLI": "Codex CLI 0.180.0 kept the edit in 9 verified cases. Our check expected the wrong line ending in the tenth package, agent-base, leaving too few verified results for a grade."
     },
-    "notes": {
-      "Codex CLI": "10 of 10 files in Codex CLI 0.180.0 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. Every package.json kept exactly the added blank line, and the rest of each project stayed unchanged.",
-      "OpenCode": "9 of 10 files in OpenCode 1.19.6 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. agent-base 7.1.4 was the miss: its package.json has no trailing newline, and the added blank line landed before its last line instead of at the end. The other 9 kept exactly the added blank line, and the rest of each project stayed unchanged."
-    }
+    "passed": {}
   },
   "gmail": {
     "label": "Mail files opened",
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "Agent-Native Mail": 0
+      "Agent-Native Mail": 0,
+      "Thunderbird": 15
     },
     "instead": {
       "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
     },
-    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. We opened them on Linux without signing in anywhere. Opening only, because no copy had to go back into Gmail. Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message."
+    "note": "We checked opening only, using published mail samples from Mozilla on Linux. We used fresh local profiles, signed in nowhere and sent no mail.",
+    "totals": {
+      "Thunderbird": 15
+    },
+    "notes": {
+      "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
+      "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    }
   },
   "superhuman": {
     "label": "Mail files opened",
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "Agent-Native Mail": 0
+      "Agent-Native Mail": 0,
+      "Thunderbird": 15
     },
     "instead": {
       "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
     },
-    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. We opened them on Linux without signing in anywhere. Opening only, because no copy had to go back into Superhuman. Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message."
+    "note": "We checked opening only, using published mail samples from Mozilla on Linux. We used fresh local profiles, signed in nowhere and sent no mail.",
+    "totals": {
+      "Thunderbird": 15
+    },
+    "notes": {
+      "Agent-Native Mail": "Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message.",
+      "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    }
   },
   "outlook": {
     "label": "Mail files opened",
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "MailCraft": 10
+      "MailCraft": 10,
+      "Thunderbird": 15
     },
-    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. Opening only, because no copy had to go back into Outlook.",
+    "note": "We checked opening only, using published mail samples from Mozilla on Linux. We used fresh local profiles, signed in nowhere and sent no mail.",
     "notes": {
-      "MailCraft": "MailCraft 0.17.1 on Linux opened all 10 files with the right subject, sender and body, through the same reader its Import command uses. The same 10 messages in one mbox file opened as 10 messages too. We signed in nowhere and sent nothing; each file was opened in a fresh local test only."
+      "MailCraft": "MailCraft 0.17.1 on Linux opened all 10 files with the right subject, sender and body, through the same reader its Import command uses. The same 10 messages in one mbox file opened as 10 messages too. We signed in nowhere and sent nothing; each file was opened in a fresh local test only.",
+      "Thunderbird": "Thunderbird 153.9.0esr opened all 12 EML files with the expected subject and message or attachment. We also put three MBOX files in Local Folders. Each listed both messages with the right subjects and dates. We checked message bodies in one mailbox."
+    },
+    "totals": {
+      "Thunderbird": 15
     }
   },
   "google-calendar": {
-    "label": "Calendar files opened",
+    "label": "Calendar files and invitations opened",
     "total": 15,
     "openingOnly": true,
     "passed": {
-      "Agent-Native Calendar": 15
+      "Agent-Native Calendar": 12,
+      "Thunderbird": 15
     },
-    "note": "Graded on 15 published calendar files: 5 files holding 17 events from Thunderbird's own test samples, and 10 event files from an open-source calendar library's test samples. Opening only, because no copy had to go back into Google Calendar.",
+    "note": "We checked opening only on Linux. The two apps used different sets of published files.",
     "notes": {
-      "Agent-Native Calendar": "We ran the files through the same calendar reader its Import command uses, on Linux, without signing in. All 15 files opened and every event kept its title and times: 17 of 17 events in the Thunderbird files and the single event in each of the other 10. Nothing was sent or shared."
+      "Agent-Native Calendar": "We checked 12 distinct ICS files using the reader behind the Import command. Four came from Mozilla and eight from the icalendar library. All 21 event entries kept their titles. Three other files were exact duplicates, so we counted each just once. This check didn’t cover saving events to an account.",
+      "Thunderbird": "Thunderbird 153.9.0esr showed the expected titles and dates for 13 event entries in four ICS files in its import preview. It also showed the event and status in 11 invitation emails, including cancellations and changes to recurring events. All 15 files came from Mozilla’s published tests. We didn’t add events or reply."
+    },
+    "totals": {
+      "Agent-Native Calendar": 12
     }
   },
   "todoist": {
@@ -492,14 +651,16 @@
     "label": "Todoist CSV files opened with their task titles right (opening only)",
     "total": 10,
     "passed": {
-      "Vikunja": 10
-    },
-    "counts": {
-      "Super Productivity": "0 of 10 Todoist CSV files opened in Super Productivity 20.4.0 (opening only). We have not graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we did not try it. Its Import from File takes its own JSON backup: a Todoist CSV was refused with Import failed: Invalid JSON, on Linux on Dec 26 and on Mac 14 on Dec 24."
+      "Vikunja": 10,
+      "Super Productivity": 0
     },
     "note": "Graded on 10 published Todoist CSV templates by other people, opening only: does the app open the file with its task titles right?",
     "notes": {
-      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test."
+      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test.",
+      "Super Productivity": "Super Productivity 20.4.0 reads its own JSON backups. On Linux, Import from File rejected the first Todoist CSV as invalid JSON, so we stopped there. We didn’t try connecting a Todoist account."
+    },
+    "instead": {
+      "Super Productivity": "Super Productivity can’t import Todoist CSV files"
     }
   },
   "amplitude": {
@@ -545,6 +706,20 @@
       "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
       "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
       "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
+  },
+  "midjourney": {
+    "label": "Published pictures that opened with their content right, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "note": "Graded on 10 published pictures from other people (free CC0 pictures from Poly Haven), opened in ComfyUI 0.50.0 and InvokeAI 7.0.1 on Linux x86_64. Opening only: each app had to open the finished picture with its content right. We generated nothing and used no Midjourney download, so this says nothing about reopening a saved workflow inside either app.",
+    "passed": {
+      "ComfyUI": 10,
+      "InvokeAI": 10
+    },
+    "notes": {
+      "ComfyUI": "10 of 10 files, opening only. ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel). A plain finished picture carries no ComfyUI workflow to reopen.",
+      "InvokeAI": "10 of 10 files, opening only. InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size. A plain finished picture carries no InvokeAI settings to reopen."
     }
   }
 }

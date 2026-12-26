@@ -369,13 +369,13 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mailcraft: {
     alternative: "Microsoft Outlook",
     overview:
-      "This offline demo of MailCraft lets you explore mail, appointments, contacts and tasks with sample messages. You can’t connect your Outlook inbox here.",
+      "MailCraft opens with sample mail, appointments, contacts and tasks, and you can import mail saved as .eml or .mbox files. This version can’t connect to a live Gmail or Outlook account. MailCraft’s separate desktop app can.",
     features: [
       "Browse messages in a familiar folder and reading pane",
       "Keep appointments, contacts and tasks in one window",
       "Move through a busy inbox with a message list",
       "Keep the current conversation in view",
-      "Explore the layout with a sample inbox",
+      "Try the layout with sample mail, or import saved .eml and .mbox files",
     ],
   },
   mailspring: {

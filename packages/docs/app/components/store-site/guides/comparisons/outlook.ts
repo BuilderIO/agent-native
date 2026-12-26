@@ -245,7 +245,7 @@ export const outlook: GuideData = {
     ],
     [
       "Does the Agent-Native version of MailCraft work with my email?",
-      "**No.** It opens a sample mailbox with invented mail so you can look around. It can’t send or receive. The full MailCraft app is a separate free download.",
+      "**It opens sample mail, and it can read mail you saved on this computer.** You can import local .eml or .mbox files to read them here. It can’t connect to a live inbox, send or receive mail, or open .pst files; for a live account, download the free MailCraft desktop app.",
       "Download MailCraft",
       "https://github.com/UCSLabs/mailcraft/releases",
     ],

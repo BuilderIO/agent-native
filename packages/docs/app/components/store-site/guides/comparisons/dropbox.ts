@@ -119,13 +119,13 @@ export const dropbox: GuideData = {
       {
         id: "straight-across-your-home-or-office-network",
         name: "Straight across your home or office network",
-        values: ["partial", "verified", "partial", "missing"],
-        note: "Dropbox: Not in the Mac version Dropbox recommends. Nextcloud: Computers sync with your server, not directly with each other. A server at home keeps those transfers on your network. Google Drive: sync runs through Google’s cloud, with no direct computer-to-computer option.",
+        values: ["partial", "verified", "partial", "unknown"],
+        note: "Dropbox: Not in the Mac version Dropbox recommends. Nextcloud: Computers sync with your server, not directly with each other. A server at home keeps those transfers on your network. We couldn’t confirm whether Google Drive syncs directly between computers on your network.",
         sources: [
           "https://help.dropbox.com/sync/lan-sync-overview",
           "https://docs.syncthing.net/users/security.html",
           "https://docs.nextcloud.com/server/latest/user_manual/en/files/desktop_mobile_sync.html",
-          "https://support.google.com/drive/answer/7329379",
+          "",
         ],
       },
       {
