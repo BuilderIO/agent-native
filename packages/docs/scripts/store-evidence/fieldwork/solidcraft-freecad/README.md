@@ -22,8 +22,9 @@ Scores: SolidCraft A (97.5) and FreeCAD D (42.5). SolidCraft was faster at openi
 
 ## Details
 
-- FreeCAD crashed once in a counted round, in the second step of doubling the size. We repeated the round and it went through.
-- In an earlier look, macOS twice said “FreeCAD quit unexpectedly” when we quit it after doubling the size and exporting. The files were already complete.
+- FreeCAD crashed once in four timed attempts, in the second step of doubling the size. We don’t know what caused the crash. Our test script may have played a part. We left that attempt out and repeated the round, and only the repeat counts.
+- In an earlier try that we didn’t time, FreeCAD also crashed when we clicked OK to scale a model.
+- Separately, in other tries we didn’t time, macOS said “FreeCAD quit unexpectedly” after we had quit it normally. When we had exported a file first, the file was already complete.
 - Without any one round, FreeCAD gets 42.2 to 42.6 and SolidCraft 96.6 to 97.5. No letter changes.
 - SolidCraft had already done part of the export before our clock started, while its export window was open. With that work added for both apps, the grades and the fastest app in each job stay the same (FreeCAD 45.6, SolidCraft 97.5). Added for only one of the two apps, FreeCAD would get 40.8 to 47.4, still a D.
 - In two steps of FreeCAD’s practice the reader saw the finished picture earlier than our clock, by 0.46 seconds in opening and 0.16 seconds in doubling the size. With that taken off, FreeCAD gets 43.3 and SolidCraft 96.4. No letter changes.

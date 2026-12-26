@@ -25,7 +25,7 @@ export const freecad: AppGuide = {
       "**Ask for STEP, then check the shape.** FreeCAD refused our SOLIDWORKS valve twice. In a separate scripted check, FreeCAD called a motor’s shape valid but gave it a negative volume when we reopened the STEP copy.",
       "**Check the part as well as the number.** When we reopened a motor mount we’d changed, the new dimension was still there but a rounded edge had lost its reference. When we opened an older FreeCAD part, the conversion failed before we could edit it.",
       "**Sheet metal took extra setup.** FreeCAD’s Addon Manager couldn’t load its catalog on our machine. We had to install the free SheetMetal add-on and a Python package separately.",
-      "**FreeCAD 26.3.0 crashed once on our Mac while we were doubling the size of a model with 4,000 parts.** We repeated the test and it finished normally.",
+      "**In four timed attempts on our Mac, FreeCAD 26.3.0 crashed once while we were doubling the size of a model with 4,000 parts.** We repeated that round and it finished normally.",
     ],
   },
   window: {
