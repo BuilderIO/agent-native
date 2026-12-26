@@ -286,6 +286,44 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo: "In Compare, choose View → Before/After → Blink Compare.",
   },
+  "dbeaver-copy-mermaid": {
+    intro:
+      "Turn database tables and their foreign keys into an editable Mermaid diagram for a README.",
+    points: [
+      "Select orders alone and a linked customers table still appears by name. Select both to include both sets of columns.",
+      "DBeaver reads column and constraint metadata from the connection. It doesn’t query the rows or send the schema to an assistant.",
+    ],
+    howTo:
+      "After restarting DBeaver, right-click the tables in the database navigator and choose Copy Mermaid.",
+  },
+  "dbeaver-assistant": {
+    intro: "Ask an assistant to explain one part of a long SQL query.",
+    points: [
+      "The request includes the selected SQL, the dialect and your question. It doesn’t automatically include results or connection details.",
+      "Check the selection for private values, including passwords and personal data, before sending it.",
+    ],
+    howTo:
+      "Select SQL in the editor, right-click and choose Ask assistant about selection. Review your question and choose Send.",
+  },
+  "dbeaver-query-studio": {
+    intro:
+      "Make more room for SQL and its results by hiding extra toolbar controls and icons.",
+    points: [
+      "Alternating row shading helps you follow one record across a wide grid.",
+      "Right-aligned numbers make it easier to compare amounts down a column.",
+    ],
+    howTo: "Restart DBeaver after changing Query studio to see the new layout.",
+  },
+  "dbeaver-compare-results": {
+    intro:
+      "Find added, removed and changed values across two open query results without running either query again.",
+    points: [
+      "Match rows by a column whose values are unique and never empty in either result.",
+      "The comparison is read-only. If a grid has loaded only some rows, the comparison covers only those rows.",
+    ],
+    howTo:
+      "Right-click the starting grid and choose Compare results. Pick the other result and the key column.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
