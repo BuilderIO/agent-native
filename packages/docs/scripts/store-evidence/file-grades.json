@@ -213,6 +213,9 @@
     },
     "notes": {
       "DeckCraft": "12 of 19 PowerPoint files passed with DeckCraft’s web edition. Tested on 19 published decks. We don’t show 11 of them, because the rights to some of their pictures are unclear. Other people published the files."
+    },
+    "counts": {
+      "Google Slides": "11 of 11 published PowerPoint decks opened in Google Slides. We reached the expected last slide in each. We used a different set from DeckCraft and didn’t check the layout or reopen edits in PowerPoint, so there’s no grade."
     }
   },
   "pitch": {
@@ -369,14 +372,36 @@
     }
   },
   "word": {
-    "label": "Documents that came back right in Word after one small edit",
+    "label": "Documents that looked right in the editor and came back right in Word",
     "total": 12,
-    "passed": {},
+    "passed": {
+      "WordCraft": 4,
+      "GenOffice Docs": 6
+    },
     "counts": {
-      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. The count covers the return to Word only. A grade also needs a visual check in the editor.",
-      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
-      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
-      "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. In GenOffice itself, 7 of the 12 originals looked the way they do in Word."
+      "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We checked the originals on Linux with substitute fonts and tested the return on a Mac, so we haven’t combined those results.",
+      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself."
+    },
+    "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
+    "notes": {
+      "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
+      "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh."
+    }
+  },
+  "google-docs": {
+    "label": "DOCX files that kept their layout when opened",
+    "openingOnly": true,
+    "total": 12,
+    "passed": {
+      "GenOffice Docs": 7,
+      "LibreOffice Writer": 5,
+      "WordCraft": 5
+    },
+    "note": "Graded on opening only. We used 12 DOCX files published on GOV.UK, the same format Google Docs can download. These were original Word documents, not exports from Google Docs. We compared them with Word’s layout.",
+    "notes": {
+      "GenOffice Docs": "GenOffice Docs 0.15.259 on a Mac repeated some link text in one document and showed question marks in place of checkboxes in another.",
+      "LibreOffice Writer": "We compared PDFs made by LibreOffice Writer 26.8.4.1 on Linux without opening a window. The computer used substitute fonts, which can change line and page breaks. We checked layout, not the exact shape of the letters.",
+      "WordCraft": "We used WordCraft 0.21.0’s web edition on a Mac and loaded the Mac’s fonts from the toolbar."
     }
   },
   "indesign": {
@@ -422,17 +447,16 @@
     "openingOnly": true,
     "label": "Files that arrived unchanged, opening only",
     "total": 17,
-    "note": "We checked 17 published files from Pillow, Matplotlib and PDF.js, including six versions of one photograph. We compared file contents and paths in a folder with a subfolder on one Ubuntu 24.04 computer. We didn’t test Dropbox links, version history or transfers over the internet.",
+    "note": "We checked 17 published files from Pillow, Matplotlib and PDF.js, including six versions of one photograph. We compared file contents and folder paths. We tested Syncthing and Nextcloud on one Ubuntu 24.04 computer and Google Drive in Chrome on a Mac. We didn’t test Dropbox links or version history.",
     "passed": {
       "Syncthing": 17,
-      "Nextcloud": 17
+      "Nextcloud": 17,
+      "Google Drive": 17
     },
     "notes": {
       "Syncthing": "17 of 17 files, opening only. Syncthing 1.27.2 synced the folder between two local instances. Every file arrived byte for byte at the same relative path.",
-      "Nextcloud": "17 of 17 files, opening only. We copied the folder to a local Nextcloud 31.0.14.1 server over WebDAV and read every file back. All paths and contents matched."
-    },
-    "counts": {
-      "Google Drive": "We couldn’t check this folder in Google Drive because we didn’t have a test account signed in."
+      "Nextcloud": "17 of 17 files, opening only. We copied the folder to a local Nextcloud 31.0.14.1 server over WebDAV and read every file back. All paths and contents matched.",
+      "Google Drive": "17 of 17 files, opening only. We uploaded the folder to Google Drive and downloaded it as a ZIP. Every file kept its path and matched the original byte for byte."
     }
   },
   "sibelius": {
@@ -513,14 +537,16 @@
     "label": "Todoist CSV files opened with their task titles right (opening only)",
     "total": 10,
     "passed": {
-      "Vikunja": 10
-    },
-    "counts": {
-      "Super Productivity": "0 of 10 Todoist CSV files opened in Super Productivity 20.4.0 (opening only). We have not graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we did not try it. Its Import from File takes its own JSON backup: a Todoist CSV was refused with Import failed: Invalid JSON, on Linux on Dec 26 and on Mac 14 on Dec 24."
+      "Vikunja": 10,
+      "Super Productivity": 0
     },
     "note": "Graded on 10 published Todoist CSV templates by other people, opening only: does the app open the file with its task titles right?",
     "notes": {
-      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test."
+      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test.",
+      "Super Productivity": "Super Productivity 20.4.0 reads its own JSON backups. On Linux, Import from File rejected the first Todoist CSV as invalid JSON, so we stopped there. We didn’t try connecting a Todoist account."
+    },
+    "instead": {
+      "Super Productivity": "Super Productivity can’t import Todoist CSV files"
     }
   },
   "amplitude": {

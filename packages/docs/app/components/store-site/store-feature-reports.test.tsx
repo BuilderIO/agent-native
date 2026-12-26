@@ -870,7 +870,25 @@ it("keeps launch uncertainty visible and excludes the four warm-ups", async () =
 it("gives the Office apps no Compatibility grade without tests on real files", async () => {
   const { fileResult } = await import("./store-file-results");
   // oracle-change: GridCraft has an Excel file grade from 20 published workbooks.
-  expect(["WordCraft", "DeckCraft"].filter(fileResult)).toEqual(["DeckCraft"]);
+  // oracle-change: The same originals have separate opening and return results.
+  const { fileGrade } = await import("./store-file-results");
+  expect(fileGrade("word", "WordCraft")).toMatchObject({
+    passed: 4,
+    total: 12,
+  });
+  expect(fileGrade("word", "GenOffice Docs")).toMatchObject({
+    passed: 6,
+    total: 12,
+  });
+  expect(fileGrade("google-docs", "GenOffice Docs")).toMatchObject({
+    passed: 7,
+    total: 12,
+  });
+  expect(fileGrade("google-docs", "LibreOffice Writer")).toMatchObject({
+    passed: 5,
+    total: 12,
+  });
+  expect(fileResult("DeckCraft")).toBeDefined();
   expect(
     ["PhotoCraft", "FigCraft", "VS Code (OSS)"].filter(fileResult),
     // oracle-change: FigCraft has a result from the edit and return test. PhotoCraft has 19 published templates.
