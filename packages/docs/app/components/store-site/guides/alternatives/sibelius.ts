@@ -227,9 +227,9 @@ export const sibeliusAlternatives: AlternativesGuide = {
         {
           app: "MuseScore Studio",
           cells: [
-            { status: "verified", text: "Opens MusicXML" },
+            { status: "unknown", text: "Not tested from Sibelius" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself. Check where words and dynamics land after importing MusicXML. In a score from an earlier version of MuseScore, “sempre” ended up on top of “pp”. We haven’t tried a file from Sibelius.",
+            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself. Check where words and dynamics land after importing MusicXML. In a score from an earlier version of MuseScore, “sempre” ended up on top of “pp”. We haven’t tested a MusicXML export from Sibelius ourselves. The 20 OpenScore scores we put through LilyPond were written in MuseScore and exported by MuseScore Studio, so opening those in MuseScore Studio would test MuseScore on its own exports, not on a Sibelius export.",
           ],
         },
         {
