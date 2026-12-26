@@ -1141,11 +1141,6 @@ export const gradeReasons: Partial<
       },
     },
     drawDB: {
-      Compatibility: {
-        sentence:
-          "We couldn’t verify a file format that keeps shapes and connections editable when a diagram goes back to Lucidchart.",
-        status: "Can't test yet",
-      },
       Performance: {
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",

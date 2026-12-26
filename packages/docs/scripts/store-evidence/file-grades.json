@@ -248,7 +248,8 @@
     "passed": {},
     "counts": {
       "Excalidraw": "10 of 10 published Mermaid flowchart files (.mmd) opened as editable boxes and arrows in Excalidraw. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade.",
-      "Mermaid Live Editor": "10 of 10 published Mermaid flowchart files (.mmd) opened and rendered in Mermaid Live Editor. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade."
+      "Mermaid Live Editor": "10 of 10 published Mermaid flowchart files (.mmd) opened and rendered in Mermaid Live Editor. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade.",
+      "drawDB": "5 of 10 published sample-database SQL files (.sql) opened in drawDB, with each file’s matching database type chosen. Opening only: the other five stopped with a syntax error, often on statements beyond CREATE TABLE, and no Lucidchart-made SQL export was tested, so there’s no grade."
     }
   },
   "ableton-live": {
