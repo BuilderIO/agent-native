@@ -839,7 +839,6 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
   }
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
     const { html, markdown, headers, performance } = await renderGuide(locale);
-    // Translated pages can’t show what limits the paired test, so they leave its grades off.
     expect(headers).not.toContain(performance);
     expect(markdown).not.toContain("## Grades");
     expect(markdown).not.toContain(performance + " ·");
@@ -1311,5 +1310,68 @@ it.each([
       ),
     );
     expect(html).toContain(note);
+  },
+);
+
+it.each([
+  ["photoshop", ["photocraft", "compositor"]],
+  ["capcut", ["filmcraft", "shotcut", "kdenlive"]],
+  ["premiere-pro", ["filmcraft"]],
+  ["final-cut-pro", ["filmcraft"]],
+] as const)(
+  "keeps %s speed grades with their translated limits",
+  async (slug, ids) => {
+    for (const locale of ["de-DE", "hi-IN"] as const) {
+      const path = sitePathForLocale(
+        "/apps/alternatives/" + slug + "/",
+        locale,
+      );
+      const page = await loader({
+        params: { slug, locale },
+        request: new Request(siteUrl + path),
+      });
+      if (!("title" in page)) throw new Error(path);
+      const messages = await loadDocsMessages(locale);
+      assert(messages);
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+      for (const id of ids) {
+        const row = page.scores?.find((item) => item.id === id);
+        assert(row, path + id);
+        const note = "performanceNote" in row ? row.performanceNote : undefined;
+        const translated =
+          typeof note === "string" &&
+          page.translatedSpeedNotes.some((text) => text.includes(note)) &&
+          decodeHtml(html).includes(note);
+        expect(row.performance === null || translated).toBe(true);
+        const headers = html.match(/<thead>[\s\S]*?<\/thead>/)?.[0] ?? "";
+        const column = [
+          ...headers.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g),
+        ].findIndex((match) => match.at(1)?.includes(messages.col.performance));
+        const cells = html
+          .split('id="score-' + id + '"')
+          .at(1)
+          ?.split("</tr>")
+          .at(0);
+        assert(cells || column === -1, path + id);
+        const cell = [
+          ...(cells ?? "").matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g),
+        ];
+        const value = column > 0 ? cell.at(column - 1)?.at(1) : undefined;
+        expect(Boolean(value?.includes("<strong"))).toBe(
+          row.performance !== null,
+        );
+        expect(html).not.toContain("FilmCraft got its speed letter");
+      }
+    }
   },
 );

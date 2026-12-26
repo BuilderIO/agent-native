@@ -226,12 +226,12 @@ export const lightroomAlternatives: AlternativesGuide = {
         intro:
           "In LightCraft for Mac, you can go from comparing two shots to adjusting the light without leaving the app. Look closely at the colors before you move a whole library.",
         good: [
-          "**The desktop app can import a Classic catalog.** Its makers list ratings, flags, collections and many edits, while the web app couldn’t import a catalog or let us select a preset file.",
+          "**Import a Classic catalog with the desktop app.** LightCraft’s makers say it brings over ratings, flags, collections and many edits.",
           "**You keep the originals.** LightCraft’s makers say the desktop app saves changes separately on your computer.",
           "**Compare photos side by side.** In LightCraft for Mac, we could rate the two shots and flag a favorite.",
         ],
         bad: [
-          "**Try exporting before committing a shoot.** Large RAW photos crashed the web app both singly and in batches.",
+          "**Check the catalog and presets before moving a shoot.** The web app couldn’t import a catalog or let us select a preset file.",
           "**Compare RAW color before switching.** PHLEARN and Manuel Rossi both found older releases produced a flatter look than Lightroom.",
           "**Check automatic masks.** Sky included part of the mountains in our lake photo, so draw a gradient by hand for more control.",
           "**Keep a backup.** Its makers call it alpha software, and it doesn’t keep a second copy online.",
@@ -298,7 +298,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     rawtherapee: {
       intro:
-        "RawTherapee is a free RAW editor for photographers who **prefer folders to a catalog**. We haven’t tested a Lightroom library in it.",
+        "RawTherapee is a free RAW editor for photographers who **prefer folders to a catalog**. You can apply the same exposure change to a whole shoot.",
       slides: [],
       review: {
         intro:
@@ -396,7 +396,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "Desktop imports Classic catalogs" },
             { status: "partial", text: "Large files crash the web edition" },
-            "Smart Collections become ordinary albums. In the web app (0.23.0), all five single photos up to 42 MP exported at full size, but all four from 45 to 60 MP crashed it, as did 6 of 8 batches containing a 42 MP photo.",
+            "Smart Collections become ordinary albums. All five single photos up to 42 MP exported at full size. All four from 45 to 60 MP crashed the web app, as did 6 of 8 batches containing a 42 MP photo.",
           ],
         },
         {

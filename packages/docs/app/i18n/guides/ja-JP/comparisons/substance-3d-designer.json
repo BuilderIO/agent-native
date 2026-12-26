@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "2100e122f0eb",
-      "t": "Substance 3D Designer では、数式からレンガ壁を作って、その後レンガについて気が変わっても大丈夫です。その自由は、膨大なできあい部品セットから来ており、無料アプリにも独自のライブラリがあります。"
+      "h": "09a3f2815317",
+      "t": "MaterialCraft と Material Maker では、接続したブロックを使ってサーフェスを作成できます。チームメイトが Painter でサーフェスを調整する必要がある場合は、SBSAR 書き出し用に **Designer を使い続けてください**。"
     },
     "alt:substance-3d-designer:overview": {
-      "h": "24f614e33578",
-      "t": "Material Maker はより長い実績を持ち、2018年以来の公開版があります。MaterialCraft は Designer により似ていますが、**新規（初回リリースは2026年11月）で、細かいマテリアルがエラーで止まるものもあります**。"
+      "h": "a5666d730b5e",
+      "t": "Material Maker は2018年から公開版がリリースされています。MaterialCraft は Designer に似た見た目ですが、初回リリースは2026年11月で、細かいマテリアルの中にはエラーで処理が止まるものがあります。"
     },
     "alt:substance-3d-designer:orig.intro": {
       "h": "3f54e85912a9",
@@ -141,8 +141,8 @@
       "t": "Steam 上の Material Maker"
     },
     "alt:substance-3d-designer:app:material-maker.rev.qa[1].q": {
-      "h": "13fee76c6c6c",
-      "t": "Material Maker のマテリアルはゲームエンジンでそのまま機能しますか？"
+      "h": "1ae2d86f39ac",
+      "t": "Material Maker はゲーム制作のワークフローで使えますか？"
     },
     "alt:substance-3d-designer:app:material-maker.rev.qa[1].a": {
       "h": "75763229ac53",
@@ -153,16 +153,16 @@
       "t": "エクスポートに関する Material Maker"
     },
     "alt:substance-3d-designer:app:materialcraft.intro": {
-      "h": "81809a98470d",
-      "t": "Designer のようなレイアウトの無料アプリで、大きなライブラリを備え、まだ多くが仕上げ中です。"
+      "h": "42a4e2173e58",
+      "t": "MaterialCraft は、慣れた操作感とアレンジできるパターンライブラリを求める Designer ユーザーに向いています。"
     },
     "alt:substance-3d-designer:app:materialcraft.good": {
       "h": "4771daa8c692",
       "t": "**Designer の習慣はそのまま引き継げます。** MaterialCraft のガイドでは、ブロックを検索して接続し、右側のパネルで調整する方法が説明されています。"
     },
     "alt:substance-3d-designer:app:materialcraft.bad": {
-      "h": "e57f693df12e",
-      "t": "**必要なサイズで細部を確認してください。** Dirt 4 では、MaterialCraft の Mac コマンドラインツールで1024ピクセル時にエラーが出ました。大きなサーフェスに挑む前に、小さなパターンを試してください。"
+      "h": "70c15fa08204",
+      "t": "**パターンを使う前に、実寸で試しましょう。** プレビューでは問題なくても、より細かなテクスチャが必要になると失敗することがあります。"
     },
     "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
       "h": "58ef3c1b6bab",
@@ -181,16 +181,16 @@
       "t": "MaterialCraft でレンダリングしたプレビューボール上の釉薬緑タイルマテリアル"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.intro": {
-      "h": "77d5dcb520cd",
-      "t": "MaterialCraft はまだ数週間しか経っていません。Designer プロジェクトのバックアップを保ってください。"
+      "h": "a2527d92882b",
+      "t": "Designer のプロジェクトはバックアップを残しておきましょう。ファイルが開けても、Designer に戻したときに編集内容が失われることがあります。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
       "h": "b96a7da7e5c5",
       "t": "**あなたの習慣はそのまま引き継げます。** そのドキュメントには同じ働き方が説明されています。スペースバーでブロックを検索し、接続し、右側のパネルで調整します。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
-      "h": "2d79347f7003",
-      "t": "**ライブラリの多くが機能します。** Mac コマンドラインツールでは、パターン、ノイズ、マテリアル180件のうち163件が1024ピクセルで機能しました。"
+      "h": "dcff7a95d87a",
+      "t": "**まずはライブラリのパターンから始めましょう。** コマンドラインでの確認ではほとんどをレンダリングできましたが、細かな画像を指定すると失敗するものもありました。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[2]": {
       "h": "1eead798c37a",
@@ -229,8 +229,8 @@
       "t": "MaterialCraft issue 548"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].q": {
-      "h": "c28c4e3c730f",
-      "t": "MaterialCraft なしで、誰かが私の MaterialCraft マテリアルを調整できますか？"
+      "h": "196735fd1302",
+      "t": "MaterialCraft がなくてもスライダーを共有できますか？"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].a": {
       "h": "c3192dc24aea",
@@ -312,29 +312,17 @@
       "h": "9f0a4cdbec86",
       "t": "そのコードは独自のプロジェクト型2つのみを読み込みます。そこではマテリアルを再構築してください。Unity、Unreal、Godot 向けエクスポートがマニュアルに挙げられています。"
     },
-    "orig:substance-3d-designer:plans": {
-      "h": "8c4e2d30e16c",
-      "t": "Adobe は Designer を Substance 3D Collection で月額 $59.99 で販売しています。Steam では、Designer と Painter を含む Indie プランが月額 $24.99、2026年版を $199.99 で一回払いで買え、2027年3月までアップデートが付きます。2026年12月に確認しました。"
-    },
-    "orig:substance-3d-designer:guideLink": {
-      "h": "2a1c9e1c98de",
-      "t": "すべての Substance 3D Designer 代替ソフトを見る"
-    },
-    "orig:substance-3d-designer:slides[0].alt": {
-      "h": "60277c905aa5",
-      "t": "Substance 3D Designer の石マテリアル。接続ブロック、シリンダー上、平坦画像として表示されています"
-    },
     "cmp:substance-3d-designer:gridIntro": {
-      "h": "780d495c1d6f",
-      "t": "**MaterialCraft には日常ツールの多くと大きなライブラリがあります。Designer はその後に異なります**。なぜなら SBSAR ファイルがあなたのスライダーを他のアプリへ運ぶためです。Material Maker にも作るツールの多くがありますが、SBS はその一覧にあるプロジェクト型ではありません。"
+      "h": "e80f6daaaa05",
+      "t": "MaterialCraft には日常的に使うツールのほとんどと、大規模なライブラリがそろっています。**Designer の SBSAR ファイルなら、スライダーをほかのアプリに引き継げます。** Material Maker にも制作ツールの多くがそろっていますが、対応するプロジェクト形式に SBS は含まれていません。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "ca8f34632ae4",
-      "t": "**他の人があなたのマテリアルを調整する場合や、そのライブラリに頼る場合は Substance 3D Designer のままにしてください。**\n\n**ゲームや自分の 3D 作業向けにマテリアルを作り、持ってくる Designer プロジェクトがない場合は Material Maker を検討してください。** Unity、Unreal、Godot 向けにエクスポートします。まず小さなプロジェクトで試してください。Linux では Material Maker は再試行するまで1回クラッシュしました。Blender エクスポートからの画像6枚すべてが開きました。\n\n**Designer のようなレイアウトでゼロからマテリアルを作りたい場合で、完成画像だけが必要な場合は MaterialCraft を試してください。**"
+      "h": "9b1a37dc4600",
+      "t": "ほかの人がマテリアルを調整する場合や、Designer のライブラリを活用している場合は、Substance 3D Designer を使い続けましょう。\n\nゲームや自分の 3D 制作向けにマテリアルを作り、Designer のプロジェクトを引き継ぐ必要がない場合は、Material Maker を検討しましょう。Unity、Unreal、Godot 向けに書き出せます。まずは小さなプロジェクトで試してください。Linux では一度クラッシュしましたが、再試行すると動作しました。Blender 書き出しの画像は開けました。\n\n**Designer に似たレイアウトで、マテリアルを一から作りたい**場合や、完成画像だけが必要な場合は、MaterialCraft を試してみましょう。"
     },
     "cmp:substance-3d-designer:method": {
-      "h": "902ca7907362",
-      "t": "Substance 3D Designer の機能は Adobe のドキュメントから取りました。SBS は Designer 自身の形式であるため、その互換性を100として数えます。互換性は別にテストしませんでした。Get は MaterialCraft のウェブ版をインストールします。タイルと画像エクスポートには Mac アプリとコマンドラインツールを使いました。また作成者のドキュメントとソースコードも確認しました。Mac で MaterialCraft ウェブ版（0.5.0）と Designer 16.1.2 の両方で、Designer プロジェクト12件を試しました。12件すべては他の人が作って公開したものです。5件は同じ6つのブロックから異なる値で作られた金属です。各プロジェクトを MaterialCraft で15分以内に開き、値を1つ変えて、SBS として保存し、同じ変更を加えた元ファイルの横でコピーを Designer で開きました。途中では、変更後の再計算に30分の上限を設定しました。2件のプロジェクトは1回目が結果なしで終わったため2回目の試行を受け、数えるのは2回目のみです。12件すべてが MaterialCraft で開き、保存コピー12件のうち7件が私たちの変更を所定に置いて修復なしで Designer に開き、その7件のうち4件が両方の AI 読み手に正しく見えました。その7件のうち2件（石と錆）は元より細かい細部を示しました。MaterialCraft はコピーに1024 px の写真サイズを保存します。それらの元は指定なしであったため、Designer は256 px で描きます。最後の1件、木材板のセットについては読み手の意見が分かれました。他の5件のコピーは金属です。ブロック間の接続なしで Designer に開き、私たちの変更はそこにはありませんでした。MaterialCraft では、それらの鏡面と光沢の写真は黒でしたが、元は Designer で色を示します。他の7件が MaterialCraft の中でどう見えるかには採点しませんでした。2つのアプリを同じ写真サイズや同じ 3D ライトに設定していなかったためです。それは私たちのミスであり、読み手の答えを見た後にその比較を省くよう決めました。文字評価には少なくとも20件のばらけたプロジェクトが必要なため、数だけを示します。また、コマンドラインツールで MaterialCraft のできあいパターン、ノイズ、マテリアル180件も試しました。163件が機能しました。他の17件は機能しませんでした。\n\nLinux と Mac で Material Maker 1.8 を確認しました。Linux では接続ブロック、ライブラリ、3D プレビュー、SVG アートワーク、エクスポート、SBSAR パブリッシング、調整可能なマテリアルを確認しました。Mac ではグラフのブックマークを探しました。また、MaterialCraft で自分が作った SBS ファイル1つを Mac で開こうとしましたが、何も開きませんでした。Material Maker のコードは独自のプロジェクトファイル型2つのみを読み込むため、互換性スコアは0です。各行には何を試したかが示され、残りはそのドキュメントとソースコードから得ています。機能スコアは2回計算します。まず未知を飛ばし、次に欠落として数えます。文字が一致すれば、より低いスコアを使います。文字が異なる場合や、機能の5分の1を超えて未知の場合には評価を与えません。同じマテリアルでこれらのアプリを計測していないため、パフォーマンスは評価しません。"
+      "h": "07f0f9681e6f",
+      "t": "Substance 3D Designer の機能は、Adobe のドキュメントをもとに確認しました。SBS は Designer 独自の形式のため、互換性は 100 としています。互換性の個別テストは行っていません。\n\nGet を使うと、MaterialCraft の Web 版がインストールされます。タイルと画像の書き出しには Mac アプリとコマンドラインツールを使用しました。開発元のドキュメントとソースコードも確認しました。\n\nMaterialCraft の Web 版 (0.5.0) と Designer 16.1.2 を、どちらも Mac で使い、Designer のプロジェクト 12 件を試しました。12 件すべて、他のユーザーが作成して公開したものです。そのうち 5 件は、同じ 6 つのブロックから作られ、値だけが異なる金属素材です。\n\n各プロジェクトを 15 分以内に MaterialCraft で開き、値を 1 つ変更して SBS として保存しました。次に Designer でそのコピーを元のプロジェクトと並べて開き、同じ変更が反映されているか確認しました。途中から、変更後の再計算には 30 分の制限を設けました。\n\n最初の試行で結果が出ないまま終了したプロジェクト 2 件は、もう一度試しました。結果には 2 回目の試行だけを含めています。12 件すべてを MaterialCraft で開けました。保存したコピー 12 件のうち 7 件は、修復なしで Designer で開き、変更も反映されました。その 7 件のうち 4 件は、2 つの AI リーダーがどちらも見た目を適切と判断しました。石と錆の 2 件は、元のプロジェクトより細部が鮮明に表示されました。MaterialCraft はコピーに画像サイズ 1024 px を保存します。元のプロジェクトではサイズが設定されていなかったため、Designer では 256 px で描画されます。残る 1 件の木の板のセットについては、リーダーの判断が分かれました。残りの 5 件は金属素材です。Designer ではブロック間の接続が失われた状態で開き、変更も反映されませんでした。MaterialCraft では、元のプロジェクトを Designer で開くと色が表示されるスペキュラ画像と光沢画像が黒くなっていました。MaterialCraft 内での残り 7 件の見た目は評価していません。2 つのアプリで画像サイズと 3D ライトを同じ設定にしていなかったためです。これは私たちのミスで、リーダーの回答を確認した後、この比較は対象外にしました。\n\nMac で MaterialCraft のコマンドラインツールを使い、パターン、ノイズ、マテリアルを 1024 ピクセルでレンダリングしました。180 件のうち 163 件が成功し、Dirt 4 を含む 17 件は失敗しました。\n\nMaterial Maker 1.8 を Linux と Mac で確認しました。Blender 書き出しの画像 6 枚はすべて開けました。Linux では、接続したブロック、ライブラリ、3D プレビュー、SVG アートワーク、書き出し、SBSAR の公開、調整可能なマテリアルを確認しました。\n\nMac では、グラフのブックマークがあるかを確認しました。また、MaterialCraft で自分たちが作成した SBS ファイルを 1 つ開こうとしましたが、何も開きませんでした。Material Maker のコードでは、独自の 2 種類のプロジェクトファイルしか読み込めないため、互換性の評価は 0 です。各行には試した内容を記載し、それ以外の情報はドキュメントとソースコードから確認しました。\n\n機能スコアは、未知の項目を除外した場合と、未対応として数えた場合の 2 通りで計算します。評価ランクが一致した場合は、低い方のスコアを採用します。ランクが異なる場合、または機能の 5 分の 1 を超える項目が未知の場合は、評価を付けません。\n\nLinux で NVIDIA L4 GPU を使い、同じ 4096 ピクセルのマテリアルグラフを MaterialCraft と Material Maker で計測しました。Substance 3D Designer は Adobe へのサインインが必要なため、この Linux テストには含めていません。"
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -432,6 +420,26 @@
       "h": "8bdfbd742036",
       "t": "GitHub、2026年"
     },
+    "cmp:substance-3d-designer:trial.summary": {
+      "h": "7fcaee5a7976",
+      "t": "Material Maker では**テクスチャを少しずつ調整しやすく**なっています。Material Maker で Levels を調整する処理は1秒未満でしたが、MaterialCraft では約9秒かかりました。\n\nMaterial Maker はプロジェクトを開く処理とテクスチャの書き出しも速く完了しました。マテリアル1件の処理時間を測りましたが、Adobe サインインが必要な Designer は比較に含められませんでした。"
+    },
+    "cmp:substance-3d-designer:trial.method": {
+      "h": "134dbf864f9e",
+      "t": "2026年12月26日、同じ Ubuntu 24.04 の Linux マシン（仮想 CPU 16 個、メモリ 64 GB、NVIDIA L4 GPU）で、Material Maker 1.8（NVIDIA L4 で Vulkan を使うネイティブ Linux ビルド）と MaterialCraft Web 0.5.0（同じ NVIDIA L4 でハードウェア OpenGL を使う Chrome for Testing 159.0.8154.112、起動オプション --use-angle=gl）を計測しました。両アプリで、2 つの 4096x4096、8-bit PNG ビットマップを Levels/Tones と Multiply 合成に通し、BaseColour、Height、Roughness マップを生成する自作グラフを使いました。MaterialCraft は WebAssembly の 1 CPU スレッドで内部処理をチャンネルあたり 16-bit で行い、非圧縮 ZIP ファイル 1 つに 8-bit Raw PNG を書き出します。Material Maker は既定で GPU 上のノードグラフをチャンネルあたり 16-bit 浮動小数点 (rgba16f) でレンダリングし、8-bit PNG ファイル 3 枚を個別に書き出します。各アプリで 3 種類の処理を 5 回ずつ、交互の順序で実行しました。毎回 1 つのアプリだけを新しいプロセスで起動し、中央値を採用しました。各アプリは処理 1 件あたり 0.1 秒までは減点されません。また、少なくともどちらかのアプリで 1 秒以上かかった処理だけを対象にします。プロジェクトファイルの確認後から、512 ピクセルのプレビューが描画され、2 秒間変化しなくなるまでを開く時間としました。Levels の境界値を 1 つ変更する処理では、2048 ピクセルのプレビューで色入力の Red 出力最大値を 0.90 から 0.00 に設定し、色が変わった結果が表示されて 2 秒間変化しなくなるまでを計測しました。書き出しは、書き出し前の処理がない新しいセッションで Export/Open をクリックしてから、出力ファイルが 2 秒間変化しなくなるまでを計測しました。テスト環境は NVIDIA L4 グラフィックカード搭載の Linux で、macOS と Windows ではテストしていません。Substance 3D Designer は Adobe へのサインインが必要なため、この Linux テストには含めていません。このテストでは、ビットマップを使った Levels と Multiply のグラフを 1 つ評価しました。プロシージャルノイズ、FX-Maps、大規模な複数グラフのプロジェクトでは、結果が異なる場合があります。"
+    },
+    "cmp:substance-3d-designer:trial.gn[Substance 3D Designer]": {
+      "h": "e4a540ddbd6b",
+      "t": "Substance 3D Designer の時間は測っていません。Adobe サインインが必要なため、Linux テストには含めていません。"
+    },
+    "cmp:substance-3d-designer:trial.gn[MaterialCraft]": {
+      "h": "823d82707388",
+      "t": "MaterialCraft Web 0.5.0 を Linux、NVIDIA L4、Chrome for Testing 159.0.8154.112（--use-angle=gl）で計測しました。チャンネルあたり16ビットで1つの CPU スレッド上でマテリアルを計算し、ZIP ファイル1つに書き出します。"
+    },
+    "cmp:substance-3d-designer:trial.gn[Material Maker]": {
+      "h": "c62bb44a73c7",
+      "t": "Material Maker 1.8 を Linux 上でネイティブに実行し、NVIDIA L4 で Vulkan を使って計測しました。既定では GPU 上でグラフを16-bit浮動小数点（rgba16f）でレンダリングし、PNG ファイル3つに分けて書き出します。"
+    },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
       "t": "他の人が私の作ったマテリアルを調整できますか？"
@@ -504,14 +512,6 @@
       "h": "180621b9b135",
       "t": "GitHub 上の MaterialCraft"
     },
-    "gr:alternatives/substance-3d-designer:Material Maker:Performance.s": {
-      "h": "57903760df10",
-      "t": "同じマテリアルでこれらのアプリを計測していません。"
-    },
-    "gr:alternatives/substance-3d-designer:Material Maker:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/substance-3d-designer:MaterialCraft:Development.s": {
       "h": "6c968f0b846d",
       "t": "MaterialCraft は2026年11月に初公開されたため、確認すべき満月のリリースはまだありません。"
@@ -520,25 +520,17 @@
       "h": "18fdd549b2ed",
       "t": "新規"
     },
-    "gr:alternatives/substance-3d-designer:MaterialCraft:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "公平なテスト用のサインイン済み Substance コピーが2つ目にないため、これらのアプリは計測していません。"
-    },
-    "gr:alternatives/substance-3d-designer:MaterialCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/substance-3d-designer:MaterialCraft:User feedback.s": {
-      "h": "88ad48be2b07",
-      "t": "MaterialCraft のユーザーフィードバックを評価するために必要な直接の意見40件を確認していません。"
+      "h": "2b19445fa344",
+      "t": "評価に使える実体験に基づく報告は見つかりませんでした。"
     },
     "gr:alternatives/substance-3d-designer:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "レポートが不足"
     },
     "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "公平なテスト用のサインイン済み Substance コピーが2つ目にないため、これらのアプリは計測していません。"
+      "h": "e4a540ddbd6b",
+      "t": "Substance 3D Designer の時間は測っていません。Adobe サインインが必要なため、Linux テストには含めていません。"
     },
     "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",

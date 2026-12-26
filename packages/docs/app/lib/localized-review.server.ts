@@ -6,6 +6,7 @@ import { reviewFor, reviewOriginal } from "../components/store-site/guides";
 import { questionsFor } from "../components/store-site/store-comparison-questions";
 import { localizedReviewCopy } from "./localized-review-copy.server";
 import { socialCard } from "./social-card.server";
+import { localizedSpeed } from "./store-report.server";
 import { reviewReport } from "./store-review.server";
 export async function loadLocalizedReview(
   localeSegment: string | undefined,
@@ -31,6 +32,8 @@ export async function loadLocalizedReview(
   const base = reviewReport(review);
   return {
     ...base,
+    score: localizedSpeed(base.score),
+    originalScores: localizedSpeed(base.originalScores),
     review: applied.rev,
     original: applied.orig ?? reviewOriginal(review),
     highlights: applied.hl ?? base.highlights,

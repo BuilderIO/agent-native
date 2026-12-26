@@ -1,0 +1,648 @@
+{
+  "units": {
+    "alt:claude-code:lead": {
+      "h": "9702678d71be",
+      "t": "**OpenCode** は無料モデルとプロバイダーを選べます。**Codex CLI** は、対応する ChatGPT プラン、API クレジット、またはローカルモデルを利用できます。"
+    },
+    "alt:claude-code:overview": {
+      "h": "ab5eac512747",
+      "t": "**3つとも、会話を続けながらプロジェクトを編集し、テストを実行して、変更内容を表示できます。** Claude Code は VS Code でファイルの横に表示でき、OpenCode はデスクトップアプリで使えます。Codex CLI はターミナルで動作し、開発元によると、デスクトップアプリや Codex Cloud でも続けて作業できます。"
+    },
+    "alt:claude-code:orig.intro": {
+      "h": "7ca9666a61e1",
+      "t": "Claude Code は、Claude モデル向けの Anthropic のコーディングエージェントです。Pro 以上の有料 Claude プランで利用するか、API の使用量に応じて支払えます。"
+    },
+    "alt:claude-code:orig.slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "中央に TypeScript ファイル、右側にテストファイルを書き終えた Claude Code の会話を表示した VS Code"
+    },
+    "alt:claude-code:orig.slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "ターミナルに表示された Claude Code。1つのセッションは入力待ち、1つは作業中、2つは完了"
+    },
+    "alt:claude-code:orig.rev.intro": {
+      "h": "430172c5aa50",
+      "t": "複数の作業を同時に進めていると、回答が必要なものを見落とすことがあります。Claude Code のターミナル表示では、質問がまとめて表示されます。"
+    },
+    "alt:claude-code:orig.rev.good[0]": {
+      "h": "3e391bab178c",
+      "t": "**細かなことも覚えておけます。** ある開発者によると、Claude Code は使っている用語を覚え、見落としそうな詳細も記録してくれます。"
+    },
+    "alt:claude-code:orig.rev.good[1]": {
+      "h": "d72f5dcc459d",
+      "t": "**ノートパソコンを閉じても作業できます。** Anthropic によると、クラウドサービスでスケジュール済みの作業を実行できます。ローカルのデスクトップでスケジュールを実行する場合は、パソコンの電源を入れておく必要があります。"
+    },
+    "alt:claude-code:orig.rev.good[2]": {
+      "h": "8c6ab1b263da",
+      "t": "**エディター内でコードを確認できます。** Anthropic の VS Code の例では、会話、元の関数、新しいテストを並べて確認できます。"
+    },
+    "alt:claude-code:orig.rev.good[3]": {
+      "h": "32b894e7aa1a",
+      "t": "**待機中の作業を確認できます。** 複数の作業で入力が必要な場合、Claude Code はターミナルで質問をまとめて表示します。"
+    },
+    "alt:claude-code:orig.rev.bad[0]": {
+      "h": "9a20b8448ab6",
+      "t": "**チャットとコーディングで利用枠を共有します。** Anthropic によると、ウェブで Claude を使うと、Claude Code に使えるプランの利用枠が少なくなることがあります。"
+    },
+    "alt:claude-code:orig.rev.bad[1]": {
+      "h": "626c21c609a2",
+      "t": "**指示が見落とされることがあります。** ある開発者によると、会話が長くなるにつれて Claude Code がルールを見落とすようになりました。権限設定でコマンドの実行範囲も制限しましょう。"
+    },
+    "alt:claude-code:orig.rev.bad[2]": {
+      "h": "aef223717904",
+      "t": "**元に戻しても変更が残ることがあります。** Anthropic によると、チェックポイントではシェルコマンドだけで変更したファイルや、ヘルパーエージェントによる大半の編集は対象になりません。元に戻すには Git のコミットを使いましょう。"
+    },
+    "alt:claude-code:orig.rev.q[0].text": {
+      "h": "73d683492e5e",
+      "t": "コードレビューに Claude Code を使っていますが、正直なところ、私の経験では人間のレビュアーより多くの問題を見つけてくれます。"
+    },
+    "alt:claude-code:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:claude-code:orig.rev.q[1].text": {
+      "h": "b6db0d34cb34",
+      "t": "Claude Code のメモリによって、このツールは私独自の癖、習慣、欠点、用語に合わせてくれます。また、面倒でつい見落としがちな、小さいけれど大切なことも記録してくれます。"
+    },
+    "alt:claude-code:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:claude-code:orig.rev.q[2].text": {
+      "h": "8ffa64208109",
+      "t": "Claude Code の UI のバグで Fast Mode の状態が誤って表示され、$150 の損失が出ました。"
+    },
+    "alt:claude-code:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:claude-code:orig.rev.q[3].text": {
+      "h": "dd27bbe2ace0",
+      "t": "Claude Code で /fork と /rewind を使ってよく作業しますが、使い勝手はひどいです。"
+    },
+    "alt:claude-code:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:claude-code:orig.rev.link": {
+      "h": "ed75e6d41f26",
+      "t": "Claude Code を見る"
+    },
+    "alt:claude-code:orig.rev.qa[0].q": {
+      "h": "a61040b16049",
+      "t": "Claude Code にファイルを編集する前に確認させることはできますか？"
+    },
+    "alt:claude-code:orig.rev.qa[0].a": {
+      "h": "87f03381b3b6",
+      "t": "はい。Anthropic によると、Manual と表示されるまで Shift+Tab を押します。Claude Code は大半の編集、コマンド、ウェブリクエストの前に確認します。"
+    },
+    "alt:claude-code:orig.rev.qa[0].sources[0]": {
+      "h": "fa5d5ecc4af1",
+      "t": "Claude Code の権限モード"
+    },
+    "alt:claude-code:orig.rev.qa[1].q": {
+      "h": "d08786ab2179",
+      "t": "すでにプラン料金を支払っているのに、なぜ請求されるのですか？"
+    },
+    "alt:claude-code:orig.rev.qa[1].a": {
+      "h": "c3c753de0a63",
+      "t": "請求先はサインイン方法で決まります。Anthropic によると、保存済みの API キーを使うと利用分が別途請求されることがあります。また、有料の使用クレジットを追加すると、プランの上限を超えて作業できます。"
+    },
+    "alt:claude-code:orig.rev.qa[1].sources[0]": {
+      "h": "214f80dd4e9b",
+      "t": "有料プランで Claude Code を使う"
+    },
+    "alt:claude-code:orig.rev.qa[1].sources[1]": {
+      "h": "8fa7812aa025",
+      "t": "Claude の利用上限"
+    },
+    "alt:claude-code:orig.rev.qa[2].q": {
+      "h": "13a3fd6509e5",
+      "t": "上限に達したら、作業を止める必要がありますか？"
+    },
+    "alt:claude-code:orig.rev.qa[2].a": {
+      "h": "23dba806d6ab",
+      "t": "利用枠がリセットされるまで待てます。追加の利用枠を購入したり、上位プランに変更したりすることもできます。"
+    },
+    "alt:claude-code:orig.rev.qa[2].sources[0]": {
+      "h": "8fa7812aa025",
+      "t": "Claude の利用上限"
+    },
+    "alt:claude-code:app:opencode.intro": {
+      "h": "831784a04475",
+      "t": "OpenCode では、プロジェクトを離れずにモデルを切り替えられます。"
+    },
+    "alt:claude-code:app:opencode.slides[0].alt": {
+      "h": "2b768e9867c7",
+      "t": "ターミナルに表示された OpenCode。追加された行は緑、削除された行は赤で示され、下にテストの成功結果が表示されている"
+    },
+    "alt:claude-code:app:opencode.slides[1].alt": {
+      "h": "fbe7a9680817",
+      "t": "OpenCode のデスクトップアプリ。左側に完了したダークモードの依頼、右側に新しいコードが表示されている"
+    },
+    "alt:claude-code:app:opencode.rev.intro": {
+      "h": "e5f855c969e4",
+      "t": "モデルを切り替えても、同じプロジェクトで作業を続けられます。ある開発者は、タスクや各プランの利用上限に合わせてモデルを切り替えています。"
+    },
+    "alt:claude-code:app:opencode.rev.good[0]": {
+      "h": "4475acb5b29c",
+      "t": "**無料で始められます。** OpenCode では無料モデルを使え、開発元は200を超えるモデルプロバイダーを掲載しています。ある開発者によると、それらのモデルと時々の有料サブスクリプションで、実際に動く製品を作れています。"
+    },
+    "alt:claude-code:app:opencode.rev.good[1]": {
+      "h": "8be6c68c962f",
+      "t": "**自分のパソコン上のモデルを使えます。** ある開発者は、OpenCode と Ollama を組み合わせて使っていると報告しています。新しいモデルに大きな仕事を任せる前に、内容がわかっているタスクで試しましょう。"
+    },
+    "alt:claude-code:app:opencode.rev.good[2]": {
+      "h": "07c94d57881d",
+      "t": "**プロジェクトの指示を引き継げます。** OpenCode のガイドによると、フォルダに AGENTS.md がない場合、通常は CLAUDE.md を読み込みます。Claude Agent モードでは、Claude Code の指示は読み込まれません。"
+    },
+    "alt:claude-code:app:opencode.rev.bad[0]": {
+      "h": "ec0765e76646",
+      "t": "**ローカルモデルは作業に苦戦することがあります。** ある開発者によると、モデルが作業の途中で止まりました。先に進む前に変更内容を確認し、テストを実行しましょう。"
+    },
+    "alt:claude-code:app:opencode.rev.bad[1]": {
+      "h": "a4c5782a4bb2",
+      "t": "**無料モデルごとに利用条件が異なります。** OpenCode には、各プロバイダーが送信内容をどのように利用できるかが掲載されています。クライアントのプロジェクトを開く前に確認しましょう。"
+    },
+    "alt:claude-code:app:opencode.rev.bad[2]": {
+      "h": "fb4be3aeda9e",
+      "t": "**夜間の作業には、電源を入れたままのパソコンが必要です。** OpenCode のドキュメントとコードには、別のマシンでサーバーを実行する方法が示されています。そのマシンの管理は自分で行う必要があります。"
+    },
+    "alt:claude-code:app:opencode.rev.q[0].text": {
+      "h": "7e4c9a4bf4d4",
+      "t": "llama.cpp で動かすローカルの Qwen 3.6 や GLM 4.7 のモデルと opencode を使っています。多くのコーディングやコード分析の作業で、とても満足しています。"
+    },
+    "alt:claude-code:app:opencode.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:claude-code:app:opencode.rev.q[1].text": {
+      "h": "2a32ed584c4b",
+      "t": "OpenCode の無料モデルだけを使い、ときどき OpenAI や Anthropic の20$のサブスクリプションを利用しています。それで完成した、実際に動く製品を作れています。"
+    },
+    "alt:claude-code:app:opencode.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:claude-code:app:opencode.rev.q[2].text": {
+      "h": "19cd7d8ea04b",
+      "t": "以前は API 利用に OpenCode を使っていましたが、修正されない問題や回避するのに疲れるような奇妙な問題が多すぎたので、Oh my Pi に乗り換えました。"
+    },
+    "alt:claude-code:app:opencode.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:claude-code:app:opencode.rev.q[3].text": {
+      "h": "2618a4cab086",
+      "t": "前回 OpenCode を試したときは、小さな VPS で起動時に OpenCode が RAM を2GB以上使おうとして、応答が止まりました。"
+    },
+    "alt:claude-code:app:opencode.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:claude-code:app:opencode.rev.qa[0].q": {
+      "h": "bc7dba677e7f",
+      "t": "OpenCode で ChatGPT プランを使えますか？"
+    },
+    "alt:claude-code:app:opencode.rev.qa[0].a": {
+      "h": "27a60d5602c0",
+      "t": "OpenCode には、サインイン方法として ChatGPT Plus と Pro が掲載されています。別途 API の請求設定をせずに、プランに含まれるモデルを使えます。"
+    },
+    "alt:claude-code:app:opencode.rev.qa[0].sources[0]": {
+      "h": "adb7ba9de145",
+      "t": "OpenCode のプロバイダー"
+    },
+    "alt:claude-code:app:opencode.rev.qa[1].q": {
+      "h": "0d6938b432f2",
+      "t": "OpenCode にファイルの編集前に確認させることはできますか？"
+    },
+    "alt:claude-code:app:opencode.rev.qa[1].a": {
+      "h": "10acfba509c3",
+      "t": "はい。OpenCode のガイドによると、編集とコマンドのそれぞれについて、承認を必須にできます。最後に一致したルールが優先されるため、ルールの順序を確認しましょう。"
+    },
+    "alt:claude-code:app:opencode.rev.qa[1].sources[0]": {
+      "h": "4cd239e79765",
+      "t": "OpenCode の権限設定"
+    },
+    "alt:claude-code:app:opencode.rev.qa[2].q": {
+      "h": "bc6b0cce823a",
+      "t": "ノートパソコンを閉じていても、OpenCode でスケジュール済みの作業を実行できますか？"
+    },
+    "alt:claude-code:app:opencode.rev.qa[2].a": {
+      "h": "4a51f558850e",
+      "t": "はい。OpenCode のドキュメントとコードには、プロジェクトにアクセスできる別のパソコンでサーバーを実行する方法が示されています。そこでエージェントに作業のスケジュールを依頼し、/automation で管理します。"
+    },
+    "alt:claude-code:app:opencode.rev.qa[2].sources[0]": {
+      "h": "058c7e8ff5dd",
+      "t": "OpenCode のスタンドアロンサーバー"
+    },
+    "alt:claude-code:app:opencode.rev.qa[2].sources[1]": {
+      "h": "d8b9d6781910",
+      "t": "OpenCode のスケジュール実行の仕組み"
+    },
+    "alt:claude-code:app:codex-cli.intro": {
+      "h": "e618d9e2c7e7",
+      "t": "Codex CLI は OpenAI のオープンソースのターミナル向けコーディングエージェントです。アカウントなしで使えるローカルモデルモードと、パソコンの電源が切れていても実行できるクラウドセッションが特徴です。"
+    },
+    "alt:claude-code:app:codex-cli.slides[0].alt": {
+      "h": "3325891b2c39",
+      "t": "通貨関数のテストを依頼する Codex CLI のターミナル画面。8 件のテストが成功し、短い回答が表示されています"
+    },
+    "alt:claude-code:app:codex-cli.slides[0].caption": {
+      "h": "eeccffb2c86f",
+      "t": "前の試行は失敗し、そのうち 1 回はコードを壊しました。"
+    },
+    "alt:claude-code:app:codex-cli.slides[1].alt": {
+      "h": "2a4b9877dd11",
+      "t": "価格関数で 1 行を削除し、1 行を追加した Codex CLI のターミナル画面。編集方法について 3 つの選択肢から答える質問が表示されています"
+    },
+    "alt:claude-code:app:codex-cli.slides[1].caption": {
+      "h": "e6a082df8006",
+      "t": "変更はまだ適用されていません。"
+    },
+    "alt:claude-code:app:codex-cli.rev.intro": {
+      "h": "4907582c5ecf",
+      "t": "開発元によると、Codex CLI はパソコン上でローカルに動作します。ChatGPT または API キーで OpenAI のモデルにサインインするか、自分のパソコン上のモデルサーバーに接続できます。"
+    },
+    "alt:claude-code:app:codex-cli.rev.good[0]": {
+      "h": "83240088b5f9",
+      "t": "**アカウントなしで、自分のパソコン上のモデルを使えます。** 開発元によると、ローカルオプションでは Ollama や LM Studio など、自分のパソコン上のモデルサーバーを使います。既定のローカルモデルがない場合、Codex がダウンロードするため、ダウンロード済みのモデルならオフラインでも使えます。"
+    },
+    "alt:claude-code:app:codex-cli.rev.good[1]": {
+      "h": "6b5e09a777db",
+      "t": "**Codex Cloud でセッションを開始できます。** 開発元によると、クラウドオプションでは保存済みのクラウド環境を使って Codex Cloud でセッションを開始するため、パソコンの電源を入れたままにする必要はありません。"
+    },
+    "alt:claude-code:app:codex-cli.rev.good[2]": {
+      "h": "2def68c07996",
+      "t": "**使い慣れた操作の一部を引き継げます。** AGENTS.md のプロジェクト指示を読み込み、承認とサンドボックスの設定を選べます。また、スキル、ヘルパーエージェント、接続済みツール、フック、プラグインをターミナルで一覧表示できます。"
+    },
+    "alt:claude-code:app:codex-cli.rev.bad[0]": {
+      "h": "b159d31c68d5",
+      "t": "**ファイル編集を元に戻す機能はありません。** Esc を 2 回押すとチャット内を前に戻れますが、ファイルは元に戻りません。ファイル編集を戻すには Git を使います。"
+    },
+    "alt:claude-code:app:codex-cli.rev.bad[1]": {
+      "h": "5f1e0ee0001c",
+      "t": "**追加するプロバイダーは、OpenAI 独自の形式で接続する必要があります。** Codex は OpenAI、Amazon Bedrock、Google Cloud Vertex AI、ローカルの Ollama または LM Studio に標準対応しています。自分で追加するプロバイダーも同じ形式で接続する必要があります。以前のチャット形式には対応していません。"
+    },
+    "alt:claude-code:app:codex-cli.rev.bad[2]": {
+      "h": "c5876030b742",
+      "t": "**CLAUDE.md は既定では読み込まれません。** Codex が読み込むのは AGENTS.md です。設定で CLAUDE.md を代替ファイル名として追加できますが、開発元が代わりに設定することはありません。"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[0].q": {
+      "h": "f7722fb55fd1",
+      "t": "Codex CLI でファイル編集を元に戻せますか？"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[0].a": {
+      "h": "4eb99b69cf19",
+      "t": "いいえ。Esc を 2 回押すとチャット内を前に戻れますが、ファイルは元に戻りません。作業を Git で管理しておけば、前の状態に戻せます。"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[0].sources[0]": {
+      "h": "f9dabeaa4570",
+      "t": "編集を巻き戻す機能に関する Codex CLI の課題"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[1].q": {
+      "h": "23a7f1a13241",
+      "t": "パソコンの電源を切っている間も、Codex CLI でジョブを実行できますか？"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[1].a": {
+      "h": "3717dce24aec",
+      "t": "クラウドセッションなら実行できます。開発元によると、クラウドオプションでは Codex Cloud でセッションを開始します。自分のパソコン上のセッションでは、パソコンの電源を入れておく必要があります。"
+    },
+    "alt:claude-code:app:codex-cli.rev.qa[1].sources[0]": {
+      "h": "ae4d29907e1d",
+      "t": "Codex CLI のクラウドオプション"
+    },
+    "alt:claude-code:out:codex-cli.action": {
+      "h": "9c8d0f1327ac",
+      "t": "Codex CLI を見る"
+    },
+    "alt:claude-code:compat.heading": {
+      "h": "34721828cad9",
+      "t": "プロジェクトの指示や設定を引き継げますか？"
+    },
+    "alt:claude-code:compat.body": {
+      "h": "379bfc07d254",
+      "t": "**移行後に権限ルールを確認してください。** OpenCode では、最後に一致したルールが適用されます。**夜間のジョブには違いがあります。** Claude のクラウドタスクと Codex Cloud のセッションはパソコンの電源が切れていても実行できます。OpenCode では、電源を入れたままにするマシンが必要です。"
+    },
+    "alt:claude-code:compat.evidence": {
+      "h": "fa5d5ecc4af1",
+      "t": "Claude Code の権限モード"
+    },
+    "alt:claude-code:compat.table.takeaway": {
+      "h": "63a3c0f56cee",
+      "t": "可能な範囲で指示を AGENTS.md に引き継ぎ、元に戻すときは Git を使いましょう。"
+    },
+    "alt:claude-code:compat.table.caption": {
+      "h": "9fd529a051f7",
+      "t": "どのアプリもコードを直接編集するため、変換が必要なプロジェクトファイルはありません。権限、スキル、フックの設定方法はアプリごとに異なります。"
+    },
+    "alt:claude-code:compat.table.col[0]": {
+      "h": "cd20ee42e310",
+      "t": "プロジェクトの指示（CLAUDE.md）"
+    },
+    "alt:claude-code:compat.table.col[1]": {
+      "h": "3e98dda5fd9e",
+      "t": "Git プロジェクトと元に戻す方法"
+    },
+    "alt:claude-code:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "知っておきたいこと"
+    },
+    "alt:claude-code:compat.table.row[0].c[0]": {
+      "h": "684e402c7928",
+      "t": "AGENTS.md がない場合は CLAUDE.md を読み込みます"
+    },
+    "alt:claude-code:compat.table.row[0].c[1]": {
+      "h": "c96cde0fc53f",
+      "t": "元に戻すには Git プロジェクトが必要です"
+    },
+    "alt:claude-code:compat.table.row[0].c[2]": {
+      "h": "bf44c4610e2a",
+      "t": "OpenCode は同じフォルダに両方ある場合、AGENTS.md を使います。また、Claude Agent モードでは Claude Code の指示を読み込みません。元に戻す機能では、無視対象のファイルと 2 MB を超える新規ファイルは対象外です。"
+    },
+    "alt:claude-code:compat.table.row[1].c[0]": {
+      "h": "0ef7eb9d4f68",
+      "t": "設定で追加した場合のみ"
+    },
+    "alt:claude-code:compat.table.row[1].c[1]": {
+      "h": "5e2c23eca99c",
+      "t": "ファイル編集を元に戻す機能はありません"
+    },
+    "alt:claude-code:compat.table.row[1].c[2]": {
+      "h": "08f50ae407ee",
+      "t": "Codex CLI は AGENTS.md を読み込みます。設定で CLAUDE.md を代替ファイル名に追加すると、AGENTS.md がない場合に読み込まれます。Esc を 2 回押してもチャット内を前に戻るだけなので、ファイル編集を戻すには Git を使います。"
+    },
+    "alt:claude-code:cred[0].text": {
+      "h": "033f7d52de60",
+      "t": "Codex CLI の画面：前の試行は失敗し、そのうち 1 回はコードを壊しました。"
+    },
+    "cmp:claude-code:gridIntro": {
+      "h": "a482a60503e3",
+      "t": "**3 つのアプリすべてが、プロジェクトの指示、権限、スキル、ヘルパーエージェントに対応しています。** Claude Code と OpenCode には元に戻せる範囲の制限が明記されており、Codex CLI にはファイル編集を元に戻す機能がありません。OpenCode はより多くのモデルプロバイダーに対応しています。Anthropic ではパソコンの電源が切れていても Claude Code のスケジュール済みジョブを実行でき、Codex CLI では Codex Cloud のセッションを開始できます。"
+    },
+    "cmp:claude-code:takeaway": {
+      "h": "f455dffd3950",
+      "t": "**異なるモデルプロバイダーを使いたい場合や、モデルをローカルで動かしたい場合は OpenCode に切り替えましょう。** 無料モデルを公開プロジェクトで試し、移行前に編集内容を確認してください。\n\n**ターミナルで OpenAI のモデルを使いたい場合、自分のパソコン上の Ollama または LM Studio のモデルを使いたい場合、あるいは Codex Cloud でセッションを使いたい場合は、Codex CLI に切り替えましょう。** OpenAI のモデルには ChatGPT プランまたは API クレジットが必要です。ローカルモデルにはどちらも必要ありません。Codex CLI にはファイル編集を元に戻す機能がないため、作業は Git で管理してください。\n\n**Claude の設定やフックを利用している場合や、ノートパソコンを閉じている間に Anthropic でスケジュール済みジョブを実行したい場合は、Claude Code を使い続けましょう。**"
+    },
+    "cmp:claude-code:method": {
+      "h": "703336e64028",
+      "t": "2026 年 12 月に Codex CLI 0.180.0、Claude Code 2.1.355、OpenCode 2.6.7 を確認しました。機能は開発元のドキュメントと公開コード、料金は開発元の料金表を参照しました。評価は、どのアプリがより優れたコードを書くかを測るものではありません。\n\n3 つのアプリすべてで AI モデルを動かさず、ターミナル上で 3 つのスクリプトジョブの所要時間を計りました。\n\n各機能は、完全対応なら 1 点、一部対応なら 0.5 点です。パソコンの電源が切れていてもスケジュール済みジョブを実行できる項目では、別のマシンを起動したままにする必要があるため、OpenCode は 0.5 点です。Codex CLI も、クラウドセッションは使えますが CLI にスケジュール済みジョブのコマンドがないため、この項目は 0.5 点です。\n\nユーザーからの評価は、各アプリのレポートに記載した情報源を参照しました。肯定的なレポートは 1 点、賛否のあるレポートは 0.5 点です。\n\nClaude Code と OpenCode は、2025 年 12 月から 2026 年 11 月まで、毎月日付と番号が付いたリリースがありました。Codex CLI も同じ各月に安定版をリリースしており、2025 年 12 月 4 日の rust-v0.65.0 から 2026 年 11 月 18 日の rust-v0.170.0 まで確認できました。\n\nClaude Code と OpenCode のスクリーンショットは各開発元から提供されたもので、異なるプロジェクトが表示されています。一部には以前のモデルが使われています。Codex CLI の画像は 2 枚とも、2026 年 12 月 24 日に同じ Mac でバージョン 0.180.0 と qwen3:8b モデルを使い、サインインせずに撮影しました。プロジェクト内のファイルで、各ジョブの進め方をモデルに指示しました。テストの前の試行は失敗しました。そのうち 1 回ではモデルがショップのコードを変更したうえで、すべてのテストに合格したと回答しました。\n\nこのガイドの草稿を作成した Claude Code と Claude モデルは Anthropic 製です。OpenAI の GPT が編集しました。Google の Gemini と Meta の Muse がユーザーからのレポートの整理を支援しました。OpenAI、Google、Meta はコーディングツールも開発しています。"
+    },
+    "cmp:claude-code:row:project-instructions.note": {
+      "h": "f21dd8818d8b",
+      "t": "Claude Code は CLAUDE.md を読み込みます。プロジェクトに CLAUDE.md がない場合は AGENTS.md を読み込みます。OpenCode は両方を読み込み、同じフォルダに両方ある場合は AGENTS.md を使います。Codex CLI は既定で AGENTS.md を読み込みます。AGENTS.md がない場合に CLAUDE.md を読み込ませるには、設定の代替ファイル名に CLAUDE.md を追加してください。"
+    },
+    "cmp:claude-code:row:permissions.note": {
+      "h": "9e3d1193596a",
+      "t": "ルールの適用方法はそれぞれ異なります。OpenCode では最後に一致したルールが適用されます。Codex CLI では、承認設定とサンドボックス設定を組み合わせてコマンドを制御します。たとえば、読み取り専用や、このプロジェクトフォルダ内に限定する設定があります。"
+    },
+    "cmp:claude-code:row:undo.note": {
+      "h": "ea889e538c22",
+      "t": "Claude Code は、シェルコマンドだけで変更されたファイルや、ヘルパーエージェントによるほとんどの編集を元に戻せません。OpenCode では Git プロジェクトが必要で、無視対象のファイルと 2 MB を超える新規ファイルは対象外です。Codex CLI にはファイル編集を元に戻すコマンドがありません。Esc を 2 回押すとチャット内を前に戻れますが、ファイルは元に戻りません。ファイル編集を戻すには Git を使います。"
+    },
+    "cmp:claude-code:row:model-choice.note": {
+      "h": "bf2c454e0981",
+      "t": "Claude Code はゲートウェイ経由で他のモデルにも接続できますが、Anthropic はサポートしていません。OpenCode は 200 を超えるプロバイダーと、自分のパソコン上のモデルに対応しています。Codex CLI は OpenAI、Amazon Bedrock、Google Cloud Vertex AI、Ollama、LM Studio に標準対応しています。追加するプロバイダーも、OpenAI 独自の形式で接続すれば利用できます。"
+    },
+    "cmp:claude-code:row:skills.note": {
+      "h": "35c8efca5953",
+      "t": "OpenCode は .claude フォルダ内のスキルも検出します。Codex CLI ではターミナルにスキルを一覧表示できます。"
+    },
+    "cmp:claude-code:row:helper-agents.note": {
+      "h": "cbe3c0b6cb62",
+      "t": "OpenCode ではヘルパーごとに別のモデルを設定できます。Codex CLI にはエージェントのコマンドセンターがあり、セッション内でヘルパーエージェントを切り替えられます。"
+    },
+    "cmp:claude-code:row:mcp.note": {
+      "h": "1977eac27f42",
+      "t": "3 つのアプリはすべて MCP サーバーに接続できます。MCP サーバーはエージェントが呼び出せる追加ツールです。Codex CLI では設定で定義し、ターミナルにツールを一覧表示できます。"
+    },
+    "cmp:claude-code:row:scripts-plugins.note": {
+      "h": "1c707c87e00a",
+      "t": "Claude Code はフックを使ってスクリプトを実行します。OpenCode はプラグインを使います。Codex CLI には設定で管理するライフサイクルフックと、プラグインブラウザーがあります。"
+    },
+    "cmp:claude-code:row:scheduled-cloud.note": {
+      "h": "2d6cfabce56d",
+      "t": "クラウドのスケジュール済みタスクは、パソコンの電源が切れていても Anthropic のインフラ上で実行されます。デスクトップのスケジュール機能と /loop には、自分のマシンが必要です。Anthropic はクラウドタスクをリサーチプレビューとしています。OpenCode では、別の OpenCode サーバーを常時稼働させて管理すれば、パソコンの電源が切れていてもスケジュール済みジョブを実行できます。Codex CLI ではパソコンが不要な Codex Cloud のセッションを開始できますが、CLI 自体にはスケジュール済みジョブのコマンドがありません。先にクラウド環境を設定してください。"
+    },
+    "cmp:claude-code:row:desktop-app.note": {
+      "h": "d2fd4781bc90",
+      "t": "3 つともターミナル以外でも使えます。開発元によると、Codex デスクトップアプリでセッションを続けられます。"
+    },
+    "cmp:claude-code:row:phone.note": {
+      "h": "947a8c2dcfd2",
+      "t": "Claude Code は Claude のスマートフォンアプリから利用できます。OpenCode には iPhone と Android 向けの専用アプリがあります。Codex CLI の開発元はデスクトップアプリとモバイルアプリ向けのバックグラウンドサービスについて説明していますが、この方法は実験的で、設定が必要です。"
+    },
+    "cmp:claude-code:fb[0].love": {
+      "h": "e50841cf4b80",
+      "t": "コードレビューに使っている人の 1 人は、「自分の経験では、人間のレビュー担当者より多くの問題を見つけてくれる」と述べています。別の人は、記憶機能が「自分の癖、習慣、欠点、用語に合わせてくれる」と話しています。"
+    },
+    "cmp:claude-code:fb[0].miss": {
+      "h": "dd6c9d8fe189",
+      "t": "予測しやすい制限と指示への従い方。ある人は、会話が半分ほど進むと「ルールを破り始める」と感じています。別の人は、表示の不具合で「$150 の損失が出た」と述べています。"
+    },
+    "cmp:claude-code:fb[0].q[0].text": {
+      "h": "4e3dbc90ce5b",
+      "t": "自分の経験では、人間のレビュー担当者より多くの問題を見つけてくれる"
+    },
+    "cmp:claude-code:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026 年"
+    },
+    "cmp:claude-code:fb[0].q[1].text": {
+      "h": "87db35c58551",
+      "t": "自分の癖、習慣、欠点、用語に合わせてくれる"
+    },
+    "cmp:claude-code:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026 年"
+    },
+    "cmp:claude-code:fb[0].q[2].text": {
+      "h": "4df0acdb9f08",
+      "t": "ルールを破り始める"
+    },
+    "cmp:claude-code:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026 年"
+    },
+    "cmp:claude-code:fb[0].q[3].text": {
+      "h": "d77a905f9c92",
+      "t": "$150 の損失が出た"
+    },
+    "cmp:claude-code:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026 年"
+    },
+    "cmp:claude-code:fb[1].love": {
+      "h": "36c3416dcc7b",
+      "t": "ある人は「OpenCode の無料モデルだけ」と時々利用する $20 のプランで「完成して動く製品」を作っています。別の人は Claude が使えないときに OpenCode を使い始め、「信頼できそう」と感じたそうです。"
+    },
+    "cmp:claude-code:fb[1].miss": {
+      "h": "ab8991dee0a4",
+      "t": "使いやすさと動作の軽さ。別のツールに移行した人の 1 人は、OpenCode は「CPU 使用率が非常に高くなる」と述べています。ローカルモデルでジョブが止まったり、手順が失敗したりするという報告もあります。"
+    },
+    "cmp:claude-code:fb[1].q[0].text": {
+      "h": "403aa300a57f",
+      "t": "OpenCode の無料モデルだけを使い、たまに OpenAi または Anthropic の 20$ サブスクを利用しています。"
+    },
+    "cmp:claude-code:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "cmp:claude-code:fb[1].q[1].text": {
+      "h": "dd380e42e9fb",
+      "t": "信頼できそうです"
+    },
+    "cmp:claude-code:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "cmp:claude-code:fb[1].q[2].text": {
+      "h": "fb9a350c9125",
+      "t": "CPU 使用率が非常に高くなります"
+    },
+    "cmp:claude-code:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "cmp:claude-code:trial.summary": {
+      "h": "0625af1a6a5a",
+      "t": "**Claude Code と Codex CLI はほぼ互角でした。** どちらも 200 個のファイルを読むとき、OpenCode より約 19 秒短縮しました。検索時間は 3 つともほぼ同じでした。スクリプトによる応答では、AI モデルが考える時間は含まれません。"
+    },
+    "cmp:claude-code:trial.method": {
+      "h": "2f46078e5005",
+      "t": "2026年12月25日 · M4 チップ、10 コア、16 GB メモリを搭載し、macOS 26.6.2 を実行する Mac mini でテストしました。Codex CLI 0.180.0、Claude Code 2.1.355、OpenCode 2.6.7 を同じ Mac mini のターミナルで、1 つずつ実行しました。各アプリを 3 回ずつ試し、結果を除外した回はありません。各アプリで VS Code の TypeScript ファイルを 40 個すべて読み込み、それぞれの著作権表示に「and contributors」を追加して、git diff --stat で変更を集計しました。さらに 2 つの作業として、各アプリで別の VS Code ファイルを 200 個、1 つずつすべて読み込み、Git のソースコードから同じ 100 個の語句を 20 個ずつ 5 回に分けて検索しました。検索結果は、想定される 1,066 件の一致と照合しました。これらの検索単位は、一般的な個々のコーディング依頼より大きめです。各回で新しいプロファイルとプロジェクトの新しいコピーを使いました。Return キーを押してから最後の応答が終わるまで計測しました。同じ Mac にあるサーバーからスクリプトによる応答を送り、各アプリが応答を待っていた時間を差し引きました。アプリの起動やプロンプトの入力時間は計測していません。実際の AI モデルを使う場合は、応答を待つ時間もかかります。実際のコーディング作業でどれだけ時間を節約できるかは測定していません。このテストから、モデルの回答の速さや質は分かりません。各回で新しいプロファイルを使ったため、Claude Code がプラグイン一覧を自動ダウンロードする機能をオフにしました。Codex CLI は残り 2 つの後に計測し、3 つすべての評価を再計算しました。その結果、Claude Code の評価は 100 から 99 に下がりました。"
+    },
+    "cmp:claude-code:qa[0][0]": {
+      "h": "1423f72a6b16",
+      "t": "OpenCode は本当に無料ですか？"
+    },
+    "cmp:claude-code:qa[0][1]": {
+      "h": "e8da38943578",
+      "t": "アプリは無料です。選んだモデルの料金だけを支払います。無料で使えるモデルもあります。"
+    },
+    "cmp:claude-code:qa[0][2]": {
+      "h": "8b75519c5f1e",
+      "t": "OpenCode のモデル"
+    },
+    "cmp:claude-code:qa[1][0]": {
+      "h": "ee1a692b5aca",
+      "t": "OpenCode で Claude のプランを使えますか？"
+    },
+    "cmp:claude-code:qa[1][1]": {
+      "h": "ede81bc6a971",
+      "t": "はい。OpenCode のガイドでは、先に Claude Code をインストールしてサインインするよう案内しています。Claude Agent モードでは、お使いのコンピューター上で Claude Code が実行されますが、Claude Code の設定、CLAUDE.md、フック、スキル、MCP サーバー、メモリは使われません。"
+    },
+    "cmp:claude-code:qa[1][2]": {
+      "h": "18bdf2bf097a",
+      "t": "OpenCode の Claude Agent"
+    },
+    "cmp:claude-code:qa[2][0]": {
+      "h": "46dc00540026",
+      "t": "CLAUDE.md を書き直す必要がありますか？"
+    },
+    "cmp:claude-code:qa[2][1]": {
+      "h": "9cde8879df45",
+      "t": "通常はそのまま使えます。OpenCode のガイドによると、同じフォルダに両方のファイルがある場合は AGENTS.md が優先されます。Claude Agent を使う場合、Claude Code の指示は読み込まれません。"
+    },
+    "cmp:claude-code:qa[2][2]": {
+      "h": "4297a56f5ed5",
+      "t": "OpenCode のプロジェクト指示"
+    },
+    "cmp:claude-code:qa[3][0]": {
+      "h": "5b4c8521b017",
+      "t": "コードは自分のコンピューター内にとどまりますか？"
+    },
+    "cmp:claude-code:qa[3][1]": {
+      "h": "fc49d5ec6cba",
+      "t": "OpenCode ではモデルをローカルで実行できます。ホスト型モデルを使う場合、送信したコードはプロバイダーに送られます。プライベートなコードを使う前に、接続したツールも個別に確認してください。"
+    },
+    "cmp:claude-code:qa[3][2]": {
+      "h": "adb7ba9de145",
+      "t": "OpenCode のプロバイダー"
+    },
+    "cmp:claude-code:qa[4][0]": {
+      "h": "746c0cf620e2",
+      "t": "Windows でも使えますか？"
+    },
+    "cmp:claude-code:qa[4][1]": {
+      "h": "ae3ad3dcf6fa",
+      "t": "3 つともターミナルとデスクトップアプリの両方で使えます。"
+    },
+    "cmp:claude-code:qa[4][2]": {
+      "h": "41bfff3aa2ce",
+      "t": "OpenCode のダウンロード"
+    },
+    "cmp:claude-code:qa[5][0]": {
+      "h": "6690c54fe405",
+      "t": "OpenAI アカウントなしで Codex CLI を使えますか？"
+    },
+    "cmp:claude-code:qa[5][1]": {
+      "h": "d5bf9212821b",
+      "t": "はい。自分のコンピューター上のモデルを使えます。Codex CLI の開発元によると、--oss を使うには、自分で起動した Ollama または LM Studio のローカルサーバーが必要です。OpenAI のモデルを使うには、ChatGPT へのサインインまたは API キーが必要です。"
+    },
+    "cmp:claude-code:qa[5][2]": {
+      "h": "4f874d72b9c7",
+      "t": "Codex CLI のローカルプロバイダーの選択肢"
+    },
+    "cmp:claude-code:qa[6][0]": {
+      "h": "0e3a38edfcbe",
+      "t": "Codex CLI は CLAUDE.md を読み込みますか？"
+    },
+    "cmp:claude-code:qa[6][1]": {
+      "h": "d3785b786c27",
+      "t": "既定では読み込みません。プロジェクト指示として AGENTS.md を読み込みます。AGENTS.md がない場合に CLAUDE.md を読み込ませるには、フォールバック用のファイル名の設定に CLAUDE.md を追加してください。"
+    },
+    "cmp:claude-code:qa[6][2]": {
+      "h": "74898c4e6b75",
+      "t": "Codex がプロジェクト指示を見つける方法"
+    },
+    "cmp:claude-code:qa[7][0]": {
+      "h": "dc7d3b83b1ab",
+      "t": "プロジェクトの設定は引き継げますか？"
+    },
+    "cmp:claude-code:qa[7][1]": {
+      "h": "0212fc6db6da",
+      "t": "OpenCode は通常、.claude フォルダ内のスキルを見つけます。**権限は個別に確認してください。** OpenCode のガイドによると、一致するルールが複数ある場合は、最後のルールが適用されます。Claude Agent 経由で接続する場合は、そのモードで使われない設定やスキルも考慮してください。"
+    },
+    "cmp:claude-code:qa[7][2]": {
+      "h": "4cd239e79765",
+      "t": "OpenCode の権限"
+    },
+    "cmp:claude-code:link[0]": {
+      "h": "a28c62554f55",
+      "t": "Claude Code の設定"
+    },
+    "cmp:claude-code:link[1]": {
+      "h": "ddbfd197b92c",
+      "t": "Codex CLI"
+    },
+    "cmp:claude-code:link[2]": {
+      "h": "9ac1a92890bd",
+      "t": "Windows 版 ChatGPT デスクトップアプリ"
+    },
+    "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
+      "h": "2a89f3794867",
+      "t": "3 つともコードを直接扱えます。指示、過去のセッション、設定がどの程度引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/claude-code:Claude Code:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/claude-code:OpenCode:Compatibility.s": {
+      "h": "2a89f3794867",
+      "t": "3 つともコードを直接扱えます。指示、過去のセッション、設定がどの程度引き継がれるかはテストしていません。"
+    },
+    "gr:alternatives/claude-code:OpenCode:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
+      "h": "bb7ca856d981",
+      "t": "Codex CLI のユーザー評価を採点するために必要な、実体験に基づく意見 10 件を確認できていません。"
+    },
+    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    }
+  }
+}

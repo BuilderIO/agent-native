@@ -94,7 +94,9 @@ function ResultRow({
   to: string;
   app: string;
 }) {
-  const passed = chart.bars[0].value;
+  const first = chart.bars.at(0);
+  if (!first) throw new Error("Missing result for " + chart.title);
+  const passed = first.value;
   const total = chart.bars.reduce((sum, bar) => sum + bar.value, 0);
   return (
     <tr className={"border-b " + line}>
@@ -112,7 +114,7 @@ function ResultRow({
         >
           {passed > 0 && passed < total && <Mark status="partial" />}
           <span className={link}>
-            {passed}/{total} {chart.bars[0].label.toLowerCase()}
+            {passed}/{total} {first.label.toLowerCase()}
           </span>
         </GradeLink>
       </td>
