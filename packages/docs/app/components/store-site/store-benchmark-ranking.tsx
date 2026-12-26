@@ -512,30 +512,34 @@ function gradeCell(r: Listed, { field, i }: (typeof everyColumn)[number]) {
                 ? (r.project?.status ?? "No public record")
                 : (reason?.status ?? text.counted),
             );
-  const details = files?.note
-    ? [
-        files.total > 0 && `${files.label}: ${files.passed} of ${files.total}.`,
-        files.detail,
-        files.note,
-        value === null && r.score !== null && outsideOverall,
-      ]
-    : field === "Performance" && value !== null
+  const details =
+    files?.note || files?.detail
       ? [
-          r.performanceRange && borderlineNote(r.performanceRange),
-          r.performanceNote,
+          files.total > 0 &&
+            `${files.label}: ${files.passed} of ${files.total}.`,
+          files.detail,
+          files.note,
+          value === null && r.score !== null && outsideOverall,
         ]
-      : [
-          reason?.sentence ??
-            (field === "User feedback" && value === null && fewReports),
-        ];
+      : field === "Performance" && value !== null
+        ? [
+            r.performanceRange && borderlineNote(r.performanceRange),
+            r.performanceNote,
+          ]
+        : [
+            reason?.sentence ??
+              (field === "User feedback" && value === null && fewReports),
+          ];
   return {
     value,
     status,
     /** How many people’s reports are behind the grade, or counted so far. */
     reports:
-      field === "User feedback" && r.reports
-        ? r.reports + (r.reports === 1 ? " report" : " reports")
-        : undefined,
+      files?.total && !files.instead
+        ? `${files.passed} of ${files.total} files`
+        : field === "User feedback" && r.reports
+          ? r.reports + (r.reports === 1 ? " report" : " reports")
+          : undefined,
     details: details.filter(Boolean).join(" "),
   };
 }

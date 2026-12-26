@@ -1807,6 +1807,31 @@
       "GitHub": 62
     }
   },
+  "Emdash": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [2, 1, 3],
+        "href": "https://news.ycombinator.com/item?id=47140322"
+      },
+      {
+        "label": "Reddit",
+        "counts": [1, 0, 1],
+        "href": "https://www.reddit.com/r/ClaudeCode/comments/1r9wcxc"
+      },
+      {
+        "label": "Zenn",
+        "counts": [0, 1, 0],
+        "href": "https://zenn.dev/fujiya228/articles/5b2dfc32c305b8"
+      },
+      {
+        "label": "Jiongan Mu",
+        "counts": [0, 1, 0],
+        "href": "https://jiongan.mu/notes/emdash.html"
+      }
+    ]
+  },
   "Ente Photos": {
     "finalCheck": true,
     "sources": [
@@ -5908,6 +5933,21 @@
         "label": "G2",
         "counts": [1, 3, 0],
         "href": "https://www.g2.com/products/iterm2/reviews"
+      }
+    ]
+  },
+  "muCommander": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "AlternativeTo",
+        "counts": [0, 1, 0],
+        "href": "https://alternativeto.net/software/mucommander/about/"
+      },
+      {
+        "label": "Reddit",
+        "counts": [0, 1, 0],
+        "href": "https://www.reddit.com/r/mac/comments/zngcuz"
       }
     ]
   },

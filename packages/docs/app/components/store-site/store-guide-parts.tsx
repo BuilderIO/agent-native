@@ -32,7 +32,7 @@ const copy = {
   credits: "Credits",
   license: "License",
   feedback:
-    "A grade needs at least 40 firsthand reports. The bar shows how those reports break down. Bug trackers, support forums and reviews of phone apps outside this comparison don’t count.",
+    "A grade needs at least 10 firsthand reports. Small samples are less certain. The bar shows how those reports break down. Bug trackers, support forums and reviews of phone apps outside this comparison don’t count.",
 };
 
 const section =

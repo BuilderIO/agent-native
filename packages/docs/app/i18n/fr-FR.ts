@@ -4517,6 +4517,8 @@ const frFR = {
     levelFullSource: "Code source complet",
     levelExtensions: "Extensions",
     levelSettings: "Paramètres",
+    fileCount: "{{passed}} fichiers sur {{total}}",
+    reportCount: "Avis : {{count}}",
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",
