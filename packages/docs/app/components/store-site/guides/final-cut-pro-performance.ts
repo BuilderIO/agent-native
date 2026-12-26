@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
   "**Final Cut Pro was faster at exporting, Kdenlive at jumping around the timeline.** Exporting one minute of 1080p video took 9.3 seconds in Final Cut Pro and 13.9 in Kdenlive. Eight jumps in a ten-minute edit took 2.2 seconds in total in Kdenlive and 3.4 in Final Cut Pro. Opening a ten-minute project took about five seconds in both.";
 const method =

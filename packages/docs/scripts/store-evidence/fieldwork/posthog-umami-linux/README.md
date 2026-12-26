@@ -6,11 +6,11 @@ Each day from September 1 through November 29 UTC, 500 new visitors opened /shop
 
 We ran three pairs, starting with PostHog, then Umami, then PostHog. Each turn used a fresh browser profile, an untimed pass, five seconds at the starting page and a repeat pass with ordinary caches. PostHog reused cached reports. Timing started with navigation or the final Apply click and ended at the first sustained completed report followed by two animation frames. We checked all 18 end pictures before reading the times. We kept every round.
 
-| Task | PostHog median | Umami median |
-| --- | ---: | ---: |
-| Open the 90-day page table | 1,007.94 ms | 591.43 ms |
-| Narrow it to the last 30 days | 453.72 ms | 206.56 ms |
-| Open the 90-day signup funnel | 1,115.58 ms | 89,722.58 ms |
+| Task                          | PostHog median | Umami median |
+| ----------------------------- | -------------: | -----------: |
+| Open the 90-day page table    |    1,007.94 ms |    591.43 ms |
+| Narrow it to the last 30 days |      453.72 ms |    206.56 ms |
+| Open the 90-day signup funnel |    1,115.58 ms | 89,722.58 ms |
 
 Both tables showed 45,000, 22,500 and 11,250 views over 90 days and 15,000, 7,500 and 3,750 over 30 days. The strict funnel used a 60-minute window. Umami displayed 45.0k, 22.5k and 11.3k. Every report response confirmed 45,000, 22,500 and 11,250 visitors. The date change stayed below a second in both apps. Only two tasks qualified, so we gave no grade.
 

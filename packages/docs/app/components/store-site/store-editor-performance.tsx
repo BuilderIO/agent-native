@@ -92,9 +92,11 @@ export function EditorPerformance({
           key={extra.source}
           className="mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]"
         >
-          <p className="mt-0 mb-2">
-            <Highlights text={extra.summary} />
-          </p>
+          {extra.summary.split("\n\n").map((paragraph, index) => (
+            <p key={index} className="mt-0 mb-2">
+              <Highlights text={paragraph} />
+            </p>
+          ))}
           {extra.apart && (
             <>
               <ApartGrades trial={extra} />
