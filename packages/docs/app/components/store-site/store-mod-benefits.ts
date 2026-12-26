@@ -535,7 +535,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Choose Tomorrow 9 AM, Next week, or a custom date and time, and the tab leaves your workspace until it is due.",
       "If you need the page sooner, find it in the snoozed list and choose Wake now.",
-      "Only an active, unpinned web page can be snoozed, to a time in the future.",
+      "An overdue tab reopens when Zen next starts, restoring its workspace session when it can. Save form entries before snoozing, and remember only an active, unpinned web page can be snoozed, to a time in the future.",
     ],
     howTo:
       "Open Snooze tabs on the page you want to revisit and pick when it should come back.",
@@ -545,7 +545,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Take a page, a space or the whole workspace out of AppFlowy as ordinary Markdown files you can keep, search and edit anywhere.",
     points: [
       "Each export makes its own folder with one Markdown file per document and subfolders for nested pages.",
-      "Headings, lists, checkboxes, simple tables and code stay editable as text.",
+      "Your headings, lists, checkboxes, simple tables and code stay editable as text.",
       "Databases, chats and attachments stay in AppFlowy, and your pages are not moved or deleted.",
     ],
     howTo:
@@ -556,7 +556,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Read the mail from people first and leave newsletters and automated notices for later, without either pile getting lost.",
     points: [
       "Direct and Lists tabs carry live conversation counts, and your date headings stay in place in both.",
-      "Lists holds mailing lists, newsletters, billing notices and automated updates.",
+      "You can leave mailing lists, newsletters, billing notices and automated updates in Lists until later.",
       "Your messages stay where they are, and Esc brings the unified inbox straight back.",
     ],
     howTo:
@@ -678,8 +678,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Keep Zen beside your full Agent-Native chat in one window, so a page and the conversation about it stay on screen together.",
     points: [
-      "Opens with one click instead of switching windows back and forth.",
-      "Requires macOS window control.",
+      "You can open it with one click instead of switching windows back and forth.",
+      "You need macOS window control for it.",
     ],
     howTo:
       "Turn on Agent Split View, then open it to place Zen beside your Agent-Native chat.",
@@ -776,7 +776,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Keep your inbox list on the left and read the selected conversation on the right, without opening each message in turn.",
     points: [
       "The list stays put while you read, so the next message is one click away.",
-      "Needs a window at least 1024 px wide.",
+      "You need a window at least 1024 px wide.",
     ],
     howTo:
       "Turn on the reading pane; the conversation opens beside your inbox list.",
