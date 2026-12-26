@@ -344,6 +344,24 @@ it("grades the two embedded whiteboards across eight charts and leaves AFFiNE un
   expect(rows.find((row) => row.app === "AFFiNE")?.performance).toBeNull();
 });
 
+it.each(["miro", "lucidchart", "omnigraffle"])(
+  "attributes Excalidraw’s speed to tldraw on the %s guide",
+  (slug) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert(guide);
+    const row = guideScores(guide).rows.find(
+      (item) => item.app === "Excalidraw",
+    );
+    expect(row?.performance).toBe(100);
+    expect(row?.performanceHref).toBe("/apps/alternatives/tldraw/#performance");
+    expect(row?.performanceNote).toContain(
+      `${guide.name} wasn’t in that test.`,
+    );
+    expect(row?.performanceNote).toContain("3,240 seats per chart");
+    expect(row?.performanceNote).not.toContain("AFFiNE");
+  },
+);
+
 // oracle-change: drawDB and ChartDB have been timed. dbdiagram.io wasn’t in that test, so it stays untimed.
 it("grades drawDB and ChartDB from one database, and not dbdiagram.io", () => {
   const guide = alternatives.find((page) => page.slug === "dbdiagram-io");
