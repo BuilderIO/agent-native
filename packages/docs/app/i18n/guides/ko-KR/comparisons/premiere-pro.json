@@ -1,0 +1,852 @@
+{
+  "units": {
+    "alt:premiere-pro:lead": {
+      "h": "3e3226a6e695",
+      "t": "**Premiere Pro를 떠나려면 프로젝트 사이가 가장 좋습니다. 고객의 수정 작업을 진행하는 중간은 피하세요.** 여기서 살펴본 무료 편집기 세 가지 모두 Premiere 프로젝트를 열지 못했습니다. 결국 편집 내용을 얼마나 다시 만들 의향이 있는지가 관건입니다."
+    },
+    "alt:premiere-pro:overview": {
+      "h": "619baea61f35",
+      "t": "**새 인터뷰나 다큐멘터리를 직접 마무리할 계획이라면 Kdenlive가 잘 맞고**, 짧은 영상을 만든다면 FilmCraft가 Premiere와 가장 비슷합니다. Shotcut은 여러 소스의 영상을 간단히 편집하기 좋습니다."
+    },
+    "alt:premiere-pro:orig.intro": {
+      "h": "660dfae219b4",
+      "t": "Premiere Pro는 Adobe의 Mac 및 Windows용 구독형 동영상 편집기입니다."
+    },
+    "alt:premiere-pro:orig.slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "북극 노르웨이 여행 영상이 열린 Premiere Pro"
+    },
+    "alt:premiere-pro:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 열린 Premiere Pro"
+    },
+    "alt:premiere-pro:orig.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Tears of Steel의 한 장면에 자막이 표시된 Premiere Pro"
+    },
+    "alt:premiere-pro:orig.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:orig.slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "오디오 믹서가 열린 Premiere Pro"
+    },
+    "alt:premiere-pro:orig.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:orig.rev.intro": {
+      "h": "7bee5202f8a0",
+      "t": "**상대가 Premiere 프로젝트 파일을 다시 받길 기대한다면 Premiere가 안심할 수 있는 선택이며**, 검색 및 음성 인식 기능으로 영상이 많은 작업의 시간을 줄여 줍니다."
+    },
+    "alt:premiere-pro:orig.rev.good[0]": {
+      "h": "76f3abd8f813",
+      "t": "**수정 작업이 간단합니다.** Premiere에서는 고객 요청을 빠르게 반영할 수 있어, 타임라인을 변환한 뒤 고치는 수고가 없습니다."
+    },
+    "alt:premiere-pro:orig.rev.good[1]": {
+      "h": "3233193cf903",
+      "t": "**설명으로 장면을 검색할 수 있습니다.** “다리 위의 두 사람”을 검색하자 알맞은 클립이 나왔습니다. 큰 프로젝트에서 파일명을 하나씩 살펴보는 것보다 편리합니다."
+    },
+    "alt:premiere-pro:orig.rev.good[2]": {
+      "h": "326cb602df21",
+      "t": "**대본에서 자막을 만들 수 있습니다.** Premiere가 음성을 자막으로 바꿔 주어 수정할 수 있었습니다. 다만 일부 단어는 한 번 더 손봐야 했습니다."
+    },
+    "alt:premiere-pro:orig.rev.bad[0]": {
+      "h": "50d4b2e8d6a5",
+      "t": "**작업이 없는 기간에도 계속 비용을 내야 합니다.** Adobe의 미국 개인 요금제는 1년 약정에 월별 결제 방식으로 월 $22.99입니다."
+    },
+    "alt:premiere-pro:orig.rev.bad[1]": {
+      "h": "f6e8afa24892",
+      "t": "**Premiere 자체 내보내기 파일에서도 작업 내용이 사라집니다.** Premiere가 자체 OpenTimelineIO 및 AAF 내보내기 파일을 다시 열었을 때 색상 조정이 사라졌습니다. 원본 프로젝트를 보관하세요."
+    },
+    "alt:premiere-pro:orig.rev.q[0].text": {
+      "h": "7e895d32b4ab",
+      "t": "여러 프로그램에서 호환되는 프로젝트가 필요하다면 경쟁 상대가 없습니다"
+    },
+    "alt:premiere-pro:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:premiere-pro:orig.rev.q[1].text": {
+      "h": "2cf0246ffe8e",
+      "t": "Premiere Pro를 쓸 때보다 Kdenlive에서 작업물이 사라지는 일이 크게 줄었습니다"
+    },
+    "alt:premiere-pro:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:orig.rev.q[2].text": {
+      "h": "4b1be11a0c64",
+      "t": "Premiere의 프록시 기능 없이는 작업할 수 없습니다."
+    },
+    "alt:premiere-pro:orig.rev.q[2].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "alt:premiere-pro:orig.rev.q[3].text": {
+      "h": "36e145ddba2e",
+      "t": "Premiere Pro가 자주 충돌했고 간단한 작업을 하기도 조금 번거로웠습니다."
+    },
+    "alt:premiere-pro:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:orig.rev.link": {
+      "h": "674c931dc9f6",
+      "t": "Premiere Pro 방문하기"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].q": {
+      "h": "5b428d09d7ff",
+      "t": "Premiere가 없는 사람에게 편집본을 보낼 수 있나요?"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].a": {
+      "h": "92ce1e12d98a",
+      "t": "Adobe는 Final Cut Pro XML, AAF 및 OpenTimelineIO 내보내기를 안내합니다. 상대 편집자가 어떤 형식을 지원하는지 확인하고 미디어 파일과 참고용 동영상도 함께 보내세요."
+    },
+    "alt:premiere-pro:orig.rev.qa[0].sources[0]": {
+      "h": "b141594ec515",
+      "t": "Adobe의 내보내기 형식"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].q": {
+      "h": "c67c672f78dd",
+      "t": "$22.99를 내면 Premiere를 한 달만 쓸 수 있나요?"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].a": {
+      "h": "429376aeb678",
+      "t": "아니요. 이 가격은 1년 요금제를 월별로 결제할 때 적용됩니다."
+    },
+    "alt:premiere-pro:orig.rev.qa[1].sources[0]": {
+      "h": "73d3dddc1a7e",
+      "t": "Adobe 요금제"
+    },
+    "alt:premiere-pro:app:kdenlive.intro": {
+      "h": "a48f29c69a5c",
+      "t": "Kdenlive는 인터뷰나 다큐멘터리처럼 **처음부터 새로 시작하는 대형 프로젝트에 적합한 무료 편집기입니다.** 사용 설명서에는 멀티 카메라 편집과 대용량 클립의 가벼운 사본을 사용하는 방법이 나와 있지만, Premiere 프로젝트는 열리지 않았습니다."
+    },
+    "alt:premiere-pro:app:kdenlive.slides[0].alt": {
+      "h": "c66df5e9f252",
+      "t": "북극 노르웨이 여행 영상이 열린 Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[1].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 열린 Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[2].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Tears of Steel의 한 장면에 자막이 표시된 Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "오디오 믹서가 열린 Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.intro": {
+      "h": "4e608ab3c265",
+      "t": "Kdenlive는 직접 마무리할 장편 프로젝트에 적합하며, 중첩 시퀀스와 스코프도 제공해 Premiere 편집자에게 익숙합니다."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[0]": {
+      "h": "ca0ac37b9476",
+      "t": "**사용 설명서에서 멀티 카메라 편집과 프록시 사용법을 안내합니다.** 재생 중 카메라를 전환하는 방법과 대용량 클립의 가벼운 사본으로 편집하는 방법을 설명합니다. 두 기능은 직접 사용해 보지 않았습니다."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[1]": {
+      "h": "7afd95d3d1e9",
+      "t": "**반복해서 쓰는 요소를 한곳에서 관리할 수 있습니다.** 사용 설명서에는 한 시퀀스를 다른 시퀀스 안에 넣는 방법이 나와 있습니다. 이렇게 하면 반복해서 쓰는 인트로를 한 번만 편집하면 됩니다."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[2]": {
+      "h": "d39270e85c35",
+      "t": "**색 보정 기능이 잘 갖춰져 있습니다.** 색상 휠 옆에 스코프가 있어 밝은 영역의 세부 정보가 사라질 위험이 있는지 확인할 수 있습니다."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.bad[0]": {
+      "h": "539b19c2e787",
+      "t": "**Premiere 편집본을 옮기면 손봐야 할 부분이 생깁니다.** Kdenlive는 Premiere 프로젝트를 열지 못했고, 내보낸 타임라인에는 제목이 빠지거나 이미지 크기가 바뀌었습니다. 새 작업에 쓰는 편이 좋습니다."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
+      "h": "e56b5aa61b5a",
+      "t": "**음성 인식 텍스트 기능은 설정이 필요하며 Mac에서는 특히 그렇습니다.** Kdenlive 사용 설명서에 따르면 Python과 음성 모델이 필요합니다. Python 설치 안내는 Windows와 Linux용만 있고 Mac용은 없습니다."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
+      "h": "6eca5aee47c4",
+      "t": "Kdenlive를 써 보고 싶긴 하지만 Shotcut을 쓰다가 넘어오니 UI가 그다지 편하지 않았습니다. 특히 타임라인을 다루기가 그랬습니다..."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[1].text": {
+      "h": "4e49b9941177",
+      "t": "Kdenlive를 7년째 사용 중인데 정말 만족스럽습니다. 매년 다큐멘터리 몇 편을 작업해 왔고, 계속 좋아지고 있습니다."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux 앱 스토어, 2026년 1월"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[2].text": {
+      "h": "3743298fb2d2",
+      "t": "iMovie 같은 기본 편집기보다 기능이 훨씬 많지만, 배우기가 지나치게 어렵지는 않습니다"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].q": {
+      "h": "356cf6930b7d",
+      "t": "Kdenlive 편집본을 FilmCraft로 보낼 때 제목을 유지할 수 있나요?"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
+      "h": "778547134320",
+      "t": "제목은 다시 만들어야 합니다. FilmCraft는 Kdenlive의 OpenTimelineIO 내보내기에서 컷과 음악은 가져왔지만 제목은 빠졌습니다."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "81deb1a70197",
+      "t": "Kdenlive의 OpenTimelineIO 내보내기"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[1]": {
+      "h": "761ef273b8bf",
+      "t": "FilmCraft의 형식"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].q": {
+      "h": "f463ee4c0218",
+      "t": "Kdenlive에서 인물만 분리할 수 있나요?"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].a": {
+      "h": "404651ed9732",
+      "t": "Kdenlive 설명서에는 Object Mask로 피사체를 선택하는 방법이 나와 있습니다. Python과 별도 다운로드가 필요합니다.\n\n직접 사용해 보지는 않았습니다."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "6b02179939c2",
+      "t": "Object Mask"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "3c3f1d020ad1",
+      "t": "Python 설정"
+    },
+    "alt:premiere-pro:app:filmcraft.intro": {
+      "h": "27a51b5d94a9",
+      "t": "FilmCraft는 Premiere와 비슷한 타임라인과 믹서를 갖춘 무료 편집기로, **직접 마무리할 짧은 영상에 가장 적합합니다**. Premiere 프로젝트는 열 수 없습니다."
+    },
+    "alt:premiere-pro:app:filmcraft.slides[0].alt": {
+      "h": "338b69e00516",
+      "t": "Mac용 FilmCraft 0.21.1에 내장된 Demo Project입니다. 재생 헤드를 드래그하면 미리보기가 바다의 석양에서 오로라로 바뀌었다가 다시 석양으로 돌아옵니다."
+    },
+    "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
+      "h": "338b69e00516",
+      "t": "Mac용 FilmCraft 0.21.1에 내장된 Demo Project입니다. 재생 헤드를 드래그하면 미리보기가 바다의 석양에서 오로라로 바뀌었다가 다시 석양으로 돌아옵니다."
+    },
+    "alt:premiere-pro:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "얼어붙은 폭포 옆에서 색상 도구를 사용하는 FilmCraft"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "Tears of Steel 장면에 자막을 표시한 FilmCraft"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].alt": {
+      "h": "876f51a69c01",
+      "t": "오디오 믹서를 연 FilmCraft"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.intro": {
+      "h": "c2dc0baa6c92",
+      "t": "세 편집기 중 FilmCraft가 Premiere와 가장 비슷하지만, 제작사는 아직 알파 버전이라고 안내합니다."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[0]": {
+      "h": "8402afe8dfe3",
+      "t": "**키보드로 트리밍하세요.** FilmCraft 설명서에는 리플 트리밍 단축키 Q와 W, 컷의 양쪽을 보여 주는 모니터가 나와 있습니다."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[1]": {
+      "h": "706dce7a2b80",
+      "t": "**음악을 음성 아래에 깔 수 있습니다.** 제작사 설명에 따르면 재생 중 페이더 조절을 녹음해 나중에 조정할 수 있는 믹서가 있습니다."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[2]": {
+      "h": "9dbd6af5f5aa",
+      "t": "**자막을 영상에 구워 넣을 수 있습니다.** FilmCraft에서 MP4와 MOV로 내보내면 자막과 소리가 모두 유지됩니다."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
+      "h": "78d9cedcc34b",
+      "t": "**편집 작업을 이어받기 전에 클립을 확인하세요.** FilmCraft는 Premiere에서 내보낸 타임라인을 열었지만, 어느 타임라인에서도 영상을 찾지 못했습니다."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
+      "h": "e35f19a6f322",
+      "t": "**자동 자막 기능은 아직 없습니다.** FilmCraft는 음성을 텍스트로 변환할 수 없습니다. 제작사는 이후 테스트 빌드에 자동 전사 기능을 넣을 예정이라고 설명합니다."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[2]": {
+      "h": "c1acd808e0a5",
+      "t": "**플러그인이 필요한 효과는 사용할 수 없습니다.** 제작사에 따르면 VST3, Audio Units 또는 OpenFX 플러그인을 불러올 수 없습니다. 플러그인에 의존하는 장면은 완성본을 따로 보관하세요."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "FilmCraft로 영상을 편집하고 있는데, 아직 문제는 없었습니다."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "아무리 시도해도 FilmCraft에서 미디어를 다시 연결할 수 없었습니다. 익숙한 모양의 Relink 대화상자가 있었는데도 말이죠."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].q": {
+      "h": "a864b261f016",
+      "t": "FilmCraft에서 Premiere 프로젝트의 일부만 가져올 수 있나요?"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].a": {
+      "h": "06ab291013d1",
+      "t": "**아직은 안 됩니다.** 제작사는 이후 테스트 빌드에서 일부 가져오기를 지원할 예정이라고 설명합니다. 자막과 일부 효과는 제외됩니다.\n\n직접 사용해 보지는 않았습니다."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "4b2f302570f7",
+      "t": "FilmCraft 0.21.1"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].sources[1]": {
+      "h": "a4e611ef17d5",
+      "t": "이후 테스트 빌드"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].q": {
+      "h": "543aa9ec07c7",
+      "t": "FilmCraft에서 자막 없이 영상이 내보내진 이유는 무엇인가요?"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].a": {
+      "h": "2a8871762782",
+      "t": "형식을 바꾸면 미리보기에 글자가 계속 표시되어도 Captions가 None으로 초기화될 수 있습니다. 형식을 선택한 뒤 Burn Captions Into Video 또는 Create Sidecar File을 선택하세요."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "81b4002b292b",
+      "t": "Mac 내보내기 결과"
+    },
+    "alt:premiere-pro:app:shotcut.intro": {
+      "h": "3ac599e4b64b",
+      "t": "Shotcut은 음성 텍스트 변환 기능이 내장된 무료 데스크톱 편집기로, **여러 소스의 영상을 간단히 자를 때** 적합합니다."
+    },
+    "alt:premiere-pro:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "북극 노르웨이 여행 영상이 열린 Shotcut"
+    },
+    "alt:premiere-pro:app:shotcut.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "얼어붙은 폭포 옆에서 색상 도구를 사용하는 Shotcut"
+    },
+    "alt:premiere-pro:app:shotcut.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Tears of Steel 장면에 자막을 표시한 Shotcut"
+    },
+    "alt:premiere-pro:app:shotcut.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].alt": {
+      "h": "9f6597e076d9",
+      "t": "오디오 레이아웃을 연 Shotcut"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:shotcut.rev.intro": {
+      "h": "3c00c4cb140f",
+      "t": "Shotcut은 이전 프로젝트를 이어서 편집하기보다 새 프로젝트에 적합합니다. Premiere 프로젝트나 편집 가능한 타임라인을 가져오지 못했기 때문입니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.good[0]": {
+      "h": "92fa83feb999",
+      "t": "**가져오기 단계 없이 여러 소스의 영상을 사용할 수 있습니다.** 제작사에 따르면 Shotcut은 다양한 오디오 및 비디오 형식을 지원하며, 하나의 타임라인에서 크기와 프레임 속도가 다른 영상을 섞어 쓸 수 있습니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.good[1]": {
+      "h": "8e2218cefdc9",
+      "t": "**별도 소프트웨어 없이 자막을 만들 수 있습니다.** Shotcut 설명서에는 앱 안에서 다운로드하는 음성 인식 모델이 나옵니다. Kdenlive의 Python 설정보다 간편합니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[0]": {
+      "h": "7b66cd93d23b",
+      "t": "**간단한 작업도 익히는 데 시간이 걸립니다.** 텍스트, 크기, 위치가 모두 필터로 되어 있고, 한 리뷰어는 필터 사용법을 익혀야 한다고 말합니다. 얼굴 흐리게 처리 같은 작업은 YouTube에서 빠르게 검색해 보라고 권합니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[1]": {
+      "h": "b550da8d040c",
+      "t": "**편집 목록만으로는 작업을 넘기기 어렵습니다.** Shotcut 가이드에 따르면 편집 결정 목록(EDL)에는 비디오 트랙 하나만 포함되며, 대체로 제목, 효과, 색상 조정은 들어가지 않습니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "안정성도 완벽했고 1080p60fps에서 편집 경험도 훌륭했습니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 앱 스토어, 2026년 4월"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[1].text": {
+      "h": "8141cd6a6215",
+      "t": "텍스트나 효과가 적용된 클립을 재생하면 화면이 흐려지고 오디오가 왜곡되며 끊겨서 재생하기 어렵습니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 앱 스토어, 2026년 4월"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut은 2014년형 Macbook Pro에서 잘 작동했습니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "자주 멈추고 충돌합니다!"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 앱 스토어, 2026년 5월"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].q": {
+      "h": "3fd7babb5ff2",
+      "t": "Premiere 시퀀스를 Shotcut으로 옮길 수 있나요?"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].a": {
+      "h": "b3e2d20ef8e3",
+      "t": "아니요. Shotcut에는 Premiere 프로젝트 가져오기 기능이 없으며, 저희가 시도한 프로젝트도 열리지 않았습니다.\n\n내보낸 동영상은 자를 수 있지만 트랙은 분리되어 있지 않습니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "277a9a0369ec",
+      "t": "Shotcut 지원 형식"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].sources[1]": {
+      "h": "4c5aaa3915f7",
+      "t": "Shotcut 비디오 엔진이 인식하는 파일 형식"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].q": {
+      "h": "227629addfa3",
+      "t": "Shotcut에서 대화 아래로 음악 볼륨을 낮추려면 어떻게 하나요?"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].a": {
+      "h": "1ea84f0671c3",
+      "t": "Shotcut 가이드에 따르면 음성 트랙을 음악 트랙 위에 놓은 다음 음악 트랙의 Properties에서 Automatic Audio Ducking을 켜면 됩니다. 볼륨 변화를 지점별로 설정할 수도 있습니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "d7315cfa746a",
+      "t": "Shotcut의 자동 오디오 덕킹 가이드"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].sources[1]": {
+      "h": "bd69ee94c954",
+      "t": "Shotcut의 오디오 조절 기능"
+    },
+    "alt:premiere-pro:out:kdenlive.action": {
+      "h": "6c92b940bba1",
+      "t": "Kdenlive 방문하기"
+    },
+    "alt:premiere-pro:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "Shotcut 방문하기"
+    },
+    "alt:premiere-pro:compat.heading": {
+      "h": "47820a88ed60",
+      "t": "Premiere 프로젝트를 열 수 있나요?"
+    },
+    "alt:premiere-pro:compat.body": {
+      "h": "e41ba1c5a0ed",
+      "t": "**여기 소개된 무료 편집기 중 진행 중인 Premiere 편집 작업을 이어받을 수 있는 앱은 없습니다.** Kdenlive와 FilmCraft는 내보낸 타임라인으로 일부 작업을 이어갈 수 있고, Shotcut은 완성된 영상에서 시작합니다.\n\nFilmCraft에서는 타이틀도 제대로 유지되지 않습니다. Final Cut Pro 7 XML, AAF, OpenTimelineIO를 지원한다고 되어 있습니다.\n\nFilmCraft에서 편집한 파일을 XML이나 AAF로 저장한 뒤 다시 열었더니 타이틀이 사라졌습니다. AAF에서는 속도 변경, 확대, 색상 조정도 사라졌습니다."
+    },
+    "alt:premiere-pro:compat.evidence": {
+      "h": "9dea34fb3229",
+      "t": "FilmCraft에서 열 수 있는 형식"
+    },
+    "alt:premiere-pro:compat.table.takeaway": {
+      "h": "c05099ccf46d",
+      "t": "편집이 끝나지 않은 작업을 옮기기 전에 원본 미디어와 참고용 영상을 저장하세요."
+    },
+    "alt:premiere-pro:compat.table.caption": {
+      "h": "c86e34aa854d",
+      "t": "12개 타임라인은 저희가 직접 만든 것이므로 FilmCraft와 Kdenlive의 호환성 등급에는 반영하지 않았습니다."
+    },
+    "alt:premiere-pro:compat.table.col[0]": {
+      "h": "3b102762240a",
+      "t": "Premiere 프로젝트 (.prproj)"
+    },
+    "alt:premiere-pro:compat.table.col[1]": {
+      "h": "9492c7559db9",
+      "t": "내보낸 타임라인 (OpenTimelineIO)"
+    },
+    "alt:premiere-pro:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[0]": {
+      "h": "80620436df89",
+      "t": "Mac에서 지원되지 않음"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[1]": {
+      "h": "13c94cdae329",
+      "t": "12개 중 온전히 열린 파일 0개"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[2]": {
+      "h": "e3993d57dd8b",
+      "t": "시퀀스 9개는 타이틀이나 페이드가 사라지거나 영상의 크기 또는 위치가 잘못된 상태로 열렸습니다. 나머지 3개는 Premiere에서 영상이 작아진 상태로 다시 열렸습니다."
+    },
+    "alt:premiere-pro:compat.table.row[1].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "지원되지 않음"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[1]": {
+      "h": "13c94cdae329",
+      "t": "12개 중 온전히 열린 파일 0개"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[2]": {
+      "h": "4c127e06c3fb",
+      "t": "FilmCraft에서 내보낸 타임라인은 열렸지만 영상 클립을 연결할 수 없었습니다."
+    },
+    "alt:premiere-pro:compat.table.row[2].c[0]": {
+      "h": "4beec00edd4a",
+      "t": "Linux에서 지원되지 않음"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[1]": {
+      "h": "c51cb78f58e3",
+      "t": "Linux에서 편집 작업으로 열리지 않음"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[2]": {
+      "h": "e41c9104a5cb",
+      "t": "완성된 영상은 자를 수 있습니다. 개별 장면을 바꾸려면 편집을 다시 구성해야 합니다."
+    },
+    "alt:premiere-pro:cred[0].text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:cred[1].text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:cred[2].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "cmp:premiere-pro:takeaway": {
+      "h": "e7ffbc3a89cd",
+      "t": "고객이 편집 가능한 Premiere 프로젝트를 돌려받길 기대하거나 After Effects에서 그래픽을 계속 수정한다면 Premiere Pro를 유지하세요.\n\n**직접 마무리할 새 인터뷰나 다큐멘터리에는 Kdenlive를 선택하세요.** 색상 휠이 스코프 옆에 있고, 설명서에서 원본 영상의 용량을 줄인 복사본으로 편집하는 방법을 안내합니다.\n\n음성 인식 설정에 시간이 걸릴 수 있습니다.\n\nPremiere의 화면 구성에 익숙하고 짧은 영상을 만든다면 FilmCraft를 사용해 보세요. 마감에 맞춰 작업하기 전에 자신의 영상으로 전체 내보내기를 확인하세요.\n\n여러 영상이 섞인 단순한 편집에는 Shotcut을 선택하세요. 설명서에서 프레임 속도와 크기가 다른 영상을 하나의 타임라인에 결합하는 방법을 안내합니다.\n\n완성된 영상을 납품할 계획을 세우세요."
+    },
+    "cmp:premiere-pro:method": {
+      "h": "f9fc2afb262e",
+      "t": "Mac에서 Premiere Pro 27.0.1, Kdenlive 26.12, 독립 실행형 FilmCraft 0.21.1 Mac 앱, Shotcut 26.11.15로 같은 스크립트 기반 편집 작업을 열었습니다. 화면에는 영화 자체의 자막을 사용했고, FilmCraft 클립과 화면에는 Mac 앱이 표시됩니다.\n\n자막 설정이 None으로 초기화된 것은 Mac 앱에서였습니다. Linux의 Shotcut에서 Premiere 프로젝트를 시험했는데, 해당 앱에는 프로젝트 가져오기 기능이 없습니다.\n\nPremiere에서 음성 전사, SRT 파일, 색상 조절, 키프레임, 단일 프레임 마스크를 시험했습니다. Kdenlive에서는 색상 조절을, 독립 실행형 FilmCraft Mac 앱에서는 SRT 편집과 내보내기를 시험했습니다. Get은 FilmCraft 0.21.1 웹 버전을 설치합니다.\n\n데스크톱 앱 밖에서 Mac의 Chrome으로 실행했습니다. FilmCraft의 호환성 등급은 Premiere 기본 프로젝트를 기준으로 합니다.\n\n웹 버전 0.21.1의 가져오기 기능을 확인하고 macOS 26.6.2에서 공개된 .prproj 파일 3개를 시험했습니다. 해당 형식은 지원되지 않으며 클립이 하나도 나타나기 전에 앱이 파일 3개를 모두 거부했습니다.\n\nKdenlive의 등급도 Premiere 기본 프로젝트를 기준으로 합니다. macOS 26.6.2에서 Kdenlive 26.12.0은 같은 유형의 파일을 거부했습니다. 파일 변환기용으로 공개된 프로젝트 3개를 저희가 준비한 대체 영상과 함께 사용했습니다.\n\nKdenlive 프로젝트와 영상은 모두 정상적으로 열렸습니다. 아래 타임라인 전송 결과는 호환성 등급에 반영하지 않았습니다.\n\n공개 영상 클립을 사용해 서로 다른 타임라인 20개를 계획하고 스크립트로 만들었습니다. 미리 정한 순서대로 Premiere Pro에서 타임라인을 내보내고 처음 12개를 시험했습니다.\n\nFilmCraft와 Kdenlive에는 같은 12개를 사용했습니다. 다른 사람이 다운로드한 프로젝트는 아닙니다.\n\nFilmCraft 웹 버전에서는 12개 중 어느 것도 제대로 열리지 않았습니다. 타임라인은 열렸지만 클립은 연결되지 않은 상태로 남았습니다. FilmCraft의 Locate 명령으로 클립을 찾아도 마찬가지였습니다. 빠진 장면은 하나씩 직접 교체할 수 있습니다.\n\nFilmCraft에는 이 작업을 위한 명령이 두 가지 있습니다. 한 프로젝트에서 From Bin은 세 번째 장면을 16초 지점이 아니라 클립 시작 지점에서 시작했습니다. Match Frame은 앱에서 각 위치를 설정한 뒤 네 장면 모두 제대로 맞췄습니다. Kdenlive에서는 각 타임라인을 연 직후 Premiere 화면과 비교했습니다.\n\n이미 잘못 표시된 타임라인이 9개여서 실패로 처리하고 Premiere에서 다시 열지 않았습니다. 나머지 타임라인에서는 Mac의 Kdenlive 창에서 컷 하나를 옮기고 타임라인을 내보낸 다음 Premiere에서 다시 열었습니다.\n\n거기서 다른 변경 사항이 하나라도 보이면 실패로 처리했습니다. 파일 안에서만 확인할 수 있는 차이는 결과에 반영하지 않았습니다.\n\n화면 비교에는 AI 모델을 사용했습니다. Kdenlive 파일 3개를 Premiere에서 다시 열었습니다.\n\nKdenlive 파일의 클립 위치는 파일을 만든 Mac에서도 작동하지 않아 Premiere에서 클립을 다시 지정해야 했습니다. 이 점은 실패로 처리하지 않았습니다.\n\n저희 타임라인 12개로 Kdenlive 26.12.0의 OpenTimelineIO 가져오기와 내보내기를 확인했습니다. Premiere에서 내보낸 타임라인 12개 중 Kdenlive에서 간단히 편집한 뒤 제대로 돌아온 것은 하나도 없었습니다.\n\nKdenlive에서 처음 열었을 때 이미 잘못 표시된 타임라인이 9개였습니다. 5개는 타이틀이 사라졌고, 3개는 영상 크기나 위치가 잘못된 작은 화면으로 표시됐으며, 1개는 페이드가 사라졌습니다.\n\n나머지 3개는 Kdenlive에서 올바르게 보였고, 장면과 타이밍, 간단한 편집도 제대로 돌아왔습니다. 하지만 Premiere에서 다시 열었을 때는 Premiere 자체 버전보다 장면이 작았습니다. 타임라인 2개에서는 모든 장면이, 나머지 1개에서는 일부 장면이 작아졌습니다.\n\nPremiere에서 클립을 다시 지정한 것이 원인인지 확인했습니다. 그렇지 않았습니다. 처음부터 클립을 찾아 둔 상태에서는 화면이 동일했습니다.\n\nFilmCraft에는 타임라인 교환 기능에 0.5점을 줬습니다. Mac에서 스크립트로 확인할 때 직접 만든 8초짜리 OpenTimelineIO 파일을 가져왔습니다.\n\nFilmCraft는 4초 지점의 컷은 유지했지만 두 클립을 연결하지 못했습니다. 클립을 먼저 불러왔을 때도 마찬가지였습니다. 이 확인에서는 Premiere로 왕복 내보내기는 시험하지 않았습니다.\n\n만점 대신 0.5점을 주면서 여기서 FilmCraft의 기능 등급이 B에서 C로 내려갔습니다. FilmCraft는 SRT 자막을 가져와 별도의 SRT 파일로 저장할 수 있습니다.\n\n웹 버전에서 내보낸 MP4와 MOV에는 자막과 오디오가 모두 유지됐습니다. 다른 기능은 메뉴와 설명서를 확인했습니다.\n\nFilmCraft와 Shotcut에서 스코프를 확인하고 색상 휠에 관한 설명을 읽었습니다.\n\nPremiere는 스크립트로 만든 XML 파일을 가져왔고 자체 AAF 및 OpenTimelineIO 내보내기 파일도 다시 열었습니다. Kdenlive에서 OpenTimelineIO 형식으로 내보낸 짧은 영화 하나를 FilmCraft 명령줄 도구로 열었습니다.\n\n이 도구는 타이틀이 없다고 알렸고 인식하지 못한 전환 3개를 크로스페이드로 처리했습니다. Kdenlive는 파일에서 색상 조정을 제외했습니다.\n\n별도로 같은 도구를 사용해 FilmCraft 편집 작업 하나를 XML과 AAF로 내보낸 뒤 두 파일을 모두 다시 열었습니다. Premiere Pro는 자체 형식의 기준이므로 별도로 시험하지 않았습니다.\n\n종합 등급에서는 만점으로 처리됩니다. 비교할 만한 시간 측정값은 없습니다.\n\n개발은 출시 이후 최대 최근 12개월 중 공개 릴리스가 있었던 온전한 달의 비율을 계산합니다. FilmCraft는 온전한 달 1개월의 기록이 있습니다.\n\nPremiere Pro의 전체 릴리스 기록은 확인할 수 없었습니다. Kdenlive에는 코드 변경 이력이 정리된 그래프가 없습니다. GitHub에서 확인한 공개 저장소가 미러이기 때문입니다."
+    },
+    "cmp:premiere-pro:row:multicam.note": {
+      "h": "8f03381872e9",
+      "t": "Shotcut에서는 멀티캠 도구를 찾지 못했습니다. 제작사는 이를 예정된 기능으로 소개합니다."
+    },
+    "cmp:premiere-pro:row:captions.note": {
+      "h": "ad40082012f6",
+      "t": "Premiere는 음성을 전사했지만 일부 단어를 수정해야 했습니다. Kdenlive 설명서에 따르면 Python과 음성 모델이 필요하지만 Mac용 Python 설치 방법은 안내하지 않습니다. Shotcut에서는 앱 안에서 모델을 다운로드할 수 있습니다. FilmCraft에서는 직접 대사를 입력해야 합니다. 제작사는 이후 테스트 빌드에 자동 자막 기능을 추가할 예정이라고 안내합니다."
+    },
+    "cmp:premiere-pro:row:cutout.note": {
+      "h": "d9a8be87661e",
+      "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 표시했습니다. 장면 전체에서 추적되는지는 시험하지 않았습니다. Kdenlive 설명서에 따르면 Python과 별도 다운로드가 필요합니다. FilmCraft에는 해당 도구가 없습니다. Shotcut에서는 자동 배경 제거 필터를 찾지 못했습니다."
+    },
+    "cmp:premiere-pro:row:steady.note": {
+      "h": "d83bdab4760b",
+      "t": "FilmCraft 제작사는 안정화 기능이 2차원 방식이라고 설명합니다. 직접 촬영한 흔들리는 영상으로 시험한 뒤 사용 여부를 결정하세요."
+    },
+    "cmp:premiere-pro:row:loudness.note": {
+      "h": "59b573b2c034",
+      "t": "Kdenlive는 피크 레벨을 표시하고 방송 표준에 맞춰 라우드니스를 설정할 수 있지만, 라우드니스 미터는 찾지 못했습니다."
+    },
+    "cmp:premiere-pro:row:mixer.note": {
+      "h": "912e7e84a576",
+      "t": "Kdenlive에는 트랙 믹서가 있습니다. Shotcut에는 트랙별 볼륨 조절 기능이 있고 지점마다 볼륨 변경을 설정할 수 있습니다. 어느 앱에서도 페이더 움직임을 기록하는 방법은 찾지 못했습니다."
+    },
+    "cmp:premiere-pro:row:nest.note": {
+      "h": "1fff25e41c46",
+      "t": "Shotcut에서는 그룹을 함께 이동하거나 저장한 프로젝트를 클립으로 불러올 수 있습니다. 선택한 클립을 현재 위치에서 시퀀스로 바꾸는 방법은 찾지 못했습니다."
+    },
+    "cmp:premiere-pro:row:srt.note": {
+      "h": "853a7c70c58e",
+      "t": "Premiere와 FilmCraft는 SRT 파일을 가져오고 저장할 수 있습니다. FilmCraft에서는 프로젝트를 다시 열어도 수정한 내용이 계속 편집 가능한 상태로 남았습니다. 화면에는 영화 자체의 자막이 표시됩니다."
+    },
+    "cmp:premiere-pro:row:exchange.note": {
+      "h": "0d352e9a4776",
+      "t": "Premiere 자체 AAF 및 OpenTimelineIO 내보내기 파일은 색상이 빠진 채 돌아왔고, AAF에서는 타이틀도 사라지고 화면 비율도 바뀌었습니다. Premiere에서 내보낸 타임라인 12개 중 온전히 돌아온 것은 하나도 없었습니다. FilmCraft에서는 클립이 연결되지 않았고, Kdenlive에서는 타이틀이나 페이드가 사라지거나 영상 크기가 바뀌었습니다. Shotcut 설명서에는 기본 컷 목록을 위한 EDL 내보내기가 안내되어 있습니다."
+    },
+    "cmp:premiere-pro:row:prproj.note": {
+      "h": "f98399ce7ee3",
+      "t": "무료 편집기 세 가지 모두 시험한 Premiere 프로젝트를 열지 못했습니다. FilmCraft 제작사는 저희가 시험하지 않은 이후 테스트 빌드에서 일부 가져오기를 지원한다고 설명합니다."
+    },
+    "cmp:premiere-pro:fb[0].love": {
+      "h": "96dc00d692a5",
+      "t": "편집자들은 **Adobe 앱 간 연동**을 중요하게 여깁니다. 한 사용자는 높은 해상도로 편집하려면 용량을 줄인 영상 복사본이 꼭 필요하다고 말합니다."
+    },
+    "cmp:premiere-pro:fb[0].miss": {
+      "h": "bc04b803aeec",
+      "t": "한 편집자는 Premiere가 **불안정해서** 앱을 바꿨고, Kdenlive에서는 작업 손실이 더 드물었다고 합니다."
+    },
+    "cmp:premiere-pro:fb[0].q[0].text": {
+      "h": "7e895d32b4ab",
+      "t": "프로그램 간 호환되는 프로젝트가 필요하다면 경쟁 상대가 없다"
+    },
+    "cmp:premiere-pro:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:premiere-pro:fb[0].q[1].text": {
+      "h": "2cf0246ffe8e",
+      "t": "Premiere Pro를 쓸 때보다 Kdenlive를 쓰면서 작업을 잃는 일이 훨씬 줄었습니다"
+    },
+    "cmp:premiere-pro:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[0].q[2].text": {
+      "h": "4b1be11a0c64",
+      "t": "Premiere의 프록시 기능 없이는 작업할 수 없어요."
+    },
+    "cmp:premiere-pro:fb[0].q[2].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "cmp:premiere-pro:fb[0].q[3].text": {
+      "h": "36e145ddba2e",
+      "t": "Premiere Pro는 자주 멈췄고 간단한 작업도 조금 번거로웠습니다."
+    },
+    "cmp:premiere-pro:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].love": {
+      "h": "023dc9fcc32a",
+      "t": "한 편집자는 Kdenlive가 Resolve의 가파른 학습 곡선 없이도 **iMovie보다 한 단계 낫다**고 느꼈습니다."
+    },
+    "cmp:premiere-pro:fb[1].miss": {
+      "h": "7d8640454fc8",
+      "t": "일부 편집자는 **효과를 훑어볼 때 버벅거리거나** 타임라인에서 원하는 기능을 찾기 어렵다고 합니다."
+    },
+    "cmp:premiere-pro:fb[1].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "iMovie 같은 기본 편집기보다 훨씬 많은 기능을 제공하지만, 배우기가 지나치게 어렵지는 않아요"
+    },
+    "cmp:premiere-pro:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].q[1].text": {
+      "h": "c94c2a300795",
+      "t": "Linux에서 Kdenlive는 대체로 괜찮지만, 가장 기본적인 효과만 추가해도 미리보기 창에서 재생 중이거나 영상을 훑어볼 때 슬라이드쇼처럼 끊깁니다."
+    },
+    "cmp:premiere-pro:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].q[2].text": {
+      "h": "6eca5aee47c4",
+      "t": "Kdenlive를 써보고 싶지만 Shotcut을 쓰다가 넘어오니 UI가 그만큼 편하지 않았어요. 특히 타임라인을 다룰 때요..."
+    },
+    "cmp:premiere-pro:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].q[3].text": {
+      "h": "4e49b9941177",
+      "t": "Kdenlive를 7년째 쓰고 있는데 정말 만족합니다. 해마다 다큐멘터리 몇 편을 작업했고, 계속 좋아지고 있어요."
+    },
+    "cmp:premiere-pro:fb[1].q[3].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux 앱 스토어, 2026년 1월"
+    },
+    "cmp:premiere-pro:fb[2].love": {
+      "h": "d9d86a00a138",
+      "t": "한 편집자는 이 앱으로 영상을 편집하면서 **문제가 없었다**고 합니다."
+    },
+    "cmp:premiere-pro:fb[2].q[0].text": {
+      "h": "21b0c0b6b232",
+      "t": "FilmCraft로 영상을 편집하고 있는데 아무 문제 없어요"
+    },
+    "cmp:premiere-pro:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[2].q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "FilmCraft가 Photocraft만큼 발전하지 않아서 아직도 Davinci Resolve Studio를 쓰고 있습니다"
+    },
+    "cmp:premiere-pro:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[3].love": {
+      "h": "95a26d70cffd",
+      "t": "편집자들은 2014년형 MacBook Pro를 포함해 **구형 노트북에서 편집할 때 버벅인다고** 말합니다."
+    },
+    "cmp:premiere-pro:fb[3].miss": {
+      "h": "3e9d8357af49",
+      "t": "일부 사용자는 **멈춤과 충돌**을 보고했습니다. 한 사용자는 텍스트나 효과를 추가한 뒤 끊김이 생겼다고 했습니다."
+    },
+    "cmp:premiere-pro:fb[3].q[0].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut은 2014년형 Macbook Pro에서 잘 작동했습니다"
+    },
+    "cmp:premiere-pro:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:premiere-pro:fb[3].q[1].text": {
+      "h": "977b5d63b7e2",
+      "t": "매우 안정적이었을 뿐 아니라 1080p60fps에서도 편집하기 아주 좋았습니다."
+    },
+    "cmp:premiere-pro:fb[3].q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 앱 스토어, 2026년 4월"
+    },
+    "cmp:premiere-pro:fb[3].q[2].text": {
+      "h": "2db9ffb04aa8",
+      "t": "자주 멈추고 충돌합니다!"
+    },
+    "cmp:premiere-pro:fb[3].q[2].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 앱 스토어, 2026년 5월"
+    },
+    "cmp:premiere-pro:fb[3].q[3].text": {
+      "h": "8141cd6a6215",
+      "t": "텍스트나 효과가 있는 클립을 재생하려고 하면 화면이 흐려지고 오디오가 왜곡되며 끊겨서 재생하기가 힘듭니다."
+    },
+    "cmp:premiere-pro:fb[3].q[3].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 앱 스토어, 2026년 4월"
+    },
+    "cmp:premiere-pro:qa[0][0]": {
+      "h": "3085917a0c24",
+      "t": "Kdenlive, FilmCraft 또는 Shotcut에서 .prproj 파일을 열 수 있나요?"
+    },
+    "cmp:premiere-pro:qa[0][1]": {
+      "h": "1750bd9e9e15",
+      "t": "**아니요.** 세 앱 모두 저희가 시도한 Premiere 프로젝트를 열지 못했습니다.\n\nFilmCraft 제작사는 이후 테스트 빌드에서 컷과 전환 효과를 가져올 수 있지만 자막은 가져오지 못한다고 설명합니다. 저희는 이 빌드를 테스트하지 않았습니다."
+    },
+    "cmp:premiere-pro:qa[0][2]": {
+      "h": "d67dbde46447",
+      "t": "Premiere 프로젝트 가져오기에 관한 FilmCraft의 안내"
+    },
+    "cmp:premiere-pro:qa[1][0]": {
+      "h": "d76637ff327a",
+      "t": "Premiere를 취소하기 전에 무엇을 저장해야 하나요?"
+    },
+    "cmp:premiere-pro:qa[1][1]": {
+      "h": "19de91af1f0a",
+      "t": "프로젝트, 원본 미디어, 자막 파일을 보관하세요. 나중에 수정할 수 있는 시퀀스는 각각 내보내고, 참고용으로 완성된 영상도 렌더링하세요. Premiere로 돌아갈 수 있을 때 새 편집기에서 내보낸 시퀀스를 열어 보세요."
+    },
+    "cmp:premiere-pro:qa[1][2]": {
+      "h": "fc3f5d54e2ba",
+      "t": "Adobe의 시퀀스 내보내기 형식"
+    },
+    "cmp:premiere-pro:qa[2][0]": {
+      "h": "9ce20f4bc759",
+      "t": "편집 내용을 옮긴 뒤에도 제대로 유지됐는지 어떻게 확인할 수 있나요?"
+    },
+    "cmp:premiere-pro:qa[2][1]": {
+      "h": "6ceefdb09767",
+      "t": "각 컷에서 새 타임라인을 참고용 영상과 비교하세요. 타이틀, 전환 효과, 색상, 속도 변경, 음악 음량을 확인하세요. 고객이 편집해야 한다면 전환하기 전에 복사본을 다시 열어 보도록 하세요."
+    },
+    "cmp:premiere-pro:qa[2][2]": {
+      "h": "f45c18b9eaf6",
+      "t": "FilmCraft의 타임라인 형식"
+    },
+    "cmp:premiere-pro:qa[3][0]": {
+      "h": "1a1decaade86",
+      "t": "무료 편집기에서도 After Effects를 계속 사용할 수 있나요?"
+    },
+    "cmp:premiere-pro:qa[3][1]": {
+      "h": "718bf600c813",
+      "t": "이 세 편집기에서는 Premiere의 실시간 After Effects 연결 기능에 해당하는 기능을 찾지 못했습니다. 그래픽 작업이 끝났다면 영상으로 내보내세요. 수정이 더 필요하다면 Adobe 프로젝트와 관련 파일을 보관하세요."
+    },
+    "cmp:premiere-pro:qa[3][2]": {
+      "h": "33118e3db323",
+      "t": "Adobe의 Dynamic Link에 관한 편집자의 의견"
+    },
+    "cmp:premiere-pro:qa[4][0]": {
+      "h": "e2aa45c3b427",
+      "t": "인터뷰 자막을 만들 수 있는 무료 편집기는 무엇인가요?"
+    },
+    "cmp:premiere-pro:qa[4][1]": {
+      "h": "d204ef4356d2",
+      "t": "Shotcut에서는 앱에서 음성 인식 모델을 다운로드할 수 있습니다. Kdenlive 설명서에서는 Python과 모델 다운로드가 필요하다고 안내합니다. FilmCraft에서는 직접 입력하거나 SRT 파일을 가져오세요."
+    },
+    "cmp:premiere-pro:qa[4][2]": {
+      "h": "7c261a6d3ed5",
+      "t": "Shotcut의 음성 인식 설정"
+    },
+    "gr:alternatives/premiere-pro:FilmCraft:Performance.s": {
+      "h": "782e86679fa1",
+      "t": "Premiere Pro와 FilmCraft의 공정한 속도 테스트를 마치지 못했습니다. 작은 작업 두 가지만 시간을 측정했으며, 등급을 매기려면 세 가지 공통 작업이 필요합니다."
+    },
+    "gr:alternatives/premiere-pro:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
+      "h": "0de17dbb2dc9",
+      "t": "Adobe의 공개 개발자 안내에는 새 Premiere 버전이 출시 날짜 없이 나와 있어 월별 업데이트를 집계할 수 없습니다."
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
+      "h": "3c9499cd5b83",
+      "t": "Premiere Pro에서 작은 작업 두 가지만 시간을 측정했으며, 등급을 매기려면 세 가지 공통 작업이 필요합니다."
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    }
+  }
+}

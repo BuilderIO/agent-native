@@ -5,8 +5,8 @@
       "t": "Superhuman을 사용하면 받은편지함을 나눈 뒤 키보드로 처리할 수 있습니다. **그런 루틴 중 얼마를 컴퓨터나 브라우저에서 무료로 유지할 수 있을까요?**"
     },
     "alt:superhuman:overview": {
-      "h": "7d313d7c5019",
-      "t": "Thunderbird는 Gmail과 Microsoft 365 모두에 쓰는 무료 데스크톱 받은편지함입니다. Agent-Native Mail은 Gmail용 가벼운 웹 옵션으로, 아직 alpha 단계입니다. Superhuman의 읽음 확인이나 키보드 루틴에 의존한다면 그 부분부터 확인하세요."
+      "h": "7bedda53f455",
+      "t": "Thunderbird는 Gmail과 Microsoft 365 모두에서 사용할 수 있는 무료 데스크톱 받은편지함입니다. Agent-Native Mail은 Gmail용 경량 웹 옵션으로, 아직 알파 버전입니다.\n\nSuperhuman의 읽음 확인이나 키보드 작업 방식을 이용하고 있다면 먼저 해당 기능을 확인하세요."
     },
     "alt:superhuman:orig.intro": {
       "h": "e2fdaecd4ff0",
@@ -88,10 +88,6 @@
       "h": "1e0045b3a19c",
       "t": "왼쪽에 폴더, 가운데에 주문 목록, 오른쪽에 열린 주문 하나가 보이는 Thunderbird 화면"
     },
-    "alt:superhuman:app:thunderbird.slides[0].caption": {
-      "h": "d2df74dd51b4",
-      "t": "스튜디오와 그 메일은 가상의 자료입니다."
-    },
     "alt:superhuman:app:thunderbird.slides[1].alt": {
       "h": "6a76a8f6b778",
       "t": "주문 관련 메시지를 폴더로 이동하고 태그를 지정하도록 설정된 Thunderbird 필터 규칙 창"
@@ -157,20 +153,20 @@
       "t": "All, Important, Other, Studio 탭 아래에 High, Medium, Low로 나눈 메시지가 보이는 Agent-Native Mail 받은편지함"
     },
     "alt:superhuman:app:mail.slides[0].caption": {
-      "h": "0ac1a91ff28a",
-      "t": "여기에 Priority Inbox 모드가 추가되었습니다."
+      "h": "614b529a73ab",
+      "t": "Priority Inbox 모드를 적용한 화면입니다."
     },
     "alt:superhuman:app:mail.slides[1].alt": {
       "h": "5ef1fd45a529",
       "t": "답글이 다루지 못한 내용을 Unanswered questions 모드가 지적하는 Agent-Native Mail의 답장 화면"
     },
     "alt:superhuman:app:mail.slides[1].caption": {
-      "h": "818f3b3ad316",
-      "t": "이 공개 예시에서는 Agent-Native Mail의 Unanswered questions 모드가 답글이 놓친 질문을 가리킵니다."
+      "h": "2c4be0a54110",
+      "t": "Unanswered questions 모드를 적용한 화면입니다."
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "47894e720982",
-      "t": "**이 페이지는 이전 오픈 소스 버전과 별개인 최신 Agent-Native Mail 웹 앱을 다룹니다. 완전한 Superhuman 대체재가 아니라 시험해 볼 초기 alpha로 보세요.**"
+      "h": "ee6361c225a5",
+      "t": "**이 내용은 이전 오픈 소스 버전과 별개인 최신 웹 앱에 관한 것입니다. Superhuman과 함께 사용해 볼 수 있는 초기 알파 버전이며, 아직 대체 앱으로 쓰기에는 이릅니다.**"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -205,8 +201,8 @@
       "t": "나중에 Gmail 접근을 끊을 수 있나요?"
     },
     "alt:superhuman:app:mail.rev.qa[1].a": {
-      "h": "ecbfb1f87361",
-      "t": "**네, 하지만 그 조치만으로는 아무것도 지워지지 않습니다.** Google 계정을 열고 연결된 앱 목록에서 찾아 접근 권한 제거를 선택하면 메일을 읽지 못하게 막을 수 있습니다. 이미 저장된 내용은 삭제해 달라고 요청하기 전까지 남아 있으며, 개인정보처리방침에 그 방법이 나옵니다."
+      "h": "6c1883b90430",
+      "t": "**네, 하지만 그것만으로 데이터가 삭제되지는 않습니다.** Google 계정에서 연결된 앱을 찾아 Agent-Native를 삭제하면 메일을 읽지 못하게 할 수 있습니다. 저장된 데이터는 개인정보 처리방침에 설명된 대로 삭제를 요청할 때까지 남아 있습니다."
     },
     "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -221,48 +217,20 @@
       "t": "Thunderbird 방문하기"
     },
     "alt:superhuman:cred[0].text": {
-      "h": "72e53b581ec0",
-      "t": "Thunderbird 사진: 스튜디오와 그 메일은 가상의 자료입니다."
-    },
-    "alt:superhuman:cred[1].text": {
-      "h": "23ce0891d39d",
-      "t": "Agent-Native Mail 사진: 사진 하나에는 Priority Inbox 모드가 추가되었고, 공개 예시인 다른 사진에서는 Unanswered questions 모드가 답글이 놓친 질문을 가리킵니다."
-    },
-    "alt:superhuman:cred[2].text": {
-      "h": "aba83b316dd9",
-      "t": "Unanswered questions 사진: 가상 메일을 보여 주는 자체 모드 사진의 일부입니다."
-    },
-    "orig:superhuman:plans": {
-      "h": "67c6243162de",
-      "t": "Superhuman Mail에는 무료 요금제가 없습니다. Starter는 인당 월 $30이며, 연간 청구 시 월 $25입니다. Business는 월 $40(연간 청구 시 월 $33)이고, 메일에 대한 자동 초안과 질문 기능을 더합니다. 미국 가격, 2026년 12월 확인."
-    },
-    "orig:superhuman:guideLink": {
-      "h": "0328d2c06969",
-      "t": "무료 Superhuman 대안 보기"
-    },
-    "orig:superhuman:ifLink": {
-      "h": "3f5d8ef625c5",
-      "t": "Superhuman 웹사이트에서 보기"
-    },
-    "orig:superhuman:ch[0].fit": {
-      "h": "8c4d212958f7",
-      "t": "AI 중심으로 만든 받은편지함에 어울립니다"
-    },
-    "orig:superhuman:ch[1].fit": {
-      "h": "4cd3b22c46fe",
-      "t": "Mac용으로 만든 빠른 Gmail 앱에 어울립니다"
+      "h": "25c23df5bcad",
+      "t": "Agent-Native Mail 이미지: Priority Inbox 및 Unanswered questions 모드를 적용한 화면입니다."
     },
     "cmp:superhuman:takeaway": {
-      "h": "6dabae77975e",
-      "t": "**무료 데스크톱 받은편지함을 원한다면 Thunderbird부터 시험하세요.** 키보드 루틴이나 읽음 확인에 의존한다면 Superhuman을 유지하세요. **Gmail을 쓰면서 무료 웹 받은편지함을 원한다면 Agent-Native Mail을 Thunderbird나 Superhuman과 함께 시험하세요.**"
+      "h": "189a023a2816",
+      "t": "**무료 데스크톱 받은편지함을 원한다면 먼저 Thunderbird를 사용해 보세요.** 키보드 작업 방식이나 읽음 확인에 의존한다면 Superhuman을 계속 사용하세요.\n\n**Gmail을 사용하고 무료 웹 받은편지함을 원한다면 Thunderbird 또는 Superhuman과 함께 Agent-Native Mail을 사용해 보세요.**"
     },
     "cmp:superhuman:method": {
-      "h": "563d1f5d0e26",
-      "t": "Superhuman에 대한 답변은 요금제와 도움말 페이지에서 왔으며, 저희는 Superhuman을 사용해 보지 않았습니다. 이 페이지는 최신 Agent-Native Mail 웹 앱을 다룹니다. Apps & Mods의 목록과 공개된 모드 사진을 사용했습니다. 확인하지 못한 내용은 알 수 없음으로 표시합니다. 알 수 없는 기능이 등급을 바꿀 수 있는 동안에는 앱의 기능을 평가하지 않습니다. 저희는 Agent-Native Mail을 만듭니다. Thunderbird에 대한 답변은 공개 코드와 출시일에서 왔습니다. 사진은 가상 메일과 일정을 채운 Linux에서 Thunderbird 153.9 장기 릴리스를 열어 찍었습니다. 계정을 연결하거나 기능을 시험하지는 않았습니다. 각 앱의 사용자 피드백 출처는 보고서와 함께 표시됩니다. 사용자 피드백 등급에는 보고서 40개가 필요합니다. 호환성은 여기 해당하지 않습니다. 세 앱 모두 같은 사서함을 열며, 다른 앱이 열 파일 형식을 자기만의 것으로 가진 앱은 없습니다. Superhuman에서 확인할 수 없어 메일 검색과 파일 첨부는 기능 표에서 제외했습니다."
+      "h": "577fe5f19335",
+      "t": "Superhuman에 대한 답변은 요금제 및 도움말 페이지와 커뮤니티 포럼을 바탕으로 작성했으며, 저희는 직접 사용해 보지 않았습니다. 이 페이지에서는 최신 Agent-Native Mail 웹 앱을 다룹니다. Apps & Mods의 앱 등록 정보와 공개된 모드 이미지를 사용했습니다. 확인하지 못한 내용은 알 수 없음으로 표시했습니다. 알 수 없는 항목이 등급을 바꿀 수 있는 동안에는 앱의 기능 등급을 매기지 않습니다. Agent-Native Mail은 저희가 만듭니다. Thunderbird에 대한 답변은 공개 코드와 출시일을 바탕으로 작성했습니다. 이미지는 Linux에서 Thunderbird 153.9 장기 지원 버전을 열고 가상의 메일과 일정을 사용해 만들었습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다. 각 앱의 사용자 피드백 출처는 해당 보고서에 표시했습니다. 사용자 피드백 등급을 받으려면 의견이 10개 필요합니다. 여기에는 호환성이 해당하지 않습니다. 세 앱 모두 같은 메일함을 열며, 다른 앱에서 열 수 있는 자체 파일 형식은 없습니다. Superhuman에서 확인할 수 없어 기능 표에서 메일 검색과 파일 첨부는 제외했습니다."
     },
     "cmp:superhuman:row:accounts.note": {
-      "h": "e43ecb1dc696",
-      "t": "Thunderbird의 통합 폴더 모드는 계정을 한 목록에 모읍니다. Superhuman과 Agent-Native Mail에서는 확인하지 못했습니다."
+      "h": "0e247720e8b3",
+      "t": "Thunderbird의 통합 폴더 모드는 계정을 하나의 목록으로 모읍니다. Agent-Native Mail은 여러 Gmail 계정을 하나의 받은편지함으로 합칩니다. Superhuman에서도 여러 계정을 사용할 수 있지만, 2025년 11월 커뮤니티 담당자는 통합 받은편지함을 만들 계획이 없다고 밝혔습니다."
     },
     "cmp:superhuman:row:split.note": {
       "h": "b1189f6c0d58",
@@ -273,52 +241,52 @@
       "t": "Agent-Native Mail 목록에는 키보드로 받은편지함을 처리할 수 있다고 나와 있습니다. Thunderbird에는 필터 바 버튼을 포함해 단축키가 있지만, 키보드만으로 메일을 정리하도록 설계되지는 않았습니다."
     },
     "cmp:superhuman:row:snooze.note": {
-      "h": "16fda9637f46",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird에서는 메시지 스누즈를 찾지 못했습니다. 보관하거나 읽지 않은 상태로 둘 수 있습니다."
+      "h": "061e96ec6ff6",
+      "t": "Agent-Native Mail에서는 원하는 시간까지 메시지를 다시 알림으로 미룰 수 있습니다. Thunderbird에서는 메시지를 다시 알림으로 미루는 기능을 찾지 못했습니다. 메시지를 보관하거나 읽지 않은 상태로 둘 수 있습니다."
     },
     "cmp:superhuman:row:send-later.note": {
-      "h": "37e3a8d7c7ac",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird의 나중에 보내기는 지금 보내지 않고 나중에 보내도록 메시지를 저장합니다. 내장 앱에서는 시간을 고르는 옵션을 찾지 못했습니다."
+      "h": "d8a388072f77",
+      "t": "Agent-Native Mail에서는 원하는 시간에 나중에 보내도록 설정할 수 있습니다. Thunderbird의 Send Later는 메시지를 바로 보내지 않고 나중에 보내도록 저장합니다. 기본 앱에서는 원하는 시간을 직접 지정하는 옵션을 찾지 못했습니다."
     },
     "cmp:superhuman:row:reminders.note": {
-      "h": "a07d49d8b385",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird에서는 답장이 없으면 알려 주는 옵션을 찾지 못했습니다. 리마인더는 캘린더 일정과 작성 중 잊은 첨부를 위한 것입니다."
+      "h": "ff09c291376b",
+      "t": "Agent-Native Mail에서는 답장이 없을 때 알려 주는 옵션을 찾지 못했습니다. Thunderbird에서도 답장이 없을 때 알려 주는 옵션은 찾지 못했습니다. Thunderbird의 알림은 일정 이벤트와 작성 중 첨부 파일을 빠뜨렸을 때를 위한 기능입니다."
     },
     "cmp:superhuman:row:auto-archive.note": {
-      "h": "325ba03c586b",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird 필터는 새 메일이 도착하면 폴더로 정리할 수 있습니다."
+      "h": "eff7fbe248e8",
+      "t": "Agent-Native Mail은 쉬운 말로 설명한 규칙에 따라 메일을 자동으로 정리하며, 보관도 할 수 있습니다. Thunderbird의 필터는 새 메일이 도착하면 폴더에 정리할 수 있습니다."
     },
     "cmp:superhuman:row:offline.note": {
-      "h": "f514f76d43e7",
-      "t": "Agent-Native Mail에서는 아직 시험하지 않았습니다. Thunderbird는 오프라인으로 시작할 수 있고 메일 사본을 컴퓨터에 보관합니다."
+      "h": "a7a45087d3d6",
+      "t": "Agent-Native Mail은 인터넷 연결이 필요합니다. 오프라인 모드는 찾지 못했습니다. Thunderbird는 오프라인으로 실행할 수 있으며 메일 사본을 컴퓨터에 보관합니다."
     },
     "cmp:superhuman:row:snippets.note": {
-      "h": "9ce32b5fd165",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird는 메시지를 템플릿으로 저장하고 그 템플릿으로 답장할 수 있습니다. 이는 어떤 답장에든 끼워 넣는 스니펫이 아니라 전체 메시지를 재사용하는 것입니다."
+      "h": "2c81428c9b84",
+      "t": "Agent-Native Mail에는 어떤 답장에든 넣을 수 있는 문구 조각이 있습니다. Thunderbird에서는 메시지를 서식 파일로 저장하고 해당 서식 파일로 답장할 수 있습니다. 이 방식은 전체 메시지를 재사용하는 것으로, 답장에 넣는 문구 조각과는 다릅니다."
     },
     "cmp:superhuman:row:block.note": {
-      "h": "6f9ad2530731",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird는 메일링 리스트용 구독 취소 버튼을 표시합니다. 발신자를 차단하려면 직접 필터 규칙을 만들어야 합니다."
+      "h": "d1c367153eb5",
+      "t": "Agent-Native Mail은 메일링 리스트에 수신 거부 버튼을 표시합니다. 발신자를 차단하는 방법은 찾지 못했습니다. Thunderbird는 메일링 리스트에 Unsubscribe 버튼을 표시합니다. 발신자를 차단하려면 직접 필터 규칙을 만들어야 합니다."
     },
     "cmp:superhuman:row:summaries.note": {
-      "h": "b3a187ef5a9d",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird에서는 내장 요약문을 찾지 못했습니다. 메시지 요약 창은 선택한 메시지 목록만 표시합니다."
+      "h": "40647820c090",
+      "t": "Agent-Native Mail은 요청하면 대화를 요약합니다. Thunderbird에서는 기본 제공되는 텍스트 요약을 찾지 못했습니다. Message Summary 창에는 선택한 메시지 목록만 표시됩니다."
     },
     "cmp:superhuman:row:ask.note": {
-      "h": "61c590abeb3f",
-      "t": "Superhuman에는 Business 요금제가 필요합니다. Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird에서는 메일에 대해 질문하는 내장 방법을 찾지 못했습니다."
+      "h": "7ce8991b9d63",
+      "t": "Superhuman에서는 Business 요금제가 필요합니다. Agent-Native Mail에서는 에이전트에게 메일에 관해 질문할 수 있습니다. Thunderbird에서는 메일에 관해 질문하는 기본 기능을 찾지 못했습니다."
     },
     "cmp:superhuman:row:auto-drafts.note": {
-      "h": "6b1d52fde0bd",
-      "t": "Superhuman에는 Business 요금제가 필요합니다. Agent-Native Mail에서는 아직 확인하지 못했습니다. Thunderbird에서는 요청하기 전에 작성된 내장 답장을 찾지 못했습니다."
+      "h": "7e43d55deaff",
+      "t": "Superhuman에서는 Business 요금제가 필요합니다. Agent-Native Mail에서는 에이전트에게 요청해 답장 초안을 작성할 수 있습니다. 메시지를 열기 전에 대기하는 초안은 찾지 못했습니다. Thunderbird에서는 요청하기 전에 답장을 작성해 두는 기본 기능을 찾지 못했습니다."
     },
     "cmp:superhuman:row:opens.note": {
-      "h": "d17c71672f60",
-      "t": "Agent-Native Mail에는 기본값이 꺼진 이 설정이 있지만 시험해 보지는 않았습니다. Thunderbird는 모든 메시지에 반송 확인을 요청할 수 있지만, 상대방 메일 앱이 응답을 보내는지에 달려 있습니다."
+      "h": "0ed05ab655b4",
+      "t": "Agent-Native Mail은 추적을 켜면 보낸 메일의 열람과 링크 클릭을 추적할 수 있으며, 기본 설정은 꺼짐입니다. Thunderbird는 모든 메시지에 수신 확인을 요청할 수 있지만, 상대방의 메일 앱이 확인을 보내야 받을 수 있습니다."
     },
     "cmp:superhuman:row:share.note": {
-      "h": "a3710da59e11",
-      "t": "Agent-Native Mail에서는 확인하지 못했습니다. Thunderbird는 메시지 링크를 복사할 수 있지만 웹 페이지가 아닌 메일 앱에서 열리고, 누구도 댓글을 달 수 없습니다."
+      "h": "9c36a83e6bd3",
+      "t": "Agent-Native Mail에서는 대화 링크를 복사할 수 있습니다. 대화에 댓글을 다는 기능은 찾지 못했습니다. Thunderbird에서는 메시지 링크를 복사할 수 있지만, 웹페이지가 아니라 메일 앱에서 열리며 댓글을 달 수도 없습니다."
     },
     "cmp:superhuman:row:gmail.note": {
       "h": "78e7cd649e9a",
@@ -329,12 +297,12 @@
       "t": "Superhuman은 Gmail과 Microsoft 365와 연동됩니다. 2026년 12월 23일에 라이브된 Agent-Native Mail 버전은 Gmail에만 연결됩니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 보내기가 동작하는지는 확인하지 못했으니, 업무에 의존하기 전에 확인하세요."
     },
     "cmp:superhuman:row:phone.note": {
-      "h": "1bf889eb9645",
-      "t": "Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 만들어지는 중입니다. Superhuman과 Agent-Native Mail의 휴대폰 앱은 확인하지 못했습니다."
+      "h": "dad18b11c980",
+      "t": "Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 개발 중입니다. Superhuman에는 iPhone 및 Android 앱이 있습니다. Agent-Native Mail에는 자체 휴대폰 앱이 없습니다."
     },
     "cmp:superhuman:row:desktop.note": {
-      "h": "22c99eb649ab",
-      "t": "Agent-Native Mail은 자체 앱이 아니라 Agent-Native 데스크톱 앱 안에서 열립니다. Thunderbird는 Windows, Mac, Linux용 데스크톱 앱입니다."
+      "h": "1353227579f4",
+      "t": "Superhuman에는 Mac 및 Windows용 데스크톱 앱이 있습니다. Agent-Native Mail은 단독 앱이 아니라 Agent-Native 데스크톱 앱 안에서 열립니다. Thunderbird는 Windows, Mac 및 Linux용 데스크톱 앱입니다."
     },
     "cmp:superhuman:fb[0].love": {
       "h": "2c20957ad3dc",
@@ -359,6 +327,66 @@
     "cmp:superhuman:fb[0].q[1].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "cmp:superhuman:qa[0][0]": {
+      "h": "84d452a540b7",
+      "t": "Agent-Native Mail은 Outlook과 호환되나요?"
+    },
+    "cmp:superhuman:qa[0][1]": {
+      "h": "d13699ce59cd",
+      "t": "**Agent-Native Mail은 호환되지 않습니다.** 2026년 12월 23일 기준으로 제공되는 버전은 Gmail에만 연결됩니다. Superhuman은 Gmail 및 Microsoft 365와 호환됩니다."
+    },
+    "cmp:superhuman:qa[0][2]": {
+      "h": "45887a1455a6",
+      "t": "Superhuman에서 지원하는 계정"
+    },
+    "cmp:superhuman:qa[1][0]": {
+      "h": "a3ac1dba6d5c",
+      "t": "Superhuman의 분할 설정도 가져올 수 있나요?"
+    },
+    "cmp:superhuman:qa[1][1]": {
+      "h": "26a9aeb93e11",
+      "t": "**가져올 수 있다고 기대하지 마세요.** 분할 설정을 가져올 수 있는지 확인하지 못했으므로, 필요한 설정을 다시 만들 수 있는지 확인하세요."
+    },
+    "cmp:superhuman:qa[1][2]": {
+      "h": "93e599cd1fc2",
+      "t": "Agent-Native Mail 사용해 보기"
+    },
+    "cmp:superhuman:qa[2][0]": {
+      "h": "bfe278910fb0",
+      "t": "Agent-Native Mail은 내 메일로 무엇을 할 수 있나요?"
+    },
+    "cmp:superhuman:qa[2][1]": {
+      "h": "e72fc09633b2",
+      "t": "**개인정보 처리방침에 따르면, 권한을 허용하면 Mail 앱이 메시지와 첨부 파일을 읽고, 작성한 메일을 보내며, 라벨과 Gmail 설정을 변경할 수 있습니다.** 어느 버전을 뜻하는지는 설명되어 있지 않습니다. 해당 정보는 판매하거나 광고에 사용하거나 범용 AI 모델을 학습시키는 데 사용하지 않는다고 명시되어 있습니다."
+    },
+    "cmp:superhuman:qa[2][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native의 Google 데이터 처리 방식"
+    },
+    "cmp:superhuman:qa[3][0]": {
+      "h": "d7bb95013f41",
+      "t": "결정할 때까지 여러 앱을 함께 사용할 수 있나요?"
+    },
+    "cmp:superhuman:qa[3][1]": {
+      "h": "5c307f636cf8",
+      "t": "**세 앱 모두 Gmail과 호환됩니다.** Thunderbird와 Agent-Native Mail 중 어느 쪽이 맞는지 결정하는 동안 Superhuman을 계속 사용할 수 있습니다."
+    },
+    "cmp:superhuman:qa[3][2]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman 요금제"
+    },
+    "cmp:superhuman:qa[4][0]": {
+      "h": "2f49dcf829f0",
+      "t": "읽음 확인 때문에 Superhuman을 계속 사용해야 할까요?"
+    },
+    "cmp:superhuman:qa[4][1]": {
+      "h": "8c5163393738",
+      "t": "**읽음 확인에 의존한다면 계속 사용하세요.** Agent-Native Mail에는 열람 추적 설정이 있습니다. 기본적으로 꺼져 있으며, 저희는 사용해 보지 않았습니다. 읽음 확인은 참고 정보로만 여기세요. 상대방이 추적을 차단할 수 있기 때문입니다."
+    },
+    "cmp:superhuman:qa[4][2]": {
+      "h": "7f83424b52ad",
+      "t": "Superhuman의 읽음 상태 작동 방식"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.s": {
       "h": "c5858f312fc8",
@@ -393,16 +421,16 @@
       "t": "아직 시험할 수 없음"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
-      "h": "572649663593",
-      "t": "시험용 유료 Superhuman 계정이 없어 이 앱들을 측정하지 않았습니다."
+      "h": "6390bc643520",
+      "t": "이 앱들의 속도를 측정하지 않았습니다. Superhuman은 유료 요금제가 필요합니다."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "시험하지 않음"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "26a9fce3cdf2",
-      "t": "Agent-Native Mail의 사용자 피드백을 평가하는 데 필요한 직접 의견 40개를 확인하지 못했습니다."
+      "h": "66cf4d9d547e",
+      "t": "Agent-Native Mail의 사용자 피드백 등급을 매기는 데 필요한 직접 작성 의견 10개를 확인하지 못했습니다."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -424,49 +452,25 @@
       "h": "5f1009f86533",
       "t": "공개 기록 없음"
     },
-    "gr:alternatives/superhuman:Superhuman:Features.s": {
-      "h": "a6c52b7b1664",
-      "t": "일부 기능을 확인할 수 없었고, 그 기능들이 등급을 바꿀 수 있습니다."
-    },
-    "gr:alternatives/superhuman:Superhuman:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 시험할 수 없음"
-    },
-    "gr:alternatives/superhuman:Superhuman:Overall.s": {
-      "h": "654db8e85ebe",
-      "t": "Superhuman의 기능이나 개발을 평가할 수 없어 종합 등급이 없습니다."
-    },
-    "gr:alternatives/superhuman:Superhuman:Overall.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 시험할 수 없음"
-    },
     "gr:alternatives/superhuman:Superhuman:Performance.s": {
-      "h": "572649663593",
-      "t": "시험용 유료 Superhuman 계정이 없어 이 앱들을 측정하지 않았습니다."
+      "h": "6390bc643520",
+      "t": "이 앱들의 속도를 측정하지 않았습니다. Superhuman은 유료 요금제가 필요합니다."
     },
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
       "h": "51e3a01219f2",
       "t": "시험하지 않음"
     },
-    "gr:alternatives/superhuman:Thunderbird:Compatibility.s": {
-      "h": "c5858f312fc8",
-      "t": "세 앱 모두 같은 사서함을 엽니다. 규칙, 서명, 설정이 얼마나 잘 넘어오는지는 시험하지 않았습니다."
-    },
-    "gr:alternatives/superhuman:Thunderbird:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
-    },
     "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "54491238d82d",
-      "t": "시험용 유료 Superhuman 계정이 없어 Thunderbird를 Superhuman과 비교해 측정하지 않았습니다."
+      "h": "a4ec961004e9",
+      "t": "유료 요금제가 필요한 Superhuman과 Thunderbird의 속도를 비교 측정하지 않았습니다."
     },
     "gr:alternatives/superhuman:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "시험하지 않음"
     },
     "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
-      "h": "73700a6d5bf0",
-      "t": "Thunderbird의 사용자 피드백을 평가하는 데 필요한 직접 의견 40개를 확인하지 못했습니다."
+      "h": "91f8ff25b070",
+      "t": "Thunderbird의 사용자 피드백 등급을 매기는 데 필요한 직접 작성 의견 10개를 확인하지 못했습니다."
     },
     "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",

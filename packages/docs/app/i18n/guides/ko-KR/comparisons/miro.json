@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "db8df30f3755",
-      "t": "Miro 워크숍 중 얼마나 무료로 진행할 수 있을까요? **Excalidraw**는 모두가 같은 보드에 스케치하게 하고, **Mermaid Live Editor**는 합의한 단계를 다이어그램으로 바꿔 줍니다."
+      "h": "e0d20472c00a",
+      "t": "**Excalidraw에서는 게스트와 무료로 함께 스케치할 수 있습니다.** Mermaid Live Editor에서는 합의한 단계를 다이어그램으로 만들 수 있습니다. 보드에서 타이머를 사용하고 투표하려면 Miro를 Starter 이상으로 유지하세요."
     },
     "alt:miro:overview": {
-      "h": "191170639b58",
-      "t": "워크숍을 함께 진행하는 일과 그 결과를 편집 가능하게 남기는 일 사이의 선택입니다. Excalidraw는 무료 편집기에서 실시간 협업을 제공해 모두가 같은 보드에 스케치합니다. Mermaid Live Editor 링크는 각 사람에게 혼자 바꿀 사본을 따로 줍니다. 회의 자체를 운영하는 타이머와 투표는 Starter부터 제공하는 Miro 기능입니다."
+      "h": "0641bbb4b7d9",
+      "t": "Excalidraw의 무료 편집기에는 실시간 공동 작업 기능이 있습니다. Mermaid Live Editor 링크를 열면 각자 별도의 사본을 받아 수정할 수 있습니다."
     },
     "alt:miro:orig.intro": {
       "h": "3e775cfb1aab",
@@ -129,8 +129,8 @@
       "t": "Hacker News 게시글"
     },
     "alt:miro:app:excalidraw.intro": {
-      "h": "0a3fbade56bd",
-      "t": "Excalidraw는 가입하지 않고도 바로 그리기 시작할 수 있는 무료 브라우저 화이트보드입니다."
+      "h": "56c263d56626",
+      "t": "Excalidraw는 게스트와 함께 스케치할 수 있는 무료 화이트보드입니다. 가입하지 않아도 링크로 참여할 수 있습니다."
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -249,8 +249,8 @@
       "t": "Excalidraw 요금제"
     },
     "alt:miro:app:mermaid.intro": {
-      "h": "0663a4cb13ce",
-      "t": "Mermaid Live Editor는 설명을 입력하면 완성된 다이어그램을 얻을 수 있는 무료 페이지입니다."
+      "h": "d60210103f28",
+      "t": "자주 바뀌는 다이어그램에는 Mermaid Live Editor를 사용하세요. 텍스트를 편집하면 무료 편집기가 다이어그램을 배치해 줍니다."
     },
     "alt:miro:app:mermaid.slides[0].alt": {
       "h": "a21c4a3a8fa7",
@@ -365,8 +365,8 @@
       "t": "옮길 것이 남아 있는 동안 원본은 Miro에 두고, 실시간 보드는 다시 그릴 계획으로 세우세요."
     },
     "alt:miro:compat.table.caption": {
-      "h": "1af0e21eda4d",
-      "t": "저희가 가진 계정이 기존 Miro 팀에 참여하기만 할 수 있어 Miro 자체 파일로는 테스트하지 못했습니다."
+      "h": "952bad1e0ae2",
+      "t": "열기만 테스트했습니다. Miro에서 Mermaid 다이어그램용으로 내보내는 형식인 게시된 .mmd 순서도를 두 앱에서 확인했습니다. Miro 자체에서 보드를 내보내지는 않았고, 다시 가져오는 과정도 확인하지 않았습니다. 일반 Miro 보드를 옮기는 도구는 여전히 없습니다."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "edbcf263ca62",
@@ -377,48 +377,32 @@
       "t": "기대할 수 있는 것"
     },
     "alt:miro:compat.table.row[0].c[0]": {
-      "h": "18c31bb0ea99",
-      "t": "Miro 파일로 테스트하지 않음"
+      "h": "421cf21e99da",
+      "t": "Miro .mmd 순서도 열기"
     },
     "alt:miro:compat.table.row[0].c[1]": {
-      "h": "9c6b619804d3",
-      "t": "무료 Excalidraw는 그림 하나를 브라우저에 보관하므로 보드마다 파일을 저장하세요. 보드를 옮기는 도구는 아직 로드맵에 있습니다."
+      "h": "b1ab20914682",
+      "t": "Miro에서는 Mermaid 다이어그램을 .mmd 파일로 내보냅니다. 텍스트를 Excalidraw의 Mermaid 도구에 붙여넣고 Insert를 선택하면 편집할 수 있는 상자와 화살표가 만들어집니다. 테스트한 게시된 .mmd 순서도 10개가 모두 이런 방식으로 열렸습니다."
     },
     "alt:miro:compat.table.row[1].c[0]": {
-      "h": "e10a13c6aaa4",
-      "t": "보드가 아닌 텍스트 사용"
+      "h": "9ba6793284e7",
+      "t": ".mmd 파일 열기"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "d48604622b7e",
-      "t": "단계를 텍스트로 다시 만듭니다. 링크는 각 사람에게 혼자 바꿀 사본을 따로 줍니다."
+      "h": "9c8e0995e489",
+      "t": "Miro에서 내보낸 .mmd 파일을 Open MMD file로 열면 다이어그램이 렌더링되고 텍스트로 편집할 수 있습니다. 테스트한 게시된 .mmd 순서도 10개가 모두 이런 방식으로 열렸습니다. 링크를 열면 각자 별도의 사본을 받아 혼자 수정할 수 있습니다."
     },
-    "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "t": "Miro 무료 요금제에서는 보드 3개를 편집할 수 있습니다. Miro는 유료 Starter 요금제에 투표와 타이머를 제공합니다."
-    },
-    "orig:miro:guideLink": {
-      "h": "f9f8298ab311",
-      "t": "Miro 대안 보기"
-    },
-    "orig:miro:ch[0].fit": {
-      "h": "c7c0c3ab9e79",
-      "t": "고객에게 전달되는 공식 다이어그램을 위해"
-    },
-    "orig:miro:ch[1].fit": {
-      "h": "45ff9c66694b",
-      "t": "계정 없이 열리는 또 다른 빠른 화이트보드를 위해"
-    },
-    "orig:miro:ch[2].fit": {
-      "h": "955d4c03e755",
-      "t": "이미 Figma에서 작업하는 팀을 위해"
+    "cmp:miro:gridIntro": {
+      "h": "abec1870fc27",
+      "t": "**Miro에는 가장 다양한 워크숍 도구가 있습니다.** Excalidraw는 함께 스케치하기 좋고, Mermaid에서는 다이어그램을 텍스트로 편집할 수 있습니다."
     },
     "cmp:miro:takeaway": {
-      "h": "06dabbd0f20c",
-      "t": "**Excalidraw로 바꾸세요.** 주로 작은 그룹에서 스케치하고 설명하며 아이디어를 낼 때입니다.\n\n**Mermaid Live Editor로 바꾸세요.** 다이어그램이 코드나 문서 옆에 있고 자주 바뀔 때입니다.\n\n**둘 다 쓰세요.** 먼저 말로 생각하고 나중에 적을 때입니다. Excalidraw는 Mermaid 텍스트를 열 수 있습니다.\n\n**Miro에 머무세요.** 워크숍을 진행하거나, 게스트를 많이 초대하거나, 팀 전체가 의지하는 오래 쓰는 보드를 둘 때입니다. 투표와 템플릿, 다른 도구와의 연결에는 여기 무료 대체제가 없습니다."
+      "h": "0620d723e3e3",
+      "t": "주로 소규모 그룹에서 스케치하고 설명하며 아이디어를 나눈다면 Excalidraw로 전환하세요.\n\n다이어그램을 코드나 문서 옆에 두고 자주 수정한다면 Mermaid Live Editor로 전환하세요.\n\n먼저 생각을 나눈 다음 정리해서 기록한다면 두 도구를 함께 사용하세요. Excalidraw에서는 Mermaid 텍스트를 열 수 있습니다.\n\n**워크숍을 진행하거나**, 많은 게스트를 초대하거나, 팀 전체가 의지하는 오래 유지할 보드를 관리한다면 Miro를 계속 사용하세요. Miro의 투표, 템플릿, 다른 도구와의 연동을 무료로 제공하는 대안은 여기 없습니다."
     },
     "cmp:miro:method": {
-      "h": "e35f48a8b5b7",
-      "t": "지난 12개월 중 8개월치만 출시를 확인할 수 있어 Miro 개발 등급은 제외했습니다.\n\nExcalidraw와 Mermaid Live Editor의 무료 웹 버전을 썼습니다. Miro 기능은 Miro 자체 페이지에서 확인했습니다. 이동과 확대는 Miro 공개 흐름도 미리보기로 확인했습니다.\n\nMiro가 계정 없이 그리기, 오프라인 작업, Mermaid 텍스트를 다이어그램으로 바꾸기를 지원하는지는 확인하지 못했습니다. 이 답변이 기능 등급을 바꿀 수 있어 기능과 종합은 등급을 매기지 않았습니다."
+      "h": "4b9827e0baf2",
+      "t": "Miro는 12개월 중 최소 11개월 동안 업데이트되었습니다. Homebrew에는 2026년 3월 1일 버전 0.11.134가 기록되어 있습니다. 1월은 확인하지 못했지만 어느 쪽이든 등급은 A입니다.\n\nExcalidraw와 Mermaid Live Editor는 무료 웹 버전을 사용했습니다. Miro 기능은 공식 페이지에서 확인했습니다. 이동과 확대/축소는 Miro의 공개 순서도 미리보기로 확인했습니다."
     },
     "cmp:miro:row:together.note": {
       "h": "8ebab6a2f1c6",
@@ -481,20 +465,20 @@
       "t": "Miro는 연결을 250개 넘게 제공합니다. Excalidraw는 Notion과 Obsidian을 포함해 몇 가지를 제공합니다."
     },
     "cmp:miro:row:from-text.note": {
-      "h": "881465a2ba2c",
-      "t": "Excalidraw는 Mermaid 텍스트를 도형으로 바꿀 수 있습니다. Miro가 Mermaid 텍스트를 어떻게 처리하는지는 확인하지 못했습니다."
+      "h": "214fcbd9c86e",
+      "t": "세 도구 모두 Mermaid 텍스트를 다이어그램으로 만들 수 있습니다. Miro와 Excalidraw에서는 도형을 그려 이동할 수 있습니다."
     },
     "cmp:miro:row:ai.note": {
       "h": "7f0daa21a6aa",
       "t": "모든 무료 요금제에는 한도가 있습니다. Miro는 작은 체험을 포함하고 Excalidraw는 하루 10회 요청을 허용하며 Mermaid Live Editor는 계정을 만들라고 합니다."
     },
     "cmp:miro:row:offline.note": {
-      "h": "00484cde0812",
-      "t": "Excalidraw 제작자는 웹 앱이 오프라인에서 작동한다고 말합니다. Mermaid Live Editor는 컴퓨터에서 자체 사본을 실행해야 합니다."
+      "h": "cc7ea9e8774a",
+      "t": "Miro는 오프라인 모드를 계획하고 있지 않다고 밝혔습니다. Excalidraw 제작자는 웹 앱을 오프라인에서 사용할 수 있다고 안내합니다. Mermaid Live Editor는 컴퓨터에서 별도의 사본을 실행해야 합니다."
     },
     "cmp:miro:row:no-account.note": {
-      "h": "2a9994032dd1",
-      "t": "계정 없이 Miro 보드를 시작할 수 있는지는 확인하지 못했습니다."
+      "h": "7d0a489a747e",
+      "t": "Miro의 별도 간편 버전인 Web 화이트보드는 계정 없이 사용할 수 있습니다. 보드는 24시간이 지나면 잠기며, 계속 편집하려면 가입해야 합니다. Safari는 지원하지 않습니다."
     },
     "cmp:miro:row:open-source.note": {
       "h": "afae4038c6dd",
@@ -660,14 +644,6 @@
       "h": "6731602c2a75",
       "t": "Miro 요금제의 모든 것"
     },
-    "gr:alternatives/miro:Excalidraw:Compatibility.s": {
-      "h": "aac531aad987",
-      "t": "테스트 계정이 기존 Miro 팀에만 참여할 수 있어 Excalidraw에서 Miro 보드는 테스트하지 않았습니다."
-    },
-    "gr:alternatives/miro:Excalidraw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/miro:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "t": "찾은 날짜 있는 출시들은 Excalidraw 그리기 라이브러리와 유료 서비스를 다루고 있어 무료 웹 앱에 대한 날짜 기록은 없습니다."
@@ -675,22 +651,6 @@
     "gr:alternatives/miro:Excalidraw:Development.st": {
       "h": "987258b91c64",
       "t": "날짜 있는 출시 없음"
-    },
-    "gr:alternatives/miro:Excalidraw:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "테스트 계정이 기존 Miro 팀에만 참여할 수 있어 시간을 재지 않았습니다."
-    },
-    "gr:alternatives/miro:Excalidraw:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "테스트 계정이 기존 Miro 팀에만 참여할 수 있어 테스트하지 않았습니다."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
       "h": "7d8d5f6f4b7c",
@@ -701,48 +661,24 @@
       "t": "날짜 있는 출시 없음"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "테스트 계정이 기존 Miro 팀에만 참여할 수 있어 시간을 재지 않았습니다."
+      "h": "d40c2b15478e",
+      "t": "Miro는 보드를 온라인에 저장하므로, Miro의 서버와 사용자 연결 상태가 측정 시간에 포함됩니다."
     },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
     "gr:alternatives/miro:Miro:Compatibility.s": {
-      "h": "9a81b4536024",
-      "t": "테스트 계정이 기존 Miro 팀에만 참여할 수 있어 테스트하지 않았습니다."
+      "h": "2eb83ebf38e7",
+      "t": "이 항목은 테스트하지 않았습니다. Miro 계정이 필요합니다."
     },
     "gr:alternatives/miro:Miro:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/miro:Miro:Development.s": {
-      "h": "3ae485f0acb2",
-      "t": "2026년 4월부터 11월까지 매달 업데이트를 확인했고 9월의 중첩 프레임도 포함했지만 앞선 네 달은 확인하지 못했습니다."
-    },
-    "gr:alternatives/miro:Miro:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
-    "gr:alternatives/miro:Miro:Features.s": {
-      "h": "bbeb78a6ac39",
-      "t": "Miro가 계정 없이 그리기, 오프라인 작업, Mermaid 텍스트를 다이어그램으로 바꾸기를 지원하는지는 확인하지 못했습니다."
-    },
-    "gr:alternatives/miro:Miro:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트 불가"
-    },
-    "gr:alternatives/miro:Miro:Overall.s": {
-      "h": "749f44872cc3",
-      "t": "Miro 기능과 파일 호환성을 등급으로 매길 수 없어 종합 등급을 줄 수 없습니다."
-    },
-    "gr:alternatives/miro:Miro:Overall.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트 불가"
-    },
     "gr:alternatives/miro:Miro:Performance.s": {
-      "h": "eec6183bff26",
-      "t": "테스트 계정이 기존 Miro 팀에만 참여할 수 있어 시간을 재지 않았습니다."
+      "h": "6b2c0a7ce7e1",
+      "t": "Miro는 보드를 온라인에 저장하므로, 측정 시간에는 Miro의 서버와 사용자 연결 상태가 포함됩니다."
     },
     "gr:alternatives/miro:Miro:Performance.st": {
       "h": "51e3a01219f2",

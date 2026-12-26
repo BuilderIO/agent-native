@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "3a05a79e9fd3",
-      "t": "Typora는 쓰는 동안 Markdown을 완성 페이지로 보여 줘요. **MarkText**나 **Zettlr**이 같은 뷰를 무료로 주고 편집 때 파일 나머지를 그대로 둘 수 있나요?"
+      "h": "517eab8edd61",
+      "t": "Typora는 글을 쓰는 동안 Markdown을 완성된 페이지처럼 보여 줍니다. MarkText나 Zettlr도 무료로 같은 화면을 제공하면서 **편집할 때 파일의 나머지 부분은 그대로 둘 수 있을까요**?"
     },
     "alt:typora:overview": {
-      "h": "460c116564c6",
-      "t": "**MarkText는 Typora 완성 페이지 뷰를 유지해요.** Linux에서 MarkText 제목을 바꾸면 건드리지 않은 표 텍스트를 잃었어요. **Zettlr은 텍스트를 온전 유지했고** 인용과 챕터 도구를 더해요. 일부 표는 Zettlr에서 여전히 코드처럼 보였어요."
+      "h": "bf756f41941d",
+      "t": "MarkText는 Typora처럼 완성된 페이지를 보여 줍니다. Linux에서 MarkText의 제목을 바꾸자 건드리지 않은 표의 텍스트가 사라졌습니다.\n\nZettlr는 텍스트를 온전히 보존하고 인용과 장을 위한 도구도 제공합니다. Zettlr에서는 일부 표가 여전히 코드처럼 보였습니다."
     },
     "alt:typora:orig.intro": {
       "h": "7ad6c9caae52",
@@ -121,8 +121,8 @@
       "t": "조수에 관한 초안 옆 파일과 섹션 제목이 있는 어두운 테마 MarkText"
     },
     "alt:typora:app:marktext.rev.intro": {
-      "h": "dfa627009bc2",
-      "t": "**MarkText는 무료로 Typora 실시간 서식 페이지에 가장 가까워요. 하지만 Linux 표 저장 버그와 가능한 Mac 실행 차단 때문에 먼저 사본에서 작업해야 해요**."
+      "h": "a634b4afdcaf",
+      "t": "**무료로 Typora의 실시간 서식 페이지에 가장 가까운 앱은 MarkText입니다.** 하지만 Linux에서 표를 저장할 때 발생하는 버그와 Mac에서 실행이 차단될 가능성이 있으므로, 먼저 복사본으로 작업하세요."
     },
     "alt:typora:app:marktext.rev.good[0]": {
       "h": "500f15d1384b",
@@ -137,12 +137,12 @@
       "t": "**무료고 풀 것도 없어요.** 컴퓨터 사이로 옮길 체험판이나 라이선스가 없고 누구든 코드를 읽거나 바꿀 수 있어요."
     },
     "alt:typora:app:marktext.rev.bad[0]": {
-      "h": "084f4fa51b1a",
-      "t": "**경고 없이 표 텍스트를 잃을 수 있어요.** Linux에서 MarkText 0.24.0은 제목보다 넓은 표 행 여분 셀을 숨겼어요. 서식 페이지에서 제목 변경을 저장하면 영원히 지워졌고 Undo도 되살리지 못했어요. 먼저 사본에서 작업하세요. 소스 뷰 (Linux Ctrl+E) 편집은 텍스트를 유지했어요."
+      "h": "d4072a2f4c0e",
+      "t": "**경고 없이 표의 텍스트가 사라질 수 있습니다.** 제목을 바꾼 뒤 저장하면 제목보다 셀이 많은 행에서 나머지 셀이 영구적으로 지워질 수 있으며, 실행 취소로도 복구되지 않습니다. 먼저 복사본으로 작업하세요. 먼저 소스 보기(Ctrl+E)에서 편집하면 텍스트가 유지됐습니다."
     },
     "alt:typora:app:marktext.rev.bad[1]": {
-      "h": "bd0d638da922",
-      "t": "**발행 전에 웹 페이지를 확인하세요.** 내보낸 페이지는 자기 컴퓨터에만 있는 그림에 링크할 수 있어요. 다른 곳에서 그 페이지를 여는 사람은 그림 사본과 그걸 가리키는 링크가 필요해요."
+      "h": "0039b8d44777",
+      "t": "**게시하기 전에 웹페이지를 확인하세요.** 내보낸 페이지가 내 컴퓨터에만 있는 그림을 가리킬 수 있어, 다른 곳에서 여는 사람에게는 그림이 보이지 않을 수 있습니다."
     },
     "alt:typora:app:marktext.rev.bad[2]": {
       "h": "6b121637f2fd",
@@ -173,8 +173,8 @@
       "t": "MarkText가 다시 적극적으로 유지되나요?"
     },
     "alt:typora:app:marktext.rev.qa[0].a": {
-      "h": "443eec6525ee",
-      "t": "**네, 오랜 공백 뒤에요.** 4년 넘게 공백 뒤 MarkText는 2026년 5월 완성 버전 릴리스를 재개했고 버전 0.24.0은 2026년 12월 1일에 나왔어요."
+      "h": "ebbb31ec006d",
+      "t": "**오랜 공백 뒤에 다시 출시됐습니다.** 4년 넘게 출시가 없다가 2026년 5월에 재개됐으며, 가장 최근 출시는 2026년 12월입니다."
     },
     "alt:typora:app:marktext.rev.qa[0].sources[0]": {
       "h": "e2dacc045f5a",
@@ -217,16 +217,16 @@
       "t": "HTML로 설정된 챕터 위 열린 내보내기 메뉴가 있는 Zettlr"
     },
     "alt:typora:app:zettlr.rev.intro": {
-      "h": "c47682da1de7",
-      "t": "**Zettlr은 논문, 책, 인용 작업에 더 강한 선택이지만 설정이 더 걸리고 일부 Markdown 기호와 표를 일반 텍스트처럼 남겨 둬요**."
+      "h": "9d6863369074",
+      "t": "Zettlr는 **논문, 책, 출처를 인용하는 글을 쓰기에 더 좋은 선택**입니다. 다만 설정에 시간이 더 들고, 일부 Markdown 기호와 표가 일반 텍스트처럼 보입니다."
     },
     "alt:typora:app:zettlr.rev.good[0]": {
       "h": "881f4b473caf",
       "t": "**폴더가 책이 될 수 있어요.** Zettlr 가이드는 각 챕터를 자기 파일에 보관하고 폴더를 프로젝트로 바꿔 고른 순서대로 완성 문서 1개로 저장할 수 있다고 해요."
     },
     "alt:typora:app:zettlr.rev.good[1]": {
-      "h": "6bb4c1581565",
-      "t": "**쓰며 출처를 인용할 수 있어요.** Linux에서 @와 저자 이름 일부를 입력하면 라이브러리 일치 항목이 뜨고 Zettlr 가이드는 Zotero에서 내보낸 라이브러리 연결법을 설명해요."
+      "h": "a56484ca4905",
+      "t": "**글을 쓰면서 출처를 인용할 수 있습니다.** @와 이름의 일부를 입력하면 연결된 Zotero 라이브러리에서 일치하는 항목이 표시됩니다. 자세한 내용은 안내서를 참고하세요."
     },
     "alt:typora:app:zettlr.rev.good[2]": {
       "h": "e7199efc2915",
@@ -241,8 +241,8 @@
       "t": "**배울 것이 있어요.** 인용, 프로젝트, 내보내기 프로필마다 설정이 있어요. 쓸 페이지 하나만 원라면 지나칠 것이 많아요."
     },
     "alt:typora:app:zettlr.rev.bad[2]": {
-      "h": "b5c346ea589c",
-      "t": "**표가 미완성처럼 보일 수 있어요.** Linux에서 Zettlr은 일부 표를 일반 텍스트로 보여 줬어요."
+      "h": "c96ea3603711",
+      "t": "**표가 미완성처럼 보일 수 있습니다.** Linux에서는 일부 표가 일반 텍스트로 표시됐습니다."
     },
     "alt:typora:app:zettlr.rev.q[0].text": {
       "h": "1b3561cd0c08",
@@ -273,8 +273,8 @@
       "t": "Zettlr 뷰는 Typora 뷰에 얼마나 가까운가요?"
     },
     "alt:typora:app:zettlr.rev.qa[0].a": {
-      "h": "75ab3332f10c",
-      "t": "**그만큼 매끄럽지는 않아요.** 완성 형태로 표시할 요소를 고를 수 있지만 테스트에서 일부 Markdown 기호는 보이고 HTML 태그로 크기 정한 그림은 코드로 나타났어요."
+      "h": "c5f16f624a02",
+      "t": "**그만큼 매끄럽지는 않습니다.** 완성된 형태로 표시할 요소를 선택할 수 있지만, 일부 기호는 계속 보이고 HTML 태그로 크기를 지정한 그림은 코드로 표시됩니다."
     },
     "alt:typora:app:zettlr.rev.qa[0].sources[0]": {
       "h": "e1160b280cef",
@@ -317,20 +317,20 @@
       "t": "Typora 폴더를 MarkText나 Zettlr에서 열 수 있나요?"
     },
     "alt:typora:compat.body": {
-      "h": "1b73749c2a7d",
-      "t": "**MarkText에서는 Word 파일에 추가 설정이 걸려요.** MarkText 가이드대로 Pandoc을 설치하고 설정에서 메뉴를 켜세요. 표가 넓은 곳은 먼저 사본에서 작업하세요."
+      "h": "cea8a0f5ccba",
+      "t": "MarkText에서 Word 파일을 사용하려면 설정이 더 필요합니다. MarkText 안내서에 따르면 Pandoc을 설치하고 설정에서 관련 메뉴를 켜야 합니다. **표가 넓다면 먼저 복사본으로 작업하세요.**"
     },
     "alt:typora:compat.evidence": {
       "h": "1c601622487f",
       "t": "MarkText 가이드"
     },
     "alt:typora:compat.table.takeaway": {
-      "h": "9fb0e257d4ff",
-      "t": "Markdown 파일은 옮겨요. 테마와 일부 표 세부 사항은 그대로 따라오지 않아요."
+      "h": "4801fa7653f0",
+      "t": "Markdown 파일은 옮길 수 있지만, **테마와 일부 표 세부 정보는 그대로 유지되지 않습니다**."
     },
     "alt:typora:compat.table.caption": {
       "h": "930b74616ec4",
-      "t": "Linux에서 공개 Markdown 파일 18개 중 MarkText에서 8개, Zettlr에서 3개 통과했어요. Typora 자체는 그중 7개를 맞혔어요."
+      "t": "Linux에서 공개 Markdown 파일 18개 중 MarkText에서 8개, Zettlr에서 18개 중 3개 통과했어요. Typora 자체는 그중 7개를 맞혔어요."
     },
     "alt:typora:compat.table.col[0]": {
       "h": "f8ca1b5f4f2e",
@@ -367,50 +367,6 @@
     "alt:typora:compat.table.row[1].c[2]": {
       "h": "f86a07f3ecce",
       "t": "Linux에서 제목을 바꿔도 파일 나머지는 온전했어요. 전환하기 전에 그림과 표가 있는 챕터로 시도해 보세요."
-    },
-    "orig:typora:plans": {
-      "h": "fd15f2ce8c29",
-      "t": "Typora는 장치 3대에서 한 사람 세전 $14.99 일회성이에요. 15일 무료예요. 2026년 12월에 확인했어요."
-    },
-    "orig:typora:guideLink": {
-      "h": "f38709af67de",
-      "t": "Typora 대안 보기"
-    },
-    "orig:typora:slides[0].alt": {
-      "h": "4a71db8827be",
-      "t": "Thirty-six Views of Mount Fuji 전시 계획, Hokusai Great Wave, 체크리스트가 있는 Typora"
-    },
-    "orig:typora:slides[1].alt": {
-      "h": "06e5a5b4f8db",
-      "t": "Hokusai 판화 8개와 크기, 방, 상태 표가 있는 Typora"
-    },
-    "orig:typora:slides[2].alt": {
-      "h": "962357b188f1",
-      "t": "벽 라벨 위에 Hokusai Red Fuji와 방 번호 목록이 있는 Typora"
-    },
-    "orig:typora:slides[3].alt": {
-      "h": "b1a86566b33c",
-      "t": "사이드바 일치 파일과 열린 문서 검색어 강조가 있는 Typora"
-    },
-    "orig:typora:ch[0].fit": {
-      "h": "0334991a353c",
-      "t": "오픈소스가 중요하지 않다면 연결 메모용"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
-      "h": "76e6ee85709f",
-      "t": "챕터 여럿을 문서 1개로 내보낼 수 있나요?"
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
-      "h": "48e3a5b75606",
-      "t": "**Zettlr은 챕터와 순서를 고르게 해요.** 메모는 같은 폴더에 남아 내보내기에 나타나지 않을 수 있어요. 챕터를 더하거나 이름을 바꾸면 목록을 직접 업데이트하세요. Typora 이 기능 요청은 여전히 열려 있어요."
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
-      "h": "6b5b7b1870dd",
-      "t": "Preview의 Zettlr. 왼쪽 챕터 4개와 오른쪽 열린 챕터 목차가 있어요."
-    },
-    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
-      "h": "fe8e421e0918",
-      "t": "Zettlr 프로젝트 설정법"
     },
     "cmp:typora:takeaway": {
       "h": "c8fc48c5aae7",
@@ -545,8 +501,8 @@
       "t": "Typora가 실행되는 곳"
     },
     "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "901377a7ebb1",
-      "t": "MarkText 릴리스 노트는 Mac 다운로드가 서명되지 않았고 Mac 자체 명령줄 검사가 저희 사본을 거부해 측정하지 않았다고 해요."
+      "h": "8f4e771be97e",
+      "t": "MarkText의 출시 노트에 따르면 Mac용 다운로드에는 서명이 없습니다. Mac의 자체 명령줄 검사에서도 실행이 거부되어 시간을 측정하지 않았습니다."
     },
     "gr:alternatives/typora:MarkText:Performance.st": {
       "h": "51e3a01219f2",
