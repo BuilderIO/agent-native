@@ -8,8 +8,7 @@ export const gradeReasons: Partial<
   "alternatives/ableton-live": {
     "Ableton Live": {
       Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
+        sentence: "We haven’t timed Ableton Live, so there’s no speed grade.",
         status: "Can't test yet",
       },
     },
@@ -583,7 +582,7 @@ export const gradeReasons: Partial<
     "Final Cut Pro": {
       Performance: {
         sentence:
-          "Kdenlive quit twice while we were setting up the speed test on December 24, and we don’t know why. The next day we tried another Mac, where we weren’t signed in to the App Store. Final Cut Pro asked for a subscription there, so we couldn’t grade its speed.",
+          "We haven’t finished a fair speed test of Final Cut Pro and Kdenlive yet.",
         status: "Not graded",
       },
     },
@@ -1390,7 +1389,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
+        sentence:
+          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
         status: "Not graded",
       },
     },
@@ -1399,12 +1399,12 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We couldn’t run MuseScore Studio on the test machines, and MuseScore itself made the 20 MusicXML files we used for LilyPond.",
+          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
         status: "Not tested",
       },
     },
@@ -1416,7 +1416,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
         status: "Not tested",
       },
     },
@@ -2236,8 +2236,7 @@ export const gradeReasons: Partial<
   "reviews/helio": {
     "Ableton Live": {
       Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
+        sentence: "We haven’t timed Ableton Live, so there’s no speed grade.",
         status: "Can't test yet",
       },
     },
@@ -2321,7 +2320,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
+        sentence:
+          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
         status: "Not tested",
       },
     },
@@ -2548,12 +2548,12 @@ export const gradeReasons: Partial<
     "MuseScore Studio": {
       Compatibility: {
         sentence:
-          "We couldn’t run MuseScore Studio on the test machines, and MuseScore itself made the 20 MusicXML files we used for LilyPond.",
+          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
         status: "Not tested",
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
         status: "Not tested",
       },
     },
@@ -2565,7 +2565,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
         status: "Not tested",
       },
     },
@@ -2696,8 +2696,7 @@ export const gradeReasons: Partial<
   "reviews/opendaw": {
     "Ableton Live": {
       Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
+        sentence: "We haven’t timed Ableton Live, so there’s no speed grade.",
         status: "Can't test yet",
       },
     },
@@ -2838,7 +2837,8 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence: "We couldn’t finish a fair speed test of Premiere Pro.",
+        sentence:
+          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
         status: "Not tested",
       },
     },

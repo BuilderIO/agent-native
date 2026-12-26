@@ -66,7 +66,7 @@ export const musescore: AppGuide = {
           app: "MusicXML opened in MuseScore Studio",
           cells: [
             { status: "partial", text: "Compare against the printout" },
-            "Check expression marks and page turns before you print. We couldn’t try a Sibelius export or send an edited score back because the Sibelius trial didn’t activate in our setup.",
+            "Check expression marks and page turns before you print. We couldn’t try a Sibelius export or send an edited score back.",
           ],
         },
         {
