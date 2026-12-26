@@ -6,7 +6,7 @@ export const googleSheets: OriginalGuide = {
   name: "Google Sheets",
   icon: "/store-preview/brands/google-sheets.png",
   slides: [],
-  plans: "You don’t pay for Google Sheets at home.",
+  plans: "You **don’t pay for Google Sheets at home**.",
   choices: [],
   guideLink: "Compare Google Sheets alternatives",
   studies: [

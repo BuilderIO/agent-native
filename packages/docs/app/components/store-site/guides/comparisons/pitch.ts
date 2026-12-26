@@ -172,6 +172,8 @@ export const pitch: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "**Pitch lets several people edit a deck at once.** DeckCraft can open an existing PowerPoint file, while Open Slide lets you host a new talk on your own site.",
   feedback: [
     {
       name: "Pitch",
@@ -279,7 +281,7 @@ export const pitch: GuideData = {
     ],
   ],
   takeaway:
-    "**Stay with Pitch for live editing or client follow-up.** DeckCraft doesn’t track visits, and we couldn’t confirm that Open Slide does.\n\n**Choose DeckCraft if you need to edit and send PowerPoint files for free.** Open Slide suits new decks you want to draft with a coding agent and publish on your own site.\n\nIf cost is your main concern, try Pitch’s free plan first.",
+    "**Stay with Pitch for live editing or client follow-up.** DeckCraft doesn’t track visits, and we couldn’t confirm that Open Slide does.\n\nChoose DeckCraft if you need to edit and send PowerPoint files for free. Open Slide suits new decks you want to draft with a coding agent and publish on your own site.\n\nIf cost is your main concern, try Pitch’s free plan first.",
   method:
     "The DeckCraft pictures show the Mac app. Get installs the web editor.\n\nWe found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility.\n\nPitch’s Development grade fell from A to B after we excluded a yearly recap and found no releases in July or September.\n\nWe imported a public NASA PowerPoint deck into Pitch for Mac 2.158.0 and looked at its cover and one photo slide. We didn’t test a file from Pitch itself. Pitch can export PowerPoint files. We found no PowerPoint importer in Open Slide’s 2.6.0 source code. Open Slide’s other features come from its documentation and 2.6.0 source code. Pitch’s features, limits and prices come from its help center and pricing page. We haven’t judged slides an AI agent writes, in any of these apps. DeckCraft’s features come from its documentation and code for version 0.20.0, plus an unfinished change that would add live editing. We tested its web edition with 19 published PowerPoint files for our PowerPoint guide: 12 passed. We haven’t tried a deck exported from Pitch.\n\nWe quote comments from Hacker News, GitHub and the Figma Forum. Bug reports and support requests don’t count toward a grade.\n\nFor the speed test, slides 1 to 31 are NASA’s public deck about the Roman telescope. We repeated them twice with changed pictures, so the deck has 93 slides. No added picture file is there twice. On 12 of the added slides, the menu on the left shows mirrored words. That comes from how we changed the pictures. It’s the same in all three apps and isn’t a fault of any of them. The new pictures were different files in every round. Before timing, each app did all three jobs in an untimed run and again in a practice run. An earlier test with only 31 slides gave no grade, so we used a bigger deck.",
 };

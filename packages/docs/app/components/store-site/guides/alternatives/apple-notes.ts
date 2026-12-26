@@ -4,12 +4,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotesAlternatives: AlternativesGuide = {
   slug: "apple-notes",
-  lead: "**Memos suits short notes you organize with tags, while AFFiNE turns a page into a whiteboard for planning a project.** Keep Apple Notes if you scan receipts, write by hand or share family lists.",
+  lead: "**Memos suits short notes you organize with tags**, while AFFiNE turns a page into a whiteboard for planning a project. Keep Apple Notes if you scan receipts, write by hand or share family lists.",
   overview:
     "Memos gives you a stream of quick notes on a computer you control. AFFiNE lets you turn a page into a whiteboard. **Apple Notes is the one that scans paper and shares lists with family**, and it saves notes as Markdown only one at a time, so moving a big collection takes a while.",
   original: {
     intro:
-      "Apple Notes is the notes app that comes with every Mac, iPhone and iPad.",
+      "Apple Notes comes with your Apple devices. On an iPhone, **you can scan receipts straight into a note**.",
     slides: [
       {
         src: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
@@ -67,7 +67,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
   apps: {
     affine: {
       intro:
-        "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
+        "AFFiNE is a free workspace where **a page can turn into a whiteboard and back again**.",
       slides: [
         {
           src: "/store-preview/guides/tldraw/board-affine.webp",
@@ -122,7 +122,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
     },
     memos: {
       intro:
-        "Memos keeps short notes in a searchable feed. It’s free, and the Agent-Native version keeps your notes on one Mac.",
+        "**Memos keeps short notes in a searchable feed.** It’s free, and the Agent-Native version keeps your notes on one Mac.",
       slides: [
         clipSlide(memosExplore),
         {

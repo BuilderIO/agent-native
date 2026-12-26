@@ -12,12 +12,12 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "**Choose DeckCraft to edit PowerPoint files or Open Slide to publish a new talk on your own site.** Stay with Pitch if several people need to edit at once or you rely on knowing which slides a client read.",
+  lead: "Choose DeckCraft to edit PowerPoint files or **Open Slide to publish a new talk on your own site**. Stay with Pitch if several people need to edit at once or you rely on knowing which slides a client read.",
   overview:
-    "**DeckCraft** is for people with PowerPoint decks to keep working on. **Open Slide** is for people who already work with an AI coding agent and want the deck as files they keep.",
+    "**DeckCraft is for people with PowerPoint decks to keep working on.** Open Slide is for people who already work with an AI coding agent and want the deck as files they keep.",
   original: {
     intro:
-      "Pitch is an online presentation app for teams that send decks to investors, clients and partners.",
+      "Pitch is an online presentation app **for teams that send decks to investors, clients and partners**.",
     slides: [
       {
         src: "/store-preview/guides/pitch/galaxy-pitch.webp",
@@ -97,7 +97,7 @@ export const pitchAlternatives: AlternativesGuide = {
     deckcraft: {
       keepsWindow: true,
       intro:
-        "DeckCraft is a free editor for existing PowerPoint decks. The version Get installs can’t use your computer’s fonts, so check company templates carefully.",
+        "DeckCraft is a free editor for existing PowerPoint decks. The version Get installs **can’t use your computer’s fonts**, so check company templates carefully.",
       slides: [
         {
           src: "/store-preview/apps/deckcraft-clip.webp",
@@ -189,7 +189,7 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is free and suits new decks. Edit by hand in Agent-Native or use the terminal edition for an AI draft.",
+        "Open Slide is free and suits new decks. Edit by hand in Agent-Native or **use the terminal edition for an AI draft**.",
       slides: [
         clipSlide(openslideDeck),
         clipSlide(openslideNotes),
