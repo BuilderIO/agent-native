@@ -65,12 +65,12 @@ export const comfyui: AppGuide = {
           app: "Text-to-image models",
           cells: [
             { status: "missing", text: "Not bundled" },
-            "The Agent-Native starter example uses no model; generating pictures from words requires supplying model files separately.",
+            "You can run the sample without a model. Supply model files to generate a picture from words.",
           ],
         },
       ],
       caption:
-        "Based on ComfyUI 0.49.0 documentation; we didn’t buy a Midjourney plan or test the Agent-Native modified copy.",
+        "These file options come from ComfyUI’s documentation. We didn’t test the modified copy Get installs or buy a Midjourney plan.",
     },
     body: "**Keep your source photos and model files as well as the PNGs** if you might reopen a job later.",
     evidence: {
@@ -79,7 +79,7 @@ export const comfyui: AppGuide = {
     },
   },
   takeaway:
-    "**Choose ComfyUI if you keep doing the same job.** Set up one product photo the way you want it. Then try the next one. If you can reuse the steps, the time you spent learning them starts to pay off.\n\n**Keep Midjourney if you’d rather spend the afternoon trying out book covers than choosing a model.** Midjourney Basic costs $10 a month. Before you cancel, see if you can make a cover you like in ComfyUI on your own computer.",
+    "**Choose ComfyUI if you repeat the same edits across a catalog.** Try setting up one product shot and reusing the steps on another.\n\n**Keep Midjourney if you’d rather try ideas than choose models.** Before cancelling the $10 monthly Basic plan, check that your own computer can make the pictures you need.",
   feedback:
     "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle.",
   method: [
@@ -101,7 +101,7 @@ export const comfyui: AppGuide = {
     {
       kind: "story",
       id: "boxes",
-      heading: "How hard is it to change a workflow?",
+      heading: "How do you change a workflow?",
       blocks: [
         {
           text: [
@@ -130,11 +130,11 @@ export const comfyui: AppGuide = {
     {
       kind: "story",
       id: "recipe-in-picture",
-      heading: "Can you pick up an old picture where you left off?",
+      heading: "Can you reopen an old workflow?",
       blocks: [
         {
           text: [
-            "Yes, if the PNG still holds the recipe. **Keep the original files too.** A recipe can tell ComfyUI which photo to open, but you’ll still need that photo and any models or add-ons the recipe uses.",
+            "**Yes, if the PNG still contains the workflow.** Keep the original photo, models and add-ons too, since the workflow only tells ComfyUI which files to use.",
           ],
         },
       ],
@@ -142,7 +142,7 @@ export const comfyui: AppGuide = {
     {
       kind: "story",
       id: "many-pictures",
-      heading: "Can you give a whole folder of photos the same treatment?",
+      heading: "Can you edit a folder of photos at once?",
       blocks: [
         {
           text: [
@@ -173,7 +173,7 @@ export const comfyui: AppGuide = {
     ],
     [
       "Will it run on my Mac?",
-      "Yes, if your Mac has an Apple chip. ComfyUI Desktop needs at least 8 GB of memory. ComfyUI recommends 16 GB, and some models need more.",
+      "ComfyUI Desktop requires an Apple chip and at least 8 GB of memory. Its makers recommend 16 GB, and larger models may need more.",
       "ComfyUI Desktop requirements",
       "https://docs.comfy.org/installation/desktop/faq",
     ],
@@ -185,25 +185,25 @@ export const comfyui: AppGuide = {
     ],
     [
       "Can I keep client pictures on my computer in ComfyUI?",
-      "Yes. With a local model you can work offline. Choose a cloud model and the work goes to a server.",
+      "You can work offline with a local model. If you choose a cloud model, your work goes to a server.",
       "How ComfyUI works offline",
       "https://github.com/Comfy-Org/ComfyUI#readme",
     ],
   ],
   verdict: {
     intro:
-      "ComfyUI is for people who want a say in every step between the first idea and the finished picture. **It’s free on your own computer, but you put the steps together yourself.** Midjourney is less work if you just want to describe a scene and see what comes back.",
+      "ComfyUI is a free tool for generating and editing images with steps you can save and reuse. **It suits people who repeat edits across a series**, while Midjourney is easier for trying a quick idea.",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
-      "**One recipe can handle a whole set.** Set the size you need for your shop, then use the same steps for each product photo. A script can take care of the queue.",
-      "**A picture can double as a set of instructions.** Send a PNG with the recipe inside and a colleague can open the steps. If you’d rather keep those settings to yourself, remove them from the copy you send.",
-      "**You can work offline.** Download the model and other files you need before you leave the studio. You can keep editing on the train without a connection.",
+      "**Use one workflow for a whole catalog.** Set the size for a product photo and use a script to queue the rest.",
+      "**A PNG can include the steps behind a picture.** Keep them for a teammate or remove them from the copy you share if you want the settings to stay private.",
+      "**You can work offline.** Download the model and source files before leaving the studio.",
     ],
     bad: [
-      "**There’s a lot to learn first.** Even a ready-made template may call for a model you don’t have. The download can take several gigabytes.",
-      "**Your computer sets the limits.** One user ran out of graphics memory just loading a video. Try a short clip before you plan a whole project around it.",
-      "**Cloud computing costs extra.** If your computer can’t handle a job, you can pay to run it on Comfy Cloud. Compare that bill with your Midjourney subscription.",
-      "**An update can interrupt a job.** A Windows user reported problems with ComfyUI updates. If you have a deadline tomorrow, save the update for next week.",
+      "**Templates still take setup.** A missing model can mean downloading several gigabytes.",
+      "**Try a short clip before planning a video project.** One user ran out of graphics memory just loading a video.",
+      "**Comfy Cloud costs extra.** Compare its price with your Midjourney subscription if your computer can’t handle the job.",
+      "**Avoid updates just before a deadline.** A Windows user reported problems after updating ComfyUI.",
     ],
   },
 };

@@ -636,7 +636,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   comfyui: {
     alternative: "Midjourney",
     overview:
-      "ComfyUI is an open-source alternative to Midjourney for building image workflows by joining nodes on a canvas. You choose the model files and can see the result on your Mac.",
+      "ComfyUI is an open-source tool for generating images and repeating edits across a series. Connect the steps on a canvas and supply your own models to work locally.",
     features: [
       "Build image workflows by joining nodes on a canvas",
       "Press Run on the starter workflow that needs no model",
