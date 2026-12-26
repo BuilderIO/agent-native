@@ -9,9 +9,9 @@ export const pitchAlternatives: AlternativesGuide = {
       text: "Open Slide picture: This is Open Slide’s Agent-Native version.",
     },
   ],
-  lead: "**Pitch** can tell you which slide a client lingered on. For a free replacement, **DeckCraft** opens PowerPoint files on your own computer, while **Open Slide** saves the talk as files you can publish on your own site. DeckCraft sends a file, and we couldn’t confirm visit tracking in Open Slide.",
+  lead: "**Pitch is worth paying for if you follow up on who read which slide.** DeckCraft can’t tell you that, and we couldn’t confirm it in **Open Slide**, but both are free: **DeckCraft** keeps you in PowerPoint files, and Open Slide publishes the deck on your own site.",
   overview:
-    "Pitch hosts your deck and tracks visits. **DeckCraft opens and saves PowerPoint files.** Open Slide lets you publish the deck on your own site, and its documentation explains how to export the talk as a web page. Moving an existing Pitch deck means exporting it first, and animations and uploaded videos won’t survive that trip.",
+    "**DeckCraft** is for people with PowerPoint decks to keep working on. **Open Slide** is for people who already work with an AI coding agent and want the deck as files they keep.",
   original: {
     intro:
       "Pitch is an online presentation app for teams that send decks to investors, clients and partners.",
@@ -27,14 +27,14 @@ export const pitchAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Pitch opens on templates that already look designed, so you spend your time filling them in. Teammates can work in the same deck, and when it’s ready, you send a link.",
+        "Pitch opens on templates that already look designed, so a team spends its time filling them in and then sends a link.",
       good: [
         "**It’s hard to make an ugly slide.** One person likes that the ready-made slides, charts and tables steer them away from bad choices.",
-        "**One person can set the look for everyone.** Fix the fonts and colors once, and the rest of the team can write without redesigning anything.",
-        "**You learn what happened after you hit send.** The Team plan and above show visits and the time people spent on each slide, so you know which page to talk about when you follow up.",
+        "**One person can set the look for everyone.** Fix the fonts and colors once, and the rest of the team writes without redesigning anything.",
+        "**You learn what happened after you hit send.** The Team plan and above show visits and the time people spent on each slide, so you know which page to raise when you follow up.",
       ],
       bad: [
-        "**Paid plans jump as soon as there are two of you.** Plus covers one person. If two people need PowerPoint export or their own fonts, that’s Team, at $19 a month each in the US, paid yearly.",
+        "**Prices jump as soon as there are two of you.** Plus covers one person. If two people need PowerPoint export or their own fonts, that’s Team, at $19 a month each in the US, paid yearly.",
         "**Your phone is for reviewing, not making.** You can comment, change notes and play a deck, but you can’t create or edit slides.",
       ],
       quotes: [
@@ -108,14 +108,14 @@ export const pitchAlternatives: AlternativesGuide = {
       review: {
         intro: "",
         good: [
-          "**The controls feel familiar.** Click a heading to edit it right on the slide, hide a slide without deleting it, and leave comments in the deck, as in PowerPoint.",
-          "**Your PowerPoint files stay PowerPoint files.** DeckCraft opens and saves PPTX files, and it’s free. In Pitch, PowerPoint export needs a paid plan.",
-          "**There’s nothing to sign up for, and no AI built in.** The desktop app works on your own computer. You can connect an AI agent if you want one.",
+          "**PowerPoint users can start right away.** Click a heading to edit it on the slide, hide a slide without deleting it and leave comments in the deck, as in PowerPoint.",
+          "**PowerPoint files cost nothing.** DeckCraft opens and saves PPTX files for free, where Pitch needs a paid plan for PowerPoint export.",
+          "**There’s no account and no built-in AI.** The desktop app works on your own computer, and you can connect an AI agent if you want one.",
         ],
         bad: [
-          "**There’s no hosted link, and it can’t tell you who viewed your deck.** You send a file or a PDF. If you follow up based on who read which slide, stay with Pitch.",
-          "**Teammates take turns with the file.** DeckCraft has no live editing yet. Its makers are working on it.",
-          "**It’s an early version, so rehearse the show.** DeckCraft’s makers call it alpha software. People have reported private notes visible in a shared screen.",
+          "**You won’t know who read your deck.** There’s no hosted link, so you send a file or a PDF. That’s the biggest thing you give up from Pitch.",
+          "**Teammates take turns with the file.** DeckCraft has no live editing yet, though its makers are working on it.",
+          "**It’s alpha software, so rehearse the show.** People have reported private notes visible in a shared screen.",
         ],
         quotes: [
           {
@@ -128,14 +128,14 @@ export const pitchAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "Transitions appear stuttery, laggy, and less fluid than expected.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/deckcraft/issues/1624",
           },
         ],
         questions: [
           {
             q: "Can DeckCraft open a deck I made in Pitch?",
-            a: "**Export it from Pitch first, then open the PowerPoint file.** Check that your Pitch plan includes PowerPoint export. Pitch says animations are lost and uploaded videos turn into still pictures, so keep the original.",
+            a: "**Export it from Pitch as a PowerPoint file first, then open that.** We haven’t tried a deck exported from Pitch, so keep the original until you’ve checked the copy.",
             sources: [
               [
                 "Pitch on PowerPoint export",
@@ -186,7 +186,7 @@ export const pitchAlternatives: AlternativesGuide = {
     },
     openslide: {
       intro:
-        "Open Slide is a free browser editor. Its terminal version works with an AI agent that writes slides as code. We found no way to open PowerPoint files in it.",
+        "Open Slide is a free browser slide editor whose terminal version lets an AI agent write the slides as code.",
       slides: [
         clipSlide(openslideDeck),
         clipSlide(openslideNotes),
@@ -202,29 +202,29 @@ export const pitchAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "The Agent-Native version opens with a sample deck. For the AI agent, install Open Slide from a terminal.",
+          "Open Slide suits people who already work with Claude Code or Codex, and its AI side needs the terminal version, not the one Get installs.",
         good: [
-          "**Keep your own copies.** The terminal version saves the deck as a folder of files. You can keep earlier drafts and publish the one you like on your own site.",
-          "**You can ask for several edits at once.** Open Slide’s documentation says that in the terminal version you can pin notes to slides and have your agent work through them together.",
-          "**There’s no paid plan.** Google Fonts, video, PDFs without a watermark and PowerPoint export are all included. Two users report that PowerPoint exports lose animations, and another says tables are hard to edit.",
+          "**Your deck is yours as files.** The terminal version saves it as a folder, so you can keep earlier drafts and publish the one you like on your own site.",
+          "**You can hand over a list of edits at once.** Open Slide’s documentation says that in the terminal version you pin notes to slides and your agent works through them together.",
+          "**Nothing is behind a paywall.** Google Fonts, video, PDFs without a watermark and PowerPoint export are all included, though two users report that PowerPoint exports lose animations and another says tables are hard to edit.",
         ],
         bad: [
-          "**Plan to rebuild old talks.** We found no PowerPoint importer in Open Slide. That matters even if your Pitch plan lets you export PowerPoint files.",
-          "**We couldn’t confirm visit tracking.** If you publish the slides on your own site, you can add your own analytics.",
-          "**Reviewing as a team is harder.** One user of the self-hosted version found it hard to tell who left each comment.",
-          "**Check every page yourself.** In the terminal version, your agent needs a browser tool to check its slides. Without one, text can run past the edge unnoticed. Pitch’s templates make that harder to do.",
+          "**Old talks have to be rebuilt.** We found no PowerPoint importer in Open Slide, so even a Pitch deck exported as PowerPoint can’t come in.",
+          "**Visit tracking is up to you.** We couldn’t confirm any. If you publish the slides on your own site, you can add your own analytics.",
+          "**Team review is clumsy.** One user of the self-hosted version found it hard to tell who left each comment.",
+          "**Nothing checks the layout for you.** In the terminal version, your agent needs a browser tool to see its slides. Without one, text can run past the edge unnoticed, which Pitch’s templates make harder to do.",
         ],
         quotes: [
           {
             kind: "bad",
             text: "When several people review a deck on the same self-hosted Open Slide instance, it’s hard to tell who left each comment.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/open-slide/open-slide/issues/643",
           },
           {
             kind: "bad",
             text: "Current export is fine visually, it just makes tables hard to edit after .pptx generation…",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/open-slide/open-slide/issues/731",
           },
         ],
@@ -302,7 +302,7 @@ export const pitchAlternatives: AlternativesGuide = {
       caption:
         "Pitch itself imports widescreen PPTX files only, and parts can go missing: our NASA cover lost its telescope picture and its black background turned cream.",
     },
-    body: "**Exporting from Pitch loses work.** Animations are lost and videos you uploaded turn into still pictures, and PowerPoint export needs a paid Pitch plan. Check that your plan includes it before you rely on the move.",
+    body: "**Only DeckCraft gives old Pitch decks somewhere to go, and only through a PowerPoint export on a paid Pitch plan.** Expect to redo animations and replace uploaded videos, which come across as still pictures.",
     evidence: {
       label: "Pitch on PowerPoint export",
       href: "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
