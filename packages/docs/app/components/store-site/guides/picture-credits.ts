@@ -5,9 +5,7 @@ import { libraryOfCongress, works } from "./works";
 
 /** A few words for a picture that would mislead without them. */
 export type PictureNote =
-  | "store.exampleAnswer"
-  | "store.modDetail.spedUp"
-  | "store.ownBuild";
+  "store.exampleAnswer" | "store.modDetail.spedUp" | "store.ownBuild";
 type PictureCredit = { credits: Credit[]; note?: PictureNote };
 
 /**
@@ -676,6 +674,12 @@ note(
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.mp4",
   "/store-preview/guides/graphviz-review/picture-graphviz-clip.webp",
+  "/store-preview/guides/graphviz-review/network-graphviz-clip.mp4",
+  "/store-preview/guides/graphviz-review/network-graphviz-clip.webp",
+  "/store-preview/mods/figcraft-check-tap-zones.mp4",
+  "/store-preview/mods/figcraft-check-tap-zones-result.webp",
+  "/store-preview/mods/wordcraft-find-repeats.mp4",
+  "/store-preview/mods/wordcraft-find-repeats-result.webp",
   "/store-preview/mods/openpencil-remap-fonts.mp4",
   "/store-preview/mods/openpencil-remap-fonts-result.webp",
 );
