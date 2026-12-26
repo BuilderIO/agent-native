@@ -66,8 +66,8 @@ export const openslide: AppGuide = {
         {
           app: "Editable PowerPoint export",
           cells: [
-            { status: "unknown", text: "Documented, untested" },
-            "Release notes describe editable PPTX export, but two users report losing animations, and another says tables are hard to edit.",
+            { status: "unknown", text: "Text only checked" },
+            "We opened a three-slide export in PowerPoint for Mac. The nine text boxes were editable. That tells us little about complex layouts, tables or animations.",
           ],
         },
       ],
@@ -90,7 +90,7 @@ export const openslide: AppGuide = {
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",
     ],
     [
-      "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall.",
+      "We found no way to import PowerPoint files into Open Slide, so we gave it zero for Compatibility and a D overall. In the other direction, we exported three text slides from the Agent-Native version of Open Slide 2.6.0 in Chrome and checked text order and line breaks in PowerPoint for Mac 16.118. We didn’t test image-only export.",
     ],
     [
       "We couldn’t verify a full year of dated releases for PowerPoint, so we removed its Development grade.",
@@ -147,7 +147,7 @@ export const openslide: AppGuide = {
         },
         {
           text: [
-            "**Be careful if they need to edit it in PowerPoint.** Release notes describe an editable PowerPoint export, but two users report losing animations and another says tables are hard to edit. We haven’t tried it. If a client expects a PPTX, build the deck in PowerPoint.",
+            "**Be careful if they need to edit it in PowerPoint.** Our simple text slides opened in PowerPoint. We didn’t check tables or animations. Two users report losing animations and another says tables are hard to edit. If a client expects a PPTX, build the deck in PowerPoint.",
           ],
         },
       ],
@@ -157,7 +157,7 @@ export const openslide: AppGuide = {
   questions: [
     [
       "Can I export editable PowerPoint slides?",
-      "**Yes, according to Open Slide’s release notes.** Check tables and animations before you send the deck. Two users report losing animations, and another says tables are hard to edit.",
+      "**Yes, for text.** Our three-slide export contained nine editable text boxes. Check tables and animations before you send the deck. Two users report losing animations, and another says tables are hard to edit.",
       "Open Slide’s PowerPoint export",
       "https://github.com/open-slide/open-slide/releases/tag/%40open-slide/core%402.0.0",
     ],
