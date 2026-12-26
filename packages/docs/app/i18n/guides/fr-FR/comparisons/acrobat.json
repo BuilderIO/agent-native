@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "e03cd489c6ec",
-      "t": "**PdfCraft for Mac vous permet de réorganiser les pages à partir de leurs miniatures, un peu comme dans Acrobat Pro.** PdfCraft et ONLYOFFICE proposent tous deux un outil de caviardage gratuit, mais un nom masqué sur la page peut subsister ailleurs dans un PDF."
+      "h": "39c938c2c55c",
+      "t": "PdfCraft et ONLYOFFICE sont des éditeurs PDF gratuits pour fusionner des fichiers, remplir des formulaires et réorganiser des pages. Gardez Acrobat pour les horodatages de signature fiables et vérifiez soigneusement les caviardages, car **un nom masqué peut rester dans le fichier**."
     },
     "alt:acrobat:overview": {
       "h": "c7ea2925d30b",
       "t": "**Organiser les pages affiche une vignette de chaque page** dans Acrobat Pro et PdfCraft pour Mac, ce qui vous permet de repérer un scan à l’envers ou un doublon. ONLYOFFICE ouvre les PDF dans la même application que les fichiers Word. Agent-Native installe l’édition web de PdfCraft, qui fonctionne sur votre ordinateur."
     },
     "alt:acrobat:orig.intro": {
-      "h": "b56276b71789",
-      "t": "L’éditeur PDF payant d’Adobe vous permet de parcourir un livre par chapitre et de masquer des noms sur plusieurs pages."
+      "h": "335a39833c95",
+      "t": "L’éditeur PDF payant d’Adobe vous permet de parcourir un livre par chapitre et de caviarder des noms sur de nombreuses pages. **Vérifiez aussi que les descriptions masquées ne contiennent pas de noms**."
     },
     "alt:acrobat:orig.slides[0].alt": {
       "h": "d30a60ef3d49",
@@ -29,20 +29,20 @@
       "t": "Vignettes des pages de Earth at Night dans la vue Organiser les pages d’Acrobat Pro."
     },
     "alt:acrobat:orig.rev.intro": {
-      "h": "caf2c78d8e3c",
-      "t": "Dans un livre de 200 pages de la NASA, trouver toutes les mentions de l’Etna était simple. Supprimer uniquement le nom demandait plus de précautions."
+      "h": "63b4cf24a96a",
+      "t": "Trouver toutes les mentions d’un nom dans un livre était simple. Supprimer uniquement le nom a demandé plus d’attention."
     },
     "alt:acrobat:orig.rev.good[0]": {
-      "h": "e63a41e6d509",
-      "t": "**Vous pouvez garder votre repère.** Dans Acrobat Pro pour Mac, vous pouvez parcourir les chapitres d’un livre dans le panneau des signets tout en gardant la page actuelle à l’écran."
+      "h": "9a639a32f12e",
+      "t": "**Vous pouvez garder votre repère.** Dans Acrobat Pro, vous pouvez parcourir les chapitres d’un livre dans le panneau des signets tout en gardant la page actuelle à l’écran."
     },
     "alt:acrobat:orig.rev.good[1]": {
       "h": "2103e495998f",
       "t": "**Il traite les scans avec soin.** La documentation d’Adobe indique qu’Acrobat lit de nombreuses langues et signale les mots dont il n’est pas sûr, pour que vous puissiez les vérifier en premier."
     },
     "alt:acrobat:orig.rev.good[2]": {
-      "h": "57a12c555f16",
-      "t": "**Vous pouvez repérer un nom dans tout un PDF avec une seule recherche.** Acrobat Pro a trouvé les 17 occurrences de “Etna” sur huit pages, y compris une légende sur une photo, et les a marquées pour le masquage."
+      "h": "235a85d26e1f",
+      "t": "**Une seule recherche peut marquer tout un livre pour le caviardage.** Acrobat a trouvé chaque mention de « Etna », y compris une légende sur une photo."
     },
     "alt:acrobat:orig.rev.bad[0]": {
       "h": "05fff5f98b07",
@@ -53,8 +53,8 @@
       "t": "**Le tarif mensuel implique un engagement annuel.** Vérifiez les conditions de résiliation de votre formule avant de vous abonner."
     },
     "alt:acrobat:orig.rev.bad[2]": {
-      "h": "4b9e682420ff",
-      "t": "**Le masquage peut modifier plus de contenu que prévu.** Acrobat Pro pour Mac a conservé la photo sous une légende, mais a supprimé des mots voisins sur d’autres pages. Avec le nettoyage activé par défaut, la plupart des pages du livre ont perdu leur texte sélectionnable."
+      "h": "a5a63cd4907c",
+      "t": "**Le caviardage peut entraîner des changements inattendus.** Acrobat Pro a conservé la photo sous une légende, mais a supprimé des mots voisins sur d’autres pages. Avec le nettoyage activé par défaut, la plupart des pages du livre ont perdu leur texte sélectionnable."
     },
     "alt:acrobat:orig.rev.q[0].text": {
       "h": "22a314c914dd",
@@ -109,16 +109,16 @@
       "t": "Le masquage d’un nom dans Acrobat Pro le supprime-t-il partout ?"
     },
     "alt:acrobat:orig.rev.qa[1].a": {
-      "h": "a6c216cc267b",
-      "t": "**Pas si le nettoyage est désactivé.** Le nom peut rester dans les descriptions d’image masquées. Avec le nettoyage activé, il a disparu partout où nous avons vérifié, mais 155 pages sur 200 ont perdu leur texte sélectionnable."
+      "h": "968b38ffabdc",
+      "t": "**Un nom peut rester dans les descriptions masquées d’images si vous désactivez le nettoyage.** Avec le nettoyage activé, le nom a disparu partout où nous avons vérifié, mais la plupart des pages ont perdu leur texte sélectionnable."
     },
     "alt:acrobat:orig.rev.qa[1].sources[0]": {
       "h": "27599b8b2757",
       "t": "Explications d’Adobe sur le masquage et le nettoyage"
     },
     "alt:acrobat:app:pdfcraft.intro": {
-      "h": "418c0920648b",
-      "t": "PdfCraft est un éditeur PDF gratuit et open source qui fonctionne localement, sans compte."
+      "h": "54ab4605bd67",
+      "t": "PdfCraft est un éditeur PDF gratuit et open source qui **fonctionne localement sans compte**."
     },
     "alt:acrobat:app:pdfcraft.slides[0].alt": {
       "h": "021490284b6d",
@@ -181,12 +181,12 @@
       "t": "**Vous pouvez travailler hors ligne.** L’application de bureau PdfCraft ne nécessite ni téléversement ni compte."
     },
     "alt:acrobat:app:pdfcraft.rev.good[2]": {
-      "h": "d1275cd5b134",
-      "t": "**Votre original reste intact.** Sur un Mac, l’édition web de PdfCraft (0.23.2) dans Agent-Native a enregistré de nouvelles copies dans Downloads. Les deux copies ont conservé la suppression de page, y compris celle d’un PDF que PdfCraft avait réparé."
+      "h": "4e391396adfb",
+      "t": "**La version installée par Get enregistre une copie dans Downloads.** Elle a conservé la suppression de page même dans un PDF qu’elle avait réparé, sans toucher à l’original."
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
-      "h": "7f59fe52b5c4",
-      "t": "**Vous pouvez remplir des formulaires courants.** Trois formulaires remplis avec l’outil en ligne de commande de PdfCraft pour Mac ont conservé leurs réponses dans un autre lecteur. Nous ne les avons pas vérifiés dans Acrobat."
+      "h": "3d3be166da9a",
+      "t": "**Vous pouvez remplir des formulaires courants.** Les réponses enregistrées avec l’outil en ligne de commande de PdfCraft apparaissaient dans un autre lecteur, mais nous ne les avons pas vérifiées dans Acrobat."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
       "h": "dd47c0466437",
@@ -269,8 +269,8 @@
       "t": "Un signalement concernant des réponses manquantes dans un formulaire"
     },
     "alt:acrobat:app:onlyoffice.intro": {
-      "h": "5b82c6bebf3d",
-      "t": "ONLYOFFICE Document Editor est la suite bureautique gratuite pour ordinateur dont l’éditeur PDF permet de modifier le texte, de remplir des formulaires, de caviarder et de réorganiser les pages."
+      "h": "7252f7f857e6",
+      "t": "ONLYOFFICE Document Editor est la suite bureautique gratuite pour ordinateur dont l’éditeur PDF **permet de modifier le texte, de remplir des formulaires, de caviarder et de réorganiser des pages**."
     },
     "alt:acrobat:app:onlyoffice.slides[0].alt": {
       "h": "db5c3da31f2a",
@@ -305,8 +305,8 @@
       "t": "**D’après son aide, la signature est une image.** Vous pouvez dessiner, saisir ou importer une signature. Nous n’avons trouvé aucune page de ses créateurs expliquant comment signer un PDF avec un certificat ou un horodatage fiable."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[2]": {
-      "h": "f55157044e23",
-      "t": "**Supprimer une page dans ONLYOFFICE ne la gardera pas secrète.** Les 23 PDF enregistrés contenaient toujours l’original complet : la page supprimée pouvait donc être récupérée."
+      "h": "f23b9df9fd7d",
+      "t": "**Supprimer une page dans ONLYOFFICE ne la rend pas confidentielle.** Tous les PDF enregistrés que nous avons vérifiés contenaient encore l’original complet, et la page supprimée pouvait donc être récupérée."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[3]": {
       "h": "2ba3bfdaa900",
@@ -361,12 +361,12 @@
       "t": "Visiter ONLYOFFICE"
     },
     "alt:acrobat:compat.heading": {
-      "h": "fcdfda67cdee",
-      "t": "Peut-on envoyer un PDF créé avec PdfCraft à une personne qui utilise Acrobat ?"
+      "h": "e8d5247b0f8e",
+      "t": "Un PDF gardera-t-il son apparence dans Acrobat ?"
     },
     "alt:acrobat:compat.body": {
-      "h": "dcb4f8722773",
-      "t": "**Oui, pour 10 des 23 PDF testés.** La version Web de PdfCraft, installée par Get, a fait pivoter la première page et supprimé la deuxième. Les 23 PDF ont conservé les deux modifications. Dans 10 fichiers, les pages semblaient correctes ; six ont échoué et, pour sept, nos lecteurs IA n’ont pas pu se prononcer.\n\n**Gardez l’original signé.** Lors d’un test distinct avec la version en ligne de commande, Acrobat a indiqué que la certification d’un document n’était plus valide après la modification de ses pages. Effectuez les modifications avant toute signature.\n\nVérifiez séparément les modifications du texte, les formulaires et le caviardage."
+      "h": "82674b6e43b4",
+      "t": "Ouvrez la copie enregistrée dans Acrobat avant de l’envoyer. Tous les PDF ont conservé notre rotation et la suppression de page, mais certaines pages avaient un aspect différent et le résultat était incertain pour d’autres.\n\n**Effectuez les modifications avant toute signature et conservez l’original signé.** Lors d’une vérification distincte avec l’outil en ligne de commande, Acrobat a indiqué qu’une certification de document n’était plus valide après la modification de ses pages.\n\nVérifiez séparément les modifications de texte, les formulaires et les caviardages."
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",
@@ -400,13 +400,17 @@
       "h": "1a24c6a6758b",
       "t": "Les séquences montrent la version Web de PdfCraft ; les images, son application Mac."
     },
+    "cmp:acrobat:gridIntro": {
+      "h": "f98214fe5c95",
+      "t": "Les deux éditeurs gratuits permettent de réorganiser des pages et de remplir des formulaires. **Seul Acrobat peut ajouter un horodatage fiable** indiquant quand vous avez signé."
+    },
     "cmp:acrobat:takeaway": {
-      "h": "6ad424bdfcb3",
-      "t": "**Restez sur Acrobat si vous avez besoin d’horodatages fiables.** Le guide d’Adobe explique comment en ajouter un à une signature. **N’utilisez pas PdfCraft pour caviarder des documents numérisés, des pages avec des photos ou des informations vraiment sensibles.**\n\n**Choisissez PdfCraft** si vous utilisez les PDF pour les lire, les annoter, les combiner, réorganiser leurs pages et remplir des formulaires courants. **Choisissez ONLYOFFICE** si vous voulez une seule application gratuite pour ordinateur qui permet aussi de modifier le texte des PDF, de remplir des formulaires, de caviarder et de réorganiser les pages. Gardez à l’esprit que son lecteur de documents numérisés est un plugin de Document Editor : les PDF numérisés ne deviennent donc pas consultables dans cette application. PdfCraft est toujours en version alpha. Gardez Acrobat jusqu’à ce que PdfCraft ait traité vos propres documents, impression comprise, sans vous obliger à revenir en arrière."
+      "h": "cf5f67318cfb",
+      "t": "Choisissez PdfCraft pour lire, commenter, fusionner des fichiers et remplir des formulaires courants. Il est encore en version alpha : essayez donc d’imprimer et d’enregistrer vos propres documents avant de changer d’outil.\n\nChoisissez ONLYOFFICE pour modifier du texte, remplir des formulaires et réorganiser des pages dans une seule application gratuite. Son lecteur de documents numérisés fonctionne dans Document Editor et ne rend pas un PDF numérisé consultable par recherche.\n\n**Gardez Acrobat pour les horodatages de signature fiables.** N’utilisez pas PdfCraft pour des caviardages sensibles, surtout sur des documents numérisés ou des pages contenant des photos."
     },
     "cmp:acrobat:method": {
-      "h": "51dc36cf22e6",
-      "t": "Nous avons ouvert 40 documents publiés par d’autres personnes, soit 1,802 pages au total, avec l’outil en ligne de commande de PdfCraft 0.23.2 sur un Mac. Nous avons comparé des pages échantillonnées avec un deuxième lecteur PDF. Parmi ces documents : un livre d’images de la NASA, des formulaires fiscaux et d’immigration américains, une carte, un article de recherche et 30 présentations. Dix des 40 documents étaient déjà des PDF ; nous avons enregistré les 30 autres en PDF à partir des présentations publiées. Le nombre de fichiers testés vient uniquement du test de la version Web sur 23 documents. Lors de tests distincts avec la version en ligne de commande, qui ne sont pas inclus dans ce décompte, nous avons rempli trois formulaires, combiné deux fichiers, divisé le livre de la NASA en dix fichiers et caviardé un mot dans tout le livre, puis ouvert les résultats dans d’autres logiciels. Nous avons aussi ajouté des commentaires et signé des fichiers, une fois avec un certificat de test. Nous avons également remplacé un mot sur cinq pages dans quatre fichiers. Les puces et les retraits ont bougé sur une page. PdfCraft n’a pas voulu remplacer le texte d’un fichier signé que nous avons testé. PdfCraft a aussi lu dix pages en anglais que nous avions converties en images nettes ressemblant à des documents numérisés, et a reconnu environ 95 mots sur 100. La plupart de ces vérifications distinctes ont été faites avec l’outil en ligne de commande de PdfCraft, sans cliquer dans sa fenêtre. Dans Acrobat Pro, nous avons ouvert le même livre de la NASA et effectué deux fois le même caviardage, avec le nettoyage des informations cachées désactivé, puis activé. Acrobat a aussi supprimé du texte voisin sur deux autres pages. Avec le nettoyage activé, Acrobat a converti 155 des 200 pages du livre en images. Dans Acrobat, nous avons également ouvert les 23 PDF modifiés dans la version Web de PdfCraft. Pour les autres fonctionnalités que nous avons pu confirmer, nous avons consulté les pages d’aide d’Adobe. Le 23 décembre 2026, nous avons essayé la modification du texte, l’exportation vers Word et le remplissage de formulaires dans Acrobat Pro 26.003.22210. Les trois ont fonctionné. Nous n’avons pas pu confirmer la signature. Elle compte donc comme un échec ; les deux réponses donnent la même note pour Fonctionnalités. Nous avons exclu l’impression et la création de PDF à partir d’autres fichiers du tableau des fonctionnalités, car nous ne les avons pas vérifiées dans Acrobat.\n\nTesté sur 23 documents publiés par d’autres personnes. Trois étaient déjà des PDF ; nous avons enregistré les 20 autres en PDF à partir de leurs présentations publiées. Les 23 fichiers enregistrés ont conservé les deux modifications de page. Dans 10 fichiers, les pages semblaient correctes dans PdfCraft et Acrobat ; six ont échoué et, pour sept, nos lecteurs IA n’ont pas pu se prononcer. Les résultats étaient clairs pour 16 fichiers. Nous avons retiré le A, car nous l’avions attribué à partir de tests avec l’outil en ligne de commande de PdfCraft et que nous testons maintenant la version Web installée par Get. Dans la version Web de PdfCraft, nous avons fait pivoter la première page et supprimé la deuxième. Chaque copie devait s’ouvrir dans Acrobat 26.003.22210 sans nouvelle erreur, message de réparation ni question sur l’enregistrement, conserver les deux modifications et sembler correcte dans Acrobat comme dans PdfCraft. Nous avons comparé 91 pages sur 886 avec les originaux. PdfCraft affichait au bord de certaines pages une ligne blanche pouvant atteindre deux pixels de large, absente dans Acrobat. Avant le décompte, nous avions décidé que cette ligne seule ne suffisait pas à faire échouer une page. Aucun fichier n’a réussi grâce à elle, mais trois ont été classés « impossible à déterminer » au lieu d’échouer. Nous avons choisi les première, troisième, centrale et dernière pages de chaque document, ainsi que trois pages du document le plus court. Des lecteurs IA ont comparé les originaux dans PdfCraft et Acrobat, puis les originaux avec les copies modifiées. Dans un document, le texte ordinaire est gris clair et plus fin au lieu d’être presque noir. Dans une présentation, un mot d’un logo est turquoise vif au lieu d’être bleu-gris atténué. Dans une autre présentation, un petit texte blanc semble gris et plus fin, y compris une ligne sous un titre. Dans une autre présentation, une ligne épaisse d’un tableau noir apparaissait comme deux lignes fines. Dans un formulaire, PdfCraft a tracé des contours bleus autour des champs et ajouté une flèche de liste déroulante plus petite. Le fichier enregistré semblait toujours correct dans Acrobat. Dans le sixième fichier, les différences étaient si minimes qu’une vérification ultérieure les a à peine remarquées. Deux des trois lecteurs l’ont fait échouer. Cette vérification a réexaminé les six fichiers refusés et n’a trouvé aucune erreur dans notre test. Elle a utilisé le même type de modèle IA que celui employé précédemment. Pour sept fichiers, nos lecteurs IA n’ont pas pu s’accorder sur la ressemblance des pages. Ces fichiers ne sont pas comptés comme réussis. Après le désaccord des deux premiers lecteurs sur la douceur des lettres, nous avons décidé que de petites différences de lissage ne comptaient pas comme des défauts. Un troisième modèle IA a alors examiné les pages contestées, et il a refusé toutes celles qu’au moins un des deux premiers lecteurs avait refusées. Ce décompte porte sur les modifications et l’apparence des pages. Il ne dit rien sur le caviardage. Adobe a créé le PDF, nous attribuons donc 100 à la Compatibilité d’Acrobat. Nous n’avons pas testé la compatibilité séparément.\n\nLes sources d’avis des utilisateurs pour chaque application sont indiquées avec ses avis. Nous citons des problèmes signalés sur GitHub à titre d’exemple, mais ils ne comptent pas dans une note. Nous avons ajouté ONLYOFFICE Document Editor le 24 décembre 2026. Les réponses concernant ses fonctionnalités proviennent de la documentation de ses créateurs. Ce jour-là, nous avons aussi effectué les mêmes deux modifications de page dans ONLYOFFICE 10.0.0 pour Mac, sur les mêmes 23 PDF. Les 23 copies enregistrées se sont rouvertes dans ONLYOFFICE avec les deux modifications. Nous avons comparé les pages restantes avec les originaux dans deux autres programmes, Poppler et qpdf, sans trouver de différence d’apparence ni de lien brisé vers une autre page. Dans 20 fichiers, un signet menant à la page supprimée ne mène plus nulle part. Dans le livre de la NASA, 91 liens sur 134 mènent maintenant en haut de leur page. Ce test est différent de celui de PdfCraft. Nous avons regardé uniquement la première page et les petites prévisualisations de pages dans ONLYOFFICE même, et nous n’avons pas ouvert les copies dans Acrobat. ONLYOFFICE n’a donc pas de note de Compatibilité. Dans les 23 copies, l’original complet était toujours présent dans le fichier."
+      "h": "cc9e3b6ff34f",
+      "t": "Acrobat Pro a trouvé les 17 occurrences de « Etna » sur huit pages du livre de la NASA de 200 pages. Avec le nettoyage activé, 155 pages ont perdu leur texte sélectionnable.\n\nPdfCraft 0.23.2 dans Agent-Native a enregistré les deux copies modifiées dans Downloads sur un Mac. Nous avons vérifié trois formulaires enregistrés avec son outil en ligne de commande dans un autre lecteur, et non dans Acrobat.\n\nLes 23 PDF enregistrés par ONLYOFFICE contenaient le fichier original complet dans la copie. Nous avons utilisé le journal des modifications de la version 10.0.0 et les notes des concepteurs sur Edit Text.\n\nNous avons ouvert 40 documents publiés par d’autres personnes, soit 1,802 pages au total, avec l’outil en ligne de commande de PdfCraft 0.23.2 sur un Mac. Nous avons comparé des pages exemples avec un deuxième lecteur PDF. Il s’agissait notamment d’un livre illustré de la NASA, de formulaires fiscaux et d’immigration américains, d’une carte, d’un article de recherche et de 30 présentations. Dix des 40 documents étaient déjà des PDF ; nous avons enregistré les 30 autres au format PDF depuis les présentations publiées. Notre décompte de fichiers provient uniquement du test de l’édition web sur 23 documents. Lors de vérifications distinctes avec la version en ligne de commande, qui ne font pas partie de ce décompte, nous avons rempli trois formulaires, fusionné deux fichiers, divisé le livre de la NASA en dix parties et caviardé un mot dans tout le document, puis rouvert les résultats dans d’autres logiciels. Nous avons aussi ajouté des commentaires et signé des fichiers, une fois avec un certificat de test. Nous avons également remplacé un mot sur cinq pages dans quatre fichiers. Les puces et les retraits se sont décalés sur une page. PdfCraft n’a pas voulu remplacer le texte dans un fichier signé que nous avons essayé. PdfCraft a aussi lu dix pages en anglais que nous avions transformées en images propres ressemblant à des numérisations, et a reconnu environ 95 mots sur 100. La plupart de ces vérifications distinctes ont été faites avec l’outil en ligne de commande de PdfCraft, et non en cliquant dans sa fenêtre. Dans Acrobat Pro, nous avons ouvert le même livre de la NASA et effectué deux fois le même caviardage, d’abord avec le nettoyage des informations masquées désactivé, puis activé. Acrobat a aussi supprimé du texte voisin sur deux autres pages. Avec le nettoyage activé, Acrobat a transformé 155 des 200 pages du livre en images. Dans Acrobat, nous avons également ouvert les 23 PDF modifiés dans l’édition web de PdfCraft. Pour les autres fonctionnalités que nous avons pu confirmer, nous avons consulté les pages d’aide d’Adobe. Le 23 décembre 2026, nous avons essayé la modification de texte, l’exportation Word et le remplissage de formulaires dans Acrobat Pro 26.003.22210 ; les trois ont fonctionné. Nous n’avons pas pu confirmer la signature. Elle compte donc pour zéro, et l’une ou l’autre réponse laisserait la note des Fonctionnalités inchangée. Nous avons exclu de la table des fonctionnalités l’impression et la création de PDF à partir d’autres fichiers, car nous ne les avons pas vérifiées dans Acrobat.\n\nTesté sur 23 documents publiés par d’autres personnes. Trois étaient déjà des PDF ; nous avons enregistré les 20 autres au format PDF depuis leurs présentations publiées. Les 23 ont conservé les deux modifications de page. Dans 10 fichiers, les pages avaient le bon aspect dans PdfCraft et Acrobat, six ont échoué et, pour sept, nos lecteurs IA n’ont pas pu trancher. 16 fichiers ont donné un résultat clair. Nous avons retiré le A, car nous l’avions attribué à partir de tests avec l’outil en ligne de commande de PdfCraft, et nous testons maintenant l’édition web installée par Get. Dans l’édition web de PdfCraft, nous avons tourné la première page et supprimé la deuxième. Chaque copie devait s’ouvrir dans Acrobat 26.003.22210 sans nouvelle erreur, message de réparation ni demande d’enregistrement, conserver les deux modifications et avoir le bon aspect dans Acrobat et PdfCraft. Nous avons comparé 91 des 886 pages aux originaux. PdfCraft affichait une ligne blanche pouvant atteindre deux pixels de large au bord de certaines pages, contrairement à Acrobat. Avant le décompte, nous avions décidé que cette ligne ne suffisait pas à faire échouer une page. Aucun fichier n’a réussi grâce à elle, mais trois ont été classés « impossible à trancher » au lieu d’échouer. Nous avons choisi la première, la troisième, la page du milieu et la dernière de chaque document, ainsi que trois pages du document le plus court. Des lecteurs IA ont comparé les originaux dans PdfCraft et Acrobat, puis les originaux avec les copies modifiées. Dans un document, le texte courant était gris clair et plus fin au lieu d’être presque noir. Dans un diaporama, un mot dans un logo était turquoise plus vif au lieu d’être bleu-gris discret. Dans un autre diaporama, le petit texte blanc paraissait gris et plus fin, y compris une ligne sous un titre. Dans un autre, un trait noir épais d’un tableau apparaissait sous forme de deux traits fins. Dans un formulaire, PdfCraft a tracé des contours bleus autour des champs et affiché une flèche de menu déroulant plus petite. Le fichier enregistré avait toujours le bon aspect dans Acrobat. Dans le sixième fichier, les différences étaient si minimes qu’une vérification ultérieure les distinguait à peine. Deux des trois lecteurs l’ont fait échouer. Cette vérification a réexaminé les six fichiers refusés pour repérer d’éventuelles erreurs dans notre test et n’en a trouvé aucune. Elle utilisait le même type de modèle IA que lors de la première lecture. Pour sept fichiers, nos lecteurs IA n’ont pas pu s’accorder sur la ressemblance des pages. Ces fichiers ne comptent pas comme réussis. Après le désaccord des deux premiers lecteurs sur la douceur des lettres, nous avons décidé que les petites différences de lissage ne comptaient pas comme des défauts. Un troisième modèle IA a ensuite examiné les pages contestées, et chaque page avait été refusée par les deux premiers. Ce décompte porte sur les modifications de page et leur apparence. Il ne dit rien sur le caviardage. Adobe a créé le format PDF ; nous attribuons donc 100 à la Compatibilité d’Acrobat. Nous n’avons pas testé la compatibilité séparément.\n\nLes sources des avis des utilisateurs de chaque application sont indiquées avec ses rapports. Nous citons des problèmes GitHub pour illustrer certaines difficultés, mais ils ne comptent pas dans la note. Nous avons ajouté ONLYOFFICE Document Editor le 24 décembre 2026. Les réponses sur ses fonctionnalités proviennent de la documentation de ses concepteurs. Ce jour-là, nous avons aussi effectué les mêmes deux modifications de page dans ONLYOFFICE 10.0.0 pour Mac, sur les mêmes 23 PDF. Les 23 copies enregistrées se sont rouvertes dans ONLYOFFICE avec les deux modifications. Nous avons comparé les pages restantes aux originaux dans deux autres programmes, Poppler et qpdf, et n’avons trouvé aucune page à l’aspect différent ni aucun lien vers une autre page qui ne fonctionnait plus. Dans 20 fichiers, un signet menant à la page supprimée ne mène plus nulle part. Dans le livre de la NASA, 91 des 134 liens pointent maintenant vers le haut de leur page. Cette vérification diffère de celle de PdfCraft. Nous avons regardé uniquement la première page et les petits aperçus de page dans ONLYOFFICE, sans ouvrir les copies dans Acrobat. ONLYOFFICE n’a donc pas de note de Compatibilité. Dans les 23 copies, le fichier original complet se trouvait toujours dans le fichier."
     },
     "cmp:acrobat:row:fill-forms.note": {
       "h": "eecd55b8ddbd",
@@ -597,8 +601,8 @@
       "t": "ONLYOFFICE permet-il de modifier le texte d’un PDF ?"
     },
     "cmp:acrobat:qa[3][1]": {
-      "h": "f8a64995a2b9",
-      "t": "**Oui, dans l’application de bureau gratuite.** Ses créateurs indiquent que l’option Edit Text figure dans la version Community Edition, et le journal des modifications de la version 10.0.0 répertorie de nouveaux travaux en mode Edit Text."
+      "h": "ca487f78b7ad",
+      "t": "**Oui.** ONLYOFFICE indique que l’application gratuite pour ordinateur inclut Edit Text : vous pouvez donc corriger quelques mots sans convertir le PDF."
     },
     "cmp:acrobat:qa[3][2]": {
       "h": "f08282df8ba4",
@@ -621,8 +625,8 @@
       "t": "PdfCraft permet-il de remplir et de signer des formulaires ?"
     },
     "cmp:acrobat:qa[5][1]": {
-      "h": "575b3cd81959",
-      "t": "**Oui, pour les formulaires courants.** L’outil en ligne de commande de PdfCraft a conservé nos réponses dans trois d’entre eux. Il ne prend pas entièrement en charge l’ancien type de formulaire utilisé par certains gouvernements. PdfCraft peut aussi ajouter une signature ou signer à l’aide d’un certificat, mais les lecteurs PDF d’autres personnes ne font pas confiance à un certificat que vous créez vous-même."
+      "h": "ec3e3e0f3229",
+      "t": "**Oui, pour les formulaires courants.** Nos réponses ont été conservées dans un autre lecteur, mais nous ne les avons pas vérifiées dans Acrobat, et PdfCraft prend en charge de façon limitée certains anciens formulaires administratifs.\n\nPdfCraft peut aussi ajouter une signature ou signer avec un certificat. Les autres lecteurs ne feront pas confiance à un certificat que vous créez vous-même."
     },
     "cmp:acrobat:qa[5][2]": {
       "h": "5da7f1d1f2f7",

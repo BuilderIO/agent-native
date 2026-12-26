@@ -1,0 +1,500 @@
+{
+  "units": {
+    "alt:google-calendar:lead": {
+      "h": "26f3d15255c4",
+      "t": "يتيح لك Google Calendar بالفعل أن تترك للآخرين حجز مواعيد معك. وThunderbird تطبيق تقويم مجاني يعرض أحداث Google على جهاز الكمبيوتر.\n\nنطوّر Agent-Native Calendar، وهو يعمل مع التقويمات نفسها. **ما الذي ستستفيده من فتح تطبيق آخر، ومتى يكون Google Calendar كافيًا؟**"
+    },
+    "alt:google-calendar:overview": {
+      "h": "c0503cb92edf",
+      "t": "Thunderbird تطبيق تقويم مجاني لسطح المكتب يعرض أحداث Google، من دون الحاجة إلى حساب جديد. يعمل Agent-Native Calendar مع التقويمات نفسها، ويمكن تعديله باستخدام التعديلات.\n\nما زال التطبيق في مرحلة ألفا، لذا جرّبه باستخدام حساب Google لا يحتوي على معلومات مهمة. تقل الحاجة إلى ترك Google Calendar إذا كان العملاء يحجزون مواعيدك، أو كنت تتقاضى رسومًا على المواعيد، أو كنت تخطّط غالبًا من هاتفك."
+    },
+    "alt:google-calendar:orig.intro": {
+      "h": "a7bc1c1e2104",
+      "t": "يستخدم الناس Google Calendar لمشاركة الجداول في المنزل والعمل، وتتوفر منه نسخة مجانية."
+    },
+    "alt:google-calendar:orig.slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "رسم توضيحي من Google لإعداد الساعات المتاحة للحجز في Google Calendar"
+    },
+    "alt:google-calendar:orig.slides[1].alt": {
+      "h": "e048e67111ed",
+      "t": "رسم توضيحي من Google لاختيار التقويمات التي تمنع الحجز في Google Calendar"
+    },
+    "alt:google-calendar:orig.slides[1].caption": {
+      "h": "1254f85f7f43",
+      "t": "يتطلب خطة مدفوعة."
+    },
+    "alt:google-calendar:orig.rev.intro": {
+      "h": "5f27b72a1914",
+      "t": "يعرض Google Calendar عدة تقويمات معًا، مثل تقويم عائلتك إلى جانب تقويمك، لتتمكن من ملاحظة التعارض قبل الموافقة على أي شيء."
+    },
+    "alt:google-calendar:orig.rev.good[0]": {
+      "h": "df643e0796cf",
+      "t": "**يمكن للأسرة الاعتماد عليه.** أنشئ تقويمًا وشاركه، وسيتمكن الجميع من رؤية موعد طبيب الأسنان وحفل المدرسة. يقول أحد المستخدمين إنه «يعمل أفضل بكثير» مما استخدموه من قبل."
+    },
+    "alt:google-calendar:orig.rev.good[1]": {
+      "h": "f55b9123d049",
+      "t": "**يلفت انتباهك.** تظهر التذكيرات على هاتفك وجهاز الكمبيوتر."
+    },
+    "alt:google-calendar:orig.rev.good[2]": {
+      "h": "89939275e43d",
+      "t": "**يمكن للتطبيقات الأخرى البناء عليه.** يضم إضافات، ويمكن للمطورين ربط تطبيقاتهم به. يعمل Agent-Native Calendar بهذه الطريقة، لتتمكن من تجربته مع الاحتفاظ بتقويمك."
+    },
+    "alt:google-calendar:orig.rev.bad[0]": {
+      "h": "60e8e9836225",
+      "t": "**يمكن للغرباء إضافة أحداث إليه.** قد تظهر دعوات مزعجة كأحداث. اختر «Only if the sender is known» في الإعدادات لمنع دعوات الغرباء من الظهور في تقويمك."
+    },
+    "alt:google-calendar:orig.rev.bad[1]": {
+      "h": "dc2f541c4b2f",
+      "t": "**بعض الأدوات غير متاحة في الحساب المجاني.** يتطلب تحصيل رسوم الحجوزات خطة Google مدفوعة تتضمن هذه الميزة. ويتطلب وقت التركيز حساب عمل أو مدرسة يتضمنها."
+    },
+    "alt:google-calendar:orig.rev.q[0].text": {
+      "h": "70a5693832da",
+      "t": "نستخدم الآن تقويم Google مشتركًا، وهو يعمل أفضل بكثير من الحلول السابقة."
+    },
+    "alt:google-calendar:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:google-calendar:orig.rev.q[1].text": {
+      "h": "99c49f67f166",
+      "t": "لدي Outlook في العمل وGoogle Calendar في المنزل، ومزامنتهما عبر HTTP غير موثوقة إطلاقًا."
+    },
+    "alt:google-calendar:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "alt:google-calendar:orig.rev.qa[0].q": {
+      "h": "72a90cd34c73",
+      "t": "هل يمكنني أخذ أحداثي معي إذا غادرت Google Calendar؟"
+    },
+    "alt:google-calendar:orig.rev.qa[0].a": {
+      "h": "8b1e26e2b75b",
+      "t": "نعم. على الكمبيوتر، افتح الإعدادات وصدّر تقويماتك كملفات .ics، التي يمكن لمعظم تطبيقات التقويم استيرادها. لا يمكنك فعل ذلك من تطبيق الهاتف."
+    },
+    "alt:google-calendar:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "صفحة المساعدة من Google"
+    },
+    "alt:google-calendar:orig.rev.qa[1].q": {
+      "h": "4bec6ae07534",
+      "t": "هل يمكنني عرض تقويم Outlook أو iCloud في Google Calendar؟"
+    },
+    "alt:google-calendar:orig.rev.qa[1].a": {
+      "h": "83400478d88a",
+      "t": "على هاتفك، أضف حساب Outlook أو Apple إلى Google Calendar لعرض الأحداث وإنشاء أحداث جديدة. على الكمبيوتر، يمكنك عرض التقويم فقط بإضافة رابط عام. حافظ على خصوصية التقويمات الخاصة باستخدام تطبيق الهاتف."
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[0]": {
+      "h": "9b21447b0e9e",
+      "t": "Google Calendar على هاتفك"
+    },
+    "alt:google-calendar:orig.rev.qa[1].sources[1]": {
+      "h": "5a86abb089b1",
+      "t": "إضافة تقويم عام على الكمبيوتر"
+    },
+    "alt:google-calendar:app:thunderbird.intro": {
+      "h": "467ba7586c8a",
+      "t": "Thunderbird تطبيق بريد وتقويم مجاني ومفتوح المصدر لأنظمة Windows وMac وLinux. يمكن لتقويمه عرض أحداث Google وتعديلها."
+    },
+    "alt:google-calendar:app:thunderbird.slides[0].alt": {
+      "h": "b7021eff9ee4",
+      "t": "أسبوع عمل في تقويم Thunderbird، مع أحداث من ثلاثة تقويمات بألوان مختلفة"
+    },
+    "alt:google-calendar:app:thunderbird.slides[1].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird مع المجلدات على اليسار، وقائمة الطلبات في الوسط، وطلب مفتوح على اليمين"
+    },
+    "alt:google-calendar:app:thunderbird.rev.intro": {
+      "h": "21ce742ff5c0",
+      "t": "يتضمن تقويم Thunderbird عروض اليوم والأسبوع والشهر، وقائمة مهام بجانبه. تتناول هذه المراجعة التقويم المدمج.\n\nيختلف تقويم Thunderbird لسطح المكتب عن خدمة حجز المواعيد المنفصلة التي يقدمها مطوّروه."
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[0]": {
+      "h": "c7c6c18c1fc1",
+      "t": "**احتفظ بأحداث Google.** يمكن لـ Thunderbird عرض أحداث Google وتعديلها، لذا تظل الأحداث في Google Calendar."
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[1]": {
+      "h": "ee6ade560ddb",
+      "t": "**لا حاجة إلى حساب أو خادم جديد.** تطبيق سطح المكتب مجاني ويعمل على Windows وMac وLinux باستخدام الحسابات التي لديك بالفعل."
+    },
+    "alt:google-calendar:app:thunderbird.rev.good[2]": {
+      "h": "d7f9e593587e",
+      "t": "**تتوفر عروض التقويم والمهام اليومية.** تتضمن الميزات عروض اليوم والأسبوع وعدة أسابيع والشهر، والبحث Find Events، وقائمة مهام."
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[0]": {
+      "h": "9c0181a68bcf",
+      "t": "**لا توجد صفحة حجز داخل التطبيق.** لا يمكن للآخرين حجز موعد معك من Thunderbird نفسه. توفّر خدمة Appointment المنفصلة التي يقدمها مطوّروه صفحة حجز، لكنها تتحقق من تقويم واحد فقط وتطلب منك تسجيل الدخول بحساب Thunderbird."
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[1]": {
+      "h": "08ef4f2f36b3",
+      "t": "**لا توجد مدفوعات أو أسئلة مخصصة أو تذكيرات للضيوف.** لم نعثر على خيار للدفع في Appointment. ولا يطلب من الحاجزين سوى الاسم والبريد الإلكتروني والمنطقة الزمنية واللغة، ويرسل بريدًا إلكترونيًا إلى الضيوف عند الحجز، وليس قبل الموعد."
+    },
+    "alt:google-calendar:app:thunderbird.rev.bad[2]": {
+      "h": "33127df7e66f",
+      "t": "**خيارات الهاتف محدودة.** لدى Thunderbird تطبيق Android، لكن تطبيق iPhone ما زال قيد التطوير. أبقِ Google Calendar على هاتفك لتلقي التنبيهات."
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].q": {
+      "h": "b21cc89b4581",
+      "t": "هل يمكنني استخدام Thunderbird على هاتفي؟"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].a": {
+      "h": "bc1067ecf080",
+      "t": "لدى Thunderbird تطبيق Android، لكن تطبيق iPhone ما زال قيد التطوير. أبقِ Google Calendar على هاتفك لتلقي التنبيهات وعرض صفحات الحجز."
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "dcdc70122bc4",
+      "t": "Thunderbird لنظام Android"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].q": {
+      "h": "8b14fcdc1b98",
+      "t": "هل يمكن للآخرين حجز موعد معي عبر Thunderbird؟"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].a": {
+      "h": "ecfce68d0151",
+      "t": "ليس من تطبيق التقويم نفسه. توفّر خدمة Appointment المنفصلة التي يقدمها المطوّرون صفحة حجز تتحقق من تقويم واحد متصل، وتطلب منك تسجيل الدخول بحساب Thunderbird. لم نعثر فيها على خيار للدفع أو طريقة لطرح أسئلتك الخاصة."
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "f6c126d85236",
+      "t": "Thunderbird Appointment"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[1].sources[1]": {
+      "h": "93a71efc63cd",
+      "t": "نماذج حجز المواعيد"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].q": {
+      "h": "0861eceefcd9",
+      "t": "هل ستظل عائلتي ترى التقويم المشترك؟"
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].a": {
+      "h": "e6f2e569e418",
+      "t": "نعم، إذا ظل في Google Calendar. تتم مشاركة التقويم من هناك، ويمكن لـ Thunderbird عرض الأحداث نفسها على جهاز الكمبيوتر."
+    },
+    "alt:google-calendar:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "810815415b65",
+      "t": "أنواع تقويم Thunderbird"
+    },
+    "alt:google-calendar:app:calendar.intro": {
+      "h": "5330ef01707d",
+      "t": "Agent-Native Calendar تطبيق تقويم مجاني مصمم للعمل مع Google Calendar. ما زال في مرحلة ألفا، أي إنه إصدار مبكر."
+    },
+    "alt:google-calendar:app:calendar.slides[0].alt": {
+      "h": "f00538e19e98",
+      "t": "أسبوع عمل في Agent-Native Calendar، مع اقتراحات لثلاث فترات تركيز مدرجة في الأسفل"
+    },
+    "alt:google-calendar:app:calendar.slides[0].caption": {
+      "h": "7d6604f99e56",
+      "t": "معروض باستخدام التعديل Focus Blocks الذي أنشأناه."
+    },
+    "alt:google-calendar:app:calendar.rev.intro": {
+      "h": "09cf945c4bfe",
+      "t": "نطوّر Agent-Native Calendar، وهذا يتناول **تطبيقه الأحدث على الويب، المنفصل عن الإصدار مفتوح المصدر**."
+    },
+    "alt:google-calendar:app:calendar.rev.good[0]": {
+      "h": "cbdc0218d61c",
+      "t": "**احتفظ بـ Google Calendar.** يذكر وصفنا أن التغييرات تتزامن معه."
+    },
+    "alt:google-calendar:app:calendar.rev.good[1]": {
+      "h": "05d13991af91",
+      "t": "**لا تحتاج عائلتك إلى تغيير أي شيء.** تتم المشاركة في Google Calendar، لذا يظل التقويم المشترك متاحًا للجميع."
+    },
+    "alt:google-calendar:app:calendar.rev.good[2]": {
+      "h": "0c2eca2c132c",
+      "t": "**يمكن للضيوف اختيار موعد.** يذكر وصفنا أنهم يستطيعون الاختيار من الساعات المتاحة للحجز."
+    },
+    "alt:google-calendar:app:calendar.rev.bad[0]": {
+      "h": "66238042b524",
+      "t": "**تحقق قبل قبول حجوزات مدفوعة.** لم نتمكن من التأكد مما إذا كان Agent-Native Calendar يتيح لك تحصيل المدفوعات أو طرح أسئلتك الخاصة على الضيوف."
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].q": {
+      "h": "a0004c7e5575",
+      "t": "هل ستظل عائلتي ترى تقويمنا المشترك؟"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].a": {
+      "h": "2aa31385dde4",
+      "t": "نعم. تظل الأحداث في Google Calendar، ومن هناك تتم مشاركة التقويم. لا يحتاج أفراد عائلتك إلى تثبيت أي شيء أو معرفة أنك غيّرت التطبيق."
+    },
+    "alt:google-calendar:app:calendar.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "صفحة المساعدة من Google"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].q": {
+      "h": "3f40664252c7",
+      "t": "هل يمكنني الاستمرار في تلقي التذكيرات على هاتفي؟"
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].a": {
+      "h": "165df2363531",
+      "t": "نعم. أبقِ تطبيق Google Calendar مثبتًا، وتأكد من تفعيل الإشعارات للتقويمات التي تهمك."
+    },
+    "alt:google-calendar:app:calendar.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "صفحة المساعدة من Google"
+    },
+    "alt:google-calendar:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "زيارة Thunderbird"
+    },
+    "alt:google-calendar:cred[0].text": {
+      "h": "5a239dc424ef",
+      "t": "صورة Google Calendar: يتطلب خطة مدفوعة."
+    },
+    "alt:google-calendar:cred[1].text": {
+      "h": "851a3db30e64",
+      "t": "صورة Agent-Native Calendar: معروضة باستخدام التعديل Focus Blocks الذي أنشأناه."
+    },
+    "cmp:google-calendar:takeaway": {
+      "h": "cf761b92ade0",
+      "t": "**جرّب Thunderbird أولًا** إذا كنت تريد تطبيق تقويم مجانيًا على سطح المكتب لأحداث Google. جرّب Agent-Native Calendar إذا كانت تعديلاته تهمك وكان لديك حساب Google لا يحتوي على أي شيء مهم. ابقَ على Google Calendar إذا كان العملاء يحجزون مواعيد معك، أو كنت تتقاضى رسومًا على المواعيد، أو تخطط من هاتفك."
+    },
+    "cmp:google-calendar:method": {
+      "h": "c42bc652954a",
+      "t": "تستند إجابات Google Calendar إلى صفحات المساعدة من Google. تغطي هذه الصفحة تطبيق الويب الأحدث Agent-Native Calendar. يستند تعديل Focus Blocks إلى الصورة التي نشرناها. وضعنا علامة «غير معروف» على كل ما لم نتمكن من التحقق منه، وهناك الكثير من الأمور المجهولة لتقييم ميزاته. لم يتمكن Agent-Native Calendar من استيراد أربعة ملفات تقويم أنشأناها للاختبار وتحتوي على أحداث متكررة. أخبرنا التطبيق باستيرادها في Google Calendar بدلًا من ذلك. لكنه استورد الملفين اللذين جرّبناهما ولم يحتويا على أحداث متكررة. نحن من أنشأ Agent-Native Calendar. تستند إجابات Thunderbird إلى تقويم سطح المكتب المجاني في إصداره المستقر الحالي، وإلى الشيفرة البرمجية من مطوّريه. ذُكرت Appointment فقط بوصفها خدمة الحجز المنفصلة لتسجيل الدخول من مطوّريه. لإعداد الصور، فتحنا Thunderbird 153.9، إصداره طويل الدعم، على Linux باستخدام بريد وأحداث وهمية. لم نربط حسابًا ولم نختبر ميزاته.\n\nساعد نموذج Gemini في تصنيف آراء المستخدمين في هذه الصفحة. وتُعد Google، الشركة المطوّرة له، مطوّرة Google Calendar أيضًا.\n\nGoogle Calendar علامة تجارية لشركة Google LLC. هذا الدليل غير معتمد من Google ولا ينتمي إليها بأي شكل."
+    },
+    "cmp:google-calendar:row:views.note": {
+      "h": "8f4b346f3235",
+      "t": "يوفّر Google Calendar طرق العرض الثلاث كلها. يوفّر Agent-Native Calendar طرق عرض اليوم والأسبوع والشهر. ويوفّر Thunderbird طرق عرض اليوم والأسبوع وعدة أسابيع والشهر."
+    },
+    "cmp:google-calendar:row:create-events.note": {
+      "h": "9a3113f17f3e",
+      "t": "يتيح لك Google Calendar إضافة أي شخص لديه عنوان بريد إلكتروني كضيف، ومن المفترض أن تصله رسالة دعوة جديدة عبر البريد الإلكتروني. ويتيح لك Agent-Native Calendar أيضًا دعوة الضيوف عبر عناوين البريد الإلكتروني. أما Thunderbird فيتيح لك إضافة ضيوف إلى الحدث ويعرض إرسال رسالة إليهم عبر البريد الإلكتروني."
+    },
+    "cmp:google-calendar:row:other-calendars.note": {
+      "h": "154c6194f084",
+      "t": "يمكن لتطبيقات Google Calendar على الهاتف عرض هذه التقاويم وإضافة أحداث إليها. على الكمبيوتر، لا يمكنك إضافة تقويم إلا من رابط، وفقط إذا كان عامًا. يتيح Agent-Native Calendar إضافة تقاويم أخرى من رابط قابل للمشاركة، بما في ذلك روابط iCloud وOutlook. ويتيح Thunderbird إضافة التقاويم التي تستخدم CalDAV، وهو معيار شائع للتقاويم، والتقاويم المشتركة عبر رابط."
+    },
+    "cmp:google-calendar:row:google-events.note": {
+      "h": "8ead3f91a5c6",
+      "t": "يذكر وصفنا أن Agent-Native Calendar يزامن التغييرات مع Google Calendar. ويمكن لـ Thunderbird عرض أحداث Google وتعديلها دون إضافة أي مكوّن إضافي. وتبقى الأحداث في Google Calendar."
+    },
+    "cmp:google-calendar:row:find-time.note": {
+      "h": "b436b3594674",
+      "t": "يمكن لـ Google Calendar مقارنة الجداول التي يشاركها الضيوف معك. ويبحث Agent-Native Calendar عن أوقات مناسبة عبر التقاويم التي تربطها. يعرض Thunderbird أوقات التفرغ والانشغال لعدة أشخاص في شبكة واحدة عند دعوتهم، إذا كان تقويمهم يوفّر هذه المعلومات، ما يساعدك في العثور على وقت يناسب الجميع."
+    },
+    "cmp:google-calendar:row:search-events.note": {
+      "h": "0a221692f129",
+      "t": "يتيح بحث Google Calendar العثور على الأحداث السابقة والمستقبلية باستخدام كلمات البحث. ويبحث Agent-Native Calendar عن أحداثك من شريط الأوامر. وتبحث لوحة «Find Events» في Thunderbird ضمن تقاويمك."
+    },
+    "cmp:google-calendar:row:time-zones.note": {
+      "h": "98473c534b13",
+      "t": "يعرض Google Calendar الأحداث بحسب منطقتك الزمنية المحلية. ويتيح لك Agent-Native Calendar ضبط المنطقة الزمنية للتقويم أو مسحها للعودة إلى الضبط التلقائي. يخزّن Thunderbird الأحداث مع مناطقها الزمنية، ويمكن ضبط المنطقة الزمنية للتقويم فيه تلقائيًا أو يدويًا."
+    },
+    "cmp:google-calendar:row:tasks.note": {
+      "h": "19c7dbf2d43c",
+      "t": "يتيح لك Google Calendar الاحتفاظ بالمهام إلى جانب الأحداث. ويحتوي Thunderbird على قائمة مهام بجانب التقويم. ويمكن أن تكون المهام ضمن التقاويم التي تدعمها. لم نعثر على قائمة مهام في Agent-Native Calendar."
+    },
+    "cmp:google-calendar:row:booking.note": {
+      "h": "645507984144",
+      "t": "يتضمن حساب Google شخصي مجاني صفحة حجز واحدة، لكن خطتي Workspace Frontline وEssentials لا تتضمنان أي صفحة. يذكر وصفنا أن الضيوف يستطيعون اختيار وقت من ساعاتك المتاحة للحجز في Agent-Native Calendar. لا يتضمن تقويم سطح المكتب في Thunderbird صفحة حجز. تنشئ خدمة Appointment المنفصلة من مطوّريه صفحة حجز، وتطلب منك تسجيل الدخول بحساب Thunderbird."
+    },
+    "cmp:google-calendar:row:conflicts.note": {
+      "h": "2c3dcc5a04a4",
+      "t": "تتضمن Google هذه الميزة في بعض الخطط، مثل Google One Premium وWorkspace Business Standard. يتحقق Agent-Native Calendar من التقاويم التي ربطتها عند البحث عن وقت للحجز. لا يتضمن تقويم سطح المكتب في Thunderbird صفحة حجز للتحقق من التقاويم. تتحقق خدمة Appointment المنفصلة من مطوّريه من التقويم الواحد المرتبط بصفحة الحجز."
+    },
+    "cmp:google-calendar:row:location.note": {
+      "h": "8cf8de4d5176",
+      "t": "توفّر Google ميزة موقع العمل في بعض خطط Workspace، مثل Business Standard وEducation. ولا تتوفر هذه الميزة في الحسابات الشخصية المجانية. يوفّر Agent-Native Calendar مواقع العمل أيضًا. لم نعثر على إعداد لموقع العمل في Thunderbird."
+    },
+    "cmp:google-calendar:row:focus.note": {
+      "h": "9256b6092777",
+      "t": "توفّر Google ميزة وقت التركيز في بعض خطط العمل والدراسة، مثل Workspace Business Standard، حيث يمكنها رفض الاجتماعات نيابةً عنك. تُظهر الصورة التي نشرناها أن تعديل Focus Blocks يقترح أوقاتًا شاغرة في Agent-Native Calendar. لم نجرّب هذا التعديل. لم نعثر في Thunderbird على ميزة لوقت التركيز ترفض الاجتماعات نيابةً عنك."
+    },
+    "cmp:google-calendar:row:guest-reminders.note": {
+      "h": "a4d57bc35217",
+      "t": "ترسل Google هذه الرسائل في بعض الخطط، مثل Google One Premium وWorkspace Business Standard. يرسل Agent-Native Calendar تذكيرات عبر البريد الإلكتروني للأشخاص الذين يحجزون. لا يتضمن تقويم سطح المكتب في Thunderbird صفحة حجز. ترسل Appointment رسالة إلى الضيوف عند الحجز وعند تغيير الحجز. لم نعثر في Appointment على رسالة تذكير تُرسل قبل الاجتماع."
+    },
+    "cmp:google-calendar:row:questions.note": {
+      "h": "f90eba39ed98",
+      "t": "تتيح صفحات الحجز في Agent-Native Calendar طرح أسئلة مخصصة أيضًا. في Google Calendar، يمكنك إضافة أسئلة إلى صفحة الحجز. ولا تتضمن خطتا Workspace Frontline وEssentials صفحة حجز. لا يتضمن تقويم سطح المكتب في Thunderbird صفحة حجز. تطلب Appointment من الحاجزين الاسم والبريد الإلكتروني والمنطقة الزمنية واللغة فقط، ولا يوجد إعداد لإضافة أسئلتك الخاصة."
+    },
+    "cmp:google-calendar:row:payments.note": {
+      "h": "cbec70e4f702",
+      "t": "يمكن لـ Google Calendar تحصيل المدفوعات في بعض خطط Workspace، مثل Business Standard، لكن هذه الميزة غير متاحة في Google One. لم نعثر على خيار للدفع في Agent-Native Calendar أو تقويم سطح المكتب في Thunderbird أو خدمة Appointment المنفصلة."
+    },
+    "cmp:google-calendar:row:phone.note": {
+      "h": "39dd927cf7ca",
+      "t": "يتوفر Google Calendar على iPhone وAndroid. لا يتوفر لـ Agent-Native Calendar تطبيق خاص بالهاتف. يتوفر لـ Thunderbird تطبيق Android، لكن تطبيق iPhone لا يزال قيد التطوير. استخدم Google Calendar على هاتفك لتلقي التنبيهات."
+    },
+    "cmp:google-calendar:fb[0].love": {
+      "h": "e9b8a2bab1de",
+      "t": "**مشاركة تقويم.** يقول أحد الأشخاص إن تقويم Google المشترك «أفضل بكثير» من الخدمة التي استخدمها سابقًا."
+    },
+    "cmp:google-calendar:fb[0].miss": {
+      "h": "8be37ca07b0a",
+      "t": "**مزامنة التقويم مع Outlook.** يقول شخص يستخدم Outlook في العمل وGoogle Calendar في المنزل إن مزامنة التقويمين عبر HTTP «غير موثوقة إطلاقًا»."
+    },
+    "cmp:google-calendar:fb[0].q[0].text": {
+      "h": "70a5693832da",
+      "t": "نستخدم الآن تقويم Google مشتركًا، وهو أفضل بكثير من الحلول السابقة."
+    },
+    "cmp:google-calendar:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News، أبريل 2025"
+    },
+    "cmp:google-calendar:fb[0].q[1].text": {
+      "h": "99c49f67f166",
+      "t": "أستخدم Outlook في العمل وGoogle Calendar في المنزل، ومزامنتهما عبر HTTP غير موثوقة إطلاقًا."
+    },
+    "cmp:google-calendar:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "cmp:google-calendar:qa[0][0]": {
+      "h": "3c5444d9e77a",
+      "t": "هل يمكنني استخدام Thunderbird بدلًا من Google Calendar على الكمبيوتر؟"
+    },
+    "cmp:google-calendar:qa[0][1]": {
+      "h": "ade6e6e3fd46",
+      "t": "**نعم، لتقويمك الشخصي.** يستطيع Thunderbird عرض أحداث Google وتعديلها دون إضافة أي مكوّن إضافي. أما صفحة الحجز فتتطلب خدمة Appointment المنفصلة من مطوّريه، التي تطلب منك تسجيل الدخول بحساب Thunderbird. لم نعثر فيها على خيار للدفع أو طريقة لطرح أسئلتك الخاصة."
+    },
+    "cmp:google-calendar:qa[0][2]": {
+      "h": "8895db7ff26f",
+      "t": "شيفرة Thunderbird الخاصة بتقاويم Google"
+    },
+    "cmp:google-calendar:qa[1][0]": {
+      "h": "8ed13384f956",
+      "t": "هل ستنتقل أحداث Google Calendar الخاصة بي؟"
+    },
+    "cmp:google-calendar:qa[1][1]": {
+      "h": "347f806312ba",
+      "t": "يمكنك الاحتفاظ بـ Google Calendar. يذكر وصفنا أن Agent-Native Calendar يزامن التغييرات معه."
+    },
+    "cmp:google-calendar:qa[1][2]": {
+      "h": "97649dff5065",
+      "t": "Agent-Native Calendar ضمن التطبيقات والتعديلات"
+    },
+    "cmp:google-calendar:qa[2][0]": {
+      "h": "c26f3aa56cb4",
+      "t": "هل Agent-Native Calendar بديل مجاني لـ Calendly؟"
+    },
+    "cmp:google-calendar:qa[2][1]": {
+      "h": "774483c9317b",
+      "t": "يذكر وصفنا أن الضيوف يستطيعون اختيار وقت من ساعاتك المتاحة للحجز. يتضمن حساب Google شخصي مجاني صفحة حجز واحدة، لذا ابدأ بها."
+    },
+    "cmp:google-calendar:qa[2][2]": {
+      "h": "903a4e0d600e",
+      "t": "ما تتضمنه صفحات الحجز المجانية والمدفوعة من Google"
+    },
+    "cmp:google-calendar:qa[3][0]": {
+      "h": "a7d602cc58ab",
+      "t": "هل يمكنني إضافة تقويم Outlook أو iCloud؟"
+    },
+    "cmp:google-calendar:qa[3][1]": {
+      "h": "cac38aae6f95",
+      "t": "**نعم، في تطبيقات Google Calendar على الهاتف.** أضف حساب Outlook أو Apple هناك لعرض أحداثه وإنشاء أحداث جديدة. على الكمبيوتر، لا يمكنك إضافة تقويم إلا من رابطه، وفقط إذا كان عامًا. لا تجعل تقويمًا خاصًا عامًا لهذا الغرض. لم نتحقق مما يفعله Agent-Native Calendar."
+    },
+    "cmp:google-calendar:qa[3][2]": {
+      "h": "996fc70b3ada",
+      "t": "استخدم حسابات Outlook وApple في تطبيق Google Calendar"
+    },
+    "cmp:google-calendar:qa[4][0]": {
+      "h": "46750ee72253",
+      "t": "ما المعلومات التي يطّلع عليها Agent-Native Calendar؟"
+    },
+    "cmp:google-calendar:qa[4][1]": {
+      "h": "ffa70babd091",
+      "t": "**قائمة تقاويمك وتفاصيل أحداثك والأوقات التي تكون فيها متفرغًا.** تنص سياسة الخصوصية لدينا على أن هذه المعلومات لا تُباع ولا تُستخدم للإعلانات أو لتدريب نماذج ذكاء اصطناعي عامة. يمكنك إلغاء صلاحية الوصول من حساب Google."
+    },
+    "cmp:google-calendar:qa[4][2]": {
+      "h": "3b497187f026",
+      "t": "كيفية تعامل Agent-Native مع بيانات Google"
+    },
+    "cmp:google-calendar:qa[5][0]": {
+      "h": "e3b08a993a85",
+      "t": "كيف أوقف دعوات الرسائل غير المرغوب فيها في Google Calendar؟"
+    },
+    "cmp:google-calendar:qa[5][1]": {
+      "h": "1927f68c1c12",
+      "t": "**من إعدادات Google Calendar، اختر إضافة الدعوات «Only if the sender is known».** ستبقى بعد ذلك الدعوات الواردة من أشخاص لا تعتبرهم Google معروفين في بريدك الإلكتروني ولن تظهر في تقويمك. يرتبط هذا الإعداد بحساب Google، لذا غيّره هناك حتى إذا كنت تستخدم تطبيق تقويم آخر."
+    },
+    "cmp:google-calendar:qa[5][2]": {
+      "h": "dcd03b86bc7f",
+      "t": "إعدادات الدعوات في Google Calendar"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.s": {
+      "h": "09e98df6c482",
+      "t": "لم يتمكن Agent-Native Calendar من استيراد ملفات التقويم الأربعة التي أنشأناها وتحتوي على أحداث متكررة. لا نمنح تقييمًا بالحروف إلا للملفات التي نشرها أشخاص آخرون."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيّم"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.s": {
+      "h": "df30ffb7aaad",
+      "t": "لم نتمكن من التحقق من سجل إصدار كامل لتطبيق Calendar في Agent-Native Desktop."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل علني"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.s": {
+      "h": "13e68b0c5cbd",
+      "t": "لم نتمكن من التحقق من ميزات كافية لتقييم Agent-Native Calendar، بما في ذلك تذكيرات الحجز والتحقق من تعارض المواعيد بين التقاويم."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Features.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيّم"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.s": {
+      "h": "878efe458512",
+      "t": "لم نتمكن من تقييم ميزات Agent-Native Calendar أو توافق الملفات أو التطوير، لذلك لا يحصل على تقييم إجمالي."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Overall.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيّم"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "لم نقس زمن استجابة هذه التطبيقات بعد. يعمل Google Calendar مع خوادم Google، لذا يجب أن يمنع الاختبار العادل اتصال الإنترنت من التأثير في النتيجة."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
+      "h": "7d54035ebbb5",
+      "t": "لم نتحقق من العدد المطلوب، وهو 10 آراء مباشرة، لتقييم آراء المستخدمين حول Agent-Native Calendar."
+    },
+    "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "عدد الآراء قليل جدًا"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.s": {
+      "h": "eec26c33b272",
+      "t": "لم نتحقق من عدد كافٍ من ملفات التقويم لمعرفة ما إذا كانت الأحداث المتكررة والمناطق الزمنية تبقى سليمة عند إعادتها إلى Google Calendar."
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيّم"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
+      "h": "61e760518cfc",
+      "t": "لا توضح إعلانات Google التحديثات التي وصلت إلى Calendar على الويب في كل شهر تحققنا منه."
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل علني"
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "لم نقس زمن استجابة هذه التطبيقات بعد. يعمل Google Calendar مع خوادم Google، لذا يجب أن يمنع الاختبار العادل اتصال الإنترنت من التأثير في النتيجة."
+    },
+    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:Performance.s": {
+      "h": "61eeb63d42b2",
+      "t": "جرّبنا Thunderbird على Linux فقط، لذا لم نتمكن من مقارنته بإنصاف مع Google Calendar على Mac."
+    },
+    "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/google-calendar:Thunderbird:User feedback.s": {
+      "h": "91f8ff25b070",
+      "t": "لم نتحقق من 10 آراء مباشرة، وهو العدد المطلوب لتقييم آراء المستخدمين عن Thunderbird."
+    },
+    "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "عدد التقارير قليل جدًا"
+    }
+  }
+}

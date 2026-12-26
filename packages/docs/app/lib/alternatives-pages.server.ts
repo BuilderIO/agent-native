@@ -211,8 +211,12 @@ function performance(slug: string, names: readonly string[], trial?: Trial) {
     );
     if (missing.length)
       lines.push("", "No timing available for " + missing.join(", ") + ".");
+    const detailNotes = [
+      ...new Set(timed.flatMap((name) => trial.detailNotes?.[name] ?? [])),
+    ];
     methods.push(
       ...(singleApp ? [] : [trial.summary]),
+      ...detailNotes,
       trial.method,
       link("Methodology", trial.source),
     );

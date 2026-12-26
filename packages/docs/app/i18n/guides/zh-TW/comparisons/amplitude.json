@@ -277,8 +277,8 @@
       "t": "Umami 能幫你追蹤錯誤嗎？"
     },
     "alt:amplitude:app:umami.rev.qa[0].a": {
-      "h": "c7184a4b13a8",
-      "t": "**紙面上可以，開啟錯誤收集後。** 它的 3.5.1 版程式碼把錯誤分組為問題，你能標記已解決或已忽略，並有每項發生次數的計數。我們沒有試過。"
+      "h": "ff3755958a65",
+      "t": "**理論上可以，但需要先啟用錯誤收集。** 它的程式碼會將錯誤歸類為問題，您可以將問題標記為已解決或忽略，也能看到每個問題發生的次數。我們還沒有試用過。"
     },
     "alt:amplitude:app:umami.rev.qa[0].sources[0]": {
       "h": "b6e356b4f028",
@@ -369,64 +369,32 @@
       "t": "PostHog 指南涵蓋事件匯入。執行它需要付費 PostHog 方案，不過匯入本身免費。人群也得重做。"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
-      "h": "bc1c29a467ae",
-      "t": "未確認"
+      "h": "1e6b7d9ee1db",
+      "t": "無法匯入事件"
     },
     "alt:amplitude:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "未確認"
+      "h": "0351bc0e60db",
+      "t": "重新建立"
     },
     "alt:amplitude:compat.table.row[1].c[2]": {
-      "h": "0522a19605af",
-      "t": "把 Amplitude 資料帶進 Umami 的方法我們尚未確認。預備重新加入事件並重建漏斗。"
+      "h": "459da7df2838",
+      "t": "Umami 無法匯入過去的 Amplitude 事件。請在 Umami 設定追蹤，並在那裡重新建立您的漏斗。先前的報告請繼續使用 Amplitude。"
     },
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",
       "t": "PostHog 圖片：自架版，不是 PostHog Cloud。"
     },
-    "orig:amplitude:plans": {
-      "h": "bd48281ab276",
-      "t": "Amplitude **每月最多 2 百萬事件免費**，含 10,000 次工作階段回放、10 張儲存圖表，隊友數不限。Plus 需要信用卡，前 2 百萬事件仍免費。每月 5 百萬事件時每月 $281，年繳每月 $225。Growth 與 Enterprise 按報價。價格查於 2026 年 12 月。"
-    },
-    "orig:amplitude:guideLink": {
-      "h": "3e003fd8af8d",
-      "t": "比較 Amplitude 替代品"
-    },
-    "orig:amplitude:ch[0].fit": {
-      "h": "6b54e26bb213",
-      "t": "適合以產品問題為核心的另一個託管工具"
-    },
-    "orig:amplitude:ch[1].fit": {
-      "h": "bd31ca516bb2",
-      "t": "適合在你自己伺服器上的網站統計"
-    },
-    "orig:amplitude:ch[2].fit": {
-      "h": "648138eddaba",
-      "t": "適合不用 Cookie 的簡單網站數字"
-    },
-    "orig:amplitude:st:posthog-funnels.heading": {
-      "h": "ce050cf9e470",
-      "t": "轉換為何可能從漏斗裡消失？"
-    },
-    "orig:amplitude:st:posthog-funnels.body": {
-      "h": "f29ab7a11f59",
-      "t": "假設有人星期五註冊，星期六升級。**PostHog 漏斗結束在星期五會漏掉那次升級。** 比較總數和 Amplitude 圖表前，把日期範圍擴到包含星期六。"
-    },
-    "orig:amplitude:st:posthog-funnels.img[0].alt": {
-      "h": "a9f5c4554728",
-      "t": "Amplitude 畫的從歡迎頁到升級的轉換漏斗圖。"
-    },
     "cmp:amplitude:gridIntro": {
-      "h": "5435fe22bebf",
-      "t": "Umami 的功能來自其文件，沒有測試評級。"
+      "h": "2176e0aaf616",
+      "t": "**Umami 的免費自架版本包含漏斗、留存報告和工作階段回放。**"
     },
     "cmp:amplitude:takeaway": {
       "h": "12c97cf7cbb8",
       "t": "**留在 Amplitude**，若產品經理和行銷做大部分鑽研、你合在免費方案裡，或你的團隊已信任它的圖表。重建那種信任比搬資料花更久。\n\n**選 PostHog**，若工程師會跑它、你想要圖表旁邊有錯誤追蹤，或你需要功能旗標。對大多數離開 Amplitude 的團隊，PostHog 更接近：它的人群與留存圖表更彈性，也有旗標。**選 Umami**，若你想要自己伺服器上較輕的工具，有漏斗、簡單人群、錯誤問題與錄製，又沒有事件帳單。它的留存圖表只算第一次造訪後的每日回訪，沒有功能旗標，所以需要旗標時要配一個獨立旗標工具。\n\n**若你離開只因價格，** 先用上月事件數估算 Amplitude 和 PostHog 的帳單。答案可能讓你驚訝。"
     },
     "cmp:amplitude:method": {
-      "h": "5327f701b455",
-      "t": "功能、上限與價格來自各公司自己的文件與價格頁面。我們沒有把同樣的事件載入應用程式。\n\nPostHog 大多數使用者回饋來自 Hacker News。支援貼文與錯誤報告不計入評級。5 百萬事件的帳單用 Amplitude 與 PostHog 公布費率。Umami 的列出自其 3.5.1 版文件、價格頁面與程式碼。Umami 畫面方面，我們跑自己 3.5.1 版並填入虛構造訪。它的錯誤收集或錄製我們沒有試過。PostHog 畫面顯示 2026 年 12 月的版本，我們在 2026 年 12 月 23 日於自己伺服器上用它附的示範資料執行。本指南說明的是 PostHog Cloud，我們 Store 的版本連過去。"
+      "h": "8deec5ccf56a",
+      "t": "功能、限制和價格資訊取自各公司的官方文件和定價頁面。為了測試匯入歷史資料，我們依照 Amplitude 的 Export API 格式建立了 10 個事件，並於 December 26, 2026 在 Linux 上測試。PostHog 的剖析器成功轉換全部 10 個事件，並保留時間和屬性。PostHog 的獨立評分只評估這項轉換，不影響排名。我們沒有執行 PostHog 伺服器來確認資料儲存情況。Umami 無法匯入 Amplitude 事件。\n\n我們使用 78,750 次虛構的網頁瀏覽，測量自架版 PostHog（build 91bf421c）和 Umami 3.5.1 的效能。兩者都在同一台 Linux 電腦上本機執行，電腦配備 16 個虛擬 CPU 核心和 61 GiB 記憶體，並使用 Chromium 156。每項工作各測試三輪，取中位數。這些時間不代表雲端服務的效能。\n\n重新開啟報告時，PostHog 和 Umami 的 90 天網頁瀏覽表格分別耗時 1.0 s 和 0.6 s。三步驟註冊漏斗則分別耗時 1.1 s 和 89.7 s。PostHog 顯示了幾分鐘前儲存的結果，Umami 則會重新計算每份報告。\n\n重新計算報告時，表格在 PostHog 花了 205 ms，在 Umami 花了 624 ms；漏斗在 PostHog 花了 278 ms，在 Umami 花了 89.8 s。計時從我們在 PostHog 開啟的報告中按下 Refresh，或在 Umami 開啟報告時開始，因此只有 Umami 的時間包含載入頁面的時間。Umami 會將漏斗人數四捨五入後顯示在畫面上。我們在報告回應中確認了確切人數。網頁瀏覽數達到 315,000 時，Umami 的漏斗仍在執行，超過五分鐘才完成。\n\n將表格範圍縮小到 30 天，PostHog 花了 0.45 s，Umami 花了 0.21 s。兩者都不到一秒，因此我們需要評分的三項速度測試中，只有兩項符合條件。\n\nPostHog 的使用者回饋大多來自 Hacker News。支援貼文和錯誤回報不列入評分。5 million events 的費用依據 Amplitude 和 PostHog 公布的費率計算。Umami 的資訊取自其官方文件、定價頁面和 3.5.1 版程式碼。為了取得 Umami 的畫面，我們自行執行 3.5.1 版並填入虛構的造訪資料。我們還沒有試用它的錯誤收集或錄影功能。PostHog 的畫面來自 December 2026 版本，我們於 December 23, 2026 在自己的伺服器上執行，並使用內建的示範資料。指南介紹的是 PostHog Cloud，Store 中的版本會連線至該服務。"
     },
     "cmp:amplitude:row:event-charts.note": {
       "h": "d3b2f7f74974",
@@ -449,8 +417,8 @@
       "t": "比較包含 Umami 時，量第一次造訪後的每日回訪。Umami 不讓你選起始事件或週期間。"
     },
     "cmp:amplitude:row:export-data.note": {
-      "h": "c239a6ec51b2",
-      "t": "Amplitude 和 PostHog 把圖表數字匯出成 CSV 檔案。Umami Cloud 匯出網站原始資料。一張圖表背後的數字匯出，我們尚未確認。"
+      "h": "e04f228a00a9",
+      "t": "Amplitude 和 PostHog 可將圖表數據匯出為 CSV 檔案。Umami 可讓您下載明細報告，或將展開的指標表格下載為 CSV。"
     },
     "cmp:amplitude:row:user-paths.note": {
       "h": "06a5344f53b7",
@@ -621,36 +589,28 @@
       "t": "未測試"
     },
     "gr:alternatives/amplitude:Amplitude:Performance.s": {
-      "h": "ae2d1fd28358",
-      "t": "我們沒有測試這項，因為我們沒有把同樣的事件載入兩者。"
+      "h": "7f80c4798cba",
+      "t": "Amplitude 只能透過登入後的線上帳戶使用，因此我們沒有將它和 PostHog 進行計時比較。"
     },
     "gr:alternatives/amplitude:Amplitude:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "還無法測試"
     },
     "gr:alternatives/amplitude:Amplitude:User feedback.s": {
-      "h": "fccd79279c00",
-      "t": "我們無法核實 Amplitude 所需的 40 則第一手意見，以評定使用者回饋。"
+      "h": "addbaad9f29b",
+      "t": "我們無法確認足以評定使用者回饋的 10 則 Amplitude 第一手意見。"
     },
     "gr:alternatives/amplitude:Amplitude:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報太少"
     },
-    "gr:alternatives/amplitude:PostHog:Compatibility.s": {
-      "h": "88915e9462cc",
-      "t": "過去事件、圖表與設定在這些工具之間搬得有多好，我們沒有測試。"
-    },
-    "gr:alternatives/amplitude:PostHog:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:alternatives/amplitude:PostHog:Performance.s": {
-      "h": "ae2d1fd28358",
-      "t": "我們沒有測試這項，因為我們沒有把同樣的事件載入兩者。"
+      "h": "4378f62292c3",
+      "t": "我們在 Linux 上測量了 PostHog 和 Umami 的效能。只有兩項工作的耗時符合計分條件；速度評分需要三項。"
     },
     "gr:alternatives/amplitude:PostHog:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "還無法測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
@@ -661,16 +621,16 @@
       "t": "未測試"
     },
     "gr:alternatives/amplitude:Umami:Performance.s": {
-      "h": "7099a540daba",
-      "t": "我們沒有測試 Umami 的時間，因為我們沒有能拿來比較的同樣事件 Amplitude 帳戶。"
+      "h": "4378f62292c3",
+      "t": "我們在 Linux 上測量了 PostHog 和 Umami 的效能。只有兩項工作的耗時符合計分條件；速度評分需要三項。"
     },
     "gr:alternatives/amplitude:Umami:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     },
     "gr:alternatives/amplitude:Umami:User feedback.s": {
-      "h": "a34f179608c8",
-      "t": "我們尚未核實評定 Umami 使用者回饋所需的 40 則第一手意見。"
+      "h": "956fa1a94073",
+      "t": "我們尚未確認足以評定 Umami 使用者回饋的 10 則第一手意見。"
     },
     "gr:alternatives/amplitude:Umami:User feedback.st": {
       "h": "a1854e1350e4",

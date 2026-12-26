@@ -1,3 +1,4 @@
+import { appleNotesPerformance } from "../apple-notes-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,6 +6,7 @@ export const appleNotes: OriginalGuide = {
   slug: "apple-notes",
   name: "Apple Notes",
   icon: "/store-preview/brands/apple-notes.png",
+  performance: appleNotesPerformance,
   plans:
     "Apple Notes is free with every Mac, iPhone and iPad. **Extra iCloud storage costs more.** Checked December 2026.",
   slides: [

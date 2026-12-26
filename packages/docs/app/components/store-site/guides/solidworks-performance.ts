@@ -17,6 +17,8 @@ export const solidworksTrial: Trial = {
   gradeNotes: {
     SOLIDWORKS:
       "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
+  },
+  detailNotes: {
     SolidCraft:
       "We timed SolidCraft 0.71.0 on a Mac. Most other checks on this page come from its 0.69.1 documentation.",
     FreeCAD:

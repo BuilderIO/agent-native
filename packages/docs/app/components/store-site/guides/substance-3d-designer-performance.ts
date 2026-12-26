@@ -17,9 +17,9 @@ export const substance3dDesignerTrial: Trial = {
     "Substance 3D Designer":
       "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
     MaterialCraft:
-      "We timed MaterialCraft web 0.5.0 on Linux with an NVIDIA L4 in Chrome for Testing 159.0.8154.112 (--use-angle=gl). It computes materials in 16 bits per channel on one CPU thread and exports one ZIP file.",
+      "We timed MaterialCraft’s web app on Linux with an NVIDIA L4. It computes materials in 16 bits per channel on one CPU thread and exports one ZIP file.",
     "Material Maker":
-      "We timed Material Maker 1.8 natively on Linux using Vulkan on the NVIDIA L4. It renders graphs on the GPU in 16-bit float (rgba16f) by default and exports three separate PNG files.",
+      "We timed Material Maker natively on Linux using Vulkan on the NVIDIA L4. It renders graphs on the GPU in 16-bit float (rgba16f) by default and exports three separate PNG files.",
   },
   images: [],
   runs: [

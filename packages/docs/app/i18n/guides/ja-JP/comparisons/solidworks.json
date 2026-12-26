@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "f0ad4207dc35",
-      "t": "**既存のアセンブリのスケッチや合致を編集する必要があるなら、SOLIDWORKSを使い続けましょう。** 新しい部品を作るなら、SolidCraftではブラウザー上でモデリングでき、FreeCADではCNCミル用の切削計画も作成できます。"
+      "h": "a467593a1dcc",
+      "t": "SolidCraftとFreeCADはどちらも無料で部品を設計できます。SOLIDWORKSのアセンブリを修正し、試作品を3Dプリントし、最終部品を切削するなら、**どちらが現場に合うでしょうか**？"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

@@ -1,8 +1,10 @@
+import { appleNotesTrial } from "../apple-notes-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const appleNotes: GuideData = {
   slug: "apple-notes",
+  trial: appleNotesTrial,
   grid: {
     apps: ["Apple Notes", "AFFiNE", "Memos"],
     rows: [

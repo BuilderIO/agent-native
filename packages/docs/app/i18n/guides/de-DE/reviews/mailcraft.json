@@ -371,6 +371,10 @@
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "rev:mailcraft:perf": {
+      "h": "37bb48823a12",
+      "t": "**Bei allen drei Aufgaben in einem Ordner mit 100.000 Nachrichten war die Desktop-App von MailCraft schneller.** Das Sortieren nach Absender dauerte eine halbe Sekunde, bei Thunderbird rund 2,6 Sekunden. Die Nachrichten eines Absenders fand MailCraft in 0,3 Sekunden, Thunderbird in rund 2,7.\n\nThunderbird zeigte nach gut einer Sekunde die ersten Treffer, doch die Liste änderte sich noch. Wir maßen, bis sie stabil blieb.\n\nBei einem üblichen Postfach kann der Unterschied kleiner ausfallen. Outlook haben wir nicht gemessen."
     }
   }
 }

@@ -19,11 +19,11 @@ export const substance3dPainterTrial: Trial = {
     "Substance 3D Painter":
       "We haven’t timed Substance 3D Painter. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
     ArmorPaint:
-      "We built ArmorPaint 1.1 ourselves from its public source at tag 26.11 with no code changes and timed three rounds natively on Linux (NVIDIA L4 Vulkan) on a second machine of the same type (verified within 0.7% on Material Maker). Opening includes launching the app; for GPU baking we chose the output folder before clicking Bake and set Radius to 0.36 (3.6 world units).",
+      "We built ArmorPaint ourselves from its public source with no code changes and timed three rounds natively on Linux (NVIDIA L4 Vulkan) on a second machine of the same type (verified within 0.7% on Material Maker). Opening includes launching the app; for GPU baking we chose the output folder before clicking Bake and set Radius to 0.36 (3.6 world units).",
     TextureCraft:
-      "We timed TextureCraft 0.7.4 natively on Linux using Vulkan on the NVIDIA L4. Opening includes launching the app; baking includes exporting the 8-bit 4096-pixel ambient occlusion PNG.",
+      "We timed TextureCraft natively on Linux using Vulkan on the NVIDIA L4. Opening includes launching the app; baking includes exporting the 8-bit 4096-pixel ambient occlusion PNG.",
     "Material Maker":
-      "We timed Material Maker 1.8 natively on Linux using Vulkan on the NVIDIA L4. Its 4K three-map Unreal export ran from its material editor wired to the baked 4K ambient occlusion map, because its paint project export is stuck at 128x128.",
+      "We timed Material Maker natively on Linux using Vulkan on the NVIDIA L4. Its 4K three-map Unreal export ran from its material editor wired to the baked 4K ambient occlusion map, because its paint project export is stuck at 128x128.",
   },
   images: [],
   runs: [

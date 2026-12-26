@@ -1,0 +1,28 @@
+app,task,round,ms,counts
+Apple Notes,"Paste about 176,000 words",1,1116.4,yes
+Apple Notes,"Paste about 176,000 words",2,1167.9,yes
+Apple Notes,"Paste about 176,000 words",3,1178.8,yes
+Apple Notes,"Open the saved note",1,141.7,yes
+Apple Notes,"Open the saved note",2,150.2,yes
+Apple Notes,"Open the saved note",3,138.8,yes
+Apple Notes,"Find a word in the last line",1,190.1,yes
+Apple Notes,"Find a word in the last line",2,189.8,yes
+Apple Notes,"Find a word in the last line",3,193.8,yes
+AFFiNE,"Paste about 176,000 words",1,291226.5,yes
+AFFiNE,"Paste about 176,000 words",2,289329.4,yes
+AFFiNE,"Paste about 176,000 words",3,290780.9,yes
+AFFiNE,"Open the saved note",1,18271.6,yes
+AFFiNE,"Open the saved note",2,18281.7,yes
+AFFiNE,"Open the saved note",3,18226,yes
+AFFiNE,"Find a word in the last line",1,1852.2,yes
+AFFiNE,"Find a word in the last line",2,1855.6,yes
+AFFiNE,"Find a word in the last line",3,1867.5,yes
+Memos,"Paste about 176,000 words",1,413.4,yes
+Memos,"Paste about 176,000 words",2,401.8,yes
+Memos,"Paste about 176,000 words",3,404.5,yes
+Memos,"Open the saved note",1,775.2,yes
+Memos,"Open the saved note",2,791.8,yes
+Memos,"Open the saved note",3,876,yes
+Memos,"Find a word in the last line",1,130.6,yes
+Memos,"Find a word in the last line",2,133.4,yes
+Memos,"Find a word in the last line",3,126.2,yes

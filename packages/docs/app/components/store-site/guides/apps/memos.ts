@@ -1,3 +1,4 @@
+import { appleNotesPerformance } from "../apple-notes-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -39,6 +40,7 @@ export const memos: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**You can keep a photo of a page in Memos.** We found no scanner in its guide.\n\nThe guide describes drawing in a separate sketch or on a picture, which we haven’t tried.\n\nApple Notes lets you scan paper and write directly in a note.",
+  performance: appleNotesPerformance.summary,
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
     table: {

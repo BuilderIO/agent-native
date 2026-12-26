@@ -32,6 +32,7 @@ export type Trial = {
   source: string;
   /** What readers need to know beside an app’s speed grade, by app. */
   gradeNotes?: Partial<Record<string, string>>;
+  detailNotes?: Partial<Record<string, string>>;
   /** Apps timed in another version than the one most checks on the page used. */
   timedVersions?: {
     app: string;
@@ -689,6 +690,13 @@ export function WorkflowTrial({
               )}
             </p>
           )}
+          {[
+            ...new Set(
+              names.flatMap((name) => trial.detailNotes?.[name] ?? []),
+            ),
+          ].map((note) => (
+            <p key={note}>{note}</p>
+          ))}
           <p>{trial.method}</p>
           {samples.map(({ app, measurement }) => (
             <p key={app + measurement.task}>
