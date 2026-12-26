@@ -504,5 +504,6 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
   expect(resizeLine).toContain("Cleveland Museum of Art");
   expect(resizeLine).toContain("store.ownBuildPointer");
   expect(cardsLine).not.toContain("store.ownBuildPointer");
-  screen.getByRole("link", { name: "Read our FigCraft review" });
+  // oracle-change: The link after About names the full review, because a sample of it follows.
+  screen.getByRole("link", { name: "Read our full FigCraft review" });
 });
