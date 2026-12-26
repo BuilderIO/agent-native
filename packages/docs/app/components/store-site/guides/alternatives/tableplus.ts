@@ -117,7 +117,7 @@ export const tableplusAlternatives: AlternativesGuide = {
   apps: {
     dbeaver: {
       intro:
-        "DBeaver Community is a free, open source choice for keeping related queries and tables open together. If the toolbars get in the way, try Simple view.",
+        "DBeaver Community is a free, open source choice for keeping related queries and tables open together. If the table list feels crowded, DBeaver recommends Simple view.",
       slides: [
         {
           src: "/store-preview/guides/tableplus/query-dbeaver.webp",
@@ -196,7 +196,7 @@ export const tableplusAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you make DBeaver less cluttered?",
-            a: "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide explains how to trim the database tree for each connection: right-click the database and choose Customize view, then Simple, and hide toolbar buttons you don’t need.",
+            a: "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide recommends Simple view to shorten the database tree for each connection. You can also hide toolbar buttons separately.",
             sources: [
               [
                 "DBeaver’s simple view",
