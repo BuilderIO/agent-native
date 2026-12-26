@@ -1128,6 +1128,17 @@ const siteClips: Record<string, ModClip> = {
       alt: "Drawing four loops in PhotoCraft with the Smooth brush mod; the line stays round.",
     },
   },
+  "audacity-detect-plosives": {
+    src: "/store-preview/mods/audacity-detect-plosives.mp4?v=13c5522334",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/audacity-detect-plosives-result.webp?v=103c28e905",
+      alt: "In Audacity, the Detect plosives mod labels three low thumps in a synthetic voice recording. Undo removes the labels and restores the waveform view.",
+      spedUp: true,
+    },
+  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
