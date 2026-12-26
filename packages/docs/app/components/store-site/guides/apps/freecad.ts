@@ -90,7 +90,7 @@ export const freecad: AppGuide = {
           app: "STEP part in, edited, saved, reopened",
           cells: [
             { status: "partial", text: "Editable, but colors can change" },
-            "**Specify finishes on a drawing.** Of three STEP parts we reopened after rounding their edges in FreeCAD, a motor horn lost its gold finish and a bearing insert turned gray. We didn’t test transferring sketches or assembly mates.",
+            "Specify finishes on a drawing. Of three STEP parts we reopened after rounding their edges in FreeCAD, a motor horn lost its gold finish and a bearing insert turned gray. We didn’t test transferring sketches or assembly mates.",
           ],
         },
         {
