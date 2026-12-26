@@ -191,7 +191,7 @@ export const illustrator: GuideData = {
     ],
   },
   gridIntro:
-    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards.",
+    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description. SVG-Edit covers shapes, curves, text, layers and gradients. It can't cut one shape out of another, trace a picture or work on several artboards. Inkscape isn’t in this table because we haven’t compared it feature by feature yet.",
   feedback: [
     {
       name: "Adobe Illustrator",
@@ -272,7 +272,7 @@ export const illustrator: GuideData = {
     ],
     [
       "What about Inkscape?",
-      "It's a well-known free choice with a long history and its own way of doing things. This guide covers apps you can get and change in Apps & Mods.",
+      "It’s a good fit for editable SVGs, but we couldn’t save an Illustrator .ai file from Inkscape.",
       "Inkscape",
       "https://inkscape.org/",
     ],

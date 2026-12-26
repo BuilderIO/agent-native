@@ -365,7 +365,7 @@ function SpeedRow({
 export const sampleFindings = {
   launch: "Includes a Photoshop disk warning",
   boards:
-    "Miro, Excalidraw and Mermaid each restored the diagram’s original position in all six trials. Zooming in and back out restored the original size in all three editors.",
+    "After panning, we could get back to the diagram’s original position in all six trials with each editor. In Miro, Excalidraw and Mermaid, zooming in and back out also restored the original size.",
   poster:
     "Compositor kept the Riviera poster’s five layers separate. We moved the sun without moving the coastline or the title. The original lettering is part of an image, so changing the title means replacing it.",
   decoder:

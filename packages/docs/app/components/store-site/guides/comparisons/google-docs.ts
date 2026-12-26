@@ -138,7 +138,7 @@ export const googleDocs: GuideData = {
         id: "pdf-export",
         name: "PDF export",
         values: ["verified", "partial", "verified", "verified", "verified"],
-        note: "WordCraft’s Mac app exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked. For GenOffice Docs, we made PDFs with its command-line tool.",
+        note: "WordCraft’s Mac app exported a short document to PDF. The web edition saved the same document as .docx but did nothing when we tried to export it to PDF. GenOffice Docs PDFs came from its command-line tool.",
         sources: [
           "https://support.google.com/a/users/answer/9299931",
           "",

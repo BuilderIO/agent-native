@@ -229,6 +229,11 @@
     "note": "Modify the native macOS interface to change how terminal tabs and splits work.",
     "url": "https://github.com/ghostty-org/ghostty"
   },
+  "GIMP": {
+    "level": "source",
+    "note": "GIMP’s code is public, so you can change it and build your own copy. Plug-ins and scripts can add features without that.",
+    "url": "https://github.com/GNOME/gimp"
+  },
   "Gmail": {
     "level": "extensions",
     "note": "Use Apps Script to find matching conversations, create labels and apply them automatically.",
@@ -259,6 +264,11 @@
     "note": "Write custom spreadsheet functions in Apps Script and call them from cells like built-in formulas.",
     "url": "https://developers.google.com/apps-script/guides/sheets"
   },
+  "Google Slides": {
+    "level": "extensions",
+    "note": "Add-ons and Apps Script can add features. They need a Google Slides copy of your deck, not the PowerPoint file.",
+    "url": "https://support.google.com/docs/answer/6055139?hl=en"
+  },
   "Graphviz Online": {
     "level": "source",
     "note": "Edit the HTML and CSS to rearrange the DOT editor and diagram preview.",
@@ -288,6 +298,11 @@
     "level": "source",
     "note": "Modify the web gallery or change how the self-hosted server processes uploaded photos.",
     "url": "https://github.com/immich-app/immich"
+  },
+  "Inkscape": {
+    "level": "source",
+    "note": "Inkscape’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/inkscape/inkscape"
   },
   "InvokeAI": {
     "level": "source",

@@ -50,7 +50,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Check column defaults and indexes after moving a DBML file.** In a sample DBML file, the drawDB edition installed by Agent-Native dropped an empty-string default on a text column while keeping a nonempty one. In two drawDB exports an index also still referred to a renamed column’s old name. Table and column notes survive in drawDB’s DBML export; areas and sticky notes do not.",
+    body: "**Check column defaults and indexes after moving a DBML file.** The drawDB edition Get installs kept a default containing text in our sample but dropped an empty string used as a default. After a rename, two drawDB exports still used the old column name in an index. drawDB’s DBML export code includes table and column notes but leaves out areas and sticky notes.",
     evidence: {
       label: "How we check file compatibility",
       href: "/oss-benchmarks/methodology/#scoring",

@@ -4516,9 +4516,9 @@ const frFR = {
     referenceNote:
       "Application de référence (—) : c’est elle qui définit le format de fichier. Son score de 100 en Compatibilité compte dans Global, mais ce n’est pas un résultat de test et il n’entre pas dans le pourcentage testé.",
     recheckLightroom:
-      "Pour le moment, Performance ne compte pas dans Global pour Lightroom Classic, RawTherapee et darktable, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle la note de Lightroom a augmenté et celle de darktable a baissé.",
+      "Pour le moment, Performance ne compte pas dans Global pour Lightroom Classic, RawTherapee et darktable, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle le score de Lightroom a augmenté et celui de darktable a baissé.",
     recheckLightroomOnly:
-      "Pour le moment, Performance ne compte pas dans Global pour Lightroom Classic, RawTherapee et darktable, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle la note de Lightroom a augmenté.",
+      "Pour le moment, Performance ne compte pas dans Global pour Lightroom Classic, RawTherapee et darktable, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle le score de Lightroom a augmenté.",
     recheckAutoCAD:
       "Pour le moment, Performance ne compte pas dans Global pour AutoCAD et CADCraft, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle la note d’AutoCAD a augmenté et celle de CADCraft a baissé.",
     recheckDatabases:
