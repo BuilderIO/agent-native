@@ -1580,10 +1580,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "simple-sidebar": {
     intro:
       "Keep pinned chats in place while new messages arrive, with Pinned first and Recents in last-send order across projects. Rows stay spare: a provider logo, the title, and one status mark or short time.",
-    points: [
+        points: [
       "A spinner replaces the time while a chat runs, and a check replaces it when the chat finishes.",
       "Hover or focus a row for Pin or Unpin beside Settle.",
-      "Project folders are hidden, along with pull request, terminal, issue, draft and subagent badges.",
+      "Project folders stay hidden, along with pull request, terminal, issue, draft and subagent badges, so the sidebar shows only your chats.",
     ],
     howTo:
       "Hover or focus a sidebar row and use Pin or Unpin beside Settle. Open any row to continue that chat.",
@@ -1890,6 +1890,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders. Select a difference to reveal it in Finder.",
+  },
+  "inbox": {
+    intro:
+      "Inbox sits above Pinned and Recents and gathers questions, approvals and plan reviews waiting across projects. Each waiting chat appears once, and answering it in its own chat returns it to its usual place.",
+    points: [
+      "You open a row to answer or review the request in its original chat, and nothing is approved for you.",
+      "Settled chats stay out even if a request is still pending, each waiting chat appears once, and Inbox disappears when nothing is waiting.",
+      "Clear from Inbox hides only that request, and Show brings cleared requests back.",
+    ],
+    howTo:
+      "Open a row in Inbox and respond in that chat, or use Clear from Inbox to hide that one request and Show to bring it back.",
   },
 };
 
