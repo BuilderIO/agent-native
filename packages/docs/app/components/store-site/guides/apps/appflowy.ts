@@ -1,3 +1,4 @@
+import { appflowyCrew, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -32,6 +33,7 @@ export const appflowy: AppGuide = {
       caption:
         "Without an account, AppFlowy imports text, Markdown and CSV files.",
     },
+    clipSlide(appflowyCrew),
   ],
   originalLead: "/store-preview/guides/notion/official-notion.webp",
   verdict: {

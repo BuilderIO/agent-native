@@ -569,6 +569,36 @@ it("grades Illustrator, VectorCraft and SVG-Edit on one map", () => {
   expect(fieldwork?.trial?.method).not.toContain("SVG-Edit also kept working");
 });
 
+// oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.
+it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
+  const guide = alternatives.find((page) => page.slug === "lightroom");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(32.1733, 4);
+  expect(originalScores.performanceNote).toContain(
+    "We timed Lightroom Classic, the desktop app covered by the same Adobe plan.",
+  );
+  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
+  expect(speed("darktable")).toBeCloseTo(67.8991, 4);
+  expect(speed("lightcraft")).toBeNull();
+  assert(fieldwork?.trial);
+  const names = ["darktable", "Lightroom Classic", "RawTherapee"];
+  expect(
+    matchedTasks(names, fieldwork.trial).map(({ values }) => values),
+  ).toEqual([
+    [495, 5579, 196],
+    [1527, 2592, 16574],
+    [16073, 8314, 66213],
+  ]);
+  const review = reviews.find((item) => item.id === "lightcraft");
+  assert(review);
+  const report = reviewReport(review);
+  expect(report.score.performance).toBeNull();
+  expect(report.originalScores.performanceNote).toBe(
+    "This speed grade is for Lightroom Classic, which we timed beside darktable and RawTherapee. It counts toward Lightroom’s overall score. LightCraft wasn’t in that test.",
+  );
+});
+
 // oracle-change: SolidCraft and FreeCAD completed the December 25 test. SOLIDWORKS only runs on Windows and wasn’t in it.
 it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", () => {
   const guide = alternatives.find((page) => page.slug === "solidworks");

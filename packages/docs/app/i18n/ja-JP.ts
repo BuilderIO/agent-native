@@ -4406,6 +4406,10 @@ const jaJP = {
       "速度を計測したのは{{app}} {{timed}}です。このページのほとんどの確認に使ったバージョン{{checked}}は計測していません。",
     timedMacDocs:
       "Mac上で{{app}} {{timed}}の速度を計測しました。このページのその他の確認のほとんどはバージョン{{checked}}のドキュメントに基づいています。",
+    lightroomClassicTimed:
+      "速度を計測したのは、同じAdobeプランに含まれるデスクトップアプリのLightroom Classicです。新しい方のLightroomアプリは、サインイン中のアカウント自身のライブラリを開くため、計測していません。Lightroom Classicの速度のグレードは、Lightroomの総合スコアに反映されます。",
+    lightroomClassicGrade:
+      "darktableはC、Lightroom ClassicとRawTherapeeはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示にはLightroom Classicがほかの2つよりはるかに長くかかり、写真を明るくする処理と書き出しにはRawTherapeeがはるかに長くかかりました。",
   },
   grades: {
     app: "アプリ",

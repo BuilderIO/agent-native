@@ -1,3 +1,4 @@
+import { clipSlide, onlyofficeSchedule } from "../clips";
 import type { AppGuide } from "../types";
 import { wordPerformance } from "../word-performance";
 
@@ -42,6 +43,7 @@ export const onlyoffice: AppGuide = {
         text: "Photo by NASA, ESA, CSA and STScI.",
       },
     },
+    clipSlide(onlyofficeSchedule),
   ],
   originalLead: "/store-preview/guides/word/comments-microsoft-word.webp",
   headline: "What is ONLYOFFICE like if you know Word?",

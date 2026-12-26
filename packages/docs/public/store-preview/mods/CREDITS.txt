@@ -908,3 +908,9 @@ photocraft-smooth-brush.mp4
 photocraft-smooth-brush-result.webp
 photocraft-smooth-brush-result-800.webp
   Recorded in PhotoCraft (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. We trimmed static pauses, sped it up and added the pointer.
+
+syncthing-sync-help.mp4
+syncthing-sync-help-result.webp
+syncthing-sync-help-result-800.webp
+  Recorded in Syncthing 2.2.0 (MPL-2.0) with the Copy a sync report mod, using a made-up device and folder. We slowed the app’s animations while recording and added the pointer.
+  https://github.com/syncthing/syncthing

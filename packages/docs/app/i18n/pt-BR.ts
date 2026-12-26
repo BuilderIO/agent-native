@@ -4443,6 +4443,10 @@ const ptBR = {
       "Cronometramos {{app}} {{timed}}. Não cronometramos a versão {{checked}}, usada na maioria das verificações desta página.",
     timedMacDocs:
       "Cronometramos {{app}} {{timed}} em um Mac. A maioria das demais verificações desta página vem da documentação da versão {{checked}}.",
+    lightroomClassicTimed:
+      "Cronometramos o Lightroom Classic, o aplicativo para computador incluído no mesmo plano da Adobe. Não cronometramos o aplicativo Lightroom mais recente, porque ele abre a biblioteca da conta conectada. A nota de velocidade do Lightroom Classic conta para a pontuação geral do Lightroom.",
+    lightroomClassicGrade:
+      "O darktable recebeu um C, e o Lightroom Classic e o RawTherapee receberam um D. O darktable foi o mais rápido para clarear as fotos, e o Lightroom Classic, para exportá-las. O Lightroom Classic demorou muito mais que os outros para mostrar uma pasta nova, e o RawTherapee demorou muito mais para clarear e exportar as fotos.",
   },
   grades: {
     app: "App",

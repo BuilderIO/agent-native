@@ -1081,6 +1081,16 @@ const siteClips: Record<string, ModClip> = {
       alt: "Two made-up overdue tasks in Super Productivity. Selecting both and choosing Reschedule moves them to today with a confirmation bar and Undo button, then Undo restores them to the previous day.",
     },
   },
+  "syncthing-sync-help": {
+    src: "/store-preview/mods/syncthing-sync-help.mp4?v=30a1f82e2b",
+    width: 1280,
+    height: 800,
+    alone: {
+      poster:
+        "/store-preview/mods/syncthing-sync-help-result.webp?v=b9f0dc4c36",
+      alt: "Syncthing with a made-up Harbor Schedules folder. Copy a sync report in the Help menu opens a short report without folder names, paths or device IDs. Copy changes to Copied, then Close returns to the start.",
+    },
+  },
   "photocraft-smooth-brush": {
     src: "/store-preview/mods/photocraft-smooth-brush.mp4?v=0c3e56b7bf",
     width: 1280,

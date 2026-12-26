@@ -47,11 +47,11 @@ export const lightcraftNightfall: StudyClip = {
 };
 
 export const effectcraftIntro: StudyClip = {
-  src: "/store-preview/apps/effectcraft-clip.mp4?v=6ace62dbad",
-  poster: "/store-preview/apps/effectcraft-clip.webp?v=66371f8029",
+  src: "/store-preview/apps/effectcraft-clip.mp4?v=a502d90cad",
+  poster: "/store-preview/apps/effectcraft-clip.webp?v=47755f5771",
   width: 1280,
-  height: 778,
-  alt: "EffectCraft editor: dragging the playhead unbuilds the glowing rings and title to a half-built start, then builds them back to the finished title.",
+  height: 800,
+  alt: "EffectCraft with its own intro title. Dragging the playhead back shows the letters and rings still coming in, then dragging it forward brings back the finished title.",
 };
 
 export const hyperframesFilm: StudyClip = {
@@ -551,4 +551,41 @@ export const cadcraftMenu: StudyClip = {
   height: 800,
   alt: "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The pointer opens the File menu, moves down to Save, then clicks File again to close the menu without saving.",
   caption: "The drawing is made up.",
+};
+
+export const freecadBracket: StudyClip = {
+  src: "/store-preview/apps/freecad-clip.mp4?v=d8457ca171",
+  poster: "/store-preview/apps/freecad-clip.webp?v=7dc560cb6d",
+  width: 1280,
+  height: 800,
+  alt: "A gray bracket with two holes in FreeCAD. The view turns from an angle to straight above, then back.",
+  caption: "The bracket is made up.",
+};
+
+export const onlyofficeSchedule: StudyClip = {
+  src: "/store-preview/apps/onlyoffice-clip.mp4?v=afaf9c5d5d",
+  poster: "/store-preview/apps/onlyoffice-clip.webp?v=bb732928f2",
+  width: 1280,
+  height: 800,
+  alt: "A made-up ferry schedule in ONLYOFFICE’s spreadsheet editor. Changing the bikes left from 6 to 10 updates the total from 23 to 27, then undo restores both.",
+  caption:
+    "The same download has a spreadsheet editor. The schedule is made up.",
+};
+
+export const codeeditFerry: StudyClip = {
+  src: "/store-preview/apps/codeedit-clip.mp4?v=b6f6dca02d",
+  poster: "/store-preview/apps/codeedit-clip.webp?v=b2b36c9549",
+  width: 1280,
+  height: 800,
+  alt: "A made-up ferry schedule file in CodeEdit. The comment “Harbor crossing check” is typed at the end, then undone.",
+  caption: "The ferry schedule is made up.",
+};
+
+export const appflowyCrew: StudyClip = {
+  src: "/store-preview/apps/appflowy-clip.mp4?v=a449a82126",
+  poster: "/store-preview/apps/appflowy-clip.webp?v=e4767b5c8b",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked.",
+  caption: "The checklist is made up.",
 };

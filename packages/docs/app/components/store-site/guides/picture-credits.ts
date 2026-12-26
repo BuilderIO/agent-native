@@ -913,13 +913,6 @@ credits.set("/store-preview/apps/pdfcraft-clip.webp", {
     },
   ],
 });
-credits.set("/store-preview/apps/effectcraft-clip.mp4", {
-  prefix: "Sample project: EffectCraft Intro, included with ",
-  maker: "EffectCraft",
-  href: "https://github.com/storytold/effectcraft",
-  suffix:
-    ". Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.",
-});
 credits.set("/store-preview/mods/super-productivity-focus3.mp4", {
   prefix: "",
   maker: "Sample tasks made up by us.",
@@ -2868,6 +2861,78 @@ for (const file of [
     href: "https://github.com/storytold/cadcraft",
     suffix:
       " (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/freecad-clip.mp4",
+  "/store-preview/apps/freecad-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "FreeCAD 26.3.0",
+    href: "https://github.com/FreeCAD/FreeCAD",
+    suffix:
+      " (LGPL-2.0-or-later) on a Mac, with a made-up bracket. Shown at real speed.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/onlyoffice-clip.mp4",
+  "/store-preview/apps/onlyoffice-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "ONLYOFFICE Desktop Editors 10.0.0",
+    href: "https://github.com/ONLYOFFICE/DesktopEditors",
+    suffix:
+      " (AGPL-3.0 with added notice terms) on a Mac, with a made-up ferry schedule. Shown at real speed.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/codeedit-clip.mp4",
+  "/store-preview/apps/codeedit-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "CodeEdit 0.3.6",
+    href: "https://github.com/CodeEditApp/CodeEdit",
+    suffix:
+      " (MIT) on a Mac, with a made-up ferry schedule. We trimmed static pauses and sped it up.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/appflowy-clip.mp4",
+  "/store-preview/apps/appflowy-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "AppFlowy 0.15.3",
+    href: "https://github.com/AppFlowy-IO/AppFlowy",
+    suffix:
+      " (AGPL-3.0) on a Mac without an account, with a made-up checklist. Shown at real speed.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/effectcraft-clip.mp4",
+  "/store-preview/apps/effectcraft-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "EffectCraft 0.26.0",
+    href: "https://github.com/storytold/effectcraft",
+    suffix:
+      " (MIT or Apache-2.0, web edition), showing its own EffectCraft Intro sample. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors. We added the pointer.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/syncthing-sync-help.mp4",
+  "/store-preview/mods/syncthing-sync-help-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Syncthing 2.2.0",
+    href: "https://github.com/syncthing/syncthing",
+    suffix:
+      " (MPL-2.0) with the Copy a sync report mod, using a made-up device and folder. We slowed the app’s animations while recording and added the pointer.",
   });
 }
 for (const file of [

@@ -139,6 +139,7 @@ type Page = ReturnType<typeof comparisonPage> & {
     | null
     | undefined;
   timedVersions?: Trial["timedVersions"];
+  speedNotes?: readonly string[];
 };
 const panel =
   "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
@@ -1499,6 +1500,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
               if (page.locale === "en-US") return [];
               return [t("speed.timedMacDocs", version)];
             }),
+            ...(page.speedNotes ?? []).map((key) => t(key)),
           ].filter((note) => typeof note === "string")}
         />
       )}

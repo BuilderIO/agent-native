@@ -9,9 +9,6 @@ Clips on app pages, recorded by us on Dec 23, 2026. Each poster is the clip's fi
   /store-preview/apps/designcraft-clip.png
   Photo: Point Montara Lighthouse, Montara, California. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
   https://www.loc.gov/item/2011630359/
-  /store-preview/apps/effectcraft-clip.mp4, effectcraft-clip.webp
-  Sample project: EffectCraft Intro, included with EffectCraft. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors, MIT License.
-  https://github.com/storytold/effectcraft
   /store-preview/apps/filmcraft-clip.mp4, filmcraft-clip.png
   FilmCraft's built-in demo project, by the FilmCraft contributors, MIT or Apache-2.0.
   https://github.com/storytold/filmcraft
@@ -2847,3 +2844,38 @@ cadcraft-clip.webp
 cadcraft-clip-640.webp
 cadcraft-clip-960.webp
   Recorded in CADCraft 0.21.0 (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.
+
+freecad-clip.mp4
+freecad-clip.webp
+freecad-clip-640.webp
+freecad-clip-960.webp
+  Recorded in FreeCAD 26.3.0 (LGPL-2.0-or-later) on a Mac, with a made-up bracket. Shown at real speed.
+  https://github.com/FreeCAD/FreeCAD
+
+onlyoffice-clip.mp4
+onlyoffice-clip.webp
+onlyoffice-clip-640.webp
+onlyoffice-clip-960.webp
+  Recorded in ONLYOFFICE Desktop Editors 10.0.0 (AGPL-3.0 with added notice terms) on a Mac, with a made-up ferry schedule. Shown at real speed.
+  https://github.com/ONLYOFFICE/DesktopEditors
+
+codeedit-clip.mp4
+codeedit-clip.webp
+codeedit-clip-640.webp
+codeedit-clip-960.webp
+  Recorded in CodeEdit 0.3.6 (MIT) on a Mac, with a made-up ferry schedule. We trimmed static pauses and sped it up.
+  https://github.com/CodeEditApp/CodeEdit
+
+appflowy-clip.mp4
+appflowy-clip.webp
+appflowy-clip-640.webp
+appflowy-clip-960.webp
+  Recorded in AppFlowy 0.15.3 (AGPL-3.0) on a Mac without an account, with a made-up checklist. Shown at real speed.
+  https://github.com/AppFlowy-IO/AppFlowy
+
+effectcraft-clip.mp4
+effectcraft-clip.webp
+effectcraft-clip-640.webp
+effectcraft-clip-960.webp
+  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0, web edition), showing its own EffectCraft Intro sample. Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors. We added the pointer.
+  https://github.com/storytold/effectcraft

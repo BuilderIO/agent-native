@@ -1,3 +1,4 @@
+import { clipSlide, freecadBracket } from "../clips";
 import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 
@@ -57,6 +58,7 @@ export const freecad: AppGuide = {
         license: "https://creativecommons.org/publicdomain/zero/1.0/",
       },
     },
+    clipSlide(freecadBracket),
   ],
   originalLead:
     "/store-preview/guides/solidworks/control-panel-solidworks.webp",
