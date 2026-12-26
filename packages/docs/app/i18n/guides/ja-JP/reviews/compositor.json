@@ -1,52 +1,88 @@
 {
   "units": {
     "rev:compositor:title": {
-      "h": "480afb1cb765",
-      "t": "Compositor レビュー：Photoshopと比較する無料のMac用写真編集アプリ"
-    },
-    "rev:compositor:desc": {
-      "h": "4d008dba801d",
-      "t": "新しいMacを使っていて、シンプルな写真編集アプリを探している方や、完成した画像を主に共有する方にはCompositorが向いています。レイヤー付きPSDをやり取りするなら、Photoshopを使い続けましょう。"
+      "h": "4e7e038a1c4c",
+      "t": "Compositor レビュー 2027：Photoshop の代わりになる？"
     },
     "rev:compositor:edition": {
       "h": "9aadc6b94d87",
       "t": "テスト実施：2026年12月 · Compositor 2.1.1、一部の確認には1.9.5を使用 · Appleシリコン、macOS 26以降"
     },
-    "rev:compositor:v.intro": {
-      "h": "adceadd1b2f1",
-      "t": "Compositorは、Photoshopの操作感は好きでも、画面がごちゃごちゃしているのは苦手という方に向いた無料の写真編集アプリです。最近のMacで自分で作るポスターやポッドキャストのカバーなど、さまざまな画像制作に適しています。**プロジェクトをCompositor内で完結させれば、快適に作業できます。** レイヤー付きファイルをPhotoshopに戻すと、編集できなくなる部分があります。"
-    },
-    "rev:compositor:v.good[0]": {
-      "h": "46418984ce1e",
-      "t": "**デザインを簡単に作り直せます。** Compositorのプロジェクトを閉じて開き直しても、見出しとレイヤーは編集できます。シリーズもののポスターを1つのプロジェクトにまとめ、それぞれの画像を新たに書き出せます。"
-    },
-    "rev:compositor:v.good[1]": {
-      "h": "29c0d3ceff96",
-      "t": "**必要な操作はすぐ手の届くところにあります。** 見出しを選ぶと、サイズや配置がキャンバス上部のバーに表示されます。Photoshopよりパネルがずっと少ないので、ウィンドウの大部分を写真に使えます。"
-    },
-    "rev:compositor:v.good[2]": {
-      "h": "f5909327d0c7",
-      "t": "**PhotoCraftより背景がきれいに残りました。** Remove Backgroundを使うとフクロウの背景はほぼ取り除けましたが、PhotoCraftのMacアプリでは背景の大部分が残りました。細くふわふわした羽をよりきれいに残せるのは、今もPhotoshopです。"
-    },
-    "rev:compositor:v.bad[0]": {
-      "h": "033a6632e04f",
-      "t": "**読み込むと色や文字が変わることがあります。** Photoshopのファイル1つでは緑の影が黄土色に変わりました。別のファイルでは、街の名前の最後の文字が画面上でも書き出した画像でも切れていました。"
-    },
-    "rev:compositor:v.bad[1]": {
-      "h": "12276e4c3b62",
-      "t": "**PSDを戻すと、編集する部分が失われます。** Photoshopに戻したポスターの文字はピクセル画像になっていたため、誤字を直すには文字を入力し直す必要があります。スマートオブジェクトは通常の画像として読み込まれるので、モックアップに繰り返し配置したロゴは手作業で差し替えることになります。"
-    },
-    "rev:compositor:v.bad[2]": {
-      "h": "7073faa2d53c",
-      "t": "**お使いのMacでは動かない場合があります。** CompositorにはAppleシリコンとmacOS 26以降が必要で、Windows版とLinux版は公式にはありません。条件に合わない場合は、無料でWeb版もあるPhotoCraftを検討できます。"
+    "rev:compositor:intro": {
+      "h": "5b02c3e6fe2c",
+      "t": "Photoshop を使ったことがあれば、左側にツール、右側にレイヤーがあるのを見てすぐにわかるでしょう。Compositor は画像を表示するスペースを広く取っています。"
     },
     "rev:compositor:choice": {
-      "h": "53a8384295ae",
-      "t": "Mac向けの無料オープンソースPhotoshop代替アプリ"
+      "h": "8b24839d118a",
+      "t": "無料で使えるオープンソースの Photoshop 代替アプリ"
     },
     "rev:compositor:reason": {
-      "h": "bcc662e7dd48",
-      "t": "Compositorは、よりMacらしい操作を取り入れています。キャンバス周りの操作を覚えやすく、独自のプロジェクトでは文字や画像を簡単に修正できます。AppleシリコンとmacOS 26以降が必要です。"
+      "h": "0114cd63a590",
+      "t": "Compositor はキャンバスをすっきり保ち、テキストも独自のプロジェクト内で編集できます。Apple シリコンと macOS 26 以降が必要です。"
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "Photoshopと比べて、Compositorの使い心地はどうですか？"
+    },
+    "rev:compositor:body": {
+      "h": "f78ff73282b4",
+      "t": "**Photoshop のツールバーとレイヤーパネルは、ここでもすぐに見つかります。** 見出しを選ぶと、サイズと配置がキャンバスの上に表示されます。"
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "ポスター上の画像を動かす操作はPhotoshopとよく似ていて、パネル内のレイヤーも見分けやすいです。PSDファイルを開くときは、Open ProjectではなくImportを使います。"
+    },
+    "rev:compositor:snag": {
+      "h": "d3905bd668a3",
+      "t": "Smart Object が通常の画像レイヤーに変換されると、Compositor は警告を表示します。そのため、複数のモックアップにあるロゴを差し替えるには、手作業が必要になります。試した小さなサンプル 2 点では、PhotoCraft は Smart Object を保持しました。"
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "保存したCompositorプロジェクトの単語を変更する"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "6b2676564169",
+      "t": "Compositor には文字、レイヤー、マスク、色調整の機能があります。**元のプロジェクトを残しておきましょう。** Photoshop 形式のコピーでは文字がピクセルに変換され、Curves などの調整レイヤーも失われます。"
+    },
+    "rev:compositor:takeaway": {
+      "h": "8a48fb5243e0",
+      "t": "**Mac で自分のグラフィックを作るなら Compositor を選びましょう。** ポッドキャストの各エピソードのカバーやツアーポスターに同じプロジェクトを使い、新しい画像を書き出せます。\n\n**クライアントの PSD を返す前に、必ず確認しましょう。** テキストはピクセルに変換され、色や文字が変わることがあります。"
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "新しいMacを使っていて、シンプルな写真編集アプリを探している方や、完成した画像を主に共有する方にはCompositorが向いています。レイヤー付きPSDをやり取りするなら、Photoshopを使い続けましょう。"
+    },
+    "rev:compositor:v.intro": {
+      "h": "edb7f99ddeb2",
+      "t": "**最近の Mac でポスターやカバーを作り、あとから編集を続けるなら Compositor が向いています。** Photoshop ユーザーにレイヤーを渡す必要がある場合、一部は編集できなくなります。"
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "62e667f35c5d",
+      "t": "**1 つのプロジェクトを使い回して、シリーズもののポスターを作れます。** 開き直しても見出しやレイヤーを編集できるので、日付を変えて新しい画像を書き出せます。"
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "9bbd03d147cf",
+      "t": "**ウィンドウの大部分を写真に使えます。** 見出しを選ぶと、サイズと配置がキャンバスのすぐ上に表示されます。"
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "6ee78a735e58",
+      "t": "**背景は PhotoCraft より広い範囲が削除されました。** Photoshop ではフクロウの細くふわっとした羽毛が、より多く残りました。"
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "6f7e5d17ddc3",
+      "t": "**読み込み後に色と文字を確認しましょう。** 画面上でも書き出した画像でも、緑の影が黄色に変わり、街の名前の最後の文字が欠けるのを確認しました。"
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "7bfa3e358531",
+      "t": "**修正に備えてプロジェクトを残しておきましょう。** ポスターを PSD として返すと文字がピクセルに変換され、Smart Object 内の繰り返し使われたロゴは手作業で差し替える必要があります。"
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "d5f911130579",
+      "t": "**Apple シリコンと macOS 26 以降が必要です。** Windows 版と Linux 版は公式にはありませんが、ブラウザーで PhotoCraft を無料で使えます。"
     },
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",
@@ -64,37 +100,9 @@
       "h": "ec5903d2b3a0",
       "t": "Compositorで太陽をリヴィエラの海岸線の背後、左側に移動した画面"
     },
-    "rev:compositor:headline": {
-      "h": "da1344f7ba93",
-      "t": "Photoshopと比べて、Compositorの使い心地はどうですか？"
-    },
-    "rev:compositor:body": {
-      "h": "24c3d746749a",
-      "t": "**Photoshopより覚えることが少なくて済みます。** 左側におなじみのツールバー、右側にレイヤー一覧があり、その間のパネルはずっと少ないので、写真を広く表示できます。キャンバス上部のオプションはツールに合わせて変わるため、見出しを選ぶと文字サイズや配置をすぐ調整できます。"
-    },
-    "rev:compositor:result": {
-      "h": "f59f851be541",
-      "t": "ポスター上の画像を動かす操作はPhotoshopとよく似ていて、パネル内のレイヤーも見分けやすいです。PSDファイルを開くときは、Open ProjectではなくImportを使います。"
-    },
-    "rev:compositor:snag": {
-      "h": "526643612ee4",
-      "t": "スマートオブジェクトは通常の画像レイヤーに変換されますが、Compositorが事前に知らせてくれます。画像を移動することはできますが、複数のモックアップに配置したロゴを差し替えるには手作業が必要です。試した小さなサンプルファイル2つでは、PhotoCraftはスマートオブジェクトを保持しました。"
-    },
-    "rev:compositor:proof": {
-      "h": "2c87233075bb",
-      "t": "保存したCompositorプロジェクトの単語を変更する"
-    },
-    "rev:compositor:comparison": {
-      "h": "5697d03daef4",
-      "t": "機能"
-    },
-    "rev:compositor:tradeoff": {
-      "h": "851712b69c2a",
-      "t": "Compositorでは文字、レイヤー、マスク、色調整を扱えます。**デザインを共有するときはファイル形式が重要です。** Photoshop用に書き出すと文字はピクセル画像になり、Curvesを含む調整レイヤーも含まれません。"
-    },
-    "rev:compositor:takeaway": {
-      "h": "0b7e8bce003a",
-      "t": "**自分で画像をデザインするMacユーザーにはCompositorが向いています。** ポッドキャストのカバーやツアーポスターなら、編集できるプロジェクトを1つ保存し、リリースごとに新しい画像を書き出せます。クライアントのPSDを返す前に、必ず確認してください。文字はピクセル画像になり、色や文字の見え方が変わることがあります。"
+    "rev:compositor:perf": {
+      "h": "82bfc4e4e2fe",
+      "t": "**Macでは、3つの作業すべてでCompositorのほうが高速でした**。特に差が大きかったのは、フルサイズのPNGを書き出すときです（PhotoCraftが約3.3秒に対し、約1.6秒）。604 MBのPSDを開く時間の差は小さく（約3.1秒に対し、約2.6秒）、レイヤー付きPSDの保存ではさらに差が縮まりました（約4.2秒に対し、約3.9秒）。\n\nPhotoCraftのスコアは74.66で、B（75）にわずかに届きませんでした。評価の文字の差を気にしすぎないでください。Compositorでは、タイマーが画像を表示済みと判定したとき、開くダイアログの残像がまだうっすら消えかけていました。そのため、開く時間は最大で約53 ms短く計測された可能性があり、その場合、PhotoCraftの評価はBになり得ます。どちらのエディターでも、PNG、PSDのプレビュー、3つのラスターレイヤーすべてでピクセルは完全に保持されました。今回はシンプルな画像レイヤーを使ったため、テキスト、マスク、エフェクトを編集可能な状態で保持できるかは、このテストではわかりません。Photoshopの計測はまだ行っていません。リハーサルではウィンドウが前面にあることを確認できず、計測ラウンドを開始できませんでした。"
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
@@ -129,8 +137,8 @@
       "t": "Photoshopとのファイル共有"
     },
     "rev:compositor:compat.body": {
-      "h": "e153bcf28236",
-      "t": "**PSDの警告をすべて確認し、色と文字に注意してください。** ほとんどのサンプルファイルを読み込む前に、Compositorは読み込まれない要素を表示しました。ただし、描画モードとクリッピングを組み合わせたファイル1つは、警告なしで見た目が変わりました。クライアントが完成デザインだけを必要としている場合は、PNGを送りましょう。"
+      "h": "f4cf095d9264",
+      "t": "**警告が表示されなくても、色と文字を確認しましょう。** Compositor は読み込み時の問題のほとんどを表示しましたが、クリッピングと描画モードを組み合わせたファイルでは、警告なしに見た目が変わりました。\n\n完成デザインだけをクライアントに渡す場合は、PNG を送りましょう。"
     },
     "rev:compositor:compat.evidence": {
       "h": "c7db2f782044",
@@ -193,22 +201,26 @@
       "t": "背景の切り抜きはどのくらいきれいですか？"
     },
     "rev:compositor:story:cutouts.b[0].t[0]": {
-      "h": "da2c9be31ab9",
-      "t": "**小さな画像なら十分ですが、印刷する前に縁を確認してください。** Remove Backgroundを使うと、フクロウの背景はほぼ取り除けます。片方の耳の羽の間に背景が少し残り、顔の周りには細く少しギザギザした縁が残ります。Advancedでは輪郭がより柔らかくなりますが、背景の残りは同じです。Photoshopは細くふわふわした羽をより多く残せるため、髪や毛皮の切り抜きには今も適しています。同じ写真ではPhotoCraftのMacアプリの結果が悪く、背景の大部分が残りました。"
+      "h": "b2b92bb959e6",
+      "t": "**切り抜きを印刷する前に、縁を確認しましょう。** Compositor は背景のほとんどを削除しましたが、フクロウの耳の羽毛の間に背景が残り、顔の周りの縁もギザギザになりました。"
     },
-    "rev:compositor:story:cutouts.b[1].img[0].alt": {
+    "rev:compositor:story:cutouts.b[1].t[0]": {
+      "h": "2f1edff9af18",
+      "t": "Advanced では縁が滑らかになりましたが、背景の残りは消えませんでした。同じ写真で PhotoCraft を使うと、背景がより多く残りました。細い羽毛をより多く保持できる Photoshop は、髪や毛皮の切り抜きに適しています。"
+    },
+    "rev:compositor:story:cutouts.b[2].img[0].alt": {
       "h": "16c3c03b2ac5",
-      "t": "Photoshopでフクロウをきれいに切り抜き、Propertiesパネルにレイヤーマスクを表示した画面"
+      "t": "Photoshop でフクロウをきれいに切り抜いた画像。Properties パネルにレイヤーマスクが表示されています"
     },
-    "rev:compositor:story:cutouts.b[1].img[0].detail": {
+    "rev:compositor:story:cutouts.b[2].img[0].detail": {
       "h": "26613805c34c",
       "t": "ワンクリック"
     },
-    "rev:compositor:story:cutouts.b[1].img[1].alt": {
+    "rev:compositor:story:cutouts.b[2].img[1].alt": {
       "h": "ba36f201fc67",
-      "t": "Compositorで同じフクロウを切り抜いた画像。左耳の羽の間に背景が残っています"
+      "t": "Compositor で同じフクロウを切り抜いた画像。左耳の羽毛の間に背景が残っています"
     },
-    "rev:compositor:story:cutouts.b[1].img[1].detail": {
+    "rev:compositor:story:cutouts.b[2].img[1].detail": {
       "h": "0513b90ea655",
       "t": "Remove Background、Basic"
     },
@@ -224,65 +236,149 @@
       "h": "9228def1f653",
       "t": "CC BY 2.0"
     },
-    "rev:compositor:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "写真からオブジェクトを削除できますか？"
-    },
-    "rev:compositor:story:removing-objects.b[0].t[0]": {
-      "h": "78b556433e2a",
-      "t": "**小さな不要物なら削除できますが、大きな物を消すと修復が必要です。** やわらかな星雲を背景にした明るい星2つは、きれいに消えました。砂漠の写真からバスを消すと地面は自然に見えますが、丘の輪郭が急に切れ、空には薄くぼやけた跡が残ります。Photoshopの塗りつぶしのほうが完成に近い仕上がりです。この作業をよくするなら、違いが出ます。"
-    },
-    "rev:compositor:story:removing-objects.b[1].img[0].alt": {
-      "h": "04a1b65e6e11",
-      "t": "Compositorで投げ縄ツールを使い、砂漠の放置バスを囲んだ画面"
-    },
-    "rev:compositor:story:removing-objects.b[1].img[1].alt": {
-      "h": "f99ab609f39c",
-      "t": "Photoshopでバスを砂漠の地面に置き換えた画像"
-    },
-    "rev:compositor:story:removing-objects.b[1].img[2].alt": {
-      "h": "a534ea626cee",
-      "t": "Compositorでは、バスが砂漠の地面に置き換わっています。丘は不自然に切れており、空には白っぽくぼやけた跡が残っています"
-    },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
       "h": "b94aaf88ff32",
       "t": "ChatGPT や Claude に接続する必要はありますか？"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "dd6570df25fc",
-      "t": "**接続は不要なので、必要になるまでそのままにしておきましょう。** Compositor のドキュメントによると、ChatGPT や Claude を使って開いているプロジェクトを編集できますが、こちらでは試していません。AI アプリへのアクセス権が一部必要です。標準の Mac アプリには、"
+      "h": "bd3a795dd68a",
+      "t": "**アシスタントに開いているプロジェクトを編集させる場合のみ、接続が必要です。** ChatGPT や Claude に接続せずにレイヤーを確認、編集できるか、Compositor の MCP サーバーのコードを調べました。"
     },
-    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[1]": {
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
+      "h": "ff64d8023341",
+      "t": "標準の Mac アプリには、"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[1]": {
       "h": "6fe845a71c53",
       "t": "ChatGPT の設定フォルダを変更し、Claude の設定の一部を読み取る権限があります"
     },
-    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[2]": {
-      "h": "d3fdb5bfee4f",
-      "t": "。これは、"
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[2]": {
+      "h": "0cad59edd2ab",
+      "t": "。この権限は、"
     },
-    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[3]": {
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[3]": {
       "h": "beca264a1f45",
-      "t": "設定の「Connect」ボタン"
+      "t": "Settings の Connect ボタン"
     },
-    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[4]": {
-      "h": "c87380a452e1",
-      "t": "を使うためです。設定を非公開にしておきたい場合は、どちらにも接続せずに、このレビューで紹介するほかの機能をすべて使えます。"
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "で使われます。"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
+      "h": "230a09b8fed7",
+      "t": "どちらにも接続せずに、このレビューで紹介するほかの操作はすべて行えます。"
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "写真からオブジェクトを削除できますか？"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "bd5d211fecda",
+      "t": "**小さな不要物なら簡単に消せます。** ぼんやりした星雲にある明るい星 2 つは、きれいに消えました。"
+    },
+    "rev:compositor:story:removing-objects.b[1].t[0]": {
+      "h": "7012530331dc",
+      "t": "バスを消すと地面は自然に仕上がりましたが、丘が急に途切れ、空には白っぽい汚れが残りました。この作業をよくするなら、Photoshop の塗りつぶしのほうが修正の手間を減らせます。"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Compositor で Lasso を使って輪郭を囲んだ、砂漠に放置されたバス"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshop でバスを消し、砂漠の地面で置き換えた画像"
+    },
+    "rev:compositor:story:removing-objects.b[2].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositor でバスを消し、砂漠の地面で置き換えた画像。丘が鋭く途切れ、空に白っぽい汚れが残っています"
+    },
+    "rev:compositor:qa[0][0]": {
+      "h": "78393e6132a2",
+      "t": "更新しながら使うデザインには、どの形式がいいですか？"
+    },
+    "rev:compositor:qa[0][1]": {
+      "h": "cbf507f38e33",
+      "t": "**Compositorのプロジェクトを保存してください。** PSDに書き出すと見出しが画像になることがあり、Photoshopで作業するデザイナーは組版をやり直す必要があるかもしれません。"
+    },
+    "rev:compositor:qa[0][2]": {
+      "h": "d5da11772fce",
+      "t": "文字を比べる"
+    },
+    "rev:compositor:qa[1][0]": {
+      "h": "220b89ba2dc6",
+      "t": "PSDを読み込んだら色が変わったのはなぜですか？"
+    },
+    "rev:compositor:qa[1][1]": {
+      "h": "97d3bdf0797d",
+      "t": "**別のエディターでは、調整レイヤーの動作が異なることがあります。** Hubbleの画像ではすべてのレイヤーが保持されましたが、開いた途端に色が変わりました。Photoshopから書き出した見本とデザインを比べてください。"
+    },
+    "rev:compositor:qa[1][2]": {
+      "h": "9c93f552decf",
+      "t": "色を比べる"
+    },
+    "rev:compositor:qa[2][0]": {
+      "h": "50e2260fe6b1",
+      "t": "MacでCompositorからPhotoshopのファイルを開けますか？"
+    },
+    "rev:compositor:qa[2][1]": {
+      "h": "d5875a5dcf6b",
+      "t": "**PSDには「読み込み」を使ってください。** Compositorでは元の旅行ポスターの5つのレイヤーすべてを読み込めましたが、より複雑なデザインでは調整レイヤーや編集可能なスマートオブジェクトが失われました。"
+    },
+    "rev:compositor:qa[2][2]": {
+      "h": "842b1fbc9649",
+      "t": "読み込んだポスターを見る"
+    },
+    "rev:compositor:qa[3][0]": {
+      "h": "7a9ddb92784c",
+      "t": "Compositorを使うには新しいMacが必要ですか？"
+    },
+    "rev:compositor:qa[3][1]": {
+      "h": "bb6c24924b7d",
+      "t": "**Apple シリコンとmacOS 26以降が必要です。** 古いバージョンのPhotoshopが動作するMacでも、Intel搭載モデルでは使えません。"
+    },
+    "rev:compositor:qa[3][2]": {
+      "h": "0dafc069d962",
+      "t": "アプリの要件を確認する"
+    },
+    "rev:compositor:rep:fb[0].love": {
+      "h": "e4076cf15fc9",
+      "t": "プロの作業に使えるツール。複数の人が Photoshop を GIMP より高く評価しています。ある人は「壁にレンガを一段追加するような日常的な作業」に**生成塗りつぶし**が便利だと言っています。"
+    },
+    "rev:compositor:rep:fb[0].miss": {
+      "h": "7bdcaeb02fb3",
+      "t": "**シンプルなインターフェース**と手頃な料金。ある人は「メニューの中にメニューがあり、その中にダイアログボックスがある」と説明しています。別の人は「Photoshop、Illustrator、Acrobat に月 $90 を払い続けるのに本当にうんざりしている」と言っています。"
+    },
+    "rev:compositor:rep:fb[0].q[0].text": {
+      "h": "291278d3ba50",
+      "t": "私の経験では、Photoshop の AI 機能は他より優れていて、さまざまなレタッチ作業でいつも役立っています。"
+    },
+    "rev:compositor:rep:fb[0].q[0].source": {
+      "h": "eaaca2e33368",
+      "t": "Hacker News、2025 年 4 月 11 日"
+    },
+    "rev:compositor:rep:fb[0].q[1].text": {
+      "h": "39d01edee049",
+      "t": "生成 AI 機能を試すために Photoshop を久しぶりに使ってみましたが、動作が遅く不安定で、何度もクラッシュしました。"
+    },
+    "rev:compositor:rep:fb[0].q[1].source": {
+      "h": "b7e4ca5a40d2",
+      "t": "Hacker News、2024 年 7 月 8 日"
     },
     "rev:compositor:st:color-adjustments.heading": {
-      "h": "a45b7d1e2535",
-      "t": "色の調整"
+      "h": "a45eb3791b87",
+      "t": "Photoshop の色は移行後も保たれる？"
     },
     "rev:compositor:st:color-adjustments.body": {
-      "h": "7cfdd4a6dd67",
-      "t": "**色の作業は、最初に使ったアプリで仕上げましょう。** Compositor 1.9.5 では、Photoshop の星雲写真のレイヤー 12 枚はすべて保持されましたが、明るい雲の周りにあった緑の影が黄土色に変わりました。書き出した画像には青がまったくありませんでした。Compositor は、読み込み前に色の調整結果が異なる場合があると警告します。レイアウト作業では、色を整えてから統合した画像を読み込みましょう。"
+      "h": "5a69e83ae9b2",
+      "t": "**色の調整は、作業を始めたアプリで仕上げましょう。** 星雲の写真に使った 12 枚のレイヤーはすべて読み込まれましたが、緑の影は黄土色に変わり、書き出した画像から青が消えていました。\n\nCompositor は、調整によって見た目が変わることがあると警告しました。レイアウト作業では、色が決まったあとに統合した画像を読み込みましょう。"
     },
     "rev:compositor:st:template-test.heading": {
       "h": "a8665f6b4955",
       "t": "文字は正しく表示されますか？"
     },
     "rev:compositor:st:template-test.result": {
-      "h": "0b0999f9fe8f",
-      "t": "**公開する前に、各行の最後の文字を確認しましょう。** Compositor 1.9.5 では NICE が NIC に、置き換えた LYON が LYO と表示されました。フォントをインストールしていても、キャンバス上でも書き出した画像でも最後の文字が欠けていました。Photoshop と PhotoCraft では、どちらの単語もすべて表示されました。文字の多いポスターには、まず PhotoCraft を試してみましょう。"
+      "h": "68f727507c79",
+      "t": "**公開前に、各行の最後の文字を確認しましょう。** フォントをインストールしていても、Compositor では画面上でも書き出し画像でも NICE が NIC に、LYON が LYO と表示されました。\n\nPhotoshop と PhotoCraft では、どちらの単語もすべて表示されました。文字の多いポスターでは、まず PhotoCraft を試してみましょう。"
     },
     "rev:compositor:st:template-test.advice": {
       "h": "111b73c8d6d5",
@@ -319,6 +415,26 @@
     "orig:photoshop:ch[1].fit": {
       "h": "71358098e51e",
       "t": "描画やデジタルペイントをするなら"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "82bfc4e4e2fe",
+      "t": "**Macでは、3つの作業すべてでCompositorのほうが高速でした**。特に差が大きかったのは、フルサイズのPNGを書き出すときです（PhotoCraftが約3.3秒に対し、約1.6秒）。604 MBのPSDを開く時間の差は小さく（約3.1秒に対し、約2.6秒）、レイヤー付きPSDの保存ではさらに差が縮まりました（約4.2秒に対し、約3.9秒）。\n\nPhotoCraftのスコアは74.66で、B（75）にわずかに届きませんでした。評価の文字の差を気にしすぎないでください。Compositorでは、タイマーが画像を表示済みと判定したとき、開くダイアログの残像がまだうっすら消えかけていました。そのため、開く時間は最大で約53 ms短く計測された可能性があり、その場合、PhotoCraftの評価はBになり得ます。どちらのエディターでも、PNG、PSDのプレビュー、3つのラスターレイヤーすべてでピクセルは完全に保持されました。今回はシンプルな画像レイヤーを使ったため、テキスト、マスク、エフェクトを編集可能な状態で保持できるかは、このテストではわかりません。Photoshopの計測はまだ行っていません。リハーサルではウィンドウが前面にあることを確認できず、計測ラウンドを開始できませんでした。"
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "548f7bbb1897",
+      "t": "604 MBの3レイヤーPSDで3つの作業を各3回行った際の中央値 · December 26, 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "2ce38c780ded",
+      "t": "December 26, 2026に、MacアプリのCompositor 1.9.5 (build 91)と、Google Chrome 159.0.8154.113で動作するウェブ版のPhotoCraft 0.24.6を、同じMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2、1920 × 1080ディスプレイ）で計測しました。どちらのアプリも同じMacで別々のセッションを使ってオフラインで動作させ、交互には実行していません。このページの一部の機能確認に使ったCompositor 2.1.1は計測していません。練習後、非圧縮の8192 × 6144 RGB PSD（604 MB、8 bitの不透明なラスターレイヤー3つ）を使い、各アプリで計測ラウンドを3回行いました。各作業では中央のタイムを採用しています。PhotoCraftの各ラウンドの前に、フォルダウィンドウを同じ状態に戻しました。ファイル選択画面でファイルを確定してから、最後にキャンバスが再描画され、中央のレイヤーをクリックしてエディターが反応することを確認するまでを「開く」時間として計測しました。PhotoCraftのメモリ確認の表示に対応する時間も含みます。Compositorでは、タイマーが画像を表示済みと判定したとき、開くダイアログの残像がまだうっすら消えかけていました。そのため、開く時間は最大で約53 ms短く計測された可能性があり、その場合、PhotoCraftの評価はBになり得ます。PNGの書き出しとレイヤー付きPSDの保存は、コマンドを実行してから最後にファイルが変更されるまでを計測しました。保存先の入力と、変更がないことを5秒間確認する時間は含めていません。完成した画像は計測結果を見る前にすべて目視で確認し、PNG、PSDのプレビュー、3つのレイヤーすべてのピクセルを検証しました。Photoshopの計測はまだ行っていません。リハーサルではウィンドウが前面にあることを確認できず、計測ラウンドを開始できませんでした。"
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "98038099b289",
+      "t": "Macで3レイヤーのファイルを1つテストしました。PhotoCraftのウェブ版とCompositorのMacアプリを計測しました。このテストにPhotoshopは含まれていません。"
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全ラウンド"
     },
     "orig:photoshop:st:color-adjustments.heading": {
       "h": "f2a2fbd8c342",
@@ -468,25 +584,9 @@
       "h": "005e74d618b4",
       "t": "PhotoCraft でバスが粗く繰り返された岩の模様に覆われた画像"
     },
-    "hl:compositor[0].text": {
-      "h": "624937724c76",
-      "t": "現代のオープンソース開発の力を示す素晴らしい例として、Filter Layers（ぼかしやシャープ化に使う調整レイヤーのような機能）の追加をリクエストしたところ、1 日以内にアプリに追加されました。"
-    },
-    "hl:compositor[0].source": {
-      "h": "703348293bad",
-      "t": "ProVideo Coalition, 2026"
-    },
-    "hl:compositor[1].text": {
-      "h": "9671133bbd36",
-      "t": "開発者は Sequoia OS 15.x をサポートしないことを明確に決めたようです。そのため、Universal バイナリであるにもかかわらず、現在 Compositor は私の M1 iMac では動きません。"
-    },
-    "hl:compositor[1].source": {
-      "h": "91939820d0f7",
-      "t": "OSXDaily、2026年"
-    },
     "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "これらのアプリの時間計測はまだ終わっていません。"
+      "h": "d0cc62867682",
+      "t": "Photoshopの計測はまだ行っていません。リハーサルではウィンドウが前面にあることを確認できず、計測ラウンドを開始できませんでした。"
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

@@ -41,8 +41,8 @@
       "t": "機能"
     },
     "rev:vikunja:tradeoff": {
-      "h": "76afb9f0c33d",
-      "t": "Vikunja では、無制限のプロジェクト、タイムライン、自分のサーバーに保存するタスクを利用できます。その代わり、完成した Todoist のスマホアプリや、より柔軟な繰り返し日付の設定は使えず、サーバーを自分で運用するかホスティング料金を払う必要があります。"
+      "h": "7b3f646e14f5",
+      "t": "Vikunja なら、自分のサーバーで**プロジェクト数無制限、タイムライン、タスク**を利用できます。Todoist の完成度の高いスマートフォンアプリや、より柔軟な繰り返し日付の機能は使えなくなり、サーバーを自分で運用するか、ホスティング料金を支払う必要があります。"
     },
     "rev:vikunja:takeaway": {
       "h": "8a8272ab4808",
@@ -184,6 +184,26 @@
       "h": "9d2c27d5eff0",
       "t": "Todoist のプラン"
     },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "t": "Vikunja を自分で運用するのは大変ですか？"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "6bbb5c368b1e",
+      "t": "**家族が Vikunja を使うなら、サーバーを稼働させ、最新の状態に保つ人が必要です。**Vikunja のガイドでは、データベースと添付ファイルの両方をバックアップするよう案内しています。\n\n運用を開発元に任せたい場合は、5人まで使えるホスト型の Family プランが月額 €10 です。"
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "t": "Vikunja のインストール"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "t": "バックアップするもの"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja の料金"
+    },
     "rev:vikunja:story:repeating-in-vikunja.heading": {
       "h": "1dc0d9748377",
       "t": "Vikunja でタスクの繰り返しや通知を設定できますか？"
@@ -207,26 +227,6 @@
     "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
       "h": "638bbc1fa3e2",
       "t": "Todoist の通知"
-    },
-    "rev:vikunja:story:running-vikunja.heading": {
-      "h": "db5b89b6c2bf",
-      "t": "Vikunja を自分で運用するのは大変ですか？"
-    },
-    "rev:vikunja:story:running-vikunja.body": {
-      "h": "6bbb5c368b1e",
-      "t": "**家族が Vikunja を使うなら、サーバーを稼働させ、最新の状態に保つ人が必要です。**Vikunja のガイドでは、データベースと添付ファイルの両方をバックアップするよう案内しています。\n\n運用を開発元に任せたい場合は、5人まで使えるホスト型の Family プランが月額 €10 です。"
-    },
-    "rev:vikunja:story:running-vikunja.credit[0]": {
-      "h": "ca8e92035459",
-      "t": "Vikunja のインストール"
-    },
-    "rev:vikunja:story:running-vikunja.credit[1]": {
-      "h": "6b4fc314ae7d",
-      "t": "バックアップするもの"
-    },
-    "rev:vikunja:story:running-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Vikunja の料金"
     },
     "rev:vikunja:qa[0][0]": {
       "h": "1bcd947f98c6",

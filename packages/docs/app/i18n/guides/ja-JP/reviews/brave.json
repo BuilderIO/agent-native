@@ -101,8 +101,8 @@
       "t": "Brave で架空の Harbor ピクニックメモページを表示しています。色付きのカードを通り過ぎて下へスクロールし、少し止まってから上へ戻ります。"
     },
     "rev:brave:perf": {
-      "h": "0392e07bbe1e",
-      "t": "Zen はサムネイルを表示するページを、Chrome や Brave の3倍以上の速さで描画しました。長いマニュアルと大きな表の読み込みも最初に完了しました。評価は異なりますが、Chrome と Brave の結果は3項目ともほぼ同じでした。"
+      "h": "cbd5d6405dc1",
+      "t": "**Zen はサムネイル1ページ分を描画する速度が Chrome や Brave の3倍以上でした**。長いマニュアルと大きな表も最初に処理を終えました。Chrome と Brave は評価が異なるものの、3つの項目ではほぼ同じ結果でした。"
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",
@@ -201,48 +201,60 @@
       "t": "Chrome からすべて引き継げますか？"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "cdb4b55ec010",
-      "t": "すべてではありません。Brave のドキュメントでは、ブックマークのインポートと Chrome ウェブストアからの拡張機能のインストールについて説明しています。\n\n**Google アカウントでは、2つのブラウザを同期できません**。スマートフォンとタブやパスワードを共有するには、スマートフォンにも Brave をインストールし、専用の同期コードでデバイスをリンクしてください。"
+      "h": "704f0429bf6a",
+      "t": "すべてが同じというわけではありません。Brave のドキュメントでは、ブックマークのインポートと Chrome ウェブストアからの拡張機能のインストールについて説明しています。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+      "h": "fc07e3b73c56",
+      "t": "**Google アカウントでは、2つのブラウザーを同期できません**。スマートフォンとタブやパスワードを共有するには、そちらにも Brave をインストールし、専用の同期コードでデバイスを連携してください。"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
-      "t": "試している間は Chrome を使い続けられます。毎日使うサイトをいくつか開き、ログインできることとパスワードマネージャーが動作することを確認しましょう。"
+      "t": "試している間も Chrome を使い続けられます。まずは毎日使うサイトをいくつか開き、ログインできることとパスワードマネージャーが動作することを確認してください。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
       "h": "f7aab2348dd4",
       "t": "設定なしで広告をブロックできますか？"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "0d9c9887e2eb",
-      "t": "**追加でインストールするものはありません。** Brave によると、Shields は初期設定でサードパーティ広告とトラッカーをブロックします。アドレスバーのライオンをクリックすると、表示中のページでブロックされた内容を確認できます。\n\nBrave のスタートページには広告が表示されることがあります。"
+      "h": "40fbd7dfebe8",
+      "t": "**追加でインストールするものはありません。** Brave によると、Shields はサードパーティの広告とトラッカーを初期設定でブロックします。アドレスバーのライオンをクリックすると、表示中のページでブロックされた内容を確認できます。"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
+      "h": "18a990319449",
+      "t": "Brave のスタートページには、広告が表示される場合があります。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
       "h": "24924880501c",
-      "t": "ローカルの Larkhollow Journal ページ上に Shields パネルを開いた Brave。Shields が有効で、トラッカー、広告などのブロック数が 0 と表示されています"
+      "t": "ローカルの Larkhollow Journal ページ上で Shields パネルを開いた Brave。Shields が有効で、トラッカー、広告などのブロック数が 0 と表示されています"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[0].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
       "t": "Shields 有効"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].alt": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
       "h": "46833aaba8a3",
-      "t": "ローカルの Larkhollow Journal ページ上に Shields の詳細設定を開いた Brave。トラッカーと広告、HTTPS へのアップグレード、スクリプト、フィンガープリント対策、サードパーティ Cookie の設定が表示されています"
+      "t": "ローカルの Larkhollow Journal ページ上で Shields の詳細オプションを開いた Brave。トラッカーと広告、HTTPS へのアップグレード、スクリプト、フィンガープリント、サードパーティ Cookie の設定が表示されています"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].img[1].detail": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
       "h": "9443ff69463e",
-      "t": "詳細設定"
-    },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].t[0]": {
-      "h": "e146c4c074d2",
-      "t": "ページが正しく動作しなくなった場合は、そのサイトで Shields をオフにして、もう一度試してください。詳細設定では、スクリプトやサードパーティ Cookie などを一つずつ変更できます。\n\nさらに細かく制御したい場合は、Chrome では動作しなくなったブロッカー uBlock Origin の Brave 独自版も利用できます。"
+      "t": "詳細オプション"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
-      "h": "4fd522c2f398",
-      "t": "Brave を使っているあるユーザーは、閲覧中に中断されることが増えたと感じました。そのユーザーはこう書いています。"
+      "h": "b6b01201d22c",
+      "t": "ページが動作しなくなった場合は、そのサイトで Shields をオフにしてもう一度試してください。詳細オプションでは、スクリプトやサードパーティ Cookie などを一つずつ変更できます。"
     },
-    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[1]": {
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[4].t[0]": {
+      "h": "05049a416874",
+      "t": "さらに細かく設定したい場合、Brave では独自版の uBlock Origin も利用できます。これは Chrome では現在動作しないブロッカーです。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
+      "h": "4fd522c2f398",
+      "t": "Brave のあるユーザーは、ブラウジング中に中断されることが増えたと感じました。そのユーザーは次のように書いています。"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
       "h": "7e6d88d73c57",
-      "t": "「以前は CAPTCHA や Cloudflare の保護画面が表示されなかった多くのサイトで、今では頻繁に表示されるようになりました。」"
+      "t": "「以前は CAPTCHA や Cloudflare の保護画面が表示されなかった多くのウェブサイトで、今では頻繁に表示されるようになりました。」"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.heading": {
       "h": "6715b3dc8346",
@@ -473,8 +485,8 @@
       "t": "上部に5つのタブを表示した Google Chrome。そのうち3つは青い「Winter trip」タブグループに入っています。海岸の灯台の写真が載った、架空の「Larkhollow Journal」の記事を表示"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "サムネイルページの描画では、Zen が Chrome と Brave の3倍以上の速さでした。長いマニュアルと大きな表の処理も、Zen が最初に終えました。評価は異なりますが、Chrome と Brave の3つのテスト結果はほぼ同じでした。"
+      "h": "cbd5d6405dc1",
+      "t": "**Zen はサムネイル1ページ分を描画する速度が Chrome や Brave の3倍以上でした**。長いマニュアルと大きな表も最初に処理を終えました。Chrome と Brave は評価が異なるものの、3つの項目ではほぼ同じ結果でした。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -503,38 +515,6 @@
     "orig:google-chrome:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "サムネイルを描画"
-    },
-    "hl:brave[0].text": {
-      "h": "b24d82db8f8d",
-      "t": "動作が速く、バッテリー消費も少ないです。Braveを使い始めてから広告を一度も見ていません。"
-    },
-    "hl:brave[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News、2025年"
-    },
-    "hl:brave[1].text": {
-      "h": "638b5c4d80ca",
-      "t": "私が知る限り、BraveはUBlock Origin向けのManifest V2を引き続きサポートしている唯一のChromiumベースのブラウザーです。これは私の用途では欠かせません。"
-    },
-    "hl:brave[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
-    "hl:brave[2].text": {
-      "h": "899461998427",
-      "t": "以前はCAPTCHAやCloudflareの保護画面が表示されなかった多くのウェブサイトで、最近は頻繁に表示されるようになりました。"
-    },
-    "hl:brave[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News、2025年"
-    },
-    "hl:brave[3].text": {
-      "h": "a6ac9c4c3623",
-      "t": "スプラッシュ画面に広告を表示するようになってから、Braveを使うのをやめました。"
-    },
-    "hl:brave[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News、2025年"
     },
     "gr:reviews/brave:Brave:Compatibility.s": {
       "h": "c5973820b517",

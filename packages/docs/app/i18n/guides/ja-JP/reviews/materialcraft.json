@@ -4,17 +4,57 @@
       "h": "ec66648da2dc",
       "t": "MaterialCraft レビュー：3Dマテリアルを作れる無料アプリ。Substance 3D Designer と比較"
     },
+    "rev:materialcraft:edition": {
+      "h": "5b8f82afd649",
+      "t": "2026年12月にテスト"
+    },
+    "rev:materialcraft:choice": {
+      "h": "207860f8b712",
+      "t": "Substance 3D Designer に代わる無料のオープンソースアプリ"
+    },
+    "rev:materialcraft:reason": {
+      "h": "730c7bc53372",
+      "t": "**一度表面を作れば、スライダーで調整できます。** Get を選ぶと MaterialCraft の Web版がインストールされ、誰でもアカウントなしでブラウザーからプロジェクトを開けます。"
+    },
+    "rev:materialcraft:headline": {
+      "h": "5ff3b2d1aa32",
+      "t": "Designerを使っていた方なら、MaterialCraftもすぐに使いこなせますか？"
+    },
+    "rev:materialcraft:body": {
+      "h": "4b32f2b65d96",
+      "t": "**これまでと同じように、ブロックをつないでマテリアルを作り、モデル上で結果を確認できます。**設定をスライダーにできますが、そのコントロールをSBSARファイルとしてPainterに送ることはできません。"
+    },
+    "rev:materialcraft:result": {
+      "h": "e04179f2a42c",
+      "t": "シンプルな壁や塗装面なら、MaterialCraft だけで一通り作業できます。模様を作り、モデル上で確認し、スライダーで調整して、ゲームや3Dアプリで必要な画像を保存できます。"
+    },
+    "rev:materialcraft:snag": {
+      "h": "fe17f93aa054",
+      "t": "残りのマテリアルを作る前に、必要なサイズで複雑なパターンを試してみましょう。ライブラリのブロックの中にはレンダリングに失敗するものがありました。"
+    },
+    "rev:materialcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:materialcraft:tradeoff": {
+      "h": "c47391888c15",
+      "t": "**別のアプリでマテリアルを調整する必要があるなら、Designerを選びましょう。**SBSARファイルなら、スライダーも一緒に持ち運べます。\n\nMaterialCraftは、豊富な既製パーツで基本的な作業をカバーします。フォントをもっと自由に扱いたいならDesignerが便利です。"
+    },
+    "rev:materialcraft:takeaway": {
+      "h": "4fc183fc71ed",
+      "t": "**ゲームやシーンに完成した画像が必要なら、MaterialCraftを選びましょう。**すでにDesignerを使っている場合は、まず特に重要なプロジェクトをいくつか開いて編集し、戻せるか試してみてください。\n\n**販売するマテリアルをクライアントが調整する必要があるなら、Designerを使い続けましょう。**納期が厳しい場合にも安心です。パターンを簡略化したりサイズを小さくしたりしても、レンダリングの失敗が直るとは限りません。"
+    },
+    "rev:materialcraft:feedback": {
+      "h": "20894346976c",
+      "t": "機能の評価では、DesignerとMaterialCraftを同じ18個のツールで比較しています。Getを選ぶとMaterialCraftのWeb版をインストールできます。"
+    },
     "rev:materialcraft:desc": {
       "h": "c009a38cdeaf",
       "t": "MaterialCraft は、スライダーで調整できるブロックを組み合わせて繰り返し模様の3Dマテリアルを作り、完成画像をレンダリングします。ほかのアプリに引き継げないものも見てみましょう。"
     },
-    "rev:materialcraft:edition": {
-      "h": "a2877238ff94",
-      "t": "2026年12月にテスト · Web版、Mac版、コマンドラインツールで MaterialCraft 0.5.0 を使用"
-    },
     "rev:materialcraft:v.intro": {
-      "h": "5a95b568d7ed",
-      "t": "MaterialCraft は、ブロックをつないでスライダーで調整し、表面を作ってから完成画像をレンダリングします。細かい模様ではエラーが出て処理が止まることがあり、ほかのアプリで調整できる SBSAR ファイルも出力できません。"
+      "h": "97bd96e87a78",
+      "t": "**MaterialCraftなら、ゲームアーティストが一度サーフェスを作り、スライダーで変化をつけられます。**完成したテクスチャ画像が必要な場合に向いていますが、チームで調整可能なSBSARファイルが必要ならDesignerを使い続けましょう。"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -25,72 +65,96 @@
       "t": "**スライダーひとつで壁全体を変えられます。** 石を小さくすると、モデル上の模様も変わります。"
     },
     "rev:materialcraft:v.good[2]": {
-      "h": "46c6d5042d1b",
-      "t": "**アプリを購入しなくてもマテリアルを共有できます。** Windows、Mac、Linux、ブラウザーから、アカウントなしで誰でもプロジェクトを開けます。"
+      "h": "31c968b6ed04",
+      "t": "**アプリに料金を払わなくても、マテリアルを共有できます。**チームメンバーはアカウントなしで、ブラウザからプロジェクトを開けます。"
     },
     "rev:materialcraft:v.bad[0]": {
       "h": "9c7581695919",
       "t": "**細かいマテリアルではエラーが出て処理が止まることがあります。** 模様が細かくなりすぎると処理できないブロックがあり、コードを調べた人によると、上限を引き上げる設定も見つかりませんでした。"
     },
     "rev:materialcraft:v.bad[1]": {
-      "h": "af47e540252b",
-      "t": "**Designer ユーザーとの共同作業には注意が必要です。** Designer のプロジェクト12件を変更して送り返したところ、変更が反映された状態で正しく表示されたのは4件だけでした。MaterialCraft は SBSAR も作れないため、チームが Painter やゲームエンジンの Substance プラグインで SBSAR を開く場合、Designer の代わりにはなりません。"
-    },
-    "rev:materialcraft:choice": {
-      "h": "207860f8b712",
-      "t": "Substance 3D Designer に代わる無料のオープンソースアプリ"
-    },
-    "rev:materialcraft:reason": {
-      "h": "730c7bc53372",
-      "t": "**一度表面を作れば、スライダーで調整できます。** Get を選ぶと MaterialCraft の Web版がインストールされ、誰でもアカウントなしでブラウザーからプロジェクトを開けます。"
+      "h": "718440b45aa4",
+      "t": "**Designerの元ファイルは残しておきましょう。**変更を戻す途中で失われたプロジェクトもあれば、編集内容が残っていても見た目が変わったものもありました。"
     },
     "rev:materialcraft:win.alt": {
       "h": "2217bb9b3095",
       "t": "Mac版 MaterialCraft で、つないだブロックと丸みのある立方体に表示された緑の釉薬タイル"
     },
-    "rev:materialcraft:headline": {
-      "h": "e434f78749c6",
-      "t": "Designer と比べた使い心地は？"
-    },
-    "rev:materialcraft:body": {
-      "h": "a1e021558f97",
-      "t": "**ひとつのブロックを変えると、表面全体に影響することがあります。** モデルで結果を確認でき、設定をスライダーにして後から調整できます。"
-    },
-    "rev:materialcraft:result": {
-      "h": "e04179f2a42c",
-      "t": "シンプルな壁や塗装面なら、MaterialCraft だけで一通り作業できます。模様を作り、モデル上で確認し、スライダーで調整して、ゲームや3Dアプリで必要な画像を保存できます。"
-    },
-    "rev:materialcraft:snag": {
-      "h": "8f2e6083abce",
-      "t": "必要なサイズで模様を確認しましょう。Macのコマンドラインツールでは、Dirt 4 を1024ピクセルで処理するとエラーが出ました。残りのマテリアルを作る前に、サイズを小さくするか別の模様を試してください。"
-    },
-    "rev:materialcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "機能"
-    },
-    "rev:materialcraft:tradeoff": {
-      "h": "c5253ad03b3f",
-      "t": "**MaterialCraft には基本的なツールと、完成済みパーツの豊富なライブラリがあります。** その後の作業では Designer が優れています。SBSAR ファイルなら、スライダーをほかのアプリに引き継げます。フォントの扱いも、Designer のほうが自由度が高いです。"
-    },
-    "rev:materialcraft:takeaway": {
-      "h": "1bb1a925f85c",
-      "t": "**自分でマテリアルを作り、完成画像だけあればよいなら乗り換えを検討しましょう。** MaterialCraft はゲーム制作、3Dシーン、マテリアルの作り方を学びたい人に向いています。Designer のプロジェクトをすでに持っている場合は、解約する前に、特に大切なプロジェクトのコピーを開いて確認してください。\n\n**ほかの人がマテリアルを調整するなら、Designer を使い続けましょう。** マテリアルを販売する場合や、細かいマテリアルを期限までに仕上げる必要がある場合も同じです。MaterialCraft の処理がブロックで止まったら、簡略化するかマテリアルのサイズを小さくする必要があります。それでも解決しないことがあります。"
-    },
-    "rev:materialcraft:feedback": {
-      "h": "b17d125d65ce",
-      "t": "機能の評価では、Designer と MaterialCraft を同じ18種類のツールで比較します。Getを選ぶと、MaterialCraftのウェブ版がインストールされます。試した機能については、Designerのプロジェクトにはウェブ版を使い、それ以外にはMacアプリとそのコマンドラインツールを使いました。開発元のドキュメントとソースコードも参照しました。Designerの各項目はすべて、Adobeのドキュメントに基づいています。Mac上で、MaterialCraftのウェブ版（0.5.0）とDesigner 16.1.2を使い、Designerのプロジェクトを12件試しました。12件とも、ほかの人が作成して公開したものです。そのうち5件は、同じ6つのブロックから異なる値で作られた金属です。各プロジェクトをMaterialCraftで15分以内に開き、値を1つ変更してSBS形式で保存し、コピーをDesignerで開いて、元のプロジェクトと並べて同じ変更が反映されているか確認しました。作業の途中で、変更後の再計算には30分の制限を設けました。2件は最初の試行で結果が出ないまま終了したため、2回目を試しました。評価に含めたのは2回目だけです。12件すべてをMaterialCraftで開けました。保存した12件のコピーのうち7件は、修復せずに変更も反映された状態でDesignerで開けました。その7件のうち4件は、2つのAIリーダーがどちらも見た目を適切と判断しました。石とさびの2件は、元のプロジェクトより細部がくっきりしていました。MaterialCraftは、コピーに画像サイズ1024 pxを保存します。元のプロジェクトには画像サイズが指定されていなかったため、Designerでは256 pxで描画されます。最後の1件である木の板のセットについては、リーダーの意見が分かれました。残りの5件は金属です。Designerではブロック同士の接続が失われた状態で開き、変更も反映されていませんでした。MaterialCraftでは、スペキュラーと光沢の画像が黒くなっていましたが、元のプロジェクトをDesignerで開くと色が表示されます。MaterialCraft内での残り7件の見た目は評価しませんでした。2つのアプリで画像サイズも3Dのライトもそろえていなかったためです。これは私たちのミスで、リーダーの回答を見たあと、この比較は評価から外すことにしました。SBSはDesigner独自の形式なので、互換性は100と評価します。互換性は別途テストしていません。バグ報告は具体的な問題の例として示しており、ユーザーからの評価には含めていません。"
-    },
     "rev:materialcraft:perf": {
-      "h": "d713f2f0fea3",
-      "t": "Linux と NVIDIA L4 グラフィックカードで試した3つの作業すべてで、Material Maker のほうが速く処理しました。4096ピクセルのマテリアルグラフを512ピクセルのプレビューで開くまで、Material Maker は3.9秒、MaterialCraft は6.5秒でした。2048ピクセルで Levels の境界値をひとつ変更すると、GPUを使う Material Maker は0.04秒でした。一方、MaterialCraft は WebAssembly で1つのプロセッサースレッドを使ってマテリアルを計算するため、8.7秒かかりました。4096ピクセルのマップを3枚書き出す処理は、Material Maker が25.4秒、MaterialCraft が37.8秒でした。2つ目のログイン済みライセンスがないため、Substance 3D Designer の時間は測定していません。"
+      "h": "7fcaee5a7976",
+      "t": "**Material Makerなら、テクスチャを少しずつ調整しやすくなります。**Levelsの調整はMaterial Makerでは一瞬でしたが、MaterialCraftでは約9秒かかりました。\n\nMaterial Makerはプロジェクトを開くのも、テクスチャを書き出すのも早くできました。マテリアル1つの時間を計測しました。DesignerはAdobeへのサインインが必要だったため、比較に含められませんでした。"
+    },
+    "rev:materialcraft:method[0][0]": {
+      "h": "1692883ed0a6",
+      "t": "試した機能については、DesignerのプロジェクトにWeb版を使い、それ以外にはMacアプリとコマンドラインツールを使いました。開発元のドキュメントとソースコードも確認しました。"
+    },
+    "rev:materialcraft:method[1][0]": {
+      "h": "65e845ed1e97",
+      "t": "MaterialCraftのMac用コマンドラインツール（0.5.0）で釉薬タイルを作成してレンダリングし、その後Macアプリで開きました。同じツールでライブラリの180項目を1024ピクセルでレンダリングしたところ、163項目は成功し、Dirt 4を含む17項目は失敗しました。"
+    },
+    "rev:materialcraft:method[2][0]": {
+      "h": "b777f48f0e70",
+      "t": "石壁と回転するプレビューは、ブラウザ版のMaterialCraftです。MaterialCraftはWindows、Mac、Linuxでも利用できます。"
+    },
+    "rev:materialcraft:method[3][0]": {
+      "h": "93fd5bd676c5",
+      "t": "Designerの各項目はAdobeのドキュメントに基づいています。"
+    },
+    "rev:materialcraft:method[4][0]": {
+      "h": "648fdc05115e",
+      "t": "MacでMaterialCraftのWeb版（0.5.0）とDesigner 16.1.2を使い、Designerのプロジェクトを12個試しました。"
+    },
+    "rev:materialcraft:method[5][0]": {
+      "h": "4be885fe516e",
+      "t": "12個すべて、ほかのユーザーが作成して公開したものです。そのうち5個は、同じ6つのブロックを異なる値で組み合わせた金属のマテリアルです。"
+    },
+    "rev:materialcraft:method[6][0]": {
+      "h": "34b8dcc34bae",
+      "t": "各プロジェクトを15分以内にMaterialCraftで開き、値を1つ変更してSBS形式で保存しました。そのコピーをDesignerで開き、元のプロジェクトと並べて、同じ変更を加えました。途中から、変更後の再計算には30分の制限を設けました。"
+    },
+    "rev:materialcraft:method[7][0]": {
+      "h": "4476d96811ff",
+      "t": "最初の試行で結果が出なかったプロジェクトは2つあり、再試行した結果だけを数えています。12個すべてをMaterialCraftで開けました。12個中7個のコピーは、修復なしでDesignerで開き、変更も反映されていました。その7個のうち4個は、2つのAI評価者がどちらも見た目が正しいと判定しました。"
+    },
+    "rev:materialcraft:method[8][0]": {
+      "h": "1d5b98af0e2a",
+      "t": "7個のうち2個、石とさびのマテリアルは、元のファイルより細部がくっきり表示されました。"
+    },
+    "rev:materialcraft:method[9][0]": {
+      "h": "65e7ac6af255",
+      "t": "MaterialCraftは、画像サイズ1024 pxをコピーに保存します。元のファイルにはサイズが設定されていなかったため、Designerでは256 pxで描画されます。"
+    },
+    "rev:materialcraft:method[10][0]": {
+      "h": "d9774975625d",
+      "t": "最後の1つ、木の板のセットについては、評価者の意見が分かれました。"
+    },
+    "rev:materialcraft:method[11][0]": {
+      "h": "1300de2b1ead",
+      "t": "残りの5個は金属のマテリアルです。Designerで開くとブロック間の接続が失われ、変更も反映されていませんでした。"
+    },
+    "rev:materialcraft:method[12][0]": {
+      "h": "99828b566de0",
+      "t": "MaterialCraftでは、それらのスペキュラ画像と光沢画像が黒く表示されましたが、元のファイルはDesignerでは色が表示されます。"
+    },
+    "rev:materialcraft:method[13][0]": {
+      "h": "8b373096080f",
+      "t": "残りの7個については、MaterialCraft内での見た目を評価しませんでした。2つのアプリで画像サイズと3Dライトを同じ設定にしていなかったためです。それは私たちのミスでした。評価者の回答を確認した後、この比較は掲載しないことにしました。"
+    },
+    "rev:materialcraft:method[14][0]": {
+      "h": "5cfa4bba03c8",
+      "t": "SBSはDesigner独自の形式なので、互換性は100と評価しています。互換性を個別にテストしたわけではありません。"
+    },
+    "rev:materialcraft:method[15][0]": {
+      "h": "71ca5762e775",
+      "t": "バグ報告は具体的な問題を示すもので、ユーザーからの評価には含めていません。"
     },
     "rev:materialcraft:compat.heading": {
       "h": "40b7de4932a7",
       "t": "Designer のプロジェクトを開けますか？"
     },
     "rev:materialcraft:compat.body": {
-      "h": "6e5e964a5089",
-      "t": "**元の Designer プロジェクトは残しておきましょう。** MaterialCraft の開発元は、すべての変更が Designer に戻せるとは保証していません。必要なサイズで模様を確認しましょう。Macのコマンドラインツールでは、Dirt 4 を1024ピクセルで処理するとエラーが出ました。"
+      "h": "c7336cc582ce",
+      "t": "**編集したコピーをDesignerで元のファイルと比べましょう。**MaterialCraftの開発元は、すべての変更が戻せるとは約束していません。また、元のファイルより細部がくっきり表示されたコピーもありました。"
     },
     "rev:materialcraft:compat.evidence": {
       "h": "f34447b469e4",
@@ -133,8 +197,8 @@
       "t": "タイルをひとつずつ手描きする必要がありますか？"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "3385ac2b0a17",
-      "t": "**いいえ。すべてのタイルの色をまとめて変えられます。** この釉薬模様では、ひとつのブロックで色を調整し、別のブロックでエッジをなめらかにしています。MaterialCraft の Mac用コマンドラインツール（0.5.0）で模様を作成してレンダリングし、その後、Macアプリでプロジェクトを開きました。\n\n手早く始めるには、必要なサイズでライブラリの模様を試してみましょう。Mac用コマンドラインツールでは、ライブラリ内の180項目のうち163項目を1024ピクセルでレンダリングできました。残りの17項目は失敗しました。"
+      "h": "4281623192c5",
+      "t": "**タイルを1つ作り、パターンを繰り返しましょう。**この釉薬パターンでは、1つのブロックでタイル全体の色が変わり、別のブロックで縁がなめらかになります。\n\n手早く始めるなら、ライブラリのパターンを試してみましょう。使う予定のサイズでレンダリングしてから採用するか決めてください。"
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -149,8 +213,8 @@
       "t": "角の仕上がりはどう見えますか？"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "0ea853ef0586",
-      "t": "**3Dプレビューなら、エッジに沿った光沢を簡単に確認できます。** MaterialCraft の Web版では、同じマテリアルを平面と丸みのある立方体の両方で表示できます。立方体を回すと、角に光がどう当たるかを確認できます。"
+      "h": "3df4f1f48621",
+      "t": "**3Dプレビューなら、縁の光沢を簡単に確認できます。**キューブが回転するときに光が角に当たる様子を見てから、平面表示と仕上がりを比べましょう。"
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
       "h": "8fe7c1f1d65e",
@@ -165,8 +229,8 @@
       "t": "あとからほかの人がマテリアルを調整できますか？"
     },
     "rev:materialcraft:story:share-a-material.b[0].t[0]": {
-      "h": "5d6700fd7fa3",
-      "t": "**チームメンバーは MaterialCraft または TextureCraft のデスクトップアプリでマテリアルを調整できます。** アカウントがなくても、誰でもブラウザーでプロジェクトを開けます。TextureCraft でスライダーを使うには、両方のデスクトップアプリをインストールする必要があります。"
+      "h": "29058b5fc9b8",
+      "t": "**MaterialCraftのプロジェクトを共有すれば、チームメンバーはアカウントなしでブラウザから調整できます。**TextureCraftでスライダーを使うには、両方のデスクトップアプリをインストールする必要があります。"
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
       "h": "4745a9399f15",
@@ -252,6 +316,14 @@
       "h": "8bdfbd742036",
       "t": "GitHub、2026年"
     },
+    "rev:materialcraft:rep:fb[1].q[0].text": {
+      "h": "ee8558797768",
+      "t": "Substance Designerで少しテクスチャ作成をしたことがあり、その手法はとても気に入りました。ただ、最近はこうした3D作業をしていません。"
+    },
+    "rev:materialcraft:rep:fb[1].q[0].source": {
+      "h": "8c16cb60d904",
+      "t": "Hacker News、2021年7月4日"
+    },
     "rev:materialcraft:note:publish-sbsar": {
       "h": "c2f12ac8de71",
       "t": "MaterialCraft では代わりに独自の MCMAT ファイルが保存されます。開発元は、これを読み込めるアプリとして TextureCraft を挙げています。"
@@ -297,16 +369,16 @@
       "t": "ルールに沿って図形を散らし、繰り返し配置します。"
     },
     "rev:materialcraft:note:frames-and-comments": {
-      "h": "0a4a0ccb0905",
-      "t": "大きなプロジェクトの各部分にラベルを付けます。MaterialCraft のガイドでは、フレームとコメントについて説明しています。"
+      "h": "f4e31956c276",
+      "t": "フレームとコメントを使って、大きなプロジェクトの各部分にラベルを付けます。"
     },
     "rev:materialcraft:note:navigation-pins": {
       "h": "6b1eff67c9e4",
       "t": "マークした場所に移動します。"
     },
     "orig:substance-3d-designer:plans": {
-      "h": "8c4e2d30e16c",
-      "t": "Adobe の Substance 3D Collection では、Designer を月額 $59.99 で利用できます。Steam では、Designer と Painter が含まれる Indie プランが月額 $24.99 です。または、2026年版を $199.99 で買い切り、2027年3月までアップデートを受け取れます。2026年12月確認。"
+      "h": "00dea5c5e94c",
+      "t": "Adobeでは、Substance 3D CollectionのDesignerを月額$59.99で販売しています。\n\nSteamでは、DesignerとPainterを含むIndieプランが月額$24.99です。または、**2026年版を$199.99で買い切り購入**できます。アップデートは2027年3月までです。2026年12月確認。"
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
@@ -317,8 +389,8 @@
       "t": "Substance 3D Designer の石のマテリアル。ブロックをつないだ画面、円柱上の表示、平面画像"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "d713f2f0fea3",
-      "t": "NVIDIA L4 グラフィックカードを搭載した Linux では、3つすべての作業で Material Maker のほうが速く動作しました。4096ピクセルのマテリアルグラフを開いて512ピクセルのプレビューを表示するまで、Material Maker は3.9秒、MaterialCraft は6.5秒でした。2048ピクセルで Levels の境界値を1つ変更する操作は、GPUを使う Material Maker で0.04秒でした。一方、WebAssembly の1つのプロセッサスレッドでマテリアルを計算する MaterialCraft では8.7秒でした。4096ピクセルのマップを3つ書き出す操作は、Material Maker が25.4秒、MaterialCraft が37.8秒でした。2つ目のサインイン済みコピーがないため、Substance 3D Designer は計測していません。"
+      "h": "7fcaee5a7976",
+      "t": "**Material Makerなら、テクスチャを少しずつ調整しやすくなります。**Levelsの調整はMaterial Makerでは一瞬でしたが、MaterialCraftでは約9秒かかりました。\n\nMaterial Makerはプロジェクトを開くのも、テクスチャを書き出すのも早くできました。マテリアル1つの時間を計測しました。DesignerはAdobeへのサインインが必要だったため、比較に含められませんでした。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "f30e6dc7a6d3",
@@ -329,8 +401,8 @@
       "t": "2026年12月26日、同じ Ubuntu 24.04 Linux マシン（仮想CPU 16個、メモリ64 GB、NVIDIA L4 GPU）で、Material Maker 1.8（NVIDIA L4 で Vulkan を使うネイティブ Linux ビルド）と MaterialCraft web 0.5.0（同じ NVIDIA L4 上で、--use-angle=gl を指定した Chrome for Testing 159.0.8154.112、ハードウェア OpenGL）を計測しました。両アプリで、4096x4096、8-bit の PNG ビットマップ2つを Levels/Tones と Multiply ブレンドにつないだ自作グラフを使い、BaseColour、Height、Roughness のマップを作成しました。MaterialCraft は内部で16-bit/チャンネル、WebAssembly のCPUスレッド1つを使って計算し、圧縮なしの ZIP ファイルに8-bit Raw PNG を書き出します。Material Maker はデフォルトで GPU 上にてチャンネルごとに16-bit浮動小数点（rgba16f）でノードグラフをレンダリングし、8-bit PNG ファイルを3つ別々に書き出します。各アプリで3つすべての作業を交互の順番で5回ずつ行い、毎回新しいプロセスでアプリを1つだけ開きました。計測値には中央の値を使っています。各作業は、0.1秒までは減点せず、少なくとも1つのアプリで1秒以上かかった場合にのみ評価対象としました。開く時間は、プロジェクトファイルを確定してから512ピクセルのプレビューが描画され、2秒間変化しなくなるまでを計測しました。Levels の境界値の変更は、2048ピクセルのプレビューで色入力の Red 出力の最大値を0.90から0.00に設定し、色が変わったプレビューが表示されて2秒間変化しなくなるまでを計測しました。書き出しは、書き出しを開始してから出力ファイルが2秒間変化しなくなるまでを、新しいセッションで以前の書き出しがない状態で計測しました。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "19779db06a89",
-      "t": "NVIDIA L4 グラフィックカードを搭載した Linux でテストしました。macOS や Windows ではテストしていません。2 つ目のログイン済みコピーがないため、Substance 3D Designer の時間は計測していません。テスト前のルールでは、Material Maker の GPU Levels 編集時間がラウンド間で 35.2～55.7 ミリ秒となり、20.5 ミリ秒のばらつきがあったため、ラウンド数を 3 回から 5 回に増やしました。このばらつきは 50 fps の録画フレーム 1 枚分に相当します（58.2%、100 ミリ秒を大きく下回ります）。ほかのすべての処理は、5 ラウンドを通じて 1.9% 以内に収まりました。計測時間を確認する前に、数えた 30 枚の完成画像をすべて自分たちで評価しました。また、書き出した 4096x4096 のマップをすべて、自作スクリプトとピクセル単位で照合しました。全 5 ラウンド、合計 150,994,944 個の RGB チャンネルすべてで、各 4096x4096 マップはスクリプトの四捨五入した 8 ビット計算と 255 段階中 1 段階以内で一致しました（丸め前の浮動小数点計算との差は、MaterialCraft で最大 0.503 段階、Material Maker で最大 1.24 段階でした）。ラウンド 3 の開始後、2 つ目の処理中にアプリとは無関係の理由で一度中断し、その後ラウンド全体をやり直しました。いずれか 1 ラウンドを除外すると、Material Maker は A（100～100）、MaterialCraft は D（18.6～19.0）となります。画像の計測対象となった 2 つの処理に 17 ミリ秒または 57 ミリ秒のずれを加えると、MaterialCraft は 16.7～21.0 となり、引き続き D で、Material Maker は 3 つの処理すべてで最速でした。このテストは、ビットマップを使った Levels と Multiply のグラフ 1 つを対象としています。プロシージャルノイズ、FX-Maps、大規模な複数グラフのプロジェクトでは、結果が異なる場合があります。"
+      "h": "5a687b45c0fb",
+      "t": "LinuxとNVIDIA L4グラフィックカードでテストしました。macOSやWindowsではテストしていません。Substance 3D DesignerはAdobeへのサインインが必要なため、このLinuxテストには含めていません。今回のテスト対象は、ビットマップベースのLevelsとMultiplyを使ったグラフ1つです。プロシージャルノイズ、FX-Maps、大規模な複数グラフのプロジェクトでは、結果が異なる可能性があります。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -353,8 +425,8 @@
       "t": "報告が少なすぎます"
     },
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "062100bd5fc4",
-      "t": "公平にテストするための2つ目のサインイン済みコピーがないため、Substance 3D Designer は計測していません。"
+      "h": "e4a540ddbd6b",
+      "t": "Substance 3D Designerの時間は計測していません。Adobeへのサインインが必要なため、Linuxテストには含めていません。"
     },
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",
