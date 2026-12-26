@@ -692,6 +692,27 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open Inspect → Stock → Blanks on a closed solid, set the allowance and axis, and press Esc or Close to dismiss it.",
   },
+  "presenton-comments": {
+    intro:
+      "Ask @Claude to tighten a slide or clarify its main point, right in that slide’s comment thread.",
+    points: [
+      "Only the selected slide and the posted comment are shared, and the reply comes back on the same thread.",
+      "Ordinary comments stay local, and your saved work remains when the mod is turned off.",
+    ],
+    howTo:
+      "Tag @Claude in a comment on a slide with what to tighten or clarify.",
+  },
+  "presenton-flag-overflow": {
+    intro:
+      "Step through a deck to find the slides whose text still clips, instead of discovering them in the export.",
+    points: [
+      "After the slide fonts load, stepping covers HTML and standard slides with clipped text.",
+      "Check images, charts and older layouts by eye; standard slides use the export layout, which can differ slightly from the canvas.",
+      "The command leaves your deck unchanged and works independently of Deck feedback.",
+    ],
+    howTo:
+      "Open a presentation and choose Flag overflow. Press Escape to return to the slide you started from.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
