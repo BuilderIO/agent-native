@@ -987,7 +987,7 @@ export const gradeReasons: Partial<
     Immich: {
       Compatibility: {
         sentence:
-          "We haven't tested moving photos from Google Photos to Immich.",
+          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
         status: "Not tested",
       },
       Performance: {
@@ -999,7 +999,7 @@ export const gradeReasons: Partial<
     "Ente Photos": {
       Compatibility: {
         sentence:
-          "We didn’t test moving photos from Google Photos to Ente Photos.",
+          "We saw thumbnails in Ente Photos, but the test library was removed before we could check each full-size picture.",
         status: "Not tested",
       },
       Performance: {
@@ -1839,7 +1839,7 @@ export const gradeReasons: Partial<
     ArmorPaint: {
       Compatibility: {
         sentence:
-          "We didn't try opening Substance 3D Painter projects in ArmorPaint.",
+          "We didn’t have a copy of ArmorPaint available to try opening a Painter project.",
         status: "Not tested",
       },
       Performance: {
@@ -1864,7 +1864,7 @@ export const gradeReasons: Partial<
     TextureCraft: {
       Compatibility: {
         sentence:
-          "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
+          "TextureCraft lists no support for Painter projects, and we couldn’t get a project we had permission to test.",
         status: "Not tested",
       },
       Performance: {
@@ -2797,7 +2797,7 @@ export const gradeReasons: Partial<
     Immich: {
       Compatibility: {
         sentence:
-          "We haven't tested moving photos from Google Photos to Immich.",
+          "We couldn’t set up an isolated Immich library for the Google Photos import test.",
         status: "Not tested",
       },
       Performance: {
@@ -3616,7 +3616,7 @@ export const gradeReasons: Partial<
     TextureCraft: {
       Compatibility: {
         sentence:
-          "Its makers’ own file list leaves out Painter projects, and we haven’t tested one in the app.",
+          "TextureCraft lists no support for Painter projects, and we couldn’t get a project we had permission to test.",
         status: "Not tested",
       },
       Performance: {
