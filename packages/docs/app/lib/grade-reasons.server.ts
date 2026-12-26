@@ -249,11 +249,6 @@ export const gradeReasons: Partial<
       },
     },
     "Open WebUI": {
-      Compatibility: {
-        sentence:
-          "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
@@ -2557,11 +2552,6 @@ export const gradeReasons: Partial<
       },
     },
     "Open WebUI": {
-      Compatibility: {
-        sentence:
-          "Open WebUI’s default setup asks you to create an administrator account. We didn’t create one, so we couldn’t test importing our 10 sample chats.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
