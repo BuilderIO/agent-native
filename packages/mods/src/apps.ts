@@ -5343,7 +5343,9 @@ function updateVerifiedWorktreeGitdirPointer(
     slotIdentity: DirectoryIdentity;
     backupName: string;
   },
-): { dev: string; ino: string; backedUp: boolean } | undefined {
+):
+  | { dev: string; ino: string; backedUp: boolean; origSha256: string }
+  | undefined {
   const worktreesDir = ownedSubdir(common, "worktrees");
   if (!worktreesDir || !gitDir.startsWith(worktreesDir + sep)) return undefined;
   const adminName = gitDir.slice(worktreesDir.length + sep.length);
