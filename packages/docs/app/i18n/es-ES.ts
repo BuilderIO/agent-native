@@ -4494,6 +4494,8 @@ const esES = {
       "En este momento, Rendimiento no cuenta en General para Lightroom Classic, RawTherapee y darktable porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de Lightroom subió.",
     recheckAutoCAD:
       "En este momento, Rendimiento no cuenta en General para AutoCAD y CADCraft porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que la nota de AutoCAD subió y la de CADCraft bajó.",
+    recheckDatabases:
+      "En este momento, Rendimiento no cuenta en General para TablePlus, DataGrip, DBeaver y DbGate porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",

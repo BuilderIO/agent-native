@@ -4500,6 +4500,8 @@ const deDE = {
       "„Leistung“ zählt bei Lightroom Classic, RawTherapee und darktable derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von Lightroom gestiegen.",
     recheckAutoCAD:
       "„Leistung“ zählt bei AutoCAD und CADCraft derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von AutoCAD gestiegen und die von CADCraft gesunken.",
+    recheckDatabases:
+      "„Leistung“ zählt bei TablePlus, DataGrip, DBeaver und DbGate derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",

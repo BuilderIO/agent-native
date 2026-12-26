@@ -4209,6 +4209,8 @@ const zhCN = {
       "目前，“性能”不计入 Lightroom Classic、RawTherapee 和 darktable 的“总体”评分，因为我们正在重新核对这项测试。这就是 Lightroom 的等级上升的唯一原因。",
     recheckAutoCAD:
       "目前，“性能”不计入 AutoCAD和CADCraft 的“总体”评分，因为我们正在重新核对这项测试。这就是 AutoCAD 的等级上升、而 CADCraft 的等级下降的唯一原因。",
+    recheckDatabases:
+      "目前，“性能”不计入 TablePlus、DataGrip、DBeaver 和 DbGate 的“总体”评分，因为我们正在重新核对这项测试。这是它们的总体分数发生变化的唯一原因。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",

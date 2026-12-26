@@ -4475,6 +4475,8 @@ const ptBR = {
       "No momento, Desempenho não conta em Geral para Lightroom Classic, RawTherapee e darktable porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a nota do Lightroom subiu.",
     recheckAutoCAD:
       "No momento, Desempenho não conta em Geral para AutoCAD e CADCraft porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual a nota do AutoCAD subiu e a do CADCraft caiu.",
+    recheckDatabases:
+      "No momento, Desempenho não conta em Geral para TablePlus, DataGrip, DBeaver e DbGate porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
     borderline: "no limite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",

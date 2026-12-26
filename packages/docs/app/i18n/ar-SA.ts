@@ -4383,6 +4383,8 @@ const arSA = {
       "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ Lightroom Classic وRawTherapee وdarktable، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع درجة Lightroom.",
     recheckAutoCAD:
       "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ AutoCAD وCADCraft، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع درجة AutoCAD وانخفاض درجة CADCraft.",
+    recheckDatabases:
+      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ TablePlus وDataGrip وDBeaver وDbGate، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لتغيّر نتائجها الإجمالية.",
     borderline: "حدّي",
     borderlineNote:
       "{{column}} ({{app}}): هذه الدرجة حدّية. تتراوح النتيجة من {{low}} إلى {{high}} مع حذف جولة واحدة.",

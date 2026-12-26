@@ -28,8 +28,9 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable } from "./store-grade-table";
-import { gradeCoverage, originalValues } from "./store-scoring";
+import { appValues, gradeCoverage, originalValues } from "./store-scoring";
 
 afterEach(cleanup);
 
@@ -1047,3 +1048,25 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
     [129.212, 132.261],
   ]);
 });
+
+// oracle-change: The December 24 database tests are being checked again, so none of the four apps has a speed grade.
+it.each(["tableplus", "datagrip"])(
+  "gives no database app a speed grade on the %s guide while the test is checked again",
+  (slug) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert(guide);
+    const { originalScores, rows, fieldwork } = guideScores(guide);
+    expect(fieldwork?.trial).toBeUndefined();
+    expect(fieldwork?.additionalTrials).toBeUndefined();
+    const grades = [originalValues(originalScores)];
+    for (const row of rows) {
+      expect(row.performance).toBeNull();
+      expect(row.performanceNote).toBeUndefined();
+      grades.push(appValues(guideScore(row)));
+    }
+    for (const app of grades)
+      expect(gradeCoverage([app]).overallNotes.map(({ key }) => key)).toEqual([
+        "grades.recheckDatabases",
+      ]);
+  },
+);
