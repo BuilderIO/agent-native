@@ -402,8 +402,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
           app: "Kdenlive",
           cells: [
             { status: "unknown", text: "We found no documented way" },
-            { status: "unknown", text: "We found no documented import" },
-            "Start from the original footage or a finished movie.",
+            { status: "missing", text: "Our test file didn’t open" },
+            "Kdenlive 26.12.0 didn’t open our FCPXML 1.13 test project through Open, OpenTimelineIO import, Add Clip or drag and drop. Start from the original footage or a finished movie.",
           ],
         },
         {

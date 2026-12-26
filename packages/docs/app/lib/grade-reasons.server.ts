@@ -632,7 +632,7 @@ export const gradeReasons: Partial<
     FilmCraft: {
       Compatibility: {
         sentence:
-          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
+          "We couldn’t find 10 published Final Cut projects with their footage to try in FilmCraft.",
         status: "Not tested",
       },
       Performance: {
@@ -649,11 +649,6 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
-      Compatibility: {
-        sentence:
-          "We haven’t opened a real Final Cut project in FilmCraft or Kdenlive yet.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We couldn’t finish a fair speed test of Final Cut Pro and Kdenlive on December 24.",
