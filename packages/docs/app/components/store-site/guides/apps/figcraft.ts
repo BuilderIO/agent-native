@@ -2,7 +2,6 @@ import {
   clipSlide,
   figcraftCards,
   figcraftRadius,
-  figcraftResize,
   figcraftPrototype,
 } from "../clips";
 import { figmaPerformance } from "../figma-performance";
@@ -20,7 +19,7 @@ export const figcraft: AppGuide = {
   description:
     "FigCraft is a free, open-source design app that runs offline. It covers drawing, prototypes and developer handoff, but a Figma copy can lose notes and pattern fills.",
   intro:
-    "Draw a screen, link it to the next one, hand it to a developer. In FigCraft your hands already know what to do, and there’s nothing to pay. So what happens when the rest of your team is still on Figma?",
+    "If you know Figma, drawing a frame and linking it to the next screen will feel familiar in FigCraft. The bigger question is whether your team can work with the files you send back.",
   verdict: {
     intro:
       "If you’re used to Figma, the tools feel familiar and you can design offline. **The bigger adjustment comes when you share work with a team or send designs back to Figma.**",
@@ -42,7 +41,6 @@ export const figcraft: AppGuide = {
   slides: [
     clipSlide(figcraftRadius),
     clipSlide(figcraftPrototype),
-    clipSlide(figcraftCards),
     {
       src: "/store-preview/guides/figcraft/figcraft-developer.webp",
       width: 2880,
@@ -75,9 +73,9 @@ export const figcraft: AppGuide = {
       "FigCraft says it keeps named versions inside its own files.",
     handoff:
       "FigCraft has measurements, notes and code, but not every Dev Mode tool. Figma’s full Dev Mode needs a Dev or Full seat.",
-    ai: "Figma’s AI has a credit limit. FigCraft’s desktop app has an Agent tab, where you connect your own AI account. The browser version and Agent-Native version don’t have it, and we haven’t tried it.",
+    ai: "Figma’s AI has a credit limit. Only FigCraft’s desktop app has the Agent tab for your own AI account, which we haven’t tried.",
     "own-ai":
-      "We couldn’t confirm whether Figma works with your own AI account. FigCraft’s desktop app lets you connect your own, though we haven’t tried it. The browser version doesn’t have the assistant.",
+      "We couldn’t confirm whether Figma works with your own AI account. Only FigCraft’s desktop app lets you connect your own, and we haven’t tried it.",
     "own-files":
       "Figma keeps your files on its servers, and you can save copies. FigCraft keeps ordinary files on your computer.",
     "open-figma":
@@ -103,14 +101,14 @@ export const figcraft: AppGuide = {
           app: "Figma .fig file in",
           cells: [
             { status: "partial", text: "19 of 21 imported" },
-            "Check the layout before you start editing. All six designs we could compare on opening looked different. We couldn’t judge the other 13 imports, and two more files crashed FigCraft on import.",
+            "All six designs we could compare on opening looked different. We couldn’t judge the other 13 imports, and two more files crashed FigCraft on import.",
           ],
         },
         {
           app: "Figma design edited in FigCraft and saved as .fig",
           cells: [
             { status: "partial", text: "5 of 19 matched apart from our edit" },
-            "Our heading stayed editable and read exactly as we wrote it in all 19 copies. The comparison covers only the views we checked. FigCraft says it leaves out comments, developer notes, measurements and pattern fills.",
+            "Our heading stayed editable and read exactly as we wrote it in all 19 copies. FigCraft says it leaves out comments, developer notes, measurements and pattern fills.",
           ],
         },
         {
@@ -136,16 +134,32 @@ export const figcraft: AppGuide = {
       "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "For the Figma file test, we changed one heading in each design FigCraft could import and sent the copy back. Figma opened every returned copy without repair, with the heading in place. Of 21 published designs, two crashed on import, 14 looked different back in Figma and two more looked different in FigCraft. We left three out because we couldn’t check how they first looked in FigCraft. We used FigCraft 0.20.0’s web edition on rented Macs.",
+      "We changed a heading in each design FigCraft’s 0.20.0 web edition could import. Figma opened every returned copy without repair, with the heading in place.",
     ],
     [
-      "We checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next.",
+      "Of 21 designs, two crashed on import, 14 looked different back in Figma and two more looked different in FigCraft. We left three out because we couldn’t check how they first looked in FigCraft.",
+    ],
+    [
+      "We compared the originals and returned copies in Figma in Safari with Figma’s font helper running because desktop sign-in failed. For two designs, the editing and checking Macs had different versions of Avenir and Avenir Next.",
     ],
     [
       "FigCraft’s Features grade fell from B to C because we now give half credit for its desktop assistant and connecting your own AI account.",
     ],
     [
-      "We didn’t start a live session or publish a library from the web edition, so we can’t say whether either works.",
+      "We didn’t try a live session or a team server. The browser let us publish a component inside one file but refused to attach a local library.",
+    ],
+    [
+      "For MCP we checked ",
+      {
+        text: "FigCraft 0.20.0’s server code",
+        href: "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20/crates/mcp/src/lib.rs",
+      },
+      " and ",
+      {
+        text: "Figma’s MCP guide",
+        href: "https://github.com/figma/mcp-server-guide",
+      },
+      ". We didn’t run either server.",
     ],
     [
       "We checked wrapping, layer resizing, developer view (including spacing), a change to a main component and a linked prototype on our own designs. Our descriptions of exported prototypes, comments, the desktop Agent tab, plugins and version history come from ",
@@ -153,7 +167,6 @@ export const figcraft: AppGuide = {
       ". We haven’t tried them.",
     ],
   ],
-  credits: [{ text: "Red hour clip: our own build with mods in it." }],
   original: "figma",
   stories: [
     {
@@ -200,7 +213,7 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**FigCraft handles a grid of cards well when you build it from scratch.** As the page goes from four columns to two, the first two trips move below the title. With wrapping on, you can change the width without moving each card by hand.",
+            "**FigCraft can rearrange a grid as you resize the page.** With wrapping on, the first two trips move below the title as the layout goes from four columns to two.",
           ],
         },
         {
@@ -208,19 +221,8 @@ export const figcraft: AppGuide = {
             "We tried this on a page built in FigCraft. If you’re bringing a layout over from Figma, check it at each width you plan to use.",
           ],
         },
-        {
-          images: [
-            {
-              label: "FigCraft",
-              detail: "Wide and narrow layouts",
-              src: "/store-preview/guides/figcraft/figcraft-cards-widths.webp",
-              alt: "Shore and Bloom sit beside the title in the four-column layout and move below it in the two-column layout.",
-              width: 1922,
-              height: 756,
-            },
-          ],
-        },
       ],
+      clip: figcraftCards,
     },
     {
       kind: "story",
@@ -229,12 +231,12 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**FigCraft makes repeated changes easy within one design.** As in Figma, you edit the main component once and its linked copies update together. A new button color doesn’t mean hunting for every button. You can also resize artwork without disturbing text on its own layer.",
+            "**Change one button and its linked copies update throughout the file.** We changed the main button from white to orange, and all four product cards picked up the new color.",
           ],
         },
         {
           text: [
-            "For parts that a whole team shares across files, Figma is the safer choice.",
+            "**For a button shared across files, choose Figma’s team libraries.** FigCraft can share a library through a server, but the Agent-Native web edition blocks that connection and refused to attach a local library file.",
           ],
         },
         {
@@ -258,7 +260,6 @@ export const figcraft: AppGuide = {
           ],
         },
       ],
-      clip: figcraftResize,
     },
     {
       kind: "story",
@@ -267,12 +268,22 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Handoff works best when your developer can open FigCraft too.** In this coffee app, the developer can read the selected button’s dimensions, corner radius, color and CSS in one panel. FigCraft is free. Figma’s full Dev Mode requires a Dev or Full seat.",
+            "**A developer who opens the FigCraft file can copy CSS straight from the design.** For the coffee app’s order button, the panel gives the exact size, corner radius and background color.",
           ],
         },
         {
           text: [
-            "If your developer works in Figma, send measurements and notes separately. FigCraft says its Figma export leaves both out.",
+            "Figma’s Dev Mode puts measurements and code beside the design for teammates with a Dev or Full seat. FigCraft is free, but its Figma export leaves out measurements and developer notes, so send those separately.",
+          ],
+        },
+        {
+          text: [
+            "**Both support MCP, which lets an AI coding assistant read a design.** Figma’s server can connect designs to components in your codebase through Code Connect.",
+          ],
+        },
+        {
+          text: [
+            "FigCraft’s command-line app runs a local MCP server that can inspect layers and take screenshots. It works with the desktop app or without a window, and it’s separate from the web edition Get installs.",
           ],
         },
         {
@@ -343,13 +354,13 @@ export const figcraft: AppGuide = {
     ],
     [
       "Does FigCraft have AI built in?",
-      "**Yes, in the desktop app.** Its Agent tab edits the open design, and you connect your own AI account or a model on your computer. The browser version and the Agent-Native version don’t have it. We haven’t tried it.",
+      "**Only the desktop app has the Agent tab.** It can edit your design using your own AI account or a local model, but we haven’t tried it.",
       "FigCraft’s notes on the Agent tab",
       fc + "docs/harness.md",
     ],
     [
       "What can I export from FigCraft?",
-      "**PNG, JPG, WebP, SVG and PDF**, according to its documentation. Text stays selectable in a PDF. In an SVG you can keep text as text or turn it into shapes, which helps when the other person doesn’t have your font.",
+      "**FigCraft lists PNG, JPG, WebP, SVG and PDF.** PDFs keep selectable text, and SVGs can turn text into shapes if the recipient lacks the font.",
       "FigCraft’s file formats",
       fc + "docs/file-format-parity.md",
     ],
