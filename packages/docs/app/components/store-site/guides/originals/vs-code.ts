@@ -109,7 +109,7 @@ export const vsCode: OriginalGuide = {
       kind: "images",
       id: "terminal",
       heading: "Can you run commands without leaving the editor?",
-      body: "Yes. Both open a terminal under your code. We ran the same small script in each, and the answer appeared right below the file we were editing.",
+      body: "Yes. Both open a terminal under your code. Both ran a small script, and the answer appears right below the file you are editing.",
       images: [
         {
           label: "VS Code",

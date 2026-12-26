@@ -204,7 +204,7 @@ export const ghostty: AppGuide = {
           images: [
             {
               label: "Ghostty",
-              detail: "Version 1.4.0 for Mac",
+              detail: "for Mac",
               src: "/store-preview/guides/warp/ghostty-quick-terminal.webp",
               alt: "Ghostty’s quick terminal across the top of a Mac desktop, after three passing checks",
               width: 1920,
@@ -241,7 +241,7 @@ export const ghostty: AppGuide = {
           images: [
             {
               label: "Ghostty",
-              detail: "Version 1.4.0 for Mac",
+              detail: "for Mac",
               src: "/store-preview/guides/warp/ghostty-config-lookup.webp",
               alt: "A four-line Ghostty settings file, followed by Ghostty’s explanation of where the quick terminal can appear",
               width: 1440,

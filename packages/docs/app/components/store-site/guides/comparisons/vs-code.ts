@@ -308,7 +308,7 @@ export const vsCode: GuideData = {
         id: "browser",
         name: "Works in a browser",
         values: ["verified", "verified", "missing"],
-        note: "You can host code-server yourself to use VS Code (OSS) in a browser. VS Code can too, once you set up a tunnel to a computer that stays on. Zed is a desktop app only.",
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Microsoft’s web editor handles light edits without a tunnel. For a terminal and debugger, connect to a computer running VS Code that stays on. Zed is a desktop app only.",
         sources: [
           "https://code.visualstudio.com/docs/remote/tunnels",
           "https://github.com/coder/code-server",
