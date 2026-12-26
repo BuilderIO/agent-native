@@ -918,6 +918,10 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
+      Performance: {
+        sentence: "We haven’t timed these editors against Google Docs.",
+        status: "Not tested",
+      },
     },
     "ONLYOFFICE Document Editor": {
       Compatibility: {
@@ -925,12 +929,20 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
+      Performance: {
+        sentence: "We haven’t timed these editors against Google Docs.",
+        status: "Not tested",
+      },
     },
     WordCraft: {
       Compatibility: {
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
+      },
+      Performance: {
+        sentence: "We haven’t timed these apps.",
+        status: "Not tested",
       },
     },
   },
