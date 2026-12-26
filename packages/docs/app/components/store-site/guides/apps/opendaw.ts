@@ -92,6 +92,30 @@ export const opendaw: AppGuide = {
   stories: [
     {
       kind: "story",
+      id: "edit-a-melody",
+      heading: "How easy is it to edit a melody?",
+      blocks: [
+        {
+          text: [
+            "**You can fix a wrong note without playing the whole part again.** Each note’s pitch, timing and loudness can change on its own. That only works for parts made of notes. A recorded voice or guitar is audio, so you can trim or move it but not change its notes. If you build vocals from the best parts of several takes, Ableton Live is the better choice.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "openDAW",
+              src: "/store-preview/guides/opendaw/notes-opendaw.webp",
+              alt: "A melody open in openDAW’s note editor with one note selected",
+              width: 1440,
+              height: 960,
+            },
+          ],
+        },
+      ],
+      credit: ["openDAW Studio (AGPL-3.0-or-later)"],
+    },
+    {
+      kind: "story",
       id: "vst-instruments",
       heading: "What can I bring over from Ableton Live?",
       blocks: [
