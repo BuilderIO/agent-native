@@ -46,12 +46,14 @@ export const pitchAlternatives: AlternativesGuide = {
           text: "Pitch was exactly what I needed: a set of pre-defined slides, graphs, tables which don't allow someone like me to make bad decisions doing presentation",
           source: "Hacker News, 2020",
           url: "https://news.ycombinator.com/item?id=24837362",
+          emphasis: "exactly what I needed",
         },
         {
           kind: "good",
-          text: "Default going into Pitch are beautiful slides, which are fun to work on because it makes it easy to make them beautiful.",
-          source: "Hacker News, 2020",
-          url: "https://news.ycombinator.com/item?id=24840535",
+          text: "In Pitch, from one button you could create a link to share with any external party.",
+          source: "Figma Forum, 2025",
+          url: "https://forum.figma.com/suggest-a-feature-11/easier-sharing-of-presentation-46596",
+          emphasis: "from one button you could create a link",
         },
       ],
       link: ["Visit Pitch", "https://pitch.com/"],
@@ -127,12 +129,14 @@ export const pitchAlternatives: AlternativesGuide = {
             source:
               "Hacker News, 2026, comparing DeckCraft with LibreOffice and OnlyOffice",
             url: "https://news.ycombinator.com/item?id=50820435",
+            emphasis: "much better at opening pptx files",
           },
           {
             kind: "bad",
             text: "Transitions appear stuttery, laggy, and less fluid than expected.",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/deckcraft/issues/1624",
+            emphasis: "Transitions appear stuttery, laggy",
           },
         ],
         questions: [
@@ -219,12 +223,14 @@ export const pitchAlternatives: AlternativesGuide = {
             text: "When several people review a deck on the same self-hosted Open Slide instance, it’s hard to tell who left each comment.",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/open-slide/open-slide/issues/643",
+            emphasis: "hard to tell who left each comment",
           },
           {
             kind: "bad",
             text: "Current export is fine visually, it just makes tables hard to edit after .pptx generation…",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/open-slide/open-slide/issues/731",
+            emphasis: "makes tables hard to edit",
           },
         ],
         questions: [
@@ -294,7 +300,7 @@ export const pitchAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "No way found" },
             { status: "missing", text: "No importer found" },
-            "We found no PowerPoint importer in Open Slide, so plan to start those decks again.",
+            "We found **no PowerPoint importer** in Open Slide, so plan to start those decks again.",
           ],
         },
       ],

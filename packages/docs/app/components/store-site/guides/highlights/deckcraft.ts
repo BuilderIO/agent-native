@@ -9,11 +9,13 @@ export const deckcraftHighlights: ReviewQuote[] = [
     text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice and especially OnlyOffice…",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=50820435",
+    emphasis: "Deckcraft runs much better than LibreOffice",
   },
   {
     kind: "good",
     text: "DeckCraft made pitch decks really easy, and I use them to explain how things work. It's much better than Google Slides, and I actually prefer it.",
     source: "How-To Geek, 2026",
     url: "https://www.howtogeek.com/i-ran-a-free-open-source-app-stack-instead-of-microsoft-365-for-a-month/",
+    emphasis: "made pitch decks really easy",
   },
 ];

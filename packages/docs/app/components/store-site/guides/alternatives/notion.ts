@@ -37,12 +37,14 @@ export const notionAlternatives: AlternativesGuide = {
           text: "The collaborative components feel really powerful.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43378851",
+          emphasis: "collaborative components feel really powerful",
         },
         {
           kind: "bad",
           text: "Everything is in your face and navigation seems clunky when you organise things one under the other.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=45214412",
+          emphasis: "navigation seems clunky",
         },
       ],
       questions: [
@@ -128,12 +130,14 @@ export const notionAlternatives: AlternativesGuide = {
             text: "Good for making plans, todo lists, orginize project and so on.",
             source: "Linux app store, 2024",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#616803",
+            emphasis: "Good for making plans",
           },
           {
             kind: "bad",
             text: "It used to work well, but after the most recent update it completely broke on my system, and doing a purge and reinstall did not solve the problem.",
             source: "Linux app store, 2026",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/io.appflowy.AppFlowy#675981",
+            emphasis: "it completely broke on my system",
           },
         ],
         questions: [
@@ -243,7 +247,7 @@ export const notionAlternatives: AlternativesGuide = {
               text: "Individual files in our test, no account",
             },
             { status: "missing", text: "0 of 12 pages looked right" },
-            "Every date in our sample CSVs appeared a day early in AppFlowy (US Pacific). Pictures beside sample Markdown didn’t appear.",
+            "Every date in our sample CSVs **appeared a day early in AppFlowy (US Pacific)**. Pictures beside sample Markdown didn’t appear.",
           ],
         },
         {
