@@ -118,8 +118,8 @@ export const deckcraft: AppGuide = {
     {
       kind: "images",
       id: "presenting-with-deckcraft",
-      heading: "Does DeckCraft work well for giving a presentation?",
-      body: "It can, but **rehearse on the computer you’ll use.** DeckCraft’s documentation lists 64 animation effects and rules out WMV video. Users have reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux. **Check what your audience sees.** One presenter shared their notes by mistake when the two windows appeared on the same screen. Move the notes to your own screen before you start.",
+      heading: "Can I set slide transitions and give my talk in DeckCraft?",
+      body: "**Yes. Like PowerPoint, DeckCraft has a Transitions tab where you choose how one slide gives way to the next.** Rehearse on the computer you’ll use, especially if your talk includes animations or video. DeckCraft’s documentation lists 64 animation effects and rules out WMV video. Users have reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux. **Check what your audience sees.** One presenter shared their notes by mistake when the two windows appeared on the same screen. Move the notes to your own screen before you start.",
       images: [
         {
           label: "PowerPoint’s Transitions tab",
@@ -164,8 +164,8 @@ export const deckcraft: AppGuide = {
     {
       kind: "images",
       id: "fonts-in-deckcraft",
-      heading: "Does DeckCraft show fonts correctly?",
-      body: "**It depends on the edition.** The web edition Get installs can’t use the fonts on your computer, and DeckCraft’s documentation warns that it can show boxes in place of Arabic or Hebrew letters. DeckCraft for Mac uses installed fonts, though one user reported trouble with an Arabic one. Whichever you use, look through the slide sorter for crowded headings, then open those slides to check the smaller labels.",
+      heading: "How can I spot font problems before I present?",
+      body: "**Start in the slide sorter.** Look across the thumbnails for crowded headings, then open those slides to check the smaller labels. The web edition Get installs can’t use the fonts on your computer, and DeckCraft’s documentation warns that it can show boxes in place of Arabic or Hebrew letters. DeckCraft for Mac uses installed fonts, though one user reported trouble with an Arabic one.",
       images: [
         {
           label: "PowerPoint’s slide sorter",
@@ -195,8 +195,8 @@ export const deckcraft: AppGuide = {
     {
       kind: "images",
       id: "copy-and-paste-in-deckcraft",
-      heading: "Can I copy and paste text, pictures and shapes in DeckCraft?",
-      body: "**Use the keyboard, and don’t trust the Paste button.** In version 0.20, the Paste button and right-click Paste don’t bring in what you copied from another app, and can erase text you had selected. Text should paste with Ctrl+V or Cmd+V. If something disappears, press Undo.\n\n**Building a talk from old decks is slow.** Slides and shapes can’t be copied between two DeckCraft windows. A report of copied pictures not arriving, on several systems, is still open too, so use the Picture button if yours doesn’t. We haven’t tested pasting from other apps ourselves.",
+      heading: "How do I replace a heading with text from another app?",
+      body: "**Click inside the text box and use Ctrl+V or Cmd+V.** Avoid the Paste button on the Home tab and the right-click Paste command. In DeckCraft 0.20, both can erase the selected text without inserting what you copied from another app. If that happens, press Undo.\n\n**Building a talk from old decks is slow.** Slides and shapes can’t be copied between two DeckCraft windows. A report of copied pictures not arriving, on several systems, is still open too, so use the Picture button if yours doesn’t. We haven’t tested pasting from other apps ourselves.",
       images: [
         {
           label: "PowerPoint’s Home tab",
