@@ -841,7 +841,7 @@ export const wordcraftContract: StudyClip = {
 
 export const wordcraftPaper: StudyClip = {
   src: "/store-preview/guides/word/paper-wordcraft-clip.mp4?v=e558d4f86f",
-  poster: "/store-preview/guides/word/paper-wordcraft-clip.webp?v=d6fb1873e8",
+  poster: "/store-preview/guides/word/paper-wordcraft-clip.webp?v=14f666695a",
   width: 1280,
   height: 800,
   alt: "Changing the paper size from Letter to A4 and back in an invented seasonal model document in WordCraft.",
@@ -868,7 +868,7 @@ export const wordcraftTable: StudyClip = {
 export const wordcraftLetter: StudyClip = {
   src: "/store-preview/guides/wordcraft/letter-wordcraft-clip.mp4?v=441de865ce",
   poster:
-    "/store-preview/guides/wordcraft/letter-wordcraft-clip.webp?v=32b7038d7a",
+    "/store-preview/guides/wordcraft/letter-wordcraft-clip.webp?v=c50aaf8554",
   width: 1280,
   height: 800,
   alt: "Bolding the date line in an invented three-line letter in WordCraft.",
