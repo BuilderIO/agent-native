@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "f0ad4207dc35",
-      "t": "**기존 어셈블리의 스케치나 메이트를 편집해야 한다면 SOLIDWORKS를 계속 사용하세요.** 새 부품을 만들 때는 SolidCraft로 브라우저에서 모델링할 수 있고, FreeCAD로 CNC 밀링 가공 경로도 계획할 수 있습니다."
+      "h": "a467593a1dcc",
+      "t": "SolidCraft와 FreeCAD 모두 무료로 부품을 설계할 수 있습니다. SOLIDWORKS 조립품 수정부터 시제품 출력과 최종 부품 가공까지, **우리 작업장에 맞는 도구는 무엇일까요**?"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

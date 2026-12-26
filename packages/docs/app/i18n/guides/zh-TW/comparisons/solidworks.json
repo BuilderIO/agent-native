@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "f0ad4207dc35",
-      "t": "**如果您需要編輯現有組合件中的草圖或配合關係，就繼續使用 SOLIDWORKS。**製作新零件時，SolidCraft 讓您在瀏覽器中建模，FreeCAD 也能規劃 CNC 銑床的切削路徑。"
+      "h": "a467593a1dcc",
+      "t": "SolidCraft 和 FreeCAD 都能免費設計零件。要修改 SOLIDWORKS 組合件、列印原型或加工最終零件，**哪一款更適合你的工作室**？"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

@@ -9,8 +9,8 @@
       "t": "Évaluation réalisée en décembre 2026"
     },
     "rev:solidcraft:choice": {
-      "h": "7a73f460387d",
-      "t": "Une alternative gratuite et open source à SOLIDWORKS pour créer de nouvelles pièces"
+      "h": "b2fb7a9facca",
+      "t": "Une alternative libre et gratuite à SOLIDWORKS"
     },
     "rev:solidcraft:reason": {
       "h": "981258cba3fb",
@@ -53,8 +53,8 @@
       "t": "SolidCraft est une application gratuite et open source de conception 3D pour créer des pièces à imprimer. Choisissez SOLIDWORKS si vous devez modifier des assemblages natifs ou planifier l’usinage."
     },
     "rev:solidcraft:v.intro": {
-      "h": "4b8f0713d670",
-      "t": "**SolidCraft est une application gratuite de conception 3D pour dessiner une pièce, ajuster ses dimensions et l’imprimer.** Gardez SOLIDWORKS si vous devez modifier les esquisses d’origine d’un fournisseur ou la façon dont les pièces s’assemblent."
+      "h": "4eba2327acb1",
+      "t": "Avec SolidCraft, vous pouvez esquisser une pièce, ajuster ses dimensions et la préparer pour l’impression. Mais **que pouvez-vous modifier** si la pièce a été conçue dans SOLIDWORKS ?"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "72ccd5682e22",

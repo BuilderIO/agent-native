@@ -9,8 +9,8 @@
       "t": "2026년 12월 검토"
     },
     "rev:solidcraft:choice": {
-      "h": "7a73f460387d",
-      "t": "새 부품 설계를 위한 무료 오픈 소스 SOLIDWORKS 대안"
+      "h": "b2fb7a9facca",
+      "t": "SOLIDWORKS를 대체할 무료 오픈 소스 설계 도구"
     },
     "rev:solidcraft:reason": {
       "h": "981258cba3fb",
@@ -53,8 +53,8 @@
       "t": "SolidCraft는 출력할 부품을 만드는 무료 오픈 소스 3D 디자인 앱입니다. 기본 어셈블리를 편집하거나 가공 계획을 세워야 한다면 SOLIDWORKS를 선택하세요."
     },
     "rev:solidcraft:v.intro": {
-      "h": "4b8f0713d670",
-      "t": "**SolidCraft는 부품을 스케치하고 치수를 조정한 뒤 출력하려는 분을 위한 무료 3D 디자인 앱입니다.** 공급업체의 원본 스케치나 부품 간 움직임을 수정해야 한다면 SOLIDWORKS를 계속 사용하세요."
+      "h": "4eba2327acb1",
+      "t": "SolidCraft에서는 부품을 스케치하고 치수를 조정한 뒤 3D 프린팅을 준비할 수 있습니다. 그런데 SOLIDWORKS에서 설계한 부품이라면 **어디까지 수정할 수 있을까요**?"
     },
     "rev:solidcraft:v.good[0]": {
       "h": "72ccd5682e22",
