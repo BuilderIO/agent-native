@@ -1,0 +1,852 @@
+{
+  "units": {
+    "alt:premiere-pro:lead": {
+      "h": "03246bee9391",
+      "t": "**Dejar Premiere Pro es más fácil entre proyectos, no a mitad de las revisiones de un cliente.** Ninguno de los tres editores gratuitos de aquí abrió un proyecto de Premiere en las versiones que comprobamos, así que la pregunta es cuánto de la edición está dispuesto a rehacer."
+    },
+    "alt:premiere-pro:overview": {
+      "h": "f1faed220321",
+      "t": "**Kdenlive** es ideal para una entrevista o un documental que empiece desde cero y termine usted mismo; **FilmCraft** es el que más se parece a Premiere si hace vídeos cortos, y **Shotcut** sirve para montar de forma sencilla material variado."
+    },
+    "alt:premiere-pro:orig.intro": {
+      "h": "660dfae219b4",
+      "t": "Premiere Pro es el editor de vídeo por suscripción de Adobe para Mac y Windows."
+    },
+    "alt:premiere-pro:orig.slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "Premiere Pro abierto con la película de viajes por la Noruega ártica"
+    },
+    "alt:premiere-pro:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro con sus herramientas de color junto a una cascada congelada"
+    },
+    "alt:premiere-pro:orig.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro con subtítulos en una escena de Tears of Steel"
+    },
+    "alt:premiere-pro:orig.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:orig.slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro con el mezclador de audio abierto"
+    },
+    "alt:premiere-pro:orig.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:orig.rev.intro": {
+      "h": "b918a6c0da73",
+      "t": "Premiere es la opción segura cuando alguien espera recibir de vuelta un proyecto de Premiere, y sus funciones de búsqueda y transcripción ahorran tiempo en trabajos con mucho metraje."
+    },
+    "alt:premiere-pro:orig.rev.good[0]": {
+      "h": "76f3abd8f813",
+      "t": "**Las revisiones son sencillas.** En Premiere, el cambio que pide un cliente se resuelve con una edición rápida, sin convertir la línea de tiempo y reparar los problemas después."
+    },
+    "alt:premiere-pro:orig.rev.good[1]": {
+      "h": "3233193cf903",
+      "t": "**La búsqueda encuentra planos por descripción.** Buscar “dos personas en un puente” mostró el clip correcto, mucho más práctico que recorrer nombres de archivo en un proyecto grande."
+    },
+    "alt:premiere-pro:orig.rev.good[2]": {
+      "h": "326cb602df21",
+      "t": "**Los subtítulos parten de una transcripción.** Premiere convirtió el habla en subtítulos que pudimos corregir, aunque algunas palabras necesitaron una segunda revisión."
+    },
+    "alt:premiere-pro:orig.rev.bad[0]": {
+      "h": "50d4b2e8d6a5",
+      "t": "**Hay que seguir pagando entre trabajos.** El plan individual de Adobe en EE. UU. cuesta $22.99 al mes con compromiso anual y facturación mensual."
+    },
+    "alt:premiere-pro:orig.rev.bad[1]": {
+      "h": "f6e8afa24892",
+      "t": "**Hasta las exportaciones del propio Premiere pierden trabajo.** Los ajustes de color desaparecieron al volver a abrir sus propias exportaciones OpenTimelineIO y AAF, así que conserve el proyecto original."
+    },
+    "alt:premiere-pro:orig.rev.q[0].text": {
+      "h": "7e895d32b4ab",
+      "t": "no tiene rival si necesita un proyecto compatible entre distintos programas"
+    },
+    "alt:premiere-pro:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:premiere-pro:orig.rev.q[1].text": {
+      "h": "2cf0246ffe8e",
+      "t": "He tenido muchos menos casos de trabajo perdido con kdenlive que con Premiere Pro"
+    },
+    "alt:premiere-pro:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:orig.rev.q[2].text": {
+      "h": "4b1be11a0c64",
+      "t": "No podría trabajar sin la función de proxy de Premiere."
+    },
+    "alt:premiere-pro:orig.rev.q[2].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "alt:premiere-pro:orig.rev.q[3].text": {
+      "h": "36e145ddba2e",
+      "t": "Premiere Pro se bloqueaba con frecuencia y era un poco tedioso de usar para tareas sencillas."
+    },
+    "alt:premiere-pro:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:orig.rev.link": {
+      "h": "674c931dc9f6",
+      "t": "Visite Premiere Pro"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].q": {
+      "h": "5b428d09d7ff",
+      "t": "¿Puedo enviar una edición a alguien que no tenga Premiere?"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].a": {
+      "h": "92ce1e12d98a",
+      "t": "Adobe ofrece exportaciones en Final Cut Pro XML, AAF y OpenTimelineIO. Pregunte qué formato acepta la otra persona y envíele también los archivos multimedia y un vídeo de referencia."
+    },
+    "alt:premiere-pro:orig.rev.qa[0].sources[0]": {
+      "h": "b141594ec515",
+      "t": "Formatos de exportación de Adobe"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].q": {
+      "h": "c67c672f78dd",
+      "t": "¿Con $22.99 se compra solo un mes de Premiere?"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].a": {
+      "h": "429376aeb678",
+      "t": "No. Ese precio corresponde a un plan anual con facturación mensual."
+    },
+    "alt:premiere-pro:orig.rev.qa[1].sources[0]": {
+      "h": "73d3dddc1a7e",
+      "t": "Planes de Adobe"
+    },
+    "alt:premiere-pro:app:kdenlive.intro": {
+      "h": "fe0d4f28c4a0",
+      "t": "Kdenlive es adecuado para proyectos grandes que empiece desde cero, no para proyectos antiguos de Premiere, porque la versión 26.12 no puede abrirlos. Su manual explica la edición multicámara y las copias más ligeras de clips grandes. Es gratis y lo ofrece KDE."
+    },
+    "alt:premiere-pro:app:kdenlive.slides[0].alt": {
+      "h": "c66df5e9f252",
+      "t": "Kdenlive abierto con la película de viajes por la Noruega ártica"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[1].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive con sus herramientas de color junto a una cascada congelada"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[2].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive con subtítulos en una escena de Tears of Steel"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive con el mezclador de audio abierto"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.intro": {
+      "h": "4e608ab3c265",
+      "t": "Kdenlive está pensado para proyectos largos que termine usted mismo, con secuencias anidadas y monitores de forma de onda que reconocerán quienes usan Premiere."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[0]": {
+      "h": "ca0ac37b9476",
+      "t": "**Su manual explica la edición multicámara y los proxies.** Describe cómo cambiar de cámara durante la reproducción y editar con copias más ligeras de clips grandes. No hemos probado ninguna de las dos funciones."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[1]": {
+      "h": "7afd95d3d1e9",
+      "t": "**Los elementos recurrentes se guardan en un solo lugar.** El manual muestra cómo colocar una secuencia dentro de otra, de modo que una introducción que reutilice se edita una sola vez."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[2]": {
+      "h": "d39270e85c35",
+      "t": "**Ofrece buenas herramientas para etalonar.** Las ruedas de color están junto a los monitores de forma de onda, para que pueda ver dónde las zonas brillantes corren el riesgo de perder detalle."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.bad[0]": {
+      "h": "5420f714363b",
+      "t": "**Para trasladar una edición de Premiere hay que hacer reparaciones.** Kdenlive 26.12.0 en Mac no puede abrir archivos de proyecto de Premiere (.prproj), y las líneas de tiempo exportadas llegaron con títulos ausentes o imágenes redimensionadas, así que es mejor para proyectos nuevos."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
+      "h": "e56b5aa61b5a",
+      "t": "**La conversión de voz a texto requiere configuración, sobre todo en Mac.** El manual de Kdenlive pide Python y un modelo de voz. Incluye instrucciones para Python en Windows y Linux, pero ninguna para Mac."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
+      "h": "6eca5aee47c4",
+      "t": "Sí quiero usar Kdenlive, pero vengo de Shotcut y la interfaz no me pareció tan fácil de usar, sobre todo para manejar la línea de tiempo..."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[1].text": {
+      "h": "4e49b9941177",
+      "t": "Llevo 7 años usando Kdenlive y no podría estar más contento. He trabajado en varios documentales cada año con él y no deja de mejorar."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Tienda de aplicaciones de Linux, enero de 2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[2].text": {
+      "h": "3743298fb2d2",
+      "t": "Tiene muchas más funciones que los editores básicos como iMovie, pero su curva de aprendizaje no es abrumadora"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].q": {
+      "h": "356cf6930b7d",
+      "t": "¿Puedo conservar mis títulos al enviar una edición de Kdenlive a FilmCraft?"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
+      "h": "78d2b5e23b1e",
+      "t": "Cuente con tener que rehacerlos. La herramienta de línea de comandos de FilmCraft conservó los cortes y la música de una exportación OpenTimelineIO de Kdenlive, pero faltaban los títulos."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "81deb1a70197",
+      "t": "Exportación OpenTimelineIO de Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[1]": {
+      "h": "761ef273b8bf",
+      "t": "Formatos de FilmCraft"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].q": {
+      "h": "f463ee4c0218",
+      "t": "¿Puedo aislar a una persona en Kdenlive?"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].a": {
+      "h": "404651ed9732",
+      "t": "El manual de Kdenlive explica cómo seleccionar un sujeto con Object Mask. Necesita Python y una descarga aparte.\n\nNo lo hemos probado."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "6b02179939c2",
+      "t": "Object Mask"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "3c3f1d020ad1",
+      "t": "Configuración de Python"
+    },
+    "alt:premiere-pro:app:filmcraft.intro": {
+      "h": "14082822e8b3",
+      "t": "FilmCraft es un editor gratuito con una línea de tiempo y un mezclador al estilo de Premiere. Get instala la edición web. El vídeo y las imágenes de aquí muestran FilmCraft 0.21.1 para Mac."
+    },
+    "alt:premiere-pro:app:filmcraft.slides[0].alt": {
+      "h": "338b69e00516",
+      "t": "FilmCraft 0.21.1 para Mac con su proyecto de demostración integrado. Al arrastrar el cabezal de reproducción, la vista previa pasa de una puesta de sol sobre el océano a una aurora y luego vuelve a la puesta de sol."
+    },
+    "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
+      "h": "338b69e00516",
+      "t": "FilmCraft 0.21.1 para Mac con su proyecto de demostración integrado. Al arrastrar el cabezal de reproducción, la vista previa pasa de una puesta de sol sobre el océano a una aurora y luego vuelve a la puesta de sol."
+    },
+    "alt:premiere-pro:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft con sus herramientas de color junto a una cascada helada"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft con subtítulos en una escena de Tears of Steel"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].alt": {
+      "h": "876f51a69c01",
+      "t": "FilmCraft con el mezclador de audio abierto"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.intro": {
+      "h": "c2dc0baa6c92",
+      "t": "FilmCraft es el que más se parece a Premiere de los tres, aunque sus creadores aún lo consideran una versión alfa."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[0]": {
+      "h": "8402afe8dfe3",
+      "t": "**Recorta con el teclado.** El manual de FilmCraft indica que Q y W sirven para hacer recortes con desplazamiento y que el monitor muestra ambos lados del corte."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[1]": {
+      "h": "706dce7a2b80",
+      "t": "**Puedes poner música de fondo bajo una voz.** Los creadores describen un mezclador que graba los movimientos de los deslizadores durante la reproducción para que puedas ajustarlos después."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[2]": {
+      "h": "8b4585ae7e1e",
+      "t": "**Puedes incrustar subtítulos en la imagen.** En la edición web de FilmCraft, los archivos MP4 y MOV exportados conservaron tanto el texto como el sonido."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
+      "h": "6b80a6c98b54",
+      "t": "**Comprueba los clips antes de continuar un montaje.** Los creadores de FilmCraft lo consideran una versión alfa. Su edición web abrió las 12 líneas de tiempo que exportamos de Premiere, pero no pudo vincular el material."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
+      "h": "58ff676fa14d",
+      "t": "**Aún no hay subtítulos automáticos.** FilmCraft 0.21.1 no puede convertir voz en texto. Sus creadores describen la transcripción automática en versiones de prueba posteriores."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[2]": {
+      "h": "5677a0a9978a",
+      "t": "**Los efectos que dependen de complementos no están disponibles.** Los creadores dicen que esta versión no puede cargar complementos VST3, Audio Units ni OpenFX, así que guarda una copia terminada de cualquier plano que dependa de uno."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "Llevo un tiempo usando filmcraft para editar vídeo y no he tenido ningún problema."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "Por más que lo intenté, no conseguí que FilmCraft volviera a vincular los archivos multimedia, a pesar de que el cuadro de diálogo Relink tenía un aspecto muy familiar."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].q": {
+      "h": "a864b261f016",
+      "t": "¿Puede FilmCraft importar solo una parte de un proyecto de Premiere?"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].a": {
+      "h": "bae1060a8dab",
+      "t": "FilmCraft web 0.21.1 no admite archivos .prproj. Los creadores describen una importación parcial en una versión de prueba posterior, que deja fuera los subtítulos y algunos efectos.\n\nNo lo hemos probado."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "4b2f302570f7",
+      "t": "FilmCraft 0.21.1"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].sources[1]": {
+      "h": "a4e611ef17d5",
+      "t": "Versión de prueba posterior"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].q": {
+      "h": "1debcc808556",
+      "t": "¿Por qué FilmCraft para Mac exportó un vídeo sin mis subtítulos?"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].a": {
+      "h": "f14eb3bbc3a6",
+      "t": "Al cambiar de formato, los subtítulos se restablecieron a None en la app para Mac, aunque la vista previa seguía mostrando el texto. Después de elegir el formato, selecciona Burn Captions Into Video o Create Sidecar File."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "81b4002b292b",
+      "t": "Resultados de exportación para Mac"
+    },
+    "alt:premiere-pro:app:shotcut.intro": {
+      "h": "ff66916f3ad9",
+      "t": "Shotcut es un editor gratuito de escritorio para hacer cortes sencillos, con conversión de voz a texto integrada."
+    },
+    "alt:premiere-pro:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "Shotcut abierto con la película de viajes por el Ártico noruego"
+    },
+    "alt:premiere-pro:app:shotcut.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut con sus herramientas de color junto a una cascada helada"
+    },
+    "alt:premiere-pro:app:shotcut.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Shotcut con subtítulos en una escena de Tears of Steel"
+    },
+    "alt:premiere-pro:app:shotcut.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].alt": {
+      "h": "9f6597e076d9",
+      "t": "Shotcut con el diseño de audio abierto"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:shotcut.rev.intro": {
+      "h": "427111468ea7",
+      "t": "Shotcut es más adecuado para proyectos nuevos que para los antiguos, ya que no pudo importar nuestros proyectos de Premiere ni una línea de tiempo editable en Linux."
+    },
+    "alt:premiere-pro:app:shotcut.rev.good[0]": {
+      "h": "92fa83feb999",
+      "t": "**Admite material variado sin tener que importarlo.** Los creadores de Shotcut dicen que admite una gran variedad de formatos de audio y vídeo, y que puedes mezclar tamaños y frecuencias de fotogramas en una misma línea de tiempo."
+    },
+    "alt:premiere-pro:app:shotcut.rev.good[1]": {
+      "h": "8e2218cefdc9",
+      "t": "**No hace falta instalar otro programa para los subtítulos.** La documentación de Shotcut describe un modelo de voz que se descarga desde la app, algo más sencillo que la configuración de Python de Kdenlive."
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[0]": {
+      "h": "7b66cd93d23b",
+      "t": "**Las tareas sencillas requieren algo de aprendizaje.** El texto, el tamaño y la posición se ajustan con filtros, y un reseñador comenta que hay que aprender a usarlos. Sugiere buscar rápidamente en YouTube tareas como difuminar una cara."
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[1]": {
+      "h": "b550da8d040c",
+      "t": "**Su lista de edición es demasiado básica para compartirla.** La guía de Shotcut dice que su lista de decisiones de edición (EDL) contiene una sola pista de vídeo y, por lo general, omite títulos, efectos y ajustes de color."
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "No solo fue totalmente estable, sino que la experiencia de edición a 1080p60fps fue excelente."
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Tienda de apps de Linux, abril de 2026"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[1].text": {
+      "h": "8141cd6a6215",
+      "t": "Al intentar reproducir un clip con texto o un efecto, la imagen se ve borrosa, el audio se distorsiona y la reproducción va a saltos, lo que hace que resulte engorrosa."
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Tienda de apps de Linux, abril de 2026"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut funcionó bien en mi Macbook Pro de 2014"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "¡Se congela y se bloquea con frecuencia!"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Tienda de apps de Linux, mayo de 2026"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].q": {
+      "h": "3fd7babb5ff2",
+      "t": "¿Puedo pasar mi secuencia de Premiere a Shotcut?"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].a": {
+      "h": "f9fb10ca1a4a",
+      "t": "No. Shotcut no tiene un importador de proyectos de Premiere, y los que probamos en Linux no se abrieron.\n\nPuedes recortar una película exportada, pero no tendrás pistas separadas."
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "277a9a0369ec",
+      "t": "Formatos compatibles con Shotcut"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].sources[1]": {
+      "h": "4c5aaa3915f7",
+      "t": "Tipos de archivo que reconoce el motor de vídeo de Shotcut"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].q": {
+      "h": "227629addfa3",
+      "t": "¿Cómo bajo la música cuando hay diálogo en Shotcut?"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].a": {
+      "h": "1ea84f0671c3",
+      "t": "La guía de Shotcut indica que pongas la pista de voz encima de la música y luego actives Automatic Audio Ducking en las propiedades de la pista de música. También puedes ajustar el volumen punto por punto."
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "d7315cfa746a",
+      "t": "Guía de Shotcut para la atenuación automática"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].sources[1]": {
+      "h": "bd69ee94c954",
+      "t": "Controles de audio de Shotcut"
+    },
+    "alt:premiere-pro:out:kdenlive.action": {
+      "h": "6c92b940bba1",
+      "t": "Visita Kdenlive"
+    },
+    "alt:premiere-pro:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "Visita Shotcut"
+    },
+    "alt:premiere-pro:compat.heading": {
+      "h": "47820a88ed60",
+      "t": "¿Se abrirán tus proyectos de Premiere?"
+    },
+    "alt:premiere-pro:compat.body": {
+      "h": "5d1cf703665b",
+      "t": "**Ningún editor gratuito de los que aparecen aquí puede hacerse cargo de una edición de Premiere en curso.** Kdenlive y FilmCraft te permiten avanzar parte del camino con una línea de tiempo exportada, y Shotcut parte de una película terminada.\n\n**Los títulos también son frágiles en FilmCraft.** Admite Final Cut Pro 7 XML, AAF y OpenTimelineIO.\n\nEl título desapareció cuando la herramienta de línea de comandos de FilmCraft guardó en XML o AAF una edición hecha en la propia app y volvió a abrirla. AAF también perdió el cambio de velocidad, el zoom y los ajustes de color."
+    },
+    "alt:premiere-pro:compat.evidence": {
+      "h": "9dea34fb3229",
+      "t": "Formatos que puede abrir FilmCraft"
+    },
+    "alt:premiere-pro:compat.table.takeaway": {
+      "h": "c05099ccf46d",
+      "t": "Guarda el material original y una película de referencia antes de trasladar una edición sin terminar."
+    },
+    "alt:premiere-pro:compat.table.caption": {
+      "h": "c86e34aa854d",
+      "t": "Las 12 líneas de tiempo son nuestras, así que estos resultados no cuentan para las notas de Compatibilidad de FilmCraft ni de Kdenlive."
+    },
+    "alt:premiere-pro:compat.table.col[0]": {
+      "h": "3b102762240a",
+      "t": "Proyecto de Premiere (.prproj)"
+    },
+    "alt:premiere-pro:compat.table.col[1]": {
+      "h": "9492c7559db9",
+      "t": "Línea de tiempo exportada (OpenTimelineIO)"
+    },
+    "alt:premiere-pro:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Qué puedes esperar"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[0]": {
+      "h": "80620436df89",
+      "t": "No compatible con Mac"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[1]": {
+      "h": "13c94cdae329",
+      "t": "0 de 12 intactas"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[2]": {
+      "h": "e3993d57dd8b",
+      "t": "Nueve secuencias se abrieron con un título o fundido que faltaba, o con una imagen de tamaño o posición incorrectos. Las otras tres volvieron a Premiere con imágenes más pequeñas."
+    },
+    "alt:premiere-pro:compat.table.row[1].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "No compatible"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[1]": {
+      "h": "13c94cdae329",
+      "t": "0 de 12 intactas"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[2]": {
+      "h": "c3ce0f731543",
+      "t": "FilmCraft web 0.21.1 no reconoció el formato del proyecto. Abrió las líneas de tiempo exportadas, pero no pudo vincular los vídeos."
+    },
+    "alt:premiere-pro:compat.table.row[2].c[0]": {
+      "h": "4beec00edd4a",
+      "t": "No compatible con Linux"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[1]": {
+      "h": "c51cb78f58e3",
+      "t": "No se abrió como edición en Linux"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[2]": {
+      "h": "e41c9104a5cb",
+      "t": "Puedes recortar una película terminada. Para cambiar planos individuales, cuenta con reconstruir la edición."
+    },
+    "alt:premiere-pro:cred[0].text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:cred[1].text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:cred[2].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "cmp:premiere-pro:takeaway": {
+      "h": "a29df87387d1",
+      "t": "**Quédate con Premiere Pro** si un cliente espera recibir de vuelta un proyecto de Premiere editable o si todavía modificas gráficos en After Effects.\n\n**Elige Kdenlive** para una entrevista o un documental nuevos que vayas a terminar por tu cuenta. Sus ruedas de color están junto a los monitores de forma de onda, y su manual explica cómo editar con copias más ligeras de tus vídeos.\n\nReserva tiempo para configurar el reconocimiento de voz.\n\n**Prueba FilmCraft** si conoces la distribución de Premiere y haces vídeos cortos. Comprueba una exportación completa con tus propios vídeos antes de confiarle una fecha de entrega.\n\n**Elige Shotcut** para hacer un montaje sencillo con vídeos variados. Su documentación explica cómo combinar distintas frecuencias de fotogramas y tamaños en una misma línea de tiempo.\n\nPrepara la entrega de un vídeo terminado."
+    },
+    "cmp:premiere-pro:method": {
+      "h": "45ba7aa61124",
+      "t": "Abrimos las mismas ediciones creadas con scripts en un Mac con Premiere Pro 27.0.1, Kdenlive 26.12, la app independiente de FilmCraft 0.21.1 para Mac y Shotcut 26.11.15. Las imágenes muestran los subtítulos originales de la película.\n\nProbamos la transcripción de voz, los archivos SRT, los controles de color, los fotogramas clave y una máscara de un solo fotograma en Premiere; los controles de color en Kdenlive; y la edición y exportación de SRT en la app independiente de FilmCraft para Mac. Get instala la edición web de FilmCraft 0.21.1.\n\nLa usamos en Chrome en un Mac, fuera de la app de escritorio. La nota de Compatibilidad de FilmCraft se refiere a proyectos nativos de Premiere.\n\nComprobamos el importador en la versión web 0.21.1 y probamos tres archivos .prproj públicos en macOS 26.6.2. El formato no es compatible y la app rechazó los tres archivos antes de que apareciera ningún clip.\n\nLa nota de Kdenlive también se refiere a proyectos nativos de Premiere. Kdenlive 26.12.0 rechazó el mismo tipo de archivo en macOS 26.6.2: tres proyectos publicados para un conversor de archivos, con vídeos de sustitución nuestros.\n\nUn proyecto de Kdenlive y una película se abrieron con normalidad. Las transferencias de línea de tiempo de abajo no cuentan para Compatibilidad.\n\nPlaneamos 20 líneas de tiempo distintas con clips de vídeo públicos y las creamos con un script. En un orden que fijamos de antemano, exportamos líneas de tiempo desde Premiere Pro y probamos las 12 primeras.\n\nFilmCraft y Kdenlive recibieron las mismas 12. No son proyectos descargados de otras personas.\n\nNinguna de las 12 se abrió correctamente en la edición web de FilmCraft: las líneas de tiempo se abrieron, pero sus clips siguieron sin aparecer, incluso después de usar el comando Locate de FilmCraft para buscarlos. Puedes sustituir a mano los planos que faltan, uno por uno.\n\nFilmCraft tiene dos comandos para hacerlo. Con From Bin, el tercer plano de un proyecto empezó al comienzo del clip en vez de en el segundo 16, mientras que Match Frame acertó con los cuatro planos después de que fijáramos cada posición en la app. Para Kdenlive, comparamos cada línea de tiempo con la imagen de Premiere en cuanto se abrió.\n\nNueve ya se veían mal, así que no pasaron la prueba y no volvimos a abrirlas en Premiere. En las demás, movimos un corte en la ventana de Kdenlive en un Mac, exportamos la línea de tiempo y la volvimos a abrir en Premiere.\n\nSi vimos algún otro cambio, no pasó la prueba. Las diferencias que solo se podían encontrar dentro del archivo no contaron.\n\nComparamos las imágenes con modelos de IA. Devolvimos a Premiere tres archivos de Kdenlive.\n\nLas ubicaciones de los clips en los archivos de Kdenlive no funcionaron, ni siquiera en el Mac que los creó, así que tuvimos que volver a indicarle a Premiere dónde estaban los clips. No lo contamos como fallo.\n\nEsta fue una prueba de importación y exportación de OpenTimelineIO en Kdenlive 26.12.0 con nuestras 12 líneas de tiempo. Ninguna de las 12 que exportamos desde Premiere volvió correctamente después de hacer un pequeño cambio en Kdenlive.\n\nNueve ya se veían mal al abrirlas en Kdenlive. A cinco les faltaba el título, tres mostraban una imagen más pequeña y con el tamaño o la posición incorrectos, y a una le faltaba un fundido.\n\nLas otras tres se veían bien en Kdenlive, y sus planos, tiempos y nuestro pequeño cambio volvieron correctamente. Sin embargo, ya en Premiere, sus planos eran más pequeños que en la versión de Premiere: todos en dos líneas de tiempo y algunos en la tercera.\n\nComprobamos si se debía a que Premiere tenía que volver a localizar los clips. No era eso: con los clips localizados desde el principio, las imágenes eran idénticas.\n\nLe dimos medio punto a FilmCraft por el intercambio de líneas de tiempo. En nuestra prueba con script en un Mac, importamos un archivo OpenTimelineIO de ocho segundos que habíamos creado.\n\nFilmCraft mantuvo el corte en el segundo cuatro, pero no pudo vincular los dos clips, ni siquiera después de cargarlos primero. En esta prueba no comprobamos el recorrido de ida y vuelta a Premiere.\n\nEse medio punto, en vez de uno entero, bajó de B a C la nota de Funciones de FilmCraft en este apartado. FilmCraft puede importar subtítulos SRT y guardarlos en otro archivo SRT.\n\nEn la edición web, los archivos MP4 y MOV exportados conservaron los subtítulos y el sonido. Comprobamos las demás funciones en los menús y la documentación.\n\nEn FilmCraft y Shotcut vimos los monitores de forma de onda y consultamos información sobre las ruedas de color.\n\nPremiere importó un archivo XML creado con un script y volvió a abrir sus propias exportaciones AAF y OpenTimelineIO. Usamos la herramienta de línea de comandos de FilmCraft para abrir una película corta exportada desde Kdenlive como OpenTimelineIO.\n\nIndicó que faltaban títulos y trató tres transiciones no reconocidas como fundidos cruzados. Kdenlive había omitido los ajustes de color del archivo.\n\nPor separado, usamos la misma herramienta para exportar una edición de FilmCraft como XML y AAF y volver a abrir ambos archivos. Premiere Pro es la referencia de su propio formato, así que no lo probamos por separado.\n\nCuenta como la máxima puntuación en General. No tenemos tiempos comparables.\n\nDesarrollo cuenta la proporción de meses completos con un lanzamiento público desde el estreno, hasta un máximo de los últimos 12. FilmCraft solo tiene un mes completo registrado.\n\nNo pudimos verificar el historial completo de lanzamientos de Premiere Pro. Kdenlive no tiene un gráfico de cambios en el código, porque la copia pública que consultamos en GitHub es un espejo."
+    },
+    "cmp:premiere-pro:row:multicam.note": {
+      "h": "8f03381872e9",
+      "t": "No encontramos ninguna herramienta multicámara en Shotcut. Sus creadores la tienen prevista."
+    },
+    "cmp:premiere-pro:row:captions.note": {
+      "h": "0eb5cb05f454",
+      "t": "Premiere transcribió la voz, pero hubo que corregir algunas palabras. El manual de Kdenlive requiere Python y un modelo de voz, pero no explica cómo instalar Python en Mac. Shotcut ofrece descargar un modelo desde la app. FilmCraft 0.21.1 requiere que proporciones el texto. Sus creadores mencionan los subtítulos automáticos en versiones de prueba posteriores."
+    },
+    "cmp:premiere-pro:row:cutout.note": {
+      "h": "c26c0e965666",
+      "t": "La máscara de objeto de Premiere delineó a una persona en un fotograma. No probamos el seguimiento durante el plano. El manual de Kdenlive requiere Python y una descarga aparte. FilmCraft 0.21.1 no tiene máscara de objeto. No encontramos ningún filtro de recorte automático en Shotcut."
+    },
+    "cmp:premiere-pro:row:steady.note": {
+      "h": "d83bdab4760b",
+      "t": "Los creadores de FilmCraft describen su estabilizador como bidimensional. Pruébalo con tus propios vídeos grabados a mano antes de confiar en él."
+    },
+    "cmp:premiere-pro:row:loudness.note": {
+      "h": "59b573b2c034",
+      "t": "Kdenlive muestra los niveles de pico y puede ajustar el volumen al estándar de emisión, pero no encontramos un medidor de sonoridad."
+    },
+    "cmp:premiere-pro:row:mixer.note": {
+      "h": "912e7e84a576",
+      "t": "Kdenlive tiene un mezclador de pistas. Shotcut tiene controles de volumen por pista y permite ajustar el volumen punto por punto. No encontramos una forma de grabar movimientos de los deslizadores en ninguna de las dos apps."
+    },
+    "cmp:premiere-pro:row:nest.note": {
+      "h": "1fff25e41c46",
+      "t": "Shotcut permite mover un grupo de clips junto o cargar un proyecto guardado como clip. No encontramos una forma de convertir los clips seleccionados en una secuencia dentro de la misma línea de tiempo."
+    },
+    "cmp:premiere-pro:row:srt.note": {
+      "h": "96dbe03e3452",
+      "t": "Premiere y la edición web de FilmCraft pueden importar y guardar archivos SRT. En la app independiente de FilmCraft para Mac, las correcciones siguieron siendo editables al volver a abrir el proyecto. Las imágenes muestran los subtítulos originales de la película."
+    },
+    "cmp:premiere-pro:row:exchange.note": {
+      "h": "1f7bd37305ab",
+      "t": "Premiere abrió un archivo XML creado fuera de Premiere y sus propias exportaciones AAF y OpenTimelineIO. Ambas exportaciones perdieron el color, y AAF también perdió los títulos y cambió la forma de la imagen. Ninguna de las 12 líneas de tiempo que exportamos desde Premiere se abrió correctamente en la edición web de FilmCraft. Las abrió, pero no pudo vincular sus clips. Por separado, la herramienta de línea de comandos de FilmCraft abrió una exportación OpenTimelineIO de Kdenlive. La herramienta indicó que faltaban títulos, y Kdenlive omitió los ajustes de color. Ninguna de las 12 líneas de tiempo que exportamos desde Premiere conservó todos sus elementos tras un pequeño cambio en Kdenlive. Nueve ya se veían mal al abrirse en Kdenlive, y las otras tres volvieron a Premiere con planos más pequeños. Shotcut documenta la exportación EDL para una lista básica de cortes."
+    },
+    "cmp:premiere-pro:row:prproj.note": {
+      "h": "652eeb64010d",
+      "t": "La edición web 0.21.1 de FilmCraft no reconoce proyectos de Premiere. Shotcut no tiene importador para ellos, y ninguno se abrió en Linux. Kdenlive 26.12.0 en un Mac rechazó los tres que probamos. Los creadores de FilmCraft describen una importación parcial en una versión de prueba posterior que no hemos probado."
+    },
+    "cmp:premiere-pro:fb[0].love": {
+      "h": "96dc00d692a5",
+      "t": "Los editores valoran **trabajar entre apps de Adobe**. Una persona dice que las copias más ligeras de los vídeos son esenciales para editar con resoluciones altas."
+    },
+    "cmp:premiere-pro:fb[0].miss": {
+      "h": "bc04b803aeec",
+      "t": "Un editor se cambió porque Premiere era **inestable** y contó que perdía menos trabajo con Kdenlive."
+    },
+    "cmp:premiere-pro:fb[0].q[0].text": {
+      "h": "7e895d32b4ab",
+      "t": "no hay competencia si necesitas un proyecto compatible entre distintos programas"
+    },
+    "cmp:premiere-pro:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:premiere-pro:fb[0].q[1].text": {
+      "h": "2cf0246ffe8e",
+      "t": "He perdido mucho menos trabajo con kdenlive que con Premiere Pro"
+    },
+    "cmp:premiere-pro:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[0].q[2].text": {
+      "h": "4b1be11a0c64",
+      "t": "No podría trabajar sin la función de proxies de Premiere."
+    },
+    "cmp:premiere-pro:fb[0].q[2].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "cmp:premiere-pro:fb[0].q[3].text": {
+      "h": "36e145ddba2e",
+      "t": "Premiere Pro se bloqueaba con frecuencia y era algo tedioso para las tareas sencillas."
+    },
+    "cmp:premiere-pro:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].love": {
+      "h": "023dc9fcc32a",
+      "t": "Un editor consideró que Kdenlive era **mejor que iMovie** sin tener una curva de aprendizaje tan pronunciada como Resolve."
+    },
+    "cmp:premiere-pro:fb[1].miss": {
+      "h": "7d8640454fc8",
+      "t": "Algunos editores comentan que **la reproducción da tirones al recorrer efectos** o que les cuesta orientarse en la línea de tiempo."
+    },
+    "cmp:premiere-pro:fb[1].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "Es mucho más completo que los editores básicos como iMovie, pero su curva de aprendizaje no es abrumadora"
+    },
+    "cmp:premiere-pro:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].q[1].text": {
+      "h": "c94c2a300795",
+      "t": "Kdenlive en Linux va bastante bien, pero hasta los efectos más básicos hacen que la reproducción vaya a saltos al recorrer la línea de tiempo y durante la reproducción normal en la ventana de vista previa."
+    },
+    "cmp:premiere-pro:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].q[2].text": {
+      "h": "6eca5aee47c4",
+      "t": "Quiero usar Kdenlive, pero vengo de Shotcut y la interfaz no me pareció tan fácil de usar, sobre todo para manejar la línea de tiempo..."
+    },
+    "cmp:premiere-pro:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].q[3].text": {
+      "h": "4e49b9941177",
+      "t": "Llevo 7 años usando Kdenlive y estoy encantado. He trabajado en unos cuantos documentales cada año y no deja de mejorar."
+    },
+    "cmp:premiere-pro:fb[1].q[3].source": {
+      "h": "b285d44b8bbf",
+      "t": "Tienda de aplicaciones de Linux, enero de 2026"
+    },
+    "cmp:premiere-pro:fb[2].love": {
+      "h": "d9d86a00a138",
+      "t": "Un editor dice que **no ha tenido ningún problema** al editar vídeo con la app."
+    },
+    "cmp:premiere-pro:fb[2].q[0].text": {
+      "h": "21b0c0b6b232",
+      "t": "He estado usando filmcraft para editar vídeo y no he tenido ningún problema"
+    },
+    "cmp:premiere-pro:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[2].q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "Sigo usando Davinci Resolve Studio porque Filmcraft aún no está tan avanzado como Photocraft"
+    },
+    "cmp:premiere-pro:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[3].love": {
+      "h": "95a26d70cffd",
+      "t": "Los editores describen **el montaje en portátiles antiguos**, incluido un MacBook Pro de 2014."
+    },
+    "cmp:premiere-pro:fb[3].miss": {
+      "h": "3e9d8357af49",
+      "t": "Algunos comentan que se producen **bloqueos y cierres inesperados**. Una persona notó tirones después de añadir texto o efectos."
+    },
+    "cmp:premiere-pro:fb[3].q[0].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut funcionó bien en mi MacBook Pro de 2014"
+    },
+    "cmp:premiere-pro:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:premiere-pro:fb[3].q[1].text": {
+      "h": "977b5d63b7e2",
+      "t": "No solo fue totalmente estable, sino que también ofreció una experiencia de edición excelente a 1080p60fps."
+    },
+    "cmp:premiere-pro:fb[3].q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Tienda de aplicaciones de Linux, abril de 2026"
+    },
+    "cmp:premiere-pro:fb[3].q[2].text": {
+      "h": "2db9ffb04aa8",
+      "t": "¡Se bloquea y se cierra con frecuencia!"
+    },
+    "cmp:premiere-pro:fb[3].q[2].source": {
+      "h": "7d4eb243f324",
+      "t": "Tienda de aplicaciones de Linux, mayo de 2026"
+    },
+    "cmp:premiere-pro:fb[3].q[3].text": {
+      "h": "8141cd6a6215",
+      "t": "Cuando intentas reproducir un clip con texto o un efecto, se ve borroso, el audio se distorsiona y da tirones, lo que hace que reproducirlo sea un suplicio."
+    },
+    "cmp:premiere-pro:fb[3].q[3].source": {
+      "h": "1ec0851f71cc",
+      "t": "Tienda de aplicaciones de Linux, abril de 2026"
+    },
+    "cmp:premiere-pro:qa[0][0]": {
+      "h": "3085917a0c24",
+      "t": "¿Pueden Kdenlive, FilmCraft o Shotcut abrir un archivo .prproj?"
+    },
+    "cmp:premiere-pro:qa[0][1]": {
+      "h": "7c8d7d3d863e",
+      "t": "No en las versiones que hemos probado. FilmCraft web 0.21.1, Kdenlive 26.12.0 en Mac y Shotcut en Linux no admiten archivos de proyecto de Premiere Pro (.prproj).\n\nLos creadores de FilmCraft describen una versión de prueba posterior que importa cortes y transiciones, pero no incluye los subtítulos. No la hemos probado."
+    },
+    "cmp:premiere-pro:qa[0][2]": {
+      "h": "d67dbde46447",
+      "t": "Notas de FilmCraft sobre la importación de proyectos de Premiere"
+    },
+    "cmp:premiere-pro:qa[1][0]": {
+      "h": "d76637ff327a",
+      "t": "¿Qué debería guardar antes de cancelar Premiere?"
+    },
+    "cmp:premiere-pro:qa[1][1]": {
+      "h": "19de91af1f0a",
+      "t": "Conserve el proyecto, los archivos multimedia originales y los archivos de subtítulos. Exporte cada secuencia que podría revisar y, después, renderice un vídeo final como referencia. Abra la secuencia exportada en su nuevo editor mientras aún pueda volver a Premiere."
+    },
+    "cmp:premiere-pro:qa[1][2]": {
+      "h": "fc3f5d54e2ba",
+      "t": "Formatos de exportación de secuencias de Adobe"
+    },
+    "cmp:premiere-pro:qa[2][0]": {
+      "h": "9ce20f4bc759",
+      "t": "¿Cómo puedo saber si mi edición se ha conservado al cambiar de programa?"
+    },
+    "cmp:premiere-pro:qa[2][1]": {
+      "h": "6ceefdb09767",
+      "t": "Compare la nueva línea de tiempo con el vídeo de referencia en cada corte. Revise los títulos, las transiciones, el color, los cambios de velocidad y los niveles de la música. Si un cliente necesita editarlo, pídale que vuelva a abrir una copia antes de cambiar de programa."
+    },
+    "cmp:premiere-pro:qa[2][2]": {
+      "h": "f45c18b9eaf6",
+      "t": "Formatos de línea de tiempo de FilmCraft"
+    },
+    "cmp:premiere-pro:qa[3][0]": {
+      "h": "1a1decaade86",
+      "t": "¿Puedo seguir usando After Effects con un editor gratuito?"
+    },
+    "cmp:premiere-pro:qa[3][1]": {
+      "h": "718bf600c813",
+      "t": "No encontramos en estos tres editores ninguna función equivalente al enlace en directo de Premiere con After Effects. Si los gráficos ya están terminados, expórtelos como vídeo. Si todavía hay que revisarlos, conserve el proyecto de Adobe y los archivos que utiliza."
+    },
+    "cmp:premiere-pro:qa[3][2]": {
+      "h": "33118e3db323",
+      "t": "Un editor sobre Dynamic Link de Adobe"
+    },
+    "cmp:premiere-pro:qa[4][0]": {
+      "h": "e2aa45c3b427",
+      "t": "¿Qué editor gratuito puede subtitular una entrevista?"
+    },
+    "cmp:premiere-pro:qa[4][1]": {
+      "h": "bd630d922a63",
+      "t": "Shotcut ofrece un modelo de reconocimiento de voz que puede descargar en la aplicación. El manual de Kdenlive indica que se necesitan Python y descargar un modelo. En FilmCraft 0.21.1, escriba las palabras o importe un archivo SRT."
+    },
+    "cmp:premiere-pro:qa[4][2]": {
+      "h": "7c261a6d3ed5",
+      "t": "Ajustes de reconocimiento de voz de Shotcut"
+    },
+    "gr:alternatives/premiere-pro:FilmCraft:Performance.s": {
+      "h": "782e86679fa1",
+      "t": "No pudimos completar una prueba de velocidad justa de Premiere Pro y FilmCraft. Solo cronometramos dos pasos pequeños, y para poner una nota hacen falta tres tareas comunes."
+    },
+    "gr:alternatives/premiere-pro:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
+      "h": "0de17dbb2dc9",
+      "t": "Las notas públicas para desarrolladores de Adobe enumeran las nuevas versiones de Premiere sin fechas de lanzamiento, así que no podemos contabilizar sus actualizaciones mensuales."
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
+      "h": "3c9499cd5b83",
+      "t": "Solo cronometramos dos pasos pequeños en Premiere Pro, y para poner una nota hacen falta tres tareas comunes."
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Sin nota"
+    }
+  }
+}
