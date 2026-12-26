@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "f12c95b6b213",
-      "t": "**Conductor** crea una copia independiente de tu proyecto para cada tarea de programación. **Emdash** lo hace automáticamente y gratis en Mac, Windows y Linux, y **T3 Code** ofrece worktrees independientes como opción. Para trabajar con el portátil cerrado, necesitas el plan de pago Cloud de Conductor; las apps gratuitas requieren que tengas un ordenador encendido."
+      "h": "52dcf5ed2111",
+      "t": "**Conductor** ofrece una copia independiente de tu proyecto para cada tarea de programación. **Emdash** lo hace automáticamente y gratis en Mac, Windows y Linux, y **T3 Code** ofrece worktrees independientes como opción. Para trabajar con el portátil cerrado necesitas el plan de pago Cloud de Conductor; **las aplicaciones gratuitas necesitan un ordenador propio que permanezca encendido**."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

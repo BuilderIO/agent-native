@@ -1,28 +1,28 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "2e827f08cf86",
-      "t": "PhotoCraft conserve les raccourcis et les panneaux de Photoshop, Compositor laisse plus de place à l’image, et GIMP a ses propres plug-ins. **Un PSD avec des calques peut s’afficher correctement dans un éditeur gratuit tout en perdant les éléments qu’un client doit pouvoir modifier.**"
+      "h": "71ded0d30a51",
+      "t": "**Choisissez PhotoCraft pour retrouver des calques et des raccourcis familiers**, Compositor pour des retouches rapides sur Mac ou GIMP pour les filtres et les scripts. Gardez Photoshop si un client a besoin de pouvoir modifier chaque élément d’un PSD."
     },
     "alt:photoshop:overview": {
-      "h": "1f699f899f0d",
-      "t": "Compositor a aplati les objets dynamiques dans les deux petits fichiers d’exemple qui en contenaient. Photoshop reste plus performant pour les plug-ins, les actions et les sélections précises de cheveux."
+      "h": "18b1729dff6a",
+      "t": "Photoshop garde l’avantage pour les plug-ins, les actions et les détourages précis de cheveux. Avant de changer d’outil, essayez de remplacer un logo ou de modifier un titre dans un PSD que vous avez renvoyé."
     },
     "alt:photoshop:heroNote": {
       "h": "9c8c21f6ae24",
       "t": "Get installe l’édition web de PhotoCraft. La plupart des exemples ci-dessous montrent ce que vous pouvez faire dans son application pour Mac."
     },
     "alt:photoshop:orig.intro": {
-      "h": "985ff150cf80",
-      "t": "Il vaut mieux garder Photoshop si vos clients s’attendent à récupérer des fichiers avec des calques et des objets dynamiques toujours modifiables."
+      "h": "e8f4bdf7e411",
+      "t": "Il vaut la peine de garder Photoshop si **vos clients attendent des fichiers avec calques et des objets dynamiques qu’ils peuvent encore modifier**."
     },
     "alt:photoshop:orig.rev.intro": {
       "h": "bf6e44c734db",
       "t": "Si un client vous envoie un design avec des calques et veut le récupérer prêt à modifier, **Photoshop laisse le plus de possibilités**. La question est de savoir si vous en utilisez assez pour continuer à payer chaque mois."
     },
     "alt:photoshop:orig.rev.good[0]": {
-      "h": "76876d8dc06f",
-      "t": "**C’est pour détourer et supprimer de gros objets qu’il prend l’avantage sur PhotoCraft.** Un clic a séparé une chouette de son arrière-plan, jusque dans les plumes fines. Le Remplissage d’après le contenu a remplacé un bus entier par un désert plutôt convaincant."
+      "h": "87490c9bb42e",
+      "t": "**Photoshop a pris l’avantage pour les détourages et les retouches difficiles.** En un clic, les plumes fines du hibou ont été préservées, et le Remplissage d’après le contenu a remplacé un bus par un désert plutôt convaincant."
     },
     "alt:photoshop:orig.rev.good[1]": {
       "h": "dff7aa05b745",
@@ -37,8 +37,8 @@
       "t": "**Un petit pinceau suit les mouvements rapides.** Le même mouvement de souris a tracé des boucles lisses dans Photoshop et de courts traits droits dans l’application Mac de PhotoCraft."
     },
     "alt:photoshop:orig.rev.bad[0]": {
-      "h": "2884b53c97fe",
-      "t": "**Vous ne cessez jamais de payer.** Photoshop seul coûte $22.99 par mois aux États-Unis avec un engagement d’un an, ou $19.99 dans une formule avec Lightroom. Si vous résiliez une formule annuelle avant la fin, vous pourriez devoir payer des frais."
+      "h": "3464952d9f89",
+      "t": "**Un forfait annuel aux États-Unis coûte 22.99 $ par mois pour Photoshop seul ou 19.99 $ avec Lightroom.** Si vous résiliez tôt, des frais peuvent quand même vous être facturés."
     },
     "alt:photoshop:orig.rev.bad[1]": {
       "h": "288f1f17e3d5",
@@ -65,8 +65,8 @@
       "t": "Y a-t-il des frais pour résilier Photoshop avant la fin ?"
     },
     "alt:photoshop:orig.rev.qa[0].a": {
-      "h": "c95890abe9ff",
-      "t": "En général, oui. La formule la plus courante prévoit un engagement d’un an, payé chaque mois. Si vous résiliez après les 14 premiers jours, Adobe indique que les frais aux États-Unis peuvent représenter la moitié du montant restant pour l’année. Avec trois mois restants sur la formule à $22.99, cela ferait environ $34. Les conditions peuvent varier en Californie et hors des États-Unis : vérifiez les frais affichés par Adobe avant de confirmer."
+      "h": "202c02b4793f",
+      "t": "Pour un forfait annuel américain payé au mois, Adobe indique qu’une résiliation après 14 jours peut coûter la moitié du solde restant. Avec trois mois restants à 22.99 $, cela fait environ 34 $.\n\nVérifiez les frais avant de confirmer, car les conditions varient en Californie et hors des États-Unis."
     },
     "alt:photoshop:orig.rev.qa[0].sources[0]": {
       "h": "ad19cc3e52b1",
@@ -85,8 +85,8 @@
       "t": "Peut-on encore acheter Photoshop en un seul paiement ?"
     },
     "alt:photoshop:orig.rev.qa[1].a": {
-      "h": "0660545926d9",
-      "t": "Non, uniquement par abonnement. Adobe vend Photoshop Elements en paiement unique, mais c’est un éditeur photo plus simple, pas le Photoshop complet. La licence expire également au bout de trois ans, après quoi l’éditeur ne s’ouvre plus."
+      "h": "2510b167673e",
+      "t": "Photoshop nécessite un abonnement. Photoshop Elements, plus simple, s’achète en un seul paiement, mais l’éditeur cesse de s’ouvrir à l’expiration de la licence de trois ans."
     },
     "alt:photoshop:orig.rev.qa[1].sources[0]": {
       "h": "1c61dbee8aaa",
@@ -97,8 +97,8 @@
       "t": "Peut-on désactiver les fonctionnalités d’IA dans Photoshop ?"
     },
     "alt:photoshop:orig.rev.qa[2].a": {
-      "h": "b71000651caa",
-      "t": "Oui, à partir de la version 28.1. Sur Mac, ouvrez Settings, puis Generative AI, et décochez Enable Generative AI features. Sous Windows, l’option se trouve dans Preferences. Les outils comme Generative Fill restent dans les menus, mais sont grisés. Cela concerne uniquement les fonctionnalités d’Adobe : les plug-ins d’IA que vous avez installés continuent de fonctionner."
+      "h": "27d3b85262a6",
+      "t": "À partir de la version 28.1, décochez Enable Generative AI features sous Generative AI dans Settings sur Mac ou Preferences sur Windows. Les outils d’Adobe, comme Generative Fill, restent visibles mais sont désactivés, et les plug-ins d’IA installés continuent de fonctionner."
     },
     "alt:photoshop:orig.rev.qa[2].sources[0]": {
       "h": "2138844a4a51",
@@ -113,44 +113,44 @@
       "t": "Peut-on récupérer son travail après un plantage de Photoshop ?"
     },
     "alt:photoshop:orig.rev.qa[3].a": {
-      "h": "47b7a92ebb75",
-      "t": "Souvent, oui. Photoshop enregistre une copie de récupération toutes les dix minutes, sauf si vous modifiez ce réglage, et essaie de l’ouvrir au prochain démarrage. Vous pouvez tout de même perdre le travail effectué depuis la dernière copie. Dans File Handling, vous pouvez choisir un enregistrement toutes les cinq minutes, dans Settings sur Mac ou Preferences sous Windows."
+      "h": "c34468e47832",
+      "t": "Photoshop enregistre normalement une copie de récupération toutes les dix minutes et essaie de l’ouvrir au redémarrage. Des modifications plus récentes peuvent donc disparaître. Pour réduire cet intervalle, réglez-le sur cinq minutes sous File Handling dans Settings sur Mac ou Preferences sur Windows."
     },
     "alt:photoshop:orig.rev.qa[3].sources[0]": {
       "h": "e587154e1d3d",
       "t": "Conseils d’Adobe pour éviter de perdre son travail"
     },
     "alt:photoshop:app:photocraft.intro": {
-      "h": "723d9d2306bd",
-      "t": "PhotoCraft ressemble le plus à Photoshop, mais cette première version ne prend pas en charge les plug-ins Photoshop. Les développeurs peuvent examiner les fichiers et exporter des calques via MCP à l’aide de l’application en ligne de commande distincte de PhotoCraft."
+      "h": "75d52125c064",
+      "t": "**PhotoCraft est ce qui se rapproche le plus de Photoshop**, mais cette première version ne prend pas en charge les plug-ins Photoshop. Les développeurs peuvent inspecter les fichiers et exporter les calques via MCP avec l’application en ligne de commande distincte de PhotoCraft."
     },
     "alt:photoshop:app:photocraft.rev.intro": {
-      "h": "ce8383a22b42",
-      "t": "Ouvrez PhotoCraft et **vous trouverez la plupart des éléments à l’endroit où Photoshop les place**. Commencez par essayer l’un de vos projets avec calques et gardez l’original : Get installe l’édition web, la plupart de nos exemples viennent de l’application Mac, et PhotoCraft est encore en version alpha précoce."
+      "h": "f11d0f3499b9",
+      "t": "**Les utilisateurs de Photoshop reconnaîtront les panneaux et les raccourcis.** Get installe l’application web, mais nous avons utilisé l’application Mac pour le texte d’une affiche, les pinceaux, les détourages et les masques."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "747a77dd5058",
-      "t": "**Un collègue peut poursuivre le travail dans Photoshop.** Nous avons modifié le nom de la ville sur une affiche dans l’application Mac de PhotoCraft et enregistré un PSD. Photoshop pouvait toujours modifier le texte, dont la police, la taille et l’espacement étaient conservés."
+      "h": "115505b9e07e",
+      "t": "**Un collègue peut reprendre le travail dans Photoshop.** Nous avons changé le nom de la ville sur une affiche et enregistré un PSD. Photoshop pouvait encore modifier le texte, avec sa police, sa taille et son espacement préservés."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "fa2bfb2dc3cc",
       "t": "**Pas de facture ni de compte à créer.** L’application fonctionne sur Mac, Windows et Linux, et sa documentation indique qu’elle fonctionne hors ligne."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "6b2943f8863a",
-      "t": "**Vous pouvez retoucher un détourage plus tard.** Le masque est resté modifiable lorsque nous avons rouvert le projet dans l’application Mac de PhotoCraft. Nous avons donc pu le retoucher au pinceau."
+      "h": "fa95b2fcfc25",
+      "t": "**Vous pouvez affiner un détourage plus tard.** Après avoir rouvert le projet, nous avons pu peindre de nouveau sur le même masque."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
-      "h": "db81cb04ef75",
-      "t": "**Les bogues peuvent vous faire perdre du temps ou du travail.** Des utilisateurs signalent des plantages, et l’un d’eux a constaté que l’ouverture des menus prenait plusieurs secondes. Enregistrez souvent et gardez l’original."
+      "h": "cb445aa97342",
+      "t": "**Enregistrez souvent et gardez l’original.** Des utilisateurs signalent des plantages, et l’un d’eux a attendu plusieurs secondes avant que les menus s’ouvrent."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "f652fb86cb79",
-      "t": "**Les mouvements rapides avec un petit pinceau dur peuvent présenter des angles.** Dans l’application Mac, un mouvement rapide de la souris a produit de courts traits droits. Essayez vos pinceaux préférés avant de changer d’outil."
+      "h": "60c0b077238f",
+      "t": "**Essayez vos pinceaux avant de changer d’outil.** Un mouvement rapide de souris avec un petit pinceau dur s’est transformé en segments droits et courts."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "2bd6f3c5fc01",
-      "t": "**Les détourages demandent des retouches.** Dans son application Mac, un clic a laissé une bonne partie de l’arrière-plan autour d’une chouette. Le résultat était net dans Photoshop. Pour les cheveux, la fourrure ou les plumes, vous devrez finir le masque à la main."
+      "h": "0c696d278fa2",
+      "t": "**Prévoyez de retoucher les bords fins à la main.** En un clic, une grande partie du fond est restée autour du hibou, tandis que Photoshop a préservé les plumes."
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -193,8 +193,8 @@
       "t": "Puis-je importer mes pinceaux Photoshop dans PhotoCraft ?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "a3beb8aef223",
-      "t": "Oui, selon sa documentation. Choisissez Import Brushes dans le panneau Brushes, puis sélectionnez votre fichier ABR. Nous n’avons pas comparé le rendu des pinceaux importés : essayez vos préférés avant de compter dessus."
+      "h": "8dedd8f710ef",
+      "t": "La documentation de PhotoCraft indique que vous pouvez charger un fichier ABR avec Import Brushes dans le panneau Brushes. Nous n’avons pas comparé les traits, alors essayez d’abord vos pinceaux préférés."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -209,8 +209,8 @@
       "t": "PhotoCraft fonctionne-t-il avec une tablette graphique ?"
     },
     "alt:photoshop:app:photocraft.rev.qa[1].a": {
-      "h": "60af48790061",
-      "t": "Cela dépend de votre tablette et de votre système, et nous n’en avons pas essayé. Sa documentation indique que la pression du stylet est prise en charge sur Mac, Windows et Linux. Un utilisateur de Windows a signalé des variations brusques de pression. Sous Windows, l’inclinaison nécessite un mode appelé WinTab, que vous devez activer vous-même, ainsi qu’une tablette compatible. Une personne indique que les boutons de sa tablette ont cessé de fonctionner dans la version 0.24.6. Essayez la vôtre avant de changer d’outil."
+      "h": "88bd1c452a20",
+      "t": "Nous n’avons pas essayé de tablette, mais PhotoCraft indique prendre en charge la pression sur Mac, Windows et Linux. Sur Windows, l’inclinaison nécessite une tablette compatible et l’activation de WinTab.\n\nUn utilisateur Windows a signalé des variations soudaines de pression, et un autre témoignage décrit des boutons de tablette qui ne fonctionnent plus dans la version 0.24.6. Essayez d’abord votre tablette."
     },
     "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
       "h": "73501bcb3d0f",
@@ -229,8 +229,8 @@
       "t": "PhotoCraft propose-t-il un remplissage génératif ?"
     },
     "alt:photoshop:app:photocraft.rev.qa[2].a": {
-      "h": "2ca71126ea62",
-      "t": "Pas dans l’application elle-même. Selon son guide, un module complémentaire gratuit appelé OpenFill vous permet de sélectionner une zone et de saisir ce que vous souhaitez y ajouter. Il est encore en version bêta. Il fonctionne avec une carte graphique récente ou un Mac à puce Apple. Sans l’un de ces équipements, vous pouvez connecter un service cloud payant, qui reçoit une copie de votre image. Nous ne l’avons pas essayé, et ses notes ne mentionnent que les versions de PhotoCraft jusqu’à 0.23."
+      "h": "577fc1d3d810",
+      "t": "PhotoCraft ne propose pas de Remplissage génératif intégré. La version bêta gratuite d’OpenFill indique pouvoir remplir une sélection à partir d’une instruction, avec une carte graphique récente ou un Mac avec puce Apple.\n\nSon option cloud payante envoie une copie de votre image au service. Nous ne l’avons pas essayée, et sa documentation ne couvre PhotoCraft que jusqu’à la version 0.23."
     },
     "alt:photoshop:app:photocraft.rev.qa[2].sources[0]": {
       "h": "bddc34516569",
@@ -241,8 +241,8 @@
       "t": "PhotoCraft fonctionne-t-il sur un ancien Mac ou sous Linux ?"
     },
     "alt:photoshop:app:photocraft.rev.qa[3].a": {
-      "h": "dc4261077f8a",
-      "t": "En général. L’application Mac prend en charge les Mac avec puce Apple et les Mac Intel, et plusieurs versions pour Linux sont disponibles, dont Flatpak et AppImage. Plusieurs personnes possédant d’anciens Mac Intel mis à jour pour exécuter macOS 15 n’ont pas réussi à lancer l’application Mac distincte, y compris avec la version 0.24.6."
+      "h": "cdd2203d2547",
+      "t": "PhotoCraft propose Flatpak et AppImage pour Linux et prend en charge les Mac avec puce Apple et les Mac Intel. Plusieurs personnes utilisant d’anciens Mac Intel modifiés pour exécuter macOS 15 n’ont pas pu lancer l’application Mac, y compris la version 0.24.6."
     },
     "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
       "h": "0d5e57808362",
@@ -253,32 +253,32 @@
       "t": "Les témoignages concernant les anciens Mac"
     },
     "alt:photoshop:app:compositor.intro": {
-      "h": "f823fe7af517",
-      "t": "Compositor laisse plus de place à la zone de travail sur les Mac avec puce Apple sous macOS 26 ou version ultérieure. Sa connexion MCP facultative permet à un assistant IA de modifier le projet ouvert."
+      "h": "a649f71f5243",
+      "t": "**Compositor offre plus de place à la zone de travail** sur les Mac avec puce Apple fonctionnant sous macOS 26 ou une version ultérieure. Sa connexion MCP facultative permet à un assistant IA de modifier le projet ouvert."
     },
     "alt:photoshop:app:compositor.rev.intro": {
       "h": "3d6919f9744d",
       "t": "Compositor est gratuit et entretenu par une seule personne."
     },
     "alt:photoshop:app:compositor.rev.good[0]": {
-      "h": "0a6b19bcaa1a",
-      "t": "**Il y a moins de choses à apprendre.** Beaucoup moins de panneaux se disputent l’espace. Sa documentation indique que de nombreux raccourcis sont identiques à ceux de Photoshop et que ⌘F permet de trouver n’importe quel outil ou commande par son nom."
+      "h": "bd5ced333a7f",
+      "t": "**Avec moins de panneaux, l’image a plus de place.** Selon Compositor, de nombreux raccourcis Photoshop fonctionnent aussi, et ⌘F permet de trouver des outils et des commandes par leur nom."
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
-      "h": "1ecaaa26f28d",
-      "t": "**Il a détouré un hibou mieux que PhotoCraft.** Compositor 2.1.1 a supprimé presque tout l’arrière-plan, tandis que l’application Mac de PhotoCraft en a laissé une grande partie. Il faudrait quand même retoucher les bords."
+      "h": "847840362146",
+      "t": "**Il a mieux détouré le hibou que PhotoCraft.** Compositor a supprimé presque tout le fond, mais il a fallu nettoyer les bords. PhotoCraft a laissé une grande partie du fond attachée."
     },
     "alt:photoshop:app:compositor.rev.good[2]": {
       "h": "ab9ce86acfee",
       "t": "**Les demandes sont bien prises en compte.** La fonction Trim et l’exportation PSD avec calques ont toutes deux été demandées sur GitHub et sont maintenant disponibles dans l’application."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "7064367b1902",
-      "t": "**Vérifiez les couleurs et les fins de ligne après l’importation.** Compositor 2.1.1 a rendu jaunes certaines parties d’une photo de Hubble et coupé la dernière lettre du nom d’une ville sur une affiche."
+      "h": "9de4b2b8c704",
+      "t": "**Vérifiez les couleurs et les fins de ligne.** Compositor 2.1.1 a rendu jaunes certaines parties d’une photo de Hubble et a coupé la dernière lettre du nom d’une ville."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "9270d3fcc31f",
-      "t": "**Gardez le projet Compositor pour les retouches.** Un PSD peut s’afficher correctement dans Photoshop tout en perdant un réglage ou en transformant une forme en pixels. Les objets dynamiques de deux petits fichiers d’exemple sont devenus de simples images. Compositor 1.9.5 a aussi transformé le titre d’une affiche en pixels : pour corriger une faute, il fallait donc le retaper."
+      "h": "bb8d8e5aaaca",
+      "t": "**Gardez le projet original pour les retouches.** Un PSD exporté peut perdre des réglages et convertir les formes en pixels. De plus, le titre d’une affiche créée dans Compositor 1.9.5 a dû être saisi de nouveau."
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -313,8 +313,8 @@
       "t": "Existe-t-il une version de Compositor pour Windows ?"
     },
     "alt:photoshop:app:compositor.rev.qa[0].a": {
-      "h": "3bb2d2f68f3a",
-      "t": "Pas de version officielle. D’autres personnes ont créé des versions pour Windows et Linux, mais l’auteur de Compositor ne les a ni examinées ni prises en charge. PhotoCraft est le choix le plus simple si vous n’utilisez pas un Mac."
+      "h": "a1db15b5b9e5",
+      "t": "**Il n’existe que des versions non officielles pour Windows et Linux.** L’auteur de Compositor ne les a ni examinées ni prises en charge. PhotoCraft est donc plus facile à utiliser en dehors du Mac."
     },
     "alt:photoshop:app:compositor.rev.qa[0].sources[0]": {
       "h": "f3026040e2f6",
@@ -325,8 +325,8 @@
       "t": "Compositor ouvrira-t-il tous mes PSD ?"
     },
     "alt:photoshop:app:compositor.rev.qa[1].a": {
-      "h": "d06b8be314c8",
-      "t": "Certains PSD ne s’ouvrent pas et d’autres peuvent s’afficher différemment. La version 2.1.1 a refusé nos fichiers 32 bits. Son code accepte les fichiers 8 bits et 16 bits en RGB ou CMYK, mais pas en niveaux de gris, même si son fichier README indique toujours qu’il ne prend en charge que le RGB 8 bits. Avant d’importer la plupart de nos fichiers, l’application indiquait ce qui serait modifié ou ignoré : lisez cette liste. Dans les deux fichiers d’exemple contenant des objets dynamiques, ceux-ci sont devenus de simples images."
+      "h": "834b3b982978",
+      "t": "Compositor 2.1.1 a refusé nos PSD 32 bits et aplati les objets dynamiques dans les deux petits exemples qui en contenaient. Lisez les avertissements d’importation avant de travailler sur une copie.\n\nLe code accepte les fichiers RGB ou CMJN en 8 bits et 16 bits, mais refuse les niveaux de gris. Le README n’indique toujours que la prise en charge du RGB 8 bits."
     },
     "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
       "h": "c847bd470969",
@@ -345,8 +345,8 @@
       "t": "Compositor peut-il retoucher les photos RAW ?"
     },
     "alt:photoshop:app:compositor.rev.qa[2].a": {
-      "h": "04aa11822d3a",
-      "t": "Oui, d’après sa documentation. Une photo RAW s’ouvre d’abord dans une étape de développement, et un filtre Camera Raw permet de corriger la lumière, les couleurs, les détails et l’objectif. Nous ne l’avons pas essayé."
+      "h": "99bb4fd439cf",
+      "t": "Compositor documente une étape de développement RAW et un filtre Camera Raw pour corriger la lumière, les couleurs, les détails et l’objectif. Nous ne l’avons pas essayé."
     },
     "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
       "h": "699856419c03",
@@ -357,36 +357,36 @@
       "t": "Le filtre Camera Raw"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "0ba82f0e1a70",
-      "t": "GIMP a ses propres plug-ins et scripts sous Linux, Windows et macOS. Nous avons essayé GIMP 3.2.2 sous Linux uniquement."
+      "h": "210fd073ec6e",
+      "t": "GIMP est un éditeur photo gratuit pour les personnes qui veulent **personnaliser les filtres ou automatiser le traitement d’un lot d’images**. Nous l’avons essayé sous Linux."
     },
     "alt:photoshop:app:gimp.rev.intro": {
-      "h": "5bf33622ecb0",
-      "t": "**GIMP est le choix gratuit bien établi si vous cherchez un logiciel de retouche photo pour ordinateur et ne souhaitez pas d’abonnement.**"
+      "h": "1c6b96414586",
+      "t": "**Choisissez GIMP si vous pouvez apprendre à utiliser des outils différents.** Nous avons vérifié uniquement la version 3.2.2 sous Linux."
     },
     "alt:photoshop:app:gimp.rev.good[0]": {
-      "h": "7a9990c48fb5",
-      "t": "**Vous n’avez pas à continuer de payer un abonnement au logiciel.** GIMP est un logiciel libre développé par sa communauté et distribué sous licence GPL. Ses créateurs le proposent pour Linux, Windows et macOS."
+      "h": "a6ffc6975edc",
+      "t": "**Aucun abonnement n’est nécessaire.** Ce projet communautaire est gratuit sous licence GPL et propose des versions pour Linux, Windows et Mac."
     },
     "alt:photoshop:app:gimp.rev.good[1]": {
       "h": "cdee78e66402",
       "t": "**Les masques et les filtres restent modifiables dans le format propre à GIMP.** Lors de notre test, nous avons pu repeindre un masque après avoir enregistré et rouvert le fichier. Les filtres pouvaient toujours être masqués, réordonnés et modifiés."
     },
     "alt:photoshop:app:gimp.rev.good[2]": {
-      "h": "8d31dd8a7310",
-      "t": "**Vous pouvez l’étendre et automatiser les tâches répétitives.** Ses créateurs indiquent que GIMP peut être enrichi de plug-ins et d’extensions, et qu’il dispose d’une interface de script pour le traitement par lots et la conversion, dans son propre système plutôt que celui de Photoshop."
+      "h": "7c3ba2f605a6",
+      "t": "**Vous pouvez automatiser les tâches répétitives.** GIMP documente des plug-ins et des scripts pour des tâches comme la conversion d’un lot de fichiers."
     },
     "alt:photoshop:app:gimp.rev.bad[0]": {
       "h": "139febadc106",
       "t": "**Attendez-vous à devoir réapprendre certaines retouches courantes.** Après des années d’utilisation, une personne habituée à Photoshop trouvait encore les tâches de base difficiles dans GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[1]": {
-      "h": "fd115300c531",
-      "t": "**Vérifiez vos automatisations Photoshop avant de changer d’outil.** GIMP a ses propres plug-ins et scripts. Nous n’avons pas pu tester les actions ni les panneaux de Photoshop."
+      "h": "17fea27961b9",
+      "t": "**Vérifiez d’abord vos automatisations Photoshop.** Nous n’avons pas pu tester les actions ni les panneaux Photoshop dans GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "8ccfa71e45c3",
-      "t": "**Gardez votre PSD d’origine.** Dans notre fichier de test créé à la main, GIMP a conservé les calques et le masque, mais le texte est devenu des pixels et le calque Curves est resté vide. Le nouveau texte ajouté dans GIMP est également revenu sous forme de pixels après l’exportation et la réouverture du PSD."
+      "h": "e4f2537f4a4e",
+      "t": "**Gardez votre PSD original.** Nos calques et notre masque ont été conservés à l’importation, mais le calque Courbes était vide et le texte, à l’importation comme à la nouvelle exportation, a été converti en pixels."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -401,8 +401,8 @@
       "t": "Puis-je utiliser un script dans GIMP pour traiter des fichiers par lots au lieu de les faire un par un ?"
     },
     "alt:photoshop:app:gimp.rev.qa[0].a": {
-      "h": "8673eb9457a5",
-      "t": "**Oui, avec votre propre petit script Python.** Lors de notre test sous Linux, un seul petit script Python a converti trois grands fichiers PNG en fichiers JPG plus petits en une seule fois. Nous n’avons trouvé aucune commande prête à l’emploi dans un menu pour convertir des fichiers par lots. Prévoyez donc d’écrire ou de trouver un script au préalable."
+      "h": "5dccc0df64a5",
+      "t": "**Oui, un court script Python a converti trois grands PNG en JPEG plus petits en une seule opération sous Linux.** Nous n’avons trouvé aucune commande de conversion par lot intégrée aux menus. Prévoyez donc d’écrire ou de trouver un script."
     },
     "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
       "h": "6b43dccbb671",
@@ -413,8 +413,8 @@
       "t": "GIMP est-il toujours mis à jour ou s’agit-il d’un ancien logiciel ?"
     },
     "alt:photoshop:app:gimp.rev.qa[1].a": {
-      "h": "4e7d21b3ccea",
-      "t": "**Il est toujours mis à jour.** La liste des versions va jusqu’à la série 3.2 en 2026, avec des mises à jour correctives qui incluent des correctifs pour macOS et Windows. Consultez la page de téléchargement des créateurs pour trouver la version actuelle adaptée à votre ordinateur."
+      "h": "97add5fc4414",
+      "t": "**GIMP reçoit toujours des mises à jour.** La série 3.2 en 2026 comprenait des correctifs pour Mac et Windows. Consultez les téléchargements du projet pour trouver la version adaptée à votre système."
     },
     "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
       "h": "cf313684d75f",
