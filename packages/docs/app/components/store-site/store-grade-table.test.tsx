@@ -1910,7 +1910,7 @@ it("never says a graded app has no speed grade on any comparison or review panel
         (item) => item.label === "Performance",
       );
       const text = render(<>{panel?.panel}</>).container.textContent;
-      const key = "reviews/" + rev.id + " / " + product.name;
+      const key = guide.slug + " / " + product.name;
       expect({ key, text }).not.toMatchObject({
         text: expect.stringContaining("has no speed grade"),
       });
@@ -1949,17 +1949,11 @@ it("never says a graded app has no speed grade on any comparison or review panel
         trials: report.panelTrials,
       }).find((item) => item.label === "Performance");
       const text = render(<>{panel?.panel}</>).container.textContent ?? "";
-      expect(text, "reviews/" + rev.id + " / " + product.name).not.toContain(
-        "has no speed grade",
-      );
-      if (
-        (rev.id === "librecad" || rev.id === "qcad") &&
-        product.name === "AutoCAD"
-      ) {
-        expect(text).toContain("CADCraft");
-        expect(text).toContain("separate test");
-        expect(panel?.href).toBe("/apps/alternatives/autocad/#performance");
-      }
+      const key = "reviews/" + rev.id + " / " + product.name;
+      expect({ key, text }).not.toMatchObject({
+        text: expect.stringContaining("has no speed grade"),
+      });
+      panels.set(key, { text, href: panel?.href });
     }
   }
   const scribus = panels.get("indesign / Scribus");
