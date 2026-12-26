@@ -1436,6 +1436,18 @@ for (const file of [
   });
 }
 for (const file of [
+  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
+  "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix:
+      " (MIT) web edition turning invented Mermaid text into a flowchart, moving and relabeling one node. We captured it frame by frame and sped it up.",
+  });
+}
+for (const file of [
   "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4",
   "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.webp",
 ]) {
