@@ -2864,6 +2864,42 @@ for (const file of [
   });
 }
 for (const file of [
+  "/store-preview/apps/opencode-clip.mp4",
+  "/store-preview/apps/opencode-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "OpenCode Desktop 2.6.7",
+    href: "https://github.com/anomalyco/opencode",
+    suffix:
+      " (MIT) on a Mac without an account, with a made-up project. Shown at real speed.",
+  });
+}
+for (const file of [
+  "/store-preview/apps/dbeaver-clip.mp4",
+  "/store-preview/apps/dbeaver-clip.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "DBeaver Community 26.3.1",
+    href: "https://github.com/dbeaver/dbeaver",
+    suffix:
+      " (Apache-2.0) on a Mac, with a made-up ferry table. We trimmed static pauses and sped it up.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/zed-compare-syntax.mp4",
+  "/store-preview/mods/zed-compare-syntax-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Zed 1.33.0",
+    href: "https://github.com/zed-industries/zed",
+    suffix:
+      " (GPL-3.0-or-later) on a Mac with the Compare syntax mod, using a made-up ferry file. We trimmed static pauses and sped it up.",
+  });
+}
+for (const file of [
   "/store-preview/apps/freecad-clip.mp4",
   "/store-preview/apps/freecad-clip.webp",
 ]) {

@@ -1,3 +1,4 @@
+import { clipSlide, dbeaverFerries } from "../clips";
 import { datagripPerformance } from "../datagrip-performance";
 import type { AppGuide } from "../types";
 
@@ -46,6 +47,7 @@ export const dbeaver: AppGuide = {
       src: "/store-preview/guides/dbeaver/preview-dbeaver.webp",
       alt: "A window in DBeaver showing the SQL that will change one flight to Delayed.",
     },
+    clipSlide(dbeaverFerries),
   ],
   originalLead: "/store-preview/guides/dbeaver/query-datagrip.webp",
   headline: "How does DBeaver feel next to DataGrip and TablePlus?",

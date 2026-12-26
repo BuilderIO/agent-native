@@ -589,3 +589,21 @@ export const appflowyCrew: StudyClip = {
   alt: "A made-up Harbor Crew checklist in AppFlowy. “Check bikes on MV Alder” is checked off, then unchecked.",
   caption: "The checklist is made up.",
 };
+
+export const opencodeFiles: StudyClip = {
+  src: "/store-preview/apps/opencode-clip.mp4?v=490c6cecb3",
+  poster: "/store-preview/apps/opencode-clip.webp?v=5776948e92",
+  width: 1280,
+  height: 800,
+  alt: "An empty message box in OpenCode’s desktop app. Typing @src lists the src folder and its files boats.ts and welcome.ts, then the text is deleted.",
+  caption: "The project is made up.",
+};
+
+export const dbeaverFerries: StudyClip = {
+  src: "/store-preview/apps/dbeaver-clip.mp4?v=b963938395",
+  poster: "/store-preview/apps/dbeaver-clip.webp?v=fb6f0375cf",
+  width: 1280,
+  height: 800,
+  alt: "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back.",
+  caption: "The ferry table is made up.",
+};

@@ -2,6 +2,8 @@ import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   codeeditFerry,
   appflowyCrew,
+  opencodeFiles,
+  dbeaverFerries,
   actualBudgetRegister,
   cadcraftMenu,
   marimoGarden,
@@ -193,6 +195,8 @@ const clips: Record<string, AppClip> = {
   cadcraft: cadcraftMenu,
   codeedit: codeeditFerry,
   appflowy: appflowyCrew,
+  opencode: opencodeFiles,
+  dbeaver: dbeaverFerries,
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {

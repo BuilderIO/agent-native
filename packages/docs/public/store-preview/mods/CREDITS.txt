@@ -904,6 +904,12 @@ super-productivity-freshstart-result.webp
 super-productivity-freshstart-result-800.webp
   Recorded in Super Productivity 20.3.2 (MIT) with the Reschedule overdue tasks mod, using made-up tasks dated the day before. We trimmed static pauses, sped it up and added the pointer.
 
+zed-compare-syntax.mp4
+zed-compare-syntax-result.webp
+zed-compare-syntax-result-800.webp
+  Recorded in Zed 1.33.0 (GPL-3.0-or-later) on a Mac with the Compare syntax mod, using a made-up ferry file. We trimmed static pauses and sped it up.
+  https://github.com/zed-industries/zed
+
 syncthing-sync-help.mp4
 syncthing-sync-help-result.webp
 syncthing-sync-help-result-800.webp
