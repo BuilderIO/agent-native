@@ -1,4 +1,3 @@
-import { clipSlide, shotcutBars } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -33,7 +32,6 @@ export const shotcut: AppGuide = {
       width: 3200,
       height: 2000,
     },
-    clipSlide(shotcutBars),
   ],
   verdict: {
     intro:

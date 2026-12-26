@@ -2845,13 +2845,6 @@ cadcraft-clip-640.webp
 cadcraft-clip-960.webp
   Recorded in CADCraft 0.21.0 (MIT or Apache-2.0, web edition), with a made-up drawing of three circles. We trimmed static pauses, sped it up and added the pointer.
 
-shotcut-clip.mp4
-shotcut-clip.webp
-shotcut-clip-640.webp
-shotcut-clip-960.webp
-  Recorded in Shotcut 26.11.15 (GPL-3.0-or-later) on a Mac, playing a test clip with color bars. Shown at real speed.
-  https://github.com/mltframework/shotcut
-
 freecad-clip.mp4
 freecad-clip.webp
 freecad-clip-640.webp
@@ -2872,13 +2865,6 @@ codeedit-clip-640.webp
 codeedit-clip-960.webp
   Recorded in CodeEdit 0.3.6 (MIT) on a Mac, with a made-up ferry schedule. We trimmed static pauses and sped it up.
   https://github.com/CodeEditApp/CodeEdit
-
-zettlr-clip.mp4
-zettlr-clip.webp
-zettlr-clip-640.webp
-zettlr-clip-960.webp
-  Recorded in Zettlr 4.11.1 (GPL-3.0) on a Mac, with a made-up checklist. We trimmed static pauses and sped it up.
-  https://github.com/Zettlr/Zettlr
 
 appflowy-clip.mp4
 appflowy-clip.webp

@@ -2864,18 +2864,6 @@ for (const file of [
   });
 }
 for (const file of [
-  "/store-preview/apps/shotcut-clip.mp4",
-  "/store-preview/apps/shotcut-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "Shotcut 26.11.15",
-    href: "https://github.com/mltframework/shotcut",
-    suffix:
-      " (GPL-3.0-or-later) on a Mac, playing a test clip with color bars. Shown at real speed.",
-  });
-}
-for (const file of [
   "/store-preview/apps/freecad-clip.mp4",
   "/store-preview/apps/freecad-clip.webp",
 ]) {
@@ -2909,18 +2897,6 @@ for (const file of [
     href: "https://github.com/CodeEditApp/CodeEdit",
     suffix:
       " (MIT) on a Mac, with a made-up ferry schedule. We trimmed static pauses and sped it up.",
-  });
-}
-for (const file of [
-  "/store-preview/apps/zettlr-clip.mp4",
-  "/store-preview/apps/zettlr-clip.webp",
-]) {
-  credits.set(file, {
-    prefix: "Recorded in ",
-    maker: "Zettlr 4.11.1",
-    href: "https://github.com/Zettlr/Zettlr",
-    suffix:
-      " (GPL-3.0) on a Mac, with a made-up checklist. We trimmed static pauses and sped it up.",
   });
 }
 for (const file of [

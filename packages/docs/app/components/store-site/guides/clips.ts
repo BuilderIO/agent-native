@@ -553,15 +553,6 @@ export const cadcraftMenu: StudyClip = {
   caption: "The drawing is made up.",
 };
 
-export const shotcutBars: StudyClip = {
-  src: "/store-preview/apps/shotcut-clip.mp4?v=be1ae556b4",
-  poster: "/store-preview/apps/shotcut-clip.webp?v=46ebc8d2ca",
-  width: 1280,
-  height: 800,
-  alt: "Shotcut playing a test clip with color bars. It stops after two and a half seconds, then returns to the start.",
-  caption: "This is a test clip with color bars.",
-};
-
 export const freecadBracket: StudyClip = {
   src: "/store-preview/apps/freecad-clip.mp4?v=d8457ca171",
   poster: "/store-preview/apps/freecad-clip.webp?v=7dc560cb6d",
@@ -588,15 +579,6 @@ export const codeeditFerry: StudyClip = {
   height: 800,
   alt: "A made-up ferry schedule file in CodeEdit. The comment “Harbor crossing check” is typed at the end, then undone.",
   caption: "The ferry schedule is made up.",
-};
-
-export const zettlrPier: StudyClip = {
-  src: "/store-preview/apps/zettlr-clip.mp4?v=b0136393ef",
-  poster: "/store-preview/apps/zettlr-clip.webp?v=1b7ad53730",
-  width: 1280,
-  height: 800,
-  alt: "A made-up checklist for a harbor pier in Zettlr. The line “confirmed 08:15” is typed below it, then undone.",
-  caption: "The checklist is made up.",
 };
 
 export const appflowyCrew: StudyClip = {
