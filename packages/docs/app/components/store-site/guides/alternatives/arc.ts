@@ -295,7 +295,7 @@ export const arcAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "Described by Zen, not tried" },
             { status: "unknown", text: "In its import code, not tried" },
-            "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. Unpinned tabs are skipped, and Arc’s list of links covers them.",
+            "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. **Unpinned tabs are skipped**, and Arc’s list of links covers them.",
           ],
         },
         {

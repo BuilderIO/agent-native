@@ -258,7 +258,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Import, up to a year at a time" },
             { status: "missing", text: "Make them again" },
-            "PostHog’s guide covers the event import. You need a paid PostHog plan to run it, though the import itself is free. Cohorts have to be made again too.",
+            "PostHog’s guide covers the event import. You need a paid PostHog plan to run it, though the import itself is free. **Cohorts have to be made again too.**",
           ],
         },
         {
@@ -266,7 +266,7 @@ export const amplitudeAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "No event import" },
             { status: "missing", text: "Make them again" },
-            "Umami can’t import past Amplitude events. Set up tracking in Umami and rebuild your funnels there. Keep Amplitude for your earlier reports.",
+            "Umami **can’t import past Amplitude events**. Set up tracking in Umami and rebuild your funnels there. Keep Amplitude for your earlier reports.",
           ],
         },
       ],
