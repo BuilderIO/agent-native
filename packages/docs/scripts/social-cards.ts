@@ -39,13 +39,32 @@ import en from "../app/i18n/en-US";
 // a separate credit. The same image follows the app across all card types.
 const shareShots: Partial<Record<string, string>> = {
   audacity: "guides/audacity/audacity-spectrogram.webp",
+  brave: "guides/google-chrome/brave-tabs.webp",
   cadcraft: "guides/cadcraft/twin-vent.png",
   deckcraft: "apps/deckcraft-clip.webp",
   designcraft: "guides/designcraft/designcraft-text-wrap-clip.webp",
   effectcraft: "guides/after-effects/effectcraft-graph.webp",
+  filmcraft: "guides/filmcraft/filmcraft-desktop-clip.webp",
+  jsoncrack: "apps/jsoncrack-clip.webp",
+  lapce: "mods/lapce-review-changes.webp",
   lightcraft: "guides/lightroom/compare-lightcraft.webp",
+  mailcraft: "mods/mailcraft-split-inbox-result.webp",
   materialcraft: "guides/substance-3d-designer/tile-graph-materialcraft.webp",
+  memos: "guides/memos/memos-notes.png",
+  opendesign: "apps/opendesign-3.webp",
+  openpencil: "guides/figma-alternatives/mountain-weather-openpencil.webp",
+  openslide: "apps/openslide-2.webp",
+  pdfcraft: "apps/pdfcraft-clip.webp",
+  photocraft: "apps/photocraft-clip.webp",
+  plannotator: "mods/plannotator-check-anchors.webp",
+  posthog: "guides/amplitude/dashboard-posthog.webp",
+  presenton: "mods/presenton-flag-overflow.webp",
+  solidcraft: "guides/solidcraft-review/rounded-corner-solidcraft.webp",
   soundcraft: "apps/soundcraft-clip.webp",
+  syncthing: "guides/dropbox/syncthing-dec23-recent.png",
+  texturecraft: "guides/substance-3d-painter/camera-texturecraft.webp",
+  univer: "mods/univer-highlight-duplicates-result.webp",
+  vectorcraft: "guides/illustrator/vectorcraft-sail-clip.webp",
   wordcraft: "guides/word/wordcraft-report-clip.webp",
 };
 
@@ -69,8 +88,6 @@ export interface SocialCard {
   subtitle?: string | undefined;
   icon?: string | undefined;
   pictures: string[];
-  /** An earlier finished card, relative to the public folder. */
-  kept?: string | undefined;
 }
 
 function appSubtitle(id: string) {
@@ -113,7 +130,12 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     if (!publicMod(mod.id)) continue;
     const { app, name, path, detail } = storeModPage(mod);
     if (!detail) continue;
-    const src = modPoster(mod);
+    // The warp demo uses credited nebula photos, and the Snooze tabs
+    // still has no source record. Use the host app until new captures land.
+    const src =
+      mod.id === "photocraft-keep-the-warp" || mod.id === "zen-snooze-tabs"
+        ? picture(app.id)
+        : modPoster(mod);
     if (src === undefined) throw new Error("Missing picture for " + path);
     yield {
       path,
@@ -171,9 +193,6 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
     if (!cover) throw new Error("Missing comparison cover");
     const names = featured.slice(0, 2).map((app) => app.name);
     const icon = guide && brandIcon(guide.slug);
-    const earlier = guide && `../scripts/guide-cards/${guide.slug}.jpg`;
-    const kept =
-      earlier && existsSync(join(publicDir, earlier)) ? earlier : undefined;
     yield {
       path: guide?.path ?? alternativesPath,
       key: guide?.slug ?? "index",
@@ -192,7 +211,6 @@ export function* socialCards(publicDir: string): Generator<SocialCard> {
             ? appIcon(guide.cover)
             : undefined,
       pictures: [picture(cover.id)],
-      kept,
     };
   }
   for (const page of [benchmarkIndex, benchmarkMethodology]) {

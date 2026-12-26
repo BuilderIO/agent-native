@@ -44,17 +44,16 @@ it("invalidates the URL when picture bytes change and rejects unbreakable titles
 it("pairs product icons with real screenshots on every generated detail card", () => {
   const cards = Array.from(socialCards("public"));
   for (const card of cards) {
-    expect(card.pictures.length, card.path).toBeGreaterThan(0);
+    expect(card.pictures.length).toBeGreaterThan(0);
     if (
-      card.kept ||
       card.key.endsWith("/index") ||
       card.key === "index" ||
       card.key === "framework"
     )
       continue;
     if (card.key.startsWith("benchmarks/")) continue;
-    expect(card.icon, card.path).toBeTruthy();
-    expect(() => fitText(card.title, 600), card.path).not.toThrow();
+    expect(card.icon).toBeTruthy();
+    expect(() => fitText(card.title, 600)).not.toThrow();
   }
   const shots = new Map(cards.map((card) => [card.key, card.pictures[0]]));
   expect(shots.get("apps/ghostty")).toContain("ghostty-splits.webp");

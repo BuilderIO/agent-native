@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import {
   rmSync,
   copyFileSync,
@@ -30,18 +29,10 @@ let count = 0;
 const cards = Array.from(socialCards(publicDir));
 for (const card of cards) {
   try {
-    if (card.kept) {
-      const jpg = read(card.kept);
-      const path = folder + card.key + ".jpg";
-      mkdirSync(dirname(join(publicDir, path)), { recursive: true });
-      writeFileSync(join(publicDir, path), jpg);
-      const hash = createHash("sha256").update(jpg).digest("hex").slice(0, 16);
-      manifest[card.path] = path + "?v=" + hash;
-      console.log("Kept card", card.path);
-      continue;
-    }
     const sources = card.pictures;
-    const maker = sources.find((src) => makerWindows.has(src.split("?")[0]!));
+    const maker = sources.find((src) =>
+      makerWindows.has(src.replace(/\?.*$/, "")),
+    );
     if (maker) throw new Error("Maker picture on a share card: " + maker);
     const pictures = sources.map(read);
     const icon = card.icon ? read(card.icon) : undefined;

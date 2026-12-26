@@ -221,10 +221,12 @@ export async function renderCard(
     )
       .render()
       .asPng();
-    const shot = layers[0]!;
+    const shot = layers[0];
+    if (shot?.left === undefined || shot.top === undefined)
+      throw new Error("Missing screenshot position for " + card.path);
     layers.push({
-      left: shot.left! - 22,
-      top: shot.top! - 28,
+      left: shot.left - 22,
+      top: shot.top - 28,
       input: await sharp(tile)
         .composite([{ input: mark, gravity: "centre" }])
         .png()
