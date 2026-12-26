@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
-  lead: "**Concat is the closest free replacement for CapCut on a computer**, with automatic captions you can correct. Kdenlive, Shotcut and FilmCraft are more traditional editors, and none of the four has CapCut’s phone app and template gallery on an iPhone.",
+  lead: "CapCut is quick until a single Pro effect holds up your export. Four free editors could take over on a computer, but **how much of your captions, templates and unfinished edits would you have to rebuild?**",
   overview:
     "Pick Concat for captioned shorts, Kdenlive for interviews that need color and careful subtitles, Shotcut for simple edits on an older laptop, or FilmCraft if you already know Premiere Pro. **Stay with CapCut if you edit on an iPhone or start from its templates.**",
   original: {

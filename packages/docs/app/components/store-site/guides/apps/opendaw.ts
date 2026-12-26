@@ -18,7 +18,7 @@ export const opendaw: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "openDAW is a free music studio for building beats and arranging them into songs. **It’s a good fit if you’re starting out and don’t own plug-ins**, because the drums, synths and effects are included.\n\nStay with Ableton Live if you rely on VST plug-ins or piece vocals together from several takes. Most people should use the openDAW website. The edition Get installs needs developer tools and can’t record a microphone or MIDI keyboard.",
+      "openDAW is a free music studio with its own drums, synths and effects. You can build a beat without buying a single sound, but **what happens when you want to record a singer or use a synth you already own?**",
     good: [
       "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses.",
       "**You can use it on almost any computer.** The website opens in a browser, so you and a bandmate can use the same studio on different machines.",
@@ -77,7 +77,7 @@ export const opendaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose openDAW for beats and arrangements built around its own instruments.** Use the website to record a voice or play a MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
+    "**Choose openDAW for beats and arrangements built around its own instruments**, especially if you’re starting out and don’t own plug-ins.\n\nMost people should use the openDAW website. The edition Get installs needs developer tools and can’t record a microphone or MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
     [
       "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",

@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
-  lead: "Kdenlive, FilmCraft and Shotcut are free editors that can take on new work, but **none of them opened a Final Cut Pro edit intact**. Stay with Final Cut Pro if you rely on the way its timeline keeps clips, titles and music together.",
+  lead: "Final Cut Pro keeps a shot, its title and its music together as you rearrange a film. Kdenlive, FilmCraft and Shotcut are free, but **what happens to the projects you’ve built that way if you leave?**",
   overview:
     "Kdenlive suits longer projects on any computer, and its manual covers multi-camera editing. Shotcut suits simple single-camera edits, and FilmCraft suits people who like Premiere Pro’s layout. All three use separate tracks, so **check that music and titles move with a scene before you commit**.",
   original: {
