@@ -57,7 +57,16 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("Adobe Photoshop")).toEqual(required("Photoshop"));
   // oracle-change: Adobe dates its December 2025 and March 2026 releases, so only September has none and Photoshop has a grade.
   expect(required("Photoshop").score).toBeCloseTo(91.7, 1);
-  expect(required("Adobe Acrobat").score).toBeNull();
+  // oracle-change: The dated stable Mac versions cover all twelve months.
+  for (const name of [
+    "Adobe Acrobat",
+    "Microsoft Excel",
+    "Microsoft Word",
+    "Microsoft PowerPoint",
+    "Microsoft OneNote",
+    "Microsoft Outlook",
+  ])
+    expect(required(name).score).toBe(100);
   expect(required("Adobe InDesign").score).toBeCloseTo(83.3, 1);
   expect(required("Adobe Illustrator").score).toBe(75);
   // oracle-change: Only dated app releases count, and one rule applies to every maker.
@@ -65,7 +74,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("drawDB").score).toBeCloseTo(8.3, 1);
   expect(required("Helio").status).toBe("No dated releases");
   expect(required("Arc").status).toBe("No longer available");
-  expect(required("Cursor").status).toBe("No public record");
+  // oracle-change: Cursor also has dated stable versions in all twelve months.
+  expect(required("Cursor").score).toBe(100);
   expect(releaseSummary(required("Excalidraw"))).toBe("No dated releases");
   // oracle-change: A newer app with proof of updates has a grade, and its summary says how short the record is.
   expect(releaseSummary(required("GridCraft"))).toBe(
@@ -202,9 +212,12 @@ it("draws public projects on one scale and leaves out private code", () => {
   expect(gridcraft).toBe(2);
   expect(univer).toBeGreaterThan(40);
   expect(view.getByText(/all on the same scale/)).toBeTruthy();
-  // oracle-change: No verified Office release history covers these months.
-  expect(view.getByText("Microsoft Excel: Couldn’t check")).toBeTruthy();
-  expect(view.queryByRole("link", { name: "Microsoft Excel" })).toBeNull();
+  // oracle-change: Excel now links to its dated stable versions.
+  expect(
+    view.getByRole("link", { name: "Microsoft Excel" }).getAttribute("href"),
+  ).toBe(
+    "https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb",
+  );
 });
 
 it("shows the evidence straight away when there is nothing to chart", () => {
@@ -213,7 +226,7 @@ it("shows the evidence straight away when there is nothing to chart", () => {
   // oracle-change: The releases stand on their own now, and the grading rule stays closed.
   expect(view.getByRole("group").hasAttribute("open")).toBe(false);
   expect(
-    view.getByText("Microsoft Excel: Couldn’t check").closest("details"),
+    view.getByRole("link", { name: "Microsoft Excel" }).closest("details"),
   ).toBeNull();
   expect(render(<Development names={["Unknown"]} />).container.innerHTML).toBe(
     "",
@@ -221,7 +234,8 @@ it("shows the evidence straight away when there is nothing to chart", () => {
 });
 
 it("gives the reason for a missing grade in place of the status, on the page and in Markdown", () => {
-  const name = "Microsoft Excel";
+  // oracle-change: Use a project without dated versions now that Excel has a grade.
+  const name = "Graphviz Online";
   const reason = "We confirmed 24 updates, but not when each came out.";
   const reasons = new Map([[name, reason]]);
   expect(development(name)?.score).toBeNull();
@@ -235,7 +249,7 @@ it("gives the reason for a missing grade in place of the status, on the page and
 });
 
 it("puts the grades and the charts in Markdown", () => {
-  // oracle-change: Brave has a complete year of releases. Office has no verified dates.
+  // oracle-change: Brave and Excel both have a complete year of releases.
   const text = developmentMarkdown([
     "Brave",
     "Microsoft Excel",
@@ -244,7 +258,9 @@ it("puts the grades and the charts in Markdown", () => {
   expect(text).toContain(
     "A (100) · a public release in each of the last 12 months",
   );
-  expect(text).toContain("Microsoft Excel · Couldn’t check");
+  expect(text).toContain(
+    "[Microsoft Excel](https://github.com/Homebrew/homebrew-cask/commits/main/Casks/m/microsoft-excel.rb) · A (100) · a public release in each of the last 12 months",
+  );
   // oracle-change: GridCraft has a grade now, with its first release and its short record beside it.
   expect(text).toContain(
     "A (100) · public releases in 1 of 1 full month, November 2026 · First released on October 8, 2026. It had a public update in its only full month so far. This grade counts toward Overall after six full months.",
