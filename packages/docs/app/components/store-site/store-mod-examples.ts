@@ -17,14 +17,14 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "See which accounts in a YNAB export don’t add up before you bring them into Actual Budget.",
     heading: "Find the account that’s off", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In the clip, Savings Jar reports 50.00, but its transactions add up to 48.00. The gap is 2.00, so look for a missing or extra entry of that amount in YNAB before you import the file.",
+      "If Savings Jar reports 50.00 but its transactions add up to 48.00, look for a missing or extra entry of 2.00 in YNAB before you import the file.",
   },
   "actual-budget-find-repeats": {
     intro:
       "Filter an account down to payments and deposits that may have been entered twice.",
     heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In the clip, Harbor Market shows up twice for 42.50 on the same day. That could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+      "If Harbor Market shows up twice for 42.50 on the same day, it could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything, and removing the filter shows the whole account again.",
   },
   "appflowy-export-markdown": {
     intro:
@@ -136,7 +136,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Select branch picks up a box together with the boxes its attached arrows lead to, so you can recolor or move that part of a flowchart at once.",
     heading: "When Select branch is missing from the menu", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Right-click Sunset walk and the option isn’t there, because no arrow starts at that box. Try Cannon Beach, one step up. If it still doesn’t appear, check that only one box is selected and that both ends of its arrow are attached. The arrow and the next box must be unlocked, with no second arrow pointing to that box.",
+      "If Select branch is missing from the menu, check that only one box is selected and that an arrow starts at that box with both ends attached. The arrow and the next box must be unlocked, with no second arrow pointing to that box.",
   },
   "excalidraw-slides": {
     intro:
@@ -337,7 +337,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Check fringes previews a cutout on dark and light mattes and outlines edge halos, so you can inspect them before clicking OK.",
     heading: "Trim a halo you want gone", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "The list shows six of the 24 regions, and Next takes you through the rest. Click “Light halo · 1140 px”, pick the paintbrush, third from the top on the left, and the − button beside Size. Paint along that edge, then check whether the region is still listed. If you trim too much, switch to + and paint it back.",
+      "If the list has 24 regions, use Next to see six at a time. To trim a halo, select its row, choose the paintbrush, select − beside Size and paint along the edge. Check whether the region leaves the list. If you trim too much, switch to + and paint it back.",
   },
   "photocraft-darkroom": {
     intro:
@@ -435,7 +435,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Compare gaps marks the spacing that stands out in a selected row or column and shows its size beside the typical one.",
     heading: "Close the space, then measure again", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "The 48 px gap needs to lose 24 px. Select the two badges to its right and lower X by 24, taking the row from 912 to 888 px wide. Select all six and run Compare Gaps again. It should report “Gaps are even: 24 px”. Otherwise, recheck the X value.",
+      "Suppose a row of six badges has one 48 px gap where the other gaps are 24 px. Select the badges to the right of the wide gap and lower their X value by 24 px. Run Compare Gaps again with all six badges selected. It should report “Gaps are even: 24 px”. Otherwise, recheck X.",
   },
   "vectorcraft-flag-fractional-edges": {
     intro:
