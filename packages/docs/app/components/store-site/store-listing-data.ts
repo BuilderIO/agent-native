@@ -185,7 +185,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   memos: {
     alternative: "Apple Notes",
     overview:
-      "Memos is an open-source alternative to Apple Notes for capturing quick thoughts. Write a note in a line or two, tag it, and find it again later with search, all stored privately on your Mac.",
+      "Memos is a free, open-source notebook for quick notes, checklists and photos. Tags and search suit personal collections, while Apple Notes is a better fit for shared lists.",
     features: [
       "Capture a note in a line or two",
       "Tag notes with #topics",

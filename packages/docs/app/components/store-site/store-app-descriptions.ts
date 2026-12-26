@@ -202,9 +202,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Clear filters before deleting rows or you could lose hidden rows too. Keep the original workbook because GridCraft can’t run Excel macros and saving as .xlsx strips them from the copy.",
   ],
   memos: [
-    "Memos is a private notebook for short notes and attachments on one Mac. Notes appear in a feed, so you can write without choosing a folder first.",
-    "Snap a photo of a recipe, attach it to a note and tag it #dinner. Later, browse the tag or search for an ingredient you typed.",
-    "The export button can say the download started even if no ZIP file arrives. Check Downloads before you rely on a backup. If you copy the text by hand, save attachments separately.",
+    "Memos keeps short notes and attachments on one Mac. Write in a single stream and organize notes with tags instead of folders.",
+    "Attach a recipe photo, tag the note #dinner and search later for an ingredient you typed.",
+    "Check Downloads after an export because the ZIP file can be missing even when Memos says the download started. If you copy text by hand, save attachments separately.",
   ],
   notecraft: [
     "NoteCraft is a free notebook for people who like to sketch beside their notes. You can put text, pictures and drawings wherever you want on a page.",
