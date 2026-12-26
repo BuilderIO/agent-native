@@ -31,12 +31,14 @@ export const todoistAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "what has me locked into Todoist",
           text: "Recurring tasks or tasks far into the future is what has me locked into Todoist.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=44864719",
         },
         {
           kind: "bad",
+          emphasis: "work around the lack of start dates",
           text: "I spend a good few hours a week trying to work around the lack of start dates in Todoist haha.",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=28035376",
@@ -116,12 +118,14 @@ export const todoistAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "planning my day so much easier",
             text: "It makes tracking my time and planning my day so much easier.",
             source: "Linux app store, 2026",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.superproductivity-wZo5sef6NuUKCW6DP83fJ6zIZyd5R1sA#674171",
           },
           {
             kind: "bad",
+            emphasis: "minimizing the app causes it to crash",
             text: "When on focus mode, minimizing the app causes it to crash and hide.",
             source: "Linux app store, 2026",
             url: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#674539",
@@ -202,12 +206,14 @@ export const todoistAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "haven’t really looked back",
             text: "A few years ago I moved to “self hosting” Vikunja and haven’t really looked back.",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=50565108",
           },
           {
             kind: "bad",
+            emphasis: "the UX really isn't the best",
             text: "I've also been using Vikunja locally for myself, but the UX really isn't the best and it isn't keyboard-driven which is a bit of a shame.",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44158301",
