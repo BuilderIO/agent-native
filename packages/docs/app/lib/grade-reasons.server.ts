@@ -151,8 +151,8 @@ export const gradeReasons: Partial<
     AFFiNE: {
       Performance: {
         sentence:
-          "We haven’t timed AFFiNE here, because our Apple Notes test ended without a speed grade.",
-        status: "Can't test yet",
+          "We tried AFFiNE and Memos on Linux. Only pasting and importing notes took long enough to time, and we need three such jobs for a grade.",
+        status: "Not graded",
       },
     },
     "Apple Notes": {
@@ -1355,7 +1355,7 @@ export const gradeReasons: Partial<
     Thunderbird: {
       Performance: {
         sentence:
-          "We haven’t timed Thunderbird against Outlook, because we don’t have a separate Microsoft mailbox for testing.",
+          "We haven’t timed Thunderbird against Outlook, because we have no test mailbox with the same mail in both apps.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1473,6 +1473,11 @@ export const gradeReasons: Partial<
         sentence:
           "Google’s announcements don’t show when Slides updates reached everyone in each of the 12 months.",
         status: "No public record",
+      },
+      Performance: {
+        sentence:
+          "We couldn’t find a fair way to time Google Slides against the other apps here. It works with Google’s servers, so our times would partly measure the internet connection.",
+        status: "Can't test yet",
       },
     },
     "Microsoft PowerPoint": {
@@ -2019,8 +2024,9 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
       Performance: {
-        sentence: "We haven’t timed these apps.",
-        status: "Not tested",
+        sentence:
+          "We couldn’t find a fair way to time these apps against each other. Google Calendar works with Google’s servers, so our times would partly measure the internet connection.",
+        status: "Can't test yet",
       },
       "User feedback": {
         sentence:
