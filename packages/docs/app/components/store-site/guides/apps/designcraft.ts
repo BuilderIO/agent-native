@@ -308,7 +308,7 @@ export const designcraft: AppGuide = {
         {
           text: "When inserting images and text the app starts to freeze and moving boxes are literally impossible.",
           emphasis: "the app starts to freeze",
-          source: "GitHub, 2026 (not included in the count)",
+          source: "GitHub, 2026",
           href: "https://github.com/storytold/designcraft/issues/2855",
         },
       ],
