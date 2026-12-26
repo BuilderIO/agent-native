@@ -27,7 +27,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   t3: [
     "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
     "Try describing a bug and asking the agent to trace the behavior through the project. Read the relevant files alongside its explanation, then ask for a fix and review the changes before you commit. You can also answer an agent from your phone.",
-    "T3 Code is still a beta, and the desktop app is free while agent subscriptions are separate. There is no hosted version, so agents stop when your computer does. By default two agents can edit the same files; choose a separate copy of the project for a job if that matters.",
+    "T3 Code is still a beta. The desktop app is free, but agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default. To keep them apart, give a job its own copy of the project.",
   ],
   appflowy: [
     "AppFlowy brings documents and databases together on your Mac. You can work locally without setting up an account or a server.",
@@ -36,8 +36,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   opencode: [
     "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. Different helpers can run different models, including a model on your own computer or free models to start.",
-    "Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, OpenCode gives AGENTS.md priority. Its permission rules work by last match, so set separate rules for file edits and shell commands if you want to approve both.",
-    "Try a small change first, especially with a local model. Developers who use one report that a job can stall halfway through.",
+    "Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, OpenCode gives AGENTS.md priority. When permission rules overlap, the last match wins. Set separate rules for file edits and shell commands if you want to approve both.",
+    "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
   ],
   drawdb: [
     "drawDB is a free, open-source diagram editor for planning a database. Draw tables on a canvas or start with the SQL that creates them.",
@@ -47,7 +47,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   zen: [
     "Zen is a free browser built on Firefox that keeps each project’s tabs in its own workspace. Put a reference beside your draft in Split View, with up to four pages in one window, or open a link in Glance for a quick look without losing your place.",
     "Zen offers to install the full uBlock Origin during setup, preselected when available. Each workspace can have its own container, so work and personal sign-ins stay apart while the spaces share your history and extensions.",
-    "Zen uses Firefox add-ons instead of Chrome extensions, and there is no Zen phone app: use Firefox on your phone with the same Mozilla account to share bookmarks, passwords and history. Streaming sites had trouble in the Zen version we reviewed, and the fix in newer versions is one we haven’t tested.",
+    "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, but Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account. Streaming sites had trouble in the version we reviewed. Newer versions have a fix, which we haven’t tested.",
   ],
   dbeaver: [
     "DBeaver Community is a free, open-source SQL editor for working with several databases in one window. You can browse tables, run queries and move data between PostgreSQL, MySQL, SQLite and other databases.",
