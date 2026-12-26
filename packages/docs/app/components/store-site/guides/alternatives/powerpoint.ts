@@ -6,6 +6,10 @@ export const powerpointAlternatives: AlternativesGuide = {
   slug: "powerpoint",
   credits: [
     {
+      text: "NASA galaxy pictures: “Expanding Our View”, NASA and STScI",
+      href: "https://svs.gsfc.nasa.gov/14175",
+    },
+    {
       text: "Open Slide picture: This is Open Slide’s Agent-Native version, in our own screenshot.",
     },
   ],
