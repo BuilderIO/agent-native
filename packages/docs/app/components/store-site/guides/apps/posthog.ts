@@ -12,7 +12,7 @@ export const posthog: AppGuide = {
     "Reviewed December 2026 · PostHog Cloud · Documentation and user reports",
   choice: "A mostly open source Amplitude alternative for engineering teams",
   reason:
-    "PostHog puts recordings, errors and feature flags beside your charts. If you move from Amplitude, plan time to rebuild the dashboards your team uses.",
+    "PostHog is an analytics service for engineering teams: charts, session recordings, error tracking and feature flags in one place. It suits teams whose engineers investigate problems in their signup flow, because a funnel step links straight to the recording of someone who left. Moving from Amplitude means rebuilding your saved charts and dashboards.",
   slides: [],
   verdict: {
     intro:

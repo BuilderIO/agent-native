@@ -334,19 +334,10 @@ export function buildReviewPages(
             `${review.compatibility.body} [${review.compatibility.evidence.label}](${review.compatibility.evidence.href})`.trim(),
           ]),
       ...(review.compatibility.samples ? [psdNote] : []),
-      ...(trials.length ? ["## Performance", review.edition] : []),
+      ...(trials.length ? ["## Performance"] : []),
       ...trials.flatMap((t) => [
-        t.scope,
         t.summary,
         ...new Set(t.runs.flatMap(({ app }) => t.gradeNotes?.[app] ?? [])),
-        ...t.runs.flatMap((r) =>
-          r.tasks.map(
-            (task) =>
-              r.app + " · " + task.task + " (ms) · " + task.ms.join(", "),
-          ),
-        ),
-        t.method,
-        "[Measurements](" + t.source + ")",
       ]),
       ...(trials.length ? [dataDate("performance")] : []),
       ...studiesMarkdown(reviewSections(review)),
@@ -362,7 +353,6 @@ export function buildReviewPages(
         ...(sample.href ? ["[Reports](" + sample.href + ")"] : []),
       ]),
       review.feedback,
-      ...(review.method ?? []).map(inlineMarkdown),
       ...(review.credits
         ? [
             "## Credits",
@@ -398,6 +388,21 @@ export function buildReviewPages(
       outside
         ? `[${outside.action}](${outside.href})`
         : `[${isPaused(review.id) ? "View" : "Get"} ${review.name}](/apps/store/${review.id}/)`,
+      ...(trials.length || review.method?.length
+        ? ["## How we tested", review.edition]
+        : []),
+      ...(review.method ?? []).map(inlineMarkdown),
+      ...trials.flatMap((t) => [
+        t.scope,
+        ...t.runs.flatMap((r) =>
+          r.tasks.map(
+            (task) =>
+              r.app + " · " + task.task + " (ms) · " + task.ms.join(", "),
+          ),
+        ),
+        t.method,
+        "[Measurements](" + t.source + ")",
+      ]),
       "## " + reviewCopy.related,
       ...related.map(
         ({ name, path }) => `- [${name}](${new URL(path, canonical).href})`,

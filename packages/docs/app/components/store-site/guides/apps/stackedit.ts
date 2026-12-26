@@ -11,24 +11,24 @@ export const stackedit: AppGuide = {
   description:
     "StackEdit is a free Markdown editor in your browser, with your text and finished page side by side. Long documents and pictures stored beside your writing are where Typora differs.",
   intro:
-    "StackEdit is a free Markdown editor that runs in your browser. Unlike Typora, it shows the writing pane and the finished page side by side.",
+    "StackEdit is a free Markdown editor in your browser, for short pieces you can finish in one tab. You write on the left while the finished page builds beside it, so mistakes are easy to spot.",
   verdict: {
     intro:
-      "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer.\n\nTwo files we imported lost everything after character 250,000, and a saved copy won’t bring the missing ending back.",
+      "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer.\n\nFiles past about 250,000 characters can lose their ending, and a saved copy won’t bring the missing text back.",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
-      "**There’s nothing to install, and you can start without an account.** It’s free to write in and to save as Markdown or a web page. Saving a PDF or a Word document needs a Google sign-in and a sponsorship, from $5 for three months, while Typora costs $14.99 once.",
+      "**There’s nothing to install, and you can start without an account.** Writing and saving Markdown or a web page are free; saving PDF or Word needs a Google sign-in and a sponsorship from $5 for three months, while Typora costs $14.99 once.",
       "**You can write equations beside your text.** StackEdit’s math extension turns LaTeX commands into formulas in the preview.",
     ],
     bad: [
-      "**Long files can lose their endings.** StackEdit’s code limits a document to 250,000 characters, and two of our files were cut off there. Check the last paragraph before you replace the original.",
+      "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original.",
       "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy.",
-      "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026. A user reported losing notes in 2025 and another reported doubled letters and missing spaces in 2026.",
+      "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
       "**Check that your backup works.** People have reported Google blocking access to Drive. Try syncing a short note you can afford to lose and check that you can open the copy.",
     ],
   },
   edition:
-    "Tested December 22 and 23, 2026 · StackEdit on the web, signed out on a Mac",
+    "Tested December 2026 on the web, signed out",
   choice: "A free, open-source Typora alternative in your browser",
   reason:
     "StackEdit opens in your browser with nothing to install and no account to make. Long manuscripts and files with pictures beside them are harder to keep there.",
@@ -54,14 +54,14 @@ export const stackedit: AppGuide = {
           app: "Markdown files",
           cells: [
             { status: "partial", text: "11 of 20 passed" },
-            "Each file was edited once, exported as Markdown, and reopened; a pass also required the copy to look at least as good in Typora as the original. This check used 20 files; the Typora, MarkText and Zettlr counts cover 18 of them.",
+            "A pass needed the same edit to survive export and reopening, and the saved copy to look at least as good in Typora as the original.",
           ],
         },
         {
           app: "Long Markdown file in",
           cells: [
             { status: "partial", text: "Cut at 250,000 characters" },
-            "Two long files kept only the first 250,000 characters when signed out (December 22, 2026, default settings). Check the end before replacing the original.",
+            "Long files keep only the first 250,000 characters when signed out. Check the end before replacing the original.",
           ],
         },
         {
@@ -192,7 +192,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, exactly where two of our exported files ended.",
+            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters.",
           ],
         },
         {
