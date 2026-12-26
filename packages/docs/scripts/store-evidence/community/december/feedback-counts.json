@@ -398,12 +398,20 @@
       }
     ]
   },
+  "Agent-Native Calendar": {
+    "finalCheck": true,
+    "sources": []
+  },
   "Agent-Native Clips": {
     "finalCheck": true,
     "sources": [],
     "bugReports": {
       "GitHub": 1
     }
+  },
+  "Agent-Native Mail": {
+    "finalCheck": true,
+    "sources": []
   },
   "Amplitude": {
     "finalCheck": true,
