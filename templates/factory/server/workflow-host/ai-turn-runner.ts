@@ -791,6 +791,9 @@ async function executeTurn(
     outputTokens: 0,
     cacheReadTokens: 0,
     cacheWriteTokens: 0,
+    cacheWrite1hTokens: 0,
+    estimatedCostCentsX100: 0,
+    unpricedCalls: 0,
     builderCreditsUsed: undefined as number | undefined,
   };
 
@@ -936,6 +939,9 @@ async function executeTurn(
         totals.outputTokens += event.outputTokens;
         totals.cacheReadTokens += event.cacheReadTokens;
         totals.cacheWriteTokens += event.cacheWriteTokens;
+        totals.cacheWrite1hTokens += event.cacheWrite1hTokens ?? 0;
+        totals.estimatedCostCentsX100 += event.estimatedCostCentsX100 ?? 0;
+        totals.unpricedCalls += event.unpricedCalls ?? 0;
         if (event.builderCreditsUsed !== undefined) {
           totals.builderCreditsUsed =
             (totals.builderCreditsUsed ?? 0) + event.builderCreditsUsed;
@@ -1102,6 +1108,9 @@ async function executeTurn(
         outputTokens: totals.outputTokens,
         cacheReadTokens: totals.cacheReadTokens,
         cacheWriteTokens: totals.cacheWriteTokens,
+        cacheWrite1hTokens: totals.cacheWrite1hTokens,
+        estimatedCostCentsX100: totals.estimatedCostCentsX100,
+        unpricedCalls: totals.unpricedCalls,
         ...(totals.builderCreditsUsed === undefined
           ? {}
           : { builderCreditsUsed: totals.builderCreditsUsed }),

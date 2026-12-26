@@ -13,8 +13,11 @@ import {
 } from "./metrics-store.js";
 import {
   builderCreditsFromCostCents,
-  calculateCost,
   ensureUsageTable,
+  estimateUsageCost,
+  hasModelPricing,
+  hasRequestSizePricing,
+  type UsageCostInput,
 } from "./store.js";
 
 /** Run insights are always read for one app, never across all apps. */
@@ -37,6 +40,18 @@ export interface UsageCostBreakdown {
   estimatedCents: number;
   /** What the same tokens would have cost with no prompt caching. */
   noCacheCents: number;
+  /**
+   * False when the splits above could not be priced per request: summed
+   * tokens cannot be priced for a model whose rate depends on each request's
+   * prompt size, and no per-call trace covers them. The split fields are then
+   * zero, `estimatedCents` is the recorded spend and `noCacheCents` equals it.
+   */
+  splitKnown: boolean;
+  /**
+   * True when some of the rows' spend could not be priced, so `totalCents` is
+   * a floor and must not be shown as the full spend. Independent of `splitKnown`.
+   */
+  costUnavailable: boolean;
 }
 
 export interface UsageTokenTotals {
@@ -44,6 +59,7 @@ export interface UsageTokenTotals {
   outputTokens: number;
   cacheReadTokens: number;
   cacheWriteTokens: number;
+  cacheWrite1hTokens: number;
 }
 
 export type UsageScoreSource = "heuristic" | "judge" | "human";
@@ -157,44 +173,115 @@ interface SpanRow {
   tokens: UsageTokenTotals;
 }
 
+function priceTokens(call: UsageCostInput): number {
+  const estimate = estimateUsageCost(call);
+  return estimate.status === "priced" ? estimate.centsX100 : 0;
+}
+
 function costBreakdown(
   tokens: UsageTokenTotals,
   model: string,
 ): UsageCostBreakdown {
-  const { inputTokens, outputTokens, cacheReadTokens, cacheWriteTokens } =
-    tokens;
+  const {
+    inputTokens,
+    outputTokens,
+    cacheReadTokens,
+    cacheWriteTokens,
+    cacheWrite1hTokens,
+  } = tokens;
   const uncached = Math.max(
     0,
     inputTokens - cacheReadTokens - cacheWriteTokens,
   );
   const cents = (centicents: number) => centicents / 100;
+  const price = (part: Omit<UsageCostInput, "model" | "promptTokens">) =>
+    cents(priceTokens({ ...part, model, promptTokens: inputTokens }));
   const breakdown = {
-    cacheReadCents: cents(
-      calculateCost(cacheReadTokens, 0, model, cacheReadTokens, 0),
-    ),
-    cacheWriteCents: cents(
-      calculateCost(cacheWriteTokens, 0, model, 0, cacheWriteTokens),
-    ),
-    uncachedInputCents: cents(calculateCost(uncached, 0, model)),
-    outputCents: cents(calculateCost(0, outputTokens, model)),
-    noCacheCents: cents(calculateCost(inputTokens, outputTokens, model)),
+    cacheReadCents: price({
+      inputTokens: cacheReadTokens,
+      outputTokens: 0,
+      cacheReadTokens,
+    }),
+    cacheWriteCents: price({
+      inputTokens: cacheWriteTokens,
+      outputTokens: 0,
+      cacheWriteTokens,
+      cacheWrite1hTokens,
+    }),
+    uncachedInputCents: price({ inputTokens: uncached, outputTokens: 0 }),
+    outputCents: price({ inputTokens: 0, outputTokens }),
+    noCacheCents: price({ inputTokens, outputTokens }),
   };
   const estimatedCents =
     breakdown.cacheReadCents +
     breakdown.cacheWriteCents +
     breakdown.uncachedInputCents +
     breakdown.outputCents;
-  return { ...breakdown, estimatedCents, totalCents: estimatedCents };
+  return {
+    ...breakdown,
+    estimatedCents,
+    totalCents: estimatedCents,
+    splitKnown: true,
+    costUnavailable: !hasModelPricing(model),
+  };
 }
 
-/**
- * Token-priced breakdown for one model's rows, carrying their recorded spend.
- * Unpriced rows are stored as 0, so they fall back to the token estimate.
- */
-function recordedBreakdown(row: Record<string, unknown>): UsageCostBreakdown {
-  const estimate = costBreakdown(tokensFromRow(row), stringField(row, "model"));
-  if (numberField(row, "unpriced") > 0) return estimate;
-  return { ...estimate, totalCents: numberField(row, "cost_cents_x100") / 100 };
+function sameTokens(a: UsageTokenTotals, b: UsageTokenTotals): boolean {
+  return (
+    a.inputTokens === b.inputTokens &&
+    a.outputTokens === b.outputTokens &&
+    a.cacheReadTokens === b.cacheReadTokens &&
+    a.cacheWriteTokens === b.cacheWriteTokens &&
+    a.cacheWrite1hTokens === b.cacheWrite1hTokens
+  );
+}
+
+function aggregateSplit(
+  tokens: UsageTokenTotals,
+  model: string,
+  turns: UsageRunTurn[],
+): UsageCostBreakdown | null {
+  if (!hasRequestSizePricing(model)) return costBreakdown(tokens, model);
+  const modelTurns = turns.filter((turn) => turn.model === model);
+  const covered = modelTurns.reduce(
+    (sum, turn) => addTokens(sum, turn.tokens),
+    emptyTokens(),
+  );
+  if (modelTurns.length === 0 || !sameTokens(covered, tokens)) return null;
+  return modelTurns.reduce(
+    (sum, turn) => addBreakdown(sum, turn.cost),
+    EMPTY_BREAKDOWN,
+  );
+}
+
+function recordedBreakdown(
+  row: Record<string, unknown>,
+  turns: UsageRunTurn[] = [],
+): UsageCostBreakdown {
+  const unpriced = numberField(row, "unpriced") > 0;
+  const recordedCents = numberField(row, "cost_cents_x100") / 100;
+  const split = aggregateSplit(
+    tokensFromRow(row),
+    stringField(row, "model"),
+    turns,
+  );
+  if (!split) {
+    return {
+      ...EMPTY_BREAKDOWN,
+      totalCents: recordedCents,
+      estimatedCents: recordedCents,
+      noCacheCents: recordedCents,
+      splitKnown: false,
+      costUnavailable: unpriced,
+    };
+  }
+  return {
+    ...split,
+    totalCents: unpriced
+      ? Math.max(recordedCents, split.totalCents)
+      : recordedCents,
+    costUnavailable: unpriced || split.costUnavailable,
+  };
 }
 
 const UNPRICED = `CASE WHEN cost_source = 'unavailable' THEN 1 ELSE 0 END`;
@@ -211,6 +298,8 @@ function addBreakdown(
     totalCents: a.totalCents + b.totalCents,
     estimatedCents: a.estimatedCents + b.estimatedCents,
     noCacheCents: a.noCacheCents + b.noCacheCents,
+    splitKnown: a.splitKnown && b.splitKnown,
+    costUnavailable: a.costUnavailable || b.costUnavailable,
   };
 }
 
@@ -222,6 +311,8 @@ const EMPTY_BREAKDOWN: UsageCostBreakdown = {
   totalCents: 0,
   estimatedCents: 0,
   noCacheCents: 0,
+  splitKnown: true,
+  costUnavailable: false,
 };
 
 function emptyTokens(): UsageTokenTotals {
@@ -230,6 +321,7 @@ function emptyTokens(): UsageTokenTotals {
     outputTokens: 0,
     cacheReadTokens: 0,
     cacheWriteTokens: 0,
+    cacheWrite1hTokens: 0,
   };
 }
 
@@ -239,6 +331,7 @@ function addTokens(a: UsageTokenTotals, b: UsageTokenTotals): UsageTokenTotals {
     outputTokens: a.outputTokens + b.outputTokens,
     cacheReadTokens: a.cacheReadTokens + b.cacheReadTokens,
     cacheWriteTokens: a.cacheWriteTokens + b.cacheWriteTokens,
+    cacheWrite1hTokens: a.cacheWrite1hTokens + b.cacheWrite1hTokens,
   };
 }
 
@@ -248,6 +341,7 @@ function tokensFromRow(row: Record<string, unknown>): UsageTokenTotals {
     outputTokens: numberField(row, "output_tokens"),
     cacheReadTokens: numberField(row, "cache_read_tokens"),
     cacheWriteTokens: numberField(row, "cache_write_tokens"),
+    cacheWrite1hTokens: numberField(row, "cache_write_1h_tokens"),
   };
 }
 
@@ -268,20 +362,28 @@ function restartCents(
 ): number {
   const reusable = Math.min(previousInput, tokens.inputTokens);
   const writesBilled = tokens.cacheWriteTokens > 0;
-  const ifCached = calculateCost(
-    tokens.inputTokens,
-    0,
+  const ifCachedWrites = writesBilled ? tokens.inputTokens - reusable : 0;
+  const ifCached = priceTokens({
+    inputTokens: tokens.inputTokens,
+    outputTokens: 0,
     model,
-    reusable,
-    writesBilled ? tokens.inputTokens - reusable : 0,
-  );
-  const actual = calculateCost(
-    tokens.inputTokens,
-    0,
+    cacheReadTokens: reusable,
+    cacheWriteTokens: ifCachedWrites,
+    cacheWrite1hTokens: writesBilled
+      ? Math.round(
+          (ifCachedWrites * tokens.cacheWrite1hTokens) /
+            tokens.cacheWriteTokens,
+        )
+      : 0,
+  });
+  const actual = priceTokens({
+    inputTokens: tokens.inputTokens,
+    outputTokens: 0,
     model,
-    tokens.cacheReadTokens,
-    tokens.cacheWriteTokens,
-  );
+    cacheReadTokens: tokens.cacheReadTokens,
+    cacheWriteTokens: tokens.cacheWriteTokens,
+    cacheWrite1hTokens: tokens.cacheWrite1hTokens,
+  });
   return Math.max(0, actual - ifCached) / 100;
 }
 
@@ -433,10 +535,11 @@ async function tracesByRun(runIds: string[]): Promise<Map<string, RunTrace>> {
   const traces = new Map<string, RunTrace>();
   if (runIds.length === 0) return traces;
   await ensureObservabilityTables();
+  // raw-sql-ok: placeholders are one ? per bound run id.
   const { rows } = await getDbExec().execute({
     sql: `SELECT run_id, span_type, name, status, error_message, duration_ms,
         created_at, input_tokens, output_tokens, cache_read_tokens,
-        cache_write_tokens
+        cache_write_tokens, cache_write_1h_tokens
       FROM agent_trace_spans
       WHERE run_id IN (${runIds.map(() => "?").join(", ")})
       ORDER BY created_at ASC`,
@@ -532,12 +635,14 @@ const RUN_COLUMNS = `MIN(id) AS id, MIN(created_at) AS created_at,
   SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens,
   SUM(cache_read_tokens) AS cache_read_tokens,
   SUM(cache_write_tokens) AS cache_write_tokens,
+  SUM(cache_write_1h_tokens) AS cache_write_1h_tokens,
   SUM(cost_cents_x100) AS cost_cents_x100`;
 
 async function billingByRun(
   runId: string,
   scope: { where: string; args: unknown[] },
 ): Promise<UsageRunDetail["billing"]> {
+  // raw-sql-ok: interpolates only the fixed scope fragment; its values are bound args.
   const { rows } = await getDbExec().execute({
     sql: `SELECT engine_name, model, cost_source,
         CASE WHEN builder_credits_used IS NULL THEN 1 ELSE 0 END AS missing_builder_credits,
@@ -546,7 +651,8 @@ async function billingByRun(
         SUM(builder_credits_used) AS builder_credits,
         SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens,
         SUM(cache_read_tokens) AS cache_read_tokens,
-        SUM(cache_write_tokens) AS cache_write_tokens
+        SUM(cache_write_tokens) AS cache_write_tokens,
+        SUM(cache_write_1h_tokens) AS cache_write_1h_tokens
       FROM token_usage
       WHERE run_id = ? AND ${scope.where}
       GROUP BY engine_name, model, cost_source, missing_builder_credits, unpriced`,
@@ -563,6 +669,8 @@ async function billingByRun(
   let incomplete = false;
 
   for (const row of rows as Array<Record<string, unknown>>) {
+    const unpriced = row.cost_source === "unavailable";
+    if (unpriced) incomplete = true;
     const missingBuilderCredits =
       numberField(row, "missing_builder_credits") === 1;
     const engineName =
@@ -578,7 +686,7 @@ async function billingByRun(
         continue;
       }
       const estimatedCents = recordedBreakdown(row).totalCents;
-      if (row.cost_source === "unavailable" && estimatedCents <= 0) {
+      if (unpriced && estimatedCents <= 0) {
         incomplete = true;
         continue;
       }
@@ -594,7 +702,7 @@ async function billingByRun(
     }
 
     const costCents = recordedBreakdown(row).totalCents;
-    if (row.cost_source === "unavailable" && costCents <= 0) {
+    if (unpriced && costCents <= 0) {
       incomplete = true;
       continue;
     }
@@ -669,15 +777,18 @@ function runListItem(
 async function costsByRun(
   runIds: string[],
   scope: { where: string; args: unknown[] },
+  traces: Map<string, RunTrace>,
 ): Promise<Map<string, UsageCostBreakdown>> {
   const costs = new Map<string, UsageCostBreakdown>();
   if (runIds.length === 0) return costs;
+  // raw-sql-ok: interpolates fixed constants and the scope fragment; values are bound args.
   const { rows } = await getDbExec().execute({
     sql: `SELECT run_id, model, ${UNPRICED} AS unpriced,
         SUM(input_tokens) AS input_tokens,
         SUM(output_tokens) AS output_tokens,
         SUM(cache_read_tokens) AS cache_read_tokens,
         SUM(cache_write_tokens) AS cache_write_tokens,
+        SUM(cache_write_1h_tokens) AS cache_write_1h_tokens,
         SUM(cost_cents_x100) AS cost_cents_x100
       FROM token_usage
       WHERE run_id IN (${runIds.map(() => "?").join(", ")}) AND ${scope.where}
@@ -688,7 +799,10 @@ async function costsByRun(
     const runId = String(row.run_id);
     costs.set(
       runId,
-      addBreakdown(costs.get(runId) ?? EMPTY_BREAKDOWN, recordedBreakdown(row)),
+      addBreakdown(
+        costs.get(runId) ?? EMPTY_BREAKDOWN,
+        recordedBreakdown(row, traces.get(runId)?.turns),
+      ),
     );
   }
   return costs;
@@ -719,12 +833,14 @@ export async function getUsageInsights(
   const period = "CASE WHEN created_at >= ? THEN 'current' ELSE 'previous' END";
   const periodWhere = `${scopeWhere} AND created_at >= ? AND run_id IS NOT NULL`;
   const periodArgs = [sinceMs, ...scopeArgs, previousSinceMs];
+  // raw-sql-ok: interpolates fixed constants and the scope fragment; values are bound args.
   const [periodRows, periodRunRows, runRows] = await Promise.all([
     getDbExec().execute({
       sql: `SELECT ${period} AS period, model, ${UNPRICED} AS unpriced,
           SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens,
           SUM(cache_read_tokens) AS cache_read_tokens,
           SUM(cache_write_tokens) AS cache_write_tokens,
+          SUM(cache_write_1h_tokens) AS cache_write_1h_tokens,
           SUM(cost_cents_x100) AS cost_cents_x100
         FROM token_usage WHERE ${periodWhere}
         GROUP BY 1, 2, 3`,
@@ -763,12 +879,16 @@ export async function getUsageInsights(
 
   const rawRuns = runRows.rows as Array<Record<string, unknown>>;
   const runIds = rawRuns.map((row) => String(row.run_id));
-  const [exchanges, traces, feedback, costs] = await Promise.all([
+  const [exchanges, traces, feedback] = await Promise.all([
     loadRunExchanges(rawRuns),
     tracesByRun(runIds),
     feedbackByRun(runIds),
-    costsByRun(runIds, { where: scopeWhere, args: scopeArgs }),
   ]);
+  const costs = await costsByRun(
+    runIds,
+    { where: scopeWhere, args: scopeArgs },
+    traces,
+  );
 
   return {
     sinceDays,
@@ -818,15 +938,14 @@ export async function getUsageRun(
     where: `${appScope.where} AND ${resolved.ownerScope.where}`,
     args: [...appScope.args, ...resolved.ownerScope.args],
   };
-  const [exchanges, traces, scores, feedback, costs, billing] =
-    await Promise.all([
-      loadRunExchanges([row]),
-      tracesByRun([input.runId]),
-      scoresByRun([input.runId]),
-      feedbackByRun([input.runId]),
-      costsByRun([input.runId], runScope),
-      billingByRun(input.runId, runScope),
-    ]);
+  const [exchanges, traces, scores, feedback, billing] = await Promise.all([
+    loadRunExchanges([row]),
+    tracesByRun([input.runId]),
+    scoresByRun([input.runId]),
+    feedbackByRun([input.runId]),
+    billingByRun(input.runId, runScope),
+  ]);
+  const costs = await costsByRun([input.runId], runScope, traces);
   const exchange = exchanges.get(input.runId);
   const trace = traces.get(input.runId);
   return {

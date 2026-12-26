@@ -50,13 +50,14 @@ async function seedUsage(row: {
   output: number;
   read: number;
   write: number;
+  write1h?: number;
 }) {
   await pglite.exec(`INSERT INTO token_usage
     (id, owner_email, input_tokens, output_tokens, cache_read_tokens,
-     cache_write_tokens, cost_cents_x100, builder_credits_used, engine_name,
+     cache_write_tokens, cache_write_1h_tokens, cost_cents_x100, builder_credits_used, engine_name,
      cost_source, model, app, run_id, thread_id, task_id, created_at)
     VALUES (${row.id}, '${row.owner ?? OWNER}', ${row.input}, ${row.output},
-     ${row.read}, ${row.write}, ${row.costX100 ?? 100},
+     ${row.read}, ${row.write}, ${row.write1h ?? 0}, ${row.costX100 ?? 100},
      ${row.builderCredits == null ? "NULL" : row.builderCredits},
      ${row.engineName === null ? "NULL" : `'${row.engineName ?? "external"}'`},
      '${row.costSource ?? "reported"}', '${row.model ?? MODEL}',
@@ -69,7 +70,13 @@ async function seedSpan(
   runId: string,
   spanType: "agent_run" | "llm_call" | "tool_call",
   name: string,
-  tokens: { input?: number; read?: number; write?: number } = {},
+  tokens: {
+    input?: number;
+    output?: number;
+    read?: number;
+    write?: number;
+    write1h?: number;
+  } = {},
   status: "success" | "error" = "success",
   createdAt?: number,
 ) {
@@ -83,9 +90,10 @@ async function seedSpan(
     spanType,
     name,
     inputTokens: tokens.input ?? 0,
-    outputTokens: 0,
+    outputTokens: tokens.output ?? 0,
     cacheReadTokens: tokens.read ?? 0,
     cacheWriteTokens: tokens.write ?? 0,
+    cacheWrite1hTokens: tokens.write1h ?? 0,
     costCentsX100: 0,
     durationMs: 10,
     status,
@@ -104,6 +112,7 @@ beforeAll(async () => {
     id BIGINT PRIMARY KEY, owner_email TEXT NOT NULL,
     input_tokens BIGINT NOT NULL DEFAULT 0, output_tokens BIGINT NOT NULL DEFAULT 0,
     cache_read_tokens BIGINT NOT NULL DEFAULT 0, cache_write_tokens BIGINT NOT NULL DEFAULT 0,
+    cache_write_1h_tokens BIGINT NOT NULL DEFAULT 0,
     cost_cents_x100 BIGINT NOT NULL DEFAULT 0,
     builder_credits_used DOUBLE PRECISION,
     engine_name TEXT,
@@ -122,6 +131,12 @@ afterAll(async () => {
   vi.unstubAllEnvs();
   await pglite.close();
 });
+
+async function requireRun(runId: string, access = ACCESS) {
+  const run = await getUsageRun({ runId }, access);
+  if (!run) throw new Error(`Run ${runId} was not found.`);
+  return run;
+}
 
 describe("getUsageRun", () => {
   it("leaves billing unknown for legacy rows without engine metadata", async () => {
@@ -533,6 +548,169 @@ describe("getUsageRun", () => {
       1 + calculateCost(100_000, 1_000, MODEL) / 100,
       2,
     );
+  });
+
+  it("prices a run's 1h cache writes at the 1h rate in its cost breakdown", async () => {
+    await seedUsage({
+      id: 9143,
+      runId: "run-1h-writes",
+      threadId: "thread-6c",
+      input: 3_000,
+      output: 0,
+      read: 0,
+      write: 3_000,
+      write1h: 2_000,
+    });
+
+    const run = await requireRun("run-1h-writes");
+
+    expect(run.cost.cacheWriteCents).toBeCloseTo(1.05, 5);
+    expect(run.tokens.cacheWrite1hTokens).toBe(2_000);
+  });
+
+  describe("a model priced by each request's prompt size", () => {
+    const LONG_PROMPT_MODEL = "claude-haiku-5-5";
+    const call = {
+      input: 90_000,
+      output: 1_000,
+      read: 60_000,
+      write: 10_000,
+      write1h: 4_000,
+    };
+    const perCallCx100 = calculateCost(
+      call.input,
+      call.output,
+      LONG_PROMPT_MODEL,
+      call.read,
+      call.write,
+      call.write1h,
+    );
+    const seedCalls = async (id: number, runId: string, withSpans: boolean) => {
+      await seedUsage({
+        id,
+        runId,
+        threadId: `thread-${runId}`,
+        model: LONG_PROMPT_MODEL,
+        costX100: perCallCx100 * 3,
+        input: call.input * 3,
+        output: call.output * 3,
+        read: call.read * 3,
+        write: call.write * 3,
+        write1h: call.write1h * 3,
+      });
+      if (!withSpans) return;
+      for (let index = 0; index < 3; index += 1) {
+        await seedSpan(runId, "llm_call", LONG_PROMPT_MODEL, call);
+      }
+    };
+
+    it("prices each traced call on its own, so summed prompts do not reach the long-prompt tier", async () => {
+      await seedCalls(9210, "run-long-prompt-traced", true);
+
+      const run = await requireRun("run-long-prompt-traced");
+
+      const recordedCents = (perCallCx100 * 3) / 100;
+      expect(run.cost.totalCents).toBeCloseTo(recordedCents, 5);
+      expect(run.cost.splitKnown).toBe(true);
+      expect(run.cost.estimatedCents).toBeCloseTo(recordedCents, 1);
+      expect(
+        run.cost.cacheReadCents +
+          run.cost.cacheWriteCents +
+          run.cost.uncachedInputCents +
+          run.cost.outputCents,
+      ).toBeCloseTo(run.cost.estimatedCents, 5);
+      expect(run.cost.noCacheCents).toBeGreaterThan(run.cost.estimatedCents);
+      expect(run.cost.noCacheCents).toBeLessThan(recordedCents * 3);
+    });
+
+    it("reports only the recorded spend when no per-call trace covers the tokens", async () => {
+      await seedCalls(9211, "run-long-prompt-untraced", false);
+
+      const run = await requireRun("run-long-prompt-untraced");
+
+      const recordedCents = (perCallCx100 * 3) / 100;
+      expect(run.cost).toEqual({
+        cacheReadCents: 0,
+        cacheWriteCents: 0,
+        uncachedInputCents: 0,
+        outputCents: 0,
+        totalCents: recordedCents,
+        estimatedCents: recordedCents,
+        noCacheCents: recordedCents,
+        splitKnown: false,
+        costUnavailable: false,
+      });
+    });
+
+    it("rolls a period up from recorded spend, not from summed prompts", async () => {
+      const owner = "long-prompt-owner@example.com";
+      await seedUsage({
+        id: 9212,
+        runId: "run-long-prompt-period",
+        threadId: "thread-long-prompt-period",
+        owner,
+        model: LONG_PROMPT_MODEL,
+        costX100: perCallCx100 * 3,
+        input: call.input * 3,
+        output: call.output * 3,
+        read: call.read * 3,
+        write: call.write * 3,
+        write1h: call.write1h * 3,
+      });
+
+      const insights = await getUsageInsights(
+        { sinceDays: 30 },
+        { ...ACCESS, ownerEmail: owner },
+      );
+
+      const recordedCents = (perCallCx100 * 3) / 100;
+      expect(insights.current.cost.totalCents).toBeCloseTo(recordedCents, 5);
+      expect(insights.current.cost.estimatedCents).toBeCloseTo(
+        recordedCents,
+        5,
+      );
+      expect(insights.current.cost.splitKnown).toBe(false);
+    });
+  });
+
+  it("marks a run and its period unavailable when a row could not be priced", async () => {
+    const owner = "unpriced-owner@example.com";
+    await seedUsage({
+      id: 9220,
+      runId: "run-unpriced-cost",
+      threadId: "thread-unpriced-cost",
+      owner,
+      model: "unlisted-model",
+      costX100: 250,
+      costSource: "unavailable",
+      input: 1_000,
+      output: 100,
+      read: 0,
+      write: 0,
+    });
+    await seedUsage({
+      id: 9221,
+      runId: "run-priced-cost",
+      threadId: "thread-priced-cost",
+      owner,
+      costX100: 500,
+      input: 1_000,
+      output: 100,
+      read: 0,
+      write: 0,
+    });
+    const access = { ...ACCESS, ownerEmail: owner };
+
+    const unpriced = await getUsageRun({ runId: "run-unpriced-cost" }, access);
+    const priced = await getUsageRun({ runId: "run-priced-cost" }, access);
+    const insights = await getUsageInsights({ sinceDays: 30 }, access);
+
+    expect(unpriced?.cost.costUnavailable).toBe(true);
+    expect(unpriced?.cost.totalCents).toBe(2.5);
+    expect(priced?.cost.costUnavailable).toBe(false);
+    expect(priced?.cost.totalCents).toBe(5);
+    expect(insights.current.cost.costUnavailable).toBe(true);
+    expect(insights.current.cost.totalCents).toBe(7.5);
   });
 
   it("reports an unknown outcome when the run has no trace", async () => {

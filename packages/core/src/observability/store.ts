@@ -516,6 +516,18 @@ export const observabilityStore = defineStore({
       OBSERVABILITY_MIGRATIONS,
       { data: [1, 2, 3] },
     ),
+    {
+      name: "trace-span-cache-write-1h-tokens",
+      sql: `ALTER TABLE agent_trace_spans ADD COLUMN IF NOT EXISTS cache_write_1h_tokens BIGINT NOT NULL DEFAULT 0`,
+    },
+    {
+      name: "trace-span-cost-unavailable",
+      sql: `ALTER TABLE agent_trace_spans ADD COLUMN IF NOT EXISTS cost_unavailable BOOLEAN NOT NULL DEFAULT FALSE`,
+    },
+    {
+      name: "trace-summary-cost-unavailable",
+      sql: `ALTER TABLE agent_trace_summaries ADD COLUMN IF NOT EXISTS cost_unavailable BOOLEAN NOT NULL DEFAULT FALSE`,
+    },
   ],
 });
 
@@ -530,8 +542,8 @@ export async function insertTraceSpan(span: TraceSpan): Promise<void> {
     sql: `INSERT INTO agent_trace_spans
       (id, run_id, thread_id, user_id, org_id, parent_span_id, span_type, name,
        input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,
-       cost_cents_x100, duration_ms, status, error_message, metadata, created_at, ended_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       cache_write_1h_tokens, cost_cents_x100, cost_unavailable, duration_ms, status, error_message, metadata, created_at, ended_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     args: [
       span.id,
       span.runId,
@@ -545,7 +557,9 @@ export async function insertTraceSpan(span: TraceSpan): Promise<void> {
       span.outputTokens,
       span.cacheReadTokens,
       span.cacheWriteTokens,
+      span.cacheWrite1hTokens ?? 0,
       span.costCentsX100,
+      span.costUnavailable === true,
       span.durationMs,
       span.status,
       span.errorMessage,
@@ -564,9 +578,9 @@ export async function upsertTraceSummary(summary: TraceSummary): Promise<void> {
       sql: `INSERT INTO agent_trace_summaries
         (run_id, thread_id, user_id, org_id, total_spans, llm_calls, tool_calls,
          successful_tools, failed_tools, total_duration_ms,
-         total_cost_cents_x100, total_input_tokens, total_output_tokens,
-         model, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         total_cost_cents_x100, cost_unavailable, total_input_tokens,
+         total_output_tokens, model, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT (run_id) DO UPDATE SET
           total_spans = EXCLUDED.total_spans,
           llm_calls = EXCLUDED.llm_calls,
@@ -575,6 +589,7 @@ export async function upsertTraceSummary(summary: TraceSummary): Promise<void> {
           failed_tools = EXCLUDED.failed_tools,
           total_duration_ms = EXCLUDED.total_duration_ms,
           total_cost_cents_x100 = EXCLUDED.total_cost_cents_x100,
+          cost_unavailable = EXCLUDED.cost_unavailable,
           total_input_tokens = EXCLUDED.total_input_tokens,
           total_output_tokens = EXCLUDED.total_output_tokens,
           model = EXCLUDED.model`,
@@ -590,6 +605,7 @@ export async function upsertTraceSummary(summary: TraceSummary): Promise<void> {
         summary.failedTools,
         summary.totalDurationMs,
         summary.totalCostCentsX100,
+        summary.costUnavailable === true,
         summary.totalInputTokens,
         summary.totalOutputTokens,
         summary.model,
@@ -2175,6 +2191,7 @@ export async function getObservabilityOverview(
 ): Promise<{
   totalRuns: number;
   totalCostCents: number;
+  costUnavailableRuns: number;
   avgDurationMs: number;
   toolSuccessRate: number;
   avgFrustrationScore: number;
@@ -2187,12 +2204,14 @@ export async function getObservabilityOverview(
   const created = withUserFilter("created_at >= ?", [sinceMs], opts.userId);
   const computed = withUserFilter("computed_at >= ?", [sinceMs], opts.userId);
 
+  // raw-sql-ok: interpolates only fixed user-filter fragments; their values are bound args.
   const [tracesResult, satisfactionResult, feedbackResult, evalsResult] =
     await Promise.all([
       client.execute({
         sql: `SELECT
           COUNT(*) as total_runs,
           COALESCE(SUM(total_cost_cents_x100), 0) as total_cost,
+          COALESCE(SUM(CASE WHEN cost_unavailable THEN 1 ELSE 0 END), 0) as cost_unavailable_runs,
           COALESCE(AVG(total_duration_ms), 0) as avg_duration,
           COALESCE(SUM(successful_tools), 0) as success_tools,
           COALESCE(SUM(tool_calls), 0) as total_tools
@@ -2231,6 +2250,7 @@ export async function getObservabilityOverview(
   return {
     totalRuns: Number(t.total_runs ?? 0),
     totalCostCents: Number(t.total_cost ?? 0) / 100,
+    costUnavailableRuns: Number(t.cost_unavailable_runs ?? 0),
     avgDurationMs: Number(t.avg_duration ?? 0),
     toolSuccessRate: totalTools > 0 ? successTools / totalTools : 1,
     avgFrustrationScore: Number(s.avg_frustration ?? 0),
@@ -2289,7 +2309,11 @@ function rowToTraceSpan(row: Record<string, any>): TraceSpan {
     outputTokens: Number(row.output_tokens ?? 0),
     cacheReadTokens: Number(row.cache_read_tokens ?? 0),
     cacheWriteTokens: Number(row.cache_write_tokens ?? 0),
+    ...(Number(row.cache_write_1h_tokens ?? 0) > 0
+      ? { cacheWrite1hTokens: Number(row.cache_write_1h_tokens) }
+      : {}),
     costCentsX100: Number(row.cost_cents_x100 ?? 0),
+    ...(row.cost_unavailable === true ? { costUnavailable: true } : {}),
     durationMs,
     status: row.status as TraceSpan["status"],
     errorMessage:
@@ -2326,6 +2350,7 @@ function rowToTraceSummary(row: Record<string, any>): TraceSummary {
     failedTools: Number(row.failed_tools ?? 0),
     totalDurationMs: Number(row.total_duration_ms ?? 0),
     totalCostCentsX100: Number(row.total_cost_cents_x100 ?? 0),
+    ...(row.cost_unavailable === true ? { costUnavailable: true } : {}),
     totalInputTokens: Number(row.total_input_tokens ?? 0),
     totalOutputTokens: Number(row.total_output_tokens ?? 0),
     model: String(row.model ?? ""),

@@ -1790,6 +1790,9 @@ async function executeBackgroundAutomation(
             outputTokens: usage.outputTokens,
             cacheReadTokens: usage.cacheReadTokens,
             cacheWriteTokens: usage.cacheWriteTokens,
+            cacheWrite1hTokens: usage.cacheWrite1hTokens,
+            estimatedCostCentsX100: usage.estimatedCostCentsX100,
+            unpricedCalls: usage.unpricedCalls,
             ...(usage.builderCreditsUsed == null
               ? {}
               : { builderCreditsUsed: usage.builderCreditsUsed }),

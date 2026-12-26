@@ -238,13 +238,33 @@ async function recordSummaryUsage(
 ): Promise<void> {
   if (!result.usage) return;
   try {
-    const { recordUsage } = await import("@agent-native/core/usage");
+    const { calculateCost, hasRequestSizePricing, recordUsage } =
+      await import("@agent-native/core/usage");
+    const inputTokens = result.usage.inputTokens ?? 0;
+    const outputTokens = result.usage.outputTokens ?? 0;
+    const cacheReadTokens = result.usage.cacheReadTokens ?? 0;
+    const cacheWriteTokens = result.usage.cacheWriteTokens ?? 0;
+    const cacheWrite1hTokens = result.usage.cacheWrite1hTokens ?? 0;
+    const estimatedCostCentsX100 = hasRequestSizePricing(result.model)
+      ? calculateCost(
+          inputTokens,
+          outputTokens,
+          result.model,
+          cacheReadTokens,
+          cacheWriteTokens,
+          cacheWrite1hTokens,
+        )
+      : undefined;
     await recordUsage({
       ownerEmail,
-      inputTokens: result.usage.inputTokens ?? 0,
-      outputTokens: result.usage.outputTokens ?? 0,
-      cacheReadTokens: result.usage.cacheReadTokens ?? 0,
-      cacheWriteTokens: result.usage.cacheWriteTokens ?? 0,
+      inputTokens,
+      outputTokens,
+      cacheReadTokens,
+      cacheWriteTokens,
+      cacheWrite1hTokens,
+      ...(estimatedCostCentsX100 === undefined
+        ? {}
+        : { estimatedCostCentsX100, unpricedCalls: 0 }),
       model: result.model,
       engineName: result.engine,
       label: "summary",

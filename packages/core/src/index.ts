@@ -285,6 +285,8 @@ export {
   getUsageSummary,
   getUserUsageCents,
   calculateCost,
+  hasModelPricing,
+  UnpricedModelError,
   usageBillingForEngine,
   deploymentUsageBilling,
   builderCreditsFromCostCents,

@@ -1,5 +1,10 @@
 import { defineAction } from "@agent-native/core/action";
-import { calculateCost, recordUsage } from "@agent-native/core/usage";
+import {
+  calculateCost,
+  hasModelPricing,
+  hasRequestSizePricing,
+  recordUsage,
+} from "@agent-native/core/usage";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 
@@ -57,7 +62,10 @@ export default defineAction({
 
     const { costCentsX100, costSource } = resolveRecapUsageCost(
       args,
-      calculateCost,
+      (...usage) =>
+        hasModelPricing(args.model) && !hasRequestSizePricing(args.model)
+          ? calculateCost(...usage)
+          : null,
     );
     const recordedAt = nowIso();
 

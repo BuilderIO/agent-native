@@ -6,9 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
   queries: [] as Array<{ name: string; enabled: boolean | undefined }>,
+  metrics: null as unknown,
 }));
 
-const metrics = {
+const baseMetrics = {
   billing: { unit: "usd", label: "Estimated spend", shortLabel: "Cost" },
   app: "mail",
   viewScope: "me",
@@ -45,7 +46,7 @@ vi.mock("@agent-native/core/client/hooks", () => ({
     const enabled = options?.enabled ?? true;
     const data =
       name === "get-usage-metrics"
-        ? metrics
+        ? state.metrics
         : name === "get-builder-credit-usage" && enabled
           ? creditUsage
           : name === "get-usage-alerts"
@@ -98,6 +99,7 @@ function creditQuery() {
 beforeEach(() => {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
   state.queries = [];
+  state.metrics = baseMetrics;
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
@@ -127,4 +129,79 @@ describe("UsageSection credit panel", () => {
     expect(container.textContent).not.toMatch(/credits?\b/i);
     expect(container.textContent).toContain("$1.50");
   });
+});
+
+describe("UsageSection unpriced spend", () => {
+  const bucket = {
+    key: "unlisted-model",
+    label: "unlisted-model",
+    costCents: 0,
+    calls: 3,
+    inputTokens: 100,
+    outputTokens: 50,
+    activeUsers: 1,
+  };
+
+  it.each([
+    {
+      name: "all-known",
+      unavailableCalls: 0,
+      costCents: 150,
+      expected: ["$1.50"],
+      absent: ["costUnavailable", "costAtLeast", "unpricedNote"],
+    },
+    {
+      name: "partially unpriced",
+      unavailableCalls: 1,
+      costCents: 150,
+      expected: ["agentChat.usage.costAtLeast", "agentChat.usage.unpricedNote"],
+      absent: ["observability.insights.costUnavailable"],
+    },
+    {
+      name: "all unpriced",
+      unavailableCalls: 3,
+      costCents: 0,
+      expected: [
+        "agentChat.observability.insights.costUnavailable",
+        "agentChat.usage.unpricedNote",
+      ],
+      absent: ["$0.00", "costAtLeast"],
+    },
+    {
+      name: "all calls partially priced",
+      unavailableCalls: 3,
+      costCents: 150,
+      expected: ["agentChat.usage.costAtLeast", "agentChat.usage.unpricedNote"],
+      absent: ["agentChat.observability.insights.costUnavailable"],
+    },
+  ])(
+    "shows $name spend without implying a complete amount",
+    ({ unavailableCalls, costCents, expected, absent }) => {
+      state.metrics = {
+        ...baseMetrics,
+        totals: { ...baseMetrics.totals, costCents, unavailableCalls },
+        currentDay: {
+          ...baseMetrics.currentDay,
+          costCents,
+          unavailableCalls,
+          calls: 3,
+        },
+        byModel: [{ ...bucket, costCents, unavailableCalls }],
+        daily: [
+          {
+            date: "2026-09-25",
+            costCents,
+            unavailableCalls,
+            calls: 3,
+            tokens: 150,
+          },
+        ],
+      };
+      render();
+
+      const text = container.textContent;
+      for (const value of expected) expect(text).toContain(value);
+      for (const value of absent) expect(text).not.toContain(value);
+    },
+  );
 });

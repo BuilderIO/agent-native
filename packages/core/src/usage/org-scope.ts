@@ -1,3 +1,5 @@
+import { sql, type SqlFragment } from "../db/sql.js";
+
 export interface UsageOrgScope {
   where: string;
   args: unknown[];
@@ -21,11 +23,20 @@ export interface UsageOrgScopeOptions {
  * form admits every unattributed row in the table.
  */
 export function usageOrgScope(options: UsageOrgScopeOptions): UsageOrgScope {
+  const predicate = usageOrgPredicate(options);
+  return predicate
+    ? { where: predicate.sql, args: [...predicate.args] }
+    : { where: "", args: [] };
+}
+
+export function usageOrgPredicate(
+  options: UsageOrgScopeOptions,
+): SqlFragment | null {
   const trimmed = options.orgId?.trim();
-  if (!trimmed) return { where: "", args: [] };
+  if (!trimmed) return null;
   return options.selfScoped
-    ? { where: "(org_id = ? OR org_id IS NULL)", args: [trimmed] }
-    : { where: "org_id = ?", args: [trimmed] };
+    ? sql`(org_id = ${sql.value(trimmed)} OR org_id IS NULL)`
+    : sql`org_id = ${sql.value(trimmed)}`;
 }
 
 export function isSelfScopedUsageRead(

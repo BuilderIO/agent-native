@@ -8,7 +8,7 @@ import {
   readDefaultAgentEngineSetting,
   registerBuiltinEngines,
 } from "@agent-native/core/agent/engine";
-import { getDbExec } from "@agent-native/core/db";
+import { getDbExec, sql, type SqlFragment } from "@agent-native/core/db";
 import { isOrgMember } from "@agent-native/core/org";
 import { readOrgMemberRole } from "@agent-native/core/server";
 import { ForbiddenError } from "@agent-native/core/sharing";
@@ -20,7 +20,7 @@ import {
   MIXED_USAGE_BILLING,
   UNKNOWN_USAGE_BILLING,
   usageBillingForEngine,
-  usageOrgScope,
+  usageOrgPredicate,
   type UsageBillingMode,
 } from "@agent-native/core/usage";
 
@@ -451,30 +451,24 @@ async function listOrgMembers(orgId: string | null): Promise<MemberRecord[]> {
     .filter((member) => member.email);
 }
 
-function usageScope(
-  sinceMs: number,
-  memberEmails: string[],
-): { where: string; args: unknown[] } {
-  if (memberEmails.length === 0) {
-    return { where: "created_at >= ?", args: [sinceMs] };
-  }
-  const placeholders = memberEmails.map(() => "?").join(", ");
-  return {
-    where: `created_at >= ? AND LOWER(owner_email) IN (${placeholders})`,
-    args: [sinceMs, ...memberEmails.map((email) => email.toLowerCase())],
-  };
+function usageScope(sinceMs: number, memberEmails: string[]): SqlFragment {
+  const window = sql`created_at >= ${sql.value(sinceMs)}`;
+  return memberEmails.length === 0
+    ? window
+    : sql`${window} AND LOWER(owner_email) IN ${sql.in(memberEmails.map((email) => email.toLowerCase()))}`;
+}
+
+function usageFilter(predicate: SqlFragment) {
+  return { predicate, where: predicate.sql, args: [...predicate.args] };
 }
 
 function withOrgUsageScope(
-  scope: { where: string; args: unknown[] },
+  scope: SqlFragment,
   orgId: string | null,
   selfScoped: boolean,
-): { where: string; args: unknown[] } {
-  const org = usageOrgScope({ orgId, selfScoped });
-  return {
-    where: `${scope.where} AND ${org.where || "org_id IS NULL"}`,
-    args: [...scope.args, ...org.args],
-  };
+) {
+  const org = usageOrgPredicate({ orgId, selfScoped }) ?? sql`org_id IS NULL`;
+  return usageFilter(sql`${scope} AND ${org}`);
 }
 
 function threadScope(
@@ -491,17 +485,8 @@ function threadScope(
   };
 }
 
-function ownerScope(
-  sinceMs: number,
-  ownerEmail: string,
-): {
-  where: string;
-  args: unknown[];
-} {
-  return {
-    where: "created_at >= ? AND LOWER(owner_email) = ?",
-    args: [sinceMs, ownerEmail.toLowerCase()],
-  };
+function ownerScope(sinceMs: number, ownerEmail: string): SqlFragment {
+  return sql`created_at >= ${sql.value(sinceMs)} AND LOWER(owner_email) = ${sql.value(ownerEmail.toLowerCase())}`;
 }
 
 function ownerThreadScope(
@@ -523,16 +508,15 @@ function appUsageScope(
   appId: string,
   orgId: string | null,
   viewerEmail: string,
-): { where: string; args: unknown[] } {
+) {
   const scope = withOrgUsageScope(
     usageScope(sinceMs, memberEmails),
     orgId,
     isSelfScopedUsageRead(memberEmails, viewerEmail),
   );
-  return {
-    where: `${scope.where} AND LOWER(app) = ?`,
-    args: [...scope.args, appUsageKey(appId)],
-  };
+  return usageFilter(
+    sql`${scope.predicate} AND LOWER(app) = ${sql.value(appUsageKey(appId))}`,
+  );
 }
 
 function workspaceAppCreationScope(
@@ -715,20 +699,16 @@ async function loadAppAdoption(
   return adoptionByApp;
 }
 
-async function loadDailyAndMonthlyUsage(usage: {
-  where: string;
-  args: unknown[];
-}): Promise<{
+async function loadDailyAndMonthlyUsage(usage: SqlFragment): Promise<{
   daily: DailyUsageMetric[];
   dailyAvailable: boolean;
   monthlyByUser: MonthlyUsageAggregate[];
   usersByDay: Map<string, Set<string>>;
 }> {
-  const dayBucketExpression = `CAST(created_at / ${DAY_MS} AS INTEGER)`;
   let result;
   try {
-    result = await getDbExec().execute({
-      sql: `SELECT ${dayBucketExpression} AS day_bucket,
+    result = await getDbExec()
+      .execute(sql`SELECT CAST(created_at / ${sql.value(DAY_MS)} AS INTEGER) AS day_bucket,
           owner_email,
           COALESCE(SUM(cost_cents_x100), 0) AS cost_x100,
           COALESCE(SUM(builder_credits_used), 0) AS builder_credits,
@@ -741,7 +721,7 @@ async function loadDailyAndMonthlyUsage(usage: {
           ) AS unclassified_calls,
           COUNT(*) FILTER (
             WHERE engine_name = 'builder' AND builder_credits_used IS NULL
-              AND cost_source = 'unavailable' AND cost_cents_x100 <= 0
+              AND cost_source = 'unavailable'
           ) AS unpriced_builder_calls,
           COUNT(*) AS calls,
           SUM(CASE WHEN label = 'chat' THEN 1 ELSE 0 END) AS chat_calls,
@@ -750,11 +730,9 @@ async function loadDailyAndMonthlyUsage(usage: {
           COALESCE(SUM(cache_read_tokens), 0) AS cache_read_tokens,
           COALESCE(SUM(cache_write_tokens), 0) AS cache_write_tokens
         FROM token_usage
-        WHERE ${usage.where}
-        GROUP BY ${dayBucketExpression}, owner_email
-        ORDER BY ${dayBucketExpression} ASC`,
-      args: usage.args,
-    });
+        WHERE ${usage}
+        GROUP BY day_bucket, owner_email
+        ORDER BY day_bucket ASC`);
   } catch {
     return {
       daily: [],
@@ -1262,7 +1240,7 @@ export async function listDispatchUsageMetrics(input: {
     },
     appAdoptionMap,
   ] = await Promise.all([
-    loadDailyAndMonthlyUsage(usage),
+    loadDailyAndMonthlyUsage(usage.predicate),
     loadAppAdoption(usage, adoptionUsage, generatedAt),
   ]);
   const usageByDate = new Map(usageDaily.map((row) => [row.date, row]));
