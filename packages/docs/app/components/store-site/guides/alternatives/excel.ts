@@ -16,12 +16,12 @@ export const excelAlternatives: AlternativesGuide = {
     },
     { text: "Excel template: Microsoft" },
   ],
-  lead: "**GridCraft feels closest to Excel, while LibreOffice Calc covers more of the features we checked.** If you send a workbook back to someone using Excel, will the formulas, charts and formatting survive?",
+  lead: "**Try GridCraft for a familiar spreadsheet or LibreOffice Calc for the widest range of Excel features.** Keep Excel if you share a live workbook, run macros or refresh Power Query reports.",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
   original: {
     intro:
-      "The original, from Microsoft: **the spreadsheet every other one gets measured against**, and still the only one here with everything on our list.",
+      "Excel brings formulas, charts and automated reports into a workbook several people can edit together.",
     slides: [
       {
         src: "/store-preview/guides/excel/excel-dashboard.webp",
@@ -92,7 +92,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s less eager to make dates.** In our test, the part number 1-2 stayed as text in Calc. Excel for Mac and GenOffice Sheets treated it as a date.",
         ],
         bad: [
-          "**Check the copy in Excel.** Of 20 Excel files edited and saved in Calc, seven kept the edit and looked right in both apps.",
+          "**Keep the original and check your copy in Excel.** Most workbooks didn’t keep both the edit and the layout across both apps.",
           "**Large sheets can slow it down.** One person found Calc slow with many rows and prone to crashes.",
           "**Some newer charts don’t work.** A Pareto chart stayed blank in our test, and a funnel chart came out slanted.",
         ],
@@ -123,7 +123,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Do Excel macros really run in LibreOffice Calc?",
-            a: "Some do. LibreOffice’s documentation says it supports part of Excel’s macro language. Your security settings determine which macros can run. In the one workbook a script changed and saved in LibreOffice, the macros were still there, but LibreOffice had rewritten that part of the file. We haven’t checked that they still run in Excel, so keep the original.",
+            a: "**Some do.** LibreOffice says it supports part of Excel’s macro language, and your security settings determine what can run.\n\nIn the one workbook a script changed and saved in LibreOffice, the macros were still there, but LibreOffice had rewritten that part of the file. Keep the original because we haven’t checked that they still run in Excel.",
             sources: [
               [
                 "LibreOffice on Microsoft Office files",
@@ -175,13 +175,13 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**GridCraft works much like Excel**, with the Agent-Native web edition running on your computer. We timed the separate Mac app.",
+          "**Excel users will recognize the ribbon, formula bar and sheet tabs.** The version Get installs runs locally and downloads a copy when you save.",
         good: [
           "**It goes well past the basics.** Our PivotTable in GridCraft’s Mac app matched Excel’s totals. GridCraft’s documentation also lists Flash Fill and Forecast Sheet.",
           "**You can add what’s missing.** Pick a ready-made mod, or describe a change and have an agent build it.",
         ],
         bad: [
-          "**Check the saved workbook in Excel.** Of 20 files edited and saved in GridCraft’s web version, six kept the edit and looked right in both apps. One person saw a repair prompt for a workbook with pictures, so check yours, especially pictures and PivotTable fields.",
+          "**Check pictures and PivotTable fields in Excel.** Most files failed our round trip, and one person saw a repair prompt for a workbook with pictures.",
           "**Some reported bugs can cost you work.** Deleting rows while a filter is on also deletes the hidden ones, so clear the filter first. One person lost work when GridCraft closed without asking to save.",
           "**Saving can be awkward.** In GridCraft’s own Mac app, Save As can leave out XLSX or close the app.",
           "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it.",
@@ -233,7 +233,7 @@ export const excelAlternatives: AlternativesGuide = {
           },
           {
             q: "Will GridCraft keep the macros in my file?",
-            a: "**Keep the original workbook.** GridCraft’s web edition saved our calculator as an .xlsx file without its macros. Its command-line tool kept the macros in all six .xlsm files we could edit. It refused a seventh because the sheet was protected. We didn’t check the desktop window or run the saved macros in Excel.",
+            a: "**Keep the original workbook.** The web editor saved our calculator as an .xlsx file without its macros.\n\nThe command-line tool kept macros in the files we could edit but refused a protected sheet. We didn’t check the desktop window or run the saved macros in Excel.",
             sources: [
               [
                 "GridCraft’s file format notes",
@@ -285,7 +285,7 @@ export const excelAlternatives: AlternativesGuide = {
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
-          "**Check the copy in Excel.** Of 20 files edited and saved with GenOffice’s command-line tool, eight kept the edit and looked right in both apps. Most saved copies looked right back in Excel, but only 9 of the 20 workbooks looked right in GenOffice Sheets itself. We haven’t tested saving from the app’s window.",
+          "**Check the copy in Excel.** Most copies saved with GenOffice’s command-line tool looked right back in Excel, but fewer than half looked right in GenOffice Sheets itself.",
           "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets. The colors stayed in the copies we saved with its command-line tool.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],
@@ -407,7 +407,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       caption: "We finished 20 workbooks in each app.",
     },
-    body: "**Check a copy in Excel before sending it.** Even a one-cell edit means saving the whole workbook. We reopened copies saved by GridCraft’s web edition, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from the GenOffice Sheets window.\n\nUniver lists Excel import and export as paid features.",
+    body: "**Check the saved copy in Excel before sending it.** Even a one-cell edit means saving the whole workbook.\n\nWe reopened copies saved by GridCraft’s web edition, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from the GenOffice Sheets window.\n\nUniver lists Excel import and export as paid features.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",
