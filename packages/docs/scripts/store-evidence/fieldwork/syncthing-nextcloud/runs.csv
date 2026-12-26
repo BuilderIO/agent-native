@@ -1,0 +1,31 @@
+app,task,round,order,idle_seconds,elapsed_ns,ms
+Syncthing,Add 400 small files in 20 folders,1,1,3,13908845964,13908.845964
+Syncthing,Add 400 small files in 20 folders,2,2,9,12102358106,12102.358106
+Syncthing,Add 400 small files in 20 folders,3,1,15,12005746282,12005.746282
+Syncthing,Add 400 small files in 20 folders,4,2,21,12097344790,12097.34479
+Syncthing,Add 400 small files in 20 folders,5,1,27,12104151917,12104.151917
+Syncthing,Add one 1 GiB file,1,1,3,18433984125,18433.984125
+Syncthing,Add one 1 GiB file,2,2,9,15636430673,15636.430673
+Syncthing,Add one 1 GiB file,3,1,15,15611992625,15611.992625
+Syncthing,Add one 1 GiB file,4,2,21,15603199473,15603.199473
+Syncthing,Add one 1 GiB file,5,1,27,15662479675,15662.479675
+Syncthing,Change 8 MiB inside the synced 1 GiB file,1,1,3,15945076464,15945.076464
+Syncthing,Change 8 MiB inside the synced 1 GiB file,2,2,9,15957338188,15957.338188
+Syncthing,Change 8 MiB inside the synced 1 GiB file,3,1,15,15942998196,15942.998196
+Syncthing,Change 8 MiB inside the synced 1 GiB file,4,2,21,15946846984,15946.846984
+Syncthing,Change 8 MiB inside the synced 1 GiB file,5,1,27,15942051847,15942.051847
+Nextcloud,Add 400 small files in 20 folders,1,2,3,55790606201,55790.606201
+Nextcloud,Add 400 small files in 20 folders,2,1,9,50525312614,50525.312614
+Nextcloud,Add 400 small files in 20 folders,3,2,15,44248958048,44248.958048
+Nextcloud,Add 400 small files in 20 folders,4,1,21,37657446462,37657.446462
+Nextcloud,Add 400 small files in 20 folders,5,2,27,32417244906,32417.244906
+Nextcloud,Add one 1 GiB file,1,2,3,54118099893,54118.099893
+Nextcloud,Add one 1 GiB file,2,1,9,48070620776,48070.620776
+Nextcloud,Add one 1 GiB file,3,2,15,42008670970,42008.67097
+Nextcloud,Add one 1 GiB file,4,1,21,36100363482,36100.363482
+Nextcloud,Add one 1 GiB file,5,2,27,30130312764,30130.312764
+Nextcloud,Change 8 MiB inside the synced 1 GiB file,1,2,3,52580986621,52580.986621
+Nextcloud,Change 8 MiB inside the synced 1 GiB file,2,1,9,46582223619,46582.223619
+Nextcloud,Change 8 MiB inside the synced 1 GiB file,3,2,15,40573912424,40573.912424
+Nextcloud,Change 8 MiB inside the synced 1 GiB file,4,1,21,34597515554,34597.515554
+Nextcloud,Change 8 MiB inside the synced 1 GiB file,5,2,27,28565988143,28565.988143

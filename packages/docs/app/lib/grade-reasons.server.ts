@@ -456,21 +456,11 @@ export const gradeReasons: Partial<
           "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
-        status: "Can't test yet",
-      },
     },
     Nextcloud: {
       Compatibility: {
         sentence:
           "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Nextcloud keeps its copy on a server you run or pay for, so a sync time would mostly measure that server and your connection.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2856,18 +2846,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Both sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
-        status: "Can't test yet",
-      },
-    },
-    Nextcloud: {
-      Performance: {
-        sentence:
-          "Nextcloud keeps its copy on a server you run or pay for, so a sync time would mostly measure that server and your connection.",
         status: "Not tested",
       },
     },
