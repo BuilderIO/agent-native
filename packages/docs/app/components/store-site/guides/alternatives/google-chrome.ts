@@ -51,7 +51,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       bad: [
         "**The original uBlock Origin no longer runs.** Google turned off the older kind of extension it uses. You can still install uBlock Origin Lite.",
         "**Your browsing can shape your search results.** Google says this can happen when you sync your history and save it to your account’s activity. You can switch that off.",
-        "**People complain about heat, battery and memory.** One left because it kept warming up their Mac. One person who switched back to Chrome said Firefox made their Mac run hotter.",
+        "**People complain about heat, battery and memory.** One left because it kept warming up their Mac.",
       ],
       quotes: [
         {
@@ -107,22 +107,11 @@ export const googleChromeAlternatives: AlternativesGuide = {
         },
         {
           q: "Can you stop Google reading what Chrome syncs?",
-          a: "Yes, for most of it. Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered, and you can’t look up your passwords on Google’s website any more.",
+          a: "Yes, for most of it. Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered. You’ll need the passphrase on each device, and you can’t look up your passwords on Google’s website any more.",
           sources: [
             [
               "Google on sync passphrases",
               "https://support.google.com/chrome/answer/165139",
-            ],
-          ],
-        },
-        {
-          q: "Should you look at Firefox too?",
-          a: "We haven’t tested it for this guide. Firefox is free. Mozilla says it blocks known trackers automatically. To sync across devices, you’ll need a Mozilla account.",
-          sources: [
-            ["Mozilla on tracker blocking", "https://www.firefox.com/en-US/"],
-            [
-              "Mozilla’s terms for Firefox",
-              "https://www.mozilla.org/en-US/about/legal/terms/firefox/",
             ],
           ],
         },
@@ -237,7 +226,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       intro:
         "Zen organizes tabs by project in a sidebar, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
-      bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Zen says Netflix and Prime Video won’t play in the Mac and Windows release we reviewed.",
+      bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Streaming sites had trouble in version 1.27.1b, which we reviewed. Zen says 1.28b fixes that.",
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
@@ -261,8 +250,8 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side.",
         ],
         bad: [
-          "**Keep a second browser for Netflix.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed. Its notes put the fix in the preview version.",
-          "**There’s no Zen phone app.** Zen’s FAQ suggests using Firefox on your phone with the same Mozilla account.",
+          "**Check your streaming sites after updating.** Zen says version 1.28b fixed protected video and music that wouldn’t play. We reviewed 1.27.1b and haven’t tested the fix.",
+          "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
           "**Try your everyday sites first.** One person says interactive sites looked wrong in Zen. Another says it sometimes uses up their memory.",
         ],
         quotes: [
@@ -292,9 +281,12 @@ export const googleChromeAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Zen share bookmarks and passwords with your phone?",
-            a: "Zen’s FAQ says you can share bookmarks, passwords and history by signing in to the same Mozilla account in Zen and in Firefox on your phone.",
+            a: "Yes, through Firefox. Sign in to the same Mozilla account in Zen and in Firefox on your phone to share bookmarks, passwords and history.",
             sources: [
-              ["Zen’s FAQ on syncing", "https://docs.zen-browser.app/faq"],
+              [
+                "Mozilla on Firefox Sync",
+                "https://support.mozilla.org/en-US/kb/sync-bookmarks-logins-and-browsing-history-firefox",
+              ],
             ],
           },
           {
@@ -308,12 +300,48 @@ export const googleChromeAlternatives: AlternativesGuide = {
         ],
       },
     },
+    firefox: {
+      intro:
+        "Firefox is a free open-source browser not built on Chrome’s engine. It uses its own add-ons, not the Chrome Web Store. We haven’t tried Firefox yet.",
+      review: {
+        intro:
+          "Firefox is the main alternative that does not share Chrome’s engine. Its extensions come from Mozilla’s own add-on collections, so the move is about finding a Firefox version of what you use.",
+        good: [
+          "**You can bring your bookmarks, passwords and history.** Mozilla offers an import tool when you switch.",
+          "**Trackers are blocked before you set anything up.** Mozilla says known trackers are blocked automatically, and ad trackers are blocked with no setup required.",
+          "**Your phone can match your computer.** Firefox has iPhone and Android apps, and Mozilla says tabs, passwords and bookmarks sync across devices.",
+        ],
+        bad: [
+          "**Chrome extensions do not carry over.** Firefox uses its own add-ons, so look for a Firefox version of each extension you rely on.",
+          "**Firefox blocks trackers, but you may still see ads.** Mozilla recommends an extension to block ads.",
+        ],
+        questions: [
+          {
+            q: "How does Firefox sync between devices?",
+            a: "**Sign in to the same Mozilla account on each device.** Firefox Sync encrypts your tabs, history and passwords by default.",
+            sources: [
+              ["Mozilla’s Firefox page", "https://www.firefox.com/en-US/"],
+            ],
+          },
+          {
+            q: "Can Firefox block ads without an add-on?",
+            a: "**It blocks ad trackers automatically.** Mozilla says Firefox blocks thousands of known trackers and over 2,000 ad trackers with no setup. For the ads themselves, Mozilla points to ad-blocking extensions.",
+            sources: [
+              [
+                "Firefox protection features",
+                "https://www.firefox.com/en-US/features/protection/",
+              ],
+            ],
+          },
+        ],
+      },
+    },
   },
   compatibility: {
     heading: "Can you take your bookmarks and passwords with you?",
     table: {
       takeaway:
-        "Both browsers import Chrome bookmarks, so check your extensions and passwords first.",
+        "Brave, Zen and Firefox import Chrome bookmarks, so check your extensions and passwords first.",
       columns: [
         "Bookmarks from Chrome",
         "Tabs and passwords sync",
@@ -332,8 +360,19 @@ export const googleChromeAlternatives: AlternativesGuide = {
           app: "Zen",
           cells: [
             { status: "verified", text: "Imports bookmarks and history" },
-            { status: "partial", text: "With a Mozilla account" },
-            "Needs Firefox add-ons instead of Chrome extensions. There’s no Zen phone app. Zen’s FAQ says Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
+            {
+              status: "partial",
+              text: "Passwords, with a Mozilla account. We haven’t confirmed open tabs.",
+            },
+            "Needs Firefox add-ons instead of Chrome extensions. There’s no Zen phone app. Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
+          ],
+        },
+        {
+          app: "Firefox",
+          cells: [
+            { status: "verified", text: "Imports bookmarks" },
+            { status: "verified", text: "With Firefox sync" },
+            "Uses Firefox add-ons instead of Chrome extensions.",
           ],
         },
       ],
@@ -346,4 +385,14 @@ export const googleChromeAlternatives: AlternativesGuide = {
       href: "https://support.google.com/chrome/answer/95606",
     },
   },
+  outside: [
+    {
+      id: "firefox",
+      name: "Firefox",
+      icon: "browser.svg",
+      href: "https://www.firefox.com/en-US/",
+      action: "Visit Firefox",
+      ungraded: true,
+    },
+  ],
 };

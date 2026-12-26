@@ -17,13 +17,7 @@ export const googleChrome: OriginalGuide = {
   ],
   plans:
     "Google Chrome is free on computers and phones. Some of its Gemini features need a paid Google AI plan. Checked in December 2026.",
-  choices: [
-    {
-      name: "Firefox",
-      href: "https://www.firefox.com/",
-      fit: "for a mainstream browser that isn’t built on Chrome’s engine",
-    },
-  ],
+  choices: [],
   guideLink: "Best Google Chrome alternatives",
   studies: [],
 };
