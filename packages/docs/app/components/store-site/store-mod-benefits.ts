@@ -323,6 +323,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Select a table including its headers, right-click and choose Keep latest, pick the ID and date columns, then click Create sheets.",
   },
+  "zed-agent-tasks": {
+    intro:
+      "Keep the exact code you want to ask about, with its file name and line number attached, ready to hand to an assistant.",
+    points: [
+      "The saved copy carries where it came from, so a question later still points at the right lines.",
+    ],
+    howTo:
+      "Select code in the editor and save it with Ask from Zed; the copy includes the file name and line number.",
+  },
+  "zed-cursor-mode": {
+    intro:
+      "Make Zed look and feel like Cursor: matte Cursor Dark Midnight and Cursor Light themes, with the keybindings your hands already know.",
+    points: [
+      "Themes follow your system: Cursor Dark Midnight in dark mode and Cursor Light in light mode.",
+      "The VS Code base keymap comes with Cursor shortcuts such as Cmd+P, Cmd+B, Cmd+J, Cmd+L and Cmd+K, without clashing with your own.",
+      "Turning the mod off restores your previous theme and keymap settings and leaves your other Zed mods and edits untouched.",
+    ],
+    howTo:
+      "Turn on Cursor mode in the Store. Your previous theme, base keymap and personal edits are preserved underneath it.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
