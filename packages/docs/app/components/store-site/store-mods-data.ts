@@ -1041,7 +1041,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/opendesign-comments-result.webp?v=f4d1a9c5d9",
-      alt: "A Harbor Ferries preview in OpenDesign. Clicking the booking button in comment mode opens a feedback card with a typed note, posts it, then deletes the comment back to zero.",
+      alt: "In an OpenDesign preview of Harbor Ferries, a click on the booking button in comment mode opens a feedback card. A note is typed, posted and then deleted. The comment count returns to zero.",
     },
   },
   "univer-match-names": {

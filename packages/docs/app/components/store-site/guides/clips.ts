@@ -549,6 +549,6 @@ export const cadcraftMenu: StudyClip = {
   poster: "/store-preview/apps/cadcraft-clip.webp?v=e03c486696",
   width: 1280,
   height: 800,
-  alt: "Three made-up circles on a CAD grid in CADCraft with Tool Sets, Layers, and Properties open. Clicking File opens the menu and moves down to Save, then clicking File closes it back to the start.",
+  alt: "Three circles on a CADCraft grid with Tool Sets, Layers and Properties open. The pointer opens the File menu, moves down to Save, then clicks File again to close the menu without saving.",
   caption: "The drawing is made up.",
 };
