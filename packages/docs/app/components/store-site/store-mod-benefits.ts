@@ -279,6 +279,50 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "In Dev Mode under Inspect → Measurements, choose Check tap zones. Press Escape to clear the outlines.",
   },
+  "univer-agent-mentions": {
+    intro:
+      "Ask about a cell right in its comment thread, with @Claude or @ChatGPT, and read the answer where the question already is.",
+    points: [
+      "Type @ to pick a connected agent by mouse or arrow keys, or type the full name; Escape dismisses the suggestions.",
+      "Each tagged agent receives the comment, sheet name, cell address, displayed value and formula, and can suggest a fix without changing cells.",
+      "Only posting a new comment or reply sends a request, and removing the mod leaves existing comments and answers in the workbook.",
+    ],
+    howTo:
+      "Add a comment to a cell or reply in a thread and tag the agent, for example @Claude Why is Q4 revenue up by $83k?",
+  },
+  "univer-highlight-duplicates": {
+    intro:
+      "Spot every repeated value or row in a selection, then copy clean data to a new sheet without picking duplicates out by hand.",
+    points: [
+      "Values mode finds repeats anywhere in the selection; Rows mode compares the selected columns together. Every occurrence is highlighted, including the first.",
+      "Matching ignores case and extra spaces, empty cells and rows do not count, and numbers and text stay distinct.",
+      "Copy unique rows keeps the first of each distinct row, Trim extra spaces keeps every nonempty row, and the original sheet stays unchanged.",
+    ],
+    howTo:
+      "Select cells and choose Highlight duplicates from the Data tab or the right-click menu. Press Esc or close the sidebar to clear the highlights.",
+  },
+  "univer-quick-pivot": {
+    intro:
+      "Total a table by two groupings, such as sales by region and month, onto a new sheet in a couple of choices.",
+    points: [
+      "Pick Rows, Columns, Values and Summarize by in the sidebar; choosing a field already in use swaps the two fields.",
+      "Sum and Average skip nonnumeric entries, Count includes nonblank values, and rows missing a grouping label are skipped.",
+      "The result is a snapshot: after editing the workbook, select the source again for a fresh summary. Undo once removes it.",
+    ],
+    howTo:
+      "Select a table including its header row, right-click and choose Quick pivot, then select Update pivot.",
+  },
+  "univer-keep-latest": {
+    intro:
+      "Keep only the newest record for each ID, with older rows saved aside and anything doubtful sent to review instead of being guessed.",
+    points: [
+      "Preview shows which records will be kept before you create anything; IDs match exactly, including case and value type.",
+      "Tied newest dates, invalid dates and missing IDs send all of that ID’s records to Review dates.",
+      "Create sheets copies values and formatting to Latest records and Excluded rows, the source stays intact, and one Undo removes all three result sheets.",
+    ],
+    howTo:
+      "Select a table including its headers, right-click and choose Keep latest, pick the ID and date columns, then click Create sheets.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
