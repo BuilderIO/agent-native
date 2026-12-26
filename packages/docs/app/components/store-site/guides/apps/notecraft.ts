@@ -226,5 +226,9 @@ export const notecraft: AppGuide = {
       text: "Prints: The Met’s Open Access collection",
       href: "https://www.metmuseum.org/art/collection/search/45434",
     },
+    {
+      text: "Photo in the opening clip: Heceta Head Lighthouse by Carol M. Highsmith, Library of Congress",
+      href: "https://www.loc.gov/item/2011630340/",
+    },
   ],
 };

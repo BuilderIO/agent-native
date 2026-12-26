@@ -1,3 +1,4 @@
+import { clipSlide, zenScroll } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -127,6 +128,7 @@ export const arcAlternatives: AlternativesGuide = {
             href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
           },
         },
+        clipSlide(zenScroll),
       ],
       review: {
         intro:

@@ -718,3 +718,78 @@ memos-carry-unfinished.mp4
 memos-carry-unfinished-result.webp
 memos-carry-unfinished-result-800.webp
   Recorded in Memos 26.11.3 (MIT) with Carry unfinished mod, using invented harbor notes; trimmed static pauses and added the pointer overlay.
+
+wordcraft-check-acronyms.mp4
+wordcraft-check-acronyms-result.webp
+wordcraft-check-acronyms-result-800.webp
+  Recorded in WordCraft 0.21.0 (MIT) with the Check acronyms mod, using the built-in Studio handbook sample plus two made-up sentences. The Find repeats mod’s button is also visible. We trimmed static pauses and added the pointer.
+
+effectcraft-find-gaps.mp4
+effectcraft-find-gaps-result.webp
+effectcraft-find-gaps-result-800.webp
+  Recorded in EffectCraft 0.26.0 (MIT or Apache-2.0) with the Find gaps mod, using the built-in EffectCraft Intro sample. We soloed one layer first to make the gaps. The Find busy frames mod is briefly visible in the menu. We trimmed static pauses.
+
+designcraft-size-cover.mp4
+designcraft-size-cover-result.webp
+designcraft-size-cover-result-800.webp
+  Recorded in DesignCraft 0.22.0 (open source) with the Size cover mod, using the built-in Quarterly Spring Issue sample. The Weigh copies mod is briefly visible in the menu. We trimmed static pauses.
+
+designcraft-weigh-copies.mp4
+designcraft-weigh-copies-result.webp
+designcraft-weigh-copies-result-800.webp
+  Recorded in DesignCraft 0.22.0 (open source) with the Weigh copies mod, using the built-in Quarterly Spring Issue sample. The Size cover mod is briefly visible in the menu. We trimmed static pauses.
+
+filmcraft-copy-chapters.mp4
+filmcraft-copy-chapters-result.webp
+filmcraft-copy-chapters-result-800.webp
+  Recorded in FilmCraft (MIT or Apache-2.0, web build) with the Copy chapters mod, using the built-in Demo Project with three markers. We trimmed static pauses.
+
+hyperframes-copy-chapters.mp4
+hyperframes-copy-chapters-result.webp
+hyperframes-copy-chapters-result-800.webp
+  Recorded in HyperFrames Studio (open source web build) with the Copy chapters mod, using a made-up Harbor Route scene. We trimmed static pauses.
+
+hyperframes-linked-narration.mp4
+hyperframes-linked-narration-result.webp
+hyperframes-linked-narration-result-800.webp
+  Recorded in HyperFrames Studio (open source web build) with the Linked narration mod, using a made-up Harbor Route scene. We trimmed static pauses.
+
+mailcraft-check-audience.mp4
+mailcraft-check-audience-result.webp
+mailcraft-check-audience-result-800.webp
+  Recorded in MailCraft 0.17.1 (open source web build) with the Check audience mod, using the built-in demo mailbox and two made-up addresses. Nothing was sent. We trimmed static pauses and added the pointer.
+
+solidcraft-check-bed-fit.mp4
+solidcraft-check-bed-fit-result.webp
+solidcraft-check-bed-fit-result-800.webp
+  Recorded in SolidCraft 0.62.0 (open source) with the Check bed fit mod, using the built-in Sample Plate. The Compare blanks mod’s button is also visible. We trimmed static pauses.
+
+solidcraft-compare-blanks.mp4
+solidcraft-compare-blanks-result.webp
+solidcraft-compare-blanks-result-800.webp
+  Recorded in SolidCraft 0.62.0 (open source) with the Compare blanks mod, using the built-in Sample Plate. The Check bed fit mod’s button is also visible. We trimmed static pauses and added the pointer.
+
+pdfcraft-split-spreads.mp4
+pdfcraft-split-spreads-result.webp
+pdfcraft-split-spreads-result-800.webp
+  Recorded in PdfCraft (open source web build) with the Split spreads mod, using a made-up PDF. We trimmed static pauses.
+
+mermaid-number-edges.mp4
+mermaid-number-edges-result.webp
+mermaid-number-edges-result-800.webp
+  Recorded in Mermaid Live Editor (Mermaid 13.0.0, MIT) with the Number edges mod, using a made-up flowchart. We trimmed static pauses and added the pointer.
+
+mermaid-rename-node.mp4
+mermaid-rename-node-result.webp
+mermaid-rename-node-result-800.webp
+  Recorded in Mermaid Live Editor (Mermaid 13.0.0, MIT) with the Preview rename mod, using a made-up flowchart. We added the pointer.
+
+stackedit-check-anchors.mp4
+stackedit-check-anchors-result.webp
+stackedit-check-anchors-result-800.webp
+  Recorded in StackEdit (Apache-2.0, web build) with the Check anchors mod, using a made-up note. We trimmed static pauses and added the pointer.
+
+stackedit-paste-table.mp4
+stackedit-paste-table-result.webp
+stackedit-paste-table-result-800.webp
+  Recorded in StackEdit (Apache-2.0, web build) with the Paste table mod, using a made-up note. We trimmed static pauses and added the pointer.

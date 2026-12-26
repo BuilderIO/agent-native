@@ -1,6 +1,8 @@
 import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
 import {
   actualBudgetRegister,
+  audacityPlay,
+  braveScroll,
   codeServerEdit,
   effectcraftIntro,
   excalidrawPlan,
@@ -8,6 +10,7 @@ import {
   markmapTree,
   memosExplore,
   musescorePlay,
+  notecraftDrag,
   openpencilCard,
   openslideDeck,
   graphvizEdit,
@@ -19,7 +22,10 @@ import {
   squooshColors,
   superProductivityTasks,
   syncthingFolder,
+  t3Compose,
   wordcraftReport,
+  zedEdit,
+  zenScroll,
 } from "./guides/clips";
 import type { AppGuide, GuideWindow } from "./guides/types";
 import type { App } from "./store-content";
@@ -33,6 +39,8 @@ export type AppClip = StoreClip & { poster: string; alt: string };
 
 const clips: Record<string, AppClip> = {
   "actual-budget": actualBudgetRegister,
+  audacity: audacityPlay,
+  brave: braveScroll,
   "code-server": codeServerEdit,
   compositor: {
     src: "/store-preview/apps/compositor-clip.mp4?v=13c3516f56",
@@ -61,6 +69,7 @@ const clips: Record<string, AppClip> = {
   markmap: markmapTree,
   memos: memosExplore,
   musescore: musescorePlay,
+  notecraft: notecraftDrag,
   openpencil: openpencilCard,
   openslide: openslideDeck,
   figcraft: {
@@ -156,7 +165,10 @@ const clips: Record<string, AppClip> = {
     alt: "Univer Sheets with comma-separated guest lists in one column. Six of the seven lists are selected, and Split rows puts each of those guests on their own row in a new sheet. Then Sheet1 comes back.",
   },
   syncthing: syncthingFolder,
+  t3: t3Compose,
   wordcraft: wordcraftReport,
+  zed: zedEdit,
+  zen: zenScroll,
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {

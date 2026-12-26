@@ -1,3 +1,4 @@
+import { braveScroll, clipSlide, zenScroll } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -141,6 +142,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
         },
+        clipSlide(braveScroll),
         {
           src: "/store-preview/guides/google-chrome/brave-shields.webp",
           alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
@@ -248,6 +250,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
             href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
           },
         },
+        clipSlide(zenScroll),
       ],
       review: {
         intro:

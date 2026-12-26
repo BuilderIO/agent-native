@@ -1,3 +1,4 @@
+import { clipSlide, notecraftDrag } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -104,6 +105,7 @@ export const onenoteAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/onenote/page-notecraft.webp",
           alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
         },
+        clipSlide(notecraftDrag),
         {
           src: "/store-preview/guides/onenote/anywhere-notecraft.webp",
           alt: "NoteCraft with a new text box in an empty part of a page of prints",

@@ -400,3 +400,57 @@ export const musescorePlay: StudyClip = {
   alt: "A piano score called Harbor Prelude Study in MuseScore Studio. A blue line moves through the first bars as it plays, then playback goes back to the start.",
   caption: "The piano study is made up.",
 };
+
+export const zedEdit: StudyClip = {
+  src: "/store-preview/apps/zed-clip.mp4?v=2caab4d485",
+  poster: "/store-preview/apps/zed-clip.webp?v=c1fd0f97ce",
+  width: 1280,
+  height: 800,
+  alt: "A TypeScript file about a harbor open in Zed, with the project files on the right. A short phrase is typed at the end of line two, then undone.",
+  caption: "The harbor project is made up.",
+};
+
+export const t3Compose: StudyClip = {
+  src: "/store-preview/apps/t3-clip.mp4?v=45d6976b57",
+  poster: "/store-preview/apps/t3-clip.webp?v=14faa11535",
+  width: 1280,
+  height: 800,
+  alt: "T3 Code’s New chat screen, with app cards below the message box. One line about sailing on Saturday is typed, then cleared without being sent.",
+  caption: "The message is made up.",
+};
+
+export const audacityPlay: StudyClip = {
+  src: "/store-preview/apps/audacity-clip.mp4?v=04329ee938",
+  poster: "/store-preview/apps/audacity-clip.webp?v=6f58f0a182",
+  width: 1280,
+  height: 800,
+  alt: "A track of short made-up tones in Audacity. The playhead moves across the zoomed waveform while the level meter rises, then playback stops and returns to the start.",
+  caption: "The recording is made up.",
+};
+
+export const braveScroll: StudyClip = {
+  src: "/store-preview/apps/brave-clip.mp4?v=290bcb2bd2",
+  poster: "/store-preview/apps/brave-clip.webp?v=9f7cddf280",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top.",
+  caption: "The Harbor picnic page is made up.",
+};
+
+export const zenScroll: StudyClip = {
+  src: "/store-preview/apps/zen-clip.mp4?v=a9c024b466",
+  poster: "/store-preview/apps/zen-clip.webp?v=6c82e1849a",
+  width: 1280,
+  height: 800,
+  alt: "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top.",
+  caption: "The Harbor Home page is made up.",
+};
+
+export const notecraftDrag: StudyClip = {
+  src: "/store-preview/apps/notecraft-clip.mp4?v=fd191ffacb",
+  poster: "/store-preview/apps/notecraft-clip.webp?v=537cd0c037",
+  width: 1280,
+  height: 800,
+  alt: "A Heceta Head note in NoteCraft, with a lighthouse photo below one line of text. The photo is dragged down and to the right, then back to where it started.",
+  caption: "The note is made up.",
+};
