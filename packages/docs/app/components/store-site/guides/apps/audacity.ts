@@ -26,26 +26,26 @@ export const audacity: AppGuide = {
   slides: [clipSlide(audacityNoiseReduction)],
   verdict: {
     intro:
-      "Audacity shows your recording as one long waveform that you cut, slide and trim like a strip of tape. It suits one or two voices that need recording, cleaning up and sending out. Version 4 changed the look, and one person couldn’t get used to the new waveform colors.",
+      "Audacity is a free audio editor for recording, cleaning up and cutting speech. It covers what most podcasts and voice-overs need, while Audition is better for shows with many tracks and for processing whole folders of files.",
     good: [
-      "**You can reduce steady noise.** Sample a few seconds of fan noise or tape hiss without speech, and the noise-reduction filter uses that profile to clean the rest of the track (documented, not tested).",
+      "**You can reduce steady noise.** Audacity’s guide shows how to sample a few seconds of fan noise or tape hiss, then clean the rest of the recording with it.",
       "**Everyone you work with can have it.** Audacity is free on Windows, Mac and Linux, so a co-host or a whole class can use the same program without anyone paying for Audition.",
-      "**You can move several clips together.** Version 4 supports selecting and trimming clip groups, which helps when moving an interview and its music bed together.",
+      "**You can move several clips together.** That helps when an interview and the music under it have to shift at the same time.",
     ],
     bad: [
       "**Version 4 is missing some tools for now.** It has no macros for running the same effects on many files, and no time tracks or MIDI tracks. If you depend on those, stay on version 3.",
       "**There’s no mixer window.** Each track has its own volume and effects. That’s enough for an interview, but Audition is the better place for a show with twenty tracks.",
-      "**People still report crashes and lost work.** Audacity 4.0.2 brought back automatic saving while you record, but automatic recovery after a crash is only in the test version of 4.1. Export a WAV of anything you couldn’t do again.",
+      "**People still report crashes and lost work.** Audacity saves while you record, but it can’t recover a project by itself after a crash yet. Export a WAV of anything you couldn’t do again.",
     ],
   },
   headline: "How does Audacity feel next to Adobe Audition?",
-  body: "**The everyday jobs for podcasts, voice-overs and interviews carry over.** You record a voice, reduce steady noise, dip a music bed under narration directly on the clip and export an MP3.\n\nThe biggest change is that there’s no mixer window.",
+  body: "**The everyday jobs for podcasts, voice-overs and interviews carry over.** You record a voice, reduce steady noise, dip a music bed under narration directly on the clip and export an MP3.\n\nThe biggest change is that there’s no mixer window. Version 4 also has a new look, and one person couldn’t get used to its waveform colors.",
   result:
-    "Both apps let you spot and select a stray tone in the spectrogram. Audacity also includes a Spectral Delete tool (untested), though any noise overlapping speech at the same pitch can still spoil a word.",
+    "Both apps let you spot and select a stray tone in the spectrogram. Audacity’s guide describes a tool for deleting it, which we haven’t tried, and a noise at the same pitch as the voice can still spoil a word.",
   snag: "Version 4 converts an older project into a copy that version 3 can’t open. Finish any project you need to share with a version 3 user before moving it to version 4.",
   comparison: "Features",
   tradeoff:
-    "Audacity covers the cleaning and cutting that most voice work needs.\n\n**Audition is still the better place for a big batch or a complicated mix.** It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet.\n\nAudacity 4 also has no mixer window, so you balance tracks one at a time beside the timeline.",
+    "Audacity covers the cleaning and cutting that most voice work needs.\n\n**Audition is still the better place for a big batch or a complicated mix.** It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet.\n\nIt also has no mixer window, so you balance tracks one at a time beside the timeline.",
   performance: auditionPerformance.summary,
   compatibility: {
     heading: "Can I open my Audition sessions in Audacity?",
@@ -80,7 +80,7 @@ export const audacity: AppGuide = {
       caption:
         "These results cover 20 five-second mono WAV files edited in Audacity 4.0.2 on Linux. We checked how they looked in Audition, not how they sound.",
     },
-    body: "**Drop exported Audition tracks at the start of a new Audacity project** to line them up. The faint noise Audacity added didn’t appear in copies edited the same way in SoundCraft.",
+    body: "**Drop exported Audition tracks at the start of a new Audacity project** to line them up.",
     evidence: {
       label: "What changes between Audacity 3 and 4",
       href: "https://www.audacityteam.org/manual/audacity-3-to-4-transition-guide/",
@@ -102,8 +102,9 @@ export const audacity: AppGuide = {
       "Nothing outside the edited second changed in any file, and the edit measures 3 dB in all 20. This is one kind of edit on short mono recordings, so it says nothing about multitrack projects, effects, stereo or long files.",
     ],
     [
-      "AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes.",
+      "AI models judged pictures of the waveform, not sound, and nobody listened to the files. One file passed with two of three votes. The faint noise Audacity added didn’t appear in copies edited the same way in SoundCraft.",
     ],
+    ["The noise reduction and beep pictures show Audacity 4.0.2 for Mac."],
   ],
   credits: [works.esc50, works.macleod],
   original: "audition",
@@ -130,7 +131,7 @@ export const audacity: AppGuide = {
         },
         {
           text: [
-            "Audacity 4 has no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview.",
+            "Audacity has no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview.",
           ],
         },
         {
@@ -159,7 +160,6 @@ export const audacity: AppGuide = {
           images: [
             {
               label: "Audacity",
-              detail: "Version 4.0.2 for Mac",
               src: "/store-preview/guides/audacity/audacity-noise-reduction.webp",
               alt: "The Noise reduction window in Audacity, with a button to learn the noise and sliders for how much to take out",
               width: 1440,
@@ -197,7 +197,6 @@ export const audacity: AppGuide = {
           images: [
             {
               label: "Audacity",
-              detail: "Version 4.0.2 for Mac",
               src: "/store-preview/guides/audacity/audacity-spectrogram.webp",
               alt: "Five beeps shown as bright bars in Audacity’s spectrogram, with the third one selected",
               width: 1440,
