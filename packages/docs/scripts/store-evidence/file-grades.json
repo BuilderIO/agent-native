@@ -213,6 +213,9 @@
     },
     "notes": {
       "DeckCraft": "12 of 19 PowerPoint files passed with DeckCraft’s web edition. Tested on 19 published decks. We don’t show 11 of them, because the rights to some of their pictures are unclear. Other people published the files."
+    },
+    "counts": {
+      "Google Slides": "11 of 11 published PowerPoint decks opened in Google Slides. We reached the expected last slide in each. We used a different set from DeckCraft and didn’t check the layout or reopen edits in PowerPoint, so there’s no grade."
     }
   },
   "pitch": {
@@ -444,17 +447,16 @@
     "openingOnly": true,
     "label": "Files that arrived unchanged, opening only",
     "total": 17,
-    "note": "We checked 17 published files from Pillow, Matplotlib and PDF.js, including six versions of one photograph. We compared file contents and paths in a folder with a subfolder on one Ubuntu 24.04 computer. We didn’t test Dropbox links, version history or transfers over the internet.",
+    "note": "We checked 17 published files from Pillow, Matplotlib and PDF.js, including six versions of one photograph. We compared file contents and folder paths. We tested Syncthing and Nextcloud on one Ubuntu 24.04 computer and Google Drive in Chrome on a Mac. We didn’t test Dropbox links or version history.",
     "passed": {
       "Syncthing": 17,
-      "Nextcloud": 17
+      "Nextcloud": 17,
+      "Google Drive": 17
     },
     "notes": {
       "Syncthing": "17 of 17 files, opening only. Syncthing 1.27.2 synced the folder between two local instances. Every file arrived byte for byte at the same relative path.",
-      "Nextcloud": "17 of 17 files, opening only. We copied the folder to a local Nextcloud 31.0.14.1 server over WebDAV and read every file back. All paths and contents matched."
-    },
-    "counts": {
-      "Google Drive": "We couldn’t check this folder in Google Drive because we didn’t have a test account signed in."
+      "Nextcloud": "17 of 17 files, opening only. We copied the folder to a local Nextcloud 31.0.14.1 server over WebDAV and read every file back. All paths and contents matched.",
+      "Google Drive": "17 of 17 files, opening only. We uploaded the folder to Google Drive and downloaded it as a ZIP. Every file kept its path and matched the original byte for byte."
     }
   },
   "sibelius": {
