@@ -134,8 +134,9 @@ async function guideHtml(slug: string) {
 }
 
 it("says beside GridCraft’s speed grade which edition we timed", async () => {
+  // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
   const note =
-    "We timed GridCraft’s Mac app. Get installs the web edition, and we haven’t tested its speed yet.";
+    "We timed GridCraft for Mac. Get installs the web edition, which we haven’t timed.";
   const review = reviewFor("gridcraft");
   assert.isDefined(review);
   const guide = await guideHtml("excel");
