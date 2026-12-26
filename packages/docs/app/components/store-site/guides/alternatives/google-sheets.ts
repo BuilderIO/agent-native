@@ -254,7 +254,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
     },
     libreoffice: {
       intro:
-        "The spreadsheet in LibreOffice, a free office suite. **It opens the Excel file you download from Google Sheets and keeps your sheets on your computer.** **We haven’t tried a Google Sheets download in LibreOffice Calc**, so check your own totals after the move.",
+        "The spreadsheet in LibreOffice, a free office suite. **It opens Excel files, so you can download a sheet from Google Sheets as Excel and keep working on it on your own computer.** We haven’t tried that with a Google Sheets download, so check your totals after the move.",
       slides: [
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
