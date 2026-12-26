@@ -38,7 +38,7 @@ import { socialCard } from "../lib/social-card.server";
 import {
   guideScores,
   pageOrders,
-  withoutSpeed,
+  localizedSpeed,
 } from "../lib/store-report.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
@@ -128,8 +128,32 @@ export async function loader({
       };
     }
   }
+  const trial = report?.fieldwork?.trial;
   const hidePairedSpeed =
-    locale !== "en-US" && report?.fieldwork?.trial?.pairedGradeNotice;
+    locale !== "en-US" && Boolean(trial?.pairedGradeNotice);
+  const translatedNotes = new Set<string>();
+  function visibleSpeed<
+    T extends
+      | NonNullable<typeof report>["rows"][number]
+      | NonNullable<typeof report>["originalScores"],
+  >(row: T) {
+    if (locale === "en-US") return row;
+    const app = "app" in row ? row.app : row.name;
+    const name = trial?.timedAs?.[app] ?? app;
+    const source = trial?.gradeNotes?.[name];
+    const note = localizedFieldwork?.trial?.gradeNotes?.[name];
+    if (!hidePairedSpeed && source && row.performanceNote === source) {
+      if (note && note !== source) {
+        translatedNotes.add(name + ": " + note);
+        return localizedSpeed(row, false, note);
+      }
+      if (trial?.translatedNotes?.length) {
+        const { performanceNote: _note, ...score } = row;
+        return score;
+      }
+    }
+    return localizedSpeed(row, hidePairedSpeed);
+  }
   if (hidePairedSpeed && localizedFieldwork) {
     localizedFieldwork = {
       ...localizedFieldwork,
@@ -142,10 +166,9 @@ export async function loader({
     ...comparisonPage(locale, messages, guide, pageOrders()),
     stage2,
     fieldwork: localizedFieldwork,
-    scores: hidePairedSpeed ? report.rows.map(withoutSpeed) : report?.rows,
-    originalScores: hidePairedSpeed
-      ? withoutSpeed(report.originalScores)
-      : report?.originalScores,
+    scores: report?.rows.map(visibleSpeed),
+    originalScores: report ? visibleSpeed(report.originalScores) : undefined,
+    translatedSpeedNotes: [...translatedNotes],
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
     separateTests: report?.fieldwork?.trial

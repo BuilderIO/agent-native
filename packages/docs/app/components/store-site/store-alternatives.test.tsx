@@ -1312,3 +1312,47 @@ it.each([
     expect(html).toContain(note);
   },
 );
+
+it.each([
+  ["photoshop", ["photocraft", "compositor"]],
+  ["capcut", ["filmcraft", "shotcut", "kdenlive"]],
+  ["premiere-pro", ["filmcraft"]],
+  ["final-cut-pro", ["filmcraft"]],
+] as const)(
+  "keeps %s speed grades with their translated limits",
+  async (slug, ids) => {
+    for (const locale of ["de-DE", "hi-IN"] as const) {
+      const path = sitePathForLocale(
+        "/apps/alternatives/" + slug + "/",
+        locale,
+      );
+      const page = await loader({
+        params: { slug, locale },
+        request: new Request(siteUrl + path),
+      });
+      if (!("title" in page)) throw new Error(path);
+      const messages = await loadDocsMessages(locale);
+      assert(messages);
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+      for (const id of ids) {
+        const row = page.scores?.find((item) => item.id === id);
+        assert(row, path + id);
+        const note = "performanceNote" in row ? row.performanceNote : undefined;
+        const translated =
+          note && page.translatedSpeedNotes.some((text) => text.includes(note));
+        expect(row.performance === null || Boolean(translated)).toBe(true);
+        expect(html).not.toContain("FilmCraft got its speed letter");
+      }
+    }
+  },
+);
