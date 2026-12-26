@@ -1513,10 +1513,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "openslide-agent-mentions": {
     intro:
       "Tag @Claude or @ChatGPT on a slide comment to get a suggestion about the selected text or region, with the reply kept in the same thread. Only a comment or reply you post with an explicit mention is sent, and only to a connected assistant; untagged comments stay local.",
-    points: [
-      "Ask about selected text or a dragged region without leaving the slide comment.",
-      "Keep the answer beside the selection in the same thread.",
-      "Keep ordinary comments local: nothing is sent unless you post an explicit @mention of an available assistant.",
+        points: [
+      "You ask about selected text or a dragged region from right inside the slide comment, without leaving the slide.",
+      "The assistant's answer stays beside your selection in the same thread, so you can act on it in context.",
+      "Nothing is sent unless you post an explicit @mention of a connected assistant, so ordinary comments stay local.",
     ],
     howTo:
       "Press C, click a slide element or drag over a region, then type @ in the comment or a reply, choose a connected assistant, and post to send your question.",
@@ -1524,9 +1524,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "openslide-loop-slides": {
     intro:
       "Play a deck on a loop for a booth or waiting screen, starting the repeat at a slide you choose. Slides before the loop start play once when you start playback from slide 1, and the loop settings are saved on this device for each deck.",
-    points: [
-      "Choose Loop from to set the first slide that repeats.",
-      "Choose Advance every from 3, 5, 10, 15, 30 or 60 seconds; 5 seconds is the default.",
+        points: [
+      "You choose Loop from to set the first slide that repeats, and slides before it play once when you start from slide 1.",
+      "You choose Advance every from 3, 5, 10, 15, 30 or 60 seconds, with 5 seconds as the default.",
       "Turn Loop slides off in the same menu to return to manual playback, or press Escape to leave the presentation.",
     ],
     howTo:
@@ -1546,10 +1546,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "openslide-speaker-teleprompter": {
     intro:
       "Read your speaker notes in a scrolling view while the current slide, the next slide and elapsed time stay in view. This window shows your notes, so present to others from a separate audience view.",
-    points: [
-      "Adjust note text from 20 to 72 px and scroll by hand or with Auto-scroll at 1x, 1.5x, 2x or 0.5x.",
-      "Pause stops the scrolling without stopping the elapsed timer.",
-      "Move with the arrow keys or the slide buttons, then Exit or Escape returns to the editor at your starting slide.",
+        points: [
+      "You adjust the note text from 20 to 72 px and scroll by hand or with Auto-scroll at 1x, 1.5x, 2x or 0.5x.",
+      "Pause stops the scrolling without stopping the elapsed timer, so your timing keeps running while you catch up.",
+      "You move with the arrow keys or slide buttons, then Exit or Escape returns you to the editor at your starting slide.",
     ],
     howTo:
       "Add speaker notes to your slides, then choose Present → Speaker teleprompter from the arrow beside Present.",

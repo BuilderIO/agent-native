@@ -197,14 +197,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Listen to the vocal and drum tracks together. If the first consonant sounds clipped, lower the threshold to keep more of the quiet sound at the start of each phrase.",
   },
-                "openslide-print-handouts": {
-    intro:
-      "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
-    heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "A ten-slide deck produces four handout pages. The first nine slides fill three pages, and slide ten gets the same eight lines for notes on the last page. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
-  },
-  "pdfcraft-compare-ocr": {
+                  "pdfcraft-compare-ocr": {
     intro:
       "Compare a PDF’s searchable text with a fresh local scan and correct individual mismatches while keeping the page image intact.",
     heading: "Find a part number in a scanned PDF", // i18n-ignore: English exercise, gated by modExample.
