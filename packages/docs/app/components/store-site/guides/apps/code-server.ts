@@ -14,10 +14,10 @@ export const codeServer: AppGuide = {
     "December 2026 · VS Code (OSS) in Agent-Native · code-server 4.150.0",
   choice: "An open-source VS Code you can customize down to the layout",
   reason:
-    "VS Code (OSS) looks and works like the editor you know because it’s built from the same open code. The Agent-Native version runs on your computer. If you host code-server yourself, you can reach the same files, terminal and extensions from a laptop or tablet.",
+    "VS Code (OSS) looks and works like the editor you know because it’s built from the same open code. The Agent-Native version runs on your computer. \n\nIf you host code-server yourself, you can reach the same files, terminal and extensions from a laptop or tablet.",
   verdict: {
     intro:
-      "**Your code is easy to move. Your tools may be harder to replace.** Both editors open the same folders and Git repositories. VS Code (OSS) lets you change the layout with mods, but it gets extensions from Open VSX instead of Microsoft’s Marketplace.",
+      "**Your code is easy to move. Your tools may be harder to replace.** Both editors open the same folders and Git repositories. \n\nVS Code (OSS) lets you change the layout with mods, but it gets extensions from Open VSX instead of Microsoft’s Marketplace.",
     good: [
       "**Coder documents how to copy settings and shortcuts from VS Code.** We haven’t checked which ones work after the move.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
@@ -336,7 +336,7 @@ export const codeServer: AppGuide = {
   takeaway:
     "**Try VS Code (OSS) if you want to customize the editor inside Agent-Native.** Check your five most-used extensions in Open VSX first. **Keep VS Code if you rely on Pylance or Microsoft’s C# or C++ tools.** To use one project from a laptop and a tablet, you can host code-server yourself.",
   feedback:
-    "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service. Development tracks months with a dated public release from December 2025 through November 2026.",
+    "We checked the projects’ documentation, public code and Open VSX listings. We didn’t sign in to any AI service. \n\nDevelopment tracks months with a dated public release from December 2025 through November 2026.",
   method: [
     [
       "We withdrew the Features and Overall grades for VS Code (OSS) because we couldn’t verify enough features in the version Get installs. Features marked unknown may still work.",
@@ -365,11 +365,11 @@ export const codeServer: AppGuide = {
     collab:
       "We couldn’t verify live collaboration in VS Code. VS Code (OSS) supports CodeTogether (documented), with free sessions up to an hour.",
     containers:
-      "VS Code can open a project in a container. Open VSX didn’t list Microsoft’s extension for this. With VS Code (OSS), set up the container first and run code-server inside it.",
+      "VS Code can open a project in a container. Open VSX didn’t list Microsoft’s extension for this. \n\nWith VS Code (OSS), set up the container first and run code-server inside it.",
     tests:
       "VS Code lists tests and their results in a sidebar. We couldn’t confirm that the Agent-Native version of VS Code (OSS) can run and debug tests.",
     shortcuts:
-      "Both editors let you change shortcuts. If you host code-server yourself, your browser may keep some shortcuts for itself. Installing it as a web app in Chrome gets them back.",
+      "Both editors let you change shortcuts. If you host code-server yourself, your browser may keep some shortcuts for itself. \n\nInstalling it as a web app in Chrome gets them back.",
     extensions:
       "VS Code uses Microsoft’s larger catalog. VS Code (OSS) uses Open VSX.",
     terminal:
@@ -388,7 +388,7 @@ export const codeServer: AppGuide = {
       "VS Code supports Claude Code and Codex. Open VSX lists both extensions, but we couldn’t verify them in VS Code (OSS).",
     parallel: "VS Code can run several agents at once.",
     models:
-      "VS Code lets you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. Providers may charge for use.",
+      "VS Code lets you switch models. For suggestions in VS Code (OSS), the free Twinny extension supports Mistral, DeepSeek and OpenRouter. \n\nProviders may charge for use.",
     "local-models":
       "Both editors can use a model running through a tool such as Ollama. In VS Code (OSS), the free Cline extension connects to the model on the computer hosting the editor.",
     "ai-off": "In VS Code, one setting hides the built-in AI tools.",
@@ -406,7 +406,7 @@ export const codeServer: AppGuide = {
     ],
     [
       "Is VS Code (OSS) free?",
-      "**Yes,** and so is VS Code. The Agent-Native version runs on your computer. If you choose to host code-server on a rented server, you pay the hosting company.",
+      "**Yes,** and so is VS Code. The Agent-Native version runs on your computer. \n\nIf you choose to host code-server on a rented server, you pay the hosting company.",
       "The license",
       "https://github.com/coder/code-server/blob/main/LICENSE",
     ],
@@ -424,7 +424,7 @@ export const codeServer: AppGuide = {
     ],
     [
       "Can I host code-server on Windows?",
-      "**Yes.** Coder added Windows downloads in September 2026. Look for the Windows download on Coder’s GitHub releases page. You can also connect from Windows to a host running macOS or Linux.",
+      "**Yes.** Coder added Windows downloads in September 2026. Look for the Windows download on Coder’s GitHub releases page. \n\nYou can also connect from Windows to a host running macOS or Linux.",
       "The first Windows release",
       "https://github.com/coder/code-server/releases/tag/v4.137.0",
     ],
