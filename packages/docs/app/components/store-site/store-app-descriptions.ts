@@ -283,8 +283,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. This edition needs a Mac with Apple silicon.",
   ],
   calendar: [
-    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. See how meetings fit together, add Focus Blocks around them, and let guests pick a slot from your bookable hours.",
-    "It is a free alpha, and it is early. Keep Google Calendar handy for repeating events: files with them are rejected and you are directed to Google Calendar instead. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
+    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and see how your meetings fit together.",
+    "It is a free alpha, so keep Google Calendar handy for repeating events, whose files are rejected. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
   ],
   mail: [
     "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. Conversations that need attention come to the front, and you can work through them from the keyboard with replies beside their history.",
@@ -296,19 +296,19 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   "open-webui": [
     "Open WebUI is a chat workspace where you choose the model behind your answers. Run a model on your own computer, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
-    "The app is free, but you supply the models and look after the setup. If you use a remote model, your messages go to that provider. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
+    "The app is free, but you supply the models and look after the setup, and groups over 50 people in 30 days must keep its name and logo without permission or a license. If you use a remote model, your messages go to that provider.",
   ],
   openclaw: [
-    "OpenClaw is a free, open-source assistant that runs on your computer in a private folder. Chat with agents from the Control UI, watch tool runs as they work, and manage local sessions without sending your setup to a hosted service.",
+    "OpenClaw is a free, open-source assistant that runs on your computer. Chat with it from the Control UI, watch tool runs as they work, and manage local sessions without sending your setup to a hosted service.",
     "The edition here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download. You also choose the model and pay any usage charges yourself.",
   ],
   stackedit: [
     "StackEdit is a free, open-source Markdown editor that runs in your browser, with nothing to install. Write a post, README or set of notes on the left while the finished page builds beside it and scrolls along as you type.",
-    "Keep the original of anything long. Files past about 250,000 characters can lose their ending in the browser, and a saved copy will not bring the missing text back. Long manuscripts and files with pictures beside them are harder to keep there.",
+    "Keep the original of anything long: files past about 250,000 characters can lose their ending in the browser, and a saved copy won’t bring the missing text back. Long manuscripts and files with pictures beside them are hard to keep there.",
   ],
   "super-productivity": [
     "Super Productivity combines a to-do list, a timer and a daily planner that adds up your time estimates. Give each task an estimate, block out your day, and compare the time you planned with the time you spent, which helps if you bill by the hour.",
-    "Tasks stay in your browser storage with no account, and this edition keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
+    "Tasks stay in your browser storage with no account, and the version Get installs keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
   ],
   plannotator: [
     "Plannotator helps you review a plan before the work begins. Open a proposal, revise the wording in a Markdown editor, and attach questions to the passages that need a decision, so reviewers argue about the exact lines instead of talking past each other.",
