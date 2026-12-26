@@ -542,24 +542,6 @@ const ptBR = {
           "A opção “Print handouts” está destacada no menu de exportação do Open Slide, sobre a apresentação “Papercut Zine Fest 2027”.",
         link: "Usuários do PowerPoint sobre deixar espaço para notas manuscritas",
       },
-      "pdfcraft-find-duplicates": {
-        task: "Conferir páginas repetidas",
-        workflow:
-          "Escolha Edit → Pages → Find duplicate pages. Confira as cópias e desmarque as que deseja manter antes de excluir.",
-        alt: "Guia de viagem com foto de uma costa rochosa.",
-      },
-      "photocraft-layer-names": {
-        task: "Renomear várias camadas",
-        workflow:
-          "Selecione as camadas e escolha Layer → Find and Replace Layer Names. Deixe a substituição vazia para remover o texto.",
-        alt: "Cartaz do litoral com cinco nomes que começam com Spring.",
-      },
-      "openpencil-copy-all-text": {
-        task: "Reunir textos para revisão",
-        workflow:
-          "Clique com o botão direito na seleção e escolha Copy/Paste as → Copy all text.",
-        alt: "Cartão de balsa com horário de saída e botão de reserva.",
-      },
       "pdfcraft-find-blanks": {
         task: "Encontre os versos em branco em uma digitalização PDF frente e verso",
         workflow:
@@ -1049,12 +1031,6 @@ const ptBR = {
         "Veja quais linhas vermelhas e verdes de um gráfico ficam indistinguíveis sem mudar nenhum preenchimento.",
       "openslide-print-handouts":
         "Coloque três slides ao lado de um espaço pautado para anotações em cada página do PDF.",
-      "pdfcraft-find-duplicates":
-        "Encontre páginas repetidas em um PDF combinado e escolha quais manter.",
-      "photocraft-layer-names":
-        "Troque palavras nos nomes selecionados sem mudar a imagem.",
-      "openpencil-copy-all-text":
-        "Copie o texto de um quadro ou de várias camadas para traduzir.",
       "pdfcraft-find-blanks":
         "Revise as páginas que parecem estar em branco em uma digitalização frente e verso e exclua apenas as que você selecionar.",
       "figcraft-original-tabs":

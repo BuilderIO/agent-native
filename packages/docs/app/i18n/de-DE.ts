@@ -543,24 +543,6 @@ const deDE = {
           "Im Exportmenü von Open Slide ist über der Präsentation „Papercut Zine Fest 2027“ der Befehl „Print handouts“ hervorgehoben.",
         link: "PowerPoint-Nutzer zum Freihalten von Platz für handschriftliche Notizen",
       },
-      "pdfcraft-find-duplicates": {
-        task: "Doppelte Seiten prüfen",
-        workflow:
-          "Wähle Edit → Pages → Find duplicate pages. Prüfe vor dem Löschen die Treffer und entferne die Markierung bei Seiten, die bleiben sollen.",
-        alt: "Reiseführer mit einem Foto der Felsküste.",
-      },
-      "photocraft-layer-names": {
-        task: "Mehrere Ebenen umbenennen",
-        workflow:
-          "Wähle die Ebenen und dann Layer → Find and Replace Layer Names. Ein leeres Ersatzfeld entfernt den Suchtext.",
-        alt: "Küstenplakat mit fünf Ebenennamen, die mit Spring beginnen.",
-      },
-      "openpencil-copy-all-text": {
-        task: "Texte zur Prüfung sammeln",
-        workflow:
-          "Klicke mit der rechten Maustaste auf die Auswahl und wähle Copy/Paste as → Copy all text.",
-        alt: "Fährkarte mit Abfahrtszeit und Buchungsschaltfläche.",
-      },
       "pdfcraft-find-blanks": {
         task: "Leere Rückseiten in einem doppelseitig gescannten PDF finden",
         workflow:
@@ -1053,12 +1035,6 @@ const deDE = {
         "Sieh, welche roten und grünen Diagrammlinien nicht mehr zu unterscheiden sind, ohne eine einzige Füllung zu ändern.",
       "openslide-print-handouts":
         "Setze auf jede PDF-Seite drei Folien neben linierten Platz für Notizen.",
-      "pdfcraft-find-duplicates":
-        "Finde Wiederholungen in einer zusammengefügten PDF und entscheide, welche Seiten bleiben.",
-      "photocraft-layer-names":
-        "Ersetze Wörter in ausgewählten Ebenennamen, ohne das Bild zu ändern.",
-      "openpencil-copy-all-text":
-        "Kopiere den Text eines Rahmens oder mehrerer Ebenen zum Übersetzen.",
       "pdfcraft-find-blanks":
         "Sieh dir Seiten an, die in einem doppelseitigen Scan vermutlich leer sind, und lösche nur die ausgewählten.",
       "figcraft-original-tabs": "Öffne jede Designdatei in einem eigenen Tab.",

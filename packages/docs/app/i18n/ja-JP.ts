@@ -534,24 +534,6 @@ const jaJP = {
         alt: "各スライドの下に8行の罫線があり、左にスライドサムネールと右にメモの余白がある配布資料ページ2枚。",
         link: "手書きメモの余白を残す方法について語る PowerPoint ユーザー",
       },
-      "pdfcraft-find-duplicates": {
-        task: "重複ページを確認する",
-        workflow:
-          "Edit → Pages → Find duplicate pages を選びます。削除前に確認し、残すページの選択を解除してください。",
-        alt: "岩の海岸の写真を載せた旅行ガイド。",
-      },
-      "photocraft-layer-names": {
-        task: "レイヤー名をまとめて変更する",
-        workflow:
-          "レイヤーを選び、Layer → Find and Replace Layer Names を開きます。置換欄を空にすると検索語が消えます。",
-        alt: "Springで始まる5つのレイヤー名と海岸のポスター。",
-      },
-      "openpencil-copy-all-text": {
-        task: "デザインの文章を校正する",
-        workflow:
-          "選択範囲を右クリックし、Copy/Paste as → Copy all text を選びます。",
-        alt: "出発時刻と予約ボタンのあるフェリーのカード。",
-      },
       "pdfcraft-find-blanks": {
         task: "両面 PDF スキャンで白紙の裏面を見つける",
         workflow:
@@ -1036,12 +1018,6 @@ const jaJP = {
         "塗りを1つも変えずに、グラフのどの赤い線と緑の線が区別できなくなるかを確認できます。",
       "openslide-print-handouts":
         "PDFの各ページに、スライドを3枚と罫線付きのメモ欄を並べます。",
-      "pdfcraft-find-duplicates":
-        "結合したPDFの重複を見つけ、残すページを選べます。",
-      "photocraft-layer-names":
-        "画像を変えずに選んだレイヤー名の一部を置き換えます。",
-      "openpencil-copy-all-text":
-        "フレームや複数のレイヤーの文章を翻訳用にコピーできます。",
       "pdfcraft-find-blanks":
         "両面スキャンで空白と思われるページを確認し、選択したページだけを削除します。",
       "figcraft-original-tabs": "デザインファイルごとにタブを開きます。",

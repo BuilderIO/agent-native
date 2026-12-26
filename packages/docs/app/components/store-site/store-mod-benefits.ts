@@ -209,36 +209,6 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open OCR Verify, review the differences and select only the replacements you want.",
   },
-  "pdfcraft-find-duplicates": {
-    intro:
-      "PdfCraft compares pages on your computer and selects later copies for review, leaving the first one alone.",
-    points: [
-      "Pages can look alike even when hidden text or fine print differs. Separate scans usually don’t match.",
-      "PdfCraft skips pages with links, comments or form fields, as well as pages it can’t display.",
-    ],
-    howTo:
-      "Choose Edit → Pages → Find duplicate pages. Check each match before deleting and deselect any repeats you want to keep.",
-  },
-  "photocraft-layer-names": {
-    intro:
-      "Change Spring to Summer in five layer names at once, keeping the rest of each name and the words on the canvas intact.",
-    points: [
-      "Only selected layers and groups change. The search is case-sensitive and replaces every exact match.",
-      "Check the match count and an example before you apply the change. One Undo restores all the names.",
-    ],
-    howTo:
-      "Select layers and choose Layer → Find and Replace Layer Names. Enter the text to find and its replacement, or leave the replacement empty to remove it.",
-  },
-  "openpencil-copy-all-text": {
-    intro:
-      "Copy a whole card, from the heading to the button label, and paste it as plain text.",
-    points: [
-      "Text is copied from top to bottom, then left to right for layers that start at the same height. Nested text appears once.",
-      "Hidden layers and fully transparent text are skipped, but clipped or covered text is included. Check the pasted text before sharing it.",
-    ],
-    howTo:
-      "Right-click a frame or several selected layers and choose Copy/Paste as → Copy all text.",
-  },
   "pdfcraft-find-blanks": {
     intro:
       "Find blank backs in a double-sided scan without deleting anything automatically.",

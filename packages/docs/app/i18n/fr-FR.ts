@@ -546,24 +546,6 @@ const frFR = {
           "Dans le menu d’exportation d’Open Slide, la commande « Print handouts » est en surbrillance au-dessus de la présentation « Papercut Zine Fest 2027 ».",
         link: "Utilisateurs de PowerPoint sur l'espace laissé aux notes manuscrites",
       },
-      "pdfcraft-find-duplicates": {
-        task: "Vérifier les pages en double",
-        workflow:
-          "Choisissez Edit → Pages → Find duplicate pages. Vérifiez chaque copie et désélectionnez celles à garder avant de supprimer les autres.",
-        alt: "Un guide de voyage ouvert sur une photo de côte rocheuse.",
-      },
-      "photocraft-layer-names": {
-        task: "Renommer plusieurs calques",
-        workflow:
-          "Sélectionnez les calques et choisissez Layer → Find and Replace Layer Names. Laissez le remplacement vide pour effacer le texte recherché.",
-        alt: "Affiche du littoral avec cinq noms commençant par Spring.",
-      },
-      "openpencil-copy-all-text": {
-        task: "Relire le texte d’une maquette",
-        workflow:
-          "Faites un clic droit sur le cadre ou la sélection puis choisissez Copy/Paste as → Copy all text.",
-        alt: "Carte de ferry avec heure de départ et bouton de réservation.",
-      },
       "pdfcraft-find-blanks": {
         task: "Trouve les dos blancs dans un scan PDF recto verso",
         workflow:
@@ -1057,12 +1039,6 @@ const frFR = {
         "Voyez quelles lignes rouges et vertes d’un graphique deviennent indiscernables, sans changer un seul remplissage.",
       "openslide-print-handouts":
         "Placez trois diapositives à côté d’un espace ligné pour les notes sur chaque page du PDF.",
-      "pdfcraft-find-duplicates":
-        "Repérez les doublons dans un PDF fusionné et choisissez les pages à garder.",
-      "photocraft-layer-names":
-        "Remplacez un mot dans les noms sélectionnés sans modifier l’image.",
-      "openpencil-copy-all-text":
-        "Copiez le texte d’un cadre ou de plusieurs calques pour le traduire.",
       "pdfcraft-find-blanks":
         "Examinez les pages qui semblent vierges dans un scan recto verso et supprimez uniquement celles que vous sélectionnez.",
       "figcraft-original-tabs":

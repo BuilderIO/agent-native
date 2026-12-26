@@ -1320,54 +1320,6 @@
       "h": "5dbcd7cc863b",
       "t": "Dans le panneau Comments, saisissez @ et choisissez un assistant connecté. Vérifiez le texte avant de le publier."
     },
-    "mod:pdfcraft-find-duplicates:intro": {
-      "h": "c1d597d06748",
-      "t": "PdfCraft compare les pages sur votre appareil et sélectionne les copies suivantes en laissant la première intacte."
-    },
-    "mod:pdfcraft-find-duplicates:points.0": {
-      "h": "e74b2d202356",
-      "t": "Le texte masqué et les petits caractères peuvent différer. Deux numérisations concordent rarement."
-    },
-    "mod:pdfcraft-find-duplicates:points.1": {
-      "h": "acbfbeda2055",
-      "t": "Les pages avec liens, commentaires, champs de formulaire ou erreurs d’affichage sont ignorées."
-    },
-    "mod:pdfcraft-find-duplicates:howTo": {
-      "h": "55555d5f9042",
-      "t": "Choisissez Edit → Pages → Find duplicate pages. Vérifiez chaque copie et désélectionnez celles à garder avant de supprimer les autres."
-    },
-    "mod:photocraft-layer-names:intro": {
-      "h": "2f9f64fdef0f",
-      "t": "Passez de Spring à Summer dans cinq noms sans changer le reste ni le texte de l’affiche."
-    },
-    "mod:photocraft-layer-names:points.0": {
-      "h": "ce30367843f1",
-      "t": "Seuls les calques et groupes sélectionnés changent. Toutes les occurrences exactes sont remplacées en respectant la casse."
-    },
-    "mod:photocraft-layer-names:points.1": {
-      "h": "5894c168f7bf",
-      "t": "Vérifiez le nombre et l’exemple. Une seule annulation rétablit tous les noms."
-    },
-    "mod:photocraft-layer-names:howTo": {
-      "h": "47f6a28082c5",
-      "t": "Sélectionnez les calques et choisissez Layer → Find and Replace Layer Names. Laissez le remplacement vide pour effacer le texte recherché."
-    },
-    "mod:openpencil-copy-all-text:intro": {
-      "h": "3eea6121da68",
-      "t": "Collez tout le texte de la carte, du titre au bouton, sans mise en forme."
-    },
-    "mod:openpencil-copy-all-text:points.0": {
-      "h": "59a98d97b856",
-      "t": "Le texte suit l’ordre de haut en bas puis de gauche à droite à hauteur égale. Chaque élément imbriqué apparaît une fois."
-    },
-    "mod:openpencil-copy-all-text:points.1": {
-      "h": "081953be61a7",
-      "t": "Le texte masqué ou transparent est ignoré, mais le texte rogné ou recouvert est inclus. Relisez avant de partager."
-    },
-    "mod:openpencil-copy-all-text:howTo": {
-      "h": "e923b183d66f",
-      "t": "Faites un clic droit sur le cadre ou la sélection puis choisissez Copy/Paste as → Copy all text."
-    },
     "mod:pdfcraft-find-blanks:intro": {
       "h": "889781e5e321",
       "t": "Repérez les versos vierges dans un scan recto verso sans supprimer automatiquement quoi que ce soit."

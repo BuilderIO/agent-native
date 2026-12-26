@@ -1320,54 +1320,6 @@
       "h": "5dbcd7cc863b",
       "t": "Escribe @ en el panel Comments y elige un asistente conectado. Revisa el texto antes de publicarlo."
     },
-    "mod:pdfcraft-find-duplicates:intro": {
-      "h": "c1d597d06748",
-      "t": "PdfCraft compara las páginas en tu equipo y selecciona las copias posteriores, dejando la primera sin marcar."
-    },
-    "mod:pdfcraft-find-duplicates:points.0": {
-      "h": "e74b2d202356",
-      "t": "El texto oculto y la letra pequeña pueden variar. Dos escaneos distintos rara vez coinciden."
-    },
-    "mod:pdfcraft-find-duplicates:points.1": {
-      "h": "acbfbeda2055",
-      "t": "Se omiten las páginas con enlaces, comentarios, campos de formulario o errores de visualización."
-    },
-    "mod:pdfcraft-find-duplicates:howTo": {
-      "h": "55555d5f9042",
-      "t": "Elige Edit → Pages → Find duplicate pages. Revisa las coincidencias y desmarca las que quieras conservar antes de borrar."
-    },
-    "mod:photocraft-layer-names:intro": {
-      "h": "2f9f64fdef0f",
-      "t": "Cambia Spring por Summer en cinco nombres sin tocar el resto ni el texto del cartel."
-    },
-    "mod:photocraft-layer-names:points.0": {
-      "h": "ce30367843f1",
-      "t": "Solo cambian las capas y los grupos seleccionados. Se sustituyen todas las coincidencias exactas distinguiendo mayúsculas y minúsculas."
-    },
-    "mod:photocraft-layer-names:points.1": {
-      "h": "5894c168f7bf",
-      "t": "Comprueba el número de coincidencias y el ejemplo. Deshacer una vez restaura todos los nombres."
-    },
-    "mod:photocraft-layer-names:howTo": {
-      "h": "47f6a28082c5",
-      "t": "Selecciona las capas y elige Layer → Find and Replace Layer Names. Deja vacío el reemplazo para eliminar el texto buscado."
-    },
-    "mod:openpencil-copy-all-text:intro": {
-      "h": "3eea6121da68",
-      "t": "Pega el contenido de la tarjeta como texto sin formato, desde el título hasta el botón."
-    },
-    "mod:openpencil-copy-all-text:points.0": {
-      "h": "59a98d97b856",
-      "t": "Se copia de arriba abajo y, a igual altura, de izquierda a derecha. El texto anidado aparece una sola vez."
-    },
-    "mod:openpencil-copy-all-text:points.1": {
-      "h": "081953be61a7",
-      "t": "Se omite el texto oculto o totalmente transparente, pero se incluye el recortado o tapado. Revísalo antes de compartirlo."
-    },
-    "mod:openpencil-copy-all-text:howTo": {
-      "h": "e923b183d66f",
-      "t": "Haz clic derecho en la selección y elige Copy/Paste as → Copy all text."
-    },
     "mod:pdfcraft-find-blanks:intro": {
       "h": "889781e5e321",
       "t": "Localiza las páginas en blanco de la cara posterior en un escaneo a doble cara sin que se elimine nada automáticamente."

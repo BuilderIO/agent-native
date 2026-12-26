@@ -1320,54 +1320,6 @@
       "h": "5dbcd7cc863b",
       "t": "「Comments」パネルで @ と入力し、接続済みのアシスタントを選びます。投稿する前にテキストを確認してください。"
     },
-    "mod:pdfcraft-find-duplicates:intro": {
-      "h": "c1d597d06748",
-      "t": "PdfCraftは端末上でページを比較し、最初のページを残して後のコピーを選択します。"
-    },
-    "mod:pdfcraft-find-duplicates:points.0": {
-      "h": "e74b2d202356",
-      "t": "非表示の文字や細かい文字が異なる場合があります。別々にスキャンした画像は通常一致しません。"
-    },
-    "mod:pdfcraft-find-duplicates:points.1": {
-      "h": "acbfbeda2055",
-      "t": "リンク、コメント、フォーム欄のあるページや表示できないページは対象外です。"
-    },
-    "mod:pdfcraft-find-duplicates:howTo": {
-      "h": "55555d5f9042",
-      "t": "Edit → Pages → Find duplicate pages を選びます。削除前に確認し、残すページの選択を解除してください。"
-    },
-    "mod:photocraft-layer-names:intro": {
-      "h": "2f9f64fdef0f",
-      "t": "5つの名前のSpringをSummerに変えても、残りの部分やポスターの文字は変わりません。"
-    },
-    "mod:photocraft-layer-names:points.0": {
-      "h": "ce30367843f1",
-      "t": "選択したレイヤーとグループだけが対象です。大文字と小文字を区別し、一致箇所をすべて置換します。"
-    },
-    "mod:photocraft-layer-names:points.1": {
-      "h": "5894c168f7bf",
-      "t": "件数と例を確認できます。1回の取り消しで全名が戻ります。"
-    },
-    "mod:photocraft-layer-names:howTo": {
-      "h": "47f6a28082c5",
-      "t": "レイヤーを選び、Layer → Find and Replace Layer Names を開きます。置換欄を空にすると検索語が消えます。"
-    },
-    "mod:openpencil-copy-all-text:intro": {
-      "h": "3eea6121da68",
-      "t": "タイトルからボタン名まで書式なしで貼り付けられます。"
-    },
-    "mod:openpencil-copy-all-text:points.0": {
-      "h": "59a98d97b856",
-      "t": "上から下へ、同じ高さなら左から右へ並びます。入れ子の文字は一度だけ入ります。"
-    },
-    "mod:openpencil-copy-all-text:points.1": {
-      "h": "081953be61a7",
-      "t": "非表示や完全に透明な文字は除きますが、切り抜かれた部分や他の要素の下にある文字も含むので共有前に確認してください。"
-    },
-    "mod:openpencil-copy-all-text:howTo": {
-      "h": "e923b183d66f",
-      "t": "選択範囲を右クリックし、Copy/Paste as → Copy all text を選びます。"
-    },
     "mod:pdfcraft-find-blanks:intro": {
       "h": "889781e5e321",
       "t": "両面スキャンの白紙ページを見つけられます。ページが自動的に削除されることはありません。"

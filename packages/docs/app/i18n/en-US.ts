@@ -542,24 +542,6 @@ const enUS = {
         alt: "Two handout pages with slide thumbnails on the left and ruled space for notes on the right.",
         link: "PowerPoint users on leaving room for handwritten notes",
       },
-      "pdfcraft-find-duplicates": {
-        task: "Review repeated pages in a merged PDF",
-        workflow:
-          "Choose Edit → Pages → Find duplicate pages. Check each match before deleting and deselect any repeats you want to keep.",
-        alt: "A travel guide in PdfCraft opens on a photograph of a rocky coast.",
-      },
-      "photocraft-layer-names": {
-        task: "Rename a group of selected layers",
-        workflow:
-          "Select layers and choose Layer → Find and Replace Layer Names. Enter the text to find and its replacement, or leave the replacement empty to remove it.",
-        alt: "A coastal poster in PhotoCraft with five layer names starting with Spring.",
-      },
-      "openpencil-copy-all-text": {
-        task: "Collect the words in a design for review",
-        workflow:
-          "Right-click a frame or several selected layers and choose Copy/Paste as → Copy all text.",
-        alt: "An OpenPencil ferry card with a departure time and a Book crossing button.",
-      },
       "pdfcraft-find-blanks": {
         task: "Find blank backs in a double-sided PDF scan",
         workflow:
@@ -1045,12 +1027,6 @@ const enUS = {
         "See which red and green chart lines become indistinguishable without changing a single fill.",
       "openslide-print-handouts":
         "Put three slides beside ruled note space on each PDF page.",
-      "pdfcraft-find-duplicates":
-        "Spot repeated pages in a merged PDF and choose which copies to keep.",
-      "photocraft-layer-names":
-        "Replace a word in selected layer names without changing the artwork.",
-      "openpencil-copy-all-text":
-        "Copy text from a frame or several layers into a document for editing or translation.",
       "pdfcraft-find-blanks":
         "Review likely blank pages in a double-sided scan and delete only the pages you select.",
       "figcraft-original-tabs": "Open each design file in its own tab.",

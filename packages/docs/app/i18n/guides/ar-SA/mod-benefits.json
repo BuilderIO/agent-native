@@ -1320,54 +1320,6 @@
       "h": "5dbcd7cc863b",
       "t": "اكتب @ في لوحة Comments واختر مساعدًا متصلًا. راجع النص قبل النشر."
     },
-    "mod:pdfcraft-find-duplicates:intro": {
-      "h": "c1d597d06748",
-      "t": "يقارن PdfCraft الصفحات على جهازك ويحدد النسخ اللاحقة ويترك الأولى دون تحديد."
-    },
-    "mod:pdfcraft-find-duplicates:points.0": {
-      "h": "e74b2d202356",
-      "t": "قد يختلف النص المخفي أو الصغير. غالبًا لا تتطابق الصفحات التي مُسحت ضوئيًا كل على حدة."
-    },
-    "mod:pdfcraft-find-duplicates:points.1": {
-      "h": "acbfbeda2055",
-      "t": "يتجاوز الصفحات التي تحتوي على روابط أو تعليقات أو حقول نماذج أو يتعذر عرضها."
-    },
-    "mod:pdfcraft-find-duplicates:howTo": {
-      "h": "55555d5f9042",
-      "t": "اختر Edit → Pages → Find duplicate pages. راجع النتائج وألغِ تحديد ما تريد الاحتفاظ به قبل الحذف."
-    },
-    "mod:photocraft-layer-names:intro": {
-      "h": "2f9f64fdef0f",
-      "t": "غيّر Spring إلى Summer في خمسة أسماء مع إبقاء بقية الأسماء ونص الملصق كما هما."
-    },
-    "mod:photocraft-layer-names:points.0": {
-      "h": "ce30367843f1",
-      "t": "تتغير الطبقات والمجموعات المحددة فقط. يراعي البحث حالة الأحرف ويستبدل كل تطابق تام."
-    },
-    "mod:photocraft-layer-names:points.1": {
-      "h": "5894c168f7bf",
-      "t": "راجع العدد والمثال. يعيد تراجع واحد كل الأسماء."
-    },
-    "mod:photocraft-layer-names:howTo": {
-      "h": "47f6a28082c5",
-      "t": "حدد الطبقات واختر Layer → Find and Replace Layer Names. اترك حقل الاستبدال فارغًا لحذف النص المطلوب."
-    },
-    "mod:openpencil-copy-all-text:intro": {
-      "h": "3eea6121da68",
-      "t": "الصق نص البطاقة من العنوان إلى الزر دون تنسيق."
-    },
-    "mod:openpencil-copy-all-text:points.0": {
-      "h": "59a98d97b856",
-      "t": "يُنسخ النص من الأعلى إلى الأسفل ومن اليسار إلى اليمين عند تساوي الارتفاع. يظهر النص المتداخل مرة واحدة."
-    },
-    "mod:openpencil-copy-all-text:points.1": {
-      "h": "081953be61a7",
-      "t": "يُستبعد النص المخفي أو الشفاف تمامًا لكن النص المقصوص أو المغطى يُنسخ أيضًا. راجعه قبل المشاركة."
-    },
-    "mod:openpencil-copy-all-text:howTo": {
-      "h": "e923b183d66f",
-      "t": "انقر بزر الفأرة الأيمن على التحديد واختر Copy/Paste as → Copy all text."
-    },
     "mod:pdfcraft-find-blanks:intro": {
       "h": "889781e5e321",
       "t": "اعثر على الصفحات البيضاء في مسح ضوئي مزدوج الوجه من دون حذف أي شيء تلقائيًا."

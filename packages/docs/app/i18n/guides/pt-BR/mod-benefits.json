@@ -1320,54 +1320,6 @@
       "h": "5dbcd7cc863b",
       "t": "Digite @ no painel Comments e escolha um assistente conectado. Confira o texto antes de publicar."
     },
-    "mod:pdfcraft-find-duplicates:intro": {
-      "h": "c1d597d06748",
-      "t": "O PdfCraft compara as páginas localmente e seleciona as cópias seguintes, sem marcar a primeira."
-    },
-    "mod:pdfcraft-find-duplicates:points.0": {
-      "h": "e74b2d202356",
-      "t": "O texto oculto e as letras miúdas podem variar. Digitalizações separadas raramente coincidem."
-    },
-    "mod:pdfcraft-find-duplicates:points.1": {
-      "h": "acbfbeda2055",
-      "t": "Páginas com links, comentários, campos de formulário ou falhas de exibição são ignoradas."
-    },
-    "mod:pdfcraft-find-duplicates:howTo": {
-      "h": "55555d5f9042",
-      "t": "Escolha Edit → Pages → Find duplicate pages. Confira as cópias e desmarque as que deseja manter antes de excluir."
-    },
-    "mod:photocraft-layer-names:intro": {
-      "h": "2f9f64fdef0f",
-      "t": "Troque Spring por Summer em cinco nomes sem mudar o restante nem o texto do cartaz."
-    },
-    "mod:photocraft-layer-names:points.0": {
-      "h": "ce30367843f1",
-      "t": "Só as camadas e os grupos selecionados mudam. Todas as ocorrências exatas são substituídas, diferenciando maiúsculas de minúsculas."
-    },
-    "mod:photocraft-layer-names:points.1": {
-      "h": "5894c168f7bf",
-      "t": "Confira a contagem e o exemplo. Desfazer uma vez restaura todos os nomes."
-    },
-    "mod:photocraft-layer-names:howTo": {
-      "h": "47f6a28082c5",
-      "t": "Selecione as camadas e escolha Layer → Find and Replace Layer Names. Deixe a substituição vazia para remover o texto."
-    },
-    "mod:openpencil-copy-all-text:intro": {
-      "h": "3eea6121da68",
-      "t": "Cole o conteúdo do cartão como texto simples, do título ao botão."
-    },
-    "mod:openpencil-copy-all-text:points.0": {
-      "h": "59a98d97b856",
-      "t": "A ordem é de cima para baixo e, na mesma altura, da esquerda para a direita. O texto aninhado aparece só uma vez."
-    },
-    "mod:openpencil-copy-all-text:points.1": {
-      "h": "081953be61a7",
-      "t": "O texto oculto ou totalmente transparente é ignorado, mas o recortado ou encoberto é incluído. Confira antes de compartilhar."
-    },
-    "mod:openpencil-copy-all-text:howTo": {
-      "h": "e923b183d66f",
-      "t": "Clique com o botão direito na seleção e escolha Copy/Paste as → Copy all text."
-    },
     "mod:pdfcraft-find-blanks:intro": {
       "h": "889781e5e321",
       "t": "Encontre páginas em branco no verso de uma digitalização frente e verso sem excluí-las automaticamente."

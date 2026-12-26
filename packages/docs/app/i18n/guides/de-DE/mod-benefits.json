@@ -1320,54 +1320,6 @@
       "h": "5dbcd7cc863b",
       "t": "Geben Sie im Bereich Comments @ ein und wählen Sie einen verbundenen Assistenten. Prüfen Sie den Text, bevor Sie ihn veröffentlichen."
     },
-    "mod:pdfcraft-find-duplicates:intro": {
-      "h": "c1d597d06748",
-      "t": "PdfCraft vergleicht die Seiten lokal und markiert nur spätere Kopien."
-    },
-    "mod:pdfcraft-find-duplicates:points.0": {
-      "h": "e74b2d202356",
-      "t": "Verborgener Text und Kleingedrucktes können abweichen. Getrennte Scans stimmen selten überein."
-    },
-    "mod:pdfcraft-find-duplicates:points.1": {
-      "h": "acbfbeda2055",
-      "t": "Seiten mit Links, Kommentaren, Formularfeldern oder Darstellungsfehlern werden übersprungen."
-    },
-    "mod:pdfcraft-find-duplicates:howTo": {
-      "h": "55555d5f9042",
-      "t": "Wähle Edit → Pages → Find duplicate pages. Prüfe vor dem Löschen die Treffer und entferne die Markierung bei Seiten, die bleiben sollen."
-    },
-    "mod:photocraft-layer-names:intro": {
-      "h": "2f9f64fdef0f",
-      "t": "Ändere Spring in fünf Namen zu Summer, ohne den Rest der Namen oder den Plakattext zu ändern."
-    },
-    "mod:photocraft-layer-names:points.0": {
-      "h": "ce30367843f1",
-      "t": "Nur ausgewählte Ebenen und Gruppen werden umbenannt. Alle Treffer werden unter Beachtung der Großschreibung ersetzt."
-    },
-    "mod:photocraft-layer-names:points.1": {
-      "h": "5894c168f7bf",
-      "t": "Prüfe Anzahl und Beispiel. Einmal Rückgängig stellt alle Namen wieder her."
-    },
-    "mod:photocraft-layer-names:howTo": {
-      "h": "47f6a28082c5",
-      "t": "Wähle die Ebenen und dann Layer → Find and Replace Layer Names. Ein leeres Ersatzfeld entfernt den Suchtext."
-    },
-    "mod:openpencil-copy-all-text:intro": {
-      "h": "3eea6121da68",
-      "t": "Füge den Kartentext von der Überschrift bis zur Schaltfläche als reinen Text ein."
-    },
-    "mod:openpencil-copy-all-text:points.0": {
-      "h": "59a98d97b856",
-      "t": "Die Reihenfolge ist von oben nach unten und bei gleicher Höhe von links nach rechts. Verschachtelter Text erscheint nur einmal."
-    },
-    "mod:openpencil-copy-all-text:points.1": {
-      "h": "081953be61a7",
-      "t": "Ausgeblendeter und völlig transparenter Text entfällt, abgeschnittener oder verdeckter Text bleibt erhalten. Prüfe ihn vor dem Teilen."
-    },
-    "mod:openpencil-copy-all-text:howTo": {
-      "h": "e923b183d66f",
-      "t": "Klicke mit der rechten Maustaste auf die Auswahl und wähle Copy/Paste as → Copy all text."
-    },
     "mod:pdfcraft-find-blanks:intro": {
       "h": "889781e5e321",
       "t": "Finden Sie leere Rückseiten in einem doppelseitigen Scan, ohne Seiten automatisch zu löschen."

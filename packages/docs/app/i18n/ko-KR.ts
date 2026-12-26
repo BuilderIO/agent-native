@@ -532,24 +532,6 @@ const koKR = {
         alt: "왼쪽에 슬라이드 썸네일과 오른쪽에 필기 공간이 있는 배포 자료 페이지 두 장.",
         link: "필기 공간을 남기는 방법에 대해 이야기하는 PowerPoint 사용자",
       },
-      "pdfcraft-find-duplicates": {
-        task: "중복 페이지 확인",
-        workflow:
-          "Edit → Pages → Find duplicate pages를 선택하세요. 삭제하기 전에 결과를 검토하고 남길 페이지의 선택을 해제하세요.",
-        alt: "바위 해안 사진이 있는 여행 안내서.",
-      },
-      "photocraft-layer-names": {
-        task: "여러 레이어 이름 바꾸기",
-        workflow:
-          "레이어를 선택하고 Layer → Find and Replace Layer Names를 여세요. 바꿀 내용을 비우면 검색어가 삭제됩니다.",
-        alt: "Spring으로 시작하는 이름 다섯 개와 해안 포스터.",
-      },
-      "openpencil-copy-all-text": {
-        task: "검토할 문구 모으기",
-        workflow:
-          "선택 영역을 우클릭하고 Copy/Paste as → Copy all text를 선택하세요.",
-        alt: "출발 시각과 예약 버튼이 있는 여객선 카드.",
-      },
       "pdfcraft-find-blanks": {
         task: "양면 PDF 스캔에서 빈 뒷면 찾기",
         workflow:
@@ -1034,12 +1016,6 @@ const koKR = {
         "채우기를 하나도 바꾸지 않고 차트의 어떤 빨간색 선과 녹색 선이 구분되지 않는지 확인하세요.",
       "openslide-print-handouts":
         "PDF 페이지마다 슬라이드 세 장을 줄이 그어진 메모 공간과 나란히 배치하세요.",
-      "pdfcraft-find-duplicates":
-        "합친 PDF에서 반복되는 페이지를 찾아 남길 페이지를 고르세요.",
-      "photocraft-layer-names":
-        "그림은 그대로 두고 선택한 레이어 이름의 일부를 바꿉니다.",
-      "openpencil-copy-all-text":
-        "프레임이나 여러 레이어의 문구를 번역용으로 복사하세요.",
       "pdfcraft-find-blanks":
         "양면 스캔에서 빈 페이지로 보이는 페이지를 확인하고 선택한 페이지만 삭제하세요.",
       "figcraft-original-tabs": "디자인 파일을 각각 별도의 탭에서 여세요.",
