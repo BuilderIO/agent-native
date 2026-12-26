@@ -170,7 +170,8 @@ export function liveCopyHeld(
 
 /**
  * Whether a part of the change from `was` to `typed` that `page` lacks was in
- * the live copy's text when a saved body took its place.
+ * the live copy's text when a saved body took its place. That text is a
+ * recovery entry, whatever wrote it first: the same text isn't kept twice.
  */
 export async function wentToHistory(args: {
   db: ContentDb;
@@ -190,7 +191,7 @@ export async function wentToHistory(args: {
       and(
         eq(versions.ownerEmail, args.ownerEmail),
         eq(versions.documentId, args.documentId),
-        eq(versions.operation, "collab-before-adopt"),
+        eq(versions.checkpointKind, "recovery"),
       ),
     )
     .orderBy(desc(versions.createdAt))

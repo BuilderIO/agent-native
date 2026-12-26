@@ -5716,6 +5716,51 @@ describe("saves authored in a collaborative editor", () => {
     );
   });
 
+  it("finds typing a saved body displaced under any operation, and none that was saved", async () => {
+    const page = await openPage("Plan\nBudget");
+    const typed = "Plan today\nBudget";
+    const [row] = await getDb().select().from(schema.documentVersions).limit(1);
+    const keep = (checkpointKind: "recovery" | "after", content = typed) =>
+      getDb()
+        .insert(schema.documentVersions)
+        .values({
+          id: nextId("kept"),
+          ownerEmail: OWNER,
+          documentId: page.id,
+          title: row?.title ?? "Plan",
+          content,
+          operation: "update-document-preservation",
+          checkpointKind,
+          createdAt: new Date().toISOString(),
+        });
+    const { wentToHistory } = await import("../server/lib/live-page.js");
+    const went = () =>
+      wentToHistory({
+        db: getDb(),
+        ownerEmail: OWNER,
+        documentId: page.id,
+        was: "Plan\nBudget",
+        typed,
+        page: "Plan\nBudget approved",
+      });
+    await keep("after");
+    await keep("recovery", "Plan tomorrow\nBudget");
+    expect(await went()).toBe(false);
+    await keep("recovery");
+    expect(await went()).toBe(true);
+
+    // Typing it again and taking it out on purpose are plain saves.
+    let session = 0;
+    for (const body of [typed, "Plan\nBudget", typed]) {
+      session += 1;
+      const save = await page.capture(body, `again-${session}`);
+      await page.type(body);
+      const saved = await save(await page.proof());
+      expect(saved.content).toBe(body);
+      expect(saved).not.toHaveProperty("preserved");
+    }
+  });
+
   it("sends no older draft to History once a later save holds its words", async () => {
     const page = await openPage("Alpha");
     const late = await page.capture("Alpha A1 A2", "a", 20);
