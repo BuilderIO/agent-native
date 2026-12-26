@@ -1487,7 +1487,7 @@ export const gradeReasons: Partial<
     "Substance 3D Painter": {
       Performance: {
         sentence:
-          "We haven’t timed Substance 3D Painter, because we don’t have a second signed-in copy for a fair test.",
+          "We haven’t timed Substance 3D Painter. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
         status: "Not tested",
       },
     },
@@ -3028,7 +3028,7 @@ export const gradeReasons: Partial<
     "Substance 3D Painter": {
       Performance: {
         sentence:
-          "We haven’t timed Substance 3D Painter, because we don’t have a second signed-in copy for a fair test.",
+          "We haven’t timed Substance 3D Painter. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
         status: "Not tested",
       },
     },
