@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "c7f0df7fbc61",
-      "t": "Manus dice que puede seguir trabajando en una tarea de investigación en la nube mientras tu portátil está cerrado. **Hermes Agent** y **OpenClaw** se ejecutan en el ordenador que elijas, así que tú decides qué máquina permanece encendida."
+      "h": "82fd755ea604",
+      "t": "Manus dice que puede seguir trabajando en una tarea de investigación en la nube mientras tienes el portátil cerrado. Hermes Agent y OpenClaw se ejecutan en el ordenador que elijas, así que **tú decides qué equipo se queda encendido**."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
@@ -189,8 +189,8 @@
       "t": "Chat de OpenClaw con una tabla que compara el coste de Victoria y Vancouver y una alerta posterior de que las tarifas han bajado"
     },
     "alt:manus:app:openclaw.rev.intro": {
-      "h": "40a72f25bd17",
-      "t": "**OpenClaw puede encargarse de pequeñas tareas recurrentes por poco dinero si te gusta trastear, aunque la edición Agent-Native no incluye las apps de chat ni las programaciones que se describen a continuación.**"
+      "h": "c7896c14db36",
+      "t": "OpenClaw puede encargarse de pequeñas tareas recurrentes por poco dinero si te gusta trastear, aunque **la versión que instala Get no incluye sus apps de chat ni las tareas programadas**."
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -213,8 +213,8 @@
       "t": "**Revisa los permisos antes de empezar.** La guía de OpenClaw dice que incluso la opción “Ask me” le permite cambiar archivos de su carpeta de trabajo."
     },
     "alt:manus:app:openclaw.rev.bad[2]": {
-      "h": "5b729f52d06d",
-      "t": "**Las tareas grandes pueden salir mal.** Una persona que dejó de usarlo dice que tuvo dificultades con el trabajo real y necesitó demasiados ajustes. Otra cuenta que se confundía con sus propias tareas programadas."
+      "h": "95b76e63fe87",
+      "t": "**Las tareas grandes pueden salir mal.** Una persona que dejó de usarlo dice que le costaba realizar trabajo real y requería demasiados ajustes; otra cuenta que se liaba con sus propias tareas programadas."
     },
     "alt:manus:app:openclaw.rev.q[0].text": {
       "h": "925ec93ae9ad",
@@ -245,8 +245,8 @@
       "t": "¿Puedes controlar cuánto cuesta OpenClaw?"
     },
     "alt:manus:app:openclaw.rev.qa[0].a": {
-      "h": "e92385ac4e55",
-      "t": "**Más o menos.** Puede mostrar un coste estimado debajo de cada respuesta cuando conoce el precio del modelo. Es una orientación, no tu factura. Si inicias sesión con un plan que ya pagas, normalmente solo verás cuánto texto se ha usado, contado en tokens."
+      "h": "5b1ecd4e51b3",
+      "t": "**De forma aproximada.** Puede mostrar un coste estimado debajo de cada respuesta cuando conoce el precio del modelo, como orientación y no como factura; con un plan que ya pagas, normalmente solo verás los tokens utilizados."
     },
     "alt:manus:app:openclaw.rev.qa[0].sources[0]": {
       "h": "b618dc1965b0",
@@ -293,8 +293,8 @@
       "t": "Hermes Agent sobre la importación de otros agentes"
     },
     "alt:manus:compat.table.takeaway": {
-      "h": "c5abef2727db",
-      "t": "Guarda tus propias copias y ejecuta los asistentes en tu ordenador en una máquina que permanezca encendida."
+      "h": "bad8a2736b48",
+      "t": "Guarda copias propias y **usa los asistentes que ejecutas tú en un equipo que se quede encendido**."
     },
     "alt:manus:compat.table.caption": {
       "h": "9088ed47d731",
@@ -421,12 +421,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "f2cb758a98ca",
-      "t": "Pequeñas tareas cotidianas y una memoria propia. Una persona lo usa para listas de tareas y vocabulario chino, y «ahora cuesta unos 25¢ a la semana». Otra lo mantiene en un MacBook antiguo para recibir resúmenes semanales y le gusta poder «enviar un mensaje desde el móvil y que haga algo probablemente productivo»."
+      "h": "04817b7a3843",
+      "t": "Pequeñas tareas diarias y una memoria propia. Una persona lo usa para listas de tareas y vocabulario chino, y «ahora cuesta unos 25¢ a la semana».\n\nOtra persona lo tiene en un MacBook antiguo para recibir resúmenes semanales y le gusta que «envías un mensaje desde el móvil y hace algo probablemente productivo»."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "3b2ffa1c93ef",
-      "t": "Fiabilidad y moderación. Una persona que lo dejó, junto con Hermes, un agente similar, dice: «parece venirse abajo cuando le pides un trabajo de verdad». Sobre su primer día con un modelo caro, otra persona dice: «me cuesta unos ~$500»."
+      "h": "763de9dd0200",
+      "t": "Fiabilidad y moderación. Una persona que dejó de usarlo, y también Hermes, un agente similar, dice: «parece venirse abajo cuando le encargas trabajo de verdad».\n\nSobre su primer día con un modelo caro, otra persona dice: «me cuesta ~$500»."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

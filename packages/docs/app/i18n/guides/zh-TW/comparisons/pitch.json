@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "44a18eddf251",
-      "t": "**如果你會追蹤誰讀了哪張投影片，Pitch 值得付費。**DeckCraft 無法告訴你，我們也無法在 **Open Slide** 中確認，但兩者都免費：**DeckCraft** 讓你留在 PowerPoint 檔案中，Open Slide 讓你把簡報發布在自己的網站上。"
+      "h": "ac8e5f012e9e",
+      "t": "要編輯 PowerPoint 檔案，請選 DeckCraft；要在自己的網站上發布新簡報，請選 **Open Slide**。如果有多人需要同時編輯，或您需要知道客戶看過哪些投影片，請繼續使用 Pitch。"
     },
     "alt:pitch:overview": {
-      "h": "232d44e3f0ee",
-      "t": "**DeckCraft** 適合有 PowerPoint 簡報要繼續處理的人。**Open Slide** 適合已用 AI 程式碼代理程式工作、並想要簡報以檔案形式由自己保留的人。"
+      "h": "2715cdfa8eb9",
+      "t": "**DeckCraft 適合需要繼續編輯現有 PowerPoint 簡報的人。** Open Slide 適合已經使用 AI 程式碼代理，並想以檔案形式保留簡報的人。"
     },
     "alt:pitch:orig.intro": {
-      "h": "bcc60709f7f5",
-      "t": "Pitch 是線上簡報應用程式，給把簡報傳給投資人、客戶和夥伴的團隊使用。"
+      "h": "06bc005f1ca2",
+      "t": "Pitch 是線上簡報應用程式，**適合要寄送簡報給投資人、客戶和合作夥伴的團隊**。"
     },
     "alt:pitch:orig.slides[0].alt": {
       "h": "90200b6bdbc8",
@@ -69,8 +69,8 @@
       "t": "離開時，我能把簡報帶出 Pitch 嗎？"
     },
     "alt:pitch:orig.rev.qa[0].a": {
-      "h": "5ca2eb1d6d01",
-      "t": "**可以，一份一份來。**PDF 在每個方案都可用，免費方案有小浮水印。PowerPoint 需要付費方案，所以請確認你的方案包含它。動畫會遺失，你上傳的影片會變成靜止圖片。"
+      "h": "762a0bfd3c2b",
+      "t": "**可以，一次一種格式。** 所有方案都能匯出 PDF，免費方案會加上小型浮水印。\n\n匯出 PowerPoint 需要付費方案。動畫會消失，上傳的影片會變成靜態圖片。"
     },
     "alt:pitch:orig.rev.qa[0].sources[0]": {
       "h": "e5e40c55ae95",
@@ -105,8 +105,8 @@
       "t": "Pitch 談匯入"
     },
     "alt:pitch:app:deckcraft.intro": {
-      "h": "199585dd64b1",
-      "t": "這裡的圖片顯示 Mac 版 DeckCraft。Get 安裝的是無法使用你電腦已安裝字型的網頁版。若你必須配合公司範本，這一點很重要。"
+      "h": "2f4008edc8e8",
+      "t": "DeckCraft 是一款免費編輯器，可用來編輯現有的 PowerPoint 簡報。Get 安裝的版本**無法使用您電腦上的字型**，因此請仔細檢查公司範本。"
     },
     "alt:pitch:app:deckcraft.slides[0].alt": {
       "h": "c0a95797c71f",
@@ -193,8 +193,8 @@
       "t": "Claude 或 ChatGPT 能在 DeckCraft 中建立簡報嗎？"
     },
     "alt:pitch:app:deckcraft.rev.qa[2].a": {
-      "h": "bce8ff025339",
-      "t": "**外部代理程式可以，若你連接一個。**DeckCraft 的製作者說，AI 代理程式能透過 MCP 使用每個按鈕，MCP 是把 AI 連到其他應用程式的常見方法。沒有內建助理。"
+      "h": "65cade9da015",
+      "t": "**您可以連接外部程式碼代理。** DeckCraft 沒有內建助理，但開發者表示，代理可透過 MCP 連線操作所有按鈕。"
     },
     "alt:pitch:app:deckcraft.rev.qa[2].sources[0]": {
       "h": "68ffa80d5725",
@@ -213,8 +213,8 @@
       "t": "DeckCraft 談演講者檢視"
     },
     "alt:pitch:app:openslide.intro": {
-      "h": "b3a999706eb5",
-      "t": "Open Slide 是免費的瀏覽器投影片編輯器，它的終端機版讓 AI 代理程式把投影片寫成程式碼。"
+      "h": "82db73c6f049",
+      "t": "Open Slide 免費，適合製作新簡報。您可以在 Agent-Native 中手動編輯，或**使用終端機版產生 AI 草稿**。"
     },
     "alt:pitch:app:openslide.slides[0].alt": {
       "h": "09c90eec24aa",
@@ -241,8 +241,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:pitch:app:openslide.rev.intro": {
-      "h": "05cd76b95aab",
-      "t": "Open Slide 適合已用 Claude Code 或 Codex 工作的人，它的 AI 那一面需要終端機版，不是 Get 安裝的那一版。"
+      "h": "81f355500693",
+      "t": "**Open Slide 適合製作新簡報和自訂設計。** 您可以在 Agent-Native 中手動編輯，或使用終端機版搭配 Claude Code 或 Codex 起草投影片。"
     },
     "alt:pitch:app:openslide.rev.good[0]": {
       "h": "920a85a8398f",
@@ -337,8 +337,8 @@
       "t": "你的 Pitch 簡報能開啟嗎？"
     },
     "alt:pitch:compat.body": {
-      "h": "364c155d5f8b",
-      "t": "**只有 DeckCraft 給舊 Pitch 簡報一個去處，而且只能透過付費 Pitch 方案的 PowerPoint 匯出。**要預期重做動畫，並取代以靜止圖片帶過去的上傳影片。"
+      "h": "0b712c523289",
+      "t": "**請保留 Pitch 中的原始檔。** 付費 Pitch 方案可以匯出 PowerPoint 檔案供 DeckCraft 使用，但我們尚未測試這項轉換。\n\n動畫需要重新製作，上傳的影片也要替換，因為它們會變成靜態圖片。Open Slide 無法匯入匯出的簡報。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -389,80 +389,24 @@
       "t": "我們在 Open Slide 中沒有找到 PowerPoint 匯入器，所以請預期那些簡報要重新開始。"
     },
     "alt:pitch:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "t": "銀河圖片：NASA 和 STScI"
+    },
+    "alt:pitch:cred[1].text": {
       "h": "d2cff8144ba1",
-      "t": "Open Slide 圖片：我們的 Agent-Native 版。"
+      "t": "Open Slide 圖片：我們的 Agent-Native 版本。"
     },
-    "orig:pitch:plans": {
-      "h": "63b1b6346615",
-      "t": "Pitch **可免費供最多五人使用**，簡報無限份。Plus 每月 $13 供一人。Team 每人每月 $19，Business $25。都是按年付。詳細檢視追蹤從 Team 起。價格因國家而異，2026 年 12 月查核。"
-    },
-    "orig:pitch:guideLink": {
-      "h": "826448302e6b",
-      "t": "比較 Pitch 的替代品"
-    },
-    "orig:pitch:win.alt": {
-      "h": "5c09954e6c08",
-      "t": "Mac 版 Pitch 中開啟的 NASA 銀河投影片，左側縮圖"
-    },
-    "orig:pitch:slides[0].alt": {
-      "h": "90200b6bdbc8",
-      "t": "Mac 版 Pitch 中的 NASA 銀河投影片，左側縮圖，投影片周圍有幾個工具。"
-    },
-    "orig:pitch:slides[1].alt": {
-      "h": "50f1735f64b7",
-      "t": "Pitch 中選定的銀河投影片標題，上方有小型文字工具列。"
-    },
-    "orig:pitch:ch[0].fit": {
-      "h": "0ffcd621d33d",
-      "t": "適合與任何人免費即時編輯"
-    },
-    "orig:pitch:ch[1].fit": {
-      "h": "fed1d41c6886",
-      "t": "適合喜歡用 Markdown 寫投影片的開發者"
-    },
-    "orig:pitch:ch[2].fit": {
-      "h": "42f8dbcb7451",
-      "t": "適合在 Mac、iPhone 或 iPad 上講打磨好的演講"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
-      "h": "2ec32c365507",
-      "t": "標題在每張投影片上還放得下嗎？"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
-      "h": "85b332462c08",
-      "t": "掃描縮圖找緊湊的標題，然後全尺寸開啟那些投影片。**Mac 版 DeckCraft 使用已安裝字型。**它的文件警告網頁版可能以方塊代替阿拉伯文或希伯來文字元。一位 Mac 使用者也回報阿拉伯文字型有問題。"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
-      "h": "225bb2a7c88c",
-      "t": "DeckCraft 中 NASA 簡報的縮圖網格"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
-      "h": "ca7ded8ee3ac",
-      "t": "NASA and STScI"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
-      "h": "c7fec40cffde",
-      "t": "未被辨識的字型"
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
-      "h": "f2c8e4b7f48d",
-      "t": "DeckCraft 的網頁字型與語言支援"
+    "cmp:pitch:gridIntro": {
+      "h": "8e929c999fb0",
+      "t": "**Pitch 允許多人同時編輯簡報。** DeckCraft 可以開啟現有 PowerPoint 檔案，而 Open Slide 可讓您在自己的網站上發布新簡報。"
     },
     "cmp:pitch:takeaway": {
-      "h": "1e0defb51f5c",
-      "t": "**留在 Pitch，**如果你把簡報當銷售工具。知道客戶重讀了定價投影片，值得訂閱，兩款免費選項都取代不了。再者，如果多個人同時編輯，就留下。\n\n**選擇 DeckCraft，**如果你有 PowerPoint 簡報要繼續處理，想要熟悉的 PowerPoint 控制，或需要不付費傳 PowerPoint 檔案。\n\n**選擇 Open Slide，**如果你多半獨自做簡報，已用 Claude Code 或 Codex，並想要簡報以檔案由自己保留，發布為自己網站上的頁面。\n\n**如果你主要想停止付費，**先試 Pitch 的免費方案。"
+      "h": "037c91c081d8",
+      "t": "**若需要即時協作編輯或追蹤客戶後續互動，請繼續使用 Pitch。** DeckCraft 不會追蹤瀏覽情況，我們也無法確認 Open Slide 是否有這項功能。\n\n如果您需要免費編輯並寄送 PowerPoint 檔案，請選 DeckCraft。若要用程式碼代理起草新簡報，並發布在自己的網站上，Open Slide 很適合。\n\n如果您最在意費用，可以先試試 Pitch 的免費方案。"
     },
     "cmp:pitch:method": {
-      "h": "9b47df4c40cc",
-      "t": "我們找不到把 PowerPoint 檔案匯入 Open Slide 的方法，所以給它的相容性是零。\n\n排除一份年度回顧並發現 7 月或 9 月沒有發布後，Pitch 的開發評級從 A 降到 B。\n\n我們把一份公開 NASA PowerPoint 簡報匯入 Mac 版 Pitch 2.158.0，看了封面和一張照片投影片。我們沒有測試 Pitch 自己的檔案。Pitch 能匯出 PowerPoint 檔案。Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入器。Open Slide 的其他功能來自它的文件和 2.6.0 原始碼。Pitch 的功能、限制和價格來自其說明中心和定價頁。這些應用程式中，AI 代理程式寫的投影片我們都沒有評判。DeckCraft 的功能來自其文件和 0.20.0 版程式碼，外加一個會加入即時編輯的未完成變更。為我們的 PowerPoint 指南，我們用 19 個已發布 PowerPoint 檔案測試它的網頁版：12 個通過。那是計數，不是評級。我們尚未試過從 Pitch 匯出的簡報。\n\n我們引用 Hacker News、GitHub 和 Figma Forum 的留言。錯誤報告和支援請求不計入評級。\n\n我們把 DeckCraft 和 Open Slide 彼此比較，沒有跟 Pitch 比。第 1 到 31 張投影片是 NASA 關於 Roman 望遠鏡的公開簡報。我們換圖重複了兩次，所以簡報有 93 張投影片。沒有任何新增圖片檔案重複兩次。在 12 張新增投影片上，左側選單顯示鏡像文字。那來自我們如何改圖片。兩款應用程式都一樣，不是任一款的錯。新圖片在每一輪、兩款應用程式中都是不同檔案。三款應用程式都在同一個瀏覽器個人資料中執行。我們已用它做過先前 Pitch 和 Open Slide 的測試，但還沒用 DeckCraft。計時前，每款應用程式都完整排練並練習執行過一次。先前只用 31 張投影片的測試沒有評級，所以我們用了更大的簡報。"
+      "h": "45f27e0a6ae7",
+      "t": "DeckCraft 的圖片展示的是 Mac 應用程式。Get 安裝的是網頁編輯器。\n\n我們找不到將 PowerPoint 檔案匯入 Open Slide 的方法，因此相容性評為零分。\n\nPitch 的開發評分從 A 降到 B，因為我們排除了年度回顧，且未找到 7 月或 9 月的版本更新。\n\n我們將 NASA 公開的 PowerPoint 簡報匯入 Pitch for Mac 2.158.0，檢查了封面和一張照片投影片。我們沒有測試由 Pitch 匯出的檔案。Pitch 可以匯出 PowerPoint 檔案。我們在 Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入功能。Open Slide 的其他功能資訊來自其說明文件和 2.6.0 原始碼。Pitch 的功能、限制和價格資訊來自其說明中心和價格頁面。我們沒有評估 AI 代理在任何一款應用程式中產生的投影片。DeckCraft 的功能資訊來自其說明文件、0.20.0 版程式碼，以及一項尚未完成、準備加入即時編輯功能的變更。我們用 19 個已發布的 PowerPoint 檔案測試其網頁版，作為 PowerPoint 指南的一部分：12 個通過。我們沒有試過從 Pitch 匯出的簡報。\n\n我們引用了 Hacker News、GitHub 和 Figma Forum 上的留言。錯誤回報和支援請求不納入評分。\n\n速度測試使用 NASA 關於 Roman 太空望遠鏡的公開簡報第 1 至 31 張投影片。我們將這些投影片再重複兩次並更換圖片，因此簡報共有 93 張投影片。新增圖片檔案沒有重複。在 12 張新增投影片中，左側選單顯示的文字是鏡像反轉的。這是我們更換圖片的方式造成的，三款應用程式都一樣，並非任何一款的問題。每一輪使用的新增圖片都是不同檔案。計時前，每款應用程式都先在不計時的情況下完成三項工作，再進行一次練習測試。先前只用 31 張投影片的測試沒有產生評分，因此我們改用較大的簡報。"
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",
@@ -489,8 +433,8 @@
       "t": "Pitch 只匯入寬銀幕 PPTX 檔案，部件可能遺失。我們的 NASA 封面保留了標誌和標題，卻失去了大型望遠鏡圖片。黑色背景變成奶油色。Open Slide 的 2.6.0 原始碼中找不到 PowerPoint 匯入器。DeckCraft 能開啟和儲存 PPTX 檔案。"
     },
     "cmp:pitch:row:tables-and-charts.note": {
-      "h": "e20fd1ecd86c",
-      "t": "Pitch 加上可編輯表格和可編輯圖表，數字由你輸入。DeckCraft 可插入表格和圖表，但編輯圖表資料有限。Open Slide 中可編輯表格或圖表尚未確認。"
+      "h": "5e8b4b09b3b2",
+      "t": "Pitch 可新增可編輯的表格和圖表，圖表數值由您輸入。DeckCraft 可以插入表格和圖表，但編輯圖表資料的功能有限。Open Slide 沒有新增表格或圖表的按鈕，但您或程式碼代理可以在投影片程式碼中撰寫它們。"
     },
     "cmp:pitch:row:pdf-export.note": {
       "h": "ff01cf7efc45",
@@ -625,20 +569,32 @@
       "t": "GitHub, 2026 (not included in the count)"
     },
     "cmp:pitch:trial.summary": {
-      "h": "0b33c244c912",
-      "t": "Open Slide 把 93 張投影片簡報匯出為 PDF 約八秒。DeckCraft 花了 42 秒。換圖片在 Open Slide 中也較快，但兩者在約一秒內開啟簡報。Pitch 的換圖時間我們無法可靠計時。"
+      "h": "cbbf1a0e7df5",
+      "t": "將 93 張投影片的簡報匯出成 PDF，Open Slide 約需 8 秒，DeckCraft 需 42 秒，Pitch 需 57 秒。替換 8 張圖片，Open Slide 約需 1 秒，DeckCraft 需 3 秒，Pitch 需 28 秒。在 Pitch 中，新圖片幾乎立刻顯示，但投影片平均約需 3.5 秒才停止變動。三款應用程式開啟簡報都不到 1.5 秒。"
     },
     "cmp:pitch:trial.method": {
-      "h": "5e2ba701ad34",
-      "t": "2026 年 12 月 24 日 · 我們在配備 M4 晶片、10 核心和 16 GB 記憶體的 Mac mini 上測試，執行 macOS 26.6.2 和 Chrome 159。我們測試你從終端機安裝的 Open Slide（2.6.0 版）和 DeckCraft 網頁版（0.20.0 版），都在同一台 Mac 上的小型伺服器，輪流進行。開啟和換圖計三輪，PDF 計五輪。簡報是 NASA 關於 Roman Space Telescope 的公開 31 張投影片簡報，外加兩組鏡像或裁切圖片的同套投影片。我們把 NASA 的 31 張簡報擴為三倍，做出比日常短簡報更重的測試。DeckCraft 把它開啟為約 51 MB 的 PowerPoint 檔案。Open Slide 無法開啟 PowerPoint 檔案，所以我們用相同投影片、圖片和文字在它自己的格式中重建了簡報。開啟以投影片第 1 張或旁邊可見預覽上的最後一次可見變化結束。我們沒有等全部 93 個預覽。Open Slide 以點簡報開始計時。DeckCraft 以選檔案開始計時。DeckCraft 從已在執行的編輯器開啟簡報，這可能對它有利。Open Slide 從剛載入的簡報清單開始。圖片方面，我們在投影片 1、3、10、11、15、19、23 和 27 上各換一張。新圖片是放大的 NASA 圖片加了顆粒，每張最大 4.6 MB。我們加總八次等待，每次從選檔案到投影片停止變化。Open Slide 的儲存時間包含在內，直到它說「Saved」為止。DeckCraft 匯出編輯過的簡報，不經儲存。PDF 方面，我們用了編輯過的簡報，從最後一次匯出點擊到完成的 93 頁檔案進到 Downloads 資料夾計時。Open Slide 使用 Chrome 自己的列印，測試瀏覽器沒有顯示列印視窗就存了檔案，那裡你也會點 Save。兩個 PDF 大小差很多，Open Slide 約 73 MB，DeckCraft 414 MB。測試期間，macOS 在 Pitch 輪到時尋找更新長達兩分鐘。它沒有下載或安裝任何東西。一位獨立的 AI 閱覽者在不看任何時間的情況下檢查了記錄圖片。在九個序列中有兩個，都來自 Pitch，投影片看起來完成時比我們的計時器停止早了 50 ms 以上。那是我們的測量錯誤，不是 Pitch 的錯。我們最初計畫，若三款應用程式中有一款檢查失敗就完全不評級。我們的計時器弄錯了 Pitch 的兩步，所以 Pitch 沒有評級。然後我們決定在還沒看任何時間前，先比較另外兩款。投影片之間移動和開啟選單不在時間內。我們等 3 秒確定投影片停止變化，那也不在時間內，它們之後的小載入步驟也不在。我們等 1 秒檢查 PDF 停止增長也排除在外。我們的計時器可能漏掉淡入的最後微弱步驟，每張圖約 17 ms。我們在動作前檢查應用程式在前景，但沒有全程錄影，所以短暫中斷可能沒注意到。"
+      "h": "37672966638d",
+      "t": "2026 年 12 月 26 日 · 我們使用搭載 M4 晶片、10 核心和 16 GB 記憶體的 Mac mini，執行 macOS 26.6.2 和 Chrome 159.0.8154.113。我們使用網頁版 Pitch 免費方案、透過終端機安裝的 Open Slide 2.6.0 版，以及 DeckCraft 網頁版 0.20.0 版。Pitch 透過網路運作，因此耗時會受連線影響。另兩款應用程式則在同一台 Mac 上的小型伺服器執行。三款應用程式輪流進行三輪測試。Pitch 的開啟時間變化較大，因此另外安排了第 4 和第 5 輪。Open Slide 和 DeckCraft 隨後才進行測試，此時我們已知道前幾輪的時間，而且沒有和 Pitch 交替測試。五輪結果都納入計算。只看前三輪也會得到相同評分。簡報使用 NASA 公開的 31 張 Roman 太空望遠鏡簡報，另外加上兩組相同投影片，圖片經過鏡像反轉或裁切。我們將投影片數量增加到三倍，讓測試負載高於一般短簡報。Pitch 和 DeckCraft 使用約 51 MB 的 PowerPoint 檔案，該檔案事先已匯入 Pitch。Open Slide 無法開啟 PowerPoint 檔案，因此我們用相同投影片、圖片和文字，以其原生格式重新製作簡報。開啟時間從最後一次變動畫面停止時計算，範圍包括第 1 張投影片和旁邊可見的預覽。我們沒有等全部 93 張預覽載入完成。在 Pitch 和 Open Slide 中，計時從剛載入的簡報清單中點選簡報時開始。在 DeckCraft 中，計時從已開啟的編輯器中選取檔案時開始，這可能對它有利。替換圖片時，我們更換了第 1、3、10、11、15、19、23 和 27 張投影片上的圖片。新圖片是放大並加入顆粒效果的 NASA 圖片，每張最大約 4.6 MB。我們加總了 8 次等待時間，每次從選取檔案起算，直到投影片停止變動。Pitch 會先以清晰畫質顯示新圖片，接著變模糊，再恢復清晰；計時到最後一次變化為止。如果只計算圖片首次完整顯示的時間，Pitch 的 8 次等待加總約為 1.4 秒，而不是 28 秒，三款應用程式的評分仍會相同。Open Slide 的儲存時間有納入，直到顯示「Saved」為止。Pitch 會自動儲存，但不會顯示儲存時間，因此結果不含儲存時間。DeckCraft 匯出編輯後的簡報時不需先儲存。匯出 PDF 時，我們使用編輯後的簡報，從最後一次點擊匯出開始計時，直到完成的檔案出現在 Downloads 資料夾。Pitch 在自己的伺服器上製作 PDF，因此時間也包含下載。我們選擇高品質 PDF。免費方案會在 93 張投影片後自行加上一頁。Open Slide 使用 Chrome 內建的列印功能；測試瀏覽器在沒有顯示列印視窗的情況下儲存了檔案，而在列印視窗中還需要再點一次 Save。PDF 檔案大小差異很大：Open Slide 約 73 MB、Pitch 約 307 MB、DeckCraft 約 414 MB。查看每輪結果前，程式會比對每份已開啟簡報中最後一張投影片的圖片、每張已替換的圖片和每個 PDF，並將它們與我們自行繪製的投影片圖片比對。結果都正確。切換投影片和開啟選單的時間不計入。為確認投影片已停止變動而等待的 3 秒也不計入。計時器可能漏掉淡入淡出的最後一點細微變化，每張圖片約 17 毫秒。我們自行執行的檢查最多使用 10 個處理器核心中一個核心的 12% 資源，Pitch 的用量比另外兩款稍高。每秒約四次的記錄顯示，沒有其他程式在瀏覽器前景執行，但這種記錄可能漏掉更短暫的狀況。"
+    },
+    "cmp:pitch:trial.gn[Open Slide]": {
+      "h": "628b42a40d81",
+      "t": "我們原先規劃的一項檢查會讓 Open Slide 得到 C。由於它扣除的時間比部分等待時間還長，我們沒有採用。"
+    },
+    "cmp:pitch:trial.gn[DeckCraft]": {
+      "h": "f4e736eb0b20",
+      "t": "DeckCraft 的 D 分數接近 C。如果計時器在 Open Slide 開啟簡報和每次更換圖片時都提早停止 57 毫秒，但在 DeckCraft 上沒有提早停止，DeckCraft 就會得到 C。"
+    },
+    "cmp:pitch:trial.gn[Pitch]": {
+      "h": "6fc43ef062bc",
+      "t": "Pitch 透過網路運作，並在自己的伺服器上製作 PDF，因此耗時會受連線影響。新圖片約 0.2 秒後首次完整顯示，但之後投影片平均還會繼續變動 3 秒以上。即使只計算到圖片首次顯示的時間，Pitch 仍會得到 D。"
     },
     "cmp:pitch:qa[0][0]": {
       "h": "1ebe3189b85a",
       "t": "Pitch 有免費替代品嗎？"
     },
     "cmp:pitch:qa[0][1]": {
-      "h": "efba2b5d65b6",
-      "t": "**兩款免費選項都是開源的。**DeckCraft 是開啟 PowerPoint 檔案的桌面編輯器。Open Slide 是瀏覽器編輯器，終端機版可搭配 AI 代理程式。Pitch 也有免費方案，PDF 有浮水印、沒有 PowerPoint 匯出。"
+      "h": "205a5c50a7fe",
+      "t": "**兩款替代應用程式都免費且開放原始碼。** Pitch 也有免費方案，但匯出的 PDF 會有浮水印，而且無法匯出 PowerPoint。"
     },
     "cmp:pitch:qa[0][2]": {
       "h": "58959ad513b1",
@@ -661,8 +617,8 @@
       "t": "我能把 Pitch 簡報搬到免費選項嗎？"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "83120f7e1f92",
-      "t": "**舊簡報用 DeckCraft，原始檔留在 Pitch。**先從 Pitch 匯出，確認你的方案包含 PowerPoint 匯出。DeckCraft 能開啟 PPTX 檔案。Open Slide 中找不到 PowerPoint 匯入器，所以那些簡報請重新開始。"
+      "h": "9cd85bf9f8fb",
+      "t": "**匯出 PowerPoint 檔案供 DeckCraft 使用，並保留 Pitch 中的原始檔。** 請確認您的方案包含匯出功能，因為 Open Slide 無法匯入，而且我們尚未測試從 Pitch 匯出後再匯入 DeckCraft。"
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",
@@ -673,8 +629,8 @@
       "t": "任一免費選項我需要會寫程式嗎？"
     },
     "cmp:pitch:qa[3][1]": {
-      "h": "a17ade5a401c",
-      "t": "**不需要。**在 DeckCraft 中，你在熟悉的編輯器手動編輯簡報，外部代理程式是可選的。Open Slide 則由代理程式寫簡報。你需要 Node.js（免費開發者工具）和三個簡短終端機命令，來安裝和啟動它的終端機版。Agent-Native 版不需要終端機，但你從現成簡報開始手動編輯。"
+      "h": "b2c83ff90ec9",
+      "t": "**不需要。** 兩款應用程式都能手動編輯，DeckCraft 的外部代理也是選用功能。\n\n若要在 Open Slide 中產生 AI 草稿，您需要 Node.js，並在終端機輸入三個指令來安裝和啟動編輯器。在 Agent-Native 中，您可以從範例簡報開始手動編輯。"
     },
     "cmp:pitch:qa[3][2]": {
       "h": "6f7b291941a3",
@@ -697,24 +653,24 @@
       "t": "Pitch: edit chart data"
     },
     "gr:alternatives/pitch:DeckCraft:Compatibility.s": {
-      "h": "a1927ee5b9f9",
-      "t": "只有至少 20 個檔案有明確結果時，我們才給字母評級。這裡有 19 個。"
+      "h": "d5e8c8bf4cdc",
+      "t": "19 個檔案有明確結果。"
     },
     "gr:alternatives/pitch:DeckCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未評級"
     },
     "gr:alternatives/pitch:DeckCraft:User feedback.s": {
-      "h": "aa7450865ffb",
-      "t": "我們核實的在 DeckCraft 中建立簡報的第一手意見不到 40 份，所以沒有評定使用者回饋。"
+      "h": "2a72e78bc7cd",
+      "t": "我們親自確認的 DeckCraft 簡報製作使用者評價不到 10 則，因此沒有評定使用者回饋。"
     },
     "gr:alternatives/pitch:DeckCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報過少"
     },
     "gr:alternatives/pitch:Open Slide:User feedback.s": {
-      "h": "b740887808c6",
-      "t": "我們核實的 Open Slide 簡報編輯器第一手意見不到 40 份，所以沒有評定使用者回饋。"
+      "h": "7c0d7290a270",
+      "t": "我們親自確認的 Open Slide 簡報編輯器使用者評價不到 10 則，因此沒有評定使用者回饋。"
     },
     "gr:alternatives/pitch:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",
@@ -728,17 +684,9 @@
       "h": "6cd49c0652e4",
       "t": "尚無法測試"
     },
-    "gr:alternatives/pitch:Pitch:Performance.s": {
-      "h": "90b14ba6a5a1",
-      "t": "Pitch 沒有速度評級，因為我們無法可靠地計它的換圖工作時間。"
-    },
-    "gr:alternatives/pitch:Pitch:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
     "gr:alternatives/pitch:Pitch:User feedback.s": {
-      "h": "57d5deab2540",
-      "t": "我們核實的 Pitch 簡報應用程式第一手意見不到 40 份，所以沒有評定使用者回饋。"
+      "h": "6574cb8737c4",
+      "t": "我們親自確認的 Pitch 簡報應用程式使用者評價不到 10 則，因此沒有評定使用者回饋。"
     },
     "gr:alternatives/pitch:Pitch:User feedback.st": {
       "h": "a1854e1350e4",

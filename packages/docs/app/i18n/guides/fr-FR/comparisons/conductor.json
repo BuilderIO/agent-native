@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "f12c95b6b213",
-      "t": "**Conductor** donne à chaque tâche de codage une copie distincte de votre projet. **Emdash** le fait automatiquement et gratuitement sur Mac, Windows et Linux, et **T3 Code** propose les worktrees séparés en option. Pour travailler avec votre ordinateur portable fermé, il faut l’offre Cloud payante de Conductor ; les applications gratuites nécessitent votre propre ordinateur, qui doit rester allumé."
+      "h": "52dcf5ed2111",
+      "t": "**Conductor** crée une copie distincte de votre projet pour chaque tâche de programmation. **Emdash** le fait automatiquement et gratuitement sur Mac, Windows et Linux, et **T3 Code** propose des worktrees distincts en option. Pour travailler avec votre ordinateur portable fermé, vous avez besoin de l’offre Cloud payante de Conductor ; **les applications gratuites nécessitent votre propre ordinateur, qui doit rester allumé**."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

@@ -117,8 +117,8 @@
       "t": "tldraw en su app de escritorio"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "5b07060e7017",
-      "t": "Excalidraw es una pizarra gratuita en el navegador que se abre sin una cuenta. Obtiene una C en general, lastrada porque no puede abrir archivos de tldraw."
+      "h": "26353f952ea0",
+      "t": "Excalidraw es una pizarra gratuita para dibujar en equipo sin crear cuentas. Conserva tus pizarras actuales en tldraw, porque Excalidraw no puede abrir sus archivos."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -241,8 +241,8 @@
       "t": "La página del proyecto de Excalidraw"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "10f29de47a91",
-      "t": "AFFiNE es un espacio de trabajo gratuito donde cada documento puede alternar entre una página y una pizarra, y el tablero mantiene juntas tus notas, imágenes y enlaces."
+      "h": "a2b4e8d5928c",
+      "t": "AFFiNE te permite tener notas y dibujos juntos de forma gratuita. Cambia el mismo documento de página a pizarra y viceversa."
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -321,8 +321,8 @@
       "t": "Visita AFFiNE"
     },
     "alt:tldraw:compat.heading": {
-      "h": "d2ce98efad95",
-      "t": "¿Puedo seguir editando un tablero de tldraw si lo pego en Excalidraw?"
+      "h": "27bbd76b196d",
+      "t": "¿Puedo pegar una pizarra editable en Excalidraw?"
     },
     "alt:tldraw:compat.body": {
       "h": "e886ac5b8920",
@@ -360,9 +360,13 @@
       "h": "75d4ca238237",
       "t": "La lista de importación de AFFiNE incluye Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx y Snapshot, pero no tldraw. Probamos a importar un archivo de tablero .tldr con la opción Markdown en un espacio de trabajo local y falló con “No file selected”, sin crear ningún documento nuevo."
     },
+    "cmp:tldraw:gridIntro": {
+      "h": "06d71da8d8c9",
+      "t": "**Usa tldraw para tener varias páginas en un mismo dibujo.** Excalidraw puede convertir un diagrama de flujo escrito en cuadros que puedes mover. AFFiNE mantiene las notas con formato junto a la pizarra."
+    },
     "cmp:tldraw:takeaway": {
-      "h": "121669e38407",
-      "t": "**Cámbiate a Excalidraw** si quieres dibujar con gente ahora mismo sin cuentas, si estás añadiendo una pizarra a tu propio producto o si te gusta un aspecto de lápiz de verdad.\n\n**Elige AFFiNE** si quieres que el tablero viva con tus notas, guardar varios documentos en un solo espacio de trabajo o ejecutar todo el espacio de trabajo en tu propio servidor (gratis para hasta diez personas). Su IA es un complemento de pago, y los invitados necesitan una cuenta para dibujar contigo.\n\n**Quédate con tldraw** si divides tus tableros en páginas o sueles enviar enlaces que la gente solo debe mirar. Es gratis, así que no hay ninguna factura de la que escapar.\n\nSigue editando tus tableros existentes de tldraw en tldraw. Dibujar es todo el trabajo de Excalidraw, y nadie necesita una cuenta. AFFiNE lo hace ligeramente mejor en funciones porque también tiene texto con formato, vídeo y exportación gratuita a PDF."
+      "h": "802f4d39df11",
+      "t": "Cámbiate a Excalidraw si quieres dibujar con otras personas ahora mismo sin crear cuentas, si vas a añadir una pizarra a tu propio producto o si te gusta el aspecto de un lápiz de verdad.\n\nElige AFFiNE si quieres que la pizarra esté junto a tus notas, tener varios documentos en un mismo espacio de trabajo o alojar todo el espacio de trabajo en tu propio servidor (gratis para hasta diez personas). Su IA es un complemento de pago y los invitados necesitan una cuenta para dibujar contigo.\n\nQuédate con tldraw si organizas tus pizarras en páginas o sueles enviar enlaces para que otras personas solo puedan verlas. Es gratis, así que no hay ninguna factura de la que escapar.\n\n**Sigue editando tus pizarras actuales de tldraw en tldraw.** Dibujar es la única función de Excalidraw y nadie necesita una cuenta. AFFiNE destaca un poco más en funciones porque también incluye texto con formato, vídeo y exportación gratuita a PDF."
     },
     "cmp:tldraw:method": {
       "h": "1e448d23be6c",
@@ -549,12 +553,12 @@
       "t": "Mediana del total de ocho gráficos en tres rondas · 26 de diciembre de 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "0b3aeaaf4a32",
-      "t": "Excalidraw abrió nuestros grandes planos de asientos un poco más rápido. tldraw fue un poco más rápido al mover los 3,240 asientos y deshacer el movimiento. La mayor diferencia se dio al mover los asientos: unos 72 milisegundos por gráfico de media. Apenas se nota. Ambos obtuvieron la nota máxima (A), porque acordamos antes de las pruebas considerar equivalentes las acciones de hasta 100 milisegundos, es decir, 800 milisegundos para las ocho acciones de cada total."
+      "h": "fa984f3323bc",
+      "t": "**Es poco probable que la velocidad determine qué editor prefieres.** Excalidraw abrió los planos de asientos grandes un poco antes, mientras que tldraw fue más rápido al mover los asientos y deshacer el movimiento. Ambos obtuvieron una A."
     },
     "cmp:tldraw:trial.method": {
-      "h": "d1abbdefcfd3",
-      "t": "Creamos páginas de prueba locales independientes con tldraw 5.7.0 y Excalidraw 0.18.1. Ejecutamos ambos sin conexión en Chrome headless 159.0.8154.113, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada ronda incluía ocho planos de asientos distintos. Para cada tarea sumamos las ocho esperas y tomamos el total intermedio de tres rondas. Empezamos a medir al abrir el gráfico, empezar a arrastrar los asientos seleccionados o pulsar Deshacer. Paramos cuando todo el gráfico estaba en su sitio y la página volvía a responder. Incluimos cualquier bloqueo de más de un segundo que empezara durante los dos segundos siguientes. Una segunda IA revisó las 144 imágenes finales sin conocer los nombres de las aplicaciones ni los tiempos y no encontró errores. Estos resultados no indican cuánto tardan en cargar los sitios web ni cómo se siente dibujar a mano o trabajar en equipo."
+      "h": "31eaef9c5223",
+      "t": "Integramos tldraw 5.7.0 y Excalidraw 0.18.1 en páginas de prueba locales separadas. Ejecutamos ambos sin conexión en Chrome 159.0.8154.113 en modo headless, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada ronda incluyó ocho planos de asientos distintos, con 3,240 asientos cada uno. La mayor diferencia se dio al mover los asientos: unos 72 milisegundos por plano de media. Antes de probar, acordamos considerar iguales las diferencias de hasta 100 milisegundos por acción, o 800 milisegundos en ocho acciones. Para cada tarea, sumamos las ocho esperas y tomamos el total intermedio de tres rondas. Empezamos a medir el tiempo al abrir el plano, empezar a arrastrar los asientos seleccionados o pulsar Undo. Paramos cuando todo el plano quedó en su sitio y la página volvió a responder. Incluimos cualquier bloqueo de más de un segundo que empezara en los dos segundos siguientes. Un segundo lector de IA revisó las 144 imágenes finales sin ver los nombres de las aplicaciones ni los tiempos y no encontró errores. Estos resultados no indican la velocidad de carga de los sitios web ni qué tal se dibuja a mano o se trabaja en equipo."
     },
     "cmp:tldraw:trial.gn[tldraw]": {
       "h": "0de84cabd37e",

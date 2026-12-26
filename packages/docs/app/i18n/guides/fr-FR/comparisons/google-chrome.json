@@ -5,8 +5,8 @@
       "t": "Ni Brave ni Zen ne se synchronisent via votre compte Google. Gardez Chrome disponible jusqu'à ce que vous ayez vérifié vos mots de passe et vos favoris dans le nouveau navigateur."
     },
     "alt:google-chrome:overview": {
-      "h": "ea8192e8b08f",
-      "t": "Brave utilise le même magasin d'extensions que Chrome et bloque dès le départ les publicités tierces. Zen donne à chaque projet son propre espace, mais nécessite des modules complémentaires Firefox."
+      "h": "cd0984bc7464",
+      "t": "Brave utilise le même magasin d’extensions que Chrome et bloque les publicités tierces dès le départ. **Zen offre un espace dédié à chaque projet, mais nécessite des extensions Firefox**."
     },
     "alt:google-chrome:orig.intro": {
       "h": "2f297fc3b779",
@@ -513,12 +513,12 @@
       "t": "Le panneau Shields de Brave indique 0 élément bloqué, car il s’agit de notre propre page de test."
     },
     "cmp:google-chrome:gridIntro": {
-      "h": "08275bddeb5f",
-      "t": "Brave offre la plupart des fonctions de Chrome et ajoute le blocage que Chrome ne propose pas. Ce qu’il ne peut pas reprendre, c’est le compte Google. Zen est un navigateur différent : il excelle dans l’organisation des onglets, mais n’a pas d’application mobile. Firefox propose les extensions et la synchronisation de Mozilla, avec une interface différente."
+      "h": "5222df06e1fb",
+      "t": "Brave fait presque tout ce que Chrome fait et ajoute le blocage des publicités que Chrome ne propose pas. **Il ne peut pas reproduire le compte Google.** Zen est un navigateur d’un autre genre : il est très efficace pour organiser les onglets, mais n’a pas d’application mobile. Firefox propose les extensions et la synchronisation de Mozilla, avec une interface différente."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "474a0fd1b874",
-      "t": "Restez avec Chrome si vos mots de passe, votre téléphone et votre travail fonctionnent tous via un compte Google, ou si un employeur gère votre navigateur.\n\nPassez à Brave si vous souhaitez surtout que les publicités disparaissent. **Il installe les extensions du Chrome Web Store** et vous pouvez laisser Chrome installé pendant que vous consultez les sites dont vous dépendez.\n\nPassez à Zen si votre véritable problème est le nombre excessif d'onglets et que vous travaillez principalement sur un ordinateur. Si vous diffusez de la vidéo dans votre navigateur, vérifiez d'abord vos services dans la version 1.28b ou ultérieure."
+      "h": "dcce3998f39e",
+      "t": "**Restez sur Chrome** si vos mots de passe, votre téléphone et votre travail passent tous par un compte Google, ou si votre employeur gère votre navigateur.\n\nPassez à Brave si vous voulez surtout vous débarrasser des publicités. **Il installe des extensions depuis le Chrome Web Store**, et vous pouvez garder Chrome installé pendant que vous vérifiez les sites dont vous dépendez.\n\nPassez à Zen si votre principal problème est le trop grand nombre d’onglets et que vous travaillez principalement sur ordinateur. Si vous regardez des vidéos en streaming dans votre navigateur, vérifiez d’abord vos services avec la version 1.28b ou ultérieure."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -673,8 +673,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen a dessiné une page de vignettes plus de trois fois plus vite que Chrome et Brave. Il a également terminé le long manuel et la grande table en premier. Chrome et Brave étaient proches tous les trois, malgré leurs notes différentes."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen a affiché une page de vignettes plus de trois fois plus vite** que Chrome et Brave. Il a aussi terminé en premier le long manuel et le grand tableau. Chrome et Brave étaient proches sur les trois tâches, malgré leurs notes différentes."
     },
     "cmp:google-chrome:trial.method": {
       "h": "1bd078dc1e7d",
@@ -689,8 +689,8 @@
       "t": "Firefox a obtenu un A lors de notre test Linux distinct. Pour les trois tâches, ses temps médians ne dépassaient ceux de Zen que de 51 millisecondes. Nous présentons les temps sous Linux de Brave, Zen et Chromium à titre de comparaison. Chrome, Brave et Zen conservent leurs notes obtenues sur Mac."
     },
     "cmp:google-chrome:add[0].method": {
-      "h": "6dccfbdea4d5",
-      "t": "26 décembre 2026 · Nous avons utilisé Firefox 162.0.2, Brave 1.101.68, Zen 1.28b et Chromium 156.0.8078.159 de Debian sur une même machine Linux (Ubuntu 24.04.5, 16 processeurs virtuels, 64 Go de mémoire). Pour chaque tâche, chaque navigateur a été lancé en premier une fois au cours de quatre séries. Nous avons chronométré les trois mêmes tâches sur une page locale, dans des profils neufs. Les navigateurs ont effectué le rendu par logiciel, sans carte graphique. Cela peut affecter chaque navigateur différemment : les temps sous Linux ne sont donc pas comparables à ceux sur Mac. Firefox a rendu les vignettes en 663 à 814 millisecondes. Sa note n’a pas changé quand nous avons retiré une série, quelle qu’elle soit."
+      "h": "d0d8aef890d4",
+      "t": "26 décembre 2026 · Nous avons testé Firefox 162.0.2, Brave 1.101.68, Zen 1.28b et Chromium 156.0.8078.159 de Debian sur une machine Linux (Ubuntu 24.04.5, 16 processeurs virtuels, 64 GB de mémoire). Chaque navigateur a été testé en premier une fois sur quatre passages par tâche. Nous avons chronométré les mêmes trois tâches sur une page locale, dans des profils vierges. Les navigateurs effectuaient le rendu en logiciel, sans carte graphique. Cela peut affecter chaque navigateur différemment, donc les temps sous Linux ne peuvent pas être comparés à ceux sur Mac. Firefox a affiché les vignettes en 663 à 814 millisecondes."
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",

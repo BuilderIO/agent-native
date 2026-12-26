@@ -165,8 +165,8 @@
       "t": "Se muestra con nuestro mod Unanswered questions."
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "47894e720982",
-      "t": "**Esta página cubre la nueva aplicación web Agent-Native Mail, separada de la versión anterior de código abierto; trátala como una alfa temprana para probar, aún no como un reemplazo completo de Superhuman.**"
+      "h": "ee6361c225a5",
+      "t": "**Esto se refiere a la nueva aplicación web, distinta de la versión anterior de código abierto: una primera alfa para probar junto a Superhuman, que todavía no es un sustituto.**"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -201,8 +201,8 @@
       "t": "¿Puedes cortarle luego el acceso a tu Gmail?"
     },
     "alt:superhuman:app:mail.rev.qa[1].a": {
-      "h": "ecbfb1f87361",
-      "t": "**Sí, pero eso por sí solo no borra nada.** Abre tu Cuenta de Google, encuéntrala en la lista de aplicaciones vinculadas y elige Remove access, lo que impedirá que lea tu correo. Todo lo que ya haya almacenado permanece hasta que pidas que lo borren, y la política de privacidad explica cómo."
+      "h": "6c1883b90430",
+      "t": "**Sí, pero eso por sí solo no borra nada.** Abra su cuenta de Google, búsquela en las aplicaciones vinculadas y retire el acceso para impedir que lea su correo; los datos almacenados seguirán ahí hasta que solicite su eliminación, tal como se describe en la política de privacidad."
     },
     "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -221,8 +221,8 @@
       "t": "Imágenes de Agent-Native Mail: se muestran con nuestros mods Priority Inbox y Unanswered questions."
     },
     "cmp:superhuman:takeaway": {
-      "h": "6dabae77975e",
-      "t": "**Prueba Thunderbird primero si quieres una bandeja de escritorio gratuita.** Quédate con Superhuman si dependes de su rutina con el teclado o de las confirmaciones de lectura. **Prueba Agent-Native Mail junto a Thunderbird o Superhuman si usas Gmail y quieres una bandeja web gratuita.**"
+      "h": "189a023a2816",
+      "t": "**Pruebe primero Thunderbird si quiere una bandeja de entrada de escritorio gratuita.** Quédese con Superhuman si depende de sus atajos de teclado o de las confirmaciones de lectura.\n\n**Pruebe Agent-Native Mail junto con Thunderbird o Superhuman si usa Gmail y quiere una bandeja de entrada web gratuita.**"
     },
     "cmp:superhuman:method": {
       "h": "577fe5f19335",

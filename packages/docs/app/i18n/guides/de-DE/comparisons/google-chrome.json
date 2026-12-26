@@ -5,8 +5,8 @@
       "t": "Weder Brave noch Zen synchronisiert über Ihr Google-Konto. Behalten Sie Chrome, bis Sie Ihre Passwörter und Lesezeichen im neuen Browser geprüft haben."
     },
     "alt:google-chrome:overview": {
-      "h": "ea8192e8b08f",
-      "t": "Brave nutzt denselben Erweiterungs-Store wie Chrome und blockiert Werbung von Drittanbietern von Anfang an. Zen gibt jedem Projekt seinen eigenen Bereich, benötigt aber Firefox-Add-ons."
+      "h": "cd0984bc7464",
+      "t": "Brave nutzt denselben Erweiterungsstore wie Chrome und blockiert Werbung von Drittanbietern von Anfang an. **Zen gibt jedem Projekt einen eigenen Bereich, benötigt aber Firefox-Add-ons**."
     },
     "alt:google-chrome:orig.intro": {
       "h": "2f297fc3b779",
@@ -133,8 +133,8 @@
       "t": "Brave blockiert Werbung von Drittanbietern standardmäßig und lässt Sie laut seinen Anleitungen Erweiterungen aus dem Chrome Web Store installieren."
     },
     "alt:google-chrome:app:brave.good": {
-      "h": "899aeb9d68b9",
-      "t": "**Sie können den Chrome Web Store weiterhin nutzen.** Brave importiert Lesezeichen und blockiert Werbung und Tracker von Drittanbietern standardmäßig. In den Einstellungen bietet es auch das originale uBlock Origin an."
+      "h": "3640c60a4ecd",
+      "t": "**Sie können den Chrome Web Store weiterhin nutzen.** Brave importiert Ihre Lesezeichen und gibt an, dass Shields standardmäßig Werbung und Tracker von Drittanbietern blockiert. In den Einstellungen bietet Brave außerdem das originale uBlock Origin an."
     },
     "alt:google-chrome:app:brave.bad": {
       "h": "95e471f77542",
@@ -165,8 +165,8 @@
       "t": "Wenn Sie Ihren Arbeitstag um Chrome-Erweiterungen aufgebaut haben, lässt Brave Sie denselben Store weiter nutzen. Die größere Änderung kommt, wenn Sie zu Ihrem Telefon greifen. Ihr Google-Konto bringt die in Brave geöffneten Tabs nicht mit."
     },
     "alt:google-chrome:app:brave.rev.good[0]": {
-      "h": "cca238a6da02",
-      "t": "**Sie brauchen keine Erweiterung, um Werbung zu blockieren.** Die Brave-Shields blockieren Werbung und Tracker von Drittanbietern ab der ersten Seite. Das kann bedeuten, dass weniger externe Seiten von Ihrem Browser hören, selbst wenn die Seite gleich aussieht."
+      "h": "b9dd59ad6b1a",
+      "t": "**Zum Blockieren von Werbung brauchen Sie keine Erweiterung.** Brave gibt an, dass Shields Werbung und Tracker von Drittanbietern schon ab der ersten Seite blockiert. So erfahren weniger externe Websites etwas über Ihren Browser, auch wenn die Seite gleich aussieht."
     },
     "alt:google-chrome:app:brave.rev.good[1]": {
       "h": "a085ee1c80b2",
@@ -279,6 +279,14 @@
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
       "t": "Zwei Seiten nebeneinander in Zen, eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond, und die Tabs in einer Seitenleiste links"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo-17-Crew"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
       "h": "4b10f76f9bc7",
@@ -505,12 +513,12 @@
       "t": "Im Shields-Bereich von Brave steht „0 blockiert“, weil dies unsere eigene Testseite ist."
     },
     "cmp:google-chrome:gridIntro": {
-      "h": "08275bddeb5f",
-      "t": "Brave bietet die meisten Funktionen von Chrome und ergänzt den Schutz vor Inhalten, die Chrome durchlässt. Was Brave nicht übernehmen kann, ist das Google-Konto. Zen ist eine andere Art von Browser: stark beim Organisieren von Tabs, aber ohne Smartphone-App. Firefox bietet Mozillas Erweiterungen und Synchronisierung, mit einer anderen Oberfläche."
+      "h": "5222df06e1fb",
+      "t": "Brave bietet die meisten Funktionen von Chrome und blockiert zusätzlich Werbung, die Chrome durchlässt. **Was Brave nicht übernehmen kann, ist das Google-Konto.** Zen ist eine andere Art von Browser: Tabs lassen sich gut organisieren, aber es gibt keine Smartphone-App. Firefox bietet Mozillas Add-ons und Synchronisierung mit einer anderen Benutzeroberfläche."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "474a0fd1b874",
-      "t": "Bleiben Sie bei Chrome, wenn Ihre Passwörter, Ihr Telefon und Ihre Arbeit alle über ein Google-Konto laufen oder wenn ein Arbeitgeber Ihren Browser verwaltet.\n\nWechseln Sie zu Brave, wenn Sie vor allem die Werbung loswerden wollen. **Er installiert Erweiterungen aus dem Chrome Web Store**, und Sie können Chrome installiert lassen, während Sie die Seiten prüfen, auf die Sie sich verlassen.\n\nWechseln Sie zu Zen, wenn Ihr eigentliches Problem zu viele Tabs sind und Sie hauptsächlich an einem Computer arbeiten. Wenn Sie Videos im Browser streamen, prüfen Sie Ihre Dienste zuerst in Version 1.28b oder neuer."
+      "h": "dcce3998f39e",
+      "t": "**Bleiben Sie bei Chrome**, wenn Ihre Passwörter, Ihr Smartphone und Ihre Arbeit alle über ein Google-Konto laufen oder Ihr Arbeitgeber Ihren Browser verwaltet.\n\nWechseln Sie zu Brave, wenn Sie vor allem Werbung loswerden möchten. **Sie können Erweiterungen aus dem Chrome Web Store installieren** und Chrome installiert lassen, während Sie die Websites prüfen, auf die Sie angewiesen sind.\n\nWechseln Sie zu Zen, wenn Sie vor allem zu viele Tabs haben und hauptsächlich am Computer arbeiten. Wenn Sie Videos im Browser streamen, prüfen Sie zuerst, ob Ihre Dienste mit Version 1.28b oder höher funktionieren."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -665,12 +673,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell wie Chrome und Brave. Er beendete auch das lange Handbuch und die große Tabelle zuerst. Chrome und Brave lagen bei allen drei eng beieinander, trotz ihrer unterschiedlichen Noten."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen zeigte eine Seite mit Vorschaubildern mehr als dreimal so schnell an** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander, obwohl sie unterschiedliche Bewertungen erhielten."
     },
     "cmp:google-chrome:trial.method": {
-      "h": "1accdc762480",
-      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem gemieteten Mac ausgeführt, nicht auf einem eigenen: einem Mac mini mit M4, 16 GB und macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen, auf diesem Mac gespeicherten Testseiten in neuen, abgemeldeten Profilen. Jeder Browser nutzte einen normalen Tab. Das Zen-Fenster war kleiner als die anderen beiden, aber der getestete Bereich war in allen dreien gleich groß und vollständig sichtbar. Direkt vor und nach jeder Aufgabe prüften wir, dass nichts den gemessenen Fensterausschnitt verdeckte. Zen schaltet für auf dem Mac gespeicherte Seiten selbst einen Entwicklermodus ein. Wir schalteten ihn für unsere Testseite aus. Eine macOS-Meldung war während der Tests wahrscheinlich eingeblendet. Sie lag außerhalb aller drei Browserfenster. Wir wiederholten eine Runde, weil ein Software-Updater lief. Wir prüften alle drei Browser auf dieselbe Weise auf laufende Updater. Bei Chrome und Brave prüften wir außerdem, ob sich das eigene Protokoll des Updaters änderte. Diese zweite Prüfung gab es für Zen nicht. Wir haben diese Browser zweimal gemessen. Wir nutzen nur den zweiten Durchlauf, weil Zen im ersten Durchlauf die Seiten in kleinen Fenstern öffnete und ein Hinweis einen Teil der Seite verdeckte."
+      "h": "1bd078dc1e7d",
+      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem Mac mini mit M4, 16 GB und macOS 26.6.2 durchgeführt. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen Testseiten, die auf diesem Mac gespeichert waren, in neuen Profilen ohne Anmeldung. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die Fenster der beiden anderen Browser, aber der getestete Bereich war bei allen dreien gleich groß und vollständig sichtbar. Direkt vor und nach jedem Durchlauf prüften wir, ob etwas den Bereich des Fensters verdeckte, den wir gemessen haben. Zen aktiviert für auf dem Mac gespeicherte Seiten selbstständig einen Entwicklermodus. Für unsere Testseite haben wir ihn deaktiviert. Während des Tests war wahrscheinlich ein macOS-Hinweis auf dem Bildschirm. Er befand sich außerhalb aller drei Browserfenster. Wir wiederholten einen Durchlauf, weil ein Software-Updater lief. Bei allen drei Browsern prüften wir auf dieselbe Weise, ob Updater liefen. Bei Chrome und Brave prüften wir außerdem, ob sich das Protokoll des jeweiligen Updaters geändert hatte. Diese zweite Prüfung konnten wir bei Zen nicht durchführen. Wir haben die Browser zweimal zeitlich gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen die Seiten beim ersten Mal in kleinen Fenstern öffnete und ein Tipp einen Teil der Seite verdeckte."
     },
     "cmp:google-chrome:trial.gn[Firefox]": {
       "h": "bc3674a5c4c8",
@@ -681,8 +689,8 @@
       "t": "Firefox erhielt in unserem separaten Linux-Test die Note A. Seine mittleren Zeiten lagen bei allen drei Aufgaben höchstens 51 Millisekunden von Zens Zeiten entfernt. Zur Einordnung zeigen wir die Linux-Zeiten von Brave, Zen und Chromium. Chrome, Brave und Zen behalten ihre Mac-Noten."
     },
     "cmp:google-chrome:add[0].method": {
-      "h": "6dccfbdea4d5",
-      "t": "26. Dezember 2026 · Wir haben Firefox 162.0.2, Brave 1.101.68, Zen 1.28b und Debian Chromium 156.0.8078.159 auf einem Linux-Rechner getestet (Ubuntu 24.04.5, 16 virtuelle CPUs, 64 GB Arbeitsspeicher). Bei vier Durchläufen pro Aufgabe war jeder Browser einmal zuerst an der Reihe. Wir haben dieselben drei Aufgaben auf einer lokalen Seite in frischen Profilen gemessen. Die Browser haben ohne Grafikkarte softwarebasiert gerendert. Das kann sich auf jeden Browser anders auswirken, daher lassen sich die Linux-Zeiten nicht mit den Mac-Zeiten vergleichen. Firefox renderte die Vorschaubilder in 663 bis 814 Millisekunden. Seine Note blieb gleich, wenn wir einen beliebigen Durchlauf wegließen."
+      "h": "d0d8aef890d4",
+      "t": "26. Dezember 2026 · Wir haben Firefox 162.0.2, Brave 1.101.68, Zen 1.28b und Debians Chromium 156.0.8078.159 auf einem Linux-Rechner getestet (Ubuntu 24.04.5, 16 virtuelle CPUs, 64 GB Arbeitsspeicher). Bei jedem der vier Durchläufe pro Aufgabe war einmal ein anderer Browser zuerst an der Reihe. Wir haben dieselben drei Aufgaben auf einer lokalen Seite in frischen Profilen gemessen. Die Browser stellten die Inhalte ohne Grafikkarte per Software dar. Das kann sich auf jeden Browser anders auswirken, deshalb lassen sich die Linux-Zeiten nicht mit den Mac-Zeiten vergleichen. Firefox zeigte die Vorschaubilder in 663 bis 814 Millisekunden an."
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",

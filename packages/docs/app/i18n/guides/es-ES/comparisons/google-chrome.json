@@ -5,8 +5,8 @@
       "t": "Ni Brave ni Zen se sincronizan con tu cuenta de Google. Mantén Chrome disponible hasta que hayas comprobado tus contraseñas y marcadores en el navegador nuevo."
     },
     "alt:google-chrome:overview": {
-      "h": "ea8192e8b08f",
-      "t": "Brave usa la misma tienda de extensiones que Chrome y bloquea los anuncios de terceros desde el principio. Zen da a cada proyecto su propio espacio, pero necesita complementos de Firefox."
+      "h": "cd0984bc7464",
+      "t": "Brave usa la misma tienda de extensiones que Chrome y bloquea los anuncios de terceros desde el principio. **Zen ofrece un espacio propio para cada proyecto, pero necesita complementos de Firefox**."
     },
     "alt:google-chrome:orig.intro": {
       "h": "2f297fc3b779",
@@ -513,12 +513,12 @@
       "t": "El panel Shields de Brave muestra 0 bloqueados porque esta es nuestra propia página de prueba."
     },
     "cmp:google-chrome:gridIntro": {
-      "h": "08275bddeb5f",
-      "t": "Brave ofrece casi todo lo que tiene Chrome y añade el bloqueo que Chrome no incluye. Lo que no puede copiar es la cuenta de Google. Zen es otro tipo de navegador: destaca por organizar las pestañas, pero no tiene app para el móvil. Firefox ofrece los complementos y la sincronización de Mozilla, con una interfaz distinta."
+      "h": "5222df06e1fb",
+      "t": "Brave ofrece casi todo lo que ofrece Chrome y añade el bloqueo de anuncios que Chrome no incluye. **Lo que no puede copiar es la cuenta de Google.** Zen es un navegador diferente: destaca por organizar las pestañas, pero no tiene app para el móvil. Firefox ofrece los complementos y la sincronización de Mozilla con una interfaz distinta."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "474a0fd1b874",
-      "t": "Quédate con Chrome si tus contraseñas, tu teléfono y tu trabajo pasan todos por una cuenta de Google, o si tu empresa gestiona tu navegador.\n\nPásate a Brave si sobre todo quieres que desaparezcan los anuncios. **Instala extensiones desde la Chrome Web Store**, y puedes mantener Chrome instalado mientras compruebas los sitios que necesitas.\n\nPásate a Zen si tu problema real son demasiadas pestañas y trabajas principalmente en un ordenador. Si reproduces vídeo en streaming en tu navegador, comprueba primero tus servicios en la versión 1.28b o posterior."
+      "h": "dcce3998f39e",
+      "t": "**Quédate con Chrome** si tus contraseñas, tu móvil y tu trabajo dependen de una cuenta de Google, o si tu empresa gestiona el navegador.\n\nCámbiate a Brave si lo que más quieres es quitar los anuncios. **Instala extensiones desde Chrome Web Store** y puedes mantener Chrome instalado mientras compruebas los sitios de los que dependes.\n\nCámbiate a Zen si tu problema son demasiadas pestañas y trabajas principalmente en un ordenador. Si ves vídeos en streaming en el navegador, comprueba primero tus servicios en la versión 1.28b o posterior."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -673,8 +673,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen dibujó una página de miniaturas más de tres veces más rápido que Chrome y Brave. También terminó primero el manual largo y la tabla grande. Chrome y Brave estuvieron cerca en los tres, pese a sus notas distintas."
+      "h": "cbd5d6405dc1",
+      "t": "**Zen mostró una página de miniaturas más de tres veces más rápido** que Chrome y Brave. También terminó primero el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
     },
     "cmp:google-chrome:trial.method": {
       "h": "1bd078dc1e7d",
@@ -689,8 +689,8 @@
       "t": "Firefox obtuvo una A en nuestra prueba aparte en Linux. Sus tiempos medianos quedaron a menos de 51 milisegundos de los de Zen en las tres tareas. Mostramos los tiempos de Linux de Brave, Zen y Chromium como referencia. Chrome, Brave y Zen conservan sus notas de Mac."
     },
     "cmp:google-chrome:add[0].method": {
-      "h": "6dccfbdea4d5",
-      "t": "26 de diciembre de 2026 · Probamos Firefox 162.0.2, Brave 1.101.68, Zen 1.28b y Chromium 156.0.8078.159 de Debian en un equipo con Linux (Ubuntu 24.04.5, 16 CPU virtuales y 64 GB de memoria). Cada navegador empezó primero una vez en cuatro rondas por tarea. Medimos las mismas tres tareas en una página local con perfiles nuevos. Los navegadores dibujaron mediante software, sin tarjeta gráfica. Esto puede afectar a cada navegador de forma distinta, así que los tiempos de Linux no se pueden comparar con los de Mac. Firefox dibujó las miniaturas en entre 663 y 814 milisegundos. Su nota no cambió al excluir cualquiera de las rondas."
+      "h": "d0d8aef890d4",
+      "t": "26 de diciembre de 2026 · Probamos Firefox 162.0.2, Brave 1.101.68, Zen 1.28b y Chromium 156.0.8078.159 de Debian en un equipo Linux (Ubuntu 24.04.5, 16 CPU virtuales y 64 GB de memoria). Cada navegador fue el primero una vez en cuatro rondas por tarea. Cronometramos las mismas tres tareas en una página local con perfiles nuevos. Los navegadores dibujaron por software, sin tarjeta gráfica. Esto puede afectar de forma distinta a cada navegador, así que los tiempos de Linux no se pueden comparar con los de Mac. Firefox dibujó las miniaturas en entre 663 y 814 milisegundos."
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",

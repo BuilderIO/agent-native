@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "6320b77c2217",
-      "t": "في Google Docs، يمكنك مشاهدة مؤلف مشارك يحرر الفقرة التي كتبتها للتو. ما المحررات المجانية التي تتيح لكم مواصلة الكتابة معًا، وماذا تكسب بنقل مسودة إلى حاسوبك؟"
+      "h": "910c51e6fde2",
+      "t": "**احتفظ بـ Google Docs إذا كنت تعتمد على مشاركة رابط والعمل معًا على تحرير مسودة.** يمكن لـ ONLYOFFICE فعل ذلك عبر خدمة متصلة، بينما يمنح LibreOffice Writer وWordCraft الكتّاب الذين يعملون بمفردهم تحكمًا أكبر في الصفحة المطبوعة."
     },
     "alt:google-docs:overview": {
-      "h": "b8aa36398be6",
-      "t": "يقدم **ONLYOFFICE** تحريرًا حيًا عبر خدمة سحابية مشتركة. للعمل المنفرد، يستطيع **LibreOffice Writer** تنظيم أطروحة، ولدى **WordCraft** تبويبات Word مألوفة ويقدم **GenOffice Docs** مساعد ذكاء اصطناعي. التطبيقات الأربعة كلها تعمل دون حساب Google."
+      "h": "4278d9174558",
+      "t": "**يتيح ONLYOFFICE التحرير المباشر عبر خدمة مشتركة على الإنترنت.** للعمل الفردي، يساعد LibreOffice Writer على تنظيم الرسائل الجامعية، ويضم WordCraft علامات تبويب مألوفة من Word، ويوفر GenOffice Docs مساعدًا للذكاء الاصطناعي. تعمل التطبيقات الأربعة دون حساب Google."
     },
     "alt:google-docs:orig.intro": {
-      "h": "d0a06bf5f3a6",
-      "t": "Google Docs هو معالج نصوص مجاني في المتصفح، مصنوع لعدة أشخاص يعملون على الصفحة نفسها."
+      "h": "99db3d2f66d8",
+      "t": "Google Docs معالج نصوص مجاني في المتصفح، مصمم لـ **عمل عدة أشخاص على الصفحة نفسها**."
     },
     "alt:google-docs:orig.slides[0].alt": {
       "h": "3d60dfe020c5",
@@ -125,8 +125,8 @@
       "t": "صفحة مساعدة Google"
     },
     "alt:google-docs:app:wordcraft.intro": {
-      "h": "af417ffac9a0",
-      "t": "WordCraft هو معالج نصوص مجاني مفتوح المصدر لحاسوبك، مكتوب من الصفر ليبدو ويعمل كـ Word."
+      "h": "2c35b7f3658d",
+      "t": "WordCraft معالج نصوص مجاني ومفتوح المصدر للكتابة على جهازك. **يتناوب المراجعون على تحرير النسخ.**"
     },
     "alt:google-docs:app:wordcraft.slides[0].alt": {
       "h": "573352d1e3fe",
@@ -173,8 +173,8 @@
       "t": "نشرة إخبارية بصورة سديم واسعة في WordCraft"
     },
     "alt:google-docs:app:wordcraft.rev.intro": {
-      "h": "1ca6d8ded157",
-      "t": "تحققنا من ملفات بأداة سطر أوامر WordCraft على جهاز Mac. يثبّت Get الطبعة الإلكترونية."
+      "h": "f35c32a0fd92",
+      "t": "يناسب WordCraft تقريرًا يحتاج إلى أشكال مرقّمة وحواشٍ سفلية وقائمة مراجع. يثبّت Get محرر الويب، حيث تمكّنا من حفظ ملف Word لكن تعذّر علينا تصدير PDF."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
       "h": "cd1e2a6a2817",
@@ -193,8 +193,8 @@
       "t": "**إنه إصدار مبكر.** يسميه صانعو WordCraft alpha. احفظ نسخة قبل تحرير كبير، خاصة إذا كنت تعمل بموعد نهائي."
     },
     "alt:google-docs:app:wordcraft.rev.bad[1]": {
-      "h": "310fddf7d7bf",
-      "t": "**الجداول الطويلة قد تضيف صفحات.** نما ميزانية الأمم المتحدة ذات 44 صفحة إلى 53 صفحة في PDF من أداة سطر أوامر WordCraft على Mac. تحقق من فواصل الصفحات قبل طباعة تقرير كبير."
+      "h": "ce1bb135ba43",
+      "t": "**تحقّق من فواصل الصفحات قبل الطباعة.** أضافت الجداول الطويلة تسع صفحات إلى ميزانية الأمم المتحدة في ملف PDF الناتج عن أداة سطر الأوامر في WordCraft."
     },
     "alt:google-docs:app:wordcraft.rev.bad[2]": {
       "h": "c92c4202afb8",
@@ -241,8 +241,8 @@
       "t": "هل يستطيع WordCraft فتح Google Docs الخاصة بي؟"
     },
     "alt:google-docs:app:wordcraft.rev.qa[1].a": {
-      "h": "ac8687628959",
-      "t": "في Google Docs، اختر File ثم Download ثم Microsoft Word. افتح تلك النسخة في WordCraft. لن تظهر تغييرات النسخة في Google Doc الأصلي."
+      "h": "d520ad62302d",
+      "t": "نزّل نسخة Microsoft Word من Google Docs وافتحها في WordCraft. لن تظهر التغييرات التي تجريها على النسخة في الملف الأصلي."
     },
     "alt:google-docs:app:wordcraft.rev.qa[1].sources[0]": {
       "h": "8eef8af50958",
@@ -253,8 +253,8 @@
       "t": "وثائق WordCraft"
     },
     "alt:google-docs:app:libreoffice-writer.intro": {
-      "h": "b30173504410",
-      "t": "LibreOffice Writer هو معالج النصوص المجاني الراسخ منذ زمن للكتب والأطروحات وأعمال طويلة أخرى."
+      "h": "466ac01a0f4d",
+      "t": "LibreOffice Writer معالج نصوص مجاني عريق **للكتب والرسائل الجامعية وغيرها من الأعمال الطويلة**."
     },
     "alt:google-docs:app:libreoffice-writer.slides[0].alt": {
       "h": "93730494350f",
@@ -281,8 +281,8 @@
       "t": "**يصمد على مئات الصفحات.** كتب شخص أطروحة كاملة فيه، وآخر يسمي كتابة رواية هناك متعة. غيّر نمط عنوان واحد فتتبعه كل الفصول."
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[1]": {
-      "h": "ef4b989dc9af",
-      "t": "**يمكنك صنع رزمة رسائل مخصصة.** ملأ Writer الأسماء والعناوين من قائمة عندما جربناه على Linux. تحقق من ترتيب العنوان قبل طباعة دفعة كاملة."
+      "h": "e30d35d202a4",
+      "t": "**يمكن لـ Writer تخصيص مجموعة من الرسائل.** أدرج الأسماء والعناوين من قائمتنا، لكن تحقّق من ترتيب العنوان قبل الطباعة."
     },
     "alt:google-docs:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -297,8 +297,8 @@
       "t": "**يبدو مزدحمًا بعد Docs.** الأزرار صغيرة وكثيرة. توقع البحث في البداية."
     },
     "alt:google-docs:app:libreoffice-writer.rev.bad[2]": {
-      "h": "45377d796e85",
-      "t": "**ستحتاج التحقق من إعدادات التدقيق.** عندما جربناه على Linux، أمسك Writer بأخطاء إملائية لكنه فاتته أخطاء نحوية اثنان. تشرح مساعدته كيفية تشغيل LanguageTool لفحوصات النحو."
+      "h": "242ad22938c1",
+      "t": "**تحقّق من إعدادات التدقيق اللغوي.** اكتشف Writer الأخطاء الإملائية لكنه لم يكتشف الأخطاء النحوية، وتشرح المساعدة كيفية تفعيل LanguageTool للتدقيق النحوي."
     },
     "alt:google-docs:app:libreoffice-writer.rev.q[0].text": {
       "h": "1a4af8dce540",
@@ -365,8 +365,8 @@
       "t": "صفحة ترخيص LibreOffice"
     },
     "alt:google-docs:app:onlyoffice.intro": {
-      "h": "1e7818c94131",
-      "t": "ONLYOFFICE هو حزمة مكتب مجانية لحاسوبك تستطيع أيضًا الاتصال بخدمة سحابية أو خادمك الخاص."
+      "h": "a5fa15c2e2b6",
+      "t": "ONLYOFFICE حزمة مكتبية مجانية لجهازك، ويمكنها أيضًا **الاتصال بخدمة سحابية أو بخادمك الخاص**."
     },
     "alt:google-docs:app:onlyoffice.slides[0].alt": {
       "h": "ef25646b1b68",
@@ -393,8 +393,8 @@
       "t": "**يمكنك ما تزال الكتابة معًا.** يقول صانعه إنه بمجرد توصيله بـ Dropbox أو Nextcloud أو خادمك الخاص، يستطيع عدة أشخاص الكتابة في مستند واحد."
     },
     "alt:google-docs:app:onlyoffice.rev.good[1]": {
-      "h": "db8112db756a",
-      "t": "**احتفظت معظم المستندات بعدد صفحاتها.** احتفظت ملفات PDF من أداة سطر أوامر ONLYOFFICE بعدد الصفحات في 18 من 22 مستندًا مقارنة بـ PDF المؤلفين من Word. رتّب اختبار منفصل بـ 1,000 ملف من صانع أداة منافسة طبعة خادم ONLYOFFICE الأولى بين هذه الأربعة."
+      "h": "a33a6c48d07b",
+      "t": "**احتفظت معظم ملفات PDF بعدد صفحات الملف الأصلي.** صنّف اختبار منفصل أجراه مطوّر أداة منافسة إصدار خادم ONLYOFFICE في المرتبة الأولى بين هذه الخيارات الأربعة."
     },
     "alt:google-docs:app:onlyoffice.rev.good[2]": {
       "h": "d4c9a2ddb121",
@@ -405,8 +405,8 @@
       "t": "**المشاركة ليست بنقرة واحدة بعد الآن.** يحتاج الجميع وصولًا لخدمة السحابة نفسها، أو يجب أن يرعى شخص خادمًا. في Docs، كنت ترسل رابطًا."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "9131e21085f9",
-      "t": "**تحقق من التسميات والتعليقات.** في ملفات حُفظت من نافذة سطح مكتب ONLYOFFICE، التحمت كلمات في بعض تسميات الصور وفقدت بعض التعليقات المخفية روابطها بالصفحة."
+      "h": "578eaf105d21",
+      "t": "**تحقّق من التسميات التوضيحية والتعليقات.** احتوت بعض الملفات المحفوظة على كلمات متصلة في التسميات التوضيحية للصور أو تعليقات مخفية لم تعد تشير إلى المقطع الصحيح."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -469,8 +469,8 @@
       "t": "موقع ONLYOFFICE"
     },
     "alt:google-docs:app:genoffice-docs.intro": {
-      "h": "e761a4ec7303",
-      "t": "GenOffice Docs هو معالج نصوص مجاني لحاسوبك مع مساعد ذكاء اصطناعي يحرر المستند نفسه."
+      "h": "72c2c230411f",
+      "t": "GenOffice Docs معالج نصوص مجاني لجهازك، ويضم **مساعدًا للذكاء الاصطناعي يحرّر المستند نفسه**."
     },
     "alt:google-docs:app:genoffice-docs.slides[0].alt": {
       "h": "8aa81648c3ad",
@@ -541,8 +541,8 @@
       "t": "هل يرسل GenOffice مستنداتي إلى أي مكان؟"
     },
     "alt:google-docs:app:genoffice-docs.rev.qa[1].a": {
-      "h": "6936fb158b3b",
-      "t": "ليس أثناء التحرير فقط. عندما تطلب مساعدة مساعد عبر الإنترنت، يذهب النص الذي يحتاجه إلى تلك الشركة، وعبر Genspark إذا سججلت الدخول هناك. يُبلّغ التطبيق أيضًا عن كيفية استخدامه، دون أسماء ملفات أو محتويات، ويمكنك إيقاف ذلك في الإعدادات."
+      "h": "59af6ff38139",
+      "t": "تقول GenOffice إن التحرير وحده يُبقي ملفك على جهازك. أما المساعد عبر الإنترنت فيتلقى النص الذي يحتاج إليه عبر Genspark إذا سجّلت الدخول إليه هناك.\n\nلا تتضمن تقارير الاستخدام أسماء الملفات أو محتوياتها، ويمكنك إيقافها من Settings."
     },
     "alt:google-docs:app:genoffice-docs.rev.qa[1].sources[0]": {
       "h": "dd866e756af7",
@@ -561,8 +561,8 @@
       "t": "GenOffice على GitHub"
     },
     "alt:google-docs:compat.heading": {
-      "h": "e631d61e0afa",
-      "t": "هل يمكن لمسودة الانتقال إلى ملف على حاسوبك؟"
+      "h": "cc0ff4ab349f",
+      "t": "هل يمكنني أخذ مسوداتي معي؟"
     },
     "alt:google-docs:compat.body": {
       "h": "d7566a203a9d",
@@ -644,81 +644,17 @@
       "h": "86ea9fa7d2af",
       "t": "صورة Google Docs: فقط بعض الخطط المدفوعة لديها مكالمات الفيديو."
     },
-    "orig:google-docs:plans": {
-      "h": "d8a35e160948",
-      "t": "Google Docs مجاني مع حساب Google. بعض الميزات، منها Gemini، تحتاج خطة مدفوعة، تغطي تطبيقات عمل Google الأخرى أيضًا. تم التحقق في ديسمبر 2026."
-    },
-    "orig:google-docs:guideLink": {
-      "h": "5841f64642e9",
-      "t": "قارن بدائل Google Docs المجانية"
-    },
-    "orig:google-docs:win.alt": {
-      "h": "3d60dfe020c5",
-      "t": "صفحة Google Docs بجانب الاختيار بين Pages وPageless"
-    },
-    "orig:google-docs:slides[0].alt": {
-      "h": "3d60dfe020c5",
-      "t": "صفحة Google Docs بجانب الاختيار بين Pages وPageless"
-    },
-    "orig:google-docs:slides[1].alt": {
-      "h": "cc76423e072f",
-      "t": "مؤشران مسميان في مستند Google Docs واحد أثناء مكالمة فيديو"
-    },
-    "orig:google-docs:slides[1].caption": {
-      "h": "58defe1e306a",
-      "t": "فقط بعض الخطط المدفوعة لديها مكالمات الفيديو."
-    },
-    "orig:google-docs:slides[2].alt": {
-      "h": "8618ccfafa38",
-      "t": "تعليق في Google Docs مُسند لزميل"
-    },
-    "orig:google-docs:slides[3].alt": {
-      "h": "efeb18158eec",
-      "t": "نسخ سابقة من مستند Google Docs مدرجة حسب المؤلف"
-    },
-    "orig:google-docs:slides[4].alt": {
-      "h": "02283cac0eb0",
-      "t": "نافذة المشاركة في Google Docs مع أدوار المشاهد والمعلق والمحرر"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.heading": {
-      "h": "f45c5a59f5eb",
-      "t": "هل يمكنك الاحتفاظ بمراجعك عندما تنقل أطروحة؟"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.body": {
-      "h": "1b2daf55dd54",
-      "t": "**تحقق أولًا من مدير المراجع الذي تستخدمه.** تدرج وثائق WordCraft دعم Zotero وتستبعد EndNote وMendeley. يستطيع WordCraft بناء قائمة محتويات من العناوين وترقيم الهوامش. أفاد قارئ بكتاب فيه أشكال كثيرة جدًا للفتح، لذا جرّب فصلًا والصور في مكانها."
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
-      "h": "d981cd7d2dcb",
-      "t": "الصفحة الأولى من تقرير في WordCraft، مع صورة واسعة وثلاثة أشكال رئيسية."
-    },
-    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
-      "h": "d90bd13847fb",
-      "t": "ورقة علمية قصيرة في WordCraft بمعادلتين وجدول."
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "أرشيف Carol M. Highsmith، مكتبة الكونغرس"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
-      "h": "2916797175d1",
-      "t": ". انظر "
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
-      "h": "51e1e20a39d7",
-      "t": "التقرير حول الكتاب مع الأشكال"
-    },
-    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
+    "cmp:google-docs:gridIntro": {
+      "h": "6407bf2f7938",
+      "t": "لتحرير مسودة مشتركة، **يحتاج ONLYOFFICE إلى خدمة متصلة للتحرير المباشر**. في WordCraft، يتناوب المراجعون على تحرير النسخ."
     },
     "cmp:google-docs:takeaway": {
-      "h": "2a74d645dc58",
-      "t": "**يعتمد على ما إذا كنت تكتب بمفردك.** بمفردك، اختر LibreOffice Writer للأعمال الطويلة أو WordCraft لصفحات بأسلوب Word. معًا، اختر ONLYOFFICE، موصولًا بخدمة سحابية أو خادمك الخاص. **ابقَ مع Google Docs إذا كنت تكتب مع آخرين معظم الأيام.**"
+      "h": "30e0d6344036",
+      "t": "**واصل استخدام Google Docs للتعاون اليومي.** جرّب ONLYOFFICE إذا كان بإمكان فريقك ربطه بخدمة مشتركة.\n\nللعمل الفردي، اختر Writer للتقارير الطويلة أو WordCraft للصفحات المألوفة بتنسيق Word. يضيف GenOffice Docs مساعدًا للذكاء الاصطناعي، لكن تحقّق من أن المراجعين يستطيعون رؤية تعديلاتك."
     },
     "cmp:google-docs:method": {
-      "h": "5f2e593ea1fc",
-      "t": "لمقارنة فواصل الأسطر والصفحات، جربنا 22 ملف Word منشورًا بأدوات سطر أوامر البدائل الأربعة كلها. أنهى GenOffice Docs عدد 21، وأنهى الآخرون الـ 22 كلها. لـ WordCraft، استخدمنا أداة سطر أوامر النسخة 0.21.0 على جهاز Mac. يثبّت Agent-Native الطبعة الإلكترونية من WordCraft، التي لم نمررها عبر فحوصات الملفات الـ 22 تلك. اختبرنا قائمة تصديره منفصلة. كما صدّرنا مستندًا قصيرًا إلى PDF في تطبيق Mac من WordCraft، النسخة 0.21.0. للتحرير والحفظ، استخدمنا نافذة ONLYOFFICE الخاصة، ونصًا برمجيًا شغّل LibreOffice Writer دون فتح نافذة، وأدوات سطر أوامر WordCraft وGenOffice Docs. لم نجرب الكتابة معًا في ONLYOFFICE أو مساعد الذكاء الاصطناعي في GenOffice Docs. لـ Google Docs اعتمدنا على وثائق Google الخاصة وما يفيد به الناس.\n\nنعدّ تقريرًا لمحرر فقط عندما يناقش ذلك المحرر تحديدًا أو يقيّم ميزة خاصة به. التعليقات العامة حول الحزمة المكتبية لا تُحسب. وجدنا 13 تقريرًا مباشرًا حول GenOffice Docs. نحتاج 40 لتقييم آراء المستخدمين، لذا درجة إجماليه مبنية على الفئات المقيّمة الأخرى.\n\nساعد نموذج Gemini في فرز مراجعات المستخدمين على هذه الصفحة. صانعه، Google، يصنع أيضًا Google Docs.\n\nGoogle Docs علامة تجارية لـ Google LLC. هذا الدليل غير معتمد من Google ولا تابع لها بأي طريقة."
+      "h": "f127fa925495",
+      "t": "استخدمنا أداة سطر الأوامر في WordCraft على جهاز Mac لإنشاء ملفات PDF. زاد عدد صفحات ميزانية الأمم المتحدة من 44 إلى 53 صفحة.\n\nعلى Linux، أدرج Writer الأسماء والعناوين ولم يكتشف خطأين نحويين. تحقّقنا من التعليقات المخفية والتسميات التوضيحية للصور في الملفات المحفوظة من نافذة ONLYOFFICE على سطح المكتب.\n\nطابقت ملفات PDF الناتجة عن أداة سطر الأوامر في ONLYOFFICE عدد الصفحات الذي حدده المؤلفون في 18 من أصل 22 مستندًا. أجرى مطوّر أداة منافسة مقارنة لإصدار الخادم في اختبار منفصل شمل 1,000 ملف.\n\nللتحقق من التوافق، اكتفينا بفحص فتح الملفات. استخدمنا 12 ملف DOCX منشورًا من GOV.UK وقارنّا تنسيقها ببرنامج Word. يستطيع Google Docs تنزيل مستند بهذا التنسيق، لكننا لم نفتح هذه الملفات عبر Google Docs. استخدمنا إصدار الويب من WordCraft 0.21.0 وGenOffice Docs 0.15.259 على أجهزة Mac. وبالنسبة إلى LibreOffice Writer 26.8.4.1، تحقّقنا من ملفات PDF التي أنشأها على Linux من دون فتح نافذة. قد تفسّر الخطوط البديلة بعض التغييرات في فواصل الأسطر والصفحات.\n\nلا توضّح ملاحظات إصدار Google دائمًا موعد وصول التحديث إلى الجميع، لذلك لم نتمكن من تأكيد سجل كامل لتواريخ إصدار Google Docs على مدار عام.\n\nلمقارنة فواصل الأسطر والصفحات، جرّبنا 22 ملف Word منشورًا باستخدام أدوات سطر الأوامر لكل من البدائل الأربعة. أتم GenOffice Docs معالجة 21 ملفًا، وأتمت الأدوات الأخرى معالجة الملفات الـ22 كلها. استخدمنا أداة سطر الأوامر في WordCraft الإصدار 0.21.0 على جهاز Mac. يثبّت Agent-Native إصدار الويب من WordCraft، ولم نختبره باستخدام هذه الملفات الـ22. اختبرنا قائمة Export بشكل منفصل. كما صدّرنا مستندًا قصيرًا إلى PDF في تطبيق WordCraft على Mac، الإصدار 0.21.0. للتحرير والحفظ، استخدمنا نافذة ONLYOFFICE، ونصًا برمجيًا شغّل LibreOffice Writer من دون فتح نافذة، وأدوات سطر الأوامر في WordCraft وGenOffice Docs. لم نجرّب العمل معًا في ONLYOFFICE أو استخدام مساعد الذكاء الاصطناعي في GenOffice Docs. واعتمدنا في Google Docs على وثائق Google وما يذكره المستخدمون.\n\nلا نحتسب تقريرًا لمحرر إلا إذا ناقش ذلك المحرر تحديدًا أو قيّم ميزة خاصة به. لا تُحتسب التعليقات العامة عن الحزمة المكتبية. عثرنا على 17 تقريرًا من مستخدمين لديهم تجربة مباشرة مع GenOffice Docs.\n\nساعدنا نموذج Gemini في تصنيف آراء المستخدمين في هذه الصفحة. ومطوّره، Google، هو أيضًا مطوّر Google Docs.\n\nGoogle Docs علامة تجارية لشركة Google LLC. هذا الدليل غير معتمد من Google وغير تابع لها بأي شكل."
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",
@@ -977,8 +913,8 @@
       "t": "ما أفضل بديل مجاني لـ Google Docs؟"
     },
     "cmp:google-docs:qa[0][1]": {
-      "h": "cb78deb9e68b",
-      "t": "**يعتمد على ما إذا كنت تكتب بمفردك.** بمفردك، اختر LibreOffice Writer للأعمال الطويلة أو WordCraft لصفحات بأسلوب Word. معًا، اختر ONLYOFFICE، موصولًا بخدمة سحابية أو خادمك الخاص."
+      "h": "1d51180c030b",
+      "t": "**للكتابة الفردية، جرّب LibreOffice Writer لتقرير طويل أو WordCraft لأدوات Word المألوفة.** يدعم ONLYOFFICE التحرير المباشر عبر خدمة سحابية أو خادمك الخاص."
     },
     "cmp:google-docs:qa[0][2]": {
       "h": "b7173fd4e18a",
@@ -1032,17 +968,9 @@
       "h": "b3f39a11a93e",
       "t": "ما يتضمنه Google Docs"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "في اختبارنا الأول، لم نستطع معرفة ما إذا جاءت الاختلافات من التطبيقات أو من خطوط بديلة. توقف الاختبار الثاني أثناء الإعداد، قبل أن نستطيع التحقق من الخطوط أو تقييم أي ملفات."
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "غير مُقيّم"
-    },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "لم نقس هذه المحررات مقابل Google Docs بالوقت."
+      "h": "543232642982",
+      "t": "استبعدنا GenOffice Docs من اختبار السرعة لأننا لم نتمكن من قياس وقت أي من المهام الثلاث بشكل موثوق في الاستخدام الفعلي."
     },
     "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
       "h": "51e3a01219f2",
@@ -1065,60 +993,20 @@
       "t": "لا يوجد سجل عام"
     },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "لم نقس هذه التطبيقات بالوقت."
+      "h": "36f321eeb748",
+      "t": "لم نتمكن من إيجاد طريقة عادلة لقياس وقت هذه التطبيقات ومقارنتها. يعمل Google Docs مع خوادم Google، لذا ستتأثر نتائجنا جزئيًا بسرعة اتصال الإنترنت."
     },
     "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يتم اختباره بعد"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "في اختبارنا الأول، لم نستطع معرفة ما إذا جاءت الاختلافات من التطبيقات أو من خطوط بديلة. توقف الاختبار الثاني أثناء الإعداد، قبل أن نستطيع التحقق من الخطوط أو تقييم أي ملفات."
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "غير مُقيّم"
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "لم نقس هذه المحررات مقابل Google Docs بالوقت."
-    },
-    "gr:alternatives/google-docs:LibreOffice Writer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يتم اختباره بعد"
+      "h": "6cd49c0652e4",
+      "t": "يتعذّر الاختبار حاليًا"
     },
     "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "في اختبارنا الأول، لم نستطع معرفة ما إذا جاءت الاختلافات من التطبيقات أو من خطوط بديلة. توقف الاختبار الثاني أثناء الإعداد، قبل أن نستطيع التحقق من الخطوط أو تقييم أي ملفات."
+      "h": "086ba879a6c0",
+      "t": "لم نتحقق من التنسيق الأصلي في نافذة ONLYOFFICE للمستندات الـ 12 نفسها."
     },
     "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "غير مُقيّم"
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.s": {
-      "h": "b3a46b9ce833",
-      "t": "لم نقس هذه المحررات مقابل Google Docs بالوقت."
-    },
-    "gr:alternatives/google-docs:ONLYOFFICE Document Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يتم اختباره بعد"
-    },
-    "gr:alternatives/google-docs:WordCraft:Compatibility.s": {
-      "h": "81dca15370a6",
-      "t": "في اختبارنا الأول، لم نستطع معرفة ما إذا جاءت الاختلافات من التطبيقات أو من خطوط بديلة. توقف الاختبار الثاني أثناء الإعداد، قبل أن نستطيع التحقق من الخطوط أو تقييم أي ملفات."
-    },
-    "gr:alternatives/google-docs:WordCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "غير مُقيّم"
-    },
-    "gr:alternatives/google-docs:WordCraft:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "لم نقس هذه التطبيقات بالوقت."
-    },
-    "gr:alternatives/google-docs:WordCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يتم اختباره بعد"
     }
   }
 }

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "61450dc4a2bf",
-      "t": "直接在 3D 模型上畫鏽、刮痕和磨損皮革是一種享受，Substance 3D Painter 讓這成為常態。價格正是讓人另尋替代品的原因。"
+      "h": "d558cd823de8",
+      "t": "**試試 TextureCraft，用熟悉的圖層和遮罩繪製新模型。** 如果要修改現有作品，請繼續使用 Painter，因為這些替代方案都無法開啟我們的 SPP 專案。"
     },
     "alt:substance-3d-painter:overview": {
-      "h": "ce2645d285bc",
-      "t": "TextureCraft 把材質、模型和圖層放在 Painter 使用者預期位置，但它仍處於早期階段，檔案格式可能改變。ArmorPaint 一次 $19，已超過 1.0。Material Maker 先建立材質再繪畫。現有的 Painter 專案只能在 Painter 中繼續編輯，因為三款替代品都沒有列出它的 SPP 檔案。"
+      "h": "c40d2ce5a2cf",
+      "t": "TextureCraft 的專案格式可能會改變，因此也請匯出完成的圖片。ArmorPaint 的現成應用程式售價為 $19；如果您想自行製作材質，Material Maker 會很合適。"
     },
     "alt:substance-3d-painter:orig.intro": {
       "h": "e7fbac1fa690",
@@ -113,8 +113,8 @@
       "t": "**AI 代理程式也能幫忙。**TextureCraft 的指南說，代理程式可以烘焙貼圖、新增圖層、繪畫和匯出，這對要以相同方式完成三十個箱子特別有幫助。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
-      "h": "378b4b69a1b8",
-      "t": "**模型打不開時試 File > New Project。**這對一個在 Mac 上 TextureCraft 0.7.3 直接開啟失敗的 OBJ 檔案有效。"
+      "h": "c49b1e427a11",
+      "t": "**如果模型無法開啟，請試試 File > New Project。** 在 Mac 上，有個 OBJ 檔案無法直接在 TextureCraft 中開啟，這個方法成功了。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
       "h": "fc37fe987b90",
@@ -153,8 +153,8 @@
       "t": "TextureCraft 文件"
     },
     "alt:substance-3d-painter:app:armorpaint.intro": {
-      "h": "7947ce629bf2",
-      "t": "一款開源繪畫應用程式，2026 年達到 1.0 版：自己從原始碼建立免費，現成的應用程式 $19。"
+      "h": "bd7802a88770",
+      "t": "ArmorPaint 可讓您直接在模型上繪製，一次購買需 $19；如果您自行建置，則可免費使用。"
     },
     "alt:substance-3d-painter:app:armorpaint.good": {
       "h": "ddab9fff66f6",
@@ -193,8 +193,8 @@
       "t": "**紋理分塊共用同一個解析度。**你無法只為一個分塊提高解析度，讓臉比角色其餘部分更有細節。"
     },
     "alt:substance-3d-painter:app:armorpaint.rev.bad[1]": {
-      "h": "a96c2decb3bc",
-      "t": "**邊緣磨損要多一步。**在 Linux 的 ArmorPaint 中要點亮鞋子的邊緣，我們烘焙了一張表面貼圖並用它當遮罩。"
+      "h": "ba35f7d1d3d4",
+      "t": "**製作磨損邊緣需要多做一步。** 為了讓 ArmorPaint 中鞋子的邊緣變亮，我們烘焙了表面貼圖，並將它用作遮罩。"
     },
     "alt:substance-3d-painter:app:armorpaint.rev.q[0].text": {
       "h": "a52b9e6f4275",
@@ -353,8 +353,8 @@
       "t": "Designer 材質在這裡保留滑桿。Adobe 販售 Substance 3D Collection；Steam 列出 2026 版單次購買，更新至 2027 年 3 月。"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[0]": {
-      "h": "f626e882057e",
-      "t": "無法讀取 .spp"
+      "h": "4562eafefbaf",
+      "t": "12 個中有 0 個成功開啟"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[1]": {
       "h": "c2c3760af8ce",
@@ -365,8 +365,8 @@
       "t": "製作者說，紋理貼圖資料夾會匯入為一個填充圖層，留在原始圖層和遮罩之後。我們尚未用 Painter 匯出試過。"
     },
     "alt:substance-3d-painter:compat.table.row[2].c[0]": {
-      "h": "220b2767123d",
-      "t": "未列出 .spp"
+      "h": "4562eafefbaf",
+      "t": "12 個中有 0 個成功開啟"
     },
     "alt:substance-3d-painter:compat.table.row[2].c[1]": {
       "h": "469f1701eb82",
@@ -377,8 +377,8 @@
       "t": "從 OBJ、FBX、Blender 或 glTF 檔案開啟模型，而非 Painter 專案。現成應用程式一次 $19。"
     },
     "alt:substance-3d-painter:compat.table.row[3].c[0]": {
-      "h": "16a32def0e90",
-      "t": "只有自己的格式"
+      "h": "4562eafefbaf",
+      "t": "12 個中有 0 個成功開啟"
     },
     "alt:substance-3d-painter:compat.table.row[3].c[1]": {
       "h": "962e64b76196",
@@ -388,45 +388,17 @@
       "h": "886f57b700e0",
       "t": "它的程式碼只載入它自己的兩種專案類型，所以 Painter 專案要在它自己的格式中從模型重新開始。"
     },
-    "orig:substance-3d-painter:plans": {
-      "h": "54b62df936bd",
-      "t": "Adobe 在 Substance 3D Collection 中販售 Painter，每月 $59.99。在 Steam 上，同時包含 Designer 和 Painter 的 Indie 方案每月 $24.99，或者你可以一次買斷 2026 版，價格 $199.99，更新至 2027 年 3 月。已於 2026 年 12 月查核。"
-    },
-    "orig:substance-3d-painter:guideLink": {
-      "h": "947f38614ceb",
-      "t": "查看所有 Substance 3D Painter 的替代品"
-    },
-    "orig:substance-3d-painter:slides[0].alt": {
-      "h": "8bfe4d6e26df",
-      "t": "Substance 3D Painter 中的綠色繪畫機器和顏料罐，左側是材質，右側是圖層"
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
-      "h": "6e599e62a901",
-      "t": "較小的紋理能省下多少記憶體？"
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
-      "h": "e510d976fc7b",
-      "t": "在這個 TextureCraft 範例中，**把兩個尺寸都減半，估計值會減少四分之三**。Budget maps 模組估計的是紋理的記憶體，不是整個場景。我們還沒有在遊戲引擎中查核匯出。"
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
-      "h": "10cdc99166a1",
-      "t": "TextureCraft 中的 Budget maps 窗口，顯示全解析度 9.33 MB，半解析度 2.33 MB"
-    },
-    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
-      "h": "82c8403c4507",
-      "t": "Budget maps 模組"
-    },
     "cmp:substance-3d-painter:gridIntro": {
       "h": "844dbea665ec",
       "t": "**TextureCraft 列出了繪畫者日常的大多數工具。**ArmorPaint 具備基礎功能，從遮罩到烘焙和遊戲匯出都有。Material Maker 讓你在同一應用程式中建立重複圖案並用它繪畫。"
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "96bac140b39e",
-      "t": "**留在 Substance 3D Painter，**如果你與團隊共用專案，或有舊專案要完成。\n\n**試試 TextureCraft** 做你自己的新道具，如果你能接受早期版本。請備份你的作品，因為它的檔案格式仍可能改變。\n\n**查看 ArmorPaint，**如果你寧願一次付一點錢，買一款已超過 1.0 的應用程式。在 Linux 上做邊緣磨損，我們用烘焙貼圖當遮罩。\n\n**查看 Material Maker，**如果你喜歡建立材質，而且只是偶爾繪畫。"
+      "h": "189fe6823565",
+      "t": "**如果您會和團隊分享專案，或還有舊專案要完成，請繼續使用 Substance 3D Painter。**\n\n如果您能接受早期版本，可以試試 TextureCraft 來製作自己的新道具。請保留作品副本，因為它的檔案格式仍可能改變。\n\n如果您比較想一次付一點錢，買一款已超過 1.0 版的應用程式，可以看看 ArmorPaint。在 Linux 上製作磨損邊緣時，我們用烘焙貼圖當作遮罩。\n\n如果您喜歡製作材質，而且只是偶爾繪圖，可以看看 Material Maker。"
     },
     "cmp:substance-3d-painter:method": {
-      "h": "7e237cfc3c54",
-      "t": "在 Mac 上查核另外四個工具，包括貼圖烘焙和邊緣磨損之後，我們給 Material Maker 的功能評級為 D。\n\n我們從 Adobe 的文件中取得 Substance 3D Painter 的功能。SPP 是 Painter 自己的格式，所以我們把它的相容性計為 100。我們沒有另外測試相容性。我們還沒有試著在 TextureCraft web 0.7.3 中開啟 Painter 專案。Get 安裝的是 TextureCraft 網頁版（0.7.3）。我們用 TextureCraft 0.7.4 匯入相機模型、烘焙它、利用遮罩和邊緣磨損加上皮革、金屬和玻璃，並渲染它，全程用它的命令列工具。這涵蓋 16 行中的四行：圖層和遮罩、會在邊緣磨損的材質、從模型烘焙貼圖，以及逼真預覽。其餘 12 行來自製作者的文件和原始碼。我們也在 Mac 應用程式中開啟了完成的相機。我們在 Linux 上從原始碼建立 ArmorPaint 1.1，試了它的圖層、遮罩、烘焙、匯出和紋理分塊。我們沒有買 $19 的應用程式。我們在 Linux 和 Mac 上查核了 Material Maker 1.8。在 Linux 上我們試了遮罩、填滿平面展開的一塊，以及把影像彎曲貼合表面。在 Mac 上我們查核了烘焙、邊緣磨損、工作室色彩設定和逼真預覽。我們也看了它的 Load 窗口，它沒有列出 Painter 專案，但我們還沒有試著開啟一個。它的程式碼只載入它自己的兩種專案檔案類型，所以它的相容性分數是 0。每一行都說明我們試了什麼，其餘來自每款應用程式的手冊和原始碼。我們計算兩次功能分數，第一次跳過未知項，第二次把它們當成缺失。若字母相同，我們採用較低的分數。若字母不同，或超過五分之一的功能未知，我們不給評級。功能評級涵蓋 16 個工具：完整支援計一分，部分支援計半分，每個工具權重相同。我們把直接在模型上繪畫排除在功能表之外，因為我們無法在 Substance 3D Painter 中試它。效能不評級，因為我們還沒有對這些應用程式中的任何一款計時。相機是 Rajil Jose Macatangay 的 Camera 01，來自 Poly Haven。最後更新於 2026 年 12 月。"
+      "h": "e0688afad137",
+      "t": "在 Mac 上多檢查了四項工具，包括貼圖烘焙和磨損邊緣之後，我們給 Material Maker 的功能評為 D。\n\nSubstance 3D Painter 的功能資訊取自 Adobe 文件。Painter 是 SPP 檔案的參考標準。\n\n我們在 Linux 上用 TextureCraft 0.7.3 命令列工具、從原始碼建置的 ArmorPaint tag 26.11，以及 Material Maker 1.8，嘗試開啟相同的 12 個已公開專案。沒有任何一個成功開啟。\n\n我們沒有在 TextureCraft 網頁版測試 SPP 檔案。Get 會安裝 TextureCraft 網頁版（0.7.3）。\n\n我們使用 TextureCraft 0.7.4，透過命令列工具匯入相機模型、烘焙貼圖、使用遮罩和磨損邊緣加入皮革、金屬和玻璃，並進行算圖。這涵蓋 16 個項目中的四項：圖層和遮罩、邊緣磨損材質、從模型烘焙貼圖，以及寫實預覽。其餘 12 項來自開發者文件和原始碼。我們也在 Mac 應用程式中開啟了完成的相機模型。OBJ 檔案的替代開啟方式則是在 Mac 上使用 TextureCraft 0.7.3 測試。\n\nArmorPaint 在 2026 年推出 1.0 版。我們在 Linux 上從原始碼建置 ArmorPaint 1.1，並測試圖層、遮罩、烘焙、匯出和紋理平鋪。我們尚未購買 $19 的應用程式。\n\n我們在 Linux 和 Mac 上檢查了 Material Maker 1.8。在 Linux 上，我們測試遮罩、填滿平面配置中的一個部分，以及彎曲圖片來貼合表面。在 Mac 上，我們檢查烘焙、邊緣磨損、工作室色彩設定和寫實預覽。它的 Load 視窗和專案讀取器只接受 .ptex 和 .mmpp 檔案。每個項目都會說明我們測試了什麼，其餘資訊來自各應用程式的手冊和原始碼。\n\n我們會計算兩次功能評分，第一次略過未知項目，第二次則把未知項目算作缺少。如果兩次的字母評等相同，就採用較低的分數。如果評等不同，或超過五分之一的功能未知，就不給評等。功能評等涵蓋 16 項工具：完整支援得一分，部分支援得半分，每項工具的權重相同。由於我們無法在 Substance 3D Painter 中測試直接在模型上繪圖，因此沒有把這項功能列入功能表格。我們在 Linux 上使用 NVIDIA L4 GPU，以相同的 65,536 個三角形網格和 4K 工作測量 TextureCraft 0.7.4 和 Material Maker 1.8 的時間；Substance 3D Painter 需要登入 Adobe 帳戶，因此沒有納入這次 Linux 測試。我們仍在測量自行建置的 ArmorPaint 1.1（tag 26.11）Linux 原始碼版本。相機模型是 Rajil Jose Macatangay 在 Poly Haven 發布的 Camera 01。最後更新於 2026 年 12 月。"
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
@@ -489,12 +461,36 @@
       "t": "Adobe 的文件說明 Alembic 網格匯入。Painter 和 TextureCraft 匯入單一影格。TextureCraft 排除了較舊的 HDF5 檔案。Painter 是否開啟那個舊格式未知。Linux 上的 ArmorPaint 拒絕了 Alembic 立方體，Material Maker 的手冊沒有列出該格式。"
     },
     "cmp:substance-3d-painter:row:studio-color.note": {
-      "h": "8b044bb865d0",
-      "t": "TextureCraft 顯示 OpenColorIO 設定，但不讓你使用它。在 Linux 上，ArmorPaint 中沒有找到 OpenColorIO 設定，但無法排除。Mac 的 Material Maker 中沒有找到 OpenColorIO 設定。"
+      "h": "4b57bcada033",
+      "t": "TextureCraft 會顯示 OpenColorIO 設定，但無法讓您使用。ArmorPaint 可以載入色彩查找表，但我們無法確認它是否支援 OpenColorIO 設定。在 Mac 版 Material Maker 中，我們沒有找到 OpenColorIO 設定。"
     },
     "cmp:substance-3d-painter:fb[1].miss": {
       "h": "af2140b8bcc8",
       "t": "有人說 0.7.0 到 0.7.2 在他們的個人電腦啟動時就關閉了。0.7.3 版停用了被懷疑是那些當機原因的記憶體檢查。"
+    },
+    "cmp:substance-3d-painter:trial.summary": {
+      "h": "1ec690ec0c94",
+      "t": "TextureCraft 桌面應用程式**烘焙陰影到紋理時最省時間**。它大約花六秒，Material Maker 則要 25 秒；如果您經常修改模型，這個差異會很明顯。\n\nTextureCraft 開啟模型和匯出遊戲紋理也更快。我們仍在測量 ArmorPaint 的時間。Painter 需要登入 Adobe 帳戶，因此我們沒有測量它的時間。"
+    },
+    "cmp:substance-3d-painter:trial.method": {
+      "h": "d6c7e0611d3a",
+      "t": "我們於 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 電腦上測量 TextureCraft 0.7.4 和 Material Maker 1.8 的時間（兩者都是原生 Linux 版本，在 NVIDIA L4 上使用 Vulkan，未使用瀏覽器）。這台電腦配備 16 個虛擬 CPU、62 GB 記憶體、23 GB VRAM 的 NVIDIA L4 GPU，以及 1920x1080 Xorg 顯示器。兩款應用程式都使用同一個自行製作的 65,536 個三角形雕刻球體模型，模型帶有深凹槽和凹洞，並使用完整的單一 UV 貼圖。每款應用程式都以交替順序執行三項工作五次，每次只開啟一款應用程式，並使用新的處理程序和已暖機的 Vulkan 著色器快取；採用中間值。每項工作會扣除十分之一秒，只有至少一款應用程式需要一秒或以上的工作才會計入。開啟網格的計時會持續到 2048 像素繪圖視窗顯示雕刻模型並穩定為止：TextureCraft 從全新啟動後直接開啟 OBJ（包含啟動時間），Material Maker 則會加上 New paint project 對話方塊在 2048x2048 設定下的兩次等待時間。烘焙會以 4096x4096 解析度，每個像素使用 64 條 Vulkan GPU 光線，光線距離為 3.555 個世界單位（也就是網格完整邊界框的對角線），不使用降噪或反鋸齒；計時到磁碟上確認有 8 位元 4096x4096 PNG 檔案為止（TextureCraft 的時間包含在著色 3D 檢視中烘焙，以及匯出 8 位元 PNG）。匯出會寫入三張 4096x4096、8 位元、sRGB 的 Unreal Engine PBR PNG，分別是 Base Color 或 Albedo、Normal，以及 ORM 貼圖；ORM 貼圖的紅色通道是烘焙後的 4K 環境光遮蔽，綠色通道是中等粗糙度，藍色通道的 Metallic 值為零。計時到檔案停止變動為止。我們在配備 NVIDIA L4 顯示卡的 Linux 上測試，沒有在 macOS 或 Windows 上測試。Substance 3D Painter 需要登入 Adobe 帳戶，因此沒有納入這次 Linux 測試。我們自行從公開原始碼的 tag 26.11 建置 ArmorPaint 1.1，並啟用 Vulkan 光線追蹤。選擇輸出資料夾後再按 Bake，會儲存正確的 4K 陰影貼圖；按下 Bake 後才選擇資料夾，則會產生黑色檔案。它的速度測試仍在進行。Material Maker 1.8 的繪圖視窗預設上限為 2048 像素（4096 像素的繪圖專案只顯示黑色剪影），因此兩款應用程式都是以 2048 像素繪圖來開啟網格。Material Maker 1.8 的繪圖專案匯出功能不論專案解析度為何，都只會寫入 128x128 PNG（這是繪圖匯出指令碼中的錯誤），因此 Material Maker 是從連接到烘焙後 4K 環境光遮蔽 PNG 的材質編輯器，匯出相同的三張 4096x4096、8 位元 Unreal Engine 5 PBR 貼圖。在五輪測試中，我們每次都在 Material Maker 計時的匯出完成後，立刻再啟動一次匯出。我們只計入第一次的結果，即使 Material Maker 的匯出時間加倍，它仍是 D。兩款應用程式的環境光遮蔽貼圖亮度不同，是因為它們的計算和儲存方式不同：TextureCraft 計算完整光線命中次數，並儲存線性 8 位元灰階 PNG；Material Maker 則會依表面角度加權命中次數，並儲存較亮的 8 位元 sRGB PNG。兩款應用程式填補貼圖邊緣的方式也不同（TextureCraft 為 32 像素，Material Maker 為 1,024 像素，但網格涵蓋整個 UV 方形），從表面偏移光線的方式也不同（TextureCraft 使用自訂偏移，Material Maker 使用 0.005）。這次測試只涵蓋一個 65,536 個三角形的單一 UV 貼圖網格，以及一次環境光遮蔽烘焙；多 UDIM 道具、曲率或厚度烘焙，以及大量圖層堆疊，可能會有不同結果。"
+    },
+    "cmp:substance-3d-painter:trial.gn[Substance 3D Painter]": {
+      "h": "bcda0781e9ec",
+      "t": "我們尚未測量 Substance 3D Painter 的時間。它需要登入 Adobe 帳戶，因此沒有納入我們的 Linux 測試。"
+    },
+    "cmp:substance-3d-painter:trial.gn[ArmorPaint]": {
+      "h": "cdbfe651af52",
+      "t": "我們仍在測量 ArmorPaint 1.1 的時間。這是我們從公開原始碼的 tag 26.11 自行建置的版本。選擇輸出資料夾後再按 Bake，會儲存正確的 4K 陰影貼圖；按下 Bake 後才選擇資料夾，則會產生黑色檔案。"
+    },
+    "cmp:substance-3d-painter:trial.gn[TextureCraft]": {
+      "h": "010d05125311",
+      "t": "我們在 Linux 上使用 Vulkan 和 NVIDIA L4，以原生方式測量 TextureCraft 0.7.4 的時間。開啟時間包含啟動應用程式；烘焙時間包含匯出 8 位元 4096 像素環境光遮蔽 PNG。"
+    },
+    "cmp:substance-3d-painter:trial.gn[Material Maker]": {
+      "h": "d70879ec5900",
+      "t": "我們在 Linux 上使用 Vulkan 和 NVIDIA L4，以原生方式測量 Material Maker 1.8 的時間。由於繪圖專案匯出功能受限於 128x128，它的 4K 三張貼圖 Unreal 匯出是從連接到烘焙後 4K 環境光遮蔽貼圖的材質編輯器執行。"
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
@@ -513,8 +509,8 @@
       "t": "我可以在沒有 Painter 的情況下開啟 SPP 檔案嗎？"
     },
     "cmp:substance-3d-painter:qa[1][1]": {
-      "h": "54e671aa3aba",
-      "t": "這三款應用程式都沒有說可以。趁你還有 Painter 時，從它匯出紋理，也保留模型。"
+      "h": "f9c6337bd0e0",
+      "t": "這些替代方案都無法開啟我們的 SPP 檔案。請趁您還能使用 Painter 時匯出紋理貼圖，並保留使用原始 UV 配置的模型。"
     },
     "cmp:substance-3d-painter:qa[1][2]": {
       "h": "0701ea698cdf",
@@ -580,57 +576,25 @@
       "h": "06b335fd52c4",
       "t": "瀏覽模組"
     },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.s": {
-      "h": "a7408c4ba671",
-      "t": "我們沒有試著在 ArmorPaint 中開啟 Substance 3D Painter 專案。"
-    },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.s": {
-      "h": "769964d2a1d2",
-      "t": "我們在 Linux 上試了自己建立的 ArmorPaint。我們沒有買 Mac 應用程式，也沒有用它和 Painter 計時比較。"
+      "h": "d8225ba3388c",
+      "t": "我們仍在測量 ArmorPaint 的時間。在我們的 Linux 版本中，選擇輸出資料夾後再按 Bake，會儲存正確的 4K 陰影貼圖；按下 Bake 後才選擇資料夾，則會產生黑色檔案。"
     },
     "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/substance-3d-painter:Material Maker:Performance.s": {
-      "h": "cbd8cb810bfc",
-      "t": "我們還沒有在相同模型上對這些應用程式計時。"
-    },
-    "gr:alternatives/substance-3d-painter:Material Maker:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "我們還沒有對這些應用程式計時，因為我們沒有第二份已登入的 Substance 副本來做公平測試。"
+      "h": "bcda0781e9ec",
+      "t": "我們尚未測量 Substance 3D Painter 的時間。它需要登入 Adobe 帳戶，因此沒有納入我們的 Linux 測試。"
     },
     "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.s": {
-      "h": "9f4fb0b4921d",
-      "t": "製作者自己的檔案清單沒有列出 Painter 專案，我們也還沒有在應用程式中測試過。"
-    },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "我們還沒有對這些應用程式計時，因為我們沒有第二份已登入的 Substance 副本來做公平測試。"
-    },
-    "gr:alternatives/substance-3d-painter:TextureCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.s": {
-      "h": "fb6d71e10d3b",
-      "t": "我們還沒有核實評定 TextureCraft 使用者回饋所需的 40 份第一手意見。"
+      "h": "efd76d68fb17",
+      "t": "我們找到兩則近期的親身使用者回報，數量不足以評分。"
     },
     "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",

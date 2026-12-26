@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "70b3f1cd3c34",
-      "t": "¿Qué pasa cuando haces tu guía número 26? La biblioteca gratuita de **Loom** tiene un límite de 25 vídeos. **Cap** te ofrece una grabadora nativa con un editor local, y **Agent-Native Clips** te permite conectar tu propio almacenamiento."
+      "h": "abdb34019384",
+      "t": "**Quédate con Loom si grabas con el móvil o quieres que guarde tus vídeos.** Si has llegado al límite de 25 vídeos o no quieres pagar para recortarlos, Cap graba y edita en tu propio ordenador, y Agent-Native Clips te da enlaces para compartir con un almacenamiento que conectas tú."
     },
     "alt:loom:overview": {
-      "h": "cff9e45720ff",
-      "t": "¿Grabas vídeos para el trabajo? Agent-Native Clips también es gratis para eso, pero tendrás que configurar el almacenamiento por tu cuenta. El plan gratuito de Cap es solo para uso personal, así que consulta primero su licencia de escritorio de pago. Ninguna de las dos sustituye a Loom en el móvil."
+      "h": "e20ccfd55e33",
+      "t": "Cap tiene un editor más completo, pero su plan gratuito es solo para uso personal, así que para grabar por trabajo necesitas una licencia de pago. Agent-Native Clips también es gratis para trabajar, aunque está en fase beta y tienes que configurar el almacenamiento. **Ninguno sustituye a Loom en el móvil.**"
     },
     "alt:loom:orig.intro": {
-      "h": "1f809bd5379d",
-      "t": "Loom graba la pantalla y la cámara, guarda el vídeo y te da un enlace para compartirlo."
+      "h": "fa861e98ff79",
+      "t": "Loom graba la pantalla y la cámara, **guarda el vídeo y te da un enlace para enviarlo**."
     },
     "alt:loom:orig.rev.intro": {
       "h": "431e5deacf97",
@@ -33,8 +33,8 @@
       "t": "**En el plan gratuito, solo se pueden hacer grabaciones cortas.** Tiene un límite de 25 vídeos de hasta cinco minutos cada uno."
     },
     "alt:loom:orig.rev.bad[1]": {
-      "h": "f73c74b1b155",
-      "t": "**Para recortar y descargar hace falta Business.** Ese plan cuesta $18 por persona al mes, según una reseña publicada por ScreenOtter el 10 de diciembre de 2026. ScreenOtter fabrica una grabadora de la competencia."
+      "h": "f596f39da0bd",
+      "t": "**Para recortar y descargar necesitas Business.** Ese plan costaba $18 por persona al mes en diciembre de 2026, así que un recorte ocasional sale caro."
     },
     "alt:loom:orig.rev.q[0].text": {
       "h": "848e6237d07c",
@@ -77,28 +77,28 @@
       "t": "Reseña de Loom de ScreenOtter, 10 de diciembre de 2026. ScreenOtter fabrica una grabadora de la competencia"
     },
     "alt:loom:app:cap.intro": {
-      "h": "aa8f1b8fa10a",
-      "t": "Cap es una grabadora de pantalla de código abierto para Mac, Windows y Linux, con editor local y enlaces para compartir."
+      "h": "c4d913b6bf23",
+      "t": "Cap es un grabador de pantalla de código abierto con un editor que funciona en tu propio ordenador. **Es una buena opción si quieres retocar una grabación antes de compartirla.**"
     },
     "alt:loom:app:cap.slides[0].alt": {
       "h": "885993ca6ac1",
       "t": "Editor de Cap con la grabación de la página web de un mercado, herramientas a la izquierda, ajustes de estilo a la derecha y una línea de tiempo debajo"
     },
     "alt:loom:app:cap.rev.intro": {
-      "h": "17faef721bd5",
-      "t": "Cap graba primero en tu ordenador. Studio Mode mantiene el proyecto en local hasta que exportas un archivo o eliges un enlace para compartir; Instant Mode lo sube mientras grabas, así que el enlace está listo cuando paras. El código de Cap está disponible bajo las licencias AGPLv3 y MIT, y la versión que compiles tú no requiere una licencia de pago."
+      "h": "634275d9b14d",
+      "t": "Cap te deja elegir cada vez que grabas. Studio Mode guarda el vídeo en tu ordenador hasta que lo exportas o lo compartes, mientras que Instant Mode lo sube sobre la marcha, para que el enlace esté listo al terminar."
     },
     "alt:loom:app:cap.rev.good[0]": {
       "h": "e3effcfd2595",
       "t": "**Recorta y retoca gratis.** El editor Studio gratuito incluye recorte, división, máscaras de desenfoque y eliminación de palabras de relleno. Cap afirma que las grabaciones locales no tienen límite de duración."
     },
     "alt:loom:app:cap.rev.good[1]": {
-      "h": "a085fa5ef451",
-      "t": "**Una aplicación nativa para su ordenador.** Cap funciona en Mac, Windows y Linux, y hay una extensión de Chrome independiente para grabar desde el navegador. Su código incluye una aplicación para iPhone, pero en su página de descarga no aparece ninguna descarga para móviles."
+      "h": "07e7e0ef6c07",
+      "t": "**Funciona en la mayoría de los ordenadores.** Hay aplicaciones para Mac, Windows y Linux, además de una extensión de Chrome que graba desde el navegador. No encontramos ninguna aplicación para móvil que se pueda descargar."
     },
     "alt:loom:app:cap.rev.good[2]": {
-      "h": "f5adbd42b4db",
-      "t": "**Puedes importar vídeos de Loom y usar tu propio almacenamiento.** Con Cap Pro puedes importar vídeos de Loom y guardar grabaciones en un servicio de almacenamiento que alquiles por tu cuenta o en Google Drive. También puedes ejecutar Cap en un servidor propio."
+      "h": "c5b2dd05111a",
+      "t": "**Puedes importar vídeos de Loom y usar tu propio almacenamiento.** Con Cap Pro puedes importar vídeos de Loom y guardar las grabaciones en un almacenamiento que alquiles tú o en Google Drive. También puedes ejecutar Cap en tu propio servidor."
     },
     "alt:loom:app:cap.rev.bad[0]": {
       "h": "3d69cff2245d",
@@ -157,8 +157,8 @@
       "t": "Comparación de planes de Cap en su código"
     },
     "alt:loom:app:clips.intro": {
-      "h": "0302bcd0bc9e",
-      "t": "Creamos Agent-Native Clips, una grabadora de pantalla gratuita y de código abierto. Está en fase beta."
+      "h": "3ba33ae06167",
+      "t": "Agent-Native Clips es un grabador de pantalla gratuito y de código abierto, con enlaces para compartir y comentarios. **Es una buena opción si solo pagas Loom para recortar vídeos o añadir contraseñas.** Lo desarrollamos nosotros y está en fase beta."
     },
     "alt:loom:app:clips.slides[0].alt": {
       "h": "45fe5ce1736e",
@@ -169,12 +169,12 @@
       "t": "Editor de Agent-Native Clips con las partes inicial y final de una grabación atenuadas en la línea de tiempo"
     },
     "alt:loom:app:clips.rev.intro": {
-      "h": "615d6face418",
-      "t": "Loom guarda tus grabaciones por ti; con Clips, conectas tu propio almacenamiento. Esta reseña se basa en la documentación de Clips, que no indica ningún límite de 25 vídeos para el almacenamiento conectado."
+      "h": "c37770e99dd7",
+      "t": "Clips funciona de forma muy parecida a Loom: cada grabación tiene una página donde la gente puede verla y comentarla. La diferencia es que tienes que conectar el almacenamiento, así que su documentación no indica un límite de 25 vídeos."
     },
     "alt:loom:app:clips.rev.good[0]": {
-      "h": "3fa037daa848",
-      "t": "**Recorta gratis.** Ajusta los extremos de un corte en la línea de tiempo y deshaz los cambios."
+      "h": "61734300559b",
+      "t": "**Recorta y añade contraseñas gratis.** Ajusta los extremos de un corte en la línea de tiempo y deshazlo si cambias de opinión. Loom cobra por ambas cosas."
     },
     "alt:loom:app:clips.rev.good[1]": {
       "h": "0e1ef26db117",
@@ -183,6 +183,10 @@
     "alt:loom:app:clips.rev.bad[0]": {
       "h": "4cf3b355f5e3",
       "t": "**El almacenamiento puede tener un coste adicional.** Puedes conectar Builder.io, que tiene un plan gratuito, o usar tu propio almacenamiento compatible con S3. Comprueba cuánto pagarás a medida que crezca tu biblioteca."
+    },
+    "alt:loom:app:clips.rev.bad[1]": {
+      "h": "abfbc5aa4445",
+      "t": "**Las grabaciones nuevas son públicas de forma predeterminada.** Cualquiera que tenga el enlace puede verlas, salvo que tú o un administrador cambiéis el ajuste, así que compruébalo antes de enviarlo."
     },
     "alt:loom:app:clips.rev.qa[0].q": {
       "h": "3db9fc98c1c3",
@@ -237,8 +241,8 @@
       "t": "Conserva el original en Loom hasta que hayas comprobado la copia."
     },
     "alt:loom:compat.table.caption": {
-      "h": "b94ae650be9f",
-      "t": "El lector de archivos beta de Clips abrió las 10 grabaciones MP4 de la documentación de Microsoft VS Code. Probamos una de ellas en Cap y se abrió sin iniciar sesión. No probamos el importador de Loom de ninguna de las dos aplicaciones."
+      "h": "428a621674e1",
+      "t": "Clips y Cap abrieron grabaciones MP4 normales de la documentación de VS Code de Microsoft. No probamos el importador de Loom de ninguna de las dos aplicaciones."
     },
     "alt:loom:compat.table.col[0]": {
       "h": "7244613426bf",
@@ -277,76 +281,76 @@
       "t": "Clips indica que copia un vídeo público de Loom cuando Loom ofrece el MP4. Si Loom no ofrece el archivo, el vídeo sigue reproduciéndose desde Loom y no se puede editar en Clips. El plan gratuito Starter de Loom no incluye descargas."
     },
     "cmp:loom:takeaway": {
-      "h": "4828aac936d8",
-      "t": "**Pruebe Cap si quiere una grabadora nativa con un editor local completo, o Agent-Native Clips si quiere conectar su propio almacenamiento.** Siga con Loom si graba con el móvil o quiere que Loom se encargue de sus vídeos.\n\nEl plan gratuito de Cap es para uso personal, así que las grabaciones de trabajo están sujetas a su licencia de escritorio de pago o a Cap Pro."
+      "h": "85f080c09948",
+      "t": "Prueba Cap si quieres un grabador nativo con un editor local completo, o Agent-Native Clips si quieres conectar tu propio almacenamiento. **Quédate con Loom si grabas con el móvil o quieres que Loom se encargue de guardar los vídeos.**\n\nEl plan gratuito de Cap es para uso personal, así que las grabaciones de trabajo requieren su licencia de escritorio de pago o Cap Pro."
     },
     "cmp:loom:method": {
-      "h": "0b45ec076069",
-      "t": "Le dimos a Loom una D en Desarrollo. Su lista de versiones, que consultamos el 22 de diciembre de 2026, mostraba actualizaciones web o para Mac en solo tres de los 12 meses comprendidos entre diciembre de 2025 y noviembre de 2026.\n\nNo hemos puntuado a Loom en Personalización.\n\nLo que decimos sobre las funciones, los planes y los precios de Loom se basa en la reseña de ScreenOtter del 10 de diciembre de 2026. Su autor probó Loom durante un periodo de prueba y obtuvo los detalles de los planes de la lista de precios y las páginas de ayuda de Loom.\n\nScreenOtter ofrece una grabadora rival. No consultamos la lista de precios de Loom por nuestra cuenta, así que revísela antes de pagar.\n\nPara Agent-Native Clips y Cap consultamos su documentación y código públicos, incluido el código de precios de Cap. Para las 10 grabaciones publicadas, abrimos cada MP4 con el lector de archivos beta de Clips en Chrome 159 en Ubuntu 24.04.\n\nEl ancho y el alto de la imagen, la duración y tres fotogramas de vista previa coincidieron en todos los archivos. No probamos el audio, las subidas ni los enlaces de Loom.\n\nPara la imagen, grabamos una página web inventada con Cap 0.7.1 en un Mac el 24 de diciembre de 2026, sin iniciar sesión. No hemos usado una cuenta de Loom ni de Cap.\n\nDejamos fuera de la tabla de funciones la opción de compartir un vídeo mediante un enlace, porque no pudimos comprobarla en Loom. Creamos Agent-Native Clips."
+      "h": "0907d0ff20fa",
+      "t": "Le dimos a Loom una D en Desarrollo. Su lista de versiones, que consultamos el 22 de diciembre de 2026, mostraba actualizaciones web o para Mac en solo tres de los 12 meses comprendidos entre diciembre de 2025 y noviembre de 2026.\n\nNo hemos puntuado a Loom en Personalización.\n\nLo que decimos sobre las funciones, los planes y los precios de Loom procede del análisis de ScreenOtter del 10 de diciembre de 2026. Su autor probó Loom con una versión de prueba y obtuvo los detalles de los planes de la lista de precios y las páginas de ayuda de Loom.\n\nScreenOtter desarrolla un grabador de la competencia. No comprobamos por nuestra cuenta la lista de precios de Loom, así que consúltala antes de pagar.\n\nPara Agent-Native Clips y Cap consultamos su documentación y código públicos, incluido el código de precios de Cap. La tabla de precios de Cap solo incluye grabaciones locales ilimitadas en los planes de pago, aunque esa misma página dice que las grabaciones gratuitas no tienen límite de duración.\n\nLas notas de versión de Clips mencionan grabaciones de más de cinco minutos y una aplicación móvil de Agent-Native que graba vídeo con la cámara. El código de Cap está disponible con las licencias AGPLv3 y MIT, y una copia que compiles tú no necesita una licencia de pago.\n\nAbrimos 10 grabaciones MP4 de la documentación de VS Code de Microsoft con el lector de archivos de la beta de Clips, en Chrome 159 sobre Ubuntu 24.04. Probamos una de ellas en Cap y se abrió sin iniciar sesión.\n\nEn Clips, el ancho y el alto de la imagen, la duración y tres fotogramas de vista previa coincidieron en todos los archivos. No probamos el audio, las subidas ni los enlaces de Loom.\n\nPara comprobar la imagen, grabamos una página web ficticia con Cap 0.7.1 en un Mac el 24 de diciembre de 2026, sin iniciar sesión. No hemos usado una cuenta de Loom ni de Cap.\n\nNo incluimos en la tabla de funciones la opción de compartir un vídeo mediante un enlace, porque no pudimos comprobarla en Loom. Desarrollamos Agent-Native Clips."
     },
     "cmp:loom:row:record.note": {
-      "h": "2311dfbd6300",
-      "t": "Clips puede mostrar la imagen de tu cámara web sobre la pantalla que estás grabando. Cap muestra la imagen de tu cámara web sobre la pantalla que estás grabando, en cualquiera de las esquinas."
+      "h": "5545ad571935",
+      "t": "Tanto Clips como Cap pueden mostrar la imagen de tu cámara web sobre la pantalla que grabas. Cap te permite colocarla en cualquier esquina."
     },
     "cmp:loom:row:trim.note": {
-      "h": "fba2e9f429b3",
-      "t": "Loom requiere el plan Business. En Clips puedes recortar una grabación en la línea de tiempo gratis. En Cap puedes recortarla en el editor Studio gratuito. No necesitas un plan de pago para recortar."
+      "h": "6249008910f5",
+      "t": "Loom requiere el plan Business. Clips y Cap permiten recortar en una línea de tiempo gratis."
     },
     "cmp:loom:row:transcripts.note": {
-      "h": "295141951522",
-      "t": "Loom genera transcripciones en todos sus planes. Clips primero intenta transcribir en tu dispositivo. Si no lo consigue, puede usar créditos de IA. La herramienta beta Captions de Cap crea subtítulos a partir del audio de una grabación de Studio en tu ordenador, en Studio Mode. El texto de los subtítulos se queda en el proyecto local."
+      "h": "822d7bf4fd55",
+      "t": "Loom genera transcripciones con todos los planes. Clips primero intenta transcribir en tu dispositivo. Si no lo consigue, puede usar créditos de IA. Cap puede generar subtítulos en tu ordenador con Studio Mode, pero esa herramienta está en fase beta."
     },
     "cmp:loom:row:ai.note": {
-      "h": "42674ac461ad",
-      "t": "Los resúmenes y capítulos de Loom requieren su plan Business + AI. Clips puede crear un título básico a partir de la transcripción sin usar créditos de IA. Sus títulos, resúmenes y capítulos de IA usan créditos de forma predeterminada. Builder.io incluye algunos gratis. Los títulos, resúmenes y capítulos automáticos están disponibles en Cap Pro. El plan gratuito no los incluye."
+      "h": "0915ecb8e6fc",
+      "t": "Los resúmenes y los capítulos de Loom requieren el plan Business + AI. En Clips usan créditos de IA, y Builder.io incluye algunos gratis. En Cap requieren Cap Pro."
     },
     "cmp:loom:row:comments.note": {
       "h": "c79156eeb50c",
       "t": "Las tres aplicaciones permiten comentar en un momento del vídeo. En Cap, quien haya iniciado sesión puede comentar en una marca de tiempo, responder y reaccionar."
     },
     "cmp:loom:row:viewers.note": {
-      "h": "51763bbca2ea",
-      "t": "Agent-Native Clips cuenta por separado las visualizaciones de aplicaciones de IA y las de personas. Las estadísticas de visualización requieren Cap Pro, y Cap muestra el total de visualizaciones sin identificar a cada espectador."
+      "h": "04db31db4f54",
+      "t": "Agent-Native Clips contabiliza por separado las visualizaciones de aplicaciones de IA y las de personas. Cap requiere Cap Pro y muestra el total de visualizaciones, pero no el nombre de cada espectador."
     },
     "cmp:loom:row:download.note": {
-      "h": "2552d355852b",
-      "t": "El plan gratuito Starter de Loom no incluye descargas. Clips exporta un MP4 en tu navegador. Si el vídeo editado dura más de diez minutos, es posible que el navegador se quede sin memoria. El plan gratuito de Cap incluye exportación a 4K y 60 fotogramas por segundo a un archivo de tu ordenador."
+      "h": "29b74f058b70",
+      "t": "El plan gratuito Starter de Loom no incluye descargas. Clips genera el MP4 en el navegador, que puede quedarse sin memoria si el vídeo editado dura más de diez minutos. El plan gratuito de Cap exporta archivos de hasta 4K."
     },
     "cmp:loom:row:join.note": {
-      "h": "935377da3e24",
-      "t": "Loom requiere el plan Business. Agent-Native Clips une las grabaciones que elijas en un solo vídeo de hasta 2 GB. No lo hemos probado con grabaciones más largas. En el editor Studio de Cap puedes dividir y reordenar clips e importar otra grabación o un MP4 al mismo proyecto para unirlos."
+      "h": "0ed485f7303a",
+      "t": "Loom requiere el plan Business. Clips une grabaciones en un solo vídeo de hasta 2 GB, aunque no lo hemos probado con grabaciones largas. En el editor Studio de Cap, añades otra grabación o un MP4 al proyecto y ordenas las partes."
     },
     "cmp:loom:row:cleanup.note": {
       "h": "24bd9478e026",
       "t": "Loom requiere el plan Business + AI. En Agent-Native Clips lo hace un asistente de IA, así que necesitas una cuenta de IA. La función Clean up de la transcripción de Cap elimina muletillas y acorta las pausas. Puedes escuchar cada cambio y conservarlo o eliminarlo."
     },
     "cmp:loom:row:hide.note": {
-      "h": "c1bc7694aa91",
-      "t": "Loom puede difuminar partes de una página web antes de grabar, con un plan de pago y solo con su extensión de Chrome. En Clips dibujas un recuadro sobre la zona después de grabar. No se oculta nada hasta que eliges Burn in, opción que elimina el original de forma permanente. En Cap añades una máscara Sensitive después de grabar y eliges difuminar o pixelar. La máscara se queda en un solo sitio, así que, si la ventana se mueve, cubre todas las posiciones por las que pase o usa una máscara distinta para cada sección. Mira el clip entero antes de compartirlo."
+      "h": "dcc8734415e7",
+      "t": "Loom puede difuminar partes de una página web antes de grabar, con un plan de pago y solo mediante su extensión de Chrome. En Clips dibujas un cuadro después de grabar, pero no se oculta nada hasta que eliges Burn in, opción que elimina el original para siempre. La máscara de Cap puede difuminar o pixelar, pero se queda en un mismo lugar, así que cubre todas las zonas por las que pase una ventana en movimiento. Mira el vídeo entero antes de compartirlo."
     },
     "cmp:loom:row:password.note": {
-      "h": "4db078658f54",
-      "t": "Loom requiere un plan de pago. En Agent-Native Clips añades una contraseña al compartir. Cap ofrece enlaces protegidos con contraseña en Cap Pro. El plan gratuito no los incluye."
+      "h": "6ae8fbe25b92",
+      "t": "Loom requiere un plan de pago. En Agent-Native Clips añades una contraseña al compartir. Cap requiere Cap Pro."
     },
     "cmp:loom:row:storage.note": {
-      "h": "666397022536",
-      "t": "Loom guarda tus vídeos por ti. En Agent-Native Clips conectas Builder.io, que tiene un nivel gratuito, o tu propio almacenamiento. Cap puede guardar una grabación de Studio en tu ordenador, compartirla mediante Cap Cloud o usar almacenamiento que alquiles por tu cuenta o Google Drive, pero para usar tu propio almacenamiento necesitas Cap Pro."
+      "h": "6c5c5053e8e9",
+      "t": "Loom guarda tus vídeos. En Agent-Native Clips puedes conectar Builder.io, que tiene un plan gratuito, o usar tu propio almacenamiento. Cap guarda las grabaciones en tu ordenador o en Cap Cloud. Usar Google Drive o tu propio almacenamiento requiere Cap Pro."
     },
     "cmp:loom:row:length.note": {
-      "h": "d0fc732d4395",
-      "t": "El plan gratuito de Loom tiene un límite de 25 vídeos de hasta cinco minutos cada uno. Las notas de versión de Clips mencionan grabaciones de más de cinco minutos y no encontramos un límite en la cantidad que puedes guardar una vez que conectas el almacenamiento, aunque este puede tener su propio límite. Cap indica que su plan gratuito no limita la duración de las grabaciones locales, aunque su tabla de precios solo incluye grabaciones ilimitadas en los planes de pago. Los enlaces compartidos en la nube del plan gratuito tienen un límite de 25 al mes y cinco minutos cada uno; los enlaces ilimitados requieren Cap Pro. No hemos probado grabaciones largas en ninguna de las dos."
+      "h": "1740f143e5d0",
+      "t": "El plan gratuito de Loom tiene un límite de 25 vídeos de hasta cinco minutos cada uno. No encontramos un límite fijo en Clips, aunque el almacenamiento podría tenerlo. Cap dice que las grabaciones gratuitas en tu ordenador no tienen límite de duración, pero los enlaces para compartir del plan gratuito tienen un límite de 25 al mes y cinco minutos cada uno. No hemos probado grabaciones largas en ninguna de las dos aplicaciones."
     },
     "cmp:loom:row:logs.note": {
-      "h": "3e4f28af49eb",
-      "t": "Loom requiere el plan Business + AI o Enterprise y su extensión de Chrome. Agent-Native Clips requiere su extensión gratuita de Chrome. No encontramos forma de adjuntar registros de la consola o de red del navegador en Cap. Su extensión de Chrome es una grabadora de pantalla, y no encontramos captura de registros en su código ni en su documentación."
+      "h": "8e905a47d114",
+      "t": "Loom requiere el plan Business + AI o Enterprise y su extensión de Chrome. Agent-Native Clips requiere su extensión gratuita de Chrome. No encontramos ninguna forma de hacerlo en Cap."
     },
     "cmp:loom:row:phone.note": {
-      "h": "28b95baededc",
-      "t": "Loom tiene aplicaciones para iPhone y Android. Las notas de versión de Clips mencionan una aplicación de Agent-Native para móviles que graba vídeos con la cámara, pero no encontramos ninguna para instalar. El código de Cap incluye una aplicación para iPhone que graba la cámara y la pantalla. No encontramos ninguna descarga para móviles que se pudiera instalar."
+      "h": "b1423232d258",
+      "t": "Loom tiene aplicaciones para iPhone y Android. No encontramos ninguna aplicación de Clips o Cap para instalar en el móvil, aunque el código de Cap incluye una para iPhone."
     },
     "cmp:loom:row:linux.note": {
-      "h": "5f5dac6c5521",
-      "t": "Loom tiene aplicaciones para Mac, Windows, iPhone, iPad y Android, además de una extensión de Chrome, pero ninguna para Linux. La aplicación de Agent-Native Clips sí funciona en Linux, aunque tiene menos funciones que en Mac. Por ejemplo, allí no puede grabar el sonido del propio ordenador. Cap tiene una aplicación para Linux que puedes descargar, además de aplicaciones para Mac y Windows."
+      "h": "378c10f608e4",
+      "t": "Loom solo tiene su extensión de Chrome para esa plataforma. Clips tiene una aplicación, pero no puede grabar el sonido del propio ordenador en Linux. Cap tiene una aplicación para Linux que se puede descargar."
     },
     "cmp:loom:fb[0].love": {
       "h": "0b976db87f73",

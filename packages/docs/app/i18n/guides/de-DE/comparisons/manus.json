@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "c7f0df7fbc61",
-      "t": "Manus sagt, dass es einen Rechercheauftrag in der Cloud weiterbearbeiten kann, während Ihr Laptop geschlossen ist. **Hermes Agent** und **OpenClaw** laufen auf einem Computer Ihrer Wahl. Sie entscheiden also, welcher Rechner eingeschaltet bleibt."
+      "h": "82fd755ea604",
+      "t": "Manus sagt, dass es im Hintergrund an einer Recherche weiterarbeiten kann, während Ihr Laptop geschlossen ist. Hermes Agent und OpenClaw laufen auf einem Computer Ihrer Wahl. **Sie entscheiden, welcher Rechner eingeschaltet bleibt**."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
@@ -189,8 +189,8 @@
       "t": "OpenClaw-Chat mit einer Tabelle zum Vergleich der Kosten für Victoria und Vancouver und einem späteren Hinweis auf gesunkene Preise"
     },
     "alt:manus:app:openclaw.rev.intro": {
-      "h": "40a72f25bd17",
-      "t": "**OpenClaw kann kleine, wiederkehrende Aufgaben günstig erledigen, wenn Sie gern tüfteln. Die Agent-Native-Version enthält jedoch nicht die unten beschriebenen Chat-Apps und Zeitpläne.**"
+      "h": "c7896c14db36",
+      "t": "OpenClaw kann kleine, regelmäßig anfallende Aufgaben günstig erledigen, wenn Sie gern tüfteln. Allerdings fehlen in der Version, die Get installiert, **die Chat-Apps und Zeitpläne**."
     },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
@@ -213,8 +213,8 @@
       "t": "**Prüfen Sie vor dem Start die Berechtigungen.** Laut der OpenClaw-Anleitung darf es auch bei der Einstellung „Ask me“ Dateien in seinem Arbeitsordner ändern."
     },
     "alt:manus:app:openclaw.rev.bad[2]": {
-      "h": "5b729f52d06d",
-      "t": "**Umfangreiche Aufgaben können scheitern.** Eine Person, die aufgegeben hat, berichtet, dass OpenClaw bei echter Arbeit Schwierigkeiten hatte und zu viel Herumprobieren erforderte. Eine andere sagt, es sei bei seinen eigenen geplanten Aufgaben durcheinandergekommen."
+      "h": "95b76e63fe87",
+      "t": "**Bei größeren Aufgaben kann es scheitern.** Eine Person, die aufgegeben hat, sagt, dass es mit echter Arbeit Probleme hatte und zu viel Tüftelei erforderte. Eine andere sagt, dass es bei den eigenen geplanten Aufgaben durcheinanderkam."
     },
     "alt:manus:app:openclaw.rev.q[0].text": {
       "h": "925ec93ae9ad",
@@ -245,8 +245,8 @@
       "t": "Kannst du die Kosten von OpenClaw im Blick behalten?"
     },
     "alt:manus:app:openclaw.rev.qa[0].a": {
-      "h": "e92385ac4e55",
-      "t": "**Ungefähr.** Wenn OpenClaw den Preis des Modells kennt, kann es unter jeder Antwort geschätzte Kosten anzeigen. Das ist nur ein Richtwert, keine Rechnung. Wenn du dich mit einem bereits bezahlten Tarif anmeldest, siehst du normalerweise nur, wie viel Text verwendet wurde, gemessen in Tokens."
+      "h": "5b1ecd4e51b3",
+      "t": "**Ungefähr.** Wenn der Modellpreis bekannt ist, kann unter jeder Antwort eine geschätzte Gebühr stehen. Das ist ein Richtwert, nicht Ihre Rechnung. Bei einem bereits bezahlten Tarif sehen Sie normalerweise nur die verwendeten Tokens."
     },
     "alt:manus:app:openclaw.rev.qa[0].sources[0]": {
       "h": "b618dc1965b0",
@@ -293,8 +293,8 @@
       "t": "Hermes Agent zum Import anderer Agenten"
     },
     "alt:manus:compat.table.takeaway": {
-      "h": "c5abef2727db",
-      "t": "Bewahre eigene Kopien auf und betreibe Assistenten auf deinem eigenen Rechner auf einem Gerät, das eingeschaltet bleibt."
+      "h": "bad8a2736b48",
+      "t": "Bewahren Sie eigene Kopien auf und **lassen Sie selbst betriebene Assistenten auf einem Rechner laufen, der eingeschaltet bleibt**."
     },
     "alt:manus:compat.table.caption": {
       "h": "9088ed47d731",
@@ -421,12 +421,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "f2cb758a98ca",
-      "t": "Kleine tägliche Aufgaben und ein eigener Speicher. Eine Person nutzt es für To-do-Listen und chinesischen Wortschatz und sagt: „Jetzt kostet es etwa 25¢ pro Woche.“ Eine andere lässt es auf einem alten MacBook wöchentliche Zusammenfassungen erstellen und findet gut, dass man „eine Nachricht vom Handy schickt und es dann wahrscheinlich etwas Produktives erledigt“."
+      "h": "04817b7a3843",
+      "t": "Kleine Alltagsaufgaben und ein eigener Speicher. Eine Person nutzt es für To-do-Listen und chinesischen Wortschatz und sagt: „Jetzt kostet es etwa 25¢ pro Woche“.\n\nEine andere Person lässt es für wöchentliche Zusammenfassungen auf einem alten MacBook laufen und mag, dass man „eine Nachricht vom Handy schickt und es etwas wahrscheinlich Produktives erledigt“."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "3b2ffa1c93ef",
-      "t": "Zuverlässigkeit und Zurückhaltung. Eine Person, die sowohl OpenClaw als auch Hermes, einen ähnlichen Agenten, aufgegeben hat, sagt: „Bei echter Arbeit scheint es auseinanderzufallen.“ Über den ersten Tag mit einem teuren Modell sagt eine andere: „Das kostet mich ungefähr 500 $.“"
+      "h": "763de9dd0200",
+      "t": "Zuverlässigkeit und Zurückhaltung. Eine Person, die sowohl damit als auch mit Hermes, einem ähnlichen Agenten, aufgehört hat, sagt: „Es scheint auseinanderzufallen, sobald man ihm echte Arbeit gibt“.\n\nÜber den ersten Tag mit einem teuren Modell sagt eine andere Person: „Das kostet mich ~$500“."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",

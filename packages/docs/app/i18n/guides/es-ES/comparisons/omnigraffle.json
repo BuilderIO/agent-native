@@ -133,8 +133,8 @@
       "t": "Política de reembolso de Omni"
     },
     "alt:omnigraffle:app:excalidraw.intro": {
-      "h": "2357ee7508d0",
-      "t": "Excalidraw es una pizarra online gratuita para dibujar con tus compañeros desde cualquier ordenador."
+      "h": "24ce551b48f8",
+      "t": "Excalidraw es una pizarra gratuita para hacer bocetos con sus compañeros. Pueden unirse desde el navegador sin crear una cuenta."
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -149,8 +149,8 @@
       "t": "Excalidraw renuncia a la precisión y los acabados cuidados de OmniGraffle a cambio de colaboración inmediata y multiplataforma, sin necesidad de registrarse."
     },
     "alt:omnigraffle:app:excalidraw.rev.good[0]": {
-      "h": "c30bacc2c923",
-      "t": "**Cualquier persona puede unirse enseguida desde cualquier ordenador.** No hace falta tener una cuenta, y Excalidraw incluye la colaboración en directo con cifrado de extremo a extremo en su plan gratuito."
+      "h": "dc3c6aa5a355",
+      "t": "**Los invitados pueden dibujar sin tener cuenta.** Excalidraw incluye colaboración en tiempo real con cifrado de extremo a extremo en su plan gratuito."
     },
     "alt:omnigraffle:app:excalidraw.rev.good[1]": {
       "h": "0911424c1b82",
@@ -249,8 +249,8 @@
       "t": "Los planes de Excalidraw"
     },
     "alt:omnigraffle:app:graphviz.intro": {
-      "h": "804e1d890f43",
-      "t": "Graphviz Online es una página gratuita que convierte una lista de conexiones en un mapa terminado."
+      "h": "4f5e425064a2",
+      "t": "Graphviz Online organiza gratis una red a partir de una lista de conexiones. Es ideal para diagramas que se pueden describir con texto, sobre todo si ya tiene una hoja de cálculo."
     },
     "alt:omnigraffle:app:graphviz.slides[0].alt": {
       "h": "a8b942d410af",
@@ -361,8 +361,8 @@
       "t": "El código de Graphviz Online"
     },
     "alt:omnigraffle:compat.heading": {
-      "h": "966c30f38cec",
-      "t": "¿Puede seguir editando un dibujo de OmniGraffle si se cambia?"
+      "h": "2a0b731a4110",
+      "t": "¿Puedo seguir editando mis dibujos de OmniGraffle?"
     },
     "alt:omnigraffle:compat.body": {
       "h": "7f179ab1bd27",
@@ -416,9 +416,13 @@
       "h": "6de4e544c153",
       "t": "No puede arrastrar cajas en Graphviz Online. Cambie el texto DOT o pruebe otra distribución. OmniGraffle indica que admite DOT de forma parcial, pero el único archivo que probamos sin una cuenta no se abrió."
     },
+    "cmp:omnigraffle:gridIntro": {
+      "h": "4c1aca148f1b",
+      "t": "**Siga usando OmniGraffle para dibujos a escala.** Excalidraw le permite reorganizar un boceto a mano. Graphviz Online se encarga de la distribución."
+    },
     "cmp:omnigraffle:takeaway": {
-      "h": "af79a52f9c79",
-      "t": "**Cambie a Excalidraw** si usa OmniGraffle para crear rápidamente diagramas de flujo y bocetos de wireframes, o si no todos sus compañeros usan Mac.\n\n**Cambie a Graphviz Online** si suele representar conexiones, como sistemas, rutas o árboles genealógicos, y no le importa escribir.\n\n**Quédese con OmniGraffle** si dibuja a escala o le importa dónde se conecta cada línea. Ninguna herramienta de esta página lo iguala en ese aspecto."
+      "h": "a6ef466e60ae",
+      "t": "Cámbiese a Excalidraw si usa OmniGraffle para crear diagramas de flujo rápidos y esquemas preliminares, o si no todos sus compañeros usan un Mac.\n\nCámbiese a Graphviz Online si suele representar conexiones, como sistemas, rutas o árboles genealógicos, y no le importa escribir.\n\n**Quédese con OmniGraffle si dibuja a escala** o le importa cómo se unen todas las líneas. Ninguna opción de esta página lo iguala en eso."
     },
     "cmp:omnigraffle:method": {
       "h": "d7df39fd7b30",

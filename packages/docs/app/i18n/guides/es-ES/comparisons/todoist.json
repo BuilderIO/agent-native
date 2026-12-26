@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "bdb08032c8e9",
-      "t": "Escribe «call the framer every other Tuesday» y Todoist lo convierte en una tarea recurrente. ¿Puede **Super Productivity** ayudarte a encajar esa llamada en un día ajetreado, o prefieres compartir el proyecto con alguien en **Vikunja**?"
+      "h": "7201dfd56b5d",
+      "t": "Escribe “llama al enmarcador martes sí, martes no” y Todoist lo convierte en una tarea periódica. ¿Puede Super Productivity ayudarte a **encajar esa llamada en un día ajetreado**, o prefieres compartir el proyecto con alguien en Vikunja?"
     },
     "alt:todoist:overview": {
       "h": "02b29441f725",
@@ -125,8 +125,8 @@
       "t": "El planificador de Super Productivity con tres días uno al lado del otro y las horas planificadas y disponibles de cada día"
     },
     "alt:todoist:app:super-productivity.rev.intro": {
-      "h": "18a5aa0a78a1",
-      "t": "Super Productivity es una lista de tareas con un cronómetro integrado. Calculas cuánto tardará cada tarea, pones en marcha el temporizador al empezar y este lleva la cuenta mientras trabajas.\n\nAl final del día tienes un registro de cómo has empleado el tiempo, además de una lista de lo que has terminado."
+      "h": "ef008da2f2c6",
+      "t": "Super Productivity es una lista de tareas con un cronómetro integrado. Calculas cuánto tardarás en cada tarea, pones en marcha el temporizador cuando empiezas y este cuenta el tiempo mientras trabajas.\n\nAl final del día tienes **un registro de en qué has dedicado tus horas**, además de una lista de lo que has terminado."
     },
     "alt:todoist:app:super-productivity.rev.good[0]": {
       "h": "cecb5f8d49d8",
@@ -137,12 +137,12 @@
       "t": "**Lo tienes todo gratis, sin cuenta.** Las tareas recurrentes, los recordatorios, el temporizador y las sesiones de concentración no se reservan para un plan de pago. No hay ninguno."
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "6bd825e881f7",
-      "t": "**Tus proyectos de Todoist pueden venir contigo.** Su guía dice que el importador trae las tareas abiertas, las subtareas, las etiquetas y las fechas de vencimiento. Eliges qué proyectos llevar, y nunca cambia lo que ya hay en Super Productivity. El importador necesita una clave de los ajustes de Todoist y no puede leer archivos CSV."
+      "h": "c950e49d1d7c",
+      "t": "**Puedes llevarte tus proyectos de Todoist.** Su guía indica que el importador incluye las tareas pendientes, las subtareas, las etiquetas y las fechas de vencimiento. Tú eliges qué proyectos importar, no modifica nada de lo que ya tienes y necesita una clave de configuración de Todoist. No puede leer archivos CSV."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "d9ded8e64feb",
-      "t": "**La versión de Agent-Native no se sincroniza.** Para usar la misma lista en el móvil y en el ordenador, descarga las apps del sitio de Super Productivity y conecta cada dispositivo a un servicio de sincronización."
+      "h": "e96bd9d19344",
+      "t": "**La versión que instala Get no sincroniza.** Para tener la misma lista en el móvil y el ordenador, descarga las apps desde la web de sus creadores y conecta cada dispositivo a un servicio de sincronización."
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",
@@ -185,8 +185,8 @@
       "t": "¿Puedo usar Super Productivity en el móvil y en el ordenador a la vez?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "b30d621cae48",
-      "t": "Sí, una vez que hayas configurado la sincronización en ambos. Sus creadores describen la ruta de Dropbox como estable. Su propio servicio cifra todo con una contraseña que solo tienes tú, pero aún está en pruebas. La versión de Agent-Native guarda tus tareas en un solo ordenador, así que para esto descargarías las apps del sitio de Super Productivity."
+      "h": "6b55be53fce1",
+      "t": "Sí, una vez que hayas configurado la sincronización en ambos dispositivos. Sus creadores describen la opción de Dropbox como estable, y su propio servicio, que aún está en pruebas, lo cifra todo con una contraseña que solo tú tienes. La versión que instala Get guarda las tareas en un solo ordenador, así que para esto tendrías que descargar las apps desde la web de sus creadores."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",
@@ -229,8 +229,8 @@
       "t": "Vikunja con las tareas de la exposición en una tabla"
     },
     "alt:todoist:app:vikunja.rev.intro": {
-      "h": "adc0bbcb26f2",
-      "t": "Vikunja se parece más a un pequeño tablero de proyectos que a una lista de tareas de bolsillo. Abres un proyecto en el navegador.\n\nFunciona en un servidor, que puede ser tuyo o estar gestionado por sus creadores a cambio de una cuota mensual."
+      "h": "d8286b9dd903",
+      "t": "**Vikunja se parece más a un pequeño tablero de proyectos que a una lista de tareas de bolsillo.** Abres un proyecto en el navegador.\n\nFunciona en un servidor, que puede ser tuyo o estar gestionado por sus creadores por una cuota mensual."
     },
     "alt:todoist:app:vikunja.rev.good[0]": {
       "h": "07b43399a143",
@@ -241,8 +241,8 @@
       "t": "**Aun así puedes escribir las tareas como hablas.** Escribe «every 2 weeks» o «next monday at 10:00» y Vikunja pone la repetición, la fecha y la hora, y recoge etiquetas y una prioridad."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "e47a827b703e",
-      "t": "**Puedes ejecutarlo gratis en tu propio servidor.** En tu propio servidor, los proyectos, las tareas y las personas son ilimitados. Algunos extras, como un temporizador integrado, necesitan un complemento de pago que aún está en pruebas privadas."
+      "h": "300db012de49",
+      "t": "**Puedes ejecutarlo gratis en tu propio servidor.** Allí no hay límite de proyectos, tareas ni personas. Algunos extras, como el temporizador integrado, requieren un complemento de pago que aún está en pruebas privadas."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -253,8 +253,8 @@
       "t": "**Todavía no está listo para tu móvil.** La app de Android es una versión de prueba y la de iPhone aún está por venir. Hasta entonces lo usarías en el navegador del móvil."
     },
     "alt:todoist:app:vikunja.rev.bad[2]": {
-      "h": "828ab00b1fe3",
-      "t": "**Las tareas recurrentes son más sencillas que las de Todoist.** Puede repetirse cada dos semanas o el día 15 de cada mes. «Every two weeks on Tuesday» y «the first Tuesday of the month» aún no funcionan. Escribir «every 2 weeks» también pone hoy como fecha de vencimiento."
+      "h": "01baf45f5df3",
+      "t": "**Las tareas periódicas son más sencillas que en Todoist.** Puede repetir cada dos semanas o el día 15, pero no “cada dos semanas en martes” ni “el primer martes del mes”. Además, al escribir “cada 2 semanas” también establece la fecha de hoy."
     },
     "alt:todoist:app:vikunja.rev.q[0].text": {
       "h": "c358c90413c3",
@@ -277,8 +277,8 @@
       "t": "¿Puede Vikunja importar mi cuenta de Todoist?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "513c9d5a6a9f",
-      "t": "Sí, pero en tu propio servidor la opción de Todoist empieza desactivada. Quien ejecute el servidor tiene que activarla con una clave del sitio para desarrolladores de Todoist. La guía de Vikunja también enumera importaciones CSV. Con un CSV de dos filas en el formato de Todoist, las opciones de columna propias de Vikunja habrían dado dos tareas sin título y sin fechas, así que define primero las columnas de título y de fecha de vencimiento. Con ellas definidas, los dos nombres y la fecha sencilla sí llegaron, una etiqueta escrita como @Rooms se quedó en el título, y «every Friday» llegó sin fecha, sin repetición y sin aviso."
+      "h": "c737310d9153",
+      "t": "Sí, pero en tu propio servidor la opción de Todoist viene desactivada y quien gestione el servidor debe activarla con una clave del sitio para desarrolladores de Todoist. La guía de Vikunja también incluye la importación de archivos CSV. Configura primero las columnas de título y fecha de vencimiento; de lo contrario, las tareas se importarán sin título ni fecha."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -293,8 +293,8 @@
       "t": "¿Necesito ser técnico para usar Vikunja?"
     },
     "alt:todoist:app:vikunja.rev.qa[1].a": {
-      "h": "1ac33068c8b9",
-      "t": "No para usarlo, pero alguien tiene que configurarlo. Si nadie en tu casa o equipo ejecuta un servidor, paga la versión alojada, que viene con una prueba de 14 días. Esa pide un método de pago por adelantado."
+      "h": "1fc1d37792a2",
+      "t": "No hace falta para usarlo, pero alguien tiene que configurarlo. Si nadie en casa o en el equipo gestiona un servidor, puedes pagar por la versión alojada. Ofrece una prueba de 14 días, pero pide un método de pago desde el principio."
     },
     "alt:todoist:app:vikunja.rev.qa[1].sources[0]": {
       "h": "96e2c9d9561b",
@@ -329,8 +329,8 @@
       "t": "Guía de importación y exportación de Vikunja"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "bf649fe067eb",
-      "t": "Importa y luego comprueba fechas, repeticiones y etiquetas antes de fiarte de la lista."
+      "h": "a04759c91e44",
+      "t": "Importa y luego **comprueba las fechas, las repeticiones y las etiquetas antes de fiarte de la lista**."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "bdb08032c8e9",
-      "t": "Geben Sie „jeden zweiten Dienstag den Rahmenbauer anrufen“ ein, und Todoist macht daraus eine wiederkehrende Aufgabe. Kann **Super Productivity** Ihnen helfen, diesen Anruf in einen vollen Tag einzupassen, oder teilen Sie das Projekt lieber mit jemandem in **Vikunja**?"
+      "h": "7201dfd56b5d",
+      "t": "Geben Sie „call the framer every other Tuesday“ ein, und Todoist macht daraus eine wiederkehrende Aufgabe. Kann Super Productivity Ihnen helfen, **diesen Anruf in einen vollen Tag einzuplanen**, oder möchten Sie das Projekt lieber mit jemandem in Vikunja teilen?"
     },
     "alt:todoist:overview": {
       "h": "02b29441f725",
@@ -125,8 +125,8 @@
       "t": "Der Planer von Super Productivity mit drei Tagen nebeneinander und den geplanten und verfügbaren Stunden für jeden Tag"
     },
     "alt:todoist:app:super-productivity.rev.intro": {
-      "h": "18a5aa0a78a1",
-      "t": "Super Productivity ist eine Aufgabenliste mit integrierter Stoppuhr. Du schätzt, wie lange jede Aufgabe dauert, startest den Timer, wenn du loslegst, und er zählt während der Arbeit mit.\n\nAm Ende des Tages hast du eine Übersicht darüber, wofür du deine Zeit verwendet hast, und eine Liste der erledigten Aufgaben."
+      "h": "ef008da2f2c6",
+      "t": "Super Productivity ist eine To-do-Liste mit integrierter Stoppuhr. Sie schätzen, wie lange jede Aufgabe dauert, starten den Timer, wenn Sie anfangen, und er zählt während der Arbeit mit.\n\nAm Ende des Tages haben Sie **einen Überblick darüber, wofür Ihre Stunden draufgingen**, und sehen zugleich, was erledigt ist."
     },
     "alt:todoist:app:super-productivity.rev.good[0]": {
       "h": "cecb5f8d49d8",
@@ -137,12 +137,12 @@
       "t": "**Sie erhalten alles kostenlos und ohne Konto.** Wiederkehrende Aufgaben, Erinnerungen, der Timer und Fokus-Sitzungen werden nicht für einen kostenpflichtigen Plan zurückgehalten. Den gibt es nicht."
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "6bd825e881f7",
-      "t": "**Ihre Todoist-Projekte können mitkommen.** Die Anleitung sagt, der Importeur bringe offene Aufgaben, Unteraufgaben, Labels und Fälligkeitsdaten mit. Sie wählen, welche Projekte Sie übernehmen, und er ändert niemals, was bereits in Super Productivity ist. Der Importeur benötigt einen Schlüssel aus den Einstellungen von Todoist und kann keine CSV-Dateien lesen."
+      "h": "c950e49d1d7c",
+      "t": "**Ihre Todoist-Projekte können Sie mitnehmen.** Laut Anleitung importiert das Import-Tool offene Aufgaben, Unteraufgaben, Labels und Fälligkeitstermine. Sie wählen aus, welche Projekte Sie übernehmen möchten. Bereits vorhandene Inhalte werden nicht verändert. Dafür benötigen Sie einen Schlüssel aus den Todoist-Einstellungen. CSV-Dateien lassen sich nicht einlesen."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
-      "h": "d9ded8e64feb",
-      "t": "**Die Agent-Native-Version synchronisiert nicht.** Um dieselbe Liste auf Handy und Computer zu nutzen, holen Sie die Apps von der Website von Super Productivity und verbinden Sie jedes Gerät mit einem Synchronisierungsdienst."
+      "h": "e96bd9d19344",
+      "t": "**Die Version, die Sie über Get installieren, synchronisiert nicht.** Wenn Sie dieselbe Liste auf dem Smartphone und Computer nutzen möchten, laden Sie die Apps von der Website des Herstellers herunter und verbinden Sie jedes Gerät mit einem Synchronisierungsdienst."
     },
     "alt:todoist:app:super-productivity.rev.bad[1]": {
       "h": "9789869f2c2f",
@@ -185,8 +185,8 @@
       "t": "Kann ich Super Productivity auf Handy und Computer zusammen nutzen?"
     },
     "alt:todoist:app:super-productivity.rev.qa[1].a": {
-      "h": "b30d621cae48",
-      "t": "Ja, sobald Sie die Synchronisierung auf beiden eingerichtet haben. Die Entwickler beschreiben den Dropbox-Weg als stabil. Ihr eigener Dienst verschlüsselt alles mit einem Passwort, das nur Sie kennen, befindet sich aber noch in der Testphase. Die Agent-Native-Version hält Ihre Aufgaben auf einem Computer, holen Sie sich die Apps dafür also von der eigenen Website von Super Productivity."
+      "h": "6b55be53fce1",
+      "t": "Ja, sobald Sie die Synchronisierung auf beiden Geräten eingerichtet haben. Die Entwickler beschreiben die Dropbox-Variante als stabil. Ihr eigener Dienst, der noch getestet wird, verschlüsselt alles mit einem Passwort, das nur Sie kennen. Die Version, die Sie über Get installieren, speichert Aufgaben auf einem einzigen Computer. Dafür müssten Sie die Apps also von der Website des Herstellers herunterladen."
     },
     "alt:todoist:app:super-productivity.rev.qa[1].sources[0]": {
       "h": "fa51c1d50053",
@@ -229,8 +229,8 @@
       "t": "Vikunja mit den Ausstellungsaufgaben in einer Tabelle"
     },
     "alt:todoist:app:vikunja.rev.intro": {
-      "h": "adc0bbcb26f2",
-      "t": "Vikunja ähnelt eher einer kleinen Projektübersicht als einer Aufgabenliste für unterwegs. Du öffnest ein Projekt in deinem Browser.\n\nDie App läuft auf einem Server, entweder auf deinem eigenen oder auf einem Server der Entwickler, für den eine monatliche Gebühr anfällt."
+      "h": "d8286b9dd903",
+      "t": "**Vikunja ist eher ein kleines Projektboard als eine To-do-Liste für die Hosentasche.** Sie öffnen ein Projekt im Browser.\n\nEs läuft auf einem Server, entweder auf Ihrem eigenen oder auf einem, den die Entwickler gegen eine monatliche Gebühr betreiben."
     },
     "alt:todoist:app:vikunja.rev.good[0]": {
       "h": "07b43399a143",
@@ -241,8 +241,8 @@
       "t": "**Sie können Aufgaben weiterhin so eingeben, wie Sie sprechen.** Geben Sie „every 2 weeks“ oder „next monday at 10:00“ ein, und Vikunja setzt Wiederholung, Datum und Uhrzeit und erkennt Labels und eine Priorität."
     },
     "alt:todoist:app:vikunja.rev.good[2]": {
-      "h": "e47a827b703e",
-      "t": "**Sie können es kostenlos auf Ihrem eigenen Server betreiben.** Auf Ihrem eigenen Server sind Projekte, Aufgaben und Personen unbegrenzt. Einige Extras, etwa ein eingebauter Timer, brauchen ein kostenpflichtiges Add-on, das sich noch in privater Testphase befindet."
+      "h": "300db012de49",
+      "t": "**Sie können es kostenlos auf Ihrem eigenen Server betreiben.** Dort sind Projekte, Aufgaben und Personen unbegrenzt. Für einige Extras, etwa einen integrierten Timer, ist weiterhin ein kostenpflichtiges Add-on nötig, das sich noch im privaten Test befindet."
     },
     "alt:todoist:app:vikunja.rev.bad[0]": {
       "h": "ff3abbff4c0a",
@@ -253,8 +253,8 @@
       "t": "**Es ist noch nicht bereit für Ihr Handy.** Die Android-App ist eine Testversion, und die für das iPhone kommt erst noch. Bis dahin würden Sie es im Browser des Handys nutzen."
     },
     "alt:todoist:app:vikunja.rev.bad[2]": {
-      "h": "828ab00b1fe3",
-      "t": "**Wiederkehrende Aufgaben sind einfacher als bei Todoist.** Es kann alle zwei Wochen oder am 15. jedes Monats wiederholen. „Every two weeks on Tuesday“ und „the first Tuesday of the month“ funktionieren noch nicht. Die Eingabe von „every 2 weeks“ setzt außerdem heute als Fälligkeitsdatum."
+      "h": "01baf45f5df3",
+      "t": "**Wiederkehrende Aufgaben sind einfacher als bei Todoist.** Aufgaben können alle zwei Wochen oder am 15. wiederkehren, aber nicht „alle zwei Wochen am Dienstag“ oder „am ersten Dienstag des Monats“. Wenn Sie „alle 2 Wochen“ eingeben, wird außerdem auch das heutige Datum festgelegt."
     },
     "alt:todoist:app:vikunja.rev.q[0].text": {
       "h": "c358c90413c3",
@@ -277,8 +277,8 @@
       "t": "Kann Vikunja mein Todoist-Konto importieren?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "513c9d5a6a9f",
-      "t": "Ja, aber auf Ihrem eigenen Server ist die Todoist-Option anfangs ausgeschaltet. Wer den Server betreibt, muss sie mit einem Schlüssel von der Entwickler-Website von Todoist einschalten. Die Anleitung von Vikunja führt auch CSV-Importe auf. Mit einer CSV-Datei mit zwei Zeilen im Layout von Todoist hätten Vikunjas eigene Spaltenauswahlen zwei unbetitelte Aufgaben ohne Daten ergeben, legen Sie also zuerst die Spalten für Titel und Fälligkeitsdatum fest. Mit diesen Einstellungen kamen beide Namen und das einfache Datum tatsächlich an, ein als @Rooms geschriebener Label blieb im Titel, und „every Friday“ kam ohne Datum, ohne Wiederholung und ohne Warnung an."
+      "h": "c737310d9153",
+      "t": "Ja, aber auf Ihrem eigenen Server ist die Todoist-Option zunächst ausgeschaltet. Die Person, die den Server betreibt, muss sie mit einem Schlüssel von der Todoist-Entwicklerwebsite aktivieren. CSV-Importe sind ebenfalls in der Vikunja-Anleitung aufgeführt. Legen Sie zuerst die Spalten für Titel und Fälligkeitstermin fest, sonst werden Aufgaben ohne Titel und Datum importiert."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -293,8 +293,8 @@
       "t": "Muss ich technisch versiert sein, um Vikunja zu nutzen?"
     },
     "alt:todoist:app:vikunja.rev.qa[1].a": {
-      "h": "1ac33068c8b9",
-      "t": "Zur Nutzung nicht, aber jemand muss es einrichten. Wenn in Ihrem Zuhause oder Team niemand einen Server betreibt, zahlen Sie für die gehostete Version, die mit einer 14-tägigen Testphase kommt. Dafür wird im Voraus eine Zahlungsmethode verlangt."
+      "h": "1fc1d37792a2",
+      "t": "Für die Nutzung nicht, aber jemand muss es einrichten. Wenn niemand in Ihrem Haushalt oder Team einen Server betreibt, können Sie für die gehostete Version bezahlen. Sie bietet eine 14-tägige Testphase, verlangt aber vorab eine Zahlungsmethode."
     },
     "alt:todoist:app:vikunja.rev.qa[1].sources[0]": {
       "h": "96e2c9d9561b",
@@ -329,8 +329,8 @@
       "t": "Vikunjas Anleitung zum Importieren und Exportieren"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "bf649fe067eb",
-      "t": "Importieren Sie, und prüfen Sie dann Daten, Wiederholungen und Labels, bevor Sie sich auf die Liste verlassen."
+      "h": "a04759c91e44",
+      "t": "Importieren Sie die Liste und **prüfen Sie Termine, Wiederholungen und Labels, bevor Sie sich darauf verlassen**."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",

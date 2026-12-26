@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "08289ab5f89d",
-      "t": "**DBeaver Community et DbGate Community vous permettent d’interroger gratuitement des bases de données dans le cadre de votre travail.** DataGrip nécessite un abonnement pour les usages professionnels payants, mais il peut afficher les requêtes affectées par un renommage et écrire un script pour harmoniser deux schémas."
+      "h": "e49e657492f9",
+      "t": "DBeaver Community et DbGate Community vous permettent de **lancer gratuitement des requêtes sur des bases de données dans le cadre de votre travail**. DataGrip nécessite un abonnement pour les usages professionnels, mais peut indiquer quelles requêtes sont concernées par le renommage et générer un script pour harmoniser deux schémas."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -133,8 +133,8 @@
       "t": "DataGrip sur l'enregistrement des modifications"
     },
     "alt:datagrip:app:dbeaver.intro": {
-      "h": "5d7c59665283",
-      "t": "DBeaver Community est une application de base de données open source que vous pouvez utiliser gratuitement au travail."
+      "h": "1b3edc007547",
+      "t": "DBeaver Community est un outil gratuit et open source pour écrire des requêtes SQL dans le cadre de votre travail. Vous pouvez suivre une jointure dans un diagramme et vérifier le coût d’une requête dans un arbre."
     },
     "alt:datagrip:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -281,8 +281,8 @@
       "t": "DBeaver sur les barres d'outils"
     },
     "alt:datagrip:app:dbgate.intro": {
-      "h": "550d2a1b3eab",
-      "t": "DbGate Community est une application de base de données open source gratuite pour les bases de données SQL et MongoDB."
+      "h": "07cbf14ea7a1",
+      "t": "DbGate Community est un outil gratuit et open source si vous travaillez à la fois avec SQL et MongoDB. Vous pouvez vérifier le SQL correspondant à vos modifications avant de les enregistrer."
     },
     "alt:datagrip:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -309,8 +309,8 @@
       "t": "**Il écrit la jointure pour vous.** Insert SQL Join remplit les colonnes correspondantes de la clé étrangère entre vos tables."
     },
     "alt:datagrip:app:dbgate.rev.bad[0]": {
-      "h": "e9cc4ba7bc23",
-      "t": "**La comparaison de bases de données nécessite Premium.** L'outil de comparaison de DbGate a été déplacé vers son édition Premium payante, donc la vérification de deux bases de données l'une par rapport à l'autre coûte plus cher."
+      "h": "5ea162fce1a8",
+      "t": "**Comparer des bases de données coûte plus cher.** DbGate réserve son outil de comparaison à Premium."
     },
     "alt:datagrip:app:dbgate.rev.bad[1]": {
       "h": "a99ab7185767",
@@ -436,9 +436,13 @@
       "h": "ab3c65b66ab1",
       "t": "Nous n'avons pas vérifié si DbGate peut importer des connexions DataGrip. Ayez à portée de main les adresses de vos serveurs, vos noms d’utilisateur et vos mots de passe."
     },
+    "cmp:datagrip:gridIntro": {
+      "h": "bc727812688a",
+      "t": "**DbGate inclut MongoDB gratuitement.** DBeaver vous propose un plan d’exécution visuel. Gardez DataGrip pour renommer une colonne dans plusieurs requêtes enregistrées."
+    },
     "cmp:datagrip:takeaway": {
-      "h": "683c7cf8068c",
-      "t": "**Passez à DBeaver** si vous utilisez plusieurs types de bases de données au travail et souhaitez une application gratuite.\n\n**Passez à DbGate** si MongoDB au travail est le vide laissé par DBeaver.\n\n**Restez avec DataGrip** si vous écrivez du SQL complexe pendant la majeure partie de la journée. Son achèvement, son renommage sécurisé et ses comparaisons sont les éléments que les applications gratuites ne correspondent pas. Restez aussi si vous ne l'utilisez que pour des projets personnels, où il est déjà gratuit."
+      "h": "41fa3e6bcf32",
+      "t": "Passez à DBeaver si vous utilisez de nombreux types de bases de données dans le cadre de votre travail et souhaitez une seule application gratuite.\n\nPassez à DbGate si DBeaver ne répond pas à votre besoin d’utiliser MongoDB dans le cadre de votre travail.\n\nGardez DataGrip si vous écrivez des requêtes SQL complexes la plupart de la journée. **Ses suggestions de code, son renommage sécurisé et ses comparaisons sont des fonctionnalités que les applications gratuites ne réunissent pas.** Gardez-le aussi si vous l’utilisez uniquement pour des projets personnels, pour lesquels il est déjà gratuit."
     },
     "cmp:datagrip:method": {
       "h": "4a2958369d36",
@@ -621,8 +625,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:datagrip:trial.summary": {
-      "h": "d92dfbd07c60",
-      "t": "Sur PostgreSQL, DBeaver a économisé environ 16 secondes en exportant deux millions de lignes au format CSV. DataGrip a économisé environ des 19 secondes en chargeant les 50,000 lignes pour la navigation."
+      "h": "6b332f63fff5",
+      "t": "**DataGrip était plus rapide pour parcourir les résultats, DBeaver pour les exporter.** DataGrip a affiché un grand résultat PostgreSQL environ 19 secondes plus tôt. DBeaver a terminé l’exportation du grand fichier CSV environ 16 secondes plus tôt."
     },
     "cmp:datagrip:trial.method": {
       "h": "c2bfb1d13724",

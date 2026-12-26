@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "87aced7a8455",
-      "t": "ChatGPT incluye un modelo listo para responder a su primera pregunta. **Open WebUI** cubre casi todo lo de nuestra tabla, pero hay que configurar un servidor y conectar un modelo.\n\n**Jan** es una aplicación de escritorio convencional que descarga y abre, con un modelo que se ejecuta en su propio ordenador."
+      "h": "c90db42ad74f",
+      "t": "ChatGPT incluye un modelo listo para responder a tu primera pregunta. Open WebUI cubre casi todo lo de nuestra tabla, con **un servidor que configurar y un modelo al que conectarse**.\n\nJan es una aplicación de escritorio normal que descargas y abres, con un modelo que se ejecuta en tu propio ordenador."
     },
     "alt:chatgpt:overview": {
-      "h": "aaf5963595a0",
-      "t": "OpenAI incluye **la búsqueda web y la generación de imágenes** entre las herramientas integradas de ChatGPT. Open WebUI puede hacer ambas cosas cuando las configura y también puede **comparar las respuestas de dos modelos** una al lado de la otra.\n\nLos proyectos de Jan permiten que todos los chats de un proyecto consulten los mismos archivos."
+      "h": "86dbb8a12792",
+      "t": "OpenAI incluye la búsqueda web y la generación de imágenes entre las herramientas integradas de ChatGPT. Open WebUI puede hacer ambas cosas cuando las configuras, y también puede comparar las respuestas de dos modelos una al lado de la otra.\n\nLos proyectos de Jan permiten que todos los chats que contienen consulten los mismos archivos."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -381,8 +381,8 @@
       "t": "La guía rápida de Jan"
     },
     "alt:chatgpt:compat.table.takeaway": {
-      "h": "c0d4a257ff5d",
-      "t": "Exporta tu historial de ChatGPT antes de irte y vuelve a subir tus documentos."
+      "h": "e92a3c18043d",
+      "t": "**Exporta tu historial de ChatGPT antes de irte** y vuelve a subir tus documentos."
     },
     "alt:chatgpt:compat.table.caption": {
       "h": "c2a8e46e297b",
