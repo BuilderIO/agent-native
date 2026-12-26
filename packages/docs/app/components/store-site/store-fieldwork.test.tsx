@@ -569,6 +569,25 @@ it("grades Illustrator, VectorCraft and SVG-Edit on one map", () => {
   expect(fieldwork?.trial?.method).not.toContain("SVG-Edit also kept working");
 });
 
+// oracle-change: InvokeAI and ComfyUI were timed on December 25. Midjourney makes its pictures on its own servers, so it stays untimed.
+it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
+  const guide = alternatives.find((page) => page.slug === "midjourney");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
+  expect(speed("invokeai")).toBeCloseTo(99.87, 2);
+  expect(speed("comfyui")).toBeCloseTo(94.476, 2);
+  expect(fieldwork?.trial?.summary).toContain(
+    "On this Mac, each picture still took at least a minute in both.",
+  );
+  const review = reviews.find((item) => item.id === "comfyui");
+  assert(review);
+  expect(reviewReport(review).score.performanceNote).toBe(
+    "We timed InvokeAI and ComfyUI with the same model on the same Mac. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
+  );
+});
+
 // oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.
 it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const guide = alternatives.find((page) => page.slug === "lightroom");
