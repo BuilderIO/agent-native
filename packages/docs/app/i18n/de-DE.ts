@@ -4460,6 +4460,8 @@ const deDE = {
     sourceLink: "kostenlos und Open Source",
   },
   speed: {
+    pictureAppsTimed:
+      "Unsere Bewertungen für die Geschwindigkeit von InvokeAI und ComfyUI vergleichen nur diese beiden Apps, mit demselben Modell auf demselben Mac. Jedes Bild dauerte in beiden trotzdem mindestens eine Minute. Midjourney war nicht Teil dieses Tests.",
     separateTests:
       "{{shared}} kommt in zwei Vergleichen vor. Die Bewertung stammt aus dem Test mit {{other}}. Die Bewertung von {{extra}} stammt aus einem separaten Test gegen {{shared}}.",
     timedVersion:

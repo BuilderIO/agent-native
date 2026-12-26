@@ -4398,6 +4398,8 @@ const jaJP = {
     sourceLink: "無料のオープンソース",
   },
   speed: {
+    pictureAppsTimed:
+      "InvokeAIとComfyUIの速度のグレードは、同じMacで同じモデルを使い、この2つのアプリだけを比べたものです。それでも、どちらのアプリでも1枚につき少なくとも1分かかりました。Midjourneyはこのテストに含まれていません。",
     separateTests:
       "{{shared}}は2つの比較に含まれています。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
     timedVersion:

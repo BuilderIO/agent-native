@@ -4356,6 +4356,8 @@ const koKR = {
     sourceLink: "무료 오픈 소스",
   },
   speed: {
+    pictureAppsTimed:
+      "InvokeAI와 ComfyUI의 속도 등급은 같은 Mac에서 같은 모델로 이 두 앱만 비교한 결과입니다. 그래도 두 앱 모두 이미지 한 장에 최소 1분이 걸렸습니다. Midjourney는 이 테스트에 포함되지 않았습니다.",
     separateTests:
       "{{shared}} 앱은 두 가지 비교에 포함됩니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
     timedVersion:

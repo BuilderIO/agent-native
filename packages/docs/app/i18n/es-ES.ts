@@ -4454,6 +4454,8 @@ const esES = {
     sourceLink: "gratuito y de código abierto",
   },
   speed: {
+    pictureAppsTimed:
+      "Nuestras notas de velocidad de InvokeAI y ComfyUI comparan solo esas dos aplicaciones, con el mismo modelo en el mismo Mac. Aun así, cada imagen tardó al menos un minuto en ambas. Midjourney no formó parte de esa prueba.",
     separateTests:
       "{{shared}} aparece en dos comparaciones. Su nota proviene de la prueba con {{other}}. La nota de {{extra}} proviene de una prueba separada contra {{shared}}.",
     timedVersion:

@@ -4185,6 +4185,8 @@ const messages = {
     sourceLink: "免費且開源",
   },
   speed: {
+    pictureAppsTimed:
+      "InvokeAI 和 ComfyUI 的速度評分只比較這兩款應用程式，測試時在同一台 Mac 上使用同一個模型。即便如此，兩款應用程式產生每張圖片都至少需要一分鐘。Midjourney 沒有參加這項測試。",
     separateTests:
       "{{shared}} 出現在兩項比較中。它的評分來自與 {{other}} 的測試。{{extra}} 的評分來自與 {{shared}} 比較的獨立測試。",
     timedVersion:
