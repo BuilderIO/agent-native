@@ -72,6 +72,9 @@ export function StoreReview({
   originalScores,
   grid,
   trials,
+  panelTrials,
+  originalSpeedHref,
+  separateSpeedNotice,
   feedback,
   highlights,
   related,
@@ -178,16 +181,20 @@ export function StoreReview({
   // Each section shows the same grade as the table. Overall isn’t in the cells.
   const gradeFor = (column: keyof GradeReasons) =>
     own.cells.at(gradeColumns.indexOf(column) - 1)?.value;
-  const products = [
-    own,
-    originalGrades(
-      original.name,
-      original.name,
-      original.icon,
-      originalScores,
-      "reports-original",
-    ),
-  ];
+  const originalProduct = originalGrades(
+    original.name,
+    original.name,
+    original.icon,
+    originalScores,
+    "reports-original",
+  );
+  if (originalSpeedHref && originalProduct.cells[2]) {
+    originalProduct.cells[2] = {
+      ...originalProduct.cells[2],
+      performanceHref: originalSpeedHref,
+    };
+  }
+  const products = [own, originalProduct];
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -232,6 +239,7 @@ export function StoreReview({
           </header>
           <GradeTable
             products={products}
+            notice={separateSpeedNotice}
             panels={
               verdict &&
               ((product) =>
@@ -239,7 +247,7 @@ export function StoreReview({
                   product,
                   products,
                   grid,
-                  trials,
+                  trials: panelTrials,
                   reports: feedbackFor({ feedback }, product.listed),
                   results: [score],
                   taskLabels: original.performance?.shortLabels,

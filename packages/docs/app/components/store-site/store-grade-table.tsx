@@ -203,6 +203,7 @@ export function GradeTable({
   products,
   panels,
   matrixLive,
+  notice,
   notes = [],
 }: {
   products: GradedProduct[];
@@ -210,6 +211,8 @@ export function GradeTable({
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
   /** The feature table renders on this translated page, so its links are live. */
   matrixLive?: boolean;
+  /** Plain note shown directly beneath the table when grades come from separate tests. */
+  notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
   notes?: string[];
 }) {
@@ -328,6 +331,11 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
+      {notice && (
+        <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
+          {notice}
+        </p>
+      )}
       {((english && about) || everyNote.length > 0) && (
         <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">

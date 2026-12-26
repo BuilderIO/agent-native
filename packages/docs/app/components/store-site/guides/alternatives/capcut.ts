@@ -467,9 +467,9 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           app: "Concat",
           cells: [
-            { status: "partial", text: "Opens some projects" },
+            { status: "partial", text: "Opened our one project" },
             { status: "verified", text: "Imports and retimes" },
-            "Choose Open project and select the project folder itself. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
+            "Choose Open project and select the project folder itself. On a Mac, Concat opened our CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut.",
           ],
         },
         {
@@ -498,7 +498,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "This covers one CapCut 10.0.0 project on a Mac and one unencrypted project on Linux that was made by a script and never opened in CapCut. We haven’t tried encrypted projects. One MP4 from Concat opened in CapCut with captions supplied separately, too little to give a grade. Concat has no Compatibility grade for CapCut projects because we found no set of 10 independently published CapCut projects we may use for this test.",
+        "Our 18-second edit was the only project we tested that came from CapCut. A script made the Linux example. We never opened it in CapCut. We couldn’t find 10 published projects with their original media, so we didn’t grade this import. We didn’t test encrypted projects. We tried one MP4 with a separate caption file.",
     },
     body: "**Save your subtitles separately.** CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions. Keep any files you imported, too. Text overlays and some imported captions can be left out.\n\n**Check the license before reusing music from CapCut.** Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\n**Moving from Kdenlive to FilmCraft?** FilmCraft’s command-line tool opened one Kdenlive timeline with its cuts and media links intact. The titles were empty and the color adjustments were missing, and three transitions became crossfades.",
     evidence: {
