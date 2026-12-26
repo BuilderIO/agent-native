@@ -130,8 +130,8 @@ export const concat: AppGuide = {
     {
       kind: "images",
       id: "background-removal",
-      heading: "Can you put one video inside another in Concat?",
-      body: "**Yes, for a simple inset.** A mask gives you a second picture over the first, such as a round one in the corner. Ours was still in place after we reopened the project.\n\n**Don’t count on Concat to replace an uneven background.** It cleared most of a blue sky, but streaks remained around the launch towers. We didn’t test an actual green screen or its automatic cutout for people.",
+      heading: "Can you place a picture over your video in Concat?",
+      body: "**Yes, for a simple inset.** A mask can cut a photo to a circle and set it over the shot. Ours was still in place after we reopened the project. We haven’t tried it with a second video, such as a webcam recording.\n\n**Don’t count on Concat to replace an uneven background.** It cleared most of a blue sky, but streaks remained around the launch towers. We didn’t test an actual green screen or its automatic cutout for people.",
       images: [
         {
           label: "Concat on Linux, circular mask",
