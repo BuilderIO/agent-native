@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "2100e122f0eb",
-      "t": "Substance 3D Designer 让你用数学搭一面砖墙，然后再改主意换砖。那种自由来自它庞大的现成零件集，免费应用也有各自的库。"
+      "h": "09a3f2815317",
+      "t": "MaterialCraft 和 Material Maker 都可以通过连接的节点来制作表面。如果队友需要在 Painter 中调整表面，请**保留 Designer，以便导出 SBSAR**。"
     },
     "alt:substance-3d-designer:overview": {
-      "h": "24f614e33578",
-      "t": "Material Maker 历史更长，自 2018 年就有公开版本。MaterialCraft 看起来更像 Designer，但**它是新应用（2026 年 11 月首次发布），有些精细材质会报错停下**。"
+      "h": "a5666d730b5e",
+      "t": "Material Maker 从 2018 年起就持续发布版本。MaterialCraft 的界面更像 Designer，但它直到 2026 年 11 月才首次发布，而且处理一些细节较多的材质时会报错。"
     },
     "alt:substance-3d-designer:orig.intro": {
       "h": "3f54e85912a9",
@@ -141,8 +141,8 @@
       "t": "Steam 上的 Material Maker"
     },
     "alt:substance-3d-designer:app:material-maker.rev.qa[1].q": {
-      "h": "13fee76c6c6c",
-      "t": "Material Maker 的材质能直接在我游戏引擎里用吗？"
+      "h": "1ae2d86f39ac",
+      "t": "我可以在游戏制作流程中使用 Material Maker 吗？"
     },
     "alt:substance-3d-designer:app:material-maker.rev.qa[1].a": {
       "h": "75763229ac53",
@@ -153,16 +153,16 @@
       "t": "Material Maker 关于导出"
     },
     "alt:substance-3d-designer:app:materialcraft.intro": {
-      "h": "81809a98470d",
-      "t": "一款布局像 Designer 的免费应用，有大文库，还有很多东西在做完。"
+      "h": "42a4e2173e58",
+      "t": "MaterialCraft 适合想使用熟悉控件和可调整图案库的 Designer 用户。"
     },
     "alt:substance-3d-designer:app:materialcraft.good": {
       "h": "4771daa8c692",
       "t": "**你的 Designer 习惯能用上。** MaterialCraft 的指南介绍了如何搜索一个块、连接它，并在右侧面板里调整。"
     },
     "alt:substance-3d-designer:app:materialcraft.bad": {
-      "h": "e57f693df12e",
-      "t": "**按你需要的尺寸检查精细细节。** Dirt 4 在 MaterialCraft Mac 命令行工具里 1024 像素时给了我们一个错误。下大注到一块大表面前先试小一点的图案。"
+      "h": "70c15fa08204",
+      "t": "**先用完整尺寸测试图案，再基于它制作。**预览效果不错的节点，在需要更精细的纹理时可能会出问题。"
     },
     "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
       "h": "58ef3c1b6bab",
@@ -181,16 +181,16 @@
       "t": "MaterialCraft 渲染的一个预览球上的釉绿瓷砖材质"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.intro": {
-      "h": "77d5dcb520cd",
-      "t": "MaterialCraft 才出来几周。请备份你的 Designer 项目。"
+      "h": "a2527d92882b",
+      "t": "请备份 Designer 项目。即使文件能够打开，来回转换时也可能丢失修改。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
       "h": "b96a7da7e5c5",
       "t": "**你的习惯能用上。** 它的文档描述了同样的工作方式：按空格键搜一个块，连接它，在右侧面板里调整。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
-      "h": "2d79347f7003",
-      "t": "**它的文库大部分都能用。** 用 Mac 命令行工具，180 个图案、噪声和材质里 163 个在 1024 像素能工作。"
+      "h": "dcff7a95d87a",
+      "t": "**从库中的图案开始。**我们在命令行检查中成功渲染了大多数图案，但有些在要求生成精细图像时失败了。"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[2]": {
       "h": "1eead798c37a",
@@ -229,8 +229,8 @@
       "t": "MaterialCraft issue 548"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].q": {
-      "h": "c28c4e3c730f",
-      "t": "没有 MaterialCraft 的人能调整我的 MaterialCraft 材质吗？"
+      "h": "196735fd1302",
+      "t": "不使用 MaterialCraft，也能分享滑块设置吗？"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].a": {
       "h": "c3192dc24aea",
@@ -290,7 +290,7 @@
     },
     "alt:substance-3d-designer:compat.table.row[1].c[0]": {
       "h": "286245e9e117",
-      "t": "12 个全打开了"
+      "t": "12 个中的 12 个全打开了"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[1]": {
       "h": "17d7d9b0a688",
@@ -312,29 +312,17 @@
       "h": "9f0a4cdbec86",
       "t": "它的代码只加载自家两种项目类型。在那里重搭材质，它手册里列了导出到 Unity、Unreal 和 Godot 的选项。"
     },
-    "orig:substance-3d-designer:plans": {
-      "h": "8c4e2d30e16c",
-      "t": "Adobe 在 Substance 3D Collection 里卖 Designer，每月 $59.99。在 Steam 上，带 Designer 和 Painter 的 Indie 套餐每月 $24.99，或者一次性 $199.99 买 2026 版，更新到 2027 年 3 月。2026 年 12 月核查。"
-    },
-    "orig:substance-3d-designer:guideLink": {
-      "h": "2a1c9e1c98de",
-      "t": "查看全部 Substance 3D Designer 替代应用"
-    },
-    "orig:substance-3d-designer:slides[0].alt": {
-      "h": "60277c905aa5",
-      "t": "Substance 3D Designer 里一个石材材质，显示为连接块、在圆柱上、和平图"
-    },
     "cmp:substance-3d-designer:gridIntro": {
-      "h": "780d495c1d6f",
-      "t": "**MaterialCraft 有大部分日常工具和一个大文库。之后 Designer 不同**，因为它的 SBSAR 文件把你的滑杆带到其他应用。Material Maker 也有大部分搭建工具，但 SBS 不在它列出的项目类型里。"
+      "h": "e80f6daaaa05",
+      "t": "MaterialCraft 有大多数日常所需的工具和一个大型资源库。**Designer 的 SBSAR 文件可以将滑块设置带到其他应用中。**Material Maker 也有大多数制作工具，但它列出的项目类型中没有 SBS。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "ca8f34632ae4",
-      "t": "**如果别人调整你的材质，或者你依赖它的文库，留在 Substance 3D Designer。**\n\n**看 Material Maker**，如果你为游戏或自己的 3D 工作做材质，而且没有 Designer 项目需要带走。它能导出到 Unity、Unreal 和 Godot。先试一个小项目。在 Linux 上，Material Maker 崩了一次，重试后才工作。它 Blender 导出六张图片都打开了。\n\n**想要在像 Designer 那样的布局里从零搭材质、只需要完成图片，试 MaterialCraft。**"
+      "h": "9b1a37dc4600",
+      "t": "如果其他人需要调整你的材质，或你依赖 Designer 的资源库，请继续使用 Substance 3D Designer。\n\n如果你为游戏或自己的 3D 项目制作材质，而且没有 Designer 项目需要导入，可以看看 Material Maker。它支持导出到 Unity、Unreal 和 Godot。先试试小项目。在 Linux 上，Material Maker 崩溃过一次，重试后才正常运行。它从 Blender 导出的图像都能打开。\n\n如果你想**用类似 Designer 的布局从头制作材质**，而且只需要最终图像，可以试试 MaterialCraft。"
     },
     "cmp:substance-3d-designer:method": {
-      "h": "902ca7907362",
-      "t": "Substance 3D Designer 的功能来自 Adobe 的文档。SBS 是 Designer 自家格式，所以我们算它的兼容性为 100。我们没有单独测试兼容性。Get 安装的是 MaterialCraft 网页版。我们用 Mac 应用和命令行工具做了瓷砖和图片导出。我们还查了制作者的文档和源码。我们在 Mac 上于 MaterialCraft 网页版 (0.5.0) 和 Designer 16.1.2 里试了 12 个 Designer 项目。全部 12 个都是别人做出来并发布的。五个是用同一批六个块、值不同的金属。我们在 15 分钟内于 MaterialCraft 里打开每个，改一个值，存成 SBS，并把副本在 Designer 里和改了同样内容的原件并排打开。中间我们设定了修改后重新计算的 30 分钟限额。两个项目试了第二次，因为第一次没有结果，只有第二次算数。12 个在 MaterialCraft 里全打开了，12 份保存副本里 7 份在 Designer 里打开时我们的修改在、且不用修复，那 7 份里 4 份两个 AI 读者都觉得看起来正确。7 份里有两份，一个石头和一个锈，细节比原件更细。MaterialCraft 把 1024 px 的图片尺寸存进副本。那些原件没有指定，所以 Designer 以 256 px 画它们。读者对最后一件，一组木板，意见不一致。其余五份副本是那些金属。它们在 Designer 里打开时没有块之间的连接，我们的修改也不在那里。在 MaterialCraft 里，它们的镜面和高光图片是黑的，不过原件在 Designer 里显示颜色。我们没有给那七份在 MaterialCraft 里看起来的样子评分，因为我们没有把两款应用设成同一图片尺寸或同一 3D 光线。那是我们的失误，看见读者答案后我们决定把那个对比去掉。我们需要至少 20 个多样的项目才能给等级，所以只显示数字。我们还用它的命令行工具试了 MaterialCraft 180 个现成图案、噪声和材质。163 个能用。其余 17 个不能。\n\n我们还在 Linux 和 Mac 上核查了 Material Maker 1.8。在 Linux 上核查了连接块、文库、3D 预览、SVG 图稿、导出、SBSAR 发布和可调整材质。在 Mac 上找了图书签。我们还试着在那里打开一个 SBS 文件，是我们用 MaterialCraft 自己做的，什么都没打开。Material Maker 的代码只加载自家两种项目文件类型，所以兼容性得 0。每行都说明我们试了什么，其余来自它的文档和源码。我们算两次功能分，先跳过未知项，再把未知算缺失。如果等级一致，用低分。等级不同或超过五分之一功能未知时不给等级。因为还没在同一材质上给这些应用计时，性能不评分。"
+      "h": "07f0f9681e6f",
+      "t": "Substance 3D Designer 的功能信息取自 Adobe 文档。SBS 是 Designer 自有的格式，因此兼容性计为 100。我们没有单独测试兼容性。\n\nGet 会安装 MaterialCraft 网页版。我们使用 Mac 应用和命令行工具导出贴图和图像。我们还查阅了开发者文档和源代码。\n\n我们在 Mac 上用 MaterialCraft 网页版 (0.5.0) 和 Designer 16.1.2 试用了 12 个 Designer 项目。其他人制作并发布了全部 12 个项目。其中 5 个是金属材质，由相同的 6 个模块以不同数值构成。\n\n我们在 15 分钟内逐个用 MaterialCraft 打开项目，修改一个数值，将其保存为 SBS，然后在 Designer 中打开副本，并将其与原件并排对照，确认修改相同。测试过程中，我们将修改后的重新计算时限设为 30 分钟。\n\n有 2 个项目重试了 1 次，因为第一次结束时没有结果，只计入第二次。12 个项目都能在 MaterialCraft 中打开；其中 12 个里有 7 个保存的副本能在 Designer 中打开，保留我们的修改且无需修复；这 7 个里有 4 个在我们的 2 个 AI 读图工具看来效果正确。其中 7 个里的 2 个،،石材和锈迹،،呈现的细节比原件更精细。MaterialCraft 会将 1024 px 的图像尺寸保存到副本中。原件没有设置尺寸，因此 Designer 会以 256 px 绘制。对于最后 1 个项目（一组木板），读图工具的判断不一致。其余 5 个副本都是金属材质。它们在 Designer 中打开时，模块之间的连接丢失了，我们做的修改也没有保留。在 MaterialCraft 中，它们的高光和光泽图像是黑色的，但原件在 Designer 中显示为彩色。我们没有评估其他 7 个项目在 MaterialCraft 中的效果，因为当时没有将 2 个应用设为相同的图像尺寸或相同的 3D 灯光。这是我们的疏忽；看到读图工具的结果后，我们决定不纳入这项对比。\n\n在 Mac 上，MaterialCraft 的命令行工具以 1024 像素渲染了 180 种图案、噪声和材质中的 163 种。其余 17 种渲染失败，包括 Dirt 4。\n\n我们在 Linux 和 Mac 上检查了 Material Maker 1.8。它通过 Blender 导出的 6 张图像都能打开。在 Linux 上，我们检查了连接的模块、素材库、3D 预览、SVG 图稿、导出、SBSAR 发布和可调节材质。\n\n在 Mac 上，我们查找了图表书签。我们还尝试在那里打开 1 个 SBS 文件。这个文件是我们用 MaterialCraft 自己制作的，但没有任何内容打开。Material Maker 的代码只会加载它自己的 2 种项目文件格式，因此兼容性得分为 0。每一行都说明了我们的测试内容，其余信息来自文档和源代码。\n\n我们会计算 2 次功能得分：先跳过未知项，再将未知项计为缺失项。如果两次得到的等级字母相同，就采用较低的得分。如果等级字母不同，或超过 5 分之 1 的功能未知，我们就不评级。\n\n我们在 Linux 上使用 NVIDIA L4 GPU，对 MaterialCraft 和 Material Maker 在同一个 4096 像素材质节点图上的速度进行了计时。Substance 3D Designer 需要登录 Adobe 账号，因此没有纳入这次 Linux 测试。"
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -432,6 +420,26 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "cmp:substance-3d-designer:trial.summary": {
+      "h": "7fcaee5a7976",
+      "t": "**Material Maker 更便于逐次调整纹理**，每次只改一处。Levels 调整在 Material Maker 中只花了不到一秒，在 MaterialCraft 中则接近 9 秒。\n\nMaterial Maker 打开项目和导出纹理也更快。我们只对一种材质进行了计时，Designer 因为需要登录 Adobe 账号而未纳入测试。"
+    },
+    "cmp:substance-3d-designer:trial.method": {
+      "h": "134dbf864f9e",
+      "t": "我们于 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 机器上（16 个虚拟 CPU、64 GB 内存、NVIDIA L4 GPU），对 Material Maker 1.8（使用 NVIDIA L4 上 Vulkan 的原生 Linux 版本）和 MaterialCraft 网页版 0.5.0（在 Chrome for Testing 159.0.8154.112 中通过 --use-angle=gl 使用硬件 OpenGL，运行于同一块 NVIDIA L4 上）进行了计时。两个应用运行的是同一个自制图表：由两张 4096x4096 的 8 位 PNG 位图，经 Levels/Tones 和 Multiply 混合处理，生成 BaseColour、Height 和 Roughness 贴图。MaterialCraft 在一个 CPU 线程上通过 WebAssembly 以每通道 16 位精度进行内部计算，并将 8 位 Raw PNG 导出到一个未压缩的 ZIP 文件中；Material Maker 默认在 GPU 上以每通道 16 位浮点精度（rgba16f）渲染节点图，并分别导出 3 个 8 位 PNG 文件。每个应用按交替顺序运行全部 3 项任务，各运行 5 次；每次只打开一个应用，并使用全新进程，取中间值计时。每项任务允许用时 0.1 秒，不扣分；只有至少一个应用耗时 1 秒或以上的任务才计入。打开项目的计时从确认项目文件开始，到 512 像素预览绘制完成并连续 2 秒不再变化为止。更改一个 Levels 范围值时，将颜色输入的 Red 输出最大值从 0.90 改为 0.00，并在 2048 像素预览下计时，直到预览显示重新着色后的结果并连续 2 秒不再变化。导出的计时从点击 Export/Open 开始，到输出文件连续 2 秒不再变化为止；每次都在没有先前导出记录的新会话中进行。我们在配备 NVIDIA L4 显卡的 Linux 上测试，没有在 macOS 或 Windows 上测试。Substance 3D Designer 需要登录 Adobe 账号，因此没有纳入这次 Linux 测试。本次测试涵盖一个基于位图的 Levels 和 Multiply 图表；程序化噪声、FX-Maps 以及更大型的多图表项目可能会有不同结果。"
+    },
+    "cmp:substance-3d-designer:trial.gn[Substance 3D Designer]": {
+      "h": "e4a540ddbd6b",
+      "t": "我们没有对 Substance 3D Designer 计时。它需要登录 Adobe 账号，因此没有纳入 Linux 测试。"
+    },
+    "cmp:substance-3d-designer:trial.gn[MaterialCraft]": {
+      "h": "823d82707388",
+      "t": "我们在 Linux 上用 NVIDIA L4 和 Chrome for Testing 159.0.8154.112（--use-angle=gl）对 MaterialCraft 网页版 0.5.0 计时。它以每通道 16 位精度在一个 CPU 线程上计算材质，并导出一个 ZIP 文件。"
+    },
+    "cmp:substance-3d-designer:trial.gn[Material Maker]": {
+      "h": "c62bb44a73c7",
+      "t": "我们在 Linux 上使用 Vulkan 和 NVIDIA L4 对 Material Maker 1.8 原生版本计时。它默认在 GPU 上以 16 位浮点精度（rgba16f）渲染图表，并分别导出 3 个 PNG 文件。"
+    },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
       "t": "别人能调整我做的材质吗？"
@@ -504,14 +512,6 @@
       "h": "180621b9b135",
       "t": "GitHub 上的 MaterialCraft"
     },
-    "gr:alternatives/substance-3d-designer:Material Maker:Performance.s": {
-      "h": "57903760df10",
-      "t": "我们还没有在同一材质上给这些应用计时。"
-    },
-    "gr:alternatives/substance-3d-designer:Material Maker:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/substance-3d-designer:MaterialCraft:Development.s": {
       "h": "6c968f0b846d",
       "t": "MaterialCraft 2026 年 11 月才首次发布，所以还没有完整一个月的发布记录可核查。"
@@ -520,25 +520,17 @@
       "h": "18fdd549b2ed",
       "t": "新应用"
     },
-    "gr:alternatives/substance-3d-designer:MaterialCraft:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "我们没有给这些应用计时，因为没有第二份已登录的 Substance 副本做公平测试。"
-    },
-    "gr:alternatives/substance-3d-designer:MaterialCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/substance-3d-designer:MaterialCraft:User feedback.s": {
-      "h": "88ad48be2b07",
-      "t": "我们还没有核实为 MaterialCraft 用户反馈评分所需的 40 条一手意见。"
+      "h": "2b19445fa344",
+      "t": "我们没有找到可以用于评分的第一手报告。"
     },
     "gr:alternatives/substance-3d-designer:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "报告太少"
     },
     "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.s": {
-      "h": "9f74506b1408",
-      "t": "我们没有给这些应用计时，因为没有第二份已登录的 Substance 副本做公平测试。"
+      "h": "e4a540ddbd6b",
+      "t": "我们没有对 Substance 3D Designer 计时。它需要登录 Adobe 账号，因此没有纳入 Linux 测试。"
     },
     "gr:alternatives/substance-3d-designer:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",

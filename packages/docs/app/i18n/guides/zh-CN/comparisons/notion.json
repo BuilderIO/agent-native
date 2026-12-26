@@ -1,0 +1,556 @@
+{
+  "units": {
+    "alt:notion:lead": {
+      "h": "249f53566b91",
+      "t": "如果您要做个人项目，需要表格、看板和截止日期，可以试试 AppFlowy；如果想在同一页上记笔记和画草图，可以试试 AFFiNE。**AppFlowy 和 AFFiNE 都可以免账号开始使用**，但需要完整保留共享内容时，建议继续使用 Notion。"
+    },
+    "alt:notion:overview": {
+      "h": "74d11932787a",
+      "t": "AppFlowy 和 AFFiNE 都可以免账号开始使用，也能把内容保存在自己的电脑上，但它们对 Notion 不同用途的处理方式各不相同。AppFlowy 自带表格、看板和日历；AFFiNE 则把白板和文字放在同一页上。测试中，**两者都无法在导入和导出 Notion 页面时完整保留内容**。AppFlowy 的指南要求通过其云服务导入整个工作区。迁移共享项目之前，请确认谁能编辑，以及日期和版式会如何变化。"
+    },
+    "alt:notion:orig.intro": {
+      "h": "1c3400f64789",
+      "t": "Notion 是一个共享工作区，**笔记、计划和数据库都由相同的基础模块组成**。"
+    },
+    "alt:notion:orig.slides[0].alt": {
+      "h": "60bad08db572",
+      "t": "Notion 中打开着营销日历，旁边是一个营销活动页面"
+    },
+    "alt:notion:orig.rev.intro": {
+      "h": "3101a76934e0",
+      "t": "Notion 由各种模块组成，您可以将它们组合成所需的内容。您可能需要花些时间调整布局，才能让它符合自己的习惯。"
+    },
+    "alt:notion:orig.rev.good[0]": {
+      "h": "b6ba7495fe03",
+      "t": "**一张表格可以满足不同人的需求。** Notion 的指南展示了您如何使用看板，而同事使用日历。你们编辑的是同一组条目。"
+    },
+    "alt:notion:orig.rev.good[1]": {
+      "h": "4d577393a227",
+      "t": "**您可以选择谁能编辑页面。** Notion 的共享设置允许您邀请访客评论草稿，也可以授予团队成员编辑权限。"
+    },
+    "alt:notion:orig.rev.good[2]": {
+      "h": "fbdafeea487f",
+      "t": "**表格之间可以关联。** Notion 的指南展示了如何将任务关联到项目，并汇总工时或成本。"
+    },
+    "alt:notion:orig.rev.bad[0]": {
+      "h": "8b4f71e20d07",
+      "t": "**提前规划离线使用。** Notion 表示，免费用户需要在桌面或移动应用中单独下载每个页面，包括其中嵌套的页面。"
+    },
+    "alt:notion:orig.rev.q[0].text": {
+      "h": "f958423d3eef",
+      "t": "这些协作组件确实很强大。"
+    },
+    "alt:notion:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:notion:orig.rev.q[1].text": {
+      "h": "0d2b84ce40ad",
+      "t": "所有内容都挤在眼前，按层级整理内容时，导航似乎不太顺手。"
+    },
+    "alt:notion:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:notion:orig.rev.qa[0].q": {
+      "h": "1309f802d5de",
+      "t": "我该选择哪种 Notion 导出格式？"
+    },
+    "alt:notion:orig.rev.qa[0].a": {
+      "h": "961ff3eefdd7",
+      "t": "**如果要在自己的电脑上使用 AppFlowy，请选择 Markdown 和 CSV。** 解压导出文件，然后逐个导入。\n\nAFFiNE 推荐使用 HTML，但我们导入后发现页面中的标题和项目符号列表丢失了。"
+    },
+    "alt:notion:orig.rev.qa[0].sources[0]": {
+      "h": "39ef5b2a52fe",
+      "t": "Notion 帮助页面"
+    },
+    "alt:notion:orig.rev.qa[0].sources[1]": {
+      "h": "4c6edc51140c",
+      "t": "AFFiNE 指南"
+    },
+    "alt:notion:orig.rev.qa[1].q": {
+      "h": "0ccc6a203b9a",
+      "t": "我可以把 Notion 页面保存在自己的电脑上吗？"
+    },
+    "alt:notion:orig.rev.qa[1].a": {
+      "h": "e6e687c74e5a",
+      "t": "只能保存副本。Notion 桌面应用可以保存页面供离线使用，但原始页面仍保存在 Notion 的服务器上。我们用 AppFlowy 将内容保存在 Mac 上。AFFiNE 表示，其桌面应用也支持离线使用，且无需账号。"
+    },
+    "alt:notion:orig.rev.qa[1].sources[0]": {
+      "h": "39ef5b2a52fe",
+      "t": "Notion 帮助页面"
+    },
+    "alt:notion:orig.rev.qa[1].sources[1]": {
+      "h": "39ef5b2a52fe",
+      "t": "Notion 帮助页面"
+    },
+    "alt:notion:orig.rev.qa[1].sources[2]": {
+      "h": "dd0d176fb92d",
+      "t": "AFFiNE 桌面应用"
+    },
+    "alt:notion:app:appflowy.intro": {
+      "h": "6e4cd71292ba",
+      "t": "AppFlowy 是一款免费的工作区应用，提供**可保存在自己电脑上的页面、表格、看板和日历**。"
+    },
+    "alt:notion:app:appflowy.slides[0].alt": {
+      "h": "7b7a1f54bc94",
+      "t": "AppFlowy 页面上展示了部分葛饰北斋的《神奈川冲浪里》、一个清单和一张版画表格"
+    },
+    "alt:notion:app:appflowy.slides[1].alt": {
+      "h": "6d5ed1a7534c",
+      "t": "AppFlowy 表格中列有八幅葛饰北斋版画，并用彩色标签标注房间和状态"
+    },
+    "alt:notion:app:appflowy.slides[2].alt": {
+      "h": "32cda113d190",
+      "t": "AppFlowy 将相同版画显示为卡片，并按已装框、修复中和待装框分组"
+    },
+    "alt:notion:app:appflowy.slides[3].alt": {
+      "h": "1cbd062cdc0b",
+      "t": "AppFlowy 日历中列有 2027 年 3 月的展览任务"
+    },
+    "alt:notion:app:appflowy.slides[4].alt": {
+      "h": "6ceca24cc969",
+      "t": "AppFlowy 展览计划的标题位于葛饰北斋《神奈川冲浪里》上方"
+    },
+    "alt:notion:app:appflowy.slides[5].alt": {
+      "h": "6cdcc6f19fa2",
+      "t": "AppFlowy 的导出菜单中有 PDF、HTML、Markdown 和 Copy to clipboard"
+    },
+    "alt:notion:app:appflowy.rev.intro": {
+      "h": "400c68355f6d",
+      "t": "AppFlowy 与 Notion 的区别在于内容的存放位置。内容保存在您的电脑上，开始使用时无需登录。"
+    },
+    "alt:notion:app:appflowy.rev.good[0]": {
+      "h": "918bc9f57bc7",
+      "t": "**一张列表可以用于多种场景。** 在 AppFlowy 中，版画表格可以转换为按状态分组的看板。带日期的任务也可以放到日历中。"
+    },
+    "alt:notion:app:appflowy.rev.good[1]": {
+      "h": "0c785a4be621",
+      "t": "**您可以逐页导出内容。** AppFlowy 支持导出为 PDF、网页和 Markdown。图片会与 Markdown 文件一同保存，表格则会导出为 CSV。"
+    },
+    "alt:notion:app:appflowy.rev.good[2]": {
+      "h": "af9ec166c50f",
+      "t": "**您可以关联表格并编写公式。** AppFlowy 的发布说明介绍了这两项功能。导入 CSV 文件后，您需要重新设置公式。"
+    },
+    "alt:notion:app:appflowy.rev.bad[0]": {
+      "h": "68eba2a566e5",
+      "t": "**迁回 Notion 时，请逐页检查。** 我们的编辑内容都保留了，但标题、引用和表格变成了带有可见格式标记的纯文本。"
+    },
+    "alt:notion:app:appflowy.rev.bad[1]": {
+      "h": "a039ad25a2af",
+      "t": "**请检查截止日期。** 在使用美国太平洋时区的 Mac 上，我们示例 CSV 文件中的每个日期在 AppFlowy 里都提前了一天。迁移其余内容之前，请先抽查几项，与原表格进行对照。"
+    },
+    "alt:notion:app:appflowy.rev.bad[2]": {
+      "h": "747b216becb6",
+      "t": "**导入整个工作区需要云账号。** AppFlowy 的指南会引导您前往其云服务导入 Notion 工作区。没有账号时，我们只能导入单个 Markdown 和 CSV 文件。"
+    },
+    "alt:notion:app:appflowy.rev.bad[3]": {
+      "h": "1c80790c4341",
+      "t": "**添加团队成员可能会增加费用。** AppFlowy 标注的免费云套餐仅供一人使用。按年计费时，Pro 每人每月 $12，而 Notion Plus 为 $10。"
+    },
+    "alt:notion:app:appflowy.rev.q[0].text": {
+      "h": "51e35c7e288b",
+      "t": "适合制定计划、创建待办清单、整理项目等。"
+    },
+    "alt:notion:app:appflowy.rev.q[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux 应用商店，2024"
+    },
+    "alt:notion:app:appflowy.rev.q[1].text": {
+      "h": "da065c900e6a",
+      "t": "它以前运行得很好，但最近一次更新后在我的系统上彻底坏了，彻底清除后重新安装也没能解决问题。"
+    },
+    "alt:notion:app:appflowy.rev.q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 应用商店，2026"
+    },
+    "alt:notion:app:appflowy.rev.qa[0].q": {
+      "h": "d62576bcb37d",
+      "t": "AppFlowy 能导入我的整个 Notion 工作区吗？"
+    },
+    "alt:notion:app:appflowy.rev.qa[0].a": {
+      "h": "ec698562dfe2",
+      "t": "**AppFlowy 支持通过其云服务导入整个工作区**，准备好后会发送邮件通知。没有账号时，我们只能导入单个文件；Markdown 页面旁边的图片则需要使用完整路径。"
+    },
+    "alt:notion:app:appflowy.rev.qa[0].sources[0]": {
+      "h": "c1cf12cec4c0",
+      "t": "AppFlowy 指南"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].q": {
+      "h": "90c2dd95a435",
+      "t": "我的家人或团队可以免费使用 AppFlowy 吗？"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].a": {
+      "h": "0e9b33d4e563",
+      "t": "AppFlowy 标注的免费云套餐仅供一人使用。免费的自托管服务器最多允许三位访客，但 AppFlowy 表示该版本无法连接其桌面或手机应用。"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].sources[0]": {
+      "h": "df8ffeacc5bb",
+      "t": "AppFlowy 价格"
+    },
+    "alt:notion:app:appflowy.rev.qa[1].sources[1]": {
+      "h": "c1cf12cec4c0",
+      "t": "AppFlowy 指南"
+    },
+    "alt:notion:app:affine.intro": {
+      "h": "fd531bf44ed8",
+      "t": "AFFiNE 是一款免费的工作区应用，**页面可以变成白板，也可以再切回文档**。"
+    },
+    "alt:notion:app:affine.slides[0].alt": {
+      "h": "bcbf0c05e10d",
+      "t": "AFFiNE 中的本地 Harbor Ferry Ops 页面，带有一个包含三张卡片的看板。将卡片从 No Status 拖到 Todo 后，两列的卡片计数会更新，并添加 Todo 标记；随后点击 Undo，卡片便会移回原处。"
+    },
+    "alt:notion:app:affine.slides[0].clip.alt": {
+      "h": "bcbf0c05e10d",
+      "t": "AFFiNE 中的本地 Harbor Ferry Ops 页面，带有一个包含三张卡片的看板。将卡片从 No Status 拖到 Todo 后，两列的卡片计数会更新，并添加 Todo 标记；随后点击 Undo，卡片便会移回原处。"
+    },
+    "alt:notion:app:affine.slides[1].alt": {
+      "h": "ac91f1570ec6",
+      "t": "AFFiNE 中名为 Spring launch plan 的看板，包含三张彩色便笺、一个清单、一张旧巴士照片和三个用箭头连接的方框"
+    },
+    "alt:notion:app:affine.slides[2].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE 中名为 Spring catalogue plan 的页面，包含一个清单、一张小型价格表和一张旧巴士照片"
+    },
+    "alt:notion:app:affine.rev.intro": {
+      "h": "ef55fdb48252",
+      "t": "AFFiNE 让您可以在同一页面上切换文档和白板。如果您用 Notion 写作、用 Miro 做计划，AFFiNE 可以在一个窗口中完成这两项工作。"
+    },
+    "alt:notion:app:affine.rev.good[0]": {
+      "h": "2d7ec8b91bc8",
+      "t": "**计划和写作可以在同一个地方完成。** 您可以先在白板上勾画想法，再切回文档，无需复制内容。"
+    },
+    "alt:notion:app:affine.rev.good[1]": {
+      "h": "256bdbb8e7f7",
+      "t": "**三个人可以免费共享。** AFFiNE 的价格页面列出免费云工作区最多可供三人使用。"
+    },
+    "alt:notion:app:affine.rev.bad[0]": {
+      "h": "9dc43a28d3c6",
+      "t": "**在这两款应用中，您都需要重新调整页面格式。** AFFiNE 的实验性 Notion 导入功能会将标题、项目符号列表和引用转换为纯文本。我们将全部 22 个页面导回 Notion 后，编辑内容都保留了，但没有一个页面的显示效果正确。"
+    },
+    "alt:notion:app:affine.rev.bad[1]": {
+      "h": "56c80ccd0091",
+      "t": "**它的表格功能比 Notion 简单。** AFFiNE 列出的列类型不包括公式和表格关联。"
+    },
+    "alt:notion:app:affine.rev.bad[2]": {
+      "h": "74896344aa5d",
+      "t": "**重要页面请另存一份副本。** 清除浏览器数据可能会导致只保存在浏览器中的内容丢失。"
+    },
+    "alt:notion:app:affine.rev.bad[3]": {
+      "h": "e44a3c73d929",
+      "t": "**请确认谁能编辑您的页面。** AFFiNE 云服务需要 Pro 套餐才能设置单个页面的权限。"
+    },
+    "alt:notion:app:affine.rev.qa[0].q": {
+      "h": "a57726857739",
+      "t": "AFFiNE 可以导入我的 Notion 数据库吗？"
+    },
+    "alt:notion:app:affine.rev.qa[0].a": {
+      "h": "5d8447d27599",
+      "t": "**检查好副本之前，请先把数据库留在 Notion 中。** AFFiNE 推荐使用 HTML，但它的实验性导入功能丢失了我们的数据库，尽管导出的文件里包含这些表格。"
+    },
+    "alt:notion:app:affine.rev.qa[0].sources[0]": {
+      "h": "4c6edc51140c",
+      "t": "AFFiNE 的指南"
+    },
+    "alt:notion:app:affine.rev.qa[1].q": {
+      "h": "8dffca8db0a4",
+      "t": "我能在手机上使用 AFFiNE 白板吗？"
+    },
+    "alt:notion:app:affine.rev.qa[1].a": {
+      "h": "33e471a0c89c",
+      "t": "AFFiNE 的下载页面列出了用于处理页面的 iPhone 和 Android 应用。要使用完整的白板，请用电脑。"
+    },
+    "alt:notion:app:affine.rev.qa[1].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE 的下载页面"
+    },
+    "alt:notion:app:affine.rev.qa[2].q": {
+      "h": "16b9704936fe",
+      "t": "在自己的服务器上运行 AFFiNE 要收费吗？"
+    },
+    "alt:notion:app:affine.rev.qa[2].a": {
+      "h": "dcc5c1a17360",
+      "t": "AFFiNE 的指南说明，免费自托管方案的工作区最多可容纳十人。服务器需要您自己维护。"
+    },
+    "alt:notion:app:affine.rev.qa[2].sources[0]": {
+      "h": "4c6edc51140c",
+      "t": "AFFiNE 的指南"
+    },
+    "alt:notion:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "访问 AFFiNE"
+    },
+    "alt:notion:compat.heading": {
+      "h": "c1ee497dcbf9",
+      "t": "我可以迁移 Notion 工作区吗？"
+    },
+    "alt:notion:compat.body": {
+      "h": "0f8607bfe2ab",
+      "t": "**删除任何内容之前，请逐页比较迁移后的页面，尤其是日期，确保与原始页面一致。**"
+    },
+    "alt:notion:compat.evidence": {
+      "h": "bb0e7525c927",
+      "t": "Notion 的导出格式"
+    },
+    "alt:notion:compat.table.takeaway": {
+      "h": "d9d3239295c7",
+      "t": "一次迁移一个页面或项目，并在确认副本无误前保留 Notion 中的原件。"
+    },
+    "alt:notion:compat.table.caption": {
+      "h": "5c06c29d4031",
+      "t": "示例页面是我们自己制作的。两个应用使用了不同类型的 Notion 导出文件，因此不要比较它们的页面数量。兼容性评级来自另一项检查，内容是打开已发布的 Markdown 文件。在 AppFlowy 中，我们从一本公开手册中一次选了十个页面。十个标题都匹配（文件 ID 除外），每个页面开头和结尾的文字也都匹配。AFFiNE 打开了我们制作的 ZIP 文件中的另外十篇文章。"
+    },
+    "alt:notion:compat.table.col[0]": {
+      "h": "202a8009c56b",
+      "t": "Notion 页面 / 工作区"
+    },
+    "alt:notion:compat.table.col[1]": {
+      "h": "e2fe43dd5821",
+      "t": "导回 Notion"
+    },
+    "alt:notion:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期效果"
+    },
+    "alt:notion:compat.table.row[0].c[0]": {
+      "h": "f413803c85d7",
+      "t": "测试中的单个文件，无需账户"
+    },
+    "alt:notion:compat.table.row[0].c[1]": {
+      "h": "d483646954fc",
+      "t": "12 个页面中有 0 个看起来正确"
+    },
+    "alt:notion:compat.table.row[0].c[2]": {
+      "h": "e50cc209e9d5",
+      "t": "我们的示例 CSV 文件中的每个日期在 AppFlowy 中都提前了一天（美国太平洋时间）。示例 Markdown 文件旁边的图片没有显示。"
+    },
+    "alt:notion:compat.table.row[1].c[0]": {
+      "h": "90f3407d3f62",
+      "t": "文字可以打开，但版面和数据库都丢失了"
+    },
+    "alt:notion:compat.table.row[1].c[1]": {
+      "h": "42a31f1a3f69",
+      "t": "22 个页面中有 0 个看起来正确"
+    },
+    "alt:notion:compat.table.row[1].c[2]": {
+      "h": "a3cc3e2bdb90",
+      "t": "三个包含数据库的页面中，数据库全部缺失。我们的测试 Mac 处于离线状态，但导入文件中包含这些表格。AFFiNE 将 Notion 导入标记为实验性功能。"
+    },
+    "cmp:notion:gridIntro": {
+      "h": "7a51012a7b0d",
+      "t": "**AppFlowy 可以将同一个表格显示为看板或日历。** AFFiNE 会在每个页面后提供一个白板。"
+    },
+    "cmp:notion:takeaway": {
+      "h": "c9a7a69a830d",
+      "t": "如果您想在自己的电脑上使用 Notion 的页面和数据库组合，而且大多独自在桌前工作，可以切换到 AppFlowy。\n\n如果您既喜欢用草图和看板思考，也喜欢用文档思考，或者几个人想一起共享而不必为每个人付费，可以切换到 AFFiNE。建议从新页面开始，因为我们从 Notion 导入时，标题和项目符号列表都丢失了。\n\n**如果其他人依赖您的工作区，请继续使用 Notion。** 您最先会怀念共享数据库、权限设置和评论功能。如果您独自工作，并且愿意把笔记留在网上，也可以继续使用 Notion 的免费方案。"
+    },
+    "cmp:notion:method": {
+      "h": "a9578418516a",
+      "t": "AppFlowy 中的 12 处编辑都成功导回 Notion，但 Markdown 几乎没有空行，而且 ##、> 和 | 等格式标记会以文本形式显示。在 Mac 上离线测试 AFFiNE 时，三个包含数据库的页面都丢失了数据库。\n\n我们检查了 Notion 的完整发布列表，没有找到 6 月或 11 月的发布记录，因此它的开发评级从 A 降到了 B。\n\n我们排除了预览版、移动端更新和没有发布说明的版本号，因此 AFFiNE 的开发评级从 C 降到了 D。\n\n我们根据 AFFiNE 的公开代码和指南检查了它的功能。图片中的 AFFiNE 白板和页面是我们自己用 Mac 上的 0.27.4 版本制作的。\n\n测试 AFFiNE 的文件时，我们制作了 22 个页面，并从 Notion 导出为 HTML。然后用 AFFiNE 自带的 Notion 导入功能在 AFFiNE 0.27.4 中打开这些页面，该功能被 AFFiNE 标记为实验性功能。其中 21 个页面（包括所有三个带数据库的页面）在没有账户、没有网络连接的 Mac 上运行。第一个页面是在另一台联网的 Mac 上运行的，我们没有记录当时 AFFiNE 是否已登录。我们在每个页面中修改了一小段文字，将页面导出为 HTML，再导回 Notion。带图片的页面以 ZIP 文件形式导回；对于带有两个子页面的页面，我们只导回了主页面。AFFiNE 和我们用于 Notion 的浏览器都使用了替代密钥链，而不是 Mac 自带的密码存储。页面只有在 AFFiNE 中看起来正确、导回 Notion 后也看起来正确，并且保留了我们的修改，才算通过。两个不同的 AI 模型评估了每个页面的图片，这些图片不对外公开。我们没有测试 AFFiNE 的其他导入命令。\n\n测试 AppFlowy 的文件时，我们使用了同一批 22 个页面中的 12 个，这次从 Notion 导出为 Markdown。在两位评审查看任何 AppFlowy 页面之前，我们就确定了这 12 个页面。我们用 AppFlowy 0.15.3 打开它们。其中 11 个页面在没有账户且禁止应用联网的 Mac 上运行。第一个页面是在另一台 Mac 上运行的，该 Mac 已联网，我们没有记录 AppFlowy 本身是否联网或已登录。我们在每个主页面中修改了一小段文字，将页面导出为 Markdown，再导回 Notion。我们把 AppFlowy 保存的 ZIP 文件原样交给 Notion，没有解压后单独导入 Markdown 文件。我们用于 Notion 的浏览器使用了替代密钥链，而不是 Mac 自带的密码存储。其中一个页面带有数据库，我们以 CSV 格式导入，并且只在 AppFlowy 中评估。另一个页面带有两个子页面，我们只评估了主页面。这些部分的导入时间比原计划晚，因此我们没有因为它们显示为独立页面而扣 AppFlowy 的分。12 个页面都不含图片。通过标准与 AFFiNE 测试相同。在两项测试中，标题重复出现或带上了文件名中的额外文字，都不会单独导致页面不通过。评审由两个不同的 AI 模型担任。它们查看了每个页面的图片，这些图片不对外公开。AppFlowy 的数量按 12 个页面计算，AFFiNE 的数量按 22 个页面计算，而且两个应用使用的起始文件格式不同，因此不要直接比较数量。\n\n检查 AppFlowy 的功能和图片时，我们在设为美国太平洋时间、没有账户的 Mac 上使用了 0.15.3 版本。这些测试使用的 Markdown 和 CSV 文件由我们自己制作，布局方式模仿 Notion 的写法，并非真实导出文件。我们没有登录 Notion 来检查它的功能。关于 Notion 的信息来自它的帮助页面、价格页面和用户。只有一行例外：我们在 Notion 中亲自创建的测试页面上看到了标题、列表、复选框和图片。功能表没有列出搜索所有页面，因为我们无法在 Notion 中核实这一点。Notion 的配图由其制作方提供。AFFiNE 的自托管功能按一半分数计算，因为您需要自行安装单独的版本。\n\n每份报告都是一位用户对自己使用体验的描述。每个应用的报告都列出了来源。这些报告反映的是一些常见观点，不代表所有人的看法。评分中，正面评价记 1 分，褒贬不一的评价记 0.5 分，因此 100 分代表所有人都给出正面评价。只有在某个应用有至少 10 份报告后，我们才会为它评级。错误报告列表不计入，因为用户通常会在遇到问题时才去那里。\n\n图片中的展览是一份示例计划。版画是葛饰北斋的真实作品，来自大都会艺术博物馆的开放获取藏品。"
+    },
+    "cmp:notion:row:format-pages.note": {
+      "h": "2acb3dfb086d",
+      "t": "这三款应用都能在页面中添加标题、列表、复选框和图片。我们的文件测试中，Notion 页面包含了这些内容。"
+    },
+    "cmp:notion:row:calendar.note": {
+      "h": "ecd01992c188",
+      "t": "AFFiNE 的日历于 2026 年 7 月上线。"
+    },
+    "cmp:notion:row:comments.note": {
+      "h": "17137baf67c1",
+      "t": "在 AFFiNE 中，请先开启同步。"
+    },
+    "cmp:notion:row:page-access.note": {
+      "h": "ec056992a5bb",
+      "t": "AppFlowy 和 AFFiNE 的云端方案都需要 Pro 才能使用此功能。AppFlowy 的免费服务器方案最多允许三位访客使用。"
+    },
+    "cmp:notion:row:history.note": {
+      "h": "7a245145216c",
+      "t": "这三款应用的免费云端方案都保留七天的数据。"
+    },
+    "cmp:notion:row:publish.note": {
+      "h": "a40f4d1fdb53",
+      "t": "在 AppFlowy 云端方案中，发布功能需要 Pro。它的免费服务器方案包含此功能。在 AFFiNE 中，请先开启同步。"
+    },
+    "cmp:notion:row:invite-free.note": {
+      "h": "5e776df8e58e",
+      "t": "Notion 的免费方案最多允许邀请十位访客。AppFlowy 的免费云端方案仅供一人使用；免费服务器方案支持一人和最多三位访客。AFFiNE 的免费云端方案支持三人使用，自托管方案最多支持十人免费使用。"
+    },
+    "cmp:notion:row:formulas.note": {
+      "h": "d502b32b91e5",
+      "t": "AppFlowy 的公式功能于 2026 年 9 月上线。"
+    },
+    "cmp:notion:row:timeline.note": {
+      "h": "9b2c5b866074",
+      "t": "在 AppFlowy 云端方案中，时间线功能包含在 Pro 中。我们未登录账户时，该功能处于关闭状态。"
+    },
+    "cmp:notion:row:whiteboard.note": {
+      "h": "95fa9a15e24e",
+      "t": "在 AFFiNE 中，点击一个按钮即可将页面切换为白板。Notion 可以显示其他应用中的看板，例如 Miro。"
+    },
+    "cmp:notion:row:import-files.note": {
+      "h": "5c066f30a6b0",
+      "t": "AFFiNE 可以打开 Markdown 文件，但导入窗口不支持 CSV。"
+    },
+    "cmp:notion:row:export-pdf.note": {
+      "h": "5a4d3de43d00",
+      "t": "在 AFFiNE 中，您可以将页面打印为 PDF。"
+    },
+    "cmp:notion:row:offline.note": {
+      "h": "9b2fbe4d1fea",
+      "t": "Notion 可以在桌面应用和手机应用中离线使用，但浏览器版本无法离线使用。免费方案下，您需要在离线前选择每个页面。"
+    },
+    "cmp:notion:row:own-server.note": {
+      "h": "63f7435cf815",
+      "t": "AppFlowy 的免费服务器方案支持一人和最多三位访客，但无法与桌面或手机应用配合使用。AFFiNE 的服务器版是需要自行安装的独立版本，最多支持十人免费使用。"
+    },
+    "cmp:notion:row:open-source.note": {
+      "h": "31f900b5e4f0",
+      "t": "AppFlowy 的应用和 AFFiNE 的编辑器是开源的。它们的服务器使用单独的许可证，AFFiNE 桌面应用中的部分原生代码也使用单独的许可证。"
+    },
+    "cmp:notion:fb[0].love": {
+      "h": "1761d8d3bf3a",
+      "t": "**协作体验。** 一位用户认为 Notion 的协作工具“非常强大”。"
+    },
+    "cmp:notion:fb[0].miss": {
+      "h": "96f6e667b133",
+      "t": "**更轻松地浏览。** 一位用户觉得页面层层嵌套后，Notion 的导航不够顺手。"
+    },
+    "cmp:notion:fb[0].q[0].text": {
+      "h": "f958423d3eef",
+      "t": "协作组件确实非常强大。"
+    },
+    "cmp:notion:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:notion:fb[0].q[1].text": {
+      "h": "0d2b84ce40ad",
+      "t": "所有内容都摆在眼前，东西一层层整理后，导航就显得不太顺手。"
+    },
+    "cmp:notion:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:notion:fb[1].love": {
+      "h": "c21216d2be23",
+      "t": "**计划和待办清单。** 2024 年，一位用户觉得 AppFlowy 易于使用，适合“制定计划、列待办事项”和整理项目。"
+    },
+    "cmp:notion:fb[1].miss": {
+      "h": "2e8845c2a192",
+      "t": "**更新后出现故障。** 2026 年 6 月，一位 Linux 用户说，AppFlowy 在最近一次更新后“彻底坏了”，重新安装也没有解决问题。请为重要内容留好副本。"
+    },
+    "cmp:notion:fb[1].q[0].text": {
+      "h": "51e35c7e288b",
+      "t": "适合制定计划、列待办事项、整理项目等等。"
+    },
+    "cmp:notion:fb[1].q[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux 应用商店，2024"
+    },
+    "cmp:notion:fb[1].q[1].text": {
+      "h": "da065c900e6a",
+      "t": "以前运行得很好，但最近一次更新后在我的系统上彻底坏了，彻底卸载后重新安装也没能解决问题。"
+    },
+    "cmp:notion:fb[1].q[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 应用商店，2026"
+    },
+    "cmp:notion:trial.summary": {
+      "h": "51f63282ac1b",
+      "t": "**AppFlowy 打开一篇约 90,000 字的页面用了大约三分之一秒。** AFFiNE 则用了将近六秒。导入这样一篇长页面并打开它，AppFlowy 用了 1.5 秒，AFFiNE 用了 7.4 秒。跳转到页面末尾时，AFFiNE 更快，用时 0.6 秒，AppFlowy 用时 1.3 秒。我们选择很长的页面，是为了让差异足够明显，便于计时。这项测试没有包含 Notion，因此这些时间无法说明 Notion 的表现。"
+    },
+    "cmp:notion:trial.method": {
+      "h": "61e5a3f40b4b",
+      "t": "我们于 2026 年 12 月 26 日在同一台 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上为 AppFlowy 0.15.3 和 AFFiNE 0.27.4 计时。两款应用使用了相同的三个自制 Markdown 文件，每个文件约 90,000 字、约 475 KB。我们没有登录任何一款应用。每款应用的每项任务都执行五次，两款应用轮流先开始，取中间值计时。每轮都从同一份预先准备好的工作区副本开始。每项任务用时只要不超过十分之一秒，就不扣分。任务在结果显示到屏幕上且页面保持静止 0.2 秒后结束，这 0.2 秒不计入用时。两款应用都不会自动打开导入的页面，因此导入分为两部分计时：从确认文件到可以打开页面，以及从点击页面到页面显示出来。脚本在两部分之间所用的时间不计入。在 AppFlowy 中，第一部分在导入窗口关闭时结束。它的“导入完成”提示还会多停留大约两秒半。如果把这段时间也算进去，两款应用的评级字母都不会变化。跳转到页面末尾只需按一次 End 键。这是 AFFiNE 唯一胜出的任务，也让 AppFlowy 未能拿到 A。我们还计时了在长页面中查找一个词。中间用时在 AppFlowy 中为 0.78 秒，在 AFFiNE 中略低于一秒。只有当至少一款应用完成任务需要一秒或更长时间时，该任务才计入，因此我们没有把它纳入评分。加入这项任务后，两款应用的评级字母也不会变化。在这项测试之外的一次单独检查中，AFFiNE 打开一篇约 10,000 字的页面用了约 0.4 秒，因此日常笔记的体验可能接近得多。两款应用都在断网环境下运行，并使用会拒绝所有连接的本地代理。测试 AppFlowy 时，我们还启用了 Mac 自带的网络阻止功能。在这种离线设置下，每次退出 AFFiNE 时它都会崩溃。这发生在计时之后。此类崩溃后重新打开页面时，页面的第一个标题和最后一行都还在。我们不知道在正常联网时是否也会发生这种情况。AppFlowy 可以正常退出。"
+    },
+    "cmp:notion:trial.gn[Notion]": {
+      "h": "42cd30d2b03d",
+      "t": "我们只为 AppFlowy 和 AFFiNE 计了时。该测试没有包含 Notion，因此 Notion 没有速度评级。"
+    },
+    "cmp:notion:trial.gn[AppFlowy]": {
+      "h": "f6d272bcfc78",
+      "t": "此评级只比较 AppFlowy 和 AFFiNE 在打开约 90,000 字页面时的表现。该测试没有包含 Notion。"
+    },
+    "cmp:notion:trial.gn[AFFiNE]": {
+      "h": "28440454f972",
+      "t": "此评级只比较 AFFiNE 和 AppFlowy 在打开约 90,000 字页面时的表现。短页面的体验可能接近得多。该测试没有包含 Notion。"
+    },
+    "cmp:notion:qa[0][0]": {
+      "h": "210a60751104",
+      "t": "Notion 免费吗？"
+    },
+    "cmp:notion:qa[0][1]": {
+      "h": "57d61a640417",
+      "t": "可以。您可以免费单独使用 Notion。按年付费时，Plus 每人每月 $10。"
+    },
+    "cmp:notion:qa[0][2]": {
+      "h": "1f83f5708d08",
+      "t": "Notion 的价格"
+    },
+    "cmp:notion:qa[1][0]": {
+      "h": "91027a78d3e8",
+      "t": "最好用的免费 Notion 替代品是什么？"
+    },
+    "cmp:notion:qa[1][1]": {
+      "h": "f8130f2938b1",
+      "t": "如果您使用数据库，可以选 AppFlowy。如果您想要内置白板，可以选 AFFiNE。"
+    },
+    "cmp:notion:qa[1][2]": {
+      "h": "cca18ddc1253",
+      "t": "AppFlowy 的价格"
+    },
+    "cmp:notion:qa[2][0]": {
+      "h": "8d4361c0248b",
+      "t": "Notion 是开源软件吗？"
+    },
+    "cmp:notion:qa[2][1]": {
+      "h": "a14f075403a3",
+      "t": "不是。AppFlowy 的应用和 AFFiNE 的编辑器是开源的。AppFlowy 和 AFFiNE 中用于同步和分享作品的服务器采用单独的许可证，AFFiNE 桌面应用中的部分原生代码也采用单独的许可证。"
+    },
+    "cmp:notion:qa[2][2]": {
+      "h": "b70c10b98efc",
+      "t": "AppFlowy 的服务器及其许可证"
+    },
+    "cmp:notion:qa[3][0]": {
+      "h": "1f33dd92a7a8",
+      "t": "团队使用 Notion 替代品要花多少钱？"
+    },
+    "cmp:notion:qa[3][1]": {
+      "h": "df404e405481",
+      "t": "按年付费时，AppFlowy Pro 每人每月 $12，比 Notion Plus 的 $10 更贵。AFFiNE Pro 每月共 $6.75，适用于一个工作区内最多十人；AFFiNE Team 每人 $10。"
+    },
+    "cmp:notion:qa[3][2]": {
+      "h": "d08d797a54e0",
+      "t": "AFFiNE 的价格和许可证"
+    },
+    "cmp:notion:qa[4][0]": {
+      "h": "f88a6d240aa4",
+      "t": "我可以迁移 Notion 数据库吗？"
+    },
+    "cmp:notion:qa[4][1]": {
+      "h": "7ad346ea182a",
+      "t": "**请先检查表格。** 我们导入 AFFiNE 推荐的 HTML 后，数据库不见了。\n\nAppFlowy 能识别 CSV 文件中的标签、日期和复选框，但在设为美国太平洋时区的 Mac 上，日期提前了一天。您需要在 AppFlowy 中重新创建公式和表格间的链接，而 AFFiNE 不支持这两项功能。"
+    },
+    "cmp:notion:qa[4][2]": {
+      "h": "4536001f148d",
+      "t": "AFFiNE 的 Notion 导入指南"
+    },
+    "gr:alternatives/notion:Notion:Compatibility.s": {
+      "h": "4dece492197c",
+      "t": "我们还没有为此评分，因为我们没有获准使用的其他人制作的 10 个页面。"
+    },
+    "gr:alternatives/notion:Notion:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/notion:Notion:Performance.s": {
+      "h": "4775826c9995",
+      "t": "我们尝试比较 Notion 和 AFFiNE 的用时。对于 90,000 字的页面，耗时较长的操作太少，无法进行比较。对于 180,000 字的纯文本行，AFFiNE 在两次尝试中都未能在大约五分钟内打开页面。"
+    },
+    "gr:alternatives/notion:Notion:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    }
+  }
+}
