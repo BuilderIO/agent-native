@@ -4433,9 +4433,9 @@ const jaJP = {
     referenceNote:
       "基準となるアプリ（—）：ファイル形式を定めているのはこのアプリです。互換性の100点は総合に反映されますが、テスト結果ではないため、テスト済みの割合には含まれません。",
     recheckLightroom:
-      "このテストを再確認しているため、現在Lightroom Classic、RawTherapee、darktableでは「パフォーマンス」が「総合」に反映されていません。Lightroomのグレードが上がり、darktableのグレードが下がった理由はそれだけです。",
+      "このテストを再確認しているため、現在Lightroom Classic、RawTherapee、darktableでは「パフォーマンス」が「総合」に反映されていません。Lightroomのスコアが上がり、darktableのスコアが下がった理由はそれだけです。",
     recheckLightroomOnly:
-      "このテストを再確認しているため、現在Lightroom Classic、RawTherapee、darktableでは「パフォーマンス」が「総合」に反映されていません。Lightroomのグレードが上がった理由はそれだけです。",
+      "このテストを再確認しているため、現在Lightroom Classic、RawTherapee、darktableでは「パフォーマンス」が「総合」に反映されていません。Lightroomのスコアが上がった理由はそれだけです。",
     recheckAutoCAD:
       "このテストを再確認しているため、現在AutoCAD、CADCraftでは「パフォーマンス」が「総合」に反映されていません。AutoCADのグレードが上がり、CADCraftのグレードが下がった理由はそれだけです。",
     recheckDatabases:
