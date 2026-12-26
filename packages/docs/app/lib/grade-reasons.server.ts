@@ -515,7 +515,7 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil.",
+          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2049,7 +2049,7 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil.",
+          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
         status: "Not tested",
       },
     },
@@ -2609,7 +2609,7 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "We haven’t timed Agent-Native Design yet. We’re still checking that it can do the same three jobs as FigCraft and OpenPencil.",
+          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
         status: "Not tested",
       },
     },
