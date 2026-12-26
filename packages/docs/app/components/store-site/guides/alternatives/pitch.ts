@@ -94,7 +94,7 @@ export const pitchAlternatives: AlternativesGuide = {
     deckcraft: {
       keepsWindow: true,
       intro:
-        "DeckCraft is a free slide editor that opens PowerPoint files, looks like PowerPoint and saves back to the same format. You don’t need an account.",
+        "The pictures here show DeckCraft for Mac. Get installs the web edition, which can’t use the fonts installed on your computer. That matters if you have to match a company template.",
       slides: [
         {
           src: "/store-preview/apps/deckcraft-clip.webp",
@@ -106,8 +106,7 @@ export const pitchAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro:
-          "The pictures here show DeckCraft for Mac. Get installs the web edition, which can’t use the fonts installed on your computer. That matters if you have to match a company template.",
+        intro: "",
         good: [
           "**The controls feel familiar.** Click a heading to edit it right on the slide, hide a slide without deleting it, and leave comments in the deck, as in PowerPoint.",
           "**Your PowerPoint files stay PowerPoint files.** DeckCraft opens and saves PPTX files, and it’s free. In Pitch, PowerPoint export needs a paid plan.",
