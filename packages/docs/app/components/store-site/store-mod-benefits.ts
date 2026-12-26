@@ -229,6 +229,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open Snooze tabs on the page you want to revisit and pick when it should come back.",
   },
+  "appflowy-export-markdown": {
+    intro:
+      "Take a page, a space or the whole workspace out of AppFlowy as ordinary Markdown files you can keep, search and edit anywhere.",
+    points: [
+      "Each export makes its own folder with one Markdown file per document and subfolders for nested pages.",
+      "Headings, lists, checkboxes, simple tables and code stay editable as text.",
+      "Databases, chats and attachments stay in AppFlowy, and your pages are not moved or deleted.",
+    ],
+    howTo:
+      "Open the menu beside a page or space and choose Export Markdown, then pick a destination. For the whole workspace, use Settings → Manage data.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
