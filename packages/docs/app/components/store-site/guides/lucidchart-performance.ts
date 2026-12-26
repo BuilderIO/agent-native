@@ -1,11 +1,11 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "Excalidraw was quicker on all three jobs. On a chart with 3,240 seats, opening took about 31 ms less and moving all the seats took about 49 ms less. Undo was the difference you’d most likely notice. It took about 0.17 seconds per chart in Excalidraw and 0.37 seconds in draw.io. Two Excalidraw undos in round one took about 0.4 seconds each. We kept both.";
+  "Excalidraw was quicker on all three jobs. **Undo made the biggest difference** when we rearranged a large seating chart. It took about 0.17 seconds per chart in Excalidraw and 0.37 seconds in draw.io.";
 const method =
   "On December 26, 2026, we ran our own local copies of the full draw.io 33.0.9 web editor and Excalidraw 0.18.1 offline inside our test pages. We used headless Chrome 159.0.8154.113 on one M4 Mac mini with 10 CPU cores, 16 GB of memory and macOS 26.6.2. We alternated which editor went first. Each time shown is the middle of three round totals, each covering eight charts. We counted differences of up to 100 ms per chart as equal, so only Undo cost draw.io points.";
 const limits =
-  "We timed each action until the finished chart appeared and the page responded again. We selected the seats before timing the drag. Opening includes Chrome’s question about leaving an edited draw.io chart. We confirmed automatically, which took about 11 ms per prompt in a separate check and didn’t change the grade. Lucidchart wasn’t in this test. These results don’t cover the hosted services, the draw.io desktop app or diagrams with text and connectors.";
+  "On a chart with 3,240 seats, Excalidraw opened the chart about 31 ms sooner and moved all the seats about 49 ms sooner. Two Excalidraw undos in round one took about 0.4 seconds each. We kept both. We timed each action until the finished chart appeared and the page responded again. We selected the seats before timing the drag. Opening includes Chrome’s question about leaving an edited draw.io chart. We confirmed automatically, which took about 11 ms per prompt in a separate check and didn’t change the grade. Lucidchart wasn’t in this test. These results don’t cover the hosted services, the draw.io desktop app or diagrams with text and connectors.";
 const note =
   "draw.io barely earned an A. Without round one it would get a B. Leaving out one round at a time gave scores from 89.9 to 93.0. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.";
 const scope =

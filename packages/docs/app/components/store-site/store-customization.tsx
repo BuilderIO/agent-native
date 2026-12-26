@@ -13,42 +13,47 @@ export function Customization({
     { href: "#editor-mods" | "#mods"; onClick?: () => void }
   >;
 }) {
+  const items = names.flatMap((name) => {
+    const item = options[name];
+    return item ? [{ name, item, modLink: modLinks?.get(name) }] : [];
+  });
+  const grid =
+    items.length === 1
+      ? "max-w-[68ch]"
+      : items.length === 2 || items.length === 4
+        ? "md:grid-cols-2 md:gap-x-12"
+        : "sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10";
   return (
     <section
       id="customization"
-      className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
         {article.custom}
       </h2>
-      <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {names.map((name) => {
-          const item = options[name],
-            modLink = modLinks?.get(name);
-          if (!item) return null;
-          return (
-            <div key={name} className="flex flex-col items-start">
-              <h3 className="m-0 text-base font-medium">
-                <a href={item.url} className="underline underline-offset-4">
-                  <EditorLabel name={name} />
-                </a>
-              </h3>
-              <p className="mt-2 mb-0 grow leading-relaxed text-[var(--b-text-secondary)]">
-                {item.note}
-              </p>
-              {modLink && (
-                <a
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline! focus-visible:underline!"
-                  href={modLink.href}
-                  aria-label={article.mods + " · " + name}
-                  onClick={modLink.onClick}
-                >
-                  {article.mods} <IconArrowDown size={15} aria-hidden />
-                </a>
-              )}
-            </div>
-          );
-        })}
+      <div className={"mt-6 grid gap-8 " + grid}>
+        {items.map(({ name, item, modLink }) => (
+          <div key={name} className="flex flex-col items-start">
+            <h3 className="m-0 text-base font-medium">
+              <a href={item.url} className="underline underline-offset-4">
+                <EditorLabel name={name} />
+              </a>
+            </h3>
+            <p className="mt-2 mb-0 max-w-[68ch] grow leading-relaxed text-[var(--b-text-secondary)]">
+              {item.note}
+            </p>
+            {modLink && (
+              <a
+                className="mt-2.5 inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline! focus-visible:underline!"
+                href={modLink.href}
+                aria-label={article.mods + " · " + name}
+                onClick={modLink.onClick}
+              >
+                {article.mods} <IconArrowDown size={15} aria-hidden />
+              </a>
+            )}
+          </div>
+        ))}
       </div>
     </section>
   );

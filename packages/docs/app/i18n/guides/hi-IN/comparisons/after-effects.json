@@ -1,0 +1,592 @@
+{
+  "units": {
+    "alt:after-effects:lead": {
+      "h": "8b3084162872",
+      "t": "**अगर क्लाइंट आपको प्रोजेक्ट फ़ाइलें भेजते हैं या आपका लुक प्लग-इन पर निर्भर है, तो After Effects ही आपके लिए सही ऐप है।** अपने लिए टाइटल और ग्राफ़िक्स बनाने के लिए EffectCraft में मुफ़्त और जाना-पहचाना टाइमलाइन इंटरफ़ेस है। HyperFrames वेब पेजों से वीडियो बनाता है, जिन्हें AI एजेंट लिख सकता है।"
+    },
+    "alt:after-effects:overview": {
+      "h": "780c082899bc",
+      "t": "EffectCraft, timeline पर After Effects की तरह काम करता है। इसमें layers, keyframes और speed graph हैं। HyperFrames वेब पेज को वीडियो में बदलता है, इसलिए एक ही template को नए शब्दों या नंबरों के साथ फिर से बनाया जा सकता है। **इनमें से कोई भी After Effects plug-ins नहीं चलाता और न ही किसी ग्राहक की .aep फ़ाइल को ऐसी layers के साथ फिर से खोलता है जिन पर भरोसा किया जा सके।**"
+    },
+    "alt:after-effects:orig.intro": {
+      "h": "2b240f1e86d4",
+      "t": "After Effects, Mac और Windows के लिए Adobe का कंपोज़िटिंग और मोशन ग्राफ़िक्स ऐप है। **इसका असली फ़ायदा है वे सारी चीज़ें जो दूसरे लोगों ने इसके लिए बनाई हैं**: प्लग-इन, टेम्पलेट, ट्यूटोरियल और ऐसे क्लाइंट जो प्रोजेक्ट फ़ाइल की उम्मीद करते हैं।"
+    },
+    "alt:after-effects:orig.unique": {
+      "h": "44ff6881d53e",
+      "t": "इन तीनों में सिर्फ़ After Effects ही क्लाइंट की .aep फ़ाइल में **असली After Effects प्लग-इन चला सकता है**। इसके लिए वे प्लग-इन, फ़ॉन्ट और फ़ुटेज इंस्टॉल होने चाहिए।"
+    },
+    "alt:after-effects:orig.good": {
+      "h": "2da855879716",
+      "t": "After Effects में ट्रैकिंग, कीइंग, एक्सप्रेशन और 3D कैमरे एक ही जगह मिलते हैं, और **उपयोगकर्ता प्लग-इन और ट्यूटोरियल के विकल्पों की तारीफ़ करते हैं**। Graph Editor में आप किसी मूव की गति को अपनी पसंद के अनुसार ढाल सकते हैं।"
+    },
+    "alt:after-effects:orig.bad": {
+      "h": "c5c3c692700c",
+      "t": "**After Effects सिर्फ़ किराए पर मिलता है और उसका खर्च कभी ख़त्म नहीं होता।** केवल .aep फ़ाइल मिलने पर सही फ़ुटेज, फ़ॉन्ट और प्लग-इन ढूँढ़ने पड़ सकते हैं।"
+    },
+    "alt:after-effects:orig.slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects में आर्कटिक नॉर्वे पर एक फ़िल्म खुली है, बाईं ओर इफ़ेक्ट कंट्रोल, बर्फ़ीली नदी पर टाइटल और नीचे लेयर दिखाई दे रहे हैं"
+    },
+    "alt:after-effects:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:after-effects:orig.slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "After Effects में दिन के उजाले के घंटों का चार्ट, नीचे Graph Editor खुला हुआ"
+    },
+    "alt:after-effects:orig.rev.intro": {
+      "h": "d3bedb08cfb7",
+      "t": "After Effects वह मानक है जिसे क्लाइंट और टेम्पलेट मानकर चलते हैं। इसलिए जब किसी को बाद में टाइमिंग बदलनी हो, तो तैयार फ़िल्म के साथ इसकी लेयर और कीफ़्रेम भी काम आ सकते हैं।"
+    },
+    "alt:after-effects:orig.rev.good[0]": {
+      "h": "970cfa7363fa",
+      "t": "**आपको जिसकी ज़रूरत है, उसे शायद किसी ने पहले ही बना दिया है।** एक उपयोगकर्ता का कहना है कि प्लग-इन, ट्यूटोरियल और टेम्पलेट छोड़ना बहुत मुश्किल है। यहाँ कोई भी चीज़ उस लाइब्रेरी के करीब नहीं आती।"
+    },
+    "alt:after-effects:orig.rev.good[1]": {
+      "h": "3ce7b51a897e",
+      "t": "**टाइमिंग को बारीकी से ढाला जा सकता है।** Graph Editor में आप ठीक देख सकते हैं कि चार्ट का बार कहाँ तेज़ होता है और कहाँ धीमा।"
+    },
+    "alt:after-effects:orig.rev.bad[0]": {
+      "h": "0d2202687404",
+      "t": "**काम के बीच भी सब्सक्रिप्शन का खर्च चलता रहता है**, इसलिए अपने चैनल के लिए कभी-कभार टाइटल बनाने पर इसे सही ठहराना मुश्किल है।"
+    },
+    "alt:after-effects:orig.rev.bad[1]": {
+      "h": "1c243a39f88d",
+      "t": "**इसके प्रशंसक भी इसे धीमा मानते हैं।** एक व्यक्ति, जो अब भी इस पर निर्भर है, इसे बहुत धीमा बताता है और कहता है कि नए कंप्यूटर से भी ज़्यादा फ़र्क नहीं पड़ता।"
+    },
+    "alt:after-effects:orig.rev.q[0].text": {
+      "h": "bcf349713433",
+      "t": "After Effects को हटाकर उसकी जगह लेना, कोई भी अब तक उसके करीब भी नहीं कर पाया है।"
+    },
+    "alt:after-effects:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:after-effects:orig.rev.q[1].text": {
+      "h": "e4b506b2bf37",
+      "t": "लेकिन After Effects की सरलता बहुत अच्छी है और इसमें लगभग हर मौजूद प्लग-इन है।"
+    },
+    "alt:after-effects:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:after-effects:orig.rev.link": {
+      "h": "10da0747433c",
+      "t": "After Effects पर जाएँ"
+    },
+    "alt:after-effects:orig.rev.qa[0].q": {
+      "h": "c0da6fcbaf9a",
+      "t": "क्या DaVinci Resolve, After Effects की जगह ले सकता है?"
+    },
+    "alt:after-effects:orig.rev.qa[0].a": {
+      "h": "623d1b25a989",
+      "t": "**यह इस बात पर निर्भर करता है कि आप इफ़ेक्ट का कितना इस्तेमाल करते हैं।** कई विकल्पों को देख चुके एक व्यक्ति को लगता है कि Resolve, Premiere की जगह ले सकता है, लेकिन उन्हें अब तक After Effects का विकल्प नहीं मिला।\n\nरद्द करने से पहले अपने किसी आम शॉट को फिर से बनाने की कोशिश करें।"
+    },
+    "alt:after-effects:orig.rev.qa[0].sources[0]": {
+      "h": "5eb1ff08c44d",
+      "t": "After Effects और Resolve इस्तेमाल करने वाला एक उपयोगकर्ता"
+    },
+    "alt:after-effects:orig.rev.qa[1].q": {
+      "h": "0972794d1b98",
+      "t": "क्या After Effects सीखना मुश्किल है?"
+    },
+    "alt:after-effects:orig.rev.qa[1].a": {
+      "h": "cf3dc23191e5",
+      "t": "**इसे सीखने में कुछ समय लगता है।** पहले पढ़ चुके एक विद्यार्थी ने YouTube सीरीज़ सुझाई है, जिसमें टूल और इफ़ेक्ट एक-एक करके समझाए गए हैं।"
+    },
+    "alt:after-effects:orig.rev.qa[1].sources[0]": {
+      "h": "56c957131ed7",
+      "t": "पहले पढ़ चुके एक विद्यार्थी, वीडियो सीरीज़ के साथ"
+    },
+    "alt:after-effects:app:effectcraft.intro": {
+      "h": "6f2ff3d30ada",
+      "t": "EffectCraft, titles, motion graphics और effects shots बनाने के लिए मुफ़्त और open-source ऐप है। अगर आप After Effects जानते हैं, तो **इसकी layers, keyframes और Graph Editor आपको जाने-पहचाने लगेंगे।**"
+    },
+    "alt:after-effects:app:effectcraft.unique": {
+      "h": "234867f40e85",
+      "t": "**इन दोनों मुफ़्त ऐप्स में सिर्फ EffectCraft ही After Effects projects खोलता है।** किसी पुराने project को देखने के लिए इसका इस्तेमाल करें, उसे पूरा करने के लिए नहीं। जब हमने गायब clips को फिर से लिंक करके सेव किया, तो कुछ footage गायब हो गया। इसलिए तैयार shots को पहले After Effects में render करें।"
+    },
+    "alt:after-effects:app:effectcraft.good": {
+      "h": "11e9d8c5aad7",
+      "t": "EffectCraft में सिर्फ titles से कहीं ज़्यादा सुविधाएँ हैं। इसके दस्तावेज़ों में track mattes, motion blur, tracking, keying और 3D cameras शामिल हैं। **इसका command-line tool पारदर्शी background वाला title export कर सकता है**, जिसे आप अपने video editor में footage के ऊपर रख सकते हैं।"
+    },
+    "alt:after-effects:app:effectcraft.bad": {
+      "h": "ff8edd0c9548",
+      "t": "**EffectCraft के निर्माता इसे alpha कहते हैं और अभी इसे पैसे लेकर किए जाने वाले client work के लिए इस्तेमाल करने की सलाह नहीं देते।** यह After Effects plug-ins नहीं चला सकता और .ffx presets लोड नहीं कर सकता, इसलिए paid plug-in या preset pack से बनाया गया लुक फिर से बनाना होगा। लंबे renders के लिए भी काफ़ी memory चाहिए।"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].alt": {
+      "h": "1a49896fd5d2",
+      "t": "अपने इंट्रो टाइटल के साथ EffectCraft। प्लेहेड को आगे खींचने पर अक्षर, रिंग और टैगलाइन आते हैं। पीछे खींचने पर दिखता है कि वे अभी भी आ रहे हैं।"
+    },
+    "alt:after-effects:app:effectcraft.slides[0].clip.alt": {
+      "h": "1a49896fd5d2",
+      "t": "अपने इंट्रो टाइटल के साथ EffectCraft। प्लेहेड को आगे खींचने पर अक्षर, रिंग और टैगलाइन आते हैं। पीछे खींचने पर दिखता है कि वे अभी भी आ रहे हैं।"
+    },
+    "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "93de3a771f7d",
+      "t": "EffectCraft में Signal Sweep animation दिख रही है। Timeline के नीचे Speed graph और velocity handles खुले हैं"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
+      "h": "95daf58e058b",
+      "t": "टाइमलाइन के नीचे EffectCraft का ग्राफ़ व्यू, कर्व पर वेलॉसिटी हैंडल के साथ।"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "टाइमलाइन के नीचे EffectCraft का ग्राफ़ व्यू, कर्व पर वेलॉसिटी हैंडल के साथ।"
+    },
+    "alt:after-effects:app:effectcraft.rev.intro": {
+      "h": "0b21c3b3a05a",
+      "t": "After Effects के काम करने के तरीके से सबसे ज़्यादा मेल खाने वाला मुफ़्त विकल्प EffectCraft है। नया प्रोजेक्ट शुरू करने के लिए यह सही जगह है, क्लाइंट का प्रोजेक्ट पूरा करने के लिए नहीं।"
+    },
+    "alt:after-effects:app:effectcraft.rev.good[0]": {
+      "h": "3ef99677c431",
+      "t": "**Titles को दूसरे footage के ऊपर रखा जा सकता है।** EffectCraft के command-line tool ने एक पारदर्शी title export किया, जिसे हम तैयार clip के ऊपर रख पाए।"
+    },
+    "alt:after-effects:app:effectcraft.rev.good[1]": {
+      "h": "1bb4056a22e0",
+      "t": "**इसमें titles से आगे की सुविधाएँ हैं।** इसके दस्तावेज़ों में track mattes, motion blur, tracking, keying और 3D cameras शामिल हैं, इसलिए आप इसमें पूरा shot तैयार कर सकते हैं।"
+    },
+    "alt:after-effects:app:effectcraft.rev.good[2]": {
+      "h": "d800dab872f0",
+      "t": "**यह वहाँ चलता है जहाँ After Effects नहीं चलता।** एक व्यक्ति इसे इसलिए इस्तेमाल करता है क्योंकि उसका macOS, After Effects के नए वर्शन के लिए बहुत पुराना है।"
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[0]": {
+      "h": "0267b9a5b4ad",
+      "t": "**MP4 export शायद काम न करे।** Get से इंस्टॉल होने वाले edition में हमने जितने भी H.264 MP4 आज़माए, वे सभी fail हुए। ProRes काम कर गया, लेकिन ऑनलाइन पोस्ट करने से पहले उस बड़ी फ़ाइल को convert करना होगा।"
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[1]": {
+      "h": "dc03f7eb9497",
+      "t": "**लंबे renders के लिए काफ़ी memory चाहिए।** Command-line tool से एक मिनट की फिल्म बनाने में लगभग 8 GB memory लगी। इसलिए कम memory वाले कंप्यूटर पर छोटे हिस्सों में export करें।"
+    },
+    "alt:after-effects:app:effectcraft.rev.bad[2]": {
+      "h": "f66ebd5fd17d",
+      "t": "**प्लग-इन वाले लुक साथ नहीं आते।** EffectCraft After Effects प्लग-इन नहीं चला सकता, इसलिए उस पर निर्भर शॉट पहले After Effects में रेंडर करना होगा।"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[0].text": {
+      "h": "c929b6331ff2",
+      "t": "मुझे EffectCraft बहुत पसंद आ रहा है! यह मेरे लिए बढ़िया काम करता है।"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[0].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[1].text": {
+      "h": "c4a16d672246",
+      "t": "पुराने macOS वर्शन पर काम करने वाले हम लोगों के लिए EffectCraft बहुत काम का साबित हुआ है, क्योंकि हम After Effects के नए वर्शन नहीं चला सकते।"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[1].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[2].text": {
+      "h": "f97aabf4c088",
+      "t": "GPU से रेंडर करते समय, रेंडर किए गए हर फ़्रेम के साथ VRAM का इस्तेमाल बढ़ता जाता है और मेमोरी खाली नहीं होती।"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[2].source": {
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (गिनती में शामिल नहीं)"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[3].text": {
+      "h": "db80d89b60fb",
+      "t": "Windows में यह AE जितना या उससे भी बेहतर चलता है। तेज़ और चुस्त है, लेकिन Linux में अरे, खींचते समय हमेशा देरी होती है…"
+    },
+    "alt:after-effects:app:effectcraft.rev.q[3].source": {
+      "h": "f53241f0adad",
+      "t": "GitHub, 2026, Windows पर इसे तेज़ और चुस्त मानने वाले एक व्यक्ति की टिप्पणी (गिनती में शामिल नहीं)"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].q": {
+      "h": "921e073a8253",
+      "t": "क्या EffectCraft क्लाइंट के काम के लिए तैयार है?"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].a": {
+      "h": "2f574aa1abb8",
+      "t": "**नहीं, अभी नहीं।** इसके बनाने वाले इसे अल्फ़ा कहते हैं और इसके इस्तेमाल की सलाह नहीं देते।\n\nयह आपके अपने चैनल के लिए बेहतर है, जहाँ वीडियो देर से आने पर बस आपको परेशानी होगी।"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[0].sources[0]": {
+      "h": "d72e95c20e59",
+      "t": "GitHub पर EffectCraft"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].q": {
+      "h": "c785d2d40bd1",
+      "t": "क्या EffectCraft .mogrt टेम्पलेट खोल सकता है?"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].a": {
+      "h": "c41bc2e5b3d5",
+      "t": "**नहीं, अभी नहीं।** एक व्यक्ति ने इसके लिए अनुरोध किया है।\n\nअगर आप लोअर थर्ड और कैप्शन के लिए टेम्पलेट पर निर्भर हैं, तो आपको उन्हें फिर से बनाना होगा।"
+    },
+    "alt:after-effects:app:effectcraft.rev.qa[1].sources[0]": {
+      "h": "ee59111dffbd",
+      "t": ".mogrt टेम्पलेट के लिए अनुरोध"
+    },
+    "alt:after-effects:app:hyperframes.intro": {
+      "h": "c9167016ed22",
+      "t": "HyperFrames, HeyGen का एक ओपन-सोर्स वीडियो टूल है, जो वेब पेजों को तैयार वीडियो में बदलता है। **आप HTML, CSS और JavaScript लिख सकते हैं या किसी AI एजेंट से लिखवा सकते हैं**, फिर यह हर फ़्रेम रेंडर करता है।"
+    },
+    "alt:after-effects:app:hyperframes.unique": {
+      "h": "3a7ac8ac9c3d",
+      "t": "**HyperFrames में एक टेम्पलेट बनाएँ और नए अंकों से नया वीडियो तैयार करें।** साप्ताहिक चार्ट या कई लोगों के लिए अलग-अलग इंट्रो, कॉपी से भरे फ़ोल्डर के बजाय एक सूची से बनाए जा सकते हैं।"
+    },
+    "alt:after-effects:app:hyperframes.good": {
+      "h": "b2a2d30cd986",
+      "t": "HyperFrames वेब ग्राफ़िक्स को ऐनिमेट कर सकता है, जिनमें Three.js से बने 3D दृश्य भी शामिल हैं। **प्रोजेक्ट सादा टेक्स्ट होता है, इसलिए कोडिंग एजेंट इसे आपके लिए लिख और संशोधित कर सकता है**, और आप हर बदलाव को डेवलपर की तरह देख सकते हैं।"
+    },
+    "alt:after-effects:app:hyperframes.bad": {
+      "h": "33da7a2d780e",
+      "t": "**HyperFrames कंपोज़िटर नहीं है।** इसके टूल हाथ की हरकत का पीछा कर सकते हैं या चेहरा ढूँढ़ सकते हैं, लेकिन इसमें सामान्य मोशन ट्रैकर, .aep इंपोर्टर, After Effects एक्सप्रेशन या ग्रीन-स्क्रीन कीयर नहीं है। आप स्क्रीन पर चीज़ों को खींच, आकार बदल और थोड़ा सरका सकते हैं, लेकिन कुछ मोशन सिर्फ़ कोड में बदले जा सकते हैं।"
+    },
+    "alt:after-effects:app:hyperframes.slides[0].alt": {
+      "h": "2f81535cbc5b",
+      "t": "HyperFrames में आर्कटिक नॉर्वे पर एक फ़िल्म। प्लेहेड खींचने पर दृश्य बर्फ़ीली नदी के ऊपर टाइटल से Tromsø में दिन के उजाले के घंटों के चार्ट तक जाता है, फिर वापस टाइटल पर आता है।"
+    },
+    "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
+      "h": "2f81535cbc5b",
+      "t": "HyperFrames में आर्कटिक नॉर्वे पर बनी एक फ़िल्म। प्लेहेड को खींचने पर यह बर्फ़ीली नदी के ऊपर शीर्षक से Tromsø में दिन के उजाले के घंटों वाले चार्ट तक जाता है, फिर वापस शीर्षक पर लौट आता है।"
+    },
+    "alt:after-effects:app:hyperframes.rev.intro": {
+      "h": "e5ad5a66160e",
+      "t": "HyperFrames, After Effects का विकल्प कम और बार-बार बनाए जाने वाले वीडियो को ऑटोमेट करने का तरीका ज़्यादा है।"
+    },
+    "alt:after-effects:app:hyperframes.rev.good[0]": {
+      "h": "7a7fdd448a14",
+      "t": "**साप्ताहिक चार्ट एक टेम्पलेट बन जाता है।** HyperFrames के दस्तावेज़ बताते हैं कि टेम्पलेट में नए मान कैसे डालें, ताकि लेआउट और गति वही रहें और केवल संख्याएँ बदलें।"
+    },
+    "alt:after-effects:app:hyperframes.rev.good[1]": {
+      "h": "790eadc475c4",
+      "t": "**AI एजेंट एडिटिंग कर सकता है।** ऐनिमेशन एक वेब पेज में होता है, इसलिए कोडिंग एजेंट शीर्षक बदल सकता है या उसकी टाइमिंग ठीक कर सकता है।"
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[0]": {
+      "h": "24298e9259a2",
+      "t": "**After Effects expressions को फिर से लिखना पड़ता है।** HyperFrames गति को नियंत्रित करने के लिए JavaScript इस्तेमाल करता है।"
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[1]": {
+      "h": "a105693d4987",
+      "t": "**MP4 पाने के लिए आपको command line इस्तेमाल करनी पड़ सकती है।** Get से इंस्टॉल होने वाले edition में Mac पर export fail हुआ, क्योंकि वह Chrome ढूँढ या डाउनलोड नहीं कर पाया। Command line से export हो गया।"
+    },
+    "alt:after-effects:app:hyperframes.rev.bad[2]": {
+      "h": "09b008600598",
+      "t": "**HyperFrames Studio में साइन इन करना पड़ता है।** यह वेबसाइट और डेस्कटॉप ऐप, दोनों पर लागू होता है। HeyGen का कहना है कि उसका मुफ़्त कमांड लाइन टूल और उससे खुलने वाला ब्राउज़र एडिटर बिना अकाउंट के काम करते हैं।"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[0].text": {
+      "h": "a9f0580528c3",
+      "t": "इसके बाद काफ़ी सुधार की ज़रूरत थी, लेकिन शुरुआत ही वह 80% थी जिससे मुझे लगा कि यह संभव है।"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[0].source": {
+      "h": "ecacd9ea577e",
+      "t": "Hacker News, 2026, अपने ऐप के लिए बनाए गए वीडियो के बारे में"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[1].text": {
+      "h": "48c85652167a",
+      "t": "…टाइमलाइन में एडिटिंग बहुत धीमी है, और फिर भी छोटे बदलावों के लिए उपयोगी है, जैसा कि आप जानते हैं।"
+    },
+    "alt:after-effects:app:hyperframes.rev.q[1].source": {
+      "h": "f2e71b1d0615",
+      "t": "GitHub, 2026, Linux पर (गिनती में शामिल नहीं)"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].q": {
+      "h": "e50d79c6e75a",
+      "t": "क्या मैं HyperFrames में पूरा वीडियो एडिट कर सकता हूँ?"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].a": {
+      "h": "87a58cf25ff6",
+      "t": "**हाँ, लेकिन पहले अपनी फ़ुटेज आज़माएँ।** एक व्यक्ति ने HyperFrames में पूरा वीडियो बनाया, लेकिन Linux पर टाइमलाइन बहुत धीमी लगी।"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[0].sources[0]": {
+      "h": "98985d8348fd",
+      "t": "पूरा वीडियो एडिट करने के बारे में एक उपयोगकर्ता"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].q": {
+      "h": "978d278f2291",
+      "t": "क्या HyperFrames इस्तेमाल करने के लिए मुझे HeyGen को पैसे देने होंगे?"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].a": {
+      "h": "9137510f3ac9",
+      "t": "**नहीं।** ओपन-सोर्स वर्शन आपके अपने कंप्यूटर पर मुफ़्त है।"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].sources[0]": {
+      "h": "ddf36ab40d73",
+      "t": "HyperFrames प्लान"
+    },
+    "alt:after-effects:app:hyperframes.rev.qa[1].sources[1]": {
+      "h": "8fb0d2047550",
+      "t": "GitHub पर HyperFrames"
+    },
+    "alt:after-effects:compat.heading": {
+      "h": "870aa3dcc261",
+      "t": "क्या मैं अपने पुराने After Effects प्रोजेक्ट खोल सकता हूँ?"
+    },
+    "alt:after-effects:compat.body": {
+      "h": "8d8714c3944e",
+      "t": "**अगर आपको सिर्फ title बदलना है, तो गायब clips को वैसे ही रहने दें**, एक copy सेव करें और उसे उस कंप्यूटर पर खोलें जहाँ After Effects को मूल project के clips मिल जाते हैं। EffectCraft में Arial titles, After Effects के मुकाबले थोड़े चौड़े दिख सकते हैं, लेकिन सेव की गई फ़ाइलों में Arial बना रहा।"
+    },
+    "alt:after-effects:compat.evidence": {
+      "h": "ef7f5d1c3c74",
+      "t": "After Effects प्रोजेक्ट से EffectCraft क्या पढ़ता है"
+    },
+    "alt:after-effects:compat.table.takeaway": {
+      "h": "bc8d724f1c28",
+      "t": "अधूरे प्रोजेक्ट को कहीं और ले जाने से पहले तैयार शॉट After Effects में रेंडर करें।"
+    },
+    "alt:after-effects:compat.table.caption": {
+      "h": "565be590e05b",
+      "t": "सिर्फ़ शीर्षक और एक keyframe बदलने और गायब क्लिप को वहीं छोड़ने पर, After Effects में खोलने पर सभी 20 प्रोजेक्ट के वीडियो बने रहे।"
+    },
+    "alt:after-effects:compat.table.col[0]": {
+      "h": "c64fbb824e5b",
+      "t": "After Effects प्रोजेक्ट (.aep)"
+    },
+    "alt:after-effects:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद रखें"
+    },
+    "alt:after-effects:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "खोलने पर 16 में से 13 मेल खाते थे"
+    },
+    "alt:after-effects:compat.table.row[0].c[1]": {
+      "h": "da7ca6dc7b7b",
+      "t": "Projects खुल जाते हैं, लेकिन कुछ मूल project से अलग हो सकते हैं। जिन projects में वीडियो था, उनमें हमें गायब clips फिर से चुनने पड़े। सेव करने के बाद कुछ projects में video layers गायब हो गईं और बाकी में After Effects पर color bars दिखीं। ऐसा हो तो clips को project वाले ही folder में रखने की कोशिश करें।"
+    },
+    "alt:after-effects:compat.table.row[1].c[0]": {
+      "h": "d6b2879e9da5",
+      "t": ".aep नहीं खुल सकता"
+    },
+    "alt:after-effects:compat.table.row[1].c[1]": {
+      "h": "138701221b80",
+      "t": "HyperFrames में वीडियो, images, audio और fonts इस्तेमाल किए जा सकते हैं। तैयार shots को पहले After Effects में render करें या animation फिर से बनाएँ। हमने Bodymovin से export की गई animation नहीं आज़माई है।"
+    },
+    "cmp:after-effects:takeaway": {
+      "h": "9672002e3dc2",
+      "t": "अगर आप अपने channel या कंपनी के लिए titles, lower thirds और layered graphics बनाते हैं और हर महीने पैसे देते देते थक गए हैं, तो EffectCraft चुनें। किसी नए काम से शुरुआत करें और deadline वाला project वहीं रहने दें जहाँ वह है।\n\nअगर आप नए शब्दों या नंबरों के साथ एक ही वीडियो बार-बार बनाते हैं, या पहले से coding agent के साथ काम करते हैं, तो HyperFrames चुनें।\n\n**अगर ग्राहक आपको .aep फ़ाइलें भेजते हैं, आपका लुक paid plug-ins पर निर्भर है**, या देर से delivery करने पर subscription से ज़्यादा नुकसान होता है, तो After Effects ही इस्तेमाल करते रहें।"
+    },
+    "cmp:after-effects:method": {
+      "h": "deb5dfa95cbe",
+      "t": "After Effects अपने ही format के लिए संदर्भ ऐप है, इसलिए हमने उसका अलग से परीक्षण नहीं किया। Overall में उसे पूरे अंक मिले हैं।\n\nAfter Effects, EffectCraft और HyperFrames की तुलना इस आधार पर की गई कि हर ऐप क्या कर सकता है, लोग उसके बारे में क्या कहते हैं, उसकी कीमत क्या है और उसका डेवलपमेंट कितनी सक्रियता से हो रहा है। सुविधाओं के अंक ऐप्स के दस्तावेज़ों और source code, साथ ही Adobe के अपने help pages से लिए गए हैं।\n\nहम अलग-अलग स्रोतों से मिली अपनी सीधी राय को मिलाते हैं। Bug trackers और support forums समस्याएँ पहचानने में मदद करते हैं, लेकिन उपयोगकर्ता प्रतिक्रिया के ग्रेड में शामिल नहीं होते।\n\nAfter Effects के हमारे आज़माए हुए 16 प्रकाशित projects EffectCraft में खुल गए, लेकिन तीन में composition data अलग था।\n\nहमने सार्वजनिक video clips से After Effects में 20 अलग-अलग projects भी बनाए। ये दूसरे लोगों से डाउनलोड किए गए projects नहीं हैं।\n\nEffectCraft के web edition (0.26.0) में, हमारे बनाए projects के वीडियो तब तक गायब थे जब तक हमने हर clip को फिर से नहीं चुना।\n\nफ़ाइल की जाँच के लिए, हमने हर project को EffectCraft के web edition (0.26.0) में खोला, गायब clips फिर से चुने, एक title edit किया और एक keyframe को दूसरी जगह रखा। हमने हर project सेव करके EffectCraft में फिर से खोला।\n\nअगर video layer गायब थी, तो project को असफल माना गया। गायब clips फिर से चुनकर सेव करने के बाद, 20 में से आठ projects में video layers गायब हो गईं और बाकी 12 में After Effects पर color bars दिखीं।\n\nहमने सेव की गई 20 में से 13 copies After Effects में खोलीं। इनमें एक ऐसी copy भी थी जिसमें video layer गायब हो गई थी।\n\nबाकी सात copies हमने After Effects में नहीं खोलीं, क्योंकि EffectCraft में उनकी video layers पहले ही गायब हो चुकी थीं। सभी 13 में title edit किया जा सकता था और दूसरी जगह रखा गया keyframe भी बदला जा सकता था।\n\nदो AI models को यह बताए बिना कि कौन-सी फ़ाइल कौन-सी है, उन 12 projects की तस्वीरों की तुलना करने को कहा जिनमें video layers बनी रहीं। दोनों ने सभी 12 को अस्वीकार कर दिया।\n\nपहले हमने सेव की गई copies को अलग folder से खोला। फिर वे 12 copies उस folder से दोबारा खोलीं जिसमें मूल projects थे। इस दौरान clips वहीं रहे जहाँ मूल projects उन्हें ढूँढ़ते हैं।\n\nAfter Effects में वही color bars दिखीं। हमने जिस एक project में जाँचा, उसमें clip को project वाले folder में रखने से वीडियो फिर दिखने लगा।\n\nएक अलग जाँच में, After Effects ने एक साधारण अभ्यास project खोला और उसमें दूसरी जगह रखा गया keyframe edit किया जा सकता था।\n\nवह project उन 20 में से नहीं था। हमने उन्हीं 20 projects को दो बार चलाया।\n\nगिनती पहले run से है, जिसमें हमने गायब clips फिर से चुने थे। वह नतीजा देखने के बाद हमने उन्हें दोबारा चलाया और गायब clips को वैसे ही रहने दिया। After Effects में खुलने पर सभी 20 के वीडियो बने रहे। थोड़े चौड़े Arial titles web edition में भी दिखे।\n\nहमने EffectCraft के दस्तावेज़ और source code जाँचे। Web edition (0.26.0) में H.264 के तीनों exports बिना वीडियो बनाए fail हुए, जबकि ProRes काम कर गया।\n\nEffectCraft के 0.27.0 Mac command-line tool से CPU पर एक मिनट की 1080p फिल्म render करने में peak पर लगभग 8 GB memory लगी।\n\nहमने उसी tool से पारदर्शी ProRes 4444 title export किया और FFmpeg की मदद से उसे दूसरी clip के ऊपर जाँच लिया। \n\nहमने HyperFrames की सुविधाएँ उसके दस्तावेज़ों और source code से जाँचीं। Get से मिले 0.10.42 editor में, Mac पर हमारे दोनों MP4 exports fail हुए। Command-line tool ने MP4 बनाए।\n\nयह देखने के लिए कि HyperFrames 0.10.42 .aep फ़ाइलें खोलता है या नहीं, हमने Ubuntu 24.04.5 पर command-line version की इंस्टॉल की हुई 762 फ़ाइलें scan कीं और कोई importer नहीं मिला। FFmpeg में .aep reader नहीं है, और खुलने वाला Studio editor केवल वीडियो, image, audio और fonts इंपोर्ट करता है।"
+    },
+    "cmp:after-effects:row:keyframes.note": {
+      "h": "caf441139822",
+      "t": "तीनों में position, scale, rotation और opacity पर keyframe लगाए जा सकते हैं।"
+    },
+    "cmp:after-effects:row:titles.note": {
+      "h": "64d8f4401bdb",
+      "t": "EffectCraft टाइमलाइन पर टेक्स्ट लेयर ऐनिमेट करता है। HyperFrames स्क्रिप्ट से वेब पेज पर टेक्स्ट ऐनिमेट करता है।"
+    },
+    "cmp:after-effects:row:easing.note": {
+      "h": "4545cb422f4d",
+      "t": "EffectCraft में Easy Ease और Graph Editor हैं। HyperFrames में easing presets और अपने एडिटर में speed curve है, या आप कोड में easing सेट कर सकते हैं।"
+    },
+    "cmp:after-effects:row:tracking.note": {
+      "h": "215122d67c7a",
+      "t": "HyperFrames हाथ को ट्रैक कर सकता है और चेहरा ढूँढ़ सकता है, लेकिन इसमें सामान्य ट्रैकर नहीं है। EffectCraft किसी लेयर पर ट्रैक की गई गति लागू कर सकता है।"
+    },
+    "cmp:after-effects:row:keying.note": {
+      "h": "7fdcb3a87b9b",
+      "t": "HyperFrames लोगों को बैकग्राउंड से अलग कर सकता है, लेकिन इसमें अपना color keyer नहीं है। इसकी गाइड आपको FFmpeg इस्तेमाल करने को कहती है।"
+    },
+    "cmp:after-effects:row:cameras.note": {
+      "h": "365d77633c73",
+      "t": "EffectCraft में 3D लेयर के लिए कैमरे और लाइटें हैं। HyperFrames Three.js से कैमरा मूव बनाता है।"
+    },
+    "cmp:after-effects:row:mattes.note": {
+      "h": "6df50d94dfde",
+      "t": "HyperFrames कोड से अक्षरों की आकृतियों के भीतर ग्रेडिएंट दिखाने का तरीका बताता है। हम इसकी पुष्टि नहीं कर सके कि किसी दूसरी वीडियो ट्रैक को मास्क के तौर पर इस्तेमाल किया जा सकता है।"
+    },
+    "cmp:after-effects:row:mp4.note": {
+      "h": "ca55c35ad62b",
+      "t": "EffectCraft में MP4 export का विकल्प है, लेकिन Get से इंस्टॉल होने वाले edition में यह हमारे लिए fail हुआ। HyperFrames command line से MP4 बनाता है। Get से इंस्टॉल होने वाले editor में Mac पर export fail हुआ, क्योंकि वह Chrome ढूँढ़ या डाउनलोड नहीं कर पाया।"
+    },
+    "cmp:after-effects:row:nesting.note": {
+      "h": "202d2ab3d83f",
+      "t": "HyperFrames में एक पेज दूसरे पेज के भीतर रखा जा सकता है।"
+    },
+    "cmp:after-effects:row:presets.note": {
+      "h": "ff50089d9f7e",
+      "t": "दोनों मुफ़्त ऐप After Effects के .ffx प्रीसेट लोड नहीं करते। EffectCraft में अपने 76 प्रीसेट हैं, और HyperFrames में तैयार शीर्षकों, ट्रांज़िशन और इफ़ेक्ट का बड़ा संग्रह है।"
+    },
+    "cmp:after-effects:row:expressions.note": {
+      "h": "63f73cbd6492",
+      "t": "HyperFrames JavaScript timelines से ऐनिमेशन करता है। wiggle और loopOut जैसे expressions फिर से लिखने पड़ते हैं।"
+    },
+    "cmp:after-effects:row:motion-blur.note": {
+      "h": "2ebe818fba3e",
+      "t": "HyperFrames में यह तब तक बंद रहता है जब तक आप इसे चालू न करें।"
+    },
+    "cmp:after-effects:row:open-aep.note": {
+      "h": "fac0ad69e312",
+      "t": "EffectCraft projects खोलता है और सबसे पहले बताता है कि किन चीज़ों को support नहीं करता, लेकिन सेव करने से पहले नतीजा जाँच लें। HyperFrames ऐसा नहीं कर सकता, इसलिए ज़रूरी हिस्सों को render करें या animation फिर से बनाएँ।"
+    },
+    "cmp:after-effects:row:plug-ins.note": {
+      "h": "5ef2ca8f2b1f",
+      "t": "दोनों मुफ़्त ऐप इन्हें नहीं चलाते। शॉट को After Effects में रेंडर करके फुटेज के तौर पर लाएँ।"
+    },
+    "cmp:after-effects:fb[0].love": {
+      "h": "25e64c6ae674",
+      "t": "**मोशन ग्राफ़िक्स में इसकी बराबरी कोई नहीं करता।** दो लोगों का कहना है कि कोई दूसरा ऐप इसके करीब नहीं आता। एक और व्यक्ति का कहना है कि इसके प्लग-इन, ट्यूटोरियल और टेम्पलेट इतने उपयोगी हैं कि उन्हें नज़रअंदाज़ नहीं किया जा सकता।"
+    },
+    "cmp:after-effects:fb[0].miss": {
+      "h": "02cc2500ada0",
+      "t": "**ज़्यादा तेज़ी।** एक व्यक्ति इसे “बहुत धीमा” कहता है और कहता है कि नए कंप्यूटर से भी खास फ़र्क नहीं पड़ता।"
+    },
+    "cmp:after-effects:fb[0].q[0].text": {
+      "h": "bcf349713433",
+      "t": "After Effects की जगह लेने में, कोई भी ऐप remotely भी इसके करीब नहीं पहुँचा है।"
+    },
+    "cmp:after-effects:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:after-effects:fb[0].q[1].text": {
+      "h": "1e5e98e278bc",
+      "t": "AE का इकोसिस्टम (प्लग-इन/ट्यूटोरियल/टेम्पलेट) बहुत बड़ा और उपयोगी है, इसे नज़रअंदाज़ नहीं किया जा सकता।"
+    },
+    "cmp:after-effects:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:after-effects:fb[0].q[2].text": {
+      "h": "b59346c963b9",
+      "t": "मोशन ग्राफ़िक्स और वीडियो के कुछ कामों के लिए अब भी AE इस्तेमाल करता हूँ। हालांकि After Effects बहुत धीमा है और नए CPU/GPU से भी ज़्यादा तेज़ होता नहीं दिखता, लेकिन कोई दूसरा ऐप इसके करीब नहीं आता।"
+    },
+    "cmp:after-effects:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:after-effects:fb[1].miss": {
+      "h": "4f23b3a6ebad",
+      "t": "**एक समीक्षक का wiggle expression एक लेयर को बिगाड़ गया।** EffectCraft ने इसकी ओर ध्यान दिलाया और उन्होंने इसे सीधे गणित से फिर से लिखा।"
+    },
+    "cmp:after-effects:fb[1].q[0].text": {
+      "h": "753e499bff06",
+      "t": "मेरे पहले wiggle expression ने sun rays लेयर को बिगाड़ दिया। EffectCraft ने तुरंत इसका संकेत दिया, लेकिन मुझे इसे सीधे गणित से फिर से लिखना पड़ा।"
+    },
+    "cmp:after-effects:fb[1].q[0].source": {
+      "h": "153caa894202",
+      "t": "Hashnode, 2026"
+    },
+    "cmp:after-effects:fb[2].love": {
+      "h": "d5cb372f0d3b",
+      "t": "**पहला ड्राफ़्ट काम का था।** एक व्यक्ति ने कहा कि पहले वर्शन से काम संभव लगा, हालांकि उसमें अभी बहुत सुधार करना बाकी था।"
+    },
+    "cmp:after-effects:fb[2].q[0].text": {
+      "h": "a9f0580528c3",
+      "t": "इसके बाद काफ़ी सुधार की ज़रूरत थी, लेकिन शुरुआत ही वह 80% थी जिससे मुझे लगा कि यह संभव है।"
+    },
+    "cmp:after-effects:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:after-effects:qa[0][0]": {
+      "h": "ee86780d2b12",
+      "t": "After Effects की कीमत कितनी है?"
+    },
+    "cmp:after-effects:qa[0][1]": {
+      "h": "b7b6fd880583",
+      "t": "**यह Adobe सब्सक्रिप्शन के साथ आता है और इसकी कोई एकमुश्त कीमत नहीं है।** Adobe अपने प्लान और ऑफ़र अक्सर बदलता रहता है, इसलिए फ़ैसला करने से पहले उसका पेज देख लें। EffectCraft और HyperFrames मुफ़्त हैं।"
+    },
+    "cmp:after-effects:qa[0][2]": {
+      "h": "b1dc79ebdd44",
+      "t": "Adobe की साइट पर After Effects"
+    },
+    "cmp:after-effects:qa[1][0]": {
+      "h": "a6f9cafe0b1c",
+      "t": "क्या मैं EffectCraft प्रोजेक्ट After Effects इस्तेमाल करने वाले किसी व्यक्ति को भेज सकता हूँ?"
+    },
+    "cmp:after-effects:qa[1][1]": {
+      "h": "4eac6ca7fd91",
+      "t": "**आप .aep सेव कर सकते हैं, लेकिन भेजने से पहले उसे After Effects में जाँच लें।** हमारे परीक्षणों में गायब clips को फिर से चुनने पर layers गायब हुईं या footage की जगह color bars दिखीं।\n\nअगर आप सिर्फ title बदल रहे हैं, तो गायब clips को वैसे ही रहने दें। इस तरह सेव किए गए हर project में वीडियो बने रहे।"
+    },
+    "cmp:after-effects:qa[1][2]": {
+      "h": "4626a8007a73",
+      "t": "EffectCraft .aep में क्या सेव करता है"
+    },
+    "cmp:after-effects:qa[2][0]": {
+      "h": "d6dd66d2d475",
+      "t": "क्या मेरे After Effects प्लग-इन काम करेंगे?"
+    },
+    "cmp:after-effects:qa[2][1]": {
+      "h": "6a3e7a7014e9",
+      "t": "**नहीं। EffectCraft और HyperFrames उन्हें चला नहीं सकते।** अगर कोई शॉट किसी प्लग-इन पर निर्भर है, तो उसे After Effects में रेंडर करके फुटेज के रूप में लाएँ।"
+    },
+    "cmp:after-effects:qa[2][2]": {
+      "h": "f18745c75cde",
+      "t": "EffectCraft में अभी किन चीज़ों का सपोर्ट नहीं है"
+    },
+    "cmp:after-effects:qa[3][0]": {
+      "h": "2a776e88791a",
+      "t": "कौन-सा ऐप पारदर्शी बैकग्राउंड वाला टाइटल एक्सपोर्ट कर सकता है?"
+    },
+    "cmp:after-effects:qa[3][1]": {
+      "h": "4ecf6015c2a1",
+      "t": "**तीनों ऐप्स ऐसा कर सकते हैं।** EffectCraft में background layers छिपाएँ और ProRes 4444 export करें। Mac पर इसके command-line tool से यह काम हुआ, लेकिन हमने इसे Get से इंस्टॉल होने वाले edition में नहीं आज़माया।\n\nHyperFrames की guide के मुताबिक, background खाली छोड़ें और video editor के लिए MOV या वेब पेज के लिए WebM export करें।\n\nपारदर्शिता चाहिए तो सामान्य H.264 MP4 की जगह ये formats इस्तेमाल करें।"
+    },
+    "cmp:after-effects:qa[3][2]": {
+      "h": "33d427a3b2a4",
+      "t": "HyperFrames के एक्सपोर्ट फ़ॉर्मैट"
+    },
+    "cmp:after-effects:qa[4][0]": {
+      "h": "a4955251585b",
+      "t": "क्या मैं कोडिंग जाने बिना HyperFrames इस्तेमाल कर सकता हूँ?"
+    },
+    "cmp:after-effects:qa[4][1]": {
+      "h": "0b10a2e20e95",
+      "t": "**आप वीडियो का विवरण देकर AI एजेंट से उसका कोड लिखवा सकते हैं।** HTML पढ़ना और खुद एक लाइन बदलना आता हो, तो HyperFrames से आपको और ज़्यादा मदद मिलेगी।"
+    },
+    "cmp:after-effects:qa[4][2]": {
+      "h": "33fed8c6e350",
+      "t": "HyperFrames कैसे काम करता है"
+    },
+    "cmp:after-effects:qa[5][0]": {
+      "h": "65a059c52e45",
+      "t": ".aep के अलावा, मुझे क्लाइंट से क्या माँगना चाहिए?"
+    },
+    "cmp:after-effects:qa[5][1]": {
+      "h": "6d33ca8f18b5",
+      "t": "**फुटेज, फ़ॉन्ट और एक रेफ़रेंस वीडियो।** प्रोजेक्ट और उसका फुटेज इकट्ठा करने के लिए After Effects में File > Dependencies > Collect Files इस्तेमाल करें। फ़ॉन्ट के नाम और एक वीडियो अलग से माँगें, ताकि छूटा हुआ टेक्स्ट या खिसकी हुई लेयर आसानी से पहचान सकें।"
+    },
+    "cmp:after-effects:qa[5][2]": {
+      "h": "71ff76f06b0d",
+      "t": "फ़ाइलें इकट्ठा करने के लिए Adobe की गाइड"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
+      "h": "6fd4aec0e81c",
+      "t": "Adobe की सार्वजनिक फ़ीचर सूची में After Effects के अपडेट जनवरी, अप्रैल, जून और सितंबर 2026 के बताए गए हैं, लेकिन इसे आख़िरी बार सितंबर में बदला गया था, इसलिए हम पूरे साल की गिनती नहीं कर सकते।"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "After Effects और EffectCraft ने एक ही 209-लेयर प्रोजेक्ट को जाँचे गए सभी आठ फ़्रेमों में अलग-अलग रेंडर किया, इसलिए उनकी गति की तुलना करना सही नहीं होगा।"
+    },
+    "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "तुलना नहीं की"
+    },
+    "gr:alternatives/after-effects:EffectCraft:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "After Effects और EffectCraft ने एक ही 209-लेयर प्रोजेक्ट को जाँचे गए सभी आठ फ़्रेमों में अलग-अलग रेंडर किया, इसलिए उनकी गति की तुलना करना सही नहीं होगा।"
+    },
+    "gr:alternatives/after-effects:EffectCraft:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "तुलना नहीं की"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
+      "h": "812d8622d20c",
+      "t": "HyperFrames में टेस्ट के लिए After Effects से एनिमेशन एक्सपोर्ट करने वाला पेड Bodymovin ऐड-ऑन हमारे पास नहीं था।"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "अभी टेस्ट नहीं कर सकते"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
+      "h": "de69814f1c83",
+      "t": "हमने इसका समय नहीं मापा, क्योंकि हमारे पास ऐसा कोई एक प्रोजेक्ट नहीं है जिसे सभी ऐप खोल सकें।"
+    },
+    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "टेस्ट नहीं किया"
+    }
+  }
+}

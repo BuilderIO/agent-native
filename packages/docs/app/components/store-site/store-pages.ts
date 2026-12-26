@@ -20,6 +20,7 @@ import {
   withdrawnMods,
 } from "./store-content";
 import { storeDownloadHash } from "./store-destination";
+import { stripHighlights } from "./store-highlights";
 import { notPlainlyOpenSource } from "./store-license";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { modBenefits } from "./store-mod-benefits";
@@ -81,14 +82,14 @@ export function storeModPage(mod: Mod, copy = enUS.store) {
   const detail = modDetail(mod, copy);
   if (!app) throw new Error("Missing Store page for " + mod.id);
   const names: Partial<Record<Mod["id"], string>> = copy.modNames;
-  const name = names[mod.id] ?? modName(mod.id);
-  const task = detail && "id" in detail ? detail.task : name;
+  const name = stripHighlights(names[mod.id] ?? modName(mod.id));
+  const task = stripHighlights(detail && "id" in detail ? detail.task : name);
   const subject = task === name ? name : name + ": " + task;
   const title = subject.includes(app.name)
     ? subject
     : subject + " · " + app.name;
   const summaries: Partial<Record<Mod["id"], string>> = copy.modSummaries;
-  const description = summaries[mod.id] ?? modSummary(mod.id);
+  const description = stripHighlights(summaries[mod.id] ?? modSummary(mod.id));
   return { path: storeModPath(mod), title, description, name, app, detail };
 }
 
@@ -287,14 +288,17 @@ export function storeAppPage(
   app: Pick<HostApp, "id" | "name">,
   copy = enUS.store,
 ) {
+  const listed = storeApps.some((entry) => entry.id === app.id);
   const { comparison, description } = listingText(app.id, copy);
   return {
     path: sitePathForLocale("/apps/store/" + app.id),
-    title: app.name.startsWith("Agent-Native ")
-      ? app.name
-      : [app.name, comparison, "Agent-Native"].filter(Boolean).join(" · "),
-    description,
-    listed: storeApps.some((entry) => entry.id === app.id),
+    title: stripHighlights(
+      app.name.startsWith("Agent-Native ")
+        ? app.name
+        : [app.name, comparison, "Agent-Native"].filter(Boolean).join(" · "),
+    ),
+    description: listed ? stripHighlights(description) : app.name,
+    listed,
   };
 }
 

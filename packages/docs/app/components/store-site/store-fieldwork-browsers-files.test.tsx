@@ -73,10 +73,8 @@ const commandTrial: Trial = {
 };
 
 it("shows the measured app and its result before standalone timings", () => {
-  // oracle-change: The Dropbox guide no longer shows timings, so the same recorded runs live here.
   const data = storeFieldwork("en-US", "dropbox");
   assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
   const trial = syncTrial;
   const view = render(<WorkflowTrial trial={trial} names={data.grid.apps} />);
   expect(view.getByRole("heading").textContent).toContain("Syncthing");
@@ -86,6 +84,27 @@ it("shows the measured app and its result before standalone timings", () => {
   expect(view.getAllByRole("definition")).toHaveLength(4);
   // oracle-change: Google Drive is the fourth column and has no comparable timing.
   expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null, null]);
+});
+
+// oracle-change: The new test compares two local sync apps. Dropbox and Google Drive were absent.
+it("grades only the two local sync apps and keeps both on the Syncthing review", () => {
+  const guide = alternatives.find((page) => page.slug === "dropbox");
+  const review = reviewFor("syncthing");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  const page = reviewReport(review);
+  const speed = (id: string) =>
+    comparison.rows.find((row) => row.id === id)?.performance;
+  expect(comparison.originalScores.performance).toBeNull();
+  expect(page.originalScores.performance).toBeNull();
+  expect(speed("google-drive")).toBeNull();
+  expect(speed("syncthing")).toBeCloseTo(100, 3);
+  expect(speed("nextcloud")).toBeCloseTo(34.44036, 3);
+  expect(page.score.performance).toBe(speed("syncthing"));
+  expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
+    "Syncthing",
+    "Nextcloud",
+  ]);
 });
 
 it("grades RustyFiles, muCommander and Finder on both pages", () => {

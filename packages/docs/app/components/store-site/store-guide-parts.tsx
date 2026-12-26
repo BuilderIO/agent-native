@@ -37,7 +37,7 @@ const copy = {
 };
 
 const section =
-  "min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8";
+  "min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12";
 const heading = "m-0 text-2xl font-medium tracking-tight";
 
 const sectionLabels = {
@@ -329,14 +329,14 @@ export function Prices({
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const english = locale === "en-US";
   return (
-    <section id="prices" className={"grid gap-4 " + section}>
+    <section id="prices" className={"grid gap-5 " + section}>
       <h2 className={heading}>{t("prices.heading")}</h2>
       {english && plans && (
-        <p className="m-0 max-w-[74ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
+        <p className="m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
           <Highlights text={plans} />
         </p>
       )}
-      <dl className="m-0 max-w-3xl">
+      <dl className="m-0 w-full divide-y divide-[var(--b-border-subtle)] rounded-xl border border-[var(--b-border-subtle)]">
         {names.map((name) => {
           const price = editorPrice(name);
           const review = reviews.find((item) => item.name === name);
@@ -346,19 +346,26 @@ export function Prices({
           const free = price.label === "Free";
           return (
             <div
-              className="grid grid-cols-[1fr_auto] gap-2 border-b border-[var(--b-border-subtle)] py-3"
+              className="grid gap-x-6 gap-y-2 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:px-5"
               key={name}
             >
-              <dt>
-                {review ? (
-                  <a className="hover:underline" href={review.path}>
-                    {name}
-                  </a>
-                ) : (
-                  name
+              <div className="grid min-w-0 gap-1">
+                <dt className="font-medium">
+                  {review ? (
+                    <a className="hover:underline" href={review.path}>
+                      {name}
+                    </a>
+                  ) : (
+                    name
+                  )}
+                </dt>
+                {english && (
+                  <dd className="m-0 max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+                    <Highlights text={price.note} />
+                  </dd>
                 )}
-              </dt>
-              <dd className="m-0 flex flex-wrap items-center justify-end gap-x-4 gap-y-2 text-sm font-medium">
+              </div>
+              <dd className="m-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium sm:justify-end">
                 {free &&
                   app &&
                   storeDestination({ type: "app", id: app.id }) && (
@@ -377,11 +384,6 @@ export function Prices({
                   </a>
                 )}
               </dd>
-              {english && (
-                <dd className="col-span-2 m-0 text-sm text-[var(--b-text-secondary)]">
-                  <Highlights text={price.note} />
-                </dd>
-              )}
             </div>
           );
         })}
@@ -419,7 +421,7 @@ export function FileCompatibility({
       {(body ? body.split("\n\n") : []).map((paragraph) => (
         <p
           key={paragraph}
-          className="m-0 max-w-[72ch] text-base leading-relaxed text-[var(--b-text-secondary)]"
+          className="m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]"
         >
           <Highlights text={paragraph} />
         </p>
@@ -433,7 +435,7 @@ export function FileCompatibility({
     </>
   );
   return (
-    <section id="file-compatibility" className={"grid gap-4 " + section}>
+    <section id="file-compatibility" className={"grid gap-5 " + section}>
       <GradedHeading value={score} field="Compatibility">
         {title}
       </GradedHeading>
@@ -442,7 +444,7 @@ export function FileCompatibility({
           fits={table.columns.length < 4}
           lead={
             table.takeaway && (
-              <p className="m-0 max-w-[72ch] text-base leading-relaxed">
+              <p className="m-0 max-w-[68ch] text-base leading-relaxed">
                 <Highlights text={table.takeaway} />
               </p>
             )
@@ -492,7 +494,7 @@ export function HowWeGrade({
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const english = locale === "en-US";
   const path = useStorePath();
-  const text = "m-0 max-w-[80ch] leading-relaxed";
+  const text = "m-0 max-w-[68ch] leading-relaxed";
   return (
     <section id="scoring" className={section}>
       <h2 className={heading}>{t("grades.howWeGrade")}</h2>
@@ -548,12 +550,18 @@ export function RelatedGuides({
 }) {
   const t = useT();
   const path = useStorePath();
+  const grid =
+    items.length === 1
+      ? "grid max-w-xl"
+      : items.length === 2
+        ? "grid gap-4 md:grid-cols-2"
+        : rowGrid;
   return (
     <nav aria-labelledby="related-guides" className={section}>
       <h2 className={heading} id="related-guides">
         {title}
       </h2>
-      <div className={"mt-5 " + rowGrid}>
+      <div className={"mt-5 " + grid}>
         {items.map((item) => {
           const [page = "", hash] = item.path.split("#");
           const compares = page.startsWith("/apps/alternatives/");

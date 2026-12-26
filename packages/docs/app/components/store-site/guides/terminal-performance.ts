@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =
-  "Ghostty got through a huge server log in about a minute. Warp took over six minutes. Ghostty also finished the colored output and Japanese text sooner, all in full-screen mode without scrollback.";
+  "**Ghostty got through a huge server log in about a minute.** Warp took over six minutes. Ghostty also finished the colored output and Japanese text sooner, all in full-screen mode without scrollback.";
 // These go right at the result.
 const tested =
   "We timed how long each terminal took to work through three huge streams of text: a server log of about 403 million lines (31.8 GB), colored test output (6.8 GB) and a Japanese product list (12.9 GB). Both ran in full-screen mode, where the terminal doesn’t keep earlier lines to scroll back to. Warp normally shows output in blocks, and we didn’t time that. We didn’t time short outputs, typing, scrolling or startup.";
@@ -69,7 +69,7 @@ const itermMethod =
 const itermGrades =
   "Warp’s times are the ones from its test with Ghostty, and its grade comes from that test. The two comparisons are separate, so iTerm2’s score can’t be compared with Ghostty’s.";
 const itermLimits =
-  "One iTerm2 round was thrown out and repeated in full, because the Mac’s login log couldn’t prove that nobody else had connected during it. We never looked at its times. One Warp round was repeated because of notification activity. iTerm2 keeps up to 1,000 lines that scroll off the top. Warp doesn’t in this mode. Both were left at their defaults. We didn’t measure what that costs. Warp’s tab sidebar was hidden so that both text areas had the same size. Other programs’ load differed by less than one percentage point between the apps. We didn’t record how much our own background monitor used. It was the same monitor for both apps. iTerm2’s times would have to be about three times shorter for a better grade. Without any one round, iTerm2 gets 16.3 to 16.6, always a D.";
+  "One iTerm2 round was thrown out and repeated in full, because the Mac’s login log couldn’t prove that nobody else had connected during it. We never looked at its times. One Warp round was repeated because of notification activity. iTerm2 keeps up to 1,000 lines that scroll off the top. Warp doesn’t in this mode. Both were left at their defaults. We didn’t measure what that costs. Warp’s tab sidebar was hidden so that both text areas had the same size. Other programs’ load differed by less than one percentage point between the apps. We didn’t record how much our own background monitor used. It was the same monitor for both apps. iTerm2’s times would have to be about three times shorter for a better grade.";
 
 export const itermTrial: Trial = {
   graded: true,

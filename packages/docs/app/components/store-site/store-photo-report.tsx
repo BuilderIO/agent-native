@@ -161,7 +161,7 @@ export function FeatureReport({
     (english && showIntro && summary && (
       <div className="grid gap-3 leading-relaxed text-[var(--b-text-secondary)]">
         {summary.split("\n\n").map((paragraph) => (
-          <p key={paragraph} className="m-0 max-w-[80ch]">
+          <p key={paragraph} className="m-0 max-w-[68ch]">
             <Highlights text={paragraph} />
           </p>
         ))}
@@ -170,7 +170,7 @@ export function FeatureReport({
   return (
     <section
       id="matrix"
-      className="min-w-0 max-w-full scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className="min-w-0 max-w-full scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
       <GradedHeading id="matrix-heading" value={score}>
         {english ? reportCopy.heading : t("features.heading")}
@@ -219,7 +219,7 @@ export function FeatureReport({
               role="region"
               aria-labelledby="matrix-heading"
               tabIndex={0}
-              className="max-w-full overflow-x-auto overscroll-x-contain"
+              className="max-w-full overflow-x-auto overscroll-x-contain sm:rounded-xl sm:border sm:border-[var(--b-border-subtle)]"
             >
               <table
                 id="feature-table"
@@ -227,7 +227,7 @@ export function FeatureReport({
                 className="w-full scroll-mt-32 table-fixed border-separate border-spacing-0 text-sm"
                 style={
                   apps.length > 3
-                    ? { minWidth: 120 + apps.length * 100 }
+                    ? { minWidth: 140 + apps.length * 104 }
                     : slug === "photoshop"
                       ? { minWidth: apps.length === 3 ? 320 : 274 }
                       : undefined
@@ -239,12 +239,12 @@ export function FeatureReport({
                       scope="col"
                       className={
                         sticky +
-                        " py-3 text-[var(--b-text-secondary)] " +
+                        " py-3 text-[var(--b-text-secondary)] sm:ps-4 " +
                         (apps.length > 3
-                          ? "w-[120px] md:w-[24%]"
+                          ? "w-[140px] md:w-[30%]"
                           : apps.length === 3
-                            ? "w-[29%] md:w-[30%]"
-                            : "w-[40%] md:w-[30%]")
+                            ? "w-[36%] md:w-[42%]"
+                            : "w-[44%] md:w-[50%]")
                       }
                     >
                       {english ? "Feature" : t("features.feature")}
@@ -323,7 +323,7 @@ export function FeatureReport({
                               aria-controls={key + "-notes"}
                               aria-expanded={open}
                               onClick={toggle}
-                              className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] sm:gap-2 sm:pe-2 sm:text-sm md:text-base"
+                              className="flex min-h-12 w-full cursor-pointer items-center gap-1 py-2 pe-1 text-left text-xs [overflow-wrap:anywhere] max-sm:hyphens-auto max-sm:[hyphenate-limit-chars:10_4_4] max-sm:[-webkit-hyphenate-limit-before:4] max-sm:[-webkit-hyphenate-limit-after:4] sm:gap-2 sm:ps-4 sm:pe-3 sm:text-sm md:text-[15px]"
                             >
                               <IconChevronDown
                                 aria-hidden

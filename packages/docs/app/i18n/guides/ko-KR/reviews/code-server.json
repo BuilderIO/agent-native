@@ -4,69 +4,17 @@
       "h": "d182a327b2b6",
       "t": "VS Code (OSS) 리뷰 2027: Visual Studio Code를 대체할 수 있을까요?"
     },
-    "rev:code-server:desc": {
-      "h": "c11ccdb86d89",
-      "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
-    },
     "rev:code-server:edition": {
       "h": "20ba1dfddf55",
       "t": "2026년 12월 · Agent-Native의 VS Code (OSS) · code-server 4.150.0"
-    },
-    "rev:code-server:v.intro": {
-      "h": "82988c48476a",
-      "t": "**코드는 쉽게 옮길 수 있습니다. 도구는 대체하기 어려울 수 있습니다.** 두 편집기 모두 같은 폴더와 Git 저장소를 엽니다. \n\nVS Code (OSS)에서는 모드로 레이아웃을 바꿀 수 있지만, 확장 프로그램은 Microsoft Marketplace 대신 Open VSX에서 가져옵니다."
-    },
-    "rev:code-server:v.good[0]": {
-      "h": "826225407806",
-      "t": "**Coder는 VS Code에서 설정과 단축키를 복사하는 방법을 안내합니다.** 옮긴 뒤에도 어떤 항목이 작동하는지는 확인하지 않았습니다."
-    },
-    "rev:code-server:v.good[1]": {
-      "h": "b706811ad377",
-      "t": "**여러 기기에서 하나의 설정을 공유할 수 있습니다.** code-server를 직접 호스팅하면 다른 노트북이나 키보드가 있는 iPad에서도 도구를 사용할 수 있습니다."
-    },
-    "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**편집기 자체를 바꿀 수 있습니다.** Coder는 code-server 소스 코드를 공개하므로, 이를 수정하고 직접 호스팅할 수 있습니다."
-    },
-    "rev:code-server:v.bad[0]": {
-      "h": "740932564edc",
-      "t": "**먼저 확장 프로그램을 확인하세요.** Open VSX에는 확인한 VS Code 인기 확장 프로그램 50개 중 36개가 등록되어 있었습니다. Pylance, Live Share, Microsoft의 C# 및 C++ 도구는 없었습니다."
-    },
-    "rev:code-server:v.bad[1]": {
-      "h": "3e4d3c961ae8",
-      "t": "**직접 호스팅하면 서버를 관리해야 합니다.** 서버에 접속하는 사람은 누구나 해당 컴퓨터에서 명령을 실행할 수 있습니다. 비밀번호를 설정하고, 외부에서 접속할 때는 SSH 또는 암호화된 웹 주소를 사용하세요."
-    },
-    "rev:code-server:v.bad[2]": {
-      "h": "3bd8e8069379",
-      "t": "**브라우저 탭이 방해가 될 수 있습니다.** code-server를 직접 호스팅하면 브라우저가 일부 단축키를 가로챌 수 있습니다. iPad에서는 다른 앱으로 전환할 때 Safari가 편집기를 일시 중지할 수 있습니다."
     },
     "rev:code-server:choice": {
       "h": "ab3e9897c6f7",
       "t": "레이아웃까지 원하는 대로 바꿀 수 있는 오픈 소스 VS Code"
     },
     "rev:code-server:reason": {
-      "h": "fc597d52605c",
-      "t": "VS Code (OSS)는 같은 오픈 소스 코드를 기반으로 만들어져 익숙한 편집기처럼 보이고 작동합니다. Agent-Native 버전은 컴퓨터에서 실행됩니다. \n\ncode-server를 직접 호스팅하면 노트북이나 태블릿에서 같은 파일, 터미널, 확장 프로그램을 사용할 수 있습니다."
-    },
-    "rev:code-server:win.alt": {
-      "h": "41e26b92442c",
-      "t": "편집기에서 노트북을 연 VS Code (OSS)"
-    },
-    "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
-    },
-    "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
-    },
-    "rev:code-server:slides[1].alt": {
-      "h": "a1393e3ab1ca",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. 6번째 줄의 plan 함수로 이동해 접으면 7번째 줄의 함수 본문이 숨겨집니다. 펼치면 7번째 줄이 다시 표시되고, 커서는 1번째 줄로 돌아갑니다."
-    },
-    "rev:code-server:slides[1].clip.alt": {
-      "h": "a1393e3ab1ca",
-      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. 6번째 줄의 plan 함수로 이동해 접으면 7번째 줄의 함수 본문이 숨겨집니다. 펼치면 7번째 줄이 다시 표시되고, 커서는 1번째 줄로 돌아갑니다."
+      "h": "e01801b5b556",
+      "t": "VS Code (OSS)는 Microsoft 자체 빌드가 아닌 동일한 편집기를 원하는 사람들을 위한 VS Code 기반 오픈 소스 편집기입니다. 프로젝트와 Git 저장소는 그대로 가져올 수 있지만, 확장 프로그램은 Microsoft의 인기 도구 일부가 없는 Open VSX에서 가져옵니다. Agent-Native 안에서 실행하거나, 직접 code-server를 호스팅해 브라우저에서 사용하세요."
     },
     "rev:code-server:headline": {
       "h": "1e94fb57d93d",
@@ -97,8 +45,60 @@
       "t": "**Agent-Native 안에서 편집기를 맞춤화하고 싶다면 VS Code (OSS)를 사용해 보세요.** 먼저 Open VSX에서 가장 많이 쓰는 확장 프로그램 5개를 확인하세요. **Pylance 또는 Microsoft의 C#이나 C++ 도구를 사용한다면 VS Code를 계속 사용하세요.** 노트북과 태블릿에서 같은 프로젝트를 사용하려면 code-server를 직접 호스팅할 수 있습니다."
     },
     "rev:code-server:feedback": {
-      "h": "755ad6ec6b4a",
-      "t": "프로젝트 문서, 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다. \n\n개발 현황은 2025년 12월부터 2026년 11월까지 날짜가 표시된 공개 릴리스가 나온 달을 추적합니다."
+      "h": "ecf2710c495b",
+      "t": "프로젝트 문서와 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다.\n\n개발은 2025년 12월부터 2026년 11월까지 날짜가 표시된 공개 릴리스가 나온 개월 수를 기준으로 합니다."
+    },
+    "rev:code-server:desc": {
+      "h": "c11ccdb86d89",
+      "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
+    },
+    "rev:code-server:v.intro": {
+      "h": "63644eccec01",
+      "t": "**코드는 쉽게 옮길 수 있습니다. 도구는 대체하기 어려울 수 있습니다.** 두 편집기 모두 같은 폴더와 Git 저장소를 엽니다.\n\nVS Code (OSS)는 모드로 레이아웃을 바꿀 수 있지만, Microsoft Marketplace 대신 Open VSX에서 확장 프로그램을 가져옵니다."
+    },
+    "rev:code-server:v.good[0]": {
+      "h": "826225407806",
+      "t": "**Coder는 VS Code에서 설정과 단축키를 복사하는 방법을 안내합니다.** 옮긴 뒤에도 어떤 항목이 작동하는지는 확인하지 않았습니다."
+    },
+    "rev:code-server:v.good[1]": {
+      "h": "b706811ad377",
+      "t": "**여러 기기에서 하나의 설정을 공유할 수 있습니다.** code-server를 직접 호스팅하면 다른 노트북이나 키보드가 있는 iPad에서도 도구를 사용할 수 있습니다."
+    },
+    "rev:code-server:v.good[2]": {
+      "h": "6914a8eac1c2",
+      "t": "**편집기 자체를 바꿀 수 있습니다.** Coder는 code-server 소스 코드를 공개하므로, 이를 수정하고 직접 호스팅할 수 있습니다."
+    },
+    "rev:code-server:v.bad[0]": {
+      "h": "20321120897f",
+      "t": "**먼저 사용하는 확장 프로그램을 확인하세요.** Open VSX에는 Pylance, Live Share, Microsoft의 C# 및 C++ 도구를 비롯해 Microsoft의 인기 VS Code 확장 프로그램 일부가 없습니다."
+    },
+    "rev:code-server:v.bad[1]": {
+      "h": "3e4d3c961ae8",
+      "t": "**직접 호스팅하면 서버를 관리해야 합니다.** 서버에 접속하는 사람은 누구나 해당 컴퓨터에서 명령을 실행할 수 있습니다. 비밀번호를 설정하고, 외부에서 접속할 때는 SSH 또는 암호화된 웹 주소를 사용하세요."
+    },
+    "rev:code-server:v.bad[2]": {
+      "h": "3bd8e8069379",
+      "t": "**브라우저 탭이 방해가 될 수 있습니다.** code-server를 직접 호스팅하면 브라우저가 일부 단축키를 가로챌 수 있습니다. iPad에서는 다른 앱으로 전환할 때 Safari가 편집기를 일시 중지할 수 있습니다."
+    },
+    "rev:code-server:win.alt": {
+      "h": "41e26b92442c",
+      "t": "편집기에서 노트북을 연 VS Code (OSS)"
+    },
+    "rev:code-server:slides[0].alt": {
+      "h": "101195dd15c5",
+      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+    },
+    "rev:code-server:slides[0].clip.alt": {
+      "h": "101195dd15c5",
+      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. morning을 검색하면 1번째 줄과 4번째 줄에서 강조 표시됩니다. 아래쪽에 주석을 입력한 뒤 삭제하면 파일이 원래 상태로 돌아옵니다."
+    },
+    "rev:code-server:slides[1].alt": {
+      "h": "a1393e3ab1ca",
+      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. 6번째 줄의 plan 함수로 이동해 접으면 7번째 줄의 함수 본문이 숨겨집니다. 펼치면 7번째 줄이 다시 표시되고, 커서는 1번째 줄로 돌아갑니다."
+    },
+    "rev:code-server:slides[1].clip.alt": {
+      "h": "a1393e3ab1ca",
+      "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. 6번째 줄의 plan 함수로 이동해 접으면 7번째 줄의 함수 본문이 숨겨집니다. 펼치면 7번째 줄이 다시 표시되고, 커서는 1번째 줄로 돌아갑니다."
     },
     "rev:code-server:perf": {
       "h": "18995b96abce",
@@ -173,8 +173,8 @@
       "t": "VS Code 확장 프로그램은 VS Code (OSS)에서 작동하나요?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "d51d6dce4cda",
-      "t": "**VS Code를 계속 사용하는 가장 큰 이유가 될 수 있습니다.** VS Code (OSS)는 Microsoft와 별도 카탈로그인 Open VSX에서 확장 프로그램을 가져옵니다. 확인한 VS Code 인기 확장 프로그램 50개 중 36개가 등록되어 있었으며, GitLens, Prettier, ESLint 등이 포함됩니다."
+      "h": "83cfc721428b",
+      "t": "**이 점이 VS Code를 계속 사용할 가능성이 가장 큰 이유입니다.** VS Code (OSS)는 Microsoft Marketplace와 별도의 카탈로그인 Open VSX에서 확장 프로그램을 가져옵니다. GitLens, Prettier, ESLint를 비롯해 인기 확장 프로그램이 많이 등록되어 있습니다."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
       "h": "041d33fdda86",
@@ -281,8 +281,8 @@
       "t": "간단히 편집할 때는 Microsoft의 VS Code 웹 버전을 사용하면 설정 과정을 건너뛸 수 있어요. 웹 버전에서 터미널과 디버거를 사용하려면 VS Code를 실행하는 컴퓨터에 터널로 연결해야 해요."
     },
     "rev:code-server:story:own-server.b[2].t[0]": {
-      "h": "41424a50b00c",
-      "t": "시작하려면 Windows, Mac 또는 Linux 컴퓨터에 code-server를 설치하고, 브라우저에서 주소를 연 다음 생성된 비밀번호를 입력하세요. 집에 있는 서버나 임대 서버에서 실행하는 사람도 많고, 컨테이너에서 실행하는 사람도 있어요."
+      "h": "f84ef31837c3",
+      "t": "설정하려면 관리하는 컴퓨터에 code-server를 설치하고 브라우저에서 여세요. 집에 있는 서버나 임대한 서버에 설치하는 사람도 있고, 컨테이너에서 실행하는 사람도 있습니다."
     },
     "rev:code-server:story:own-server.b[3].t[0]": {
       "h": "1e40bb4c223d",
@@ -421,8 +421,8 @@
       "t": "VS Code (OSS)는 무료인가요?"
     },
     "rev:code-server:qa[1][1]": {
-      "h": "07748a14a429",
-      "t": "**네,** VS Code도 무료예요. Agent-Native 버전은 컴퓨터에서 실행돼요. \n\ncode-server를 임대 서버에서 실행하기로 했다면 호스팅 업체에 비용을 내야 해요."
+      "h": "c73d62819ecf",
+      "t": "**네,** VS Code도 마찬가지입니다. Agent-Native 버전은 컴퓨터에서 실행됩니다.\n\n임대한 서버에서 code-server를 호스팅하면 호스팅 업체에 비용을 내야 합니다."
     },
     "rev:code-server:qa[1][2]": {
       "h": "31408e4629bb",
@@ -457,8 +457,8 @@
       "t": "Windows에서 code-server를 호스팅할 수 있나요?"
     },
     "rev:code-server:qa[4][1]": {
-      "h": "09ce3afc8f4c",
-      "t": "**네.** Coder는 2026년 9월에 Windows용 다운로드를 추가했어요. Coder의 GitHub 릴리스 페이지에서 Windows 다운로드를 찾아보세요. \n\nWindows에서 macOS 또는 Linux를 실행하는 호스트에 연결할 수도 있어요."
+      "h": "104da7ea36af",
+      "t": "**네.** Coder는 GitHub 릴리스 페이지에서 Windows용 다운로드를 제공합니다.\n\nWindows에서 macOS 또는 Linux를 실행하는 호스트에 연결할 수도 있습니다."
     },
     "rev:code-server:qa[4][2]": {
       "h": "effb102ab0db",
@@ -573,16 +573,16 @@
       "t": "VS Code의 실시간 공동 작업 기능은 확인하지 못했습니다. VS Code (OSS)는 CodeTogether를 지원한다고 문서에 나와 있으며, 무료 세션은 최대 1시간입니다."
     },
     "rev:code-server:note:containers": {
-      "h": "be1e0cde1131",
-      "t": "VS Code에서는 프로젝트를 컨테이너에서 열 수 있습니다. Open VSX에는 Microsoft의 이 확장 기능이 등록되어 있지 않았습니다. \n\nVS Code (OSS)에서는 먼저 컨테이너를 설정한 다음 그 안에서 code-server를 실행하세요."
+      "h": "5e09e33a967a",
+      "t": "VS Code에서는 컨테이너 안의 프로젝트를 열 수 있습니다. Open VSX에는 Microsoft의 해당 확장 프로그램이 등록되어 있지 않습니다.\n\nVS Code (OSS)를 사용하려면 먼저 컨테이너를 설정한 다음 그 안에서 code-server를 실행하세요."
     },
     "rev:code-server:note:tests": {
       "h": "3e69cb329e10",
       "t": "VS Code는 사이드바에 테스트와 결과를 표시합니다. Agent-Native 버전의 VS Code (OSS)에서 테스트를 실행하고 디버깅할 수 있는지는 확인하지 못했습니다."
     },
     "rev:code-server:note:shortcuts": {
-      "h": "ad692943856b",
-      "t": "두 편집기 모두 단축키를 바꿀 수 있습니다. 직접 code-server를 호스팅하면 브라우저가 일부 단축키를 자체적으로 사용할 수 있습니다. \n\nChrome에서 웹 앱으로 설치하면 단축키를 다시 사용할 수 있습니다."
+      "h": "a3cb9665a6ed",
+      "t": "두 편집기 모두 단축키를 바꿀 수 있습니다. code-server를 직접 호스팅하면 브라우저가 일부 단축키를 계속 사용할 수 있습니다.\n\nChrome에서 웹 앱으로 설치하면 단축키를 다시 사용할 수 있습니다."
     },
     "rev:code-server:note:extensions": {
       "h": "b55e6693b7e6",
@@ -629,8 +629,8 @@
       "t": "VS Code에서는 에이전트 여러 개를 동시에 실행할 수 있습니다."
     },
     "rev:code-server:note:models": {
-      "h": "f6c7eff4f93e",
-      "t": "VS Code에서는 모델을 바꿀 수 있습니다. VS Code (OSS)에서 제안 기능을 사용하려면 무료 Twinny 확장 기능으로 Mistral, DeepSeek, OpenRouter를 이용할 수 있습니다. \n\n제공업체에서 사용 요금을 청구할 수 있습니다."
+      "h": "d0c61dbbe690",
+      "t": "VS Code에서는 모델을 바꿀 수 있습니다. VS Code (OSS)에서 제안을 받으려면 무료 Twinny 확장 프로그램을 사용하면 됩니다. Mistral, DeepSeek, OpenRouter를 지원합니다.\n\n제공업체에 따라 사용료가 부과될 수 있습니다."
     },
     "rev:code-server:note:local-models": {
       "h": "061e29702cd6",
@@ -693,16 +693,16 @@
       "t": "대용량 파일에서 모두 바꾸기는 VS Code가 가장 빨랐습니다. 백만 줄이 넘는 파일 정렬에서는 Zed가 몇 초를 단축했고, 동시 편집에서도 앞섰습니다. Agent-Native에서 실행한 VS Code (OSS)는 세 작업 모두 가장 오래 걸렸습니다."
     },
     "orig:vs-code:perf.scope": {
-      "h": "6cb58f3d51d7",
-      "t": "한 대의 대여 Mac mini에서 작업 3가지를 각각 5회 실행했습니다."
+      "h": "fce4f140907e",
+      "t": "Mac mini 한 대에서 작업 3개를 각각 5회씩 실행했습니다."
     },
     "orig:vs-code:perf.method": {
-      "h": "ac99ccd099b8",
-      "t": "2026년 12월 24일 · VS Code (OSS)는 별도 데스크톱 앱이 아니라 Agent-Native 안에서 실행되며, Store에서 설치됩니다. 약 47MB와 95MB 크기의 가상 텍스트 파일을 사용했습니다. 이 결과는 일상적인 작은 파일을 대상으로 한 것이 아닙니다. 앱 시작, 파일 열기, 입력, 확장 프로그램 또는 파일이 많은 프로젝트의 시간을 측정하지 않았습니다. 자체 Mac이 아닌 대여한 Mac에서 테스트했습니다. 기기는 M4, 16 GB, macOS 26.6.2를 탑재한 Mac mini였습니다. VS Code 1.151.1, Zed 1.33.0, 그리고 Agent-Native 0.2.2050 안에서 code-server 4.150.0으로 실행되는 VS Code (OSS)를 사용했습니다. 모두 로그아웃한 상태였고, 새 프로필을 사용했으며, 추가 확장 프로그램은 설치하지 않고 AI와 업데이트를 껐습니다. 순서를 번갈아 가며 5회 진행했습니다. 매회 첫 키 입력부터 파일 저장이 끝날 때까지 측정했습니다. 스크립트가 키를 입력했습니다. 테스트 중에는 사진을 찍지 않았습니다. 대신 독립적인 검토자가 실제 테스트 보고서를 확인했고, 스크립트가 저장된 각 파일을 예상 결과와 대조했습니다. 이 테스트는 12월 23일의 이전 VS Code 및 Zed 등급을 대체합니다. 테스트 결과를 확인하기 전에 그렇게 결정했습니다."
+      "h": "94c50d7966e5",
+      "t": "2026년 12월 24일 · VS Code (OSS)는 별도의 데스크톱 앱이 아니라 Store에서 설치되는 Agent-Native 안에서 실행했습니다. 약 47MB와 95MB 크기의 임의 텍스트 파일을 사용했습니다. 결과는 일상적으로 사용하는 작은 파일을 나타내지 않습니다. 앱 시작, 파일 열기, 입력, 확장 프로그램 또는 파일이 많은 프로젝트의 시간은 측정하지 않았습니다. M4, 16GB, macOS 26.6.2가 설치된 Mac mini에서 테스트했습니다. VS Code 1.151.1, Zed 1.33.0, 그리고 Agent-Native 0.2.2050 안의 code-server 4.150.0인 VS Code (OSS)를 사용했습니다. 모두 로그아웃 상태였고, 새 프로필을 사용했으며, 확장 프로그램을 추가하지 않고 AI와 업데이트를 껐습니다. 순서를 번갈아 가며 5회 실행했습니다. 각 실행 시간은 첫 키 입력부터 파일 저장 완료까지입니다. 키 입력은 스크립트로 처리했습니다. 이 테스트는 12월 23일에 매긴 VS Code와 Zed의 이전 등급을 대체합니다."
     },
     "orig:vs-code:perf.limits": {
-      "h": "628721c5629e",
-      "t": "VS Code (OSS)는 작은 로컬 서버를 통해 파일을 열고 저장하며, 나머지 두 편집기는 파일을 직접 처리합니다. 따라서 VS Code (OSS)의 측정 시간에는 이 과정과 Agent-Native 자체 작업 시간이 포함됩니다. VS Code (OSS)는 code-server 4.150.0을 실행하므로 VS Code 1.151.1과 같은 버전이 아닙니다. 앱 창 크기는 같았지만 텍스트 영역 크기는 달랐습니다. Agent-Native 안에서는 훨씬 좁았습니다. 이 차이가 시간에 영향을 주는지는 측정하지 않았습니다. 두 VS Code 모두 대용량 파일 제한을 높였고, 세 편집기에서 같은 작업에 동일한 단축키를 사용했습니다. 각 앱에서 작업을 시작하기 전에 텍스트를 한 번 클릭했습니다. 클릭하지 않으면 앱을 전환한 뒤 VS Code (OSS)가 키보드 입력을 다시 받지 못했습니다. 첫 번째 측정 회차 전에 테스트를 5번 중단하고 다시 시작했습니다. 연결 끊김, 시작 시간 판독값의 1초 차이, 검색창이 열린 상태에서 작동하지 않는 저장 단축키, 지나치게 엄격한 키 입력 횟수 검사, 자체 확인 작업을 지연시킨 부하 측정값 때문이었습니다. 모두 테스트 설정에서 생긴 문제였고, 시간을 측정하기 전에 해결했습니다. 점수는 각 작업의 최고 기록에 0.1초를 더한 기준을 사용하므로 아주 작은 차이는 반영되지 않습니다. 이 기준은 첫 번째 측정 회차 전에 정했습니다. 키 입력 1회마다 0.1초를 허용했다면 VS Code는 50.0 (C), VS Code (OSS)는 19.2 (D), Zed는 92.7 (A)를 받습니다. 순위는 같습니다. 각 작업에서 다른 프로그램의 컴퓨터 사용률이 Mac 연산 성능의 최대 40%이고, 같은 작업을 수행한 앱 간 사용률 차이가 최대 10%포인트일 때만 회차를 인정했습니다. 가장 높은 사용률은 1.5%였습니다. 5회 결과를 반영했습니다. 3회 진행 후, 10,000개 일치 항목을 변경하는 VS Code의 최장 시간은 최단 시간보다 52% (0.6초) 길었습니다. 편차가 15%를 넘으면 규칙에 따라 2회 더 진행합니다. macOS가 작업 중 시계를 조정한 회차는 세 앱 모두 무효 처리했습니다. 당시 시간을 확인하지 않고 다시 측정했습니다. 4회 차에는 대여 업체의 관리 프로그램이 macOS에 업데이트 설정을 요청했습니다. macOS는 측정 회차 동안 업데이트를 확인하거나 다운로드하지 않았습니다."
+      "h": "29591fd50d52",
+      "t": "VS Code (OSS)는 작은 로컬 서버를 통해 파일을 열고 저장하며, 나머지 두 편집기는 파일을 직접 다룹니다. 측정 시간에는 이 과정과 Agent-Native 자체 작업도 포함됩니다. VS Code (OSS)는 code-server 4.150.0을 실행하며, 이는 VS Code 1.151.1과 같은 버전이 아닙니다. 앱 창 크기는 같았지만 텍스트 영역 크기는 달랐습니다. Agent-Native 안에서는 훨씬 좁았습니다. 이 차이가 시간에 영향을 주는지는 측정하지 않았습니다. 두 VS Code의 대용량 파일 제한을 높였고, 세 편집기 모두 작업에 같은 단축키를 사용하도록 설정했습니다. 각 앱에서 작업을 시작하기 전에 텍스트 영역을 한 번 클릭했습니다. 클릭하지 않으면 앱을 전환한 뒤 VS Code (OSS)가 키보드 입력을 다시 받지 못했습니다. 점수는 작업별 최고 시간에 0.1초를 더한 기준을 사용하므로 작은 차이는 반영하지 않습니다. 대신 키 입력 하나마다 0.1초를 허용하면 VS Code는 50.0 (C), VS Code (OSS)는 19.2 (D), Zed는 92.7 (A)를 받습니다. 순위는 같습니다."
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",

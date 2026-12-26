@@ -13,7 +13,7 @@ export const notion: OriginalGuide = {
     alt: "Notion with a marketing calendar and a campaign page open beside it",
   },
   plans:
-    "Notion has a free plan. With annual billing, Plus costs $10 per person a month and Business costs $20. Checked December 2026.",
+    "**Notion has a free plan.** With annual billing, Plus costs $10 per person a month and Business costs $20. Checked December 2026.",
   slides: [
     {
       src: "/store-preview/guides/notion/official-notion.webp",

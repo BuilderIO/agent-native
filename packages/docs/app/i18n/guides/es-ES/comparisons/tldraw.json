@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "94c5ec83067f",
-      "t": "Abre **tldraw** o **Excalidraw** en un navegador y puedes empezar a dibujar gratis. **AFFiNE** guarda el tablero en un espacio de trabajo con tus documentos. ¿Qué cambia cuando invitas a alguien o vuelves al tablero la semana siguiente?"
+      "h": "2a096fd63156",
+      "t": "**Tanto tldraw como Excalidraw te permiten empezar a dibujar en el navegador gratis.** La elección depende de cómo organices los dibujos y de qué quieras cambiar más adelante."
     },
     "alt:tldraw:overview": {
-      "h": "d2bcfb848158",
-      "t": "**Excalidraw convierte un diagrama de flujo escrito en cuadros que puedes mover.** En tldraw puedes dividir un tablero en páginas. AFFiNE guarda el dibujo y tus notas escritas en un solo documento."
+      "h": "a6300ff9a55c",
+      "t": "Puedes tener varias páginas en un mismo dibujo de tldraw o convertir un diagrama de flujo escrito en cajas móviles con Excalidraw. AFFiNE mantiene los dibujos y las notas escritas juntos en un solo documento."
     },
     "alt:tldraw:orig.intro": {
       "h": "66e776ba53bc",
@@ -124,17 +124,9 @@
       "h": "31aef7811ff5",
       "t": "Un plan de lanzamiento en Excalidraw. El cuadro Build se arrastra a la derecha y de vuelta, y sus flechas permanecen conectadas."
     },
-    "alt:tldraw:app:excalidraw.slides[0].caption": {
-      "h": "968eb461a96e",
-      "t": "El plan de lanzamiento es inventado."
-    },
     "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
       "h": "31aef7811ff5",
       "t": "Un plan de lanzamiento en Excalidraw. El cuadro Build se arrastra a la derecha y de vuelta, y sus flechas permanecen conectadas."
-    },
-    "alt:tldraw:app:excalidraw.slides[0].clip.caption": {
-      "h": "968eb461a96e",
-      "t": "El plan de lanzamiento es inventado."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
       "h": "9eff4aec2802",
@@ -256,14 +248,6 @@
       "h": "ac91f1570ec6",
       "t": "Un tablero llamado Spring launch plan en AFFiNE, con tres notas de colores, una lista de tareas, una foto de un autobús antiguo y tres cuadros unidos por flechas"
     },
-    "alt:tldraw:app:affine.slides[0].caption": {
-      "h": "968eb461a96e",
-      "t": "El plan de lanzamiento es inventado."
-    },
-    "alt:tldraw:app:affine.slides[0].credit.text": {
-      "h": "a161a99eaa69",
-      "t": "Foto: Pablo Garcia Saldaña, CC0"
-    },
     "alt:tldraw:app:affine.rev.intro": {
       "h": "766f42d74f05",
       "t": "AFFiNE pone el tablero dentro de tu espacio de trabajo, en el modo de pizarra Edgeless, con marcos, flechas y notas. Solo hicimos el tablero de la imagen; el resto procede de la documentación y el código de sus creadores."
@@ -369,28 +353,12 @@
       "t": "Los 20 tableros que pegamos desde tldraw llegaron solo como texto plano. Tendrás que redibujar los cuadros y las flechas en Excalidraw."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "No probado"
+      "h": "44c23fb4e5a7",
+      "t": "No se pueden abrir archivos de tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "af3204b77718",
-      "t": "No hemos probado a mover un tablero de tldraw a AFFiNE."
-    },
-    "alt:tldraw:cred[0].text": {
-      "h": "98837f3b91e4",
-      "t": "Imagen del tablero de AFFiNE: El plan de lanzamiento es inventado."
-    },
-    "alt:tldraw:cred[1].text": {
-      "h": "2ecfa3637935",
-      "t": "Clip del plan de lanzamiento de Excalidraw: El plan de lanzamiento es inventado."
-    },
-    "orig:tldraw:plans": {
-      "h": "50dac0b4cb0e",
-      "t": "tldraw ofrece sus pizarras web y de escritorio como **gratuitas**. La cuenta gratuita añade comentarios y una lista de tableros guardados. Los desarrolladores que usan el kit en un producto en directo necesitan una licencia. Comprobado en diciembre de 2026."
-    },
-    "orig:tldraw:guideLink": {
-      "h": "c5fb3f25f142",
-      "t": "Compara alternativas a tldraw"
+      "h": "75d4ca238237",
+      "t": "La lista de importación de AFFiNE incluye Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx y Snapshot, pero no tldraw. Probamos a importar un archivo de tablero .tldr con la opción Markdown en un espacio de trabajo local y falló con “No file selected”, sin crear ningún documento nuevo."
     },
     "cmp:tldraw:takeaway": {
       "h": "121669e38407",
@@ -576,6 +544,98 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "cmp:tldraw:trial.scope": {
+      "h": "9f0bf58f3fda",
+      "t": "Mediana del total de ocho gráficos en tres rondas · 26 de diciembre de 2026"
+    },
+    "cmp:tldraw:trial.summary": {
+      "h": "0b3aeaaf4a32",
+      "t": "Excalidraw abrió nuestros grandes planos de asientos un poco más rápido. tldraw fue un poco más rápido al mover los 3,240 asientos y deshacer el movimiento. La mayor diferencia se dio al mover los asientos: unos 72 milisegundos por gráfico de media. Apenas se nota. Ambos obtuvieron la nota máxima (A), porque acordamos antes de las pruebas considerar equivalentes las acciones de hasta 100 milisegundos, es decir, 800 milisegundos para las ocho acciones de cada total."
+    },
+    "cmp:tldraw:trial.method": {
+      "h": "d1abbdefcfd3",
+      "t": "Creamos páginas de prueba locales independientes con tldraw 5.7.0 y Excalidraw 0.18.1. Ejecutamos ambos sin conexión en Chrome headless 159.0.8154.113, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada ronda incluía ocho planos de asientos distintos. Para cada tarea sumamos las ocho esperas y tomamos el total intermedio de tres rondas. Empezamos a medir al abrir el gráfico, empezar a arrastrar los asientos seleccionados o pulsar Deshacer. Paramos cuando todo el gráfico estaba en su sitio y la página volvía a responder. Incluimos cualquier bloqueo de más de un segundo que empezara durante los dos segundos siguientes. Una segunda IA revisó las 144 imágenes finales sin conocer los nombres de las aplicaciones ni los tiempos y no encontró errores. Estos resultados no indican cuánto tardan en cargar los sitios web ni cómo se siente dibujar a mano o trabajar en equipo."
+    },
+    "cmp:tldraw:trial.gn[tldraw]": {
+      "h": "0de84cabd37e",
+      "t": "Estas notas comparan solo los dos editores ejecutados en nuestras páginas de prueba. AFFiNE no formó parte de la prueba."
+    },
+    "cmp:tldraw:trial.gn[Excalidraw]": {
+      "h": "0de84cabd37e",
+      "t": "Estas notas comparan solo los dos editores ejecutados en nuestras páginas de prueba. AFFiNE no formó parte de la prueba."
+    },
+    "cmp:tldraw:qa[0][0]": {
+      "h": "50ba8c8cc116",
+      "t": "¿Es tldraw de código abierto?"
+    },
+    "cmp:tldraw:qa[0][1]": {
+      "h": "e93e45fe0fed",
+      "t": "**Puedes consultar el código de tldraw, pero la licencia tiene límites.** Para usarlo en un producto activo necesitas una licencia de prueba, comercial o para aficionados. La licencia MIT de Excalidraw no tiene esa condición. La mayor parte de AFFiNE, incluido el editor de pizarra, usa la licencia MIT, pero el código del servidor y parte del código nativo de escritorio usan la licencia propia de AFFiNE."
+    },
+    "cmp:tldraw:qa[0][2]": {
+      "h": "6b93c651a69c",
+      "t": "La licencia de tldraw"
+    },
+    "cmp:tldraw:qa[1][0]": {
+      "h": "75c216690f94",
+      "t": "¿Necesito una cuenta para usar tldraw?"
+    },
+    "cmp:tldraw:qa[1][1]": {
+      "h": "67219b81d50e",
+      "t": "**No para dibujar o guardar una imagen.** Necesitas una cuenta gratuita para compartir desde el sitio web de tldraw o tener tus tableros en una lista. Guarda como archivo el trabajo que hayas hecho sin iniciar sesión antes de crear la cuenta, porque los tableros guardados en el navegador pueden perderse durante el proceso."
+    },
+    "cmp:tldraw:qa[1][2]": {
+      "h": "24c136df5eac",
+      "t": "Qué añade una cuenta de tldraw"
+    },
+    "cmp:tldraw:qa[2][0]": {
+      "h": "54db775e68f0",
+      "t": "¿Excalidraw tiene páginas?"
+    },
+    "cmp:tldraw:qa[2][1]": {
+      "h": "6c024f8f124e",
+      "t": "**No.** Pon cada tema en su propio marco dentro de un lienzo grande. El mod Present frames te permite recorrerlos con las teclas de flecha. Plus te permite guardar dibujos separados en carpetas."
+    },
+    "cmp:tldraw:qa[2][2]": {
+      "h": "4f55d1f7d8a8",
+      "t": "Instala el mod Present frames"
+    },
+    "cmp:tldraw:qa[3][0]": {
+      "h": "8b46af7158ca",
+      "t": "¿Dónde se guardan mis dibujos de Excalidraw?"
+    },
+    "cmp:tldraw:qa[3][1]": {
+      "h": "84519a99cac7",
+      "t": "**En tu navegador, de uno en uno.** Si borras el navegador, puedes perderlos, así que guarda como archivo todo lo que te importe. Plus añade carpetas y almacenamiento en la nube por $7 al mes por persona, o $6 al mes con pago anual."
+    },
+    "cmp:tldraw:qa[3][2]": {
+      "h": "77bbd3450517",
+      "t": "Qué incluye Excalidraw Plus"
+    },
+    "cmp:tldraw:qa[4][0]": {
+      "h": "3bf3539ef26a",
+      "t": "¿Quién debería seguir usando tldraw?"
+    },
+    "cmp:tldraw:qa[4][1]": {
+      "h": "e7fd171772b0",
+      "t": "**Sigue usándolo si necesitas continuar editando tus tableros actuales, usar páginas separadas o enviar a menudo enlaces para que otras personas solo los vean.** tldraw es gratis, así que no hay ninguna factura de la que librarse. Cámbiate a Excalidraw si quieres dibujar con otras personas al momento y sin cuentas, necesitas usar cualquier color o vas a añadir una pizarra a tu propio producto. Elige AFFiNE si quieres tener los tableros junto a tus notas en un espacio de trabajo que puedas gestionar por tu cuenta, gratis para hasta diez personas en tu propio servidor."
+    },
+    "cmp:tldraw:qa[4][2]": {
+      "h": "bcd0c7cc2a19",
+      "t": "Abre Excalidraw"
+    },
+    "cmp:tldraw:qa[5][0]": {
+      "h": "6976940868c9",
+      "t": "¿AFFiNE requiere una cuenta?"
+    },
+    "cmp:tldraw:qa[5][1]": {
+      "h": "c70f78f2d233",
+      "t": "**No para dibujar en local.** La aplicación de escritorio de AFFiNE guarda un espacio de trabajo local en tu dispositivo. Para dibujar en equipo en un espacio de trabajo en la nube necesitas una cuenta gratuita y una invitación por correo electrónico."
+    },
+    "cmp:tldraw:qa[5][2]": {
+      "h": "2a68f7d87267",
+      "t": "Cómo funcionan los espacios de trabajo de AFFiNE"
+    },
     "gr:alternatives/tldraw:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",
       "t": "Las versiones con fecha que encontramos cubren la biblioteca de dibujo y el servicio de pago de Excalidraw, sin dejar ningún registro con fecha para la app web gratuita."
@@ -583,14 +643,6 @@
     "gr:alternatives/tldraw:Excalidraw:Development.st": {
       "h": "987258b91c64",
       "t": "Sin versiones con fecha"
-    },
-    "gr:alternatives/tldraw:Excalidraw:Performance.s": {
-      "h": "6d63002788d1",
-      "t": "No hemos puntuado Excalidraw y tldraw por velocidad. En una prueba con un tablero de 995 formas, ambas apps terminaron cada tarea en menos de medio segundo, demasiado rápido para una nota justa."
-    },
-    "gr:alternatives/tldraw:Excalidraw:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
     },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
@@ -608,25 +660,9 @@
       "h": "987258b91c64",
       "t": "Sin versiones con fecha"
     },
-    "gr:alternatives/tldraw:tldraw:Performance.s": {
-      "h": "6d63002788d1",
-      "t": "No hemos puntuado Excalidraw y tldraw por velocidad. En una prueba con un tablero de 995 formas, ambas apps terminaron cada tarea en menos de medio segundo, demasiado rápido para una nota justa."
-    },
-    "gr:alternatives/tldraw:tldraw:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
-    },
-    "gr:alternatives/tldraw:AFFiNE:Compatibility.s": {
-      "h": "b74b76c3f995",
-      "t": "Añadimos AFFiNE el 24 de diciembre de 2026 y no hemos probado cómo se transfieren sus tableros hacia y desde tldraw y Excalidraw."
-    },
-    "gr:alternatives/tldraw:AFFiNE:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "gr:alternatives/tldraw:AFFiNE:Performance.s": {
-      "h": "4c109e9b63e8",
-      "t": "No hemos cronometrado AFFiNE, porque su lista de importación no incluye tableros de tldraw."
+      "h": "e12a24e15c53",
+      "t": "Probamos dos editores de dibujo dentro de nuestras propias páginas web. No ejecutamos el espacio de trabajo de AFFiNE en esas páginas."
     },
     "gr:alternatives/tldraw:AFFiNE:Performance.st": {
       "h": "51e3a01219f2",

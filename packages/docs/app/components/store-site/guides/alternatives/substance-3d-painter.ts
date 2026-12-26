@@ -8,7 +8,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     "TextureCraft’s project format may change, so export the finished images too. ArmorPaint costs $19 for the ready-made app, while Material Maker suits artists who want to build their own materials.",
   original: {
     intro:
-      "Adobe’s app for painting materials onto 3D models, widely used for games and film.",
+      "Adobe’s app for **painting materials onto 3D models**, widely used for games and film.",
     good: "**Your layers stay editable, and so do the ones colleagues send you.** Materials made in Substance 3D Designer keep their sliders here.",
     bad: "**Buying it from Adobe means a bundle.** The Substance 3D Collection includes Painter and costs $59.99 a month. Steam is cheaper: $24.99 a month for the Indie plan, or $199.99 once for the 2026 version, with updates until March 2027. On Linux, buy it from Steam. Adobe lists Linux only for Steam and enterprise customers.",
     slides: [
@@ -23,7 +23,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "With Substance 3D Painter you turn your model around and paint straight onto it. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised. The one-time purchase on Steam covers Painter 2026.",
+        "With Substance 3D Painter you turn your model around and **paint straight onto it**. Drop a rusty metal on a robot, and the rust finds the edges by itself. You build up layers much as you would in Photoshop, except that each one can also be shiny, rough or raised. The one-time purchase on Steam covers Painter 2026.",
       good: [
         "**Reuse a finish across props.** A mask can follow the edges of each model so you don’t have to paint every scratch.",
         "**Adjust materials from Designer.** The sliders the author shares stay available in Painter.",
@@ -64,7 +64,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
   apps: {
     texturecraft: {
       intro:
-        "A free app for painting 3D models, with layers, masks and materials that wear at the edges.",
+        "A free app for painting 3D models, with **layers, masks and materials that wear at the edges**.",
       good: "**If you know Painter, the ideas carry over.** You work with layers and masks, and a generator can add wear along a model’s edges.",
       bad: "**It’s an early version.** Its makers call it an alpha and say the project format may change. Keep a separate copy of your finished textures.",
       slides: [
@@ -126,7 +126,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     },
     armorpaint: {
       intro:
-        "ArmorPaint lets you paint directly on a model for a one-time $19 purchase, or for free if you build it yourself.",
+        "ArmorPaint lets you **paint directly on a model for a one-time $19 purchase**, or for free if you build it yourself.",
       good: "**You pay once.** Its manual covers layers, masks, pen pressure and Blender files. It also describes baking the maps that drive wear and dirt, and exporting for Unreal and Unity.",
       bad: "**The free route is for people who can build software.** The code is open, but the ready-made app costs $19.",
       slides: [
@@ -187,7 +187,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
     },
     "material-maker": {
       intro:
-        "A free app for building materials from connected blocks, which can also paint them onto a model.",
+        "A free app for **building materials from connected blocks**, which can also paint them onto a model.",
       good: "**Design a material and paint with it in one app.** Its previews show the material flat and on a model. It lists exports for Unity, Unreal and Godot.",
       bad: "**Building materials comes first.** If all you want is a brush and some layers, there’s more to learn before you start.",
       slides: [

@@ -21,6 +21,7 @@ import {
   appIcon,
   brandIcon,
 } from "../app/components/store-site/store-even-icon";
+import { stripHighlights } from "../app/components/store-site/store-highlights";
 import { notPlainlyOpenSource } from "../app/components/store-site/store-license";
 import {
   listingCopy,
@@ -94,11 +95,13 @@ export interface SocialCard {
 
 function appSubtitle(id: string) {
   const product = listingCopy(id)?.alternative;
-  return product
-    ? (notPlainlyOpenSource.has(id) ? "" : "Open source ") +
-        product +
-        " alternative"
-    : listingText(id, en.store).summary;
+  return stripHighlights(
+    product
+      ? (notPlainlyOpenSource.has(id) ? "" : "Open source ") +
+          product +
+          " alternative"
+      : listingText(id, en.store).summary,
+  );
 }
 
 export const maxTextSubtitle = 60;

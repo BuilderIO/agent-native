@@ -6,12 +6,12 @@ export const photoshopAlternatives: AlternativesGuide = {
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
     "Get installs PhotoCraft’s web edition. Most examples below show what you can do in its Mac app.",
-  lead: "**Choose PhotoCraft for familiar layers and shortcuts, Compositor for quick Mac edits or GIMP for filters and scripting.** Keep Photoshop when a client needs every part of a PSD to stay editable.",
+  lead: "**Choose PhotoCraft for familiar layers and shortcuts**, Compositor for quick Mac edits or GIMP for filters and scripting. Keep Photoshop when a client needs every part of a PSD to stay editable.",
   overview:
     "Photoshop still has an edge for plug-ins, actions and fine hair selections. Before switching, try replacing a logo or editing a headline in a PSD you’ve sent back.",
   original: {
     intro:
-      "Photoshop is worth keeping if clients expect layered files back with Smart Objects they can still edit.",
+      "Photoshop is worth keeping if **clients expect layered files back with Smart Objects they can still edit**.",
     review: {
       intro:
         "If a client sends you a layered design and wants it back ready to edit, **Photoshop keeps the most options open**. The question is whether you use enough of them to keep paying each month.",
@@ -98,7 +98,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     photocraft: {
       keepsWindow: true,
       intro:
-        "PhotoCraft feels closest to Photoshop, but this early release doesn’t run Photoshop plug-ins. Developers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app.",
+        "**PhotoCraft feels closest to Photoshop**, but this early release doesn’t run Photoshop plug-ins. Developers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app.",
       review: {
         intro:
           "**Photoshop users will recognize the panels and shortcuts.** Get installs the web app, but we used the Mac app for poster text, brushes, cutouts and masks.",
@@ -209,7 +209,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     compositor: {
       keepsWindow: true,
       intro:
-        "Compositor leaves more room for the canvas on Apple silicon Macs running macOS 26 or later. Its optional MCP connection lets an AI assistant edit the open project.",
+        "**Compositor leaves more room for the canvas** on Apple silicon Macs running macOS 26 or later. Its optional MCP connection lets an AI assistant edit the open project.",
       review: {
         intro: "Compositor is free, and one person maintains it.",
         good: [
@@ -290,7 +290,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     },
     gimp: {
       intro:
-        "GIMP is a free photo editor for people who want to customize filters or automate a batch of pictures. We tried it on Linux.",
+        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**. We tried it on Linux.",
       review: {
         intro:
           "**Choose GIMP if you can learn a different set of tools.** We checked version 3.2.2 on Linux only.",

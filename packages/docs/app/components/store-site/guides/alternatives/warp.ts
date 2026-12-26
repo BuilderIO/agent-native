@@ -27,7 +27,7 @@ export const warpAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Warp does the most of the three for editing long commands and sharing results, but it’s turning into an AI workspace as much as a terminal.**",
+        "**Warp does the most of the three for editing long commands and sharing results**, but it’s turning into an AI workspace as much as a terminal.",
       good: [
         "**You can fix a typo with the mouse.** Warp’s guide says you can click into the middle of a long command and edit it like a sentence, even over SSH.",
         "**Results stay with the command that made them.** Copy or search one command’s output without selecting it from a wall of text.",
@@ -127,7 +127,7 @@ export const warpAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Ghostty is the best fit if you want your terminal to stay out of the way, as long as you’re happy editing a text file for settings.**",
+          "**Ghostty is the best fit if you want your terminal to stay out of the way**, as long as you’re happy editing a text file for settings.",
         good: [
           "**It’s ready before you’ve set anything up.** The font, colors and special symbols are already sensible. One daily user’s whole settings file is three lines long.",
           "**Your own prompt comes back.** Ghostty doesn’t replace your prompt, so it looks the way you set it up, and your shell’s aliases work as before.",
@@ -206,7 +206,7 @@ export const warpAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**On paper, iTerm2 comes closest to Warp’s blocks, but only on a Mac and only after you install its shell integration.**",
+          "**On paper, iTerm2 comes closest to Warp’s blocks**, but only on a Mac and only after you install its shell integration.",
         good: [
           "**Settings you can click through.** Profiles, keys, colors and alerts sit in Settings windows you open with the mouse, unlike Ghostty, where a change means editing a text file.",
           "**History that suggests, and one command selected on its own.** With shell integration, iTerm2 records your command history and can show suggestions as you type. Click a command and it draws a line around the command and its output, then restricts Find, Filter and Select All to that region. Ghostty can select one command’s output, but it has no such click-to-restrict region.",

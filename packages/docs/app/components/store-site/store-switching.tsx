@@ -48,13 +48,13 @@ export function SwitchingAnswer({
       </GradedHeading>
       <BesideTable
         lead={
-          <p className="m-0 max-w-[72ch] text-base leading-relaxed">
+          <p className="m-0 max-w-[68ch] text-base leading-relaxed">
             <Highlights text={table.takeaway} />
           </p>
         }
         rest={
           (method || notes.length > 0) && (
-            <details className="max-w-[80ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
+            <details className="max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
               <summary className="w-fit cursor-pointer">{details}</summary>
               {method && <Note parts={[method]} />}
               {notes.map((parts, i) => (

@@ -71,46 +71,52 @@ export function EditorPerformance({
   };
   const gradedExtras = separateTestExtras(trial, extras);
   const hasGradedExtras = gradedExtras.length > 0;
+  const methodLinks = new Map<string, Set<string>>();
+  for (const extra of extras) {
+    if (extra.source.split("#")[0] === trial.source) continue;
+    const apps = methodLinks.get(extra.source) ?? new Set<string>();
+    for (const run of extra.runs) apps.add(run.app);
+    methodLinks.set(extra.source, apps);
+  }
+  const nameLinks = hasGradedExtras || methodLinks.size > 0;
+  const linkText = (apps: Iterable<string>) =>
+    nameLinks ? listed.format(apps) + " " + text.evidence : text.evidence;
   const roundsOf = (t: Trial) => t.runs[0]?.tasks[0]?.ms.length ?? 0;
   return (
     <section
       id="performance"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
       <GradedHeading value={score}>{copy.title}</GradedHeading>
-      {summary.split("\n\n").map((paragraph, index) => (
-        <p
-          key={index}
-          className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]"
-        >
-          <Highlights text={paragraph} />
-        </p>
-      ))}
-      {trial.apart && <ApartGrades trial={trial} />}
-      {gradedExtras.map((extra) => (
-        <div
-          key={extra.source}
-          className="mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]"
-        >
-          {extra.summary.split("\n\n").map((paragraph, index) => (
-            <p key={index} className="mt-0 mb-2">
-              <Highlights text={paragraph} />
-            </p>
-          ))}
-          {extra.apart && (
-            <>
-              <ApartGrades trial={extra} />
-              {[...new Set(Object.values(extra.gradeNotes ?? {}))].map(
-                (note) => (
-                  <p key={note} className="m-0 text-sm">
-                    {note}
-                  </p>
-                ),
-              )}
-            </>
-          )}
-        </div>
-      ))}
+      <div className="mt-4 mb-6 grid max-w-[68ch] gap-3 leading-relaxed text-[var(--b-text-secondary)]">
+        {summary.split("\n\n").map((paragraph, index) => (
+          <p key={index} className="m-0">
+            <Highlights text={paragraph} />
+          </p>
+        ))}
+        {trial.apart && <ApartGrades trial={trial} />}
+        {gradedExtras.map((extra) => (
+          <div key={extra.source} className="grid gap-3">
+            {extra.summary.split("\n\n").map((paragraph, index) => (
+              <p key={index} className="m-0">
+                <Highlights text={paragraph} />
+              </p>
+            ))}
+            {extra.apart && (
+              <>
+                <ApartGrades trial={extra} />
+                {[...new Set(Object.values(extra.gradeNotes ?? {}))].map(
+                  (note) => (
+                    <p key={note} className="m-0 text-sm">
+                      {note}
+                    </p>
+                  ),
+                )}
+              </>
+            )}
+          </div>
+        ))}
+      </div>
       <ul className="m-0 mb-5 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
         {names.map((name) => (
           <li key={name} className="flex items-center gap-2">
@@ -126,7 +132,7 @@ export function EditorPerformance({
       {notes.map((note) => (
         <p
           key={note}
-          className="mt-0 mb-5 max-w-[74ch] text-sm text-[var(--b-text-secondary)]"
+          className="mt-0 mb-5 max-w-[68ch] text-sm text-[var(--b-text-secondary)]"
         >
           {note}
         </p>
@@ -198,7 +204,7 @@ export function EditorPerformance({
           ].flatMap(rowsFor)}
           showAll
         />
-        <div className="mt-5 max-w-[78ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+        <div className="mt-5 max-w-[68ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p>{text.scope}</p>
           <p>{text.method}</p>
           <p>{text.limits}</p>
@@ -217,22 +223,12 @@ export function EditorPerformance({
           })}
 
           <div className="flex flex-wrap gap-x-5 gap-y-2 underline underline-offset-4">
-            <a href={trial.source}>
-              {hasGradedExtras
-                ? listed.format(names) + " " + text.evidence
-                : text.evidence}
-            </a>
-            {extras
-              .filter((t) => t.source.split("#")[0] !== trial.source)
-              .map((extra) => (
-                <a key={extra.source} href={extra.source}>
-                  {gradedExtras.includes(extra)
-                    ? listed.format(extra.runs.map((r) => r.app)) +
-                      " " +
-                      text.evidence
-                    : text.evidence}
-                </a>
-              ))}
+            <a href={trial.source}>{linkText(names)}</a>
+            {[...methodLinks].map(([source, apps]) => (
+              <a key={source} href={source}>
+                {linkText(apps)}
+              </a>
+            ))}
             <MeasurementsDownload
               fieldwork={{ trial, additionalTrials: extras }}
               slug={slug}
@@ -242,7 +238,7 @@ export function EditorPerformance({
         </div>
       </details>
       {text.note && (
-        <p className="mt-3 mb-0 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
+        <p className="mt-3 mb-0 max-w-[68ch] text-sm text-[var(--b-text-secondary)]">
           {text.note}
         </p>
       )}

@@ -66,7 +66,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   immich: {
     alternative: "Google Photos",
     overview:
-      "Browse a private library of photos and videos on Linux x64. Immich keeps the library on this computer.",
+      "Organize photos and videos on one Linux computer with Docker and a 64-bit Intel or AMD processor. Choose the full server version for phone backups.",
     features: [
       "Browse photos on a timeline",
       "Group photos into albums",
@@ -232,9 +232,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   openslide: {
     alternative: "Pitch",
     overview:
-      "Open Slide is a free, open-source alternative to Pitch for building presentations as code. Write a slide as a React component or edit it on the canvas, then step through your deck in presentation mode.",
+      "Open Slide is a free, open-source presentation editor for new talks. Edit on the canvas here, or use the terminal edition to draft slides with a coding agent.",
     features: [
-      "Write a slide as a React component",
+      "Arrange text and shapes on a slide",
       "Edit slides directly on the canvas",
       "Rearrange the story of your deck",
       "Add speaker notes to any slide",
@@ -305,7 +305,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Mark up a draft with comments",
       "Collect feedback beside the relevant passages",
       "Combine several documents into one packet",
-      "Install free mods or ask your agent for changes",
+      "Rotate sideways pages and delete blanks",
     ],
   },
   notecraft: {
@@ -345,12 +345,12 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   univer: {
     alternative: "Google Sheets",
     overview:
-      "Univer Sheets is a free, open-source spreadsheet with formulas, formatting, filters, sorting and comments, while charts, pivot tables, printing and live collaboration are paid add-ons. Each finished edit is saved on your Mac, though Excel file import and export are not included.",
+      "Univer Sheets is a free, open-source spreadsheet for lists and calculations you keep on one Mac. Formulas and filters are included, but Excel files and charts require paid tools.",
     features: [
       "Calculate with formulas",
       "Format cells to organize your data",
       "Filter and sort rows",
-      "Ask @Claude or @ChatGPT about a cell in a comment",
+      "Compare amounts with color bars",
       "Save each finished edit on your Mac",
     ],
   },
@@ -636,7 +636,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   comfyui: {
     alternative: "Midjourney",
     overview:
-      "ComfyUI is an open-source alternative to Midjourney for building image workflows by joining nodes on a canvas. You choose the model files and can see the result on your Mac.",
+      "ComfyUI is an open-source tool for generating images and repeating edits across a series. Connect the steps on a canvas and supply your own models to work locally.",
     features: [
       "Build image workflows by joining nodes on a canvas",
       "Press Run on the starter workflow that needs no model",
@@ -648,7 +648,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   squoosh: {
     alternative: "TinyPNG",
     overview:
-      "Squoosh is a free, open-source alternative to TinyPNG for making image files smaller while you control how they look. Compare the original with the compressed result in one view, which helps when file size affects how fast a website loads.",
+      "Squoosh is a free, open-source browser tool for people who want smaller images without losing fine detail. Compare both copies before saving, one picture at a time.",
     features: [
       "Compress images while keeping control of quality",
       "Compare the original and compressed result side by side",
@@ -672,7 +672,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   svgedit: {
     alternative: "Adobe Illustrator",
     overview:
-      "SVG-Edit is a free, open-source alternative to Adobe Illustrator for drawing icons, diagrams and illustrations in your browser. It works directly with SVG, so your artwork stays sharp from a small toolbar icon to a large display.",
+      "SVG-Edit is a free, open-source browser editor for quick changes to SVG icons and diagrams. You can edit individual shapes or the code behind them and keep edges sharp at any size.",
     features: [
       "Draw icons, diagrams and illustrations in the browser",
       "Open an existing SVG graphic and keep editing",

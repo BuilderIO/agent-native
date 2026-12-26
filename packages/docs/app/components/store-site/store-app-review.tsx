@@ -81,7 +81,7 @@ function Points({
 }) {
   if (!points.length) return null;
   return (
-    <div className={"mt-5 pt-4 " + rule}>
+    <div className={Heading === "h2" ? "min-w-0" : "mt-5 pt-4 " + rule}>
       <Heading
         className={
           Heading === "h2" ? "m-0 text-xl font-medium tracking-tight" : heading
@@ -89,7 +89,7 @@ function Points({
       >
         {label}
       </Heading>
-      <ul className="m-0 mt-2 grid list-none gap-2.5 p-0">
+      <ul className="m-0 mt-3 grid list-none gap-2.5 p-0">
         {points.map((point) => (
           <li key={point} className={body}>
             <Highlights text={point} />

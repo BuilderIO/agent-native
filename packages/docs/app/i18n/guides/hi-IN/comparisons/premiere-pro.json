@@ -1,0 +1,852 @@
+{
+  "units": {
+    "alt:premiere-pro:lead": {
+      "h": "3e3226a6e695",
+      "t": "**Premiere Pro छोड़ना दो प्रोजेक्ट के बीच में सबसे आसान होता है, क्लाइंट के बदलावों के बीच में नहीं।** यहाँ दिए गए तीनों मुफ़्त एडिटर में से कोई भी हमारे Premiere प्रोजेक्ट नहीं खोल पाया, इसलिए असली सवाल यह है कि आप कितना एडिट दोबारा बनाने को तैयार हैं।"
+    },
+    "alt:premiere-pro:overview": {
+      "h": "619baea61f35",
+      "t": "**अगर आप नया इंटरव्यू या डॉक्यूमेंट्री खुद पूरा करेंगे, तो Kdenlive अच्छा रहेगा।** छोटे वीडियो बनाने के लिए FilmCraft, Premiere के सबसे करीब लगता है, और अलग-अलग फुटेज से सीधा-सादा कट बनाने के लिए Shotcut ठीक है।"
+    },
+    "alt:premiere-pro:orig.intro": {
+      "h": "660dfae219b4",
+      "t": "Premiere Pro Adobe का सब्सक्रिप्शन वाला वीडियो एडिटर है, जो Mac और Windows के लिए उपलब्ध है।"
+    },
+    "alt:premiere-pro:orig.slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "आर्कटिक नॉर्वे की ट्रैवल फ़िल्म के साथ खुला Premiere Pro"
+    },
+    "alt:premiere-pro:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "जमे हुए झरने के पास रंग सुधार के टूल्स के साथ Premiere Pro"
+    },
+    "alt:premiere-pro:orig.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Tears of Steel के एक दृश्य पर कैप्शन के साथ Premiere Pro"
+    },
+    "alt:premiere-pro:orig.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:orig.slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "ऑडियो मिक्सर खुला हुआ Premiere Pro"
+    },
+    "alt:premiere-pro:orig.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:orig.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:orig.rev.intro": {
+      "h": "7bee5202f8a0",
+      "t": "जब भी कोई आपसे Premiere प्रोजेक्ट वापस देने की उम्मीद करे, Premiere **सबसे भरोसेमंद विकल्प है।** फुटेज से भरे कामों में इसकी खोज और ट्रांसक्रिप्शन से समय बचता है।"
+    },
+    "alt:premiere-pro:orig.rev.good[0]": {
+      "h": "76f3abd8f813",
+      "t": "**बदलाव करना आसान रहता है।** Premiere में क्लाइंट का बदलाव जल्दी हो जाता है। टाइमलाइन बदलने के बाद उसे ठीक करने की ज़रूरत नहीं पड़ती।"
+    },
+    "alt:premiere-pro:orig.rev.good[1]": {
+      "h": "3233193cf903",
+      "t": "**खोज से शॉट का विवरण देकर उसे ढूँढ़ सकते हैं।** “पुल पर दो लोग” खोजने पर सही क्लिप मिली। बड़े प्रोजेक्ट में फ़ाइलों के नामों को देखते हुए ढूँढ़ने से यह बेहतर है।"
+    },
+    "alt:premiere-pro:orig.rev.good[2]": {
+      "h": "326cb602df21",
+      "t": "**ट्रांसक्रिप्ट से कैप्शन शुरू होते हैं।** Premiere ने बोली गई बातों को कैप्शन में बदला, जिन्हें हम सुधार सके। हालाँकि, कुछ शब्दों को दोबारा जाँचना पड़ा।"
+    },
+    "alt:premiere-pro:orig.rev.bad[0]": {
+      "h": "50d4b2e8d6a5",
+      "t": "**काम के बीच भी आपको पैसे देने पड़ते हैं।** Adobe के US व्यक्तिगत प्लान की कीमत $22.99 प्रति माह है। इसके लिए सालाना सदस्यता लेनी होती है और बिल हर महीने आता है।"
+    },
+    "alt:premiere-pro:orig.rev.bad[1]": {
+      "h": "f6e8afa24892",
+      "t": "**Premiere के अपने एक्सपोर्ट में भी काम खो सकता है।** OpenTimelineIO और AAF एक्सपोर्ट को दोबारा खोलने पर रंग के बदलाव गायब हो गए, इसलिए मूल प्रोजेक्ट अपने पास रखें।"
+    },
+    "alt:premiere-pro:orig.rev.q[0].text": {
+      "h": "7e895d32b4ab",
+      "t": "अलग-अलग प्रोग्राम के बीच संगत प्रोजेक्ट चाहिए तो इसका कोई मुकाबला नहीं"
+    },
+    "alt:premiere-pro:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:premiere-pro:orig.rev.q[1].text": {
+      "h": "2cf0246ffe8e",
+      "t": "Premiere Pro के मुकाबले kdenlive में मेरा काम खोने की घटनाएँ काफ़ी कम हुई हैं"
+    },
+    "alt:premiere-pro:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:orig.rev.q[2].text": {
+      "h": "4b1be11a0c64",
+      "t": "Premiere के proxy फ़ीचर के बिना मैं काम नहीं कर सकता।"
+    },
+    "alt:premiere-pro:orig.rev.q[2].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "alt:premiere-pro:orig.rev.q[3].text": {
+      "h": "36e145ddba2e",
+      "t": "Premiere Pro बार-बार क्रैश होता रहा और छोटे-मोटे कामों के लिए इस्तेमाल करना थोड़ा झंझट भरा था।"
+    },
+    "alt:premiere-pro:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:orig.rev.link": {
+      "h": "674c931dc9f6",
+      "t": "Premiere Pro पर जाएँ"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].q": {
+      "h": "5b428d09d7ff",
+      "t": "क्या मैं Premiere के बिना किसी को अपना एडिट भेज सकता हूँ?"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].a": {
+      "h": "92ce1e12d98a",
+      "t": "Adobe में Final Cut Pro XML, AAF और OpenTimelineIO एक्सपोर्ट उपलब्ध हैं। दूसरे एडिटर से पूछें कि वह कौन-सा फ़ॉर्मैट खोल सकता है। मीडिया फ़ाइलें और एक रेफ़रेंस मूवी भी भेजें।"
+    },
+    "alt:premiere-pro:orig.rev.qa[0].sources[0]": {
+      "h": "b141594ec515",
+      "t": "Adobe के एक्सपोर्ट फ़ॉर्मैट"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].q": {
+      "h": "c67c672f78dd",
+      "t": "क्या $22.99 में Premiere का सिर्फ़ एक महीना मिलता है?"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].a": {
+      "h": "429376aeb678",
+      "t": "नहीं। यह कीमत सालाना प्लान की है, जिसका बिल हर महीने आता है।"
+    },
+    "alt:premiere-pro:orig.rev.qa[1].sources[0]": {
+      "h": "73d3dddc1a7e",
+      "t": "Adobe के प्लान"
+    },
+    "alt:premiere-pro:app:kdenlive.intro": {
+      "h": "a48f29c69a5c",
+      "t": "Kdenlive **बड़े नए प्रोजेक्ट शुरू करने के लिए मुफ़्त एडिटर है**, जैसे इंटरव्यू या डॉक्यूमेंट्री। इसके मैनुअल में मल्टी-कैमरा एडिटिंग और बड़ी क्लिप की हल्की कॉपी इस्तेमाल करने का तरीका दिया है, लेकिन यह हमारे Premiere प्रोजेक्ट नहीं खोल पाया।"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[0].alt": {
+      "h": "c66df5e9f252",
+      "t": "आर्कटिक नॉर्वे की ट्रैवल फ़िल्म के साथ खुला Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[1].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "जमे हुए झरने के पास रंग सुधार के टूल्स के साथ Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[2].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Tears of Steel के एक दृश्य पर कैप्शन के साथ Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "ऑडियो मिक्सर खुला हुआ Kdenlive"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.intro": {
+      "h": "4e608ab3c265",
+      "t": "Kdenlive उन लंबे प्रोजेक्ट्स के लिए बना है जिन्हें आप खुद पूरा करेंगे। इसमें नेस्टेड सीक्वेंस और स्कोप्स हैं, जो Premiere इस्तेमाल करने वालों को जाने-पहचाने लगेंगे।"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[0]": {
+      "h": "ca0ac37b9476",
+      "t": "**इसके मैनुअल में मल्टी-कैमरा एडिटिंग और proxy के बारे में बताया गया है।** इसमें प्लेबैक के दौरान कैमरे बदलने और बड़ी क्लिप की हल्की कॉपियों के साथ एडिट करने का तरीका दिया है। हमने इनमें से किसी को आज़माया नहीं है।"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[1]": {
+      "h": "7afd95d3d1e9",
+      "t": "**बार-बार इस्तेमाल होने वाले हिस्से एक ही जगह रखे जा सकते हैं।** मैनुअल में एक सीक्वेंस को दूसरे के अंदर रखने का तरीका बताया गया है, ताकि बार-बार इस्तेमाल होने वाले इंट्रो को एक बार ही एडिट करना पड़े।"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.good[2]": {
+      "h": "d39270e85c35",
+      "t": "**कलर ग्रेडिंग के लिए अच्छे टूल्स हैं।** कलर व्हील्स स्कोप्स के पास हैं, इसलिए आप देख सकते हैं कि चमकीले हिस्सों में डिटेल खोने का जोखिम कहाँ है।"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.bad[0]": {
+      "h": "539b19c2e787",
+      "t": "**Premiere एडिट ले जाने के लिए उसे ठीक करना पड़ता है।** Kdenlive हमारे Premiere प्रोजेक्ट नहीं खोल पाया, और एक्सपोर्ट की गई टाइमलाइन में टाइटल गायब थे या तस्वीरों का आकार बदल गया था। इसलिए यह नए काम के लिए बेहतर है।"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
+      "h": "e56b5aa61b5a",
+      "t": "**बोली को टेक्स्ट में बदलने के लिए सेटअप करना पड़ता है, खासकर Mac पर।** Kdenlive के मैनुअल में Python और एक स्पीच मॉडल की ज़रूरत बताई गई है। Python के निर्देश Windows और Linux के लिए हैं, Mac के लिए नहीं।"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
+      "h": "6eca5aee47c4",
+      "t": "मैं Kdenlive इस्तेमाल करना चाहता हूँ, लेकिन Shotcut से आने के बाद इसका UI इस्तेमाल करना आसान नहीं लगा। टाइमलाइन संभालने में खास तौर पर दिक्कत हुई..."
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[1].text": {
+      "h": "4e49b9941177",
+      "t": "अब Kdenlive को 7 साल से इस्तेमाल कर रहा हूँ और इससे बहुत खुश हूँ। हर साल इससे कई डॉक्यूमेंट्री पर काम किया है, और यह लगातार बेहतर हो रहा है।"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux ऐप स्टोर, जनवरी 2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[2].text": {
+      "h": "3743298fb2d2",
+      "t": "यह iMovie जैसे बेसिक एडिटर्स से कहीं ज़्यादा काम कर सकता है, लेकिन इसे सीखने में बहुत ज़्यादा मुश्किल नहीं होती"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].q": {
+      "h": "356cf6930b7d",
+      "t": "अगर मैं Kdenlive का एडिट FilmCraft को भेजूँ, तो क्या मेरे टाइटल बने रहेंगे?"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].a": {
+      "h": "778547134320",
+      "t": "उन्हें दोबारा बनाने की योजना रखें। FilmCraft ने Kdenlive के OpenTimelineIO एक्सपोर्ट से कट और संगीत तो रखे, लेकिन टाइटल गायब थे।"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "81deb1a70197",
+      "t": "Kdenlive का OpenTimelineIO एक्सपोर्ट"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[0].sources[1]": {
+      "h": "761ef273b8bf",
+      "t": "FilmCraft के फ़ॉर्मैट"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].q": {
+      "h": "f463ee4c0218",
+      "t": "क्या मैं Kdenlive में किसी व्यक्ति को बाकी दृश्य से अलग कर सकता हूँ?"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].a": {
+      "h": "404651ed9732",
+      "t": "Kdenlive के मैनुअल में Object Mask से किसी विषय को चुनने का तरीका बताया गया है। इसके लिए Python और एक अलग डाउनलोड की ज़रूरत होती है।\n\nहमने इसे आज़माया नहीं है।"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "6b02179939c2",
+      "t": "Object Mask"
+    },
+    "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "3c3f1d020ad1",
+      "t": "Python सेटअप"
+    },
+    "alt:premiere-pro:app:filmcraft.intro": {
+      "h": "27a51b5d94a9",
+      "t": "FilmCraft एक मुफ़्त एडिटर है, जिसमें Premiere जैसी टाइमलाइन और मिक्सर है। **छोटे वीडियो खुद पूरा करने के लिए यह सबसे अच्छा है।** यह Premiere प्रोजेक्ट नहीं खोल सकता।"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[0].alt": {
+      "h": "338b69e00516",
+      "t": "Mac के लिए FilmCraft 0.21.1, इसके बिल्ट-इन Demo Project के साथ। प्लेहेड खींचने पर प्रीव्यू समुद्र के ऊपर सूर्यास्त से ऑरोरा पर जाता है, फिर वापस सूर्यास्त पर आ जाता है।"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
+      "h": "338b69e00516",
+      "t": "Mac के लिए FilmCraft 0.21.1, इसके बिल्ट-इन Demo Project के साथ। प्लेहेड खींचने पर प्रीव्यू समुद्र के ऊपर सूर्यास्त से ऑरोरा पर जाता है, फिर वापस सूर्यास्त पर आ जाता है।"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "जमे हुए झरने के पास FilmCraft के कलर टूल"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "Tears of Steel के एक दृश्य पर कैप्शन के साथ FilmCraft"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].alt": {
+      "h": "876f51a69c01",
+      "t": "ऑडियो मिक्सर खुला हुआ FilmCraft"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:filmcraft.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.intro": {
+      "h": "c2dc0baa6c92",
+      "t": "इन तीनों में FilmCraft सबसे ज़्यादा Premiere जैसा लगता है, हालाँकि इसके निर्माता अब भी इसे अल्फ़ा कहते हैं।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[0]": {
+      "h": "8402afe8dfe3",
+      "t": "**कीबोर्ड से ट्रिम करें।** FilmCraft के मैनुअल में रिपल ट्रिम के लिए Q और W का ज़िक्र है। इसमें ऐसा मॉनिटर भी है जो कट के दोनों ओर का हिस्सा दिखाता है।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[1]": {
+      "h": "706dce7a2b80",
+      "t": "**आवाज़ के नीचे संगीत चल सकता है।** निर्माता ऐसे मिक्सर का ज़िक्र करते हैं जो प्लेबैक के दौरान फ़ेडर की चाल रिकॉर्ड करता है, ताकि आप उन्हें बाद में एडजस्ट कर सकें।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[2]": {
+      "h": "9dbd6af5f5aa",
+      "t": "**आप कैप्शन को तस्वीर में स्थायी रूप से जोड़ सकते हैं।** FilmCraft के MP4 और MOV एक्सपोर्ट में टेक्स्ट और आवाज़ दोनों बने रहे।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
+      "h": "78d9cedcc34b",
+      "t": "**किसी एडिट को अपने हाथ में लेने से पहले क्लिप जाँच लें।** FilmCraft ने Premiere से एक्सपोर्ट की गई टाइमलाइन खोलीं, लेकिन उनमें से किसी की भी फुटेज नहीं ढूँढ पाया।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[1]": {
+      "h": "e35f19a6f322",
+      "t": "**अभी ऑटोमैटिक कैप्शन नहीं हैं।** FilmCraft आवाज़ को टेक्स्ट में नहीं बदल सकता। इसके निर्माता बाद के टेस्ट बिल्ड में ऑटोमैटिक ट्रांसक्रिप्शन का ज़िक्र करते हैं।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[2]": {
+      "h": "c1acd808e0a5",
+      "t": "**प्लग-इन पर निर्भर इफेक्ट साथ नहीं आएँगे।** निर्माताओं के अनुसार, यह VST3, Audio Units या OpenFX प्लग-इन लोड नहीं कर सकता। इसलिए ऐसे किसी इफेक्ट वाले शॉट की पूरी की हुई कॉपी अपने पास रखें।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "मैं वीडियो एडिटिंग के लिए FilmCraft इस्तेमाल कर रहा हूँ और मुझे कोई दिक्कत नहीं हुई।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "मैंने पूरी कोशिश की, लेकिन बहुत जाना-पहचाना दिखने वाला Relink डायलॉग बॉक्स होने के बावजूद FilmCraft से मीडिया दोबारा लिंक नहीं कर पाया।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.q[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].q": {
+      "h": "a864b261f016",
+      "t": "क्या FilmCraft में Premiere प्रोजेक्ट का सिर्फ़ कुछ हिस्सा इंपोर्ट किया जा सकता है?"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].a": {
+      "h": "06ab291013d1",
+      "t": "**अभी नहीं।** निर्माता बाद के टेस्ट बिल्ड में आंशिक इम्पोर्ट का ज़िक्र करते हैं, जिसमें कैप्शन और कुछ इफेक्ट शामिल नहीं होंगे।\n\nहमने इसे आज़माया नहीं है।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "4b2f302570f7",
+      "t": "FilmCraft 0.21.1"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[0].sources[1]": {
+      "h": "a4e611ef17d5",
+      "t": "बाद का टेस्ट बिल्ड"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].q": {
+      "h": "543aa9ec07c7",
+      "t": "FilmCraft ने मेरे कैप्शन के बिना वीडियो एक्सपोर्ट क्यों किया?"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].a": {
+      "h": "2a8871762782",
+      "t": "फ़ॉर्मैट बदलने पर Captions, None पर रीसेट हो सकता है, भले ही प्रीव्यू में टेक्स्ट दिख रहा हो। फ़ॉर्मैट चुनने के बाद Burn Captions Into Video या Create Sidecar File चुनें।"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "81b4002b292b",
+      "t": "Mac पर एक्सपोर्ट के नतीजे"
+    },
+    "alt:premiere-pro:app:shotcut.intro": {
+      "h": "3ac599e4b64b",
+      "t": "Shotcut एक मुफ़्त डेस्कटॉप एडिटर है, जो **अलग-अलग फुटेज से सीधे-सादे कट बनाने** के लिए है। इसमें स्पीच-टू-टेक्स्ट की सुविधा भी है।"
+    },
+    "alt:premiere-pro:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "Arctic Norway यात्रा फ़िल्म के साथ खुला Shotcut"
+    },
+    "alt:premiere-pro:app:shotcut.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "जमे हुए झरने के पास Shotcut के कलर टूल"
+    },
+    "alt:premiere-pro:app:shotcut.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Tears of Steel के एक दृश्य पर कैप्शन के साथ Shotcut"
+    },
+    "alt:premiere-pro:app:shotcut.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].alt": {
+      "h": "9f6597e076d9",
+      "t": "ऑडियो लेआउट खुला हुआ Shotcut"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:shotcut.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:premiere-pro:app:shotcut.rev.intro": {
+      "h": "3c00c4cb140f",
+      "t": "Shotcut पुराने प्रोजेक्ट के बजाय नए प्रोजेक्ट के लिए है, क्योंकि यह हमारे Premiere प्रोजेक्ट या एडिट की जा सकने वाली टाइमलाइन नहीं ला पाया।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.good[0]": {
+      "h": "92fa83feb999",
+      "t": "**अलग से इंपोर्ट किए बिना अलग-अलग फुटेज इस्तेमाल करें।** Shotcut के निर्माता कहते हैं कि यह कई तरह के ऑडियो और वीडियो फ़ॉर्मैट सपोर्ट करता है और एक ही टाइमलाइन पर अलग-अलग आकार और फ़्रेम रेट मिलाए जा सकते हैं।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.good[1]": {
+      "h": "8e2218cefdc9",
+      "t": "**कैप्शन के लिए अतिरिक्त सॉफ़्टवेयर की ज़रूरत नहीं।** Shotcut के दस्तावेज़ों में ऐप के अंदर डाउनलोड किए जाने वाले स्पीच मॉडल का ज़िक्र है। यह Kdenlive के Python सेटअप से आसान है।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[0]": {
+      "h": "7b66cd93d23b",
+      "t": "**छोटे कामों के लिए भी थोड़ा सीखना पड़ता है।** टेक्स्ट, आकार और जगह, सभी फ़िल्टर हैं। एक समीक्षक कहते हैं कि फ़िल्टर इस्तेमाल करना सीखना पड़ता है। चेहरा धुंधला करने जैसे कामों के लिए वे YouTube पर जल्दी से खोजने का सुझाव देते हैं।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[1]": {
+      "h": "b550da8d040c",
+      "t": "**इसकी एडिट लिस्ट आगे काम सौंपने के लिए अधूरी है।** Shotcut की गाइड के मुताबिक, इसकी edit decision list (EDL) में एक ही वीडियो ट्रैक होता है और आम तौर पर शीर्षक, इफ़ेक्ट और कलर एडजस्टमेंट शामिल नहीं होते।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "यह न सिर्फ़ पूरी तरह स्थिर था, बल्कि 1080p60fps पर एडिटिंग का अनुभव भी शानदार था।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux ऐप स्टोर, अप्रैल 2026"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[1].text": {
+      "h": "8141cd6a6215",
+      "t": "टेक्स्ट या इफ़ेक्ट वाली क्लिप चलाने पर तस्वीर धुंधली हो जाती है, आवाज़ बिगड़ जाती है और प्लेबैक अटकता है, जिससे क्लिप देखना मुश्किल हो जाता है।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux ऐप स्टोर, अप्रैल 2026"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut मेरे 2014 Macbook Pro पर अच्छी तरह चला।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "बार-बार फ़्रीज़ और क्रैश होता है!"
+    },
+    "alt:premiere-pro:app:shotcut.rev.q[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux ऐप स्टोर, मई 2026"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].q": {
+      "h": "3fd7babb5ff2",
+      "t": "क्या मैं अपनी Premiere सीक्वेंस Shotcut में ला सकता हूँ?"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].a": {
+      "h": "b3e2d20ef8e3",
+      "t": "नहीं। Shotcut में Premiere प्रोजेक्ट इम्पोर्ट करने की सुविधा नहीं है, और हमने जिन प्रोजेक्ट को आज़माया, वे नहीं खुले।\n\nआप एक्सपोर्ट की गई फ़िल्म को ट्रिम कर सकते हैं, लेकिन उसमें अलग-अलग ट्रैक नहीं होंगे।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "277a9a0369ec",
+      "t": "Shotcut के सपोर्टेड फ़ॉर्मैट"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[0].sources[1]": {
+      "h": "4c5aaa3915f7",
+      "t": "वे फ़ाइल प्रकार जिन्हें Shotcut का वीडियो इंजन पहचानता है"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].q": {
+      "h": "227629addfa3",
+      "t": "Shotcut में डायलॉग के नीचे संगीत की आवाज़ कैसे कम करूँ?"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].a": {
+      "h": "1ea84f0671c3",
+      "t": "Shotcut की गाइड के मुताबिक, आवाज़ वाले ट्रैक को संगीत वाले ट्रैक के ऊपर रखें, फिर संगीत ट्रैक की Properties में Automatic Audio Ducking चालू करें। आप एक-एक बिंदु पर भी वॉल्यूम बदल सकते हैं।"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "d7315cfa746a",
+      "t": "ऑटोमैटिक डकिंग के लिए Shotcut की गाइड"
+    },
+    "alt:premiere-pro:app:shotcut.rev.qa[1].sources[1]": {
+      "h": "bd69ee94c954",
+      "t": "Shotcut के ऑडियो कंट्रोल"
+    },
+    "alt:premiere-pro:out:kdenlive.action": {
+      "h": "6c92b940bba1",
+      "t": "Kdenlive पर जाएँ"
+    },
+    "alt:premiere-pro:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "Shotcut पर जाएँ"
+    },
+    "alt:premiere-pro:compat.heading": {
+      "h": "47820a88ed60",
+      "t": "क्या आपके Premiere प्रोजेक्ट खुलेंगे?"
+    },
+    "alt:premiere-pro:compat.body": {
+      "h": "e41ba1c5a0ed",
+      "t": "**यहाँ दिए गए तीनों मुफ़्त एडिटर, Premiere का अधूरा एडिट अपने हाथ में नहीं ले सकते।** एक्सपोर्ट की गई टाइमलाइन से Kdenlive और FilmCraft कुछ हद तक काम आगे बढ़ा सकते हैं, जबकि Shotcut तैयार फ़िल्म से शुरू होता है।\n\nFilmCraft में टाइटल भी ठीक से नहीं रहते। यह Final Cut Pro 7 XML, AAF और OpenTimelineIO सूचीबद्ध करता है।\n\nFilmCraft ने अपने एक एडिट को XML या AAF के रूप में सेव करके दोबारा खोलने पर टाइटल गायब हो गया। AAF में स्पीड बदलाव, ज़ूम और रंग के बदलाव भी खो गए।"
+    },
+    "alt:premiere-pro:compat.evidence": {
+      "h": "9dea34fb3229",
+      "t": "वे फ़ॉर्मैट जिन्हें FilmCraft खोल सकता है"
+    },
+    "alt:premiere-pro:compat.table.takeaway": {
+      "h": "c05099ccf46d",
+      "t": "अधूरा एडिट दूसरी जगह ले जाने से पहले मूल मीडिया और एक रेफ़रेंस वीडियो सेव कर लें।"
+    },
+    "alt:premiere-pro:compat.table.caption": {
+      "h": "c86e34aa854d",
+      "t": "ये 12 टाइमलाइन हमने खुद बनाई हैं, इसलिए इनके नतीजे FilmCraft या Kdenlive के संगतता ग्रेड में नहीं गिने जाते।"
+    },
+    "alt:premiere-pro:compat.table.col[0]": {
+      "h": "3b102762240a",
+      "t": "Premiere प्रोजेक्ट (.prproj)"
+    },
+    "alt:premiere-pro:compat.table.col[1]": {
+      "h": "9492c7559db9",
+      "t": "एक्सपोर्ट की गई टाइमलाइन (OpenTimelineIO)"
+    },
+    "alt:premiere-pro:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद रखें"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[0]": {
+      "h": "80620436df89",
+      "t": "Mac पर समर्थित नहीं"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[1]": {
+      "h": "13c94cdae329",
+      "t": "12 में से 0 सही"
+    },
+    "alt:premiere-pro:compat.table.row[0].c[2]": {
+      "h": "e3993d57dd8b",
+      "t": "नौ सीक्वेंस में टाइटल या फ़ेड गायब था, या तस्वीर गलत आकार या जगह पर थी। बाकी तीन Premiere में छोटी तस्वीरों के साथ वापस आए।"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "समर्थित नहीं"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[1]": {
+      "h": "13c94cdae329",
+      "t": "12 में से 0 सही"
+    },
+    "alt:premiere-pro:compat.table.row[1].c[2]": {
+      "h": "4c127e06c3fb",
+      "t": "FilmCraft ने एक्सपोर्ट की गई टाइमलाइन खोलीं, लेकिन फुटेज से लिंक नहीं कर पाया।"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[0]": {
+      "h": "4beec00edd4a",
+      "t": "Linux पर समर्थित नहीं"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[1]": {
+      "h": "c51cb78f58e3",
+      "t": "Linux पर एडिट के रूप में नहीं खुला"
+    },
+    "alt:premiere-pro:compat.table.row[2].c[2]": {
+      "h": "e41c9104a5cb",
+      "t": "आप तैयार वीडियो को ट्रिम कर सकते हैं। अलग-अलग शॉट बदलने के लिए एडिट दोबारा बनाने की योजना रखें।"
+    },
+    "alt:premiere-pro:cred[0].text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:cred[1].text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:cred[2].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "cmp:premiere-pro:takeaway": {
+      "h": "e7ffbc3a89cd",
+      "t": "अगर क्लाइंट आपसे एडिट किया जा सकने वाला Premiere प्रोजेक्ट वापस चाहता है या आप अभी भी After Effects में ग्राफ़िक्स बदलते हैं, तो Premiere Pro रखें।\n\n**नया इंटरव्यू या डॉक्यूमेंट्री खुद पूरा करने के लिए Kdenlive चुनें।** इसके कलर व्हील स्कोप के पास हैं, और इसके मैनुअल में फुटेज की हल्की कॉपी से एडिट करने का तरीका दिया गया है।\n\nस्पीच रिकग्निशन सेट अप करने के लिए समय रखें।\n\nअगर आप Premiere का लेआउट जानते हैं और छोटे वीडियो बनाते हैं, तो FilmCraft आज़माएँ। किसी डेडलाइन के काम के लिए इस पर भरोसा करने से पहले अपनी फुटेज से पूरा एक्सपोर्ट जाँच लें।\n\nअलग-अलग फुटेज से सीधे-सादे कट बनाने के लिए Shotcut चुनें। इसके दस्तावेज़ में एक ही टाइमलाइन पर अलग-अलग फ़्रेम रेट और आकार मिलाने का तरीका दिया गया है।\n\nतैयार वीडियो देने की योजना बनाएँ।"
+    },
+    "cmp:premiere-pro:method": {
+      "h": "f9fc2afb262e",
+      "t": "हमने स्क्रिप्ट से बनाए गए एक जैसे एडिट Mac पर Premiere Pro 27.0.1, Kdenlive 26.12, अलग से इंस्टॉल होने वाले FilmCraft 0.21.1 Mac ऐप और Shotcut 26.11.15 में खोले। तस्वीरों में फ़िल्म के अपने सबटाइटल हैं, और FilmCraft की क्लिप तथा तस्वीरें Mac ऐप दिखाती हैं।\n\nCaptions की सेटिंग, जो None पर रीसेट हुई, Mac ऐप में थी। हमने Shotcut में Premiere प्रोजेक्ट सिर्फ़ Linux पर आज़माए, और उसमें इन्हें इम्पोर्ट करने की सुविधा नहीं है।\n\nहमने Premiere में स्पीच ट्रांसक्रिप्शन, SRT फ़ाइलें, रंग नियंत्रण, कीफ़्रेम और एक फ़्रेम वाला मास्क आज़माया। Kdenlive में रंग नियंत्रण, और अलग से इंस्टॉल होने वाले FilmCraft Mac ऐप में SRT एडिटिंग और एक्सपोर्ट आज़माए। Get से FilmCraft 0.21.1 का वेब संस्करण इंस्टॉल होता है।\n\nहमने इसे डेस्कटॉप ऐप के बाहर, Mac पर Chrome में चलाया। FilmCraft का संगतता ग्रेड नेटिव Premiere प्रोजेक्ट के आधार पर है।\n\nहमने वेब संस्करण 0.21.1 में इम्पोर्टर जाँचा और macOS 26.6.2 पर तीन सार्वजनिक .prproj फ़ाइलें आज़माईं। यह फ़ॉर्मैट समर्थित नहीं है, और किसी भी क्लिप के दिखने से पहले ऐप ने तीनों फ़ाइलें अस्वीकार कर दीं।\n\nKdenlive का ग्रेड भी नेटिव Premiere प्रोजेक्ट के आधार पर है। Kdenlive 26.12.0 ने macOS 26.6.2 पर इसी तरह की फ़ाइल अस्वीकार कर दी: फ़ाइल कन्वर्टर के लिए प्रकाशित तीन प्रोजेक्ट, जिनमें हमने अपनी अलग फुटेज इस्तेमाल की।\n\nएक Kdenlive प्रोजेक्ट और एक फ़िल्म सामान्य रूप से खुल गए। नीचे दिए गए टाइमलाइन ट्रांसफ़र संगतता में नहीं गिने जाते।\n\nहमने सार्वजनिक वीडियो क्लिप इस्तेमाल करके 20 अलग-अलग टाइमलाइन की योजना बनाई और उन्हें स्क्रिप्ट से बनाया। पहले से तय क्रम में, हमने Premiere Pro से टाइमलाइन एक्सपोर्ट कीं और पहली 12 को आज़माया।\n\nFilmCraft और Kdenlive को वही 12 टाइमलाइन मिलीं। ये दूसरे लोगों से डाउनलोड किए गए प्रोजेक्ट नहीं हैं।\n\nFilmCraft के वेब संस्करण में 12 में से कोई भी टाइमलाइन ठीक से नहीं खुली: टाइमलाइन खुलीं, लेकिन क्लिप गायब रहीं। FilmCraft का Locate कमांड इस्तेमाल करके उन्हें ढूँढने के बाद भी ऐसा ही रहा। आप हाथ से एक बार में एक गायब शॉट की जगह दूसरा शॉट लगा सकते हैं।\n\nFilmCraft में इसके लिए दो कमांड हैं। From Bin से एक प्रोजेक्ट का तीसरा शॉट 16 सेकंड के बजाय क्लिप की शुरुआत से चला, जबकि ऐप में हर शॉट की पोज़िशन सेट करने के बाद Match Frame से चारों शॉट सही मिले। Kdenlive के लिए, हर टाइमलाइन खुलते ही हमने उसकी तस्वीर की Premiere की तस्वीर से तुलना की।\n\nनौ टाइमलाइन पहले से ही गलत दिख रही थीं, इसलिए वे जाँच में फेल हुईं और हमने उन्हें Premiere में दोबारा नहीं खोला। बाकी में, हमने Mac पर Kdenlive की विंडो में एक कट बदला, टाइमलाइन एक्सपोर्ट की और उसे Premiere में फिर खोला।\n\nअगर वहाँ कोई भी दूसरा बदलाव दिखा, तो वह जाँच में फेल हुआ। ऐसा अंतर जो सिर्फ़ फ़ाइल के अंदर मिल सकता था, उसे नहीं गिना गया।\n\nतस्वीरों की तुलना AI मॉडल से की गई। हमने Kdenlive की तीन फ़ाइलें Premiere में वापस खोलीं।\n\nKdenlive की फ़ाइलों में क्लिप के पते काम नहीं आए, यहाँ तक कि उन्हें बनाने वाले Mac पर भी नहीं। इसलिए हमें Premiere में क्लिप का पता फिर से देना पड़ा। हमने इसे जाँच में विफलता नहीं माना।\n\nयह हमारी 12 टाइमलाइन के साथ Kdenlive 26.12.0 में OpenTimelineIO इम्पोर्ट और एक्सपोर्ट की जाँच थी। Premiere से एक्सपोर्ट की गई 12 में से कोई भी टाइमलाइन Kdenlive में छोटा बदलाव करने के बाद सही वापस नहीं आई।\n\nKdenlive में खुलते ही नौ टाइमलाइन गलत दिख रही थीं। पाँच में टाइटल गायब था, तीन में तस्वीर छोटी और गलत आकार या जगह पर दिखी, और एक में फ़ेड गायब था।\n\nबाकी तीन Kdenlive में सही दिखीं, और उनके शॉट, समय और हमारा छोटा बदलाव सही वापस आए। लेकिन Premiere में खोलने पर उनके शॉट Premiere के अपने संस्करण से छोटे थे: दो टाइमलाइन में सभी शॉट और तीसरी में कुछ शॉट।\n\nहमने जाँचा कि क्या Premiere में क्लिप का पता फिर से देने से ऐसा हुआ था। ऐसा नहीं था: शुरू से ही क्लिप मिलने पर तस्वीरें एक जैसी थीं।\n\nहमने टाइमलाइन के आदान-प्रदान के लिए FilmCraft को आधा अंक दिया। Mac पर हमारी स्क्रिप्ट वाली जाँच में, हमने खुद बनाई आठ सेकंड की OpenTimelineIO फ़ाइल इम्पोर्ट की।\n\nFilmCraft ने चार सेकंड वाला कट रखा, लेकिन दोनों क्लिप से लिंक नहीं कर पाया, भले ही हमने उन्हें पहले लोड किया था। इस जाँच में हमने Premiere में वापस ले जाने की जाँच नहीं की।\n\nपूरे अंक के बजाय आधा अंक मिलने से यहाँ FilmCraft का सुविधाएँ ग्रेड B से C हो गया। FilmCraft SRT कैप्शन इम्पोर्ट कर सकता है और उन्हें अलग SRT फ़ाइल के रूप में सेव कर सकता है।\n\nवेब संस्करण में, एक्सपोर्ट किए गए MP4 और MOV में कैप्शन और आवाज़ दोनों बने रहे। बाकी सुविधाएँ हमने मेनू और दस्तावेज़ों में जाँचीं।\n\nFilmCraft और Shotcut में हमने स्कोप देखे और कलर व्हील के बारे में पढ़ा।\n\nPremiere ने स्क्रिप्ट से बनाई XML फ़ाइल इम्पोर्ट की और अपने AAF और OpenTimelineIO एक्सपोर्ट फिर से खोले। Kdenlive से OpenTimelineIO के रूप में एक्सपोर्ट की गई एक छोटी फ़िल्म खोलने के लिए हमने FilmCraft का कमांड-लाइन टूल इस्तेमाल किया।\n\nउसने टाइटल गायब होने की सूचना दी और तीन अनजान ट्रांज़िशन को क्रॉसफ़ेड माना। Kdenlive ने रंग के बदलाव फ़ाइल में शामिल नहीं किए थे।\n\nअलग से, हमने उसी टूल से FilmCraft के एक एडिट को XML और AAF के रूप में एक्सपोर्ट किया और दोनों फ़ाइलें फिर खोलीं। Premiere Pro अपने फ़ॉर्मैट के लिए संदर्भ था, इसलिए हमने उसे अलग से नहीं जाँचा।\n\nसमग्र में इसे पूरे अंक मिलते हैं। हमारे पास तुलना के लिए समान समय के आँकड़े नहीं हैं।\n\nडेवलपमेंट में लॉन्च के बाद से, आख़िरी 12 महीनों तक, जिन पूरे महीनों में सार्वजनिक रिलीज़ हुई उनका हिस्सा गिना जाता है। FilmCraft के रिकॉर्ड में एक पूरा महीना है।\n\nहम Premiere Pro का रिलीज़ इतिहास पूरा सत्यापित नहीं कर पाए। Kdenlive में कोड बदलाव का चार्ट नहीं है, क्योंकि GitHub पर हमने जो सार्वजनिक कॉपी पढ़ी, वह एक मिरर है।"
+    },
+    "cmp:premiere-pro:row:multicam.note": {
+      "h": "8f03381872e9",
+      "t": "Shotcut में हमें मल्टीकैम टूल नहीं मिला। इसके निर्माता इसे भविष्य की योजना के रूप में सूचीबद्ध करते हैं।"
+    },
+    "cmp:premiere-pro:row:captions.note": {
+      "h": "ad40082012f6",
+      "t": "Premiere ने आवाज़ को टेक्स्ट में बदला, लेकिन कुछ शब्दों को ठीक करना पड़ा। Kdenlive के मैनुअल में Python और स्पीच मॉडल की ज़रूरत बताई गई है, लेकिन Mac पर Python के निर्देश नहीं हैं। Shotcut ऐप में ही मॉडल डाउनलोड करने का विकल्प देता है। FilmCraft में शब्द आपको खुद देने होंगे। इसके निर्माता बाद के टेस्ट बिल्ड में ऑटोमैटिक कैप्शन का ज़िक्र करते हैं।"
+    },
+    "cmp:premiere-pro:row:cutout.note": {
+      "h": "d9a8be87661e",
+      "t": "Premiere के Object Mask ने एक फ़्रेम में व्यक्ति की रूपरेखा बनाई। हमने पूरे शॉट में उसे ट्रैक करने की जाँच नहीं की। Kdenlive के मैनुअल में Python और अलग डाउनलोड की ज़रूरत बताई गई है। FilmCraft में ऐसा कोई टूल नहीं है। हमें Shotcut में अपने आप बैकग्राउंड हटाने वाला कोई फ़िल्टर नहीं मिला।"
+    },
+    "cmp:premiere-pro:row:steady.note": {
+      "h": "d83bdab4760b",
+      "t": "FilmCraft के निर्माता इसके स्टेबलाइज़र को दो-आयामी बताते हैं। भरोसा करने से पहले इसे अपने हैंडहेल्ड फ़ुटेज पर आज़माएँ।"
+    },
+    "cmp:premiere-pro:row:loudness.note": {
+      "h": "59b573b2c034",
+      "t": "Kdenlive पीक लेवल दिखाता है और ब्रॉडकास्ट मानक के अनुसार लाउडनेस सेट कर सकता है, लेकिन हमें लाउडनेस मीटर नहीं मिला।"
+    },
+    "cmp:premiere-pro:row:mixer.note": {
+      "h": "912e7e84a576",
+      "t": "Kdenlive में ट्रैक मिक्सर है। Shotcut में हर ट्रैक के लिए वॉल्यूम कंट्रोल हैं और आप जगह-जगह वॉल्यूम में बदलाव सेट कर सकते हैं। हमें दोनों में फ़ेडर मूव रिकॉर्ड करने का तरीका नहीं मिला।"
+    },
+    "cmp:premiere-pro:row:nest.note": {
+      "h": "1fff25e41c46",
+      "t": "Shotcut में आप किसी ग्रुप को एक साथ खिसका सकते हैं या सेव किए गए प्रोजेक्ट को क्लिप की तरह लोड कर सकते हैं। हमें चुनी गई क्लिप को उसी जगह सीक्वेंस में बदलने का तरीका नहीं मिला।"
+    },
+    "cmp:premiere-pro:row:srt.note": {
+      "h": "853a7c70c58e",
+      "t": "Premiere और FilmCraft, SRT फ़ाइलें इम्पोर्ट और सेव कर सकते हैं। FilmCraft में, प्रोजेक्ट दोबारा खोलने के बाद भी सुधार एडिट किए जा सकते थे। तस्वीरों में फ़िल्म के अपने सबटाइटल हैं।"
+    },
+    "cmp:premiere-pro:row:exchange.note": {
+      "h": "0d352e9a4776",
+      "t": "Premiere के अपने AAF और OpenTimelineIO एक्सपोर्ट में रंग के बदलाव वापस नहीं आए, और AAF में टाइटल भी गायब हो गए और तस्वीर का आकार बदल गया। Premiere से एक्सपोर्ट की गई 12 में से कोई भी टाइमलाइन सही-सलामत नहीं आई: FilmCraft क्लिप से लिंक नहीं कर पाया, और Kdenlive में टाइटल या फ़ेड गायब हुए या तस्वीर का आकार बदल गया। Shotcut के दस्तावेज़ में कट की साधारण सूची के लिए EDL एक्सपोर्ट दिया गया है।"
+    },
+    "cmp:premiere-pro:row:prproj.note": {
+      "h": "f98399ce7ee3",
+      "t": "तीनों में से कोई भी मुफ़्त एडिटर हमारे आज़माए Premiere प्रोजेक्ट नहीं खोल पाया। FilmCraft के निर्माता बाद के ऐसे टेस्ट बिल्ड में आंशिक इम्पोर्ट का ज़िक्र करते हैं, जिसे हमने आज़माया नहीं है।"
+    },
+    "cmp:premiere-pro:fb[0].love": {
+      "h": "96dc00d692a5",
+      "t": "एडिटर **Adobe ऐप्स के बीच काम करने** को अहमियत देते हैं। एक व्यक्ति का कहना है कि ऊँचे रिज़ॉल्यूशन पर एडिट करने के लिए फ़ुटेज की हल्की कॉपियाँ बेहद ज़रूरी हैं।"
+    },
+    "cmp:premiere-pro:fb[0].miss": {
+      "h": "bc04b803aeec",
+      "t": "एक एडिटर ने Premiere को **अस्थिर** होने के कारण छोड़ दिया और बताया कि Kdenlive में उनका काम कम बार खोता है।"
+    },
+    "cmp:premiere-pro:fb[0].q[0].text": {
+      "h": "7e895d32b4ab",
+      "t": "अगर अलग-अलग प्रोग्रामों के बीच संगत प्रोजेक्ट चाहिए, तो कोई मुकाबला नहीं"
+    },
+    "cmp:premiere-pro:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:premiere-pro:fb[0].q[1].text": {
+      "h": "2cf0246ffe8e",
+      "t": "Premiere Pro के मुकाबले Kdenlive में मेरा काम बहुत कम बार खोया है"
+    },
+    "cmp:premiere-pro:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[0].q[2].text": {
+      "h": "4b1be11a0c64",
+      "t": "Premiere के प्रॉक्सी फ़ीचर के बिना मैं काम नहीं कर सकता।"
+    },
+    "cmp:premiere-pro:fb[0].q[2].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "cmp:premiere-pro:fb[0].q[3].text": {
+      "h": "36e145ddba2e",
+      "t": "Premiere Pro बार-बार क्रैश होता था और छोटे कामों के लिए इस्तेमाल करना थोड़ा झंझट भरा था।"
+    },
+    "cmp:premiere-pro:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].love": {
+      "h": "023dc9fcc32a",
+      "t": "एक एडिटर को Kdenlive **iMovie से बेहतर लगा**, और इसे सीखना Resolve जितना मुश्किल नहीं था।"
+    },
+    "cmp:premiere-pro:fb[1].miss": {
+      "h": "7d8640454fc8",
+      "t": "कुछ एडिटर बताते हैं कि **इफ़ेक्ट स्क्रब करते समय वीडियो अटकता है** या टाइमलाइन में रास्ता समझना मुश्किल होता है।"
+    },
+    "cmp:premiere-pro:fb[1].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "यह iMovie जैसे बुनियादी एडिटर से कहीं ज़्यादा काम कर सकता है, लेकिन इसे सीखना बहुत मुश्किल नहीं है"
+    },
+    "cmp:premiere-pro:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].q[1].text": {
+      "h": "c94c2a300795",
+      "t": "Linux पर Kdenlive ज़्यादातर ठीक है, लेकिन सबसे बुनियादी इफ़ेक्ट जोड़ने पर भी स्क्रब करते समय और प्रीव्यू विंडो में सामान्य प्लेबैक के दौरान स्लाइडशो जैसा लगता है।"
+    },
+    "cmp:premiere-pro:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].q[2].text": {
+      "h": "6eca5aee47c4",
+      "t": "मैं Kdenlive इस्तेमाल करना चाहता हूँ, लेकिन Shotcut से आने के बाद इसका UI इस्तेमाल करना उतना आसान नहीं लगा, खासकर टाइमलाइन संभालने में..."
+    },
+    "cmp:premiere-pro:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[1].q[3].text": {
+      "h": "4e49b9941177",
+      "t": "मैं 7 साल से Kdenlive इस्तेमाल कर रहा हूँ और इससे बहुत खुश हूँ। हर साल इससे कुछ डॉक्यूमेंट्री पर काम किया है, और इसमें लगातार सुधार हो रहा है।"
+    },
+    "cmp:premiere-pro:fb[1].q[3].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux ऐप स्टोर, जनवरी 2026"
+    },
+    "cmp:premiere-pro:fb[2].love": {
+      "h": "d9d86a00a138",
+      "t": "एक एडिटर का कहना है कि इसके साथ वीडियो एडिट करने में उन्हें **कोई समस्या नहीं हुई**।"
+    },
+    "cmp:premiere-pro:fb[2].q[0].text": {
+      "h": "21b0c0b6b232",
+      "t": "मैं वीडियो एडिटिंग के लिए filmcraft इस्तेमाल कर रहा हूँ और मुझे कोई समस्या नहीं हुई"
+    },
+    "cmp:premiere-pro:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[2].q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "मैं अब भी Davinci Resolve Studio इस्तेमाल कर रहा हूँ, क्योंकि Filmcraft अभी Photocraft जितना आगे नहीं बढ़ा है"
+    },
+    "cmp:premiere-pro:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:premiere-pro:fb[3].love": {
+      "h": "95a26d70cffd",
+      "t": "संपादकों के अनुसार **पुराने लैपटॉप पर एडिटिंग धीमी हो जाती है**, जिनमें 2014 का MacBook Pro भी शामिल है।"
+    },
+    "cmp:premiere-pro:fb[3].miss": {
+      "h": "3e9d8357af49",
+      "t": "कुछ लोगों ने **रुकने और क्रैश होने** की शिकायत की। एक व्यक्ति ने टेक्स्ट या इफ़ेक्ट जोड़ने के बाद रुक-रुककर चलने पर ध्यान दिया।"
+    },
+    "cmp:premiere-pro:fb[3].q[0].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut मेरे 2014 Macbook Pro पर अच्छी तरह चला"
+    },
+    "cmp:premiere-pro:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:premiere-pro:fb[3].q[1].text": {
+      "h": "977b5d63b7e2",
+      "t": "यह न सिर्फ़ पूरी तरह स्थिर था, बल्कि 1080p60fps पर एडिटिंग का अनुभव भी शानदार था।"
+    },
+    "cmp:premiere-pro:fb[3].q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux ऐप स्टोर, अप्रैल 2026"
+    },
+    "cmp:premiere-pro:fb[3].q[2].text": {
+      "h": "2db9ffb04aa8",
+      "t": "बार-बार रुकता है और क्रैश होता है!"
+    },
+    "cmp:premiere-pro:fb[3].q[2].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux ऐप स्टोर, मई 2026"
+    },
+    "cmp:premiere-pro:fb[3].q[3].text": {
+      "h": "8141cd6a6215",
+      "t": "टेक्स्ट या इफ़ेक्ट वाली क्लिप चलाने पर वह धुंधली दिखती है, ऑडियो बिगड़ जाता है और वीडियो रुक-रुककर चलता है। ऐसे में उसे चलाना मुश्किल हो जाता है।"
+    },
+    "cmp:premiere-pro:fb[3].q[3].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux ऐप स्टोर, अप्रैल 2026"
+    },
+    "cmp:premiere-pro:qa[0][0]": {
+      "h": "3085917a0c24",
+      "t": "क्या Kdenlive, FilmCraft या Shotcut .prproj फ़ाइल खोल सकते हैं?"
+    },
+    "cmp:premiere-pro:qa[0][1]": {
+      "h": "1750bd9e9e15",
+      "t": "**नहीं।** तीनों ने हमारे आज़माए Premiere प्रोजेक्ट अस्वीकार कर दिए।\n\nFilmCraft के निर्माता बाद के टेस्ट बिल्ड के बारे में बताते हैं, जो कट और ट्रांज़िशन इम्पोर्ट करता है, लेकिन कैप्शन छोड़ देता है। हमने इसे आज़माया नहीं है।"
+    },
+    "cmp:premiere-pro:qa[0][2]": {
+      "h": "d67dbde46447",
+      "t": "Premiere प्रोजेक्ट इंपोर्ट करने पर FilmCraft के नोट्स"
+    },
+    "cmp:premiere-pro:qa[1][0]": {
+      "h": "d76637ff327a",
+      "t": "Premiere रद्द करने से पहले मुझे क्या सहेजना चाहिए?"
+    },
+    "cmp:premiere-pro:qa[1][1]": {
+      "h": "19de91af1f0a",
+      "t": "प्रोजेक्ट, मूल मीडिया और कैप्शन फ़ाइलें रखें। जिन सीक्वेंस में बदलाव करना पड़ सकता है, उन्हें एक्सपोर्ट करें और संदर्भ के लिए तैयार वीडियो रेंडर करें। जब तक आप Premiere पर वापस जा सकते हैं, तब तक एक्सपोर्ट किए गए सीक्वेंस को अपने नए एडिटर में खोलकर देखें।"
+    },
+    "cmp:premiere-pro:qa[1][2]": {
+      "h": "fc3f5d54e2ba",
+      "t": "Adobe के सीक्वेंस एक्सपोर्ट फ़ॉर्मैट"
+    },
+    "cmp:premiere-pro:qa[2][0]": {
+      "h": "9ce20f4bc759",
+      "t": "मैं कैसे जाँचूँ कि एडिट सही से ट्रांसफ़र हुआ है?"
+    },
+    "cmp:premiere-pro:qa[2][1]": {
+      "h": "6ceefdb09767",
+      "t": "हर कट पर नई टाइमलाइन की तुलना अपने संदर्भ वीडियो से करें। टाइटल, ट्रांज़िशन, रंग, गति में बदलाव और संगीत का वॉल्यूम जाँचें। अगर क्लाइंट को इसमें बदलाव करना है, तो स्विच करने से पहले उनसे एक कॉपी दोबारा खुलवाकर देखें।"
+    },
+    "cmp:premiere-pro:qa[2][2]": {
+      "h": "f45c18b9eaf6",
+      "t": "FilmCraft के टाइमलाइन फ़ॉर्मैट"
+    },
+    "cmp:premiere-pro:qa[3][0]": {
+      "h": "1a1decaade86",
+      "t": "क्या मैं मुफ़्त एडिटर के साथ After Effects इस्तेमाल कर सकता हूँ?"
+    },
+    "cmp:premiere-pro:qa[3][1]": {
+      "h": "718bf600c813",
+      "t": "इन तीन एडिटर में Premiere के लाइव After Effects लिंक जैसा कोई विकल्प हमें नहीं मिला। अगर ग्राफ़िक्स तैयार हैं, तो उन्हें वीडियो के रूप में एक्सपोर्ट करें। अगर उनमें अभी बदलाव होने हैं, तो Adobe प्रोजेक्ट और उसकी फ़ाइलें संभालकर रखें।"
+    },
+    "cmp:premiere-pro:qa[3][2]": {
+      "h": "33118e3db323",
+      "t": "Adobe के Dynamic Link पर एक एडिटर"
+    },
+    "cmp:premiere-pro:qa[4][0]": {
+      "h": "e2aa45c3b427",
+      "t": "इंटरव्यू में कैप्शन जोड़ने के लिए कौन-सा मुफ़्त एडिटर इस्तेमाल कर सकता हूँ?"
+    },
+    "cmp:premiere-pro:qa[4][1]": {
+      "h": "d204ef4356d2",
+      "t": "Shotcut ऐसा स्पीच मॉडल देता है जिसे आप ऐप में डाउनलोड कर सकते हैं। Kdenlive के मैनुअल में Python और मॉडल डाउनलोड करने की ज़रूरत बताई गई है। FilmCraft में शब्द टाइप करें या SRT फ़ाइल लाएँ।"
+    },
+    "cmp:premiere-pro:qa[4][2]": {
+      "h": "7c261a6d3ed5",
+      "t": "Shotcut की स्पीच रिकग्निशन सेटिंग"
+    },
+    "gr:alternatives/premiere-pro:FilmCraft:Performance.s": {
+      "h": "782e86679fa1",
+      "t": "हम Premiere Pro और FilmCraft का निष्पक्ष गति परीक्षण पूरा नहीं कर पाए। हमने सिर्फ़ दो छोटे चरणों का समय मापा, जबकि ग्रेड देने के लिए तीन साझा कामों का परीक्षण ज़रूरी है।"
+    },
+    "gr:alternatives/premiere-pro:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
+      "h": "0de17dbb2dc9",
+      "t": "Adobe के सार्वजनिक डेवलपर नोट्स में Premiere के नए वर्शन की जानकारी है, लेकिन रिलीज़ की तारीखें नहीं। इसलिए हम उसके मासिक अपडेट नहीं गिन सकते।"
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
+      "h": "3c9499cd5b83",
+      "t": "हमने Premiere Pro के सिर्फ़ दो छोटे चरणों का समय मापा, जबकि ग्रेड देने के लिए तीन साझा कामों का परीक्षण ज़रूरी है।"
+    },
+    "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
+    }
+  }
+}

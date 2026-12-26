@@ -6,7 +6,7 @@ export const onenote: OriginalGuide = {
   name: "Microsoft OneNote",
   icon: "/store-preview/brands/onenote.png",
   plans:
-    "OneNote for the web is free with a Microsoft account. Checked December 2026.",
+    "**OneNote for the web is free with a Microsoft account.** Checked December 2026.",
   slides: [
     {
       src: "/store-preview/guides/onenote/official-onenote.webp",

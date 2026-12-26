@@ -44,7 +44,7 @@ export const zen: AppGuide = {
   },
   comparison: "Features",
   tradeoff:
-    "Zen covers spaces, folders, split view and link previews. You’ll need Firefox add-ons in place of Chrome extensions, and Zen says protected video won’t play in the Mac and Windows release we reviewed.",
+    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions**, and Zen says protected video won’t play in the Mac and Windows release we reviewed.",
   compatibility: {
     heading: "Bringing your things from Arc or Chrome",
     table: {

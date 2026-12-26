@@ -11,16 +11,16 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "**Lucidchart is worth keeping if you need its paid Visio export or have diagrams you can’t afford to rebuild.** The free editors are easier to recommend for new work.",
+  lead: "**Keep Lucidchart for paid Visio export** or diagrams you can’t afford to rebuild. For new work, choose a free editor that suits the way you draw.",
   overview:
     "Excalidraw suits group sketches, while Mermaid Live Editor turns text you can track in code into diagrams. Choose drawDB for database tables or draw.io for formal diagrams you send to clients.",
   original: {
     intro:
-      "Lucidchart is a web app for polished diagrams of almost every kind, built for teams.",
+      "Lucidchart gives teams **formal shapes and live editing** in a browser. You’ll need a paid plan for Visio export.",
     slides: [],
     review: {
       intro:
-        "Lucidchart is the polished all-rounder here, with formal icon packs and live team editing, though everything we note about it comes from Lucid’s own pages and users.",
+        "Lucidchart is the polished all-rounder here, with **formal icon packs and live team editing**, though everything we note about it comes from Lucid’s own pages and users.",
       good: [
         "**Polished icons are ready to drag in.** Lucidchart lists libraries for flowcharts and cloud systems, and one user praises its built-in AWS icons. Some libraries need a paid plan.",
         "**Data can draw the diagram for you.** Lucid’s guide says even the free plan can import a spreadsheet into an org chart or read a database structure into tables.",
@@ -95,7 +95,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
   apps: {
     excalidraw: {
       intro:
-        "Excalidraw is a free browser whiteboard for sketching a process together.",
+        "Excalidraw is a free browser whiteboard for **sketching a process together**.",
       slides: [clipSlide(excalidrawPlan), clipSlide(excalidrawStroke)],
       review: {
         intro:
@@ -170,7 +170,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
     },
     mermaid: {
       intro:
-        "Mermaid Live Editor is a free page where you type a description and get a finished diagram.",
+        "Mermaid Live Editor suits **diagrams you update often**. Edit the text and the free editor rearranges the drawing for you.",
       slides: [
         {
           src: "/store-preview/guides/lucidchart-alternatives/board-mermaid.webp",
@@ -259,7 +259,8 @@ export const lucidchartAlternatives: AlternativesGuide = {
       },
     },
     drawdb: {
-      intro: "drawDB is a free editor for database diagrams.",
+      intro:
+        "Choose drawDB to **lay out database tables and generate SQL** for free.",
       slides: [
         clipSlide(drawdbSchema),
         clipSlide(drawdbEdit),
@@ -343,10 +344,10 @@ export const lucidchartAlternatives: AlternativesGuide = {
     },
     drawio: {
       intro:
-        "draw.io is a free diagram app with shape libraries and templates. All 10 Lucidchart VSDX files opened in draw.io. Two had punctuation changes. None of the 10 older VDX files opened.",
+        "draw.io offers **free templates and shape libraries** for formal diagrams. Try a VSDX copy if you’re bringing work over from Lucidchart.",
       review: {
         intro:
-          "**draw.io is the closest fit here for finished diagrams.** All 10 Lucidchart VSDX files opened in draw.io. Two had punctuation changes. None of the 10 older VDX files opened.",
+          "**Use VSDX rather than the older VDX format.** Check punctuation after importing.",
         good: [
           "**Formal shapes that look finished.** draw.io is built around shape libraries and templates, so a flowchart or architecture diagram can look made for customers.",
           "**Free, with the source open.** The desktop app is free to use, and the editor source is open, so you can run draw.io on your own computer instead of keeping every diagram in Lucidchart’s cloud.",

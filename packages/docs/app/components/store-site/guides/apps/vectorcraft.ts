@@ -81,7 +81,7 @@ export const vectorcraft: AppGuide = {
     gradients: "VectorCraft offers linear and radial gradients.",
   },
   tradeoff:
-    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has no review links for clients and can't draw from a written description.",
+    "VectorCraft covers logos, icons, posters and maps, with gradient mesh, image tracing and several artboards in one file. It has **no review links for clients** and can't draw from a written description.",
   performance: illustratorPerformance.summary,
   compatibility: {
     heading: "Will your Illustrator files open in VectorCraft?",

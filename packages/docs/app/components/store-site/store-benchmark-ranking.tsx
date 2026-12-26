@@ -581,7 +581,9 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
                     ) : (
                       shown(grade)
                     )}
-                    {grade.reports && <span>{grade.reports}</span>}
+                    {grade.reports && (
+                      <span className="sr-only"> {grade.reports}</span>
+                    )}
                   </span>
                 ))}
             </span>
@@ -595,9 +597,9 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
           </summary>
           <dl className="m-0 mt-2 space-y-2">
             {grades
-              // The line above already shows these two.
               .filter(
-                ({ field, details }) => !inView.includes(field) || details,
+                ({ field, details, reports }) =>
+                  !inView.includes(field) || details || reports,
               )
               .map((grade) => (
                 <div
@@ -607,9 +609,7 @@ function NarrowGrades({ item: r, hidden }: { item: Listed; hidden: boolean }) {
                   <dt>{grade.field}</dt>
                   <dd className="m-0 text-end">
                     {shown(grade)}
-                    {grade.field === "Compatibility" && grade.reports && (
-                      <span className="block">{grade.reports}</span>
-                    )}
+                    {grade.reports && <span> · {grade.reports}</span>}
                   </dd>
                   {grade.details && (
                     <dd className="m-0 w-full leading-relaxed">
@@ -691,15 +691,16 @@ function Row({
             <Grade value={r.score} />
           </GradeLink>
         )}
-        <span className={"block " + fine}>{testedText(r.measured)}</span>
+        <span className="sr-only"> {testedText(r.measured)}</span>
       </td>
       {everyColumn.map((column) => {
         const { field } = column;
         const { value, status, reports, details } = gradeCell(r, column);
+        const explanation = [reports, details].filter(Boolean).join(" · ");
         const grade =
           value === null ? (
             <span className={fine}>{status}</span>
-          ) : details ? (
+          ) : explanation ? (
             <span className={explained}>
               <Grade value={value} field={field} />
             </span>
@@ -711,7 +712,7 @@ function Row({
             key={field}
             className={box + " hidden ps-3 text-end lg:table-cell"}
           >
-            {details ? (
+            {explanation ? (
               <GradeLink
                 name={r.app}
                 label={field}
@@ -719,14 +720,13 @@ function Row({
                 go={text.open}
                 side="bottom"
                 className="relative z-10 inline-flex rounded py-1"
-                panel={<p className={"m-0 text-sm " + muted}>{details}</p>}
+                panel={<p className={"m-0 text-sm " + muted}>{explanation}</p>}
               >
                 {grade}
               </GradeLink>
             ) : (
               grade
             )}
-            {reports && <span className={"block " + fine}>{reports}</span>}
           </td>
         );
       })}

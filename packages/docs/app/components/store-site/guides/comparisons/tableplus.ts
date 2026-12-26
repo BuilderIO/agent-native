@@ -301,6 +301,8 @@ export const tableplus: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "**Keep TablePlus for live dashboards.** Both free alternatives let you preview edits, but their charts cost extra.",
   feedback: [
     {
       name: "TablePlus",
@@ -391,7 +393,7 @@ export const tableplus: GuideData = {
     ],
   ],
   takeaway:
-    "**Switch to DBeaver** if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate** if you want MongoDB, Redis and a free diagram in one app, and you don’t need the iPhone app or live dashboards.\n\n**Stay with TablePlus** if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards.",
+    "Switch to DBeaver if you’ve outgrown TablePlus and need more depth.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and you don’t need the iPhone app or live dashboards.\n\nStay with TablePlus if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards.",
   method:
     "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
 };

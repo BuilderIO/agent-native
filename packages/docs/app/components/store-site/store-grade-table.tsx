@@ -526,15 +526,11 @@ function Row({
               reference={item.standard && textCopy.reference}
             />
           );
-          const grade = sample ? (
-            <span className="inline-flex flex-col items-start gap-1">
+          const grade = (
+            <>
               {mark}
-              <span className="text-xs font-normal text-[var(--b-text-secondary)]">
-                {sample}
-              </span>
-            </span>
-          ) : (
-            mark
+              {sample && <span className="sr-only"> {sample}</span>}
+            </>
           );
           return (
             <td

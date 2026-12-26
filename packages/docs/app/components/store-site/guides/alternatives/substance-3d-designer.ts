@@ -4,12 +4,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dDesignerAlternatives: AlternativesGuide = {
   slug: "substance-3d-designer",
-  lead: "**MaterialCraft and Material Maker let you build a surface from connected blocks, as you would in Designer.** If a teammate needs to adjust that surface in Painter, keep Designer for its SBSAR export.",
+  lead: "MaterialCraft and Material Maker let you build surfaces from connected blocks. **Keep Designer for SBSAR export** if a teammate needs to adjust the surface in Painter.",
   overview:
     "Material Maker has published versions since 2018. MaterialCraft looks more like Designer, but it first shipped in November 2026 and some detailed materials stop with an error.",
   original: {
     intro:
-      "Adobe’s app for building materials you can keep adjusting, from cobblestones to fabric.",
+      "Adobe’s app for **building materials you can keep adjusting**, from cobblestones to fabric.",
     good: "**You can hand someone a material with sliders on it.** They change the wear or color in Substance 3D Painter and other apps without seeing how it was built.",
     bad: "**It takes real time to learn, and buying it from Adobe means a bundle.** The Substance 3D Collection costs $59.99 a month. On Steam, the Indie plan with Designer and Painter is $24.99 a month, or you can buy the 2026 version for $199.99, with updates until March 2027.",
     slides: [
@@ -22,7 +22,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "In Substance 3D Designer you never paint a brick wall. You connect blocks: one makes the brick pattern, another chips the edges, another adds dirt. Change a block near the start and everything after it follows. It’s satisfying when it works and bewildering when the web of lines gets big.",
+        "In Substance 3D Designer you never paint a brick wall. You connect blocks: one makes the brick pattern, another chips the edges, another adds dirt. **Change a block near the start and everything after it follows.** It’s satisfying when it works and bewildering when the web of lines gets big.",
       good: [
         "**Nothing you make is final.** Change the size of the pattern a week later, and the wear you added on top stays.",
         "**Your materials keep their controls in Painter.** Whoever paints with your material can still move the sliders you chose to share.",
@@ -66,7 +66,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   apps: {
     "material-maker": {
       intro:
-        "A free app where you connect building blocks to make a material and see it on a model as you work.",
+        "A free app where you connect building blocks to make a material and **see it on a model as you work**.",
       good: "**You can start with patterns and noises instead of making your own.** Its library lists them beside your blocks, and the previews show the result flat and on a model. It exports for Unity, Unreal and Godot, and can paint your material onto a 3D model.",
       bad: "**You’d start your Designer materials again.** Its documentation doesn’t list Designer’s files among those it opens. For Blender, its manual says it exports the images and you connect them yourself.",
       slides: [
@@ -129,7 +129,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     },
     materialcraft: {
       intro:
-        "MaterialCraft suits Designer users who want familiar controls and a library of patterns to adapt.",
+        "MaterialCraft suits Designer users who want **familiar controls and a library of patterns to adapt**.",
       good: "**Your Designer habits carry over.** MaterialCraft’s guide describes how to search for a block, connect it and adjust it in a panel on the right.",
       bad: "**Try a pattern at full size before you build on it.** A block that previews well can fail when you need a more detailed texture.",
       slides: [

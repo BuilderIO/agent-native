@@ -13,7 +13,7 @@ export const arcAlternatives: AlternativesGuide = {
   ],
   lead: "Arc no longer opens websites on a Mac or Windows PC, but you may still have years of tabs on your computer. Can **Zen** or **Brave** bring back the way you worked?",
   overview:
-    "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but spaces come back as tab groups you rebuild yourself. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
+    "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but **spaces come back as tab groups you rebuild yourself**. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
   original: {
     intro:
       "Arc put tabs in a sidebar and sorted them into spaces. **The Mac and Windows apps have stopped working.**",
@@ -30,7 +30,7 @@ export const arcAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Arc’s self-tidying sidebar and spaces are what people miss, and with the apps shut down, the job now is getting your tabs out.**",
+        "**Arc’s self-tidying sidebar and spaces are what people miss**, and with the apps shut down, the job now is getting your tabs out.",
       good: [
         "**Old tabs tidied themselves.** Drag a tab above the line and it stayed. Leave it below and Arc put it away after a time you chose.",
         "**Links knew where to open.** You could send every GitHub link to your work space, for example, and it would always open there.",
@@ -115,7 +115,7 @@ export const arcAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Zen is the closest thing to Arc you can still install, as long as you can live without your Chrome extensions.**",
+          "**Zen is the closest thing to Arc you can still install**, as long as you can live without your Chrome extensions.",
         good: [
           "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names, though we couldn’t try it ourselves.",
           "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control. The example is from Zen 1.28b, a later version than the 1.27.1b we reviewed.",
@@ -215,7 +215,7 @@ export const arcAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Brave is the better choice if you can’t give up a Chrome extension or want the same browser on your phone, but you’ll rebuild your spaces by hand.**",
+          "**Brave is the better choice if you can’t give up a Chrome extension or want the same browser on your phone**, but you’ll rebuild your spaces by hand.",
         good: [
           "**You can use the Chrome Web Store.** Brave also offers the original uBlock Origin in its own extension settings.",
           "**You can use Brave on your phone too.** Brave says linked devices can share bookmarks, history, passwords and open tabs.",

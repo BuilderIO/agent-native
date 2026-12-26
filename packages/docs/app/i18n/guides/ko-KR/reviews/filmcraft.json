@@ -4,10 +4,6 @@
       "h": "ae07ac369c0d",
       "t": "FilmCraft 리뷰: 무료 편집 프로그램이 2027년에 Premiere Pro를 대체할 수 있을까요?"
     },
-    "rev:filmcraft:desc": {
-      "h": "fac5414a511c",
-      "t": "FilmCraft는 Premiere와 비슷한 타임라인을 갖춘 무료 동영상 편집 프로그램입니다. 기존 편집 작업, SRT 자막, 4K 내보내기를 어떻게 처리하는지 살펴보세요."
-    },
     "rev:filmcraft:edition": {
       "h": "da41f3f2d015",
       "t": "FilmCraft 0.21.1 · 2026년 12월 · Get을 선택하면 클립에 나온 웹 버전이 설치됩니다. 이미지는 독립 실행형 Mac 앱을 보여 줍니다."
@@ -16,34 +12,6 @@
       "h": "1cabb6f8ff60",
       "t": "FilmCraft는 익숙한 모니터 두 대를 타임라인 위에 배치하고 무료로 편집할 수 있게 해 줍니다. 이미 Premiere Pro로 편집해 왔다면, 작업물을 얼마나 가져올 수 있을까요?"
     },
-    "rev:filmcraft:v.intro": {
-      "h": "ed32d5f5ae89",
-      "t": "Premiere를 사용해 봤다면 FilmCraft의 트리밍 도구가 익숙하게 느껴질 거예요. 웹 버전은 Premiere 프로젝트를 직접 열 수 없고, Premiere에서 내보낸 타임라인을 열면 영상 파일이 오프라인으로 표시됩니다."
-    },
-    "rev:filmcraft:v.good[0]": {
-      "h": "6daaae64db10",
-      "t": "**원본과 편집 결과를 계속 확인할 수 있습니다.** FilmCraft에는 각각을 보여 주는 모니터가 있고, 아래에 타임라인이 있습니다. 제작진은 익숙한 리플, 롤, 슬립, 슬라이드 도구를 소개합니다."
-    },
-    "rev:filmcraft:v.good[1]": {
-      "h": "4084abe59721",
-      "t": "**자막 파일을 따로 보관하세요.** FilmCraft 웹 버전에서는 SRT 자막을 가져오고 저장할 수 있습니다. 독립 실행형 Mac 앱에서는 프로젝트를 다시 열어 수정 내용을 계속 편집할 수 있습니다."
-    },
-    "rev:filmcraft:v.good[2]": {
-      "h": "2af4c2190762",
-      "t": "**들으면서 믹스를 조정할 수 있습니다.** FilmCraft 가이드에 따르면 재생 중에 페이더 조작을 녹음한 다음 타임라인에서 편집할 수 있습니다."
-    },
-    "rev:filmcraft:v.bad[0]": {
-      "h": "022ef0a9dd27",
-      "t": "**타임라인을 가져오면 편집을 다시 해야 할 수 있습니다.** FilmCraft 웹 버전(0.21.1)은 .prproj 파일을 열 수 없고, Premiere에서 내보낸 타임라인 12개 모두에서 클립이 오프라인 상태로 남았습니다. Premiere를 사용할 수 있을 때 참고용 영상을 저장해 두세요."
-    },
-    "rev:filmcraft:v.bad[1]": {
-      "h": "1f5a599dafa7",
-      "t": "**카메라 설정을 확인하세요.** 제작진은 카메라 RAW를 지원하지 않는다고 안내합니다. 이 버전에서 10-bit 4:2:2 H.264와 HEVC 파일을 사용하려면 호환되는 Mac이 필요하다고 합니다."
-    },
-    "rev:filmcraft:v.bad[2]": {
-      "h": "4e28dcedad19",
-      "t": "**제작진은 아직 알파 버전이라고 안내합니다.** 유료 작업을 맡기 전에 본인 영상으로 완성된 동영상을 만들어 보세요."
-    },
     "rev:filmcraft:choice": {
       "h": "ed6722e8598b",
       "t": "Premiere Pro를 이미 사용할 줄 아는 사람을 위한 무료 오픈 소스 동영상 편집 프로그램"
@@ -51,6 +19,66 @@
     "rev:filmcraft:reason": {
       "h": "9438a9250e5b",
       "t": "FilmCraft에서는 영상과 편집 결과를 각각 확인할 수 있습니다. Premiere에서 타임라인을 가져오면 장면을 직접 다시 연결해야 할 수 있습니다."
+    },
+    "rev:filmcraft:headline": {
+      "h": "62aa22a599e2",
+      "t": "Premiere Pro에서 익숙했던 점은 무엇인가요?"
+    },
+    "rev:filmcraft:body": {
+      "h": "c56e268ebb27",
+      "t": "**기본적인 편집 방식은 그대로 익숙하게 사용할 수 있습니다.** Premiere처럼 원본 클립과 편집 결과가 타임라인 위에 나란히 표시됩니다. FilmCraft 가이드에는 Q와 W 같은 익숙한 리플 트리밍 단축키도 나와 있습니다."
+    },
+    "rev:filmcraft:result": {
+      "h": "777f5e57e55e",
+      "t": "**4K로 내보내려면 다시 시도할 시간을 남겨 두세요.** 4K 클립으로 작업하는 동안 FilmCraft가 두 번 멈췄습니다. 한 번은 타임라인을 이동하던 중이었고, 한 번은 내보내기가 끝날 때였습니다. 두 번째에는 파일이 만들어지지 않았습니다.\n\n두 번 다 다시 시도하니 됐지만, 마감 직전에 유일한 내보내기를 시작하지는 마세요."
+    },
+    "rev:filmcraft:snag": {
+      "h": "00f2b2932cc9",
+      "t": "FilmCraft에서 전체 영화를 직접 편집하거나 충돌 후 복구되는 방식을 테스트하지는 않았습니다. 짧은 프로젝트로 시작하고 복사본을 보관하세요."
+    },
+    "rev:filmcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:filmcraft:tradeoff": {
+      "h": "9d53836c0cac",
+      "t": "FilmCraft 문서에는 멀티캠 편집, 중첩 시퀀스, 믹싱에 관한 설명이 있습니다.\n\n**캡션은 직접 준비하고 플러그인을 확인하세요.** 제작사에 따르면 FilmCraft는 음성을 텍스트로 변환하거나 VST3, Audio Units, OpenFX 플러그인을 불러올 수 없습니다."
+    },
+    "rev:filmcraft:takeaway": {
+      "h": "622101a74398",
+      "t": "**새 짧은 영상을 만들 때 FilmCraft를 사용해 보세요.** Premiere의 레이아웃에 익숙하고 완성된 영상을 납품할 수 있다면 적합합니다. 각 카메라의 클립을 하나씩 열어 편집을 마친 뒤, 다른 작업을 취소하기 전에 소리가 포함된 내보내기 결과를 확인하세요.\n\n**Premiere Pro를 계속 사용하세요.** 고객이 편집 가능한 프로젝트를 보내는 경우 FilmCraft에서 열 수 없으므로 Premiere Pro가 필요합니다. After Effects나 플러그인에 의존하는 경우에도 Premiere Pro가 더 안전한 선택입니다."
+    },
+    "rev:filmcraft:desc": {
+      "h": "fac5414a511c",
+      "t": "FilmCraft는 Premiere와 비슷한 타임라인을 갖춘 무료 동영상 편집 프로그램입니다. 기존 편집 작업, SRT 자막, 4K 내보내기를 어떻게 처리하는지 살펴보세요."
+    },
+    "rev:filmcraft:v.intro": {
+      "h": "a44b7c76f65f",
+      "t": "FilmCraft는 Premiere Pro 사용법을 이미 아는 사람을 위한 무료 동영상 편집기입니다. 직접 완성할 새 영상을 만들 때 사용하세요. 계속 작업해야 하는 Premiere 프로젝트에는 적합하지 않습니다. FilmCraft에서는 해당 프로젝트를 열 수 없습니다."
+    },
+    "rev:filmcraft:v.good[0]": {
+      "h": "6daaae64db10",
+      "t": "**원본과 편집 결과를 계속 확인할 수 있습니다.** FilmCraft에는 각각을 보여 주는 모니터가 있고, 아래에 타임라인이 있습니다. 제작진은 익숙한 리플, 롤, 슬립, 슬라이드 도구를 소개합니다."
+    },
+    "rev:filmcraft:v.good[1]": {
+      "h": "93cb4483f966",
+      "t": "**캡션을 계속 편집할 수 있습니다.** SRT 파일을 가져와 문구를 수정한 다음 별도 파일로 다시 저장할 수 있습니다."
+    },
+    "rev:filmcraft:v.good[2]": {
+      "h": "2af4c2190762",
+      "t": "**들으면서 믹스를 조정할 수 있습니다.** FilmCraft 가이드에 따르면 재생 중에 페이더 조작을 녹음한 다음 타임라인에서 편집할 수 있습니다."
+    },
+    "rev:filmcraft:v.bad[0]": {
+      "h": "9d3d9aaedd14",
+      "t": "**Premiere에서 편집 작업을 옮기려면 다시 만들어야 할 수 있습니다.** FilmCraft는 Premiere 프로젝트를 열 수 없고, Premiere에서 내보낸 모든 타임라인에서 클립 연결이 끊겼습니다. Premiere를 사용할 수 있을 때 참고용 영상을 저장해 두세요."
+    },
+    "rev:filmcraft:v.bad[1]": {
+      "h": "b56adbb65e2d",
+      "t": "**카메라 설정을 확인하세요.** FilmCraft 제작사는 카메라 RAW를 지원하지 않는다고 안내합니다. 10-bit 4:2:2 H.264 및 HEVC 파일은 호환되는 Mac이 필요하다고 합니다."
+    },
+    "rev:filmcraft:v.bad[2]": {
+      "h": "4e28dcedad19",
+      "t": "**제작진은 아직 알파 버전이라고 안내합니다.** 유료 작업을 맡기 전에 본인 영상으로 완성된 동영상을 만들어 보세요."
     },
     "rev:filmcraft:win.alt": {
       "h": "f5c4c8b1f063",
@@ -79,34 +107,6 @@
     "rev:filmcraft:slides[2].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
-    },
-    "rev:filmcraft:headline": {
-      "h": "62aa22a599e2",
-      "t": "Premiere Pro에서 익숙했던 점은 무엇인가요?"
-    },
-    "rev:filmcraft:body": {
-      "h": "c56e268ebb27",
-      "t": "**기본적인 편집 방식은 그대로 익숙하게 사용할 수 있습니다.** Premiere처럼 원본 클립과 편집 결과가 타임라인 위에 나란히 표시됩니다. FilmCraft 가이드에는 Q와 W 같은 익숙한 리플 트리밍 단축키도 나와 있습니다."
-    },
-    "rev:filmcraft:result": {
-      "h": "3df8d6ced47e",
-      "t": "**4K 내보내기에 다시 시도할 시간을 남겨 두세요.** FilmCraft 웹 버전 0.21.1에서 4K 클립을 작업하던 중 두 번 멈췄습니다. 타임라인을 이동할 때 한 번, H.264 내보내기가 끝날 때 한 번 멈췄고 파일도 만들어지지 않았습니다. 두 작업 모두 다시 시도하자 성공했습니다."
-    },
-    "rev:filmcraft:snag": {
-      "h": "00f2b2932cc9",
-      "t": "FilmCraft에서 전체 영화를 직접 편집하거나 충돌 후 복구되는 방식을 테스트하지는 않았습니다. 짧은 프로젝트로 시작하고 복사본을 보관하세요."
-    },
-    "rev:filmcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "기능"
-    },
-    "rev:filmcraft:tradeoff": {
-      "h": "880646a71e97",
-      "t": "FilmCraft 문서에는 멀티캠 편집, 중첩 시퀀스, 믹싱 기능이 소개되어 있습니다.\n\n**자막은 직접 가져오고 플러그인 호환성을 확인하세요.** 제작진에 따르면 버전 0.21.1은 음성을 받아쓰거나 VST3, Audio Units, OpenFX 플러그인을 불러올 수 없습니다."
-    },
-    "rev:filmcraft:takeaway": {
-      "h": "0b1838bc1cca",
-      "t": "Premiere의 작업 방식에 익숙하고 완성된 영상을 납품할 수 있다면 **새 짧은 영상을 FilmCraft로 편집해 보세요**. 각 카메라의 클립을 하나씩 열고, 편집을 마친 다음 취소하기 전에 소리가 포함된 내보내기 결과를 확인하세요.\n\n고객이 편집 가능한 프로젝트를 보내는 경우 **Premiere Pro를 계속 사용하세요**. FilmCraft 웹 버전은 그런 프로젝트를 열 수 없습니다. After Effects나 플러그인에 의존하는 경우에도 Premiere Pro가 더 안전한 선택입니다."
     },
     "rev:filmcraft:method[0][0]": {
       "h": "9fa0c8e11e5c",
@@ -153,8 +153,8 @@
       "t": "4K 작업 중 멈춘 두 번의 사례는 M5 Pro MacBook, 메모리 48 GB, macOS 27.2 환경에서 FilmCraft 0.21.1 웹 버전을 사용할 때 발생했습니다. 새 세션에서는 타임라인을 여덟 번 이동해도 모두 정상 작동했고, 같은 설정으로 H.264를 다시 내보내자 성공했습니다."
     },
     "rev:filmcraft:method[11][0]": {
-      "h": "5195d15bc7e7",
-      "t": "미리보기와 내보낸 MOV에서 Ultra Key도 확인했습니다. 독립 실행형 FilmCraft 0.21.1 Mac 앱에서 자막을 편집하고 소리 없는 MP4와 MOV로 내보낸 결과도 살펴봤습니다."
+      "h": "cf5589292236",
+      "t": "미리보기와 내보낸 MOV에서 Ultra Key도 확인했습니다. 독립 실행형 FilmCraft 0.21.1 Mac 앱에서 캡션을 수정하고 프로젝트를 다시 열었습니다. 수정한 내용을 SRT 파일로 저장한 뒤 소리가 없는 MP4와 MOV 내보내기도 확인했습니다."
     },
     "rev:filmcraft:method[12][0]": {
       "h": "06f76d787df0",
@@ -165,24 +165,28 @@
       "t": "이 도구는 Kdenlive에서 OpenTimelineIO로 내보낸 짧은 영화도 열어, 인식하지 못한 전환 세 개를 크로스페이드로 처리했습니다. 별도로 FilmCraft 편집본 하나를 Final Cut Pro 7 XML과 AAF로 내보낸 뒤 두 파일을 다시 열어 봤습니다."
     },
     "rev:filmcraft:method[14][0]": {
-      "h": "c21dd7fd29a8",
-      "t": "FilmCraft의 작업 공간과 버전별 문서를 살펴보며 다른 기능도 확인했습니다."
+      "h": "4e1ccba7d1c6",
+      "t": "웹 버전에서 공개된 FCPXML 파일 11개를 열어 보았습니다. Apple은 내보내기에 FCPXML 1.13부터 1.15까지를 안내하고, FilmCraft 0.21.1은 1.9부터 1.11까지를 안내합니다."
     },
     "rev:filmcraft:method[15][0]": {
-      "h": "792422c29820",
-      "t": "Premiere Pro 27.0.1에서 자막, SRT 파일, 색상 조절, 키프레임, 한 프레임의 마스크, 타임라인 가져오기를 시도했습니다. 그 밖의 조절 기능은 메뉴와 문서에서 확인했습니다."
+      "h": "2bdb54667bad",
+      "t": "FilmCraft 작업 공간과 0.21.1 문서에서 다른 기능도 확인했습니다. 캡션, 플러그인, 카메라 형식의 제한도 살펴보았습니다."
     },
     "rev:filmcraft:method[16][0]": {
+      "h": "792422c29820",
+      "t": "Premiere Pro 27.0.1에서 캡션, SRT 파일, 색상 조절, 키프레임, 한 프레임의 마스크, 타임라인 가져오기를 시도했습니다. 다른 조절 기능은 메뉴와 문서에서 확인했습니다."
+    },
+    "rev:filmcraft:method[17][0]": {
       "h": "f362275f2191",
-      "t": "Premiere Pro는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급에서는 만점으로 계산합니다."
+      "t": "Premiere Pro는 자체 형식의 기준이므로 별도로 시험하지 않았습니다. 종합 등급에서는 만점을 받습니다."
     },
     "rev:filmcraft:compat.heading": {
       "h": "2c3e66bee86d",
       "t": "Premiere Pro 프로젝트를 가져올 수 있나요?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "0c500edb0270",
-      "t": "**교체한 장면의 시작 위치를 확인하세요.** From Bin으로 누락된 클립을 교체하면 편집 지점 대신 클립의 시작 부분부터 재생될 수 있습니다. 하지만 위치를 설정하면 FilmCraft의 Match Frame 명령으로 제대로 맞출 수 있습니다.\n\n**원본 영상과 함께 참고용 영상을 저장하세요.** FilmCraft는 편집 작업을 옮길 때 Final Cut Pro 7 XML, AAF, OpenTimelineIO를 지원한다고 안내합니다.\n\n하지만 FilmCraft 자체 명령줄 도구로 편집본을 XML 또는 AAF로 저장하고 다시 열었을 때 제목이 사라졌습니다.\n\nXML에서는 컷, 디졸브, 속도 변경, 확대, 음악 볼륨, 기본 색상 조정이 유지되었습니다. AAF에서는 속도 변경, 확대, 색상 조정도 사라졌습니다.\n\n**Kdenlive에서 가져온 경우 전환을 확인하세요.** 테스트한 Kdenlive 영상 한 편에서 FilmCraft 명령줄 도구는 익숙하지 않은 전환 세 개를 크로스페이드로 바꿨습니다.\n\n영상과 음악은 가져왔지만 제목은 사라졌고, 색상 조정은 Kdenlive에서 이미 누락된 상태였습니다."
+      "h": "8c8f799dd5da",
+      "t": "**대체 샷이 어디서 시작하는지 확인하세요.** FilmCraft의 From Bin 명령은 컷 지점이 아니라 클립의 시작 부분에서 재생할 수 있습니다. 위치를 설정한 다음 Match Frame을 사용하면 맞게 연결됩니다.\n\n**원본 영상과 함께 참고용 영상을 저장하세요.** FilmCraft는 편집 작업을 옮길 때 Final Cut Pro 7 XML, AAF, OpenTimelineIO를 지원한다고 안내합니다.\n\n하지만 편집 내용을 XML 또는 AAF로 저장한 뒤 다시 열었을 때 제목 하나가 사라졌습니다.\n\nXML에서는 컷, 디졸브, 속도 변경, 줌, 음악 음량, 기본 색상 조정이 유지됐습니다. AAF에서는 속도 변경, 줌, 색상 조정도 사라졌습니다.\n\n**Kdenlive에서 가져온다면 제목, 전환, 색상을 확인하세요.** 시험한 영상에서는 영상과 음악은 가져왔지만 제목은 사라졌고, 전환 세 개가 크로스페이드로 바뀌었습니다.\n\n색상 조정은 Kdenlive에서 이미 빠져 있었습니다."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -209,52 +213,56 @@
       "t": "지원하지 않음"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "045eac379551",
-      "t": "FilmCraft 웹 버전 0.21.1은 Premiere 프로젝트를 인식하지 못합니다. 제작진은 이후 테스트 빌드에서 부분적으로 지원한다고 설명하지만, 저희는 해당 빌드를 사용해 보지 않았습니다."
+      "h": "911760ffc21e",
+      "t": "FilmCraft에서는 열 수 없습니다. 제작사는 나중에 나온 테스트 빌드에서 부분적으로 지원한다고 설명하지만, 저희는 해당 빌드를 시험하지 않았습니다."
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
       "t": "12개 중 온전하게 열린 파일 0개"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "8ec53d5ec018",
-      "t": "타임라인 12개 모두 열렸지만 웹 버전에서 영상 파일을 연결하지 못했습니다. 타임라인은 저희가 직접 만든 것이므로 등급에는 반영하지 않습니다."
+      "h": "fba833d7a5bc",
+      "t": "타임라인 12개는 모두 열렸지만 FilmCraft가 영상 파일에 연결하지 못했습니다. 타임라인은 직접 만든 것이므로 등급에 반영하지 않습니다."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
       "t": "작동"
     },
     "rev:filmcraft:compat.table.row[2].c[1]": {
-      "h": "43ce080f1b99",
-      "t": "웹 버전은 자막을 가져오고 저장할 수 있습니다. 독립 실행형 Mac 앱에서는 프로젝트를 다시 열어도 수정한 내용을 계속 편집할 수 있었습니다."
+      "h": "8be6be113e90",
+      "t": "가져와서 수정하고 저장할 수 있습니다. 프로젝트를 다시 열어도 수정 내용을 계속 편집할 수 있습니다."
     },
     "rev:filmcraft:story:take-over-an-edit.heading": {
       "h": "000909c7b06d",
       "t": "Premiere Pro에서 편집하던 프로젝트를 이어서 작업할 수 있나요?"
     },
     "rev:filmcraft:story:take-over-an-edit.b[0].t[0]": {
-      "h": "59055890869b",
-      "t": "**계속 편집해야 하는 프로젝트라면 어렵습니다.** FilmCraft 웹 버전 0.21.1은 Premiere 프로젝트를 열 수 없습니다."
+      "h": "5d73d4542d1e",
+      "t": "**계속 작업해야 하는 프로젝트라면 적합하지 않습니다.** FilmCraft는 Premiere 프로젝트를 열 수 없고, Premiere에서 내보낸 타임라인 중 제대로 열린 것은 하나도 없었습니다."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "08319632b3c2",
-      "t": "대신 Premiere에서 타임라인 12개를 내보냈지만 하나도 제대로 열리지 않았습니다. FilmCraft에 위치를 알려 준 뒤에도 클립을 찾을 수 없었습니다. 여기서는 클립을 왼쪽에서 재생할 수 있지만, 편집에는 사용할 수 없습니다."
+      "h": "31d75457f393",
+      "t": "컷은 가져왔지만 클립은 계속 누락됐습니다. FilmCraft에 파일 위치를 알려 준 뒤에도 마찬가지였습니다."
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
-      "h": "43775d944a6b",
-      "t": "각 샷을 직접 교체할 수 있습니다. 짧은 영상이라면 괜찮을 수 있지만, 긴 영상에서는 손이 많이 갑니다."
+      "h": "450ba4d785e4",
+      "t": "이 경우 왼쪽에서 클립을 재생할 수 있지만, 편집에는 사용할 수 없습니다."
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
-      "h": "10273807c98c",
-      "t": "**편집 가능한 프로젝트가 아니라 완성된 영상을 보내세요.** FilmCraft의 명령줄 도구로 편집본을 XML 또는 AAF로 저장한 뒤 다시 열었을 때 제목이 사라졌습니다."
+      "h": "43775d944a6b",
+      "t": "각 샷을 직접 바꿀 수 있습니다. 짧은 영상이라면 괜찮을 수 있지만 긴 영상에서는 손이 많이 갑니다."
     },
-    "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
+    "rev:filmcraft:story:take-over-an-edit.b[4].t[0]": {
+      "h": "d2ab6a2f5ec0",
+      "t": "**편집 가능한 프로젝트 대신 완성된 영상을 보내세요.** FilmCraft에서 편집 내용을 XML 또는 AAF로 저장한 뒤 다시 열었을 때 제목 하나가 사라졌습니다."
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[5].img[0].alt": {
       "h": "1488e28a45e0",
-      "t": "Premiere Pro에서 내보낸 해와 나무, 집이 있는 그림자 인형극 장면"
+      "t": "Premiere Pro에서 내보낸, 해와 나무와 집이 나오는 그림자 인형극 장면"
     },
-    "rev:filmcraft:story:take-over-an-edit.b[4].img[1].alt": {
+    "rev:filmcraft:story:take-over-an-edit.b[5].img[1].alt": {
       "h": "ad275c64a154",
-      "t": "같은 편집본을 FilmCraft에서 열어 클립을 타임라인에 배치한 모습. 영상이 있어야 할 자리에 Media not found가 표시됨"
+      "t": "FilmCraft에서 같은 편집을 연 모습. 클립은 타임라인에 배치되어 있고, 영상이 있어야 할 곳에는 Media not found가 표시됩니다."
     },
     "rev:filmcraft:story:take-over-an-edit.credit[0]": {
       "h": "d41f68c66bd9",
@@ -273,8 +281,8 @@
       "t": "FilmCraft에서 인터뷰에 자막을 넣을 수 있나요?"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "c2a9d1715544",
-      "t": "**가능하지만 자막 문구는 직접 입력해야 합니다.** 문구를 입력하거나 SRT 파일을 가져오세요.\n\nPremiere Pro에서는 인터뷰 내용을 받아 적을 수 있어 긴 인터뷰의 타이핑을 크게 줄일 수 있습니다. 그래도 일부 단어는 수정해야 했습니다.\n\n독립형 FilmCraft Mac 앱에서는 수정한 내용과 타이밍이 별도의 SRT 파일에 반영됩니다.\n\n**형식을 바꾼 뒤 자막 설정을 확인하세요.** 미리보기에는 문구가 계속 표시되더라도 설정이 None으로 초기화될 수 있습니다."
+      "h": "5224c3f5b3a8",
+      "t": "**네, 하지만 문구를 직접 입력해야 합니다.** 직접 입력하거나 SRT 파일을 가져오세요.\n\nPremiere Pro는 인터뷰 음성을 텍스트로 변환할 수 있어 긴 영상에서는 입력할 수고를 크게 줄여 줍니다. 그래도 일부 문구는 수정해야 했습니다.\n\n수정 내용과 타이밍은 별도의 SRT 파일에 반영됩니다.\n\n**형식을 바꾼 뒤 캡션 설정을 확인하세요.** 미리보기에 문구가 계속 보여도 설정이 None으로 초기화될 수 있습니다."
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",
@@ -301,8 +309,8 @@
       "t": "FilmCraft에서 플러그인 없이 샷의 색을 보정할 수 있나요?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "7f6ac7f101f3",
-      "t": "**기본 보정은 가능합니다.** Premiere처럼 스코프가 샷 옆에 있어 화면을 조정하면서 하이라이트를 확인할 수 있습니다. 제작사 문서에는 섀도, 미드톤, 하이라이트용 휠이 따로 있다고 안내되어 있습니다.\n\n**OpenFX 플러그인에 의존하는 룩은 다시 만들어야 합니다.** FilmCraft 제작사에 따르면 이 버전에서는 해당 플러그인을 불러올 수 없습니다."
+      "h": "a9815c447df9",
+      "t": "**기본적인 수정에는 적합합니다.** Premiere처럼 샷 옆에 스코프가 표시되므로 화면을 조정하는 동안 하이라이트를 확인할 수 있습니다.\n\n제작사 문서에는 섀도, 미드톤, 하이라이트를 위한 개별 휠이 설명되어 있습니다.\n\n**OpenFX 플러그인에 의존하는 룩은 다시 만들어야 합니다.** FilmCraft 제작사는 해당 플러그인을 불러올 수 없다고 안내합니다."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -353,8 +361,8 @@
       "t": "FilmCraft에 제대로 된 오디오 믹서가 있나요?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "86758d7e8008",
-      "t": "**네, Premiere를 써 봤다면 익숙하게 느껴질 거예요.** FilmCraft 안내서에는 재생 중 페이더 조작을 녹음한 다음 타임라인에서 편집하는 방법이 나와 있습니다. 재생 중에 목소리가 나올 때 음악 볼륨을 낮출 수 있습니다.\n\n**먼저 오디오 플러그인을 확인하세요.** FilmCraft 0.21.1은 VST3 또는 Audio Units를 불러올 수 없어, 이 플러그인에 의존하는 믹스는 다시 만들어야 합니다."
+      "h": "d71d8c34bf8c",
+      "t": "**네, Premiere와 비슷한 방식으로 사용할 수 있습니다.** FilmCraft 안내서에는 재생 중 페이더 조작을 녹음한 다음 타임라인에서 편집하는 방법이 나와 있습니다. 재생 중에 목소리가 나올 때 음악을 낮출 수 있습니다.\n\n**먼저 오디오 플러그인을 확인하세요.** FilmCraft는 VST3나 Audio Units를 불러올 수 없으므로, 해당 플러그인에 의존하는 믹스는 다시 만들어야 합니다."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -397,8 +405,8 @@
       "t": "FilmCraft는 무료인가요?"
     },
     "rev:filmcraft:qa[0][1]": {
-      "h": "b30fe5369fb5",
-      "t": "네. FilmCraft는 오픈 소스이며 구독료가 없습니다. Adobe의 미국 개인용 Premiere 요금제는 연간 약정 시 월 $22.99이며, 매월 청구됩니다."
+      "h": "2f9da6a49543",
+      "t": "네. FilmCraft는 오픈 소스이며 구독료가 없습니다.\n\nAdobe의 미국 개인용 Premiere 요금제는 연간 약정으로 매월 청구되며, 월 $22.99입니다."
     },
     "rev:filmcraft:qa[0][2]": {
       "h": "15b73ecde154",
@@ -421,8 +429,8 @@
       "t": "충돌 후 편집 내용을 복구할 수 있나요?"
     },
     "rev:filmcraft:qa[2][1]": {
-      "h": "0ba790c97d64",
-      "t": "FilmCraft 제작사에 따르면 자동 저장과 최근 변경 사항 기록을 유지합니다. 복구 기능을 확인하려고 일부러 앱을 충돌시키지는 않았습니다. 중요한 프로젝트는 별도로 복사해 두세요."
+      "h": "445257fbb537",
+      "t": "FilmCraft 제작사에 따르면 자동 저장과 최근 변경 사항 기록을 유지합니다. 복구 기능은 확인하기 위해 일부러 앱을 강제 종료하지 않았습니다.\n\n중요한 프로젝트는 별도로 복사해 두세요."
     },
     "rev:filmcraft:qa[2][2]": {
       "h": "f15928b0e461",
@@ -433,8 +441,8 @@
       "t": "Windows나 Linux에서 카메라 영상을 열 수 있나요?"
     },
     "rev:filmcraft:qa[3][1]": {
-      "h": "848c411cefdf",
-      "t": "녹화 설정을 확인하세요. 제작사에 따르면 0.21.1 버전에서 10비트 4:2:2 H.264 및 HEVC를 사용하려면 호환되는 Mac이 필요합니다. 편집을 시작하기 전에 카메라별로 클립 하나씩 열어 보세요."
+      "h": "6cf294d33deb",
+      "t": "녹화 설정을 확인하세요. 제작사에 따르면 10-bit 4:2:2 H.264 및 HEVC에는 호환되는 Mac이 필요합니다.\n\n편집을 시작하기 전에 각 카메라의 클립을 하나씩 시험해 보세요."
     },
     "rev:filmcraft:qa[3][2]": {
       "h": "da505dafc6e6",
@@ -445,16 +453,16 @@
       "t": "Final Cut Pro 타임라인을 FilmCraft로 가져올 수 있나요?"
     },
     "rev:filmcraft:qa[4][1]": {
-      "h": "6cdda9ea9c8a",
-      "t": "공개된 FCPXML 파일 11개를 FilmCraft 웹 버전에서 열어 봤습니다. 어느 파일도 메인 타임라인의 제목을 유지하지 못했습니다. Apple은 내보내기에 FCPXML 1.13부터 1.15까지를 안내합니다. FilmCraft 0.21.1은 1.9부터 1.11까지를 안내합니다. 라이브러리와 원본 영상은 보관하세요."
+      "h": "f79c27ddd3b6",
+      "t": "**모든 요소가 그대로 유지되지는 않습니다.** 시험한 공개 파일 중 메인 타임라인의 제목을 유지한 파일은 하나도 없었습니다.\n\nFilmCraft가 안내하는 FCPXML 버전은 Apple이 내보내기용으로 안내하는 버전보다 오래됐습니다. 라이브러리와 원본 영상은 보관하세요."
     },
     "rev:filmcraft:qa[4][2]": {
       "h": "f45c18b9eaf6",
       "t": "FilmCraft 타임라인 형식"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "8b8a70ab789f",
-      "t": "FilmCraft 웹 0.21.1은 Premiere 프로젝트 파일을 지원하지 않습니다. 제작사는 이후 테스트 빌드에서 일부 가져오기를 지원한다고 설명하지만, 저희는 확인하지 않았습니다."
+      "h": "636f425b2ae6",
+      "t": "FilmCraft는 Premiere 프로젝트 파일을 열 수 없습니다. 제작사는 나중에 나온 테스트 빌드에서 일부 가져오기를 지원한다고 설명하지만, 저희는 해당 빌드를 시험하지 않았습니다."
     },
     "rev:filmcraft:note:multicam": {
       "h": "28968540b9fc",
@@ -473,12 +481,12 @@
       "t": "FilmCraft는 믹서에 라우드니스 미터가 있다고 안내합니다. Premiere에서 미터를 찾았지만 믹스를 측정하지는 않았습니다."
     },
     "rev:filmcraft:note:captions": {
-      "h": "9c29522ac4ee",
-      "t": "Premiere에서 음성을 받아 적었지만 일부 수정이 필요했습니다. FilmCraft 0.21.1에서는 자막을 직접 입력하거나 가져와야 합니다. 제작사는 이후 테스트 빌드에서 받아쓰기 기능을 지원한다고 설명합니다."
+      "h": "2f7d3dfdd3be",
+      "t": "Premiere는 음성을 텍스트로 변환했지만 일부 수정이 필요했습니다. FilmCraft에서는 캡션을 직접 입력하거나 가져와야 합니다. 제작사는 나중에 나온 테스트 빌드에서 음성 텍스트 변환을 지원한다고 설명합니다."
     },
     "rev:filmcraft:note:cutout": {
-      "h": "fba8e8c27b6b",
-      "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 표시했습니다. 추적 기능은 확인하지 않았습니다. FilmCraft에는 해당 도구가 없습니다. 웹 버전의 Ultra Key로 그림에 그린 도형의 단색 녹색 배경을 제거했지만, 가장자리가 부드럽게 좁아지고 약간 색이 입혀졌습니다."
+      "h": "967fb9ea5724",
+      "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 표시했습니다. 추적 기능은 확인하지 않았습니다. FilmCraft에는 이 도구가 없습니다. FilmCraft의 Ultra Key는 그림으로 만든 도형에서 단색 녹색 배경을 제거했지만, 가장자리가 흐려지고 약간의 색조가 남았습니다."
     },
     "rev:filmcraft:note:steady": {
       "h": "d83bdab4760b",
@@ -489,12 +497,12 @@
       "t": "FilmCraft 제작진은 Windows와 Linux용 버전은 macOS용보다 테스트를 적게 한다고 말합니다."
     },
     "rev:filmcraft:note:exchange": {
-      "h": "892995a26565",
-      "t": "Premiere에서 내보낸 타임라인 12개 중 FilmCraft 웹 버전에서 제대로 열린 것은 하나도 없었습니다. 타임라인은 열렸지만 클립을 연결하지 못했습니다. Premiere는 자체 OpenTimelineIO 및 AAF 내보내기 파일을 다시 열었지만 색상 조정이 적용되지 않았습니다. FilmCraft 명령줄 도구로 자체 Final Cut Pro 7 XML 및 AAF 내보내기 파일을 다시 열었을 때는 둘 다 제목 하나가 빠져 있었습니다."
+      "h": "182bab0e5c1f",
+      "t": "Premiere에서 내보낸 타임라인 12개는 FilmCraft에서 하나도 제대로 열리지 않았고, 클립에도 연결되지 않았습니다. Premiere에서 자체 OpenTimelineIO 및 AAF 내보내기를 다시 열었을 때는 색상 조정이 빠져 있었습니다. FilmCraft에서 자체 Final Cut Pro 7 XML 및 AAF 내보내기를 다시 열었을 때는 두 파일 모두 제목 하나가 사라졌습니다."
     },
     "rev:filmcraft:note:srt": {
-      "h": "4aff05524945",
-      "t": "Premiere와 FilmCraft 웹 버전은 SRT 자막을 가져오고 저장할 수 있습니다. 웹 버전은 MP4 및 MOV로 내보낼 때 자막을 영상에 입히고 소리도 포함했습니다."
+      "h": "7daa40a21858",
+      "t": "Premiere와 FilmCraft에서는 SRT 자막을 가져오고 저장할 수 있습니다. FilmCraft는 소리가 포함된 MP4 및 MOV 내보내기에 문구를 영상으로 입히기도 했습니다."
     },
     "rev:filmcraft:note:color": {
       "h": "63ec8fc82029",
@@ -535,6 +543,14 @@
     "orig:premiere-pro:slides[3].alt": {
       "h": "3326713c8e62",
       "t": "오디오 믹서가 열린 Premiere Pro"
+    },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     },
     "orig:premiere-pro:ch[0].fit": {
       "h": "fb2893e3e94f",

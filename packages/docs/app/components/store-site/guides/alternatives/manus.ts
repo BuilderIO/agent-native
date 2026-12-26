@@ -3,7 +3,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
-  lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. **Hermes Agent** and **OpenClaw** run on a computer you choose, so you decide which machine stays on.",
+  lead: "Manus says it can keep working on a research job in the cloud while your laptop is closed. Hermes Agent and OpenClaw run on a computer you choose, so **you decide which machine stays on**.",
   overview:
     "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
   original: {
@@ -34,7 +34,7 @@ export const manusAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Manus is the easiest of the three for research that ends in slides or a website, but its credits can run out faster than you expect.**",
+        "**Manus is the easiest of the three for research that ends in slides or a website**, but its credits can run out faster than you expect.",
       good: [
         "**You can edit the numbers behind a chart.** Manus says the PowerPoint mode it introduced in beta keeps chart data in the slide deck.",
         "**You can step in when it gets stuck.** Manus says you can take over its browser if a site asks for a code or a human check.",
@@ -102,7 +102,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Hermes Agent covers more of Manus’s jobs than OpenClaw does, with schedules and chat apps included, but you supply the machine and the model.**",
+          "**Hermes Agent covers more of Manus’s jobs than OpenClaw does, with schedules and chat apps included**, but you supply the machine and the model.",
         good: [
           "**You can run a model on your own computer.** Its makers say Hermes Agent can run open models entirely on your machine, with no account to open and no key to pay for. You can also switch to a hosted provider whenever you want.",
           "**You can ask from chat apps, on a schedule.** Its makers say you can chat with Hermes Agent from Telegram, Discord, Slack, WhatsApp, Signal or email, and schedule tasks to run automatically and deliver results back to those chats.",
@@ -168,7 +168,7 @@ export const manusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though the version Get installs leaves out its chat apps and schedules.**",
+          "OpenClaw can handle small recurring chores cheaply if you’re willing to tinker, though **the version Get installs leaves out its chat apps and schedules**.",
         good: [
           "**You can ask from your phone.** One person used OpenClaw to post a daily itinerary in a WhatsApp group on a trip.",
           "**You can edit its memory.** One user keeps OpenClaw’s notes in files they can read, change and track over time.",
@@ -238,7 +238,7 @@ export const manusAlternatives: AlternativesGuide = {
     heading: "Can you bring your setup and slides with you?",
     table: {
       takeaway:
-        "Keep your own copies, and put self-run assistants on a machine that stays on.",
+        "Keep your own copies, and **put self-run assistants on a machine that stays on**.",
       columns: [
         "OpenClaw setup",
         "Runs while your laptop is closed",

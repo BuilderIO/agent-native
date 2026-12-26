@@ -13,7 +13,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
   ],
   lead: "Neither Brave nor Zen syncs through your Google Account. Keep Chrome available until you’ve checked your passwords and bookmarks in the new browser.",
   overview:
-    "Brave uses the same extension store as Chrome and blocks third-party ads from the start. Zen gives each project its own space, but needs Firefox add-ons.",
+    "Brave uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons**.",
   original: {
     intro:
       "Google’s browser keeps your bookmarks and passwords handy across devices when you sign in.",

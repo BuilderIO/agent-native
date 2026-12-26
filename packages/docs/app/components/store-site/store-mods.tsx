@@ -25,7 +25,7 @@ import {
   isReleased,
   supportsLargeCards,
 } from "./store-content";
-import { Highlights } from "./store-highlights";
+import { Highlights, stripHighlights } from "./store-highlights";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
@@ -117,7 +117,7 @@ function ModTile({ mod, summary }: { mod: Mod; summary?: string | undefined }) {
   const copy = useModCopy();
   const t = useT();
   const image = modCardPoster(mod);
-  const text = summary ?? copy.summary(mod.id);
+  const text = stripHighlights(summary ?? copy.summary(mod.id));
   return (
     <FeatureCard
       to={modHref(path, mod)}
@@ -235,7 +235,7 @@ export function ModRows({
                   {" · "}
                 </>
               )}
-              {summaries?.[mod.id] ?? copy.summary(mod.id)}
+              {stripHighlights(summaries?.[mod.id] ?? copy.summary(mod.id))}
             </>
           }
           action={t("store.viewDetails")}
@@ -482,8 +482,8 @@ export function ModHost({ mod }: { mod: Mod }) {
               />
             </Link>
           </h2>
-          <p className="m-0 max-w-prose text-base leading-relaxed">
-            {summary}{" "}
+          <p className="m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
+            <Highlights text={summary} />{" "}
             {isReleased(host.id) &&
               (product && !notPlainlyOpenSource.has(host.id)
                 ? t("store.modDetail.alternativeInfo", {
@@ -558,7 +558,7 @@ export function ReviewMods({ appId, name }: { appId: string; name: string }) {
   return (
     <section
       id="mods"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
       <div className="flex items-center justify-between gap-5">
         <h2 className="m-0 text-2xl font-medium tracking-tight">
@@ -572,20 +572,20 @@ export function ReviewMods({ appId, name }: { appId: string; name: string }) {
           <IconArrowRight size={15} aria-hidden />
         </Link>
       </div>
-      <p className="mt-4 mb-0 max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
+      <p className="mt-4 mb-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]">
         <Highlights text={modIntro(appId, name)} />{" "}
         <Link className={link} to={path(modsHub.path)}>
           {reviewMods.what}
         </Link>
       </p>
+      <div className="mt-6">
+        <AppModList list={list} />
+      </div>
       {offersMods(appId) && (
-        <div className="mt-5">
+        <div className="mt-6">
           <MakeModAction appId={appId} />
         </div>
       )}
-      <div className="mt-8">
-        <AppModList list={list} />
-      </div>
     </section>
   );
 }
@@ -624,7 +624,7 @@ export function StoreMods({
         </Link>
       </h2>
       {!current && (
-        <p className="m-0 -mt-2 text-base leading-relaxed text-[var(--b-text-secondary)]">
+        <p className="m-0 -mt-2 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
           {locale === "en-US" && host ? (
             <Highlights text={modIntro(appId, host.name)} />
           ) : (

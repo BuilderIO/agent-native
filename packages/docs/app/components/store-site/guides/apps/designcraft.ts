@@ -25,7 +25,7 @@ export const designcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "DesignCraft makes it easy to give a whole magazine a consistent look, from the headlines to the way text wraps around photos. It’s a good fit if you publish the PDF yourself, but a risky choice if a client needs to keep editing in InDesign.",
+      "DesignCraft makes it easy to give a whole magazine a consistent look, from the headlines to the way text wraps around photos. It’s **a good fit if you publish the PDF yourself**, but a risky choice if a client needs to keep editing in InDesign.",
     good: [
       "**Redesign a whole issue at once.** Change a heading style once and every heading that uses it follows.",
       "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame.",
@@ -45,7 +45,7 @@ export const designcraft: AppGuide = {
   snag: "**Books take more care.** DesignCraft’s makers warn that it can add pages you’ll struggle to remove, so link frames by hand when you have a fixed page count.",
   comparison: "Features",
   tradeoff:
-    "InDesign can build one index across several chapters and collect comments through a shared link. Those are the features you’re most likely to miss when several people edit and proof a book together.",
+    "**InDesign is better for team reviews.** You can collect everyone’s comments through a shared link and build one index across several chapters.",
   performance: indesignPerformance.summary,
   compatibility: {
     heading: "Can you send DesignCraft work back to InDesign?",
@@ -89,6 +89,8 @@ export const designcraft: AppGuide = {
   ],
   original: "indesign",
   studies: {},
+  activity:
+    "DesignCraft is still **too new to judge its release pace** from a single full month.",
   stories: [
     {
       kind: "story",
@@ -154,7 +156,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**It’s easy to change the look of a whole publication and still make exceptions.** For a newsletter, you can give every section heading a new look by editing its paragraph style.",
+            "You can **restyle a whole publication and still make exceptions.** For a newsletter, you can give every section heading a new look by editing its paragraph style.",
           ],
         },
         {

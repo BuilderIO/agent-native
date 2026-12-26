@@ -60,7 +60,7 @@ export const posthog: AppGuide = {
         },
       ],
     },
-    body: "Run both services side by side before you compare totals. PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ.",
+    body: "**Run both services side by side before you compare totals.** PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ.",
     evidence: {
       label: "PostHog’s guide to moving from Amplitude",
       href: "https://posthog.com/docs/migrate/migrate-from-amplitude",
@@ -106,6 +106,23 @@ export const posthog: AppGuide = {
             "Amplitude lists one active experiment at a time on Free and Plus. Its guide to experiment results and its ",
             { text: "pricing page", href: "https://amplitude.com/pricing" },
             " offer the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test.",
+          ],
+        },
+        {
+          text: [
+            "Our picture below is PostHog’s own results screen, running locally on made-up sample data: the original checkout converted at 25.00%, a one-step variant at 32.95% and an express variant at 29.55%. The figures illustrate the screen, not real shoppers.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "PostHog",
+              detail: "Experiment results (sample data)",
+              src: "/store-preview/guides/posthog/posthog-experiment.png",
+              alt: "PostHog experiment results titled Checkout layouts (sample data), comparing the original checkout at 25.00% completed with a one-step variant at 32.95% and an express variant at 29.55%",
+              width: 1432,
+              height: 1078,
+            },
           ],
         },
       ],

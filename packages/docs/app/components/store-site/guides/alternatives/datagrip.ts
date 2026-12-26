@@ -4,12 +4,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  lead: "**DBeaver Community and DbGate Community let you query databases at work for free.** DataGrip needs a subscription for paid work, but it can show which queries a rename affects and write a script to bring two schemas into line.",
+  lead: "DBeaver Community and DbGate Community let you **query databases at work for free**. DataGrip needs a subscription for paid work, but it can show which queries a rename affects and write a script to bring two schemas into line.",
   overview:
     "DBeaver covers the widest range of databases and shows the SQL behind an edit before you save it. DbGate includes MongoDB for free and writes a join from the links between tables.",
   original: {
     intro:
-      "DataGrip is JetBrains’ SQL editor, free for non-commercial use and available by subscription for paid work.",
+      "DataGrip is JetBrains’ SQL editor, **free for non-commercial use** and available by subscription for paid work.",
     slides: [
       {
         src: "/store-preview/guides/datagrip/query-datagrip.webp",
@@ -34,7 +34,7 @@ export const datagripAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**DataGrip is the strongest of the three for people who write SQL all day, and more app than you need for an occasional lookup.**",
+        "**DataGrip is the strongest of the three for people who write SQL all day**, and more app than you need for an occasional lookup.",
       good: [
         "**It suggests columns as you type.** Start a condition and DataGrip offers matching names from your tables. JetBrains says it can also fill in a join when a foreign key connects the tables.",
         "**You can check a rename before you make it.** JetBrains’ guide shows how to review the places that use a column name and leave individual references alone.",
@@ -109,7 +109,7 @@ export const datagripAlternatives: AlternativesGuide = {
   apps: {
     dbeaver: {
       intro:
-        "DBeaver Community is an open source database app you can use at work for free.",
+        "DBeaver Community is a free, open source choice for writing SQL at work. You can **trace a join in a diagram** and check the cost of a query in a tree.",
       slides: [
         {
           src: "/store-preview/guides/datagrip/query-dbeaver.webp",
@@ -135,7 +135,7 @@ export const datagripAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DBeaver Community is the broadest free choice here if you work with many kinds of database, as long as you can live with a busy window.**",
+          "**DBeaver Community is the broadest free choice here** if you work with many kinds of database, as long as you can live with a busy window.",
         good: [
           "**You can work across files with SQL.** One DBeaver user describes connecting to DuckDB to join CSV and Excel files as if they were tables.",
           "**A diagram helps you find the right tables.** Follow the links from bookings to tickets before you write a join. You can see which columns connect them.",
@@ -226,7 +226,7 @@ export const datagripAlternatives: AlternativesGuide = {
     },
     dbgate: {
       intro:
-        "DbGate Community is a free, open source database app for SQL databases and MongoDB.",
+        "DbGate Community is a free, open source choice if you **work with both SQL and MongoDB**. You can check the SQL behind your edits before you save.",
       slides: [
         {
           src: "/store-preview/guides/datagrip/query-dbgate.webp",
@@ -239,14 +239,14 @@ export const datagripAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DbGate is the pick if you need MongoDB for free at work, but comparisons, charts and its AI assistant cost extra.**",
+          "**DbGate is the pick if you need MongoDB for free at work**, but comparisons, charts and its AI assistant cost extra.",
         good: [
           "**MongoDB is free.** DbGate lists MongoDB, DuckDB and Firebird among the databases its free edition supports, where DBeaver keeps MongoDB for paid editions.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",
           "**It writes the join for you.** Insert SQL Join fills in the matching columns from the foreign key between your tables.",
         ],
         bad: [
-          "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra.",
+          "**Comparing databases costs extra.** DbGate reserves its comparison tool for Premium.",
           "**There is no plan view of its own.** Run EXPLAIN yourself and read the result as text, as the picture shows. To read a query plan as a tree with costs, use DataGrip or DBeaver.",
           "**Renaming does not update your saved SQL.** We found no way to update saved queries that use the old column name.",
         ],

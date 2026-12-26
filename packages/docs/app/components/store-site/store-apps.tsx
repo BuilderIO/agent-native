@@ -37,6 +37,7 @@ import {
   appsInGroup,
   isListed,
 } from "./store-content";
+import { Highlights } from "./store-highlights";
 import { InterfaceGallery } from "./store-interface-gallery";
 import {
   listingCopy,
@@ -486,8 +487,8 @@ export function AppDetail({ app }: { app: App }) {
               )}
             </div>
             {intro && (
-              <p className="m-0 max-w-[72ch] text-lg leading-relaxed">
-                {intro}
+              <p className="m-0 max-w-[68ch] text-lg leading-relaxed text-[var(--b-text-secondary)]">
+                <Highlights text={intro} />
               </p>
             )}
             {(legacyUrl || template) && (
@@ -535,7 +536,7 @@ export function AppDetail({ app }: { app: App }) {
           ) : shot ? (
             // The thin line lies over the picture's edge, so a white picture still
             // ends somewhere on a light page and a clip and its still have the same size.
-            <div className="relative max-w-[960px] rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]">
+            <div className="relative w-full rounded-xl after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-[var(--b-border-default)]">
               {clip ? (
                 <StoreVideo
                   hero
@@ -559,16 +560,35 @@ export function AppDetail({ app }: { app: App }) {
           ) : null}
           {(description.length > 0 || readingPath) && (
             <Shelf title={t("store.modDetail.about", { app: app.name })}>
-              <div className="flex max-w-[72ch] flex-col gap-4 text-base leading-relaxed">
-                {description.map((paragraph) => (
-                  <p key={paragraph} className="m-0">
-                    {paragraph}
-                  </p>
-                ))}
+              <div
+                className={
+                  description.length > 0 && highlights?.length
+                    ? "grid gap-6 text-base leading-relaxed text-[var(--b-text-secondary)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-12"
+                    : "flex max-w-[68ch] flex-col gap-4 text-base leading-relaxed text-[var(--b-text-secondary)]"
+                }
+              >
+                {description.length > 0 && (
+                  <div className="flex max-w-[68ch] flex-col gap-4">
+                    {description.map((paragraph) => (
+                      <p key={paragraph} className="m-0">
+                        <Highlights text={paragraph} />
+                      </p>
+                    ))}
+                  </div>
+                )}
                 {!!highlights?.length && (
-                  <ul className="m-0 list-disc space-y-1.5 ps-5 marker:text-[var(--b-text-secondary)]">
+                  <ul
+                    className={
+                      "m-0 list-disc space-y-2 ps-5 marker:text-[var(--b-text-secondary)]" +
+                      (description.length > 0
+                        ? " lg:border-s lg:border-[var(--b-border-subtle)] lg:ps-10"
+                        : "")
+                    }
+                  >
                     {highlights.map((feature) => (
-                      <li key={feature}>{feature}</li>
+                      <li key={feature}>
+                        <Highlights text={feature} />
+                      </li>
                     ))}
                   </ul>
                 )}

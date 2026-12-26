@@ -1,3 +1,4 @@
+import { dropboxPerformance } from "../dropbox-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -37,5 +38,6 @@ export const dropbox: OriginalGuide = {
     "Dropbox lists 2 GB free with Basic. For one person, Plus includes 2 TB at the regular US price of $11.99 a month or $9.99 a month billed yearly. Checked in December 2026.",
   choices: [],
   guideLink: "Best Dropbox alternatives",
+  performance: dropboxPerformance,
   studies: [],
 };

@@ -6,10 +6,10 @@ export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
   lead: "**NoteCraft suits people who want OneNote’s notebooks and sections in folders they can back up.** Try AFFiNE for a new project with sketches and text, or keep OneNote if you share notebooks or rely on precise pen marks.",
   overview:
-    "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. Pen marks can shift in the move, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out.",
+    "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. **Pen marks can shift in the move**, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out.",
   original: {
     intro:
-      "Microsoft OneNote organizes notes into notebooks, sections and pages. The web app is free with a Microsoft account.",
+      "Microsoft OneNote organizes notes into notebooks, sections and pages. **The web app is free with a Microsoft account.**",
     slides: [
       {
         src: "/store-preview/guides/onenote/official-onenote.webp",
@@ -94,7 +94,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   apps: {
     notecraft: {
       intro:
-        "NoteCraft’s own desktop app puts a familiar OneNote layout over ordinary folders on your computer.",
+        "NoteCraft’s own desktop app puts a familiar OneNote layout over **ordinary folders on your computer**.",
       slides: [
         {
           src: "/store-preview/guides/onenote/page-notecraft.webp",
@@ -195,7 +195,7 @@ export const onenoteAlternatives: AlternativesGuide = {
     },
     affine: {
       intro:
-        "AFFiNE is a free workspace where a page can turn into a whiteboard and back again.",
+        "AFFiNE is a free workspace where **a page can turn into a whiteboard and back again**.",
       slides: [
         {
           src: "/store-preview/guides/tldraw/board-affine.webp",
@@ -266,7 +266,7 @@ export const onenoteAlternatives: AlternativesGuide = {
       caption:
         "We found a way to import OneNote sections into NoteCraft, but no way to send an editable notebook back.",
     },
-    body: "**Read NoteCraft’s import messages** and compare the pages you need with the originals.",
+    body: "Read NoteCraft’s import messages and **compare the pages you need with the originals**.",
     evidence: {
       label: "NoteCraft’s guide to moving notes",
       href: "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/move-your-notes.md",

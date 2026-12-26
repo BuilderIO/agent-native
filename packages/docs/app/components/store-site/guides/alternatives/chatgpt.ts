@@ -4,9 +4,9 @@ import type { AlternativesGuide } from "../types";
 export const chatgptAlternatives: AlternativesGuide = {
   slug: "chatgpt",
   credits: [{ text: "Open WebUI picture: an example answer we wrote." }],
-  lead: "ChatGPT comes with a model ready to answer your first question. **Open WebUI** covers nearly everything in our table, with a server to set up and a model to connect.\n\n**Jan** is a normal desktop app you download and open, with a model that runs on your own computer.",
+  lead: "ChatGPT comes with a model ready to answer your first question. Open WebUI covers nearly everything in our table, with **a server to set up and a model to connect**.\n\nJan is a normal desktop app you download and open, with a model that runs on your own computer.",
   overview:
-    "OpenAI lists **web search and image generation** among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can **compare two models’ answers** side by side.\n\nJan’s projects let every chat in them ask about the same files.",
+    "OpenAI lists web search and image generation among ChatGPT’s built-in tools. Open WebUI can do both once you set them up, and it can compare two models’ answers side by side.\n\nJan’s projects let every chat in them ask about the same files.",
   original: {
     intro:
       "ChatGPT is OpenAI’s hosted assistant. You can start with a question, a photo or a voice message.",
@@ -28,7 +28,7 @@ export const chatgptAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "With ChatGPT, you can translate a photo or make an image without setting up a model or server.",
+        "With ChatGPT, you can translate a photo or make an image **without setting up a model or server**.",
       good: [
         "**You can search before you sign in.** OpenAI says you can ask ChatGPT to look something up on the web without an account.",
         "**You can explore a spreadsheet.** OpenAI’s guide shows how ChatGPT runs Python on your data. On the web, you can point to a spot on an interactive chart to see the value.",
@@ -115,7 +115,7 @@ export const chatgptAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Open WebUI suits a household or a small team that wants one shared chat app and has someone willing to look after it.**",
+          "**Open WebUI suits a household or a small team that wants one shared chat app**, and has someone willing to look after it.",
         good: [
           "**You can get a second opinion.** Its guide shows two models answering the same question side by side, so you can pick the reply to build on.",
           "**The family can share it.** One parent runs it on a home server, and their teenager has a separate account that stays on the home network.",
@@ -196,7 +196,7 @@ export const chatgptAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Jan is the easiest way to keep your chats on your own computer, as long as you can live with a small model that sometimes gets facts wrong.**",
+          "Jan is **the easiest way to keep your chats on your own computer**, as long as you can live with a small model that sometimes gets facts wrong.",
         good: [
           "**It opens and works.** Its own 2.8 GB model downloads, and answers come without a server, an account or a key.",
           "**Web search needs no key.** Jan’s guide says built-in web search is on by default and works with no API key, with a model that can use tools.",
@@ -250,7 +250,7 @@ export const chatgptAlternatives: AlternativesGuide = {
         "Gemini is Google’s assistant in a browser or app, with Google’s models behind it. We haven’t tried Gemini yet.",
       review: {
         intro:
-          "**Gemini suits you if you already use Google’s apps and want an assistant with nothing to set up.**",
+          "Gemini suits you if you already use Google’s apps and want **an assistant with nothing to set up**.",
         good: [
           "**You can try Gemini on the web without signing in.** You can ask basic text questions. Sign in with a Google Account to attach files or save your history.",
           "**It can read files you attach.** Signed in, you can attach documents, spreadsheets, notebooks, photos, videos and more, up to 10 supported files in the same prompt, subject to availability. Files from Drive need History on and Google Workspace connected in Gemini.",
@@ -297,7 +297,7 @@ export const chatgptAlternatives: AlternativesGuide = {
     heading: "Can you bring your ChatGPT chats with you?",
     table: {
       takeaway:
-        "Export your ChatGPT history before you leave, and upload your documents again.",
+        "**Export your ChatGPT history before you leave**, and upload your documents again.",
       columns: ["Documents and files", "Chat history", "What to expect"],
       rows: [
         {

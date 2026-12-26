@@ -199,7 +199,7 @@ export const figma: GuideData = {
     ],
   },
   gridIntro:
-    "**All four cover everyday drawing**: shapes, comments and auto layout, which resizes a design as its contents change. Figma pulls ahead when a team shares a library or relies on plugins. Among the free apps, the big gap is prototypes. OpenPencil can’t link screens yet.",
+    "All four cover everyday drawing: shapes, comments and auto layout, which resizes a design as its contents change. **Figma pulls ahead when a team shares a library or relies on plugins.** Among the free apps, the big gap is prototypes. OpenPencil can’t link screens yet.",
   feedback: [
     {
       name: "Figma",

@@ -234,6 +234,8 @@ export const onenote: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "NoteCraft can import OneNote notebooks, but **pictures and pen marks can change in the move**. AFFiNE calls its OneNote import experimental.",
   feedback: [
     {
       name: "Microsoft OneNote",
@@ -309,7 +311,7 @@ export const onenote: GuideData = {
     ],
   ],
   takeaway:
-    "**Choose NoteCraft’s desktop app for opening old notebooks and storing the pages as files.** Keep the originals until you trust the copy.\n\n**Choose AFFiNE for a new project that mixes writing and sketches.** Keep OneNote for handwriting or shared notebooks.\n\nCheck with your school or employer before taking a copy of a notebook that belongs to them.",
+    "Choose NoteCraft’s desktop app for opening old notebooks and storing the pages as files. **Keep the originals until you trust the copy.**\n\nChoose AFFiNE for a new project that mixes writing and sketches. Keep OneNote for handwriting or shared notebooks.\n\nCheck with your school or employer before taking a copy of a notebook that belongs to them.",
   method:
     "The File menu worked in NoteCraft’s web version 0.0.42 but froze in 0.0.34 in Agent-Native Desktop.\n\nWe used university guides and documentation for importing OneNote notebooks. We couldn’t confirm whether you can start the current version without an account.\n\nNoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nHomebrew lists a new version of OneNote for Mac in each of the 12 months we checked.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nWe used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. For AFFiNE we used its published code and documentation. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We didn’t sign in to OneNote. We left sorting notes into notebooks and sections out of the feature table, because we couldn’t check it in OneNote. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 10 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };

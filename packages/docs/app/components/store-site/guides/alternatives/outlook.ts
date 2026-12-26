@@ -24,7 +24,7 @@ export const outlookAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**Outlook is hard to beat if your day runs on meeting invitations, but its search and syncing draw complaints.**",
+        "**Outlook is hard to beat if your day runs on meeting invitations**, but its search and syncing draw complaints.",
       good: [
         "**Mail and calendar live together.** An invitation arrives, you see what else is on that day, and you answer it. One person moved their phone over for just that reason and wouldn’t go back.",
         "**You can separate important mail from the rest.** Focused Inbox puts messages in two groups, Focused and Other.",
@@ -87,7 +87,7 @@ export const outlookAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Thunderbird suits anyone who juggles several accounts and a Google calendar, but it won’t sort your mail for you.**",
+          "**Thunderbird suits anyone who juggles several accounts and a Google calendar**, but it won’t sort your mail for you.",
         good: [
           "**One list can hold several accounts.** Unified Folders can show every inbox in one list, including Gmail and work mail.",
           "**Calendar invitations work by email.** Thunderbird can email guests when you make an event, and save invitations people send you to a synced calendar.",
@@ -146,7 +146,7 @@ export const outlookAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**MailCraft is for people who miss classic Outlook, and the real test is whether your workplace lets it sign in.**",
+          "**MailCraft is for people who miss classic Outlook**, and the real test is whether your workplace lets it sign in.",
         good: [
           "**The desktop app can open an old Outlook archive.** MailCraft says it imports mail, contacts, calendar entries and tasks from a .pst file.",
           "**You can plan meetings in the desktop app.** With a Microsoft 365 work account, MailCraft says you can send and answer invitations and see when colleagues are free, with a Teams link.",
@@ -216,7 +216,7 @@ export const outlookAlternatives: AlternativesGuide = {
     heading: "Can you move your Outlook mail and archives?",
     table: {
       takeaway:
-        "Keep the original .pst until the copy is checked, and test sending before you rely on a work account.",
+        "Keep the original .pst until the copy is checked, and **test sending before you rely on a work account**.",
       columns: [
         "Old .pst archive",
         "Server mail (Microsoft 365 / Gmail)",

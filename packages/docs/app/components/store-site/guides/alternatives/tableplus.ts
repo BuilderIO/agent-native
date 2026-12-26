@@ -4,12 +4,12 @@ import type { AlternativesGuide } from "../types";
 export const tableplusAlternatives: AlternativesGuide = {
   slug: "tableplus",
   credits: [{ text: "TablePlus picture: the bars don’t start at zero." }],
-  lead: "**DBeaver Community and DbGate Community give you more room to work than free TablePlus.** You can keep two tables and the query that joins them open together, while free TablePlus stops at two tabs.",
+  lead: "**Free TablePlus stops at two tabs.** DBeaver Community and DbGate Community let you keep two tables and the query that joins them open together.",
   overview:
     "DBeaver shows PostgreSQL query plans as a tree, and DbGate includes MongoDB and Redis for free. TablePlus keeps a tidier window and can turn a query result straight into a chart on Mac.",
   original: {
     intro:
-      "TablePlus is a paid native app for Mac, Windows and Linux, with iPhone and iPad versions and a free edition that has limits.",
+      "TablePlus suits **quick edits and live charts on a Mac**. The free edition limits you to two tabs, two windows and two advanced filters.",
     slides: [
       {
         src: "/store-preview/guides/tableplus/query-tableplus.webp",
@@ -31,11 +31,11 @@ export const tableplusAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**TablePlus is the tidiest option for quick edits and live charts, though the free edition stops at two tabs, two windows and two advanced filters.**",
+        "**TablePlus is the tidiest option for quick edits and live charts**, though the free edition stops at two tabs, two windows and two advanced filters.",
       good: [
         "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first.",
         "**You can turn a result into a chart.** On a Mac, TablePlus can graph a query result right in the app, and its guide also explains how to put charts and tables together on a live dashboard.",
-        "**You can check a table from your phone.** TablePlus offers iPhone and iPad apps alongside the desktop app.",
+        "**You can check a table from your phone.** TablePlus offers iPhone and iPad apps alongside its native desktop app for Mac, Windows and Linux.",
       ],
       bad: [
         "**The free version limits filters too.** TablePlus lists two advanced filters at a time. If you need to narrow the results further, write the conditions in SQL.",
@@ -117,7 +117,7 @@ export const tableplusAlternatives: AlternativesGuide = {
   apps: {
     dbeaver: {
       intro:
-        "DBeaver Community is an open source database app you can use at work for free.",
+        "DBeaver Community is a free, open source choice for **keeping related queries and tables open together**. If the table list feels crowded, DBeaver recommends Simple view.",
       slides: [
         {
           src: "/store-preview/guides/tableplus/query-dbeaver.webp",
@@ -142,7 +142,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DBeaver Community lifts TablePlus’s two-tab limit and adds visual PostgreSQL query plans for free at work, at the cost of a busier window and no phone app.**",
+          "**DBeaver Community lifts TablePlus’s two-tab limit** and adds visual PostgreSQL query plans for free at work, at the cost of a busier window and no phone app.",
         good: [
           "**You can keep related work open.** Leave the tables on either side of a join in their own tabs while you check the result in a third.",
           "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree, with an estimated cost beside each step. Its guide lists SQL Server plans as a paid feature.",
@@ -196,7 +196,7 @@ export const tableplusAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you make DBeaver less cluttered?",
-            a: "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide explains how to trim the database tree for each connection: right-click the database and choose Customize view, then Simple, and hide toolbar buttons you don’t need.",
+            a: "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide recommends Simple view to shorten the database tree for each connection. You can also hide toolbar buttons separately.",
             sources: [
               [
                 "DBeaver’s simple view",
@@ -221,7 +221,7 @@ export const tableplusAlternatives: AlternativesGuide = {
     },
     dbgate: {
       intro:
-        "DbGate Community is a free, open source database app for SQL databases, MongoDB and Redis.",
+        "DbGate Community is a free, open source choice if you **work with both SQL and MongoDB**. You can check the SQL behind your edits before you save.",
       slides: [
         {
           src: "/store-preview/guides/tableplus/query-dbgate.webp",
@@ -234,7 +234,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DbGate Community is the pick if you need MongoDB or Redis for free at work, though result charts and database comparisons cost extra and there is no live dashboard.**",
+          "**DbGate Community is the pick if you need MongoDB or Redis for free at work**, though result charts and database comparisons cost extra and there is no live dashboard.",
         good: [
           "**MongoDB and Redis are free.** DbGate lists MongoDB, Redis, Firebird and DuckDB among its supported databases with no Premium mark, so MongoDB and Redis are free here where DBeaver holds them back for paid editions.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",
@@ -243,7 +243,7 @@ export const tableplusAlternatives: AlternativesGuide = {
         bad: [
           "**Charts need Premium, and there is no live dashboard.** DbGate’s result charts are a paid Premium feature, and the free edition has no live dashboard screen.",
           "**There is no phone app.** DbGate runs on Mac, Windows and Linux only. A mobile web version is only planned, so keep TablePlus handy if you check a database from an iPhone.",
-          "**Comparing databases needs Premium.** DbGate’s compare tool moved to its paid Premium edition, so checking two databases against each other costs extra.",
+          "**Comparing databases costs extra.** DbGate reserves its comparison tool for Premium.",
         ],
         questions: [
           {

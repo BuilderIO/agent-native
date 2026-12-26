@@ -709,7 +709,7 @@ const enUS = {
       },
       presenton: {
         overview:
-          "Create slides by hand or use a model you configure in this local build of Presenton.",
+          "Presenton is a slide editor for talks that start with an outline. Draft slides yourself or configure an AI model to help.",
         features: {
           "0": "Edit slide text",
           "1": "Change layouts",
@@ -1352,7 +1352,7 @@ const enUS = {
       vectorcraft: "Draw logos and icons or trace photos into shapes.",
       filmcraft: "Cut video, mix sound and add captions.",
       lightcraft: "Compare shots, pick favorites and edit light and color.",
-      pdfcraft: "Combine PDFs, rotate pages and remove unwanted sheets.",
+      pdfcraft: "Combine PDFs and rearrange or remove pages.",
       effectcraft: "Animate titles and layer visual effects.",
       designcraft: "Lay out books, magazines and reports.",
       wordcraft: "Write reports and edit Word documents.",
@@ -4433,6 +4433,8 @@ const enUS = {
       "We tested local copies of tldraw and Excalidraw inside our own test pages, with 3,240 seats per chart. AFFiNE wasn’t in this test.",
     drawioTimed:
       "draw.io barely earned an A. Without round one it would get a B. Leaving out one round at a time gave scores from 89.9 to 93.0. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
+    syncAppsTimed:
+      "We timed Syncthing and Nextcloud between two local folders on one Linux machine. The times include waiting for each app to notice changes. We didn’t measure network speed or test Dropbox or Google Drive.",
     databaseAppsTimed:
       "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a Mac. dbdiagram.io wasn’t in that test.",
     noteAppsTimed:

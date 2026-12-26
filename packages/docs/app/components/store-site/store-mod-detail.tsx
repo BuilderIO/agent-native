@@ -6,6 +6,7 @@ import { copyText } from "../website-redesign/ds/clipboard";
 import { pictureCredit } from "./guides/picture-credits";
 import { fullModCredits } from "./guides/works";
 import { apps, withdrawnMods } from "./store-content";
+import { Highlights } from "./store-highlights";
 import { modBenefits } from "./store-mod-benefits";
 import { modDetail, type ModComparisonDetail } from "./store-mod-details";
 import {
@@ -171,16 +172,18 @@ export function StoreModDetail({
         </div>
       </header>
       {withdrawnMods.has(mod.id) && (
-        <p className="m-0 max-w-3xl text-lg leading-relaxed">
+        <p className="m-0 max-w-[68ch] text-lg leading-relaxed">
           {t("store.modDetail.unavailable", { name })}
         </p>
       )}
       {intro && (
-        <p className="m-0 max-w-3xl text-lg leading-relaxed">{intro}</p>
+        <p className="m-0 max-w-[68ch] text-lg leading-relaxed text-[var(--b-text-secondary)]">
+          <Highlights text={intro} />
+        </p>
       )}
       {!detail && <ModOverview mod={mod} name={name} benefits={benefits} />}
       {detail && video && !singleFrame && !video.alone && (
-        <div className="w-full max-w-4xl rounded-xl">
+        <div className="w-full rounded-xl">
           <StoreVideo
             clip={video}
             poster={modImage(mod) ?? detail.screenshot}
@@ -198,20 +201,19 @@ export function StoreModDetail({
           )}
         </div>
       )}
-      {detail && video?.alone && (
-        <div className="w-full max-w-4xl rounded-xl">
-          <StoreVideo
-            hero
-            clip={video}
-            poster={video.alone.poster}
-            alt={locale === "en-US" ? video.alone.alt : name}
-          />
-          <ModCredit src={video.src} />
-        </div>
-      )}
       {!detail ? null : "id" in detail ? (
-        <>
-          {detail.id !== "svgedit-merge-shades" && !video?.alone && (
+        (() => {
+          const media = video?.alone ? (
+            <div className="w-full rounded-xl">
+              <StoreVideo
+                hero
+                clip={video}
+                poster={video.alone.poster}
+                alt={locale === "en-US" ? video.alone.alt : name}
+              />
+              <ModCredit src={video.src} />
+            </div>
+          ) : detail.id !== "svgedit-merge-shades" ? (
             <ModGallery
               key={mod.id}
               name={name}
@@ -264,67 +266,83 @@ export function StoreModDetail({
                 );
               }}
             </ModGallery>
-          )}
-          <section className="mt-2 flex min-w-0 max-w-3xl flex-col items-start gap-3">
-            {benefits ? (
-              <Benefits value={benefits} />
-            ) : (
-              <>
-                <h2 className="m-0 text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
-                  {t(`store.modGuides.${detail.id}.task`, {
-                    defaultValue: detail.task,
-                  })}
-                </h2>
-                <p className="m-0 text-base leading-relaxed">
-                  {t(`store.modGuides.${detail.id}.workflow`, {
-                    defaultValue: detail.workflow,
-                  })}
+          ) : null;
+          const detailsSection = (
+            <section className="flex min-w-0 max-w-[68ch] flex-col items-start gap-3">
+              {benefits ? (
+                <Benefits value={benefits} />
+              ) : (
+                <>
+                  <h2 className="m-0 text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
+                    {t(`store.modGuides.${detail.id}.task`, {
+                      defaultValue: detail.task,
+                    })}
+                  </h2>
+                  <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
+                    <Highlights
+                      text={t(`store.modGuides.${detail.id}.workflow`, {
+                        defaultValue: detail.workflow,
+                      })}
+                    />
+                  </p>
+                </>
+              )}
+              {sample && <CodeSample>{sample}</CodeSample>}
+              {sample && example && (
+                <CopySample key={mod.id} sample={sample} code />
+              )}
+              {mod.app === "univer" && (
+                <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+                  {t("store.univerLimit")}
                 </p>
-              </>
-            )}
-            {sample && <CodeSample>{sample}</CodeSample>}
-            {sample && example && (
-              <CopySample key={mod.id} sample={sample} code />
-            )}
-            {mod.app === "univer" && (
-              <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-                {t("store.univerLimit")}
-              </p>
-            )}
-            {detail.discussion && (
-              <a
-                href={detail.discussion.url}
-                className="text-sm underline underline-offset-4"
-              >
-                {t(`store.modGuides.${detail.id}.link`, {
-                  defaultValue: detail.discussion.label,
-                })}
-              </a>
-            )}
-            {sister && sibling && (
-              <Link
-                to={path(storeModPath(sister))}
-                className="inline-flex items-center gap-2 text-sm font-medium hover:underline"
-              >
-                <img
-                  src={modIcon(sister)}
-                  alt=""
-                  width={24}
-                  height={24}
-                  loading="lazy"
-                  decoding="async"
-                  className="rounded-md"
-                />
-                {sibling.name} · {copy.name(sister.id)}
-              </Link>
-            )}
-          </section>
-        </>
+              )}
+              {detail.discussion && (
+                <a
+                  href={detail.discussion.url}
+                  className="text-sm underline underline-offset-4"
+                >
+                  {t(`store.modGuides.${detail.id}.link`, {
+                    defaultValue: detail.discussion.label,
+                  })}
+                </a>
+              )}
+              {sister && sibling && (
+                <Link
+                  to={path(storeModPath(sister))}
+                  className="inline-flex items-center gap-2 text-sm font-medium hover:underline"
+                >
+                  <img
+                    src={modIcon(sister)}
+                    alt=""
+                    width={24}
+                    height={24}
+                    loading="lazy"
+                    decoding="async"
+                    className="rounded-md"
+                  />
+                  {sibling.name} · {copy.name(sister.id)}
+                </Link>
+              )}
+            </section>
+          );
+          const sideBySide = Boolean(media) && !detail.before;
+          return sideBySide ? (
+            <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-10">
+              <div className="min-w-0">{media}</div>
+              {detailsSection}
+            </div>
+          ) : (
+            <>
+              {media}
+              {detailsSection}
+            </>
+          );
+        })()
       ) : (
         <>
           {!benefits && (
-            <h2 className="m-0 max-w-prose text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
-              {copy.summary(mod.id)}
+            <h2 className="m-0 max-w-[68ch] text-balance text-2xl font-medium leading-tight [&:lang(ja)]:[word-break:auto-phrase]">
+              <Highlights text={copy.summary(mod.id)} />
             </h2>
           )}
           <ModComparison
@@ -334,6 +352,19 @@ export function StoreModDetail({
             name={name}
             app={app}
             pictures={!video?.alone}
+            videoAlone={
+              video?.alone && (
+                <div className="w-full min-w-0 rounded-xl">
+                  <StoreVideo
+                    hero
+                    clip={video}
+                    poster={video.alone.poster}
+                    alt={locale === "en-US" ? video.alone.alt : name}
+                  />
+                  <ModCredit src={video.src} />
+                </div>
+              )
+            }
           />
         </>
       )}
@@ -349,13 +380,15 @@ function Benefits({
 }) {
   return (
     <div className="grid gap-4">
-      <ul className="m-0 grid list-disc gap-2 ps-5 text-base leading-relaxed">
+      <ul className="m-0 grid list-disc gap-2.5 ps-5 text-base leading-relaxed text-[var(--b-text-secondary)]">
         {value.points.map((point) => (
-          <li key={point}>{point}</li>
+          <li key={point}>
+            <Highlights text={point} />
+          </li>
         ))}
       </ul>
       <p className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
-        {value.howTo}
+        <Highlights text={value.howTo} />
       </p>
     </div>
   );
@@ -375,45 +408,42 @@ function ModOverview({
   const image = modPoster(mod);
   const video = modVideo(mod);
   const credit = video?.src ?? image;
+  const text = benefits ? (
+    <Benefits value={benefits} />
+  ) : (
+    <p className="m-0 max-w-[68ch] text-lg leading-relaxed text-[var(--b-text-secondary)]">
+      <Highlights text={copy.summary(mod.id)} />
+    </p>
+  );
+  if (!(image && "width" in mod)) return text;
   return (
-    <>
-      {benefits ? (
-        <Benefits value={benefits} />
-      ) : (
-        <p className="m-0 max-w-3xl text-lg leading-relaxed">
-          {copy.summary(mod.id)}
-        </p>
-      )}
-      {image && "width" in mod && (
-        <div className="w-full max-w-4xl rounded-xl">
-          {video ? (
-            <StoreVideo
+    <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-10">
+      <div className="w-full min-w-0 rounded-xl">
+        {video ? (
+          <StoreVideo
+            hero
+            clip={video}
+            poster={image}
+            posterWidth={mod.width}
+            alt={name}
+          />
+        ) : (
+          <a href={image} className="relative block cursor-zoom-in rounded-xl">
+            <StoreScreenshot
               hero
-              clip={video}
-              poster={image}
-              posterWidth={mod.width}
+              src={image}
+              width={mod.width}
+              height={mod.height}
               alt={name}
+              className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
             />
-          ) : (
-            <a
-              href={image}
-              className="relative block cursor-zoom-in rounded-xl"
-            >
-              <StoreScreenshot
-                hero
-                src={image}
-                width={mod.width}
-                height={mod.height}
-                alt={name}
-                className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
-              />
-              <ModOutline src={image} />
-            </a>
-          )}
-          {credit && <ModCredit src={credit} />}
-        </div>
-      )}
-    </>
+            <ModOutline src={image} />
+          </a>
+        )}
+        {credit && <ModCredit src={credit} />}
+      </div>
+      <div className="min-w-0 max-w-[68ch]">{text}</div>
+    </div>
   );
 }
 
@@ -500,8 +530,8 @@ function WorkedExample({ value }: { value: ModExample }) {
             </table>
           </div>
         )}
-        <p className="m-0 max-w-3xl text-base leading-relaxed">
-          {value.example}
+        <p className="m-0 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
+          <Highlights text={value.example} />
         </p>
       </div>
     </section>
@@ -525,7 +555,7 @@ function ModGallery({
   const [selected, setSelected] = useState(0);
   if (thumbnails)
     return (
-      <div className="flex w-full min-w-0 max-w-4xl flex-col gap-5">
+      <div className="flex w-full min-w-0 flex-col gap-5">
         {children(selected === 1)}
         <div className="flex gap-3" role="group" aria-label={name}>
           {thumbnails.map(({ src, alt }, index) => (
@@ -550,8 +580,7 @@ function ModGallery({
         </div>
       </div>
     );
-  if (!compare)
-    return <div className="w-full max-w-4xl">{children(false)}</div>;
+  if (!compare) return <div className="w-full min-w-0">{children(false)}</div>;
   return (
     <div className="grid min-w-0 gap-5 md:grid-cols-2">
       {(["before", "after"] as const).map((step) => (
@@ -572,6 +601,7 @@ function ModComparison({
   name,
   app,
   pictures,
+  videoAlone,
 }: {
   detail: ModComparisonDetail;
   benefits: ReturnType<typeof modBenefits>;
@@ -579,8 +609,37 @@ function ModComparison({
   app: HostApp;
   /** Off when the mod's clip plays in their place. */
   pictures: boolean;
+  videoAlone?: ReactNode;
 }) {
   const t = useT();
+  const body = (
+    <div className="max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
+      {benefits ? (
+        <Benefits value={benefits} />
+      ) : (
+        <Highlights
+          text={t(`store.modDetail.${detail.key}`, {
+            defaultValue: detail.workflow,
+          })}
+        />
+      )}
+      {detail.discussion && (
+        <a
+          href={detail.discussion.url}
+          className="mt-3 block text-sm text-[var(--b-text-primary)] underline underline-offset-4"
+        >
+          {t(`store.modDetail.${detail.discussion.key}`)}
+        </a>
+      )}
+    </div>
+  );
+  if (videoAlone)
+    return (
+      <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-10">
+        {videoAlone}
+        {body}
+      </div>
+    );
   return (
     <>
       {pictures && (
@@ -613,23 +672,7 @@ function ModComparison({
           }}
         </ModGallery>
       )}
-      <div className="max-w-3xl text-base leading-relaxed">
-        {benefits ? (
-          <Benefits value={benefits} />
-        ) : (
-          t(`store.modDetail.${detail.key}`, {
-            defaultValue: detail.workflow,
-          })
-        )}
-        {detail.discussion && (
-          <a
-            href={detail.discussion.url}
-            className="mt-2 block text-sm underline underline-offset-4"
-          >
-            {t(`store.modDetail.${detail.discussion.key}`)}
-          </a>
-        )}
-      </div>
+      {body}
     </>
   );
 }

@@ -14,7 +14,7 @@ export const ghostty: AppGuide = {
     "Ghostty puts tabs, split panes and search within reach as soon as you open a terminal. What you give up is Warp’s help: no boxes around commands, no shared links, and settings you change by editing a text file.",
   verdict: {
     intro:
-      "Ghostty suits people who already know their shell and want a terminal they can use right away. Warp offers more help writing commands and sharing the results with teammates.",
+      "Ghostty suits **people who already know their shell** and want a terminal they can use right away. Warp offers more help writing commands and sharing the results with teammates.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
       "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty’s release notes say the default history limit is 50 MB per terminal.",

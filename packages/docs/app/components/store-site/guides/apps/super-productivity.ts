@@ -42,7 +42,7 @@ export const superProductivity: AppGuide = {
   snag: "If you rarely estimate or time your work, the planner has little to go on.",
   comparison: "Features",
   tradeoff:
-    "Super Productivity adds a timer, a daily plan and free reminders. Todoist syncs when you sign in and lets you assign tasks to other people.",
+    "Super Productivity adds **a timer, a daily plan and free reminders**. Todoist syncs when you sign in and lets you assign tasks to other people.",
   compatibility: {
     heading: "Can you bring your Todoist tasks into Super Productivity?",
     table: {
