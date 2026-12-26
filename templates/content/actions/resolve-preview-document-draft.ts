@@ -1,7 +1,9 @@
 import { ActionContractError } from "@agent-native/core";
 import { defineAction } from "@agent-native/core/action";
 import {
+  CollabBaseVersionConflictError,
   loadAwarenessRowsStrict,
+  readSnapshotAdoptionState,
   withPreparedYDocMutation,
   type PreparedYDocMutationLease,
 } from "@agent-native/core/collab";
@@ -17,9 +19,7 @@ import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
 import { isLiveBodyWriterPage } from "../server/lib/live-body-writer.js";
-import { updateToPage } from "../server/lib/live-page.js";
-import { takesOutOthersText } from "../server/lib/open-editors.js";
-import { compareLiveBody, materializeLiveBody } from "../shared/live-body.js";
+import { updateWithoutRejected } from "../server/lib/rejected-typing.js";
 import { withContentRecoverySaveContext } from "./_content-save-outcomes.js";
 import {
   assertAgentsMayEditPageText,
@@ -66,43 +66,6 @@ function conflict(message: string, details?: Record<string, unknown>): never {
     statusCode: 409,
     details,
   });
-}
-
-function readsAs(live: Y.Doc, content: string): boolean {
-  try {
-    return compareLiveBody(materializeLiveBody(live), content) === "match";
-  } catch {
-    // coercion-ok: a live copy that can't be read isn't known to be the draft
-    return false;
-  }
-}
-
-/**
- * Brings a live copy that reads `draft` to `saved`; null if that fails, or if
- * it would take out what someone else is typing. A draft is what its editor
- * showed, so it can hold that too, and that person hasn't chosen anything.
- */
-async function updateFromDraft(
-  documentId: string,
-  live: Y.Doc,
-  draft: string,
-  saved: string,
-  editorClientId: number | undefined,
-): Promise<Uint8Array | null> {
-  const update = updateToPage(live, draft, saved);
-  if (!update) return null;
-  const copy = new Y.Doc();
-  try {
-    Y.applyUpdate(copy, Y.encodeStateAsUpdate(live));
-    Y.applyUpdate(copy, update);
-    const after = compareLiveBody(materializeLiveBody(copy), saved);
-    if (after !== "match" && after !== "equivalent") return null;
-    return (await takesOutOthersText(documentId, live, copy, editorClientId))
-      ? null
-      : update;
-  } finally {
-    copy.destroy();
-  }
 }
 
 function firstRow<T>(rows: readonly T[]): T | undefined {
@@ -364,7 +327,11 @@ export default defineAction({
     };
     // Recovery locks rows in one order, page, claim, settlement, draft, so a
     // choice, its retry and the tab's own draft writes can't deadlock.
-    const claimExactDraft = async (live?: PreparedYDocMutationLease) =>
+    const claimExactDraft = async (live?: {
+      lease: PreparedYDocMutationLease;
+      held: string | null;
+      mayTakeOut: (writer: number) => boolean;
+    }) =>
       db.transaction(async (tx) => {
         const currentDocument = await tx
           .select()
@@ -498,26 +465,21 @@ export default defineAction({
         // A peer can save the shared text after we fence the draft's writer.
         // Retire the reviewed Yjs items in the same transaction as the claim.
         // A retry must never retire new typing that happens to read the same.
-        if (
-          live &&
-          !claim &&
-          draft.content !== currentDocument.content &&
-          readsAs(live.doc, draft.content)
-        ) {
+        if (live && !claim) {
           await assertAccess("document", args.documentId, "editor");
           assertAgentsMayEditPageText(currentDocument, ctx);
           // The choice stands without this too, so a page it can't be done on
           // is no reason to refuse the choice.
-          const update = await updateFromDraft(
-            args.documentId,
-            live.doc,
-            draft.content,
-            currentDocument.content,
-            input.choice === "use_saved" ? input.editorClientId : undefined,
-          );
+          const update = updateWithoutRejected({
+            live: live.lease.doc,
+            draft: draft.content,
+            held: live.held,
+            saved: currentDocument.content,
+            mayTakeOut: live.mayTakeOut,
+          });
           if (update) {
-            Y.applyUpdate(live.doc, update);
-            await live.persist(getDbExec(), currentDocument.content);
+            Y.applyUpdate(live.lease.doc, update);
+            await live.lease.persist(getDbExec(), currentDocument.content);
           }
         }
         const now = new Date().toISOString();
@@ -1033,19 +995,48 @@ export default defineAction({
       }
     }
 
-    if (args.choice === "use_saved") {
-      const changesLiveCopy =
-        input.choice === "use_saved" &&
-        !(await isLiveBodyWriterPage(args.documentId));
-      // Creates the presence table, which the transaction can't do itself.
-      if (changesLiveCopy) await loadAwarenessRowsStrict(args.documentId);
-      const claimed = changesLiveCopy
-        ? await withPreparedYDocMutation(
+    // Takes the rejected typing out of the live copy with the choice. The choice
+    // stands without that, so another write in between must not refuse it.
+    const claimWithLiveCopy = async (editorClientId: number | undefined) => {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          return await withPreparedYDocMutation(
             args.documentId,
             undefined,
-            claimExactDraft,
-          )
-        : await claimExactDraft();
+            async (lease) => {
+              const state = await readSnapshotAdoptionState(args.documentId);
+              const editors = await loadAwarenessRowsStrict(args.documentId);
+              return claimExactDraft({
+                lease,
+                held: state?.adoptedBody ?? null,
+                // The chooser's own editor, or one that is gone and that isn't
+                // known to have been someone else's.
+                mayTakeOut: (writer) => {
+                  if (writer === editorClientId) return true;
+                  const row = editors.find((some) => some.clientId === writer);
+                  return (
+                    !row ||
+                    (row.cleared === true &&
+                      (row.actorEmail === null ||
+                        row.actorEmail === userEmail.trim().toLowerCase()))
+                  );
+                },
+              });
+            },
+          );
+        } catch (error) {
+          if (!(error instanceof CollabBaseVersionConflictError)) throw error;
+        }
+      }
+      return claimExactDraft();
+    };
+
+    if (args.choice === "use_saved") {
+      const claimed =
+        input.choice === "use_saved" &&
+        !(await isLiveBodyWriterPage(args.documentId))
+          ? await claimWithLiveCopy(input.editorClientId)
+          : await claimExactDraft();
       if (claimed.status === "document_conflict") return claimed;
       if (claimed.status === "resolved")
         return { status: "resolved" as const, choice: args.choice };

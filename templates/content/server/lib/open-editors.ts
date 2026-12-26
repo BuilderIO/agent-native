@@ -1,11 +1,8 @@
 import {
   AGENT_CLIENT_ID,
   loadAwarenessRowsStrict,
-  loadAwarenessRowsWith,
   loadYDocUpdatedAt,
 } from "@agent-native/core/collab";
-import { getDbExec } from "@agent-native/core/db";
-import * as Y from "yjs";
 
 // An open editor renews its presence every 12 s at the latest. One that crashed
 // stays listed for longer than that.
@@ -23,20 +20,6 @@ function editorState(
     // coercion-ok: an editor whose state can't be read may hold typing
     return null;
   }
-}
-
-/** Whether `row` is an editor other than `ownClientId` that is open now. */
-function isOpenElsewhere(
-  row: { clientId: number; lastSeen: number; cleared?: boolean },
-  ownClientId: number | undefined,
-  now: number,
-): boolean {
-  return (
-    !row.cleared &&
-    row.clientId !== AGENT_CLIENT_ID &&
-    row.clientId !== ownClientId &&
-    now - row.lastSeen < PRESENCE_RENEWED_WITHIN_MS
-  );
 }
 
 async function editedMsAgo(documentId: string): Promise<number> {
@@ -64,8 +47,14 @@ export async function otherEditorSeenAt(
   ]);
   const seen = rows
     .filter((row) => {
-      if (!isOpenElsewhere(row, ownClientId, now)) return false;
       const seenAgo = now - row.lastSeen;
+      if (
+        row.cleared ||
+        row.clientId === AGENT_CLIENT_ID ||
+        row.clientId === ownClientId ||
+        seenAgo >= PRESENCE_RENEWED_WITHIN_MS
+      )
+        return false;
       const state = editorState(row.state);
       if (state?.canFlushDocument === false) return false;
       return !(
@@ -75,37 +64,4 @@ export async function otherEditorSeenAt(
     })
     .map((row) => row.lastSeen);
   return seen.length ? Math.max(...seen) : null;
-}
-
-/** How much of the text in `doc` `clientId` wrote. */
-function textBy(doc: Y.Doc, clientId: number): number {
-  let length = 0;
-  for (const struct of doc.store.clients.get(clientId) ?? [])
-    if (
-      struct instanceof Y.Item &&
-      !struct.deleted &&
-      struct.parentSub === null
-    )
-      length += struct.length;
-  return length;
-}
-
-/**
- * Whether going from `before` to `after` takes out something that an open
- * editor other than `ownClientId` wrote. Reads presence on the connection of
- * the transaction this runs in, so read presence once before that.
- */
-export async function takesOutOthersText(
-  documentId: string,
-  before: Y.Doc,
-  after: Y.Doc,
-  ownClientId?: number,
-): Promise<boolean> {
-  const now = Date.now();
-  const rows = await loadAwarenessRowsWith(getDbExec(), documentId, now);
-  return rows.some(
-    (row) =>
-      isOpenElsewhere(row, ownClientId, now) &&
-      textBy(after, row.clientId) < textBy(before, row.clientId),
-  );
 }

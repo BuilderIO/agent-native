@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { ActionContractError } from "@agent-native/core";
 import {
   applyUpdate,
+  CollabBaseVersionConflictError,
   getState,
   loadAwarenessRowsStrict,
 } from "@agent-native/core/collab";
@@ -311,40 +312,50 @@ describe("private preview document drafts", () => {
     expect(filed).toEqual([{ content }]);
   });
 
-  it.each([
-    { peer: "open", asked: "from its editor", kept: true },
-    { peer: "open", asked: "without an editor", kept: true },
-    { peer: "closed", asked: "from its editor", kept: false },
-    { peer: "gone for 20 s", asked: "from its editor", kept: false },
-    { peer: "none", asked: "from its editor", kept: false },
-  ])(
-    "Use saved version leaves another open editor's typing alone (peer $peer, asked $asked)",
-    async ({ peer, asked, kept }) => {
-      const documentId = await createDocument();
-      await applyUpdate(documentId, pageState("Server body"));
-      const type = async (at: "start" | "end", text: string) => {
-        const doc = new Y.Doc();
-        Y.applyUpdate(doc, await getState(documentId));
-        const line = doc.getXmlFragment("default").get(0);
-        const words = line instanceof Y.XmlElement ? line.get(0) : null;
-        if (!(words instanceof Y.XmlText)) throw new Error("No text to edit");
-        words.insert(at === "start" ? 0 : words.length, text);
-        await applyUpdate(documentId, Y.encodeStateAsUpdate(doc));
-        return doc;
-      };
-      const chooser = await type("end", " mine");
-      const other = peer === "none" ? null : await type("start", "bee ");
+  describe("Use saved version and what others hold unsaved", () => {
+    const START = "Server body";
+    const edit = async (
+      documentId: string,
+      change: (words: Y.XmlText) => void,
+    ) => {
+      const doc = new Y.Doc();
+      Y.applyUpdate(doc, await getState(documentId));
+      const line = doc.getXmlFragment("default").get(0);
+      const words = line instanceof Y.XmlElement ? line.get(0) : null;
+      if (!(words instanceof Y.XmlText)) throw new Error("No text to edit");
+      change(words);
+      await applyUpdate(documentId, Y.encodeStateAsUpdate(doc));
+      return doc.clientID;
+    };
+    const types = (documentId: string, text: string) =>
+      edit(documentId, (words) => words.insert(words.length, text));
+    const listEditor = async (
+      documentId: string,
+      clientId: number,
+      row: { closed: boolean; email?: string },
+    ) => {
       await loadAwarenessRowsStrict(documentId);
-      const present = (doc: Y.Doc, ago: number, cleared: boolean) =>
-        getDbExec().execute({
-          sql: "INSERT INTO _collab_awareness (doc_id, client_id, state, last_seen, cleared) VALUES (?, ?, ?, ?, ?)",
-          args: [documentId, doc.clientID, "{}", Date.now() - ago, cleared],
-        });
-      await present(chooser, 0, false);
-      if (other)
-        await present(other, peer === "open" ? 0 : 20_000, peer === "closed");
-
-      const content = `${other ? "bee " : ""}Server body mine`;
+      await getDbExec().execute({
+        sql: "INSERT INTO _collab_awareness (doc_id, client_id, state, last_seen, cleared, actor_email) VALUES (?, ?, ?, ?, ?, ?)",
+        args: [
+          documentId,
+          clientId,
+          "{}",
+          Date.now(),
+          row.closed,
+          row.email ?? null,
+        ],
+      });
+    };
+    const read = async (documentId: string) => {
+      const doc = new Y.Doc();
+      Y.applyUpdate(doc, await getState(documentId));
+      const body = materializeLiveBody(doc);
+      return body.kind === "body" ? body.markdown : body.kind;
+    };
+    /** Keeps what the live copy reads as a draft, then picks the saved page. */
+    const useSaved = async (documentId: string, editorClientId?: number) => {
+      const content = await read(documentId);
       const draft = {
         ...payload(content),
         deferredReason: "conflict" as const,
@@ -366,19 +377,110 @@ describe("private preview document drafts", () => {
             expectedDraftTitle: draft.title,
             expectedDraftContent: content,
             expectedDocumentUpdatedAt: documentUpdatedAt(documentId),
-            ...(asked === "from its editor"
-              ? { editorClientId: chooser.clientID }
-              : {}),
+            ...(editorClientId === undefined ? {} : { editorClientId }),
           }),
         ),
       ).toMatchObject({ status: "resolved" });
-      const live = new Y.Doc();
-      Y.applyUpdate(live, await getState(documentId));
-      expect(materializeLiveBody(live)).toMatchObject({
-        markdown: kept ? content : "Server body",
-      });
-    },
-  );
+      const filed = await getDb()
+        .select({ content: schema.documentVersions.content })
+        .from(schema.documentVersions)
+        .where(eq(schema.documentVersions.documentId, documentId));
+      expect(filed).toEqual([{ content }]);
+      return read(documentId);
+    };
+    const openPage = async () => {
+      const documentId = await createDocument();
+      await applyUpdate(documentId, pageState(START));
+      return documentId;
+    };
+
+    it("takes out what the choosing editor typed", async () => {
+      const documentId = await openPage();
+      const chooser = await types(documentId, " mine");
+      await listEditor(documentId, chooser, { closed: false });
+      expect(await useSaved(documentId, chooser)).toBe(START);
+    });
+
+    it("leaves the typing of an open editor it doesn't know as the chooser's", async () => {
+      const documentId = await openPage();
+      const chooser = await types(documentId, " mine");
+      await listEditor(documentId, chooser, { closed: false });
+      expect(await useSaved(documentId)).toBe(`${START} mine`);
+    });
+
+    it.each([
+      ["nobody lists", null, START],
+      ["the chooser closed", OWNER, START],
+      ["someone else closed", COLLABORATOR, `${START} mine`],
+    ])("takes out the typing of an editor that %s", async (_, email, after) => {
+      const documentId = await openPage();
+      const writer = await types(documentId, " mine");
+      if (email) await listEditor(documentId, writer, { closed: true, email });
+      expect(await useSaved(documentId)).toBe(after);
+    });
+
+    it.each(["open", "closed", "not listed"])(
+      "leaves what a second editor typed (%s)",
+      async (second) => {
+        const documentId = await openPage();
+        const chooser = await types(documentId, " mine");
+        const other = await types(documentId, " bee");
+        if (second !== "not listed")
+          await listEditor(documentId, other, { closed: second === "closed" });
+        expect(await useSaved(documentId, chooser)).toBe(`${START} mine bee`);
+      },
+    );
+
+    it("doesn't undo what a second editor deleted", async () => {
+      const documentId = await openPage();
+      const chooser = await types(documentId, " mine");
+      await edit(documentId, (words) => words.delete(0, "Server ".length));
+      expect(await useSaved(documentId, chooser)).toBe("body mine");
+    });
+
+    it.each([
+      ["takes the typing out", (_: string) => undefined, "Agent body"],
+      [
+        "leaves a deletion",
+        (id: string) => edit(id, (words) => words.delete(0, "Server ".length)),
+        "body mine",
+      ],
+    ])(
+      "%s when the page was saved again since the live copy took it in",
+      async (_, before, after) => {
+        const documentId = await openPage();
+        const marked = new Y.Doc();
+        Y.applyUpdate(marked, await getState(documentId));
+        const marker = marked.getMap("agentNativeSnapshotAdoption");
+        marker.set("revision", "body:0:sha256:0");
+        marker.set("body", START);
+        await applyUpdate(documentId, Y.encodeStateAsUpdate(marked));
+        const chooser = await types(documentId, " mine");
+        await before(documentId);
+        await getDb()
+          .update(schema.documents)
+          .set({ content: "Agent body" })
+          .where(eq(schema.documents.id, documentId));
+        expect(await useSaved(documentId, chooser)).toBe(after);
+      },
+    );
+
+    it.each([
+      [1, START],
+      [2, `${START} mine`],
+    ])(
+      "stands when another write gets in between %i times",
+      async (times, after) => {
+        const documentId = await openPage();
+        const chooser = await types(documentId, " mine");
+        for (let time = 0; time < times; time++)
+          vi.mocked(updateToPage).mockImplementationOnce(() => {
+            throw new CollabBaseVersionConflictError("Changed in between");
+          });
+        expect(await useSaved(documentId, chooser)).toBe(after);
+      },
+    );
+  });
 
   it.each(["", " and a peer edit"])(
     "Use saved version retires only the reviewed typing (extra %j)",
