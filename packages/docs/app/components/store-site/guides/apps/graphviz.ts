@@ -94,7 +94,7 @@ export const graphviz: AppGuide = {
         },
       ],
     },
-    body: "**OmniGraffle doesn’t list DOT as an export format.** Don’t count on bringing changes back to Graphviz Online.",
+    body: "**Graphviz Online can’t open OmniGraffle drawings.** Both files we tried gave a syntax error. OmniGraffle doesn’t list DOT as an export format.",
     evidence: {
       label: "Which parts of DOT OmniGraffle understands",
       href: "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
@@ -107,6 +107,9 @@ export const graphviz: AppGuide = {
   method: [
     [
       "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+    ],
+    [
+      "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a rented Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try.",
     ],
     [
       "Pictures: Graphviz Online can draw a flowchart, though the lines take long detours.",

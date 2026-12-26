@@ -78,8 +78,8 @@ export const mermaid: AppGuide = {
         {
           app: "Lucidchart diagrams back to Mermaid",
           cells: [
-            { status: "missing", text: "No Mermaid export listed" },
-            "Lucidchart’s export menu doesn’t list Mermaid. Lucid describes converting diagrams with an AI assistant, but we haven’t verified what survives the move.",
+            { status: "partial", text: "Via Lucid MCP, not tested" },
+            "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export an existing diagram as Mermaid code to save as .mmd, but we didn’t use that route, so we haven’t verified what survives. The opening step itself works: all 10 published .mmd flowcharts we opened with Open MMD file rendered in this editor.",
           ],
         },
         {

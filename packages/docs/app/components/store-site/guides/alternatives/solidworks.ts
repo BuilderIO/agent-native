@@ -281,7 +281,10 @@ export const solidworksAlternatives: AlternativesGuide = {
         {
           app: "SolidCraft",
           cells: [
-            { status: "partial", text: "STEP shape only; SLDPRT 0 of 10, opening only" },
+            {
+              status: "partial",
+              text: "STEP shape only; SLDPRT 0 of 10, opening only",
+            },
             { status: "partial", text: "Own timeline, rigid imports" },
             "Its file guide lists no native SOLIDWORKS reader. Imported assemblies start rigid until you unlock them and add joints.",
           ],
@@ -289,7 +292,10 @@ export const solidworksAlternatives: AlternativesGuide = {
         {
           app: "FreeCAD",
           cells: [
-            { status: "partial", text: "STEP in; SLDPRT 0 of 10, opening only" },
+            {
+              status: "partial",
+              text: "STEP in; SLDPRT 0 of 10, opening only",
+            },
             { status: "partial", text: "17 of 20 files passed" },
             "After a script saved and reopened 20 files in six formats in FreeCAD on Linux, 17 passed the geometry checks. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts.",
           ],

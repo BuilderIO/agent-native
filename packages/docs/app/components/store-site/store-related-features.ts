@@ -1,8 +1,7 @@
 import type { Status } from "./store-photo-report-data";
 const gimpSource = "https://github.com/GNOME/gimp/blob/GIMP_3_2_2/";
-export const relatedFeatures: Record<
-  string,
-  Partial<Record<string, [Status, string, string]>>
+export const relatedFeatures: Partial<
+  Record<string, Partial<Record<string, [Status, string, string]>>>
 > = {
   gimp: {
     "open-psd": [

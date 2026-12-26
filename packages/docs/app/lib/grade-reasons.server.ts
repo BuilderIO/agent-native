@@ -1113,11 +1113,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/lucidchart": {
     Excalidraw: {
-      Compatibility: {
-        sentence:
-          "We couldn’t verify a file format that keeps shapes and connections editable when a diagram goes back to Lucidchart.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
@@ -1157,11 +1152,6 @@ export const gradeReasons: Partial<
       },
     },
     "Mermaid Live Editor": {
-      Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses.",
@@ -1279,11 +1269,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/miro": {
     Excalidraw: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested Miro boards in Excalidraw, because our test account could only join an existing Miro team.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
@@ -1296,11 +1281,6 @@ export const gradeReasons: Partial<
       },
     },
     "Mermaid Live Editor": {
-      Compatibility: {
-        sentence:
-          "We haven’t tested this, because our test account could only join an existing Miro team.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses.",
@@ -1382,11 +1362,6 @@ export const gradeReasons: Partial<
       },
     },
     "Graphviz Online": {
-      Compatibility: {
-        sentence:
-          "OmniGraffle can open DOT files, but we couldn’t verify a way to send editable diagrams in the other direction.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We found no dated releases for Graphviz Online itself, the web editor used here.",
@@ -1673,7 +1648,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
         status: "Not tested",
       },
     },
@@ -1687,7 +1662,7 @@ export const gradeReasons: Partial<
     "LilyPond and Frescobaldi": {
       Performance: {
         sentence:
-          "LilyPond builds a score from typed text, so it has no click-to-change step like Sibelius for our speed test to time.",
+          "We haven’t run our speed test on LilyPond with Frescobaldi and MuseScore Studio, because LilyPond builds a score from typed text: Frescobaldi opens a MusicXML file as text with no engraved score, and its PDF and MIDI come only from engraving that text.",
         status: "Not tested",
       },
     },
@@ -2454,11 +2429,6 @@ export const gradeReasons: Partial<
   },
   "reviews/excalidraw": {
     Excalidraw: {
-      Compatibility: {
-        sentence:
-          "We haven’t tested Miro boards in Excalidraw, because our test account could only join an existing Miro team.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "The dated releases we found cover Excalidraw’s drawing library and paid service, leaving no dated record for the free web app.",
@@ -2566,11 +2536,6 @@ export const gradeReasons: Partial<
   },
   "reviews/graphviz": {
     "Graphviz Online": {
-      Compatibility: {
-        sentence:
-          "OmniGraffle can open DOT files, but we couldn’t verify a way to send editable diagrams in the other direction.",
-        status: "Can't test yet",
-      },
       Development: {
         sentence:
           "We found no dated releases for Graphviz Online itself, the web editor used here.",
@@ -2920,11 +2885,6 @@ export const gradeReasons: Partial<
       },
     },
     "Mermaid Live Editor": {
-      Compatibility: {
-        sentence:
-          "We haven’t tested this, because we don’t have a separate Lucidchart test account.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "We couldn’t find dated releases for Mermaid Live Editor itself, separate from the diagram language it uses.",
@@ -2946,7 +2906,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t run our speed test on Sibelius and MuseScore Studio, because the Sibelius trial didn’t activate in our setup.",
+          "We haven’t run our speed test on MuseScore Studio and LilyPond with Frescobaldi, because from one MusicXML score they share fewer than three same-work jobs: Frescobaldi opens the file as text with no engraved score, and LilyPond makes its PDF and MIDI only while engraving.",
         status: "Not tested",
       },
     },
