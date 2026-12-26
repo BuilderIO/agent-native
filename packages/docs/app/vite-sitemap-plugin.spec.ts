@@ -73,8 +73,9 @@ function servesCard(
   image: string | undefined,
 ) {
   if (!image) return false;
-  if (!card.pictures && !card.kept)
-    return new URL(image).searchParams.get("title") === card.title;
+  // oracle-change: even screenshot-free pages now publish a branded JPEG.
+  if (!image.startsWith("/store-preview/social/" + card.key + ".jpg?"))
+    return false;
   if (!/\.jpg\?v=[a-f0-9]{16}$/.test(image)) return false;
   const file = path.join(publicDir, image.replace(/\?.*$/, ""));
   return fs.readFileSync(file).readUInt16BE(0) === 0xffd8;

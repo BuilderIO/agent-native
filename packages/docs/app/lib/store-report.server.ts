@@ -214,17 +214,13 @@ const speedGraded = new Set<string>(ranking.speedGrades);
 const noFileTest = new Map<string, string>(Object.entries(ranking.noFileTest));
 
 /** Apps whose posts on X all come from a day or two. */
-const xDates = new Map([
-  ["Codex CLI", " from December 20 and 21, 2026"],
-  ["Hermes Agent", " from December 21, 2026"],
-]);
-/** How many of an app’s reports are comments under one YouTube video. */
-const oneVideo = new Map([["RustyFiles", 27]]);
+const xDates = new Map([["Codex CLI", " from December 20 and 21, 2026"]]);
 /** Sources whose reports change an app’s letter. */
 const decidingSources = new Map([
   ["darktable", { label: "Cameraderie", text: "Cameraderie" }],
   ["SolidCraft", { label: "YouTube", text: "six YouTube videos" }],
   ["Thunderbird", { label: "Talk Photography", text: "Talk Photography" }],
+  ["WordCraft", { label: "X", text: "X" }],
 ]);
 
 function feedbackSource(
@@ -247,9 +243,6 @@ function feedbackSource(
     return `All ${singleSource.total} reports come from ${singleSource.label}.`;
   const reports = (items: Feedback["sources"]) =>
     items.flatMap(({ counts }) => counts).reduce((a, b) => a + b, 0);
-  const underOneVideo = oneVideo.get(name) ?? 0;
-  if (underOneVideo > 0 && total - underOneVideo < reportsNeeded)
-    return `${underOneVideo} of the ${total} reports came from one YouTube video. Without it, only ${total - underOneVideo} reports would remain, below the ${reportsNeeded} needed for a grade.`;
   const onX = reports(sources.filter(({ label }) => label === "X"));
   if (onX > 0 && total - onX < reportsNeeded)
     return onX === 1

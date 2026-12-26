@@ -179,7 +179,7 @@ const enUS = {
       intro:
         "Mods add features to an app or change how it looks. Get one below, or tell your AI agent what you want.",
       all: "All",
-      title: "Mods change how an app looks and works",
+      title: "Customize Open-Source Apps with Mods",
       body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in Apps & Mods.",
       developers:
         "For developers, it’s like a package manager for edits to an app’s source code.",
@@ -1262,6 +1262,7 @@ const enUS = {
     tagline:
       "Free, open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
+    appsPageTitle: "Free Open-Source Apps You Can Customize",
     browseAll: "Browse all apps",
     mods: "Free mods",
     framework:
@@ -1379,6 +1380,8 @@ const enUS = {
     },
   },
   siteContent: {
+    articlesMetaTitle: "Practical Guides to Working with AI Agents",
+    articlesPage: "Page {{page}}",
     recipeWhen: "When",
     howOften: "How often",
     filterRole: "Role",
@@ -1503,6 +1506,7 @@ const enUS = {
     label: "Theme: {{theme}}",
   },
   docs: {
+    app: "App",
     navigateAria: "Navigate docs",
     pages: "Pages",
     onThisPage: "On this page",
@@ -3649,6 +3653,9 @@ const enUS = {
     },
   },
   downloadPage: {
+    metaTitle: "Download Agent-Native Desktop",
+    metaDescription:
+      "Get the desktop app to install open-source apps and customize them with mods. Check availability for Mac, Windows and Linux.",
     getApp: "Get {{app}}",
     alreadyInstalled: "Already have Agent-Native?",
     makeMod: "Make your own mod",

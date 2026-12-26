@@ -15,6 +15,7 @@ import {
   useStoreSite,
 } from "../components/store-site/store-site-flag";
 import type enUS from "../i18n/en-US";
+import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 import TemplatesPage, {
   loader as loadTemplates,
@@ -23,7 +24,7 @@ import TemplatesPage, {
 
 export function loader({ request }: LoaderFunctionArgs) {
   if (!storeRequestEnabled(request)) return loadTemplates();
-  return redirectStoreShare(request) ?? null;
+  return redirectStoreShare(request) ?? { card: socialCard("/apps/") };
 }
 export function clientLoader({
   request,
@@ -36,7 +37,7 @@ export function clientLoader({
 export const meta: import("react-router").MetaFunction<
   typeof loader,
   { root: typeof rootLoader }
-> = ({ location, params, matches }) =>
+> = ({ loaderData, location, params, matches }) =>
   STORE_SITE_ENABLED
     ? storeHubMeta(
         location.search,
@@ -46,6 +47,7 @@ export const meta: import("react-router").MetaFunction<
           | Pick<typeof enUS, "guides" | "store">
           | null
           | undefined,
+        loaderData && "card" in loaderData ? loaderData.card : undefined,
       )
     : isPreview(location.search)
       ? [{ name: "robots", content: "noindex" }]

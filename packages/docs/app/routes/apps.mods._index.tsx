@@ -12,12 +12,16 @@ import {
   storePageLoader,
 } from "../components/store-site/store-site-flag";
 import type enUS from "../i18n/en-US";
+import { socialCard } from "../lib/social-card.server";
 import type { loader as rootLoader } from "../root";
 
 function modsLoader({ request }: Pick<LoaderFunctionArgs, "request">) {
   return redirectStoreShare(request) ?? storePageLoader({ request });
 }
-export const loader = modsLoader;
+export function loader(args: LoaderFunctionArgs) {
+  const result = modsLoader(args);
+  return result === true ? { card: socialCard("/apps/mods/") } : result;
+}
 export const clientLoader = modsLoader;
 export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   loaderData,
@@ -33,6 +37,9 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
         (matches.at(0)?.loaderData.messages ?? undefined) as
           | Pick<typeof enUS, "guides" | "store">
           | undefined,
+        typeof loaderData === "object" && "card" in loaderData
+          ? loaderData.card
+          : undefined,
       )
     : [{ name: "robots", content: "noindex" }];
 

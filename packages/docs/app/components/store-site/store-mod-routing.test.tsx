@@ -52,9 +52,7 @@ const cards = new Map(
 function cardFor(id: string) {
   const card = cards.get("mods/" + id);
   if (!card) return undefined;
-  return card.pictures
-    ? site + "/store-preview/social/" + card.key + ".jpg?v=test"
-    : agentNativeSocialImageUrl(card.title, card.subtitle);
+  return site + "/store-preview/social/" + card.key + ".jpg?v=test";
 }
 const { isModIndexable, modDetail } = eligibility;
 const published = publicMods;
