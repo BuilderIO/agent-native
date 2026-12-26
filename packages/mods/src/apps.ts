@@ -1031,8 +1031,8 @@ export function reconcileLinuxProcCoverage(
   entries: {
     pid: number;
     sameUser: boolean;
-    cwd: { ok: true; path: string } | { ok: false; code?: string };
-    exe: { ok: true; path: string } | { ok: false; code?: string };
+    cwd: { ok: true; path: string } | { ok: false; code?: string | undefined };
+    exe: { ok: true; path: string } | { ok: false; code?: string | undefined };
   }[],
   isPidAlive: (
     pid: number,
@@ -1161,7 +1161,9 @@ export function collectRunningUsage(): RunningUsage | undefined {
       }
       const readProcLink = (
         link: "cwd" | "exe",
-      ): { ok: true; path: string } | { ok: false; code?: string } => {
+      ):
+        | { ok: true; path: string }
+        | { ok: false; code?: string | undefined } => {
         try {
           return {
             ok: true,
