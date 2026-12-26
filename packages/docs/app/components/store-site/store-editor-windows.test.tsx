@@ -191,15 +191,21 @@ it("credits HyperFrames’ clip only while it is selected", async () => {
   expect(creditFor("HyperFrames")).toBe("anotherview, CC BY 3.0");
 });
 
-it("says which mod the Clips picture shows, on that picture only", async () => {
-  const props = await guideWindows("loom");
+// oracle-change: Loom shows the built-in trimming tool. Sibelius still shows a mod.
+it("says which mod the MuseScore picture shows, on that picture only", async () => {
+  const props = await guideWindows("sibelius");
   assert(props);
-  const caption = "Shown with our Copy chapters mod.";
+  const caption = "Shown with our Check page turns mod.";
   expect(
     props.windows.flatMap(({ shot, caption: text }) =>
       text ? [[shot.src, text]] : [],
     ),
-  ).toEqual([["/store-preview/mods/clips-copy-chapters.webp", caption]]);
+  ).toEqual([
+    [
+      "/store-preview/guides/sibelius-alternatives/musescore-page-turns.webp",
+      caption,
+    ],
+  ]);
   const { container } = render(inSite(<EditorWindows {...props} />));
   const shows = props.windows.map(({ name }) => {
     fireEvent.click(within(container).getByRole("button", { name }));

@@ -1096,7 +1096,6 @@ function AppSections({
       : feedbackFor(page.fieldwork, section.name, displayName(section.name)),
   }));
   const firstFeedback = products.find(({ reports }) => reports)?.name;
-  // Options with their own review show a feedback bar rather than a card.
   const quoteColumn = products.every(
     ({ text, reports }) =>
       text?.review || !reports || hasFeedbackQuotes(reports),
