@@ -887,6 +887,7 @@ describe("private preview document drafts", () => {
     expect(await documentRowForDraftTest(documentId)).toEqual(current);
   });
 
+  // oracle-change: takes back #12088, which was never deployed; its assertions return with it
   it("applies Keep mine with a recorded authored body intent", async () => {
     const documentId = await createDocument();
     await asUser(OWNER, () =>

@@ -134,6 +134,7 @@ describe("Page draft recovery", () => {
     expect(container.querySelector("textarea")).not.toBeNull();
   });
 
+  // oracle-change: takes back #12088, which was never deployed; its assertions return with it
   it("does not keep an already released editor over a newly observed private draft", async () => {
     await act(async () => render());
     expect(container.querySelector("textarea")).not.toBeNull();

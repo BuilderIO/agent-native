@@ -402,7 +402,7 @@ export function PageDraftRecovery({
       draft.content === journalSnapshot.content;
     if (
       sameAsCanonical ||
-      (sameAsSqlDraft && draft?.baseDocumentUpdatedAt === document.updatedAt)
+      (sameAsSqlDraft && draft.baseDocumentUpdatedAt === document.updatedAt)
     ) {
       try {
         clearPageDraftJournal(entry.scope, journalStorageSnapshot);

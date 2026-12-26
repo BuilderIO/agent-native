@@ -1211,6 +1211,7 @@ test.describe(
             "resolve-preview-document-draft",
           );
           recovery.hold();
+          // oracle-change: takes back #12088, which was never deployed; its assertions return with it
           await a.goto(`/page/${s.id}`, { waitUntil: "domcontentloaded" });
           await expect
             .poll(() => recovery.queued, {

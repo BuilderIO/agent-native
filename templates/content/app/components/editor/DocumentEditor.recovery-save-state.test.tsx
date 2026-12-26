@@ -2877,6 +2877,7 @@ describe("typing past a merged agent edit while the first save is in flight", ()
     expect(lastCall.authoredBaseRevision).not.toBe(rev1Token);
   });
 
+  // oracle-change: takes back #12088, which was never deployed; its assertions return with it
   it("does not loop identical retries when the server answers displaced-preserved with no new edits", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     const rev0 = "Alpha paragraph.\nDelta stays untouched.";

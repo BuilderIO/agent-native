@@ -201,6 +201,7 @@ describe("Page browser journal recovery", () => {
     container.remove();
   });
 
+  // oracle-change: takes back #12088, which was never deployed; its assertions return with it
   it("drains every writer before mounting the editor", async () => {
     state.entries = [entry("first", "Saved body"), entry("second", "Local")];
     state.rebase.mockResolvedValue({
@@ -274,6 +275,7 @@ describe("Page browser journal recovery", () => {
     await act(async () => render());
 
     expect(state.live).toHaveBeenCalled();
+    /* oxlint-disable vitest/no-conditional-expect -- this is the deployed test, restored unchanged */
     if (settled)
       expect(state.resolve).toHaveBeenCalledWith(
         expect.objectContaining({ choice: "automatic" }),
@@ -283,6 +285,7 @@ describe("Page browser journal recovery", () => {
       expect(state.update).not.toHaveBeenCalled();
       expect(container.querySelector("textarea")).not.toBeNull();
     }
+    /* oxlint-enable vitest/no-conditional-expect */
   });
 
   it("holds a closed tab's entry behind a SQL draft whose editor is open in another tab", async () => {
