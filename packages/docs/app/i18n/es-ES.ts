@@ -4482,6 +4482,8 @@ const esES = {
       "darktable obtuvo una C, y Lightroom Classic y RawTherapee, una D. darktable fue el más rápido al aclarar las fotos, y Lightroom Classic, al exportarlas. Lightroom Classic tardó mucho más que los demás en mostrar una carpeta nueva, y RawTherapee tardó mucho más en aclarar y exportar las fotos.",
     designAppsTimed:
       "Nuestras notas de velocidad de FigCraft y OpenPencil comparan solo esas dos aplicaciones, con un único diseño grande de 9704 capas. Con un archivo pequeño, la diferencia puede notarse mucho menos. FigCraft se ejecutó en el navegador desde una copia en un Mac alquilado, así que sus tiempos no incluyen la carga de la aplicación web. Figma y Agent-Native Design no formaron parte de esa prueba.",
+    whiteboardAppsTimed:
+      "Solo probamos tldraw y Excalidraw en nuestras propias páginas de prueba locales, con 3240 asientos por plano. AFFiNE no participó en esta prueba.",
     databaseAppsTimed:
       "Nuestras notas de velocidad de drawDB y ChartDB comparan solo esas dos aplicaciones, con una única base de datos inventada de 2000 tablas. Ambas se ejecutaron en el navegador desde copias en un Mac alquilado. dbdiagram.io no formó parte de esa prueba.",
   },
