@@ -65,8 +65,7 @@ export const marktextZettlrTrial: Trial = {
   ],
 };
 
-export const typoraPerformance = {
-  summary: // i18n-ignore: The Typora trial is available only in English.
+  summary,
     "MarkText and Zettlr were timed against each other on Linux. Typora has no grade from this test.",
   scope:
     "MarkText and Zettlr on Linux, three rounds each. Typora wasn't in this test.",
