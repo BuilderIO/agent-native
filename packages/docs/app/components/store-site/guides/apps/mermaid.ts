@@ -101,7 +101,7 @@ export const mermaid: AppGuide = {
   takeaway:
     "**Switch to Mermaid Live Editor for sequences, database diagrams and small flowcharts that change often.** Keep the text with your project so the next person can update it. **Stay with Lucidchart if you need to arrange shapes by hand, exchange Visio files or edit together.**",
   feedback:
-    "We used Mermaid Live Editor 13.0.0 in a browser. The Lucidchart comparison comes from Lucid’s documentation and user reports. For feedback on the editor, we leave out posts about the Mermaid language alone.",
+    "We used Mermaid Live Editor 13.0.0 in a browser. The Lucidchart comparison comes from Lucid’s documentation and user reports.",
   original: "lucidchart",
   notes: {
     flowcharts: "Both editors draw flowcharts.",
@@ -138,6 +138,9 @@ export const mermaid: AppGuide = {
     "open-source": "Mermaid Live Editor uses the MIT license.",
   },
   method: [
+    [
+      "For feedback on the editor, we leave out posts about the Mermaid language alone.",
+    ],
     [
       "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.",
     ],

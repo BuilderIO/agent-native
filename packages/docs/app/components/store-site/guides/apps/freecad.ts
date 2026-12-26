@@ -190,8 +190,23 @@ export const freecad: AppGuide = {
   takeaway:
     "**We’d switch for new parts we make ourselves.** FreeCAD let us revise the same part, put it on a sheet and see what the cutter would leave behind. Before moving older FreeCAD designs, try changing a dimension and checking every feature that depends on it.\n\n**We’d keep SOLIDWORKS for customers who send native parts back for revisions.** Ask whether a STEP solid is enough. If the next person needs to move a hole by editing your sketch, keep the original design in SOLIDWORKS.",
   feedback:
-    "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats. Seventeen passed the geometry checks. The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.\n\nWe checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits. Each app’s user feedback sources are listed with its reports. Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
+    "An AI agent worked in FreeCAD 26.3.0’s own window on Linux for the carrier, threads, assembly, intersection, drawing, sheet metal and milling. A script inside FreeCAD edited and reopened 20 files in six formats.",
   method: [
+    ["Seventeen passed the geometry checks."],
+    [
+      "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks.",
+    ],
+    [
+      "A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.",
+    ],
+    [
+      "We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.",
+    ],
+    ["Each app’s user feedback sources are listed with its reports."],
+    [
+      "Most of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative.",
+    ],
+    ["Last updated December 2026."],
     [
       "SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],

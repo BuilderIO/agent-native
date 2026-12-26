@@ -85,8 +85,14 @@ export const excalidraw: AppGuide = {
   takeaway:
     "**Choose Excalidraw to work out a plan with a small group.** You can move the steps as the plan changes. Excalidraw lists live collaboration on its free plan. **Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents.",
   feedback:
-    "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code. What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans. Most of Excalidraw’s user feedback comes from Hacker News, where programmers gather.",
+    "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code.",
   method: [
+    [
+      "What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans.",
+    ],
+    [
+      "Most of Excalidraw’s user feedback comes from Hacker News, where programmers gather.",
+    ],
     [
       "Miro had updates in at least 11 of the 12 months. Homebrew records version 0.11.134 on March 1, 2026. We couldn’t verify January, but either way the grade is A.",
     ],

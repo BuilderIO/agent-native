@@ -98,8 +98,14 @@ export const drawdb: AppGuide = {
   takeaway:
     "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go. **Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. Before moving a shared design, check the links and notes in a copy.",
   feedback:
-    "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view. For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves. We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.",
+    "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view.",
   method: [
+    [
+      "For dbdiagram.io’s features, we used its documentation, pricing page and user reports, and tried its automatic layout ourselves.",
+    ],
+    [
+      "We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.",
+    ],
     [
       "dbdiagram.io is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
