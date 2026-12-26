@@ -1,4 +1,13 @@
 app,task,round,ms
+ArmorPaint,"Open a 65,536-triangle sculpted mesh for 2K painting",1,1668.5
+ArmorPaint,"Open a 65,536-triangle sculpted mesh for 2K painting",2,1605.5
+ArmorPaint,"Open a 65,536-triangle sculpted mesh for 2K painting",3,1697.1
+ArmorPaint,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",1,2540.8
+ArmorPaint,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",2,2552.6
+ArmorPaint,"Bake a 4096-pixel 64-ray GPU ambient occlusion map to 8-bit PNG",3,2555.2
+ArmorPaint,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",1,2630.7
+ArmorPaint,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",2,2627
+ArmorPaint,"Export three 4096-pixel 8-bit Unreal Engine PBR maps",3,2628.3
 TextureCraft,"Open a 65,536-triangle sculpted mesh for 2K painting",1,2374.7
 TextureCraft,"Open a 65,536-triangle sculpted mesh for 2K painting",2,2628
 TextureCraft,"Open a 65,536-triangle sculpted mesh for 2K painting",3,2600.1

@@ -312,7 +312,7 @@ it.each(reviews)(
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
     // oracle-change: Both template results and short Development records count. Only PhotoCraft has a feedback grade.
-    // oracle-change: Compositor includes its Pixelmator speed grade. PhotoCraft was not timed.
+    // oracle-change: Both PhotoCraft and Compositor now include their Mac speed grades from the Photoshop test.
     const [features = null, , performance = null, , feedback = null] = values;
     assert(features !== null);
     expect(feedback !== null).toBe(photo);
@@ -322,22 +322,22 @@ it.each(reviews)(
         1000 +
         (performance ?? 0) * 20 +
         (feedback ?? 0) * 10) /
-        (photo ? 80 : 90),
+        (photo ? 100 : 90),
     );
-    expect(performance === null).toBe(photo);
-    expect(md?.includes("- Performance · ")).toBe(!photo);
-    expect(
-      html.includes('href="/apps/alternatives/pixelmator/#performance"'),
-    ).toBe(!photo);
+    expect(performance).not.toBeNull();
+    expect(md).toContain("- Performance · ");
+    expect(html).not.toContain(
+      'href="/apps/alternatives/pixelmator/#performance"',
+    );
     // oracle-change: The page gives the full release date and says how short the record is.
     expect(
       html.includes(
         "First released on October 2, 2026. It had a public update in its only full month so far.",
       ),
     ).toBe(photo);
-    expect(timed).toBe(false);
+    expect(timed).toBe(true);
     expect(html + md).not.toMatch(
-      /(id|value)="performance"|href="#performance"|340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
+      /340 MB|four tenths|three times as long|Launch to Open dialog|Duplicate a layer|Save a layered PSD|Write PNG after Save/,
     );
     expect(html + md).not.toContain("large-psd.md");
   },

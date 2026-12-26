@@ -1180,7 +1180,8 @@ export const gradeReasons: Partial<
   "alternatives/photoshop": {
     "Adobe Photoshop": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
         status: "Not tested",
       },
     },
@@ -1188,12 +1189,6 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence: enUS.feedback.threeRecent,
         status: "Too few reports",
-      },
-    },
-    PhotoCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
       },
     },
   },
@@ -1364,13 +1359,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/substance-3d-painter": {
-    ArmorPaint: {
-      Performance: {
-        sentence:
-          "We’re still timing ArmorPaint. In our Linux build, it saved a correct 4K shading map when we chose the output folder before pressing Bake, and a black file when we chose it afterwards.",
-        status: "Not tested",
-      },
-    },
     "Substance 3D Painter": {
       Performance: {
         sentence:
@@ -1851,7 +1839,8 @@ export const gradeReasons: Partial<
   "reviews/compositor": {
     "Adobe Photoshop": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
         status: "Not tested",
       },
     },
@@ -2607,13 +2596,8 @@ export const gradeReasons: Partial<
   "reviews/photocraft": {
     "Adobe Photoshop": {
       Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
-        status: "Not tested",
-      },
-    },
-    PhotoCraft: {
-      Performance: {
-        sentence: "We haven’t finished timing these apps yet.",
+        sentence:
+          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
         status: "Not tested",
       },
     },
