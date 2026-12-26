@@ -823,8 +823,6 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: RustyFiles was timed against Finder on December 24.
     ["RustyFiles", "70.3"],
     ["Zen", "100.0"],
-    // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
-    ["GridCraft", "29.0"],
     // oracle-change: Audacity and SoundCraft were timed on December 25.
     ["Audacity", "96.2"],
     ["SoundCraft", "44.4"],
@@ -837,7 +835,6 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: The December 25 test timed Codex CLI for the first time.
     ["Codex CLI", "100.0"],
     ["LibreOffice Writer", "80.7"],
-    ["LibreOffice Calc", "77.0"],
     ["ChartDB", "55.7"],
     // oracle-change: muCommander was timed on December 25, in its own session.
     ["muCommander", "31.8"],
@@ -845,6 +842,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   // oracle-change: Speed grades for DeckCraft and Open Slide are removed while we check their test again.
   expect(rows.find((r) => r.app === "DeckCraft")?.performance).toBeNull();
   expect(rows.find((r) => r.app === "Open Slide")?.performance).toBeNull();
+  // oracle-change: Speed grades for GridCraft and LibreOffice Calc are removed while we check their test again.
+  expect(rows.find((r) => r.app === "GridCraft")?.performance).toBeNull();
+  expect(rows.find((r) => r.app === "LibreOffice Calc")?.performance).toBeNull();
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view

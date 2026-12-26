@@ -237,10 +237,6 @@ export const gridcraft: AppGuide = {
       ],
     },
   ],
-  launch:
-    "We timed starting each app and opening the workbook, but these times don’t count toward the grade.",
-  performance:
-    "**GridCraft’s Mac app sorted the workbook in under three seconds, compared with nearly ten in Excel.** Excel took less time to open it, recalculate, filter and refresh a PivotTable. These results don’t cover GridCraft’s web edition.",
   compatibility: {
     heading: "Can GridCraft and Excel share the same files?",
     table: {

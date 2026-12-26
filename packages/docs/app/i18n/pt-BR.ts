@@ -4481,6 +4481,8 @@ const ptBR = {
       "No momento, Desempenho não conta em Geral para Squoosh e MAZANOKE porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
     recheckVideo:
       "No momento, Desempenho não conta em Geral para Shotcut e Kdenlive porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
+    recheckSpreadsheets:
+      "No momento, Desempenho não conta em Geral para GridCraft e LibreOffice Calc porque estamos revisando esse teste novamente. Esse é o único motivo pelo qual as pontuações gerais deles mudaram.",
     borderline: "no limite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",

@@ -623,10 +623,16 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/excel": {
+    GridCraft: {
+      Performance: checkingSpreadsheets(),
+    },
+    "LibreOffice Calc": {
+      Performance: checkingSpreadsheets(),
+    },
     "GenOffice Sheets": {
       Performance: {
         sentence:
-          "The Excel speed test covered only the Mac versions of Excel, GridCraft and LibreOffice Calc.",
+          "We didn’t time GenOffice Sheets in the Excel, GridCraft and LibreOffice Calc test.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1074,6 +1080,7 @@ export const gradeReasons: Partial<
           "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
       },
+      Performance: checkingSpreadsheets(),
     },
     "Univer Sheets": {
       Performance: {
@@ -3921,6 +3928,19 @@ function checkingVideo(): NonNullable<GradeReasons["Performance"]> {
       key: "grades.recheckVideo",
       english:
         "Speed doesn’t count toward Overall for Shotcut and Kdenlive right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
+    },
+  };
+}
+
+function checkingSpreadsheets(): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence:
+      "We’re checking our speed test of Microsoft Excel, GridCraft and LibreOffice Calc again, so we’ve removed their speed grades for now.",
+    status: "Not graded",
+    overallNote: {
+      key: "grades.recheckSpreadsheets",
+      english:
+        "Speed doesn’t count toward Overall for GridCraft and LibreOffice Calc right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
     },
   };
 }

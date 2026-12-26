@@ -4231,6 +4231,8 @@ const messages = {
       "目前，「效能」不計入 Squoosh 和 MAZANOKE 的「整體」評分，因為我們正在重新核對這項測試。這是它們的整體分數改變的唯一原因。",
     recheckVideo:
       "目前，「效能」不計入 Shotcut 和 Kdenlive 的「整體」評分，因為我們正在重新核對這項測試。這是它們的整體分數改變的唯一原因。",
+    recheckSpreadsheets:
+      "目前，「效能」不計入 GridCraft 和 LibreOffice Calc 的「整體」評分，因為我們正在重新核對這項測試。這是它們的整體分數改變的唯一原因。",
     borderline: "臨界",
     borderlineNote:
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",

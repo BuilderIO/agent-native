@@ -4527,6 +4527,8 @@ const frFR = {
       "Pour le moment, Performance ne compte pas dans Global pour Squoosh et MAZANOKE, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs scores globaux ont changé.",
     recheckVideo:
       "Pour le moment, Performance ne compte pas dans Global pour Shotcut et Kdenlive, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs scores globaux ont changé.",
+    recheckSpreadsheets:
+      "Pour le moment, Performance ne compte pas dans Global pour GridCraft et LibreOffice Calc, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs scores globaux ont changé.",
     borderline: "limite",
     borderlineNote:
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",

@@ -4444,6 +4444,8 @@ const jaJP = {
       "このテストを再確認しているため、現在Squoosh、MAZANOKEでは「パフォーマンス」が「総合」に反映されていません。総合スコアが変わった理由はそれだけです。",
     recheckVideo:
       "このテストを再確認しているため、現在Shotcut、Kdenliveでは「パフォーマンス」が「総合」に反映されていません。総合スコアが変わった理由はそれだけです。",
+    recheckSpreadsheets:
+      "このテストを再確認しているため、現在GridCraft、LibreOffice Calcでは「パフォーマンス」が「総合」に反映されていません。総合スコアが変わった理由はそれだけです。",
     borderline: "ボーダーライン",
     borderlineNote:
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",

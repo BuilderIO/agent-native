@@ -45,7 +45,6 @@
     }
   ],
   "speedGrades": [
-    "excel",
     "midjourney",
     "vs-code",
     "claude-code",
