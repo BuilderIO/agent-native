@@ -309,11 +309,22 @@ export function connectionPoolRegressionSuite(postgresUrl: string) {
       const { default: adopt } = await import("./adopt-document-snapshot.js");
       const live = pageState("Only in the editor.");
       await saveYDocState(documentId, live, "Only in the editor.");
+      // oracle-change: Seed an eligible replacement, since revision zero
+      // must never overwrite active typing.
+      await database
+        .getDb()
+        .update(database.schema.documents)
+        .set({ bodyRevision: 1 })
+        .where(eq(database.schema.documents.id, documentId));
+      await getDbExec().execute({
+        sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
+        args: ["2000-01-01T00:00:00.000Z", documentId],
+      });
       const result = await asUser(WRITER, () =>
         adopt.run(
           {
             id: documentId,
-            revision: revisionToken(0, BODY),
+            revision: revisionToken(1, BODY),
             adoptionUpdateBase64: uint8ArrayToBase64(pageState(BODY, live)),
           },
           { caller: "frontend", userEmail: WRITER },

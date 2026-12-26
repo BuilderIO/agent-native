@@ -470,7 +470,10 @@ it.each([
       );
       expect(reopened.seeded).toBe(false);
       expect(xmlBody(reopened.state)).toBe(expectedBody);
-      expect(xmlBase(reopened.state)).toEqual(base);
+      expect(xmlBase(reopened.state)).toEqual({
+        ...base,
+        adoptedViaSnapshotAtMs: expect.any(Number),
+      });
       expect(emit).toHaveBeenCalledTimes(3);
       expect(xmlBody(await manager.getState(docId))).toBe(expectedBody);
     } finally {

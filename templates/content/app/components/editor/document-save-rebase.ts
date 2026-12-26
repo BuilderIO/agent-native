@@ -26,6 +26,7 @@ export type RebasedDocumentSaveResult =
   | { status: "displaced"; document: Document; localDraft: string }
   | {
       status: "displaced-preserved";
+      base: DocumentContentBase;
       document: Document;
       localDraft: string;
       checkpointId?: string | undefined;
@@ -161,6 +162,7 @@ export async function saveDocumentWithRebase({
         }
         return {
           status: "displaced-preserved",
+          base: attemptedBase,
           document: saved,
           localDraft: candidate,
           checkpointId:

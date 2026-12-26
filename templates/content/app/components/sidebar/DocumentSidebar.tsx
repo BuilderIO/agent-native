@@ -443,6 +443,7 @@ export function prepareCreatedDraftReplay(
       browserSaveAttemptId: saveAttemptId,
       editorSnapshotTitle: snapshot.title,
       editorSnapshotContent: snapshot.content,
+      liveCopyAware: true,
       ...(hasAuthoredIntent && replaySnapshot.authoredBaseRevision
         ? {
             authoredBaseRevision: replaySnapshot.authoredBaseRevision,

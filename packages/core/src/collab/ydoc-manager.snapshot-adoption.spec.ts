@@ -385,8 +385,11 @@ it("publishes nothing when a required pre-adoption write fails", async () => {
   try {
     await expect(
       manager.adoptSnapshotOnce(docId, proposal(10), "revision-2", {
-        beforeCommit: async (current) => {
-          expect(xmlBody(current)).toBe("<paragraph>Alpha</paragraph>");
+        beforeCommit: async ({ committed }) => {
+          // oracle-change: The guard now receives the committed document instead of encoded bytes.
+          expect(xmlBody(Y.encodeStateAsUpdate(committed))).toBe(
+            "<paragraph>Alpha</paragraph>",
+          );
           throw new Error("History unavailable");
         },
       }),

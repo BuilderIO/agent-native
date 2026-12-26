@@ -621,6 +621,8 @@ const overrides = {
     previewDraftKeepMine: "保留我的版本",
     previewDraftUseSaved: "使用已儲存版本",
     previewDraftSaveSeparately: "將我的版本另存為頁面",
+    outsideChangeInHistory:
+      "此處也在別處被修改。頁面保留你的文字，另一個版本保存在版本記錄中。",
     previewDraftSavedToHistory: "你的編輯已儲存到版本記錄",
     previewDraftSavedSeparately: "你的編輯已儲存為你空間中的私人頁面",
     previewDraftOpenSavedPage: "開啟頁面",

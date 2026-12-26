@@ -172,17 +172,17 @@ export interface DocumentUpdateRequest {
   title?: string;
   content?: string;
   historySessionId?: string;
-  editorSessionId?: string;
-  editorEditGeneration?: number;
-  editorSnapshotTitle?: string;
-  editorSnapshotTitleBase?: string;
-  editorSnapshotContent?: string;
+  editorSessionId?: string | undefined;
+  editorEditGeneration?: number | undefined;
+  editorSnapshotTitle?: string | undefined;
+  editorSnapshotTitleBase?: string | undefined;
+  editorSnapshotContent?: string | undefined;
   editorBlockIds?: { shape: string; idsByPath: Record<string, string> };
   description?: string;
   icon?: IconValue | string | null;
   isFavorite?: boolean;
-  loadedUpdatedAt?: string;
-  loadedContentWasEmpty?: boolean;
+  loadedUpdatedAt?: string | undefined;
+  loadedContentWasEmpty?: boolean | undefined;
 }
 
 /**
@@ -202,11 +202,14 @@ export interface LiveCopyBodySave {
  * What a browser save's body came to when another writer had changed the page
  * since the body was typed: merged in, or set aside where both changed the
  * same block, the page keeping the other writer's version and History
- * keeping the save's body as `displacedCheckpointId`.
+ * keeping the save's body as `displacedCheckpointId`. `setAsideCheckpointId`
+ * is the other way round: the save landed, and History keeps the version of the
+ * page with the other writer's change that had no place in it.
  */
 export interface DocumentBodyIntentOutcome {
   status: "applied" | "displaced-preserved";
   displacedCheckpointId?: string | undefined;
+  setAsideCheckpointId?: string | undefined;
 }
 
 export interface DocumentUpdateResponse extends Document {

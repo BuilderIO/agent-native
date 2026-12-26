@@ -59,7 +59,13 @@ const OUTSIDE = "Alpha paragraph.\n\nOutside paragraph.\n\nBravo paragraph.";
  */
 function makeTabs(
   count: number,
-  options: { visible: boolean; adoption: "server" | "none"; seed?: string },
+  options: {
+    visible: boolean;
+    adoption: "server" | "none";
+    seed?: string;
+    /** Another tab, listed as present, that these take for the lead. */
+    otherLead?: boolean;
+  },
 ) {
   const server = new Y.Doc();
   const seedEditor = new CoreEditor({
@@ -97,6 +103,12 @@ function makeTabs(
 
   const awareness = docs.map((doc) => {
     const state = new Awareness(doc);
+    if (options.otherLead)
+      state.getStates().set(0, {
+        user: { name: "Closed tab" },
+        visible: true,
+        canFlushDocument: true,
+      });
     docs.forEach((_, peer) => {
       state.getStates().set(peer + 1, {
         user: { name: `Tab ${peer + 1}` },
@@ -1136,6 +1148,252 @@ describe("useCollabReconcile — snapshot adoption", () => {
     }
   });
 
+  describe("a write it can only take in part of, with a server that merges", () => {
+    const revised = {
+      value: "Alpha paragraph, revised.\n\nBravo paragraph, revised.",
+      revision: "revision-2",
+      updatedAt: "2024-01-01T00:00:02.000Z",
+    };
+    async function typeThenReceive(
+      answer: (tabs: ReturnType<typeof makeTabs>) => Promise<AdoptionResult>,
+      options: Parameters<ReturnType<typeof makeTabs>["setOptions"]>[0] = {},
+    ) {
+      vi.useFakeTimers();
+      setVisibility("hidden");
+      const tabs = makeTabs(1, { visible: false, adoption: "server" });
+      const requestServerMerge = vi.fn(() => answer(tabs));
+      tabs.setOptions({ requestServerMerge, ...options });
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      tabs.type(0, "Typed. ");
+      tabs.saveRevision(revised.revision);
+      tabs.render(revised);
+      await act(async () => vi.advanceTimersByTimeAsync(60_000));
+      return { tabs, requestServerMerge };
+    }
+
+    it("shows what the server merged", async () => {
+      const merged = `Typed. ${revised.value}`;
+      const { tabs, requestServerMerge } = await typeThenReceive(
+        async (current) => {
+          current.push(0);
+          const editor = new CoreEditor({
+            extensions: createRichMarkdownExtensions({
+              dialect: "gfm",
+              ydoc: current.server,
+            }),
+          });
+          const doc = defaultParseValue(editor, merged);
+          if (!doc) throw new Error("The merged text did not parse");
+          applyDocSurgically(editor, doc);
+          editor.destroy();
+          return {
+            status: "adopted",
+            adoptedRevision: revised.revision,
+            adoptedBody: revised.value,
+            state: Y.encodeStateAsUpdate(current.server),
+          };
+        },
+      );
+      try {
+        expect(requestServerMerge).toHaveBeenCalledExactlyOnceWith({
+          revision: revised.revision,
+        });
+        expect(tabs.adoptionCalls).toEqual([]);
+        expect(tabs.markdown()).toEqual([merged]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    const stale = async (
+      tabs: ReturnType<typeof makeTabs>,
+    ): Promise<AdoptionResult> => ({
+      status: "stale",
+      state: Y.encodeStateAsUpdate(tabs.server),
+    });
+
+    it("offers the saved body whole when the server stays stale and nothing is unsaved", async () => {
+      const server = new Y.Doc();
+      const requestSavedBody = vi.fn(
+        async ({ update }: { update: Uint8Array }): Promise<AdoptionResult> => {
+          Y.applyUpdate(server, update);
+          return {
+            status: "adopted",
+            adoptedRevision: revised.revision,
+            adoptedBody: revised.value,
+            state: Y.encodeStateAsUpdate(server),
+          };
+        },
+      );
+      const { tabs, requestServerMerge } = await typeThenReceive(
+        async (current) => {
+          current.push(0);
+          return stale(current);
+        },
+        { requestSavedBody, holdsNothingUnsaved: () => true },
+      );
+      try {
+        expect(requestServerMerge).toHaveBeenCalledTimes(3);
+        expect(requestSavedBody).toHaveBeenCalledOnce();
+        expect(tabs.markdown()).toEqual([revised.value]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    async function openAfterTyping(lead: "closed" | "living", late = "") {
+      vi.useFakeTimers();
+      setVisibility("hidden");
+      const tabs = makeTabs(1, {
+        visible: false,
+        adoption: "server",
+        otherLead: true,
+      });
+      const typed = `Typed. ${BASELINE}`;
+      const write = (content: string) => {
+        const editor = new CoreEditor({
+          extensions: createRichMarkdownExtensions({
+            dialect: "gfm",
+            ydoc: tabs.server,
+          }),
+        });
+        const doc = defaultParseValue(editor, content);
+        if (!doc) throw new Error("The text did not parse");
+        applyDocSurgically(editor, doc);
+        editor.destroy();
+      };
+      const requestServerMerge = vi.fn(() => {
+        if (late) write(`${late} ${typed}`);
+        return stale(tabs);
+      });
+      const requestSavedBody = vi.fn(
+        async ({ update }: { update: Uint8Array }): Promise<AdoptionResult> => {
+          Y.applyUpdate(tabs.server, update);
+          return {
+            status: "adopted",
+            adoptedRevision: revised.revision,
+            adoptedBody: revised.value,
+            state: Y.encodeStateAsUpdate(tabs.server),
+          };
+        },
+      );
+      tabs.setOptions({
+        requestServerMerge,
+        requestSavedBody,
+        holdsNothingUnsaved: () => true,
+      });
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      write(typed);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      expect(tabs.markdown()).toEqual([typed]);
+      tabs.saveRevision(revised.revision);
+      tabs.render(revised);
+      await act(async () => vi.advanceTimersByTimeAsync(200));
+      if (lead === "living") {
+        write(revised.value);
+        const marker = tabs.server.getMap("agentNativeSnapshotAdoption");
+        marker.set("revision", revised.revision);
+        marker.set("body", revised.value);
+      }
+      await act(async () => vi.advanceTimersByTimeAsync(60_000));
+      return { tabs, requestServerMerge, requestSavedBody };
+    }
+
+    it.each([
+      ["", "nothing more arrives"],
+      ["Late.", "the first answer brings more typing"],
+    ])(
+      "asks itself when the lead is a closed tab still listed %s (%s)",
+      async (late) => {
+        const { tabs, requestServerMerge, requestSavedBody } =
+          await openAfterTyping("closed", late);
+        try {
+          expect(requestServerMerge).toHaveBeenCalledTimes(3);
+          expect(requestSavedBody).toHaveBeenCalledOnce();
+          expect(tabs.markdown()).toEqual([revised.value]);
+        } finally {
+          tabs.dispose();
+        }
+      },
+    );
+
+    it("leaves it to a living lead that takes the write in", async () => {
+      const { tabs, requestServerMerge, requestSavedBody } =
+        await openAfterTyping("living");
+      try {
+        expect(requestServerMerge).not.toHaveBeenCalled();
+        expect(requestSavedBody).not.toHaveBeenCalled();
+        expect(tabs.adoptionCalls).toEqual([]);
+        expect(tabs.markdown()).toEqual([revised.value]);
+      } finally {
+        tabs.dispose();
+      }
+    });
+
+    it("asks for that a few times at most, and never with something unsaved", async () => {
+      const shown = "Typed. Alpha paragraph.\n\nBravo paragraph.";
+      const refused = vi.fn();
+      for (const [saved, asked] of [
+        [true, 3],
+        [false, 0],
+      ] as const) {
+        refused.mockClear();
+        const { tabs } = await typeThenReceive(stale, {
+          requestSavedBody: async () => {
+            refused();
+            return { status: "stale", state: new Uint8Array([0, 0]) };
+          },
+          holdsNothingUnsaved: (markdown) => markdown === shown && saved,
+        });
+        try {
+          expect(refused).toHaveBeenCalledTimes(asked);
+          expect(tabs.markdown()).toEqual([shown]);
+        } finally {
+          tabs.dispose();
+        }
+      }
+    });
+
+    it.each([
+      [
+        "calls it stale",
+        async (tabs: ReturnType<typeof makeTabs>): Promise<AdoptionResult> => ({
+          status: "stale",
+          state: Y.encodeStateAsUpdate(tabs.server),
+        }),
+        3,
+      ],
+      [
+        "refuses the request, as one from before this does",
+        () => Promise.reject(Object.assign(new Error("bad"), { status: 400 })),
+        1,
+      ],
+    ])(
+      "keeps the typing and stops asking when the server %s",
+      async (_, answer, asked) => {
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const { tabs, requestServerMerge } = await typeThenReceive(answer);
+        try {
+          expect(requestServerMerge).toHaveBeenCalledTimes(asked);
+          expect(tabs.markdown()).toEqual([
+            "Typed. Alpha paragraph.\n\nBravo paragraph.",
+          ]);
+          // An edit that makes room for the write is planned again.
+          tabs.deleteRange(0, 1, 1 + "Typed. ".length);
+          await act(async () => vi.advanceTimersByTimeAsync(100));
+          tabs.settleAdoptions();
+          await act(async () => vi.advanceTimersByTimeAsync(100));
+          expect(tabs.markdown()).toEqual([revised.value]);
+        } finally {
+          warn.mockRestore();
+          tabs.dispose();
+        }
+      },
+    );
+  });
+
   it("plans a write it set aside again once an edit leaves nothing to overlap", async () => {
     vi.useFakeTimers();
     setVisibility("hidden");
@@ -1243,6 +1501,38 @@ describe("useCollabReconcile — snapshot adoption", () => {
     }
   });
 
+  it("leaves an unreadable snapshot alone until the revision changes", async () => {
+    vi.useFakeTimers();
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    try {
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      tabs.failNextAdoptions(1, 422);
+      tabs.saveRevision(SECOND.revision);
+      tabs.render(SECOND);
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      tabs.settleAdoptions();
+      await act(async () => vi.advanceTimersByTimeAsync(60_000));
+      expect(tabs.adoptionCalls).toHaveLength(1);
+      expect(tabs.markdown()).toEqual([BASELINE]);
+      const third = "Alpha paragraph.\n\nThird paragraph.\n\nBravo paragraph.";
+      tabs.saveRevision("revision-3");
+      tabs.render({
+        value: third,
+        revision: "revision-3",
+        updatedAt: "2024-01-01T00:00:03.000Z",
+      });
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      tabs.settleAdoptions();
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      expect(tabs.markdown()).toEqual([third]);
+    } finally {
+      warn.mockRestore();
+      tabs.dispose();
+    }
+  });
+
   it("leaves a snapshot the server calls stale for the newer one", async () => {
     vi.useFakeTimers();
     const tabs = makeTabs(1, { visible: true, adoption: "server" });
@@ -1269,6 +1559,76 @@ describe("useCollabReconcile — snapshot adoption", () => {
       tabs.settleAdoptions();
       await act(async () => vi.advanceTimersByTimeAsync(100));
       expect(tabs.markdown()).toEqual([third]);
+      expect(merges).toEqual([{ setAside: 0 }]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("asks again for a snapshot the server refused, twice at most", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    try {
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      // Refuses SECOND for as long as another revision is the saved one.
+      tabs.saveRevision("busy");
+      tabs.render(SECOND);
+      for (let second = 0; second < 40; second += 1) {
+        await act(async () => vi.advanceTimersByTimeAsync(1000));
+        tabs.settleAdoptions();
+      }
+      expect(tabs.adoptionCalls).toHaveLength(3);
+      expect(tabs.markdown()).toEqual([BASELINE]);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("takes in a snapshot the server refused once, without a reload", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    try {
+      tabs.render(FIRST);
+      await act(async () => vi.advanceTimersByTimeAsync(30));
+      tabs.saveRevision("busy");
+      tabs.render(SECOND);
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      tabs.settleAdoptions();
+      tabs.saveRevision(SECOND.revision);
+      await act(async () => vi.advanceTimersByTimeAsync(3100));
+      tabs.settleAdoptions();
+      await act(async () => vi.advanceTimersByTimeAsync(100));
+      expect(tabs.markdown()).toEqual([OUTSIDE]);
+      expect(tabs.adoptionCalls).toHaveLength(2);
+    } finally {
+      tabs.dispose();
+    }
+  });
+
+  it("takes in a body saved before it opened that the live doc lacks", async () => {
+    vi.useFakeTimers();
+    const tabs = makeTabs(1, { visible: true, adoption: "server" });
+    const merges: Array<{ setAside: number }> = [];
+    const number = (revision: string) => Number(revision.split("-")[1]);
+    tabs.setOptions({
+      onBaseAwareMerge: (outcome) => merges.push(outcome),
+      compareContentRevisions: (left, right) => number(left) - number(right),
+    });
+    try {
+      const marker = tabs.server.getMap("agentNativeSnapshotAdoption");
+      marker.set("revision", FIRST.revision);
+      marker.set("body", FIRST.value);
+      tabs.saveRevision(SECOND.revision);
+      // Opens on the newer saved body while its doc still shows the older one.
+      tabs.render(SECOND);
+      await act(async () => vi.advanceTimersByTimeAsync(20));
+      tabs.type(0, "Typed. ");
+      for (let step = 0; step < 4; step += 1) {
+        await act(async () => vi.advanceTimersByTimeAsync(1000));
+        tabs.settleAdoptions();
+      }
+      expect(tabs.markdown()).toEqual([`Typed. ${OUTSIDE}`]);
       expect(merges).toEqual([{ setAside: 0 }]);
     } finally {
       tabs.dispose();

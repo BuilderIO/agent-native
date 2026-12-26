@@ -4,7 +4,13 @@ import { ActionContractError } from "@agent-native/core";
 import { defineAction, type ActionRunContext } from "@agent-native/core/action";
 import { writeAppState } from "@agent-native/core/application-state";
 import { withCommittedActionAudit } from "@agent-native/core/audit";
-import { agentTouchDocument } from "@agent-native/core/collab";
+import {
+  agentTouchDocument,
+  CollabStateMalformedError,
+  ensureCollabDocsTable,
+  markSnapshotAdoptedIfHeld,
+  readSnapshotAdoptionState,
+} from "@agent-native/core/collab";
 import { getDbExec } from "@agent-native/core/db";
 import {
   iconValueSchema,
@@ -26,7 +32,9 @@ import {
   validateGenerationCreativeContext,
 } from "@agent-native/creative-context/server";
 import type { CreativeContextReuseLabel } from "@agent-native/creative-context/types";
-import { and, eq } from "drizzle-orm";
+import DiffMatchPatch, { DIFF_INSERT } from "diff-match-patch";
+import { and, asc, eq, gt, inArray, lte, sql } from "drizzle-orm";
+import * as Y from "yjs";
 import { z } from "zod";
 
 import { getDb, schema } from "../server/db/index.js";
@@ -40,7 +48,9 @@ import {
   findDocumentBodyIntent,
   preserveDocumentBodyIntent,
   readDocumentBodyIntents,
+  readSavedBodies,
   recordDocumentBodyIntent,
+  SET_ASIDE_OPERATION,
 } from "../server/lib/document-body-intents.js";
 import { lockLegacyBodyWrites } from "../server/lib/document-body-revision.js";
 import { documentChangeResource } from "../server/lib/document-change-resource.js";
@@ -58,6 +68,11 @@ import {
   liveBodyWriterPageColumns,
 } from "../server/lib/live-body-writer.js";
 import {
+  liveCopyHeld,
+  wentToHistory,
+  livePageWithUnseenWrites,
+} from "../server/lib/live-page.js";
+import {
   syncPrivateBodyReferences,
   syncPrivateIconReference,
   verifyPrivateIconAssignment,
@@ -69,9 +84,26 @@ import type {
   LiveCopyBodySave,
 } from "../shared/api.js";
 import { editorBlockIdsForSavedText } from "../shared/block-identity-ids.js";
+import { newlySharedCommentAnchorIds } from "../shared/comment-block-anchor.js";
 import { applyContentPersonalNavigationPatch } from "../shared/content-personal-navigation-patch.js";
-import { mergeDocumentBodyIntents } from "../shared/document-intent-merge.js";
-import { inspectNfmFidelity } from "../shared/nfm.js";
+import {
+  addsOnlyTo,
+  bodyHoldsChanges,
+  mergeDocumentBodyIntents,
+  showsAddedText,
+  withoutChange,
+  changedBlocksBetween,
+} from "../shared/document-intent-merge.js";
+import {
+  compareLiveBody,
+  materializeLiveBody,
+  type LiveBody,
+} from "../shared/live-body.js";
+import {
+  mergeKeepingEditedBlocks,
+  mergeMarkerFallbackBlocks,
+} from "../shared/marker-fallback-block-merge.js";
+import { canonicalizeNfm, inspectNfmFidelity } from "../shared/nfm.js";
 import {
   lockPrimaryBlocksFields,
   persistBlocksFieldIdentity,
@@ -238,8 +270,206 @@ function documentUpdateResponse(
             bodySave: browserSaveAttempt.bodySave,
             bodyIntentOutcome: { status: "applied" as const },
           }
-        : {}),
+        : browserSaveAttempt?.setAsideCheckpointId
+          ? {
+              bodyIntentOutcome: {
+                status: "applied" as const,
+                setAsideCheckpointId: browserSaveAttempt.setAsideCheckpointId,
+              },
+            }
+          : {}),
   };
+}
+
+// Compatibility for tabs which used the latest SQL revision even when
+// their editor still showed an earlier one.
+function liveHoldsOutsideWrite(
+  collabState: Uint8Array,
+  beforeContent: string,
+  afterContent: string,
+  candidateContent: string,
+): boolean {
+  const liveDoc = new Y.Doc();
+  try {
+    Y.applyUpdate(liveDoc, collabState);
+    const liveBody = materializeLiveBody(liveDoc);
+    if (liveBody.kind !== "body") return false;
+    if (bodyHoldsChanges(beforeContent, liveBody.markdown, afterContent)) {
+      return true;
+    }
+    const dmp = new DiffMatchPatch();
+    const diffs = dmp.diff_main(beforeContent, afterContent, true);
+    dmp.diff_cleanupSemantic(diffs);
+    const insertedSpans = diffs
+      .filter(([op, text]) => op === DIFF_INSERT && text.trim().length > 0)
+      .map(([, text]) => text.trim());
+    return (
+      insertedSpans.length > 0 &&
+      insertedSpans.every(
+        (span) =>
+          liveBody.markdown.includes(span) && !candidateContent.includes(span),
+      )
+    );
+  } catch {
+    // coercion-ok: undecodable live snapshot treated as not holding outside write
+    return false;
+  } finally {
+    liveDoc.destroy();
+  }
+}
+
+/** The page the server's live copy shows, or null when it can't be read. */
+function liveBodyOf(collabState: Uint8Array): LiveBody | null {
+  const liveDoc = new Y.Doc();
+  try {
+    Y.applyUpdate(liveDoc, collabState);
+    return materializeLiveBody(liveDoc);
+  } catch {
+    // coercion-ok: an undecodable live copy proves nothing, so the save merges
+    return null;
+  } finally {
+    liveDoc.destroy();
+  }
+}
+
+/** Whether the server's live copy shows exactly `body`. */
+function liveCopyShows(collabState: Uint8Array, body: string): boolean {
+  const liveDoc = new Y.Doc();
+  try {
+    Y.applyUpdate(liveDoc, collabState);
+    const parity = compareLiveBody(materializeLiveBody(liveDoc), body);
+    return parity === "match" || parity === "equivalent";
+  } catch {
+    // coercion-ok: an undecodable live copy proves nothing, so the save merges
+    return false;
+  } finally {
+    liveDoc.destroy();
+  }
+}
+
+const MAX_LIVE_SNAPSHOT = 4_000_000;
+const MAX_OUTSIDE_COMMITS = 6;
+const MAX_SHOWN_BODIES = 4;
+const MAX_REBUILT_BODIES = 256;
+
+// A queued edit can already include this writer's last insertion while
+// missing the outside changes merged into that save. Another tab, or this one
+// before a reload, can have saved text this page shows too. Reconstruct that
+// previous body only if it matches its recorded candidate exactly.
+async function queuedEditBase(args: {
+  db: ReturnType<typeof getDb>;
+  ownerEmail: string;
+  documentId: string;
+  writerId: string;
+  generation: number | undefined;
+  base: string;
+  baseRevision: number;
+  candidate: string;
+  current: string;
+  revision: number;
+  priorIntents: Awaited<ReturnType<typeof readDocumentBodyIntents>>;
+}): Promise<string> {
+  const { base, candidate, writerId, generation } = args;
+  if (generation === undefined) return base;
+  const commits = args.priorIntents.filter((intent) => intent.canonicalChanged);
+  const own = commits.filter((intent) => intent.writerId === writerId);
+  const last = own.length > 0 ? own[own.length - 1] : undefined;
+  if (last && (last.generation === undefined || last.generation >= generation))
+    return base;
+  const saves = (
+    last
+      ? [last]
+      : commits
+          .filter((intent) => intent.writerId.startsWith("browser:"))
+          .slice(-MAX_SHOWN_BODIES)
+          .reverse()
+  )
+    .filter(
+      (save) =>
+        save.authoredBaseRevision <= args.baseRevision &&
+        args.baseRevision - save.authoredBaseRevision <= MAX_OUTSIDE_COMMITS,
+    )
+    .map((save) => ({
+      save,
+      // Changes this page has seen by now, but maybe not when it saved.
+      seenSince: Array.from(
+        { length: args.baseRevision - save.authoredBaseRevision },
+        (_, index) => args.baseRevision - index,
+      ),
+      outside: commits
+        .filter(
+          (entry) =>
+            entry.writerId !== save.writerId &&
+            entry.committedRevision < save.committedRevision,
+        )
+        .reverse(),
+    }))
+    .filter(({ outside }) => outside.length <= MAX_OUTSIDE_COMMITS);
+
+  const revisions = new Set(
+    saves.flatMap(({ save, outside, seenSince }) => [
+      save.committedRevision,
+      ...[
+        ...outside.map((entry) => entry.committedRevision),
+        ...seenSince,
+      ].flatMap((revision) => [revision - 1, revision]),
+    ]),
+  );
+  revisions.delete(args.baseRevision);
+  revisions.delete(args.revision);
+  const saved = await readSavedBodies({
+    db: args.db,
+    ownerEmail: args.ownerEmail,
+    documentId: args.documentId,
+    revisions: [...revisions],
+  });
+  const contentAt = (revision: number): string | undefined =>
+    revision === args.baseRevision
+      ? base
+      : revision === args.revision
+        ? args.current
+        : saved.get(revision)?.content;
+
+  // Each body with any of the changes that made `changes` taken back out.
+  const without = (body: string, changes: number[]): string[] => {
+    const bodies = new Set([body]);
+    for (const revision of changes) {
+      const before = contentAt(revision - 1);
+      const after = contentAt(revision);
+      if (before === undefined || after === undefined) continue;
+      for (const entry of [...bodies]) {
+        if (bodies.size >= MAX_REBUILT_BODIES) break;
+        for (const rebuilt of withoutChange(entry, before, after))
+          bodies.add(rebuilt);
+      }
+    }
+    return [...bodies];
+  };
+  for (const { save, outside, seenSince } of saves) {
+    const committed = contentAt(save.committedRevision);
+    if (committed === undefined) continue;
+    // Collaboration may or may not have shown the editor each outside change
+    // before that save, so its recorded candidate decides.
+    const body = without(
+      committed,
+      outside.map((entry) => entry.committedRevision),
+    ).find((entry) =>
+      without(entry, seenSince).some(
+        (sent) => documentContentHash(sent) === save.candidateHash,
+      ),
+    );
+    if (body === undefined) continue;
+    if (last) return body;
+    // Another tab's text only stands in for the base when nothing was deleted
+    // from the page in it. Its deletion would read as text typed here.
+    if (!addsOnlyTo(base, body)) continue;
+    if (addsOnlyTo(body, candidate)) return body;
+    // An older copy of that text adds nothing to it. One with words deleted
+    // from the page isn't such a copy.
+    if (addsOnlyTo(base, candidate) && addsOnlyTo(candidate, body))
+      return candidate;
+  }
+  return base;
 }
 
 function documentConflictResponse(
@@ -638,6 +868,18 @@ const updateDocumentAction = defineAction({
         "Opaque body revision from get-document; guards content saves without treating metadata changes as body conflicts. Scripts, the CLI and automations send it, or baseUpdatedAt, with content.",
       ),
     authoredBaseRevision: z.string().optional(),
+    authoredBaseObserved: z.literal(true).optional(),
+    // The person saw that base beside their text and chose their text, so
+    // nothing the base holds goes back in.
+    authoredBaseReviewed: z.literal(true).optional(),
+    // Sent with every body by a page that knows a save can start from the live
+    // copy, also when the fields that prove it are left out. A page loaded
+    // before that saves and takes bodies in as it always did.
+    liveCopyAware: z.literal(true).optional(),
+    // The Yjs snapshot of the editor's own doc when it read this body. The
+    // server checks that its live copy holds all of it, deletions included. One
+    // that is too long or can't be read proves nothing; the save still counts.
+    authoredLiveSnapshotBase64: z.string().optional(),
     // Body copies take any length `content` takes. A tighter cap here refused
     // every editor save of a longer page, so the editor retried until closed.
     authoredBaseContent: z.string().optional(),
@@ -793,7 +1035,10 @@ const updateDocumentAction = defineAction({
         args.authoredCandidateContent,
       ];
       if (
-        authoredFields.some((value) => value !== undefined) &&
+        (args.authoredBaseObserved ||
+          args.authoredBaseReviewed ||
+          args.authoredLiveSnapshotBase64 !== undefined ||
+          authoredFields.some((value) => value !== undefined)) &&
         (authoredFields.some((value) => value === undefined) ||
           args.content === undefined ||
           args.editorSessionId === undefined ||
@@ -1002,7 +1247,11 @@ const updateDocumentAction = defineAction({
         ? (await favoriteDocumentIds(db, requestUserEmail, [id])).has(id)
         : parseDocumentFavorite(existing.isFavorite);
       const browserSavePayload = args.browserSaveAttemptId
-        ? browserSavePayloadDigest({ ...args, editorBlockIds: undefined })
+        ? browserSavePayloadDigest({
+            ...args,
+            editorBlockIds: undefined,
+            authoredLiveSnapshotBase64: undefined,
+          })
         : undefined;
       const authoredMetadataHash = authoredBase
         ? browserSavePayloadDigest({
@@ -1250,6 +1499,21 @@ const updateDocumentAction = defineAction({
         args.editorEditGeneration !== undefined &&
         (args.title !== undefined || args.content !== undefined);
 
+      const liveCopyAware =
+        ctx?.caller === "frontend" && args.liveCopyAware === true;
+      let olderPageLive: LiveBody | null = null;
+      if (liveCopyAware && content !== undefined) {
+        await ensureCollabDocsTable();
+      } else if (
+        ctx?.caller === "frontend" &&
+        args.authoredCandidateContent !== undefined
+      ) {
+        // Only to note for newer pages that the live copy held this save.
+        olderPageLive = await readSnapshotAdoptionState(id).then(
+          (state) => state && liveBodyOf(state.state),
+          () => null,
+        );
+      }
       let writeCommitted = false;
       if (anyChange || settlesPreviewDraft || args.browserSaveAttemptId) {
         if (isAgentCaller) {
@@ -1264,6 +1528,19 @@ const updateDocumentAction = defineAction({
         let documentFieldsApplied = false;
         let contentCasConflict = false;
         let committedContentChanged = false;
+        const browserSaveMarkerState: {
+          bodyRevision: number | null;
+          cleanBrowserSave: boolean;
+          provenBaseFallback: {
+            revision: string;
+            body: string;
+            candidateContent: string;
+          } | null;
+        } = {
+          bodyRevision: null,
+          cleanBrowserSave: false,
+          provenBaseFallback: null,
+        };
         let committedContentBefore = existing.content;
         let committedEditorSnapshot: { title: string; content: string } | null =
           null;
@@ -1512,6 +1789,12 @@ const updateDocumentAction = defineAction({
                 softDeletedDatabaseIds,
                 ...(liveCopyBodySave ? { bodySave: liveCopyBodySave } : {}),
                 ...(displacedCheckpointId ? { displacedCheckpointId } : {}),
+                ...(bodyIntentOutcome?.setAsideCheckpointId
+                  ? {
+                      setAsideCheckpointId:
+                        bodyIntentOutcome.setAsideCheckpointId,
+                    }
+                  : {}),
               };
               await tx.insert(schema.documentBrowserSaveAttempts).values({
                 id: randomUUID(),
@@ -1621,14 +1904,335 @@ const updateDocumentAction = defineAction({
             await preserveUnmergedContent(content, "provenance");
             return;
           }
+          const currentDocRevisionToken = documentRevisionToken(
+            historyBefore.bodyRevision,
+            historyBefore.content,
+          );
+          let collabAdoptionState: Awaited<
+            ReturnType<typeof readSnapshotAdoptionState>
+          > = null;
+          if (
+            liveCopyAware &&
+            !liveCopyBodySave &&
+            content !== undefined &&
+            content !== historyBefore.content
+          ) {
+            try {
+              collabAdoptionState = await readSnapshotAdoptionState(id, {
+                skipEnsureTable: true,
+              });
+            } catch (error) {
+              if (error instanceof CollabStateMalformedError) {
+                console.warn(
+                  "update-document: malformed collab adoption state; saving on the editor's own base",
+                );
+              } else {
+                throw error;
+              }
+            }
+          }
+          let effectiveAuthoredBase = authoredBase;
+          let effectiveAuthoredBaseContent = args.authoredBaseContent;
+          const claimedBaseRevisionToken =
+            args.authoredBaseRevision ??
+            args.baseRevision ??
+            currentDocRevisionToken;
+          const reviewed = liveCopyAware && args.authoredBaseReviewed === true;
+          const observed =
+            reviewed || (liveCopyAware && args.authoredBaseObserved === true);
+          let usedMarkerFallback = false;
+          // The page shows a write whose arrival there was in doubt.
+          let showsDisputedWrite = false;
+          const versions = schema.documentVersions;
+          const dbTx = tx as ReturnType<typeof getDb>;
+          const pageVersions = and(
+            eq(versions.ownerEmail, ownerEmail),
+            eq(versions.documentId, id),
+          );
+          // Filter before limiting. An old page can have thousands of
+          // unnumbered recovery checkpoints between two body writes.
+          const hasOutsideWrite = async (after: number, through: number) => {
+            const [outside] = await dbTx
+              .select({ id: versions.id })
+              .from(versions)
+              .where(
+                and(
+                  pageVersions,
+                  gt(versions.bodyRevision, after),
+                  lte(versions.bodyRevision, through),
+                  eq(versions.checkpointKind, "after"),
+                  sql`(${versions.groupKind} = 'human_session' and ${versions.actorKind} = 'human' and ${versions.origin} = 'frontend') is not true`,
+                ),
+              )
+              .limit(1);
+            return !!outside;
+          };
+          // The marker names a revision only once the live copy held that body.
+          // When it names the saved one, what the live copy lacks was changed
+          // there on purpose, whichever older body this editor names.
+          let livePage: { content: string; setAside: boolean } | null = null;
+          let liveText: string | null = null;
+          if (
+            collabAdoptionState &&
+            authoredBase &&
+            authoredCandidateContent !== undefined
+          ) {
+            const live = liveBodyOf(collabAdoptionState.state);
+            const typed = args.authoredCandidateContent as string;
+            if (live?.kind === "body") {
+              const proof = args.authoredLiveSnapshotBase64;
+              const held = () =>
+                proof !== undefined &&
+                proof.length <= MAX_LIVE_SNAPSHOT &&
+                liveCopyHeld(
+                  collabAdoptionState.state,
+                  Buffer.from(proof, "base64"),
+                  typed,
+                );
+              const parity = compareLiveBody(live, typed);
+              const same = parity === "match" || parity === "equivalent";
+              // An empty live copy can be one that never got the page, so it
+              // counts only once it had a body and the editor proves it empty.
+              if (!live.markdown.replace(/<empty-block\s*\/>/g, "").trim()) {
+                if (collabAdoptionState.adoptedRevision && held())
+                  liveText = same
+                    ? authoredCandidateContent
+                    : normalizeAuthoredContent(live.markdown);
+              } else if (same) liveText = authoredCandidateContent;
+              else if (held())
+                liveText = normalizeAuthoredContent(live.markdown);
+            }
+            // A live copy without a marker hasn't taken a saved page in yet, so
+            // it still builds on the one this editor opened.
+            const tookIn = collabAdoptionState.adoptedRevision
+              ? {
+                  revision: collabAdoptionState.adoptedRevision,
+                  body: collabAdoptionState.adoptedBody,
+                }
+              : collabAdoptionState.everRefusedRevisions.includes(
+                    claimedBaseRevisionToken,
+                  )
+                ? null
+                : {
+                    revision: claimedBaseRevisionToken,
+                    body: args.authoredBaseContent ?? null,
+                  };
+            if (
+              !reviewed &&
+              liveText !== null &&
+              tookIn &&
+              tookIn.body !== null
+            )
+              livePage = await livePageWithUnseenWrites({
+                db: dbTx,
+                ownerEmail,
+                documentId: id,
+                live: liveText,
+                marker: {
+                  revision: tookIn.revision,
+                  body: tookIn.body,
+                  named: !collabAdoptionState.adoptedRevision,
+                },
+                current: historyBefore,
+              });
+            // The live copy can hold something another person pasted that can't
+            // be saved. That is theirs to fix, so it only holds up their saves.
+            if (
+              livePage !== null &&
+              newlySharedCommentAnchorIds(
+                historyBefore.content,
+                livePage.content,
+              ).length > 0
+            )
+              livePage = null;
+          }
+          // An open page can have taken the saved body in place of this typing
+          // while no save of it got through. The live copy held it, so nobody
+          // took it out on purpose, and its writer is told where it went.
+          if (
+            livePage !== null &&
+            authoredCandidateContent !== undefined &&
+            args.authoredBaseContent !== undefined &&
+            (await wentToHistory({
+              db: dbTx,
+              ownerEmail,
+              documentId: id,
+              was: args.authoredBaseContent,
+              typed: authoredCandidateContent,
+              page: livePage.content,
+            }))
+          ) {
+            await preserveUnmergedContent(
+              authoredCandidateContent,
+              "provenance",
+            );
+            return;
+          }
+          const editsSavedBody =
+            livePage === null &&
+            !!authoredBase &&
+            authoredCandidateContent !== undefined &&
+            authoredBase.revision < historyBefore.bodyRevision &&
+            collabAdoptionState?.adoptedRevision === currentDocRevisionToken &&
+            liveCopyShows(collabAdoptionState.state, authoredCandidateContent);
+          if (editsSavedBody) {
+            effectiveAuthoredBase = {
+              revision: historyBefore.bodyRevision,
+              contentHash: documentContentHash(historyBefore.content),
+            };
+            effectiveAuthoredBaseContent = historyBefore.content;
+          } else if (
+            livePage === null &&
+            !observed &&
+            collabAdoptionState &&
+            authoredBase &&
+            authoredCandidateContent !== undefined &&
+            args.authoredBaseContent !== undefined
+          ) {
+            const state = collabAdoptionState;
+            const claimed = authoredBase.revision;
+            const marker =
+              state.adoptedRevision &&
+              parseDocumentRevisionToken(state.adoptedRevision);
+            const refused = state.refusedRevisions.includes(
+              claimedBaseRevisionToken,
+            );
+            if (
+              marker &&
+              state.adoptedBody !== null &&
+              marker.revision < claimed
+            ) {
+              if (
+                refused ||
+                ((await hasOutsideWrite(marker.revision, claimed)) &&
+                  !bodyHoldsChanges(
+                    state.adoptedBody,
+                    authoredCandidateContent,
+                    args.authoredBaseContent,
+                  ))
+              ) {
+                effectiveAuthoredBase = marker;
+                effectiveAuthoredBaseContent = state.adoptedBody;
+                usedMarkerFallback = true;
+              }
+            } else if (refused) {
+              await preserveUnmergedContent(
+                authoredCandidateContent,
+                "provenance",
+              );
+              return;
+            } else if (
+              claimed > 0 &&
+              (state.everRefusedRevisions.includes(claimedBaseRevisionToken) ||
+                (state.adoptedRevision === claimedBaseRevisionToken &&
+                  state.adoptedViaSnapshotAtMs !== null)) &&
+              (await hasOutsideWrite(claimed - 1, claimed))
+            ) {
+              const priorRows = await dbTx
+                .select({ content: versions.content })
+                .from(versions)
+                .where(
+                  and(
+                    pageVersions,
+                    eq(versions.bodyRevision, claimed - 1),
+                    inArray(versions.checkpointKind, ["before", "after"]),
+                  ),
+                )
+                .orderBy(asc(versions.createdAt), asc(versions.id))
+                .limit(1);
+              const prior = priorRows.length > 0 ? priorRows[0] : undefined;
+              if (
+                prior &&
+                prior.content !== args.authoredBaseContent &&
+                prior.content !== authoredCandidateContent &&
+                !bodyHoldsChanges(
+                  prior.content,
+                  authoredCandidateContent,
+                  args.authoredBaseContent,
+                ) &&
+                !(showsDisputedWrite = showsAddedText(
+                  authoredCandidateContent,
+                  prior.content,
+                  args.authoredBaseContent,
+                  "all",
+                )) &&
+                liveHoldsOutsideWrite(
+                  state.state,
+                  prior.content,
+                  args.authoredBaseContent,
+                  authoredCandidateContent,
+                )
+              ) {
+                effectiveAuthoredBase = {
+                  revision: claimed - 1,
+                  contentHash: documentContentHash(prior.content),
+                };
+                effectiveAuthoredBaseContent = prior.content;
+                usedMarkerFallback = true;
+              }
+            }
+          }
+          if (
+            ctx?.caller === "frontend" &&
+            !liveCopyBodySave &&
+            effectiveAuthoredBase &&
+            effectiveAuthoredBaseContent !== undefined &&
+            authoredCandidateContent !== undefined &&
+            collabAdoptionState !== null &&
+            collabAdoptionState.adoptedRevision === null &&
+            !collabAdoptionState.refusedRevisions.includes(
+              claimedBaseRevisionToken,
+            ) &&
+            effectiveAuthoredBase.revision < historyBefore.bodyRevision
+          ) {
+            const verified = await dbTx
+              .select({ id: versions.id })
+              .from(versions)
+              .where(
+                and(
+                  pageVersions,
+                  eq(versions.bodyRevision, effectiveAuthoredBase.revision),
+                  eq(versions.content, effectiveAuthoredBaseContent),
+                  inArray(versions.checkpointKind, ["before", "after"]),
+                ),
+              )
+              .limit(1);
+            if (verified.length > 0) {
+              browserSaveMarkerState.provenBaseFallback = {
+                revision: documentRevisionToken(
+                  effectiveAuthoredBase.revision,
+                  effectiveAuthoredBaseContent,
+                ),
+                body: effectiveAuthoredBaseContent,
+                candidateContent: authoredCandidateContent,
+              };
+            }
+          }
           let intentMerge:
             | Extract<
                 ReturnType<typeof mergeDocumentBodyIntents>,
                 { status: "resolved" }
               >
             | undefined;
-          if (
-            authoredBase &&
+          if (livePage !== null) {
+            // The saved page can write the same body another way.
+            content =
+              canonicalizeNfm(livePage.content) ===
+              canonicalizeNfm(historyBefore.content)
+                ? historyBefore.content
+                : livePage.content;
+            intentMerge = {
+              status: "resolved",
+              content: livePage.content,
+              changedBlockIndexes: changedBlocksBetween(
+                historyBefore.content,
+                livePage.content,
+              ),
+              displaced: false,
+            };
+          } else if (
+            effectiveAuthoredBase &&
+            effectiveAuthoredBaseContent !== undefined &&
             authoredCandidateContent !== undefined &&
             !liveCopyBodySave
           ) {
@@ -1636,31 +2240,86 @@ const updateDocumentAction = defineAction({
               db: tx as ReturnType<typeof getDb>,
               ownerEmail,
               documentId: id,
-              afterRevision: authoredBase.revision,
+              afterRevision: effectiveAuthoredBase.revision,
               throughRevision: historyBefore.bodyRevision,
             });
+            const protectConcurrent =
+              observed ||
+              usedMarkerFallback ||
+              (collabAdoptionState?.adoptedRevision ===
+                claimedBaseRevisionToken &&
+                effectiveAuthoredBase.revision < historyBefore.bodyRevision &&
+                (await hasOutsideWrite(
+                  effectiveAuthoredBase.revision,
+                  historyBefore.bodyRevision,
+                )));
+            const writerId = `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`;
+            const mergeBase =
+              (protectConcurrent || showsDisputedWrite) &&
+              priorIntents.length > 0
+                ? await queuedEditBase({
+                    db: dbTx,
+                    ownerEmail,
+                    documentId: id,
+                    writerId,
+                    generation: args.editorEditGeneration,
+                    base: effectiveAuthoredBaseContent,
+                    baseRevision: effectiveAuthoredBase.revision,
+                    candidate: authoredCandidateContent,
+                    current: historyBefore.content,
+                    revision: historyBefore.bodyRevision,
+                    priorIntents,
+                  })
+                : effectiveAuthoredBaseContent;
             const resolved = mergeDocumentBodyIntents({
-              authoredBaseContent: args.authoredBaseContent as string,
+              protectConcurrent,
+              authoredBaseContent: mergeBase,
               authoredCandidateContent,
               currentContent: historyBefore.content,
               currentRevision: historyBefore.bodyRevision,
               incoming: {
-                writerId: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
+                writerId,
                 operationId: `${args.editorSessionId}:${args.editorEditGeneration}`,
                 generation: args.editorEditGeneration,
-                authoredBaseRevision: authoredBase.revision,
+                authoredBaseRevision: effectiveAuthoredBase.revision,
               },
               priorIntents,
             });
             if (resolved.status === "preservation-required") {
-              await preserveUnmergedContent(
-                authoredCandidateContent,
-                resolved.reason,
-              );
-              return;
+              const bodies = {
+                baseContent: mergeBase,
+                candidateContent: authoredCandidateContent,
+                currentContent: historyBefore.content,
+              };
+              // A paragraph typed in here while another writer deleted it. The
+              // live copy still shows it to everyone, so setting it aside
+              // would leave this page unable to save anything after it.
+              const blockMerged =
+                protectConcurrent &&
+                (mergeMarkerFallbackBlocks(bodies) ??
+                  (collabAdoptionState &&
+                  liveCopyShows(
+                    collabAdoptionState.state,
+                    authoredCandidateContent,
+                  )
+                    ? mergeKeepingEditedBlocks(bodies)
+                    : null));
+              if (!blockMerged) {
+                await preserveUnmergedContent(
+                  authoredCandidateContent,
+                  resolved.reason,
+                );
+                return;
+              }
+              intentMerge = {
+                status: "resolved",
+                ...blockMerged,
+                displaced: false,
+              };
+            } else {
+              intentMerge = resolved;
             }
-            intentMerge = resolved;
-            content = resolved.content;
+            content = intentMerge.content;
           }
           const lockedTitleChanged =
             titleChanged && args.title !== historyBefore.title;
@@ -1874,6 +2533,16 @@ const updateDocumentAction = defineAction({
             );
           }
           committedContentChanged = lockedContentChanged;
+          if (lockedContentChanged) {
+            browserSaveMarkerState.bodyRevision =
+              historyBefore.bodyRevision + 1;
+            browserSaveMarkerState.cleanBrowserSave =
+              liveCopyAware &&
+              !liveCopyBodySave &&
+              authoredCandidateContent !== undefined &&
+              content === authoredCandidateContent &&
+              bodyIntentOutcome?.status !== "displaced-preserved";
+          }
           measurement.outcome = liveCopyBodySave
             ? "live_copy_body"
             : lockedDocumentFieldsChanged
@@ -1926,12 +2595,12 @@ const updateDocumentAction = defineAction({
             });
             measurement.history_effect = "transition";
           }
-          if (intentMerge && authoredBase) {
+          if (intentMerge && effectiveAuthoredBase) {
             const intent = {
               writerId: `browser:${(requestUserEmail as string).toLowerCase()}:${args.editorSessionId}`,
               operationId: `${args.editorSessionId}:${args.editorEditGeneration}`,
               generation: args.editorEditGeneration,
-              authoredBaseRevision: authoredBase.revision,
+              authoredBaseRevision: effectiveAuthoredBase.revision,
             };
             const displacedCheckpointId = intentMerge.displaced
               ? await preserveDocumentBodyIntent({
@@ -1946,7 +2615,22 @@ const updateDocumentAction = defineAction({
                   now: updatedAt,
                 })
               : undefined;
-            if (displacedCheckpointId) {
+            // The page keeps what the editor shows. What that left out is
+            // someone else's, in the body this save replaces.
+            const setAsideCheckpointId = livePage?.setAside
+              ? await preserveDocumentBodyIntent({
+                  db: tx as ReturnType<typeof getDb>,
+                  ownerEmail,
+                  documentId: id,
+                  title: historyBefore.title,
+                  candidateContent: historyBefore.content,
+                  actorEmail: null,
+                  origin: "agent",
+                  operation: SET_ASIDE_OPERATION,
+                  now: updatedAt,
+                })
+              : undefined;
+            if (displacedCheckpointId ?? setAsideCheckpointId) {
               measurement.outcome = "merged_with_displaced_text";
               measurement.history_effect =
                 measurement.history_effect === "transition"
@@ -1967,12 +2651,22 @@ const updateDocumentAction = defineAction({
                 historyBefore.bodyRevision + (lockedContentChanged ? 1 : 0),
               changedBlockIndexes: intentMerge.changedBlockIndexes,
               canonicalChanged: lockedContentChanged,
+              // Later saves skip this one when they start from the live copy,
+              // so it counts only when the live copy accounts for all of it.
+              liveSynced:
+                livePage !== null ||
+                (liveText !== null && liveText === content) ||
+                (olderPageLive?.kind === "body" &&
+                  olderPageLive.markdown === content),
               displacedCheckpointId,
               now: updatedAt,
             });
             bodyIntentOutcome = intentMerge.displaced
               ? { status: "displaced-preserved", displacedCheckpointId }
-              : { status: "applied" };
+              : {
+                  status: "applied",
+                  ...(setAsideCheckpointId ? { setAsideCheckpointId } : {}),
+                };
           }
           if (lockedContentChanged && content !== undefined) {
             softDeletedDatabaseIds =
@@ -2102,6 +2796,35 @@ const updateDocumentAction = defineAction({
           }
 
           if (preservationRequired) {
+            if (browserSaveMarkerState.provenBaseFallback) {
+              const fallback = browserSaveMarkerState.provenBaseFallback;
+              await markSnapshotAdoptedIfHeld(
+                id,
+                fallback.revision,
+                fallback.body,
+                {
+                  requireNoExistingMarker: true,
+                  holdsBody: (committedDoc) => {
+                    const copy = new Y.Doc();
+                    try {
+                      Y.applyUpdate(copy, Y.encodeStateAsUpdate(committedDoc));
+                      const live = materializeLiveBody(copy);
+                      const parity = compareLiveBody(
+                        live,
+                        fallback.candidateContent,
+                      );
+                      return parity === "match" || parity === "equivalent";
+                    } finally {
+                      copy.destroy();
+                    }
+                  },
+                },
+              ).catch(() => {
+                console.warn(
+                  "update-document: failed to stamp proven base adoption marker",
+                );
+              });
+            }
             return respond(
               {
                 preservationRequired: true,
@@ -2137,6 +2860,81 @@ const updateDocumentAction = defineAction({
           }
         }
 
+        if (
+          browserSaveMarkerState.cleanBrowserSave &&
+          browserSaveMarkerState.bodyRevision !== null &&
+          content !== undefined
+        ) {
+          const savedRevision = documentRevisionToken(
+            browserSaveMarkerState.bodyRevision,
+            content,
+          );
+          const savedBodyText = content;
+          const savedRevisionNum = browserSaveMarkerState.bodyRevision;
+          await markSnapshotAdoptedIfHeld(id, savedRevision, savedBodyText, {
+            isCurrent: async () => {
+              const currentDoc = await resolveDocumentAccessForMutation(
+                id,
+                "id",
+              );
+              return (
+                !currentDoc.resource.trashedAt &&
+                documentRevisionToken(
+                  currentDoc.resource.bodyRevision,
+                  currentDoc.resource.content ?? "",
+                ) === savedRevision
+              );
+            },
+            isNewerRevision: (_candidate, existingRev) => {
+              const parsed = parseDocumentRevisionToken(existingRev);
+              return parsed !== null && savedRevisionNum > parsed.revision;
+            },
+            holdsBody: (committedDoc) => {
+              const copy = new Y.Doc();
+              try {
+                Y.applyUpdate(copy, Y.encodeStateAsUpdate(committedDoc));
+                const live = materializeLiveBody(copy);
+                const parity = compareLiveBody(live, savedBodyText);
+                return parity === "match" || parity === "equivalent";
+              } finally {
+                copy.destroy();
+              }
+            },
+          }).catch(() => {
+            console.warn(
+              "update-document: failed to stamp collab adoption marker",
+            );
+          });
+        } else if (browserSaveMarkerState.provenBaseFallback) {
+          const fallback = browserSaveMarkerState.provenBaseFallback;
+          await markSnapshotAdoptedIfHeld(
+            id,
+            fallback.revision,
+            fallback.body,
+            {
+              requireNoExistingMarker: true,
+              holdsBody: (committedDoc) => {
+                const copy = new Y.Doc();
+                try {
+                  Y.applyUpdate(copy, Y.encodeStateAsUpdate(committedDoc));
+                  const live = materializeLiveBody(copy);
+                  const parity = compareLiveBody(
+                    live,
+                    fallback.candidateContent,
+                  );
+                  return parity === "match" || parity === "equivalent";
+                } finally {
+                  copy.destroy();
+                }
+              },
+            },
+          ).catch(() => {
+            console.warn(
+              "update-document: failed to stamp proven base adoption marker",
+            );
+          });
+        }
+
         if (isAgentCaller && committedContentChanged) {
           try {
             agentTouchDocument(id, {
@@ -2151,11 +2949,8 @@ const updateDocumentAction = defineAction({
                 label: (args.title ?? existing.title) || undefined,
               },
             });
-          } catch (error) {
-            console.error(
-              "update-document: agent presence publish failed",
-              error,
-            );
+          } catch {
+            console.error("update-document: agent presence publish failed");
           }
         }
       }

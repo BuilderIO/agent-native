@@ -12,6 +12,7 @@ export {
   useCollabReconcile,
   getEditorMarkdown,
   RICH_MARKDOWN_PROGRAMMATIC_TRANSACTION,
+  adoptedMarkerOf,
   SNAPSHOT_ADOPTION_MAP,
   type UseCollabReconcileOptions,
   type UseCollabReconcileResult,
