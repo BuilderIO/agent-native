@@ -396,6 +396,102 @@ it("keeps the open grade panel when the page scrolls under a resting mouse", () 
   expect(open()).toEqual(["false", "true"]);
 });
 
+it("holds a long grade panel to the side with more room", () => {
+  Object.assign(HTMLElement.prototype, {
+    showPopover: vi.fn(),
+    hidePopover: vi.fn(),
+  });
+  const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get");
+  const from = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect");
+  onTestFinished(() => void vi.restoreAllMocks());
+  render(
+    <GradeLink name="App" label="Features" href="#matrix" go="See" panel="Why">
+      C
+    </GradeLink>,
+  );
+  const link = screen.getByRole("link", { name: /Features/ });
+  const panel = document.querySelector<HTMLElement>("[popover]");
+  assert(panel);
+  const place = (panelHeight: number, top: number) => {
+    height.mockReturnValue(panelHeight);
+    from.mockReturnValue(new DOMRect(0, top, 20, 20));
+    fireEvent.pointerDown(link, { pointerType: "touch" });
+    fireEvent.click(link);
+    const card = panel.firstElementChild;
+    assert(card instanceof HTMLElement);
+    const at = [panel.style.top, card.style.maxHeight];
+    fireEvent.keyDown(document, { key: "Escape" });
+    return at;
+  };
+  // The window is 768 pixels high, and 72 at its top belong to the page's bar.
+  expect(innerHeight).toBe(768);
+  expect(place(200, 300)).toEqual(["100px", "228px"]);
+  expect(place(200, 150)).toEqual(["170px", "598px"]);
+  expect(place(600, 300)).toEqual(["320px", "448px"]);
+  expect(place(600, 500)).toEqual(["72px", "428px"]);
+});
+
+it("lets Tab into a grade panel that scrolls, and closes it after that", () => {
+  vi.useFakeTimers();
+  onTestFinished(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+  Object.assign(HTMLElement.prototype, {
+    showPopover: vi.fn(),
+    hidePopover: vi.fn(),
+  });
+  const content = vi.spyOn(HTMLElement.prototype, "scrollHeight", "get");
+  render(
+    <>
+      <GradeLink
+        name="App"
+        label="Features"
+        href="#matrix"
+        go="See"
+        panel="Why"
+      >
+        C
+      </GradeLink>
+      <button type="button">Next</button>
+    </>,
+  );
+  const link = screen.getByRole("link", { name: /Features/ });
+  const next = screen.getByRole("button", { name: "Next" });
+  const card = document.querySelector("[popover]")?.firstElementChild;
+  assert(card instanceof HTMLElement);
+  const wait = () => act(() => void vi.advanceTimersByTime(120));
+  const open = () => link.getAttribute("aria-expanded");
+  // jsdom doesn't count a scripted focus as a key press.
+  const matches = link.matches.bind(link);
+  vi.spyOn(link, "matches").mockImplementation(
+    (selector) => selector === ":focus-visible" || matches(selector),
+  );
+  content.mockReturnValue(600);
+  act(() => link.focus());
+  expect(open()).toBe("true");
+  expect(card.tabIndex).toBe(0);
+  act(() => card.focus());
+  wait();
+  expect(open()).toBe("true");
+  act(() => next.focus());
+  wait();
+  expect(open()).toBe("false");
+  // A short panel stays out of the Tab order.
+  content.mockReturnValue(0);
+  act(() => link.focus());
+  expect(open()).toBe("true");
+  expect(card.tabIndex).toBe(-1);
+  // Going on and straight back keeps the panel open.
+  act(() => next.focus());
+  act(() => link.focus());
+  wait();
+  expect(open()).toBe("true");
+  act(() => next.focus());
+  wait();
+  expect(open()).toBe("false");
+});
+
 it.each([
   [1, [1]],
   [2, [1, 1]],
