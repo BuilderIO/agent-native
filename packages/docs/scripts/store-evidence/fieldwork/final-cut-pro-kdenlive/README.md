@@ -35,6 +35,7 @@ For each job, an app gets full credit up to the fastest median plus a tenth of a
 - Both apps ran on the same MacBook Pro model (M5 Pro, 18 cores, 48 GB of memory, macOS 27.2), but on different days: Final Cut Pro on December 25, Kdenlive on December 26.
 - Kdenlive ran on mains power. The power source for Final Cut Pro wasn't recorded.
 - Final Cut Pro's project opening varied most, from 4.5 to 6.8 seconds.
+- The letters stay the same without any one round.
 - Final Cut Pro's picture was larger during the jumps, 597 by 336 points against 420 by 236 in Kdenlive.
 - Final Cut Pro used its faster single-pass H.264 setting, which picks the data rate itself. Kdenlive used Apple's hardware encoder at an average of 20 Mb/s. We didn't compare picture quality.
 - An earlier set from December 24 isn't used, because we couldn't prove when the project had finished opening.
