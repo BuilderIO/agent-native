@@ -51,7 +51,7 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**PdfCraft is a free PDF editor for people who combine documents, fill in forms and rearrange pages.** It’s less reliable for changing text, and we wouldn’t trust it to remove sensitive information.",
+      "PdfCraft is a free editor for assembling PDFs and filling in forms. If you black out a name, **can someone still find it in the file**?",
     good: [
       "**Page thumbnails make long PDFs easy to navigate.** When you combine files with the command-line tool, each gets a bookmark with its original bookmarks underneath.",
       "**You can fill in ordinary forms.** Answers saved with the command-line tool appeared in another reader, but check them in Acrobat if that’s what the recipient uses.",
@@ -113,7 +113,7 @@ export const pdfcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Choose PdfCraft for reading, commenting and organizing pages.** Check a saved copy and try printing before you need paper copies.\n\n**Keep Acrobat for trusted timestamps.** Adobe explains how to add one, but check cancellation terms before subscribing.\n\n**Use another tool for sensitive redactions.** A black box on the page can hide a word that’s still in the file.",
+    "**Choose PdfCraft for reading, filling in ordinary forms and organizing pages.** You can combine files, rearrange pages and add comments.\n\nChanging a word can shift the layout. Check the saved copy and try printing before you need paper copies.\n\n**Keep Acrobat for trusted timestamps.** Adobe explains how to add one, but check cancellation terms before subscribing.\n\n**Use another tool for sensitive redactions.** A black box on the page can hide a word that’s still in the file.",
   method: [
     [
       "Get installs the web edition. We checked Save with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099 and compared the interface in the Mac apps.",

@@ -9,7 +9,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
-  lead: "**Ableton Live is still the studio to keep if you piece vocals together from multiple takes** or rely on VST instruments on stage. If you mostly build beats, openDAW does that for free, and Helio is a calmer place to write a tune. Neither opens a Live Set.",
+  lead: "Ableton Live lets you try ideas in any order, record them and play them on stage. openDAW and Helio are free, but each covers only some of that. **Which parts of your music could you move, and what would have to stay?**",
   overview:
     "openDAW is the closer match, with a timeline, a mixer, a loop launcher and its own instruments, but **it can’t load your VST plug-ins**. Helio is for melodies and chords, and can’t record a voice or guitar. To move a song to either one, export its parts from Live as audio or MIDI.",
   original: {

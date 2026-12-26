@@ -14,7 +14,7 @@ export const clips: AppGuide = {
     "Agent-Native Clips suits people who’ve hit Loom’s 25-video limit or only pay Loom to trim. **You connect storage for your videos yourself.**",
   verdict: {
     intro:
-      "Agent-Native Clips records your screen and gives you a page to share, with comments and reactions. **It’s a good fit if you only pay Loom to trim or add passwords**, because both are free here.\n\nYou have to connect storage for your videos yourself, and it’s still in beta. We make Agent-Native Clips.",
+      "Loom charges for trimming and passwords. Agent-Native Clips, a screen recorder we make, gives you both for free, so **what do you have to take care of yourself instead?**",
     good: [
       "**You can undo a cut.** The timeline lets you adjust either end of a cut or redo an edit.",
       "**You choose where to keep your recordings.** Connect Builder.io, which has a free tier, or use your own storage, such as Amazon S3.",
@@ -81,7 +81,7 @@ export const clips: AppGuide = {
     },
   },
   takeaway:
-    "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim.** Record a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch.",
+    "**Try Agent-Native Clips if you’ve hit Loom’s 25-video limit or only pay to trim or add passwords.** You connect storage for your videos yourself, and it’s still in beta.\n\nRecord a typical walkthrough and check that you can download it before moving your library.\n\n**Stay with Loom if you record on your phone or want storage taken care of.** If your team relies on transcripts, check a recording of your own voice in Clips before you switch.",
   feedback:
     "One person who keeps recordings in their own Amazon S3 storage reported that none of them would play. If you plan to use your own storage, test playback before you share a link.",
   method: [

@@ -45,7 +45,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**WordCraft is a free word processor for people who write letters and reports on their own.** Its tools feel familiar coming from Word, but you’ll need to check the layout before sharing a finished document.",
+      "WordCraft is a free word processor with familiar Word tabs. If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?",
     good: [
       "**Your Word habits still work.** Footnotes are under References, tracked changes are under Review and equations are under Insert, just as you’d expect. Google Docs users have more to learn, because there are far more buttons.",
       "**Most documents kept their page count** when we compared PDFs from WordCraft’s command-line tool with the authors’ PDFs from Word. Even then, a table can move to a different page.",

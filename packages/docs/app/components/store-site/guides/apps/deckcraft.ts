@@ -31,7 +31,7 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
   verdict: {
     intro:
-      "**DeckCraft is a free slide editor for people who write and present their own talks.** It opens PowerPoint files with familiar tools, but custom fonts and complex animations can change how a talk looks.",
+      "DeckCraft puts familiar PowerPoint tools in a free slide editor. Will a company deck **keep its custom fonts and animations** on the computer you present from?",
     good: [
       "**Everyday edits take little searching.** You can rewrite a heading on the slide and rearrange the talk in the slide sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
@@ -93,7 +93,7 @@ export const deckcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Choose DeckCraft if you write your own talks** and can rehearse on the computer you’ll use. For a company typeface, use the desktop app with the font installed.\n\n**Keep PowerPoint for video, complex animations or charts a colleague needs to update.** A rehearsal can tell you whether the video plays.\n\nIt won’t tell you whether the spreadsheet behind a chart is still there.",
+    "**Choose DeckCraft if you write your own talks** and can rehearse on the computer you’ll use. For a company typeface, use the desktop app with the font installed because the web edition can’t use fonts on your computer.\n\n**Keep PowerPoint for video, complex animations or charts a colleague needs to update.**\n\nA rehearsal can tell you whether the video plays. It won’t tell you whether the spreadsheet behind a chart is still there.",
   feedback:
     "Most of DeckCraft’s user reports come from its issue tracker, where people go when something breaks. The GitHub issue quotes shown here are not included in the user-report count.",
   method: [

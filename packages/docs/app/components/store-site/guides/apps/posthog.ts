@@ -16,7 +16,7 @@ export const posthog: AppGuide = {
   slides: [],
   verdict: {
     intro:
-      "**PostHog is a good fit if the people who watch your signup numbers also fix the signup form.** Both PostHog and Amplitude let you go from a funnel to a recording. PostHog also groups errors into issues your team can assign.\n\nIf you’re moving from Amplitude, budget time to rebuild your dashboards.",
+      "PostHog puts product analytics, session recordings, error tracking and feature flags in one place. **When signups dip, can it take you from the chart to the recording of someone who left?**",
     good: [
       "**You can assign an error to an engineer.** Both services let you jump from a funnel to session recordings, and PostHog also groups errors into assignable issues.",
       "**You can start without a card.** Collection stops at the free limit with no card on file, preventing surprise bills (though new events are dropped until the allowance renews).",
@@ -35,7 +35,7 @@ export const posthog: AppGuide = {
   snag: "One user who had recommended PostHog for its simplicity later found it easier to ask Claude to make changes than to find the controls. Ask a teammate who uses Amplitude every day to try rebuilding one chart in PostHog.",
   comparison: "Features",
   tradeoff:
-    "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
+    "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see. Moving from Amplitude means rebuilding your saved charts and dashboards.",
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
     table: {

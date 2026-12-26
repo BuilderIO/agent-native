@@ -13,7 +13,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
   credits: [
     { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
-  lead: "**Keep Google Docs if you rely on sharing a link and editing a draft together.** ONLYOFFICE can do that with a connected service, while LibreOffice Writer and WordCraft give solo writers more control over the printed page.",
+  lead: "A report can start as a shared draft and end as a carefully laid out PDF. Which free editors let you **write together and still control the printed page**?",
   overview:
     "**ONLYOFFICE offers live editing through a shared online service.** For solo work, LibreOffice Writer can organize a thesis, WordCraft has familiar Word tabs and GenOffice Docs offers an AI assistant. All four work without a Google Account.",
   original: {

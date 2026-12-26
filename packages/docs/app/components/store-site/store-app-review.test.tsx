@@ -511,9 +511,9 @@ it.each([
   expect(container.textContent).toBe("0123".slice(0, count));
 });
 
-// oracle-change: With no picture the section keeps the old two-column layout;
-// only sections with a gallery move grades and quote beside the words.
-it("keeps grades and quote on the left when there is no picture", () => {
+// oracle-change: Text stays on the left throughout comparisons; without a
+// picture, grades and quotes sit on the right beside the words.
+it("keeps words on the left and grades and quote on the right when there is no picture", () => {
   const view = render(
     <AppReview
       text={text([quote("good", "Nice work.")])}
@@ -525,19 +525,43 @@ it("keeps grades and quote on the left when there is no picture", () => {
   );
   expect(view.container.querySelector("figure")).toBeNull();
   expect(screen.getByText("Grades here").parentElement?.className).toContain(
-    "lg:col-start-1",
+    "lg:col-start-2",
   );
   expect(view.container.querySelector("#reports-app")?.className).toContain(
-    "lg:col-start-1",
+    "lg:col-start-2",
   );
   expect(view.container.firstElementChild?.className).toContain(
     "lg:grid-rows-[auto_1fr]",
   );
   expect(
-    [...view.container.querySelectorAll("div")].some((div) =>
-      div.className.includes("lg:row-span-2"),
+    [...view.container.querySelectorAll("div")].some(
+      (div) =>
+        div.className.includes("lg:col-start-1") &&
+        div.className.includes("lg:row-span-2"),
     ),
   ).toBe(true);
+});
+
+it("puts text on the left, pictures on the right, text first on phones, and FAQs in the text column", () => {
+  const html = renderToStaticMarkup(
+    <AppReview
+      text={text([quote("good", "Nice work.")])}
+      slides={[{ src: "/shot.webp", alt: "App screenshot" }]}
+      feedbackId="reports-app"
+      grades={<div>Grades here</div>}
+      actions={null}
+    />,
+  );
+  expect(html).toContain("lg:grid-cols-[minmax(0,1fr)_minmax(0,540px)]");
+  const textPos = html.indexOf("Good point.");
+  const picturePos = html.indexOf("/shot.webp");
+  const faqPos = html.indexOf("FAQs");
+  expect(textPos).toBeGreaterThan(-1);
+  expect(textPos).toBeLessThan(picturePos);
+  expect(picturePos).toBeLessThan(faqPos);
+  expect(html).toContain("lg:col-start-1 lg:row-start-1");
+  expect(html).toContain("lg:col-start-2 lg:row-start-1 lg:self-stretch");
+  expect(html).toMatch(/lg:col-start-1[^"]*"><h4[^>]*>FAQs<\/h4>/);
 });
 
 // oracle-change: The measured-fit ref is a callback ref, so a gallery that

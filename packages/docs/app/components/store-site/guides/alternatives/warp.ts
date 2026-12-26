@@ -5,7 +5,7 @@ import type { AlternativesGuide } from "../types";
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
   credits: [{ text: "iTerm2 picture: needs shell integration." }],
-  lead: "In **Warp**, you can send a teammate a link to a failed command and its output. **Ghostty** covers more in our table and runs on Mac and Linux, and **iTerm2** is for Mac users who want settings they can click through. Neither Ghostty nor iTerm2 sends a viewable link to your output.",
+  lead: "A failed command buried in a terminal log is hard to pass on. Warp keeps each command and its output together, so **what would you do without that when something breaks?**",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. ",
   original: {
@@ -281,7 +281,7 @@ export const warpAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Old output stays within reach in both.** Ghostty’s release notes say the default history limit is 50 MB per terminal, and iTerm2 can search one command’s output on its own.",
+    body: "**Old output stays within reach in both.** Ghostty’s release notes say the default history limit is 50 MB per terminal, and iTerm2 can search one command’s output on its own. Neither gives every command its own box.",
     evidence: {
       label: "Ghostty 1.4’s scrollback limit",
       href: "https://ghostty.org/docs/install/release-notes/1-4-0",

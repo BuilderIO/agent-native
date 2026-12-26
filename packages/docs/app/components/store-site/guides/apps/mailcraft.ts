@@ -16,7 +16,7 @@ export const mailcraft: AppGuide = {
     "**Try the classic Outlook layout in Apps & Mods.** To open a .pst file or connect your Microsoft 365 work account, download MailCraft’s desktop app and check that you can sign in and send mail.",
   verdict: {
     intro:
-      "**MailCraft looks and works like classic Outlook, free.** The version Get installs opens sample mail and .eml or .mbox files saved on this computer, but it can’t connect to a live inbox or send mail.\n\nFor your own account, MailCraft’s desktop app covers Outlook archives and Microsoft 365 work accounts.",
+      "MailCraft brings back the classic Outlook folders, reading pane and ribbon, for free. **Can the version Get installs handle your mail, or do you need the separate desktop app?**\n\nThe version Get installs opens sample mail and .eml or .mbox files saved on this computer, but it can’t connect to a live inbox or send mail. For your own account, the desktop app covers Outlook archives and Microsoft 365 work accounts.",
     good: [
       "**The layout is familiar if you use classic Outlook.** MailCraft’s guide says you can shrink the ribbon to one row to leave more room for your mail.",
       "**The desktop app can bring your old mail with you.** It imports mail, contacts, calendar entries, tasks and notes from an Outlook .pst file and keeps them on your computer, though notes have no screen to read yet and it can’t save a .pst back out.",

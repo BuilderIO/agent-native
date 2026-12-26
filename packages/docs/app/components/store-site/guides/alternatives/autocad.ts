@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const autocadAlternatives: AlternativesGuide = {
   slug: "autocad",
-  lead: "**If a client needs an editable DWG back, keep AutoCAD.** CADCraft, LibreCAD and QCAD Community all open DXF drawings, but none returned a drawing unchanged apart from our edit.",
+  lead: "A client sends you a drawing and asks you to move one wall. The real test for a free drafting app is **sending the drawing back with everything else intact**.",
   overview:
     "CADCraft’s web edition can’t open DWGs or attach linked drawings, though its documentation says the desktop app can do both. On Linux, LibreCAD and QCAD Community couldn’t open the DWGs we tried, and both lost sheet content when we saved a DXF.",
   original: {

@@ -8,7 +8,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
-  lead: "**Leaving Premiere Pro is easiest between projects, not halfway through a client’s revisions.** None of the three free editors here opened our Premiere projects, so the real question is how much of an edit you’re willing to rebuild.",
+  lead: "Kdenlive, FilmCraft and Shotcut are free, and any of them could end your Premiere Pro subscription. What the move really costs depends on **the edits you’ve already started and what your clients expect back**.",
   overview:
     "**Kdenlive suits a new interview or documentary you’ll finish yourself**, FilmCraft feels most like Premiere if you make short videos, and Shotcut handles a straightforward cut from mixed footage.",
   original: {

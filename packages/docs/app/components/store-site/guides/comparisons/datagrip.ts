@@ -399,7 +399,7 @@ export const datagrip: GuideData = {
     ],
   ],
   takeaway:
-    "Switch to DBeaver if you use many kinds of database at work and want one free app.\n\nSwitch to DbGate if MongoDB at work is the gap DBeaver leaves.\n\nStay with DataGrip if you write complex SQL for most of the day. **Its completion, safe renaming and comparisons are the parts the free apps don’t match together.** Stay, too, if you only use it for personal projects, where it is already free.",
+    "Switch to DBeaver if you use many kinds of database at work and want one free app.\n\nDbGate Community is also free for work and includes MongoDB.\n\nStay with DataGrip if you write complex SQL for most of the day. **Its completion, safe renaming and comparisons are the parts the free apps don’t match together.**\n\nDataGrip shows which queries a rename affects and writes a script to bring two schemas into line. You need a subscription for paid work, but personal projects are free.",
   method:
     "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
 };

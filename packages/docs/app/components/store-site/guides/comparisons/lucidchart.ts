@@ -454,7 +454,7 @@ export const lucidchart: GuideData = {
     ],
   ],
   takeaway:
-    "Switch to Excalidraw if your diagrams start as conversations and speed matters more than polish.\n\nSwitch to Mermaid Live Editor if your diagrams belong in documents or code and change often.\n\nSwitch to drawDB if you mostly design databases.\n\nChoose draw.io for formal diagrams built from templates. Check imported labels before sharing.\n\n**Stay with Lucidchart if your team shares a library of formal diagrams**, needs its cloud and business icons, or trades Visio files.",
+    "Switch to Excalidraw if your diagrams start as conversations and speed matters more than polish.\n\nSwitch to Mermaid Live Editor if your diagrams belong in documents or code and change often.\n\nSwitch to drawDB if you mostly design databases.\n\nChoose draw.io for formal diagrams built from templates. Check imported labels before sharing.\n\n**Stay with Lucidchart if your team shares a library of formal diagrams**, needs its cloud and business icons, or trades Visio files. Visio export requires a paid plan.\n\nKeep the originals if you can’t afford to rebuild them.",
   links: [
     {
       label: "Lucidchart export options",

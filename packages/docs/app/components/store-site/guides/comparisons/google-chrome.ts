@@ -10,7 +10,7 @@ export const googleChrome: GuideData = {
   trial: browserTrial,
   additionalTrials: [firefoxLinuxTrial],
   gridIntro:
-    "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.** Zen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface.",
+    "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.**\n\nZen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface.",
   grid: {
     apps: ["Google Chrome", "Brave", "Zen", "Firefox"],
     rows: [

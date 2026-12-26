@@ -152,7 +152,7 @@ export const conductor: GuideData = {
     ],
   },
   gridIntro:
-    "**The main loss is Conductor Cloud.** With a Pro plan, your agents work on a hosted computer. Pro users can share a workspace with each other. Live teamwork needs a Team plan, which is invite-only for now. Neither T3 Code nor Emdash runs agents on a hosted computer for you. Both need a machine of your own that stays on. If you only run agents on your own machines, T3 Code covers nearly everything for free, and Emdash matches Conductor’s automatic separate copies.",
+    "**The main loss is Conductor Cloud.** With a Pro plan, your agents work on a hosted computer.\n\nPro users can share a workspace with each other. Live teamwork needs a Team plan, which is invite-only for now.\n\nNeither T3 Code nor Emdash runs agents on a hosted computer for you. Both need a machine of your own that stays on.\n\nIf you only run agents on your own machines, T3 Code covers nearly everything for free, and Emdash matches Conductor’s automatic separate copies.",
   feedback: [
     {
       name: "Conductor",

@@ -22,7 +22,7 @@ export const excalidraw: AppGuide = {
     "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward.",
   verdict: {
     intro:
-      "**Choose Excalidraw for quick sketches with guests.** They can join by link without an account. If you regularly return to several boards, Miro makes them easier to find.",
+      "Excalidraw is a shared whiteboard for quick sketches. A team needs **an easy way in for today’s guests** and a way back to the same drawing next week.",
     good: [
       "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",
       "**Highlight one decision.** Change a single box’s color and outline without restyling the whole diagram.",
@@ -83,7 +83,7 @@ export const excalidraw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Excalidraw to work out a plan with a small group.** You can move the steps as the plan changes. Excalidraw lists live collaboration on its free plan. **Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents.",
+    "**Choose Excalidraw to work out a plan with a small group.** Guests can join a free session by link without an account.\n\nYou can move the steps as the plan changes. **Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents.",
   feedback:
     "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code.",
   method: [
