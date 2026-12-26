@@ -218,12 +218,12 @@
       "en": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "en": "Wordcraft failed to detect spacing after paragraphs and I could not use \"Remove spacing after paragraph\", whereas it worked in Word."
+      "h": "2664d17eb383",
+      "en": "I can't input Vietnamese via ibus-unikey, m17n"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
@@ -602,8 +602,8 @@
       "en": "Accept or reject each one"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "en": "The web edition saved a short document as .docx but did nothing when we tried to export the same document to PDF."
+      "h": "c702ae7f19ae",
+      "en": "The web edition saved a short document as .docx but **did nothing when we tried to export the same document to PDF**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -638,8 +638,8 @@
       "en": "Can miss new edits"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "en": "You can accept or reject tracked changes. The command-line tool saved a new edit as ordinary text even with tracking on."
+      "h": "2ca779749f7e",
+      "en": "You can accept or reject tracked changes. The command-line tool **saved a new edit as ordinary text even with tracking on**."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",

@@ -346,12 +346,12 @@
       "en": "**Keep a backup.** Its makers call it alpha software, and it doesn’t keep a second copy online."
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
-      "h": "86bfc202cfee",
-      "en": "I thought LightCraft was cool until I tried masking. It was really bad."
+      "h": "3e3277e3245e",
+      "en": "The result isn’t the same, though: same preset, same photo, and in most cases you can see the difference"
     },
     "alt:lightroom:app:lightcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "7f2825c9ab6a",
+      "en": "manuelrossi.com, 2026"
     },
     "alt:lightroom:app:lightcraft.rev.clip.alt": {
       "h": "353ac53682c5",
@@ -534,8 +534,8 @@
       "en": "20 of 20 opened"
     },
     "alt:lightroom:compat.table.row[0].c[2]": {
-      "h": "ec3c58572c48",
-      "en": "All 20 exported at full size. XMP carries ratings, labels, tags, exposure and crop, but a Classic catalog won’t open. At +0.5 instead of +0.7, 19 of 20 looked darker than the preview (one much darker) and two looked cooler."
+      "h": "88ee7f717ace",
+      "en": "All 20 exported at full size. XMP carries ratings, labels, tags, exposure and crop, but **a Classic catalog won’t open**. At +0.5 instead of +0.7, 19 of 20 looked darker than the preview (one much darker) and two looked cooler."
     },
     "alt:lightroom:compat.table.row[1].c[0]": {
       "h": "470e7dfc7529",
@@ -546,8 +546,8 @@
       "en": "Large files crash the web edition"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
-      "h": "efdfb6370205",
-      "en": "Smart Collections become ordinary albums. All five single photos up to 42 MP exported at full size. All four from 45 to 60 MP crashed the web app, as did 6 of 8 batches containing a 42 MP photo."
+      "h": "2231e90d98dc",
+      "en": "Smart Collections become ordinary albums. All five single photos up to 42 MP exported at full size. **All four from 45 to 60 MP crashed** the web app, as did 6 of 8 batches containing a 42 MP photo."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
       "h": "e5326f9e8e28",

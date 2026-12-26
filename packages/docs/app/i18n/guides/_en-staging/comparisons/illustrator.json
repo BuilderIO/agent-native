@@ -390,8 +390,8 @@
       "en": "11 of 20 drawings passed"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "8b77bf8f8245",
-      "en": "Some brushes and effects turn into plain shapes. Eight SVGs failed and one result was unclear."
+      "h": "9cea9ccca7e0",
+      "en": "Some **brushes and effects turn into plain shapes**. Eight SVGs failed and one result was unclear."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -406,8 +406,8 @@
       "en": "13 of 20 drawings passed"
     },
     "alt:illustrator:compat.table.row[1].c[3]": {
-      "h": "c7193973525c",
-      "en": "Needs an SVG copy first. Its PDF holds a flat picture, so edges can go soft when enlarged."
+      "h": "aa00f287a144",
+      "en": "Needs an SVG copy first. **Its PDF holds a flat picture**, so edges can go soft when enlarged."
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
       "h": "2d46072aa6d7",

@@ -146,8 +146,8 @@
       "en": "Works; editor export failed"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "c57328db7d8b",
-      "en": "You’ll need FFmpeg and a browser. Export failed on a Mac in the editor you install with Get."
+      "h": "f708756ecf8e",
+      "en": "You’ll need FFmpeg and a browser. **Export failed on a Mac** in the editor you install with Get."
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",

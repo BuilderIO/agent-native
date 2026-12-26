@@ -178,16 +178,16 @@
       "en": "Opens; images missing"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "97c9466de7ee",
-      "en": "Give each picture its full file path. Our local pictures stayed on “Loading image…” until we did."
+      "h": "fd252403a4a9",
+      "en": "**Give each picture its full file path**. Our local pictures stayed on “Loading image…” until we did."
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
       "h": "763601539b0d",
       "en": "Imports; dates shifted"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "9cb375eef2d9",
-      "en": "Check deadlines. On a Mac set to US Pacific time, March 4 became March 3. Formulas arrive as results, so you’ll need to rebuild them."
+      "h": "c2d94c5bed41",
+      "en": "Check deadlines. On a Mac set to US Pacific time, **March 4 became March 3**. Formulas arrive as results, so you’ll need to rebuild them."
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
       "h": "b5a84181bc9d",

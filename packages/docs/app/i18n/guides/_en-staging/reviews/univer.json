@@ -142,8 +142,8 @@
       "en": "Paid feature"
     },
     "rev:univer:compat.table.row[0].c[1]": {
-      "h": "b3e9e40a1693",
-      "en": "Univer lists Excel import and export as commercial features, from $99 a month. We haven’t tried the commercial version."
+      "h": "796bd5bac6a3",
+      "en": "Univer lists **Excel import and export as commercial features**, from $99 a month. We haven’t tried the commercial version."
     },
     "rev:univer:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -158,8 +158,8 @@
       "en": "You add the storage"
     },
     "rev:univer:compat.table.row[2].c[1]": {
-      "h": "389b10c2ad7d",
-      "en": "Univer Sheets doesn’t store anything until a developer adds that. Decide where changes are saved before customers use it."
+      "h": "4c312dbbc32c",
+      "en": "Univer Sheets doesn’t store anything until a developer adds that. **Decide where changes are saved** before customers use it."
     },
     "rev:univer:story:in-your-own-page.heading": {
       "h": "c0e0e8356268",

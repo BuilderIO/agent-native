@@ -170,8 +170,8 @@
       "en": "5 of 5 converted"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "64b7e2105ba7",
-      "en": "Check pictures and pen marks after importing. The Mac tool flagged missing pictures or files in two of five notebooks. Two notebooks had over 1,000 pictures each. We opened one notebook in the Mac app. On both pages we checked, pen marks sat about two lines too high."
+      "h": "029708ba6d49",
+      "en": "Check pictures and pen marks after importing. The Mac tool flagged **missing pictures or files** in two of five notebooks. Two notebooks had over 1,000 pictures each. We opened one notebook in the Mac app. On both pages we checked, pen marks sat about two lines too high."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -186,8 +186,8 @@
       "en": "None found"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
-      "h": "ee18767a89f3",
-      "en": "We found no way to send an editable notebook back to OneNote. NoteCraft’s Mac desktop app keeps each page in a local folder."
+      "h": "d408b98b1a86",
+      "en": "We found **no way to send an editable notebook back to OneNote**. NoteCraft’s Mac desktop app keeps each page in a local folder."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
       "h": "4bff04b83c06",

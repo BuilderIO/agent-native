@@ -190,8 +190,8 @@
       "en": "Can’t open it"
     },
     "rev:materialcraft:compat.table.row[1].c[1]": {
-      "h": "b2d325c53565",
-      "en": "MaterialCraft can’t open an SBSAR, or make one for Painter or a game engine’s Substance plug-in. If you only have a published SBSAR, ask for the SBS project so you can edit the blocks."
+      "h": "42c47c0c8e02",
+      "en": "MaterialCraft can’t open an SBSAR, or make one for Painter or a game engine’s Substance plug-in. If you only have a published SBSAR, **ask for the SBS project** so you can edit the blocks."
     },
     "rev:materialcraft:story:ready-made-parts.heading": {
       "h": "27338a62a6c7",

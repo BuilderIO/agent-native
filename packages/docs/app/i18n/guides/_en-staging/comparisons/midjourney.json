@@ -438,8 +438,8 @@
       "en": "Settings stored in the file (documentation)"
     },
     "alt:midjourney:compat.table.row[0].c[2]": {
-      "h": "23500d6c6d29",
-      "en": "Recall all works on pictures made in InvokeAI, not on Midjourney downloads. A different model can give a different look with the same words."
+      "h": "efae03beac7d",
+      "en": "Recall all works on pictures made in InvokeAI, **not on Midjourney downloads**. A different model can give a different look with the same words."
     },
     "alt:midjourney:compat.table.row[1].c[0]": {
       "h": "fc8d83c63b9e",

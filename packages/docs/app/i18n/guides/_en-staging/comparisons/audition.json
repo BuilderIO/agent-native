@@ -286,12 +286,12 @@
       "en": "GitHub, 2026, on using it with an AI agent"
     },
     "alt:audition:app:soundcraft.rev.q[1].text": {
-      "h": "0dbe5ec83937",
-      "en": "Nothing is intuitive to me."
+      "h": "b55feda43c1b",
+      "en": "It has some passing resemblance to Reaper, but Soundcraft isn't even close in usability and cohesiveness"
     },
     "alt:audition:app:soundcraft.rev.q[1].source": {
-      "h": "013c2e196c1a",
-      "en": "GitHub, 2026, from an Audacity user"
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
     },
     "alt:audition:app:soundcraft.rev.q[2].text": {
       "h": "bab96c3d0f25",
@@ -378,8 +378,8 @@
       "en": "Not tried"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "25e8a9d0ec5d",
-      "en": "The edits were intact in all 20 short mono recordings. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings, because a nearly two-hour one lost its last 22 minutes on import when the sample rates didn’t match."
+      "h": "5e029720ee8a",
+      "en": "The edits were intact in all 20 short mono recordings. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings, because a nearly two-hour one **lost its last 22 minutes on import** when the sample rates didn’t match."
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",

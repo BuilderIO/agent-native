@@ -78,12 +78,12 @@
       "en": "**Some extras require a subscription.** Apple reserves the MotionVFX library for Creator Studio subscribers, even if you bought Final Cut Pro."
     },
     "alt:final-cut-pro:orig.rev.q[0].text": {
-      "h": "4db40f9ec3c1",
-      "en": "FCP is just faster to edit and has a smoother end-to-end workflow"
+      "h": "e2863c338989",
+      "en": "FCP is faster and easier to edit. It performs better because Apple designed it to work with it’s hardware."
     },
     "alt:final-cut-pro:orig.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "f1b9c95dd8d8",
+      "en": "DVXuser, 2025"
     },
     "alt:final-cut-pro:orig.rev.q[1].text": {
       "h": "26aa2e9d6e23",
@@ -194,12 +194,12 @@
       "en": "Hacker News, 2026"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[1].text": {
-      "h": "5817a276a493",
-      "en": "the repeated crashes are too much of a pain to be ready for everyday use."
+      "h": "c94c2a300795",
+      "en": "Kdenlive on Linux is mostly ok but even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window."
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[1].source": {
-      "h": "656119471872",
-      "en": "Hacker News, 2026, on earlier versions"
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[2].text": {
       "h": "a036a74f00c1",
@@ -558,8 +558,8 @@
       "en": "Versions 1.9 to 1.11 listed"
     },
     "alt:final-cut-pro:compat.table.row[1].c[2]": {
-      "h": "fc32f22ba383",
-      "en": "Apple exports 1.13 to 1.15, so the documented versions don’t overlap. Titles, separate audio, multicam and synced clips are skipped on import."
+      "h": "b68f8b4461cc",
+      "en": "Apple exports 1.13 to 1.15, so the documented versions don’t overlap. **Titles, separate audio, multicam and synced clips are skipped** on import."
     },
     "alt:final-cut-pro:compat.table.row[2].c[0]": {
       "h": "c6ff6f6bf1ca",

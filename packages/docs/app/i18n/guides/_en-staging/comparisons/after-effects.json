@@ -170,32 +170,32 @@
       "en": "I am really liking EffectCraft! It works great for me."
     },
     "alt:after-effects:app:effectcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[1].text": {
       "h": "c4a16d672246",
       "en": "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects."
     },
     "alt:after-effects:app:effectcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
       "h": "f97aabf4c088",
       "en": "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released."
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
       "en": "In windows it performs just like AE or even better it's fast and snappy but in linux oh lord there is always a delay when draging around…"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].source": {
-      "h": "f53241f0adad",
-      "en": "GitHub, 2026, from someone who finds it snappy on Windows (not included in the count)"
+      "h": "cc2d865c3f9d",
+      "en": "GitHub, 2026, from someone who finds it snappy on Windows"
     },
     "alt:after-effects:app:effectcraft.rev.qa[0].q": {
       "h": "921e073a8253",
@@ -282,8 +282,8 @@
       "en": "…editing in timeline is painfully slow - and it is still useful for small edits as you know."
     },
     "alt:after-effects:app:hyperframes.rev.q[1].source": {
-      "h": "f2e71b1d0615",
-      "en": "GitHub, 2026, on Linux (not included in the count)"
+      "h": "c96148755742",
+      "en": "GitHub, 2026, on Linux"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].q": {
       "h": "e50d79c6e75a",
@@ -346,8 +346,8 @@
       "en": "13 of 16 matched on opening"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "da7ca6dc7b7b",
-      "en": "Projects open, but some differ from the original. In projects with video, we had to choose the missing clips again. After saving, some had lost video layers and the rest showed color bars in After Effects. If that happens, try putting the clips in the same folder as the project."
+      "h": "a691c7de3339",
+      "en": "Projects open, but some differ from the original. In projects with video, we had to choose the missing clips again. After saving, **some had lost video layers** and the rest showed color bars in After Effects. If that happens, try putting the clips in the same folder as the project."
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",

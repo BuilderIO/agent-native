@@ -50,12 +50,12 @@
       "en": "Hacker News, 2025"
     },
     "alt:capcut:orig.rev.q[1].text": {
-      "h": "b70bff7123e9",
-      "en": "blown away by the top quality tool you get for free"
+      "h": "db5dbe4f8aa4",
+      "en": "so far the free version of CAPCUT does everything I need."
     },
     "alt:capcut:orig.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
+      "h": "6eaf113ba730",
+      "en": "Family Woodworking, 2024"
     },
     "alt:capcut:orig.rev.q[2].text": {
       "h": "9dfb75f581eb",
@@ -594,8 +594,8 @@
       "en": "Imports and retimes"
     },
     "alt:capcut:compat.table.row[0].c[2]": {
-      "h": "3e939784cdf2",
-      "en": "Choose Open project and select the project folder itself. Our simple project opened with its clips in order. Effects, filters, transitions, stickers, keyframes and masks are left out, and we found no way to send the editable timeline back to CapCut."
+      "h": "78c684038c33",
+      "en": "Choose Open project and select the project folder itself. Our simple project opened with its clips in order. **Effects, filters, transitions, stickers, keyframes and masks are left out**, and we found no way to send the editable timeline back to CapCut."
     },
     "alt:capcut:compat.table.row[1].c[0]": {
       "h": "fd163ded0805",
@@ -1010,12 +1010,12 @@
       "en": "Not graded"
     },
     "gr:alternatives/capcut:Concat:Performance.s": {
-      "h": "28f3e10b6516",
-      "en": "We didn’t time Concat in the CapCut and Shotcut test."
+      "h": "54867acb4295",
+      "en": "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet."
     },
     "gr:alternatives/capcut:Concat:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "18e7c18acb71",
+      "en": "Not compared"
     },
     "gr:alternatives/capcut:Concat:User feedback.s": {
       "h": "efd76d68fb17",

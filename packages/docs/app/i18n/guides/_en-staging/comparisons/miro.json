@@ -390,8 +390,8 @@
       "en": "Opens .mmd files"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "9c8e0995e489",
-      "en": "Open a Miro .mmd export with Open MMD file and the diagram renders for editing as text. All 10 published .mmd flowcharts we tried opened this way. A link still gives each person a separate copy to change alone."
+      "h": "32691f8566e4",
+      "en": "Open a Miro .mmd export with Open MMD file and the diagram renders for editing as text. All 10 published .mmd flowcharts we tried opened this way. A link still gives each person **a separate copy to change alone**."
     },
     "orig:miro:plans": {
       "h": "c16180f45e9a",

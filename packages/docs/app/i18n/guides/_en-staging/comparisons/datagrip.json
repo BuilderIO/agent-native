@@ -78,12 +78,12 @@
       "en": "Hacker News, 2025"
     },
     "alt:datagrip:orig.rev.q[2].text": {
-      "h": "7ca20947c3fd",
-      "en": "I still very much love DataGrip, but it's the last of their IDEs I'm using, after being a Webstorm and IntelliJ enthusiast for ten years."
+      "h": "0040abf4995d",
+      "en": "Works well on Ubuntu and is a pleasure to use for my many SQL needs."
     },
     "alt:datagrip:orig.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "alt:datagrip:orig.rev.q[3].text": {
       "h": "db2d0973ea3a",
@@ -422,8 +422,8 @@
       "en": "Structure listed free"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "024fd47be0c3",
-      "en": "Import the DataGrip project folder (File, then Import); passwords and SSH keys come separately. Matching script and whole-table data compare need Enterprise or Ultimate."
+      "h": "419bcf5b6747",
+      "en": "Import the DataGrip project folder (File, then Import); **passwords and SSH keys come separately**. Matching script and whole-table data compare need Enterprise or Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

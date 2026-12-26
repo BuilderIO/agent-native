@@ -126,8 +126,8 @@
       "en": "Most comes across"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ef310aafa89e",
-      "en": "Its guide says sections, reminders, attached files, finished tasks and labels on subtasks stay behind, priorities come across only if you choose how, and CSV files can’t be read."
+      "h": "194210d4e48d",
+      "en": "Its guide says sections, reminders, **attached files, finished tasks and labels on subtasks stay behind**, priorities come across only if you choose how, and CSV files can’t be read."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
@@ -298,12 +298,12 @@
       "en": "See Todoist on its site"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "en": "We haven’t timed these apps."
+      "h": "e4929c87f898",
+      "en": "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results."
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     },
     "gr:reviews/super-productivity:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -314,12 +314,12 @@
       "en": "Not tested"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "en": "We haven’t timed these apps."
+      "h": "e4929c87f898",
+      "en": "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results."
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     }
   }
 }

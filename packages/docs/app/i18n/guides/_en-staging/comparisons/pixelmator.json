@@ -174,12 +174,12 @@
       "en": "**Logo work is limited.** Compositor offers rectangles, ellipses and lines, but we couldn’t confirm a pen tool for custom shapes."
     },
     "alt:pixelmator:app:compositor.rev.q[0].text": {
-      "h": "946d81c4af0e",
-      "en": "I especially like the native Apple Silicon experience, non-destructive workflow, layer-based editing, and the overall Photoshop-like approach."
+      "h": "624937724c76",
+      "en": "In an amazing example of the power of modern open source development, I requested the addition of Filter Layers, (like adjustment layers but for blurs and sharpening) and it was added to the app within a day."
     },
     "alt:pixelmator:app:compositor.rev.q[0].source": {
-      "h": "8bdfbd742036",
-      "en": "GitHub, 2026"
+      "h": "703348293bad",
+      "en": "ProVideo Coalition, 2026"
     },
     "alt:pixelmator:app:compositor.rev.q[1].text": {
       "h": "b833b3b6eb19",
@@ -382,8 +382,8 @@
       "en": "10 of 19 passed in 1.9.5"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "623390447b15",
-      "en": "Compositor 2.1.1 couldn’t read any of the 10 PXD files. All ten PSDs that passed in 1.9.5 came back less editable. We haven’t repeated that test in 2.1.1."
+      "h": "84d4c9fd2c48",
+      "en": "Compositor 2.1.1 couldn’t read any of the 10 PXD files. All ten PSDs that passed in 1.9.5 **came back less editable**. We haven’t repeated that test in 2.1.1."
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",

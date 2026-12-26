@@ -286,8 +286,8 @@
       "en": "Nothing to convert"
     },
     "alt:substance-3d-designer:compat.table.row[0].c[2]": {
-      "h": "9627774c54d7",
-      "en": "SBSAR files carry sliders into other apps, not the building steps. Ask for the SBS project when the build itself must change."
+      "h": "34b00d7a975e",
+      "en": "SBSAR files carry sliders into other apps, not the building steps. **Ask for the SBS project** when the build itself must change."
     },
     "alt:substance-3d-designer:compat.table.row[1].c[0]": {
       "h": "286245e9e117",
@@ -298,8 +298,8 @@
       "en": "7 of 12 kept our change"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "2e18d0d30d6e",
-      "en": "MaterialCraft’s web edition opened all 12 projects. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The other five projects, all metals built from the same blocks, lost our change and the connections between blocks. MaterialCraft’s makers don’t promise every change will transfer."
+      "h": "74272f81b8c1",
+      "en": "MaterialCraft’s web edition opened all 12 projects. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The other five projects, all metals built from the same blocks, **lost our change** and the connections between blocks. MaterialCraft’s makers don’t promise every change will transfer."
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",

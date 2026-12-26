@@ -158,8 +158,8 @@
       "en": "Must rebuild"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "8de8d1964c77",
-      "en": "Reconnect accounts and set up schedules again; the Agent-Native version turns schedules and chat apps off."
+      "h": "0aa5fa2dbb79",
+      "en": "**Reconnect accounts and set up schedules again**; the Agent-Native version turns schedules and chat apps off."
     },
     "rev:openclaw:story:research.heading": {
       "h": "6ff2876045f4",

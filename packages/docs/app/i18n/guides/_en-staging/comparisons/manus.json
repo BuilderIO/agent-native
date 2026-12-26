@@ -322,8 +322,8 @@
       "en": "Only on a machine that stays on"
     },
     "alt:manus:compat.table.row[0].c[2]": {
-      "h": "2bb3a991f559",
-      "en": "Keys and bot tokens only come over if you choose. Schedules and chat jobs stop when the host sleeps."
+      "h": "3b3c9fbcc80f",
+      "en": "Keys and bot tokens only come over if you choose. **Schedules and chat jobs stop when the host sleeps**."
     },
     "alt:manus:compat.table.row[1].c[0]": {
       "h": "1f3665534e93",
@@ -334,8 +334,8 @@
       "en": "Only on a machine that stays on"
     },
     "alt:manus:compat.table.row[1].c[2]": {
-      "h": "eed0b118d041",
-      "en": "The full version connects to chat apps and schedules; the Agent-Native version leaves those out."
+      "h": "686f0defd823",
+      "en": "The full version connects to chat apps and schedules; **the Agent-Native version leaves those out**."
     },
     "orig:manus:plans": {
       "h": "7c7afcb99033",

@@ -150,16 +150,16 @@
       "en": "Can’t save .ai"
     },
     "rev:svgedit:compat.table.row[1].c[1]": {
-      "h": "b4f53cd3a7b3",
-      "en": "Its PDF is no substitute. It holds a flat picture of the drawing, with no PDF/X option."
+      "h": "9afb0c7853a1",
+      "en": "Its PDF is no substitute. It **holds a flat picture of the drawing**, with no PDF/X option."
     },
     "rev:svgedit:compat.table.row[2].c[0]": {
       "h": "64179a42ad31",
       "en": "Depends on the font"
     },
     "rev:svgedit:compat.table.row[2].c[1]": {
-      "h": "9ed66bcfc7e7",
-      "en": "If the font is missing, another one shows. For a logo, turn letters into outlines in Illustrator before exporting, and keep a copy with live text."
+      "h": "38120091842b",
+      "en": "If the font is missing, another one shows. For a logo, turn letters into outlines in Illustrator before exporting, and **keep a copy with live text**."
     },
     "rev:svgedit:compat.table.row[3].c[0]": {
       "h": "97152657a9f5",

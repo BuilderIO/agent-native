@@ -462,8 +462,8 @@
       "en": "Playable, simpler"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "bb5341f2c9c3",
-      "en": "Its Figma export leaves out pattern fills, comments and developer notes. The exported web page leaves out scrolling and overlays."
+      "h": "2ebd74dd14f3",
+      "en": "Its Figma export **leaves out pattern fills, comments and developer notes**. The exported web page leaves out scrolling and overlays."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",
@@ -474,8 +474,8 @@
       "en": "Screens can’t be linked yet"
     },
     "alt:figma:compat.table.row[1].c[2]": {
-      "h": "cee051241902",
-      "en": "Save As makes a separate Figma file with no conversion. Colors, text and parts of components can change in complex designs."
+      "h": "0f6207364d99",
+      "en": "Save As makes a separate Figma file with no conversion. **Colors, text and parts of components can change** in complex designs."
     },
     "alt:figma:compat.table.row[2].c[0]": {
       "h": "9edbe9696899",

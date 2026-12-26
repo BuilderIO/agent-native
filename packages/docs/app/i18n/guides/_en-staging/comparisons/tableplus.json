@@ -426,8 +426,8 @@
       "en": "Not checked here"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "6273ff1091a2",
-      "en": "We didn’t check whether DbGate can bring over either one, so allow time to set them up again."
+      "h": "19baeeb0e36e",
+      "en": "We didn’t check whether DbGate can bring over either one, so **allow time to set them up again**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

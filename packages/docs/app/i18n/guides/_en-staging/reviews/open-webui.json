@@ -158,8 +158,8 @@
       "en": "Can’t export"
     },
     "rev:open-webui:compat.table.row[1].c[1]": {
-      "h": "da7271c27ced",
-      "en": "ChatGPT Business and Enterprise accounts can’t export their own chats."
+      "h": "7ed0d7aa906d",
+      "en": "ChatGPT Business and Enterprise accounts **can’t export their own chats**."
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",

@@ -214,12 +214,12 @@
       "en": "Hacker News, 2026"
     },
     "alt:word:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "en": "Wordcraft failed to detect spacing after paragraphs and I could not use \"Remove spacing after paragraph\", whereas it worked in Word."
+      "h": "2664d17eb383",
+      "en": "I can't input Vietnamese via ibus-unikey, m17n"
     },
     "alt:word:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "alt:word:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
@@ -626,8 +626,8 @@
       "en": "15 of 22"
     },
     "alt:word:compat.table.row[1].c[2]": {
-      "h": "2fd1b761e033",
-      "en": "Most documents looked different in Word. In one, the footnotes started at 8 instead of 1."
+      "h": "bb58e7ff8ec3",
+      "en": "Most documents looked different in Word. In one, the **footnotes started at 8 instead of 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
       "h": "1b2b26bb5426",
@@ -638,8 +638,8 @@
       "en": "18 of 22"
     },
     "alt:word:compat.table.row[2].c[2]": {
-      "h": "ef533f7b084f",
-      "en": "In some other files saved from its desktop window, hidden comments lost their links to the page and words ran together in picture captions."
+      "h": "13b3bf1ad76c",
+      "en": "In some other files saved from its desktop window, **hidden comments lost their links to the page** and words ran together in picture captions."
     },
     "alt:word:compat.table.row[3].c[0]": {
       "h": "884529cd532b",
@@ -650,8 +650,8 @@
       "en": "18 of 21"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "e24e55c803fb",
-      "en": "In a separate document with tracking on, a new edit was saved as ordinary text. Several United Nations PDFs lost their letterhead."
+      "h": "091505c2096d",
+      "en": "In a separate document with tracking on, **a new edit was saved as ordinary text**. Several United Nations PDFs lost their letterhead."
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",

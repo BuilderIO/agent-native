@@ -206,8 +206,8 @@
       "en": "PNG and SVG, no PDF"
     },
     "rev:graphviz:compat.table.row[2].c[1]": {
-      "h": "267f1b4ecde7",
-      "en": "Send either one to anyone who only needs to see the map. In the Agent-Native Mac edition, downloading a picture doesn’t work yet, so use the website for that."
+      "h": "aaea1e402909",
+      "en": "Send either one to anyone who only needs to see the map. In the Agent-Native Mac edition, **downloading a picture doesn’t work yet**, so use the website for that."
     },
     "rev:graphviz:story:arrange.heading": {
       "h": "60ac6021c5fa",

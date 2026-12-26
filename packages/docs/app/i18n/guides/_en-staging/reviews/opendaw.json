@@ -122,8 +122,8 @@
       "en": "Not supported"
     },
     "rev:opendaw:compat.table.row[0].c[1]": {
-      "h": "68143847b83e",
-      "en": "openDAW can’t open Live Sets; original devices and the scene grid stay in Live."
+      "h": "c93d5b5fccee",
+      "en": "openDAW can’t open Live Sets; **original devices and the scene grid stay in Live**."
     },
     "rev:opendaw:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",

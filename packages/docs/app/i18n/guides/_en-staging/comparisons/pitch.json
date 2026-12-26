@@ -54,12 +54,12 @@
       "en": "Hacker News, 2020"
     },
     "alt:pitch:orig.rev.q[1].text": {
-      "h": "b633f6f4e638",
-      "en": "Default going into Pitch are beautiful slides, which are fun to work on because it makes it easy to make them beautiful."
+      "h": "9557551a2ff2",
+      "en": "In Pitch, from one button you could create a link to share with any external party."
     },
     "alt:pitch:orig.rev.q[1].source": {
-      "h": "33361c4b5831",
-      "en": "Hacker News, 2020"
+      "h": "1eab1b91b07f",
+      "en": "Figma Forum, 2025"
     },
     "alt:pitch:orig.rev.link": {
       "h": "87fbe1620b49",
@@ -154,8 +154,8 @@
       "en": "Transitions appear stuttery, laggy, and less fluid than expected."
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:pitch:app:deckcraft.rev.qa[0].q": {
       "h": "e5bf055aff2a",
@@ -278,16 +278,16 @@
       "en": "When several people review a deck on the same self-hosted Open Slide instance, it’s hard to tell who left each comment."
     },
     "alt:pitch:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.q[1].text": {
       "h": "7351ae623c03",
       "en": "Current export is fine visually, it just makes tables hard to edit after .pptx generation…"
     },
     "alt:pitch:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.qa[0].q": {
       "h": "b656a6c0e930",
@@ -386,8 +386,8 @@
       "en": "No importer found"
     },
     "alt:pitch:compat.table.row[1].c[2]": {
-      "h": "243b3c3796b5",
-      "en": "We found no PowerPoint importer in Open Slide, so plan to start those decks again."
+      "h": "2f8491919779",
+      "en": "We found **no PowerPoint importer** in Open Slide, so plan to start those decks again."
     },
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -582,24 +582,24 @@
       "en": "Hello, thanks for this great slide framework."
     },
     "cmp:pitch:fb[1].q[0].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "cmp:pitch:fb[1].q[1].text": {
       "h": "7bfdbb41628c",
       "en": "open-slide's PDF exporter is genuinely good at these"
     },
     "cmp:pitch:fb[1].q[1].source": {
-      "h": "3ecb82319c77",
-      "en": "GitHub, 2026, on fonts and shadows (not included in the count)"
+      "h": "33fb81a7a720",
+      "en": "GitHub, 2026, on fonts and shadows"
     },
     "cmp:pitch:fb[1].q[2].text": {
       "h": "e21e7cbe98aa",
       "en": "Current export is fine visually, it just makes tables hard to edit after .pptx generation"
     },
     "cmp:pitch:fb[1].q[2].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
       "h": "78335dcdc0c0",
@@ -622,16 +622,16 @@
       "en": "Thank you for DeckCraft, and for making the CLI so easy to script."
     },
     "cmp:pitch:fb[2].q[1].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].q[2].text": {
       "h": "e1524ecf4c3e",
       "en": "When I am presenting with presenter mode and share only the screen dedicated for my slides, it also shows in the shared screen the presenter notes window…"
     },
     "cmp:pitch:fb[2].q[2].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
       "h": "cbbf1a0e7df5",

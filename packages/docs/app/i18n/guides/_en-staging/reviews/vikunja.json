@@ -138,8 +138,8 @@
       "en": "Works after column mapping"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "17d328c2afb5",
-      "en": "With the title and due-date columns set and priority left out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and a task due “every Friday” arrived with no date, no repeat and no warning."
+      "h": "cddb6aa7b40c",
+      "en": "With the title and due-date columns set and priority left out, both names and the plain date arrived. A label written as @Rooms stayed in the task’s title, and **a task due “every Friday” arrived with no date, no repeat and no warning**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
@@ -386,12 +386,12 @@
       "en": "Not tested"
     },
     "gr:reviews/vikunja:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "en": "We haven’t timed these apps."
+      "h": "e4929c87f898",
+      "en": "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results."
     },
     "gr:reviews/vikunja:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     },
     "gr:reviews/vikunja:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -402,12 +402,12 @@
       "en": "Not tested"
     },
     "gr:reviews/vikunja:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "en": "We haven’t timed these apps."
+      "h": "e4929c87f898",
+      "en": "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results."
     },
     "gr:reviews/vikunja:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     }
   }
 }

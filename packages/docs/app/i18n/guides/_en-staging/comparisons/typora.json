@@ -354,8 +354,8 @@
       "en": "Extra cells at risk"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "a94666a5e730",
-      "en": "Choose File, then Open Folder. Typora’s themes won’t come along. On Linux, formatted view hid extra table cells and erased them on save; source view kept them intact."
+      "h": "37ac381aebae",
+      "en": "Choose File, then Open Folder. Typora’s themes won’t come along. On Linux, formatted view hid extra table cells and **erased them on save; source view kept them intact**."
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -366,8 +366,8 @@
       "en": "Some tables look like code"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "f86a07f3ecce",
-      "en": "On Linux, changing a heading left the rest of the file intact. Try a chapter with pictures and tables before you switch."
+      "h": "b18d7fec5123",
+      "en": "On Linux, changing a heading left the rest of the file intact. **Try a chapter with pictures and tables before you switch**."
     },
     "orig:typora:plans": {
       "h": "fd15f2ce8c29",

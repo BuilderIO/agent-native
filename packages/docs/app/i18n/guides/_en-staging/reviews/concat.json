@@ -274,8 +274,8 @@
       "en": "20 of 20"
     },
     "rev:concat:compat.table.row[1].c[1]": {
-      "h": "5ee6e52ca20d",
-      "en": "Edits to 12 videos, three photos, four audio files and one subtitle file were still there after reopening and in the exported MP4s. The videos had no usable audio, so check sync with your own footage."
+      "h": "b51cb26431dc",
+      "en": "Edits to 12 videos, three photos, four audio files and one subtitle file were still there after reopening and in the exported MP4s. The videos had no usable audio, so **check sync with your own footage**."
     },
     "rev:concat:compat.table.row[2].c[0]": {
       "h": "bffc39ae5c8b",
@@ -590,12 +590,12 @@
       "en": "Not tested"
     },
     "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "154d7688d836",
-      "en": "We haven’t timed Concat against CapCut."
+      "h": "d9452e31d950",
+      "en": "CapCut has a speed grade in our CapCut comparison. Concat wasn’t in that test, and we haven’t finished testing it, so we don’t compare their speed here yet."
     },
     "gr:reviews/concat:CapCut:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "18e7c18acb71",
+      "en": "Not compared"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
       "h": "29e951f6f47c",
@@ -606,12 +606,12 @@
       "en": "Not graded"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "154d7688d836",
-      "en": "We haven’t timed Concat against CapCut."
+      "h": "54867acb4295",
+      "en": "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet."
     },
     "gr:reviews/concat:Concat:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "18e7c18acb71",
+      "en": "Not compared"
     },
     "gr:reviews/concat:Concat:User feedback.s": {
       "h": "efd76d68fb17",

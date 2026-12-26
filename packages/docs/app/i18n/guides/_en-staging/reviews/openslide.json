@@ -138,8 +138,8 @@
       "en": "No importer found"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "2f8f43ad37a8",
-      "en": "Plan to rebuild existing slides. Dragging one PowerPoint file into the Agent-Native version downloaded a copy without adding any slides. We found no importer in Open Slide 2.6.0’s source code."
+      "h": "6eec11725c32",
+      "en": "**Plan to rebuild existing slides**. Dragging one PowerPoint file into the Agent-Native version downloaded a copy without adding any slides. We found no importer in Open Slide 2.6.0’s source code."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",

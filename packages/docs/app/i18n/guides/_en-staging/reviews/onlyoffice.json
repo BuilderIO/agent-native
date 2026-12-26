@@ -186,16 +186,16 @@
       "en": "18 of 22 kept page count"
     },
     "rev:onlyoffice:compat.table.row[1].c[1]": {
-      "h": "fc016036ea7e",
-      "en": "The other four were each off by one page. Lines can still move within a page when the page count matches."
+      "h": "57e57dd4e023",
+      "en": "The other four were each off by one page. **Lines can still move within a page** when the page count matches."
     },
     "rev:onlyoffice:compat.table.row[2].c[0]": {
       "h": "731724f78369",
       "en": "Won’t run"
     },
     "rev:onlyoffice:compat.table.row[2].c[1]": {
-      "h": "3154efe5f184",
-      "en": "ONLYOFFICE’s help says macros use JavaScript rather than Word’s VBA, so existing macros need rewriting."
+      "h": "7a281f0b935b",
+      "en": "ONLYOFFICE’s help says macros use JavaScript rather than Word’s VBA, so **existing macros need rewriting**."
     },
     "rev:onlyoffice:story:word-files.heading": {
       "h": "016531a7d3b9",

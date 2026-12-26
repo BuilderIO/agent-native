@@ -234,16 +234,16 @@
       "en": "Certification broken"
     },
     "rev:pdfcraft:compat.table.row[1].c[1]": {
-      "h": "26f4fc9cc5f0",
-      "en": "Make page changes before anyone signs. When we changed pages in one certified PDF with the command-line tool, Acrobat marked the certification invalid."
+      "h": "0e848698de4f",
+      "en": "Make page changes before anyone signs. When we changed pages in one certified PDF with the command-line tool, **Acrobat marked the certification invalid**."
     },
     "rev:pdfcraft:compat.table.row[2].c[0]": {
       "h": "c195ff7084a2",
       "en": "Loses layout"
     },
     "rev:pdfcraft:compat.table.row[2].c[1]": {
-      "h": "9cbe1fd818ee",
-      "en": "PdfCraft’s makers warn that Word export loses the layout, so expect to tidy the result."
+      "h": "31c82c140653",
+      "en": "PdfCraft’s makers warn that **Word export loses the layout**, so expect to tidy the result."
     },
     "rev:pdfcraft:story:pages.heading": {
       "h": "92a3b3c9533b",
@@ -442,12 +442,12 @@
       "en": "Hacker News, 2026"
     },
     "rev:pdfcraft:rep:fb[0].q[1].text": {
-      "h": "f6e616835cce",
-      "en": "And the pdfCraft is so much better than every pdf site on the internet."
+      "h": "f4542893f0fa",
+      "en": "it's like adobe acrobat but it's free and open source and works on linux"
     },
     "rev:pdfcraft:rep:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "rev:pdfcraft:rep:fb[0].q[2].text": {
       "h": "1d1c4f6d65e2",

@@ -170,8 +170,8 @@
       "en": "Shown as code on Linux"
     },
     "rev:zettlr:compat.table.row[1].c[1]": {
-      "h": "b50ae67b5d47",
-      "en": "Zettlr’s guide says such code doesn’t work in a Word document or a PDF. Rewrite it as an ordinary Markdown picture and keep all pictures where they are beside your text."
+      "h": "e48565942078",
+      "en": "Zettlr’s guide says such code doesn’t work in a Word document or a PDF. **Rewrite it as an ordinary Markdown picture** and keep all pictures where they are beside your text."
     },
     "rev:zettlr:compat.table.row[2].c[0]": {
       "h": "d60c40f461cf",

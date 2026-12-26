@@ -354,8 +354,8 @@
       "en": "Can’t read CSV files"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "d9de4bc2b8d3",
-      "en": "Its guide says open tasks, labels and due dates come across. Sections, reminders and attached files stay behind."
+      "h": "1af57c583b50",
+      "en": "Its guide says open tasks, labels and due dates come across. **Sections, reminders and attached files stay behind**."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -366,8 +366,8 @@
       "en": "Columns decide the result"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "f52fd1353624",
-      "en": "On your own server the Todoist option starts switched off. With Vikunja’s own CSV column choices, tasks would arrive untitled and without dates."
+      "h": "81b7699cbc76",
+      "en": "On your own server the Todoist option starts switched off. With Vikunja’s own CSV column choices, **tasks would arrive untitled and without dates**."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -582,12 +582,12 @@
       "en": "Vikunja’s comparison with Todoist"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "en": "We haven’t timed these apps."
+      "h": "e4929c87f898",
+      "en": "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results."
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -598,12 +598,12 @@
       "en": "Not tested"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "en": "We haven’t timed these apps."
+      "h": "e4929c87f898",
+      "en": "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -614,12 +614,12 @@
       "en": "Not tested"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "en": "We haven’t timed these apps."
+      "h": "e4929c87f898",
+      "en": "We haven’t finished timing these apps. We’re running the same jobs in all three with a list of 300 tasks, and still have to check the results."
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "en": "Not tested"
+      "h": "f83d298e6751",
+      "en": "Not graded"
     }
   }
 }

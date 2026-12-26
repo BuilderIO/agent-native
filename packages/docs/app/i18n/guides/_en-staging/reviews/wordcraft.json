@@ -230,16 +230,16 @@
       "en": "Via a downloaded Word copy"
     },
     "rev:wordcraft:compat.table.row[1].c[1]": {
-      "h": "31b216275cd0",
-      "en": "Download a Word copy first. Sharing links and version history stay with the original in Google Docs."
+      "h": "08034964daf3",
+      "en": "Download a Word copy first. **Sharing links and version history stay with the original** in Google Docs."
     },
     "rev:wordcraft:compat.table.row[2].c[0]": {
       "h": "d2237c849cdb",
       "en": "44 pages became 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "43c3ebaaa627",
-      "en": "A 44-page United Nations budget became 53 pages when WordCraft’s Mac command-line tool made the PDF. Check references to page numbers."
+      "h": "e8f646412afb",
+      "en": "A 44-page United Nations budget **became 53 pages** when WordCraft’s Mac command-line tool made the PDF. Check references to page numbers."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",

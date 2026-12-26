@@ -142,8 +142,8 @@
       "en": "Listed, not tested"
     },
     "rev:mail:compat.table.row[0].c[1]": {
-      "h": "e24b46481189",
-      "en": "Our listing says you can use the Gmail account you already have. You can keep using Gmail beside it."
+      "h": "b48e6cc7cf40",
+      "en": "Our listing says you can use the Gmail account you already have. **You can keep using Gmail beside it**."
     },
     "rev:mail:compat.table.row[1].c[0]": {
       "h": "045a99a97d29",
@@ -158,8 +158,8 @@
       "en": "Not confirmed"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e7c56b317946",
-      "en": "We haven’t confirmed that it can show more than one account together."
+      "h": "0f52c647813f",
+      "en": "**We haven’t confirmed that it can show more than one account together**."
     },
     "rev:mail:story:less-noise.heading": {
       "h": "63aa672585a3",

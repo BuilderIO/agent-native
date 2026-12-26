@@ -206,16 +206,16 @@
       "en": "Can’t save MP3"
     },
     "rev:soundcraft:compat.table.row[2].c[1]": {
-      "h": "90cec8b7bf4e",
-      "en": "SoundCraft opens MP3 and saves WAV, AIFF or FLAC. Another app makes the final MP3."
+      "h": "2c087b4857d2",
+      "en": "SoundCraft opens MP3 and saves WAV, AIFF or FLAC. **Another app makes the final MP3.**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
       "h": "84f17e3f1886",
       "en": "Last ~22 min cut on the Mac"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "6b12f2645409",
-      "en": "The same 115-minute recording kept its full length in a 44.1 kHz session, so match the session to the recording."
+      "h": "7ec7953b080f",
+      "en": "The same 115-minute recording kept its full length in a 44.1 kHz session, so **match the session to the recording**."
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",

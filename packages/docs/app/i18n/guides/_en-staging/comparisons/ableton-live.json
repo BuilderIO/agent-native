@@ -58,12 +58,12 @@
       "en": "**Live latency can catch performers out.** One guitarist heard enough delay through Live to go back to pedals, so test your interface before a show."
     },
     "alt:ableton-live:orig.rev.q[0].text": {
-      "h": "251123312235",
-      "en": "I think what makes Ableton Live so valuable to me, is that there is no tinker."
+      "h": "45ab05e0eb0a",
+      "en": "I recently bought an Akai MPK Mini IV and that's how I got into Ableton, which I really enjoy for its simplicity."
     },
     "alt:ableton-live:orig.rev.q[0].source": {
-      "h": "174ccfbcf127",
-      "en": "Hacker News, 2024, after coming back from Bitwig"
+      "h": "6590e8673cb9",
+      "en": "HomeRecording, 2026"
     },
     "alt:ableton-live:orig.rev.q[1].text": {
       "h": "c58d6b0cebf7",
@@ -278,12 +278,12 @@
       "en": "GitHub, 2025"
     },
     "alt:ableton-live:app:helio.rev.q[1].text": {
-      "h": "c57903e2b69a",
-      "en": "Now Helio is my most booted up music software!"
+      "h": "40fb4d6ae3b2",
+      "en": "I really liked the UI of this app. It feels very smooth and looks amazing."
     },
     "alt:ableton-live:app:helio.rev.q[1].source": {
-      "h": "a6af08411007",
-      "en": "GitHub, 2023"
+      "h": "e8a31ec03d5c",
+      "en": "Hacker News, 2021"
     },
     "alt:ableton-live:app:helio.rev.q[2].text": {
       "h": "27bf4c094695",
@@ -378,8 +378,8 @@
       "en": "Audio clips go on its timeline"
     },
     "alt:ableton-live:compat.table.row[0].c[2]": {
-      "h": "dde66151b202",
-      "en": "Export each track you want to keep from Live as audio. You can trim and move it in openDAW, but not change its notes."
+      "h": "fd40a6b39c0a",
+      "en": "Export each track you want to keep from Live as audio. You can trim and move it in openDAW, but **not change its notes**."
     },
     "alt:ableton-live:compat.table.row[1].c[0]": {
       "h": "ac55aeba9dea",

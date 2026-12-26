@@ -146,8 +146,8 @@
       "en": "No .als loader in its code"
     },
     "rev:helio:compat.table.row[1].c[1]": {
-      "h": "1a40da5683ce",
-      "en": "Helio opens its own projects and MIDI files. Keep the Live Set for your recordings, instruments and effects."
+      "h": "6505143bbd14",
+      "en": "Helio opens its own projects and MIDI files. **Keep the Live Set** for your recordings, instruments and effects."
     },
     "rev:helio:compat.table.row[2].c[0]": {
       "h": "4351aedb968f",

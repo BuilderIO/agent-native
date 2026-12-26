@@ -130,8 +130,8 @@
       "en": "Cut at 250,000 characters"
     },
     "rev:stackedit:compat.table.row[1].c[1]": {
-      "h": "281ce843e3de",
-      "en": "Long files keep only the first 250,000 characters when signed out. Check the end before replacing the original."
+      "h": "617de684a99c",
+      "en": "Long files keep only the first 250,000 characters when signed out. **Check the end before replacing the original**."
     },
     "rev:stackedit:compat.table.row[2].c[0]": {
       "h": "3a574e3ebd11",
@@ -146,8 +146,8 @@
       "en": "Several faults in test files"
     },
     "rev:stackedit:compat.table.row[3].c[1]": {
-      "h": "39218e195288",
-      "en": "In one file, all four Mermaid diagrams appeared as code. One formula was replaced by an error message, and a GitHub note box showed its raw marker. (c) became © and two dots became three. Some HTML links looked like plain text, and one button example was missing."
+      "h": "d36065d21773",
+      "en": "In one file, **all four Mermaid diagrams appeared as code**. One formula was replaced by an error message, and a GitHub note box showed its raw marker. (c) became © and two dots became three. Some HTML links looked like plain text, and one button example was missing."
     },
     "rev:stackedit:compat.table.row[4].c[0]": {
       "h": "c72e877439d8",

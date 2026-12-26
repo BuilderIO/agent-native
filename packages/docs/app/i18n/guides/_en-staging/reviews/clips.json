@@ -158,8 +158,8 @@
       "en": "Embeds only (documented)"
     },
     "rev:clips:compat.table.row[1].c[1]": {
-      "h": "8f3b5195c1cb",
-      "en": "Plays the video from Loom instead of copying it, so you can’t edit it in Clips."
+      "h": "519b29a6dd48",
+      "en": "Plays the video from Loom instead of copying it, so **you can’t edit it in Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
       "h": "d168ccf21c47",

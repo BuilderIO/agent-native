@@ -322,8 +322,8 @@
       "en": "0 of 12 pages looked right"
     },
     "alt:notion:compat.table.row[0].c[2]": {
-      "h": "e50cc209e9d5",
-      "en": "Every date in our sample CSVs appeared a day early in AppFlowy (US Pacific). Pictures beside sample Markdown didn’t appear."
+      "h": "3126d579e82f",
+      "en": "Every date in our sample CSVs **appeared a day early in AppFlowy (US Pacific)**. Pictures beside sample Markdown didn’t appear."
     },
     "alt:notion:compat.table.row[1].c[0]": {
       "h": "90f3407d3f62",

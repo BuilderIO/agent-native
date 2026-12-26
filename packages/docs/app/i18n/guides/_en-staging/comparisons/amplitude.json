@@ -366,8 +366,8 @@
       "en": "Make them again"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "d11076a50ac9",
-      "en": "PostHog’s guide covers the event import. You need a paid PostHog plan to run it, though the import itself is free. Cohorts have to be made again too."
+      "h": "1631ceee8a5b",
+      "en": "PostHog’s guide covers the event import. You need a paid PostHog plan to run it, though the import itself is free. **Cohorts have to be made again too.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -378,8 +378,8 @@
       "en": "Make them again"
     },
     "alt:amplitude:compat.table.row[1].c[2]": {
-      "h": "459da7df2838",
-      "en": "Umami can’t import past Amplitude events. Set up tracking in Umami and rebuild your funnels there. Keep Amplitude for your earlier reports."
+      "h": "283a2053b7c3",
+      "en": "Umami **can’t import past Amplitude events**. Set up tracking in Umami and rebuild your funnels there. Keep Amplitude for your earlier reports."
     },
     "alt:amplitude:cred[0].text": {
       "h": "0d29ce9f9480",

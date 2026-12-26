@@ -362,8 +362,8 @@
       "en": "Fill-layer import untried"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[2]": {
-      "h": "57fbfb6e2c04",
-      "en": "Its makers say a folder of texture maps imports as one fill layer, leaving the original layers and masks behind. We haven’t tried this with a Painter export."
+      "h": "7c1d32e98486",
+      "en": "Its makers say a folder of texture maps imports as one fill layer, **leaving the original layers and masks behind**. We haven’t tried this with a Painter export."
     },
     "alt:substance-3d-painter:compat.table.row[2].c[0]": {
       "h": "4562eafefbaf",

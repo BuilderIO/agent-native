@@ -190,16 +190,16 @@
       "en": "0 of 2 in web edition"
     },
     "rev:cadcraft:compat.table.row[0].c[1]": {
-      "h": "c9a2905d61e3",
-      "en": "CADCraft refused DWGs and suggested DXF. CADCraft says its desktop app reads DWGs, though saving can drop objects."
+      "h": "95810682fa88",
+      "en": "**CADCraft refused DWGs** and suggested DXF. CADCraft says its desktop app reads DWGs, though saving can drop objects."
     },
     "rev:cadcraft:compat.table.row[1].c[0]": {
       "h": "a64bbacd8c75",
       "en": "0 of 20 passed"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "0e2fe64ecc7a",
-      "en": "CADCraft opened all 18 DXFs and neither DWG. Fourteen drawings looked right in both apps. Even so, 17 copies gained an empty layer. Two lines under the drill notes were cut short in one drawing. AutoCAD couldn’t open one saved copy."
+      "h": "dc400c074566",
+      "en": "CADCraft opened all 18 DXFs and neither DWG. Fourteen drawings looked right in both apps. Even so, 17 copies gained an empty layer. Two lines under the drill notes were cut short in one drawing. **AutoCAD couldn’t open one saved copy**."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",

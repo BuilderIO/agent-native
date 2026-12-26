@@ -150,8 +150,8 @@
       "en": "Markdown and attachments"
     },
     "rev:memos:compat.table.row[1].c[1]": {
-      "h": "086f3379b824",
-      "en": "The export format stores notes as Markdown files and attachments separately. It leaves out accounts and settings, so back up the database and attachments before each update."
+      "h": "ef9e29657aed",
+      "en": "The export format stores notes as Markdown files and attachments separately. It leaves out accounts and settings, so **back up the database and attachments** before each update."
     },
     "rev:memos:story:find-a-note.heading": {
       "h": "a85ed7dfc746",

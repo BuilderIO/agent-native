@@ -290,8 +290,8 @@
       "en": "Parts linked in tabs"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "156ffadce363",
-      "en": "Most scores exported from Sibelius kept their parts, notes and lyrics. One lost a few words, and three opened only when we ignored warnings, with some note lengths changed. Check the notes, words and page turns against a printout."
+      "h": "ca9a554536df",
+      "en": "Most scores exported from Sibelius kept their parts, notes and lyrics. One lost a few words, and **three opened only when we ignored warnings**, with some note lengths changed. Check the notes, words and page turns against a printout."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -302,8 +302,8 @@
       "en": "One file feeds all parts"
     },
     "alt:sibelius:compat.table.row[2].c[2]": {
-      "h": "05f31aa276b6",
-      "en": "Of 20 MusicXML scores, 1 came out right, 15 had mistakes and 4 gave no page."
+      "h": "39a31b1a0cc6",
+      "en": "Of 20 MusicXML scores, 1 came out right, **15 had mistakes and 4 gave no page**."
     },
     "alt:sibelius:cred[0].text": {
       "h": "a2cb0c4b69b5",

@@ -206,16 +206,16 @@
       "en": "19 of 21 imported"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "738ce3b1d095",
-      "en": "All six designs we could compare on opening looked different. We couldn’t judge the other 13 imports, and two more files crashed FigCraft on import."
+      "h": "174627493d7b",
+      "en": "All six designs we could compare on opening looked different. We couldn’t judge the other 13 imports, and **two more files crashed FigCraft on import**."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
       "h": "896d8da2bd0d",
       "en": "5 of 19 matched apart from our edit"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "afe4ccf8ddfb",
-      "en": "Our heading stayed editable and read exactly as we wrote it in all 19 copies. FigCraft says it leaves out comments, developer notes, measurements and pattern fills."
+      "h": "607f0783f5f9",
+      "en": "Our heading stayed editable and read exactly as we wrote it in all 19 copies. FigCraft says it **leaves out comments, developer notes, measurements and pattern fills**."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
       "h": "0dd41d0c03e7",

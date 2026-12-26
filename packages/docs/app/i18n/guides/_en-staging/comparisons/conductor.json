@@ -370,8 +370,8 @@
       "en": "Needs a remote machine"
     },
     "alt:conductor:compat.table.row[1].c[2]": {
-      "h": "2a27535ae084",
-      "en": "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and .env files are no longer copied into each task by itself, so list them there."
+      "h": "c1e17550698e",
+      "en": "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and **.env files are no longer copied into each task by itself**, so list them there."
     },
     "alt:conductor:cred[0].text": {
       "h": "23147733862c",

@@ -378,8 +378,8 @@
       "en": "IDML only. All nine layouts with linked pictures failed, though the pictures weren’t always the cause."
     },
     "alt:indesign:compat.table.row[0].c[3]": {
-      "h": "7a5603df82d9",
-      "en": "All four .indd files opened but lost text. Even with fonts installed, three frames cut off text in a 28-page booklet."
+      "h": "7aa6775aec1c",
+      "en": "All four .indd files opened but lost text. Even with fonts installed, **three frames cut off text** in a 28-page booklet."
     },
     "alt:indesign:compat.table.row[1].c[0]": {
       "h": "6f748bedd3b5",

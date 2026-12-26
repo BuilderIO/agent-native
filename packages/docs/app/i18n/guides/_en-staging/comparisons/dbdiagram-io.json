@@ -366,8 +366,8 @@
       "en": "3 of 6 exports reopened"
     },
     "alt:dbdiagram-io:compat.table.row[1].c[2]": {
-      "h": "e182b5bf327c",
-      "en": "In DBML from the 16 published designs dbdiagram.io could open, drawDB couldn’t open 10; of the 6 exported after a rename, 3 wouldn’t reopen in either editor and 1 lost named composite key definitions. Across 20 app designs in the edition Get installs, 5 didn’t open, 2 couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete."
+      "h": "98ff7806a99b",
+      "en": "In DBML from the 16 published designs dbdiagram.io could open, drawDB couldn’t open 10; of the 6 exported after a rename, **3 wouldn’t reopen in either editor** and 1 lost named composite key definitions. Across 20 app designs in the edition Get installs, 5 didn’t open, 2 couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete."
     },
     "alt:dbdiagram-io:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -378,8 +378,8 @@
       "en": "Links untested"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "a63607e283df",
-      "en": "Across 20 app designs, 7 didn’t open in ChartDB, and 12 of the 13 that opened lost a setting that starts some text fields empty. None of those 13 had links between tables, so links remain untested."
+      "h": "6ce3aa0111e5",
+      "en": "Across 20 app designs, 7 didn’t open in ChartDB, and 12 of the 13 that opened **lost a setting that starts some text fields empty**. None of those 13 had links between tables, so links remain untested."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

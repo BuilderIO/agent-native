@@ -402,8 +402,8 @@
       "en": "VS Code extensions don’t run"
     },
     "alt:cursor:compat.table.row[1].c[2]": {
-      "h": "361ae7465fb0",
-      "en": "Zed’s catalog is its own, and extensions can’t add custom panels, so some VS Code extensions can’t be rebuilt for it at all."
+      "h": "73285fd54fb9",
+      "en": "Zed’s catalog is its own, and extensions can’t add custom panels, so **some VS Code extensions can’t be rebuilt for it at all**."
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",

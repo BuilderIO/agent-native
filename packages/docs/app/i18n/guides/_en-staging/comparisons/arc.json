@@ -422,8 +422,8 @@
       "en": "In its import code, not tried"
     },
     "alt:arc:compat.table.row[0].c[2]": {
-      "h": "6aa11924c0fd",
-      "en": "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. Unpinned tabs are skipped, and Arc’s list of links covers them."
+      "h": "f7f7cf79cc65",
+      "en": "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. **Unpinned tabs are skipped**, and Arc’s list of links covers them."
     },
     "alt:arc:compat.table.row[1].c[0]": {
       "h": "a945af4a0097",

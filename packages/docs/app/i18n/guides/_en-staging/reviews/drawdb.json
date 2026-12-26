@@ -182,8 +182,8 @@
       "en": "2 of 16 complete"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "42d45a55c413",
-      "en": "Only two exports were complete. The problems below can overlap. 10 of the 16 didn’t open in drawDB. We renamed a column in the other 6. Three of those exports wouldn’t reopen in drawDB or dbdiagram.io, and one lost its named composite key definitions. In two exports, an index still used the old column name."
+      "h": "baafc0fbd3f5",
+      "en": "Only two exports were complete. The problems below can overlap. 10 of the 16 didn’t open in drawDB. We renamed a column in the other 6. **Three of those exports wouldn’t reopen** in drawDB or dbdiagram.io, and one lost its named composite key definitions. In two exports, an index still used the old column name."
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
       "h": "15781b751ca7",
@@ -206,8 +206,8 @@
       "en": "Export code keeps table and column notes"
     },
     "rev:drawdb:compat.table.row[3].c[1]": {
-      "h": "d2763f41f27f",
-      "en": "drawDB’s DBML export code includes notes attached to tables and columns, while leaving out areas and sticky notes. Save a drawDB project file to keep those too."
+      "h": "35113dfc492b",
+      "en": "drawDB’s DBML export code includes notes attached to tables and columns, while leaving out areas and sticky notes. **Save a drawDB project file** to keep those too."
     },
     "rev:drawdb:story:type-or-click.heading": {
       "h": "234429b09a68",

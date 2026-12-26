@@ -222,16 +222,16 @@
       "en": "None opened as an edit"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "f5106b84b9f2",
-      "en": "Shotcut didn’t open any of them as an edit when we tried one of each. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, plan on bringing only your footage and finished videos."
+      "h": "fe7af269e230",
+      "en": "Shotcut didn’t open any of them as an edit when we tried one of each. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, **plan on bringing only your footage and finished videos**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
       "en": "Limits reported by its makers"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
-      "h": "743746c0d4ab",
-      "en": "Shotcut’s makers say Premiere can read it, with limits. It covers one video track and usually leaves out titles, effects, color and speed changes. We haven’t tried one in Premiere, so check it against a reference movie."
+      "h": "19936cecf4c8",
+      "en": "Shotcut’s makers say Premiere can read it, with limits. It covers one video track and **usually leaves out titles, effects, color and speed changes**. We haven’t tried one in Premiere, so check it against a reference movie."
     },
     "rev:shotcut:story:sound.heading": {
       "h": "b1e3c282c9d2",

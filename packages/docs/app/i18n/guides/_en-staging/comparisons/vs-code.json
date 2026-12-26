@@ -522,8 +522,8 @@
       "en": "Do not come along"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "997bacfcba82",
-      "en": "Zed imports font, tab size and formatting choices at setup. Extensions and customized shortcuts do not come along."
+      "h": "9bef0fa1485d",
+      "en": "Zed imports font, tab size and formatting choices at setup. **Extensions and customized shortcuts do not come along**."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",

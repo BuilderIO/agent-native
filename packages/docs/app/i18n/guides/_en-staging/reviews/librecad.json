@@ -230,8 +230,8 @@
       "en": "0 of 5 opened"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "640361804af1",
-      "en": "Ask for DXF even for older drawings. We tried each of five DWGs at least twice. None opened, including the two R14 files."
+      "h": "db468e62b958",
+      "en": "Ask for DXF even for older drawings. We tried each of five DWGs at least twice. **None opened**, including the two R14 files."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
@@ -246,8 +246,8 @@
       "en": "Sheets can be lost"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "d9aeb1c42e03",
-      "en": "Save a PDF of each sheet. The house was still there when we reopened our drawing, but one empty layout replaced both named sheets."
+      "h": "df04de6d554e",
+      "en": "Save a PDF of each sheet. The house was still there when we reopened our drawing, but **one empty layout replaced both named sheets**."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",

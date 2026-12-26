@@ -422,8 +422,8 @@
       "en": "Albums live in its database"
     },
     "alt:google-photos:compat.table.row[0].c[2]": {
-      "h": "8e35fa871013",
-      "en": "immich-go is a separate community tool that reads the detail files beside your photos. Back up the database with the photos."
+      "h": "afa6fc8f0819",
+      "en": "immich-go is a separate community tool that reads the detail files beside your photos. **Back up the database with the photos**."
     },
     "alt:google-photos:compat.table.row[1].c[0]": {
       "h": "e73e62123f59",

@@ -166,16 +166,16 @@
       "en": "Transitions appear stuttery, laggy, and less fluid than expected."
     },
     "alt:powerpoint:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].text": {
       "h": "47824299be04",
       "en": "I wanted to display a presentation from my university lecturer but it does not display correctly in DeckCraft, whereas in MS Powerpoint it is perfect."
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
       "h": "18be10b366af",
@@ -290,16 +290,16 @@
       "en": "Current export is fine visually, it just makes tables hard to edit after .pptx generation…"
     },
     "alt:powerpoint:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:powerpoint:app:openslide.rev.q[1].text": {
       "h": "0a7b1ee5b419",
       "en": "When several people review a deck on the same self-hosted Open Slide instance, it’s hard to tell who left each comment."
     },
     "alt:powerpoint:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:powerpoint:app:openslide.rev.qa[0].q": {
       "h": "017394ee1fb4",
@@ -454,8 +454,8 @@
       "en": "Opens, with losses"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "c8e26b00adac",
-      "en": "In DeckCraft’s web edition 0.20.0, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files lose animations, sound and video in DeckCraft."
+      "h": "1599a3a40123",
+      "en": "In DeckCraft’s web edition 0.20.0, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -478,8 +478,8 @@
       "en": "Not tested"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
-      "h": "cc7304a774bb",
-      "en": "Google says edits save back to the original Office file, embedded charts and videos become pictures, SmartArt becomes a Drawing, and macros do not work."
+      "h": "77b48ddd3b4d",
+      "en": "Google says edits save back to the original Office file, **embedded charts and videos become pictures**, SmartArt becomes a Drawing, and macros do not work."
     },
     "alt:powerpoint:cred[0].text": {
       "h": "5d7631a1b57c",

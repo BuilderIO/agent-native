@@ -358,8 +358,8 @@
       "en": "Saved back as PNG"
     },
     "alt:tinypng:compat.table.row[0].c[2]": {
-      "h": "a3ff7f2e717c",
-      "en": "Saves JPG, PNG, WebP or ICO. An SVG comes out as a PNG picture, so it cannot be enlarged indefinitely."
+      "h": "159b3f482c64",
+      "en": "Saves JPG, PNG, WebP or ICO. **An SVG comes out as a PNG** picture, so it cannot be enlarged indefinitely."
     },
     "alt:tinypng:compat.table.row[1].c[0]": {
       "h": "9648b522dfb9",

@@ -162,16 +162,16 @@
       "en": "Layers/effects may change"
     },
     "rev:vectorcraft:compat.table.row[1].c[1]": {
-      "h": "d1d1ad133a1b",
-      "en": "VectorCraft’s makers warn that layers and live effects can change when you save as .ai."
+      "h": "c8ecbabbd259",
+      "en": "VectorCraft’s makers warn that **layers and live effects can change** when you save as .ai."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
       "h": "1a2ddaaf5ce7",
       "en": "11 of 20 passed in our test"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "5f8b0d8c03c8",
-      "en": "Check for pink boxes behind text and fine lines across solid areas on maps. Those were the most common problems in the eight drawings that failed. We couldn’t judge one of the 20."
+      "h": "8f6fb113e737",
+      "en": "Check for **pink boxes behind text** and fine lines across solid areas on maps. Those were the most common problems in the eight drawings that failed. We couldn’t judge one of the 20."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",

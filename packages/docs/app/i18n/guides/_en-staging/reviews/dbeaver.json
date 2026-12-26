@@ -154,8 +154,8 @@
       "en": "Listed in DBeaver’s import guide"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "6450af89c13c",
-      "en": "The guide covers connections. You’ll need to supply passwords and SSH keys separately. We haven’t tried the import."
+      "h": "f44c15460015",
+      "en": "The guide covers connections. You’ll need to **supply passwords and SSH keys separately**. We haven’t tried the import."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "7623b3d1fa6b",
@@ -170,8 +170,8 @@
       "en": "No affected-queries list found"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
-      "h": "1384bc6f2223",
-      "en": "Search your saved SQL for the old name yourself."
+      "h": "14ad532811cc",
+      "en": "**Search your saved SQL for the old name** yourself."
     },
     "rev:dbeaver:qa[0][0]": {
       "h": "554cbe80a9a0",
@@ -266,12 +266,12 @@
       "en": "**One user compares starting DataGrip to cranking an old car.**"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
-      "h": "737f51d6d168",
-      "en": "Switched from DBeaver to DataGrip and I couldn't be happier."
+      "h": "0040abf4995d",
+      "en": "Works well on Ubuntu and is a pleasure to use for my many SQL needs."
     },
     "rev:dbeaver:rep:fb[0].q[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "rev:dbeaver:rep:fb[0].q[1].text": {
       "h": "b7618a3cdc4e",

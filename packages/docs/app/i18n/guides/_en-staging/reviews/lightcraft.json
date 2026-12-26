@@ -186,16 +186,16 @@
       "en": "Full size up to 42 MP"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "f9dffab40b68",
-      "en": "In LightCraft’s web edition 0.23.0, all five photos up to 42 megapixels exported individually at full size. All four from 45 to 60 megapixels crashed the app without warning. They came from a Nikon D850, Canon EOS R5, Fujifilm GFX 50R and Sony a7R IV."
+      "h": "32d32a9ca07f",
+      "en": "In LightCraft’s web edition 0.23.0, all five photos up to 42 megapixels exported individually at full size. **All four from 45 to 60 megapixels crashed** the app without warning. They came from a Nikon D850, Canon EOS R5, Fujifilm GFX 50R and Sony a7R IV."
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "ee28f82fe6a1",
       "en": "6 of 8 batches with a 42 MP photo crashed"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "7a019d6c25a4",
-      "en": "Batches of 12 and 20 worked when no photo exceeded 30 megapixels. A batch of 14 smaller photos worked twice, but a separate batch of 20 large RAW photos produced no files in five attempts."
+      "h": "68d5b80aa111",
+      "en": "Batches of 12 and 20 worked when no photo exceeded 30 megapixels. A batch of 14 smaller photos worked twice, but a separate batch of 20 large RAW photos **produced no files in five attempts**."
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "60288ffb87d5",

@@ -186,16 +186,16 @@
       "en": "Depends on the file format"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "7ad4d1dcff91",
-      "en": "Keep Excel for running macros. The web edition’s .xlsx copy of one calculator lost its macros. The command-line tool kept them in all six .xlsm files we could edit."
+      "h": "61c8d3df13fd",
+      "en": "Keep Excel for running macros. The web edition’s .xlsx copy of one calculator **lost its macros**. The command-line tool kept them in all six .xlsm files we could edit."
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
       "en": "Opens; protection lost on save"
     },
     "rev:gridcraft:compat.table.row[2].c[1]": {
-      "h": "a888061a0258",
-      "en": "GridCraft’s documentation says a workbook opens with its password, but the saved copy loses that protection. Add the password again in Excel before sharing anything private."
+      "h": "08249f980c77",
+      "en": "GridCraft’s documentation says a workbook opens with its password, but **the saved copy loses that protection**. Add the password again in Excel before sharing anything private."
     },
     "rev:gridcraft:compat.table.row[3].c[0]": {
       "h": "e51bc6bfa42d",

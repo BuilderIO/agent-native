@@ -314,8 +314,8 @@
       "en": "Can Syncthing replace your backup?"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "cc35157bff3a",
-      "en": "**No, and a mistake can travel.** A deletion can spread to your other devices, and nothing like Dropbox’s 30-day restore exists until you turn on file versioning for each folder. Keep a separate backup as well."
+      "h": "c993cbbbb8d8",
+      "en": "**No, and a mistake can travel.** **A deletion can spread to your other devices**, and nothing like Dropbox’s 30-day restore exists until you turn on file versioning for each folder. Keep a separate backup as well."
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",

@@ -186,8 +186,8 @@
       "en": "Opens in 4 (one-way)"
     },
     "rev:audacity:compat.table.row[2].c[1]": {
-      "h": "08ba3f5fb75b",
-      "en": "Version 4 makes a copy that version 3 can’t open, and doesn’t have time tracks or MIDI tracks yet."
+      "h": "b0dc74202022",
+      "en": "Version 4 makes **a copy that version 3 can’t open**, and doesn’t have time tracks or MIDI tracks yet."
     },
     "rev:audacity:story:steady-noise.heading": {
       "h": "2b7a91685078",

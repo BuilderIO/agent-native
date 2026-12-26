@@ -150,8 +150,8 @@
       "en": "Not tested"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "bc0f6b1f0f80",
-      "en": "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so back that up along with the photos."
+      "h": "6df1d6c43449",
+      "en": "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so **back that up along with the photos**."
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",

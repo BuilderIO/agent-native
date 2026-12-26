@@ -278,16 +278,16 @@
       "en": "0 of 12 intact"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "2ad0fe9d1d20",
-      "en": "Nine opened with a missing title, a missing fade or a picture at the wrong size or place. The other three came back to Premiere with smaller shots after a small edit in Kdenlive."
+      "h": "f555e27b5510",
+      "en": "Nine opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller shots after a small edit in Kdenlive."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
       "en": "Titles and color lost"
     },
     "rev:kdenlive:compat.table.row[4].c[1]": {
-      "h": "483d5405610b",
-      "en": "In the one short film we tried, the clips and music were in place and three transitions became crossfades. The titles were empty, and Kdenlive had left out the color adjustments."
+      "h": "d44f23c0693b",
+      "en": "In the one short film we tried, the clips and music were in place and three transitions became crossfades. **The titles were empty**, and Kdenlive had left out the color adjustments."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",

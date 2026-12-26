@@ -146,8 +146,8 @@
       "en": "Local files only"
     },
     "rev:mailcraft:compat.table.row[0].c[1]": {
-      "h": "134ded472d03",
-      "en": "The Agent-Native version can open .eml and .mbox mail files saved on this computer. It can’t connect to a live inbox, send or receive mail, or open .pst files; those need the desktop app."
+      "h": "bfb84d73dc97",
+      "en": "The Agent-Native version can open .eml and .mbox mail files saved on this computer. It **can’t connect to a live inbox, send or receive mail**, or open .pst files; those need the desktop app."
     },
     "rev:mailcraft:compat.table.row[1].c[0]": {
       "h": "050c33dcf070",

@@ -170,8 +170,8 @@
       "en": "10 of 19 passed"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "041b72942535",
-      "en": "Ten of 19 templates looked right in Compositor 1.9.5 and back in Photoshop with our edit intact. Seven lost texture or shading and two changed color."
+      "h": "c39c9b59f32e",
+      "en": "Ten of 19 templates looked right in Compositor 1.9.5 and back in Photoshop with our edit intact. **Seven lost texture or shading** and two changed color."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
@@ -186,8 +186,8 @@
       "en": "9 of 10 looked right"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "f7b45dae8268",
-      "en": "After we added an empty layer in 2.1.1, nine of ten copies still looked right in Photoshop. Five of those nine were harder to edit. In a separate poster, version 1.9.5 turned type into pixels."
+      "h": "cf83db56caa8",
+      "en": "After we added an empty layer in 2.1.1, nine of ten copies still looked right in Photoshop. Five of those nine were harder to edit. In a separate poster, version 1.9.5 **turned type into pixels**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -390,8 +390,8 @@
       "en": "Compare the type layers and exports"
     },
     "orig:photoshop:plans": {
-      "h": "873860921376",
-      "en": "Switching editors **saves you nothing** if you keep Adobe’s Photography plan for Lightroom. The US plan includes Photoshop and Lightroom for $19.99 a month, billed monthly with an annual commitment.\n\nPrices checked in December 2026."
+      "h": "203c94b75c74",
+      "en": "Adobe’s Photography plan includes Photoshop and Lightroom for **$19.99 a month** in the US, billed monthly with an annual commitment.\n\nIf you keep that plan for Lightroom, switching photo editors saves you nothing. Prices checked in December 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

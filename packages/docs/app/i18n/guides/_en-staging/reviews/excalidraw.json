@@ -166,8 +166,8 @@
       "en": "Source didn’t update"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "864bd7df0ba8",
-      "en": "Keep the Mermaid text up to date separately. When we edited a label after converting a diagram with Excalidraw’s library, the source text stayed the same."
+      "h": "72623eb4290e",
+      "en": "**Keep the Mermaid text up to date separately**. When we edited a label after converting a diagram with Excalidraw’s library, the source text stayed the same."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -406,12 +406,12 @@
       "en": "Hacker News, 2023"
     },
     "rev:excalidraw:rep:fb[1].q[1].text": {
-      "h": "bca7e4bb8847",
-      "en": "In excalidraw I can be satisfied with good-enough design."
+      "h": "17507e468d6e",
+      "en": "I tend to switch between different digital boards, and I often find that Excalidraw is my quick go-to option."
     },
     "rev:excalidraw:rep:fb[1].q[1].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
+      "h": "cd83a769da65",
+      "en": "TidBITS Talk, 2025"
     },
     "rev:excalidraw:rep:fb[1].q[2].text": {
       "h": "0cf117bb5964",

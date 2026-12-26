@@ -478,8 +478,8 @@
       "en": "With Brave’s own sync"
     },
     "alt:google-chrome:compat.table.row[0].c[2]": {
-      "h": "0a3ac300260b",
-      "en": "Extensions come from the same Chrome Web Store. To see your tabs on your phone, you need Brave there too."
+      "h": "cb65ec869c5b",
+      "en": "Extensions come from the same Chrome Web Store. To see your tabs on your phone, **you need Brave there too**."
     },
     "alt:google-chrome:compat.table.row[1].c[0]": {
       "h": "f4c748768db1",

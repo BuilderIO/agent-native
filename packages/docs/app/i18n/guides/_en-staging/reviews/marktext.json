@@ -166,8 +166,8 @@
       "en": "Extra cells lost on save"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "221858d7d932",
-      "en": "Saving after a title change erased the extra cells in rows wider than their headings for good; Undo didn’t bring them back."
+      "h": "0d3d5b505b5c",
+      "en": "Saving after a title change **erased the extra cells in rows wider than their headings for good**; Undo didn’t bring them back."
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",

@@ -250,12 +250,12 @@
       "en": "**There are no Excel macros, Power Query or live co-editing.** If your team works in one file together, this isn’t the app for it."
     },
     "alt:excel:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "en": "I used gridcraft and it worked incredibly well for my needs."
+      "h": "783e323325be",
+      "en": "Very fast app, much better than LibreOffice"
     },
     "alt:excel:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "alt:excel:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -266,12 +266,12 @@
       "en": "GitHub, 2026, about a CSV file"
     },
     "alt:excel:app:gridcraft.rev.q[2].text": {
-      "h": "c42d0fcd565b",
-      "en": "… I have almost 2000 fonts on my system but GridCraft can't list them. I see only a few default fonts in font picker."
+      "h": "c603babde309",
+      "en": "Ubuntu 26.04. App opens to a black screen then ... nothing."
     },
     "alt:excel:app:gridcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "en": "GitHub, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "alt:excel:app:gridcraft.rev.q[3].text": {
       "h": "c33d8bf821f3",
@@ -802,12 +802,12 @@
       "en": "**Excel features that aren’t there yet** and fonts that don’t show up in the list. A few people lost work, or found cells turned black when the file went back to Excel."
     },
     "cmp:excel:fb[2].q[0].text": {
-      "h": "9b484f1bab27",
-      "en": "I used gridcraft and it worked incredibly well for my needs."
+      "h": "783e323325be",
+      "en": "Very fast app, much better than LibreOffice"
     },
     "cmp:excel:fb[2].q[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "cmp:excel:fb[3].love": {
       "h": "1df9afb86861",

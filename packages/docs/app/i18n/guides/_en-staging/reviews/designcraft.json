@@ -142,8 +142,8 @@
       "en": "5 of 16 passed"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "7381954a9c14",
-      "en": "Colors shifted, text broke across different lines and two layouts lost their first page. One file crashed InDesign each time we opened it."
+      "h": "676290aa33c1",
+      "en": "Colors shifted, text broke across different lines and **two layouts lost their first page**. One file crashed InDesign each time we opened it."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",

@@ -166,8 +166,8 @@
       "en": "Finished picture only"
     },
     "rev:comfyui:compat.table.row[0].c[1]": {
-      "h": "f8910fc6d5de",
-      "en": "You can start a new edit from a Midjourney download, but it carries no ComfyUI workflow to reopen."
+      "h": "b1f76a2dfc20",
+      "en": "You can start a new edit from a Midjourney download, but it carries **no ComfyUI workflow to reopen**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",

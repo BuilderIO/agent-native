@@ -194,16 +194,16 @@
       "en": "0 of 20 intact"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "7a8c413bb470",
-      "en": "Videos stay missing until you choose each clip again. After we did that and saved, 8 of the 20 projects had lost video layers."
+      "h": "5a9a8f499c03",
+      "en": "Videos stay missing until you choose each clip again. After we did that and saved, **8 of the 20 projects had lost video layers**."
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
       "en": "None of 12 showed its video"
     },
     "rev:effectcraft:compat.table.row[2].c[1]": {
-      "h": "69ed72561b00",
-      "en": "In the 12 projects that kept their video layers, After Effects showed color bars in place of the video."
+      "h": "aeff5fdca0ec",
+      "en": "In the 12 projects that kept their video layers, After Effects showed **color bars in place of the video**."
     },
     "rev:effectcraft:compat.table.row[3].c[0]": {
       "h": "75ec63744b00",

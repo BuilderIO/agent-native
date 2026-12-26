@@ -410,8 +410,8 @@
       "en": "Import conversations.json"
     },
     "alt:chatgpt:compat.table.row[0].c[2]": {
-      "h": "972639a28fa6",
-      "en": "Unzip your ChatGPT export and import conversations.json from it. Save pictures and attachments separately. The Agent-Native version leaves document search out."
+      "h": "13621b6514bd",
+      "en": "Unzip your ChatGPT export and import conversations.json from it. **Save pictures and attachments separately**. The Agent-Native version leaves document search out."
     },
     "alt:chatgpt:compat.table.row[1].c[0]": {
       "h": "a8a50594e06f",
@@ -434,8 +434,8 @@
       "en": "Import chats from other platforms"
     },
     "alt:chatgpt:compat.table.row[2].c[2]": {
-      "h": "19f4d6143381",
-      "en": "To import ChatGPT conversations into Gemini, you need a personal Google Account and must be at least 18. Import is currently not available in the EEA, Switzerland or the United Kingdom. Attach files separately for new chats."
+      "h": "8b380b37b255",
+      "en": "To import ChatGPT conversations into Gemini, you need a personal Google Account and must be at least 18. **Import is currently not available in the EEA, Switzerland or the United Kingdom**. Attach files separately for new chats."
     },
     "alt:chatgpt:cred[0].text": {
       "h": "0efdc7dfa3d5",

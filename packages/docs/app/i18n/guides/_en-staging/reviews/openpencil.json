@@ -202,16 +202,16 @@
       "en": "Styles stay, libraries don’t connect"
     },
     "rev:openpencil:compat.table.row[1].c[1]": {
-      "h": "cdfa16814d73",
-      "en": "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. For updates across a team, stay with Figma because OpenPencil can’t connect to Figma’s shared libraries."
+      "h": "855051e2baf1",
+      "en": "OpenPencil’s guide says existing styles still work, but you can’t create new text or color styles. For updates across a team, stay with Figma because OpenPencil **can’t connect to Figma’s shared libraries**."
     },
     "rev:openpencil:compat.table.row[2].c[0]": {
       "h": "74e8477e28e0",
       "en": "Not supported"
     },
     "rev:openpencil:compat.table.row[2].c[1]": {
-      "h": "01cc560fc55a",
-      "en": "You can’t install Figma’s plugins; someone who codes can run small Figma scripts instead."
+      "h": "d2189e03d7f0",
+      "en": "**You can’t install Figma’s plugins**; someone who codes can run small Figma scripts instead."
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
       "h": "e4ba303ef0d7",

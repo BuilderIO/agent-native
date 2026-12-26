@@ -194,16 +194,16 @@
       "en": "Via Lucid MCP, not tested"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "1bc77f36e275",
-      "en": "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export an existing diagram as Mermaid code to save as .mmd, but we didn’t use that route, so we haven’t verified what survives. The opening step itself works: all 10 published .mmd flowcharts we opened with Open MMD file rendered in this editor."
+      "h": "90aee3934345",
+      "en": "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export an existing diagram as Mermaid code to save as .mmd, but we didn’t use that route, so **we haven’t verified what survives**. The opening step itself works: all 10 published .mmd flowcharts we opened with Open MMD file rendered in this editor."
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
       "h": "c72ec2682ba5",
       "en": "Snapshot at share time"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "fcdf012a4d2f",
-      "en": "The editor’s sharing notes say a link holds the diagram as it was when you shared it."
+      "h": "d68512ff1642",
+      "en": "The editor’s sharing notes say **a link holds the diagram as it was when you shared it**."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",

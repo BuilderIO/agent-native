@@ -174,12 +174,12 @@
       "en": "**There’s no version history to fall back on.** Save a copy before making big changes so you have a way back."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "en": "I used gridcraft and it worked incredibly well for my needs."
+      "h": "783e323325be",
+      "en": "Very fast app, much better than LibreOffice"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -462,8 +462,8 @@
       "en": "No live editing"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "en": "Rewrite formulas that must update. QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed. FILTER with two conditions gave a wrong total without warning. SORT returned an error when sorting from high to low."
+      "h": "f6b2ad3fe9ac",
+      "en": "Rewrite formulas that must update. QUERY, ARRAYFORMULA and SPLIT kept old results after a value changed. FILTER with two conditions **gave a wrong total without warning**. SORT returned an error when sorting from high to low."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -486,8 +486,8 @@
       "en": "Shared file, saved changes"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "en": "In Google Sheets, download your spreadsheet as a Microsoft Excel file, then open the .xlsx file in Calc. Sharing, version history and Apps Script stay with the Google original, so check the totals and a saved copy."
+      "h": "843c443beda2",
+      "en": "In Google Sheets, download your spreadsheet as a Microsoft Excel file, then open the .xlsx file in Calc. **Sharing, version history and Apps Script stay with the Google original**, so check the totals and a saved copy."
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -634,12 +634,12 @@
       "en": "**Excel features that aren’t there yet** and fonts that don’t show up in the list. Some say large files lag or freeze the window. One person lost work."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "en": "I used gridcraft and it worked incredibly well for my needs."
+      "h": "783e323325be",
+      "en": "Very fast app, much better than LibreOffice"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "en": "Linux app store reviews, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

@@ -158,8 +158,8 @@
       "en": "8 of 12 scores matched"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "82741943c6a0",
-      "en": "One lost a few words, and three opened only when we ignored warnings, with some note lengths changed. Compare the notes and lyrics with the original before rehearsal."
+      "h": "6b54b925368a",
+      "en": "One lost a few words, and **three opened only when we ignored warnings**, with some note lengths changed. Compare the notes and lyrics with the original before rehearsal."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",

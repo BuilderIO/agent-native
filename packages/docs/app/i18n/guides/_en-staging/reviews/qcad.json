@@ -238,16 +238,16 @@
       "en": "Some open"
     },
     "rev:qcad:compat.table.row[1].c[1]": {
-      "h": "56c6712d782e",
-      "en": "Our free build opened some drawings saved as DXF 2018. Save As offered only DXF 2000 (R15), so check the recipient can accept that version back."
+      "h": "ecd9c70599dc",
+      "en": "Our free build opened some drawings saved as DXF 2018. **Save As offered only DXF 2000 (R15)**, so check the recipient can accept that version back."
     },
     "rev:qcad:compat.table.row[2].c[0]": {
       "h": "734233f14d7d",
       "en": "0 of 20 exact copies"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "4ba1664461ca",
-      "en": "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. AutoCAD couldn’t open one copy QCAD saved. QCAD added an empty page tab to 14 copies and unused line types to 17."
+      "h": "7b899d057431",
+      "en": "QCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing itself looked right in both apps. **AutoCAD couldn’t open one copy QCAD saved**. QCAD added an empty page tab to 14 copies and unused line types to 17."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",

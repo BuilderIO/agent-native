@@ -222,8 +222,8 @@
       "en": "0 of 12 intact"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "fba833d7a5bc",
-      "en": "All 12 timelines opened, but FilmCraft couldn’t link the footage. The timelines are our own, so they don’t count toward the grade."
+      "h": "af936c8f22f1",
+      "en": "All 12 timelines opened, but FilmCraft **couldn’t link the footage**. The timelines are our own, so they don’t count toward the grade."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",

@@ -170,12 +170,12 @@
       "en": "Hacker News, 2026"
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].text": {
-      "h": "bca7e4bb8847",
-      "en": "In excalidraw I can be satisfied with good-enough design."
+      "h": "17507e468d6e",
+      "en": "I tend to switch between different digital boards, and I often find that Excalidraw is my quick go-to option."
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
+      "h": "cd83a769da65",
+      "en": "TidBITS Talk, 2025"
     },
     "alt:lucidchart:app:excalidraw.rev.q[2].text": {
       "h": "8e545af6db08",
@@ -598,8 +598,8 @@
       "en": "Reads SQL files"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "a2b2b2887828",
-      "en": "Lucidchart's SQL export omits relationships, so keep the diagram to reconnect tables. We opened 5 of 10 published sample-database SQL files here, choosing each file's matching database type (opening only). The other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested. Check for missing views too. A PostgreSQL file's view was left out after import."
+      "h": "478385f6bc91",
+      "en": "Lucidchart's **SQL export omits relationships**, so keep the diagram to reconnect tables. We opened 5 of 10 published sample-database SQL files here, choosing each file's matching database type (opening only). The other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested. Check for missing views too. A PostgreSQL file's view was left out after import."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -610,8 +610,8 @@
       "en": "Not checked"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "84f2c1cc5113",
-      "en": "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. In a separate test, 0 of 10 older VDX files opened. We didn’t test copying and pasting or JSON."
+      "h": "b07513f8abfc",
+      "en": "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. In a separate test, **0 of 10 older VDX files opened**. We didn’t test copying and pasting or JSON."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",

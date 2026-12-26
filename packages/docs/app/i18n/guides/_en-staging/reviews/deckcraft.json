@@ -162,16 +162,16 @@
       "en": "DeckCraft’s own tests: data can be lost"
     },
     "rev:deckcraft:compat.table.row[1].c[1]": {
-      "h": "08ce51fb919c",
-      "en": "Editing the chart can remove the Excel workbook behind it, so the data stops being editable."
+      "h": "92b2ec67fec7",
+      "en": "Editing the chart can **remove the Excel workbook behind it**, so the data stops being editable."
     },
     "rev:deckcraft:compat.table.row[2].c[0]": {
       "h": "9c6a87fea701",
       "en": "Opens with losses"
     },
     "rev:deckcraft:compat.table.row[2].c[1]": {
-      "h": "e5980c581da7",
-      "en": "Animations and links can be lost. Convert important ones in PowerPoint first."
+      "h": "307af0b1dd60",
+      "en": "**Animations and links can be lost**. Convert important ones in PowerPoint first."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.heading": {
       "h": "6f8886d84190",

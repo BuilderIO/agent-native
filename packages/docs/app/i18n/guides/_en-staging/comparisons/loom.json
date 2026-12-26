@@ -46,12 +46,12 @@
       "en": "Hacker News, 2023"
     },
     "alt:loom:orig.rev.q[1].text": {
-      "h": "f373aeed4e26",
-      "en": "With Loom it’s all one click and it’s ready to share the instant you hit the Stop button."
+      "h": "e2cacca9a439",
+      "en": "The beauty of Loom is that once you have it installed, either Desktop or Chrome, its one button - record a video, auto-generates the link, and you can immediately send off."
     },
     "alt:loom:orig.rev.q[1].source": {
-      "h": "6c28bd25fb65",
-      "en": "Hacker News, 2023"
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
     },
     "alt:loom:orig.rev.qa[0].q": {
       "h": "d1e914e536c8",
@@ -278,8 +278,8 @@
       "en": "Storage you connect"
     },
     "alt:loom:compat.table.row[1].c[2]": {
-      "h": "9c34a9d4a7d5",
-      "en": "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and can’t be edited in Clips. Loom’s free Starter plan includes no downloads."
+      "h": "7ca3ef3538d1",
+      "en": "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and **can’t be edited in Clips**. Loom’s free Starter plan includes no downloads."
     },
     "orig:loom:plans": {
       "h": "4b93d7ac02b7",

@@ -214,32 +214,32 @@
       "en": "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues."
     },
     "alt:outlook:app:mailcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[1].text": {
       "h": "89e4395288e0",
       "en": "My organisation’s Microsoft 365 tenant does not allow custom (third-party) applications, so I cannot sign in to MailCraft with my work account."
     },
     "alt:outlook:app:mailcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[2].text": {
       "h": "240a868c25a5",
       "en": "Been using it for some time as an user on several different email accounts and I’m genuinely impressed by performance, clean UI and overall approach."
     },
     "alt:outlook:app:mailcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[3].text": {
       "h": "5664ff7ef715",
       "en": "I wanted to configure all my pop3 accounts ( I only have pop3 ) in mailcraft, but it seems to be impossible."
     },
     "alt:outlook:app:mailcraft.rev.q[3].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].q": {
       "h": "cc6fd15eb4b5",
@@ -314,8 +314,8 @@
       "en": "Several accounts in one list"
     },
     "alt:outlook:compat.table.row[0].c[2]": {
-      "h": "82c10e9aef56",
-      "en": "Your employer may still need to allow another mail app, and a work account must be able to send, not just receive."
+      "h": "3f3cfca446d9",
+      "en": "Your employer may still need to allow another mail app, and **a work account must be able to send, not just receive**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
       "h": "2a97b62fa263",
@@ -326,8 +326,8 @@
       "en": "Desktop app can show the same server mail (documentation)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "216ec6e05ae4",
-      "en": "An imported .pst is a separate copy, so later changes won’t carry over. Quick Steps have no equivalent."
+      "h": "5b14ef28e912",
+      "en": "An imported .pst is a separate copy, so **later changes won’t carry over**. Quick Steps have no equivalent."
     },
     "alt:outlook:cred[0].text": {
       "h": "4b34b9f76eec",
@@ -490,16 +490,16 @@
       "en": "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues. One feature preventing us from switching is the lack of support for the KnowBe4 Phish Alert Button (PAB)."
     },
     "cmp:outlook:fb[1].q[0].source": {
-      "h": "bac57ac38f0c",
-      "en": "GitHub, December 2026 (not included in the count)"
+      "h": "ffeace8ab3c9",
+      "en": "GitHub, December 2026"
     },
     "cmp:outlook:fb[1].q[1].text": {
       "h": "89e4395288e0",
       "en": "My organisation’s Microsoft 365 tenant does not allow custom (third-party) applications, so I cannot sign in to MailCraft with my work account."
     },
     "cmp:outlook:fb[1].q[1].source": {
-      "h": "bac57ac38f0c",
-      "en": "GitHub, December 2026 (not included in the count)"
+      "h": "ffeace8ab3c9",
+      "en": "GitHub, December 2026"
     },
     "cmp:outlook:trial.scope": {
       "h": "6c442352092a",

@@ -218,16 +218,16 @@
       "en": "No SPP reader"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "b0f3d6c0c681",
-      "en": "TextureCraft’s command-line tool rejected all 12 Painter projects. Its roadmap says there’s no SPP reader."
+      "h": "db9215a095dd",
+      "en": "TextureCraft’s command-line tool **rejected all 12 Painter projects**. Its roadmap says there’s no SPP reader."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
       "en": "One fill layer, per its makers"
     },
     "rev:texturecraft:compat.table.row[1].c[1]": {
-      "h": "ccba5f67cbfa",
-      "en": "TextureCraft says a folder of maps becomes one fill layer without the individual masks or layers. We haven’t tried this with a Painter export."
+      "h": "6b41d2e04749",
+      "en": "TextureCraft says a folder of maps becomes one fill layer **without the individual masks or layers**. We haven’t tried this with a Painter export."
     },
     "rev:texturecraft:compat.table.row[2].c[0]": {
       "h": "a8d1bd49f3ba",

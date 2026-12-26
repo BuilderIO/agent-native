@@ -518,8 +518,8 @@
       "en": "Opened 18 of 20 drawings"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "98343d4cad27",
-      "en": "Fourteen drawings looked right in both apps, but none came back with only our edit. CADCraft added an empty layer to 17 copies. Two lines under the drill notes were cut short in one drawing. AutoCAD couldn’t open one saved copy."
+      "h": "a28d1fd14311",
+      "en": "Fourteen drawings looked right in both apps, but none came back with only our edit. CADCraft added an empty layer to 17 copies. **Two lines under the drill notes were cut short** in one drawing. AutoCAD couldn’t open one saved copy."
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
@@ -530,8 +530,8 @@
       "en": "Opened 18 of 20 drawings"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "231980470abe",
-      "en": "None came back with only our edit. Of the 12 drawings that looked right in both apps, three changed units. Every saved copy gained unused line types, four lost page tabs and AutoCAD couldn’t open one."
+      "h": "3629a7adcd60",
+      "en": "None came back with only our edit. Of the 12 drawings that looked right in both apps, **three changed units**. Every saved copy gained unused line types, four lost page tabs and AutoCAD couldn’t open one."
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",

@@ -82,12 +82,12 @@
       "en": "Hacker News, 2023"
     },
     "alt:premiere-pro:orig.rev.q[1].text": {
-      "h": "2cf0246ffe8e",
-      "en": "I've had significantly fewer lost-work incidents with kdenlive than I did with Premiere Pro"
+      "h": "b3f346e96c82",
+      "en": "Only reason to use Premiere is if you collaborate with others who use it."
     },
     "alt:premiere-pro:orig.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "en": "Hacker News, 2026"
+      "h": "f1b9c95dd8d8",
+      "en": "DVXuser, 2025"
     },
     "alt:premiere-pro:orig.rev.q[2].text": {
       "h": "4b1be11a0c64",
@@ -198,8 +198,8 @@
       "en": "**Speech-to-text takes setup, especially on a Mac.** Kdenlive’s manual calls for Python and a speech model. It gives Python instructions for Windows and Linux, with none for Mac."
     },
     "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
-      "h": "6eca5aee47c4",
-      "en": "I do want to use Kdenlive but coming from Shotcut I didn't find the UI as easy to use, especially when it comes to handling the timeline..."
+      "h": "c94c2a300795",
+      "en": "Kdenlive on Linux is mostly ok but even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window."
     },
     "alt:premiere-pro:app:kdenlive.rev.q[0].source": {
       "h": "dd17cd69c905",
@@ -538,8 +538,8 @@
       "en": "0 of 12 intact"
     },
     "alt:premiere-pro:compat.table.row[0].c[2]": {
-      "h": "e3993d57dd8b",
-      "en": "Nine sequences opened with a missing title, a missing fade or a picture at the wrong size or place. The other three came back to Premiere with smaller pictures."
+      "h": "46924ac6c67c",
+      "en": "Nine sequences opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller pictures."
     },
     "alt:premiere-pro:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -550,8 +550,8 @@
       "en": "0 of 12 intact"
     },
     "alt:premiere-pro:compat.table.row[1].c[2]": {
-      "h": "4c127e06c3fb",
-      "en": "FilmCraft opened the exported timelines but couldn’t link the footage."
+      "h": "a6715a8691a7",
+      "en": "FilmCraft opened the exported timelines but **couldn’t link the footage**."
     },
     "alt:premiere-pro:compat.table.row[2].c[0]": {
       "h": "4beec00edd4a",
