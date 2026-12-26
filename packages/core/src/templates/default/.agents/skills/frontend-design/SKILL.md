@@ -25,6 +25,14 @@ they came to do, and what they should see or do next. Pick a visual direction
 that fits the product's brand and domain. For routine changes, inspect and
 follow the existing components, type, color tokens, and spacing.
 
+Settle who decides the look before choosing anything. The user's explicit
+constraints come first. Next come the app's existing brand, design system and
+tokens, or a supplied brand guide, Figma file or screenshot. Read a screenshot
+as a layout spec, not a mood board. When a design-style tool is offered, its
+preset comes next, in place of a palette you invent. Only with none of these do
+you choose the direction yourself, using `references/visual-direction.md`. A
+supplied value wins even when a fallback rule there would ban it.
+
 If a screen has two unrelated primary jobs, split the workflows or states.
 Do not solve an unclear structure by adding more cards, tabs, controls, or
 explanatory copy.
@@ -55,6 +63,9 @@ Preserve the existing brand and theme. Prefer semantic color tokens and the
 app's type system over raw palette colors or a newly invented visual system.
 Choose an accent and type treatment for a reason; avoid generic gradients,
 glass effects, decorative blobs, and hero sections without a product purpose.
+When you choose the direction yourself, replace the generated-UI defaults
+(Inter or system fonts, stock indigo or violet, all-gray surfaces) and check the
+type scale and contrast pairs in `references/visual-direction.md`.
 
 Use the app's local UI adapter for standard controls. In an Agent-Native app,
 check the configured design system and toolkit provider before changing how
