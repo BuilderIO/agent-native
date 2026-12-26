@@ -285,6 +285,15 @@ export const superProductivityPriority: StudyClip = {
   alt: "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel.",
 };
 
+export const superProductivityPlanDay: StudyClip = {
+  src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.mp4?v=c2eb96ee3e",
+  poster:
+    "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.webp?v=400b87787d",
+  width: 1280,
+  height: 800,
+  alt: "Three made-up tasks in Super Productivity’s Today view with about nine hours of estimated work. Opening Order supplies and planning it for tomorrow takes it off the list, leaving two tasks and about seven hours.",
+};
+
 export const syncthingFolder: StudyClip = {
   src: "/store-preview/apps/syncthing-clip.mp4?v=407a52c8ca",
   poster: "/store-preview/apps/syncthing-clip.webp?v=dd578f4b04",
