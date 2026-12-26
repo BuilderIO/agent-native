@@ -411,6 +411,13 @@ credit(
   "/store-preview/guides/cursor/c-zed-agent.webp",
   "/store-preview/guides/zed-review/zed-agents.webp",
 );
+credit(
+  "Zed Industries",
+  "https://zed.dev/",
+  "/store-preview/guides/cursor/d-zed-main.webp",
+  "/store-preview/guides/cursor/d-zed-git.webp",
+  "/store-preview/guides/cursor/d-zed-conflict.webp",
+);
 
 credit(
   "CapCut",
