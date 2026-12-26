@@ -4472,10 +4472,6 @@ const deDE = {
       "Wir haben die Geschwindigkeit von {{app}} {{timed}} gemessen. Version {{checked}}, die für die meisten Prüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen.",
     timedMacDocs:
       "Wir haben die Geschwindigkeit von {{app}} {{timed}} auf einem Mac gemessen. Die meisten übrigen Prüfungen auf dieser Seite stammen aus der Dokumentation zu Version {{checked}}.",
-    lightroomClassicTimed:
-      "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo. Die neuere Lightroom-App haben wir nicht gemessen, weil sie die eigene Bibliothek des angemeldeten Kontos öffnet. Die Bewertung für die Geschwindigkeit von Lightroom Classic zählt zur Gesamtwertung von Lightroom.",
-    lightroomClassicGrade:
-      "darktable hat ein C erhalten, Lightroom Classic und RawTherapee ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte viel länger als die anderen, um einen neuen Ordner anzuzeigen, und RawTherapee brauchte viel länger, um die Fotos aufzuhellen und zu exportieren.",
     designAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von FigCraft und OpenPencil vergleichen nur diese beiden Apps, mit einem großen Design aus 9.704 Ebenen. Bei einer kleinen Datei kann der Unterschied viel geringer wirken. FigCraft lief im Browser von einer Kopie auf einem gemieteten Mac, deshalb enthalten die Zeiten nicht das Laden der Web-App. Figma und Agent-Native Design waren nicht Teil dieses Tests.",
     databaseAppsTimed:
@@ -4498,6 +4494,10 @@ const deDE = {
     reference: "Referenz-App",
     referenceNote:
       "Referenz-App (—): Diese App gibt das Dateiformat vor. Ihre 100 Punkte bei Kompatibilität zählen in „Gesamt“ mit. Sie sind aber kein Testergebnis und zählen nicht zum getesteten Anteil in Prozent.",
+    recheckLightroom:
+      "„Leistung“ zählt bei Lightroom Classic, RawTherapee und darktable derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von Lightroom gestiegen und die von darktable gesunken.",
+    recheckLightroomOnly:
+      "„Leistung“ zählt bei Lightroom Classic, RawTherapee und darktable derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von Lightroom gestiegen.",
     recheckAutoCAD:
       "„Leistung“ zählt bei AutoCAD und CADCraft derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb ist die Bewertung von AutoCAD gestiegen und die von CADCraft gesunken.",
     borderline: "Grenzfall",

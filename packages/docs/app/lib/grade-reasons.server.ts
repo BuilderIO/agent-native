@@ -1112,6 +1112,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/lightroom": {
     "Adobe Lightroom": {
+      Performance: checkingLightroom(),
       Compatibility: {
         sentence:
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
@@ -1136,6 +1137,7 @@ export const gradeReasons: Partial<
           "We haven’t checked whether darktable keeps adjustments editable when photos are reopened in another app.",
         status: "Not tested",
       },
+      Performance: checkingLightroom(),
       "User feedback": {
         sentence:
           "We haven’t verified the 40 firsthand opinions needed to grade user feedback for darktable.",
@@ -2903,6 +2905,7 @@ export const gradeReasons: Partial<
   },
   "reviews/lightcraft": {
     "Adobe Lightroom": {
+      Performance: checkingLightroom(false),
       Compatibility: {
         sentence:
           "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
@@ -3834,6 +3837,27 @@ export const gradeReasons: Partial<
     },
   },
 };
+
+function checkingLightroom(
+  withDarktable = true,
+): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence:
+      "We’re checking our speed test of Lightroom Classic, RawTherapee and darktable again, so we’ve removed their speed grades for now.",
+    status: "Not graded",
+    overallNote: withDarktable
+      ? {
+          key: "grades.recheckLightroom",
+          english:
+            "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s grade went up and darktable’s went down.",
+        }
+      : {
+          key: "grades.recheckLightroomOnly",
+          english:
+            "Speed doesn’t count toward Overall for Lightroom Classic, RawTherapee and darktable right now, because we’re checking that test again. That’s the only reason Lightroom’s grade went up.",
+        },
+  };
+}
 
 function checkingAutoCAD(): NonNullable<GradeReasons["Performance"]> {
   return {
