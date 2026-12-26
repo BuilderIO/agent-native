@@ -791,7 +791,8 @@ export const audacityNoiseReduction: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Noise Reduction running in Audacity 4.0.2 on synthetic bench audio with a noise-only profile selection.",
-  caption: "Synthetic bench audio. Pauses trimmed; plays faster than real time.",
+  caption:
+    "Synthetic bench audio. Pauses trimmed; plays faster than real time.",
 };
 
 export const rustyfilesZip: StudyClip = {

@@ -1,7 +1,6 @@
 import sharedOffice from "../../../../scripts/store-evidence/fieldwork/office/shared.json";
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const paste = "Paste 25,000 rows of text into a blank sheet";
 const fill = "Fill one formula down 25,000 rows";
 const recalc = "Recalculate 25,000 rows after one changed value";
