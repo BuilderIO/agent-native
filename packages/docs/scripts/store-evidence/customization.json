@@ -647,7 +647,7 @@
   "Firefox": {
     "level": "source",
     "note": "Firefox’s code is open source, so you can change it and build your own copy.",
-    "url": "https://www.firefox.com/en-US/"
+    "url": "https://github.com/mozilla-firefox/firefox"
   },
   "dbdiagram.io": {
     "level": "extensions",
