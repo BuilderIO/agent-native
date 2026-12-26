@@ -1,6 +1,5 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
   "Excalidraw was quicker on all three jobs. On a chart with 3,240 seats, opening took about 31 ms less and moving all the seats took about 49 ms less. Undo was the difference you’d most likely notice. It took about 0.17 seconds per chart in Excalidraw and 0.37 seconds in draw.io. Two Excalidraw undos in round one took about 0.4 seconds each. We kept both.";
 const method =
