@@ -2176,6 +2176,26 @@
         "label": "X",
         "counts": [7, 5, 1],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Heo",
+        "counts": [0, 1, 0],
+        "href": "https://blog.zhheo.com/p/mbroswpd.html"
+      },
+      {
+        "label": "GeekPark",
+        "counts": [0, 1, 0],
+        "href": "https://www.geekpark.net/news/368744"
+      },
+      {
+        "label": "Hidden Logic Lab",
+        "counts": [1, 0, 0],
+        "href": "https://www.hiddenlogiclab.com/reviews/genoffice"
+      },
+      {
+        "label": "note",
+        "counts": [1, 0, 0],
+        "href": "https://note.com/happy_hound3166/n/nfdba731cefbf"
       }
     ],
     "bugReports": {
@@ -2189,6 +2209,21 @@
         "label": "YouTube",
         "counts": [0, 1, 3],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Heo",
+        "counts": [1, 0, 0],
+        "href": "https://blog.zhheo.com/p/mbroswpd.html"
+      },
+      {
+        "label": "Hidden Logic Lab",
+        "counts": [0, 1, 0],
+        "href": "https://www.hiddenlogiclab.com/reviews/genoffice"
+      },
+      {
+        "label": "note",
+        "counts": [1, 1, 0],
+        "href": "https://note.com/"
       }
     ],
     "bugReports": {
@@ -4087,6 +4122,11 @@
         "label": "X",
         "counts": [14, 0, 1],
         "href": "https://x.com/"
+      },
+      {
+        "label": "LinkedIn",
+        "counts": [1, 0, 0],
+        "href": "https://www.linkedin.com/posts/pavel-efremov-analyst_for-the-last-couple-of-years-ive-been-periodically-activity-7462430599333429248-oLUl"
       }
     ],
     "bugReports": {
@@ -4238,6 +4278,21 @@
         "label": "X",
         "counts": [1, 0, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Product Hunt",
+        "counts": [1, 0, 0],
+        "href": "https://www.producthunt.com/products/openpencil-2"
+      },
+      {
+        "label": "Medium",
+        "counts": [0, 1, 0],
+        "href": "https://medium.com/%40suchetana.bauri/openpencil-cleared-40-contrast-findings-the-design-decision-remained-d6efb68c6eb6"
+      },
+      {
+        "label": "Samwize",
+        "counts": [0, 1, 0],
+        "href": "https://samwize.com/2026/12/19/trying-openpencil-as-a-free-design-mcp-tool/"
       }
     ],
     "bugReports": {
@@ -5476,6 +5531,16 @@
         "label": "X",
         "counts": [1, 0, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "note",
+        "counts": [0, 1, 0],
+        "href": "https://note.com/yue_fuzuki/n/nef1535cceae8?hl=en"
+      },
+      {
+        "label": "DroidKernel",
+        "counts": [0, 1, 0],
+        "href": "https://droidkernel.com/posts/droidkernel-diy-home-drive-sheets-docs-slides/"
       }
     ],
     "bugReports": {
