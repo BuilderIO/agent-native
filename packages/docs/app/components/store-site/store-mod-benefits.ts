@@ -1208,6 +1208,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open Workflow and choose Compare workflows, then pick the JSON file to compare. Use Previous and Next in the dialog to move through the changes.",
   },
+  "posthog-pin-baseline": {
+    intro:
+      "Pin the current values of loaded number tiles, refresh the dashboard, and see a signed change badge on each tile. The baseline stays in this dashboard view only and is never saved to the shared dashboard.",
+    points: [
+      "Only loaded number tiles with numeric results are pinned. Charts and tiles loaded later stay unchanged.",
+      "Each badge shows the change since pinning. Hover shows the pinned value.",
+      "Changing filters, variables or dates, closing the view, or choosing Clear baseline removes it.",
+    ],
+    howTo:
+      "Wait for the number tiles to load, then choose Customize → Pin baseline, or Edit → Pin baseline when the Edit menu is visible. Refresh to compare, and choose Clear baseline to remove it.",
+  },
+  "posthog-rotate-dashboards": {
+    intro:
+      "Rotate through several dashboards in fullscreen on a shared screen, each for 30 seconds, 60 seconds or 2 minutes. Each dashboard keeps its own filters, and the rotation lasts only for this session.",
+    points: [
+      "Pick at least two dashboards from the current project. The current dashboard is selected first.",
+      "Dashboards appear in selection order and repeat until you stop.",
+      "Press Escape or exit fullscreen to stop on the dashboard you are viewing.",
+    ],
+    howTo:
+      "In the Edit menu, choose Fullscreen → Rotate dashboards, or open Fullscreen in the standard header. Select at least two dashboards, choose how long each stays up, and click Start rotation.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
