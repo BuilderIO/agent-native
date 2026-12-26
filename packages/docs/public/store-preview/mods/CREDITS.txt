@@ -176,6 +176,7 @@ excalidraw-select-branch-result.webp
 openpencil-remap-fonts.mp4
 openpencil-remap-fonts-result.webp
   OpenPencil with Remap fonts on our own poster. The poster is the finished result from the clip.
+  Recorded in OpenPencil (MIT) web edition running the Remap fonts mod on the Mountain Weather poster, swapping the substituted script title to Inter. We captured it frame by frame, sped it up and added the pointer.
   Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. Cleveland Museum of Art, CC0 (1940.1002). Cropped.
   https://clevelandart.org/art/1940.1002
 

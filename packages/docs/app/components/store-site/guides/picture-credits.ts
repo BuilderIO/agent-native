@@ -928,7 +928,8 @@ credits.set("/store-preview/mods/openpencil-remap-fonts.mp4", {
     "Poster made by us. Mountain image: Katsushika Hokusai, Rain Below the Mountain, early 1830s. ",
   maker: "Cleveland Museum of Art",
   href: "https://clevelandart.org/art/1940.1002",
-  suffix: ", CC0 (1940.1002). Cropped.",
+  suffix:
+    ", CC0 (1940.1002). Cropped. Recorded in OpenPencil (MIT) web edition running the Remap fonts mod on the Mountain Weather poster, swapping the substituted script title to Inter. We captured it frame by frame, sped it up and added the pointer.",
 });
 credits.set("/store-preview/mods/pdfcraft-find-blanks.mp4", {
   prefix: "Photos: ",
