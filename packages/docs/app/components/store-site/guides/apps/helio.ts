@@ -42,7 +42,7 @@ export const helio: AppGuide = {
   headline: "Can Helio replace Ableton Live?",
   body: "**Helio lets you see how a melody moves against the bass.** Each part has its own color on the same grid. You’ll still need another app to record, perform or mix.",
   result:
-    "You can finish a melody in another app by exporting it as MIDI. In a short test on a Mac, every pitch, start time and note length came through. Each note was slightly softer, with its velocity down from 96 to 95.",
+    "Export your melody as MIDI to finish it elsewhere. In a four-bar test on a Mac, the exported file kept the edited pitches, start times and note lengths, but all 16 notes dropped from velocity 96 to 95. We didn’t play the audio or reopen the file in another editor.",
   snag: "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
