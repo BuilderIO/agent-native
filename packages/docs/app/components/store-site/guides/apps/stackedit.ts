@@ -14,7 +14,7 @@ export const stackedit: AppGuide = {
     "StackEdit is a free Markdown editor that runs in your browser. Unlike Typora, it shows the writing pane and the finished page side by side.",
   verdict: {
     intro:
-      "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer. Two files we imported lost everything after character 250,000, and a saved copy won’t bring the missing ending back.",
+      "**StackEdit suits a short post you can finish in a browser tab.** Keep the original of anything longer.\n\nTwo files we imported lost everything after character 250,000, and a saved copy won’t bring the missing ending back.",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
       "**There’s nothing to install, and you can start without an account.** It’s free to write in and to save as Markdown or a web page. Saving a PDF or a Word document needs a Google sign-in and a sponsorship, from $5 for three months, while Typora costs $14.99 once.",
@@ -36,7 +36,7 @@ export const stackedit: AppGuide = {
   slides: [],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "How does StackEdit feel next to Typora?",
-  body: "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two panes instead. **StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together. If symbols distract you, Typora is calmer.",
+  body: "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. StackEdit gives you two panes instead.\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
   snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",

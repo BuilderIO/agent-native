@@ -63,7 +63,7 @@ export const texturecraft: AppGuide = {
   originalLead:
     "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
   headline: "What feels familiar in TextureCraft?",
-  body: "**Start with the layer stack.** In TextureCraft, as in Painter, you can see a flat texture beside the model. TextureCraft’s guide says dropping a material on the model creates a fill layer. Add a mask to limit the material to one part, such as the leather on a camera body.",
+  body: "**Painter users will recognize the layer stack and the flat texture beside the model.** TextureCraft’s guide says dropping a material on the model creates a fill layer you can mask to cover just the leather on a camera body.",
   result:
     "If an OBJ won’t open on your Mac, choose File > New Project and select the model there. That let us open a model that TextureCraft 0.7.3 couldn’t open directly. Its file guide also lists FBX, glTF and USD.",
   snag: "TextureCraft’s guide says desktop browsers lack pen pressure and can’t adjust materials linked from MaterialCraft, a separate app for building materials.",
@@ -112,8 +112,8 @@ export const texturecraft: AppGuide = {
     {
       kind: "images",
       id: "wear-and-scratches",
-      heading: "Will wear and scratches find the edges by themselves?",
-      body: "**Yes, so metal can show through worn paint without you tracing each edge.** Put a black mask on a metal layer above the paint, then add the edge wear generator. On the camera model, TextureCraft’s command-line tool exposed nickel along the lens rims.\n\nThe model has to be baked first. If you change it, check the bake before adjusting the mask. TextureCraft’s guide says a clock marks maps that need updating. Adobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
+      heading: "Can I give painted edges a worn finish?",
+      body: "**The edge wear generator can expose metal under paint without you tracing each edge.** On the camera model, TextureCraft’s command-line tool exposed nickel along the lens rims.\n\nBake the model first and check the bake again if the model changes. TextureCraft’s guide says a clock marks maps that need updating.\n\nAdobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
       images: [
         {
           label: "TextureCraft, command-line render",
@@ -133,7 +133,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model. A checkmark we painted on the flat texture appeared in both the color and roughness maps exported from TextureCraft 0.7.3 on Mac. Its guide says you can paint directly on the model too, and that strokes cross seams and stay off the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes say Mac and Linux gained pressure in 0.7.3, but its guide rules it out in desktop browsers. One person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter. We haven’t tested a tablet in either app.",
+      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nA checkmark we painted on the flat texture appeared in both the color and roughness maps exported from TextureCraft 0.7.3 on Mac. Its guide says you can paint directly on the model too, and that strokes cross seams and stay off the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes say Mac and Linux gained pressure in 0.7.3, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
       images: [
         {
           label: "TextureCraft, the makers’ example from an early version",
@@ -154,8 +154,8 @@ export const texturecraft: AppGuide = {
     {
       kind: "images",
       id: "game-textures",
-      heading: "Will my textures work in a game?",
-      body: "**They should, but check one prop before you texture the rest.** TextureCraft lists export presets for Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter. Both describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine.\n\n**Watch the size too.** The free Budget maps mod adds up the textures in a TextureCraft project and estimates how much memory they need. In the example below, halving the width and height cuts the estimate by three quarters.",
+      heading: "Can I estimate how much memory my game textures need?",
+      body: "**The free Budget maps mod estimates the memory needed for the textures in your project.** Halving the width and height here cuts the estimate from 9.33 MB to 2.33 MB.\n\nTextureCraft lists export presets for Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter.\n\nBoth describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine.",
       images: [
         {
           label: "TextureCraft with the Budget maps mod",
@@ -176,7 +176,7 @@ export const texturecraft: AppGuide = {
   takeaway:
     "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. Start with a model the size you normally work on. Save the project, reopen it and check an export in the app where you’ll use it.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback:
-    "We checked the same 16 features for Painter and TextureCraft. We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac. We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.\n\nFull support earns one point and partial support earns half. We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown. Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux. It rejected all 12. We didn’t repeat this test in the web edition. We timed TextureCraft 0.7.4 against Material Maker 1.8 on Linux with an NVIDIA L4 graphics card. Substance 3D Painter wasn’t timed because we don’t have a second signed-in copy.\n\nBug reports illustrate problems and don’t count toward user feedback grades.",
+    "We checked the same 16 features for Painter and TextureCraft. We used TextureCraft 0.7.4’s command-line tool for layers and masks, edge wear, baking and rendering, then opened the finished camera on Mac. We also painted and exported textures in TextureCraft 0.7.3 on Mac. We used the makers’ documentation, release notes and public code for the other rows. We took Painter’s features from Adobe’s documentation.\n\nFull support earns one point and partial support earns half. We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown. Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux. It rejected all 12. We didn’t repeat this test in the web edition. We timed TextureCraft 0.7.4 against Material Maker 1.8 on Linux with an NVIDIA L4 graphics card. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test.\n\nBug reports illustrate problems and don’t count toward user feedback grades.",
   method: [
     [
       {

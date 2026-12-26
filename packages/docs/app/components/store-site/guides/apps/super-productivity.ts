@@ -22,7 +22,7 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer attached to each task, so you can compare the time you planned with the time you spent. Todoist takes less effort if all you need is a list of deadlines.",
+      "**Super Productivity suits someone who finishes the day wondering where the hours went.** Its guide describes a timer attached to each task, so you can compare the time you planned with the time you spent.\n\nTodoist takes less effort if all you need is a list of deadlines.",
     good: [
       "**You can compare your estimate with the time you spent.** Super Productivity’s guide explains how to track time on a task. That helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up the time you estimate for each day. Leave a task without an estimate and you’ll need to allow for it yourself.",
@@ -36,7 +36,7 @@ export const superProductivity: AppGuide = {
     ],
   },
   headline: "What does the timer tell you that a task list can’t?",
-  body: "**A task can be on time and still take twice as long as you expected.** Say you allowed half an hour to review a proposal. When the timer reaches an hour, you know where the extra half hour went.",
+  body: "**A task can be on time and still take twice as long as you expected.** Say you allowed half an hour to review a proposal.\n\nWhen the timer reaches an hour, you know where the extra half hour went.",
   result:
     "Use that hour as your starting estimate the next time a proposal comes in.",
   snag: "If you rarely estimate or time your work, the planner has little to go on.",
@@ -74,7 +74,7 @@ export const superProductivity: AppGuide = {
         },
       ],
     },
-    body: "The importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.** Super Productivity shows you what it found before adding anything.",
+    body: "The importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.**\n\nSuper Productivity shows you what it found before adding anything.",
     evidence: {
       label: "What Super Productivity imports from Todoist",
       href: "https://super-productivity.com/docs/how-to/import-from-todoist/",

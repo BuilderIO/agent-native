@@ -12,7 +12,7 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again.",
   verdict: {
     intro:
-      "**MarkText is a close match for Typora if you write simple notes.** Try a copy before you open a document with tables. In two files we tested on Linux, saving a change to the title erased table text we hadn’t touched.",
+      "**MarkText is a close match for Typora if you write simple notes.** Try a copy before you open a document with tables.\n\nIn two files we tested on Linux, saving a change to the title erased table text we hadn’t touched.",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document.",
@@ -45,7 +45,7 @@ export const marktext: AppGuide = {
   ],
   originalLead: "/store-preview/guides/typora/plan-typora.webp",
   headline: "Is MarkText really like Typora?",
-  body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.** Both apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
+  body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.**\n\nBoth apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
   result:
     "MarkText puts open files in tabs across the top and your folder down the side. You can keep several folders in the same window.",
   snag: "If you share those files through Git, check what changed before you send them on. MarkText can rewrite spacing outside the paragraph you edited.",
@@ -98,7 +98,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "tables-in-marktext",
       heading: "Can MarkText edit tables without the symbols?",
-      body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order. Pasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
+      body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order.\n\nPasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
       images: [
         {
           label: "Typora, a table of prints",
@@ -134,7 +134,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "**MarkText’s guide lists PDF export. Word files need an extra program.** For a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files. We didn’t test PDF or Word export in MarkText.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them. MarkText’s request for them is still open. We did export a web page on Linux, and one picture still pointed to our own computer. Check those links before you publish.",
+      body: "**MarkText’s guide lists PDF export. Word files need an extra program.**\n\nFor a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files.\n\nWe didn’t test PDF or Word export in MarkText.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them.\n\nMarkText’s request for them is still open. We did export a web page on Linux, and one picture still pointed to our own computer.\n\nCheck those links before you publish.",
       images: [],
       credit: [
         {

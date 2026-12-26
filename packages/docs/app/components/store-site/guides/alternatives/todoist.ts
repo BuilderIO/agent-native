@@ -10,14 +10,14 @@ export const todoistAlternatives: AlternativesGuide = {
   slug: "todoist",
   lead: "Type “call the framer every other Tuesday” and Todoist turns it into a repeating task. Can **Super Productivity** help you fit that call into a busy day, or would you rather share the project with someone in **Vikunja**?",
   overview:
-    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people. Both offer Todoist importers, though we haven’t moved a real account. Check dates, repeats and labels after the import.",
+    "Super Productivity adds a timer and a plan for each day, and keeps your tasks on your own devices. Vikunja supports shared projects with other people.\n\nBoth offer Todoist importers, though we haven’t moved a real account. Check dates, repeats and labels after the import.",
   original: {
     intro:
       "Todoist is a to-do list that turns a typed sentence into a task with a date.",
     slides: [],
     review: {
       intro:
-        "Todoist is a plain list that you type sentences into. Write “water the plants every Friday” and you get a repeating task with the date already set. Its Today view then gathers what’s due from all your projects, so you can ignore everything else until tomorrow.",
+        "Todoist is a plain list that you type sentences into. Write “water the plants every Friday” and you get a repeating task with the date already set.\n\nIts Today view then gathers what’s due from all your projects, so you can ignore everything else until tomorrow.",
       good: [
         "**Adding a task takes one sentence.** The date, the time and the repeat can all go in the same line, down to “every third Friday”.",
         "**It remembers for you.** One person says recurring tasks and tasks far in the future are what keep them on Todoist.",
@@ -102,7 +102,7 @@ export const todoistAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work. By the end of the day you have a record of where your hours went as well as a list of what’s done.",
+          "Super Productivity is a to-do list with a stopwatch in it. You guess how long each task will take, start the timer when you begin, and it keeps count while you work.\n\nBy the end of the day you have a record of where your hours went as well as a list of what’s done.",
         good: [
           "**You can see if the day’s work will fit.** Super Productivity’s guide says the planner adds up your estimates for each day.",
           "**You get all of it for free, with no account.** Repeating tasks, reminders, the timer and focus sessions aren’t held back for a paid plan. There isn’t one.",
@@ -188,7 +188,7 @@ export const todoistAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser. It runs on a server, either yours or one its makers look after for a monthly fee.",
+          "Vikunja is closer to a small project board than a pocket to-do list. You open a project in your browser.\n\nIt runs on a server, either yours or one its makers look after for a monthly fee.",
         good: [
           "**You can share a project by link.** Guests don’t need an account. To assign tasks to teammates on Vikunja’s hosted service, choose a Family or Organization plan.",
           "**You can still type tasks the way you talk.** Type “every 2 weeks” or “next monday at 10:00” and Vikunja sets the repeat, date, and time, and picks up labels and one priority.",
@@ -266,7 +266,7 @@ export const todoistAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Move one project first and compare it with the original.** Neither app was tested with a real Todoist account. Vikunja’s CSV import, tried with a two-row file made in Todoist’s layout, dropped the date and repeat from a task due “every Friday” without a warning.",
+    body: "**Move one project first and compare it with the original.** Neither app was tested with a real Todoist account.\n\nVikunja’s CSV import, tried with a two-row file made in Todoist’s layout, dropped the date and repeat from a task due “every Friday” without a warning.",
     evidence: {
       label: "Vikunja’s guide to import and export",
       href: "https://vikunja.io/help/import-and-export/",

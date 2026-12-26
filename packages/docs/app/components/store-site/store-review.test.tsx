@@ -191,7 +191,13 @@ it.each(reviews)(
     const cards = [review.name, original.name].flatMap((name, index) => {
       const item = feedbackFor(report, name);
       if (!item) return [];
-      return [quotes.length ? index === 0 : Boolean(item.quotes?.length)];
+      // oracle-change: Highlights replace only that app’s own quotes.
+      if (index === 0 && quotes.length) return [true];
+      for (const quote of item.quotes ?? []) {
+        expect(shown).toContain(quote.text);
+        expect(md).toContain(quote.text);
+      }
+      return [Boolean(item.quotes?.length)];
     });
     const section = html.split('id="reports"')[1]?.split("</section>")[0];
     assert(section);

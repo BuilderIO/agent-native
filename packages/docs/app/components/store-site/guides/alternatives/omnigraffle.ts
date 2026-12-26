@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  lead: "**Neither free tool here matches OmniGraffle’s combination of scale drawing, layers and hand-tuned automatic layouts.** **Excalidraw** covers quick collaborative flowcharts in a browser, and **Graphviz Online** draws network maps from a text list of connections.",
+  lead: "**Keep OmniGraffle for scale drawings that need precise placement and layers.** Excalidraw suits shared sketches, while Graphviz Online lays out a network from a text list of connections.",
   overview:
-    "**Excalidraw** is for fast, shared sketching in a browser without an account, and can’t open OmniGraffle files. **Graphviz Online** runs the same automatic layout engine behind OmniGraffle from DOT text, and we found no DOT export in OmniGraffle.",
+    "Excalidraw lets guests draw without an account but can’t open OmniGraffle files. Graphviz Online takes DOT text, and we found no DOT export in OmniGraffle.",
   original: {
     intro:
       "OmniGraffle is a precise drawing app for diagrams, wireframes and plans on the Mac, iPhone and iPad.",
