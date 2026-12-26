@@ -574,6 +574,9 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["illustrator", "Inkscape", 11, 12, true],
     ["powerpoint", "Google Slides", 11, 11, true],
     ["dbdiagram-io", "ChartDB", 4, 10, true],
+    // oracle-change: Both editors saved a one-word edit. Zed also added a final newline in one project.
+    ["vs-code", "Zed", 9, 10, false],
+    ["cursor", "Zed", 9, 10, false],
     ["vs-code", "VS Code (OSS)", 10, 10, false],
     ["cursor", "VS Code (OSS)", 10, 10, false],
     ["claude-code", "OpenCode", 10, 10, false],
@@ -601,12 +604,9 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     expect(scored.counted).not.toContain("Compatibility");
     expect(rankApps([scored], [0, 100, 0, 0, 0]).ranked[0]?.rank).toBeNull();
   }
-  // oracle-change: An extra blank line tests Zed’s newline setting.
-  for (const slug of ["cursor", "vs-code"])
-    expect(fileGrade(slug, "Zed")).toMatchObject({
-      total: 0,
-      note: expect.stringContaining("0 of 10 projects"),
-    });
+  const saved = fileGrade("vs-code", "Zed");
+  assert(saved);
+  expect(fileSample(saved)).toBe("9 of 10 projects, save fidelity only");
   const scores = fileGrade("sibelius", "MuseScore Studio");
   assert(scores);
   expect(fileSample(scores)).toBe("8 of 12 · opening MusicXML files only");
