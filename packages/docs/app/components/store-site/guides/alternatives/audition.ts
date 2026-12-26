@@ -106,14 +106,14 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Audacity is still the quickest free tool for recording and tidying up voices, though its version 4 redesign left out several longtime features and the Agent-Native version omits outside plug-ins.",
+          "Audacity is the free choice for recording and tidying up voices. It has no mixer window, so a show with many tracks is easier in Audition or SoundCraft.",
         good: [
           "**Everyday voice editing is low-friction.** One REAPER user still keeps Audacity for recording voice clips with less hassle, and you can dip music under speech on a volume line.",
           "**Steady hiss can be reduced for free.** Its manual explains how to sample a stretch of background noise and clean the rest of the recording.",
           "**It moves cleanly between platforms.** One longtime user runs it across Mac, Windows and Linux.",
         ],
         bad: [
-          "**Version 4.0 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in 4.0, and one teacher couldn’t find the tape-style speed change, so an existing routine may need 3.7.9 for now.",
+          "**Version 4.0 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in 4.0, and one teacher couldn’t find the tape-style speed change, so an existing routine may need version 3 for now.",
           "**Multi-channel mics can hit limits.** One person with an 8-channel microphone could only choose one or two channels in version 4.",
           "**Stability is a recurring complaint.** Users report crashes and lost work, so save backups on long recordings.",
         ],
@@ -128,7 +128,7 @@ export const auditionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Should I get Audacity 4 or stay on version 3?",
-            a: "**It depends on the tools you use.** Version 4 is fine to start with.\n\nIf you already have a routine that works in 3.7.9, keep it for now. A test version of 4.1, released on December 18, 2026, brings back some of the missing tools, though its makers say to open only copies of your projects in it.",
+            a: "**It depends on the tools you use.** Version 4 is fine to start with.\n\nIf you already have a routine that works in version 3, keep it for now. A test version of 4.1 brings back some of the missing tools, though its makers say to open only copies of your projects in it.",
             sources: [
               [
                 "Audacity’s release notes",
@@ -138,7 +138,7 @@ export const auditionAlternatives: AlternativesGuide = {
           },
           {
             q: "Which Audacity should I use to record a voice?",
-            a: "**The download from Audacity’s site is the one to record with.** Its manual explains how to choose a microphone.\n\nMicrophone recording has not been checked in the Agent-Native version.",
+            a: "**The download from Audacity’s site is the one to record with.** Its manual explains how to choose a microphone.\n\nWe haven’t checked microphone recording in the Agent-Native version.",
             sources: [
               [
                 "Recording in Audacity",
@@ -155,7 +155,7 @@ export const auditionAlternatives: AlternativesGuide = {
       unique:
         "**SoundCraft has a real mixing desk.** Send three voices to one shared reverb, group them on a single fader, and ride the level by hand while the app remembers every move.",
       good: "Each SoundCraft track takes a chain of effects, with a compressor, limiter, de-esser and reverb included. After each export it tells you how loud the show came out, and **software instruments can play along beside the narration**.",
-      bad: "**Record elsewhere first.** Agent-Native installs SoundCraft’s web edition, which can’t use a microphone or learn the sound of steady hiss. On Linux, Bounce Mix turned mono recordings into stereo, with each side 3 dB lower.",
+      bad: "**Record elsewhere first.** The edition Get installs can’t use a microphone, and SoundCraft has nothing that learns the sound of steady hiss and removes it. Its mix export also turned our mono recordings into quieter stereo ones.",
       slides: [
         clipSlide(soundcraftZoom),
         {
@@ -172,16 +172,16 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "SoundCraft brings a real multitrack mixer for free, though Get installs its web edition (which can’t record from a microphone or clean up steady hiss), and its makers still call it pre-alpha.",
+          "SoundCraft is a free multitrack mixer for shows and songs whose recordings are already clean. Do your recording and cleanup elsewhere, and keep the originals, because its makers still call it pre-alpha.",
         good: [
-          "**Full mixes and separate stems hold up.** On a Mac, its maximizer brought a speech-and-music mix to −16 LUFS, and its command-line tool exported separate voice and music files that matched the pre-maximized mix.",
+          "**Full mixes and separate stems hold up.** Its maximizer brought a speech-and-music mix up to the loudness we wanted. Separate voice and music files matched the mix as it was before that.",
           "**Its mixer is documented for full shows.** Its documentation covers track effects chains, shared reverb sends and group faders.",
           "**An AI agent can drive the controls.** One audio engineer reported that its MCP link worked smoothly in real workflows.",
         ],
         bad: [
-          "**Record elsewhere first.** Get installs the web edition, which can’t use a microphone.",
-          "**Long recordings can lose their ending silently.** On a Mac, version 0.21.0 dropped the last 22 minutes of a nearly two-hour 44.1 kHz recording in a 48 kHz session. Match the sample rates and check the length after import.",
-          "**Clear your selection before exporting.** With one clip still selected on a Mac, SoundCraft exported only 20 seconds of a four-minute show. It also shows the loudness only after export.",
+          "**Record elsewhere first.** The edition Get installs can’t use a microphone. The desktop version from SoundCraft’s own site can.",
+          "**Long recordings can lose their ending silently.** It happened to us when the recording and the session used different sample rates. Match them and check the length after import.",
+          "**Clear your selection before exporting.** With one clip still selected, SoundCraft exported only that clip instead of the whole show. It also shows the loudness only after export.",
           "**It feels early and unfamiliar.** One Audacity user found nothing intuitive in its menus, and a DAW user said it isn’t close to Reaper in usability yet.",
         ],
         quotes: [
@@ -217,7 +217,7 @@ export const auditionAlternatives: AlternativesGuide = {
           },
           {
             q: "Can SoundCraft handle a two-hour interview?",
-            a: "**It depends on the file.** On the Mac, our 44.1 kHz recording lost its ending in a 48 kHz session.\n\nWhen we made them match, all of it came in.",
+            a: "**Yes, if the session and the recording use the same sample rate.** When ours didn’t match, the ending went missing.\n\nWhen we made them match, all of it came in.",
             sources: [
               [
                 "The bug with long recordings",

@@ -120,9 +120,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "This edition doesn’t connect to other devices and leaves out the map. For automatic phone backups, face groups or searches like “sunset at the beach,” use the full version on a server you manage.",
   ],
   lightcraft: [
-    "LightCraft is a free photo editor for sorting a shoot and adjusting light and color without changing the originals.",
+    "LightCraft is a free photo editor for photographers who keep their work on one computer. Sort a shoot and adjust light and color without changing the originals.",
     "On a Mac, zoom in on two shots together to see which one has the eyes in focus. Rate the sharper frame, then save your picks as a PDF contact sheet with filenames.",
-    "Get is paused because the web edition repeatedly crashed during large RAW exports. For RAW files or a Lightroom Classic catalog, use the standalone app. It’s still in alpha, and imported Smart Collections become ordinary albums that no longer update automatically.",
+    "Get is paused because the web edition repeatedly crashed during large RAW exports. For RAW files or a Lightroom Classic catalog, use the standalone app.",
+    "The standalone app is still in alpha. Imported Smart Collections become ordinary albums that no longer update automatically.",
   ],
   squoosh: [
     "Squoosh is a free image compressor for the web. It shows the original and the smaller copy side by side so you can see what you lose as the file shrinks.",
@@ -191,9 +192,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You’ll need a Storybook running locally. Enter its address in Agent-Native to open it in a separate tab beside your coding agent.",
   ],
   deckcraft: [
-    "DeckCraft is a free slide editor for people who write their own talks. If you’ve used PowerPoint, you’ll recognize the tabs, slide thumbnails and space for speaker notes.",
-    "For a lesson, put a question on one slide and the answer on the next. Drag the pair into place and keep your explanation in the notes.",
-    "This web edition can’t use fonts installed on your computer. Check line breaks and symbols in imported slides, and rehearse any video or complex animations on the computer you’ll present from.",
+    "DeckCraft is a free slide editor for people who write and present their own talks. PowerPoint users will recognize the tabs, thumbnails and speaker notes.",
+    "Arrange a lesson in the slide sorter, add charts and pictures, and keep longer explanations in your notes.",
+    "This version can’t use fonts installed on your computer. Check line breaks and symbols, and rehearse video and animations on the computer you’ll use.",
   ],
   gridcraft: [
     "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. Saving downloads a new copy.",
