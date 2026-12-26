@@ -27,7 +27,7 @@ export const mail: AppGuide = {
     src: "/store-preview/mods/mail-priority-inbox.webp?v=68e33e8f51",
     width: 992,
     height: 620,
-    alt: "Agent-Native Mail with tabs for All, Important, Other and Studio above invented messages sorted into High, Medium and Low",
+    alt: "Agent-Native Mail with the Priority Inbox mod, showing tabs for All, Important, Other and Studio above invented messages sorted into High, Medium and Low",
   },
   slides: [
     {

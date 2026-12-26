@@ -114,7 +114,7 @@ export const appflowy: AppGuide = {
       kind: "images",
       id: "moving-dates-and-pictures-to-appflowy",
       heading: "Will my dates and pictures survive the move to AppFlowy?",
-      body: "**Check deadlines against your original calendar.** Every CSV date we imported on a Mac set to US Pacific time moved a day early. March 4 became March 3, and it was still wrong after we exported the table again. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file. If you track due dates or keep notes full of pictures, try a few pages before you move the rest.",
+      body: "**Moving a project with deadlines or photos takes care.** Check dates against your original calendar. Every CSV date we imported on a Mac set to US Pacific time moved a day early. March 4 became March 3, and it was still wrong after we exported the table again. Pictures stored beside Markdown pages didn’t load until we gave the full path to each file. If you track due dates or keep notes full of pictures, try a few pages before you move the rest.",
       images: [
         {
           label: "AppFlowy, dates a day early",
@@ -150,8 +150,8 @@ export const appflowy: AppGuide = {
     {
       kind: "images",
       id: "tables-boards-and-calendars-in-appflowy",
-      heading: "Can one AppFlowy table be a board and a calendar too?",
-      body: "**Yes. Put a task on the board by status and find it on the calendar by deadline.** Both views use the same row, so you only have to update it once. We could use both without an account. A timeline is a separate view that requires Pro in AppFlowy’s cloud.",
+      heading: "Is AppFlowy good for planning a project?",
+      body: "**It works well for tracking progress and deadlines together.** The board groups tasks by status, while the calendar shows when they’re due. Both views use the same row, so you only have to update it once. We could use both without an account. A timeline is a separate view that requires Pro in AppFlowy’s cloud.",
       images: [
         {
           label: "AppFlowy board",

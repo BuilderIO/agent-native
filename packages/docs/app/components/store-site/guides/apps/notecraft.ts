@@ -101,8 +101,8 @@ export const notecraft: AppGuide = {
     {
       kind: "images",
       id: "typing-anywhere-in-notecraft",
-      heading: "Can I type anywhere on a NoteCraft page?",
-      body: "Yes. **Text boxes and pictures can go anywhere on a page, and you can move them later.** That’s handy for a plan where each label belongs beside a picture. In the Agent-Native version (0.0.34 web edition), typed notes were still there after a restart.",
+      heading: "How flexible is NoteCraft for visual notes?",
+      body: "**NoteCraft suits plans and sketches that need labels beside pictures.** You can move the labels and pictures independently as the plan changes. In the Agent-Native version (0.0.34 web edition), typed notes were still there after a restart.",
       images: [
         {
           label: "NoteCraft, a new note in an empty spot",
@@ -114,8 +114,8 @@ export const notecraft: AppGuide = {
     {
       kind: "images",
       id: "writing-by-hand-in-notecraft",
-      heading: "Can I write with a pen in NoteCraft?",
-      body: "Yes, for quick marks such as an arrow or an underline. They were still there after we restarted NoteCraft’s own Mac app. **If you take handwritten notes all day, stay with OneNote for now.** NoteCraft can’t sense pen pressure on a Mac. One person using an earlier Windows version reported that their palm left marks and the pen button did nothing.",
+      heading: "Can NoteCraft replace a handwritten notebook?",
+      body: "**Use NoteCraft for quick annotations and OneNote for long stretches of handwriting.** Quick marks such as an arrow or an underline stayed on the page after we restarted NoteCraft’s own Mac app. NoteCraft can’t sense pen pressure on a Mac. One person using an earlier Windows version reported that their palm left marks and the pen button did nothing.",
       images: [
         {
           label: "NoteCraft, a note in red pen",
@@ -139,7 +139,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can NoteCraft find my notes again?",
-      body: "Yes. **Results stay beside your page while you read**, so you can check several pages without starting over. On a Mac, our search found every page that mentioned the word. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that.",
+      body: "**NoteCraft makes it easy to search typed notes.** Results stay beside the page while you read, so you can check several pages without starting over. On a Mac, our search found every page that mentioned the word. NoteCraft’s makers say it can also read printed words in Latin letters inside pictures after setup. We haven’t tried that.",
       images: [
         {
           label: "NoteCraft search",

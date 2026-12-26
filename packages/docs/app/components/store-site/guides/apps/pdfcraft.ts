@@ -142,7 +142,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "**Yes, but look through the pages afterwards.** In the Mac app every page is a thumbnail, so you can spot one that’s out of order. XDA’s reviewer calls Organize pages “probably one of the tools I rely on most”. All 23 PDFs kept both page edits in the web edition, but only ten clearly looked right. Six showed differences and we couldn’t tell for the other seven.\n\n**Check the text too if people will search or copy from it.** We split a book into ten files with the command-line tool. The pages looked the same, but some of the text underneath had changed, such as a missing title or a different hyphen.",
+      body: "**Rearranging pages is easy, but check how the finished PDF looks.** In the Mac app every page is a thumbnail, so you can spot one that’s out of order. XDA’s reviewer calls Organize pages “probably one of the tools I rely on most”. All 23 PDFs kept both page edits in the web edition, but only ten clearly looked right. Six showed differences and we couldn’t tell for the other seven.\n\n**Check the text too if people will search or copy from it.** We split a book into ten files with the command-line tool. The pages looked the same, but some of the text underneath had changed, such as a missing title or a different hyphen.",
       images: [
         {
           label: "PdfCraft",
