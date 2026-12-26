@@ -841,7 +841,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "mailcraft-split-inbox": {
     intro:
-      "In MailCraft’s sample inbox, you can read personal messages separately from newsletters. This edition can’t open your own mail.",
+      "In MailCraft’s sample inbox, you can read personal messages separately from newsletters. MailCraft can import saved .eml and .mbox files locally, but this edition can’t sync with Gmail or Outlook.",
     points: [
       "Use Direct for personal conversations and Lists for newsletters, mailing lists, billing notices and automated updates.",
       "You can see a live conversation count on each tab and keep the date headings in both views.",
