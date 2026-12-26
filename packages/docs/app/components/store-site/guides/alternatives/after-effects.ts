@@ -1,4 +1,4 @@
-import { clipSlide, effectcraftIntro, hyperframesFilm } from "../clips";
+import { clipSlide, effectcraftGraph, effectcraftIntro, hyperframesFilm } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -95,6 +95,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           height: 900,
           alt: "EffectCraft 0.26.0 showing the Signal Sweep animation with the Speed graph and velocity handles open below the timeline",
         },
+        clipSlide(effectcraftGraph),
       ],
       review: {
         intro:

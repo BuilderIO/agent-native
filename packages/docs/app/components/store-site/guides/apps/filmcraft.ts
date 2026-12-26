@@ -1,4 +1,4 @@
-import { clipSlide, filmcraftColorClip } from "../clips";
+import { clipSlide, filmcraftColorClip, filmcraftVerticalOwn } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -30,6 +30,7 @@ export const filmcraft: AppGuide = {
   originalLead: `${shared}/main-premiere-pro.webp`,
   slides: [
     clipSlide(filmcraftColorClip),
+    clipSlide(filmcraftVerticalOwn),
     {
       src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
       alt: "FilmCraft with its color tools beside a frozen waterfall",

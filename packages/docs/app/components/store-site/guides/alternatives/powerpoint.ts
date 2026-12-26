@@ -1,4 +1,4 @@
-import { clipSlide, openslideDeck, openslideNotes } from "../clips";
+import { clipSlide, deckcraftEditClip, deckcraftTransitions, openslideDeck, openslideNotes } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -115,6 +115,8 @@ export const powerpointAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/powerpoint/transitions-deckcraft.webp",
           alt: "The Transitions tab in DeckCraft above a NASA slide.",
         },
+        clipSlide(deckcraftEditClip),
+        clipSlide(deckcraftTransitions),
       ],
       review: {
         intro:
