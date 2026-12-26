@@ -193,7 +193,7 @@ export const indesign: GuideData = {
     ],
   },
   gridIntro:
-    "The daily layout tools match up well, and **the gaps are in long books, big tables and team review.** For DesignCraft, .indd import and PDF/X were checked only at the command line rather than in the web edition Get installs, and Scribus’s entries come from its makers’ manual and feature list apart from IDML import.",
+    "All three cover everyday layout work. **Long books, big tables and team reviews are where InDesign pulls ahead.** We checked .indd import and PDF/X only in DesignCraft’s command-line tool. Get installs the web edition. For Scribus, we tried IDML import and used the maker’s manual and feature list for the other features.",
   feedback: [
     {
       name: "Adobe InDesign",

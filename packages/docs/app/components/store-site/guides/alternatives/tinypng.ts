@@ -100,13 +100,13 @@ export const tinypngAlternatives: AlternativesGuide = {
         bad: [
           "**There’s no live preview as you adjust quality.** You see the new file sizes only after the batch runs, so dialing in a tricky photo takes repeat runs.",
           "**Output formats stop at JPG, PNG, WebP and ICO.** It can open AVIF and JPEG XL, but can’t save back to either format.",
-          "**Very large photos take long to save as PNG.** A 51-megapixel photo took about 1 minute 45 seconds, against about 2 seconds in Squoosh, whose file kept every color but was three times as big. As WebP, MAZANOKE needed under 3 seconds.",
+          "**Smaller PNGs can lose colors.** For a 51-megapixel photo, MAZANOKE reduced the colors and produced a 25.1 MB PNG. Squoosh’s Browser PNG kept every color and took up 75.1 MB.",
           "**SVG logos turn into flat PNGs.** Exporting an SVG rasterizes it into pixels, so keep the original SVG whenever a logo needs to scale.",
         ],
         questions: [
           {
             q: "How much smaller do pictures get in MAZANOKE?",
-            a: "It depends on the picture. At the standard settings, five photos came out 8% to 62% smaller. Four small symbols, saved as PNGs with at most 256 colors, came out 9% to 20% bigger. Check the saving in the list before you download.",
+            a: "Check the size before you download, especially for icons. At the standard settings our five photos shrank by 8% to 62%. Four small symbols grew by 9% to 20% when saved as PNGs with up to 256 colors.",
             sources: [
               [
                 "The MAZANOKE version we tried",
