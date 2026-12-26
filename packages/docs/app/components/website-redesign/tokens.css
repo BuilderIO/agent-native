@@ -49,6 +49,7 @@
 
   --b-text-primary: #faf9f5;
   --b-text-secondary: #aeadac;
+  --b-text-tertiary: #8a8987;
   --b-text-muted: #5e5e5e;
   --b-text-highlight: #e0e0d7;
   --b-text-link: #bef0f5;
@@ -199,6 +200,7 @@
 
   --b-text-primary: #0a0a0a;
   --b-text-secondary: #3d3d3d;
+  --b-text-tertiary: #696866;
   --b-text-highlight: #1a1a1a;
   --b-text-link: #00677f;
   --b-text-eyebrow: #00677f;

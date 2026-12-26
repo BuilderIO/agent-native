@@ -1,10 +1,8 @@
-import { lightroomTrial } from "../lightroom-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroom: GuideData = {
   slug: "lightroom",
-  trial: lightroomTrial,
   grid: {
     apps: ["Adobe Lightroom", "LightCraft", "darktable"],
     rows: [

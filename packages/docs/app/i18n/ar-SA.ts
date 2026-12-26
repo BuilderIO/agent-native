@@ -4355,10 +4355,6 @@ const arSA = {
       "قسنا سرعة {{app}} {{timed}}. لم نقس سرعة الإصدار {{checked}} المستخدَم في معظم فحوصات هذه الصفحة.",
     timedMacDocs:
       "قسنا سرعة {{app}} {{timed}} على جهاز Mac. أمّا معظم الفحوصات الأخرى في هذه الصفحة فتستند إلى وثائق الإصدار {{checked}}.",
-    lightroomClassicTimed:
-      "قسنا سرعة Lightroom Classic، وهو تطبيق سطح المكتب المشمول في خطة Adobe نفسها. لم نقس سرعة تطبيق Lightroom الأحدث، لأنه يفتح مكتبة الحساب المسجَّل دخوله. وتُحتسب درجة سرعة Lightroom Classic ضمن النتيجة الإجمالية لتطبيق Lightroom.",
-    lightroomClassicGrade:
-      "حصل darktable على الدرجة C، وحصل كل من Lightroom Classic وRawTherapee على الدرجة D. كان darktable الأسرع في تفتيح الصور، وكان Lightroom Classic الأسرع في تصديرها. استغرق Lightroom Classic وقتًا أطول بكثير من التطبيقين الآخرين لعرض مجلد جديد، واستغرق RawTherapee وقتًا أطول بكثير لتفتيح الصور وتصديرها.",
     designAppsTimed:
       "تقارن درجات السرعة لتطبيقَي FigCraft وOpenPencil بين هذين التطبيقين فقط، باستخدام تصميم واحد كبير يضم 9,704 طبقات. مع ملف صغير قد يبدو الفرق أقل بكثير. عمل FigCraft في المتصفح من نسخة على جهاز Mac مستأجر، لذلك لا تشمل أوقاته تحميل تطبيق الويب. لم يكن Figma وAgent-Native Design ضمن هذا الاختبار.",
     databaseAppsTimed:
@@ -4381,6 +4377,14 @@ const arSA = {
     reference: "التطبيق المرجعي",
     referenceNote:
       "التطبيق المرجعي (—): هذا التطبيق هو الذي يحدّد تنسيق الملفات. تُحتسب درجته 100 في التوافق ضمن الإجمالي، لكنها ليست نتيجة اختبار ولا تدخل في النسبة المئوية المختبَرة.",
+    recheckLightroom:
+      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ Lightroom Classic وRawTherapee وdarktable، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع درجة Lightroom وانخفاض درجة darktable.",
+    recheckLightroomOnly:
+      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ Lightroom Classic وRawTherapee وdarktable، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع درجة Lightroom.",
+    recheckAutoCAD:
+      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ AutoCAD وCADCraft، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لارتفاع درجة AutoCAD وانخفاض درجة CADCraft.",
+    recheckDatabases:
+      "لا يُحتسب «الأداء» حاليًا ضمن «الإجمالي» لـ TablePlus وDataGrip وDBeaver وDbGate، لأننا نراجع ذلك الاختبار مرة أخرى. وهذا هو السبب الوحيد لتغيّر نتائجها الإجمالية.",
     borderline: "حدّي",
     borderlineNote:
       "{{column}} ({{app}}): هذه الدرجة حدّية. تتراوح النتيجة من {{low}} إلى {{high}} مع حذف جولة واحدة.",

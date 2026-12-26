@@ -28,7 +28,9 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { appGrades, GradeTable } from "./store-grade-table";
+import { appValues, gradeCoverage, originalValues } from "./store-scoring";
 
 afterEach(cleanup);
 
@@ -402,33 +404,31 @@ it("grades the four timed word processors on Word and leaves GenOffice Docs ungr
   expect(speed("GenOffice Docs")).toBeNull();
 });
 
-// oracle-change: AutoCAD and CADCraft completed the December 25 test. LibreCAD and QCAD weren’t in it.
-it("grades AutoCAD and CADCraft on one heavy drawing and leaves LibreCAD and QCAD ungraded", () => {
+// oracle-change: The December 25 speed test of AutoCAD and CADCraft is being checked again, so neither has a speed grade.
+it("gives AutoCAD and CADCraft no speed grade while their test is checked again", () => {
   const guide = alternatives.find((page) => page.slug === "autocad");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(32.24, 2);
-  expect(originalScores).not.toHaveProperty("performanceRange");
-  const speed = (app: string) =>
-    rows.find((row) => row.app === app)?.performance;
-  expect(speed("CADCraft")).toBe(100);
-  expect(speed("LibreCAD")).toBeNull();
-  expect(speed("QCAD Community")).toBeNull();
-  expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
-    4, 4,
+  expect(fieldwork?.trial).toBeUndefined();
+  expect(originalScores.performance).toBeNull();
+  expect(rows.map(({ performance }) => performance)).toEqual([
+    null,
+    null,
+    null,
   ]);
-  const noteOn = (id: string) =>
-    guideScores(
+  // AutoCAD’s Overall shows in every one of these reviews, so each says what changed it.
+  for (const id of ["cadcraft", "librecad", "qcad"]) {
+    const { originalScores } = guideScores(
       guide,
       reviews.find((review) => review.id === id),
-    ).originalScores.performanceNote;
-  // AutoCAD’s grade shows in these reviews too, so they say where it’s from.
-  for (const id of ["librecad", "qcad"])
-    expect(noteOn(id)).toBe(
-      "AutoCAD’s speed grade comes from our comparison with CADCraft. We haven’t timed LibreCAD or QCAD.",
     );
-  expect(noteOn("cadcraft")).toBeUndefined();
-  expect(originalScores.performanceNote).toBeUndefined();
+    expect(originalScores.performanceNote).toBeUndefined();
+    expect(
+      gradeCoverage([originalValues(originalScores)]).overallNotes.map(
+        ({ key }) => key,
+      ),
+    ).toEqual(["grades.recheckAutoCAD"]);
+  }
 });
 
 // oracle-change: The Sibelius comparison covers First only, separate from the full product grid.
@@ -636,34 +636,30 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   );
 });
 
-// oracle-change: Lightroom Classic and darktable were timed beside RawTherapee on December 25. The page lists Lightroom Classic as Adobe Lightroom.
-it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
+// oracle-change: We’re checking the Lightroom Classic, RawTherapee and darktable test again, so none of them has a speed grade for now.
+it("gives Lightroom Classic and darktable no speed grade while their test is checked again", () => {
   const guide = alternatives.find((page) => page.slug === "lightroom");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(32.1733, 4);
-  expect(originalScores.performanceNote).toContain(
-    "We timed Lightroom Classic, the desktop app covered by the same Adobe plan.",
-  );
-  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
-  expect(speed("darktable")).toBeCloseTo(67.8991, 4);
-  expect(speed("lightcraft")).toBeNull();
-  assert(fieldwork?.trial);
-  const names = ["darktable", "Lightroom Classic", "RawTherapee"];
+  expect(fieldwork?.trial).toBeUndefined();
+  expect(originalScores.performance).toBeNull();
+  expect(rows.map((row) => row.performance)).toEqual(rows.map(() => null));
   expect(
-    matchedTasks(names, fieldwork.trial).map(({ values }) => values),
-  ).toEqual([
-    [495, 5579, 196],
-    [1527, 2592, 16574],
-    [16073, 8314, 66213],
-  ]);
+    gradeCoverage([originalValues(originalScores)]).overallNotes.map(
+      ({ key }) => key,
+    ),
+  ).toEqual(["grades.recheckLightroom"]);
   const review = reviews.find((item) => item.id === "lightcraft");
   assert(review);
   const report = reviewReport(review);
   expect(report.score.performance).toBeNull();
-  expect(report.originalScores.performanceNote).toBe(
-    "This speed grade is for Lightroom Classic, which we timed beside darktable and RawTherapee. It counts toward Lightroom’s overall score. LightCraft wasn’t in that test.",
-  );
+  expect(report.originalScores.performance).toBeNull();
+  expect(report.originalScores.performanceNote).toBeUndefined();
+  expect(
+    gradeCoverage([originalValues(report.originalScores)]).overallNotes.map(
+      ({ key }) => key,
+    ),
+  ).toEqual(["grades.recheckLightroomOnly"]);
 });
 
 // oracle-change: SolidCraft and FreeCAD completed the December 25 test. SOLIDWORKS only runs on Windows and wasn’t in it.
@@ -1052,3 +1048,25 @@ it("keeps launch and the excluded saves separate from the three-editor study", (
     [129.212, 132.261],
   ]);
 });
+
+// oracle-change: The December 24 database tests are being checked again, so none of the four apps has a speed grade.
+it.each(["tableplus", "datagrip"])(
+  "gives no database app a speed grade on the %s guide while the test is checked again",
+  (slug) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert(guide);
+    const { originalScores, rows, fieldwork } = guideScores(guide);
+    expect(fieldwork?.trial).toBeUndefined();
+    expect(fieldwork?.additionalTrials).toBeUndefined();
+    const grades = [originalValues(originalScores)];
+    for (const row of rows) {
+      expect(row.performance).toBeNull();
+      expect(row.performanceNote).toBeUndefined();
+      grades.push(appValues(guideScore(row)));
+    }
+    for (const app of grades)
+      expect(gradeCoverage([app]).overallNotes.map(({ key }) => key)).toEqual([
+        "grades.recheckDatabases",
+      ]);
+  },
+);

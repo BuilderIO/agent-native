@@ -221,7 +221,7 @@ export function GradeTable({
         ? t(statusTextKeys[status])
         : gradeStatusLabel(status),
   };
-  const { shown, files, details, note, reasons, reference } =
+  const { shown, overallNotes, files, details, note, reasons, reference } =
     gradeCoverage(products);
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
@@ -318,6 +318,14 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
+      {overallNotes.map(({ key }) => (
+        <p
+          key={key}
+          className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]"
+        >
+          {t(key)}
+        </p>
+      ))}
       {((english && about) || everyNote.length > 0) && (
         <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">

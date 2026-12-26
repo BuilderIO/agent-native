@@ -1,4 +1,3 @@
-import { datagripPerformance } from "../datagrip-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -50,7 +49,6 @@ export const datagrip: OriginalGuide = {
     },
   ],
   guideLink: "Compare DataGrip alternatives",
-  performance: datagripPerformance,
   studies: [
     {
       kind: "images",
