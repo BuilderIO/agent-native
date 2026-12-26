@@ -24,8 +24,7 @@ export const marktext: AppGuide = {
       "**Check what you paste and export.** Two rows of tab-separated text we pasted into a table landed in one cell. A web page we saved on Linux had a picture link pointing to our own computer.",
     ],
   },
-  edition:
-    "Tested December 2026 on Linux. Not opened on a Mac",
+  edition: "Tested December 2026 on Linux. Not opened on a Mac",
   choice: "A free, open-source editor built on Typora’s idea",
   reason:
     "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**",
