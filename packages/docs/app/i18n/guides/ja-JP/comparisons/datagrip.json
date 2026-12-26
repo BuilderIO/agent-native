@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "a9c094fa8478",
-      "t": "**DataGrip** は非商用利用では無料ですが、職場で時々クエリを出すだけならサブスクリプションが積み上がります。テーブルを変更したりクエリをほどいたりする必要があるとき、**DBeaver Community** や **DbGate Community** が代わりになるでしょうか？"
+      "h": "e49e657492f9",
+      "t": "DBeaver Community と DbGate Community は、仕事でデータベースを**無料でクエリできます**。DataGrip は有料の仕事で使うにはサブスクリプションが必要ですが、名前を変更するとどのクエリに影響するかを確認でき、2つのスキーマをそろえるスクリプトも作成できます。"
     },
     "alt:datagrip:overview": {
-      "h": "f8c7ee618871",
-      "t": "**どちらの代替品も有料の仕事で無料で使えます。** DBeaver は最も多くの種類のデータベースをカバーし、編集の背後の SQL を保存前に確認できます。DbGate は MongoDB を無料で含み、テーブルリンクから一致する結合を書きます。DataGrip 自体は有料業務にはサブスクリプションが必要で、その強みはスキーマ変更の周辺にあります。リネームが触れるクエリを挙げ、2つのスキーマを揃えるスクリプトを書きます。"
+      "h": "402a820c396f",
+      "t": "DBeaver は幅広い種類のデータベースに対応し、編集内容を保存する前に、その編集に伴う SQL を表示します。DbGate は MongoDB を無料で使え、テーブル間の関連から JOIN を作成できます。"
     },
     "alt:datagrip:orig.intro": {
       "h": "172a34f1b3ce",
@@ -133,8 +133,8 @@
       "t": "変更の保存に関する DataGrip の情報"
     },
     "alt:datagrip:app:dbeaver.intro": {
-      "h": "5d7c59665283",
-      "t": "DBeaver Community は職場で無料で使えるオープンソースのデータベースアプリです。"
+      "h": "1b3edc007547",
+      "t": "DBeaver Community は、仕事で SQL を書くための無料のオープンソースアプリです。図で JOIN の流れをたどり、ツリーでクエリのコストを確認できます。"
     },
     "alt:datagrip:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -155,6 +155,14 @@
     "alt:datagrip:app:dbeaver.slides[4].alt": {
       "h": "92b9c0aebd29",
       "t": "コスト付きツリーとして表示されたクエリプランがある DBeaver のウィンドウです。"
+    },
+    "alt:datagrip:app:dbeaver.slides[5].alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver で作成した架空のフェリーのテーブルです。1つ目のクエリでは bikes_left 列が 3 以上の行だけを表示します。2つ目のクエリではすべてのフェリーを表示します。"
+    },
+    "alt:datagrip:app:dbeaver.slides[5].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver で作成した架空のフェリーのテーブルです。1つ目のクエリでは bikes_left 列が 3 以上の行だけを表示します。2つ目のクエリではすべてのフェリーを表示します。"
     },
     "alt:datagrip:app:dbeaver.rev.intro": {
       "h": "28ea92fd8b81",
@@ -273,8 +281,8 @@
       "t": "ツールバーに関する DBeaver の情報"
     },
     "alt:datagrip:app:dbgate.intro": {
-      "h": "550d2a1b3eab",
-      "t": "DbGate Community は SQL データベースと MongoDB 向けの無料でオープンソースのデータベースアプリです。"
+      "h": "07cbf14ea7a1",
+      "t": "DbGate Community は、SQL と MongoDB の両方を使う方におすすめの、無料のオープンソースアプリです。編集内容を保存する前に、その編集に伴う SQL を確認できます。"
     },
     "alt:datagrip:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -283,10 +291,6 @@
     "alt:datagrip:app:dbgate.slides[1].alt": {
       "h": "5f7969872ca2",
       "t": "自分で EXPLAIN ANALYZE を実行したことによる、DbGate でのテキストとしてのクエリプランです。"
-    },
-    "alt:datagrip:app:dbgate.slides[1].caption": {
-      "h": "59b7fadcabd2",
-      "t": "DbGate は自分で EXPLAIN を実行した後にクエリプランをテキストとして表示します。DataGrip と DBeaver はそれをコスト付きツリーとして描きます。"
     },
     "alt:datagrip:app:dbgate.rev.intro": {
       "h": "15c69935b21e",
@@ -305,8 +309,8 @@
       "t": "**結合を書いてくれます。** Insert SQL Join はテーブル間の外部キーから一致する列を埋めます。"
     },
     "alt:datagrip:app:dbgate.rev.bad[0]": {
-      "h": "e9cc4ba7bc23",
-      "t": "**データベースの比較には Premium が必要です。** DbGate の比較ツールは有料 Premium 版に移ったため、2つのデータベースを互いに照合するには追加料金がかかります。"
+      "h": "5ea162fce1a8",
+      "t": "**データベースの比較には追加料金がかかります。** DbGate の比較ツールは Premium 限定です。"
     },
     "alt:datagrip:app:dbgate.rev.bad[1]": {
       "h": "a99ab7185767",
@@ -432,261 +436,13 @@
       "h": "ab3c65b66ab1",
       "t": "DbGate が DataGrip 接続をインポートできるか確認していません。サーバーアドレス、ユーザー名、パスワードを手元に用意してください。"
     },
-    "alt:datagrip:cred[0].text": {
-      "h": "3385fdfd54b6",
-      "t": "DbGate の画像: DbGate は自分で EXPLAIN を実行した後にクエリプランをテキストとして表示します。DataGrip と DBeaver はそれをコスト付きツリーとして描きます。"
-    },
-    "orig:datagrip:plans": {
-      "h": "7857affc0efc",
-      "t": "DataGrip は **非商用利用では無料** です。商業業務では、個人サブスクリプションは初年度 $109、2年目 $87、その後は年額 $65、または月額 $10.90 です。JetBrains は2027年2月1日から始まる新料金を発表しました。価格は2026年12月に確認しました。"
-    },
-    "orig:datagrip:guideLink": {
-      "h": "2a2e35c569ee",
-      "t": "DataGrip 代替品を比較する"
-    },
-    "orig:datagrip:win.alt": {
-      "h": "a2cc1bf54d36",
-      "t": "その下に結果がある、DataGrip で収益により航空路線をランキングするクエリ"
-    },
-    "orig:datagrip:slides[0].alt": {
-      "h": "988bedd08304",
-      "t": "条件を入力している間、一致する列4つを提案する DataGrip です。"
-    },
-    "orig:datagrip:slides[1].alt": {
-      "h": "0915f242cc9a",
-      "t": "DataGrip のテーブルエディターで Delayed に変更されハイライトされたフライトステータスです。"
-    },
-    "orig:datagrip:slides[2].alt": {
-      "h": "8948693df838",
-      "t": "DataGrip が描いた、航空会社データベースのテーブルとその間のリンクです。"
-    },
-    "orig:datagrip:slides[3].alt": {
-      "h": "d324fe5ba657",
-      "t": "コスト付きツリーとして表示されたクエリプランがある DataGrip です。"
-    },
-    "orig:datagrip:ch[0].fit": {
-      "h": "ccb0de48650e",
-      "t": "クエリと返す行のシンプルな表示向け"
-    },
-    "orig:datagrip:ch[1].fit": {
-      "h": "a02ffa75ab4b",
-      "t": "PostgreSQL がクエリをどのように実行するかの画像向け"
-    },
-    "orig:datagrip:ch[2].fit": {
-      "h": "5a9b8e653fc9",
-      "t": "次の行に移動しながら変更を保存することに抵抗がない場合の MySQL テーブル編集向け"
-    },
-    "orig:datagrip:perf.summary": {
-      "h": "d92dfbd07c60",
-      "t": "PostgreSQL では、DBeaver が200万行を CSV にエクスポートするのに約16秒速く節約しました。DataGrip は閲覧用に50,000行を読み込むのに約19秒速く節約しました。"
-    },
-    "orig:datagrip:perf.scope": {
-      "h": "43021d06ddcf",
-      "t": "Mac 1台で4作業、各5ラウンド。"
-    },
-    "orig:datagrip:perf.method": {
-      "h": "31dc2503f59b",
-      "t": "2026年12月24日 · 同じ PostgreSQL 16.4 データベースで4作業を計測しました。結合の実行、50,000行の読み込み、2,000,000行の CSV へのエクスポート、5,000テーブルの一覧です。アプリの起動、クエリの入力、データの編集、その他のデータベースは計測していません。DataGrip 2026.3.2 と DBeaver 26.3.1 を、M2 Pro、16 GB、macOS 26.5.2 の MacBook Pro で実行しました。5ラウンド、順番に先頭を交代しました。各時間はクリックまたはキー入力から結果が画面に表示されるまでを測り、エクスポートではファイルが完成するまでを測ります。"
-    },
-    "orig:datagrip:perf.limits": {
-      "h": "abac97792b47",
-      "t": "DataGrip は結合で最初に500行を読み込み、DBeaver は最大50,000行を読み込みました。50,000行の作業ではどちらも50,000に設定されていました。5,000テーブルの一覧には、両アプリでデータベースへの接続が含まれます。エクスポートオプションの選択とファイル名の入力は時間に含まれません。それにより、私たち自身の確認を含め、DataGrip ではエクスポート1回あたり約8秒、DBeaver では約14秒が省かれました。エクスポートは、アプリがメッセージを表示したときではなくファイルが完成したときに終わります。2つのファイルはサイズで約3%異なります。DataGrip は時刻を小数点以下6桁で書き、DBeaver は3桁で書くためです。どちらも正しい2,000,000行を持っていました。DataGrip の同梱 AI プラグインはオフにされていました。3ラウンド後、DBeaver の最も遅いエクスポートは最も速いエクスポートより17% (1.0秒) 上でした。15%を超え、かつ0.25秒を超える場合、ルールではさらに2ラウンドを求めます。すべて5ラウンドが数えられます。余分な2ラウンドは最初の3ラウンドの時間を見た後に注文しました。ルール自体は第1ラウンド前に書かれていました。第3ラウンドと第4ラウンドの間に、同じ Mac で別のデータベーステストを実行しました。2つの早期ラウンドは私たち自身のテストキットの不具合で止まりました。その時間を調べずに両アプリの両ラウンドを除外しました。確認画像の覆いが DBeaver の結果の一部を隠しました。画像リーダーは依然として40枚すべての画像を受け入れました。ステップ中は1回だけ確認しました。"
-    },
-    "orig:datagrip:perf.evidence": {
-      "h": "de8f07005af5",
-      "t": "すべての計測を見る"
-    },
-    "orig:datagrip:perf.short[883847275f48]": {
-      "h": "883847275f48",
-      "t": "結合を実行する"
-    },
-    "orig:datagrip:perf.short[a3a0b2397fe2]": {
-      "h": "a3a0b2397fe2",
-      "t": "50,000行を読み込む"
-    },
-    "orig:datagrip:perf.short[73194761249a]": {
-      "h": "73194761249a",
-      "t": "CSV にエクスポートする"
-    },
-    "orig:datagrip:perf.short[5731ce858107]": {
-      "h": "5731ce858107",
-      "t": "5,000テーブルを一覧する"
-    },
-    "orig:datagrip:st:everyday-query.heading": {
-      "h": "fc574aa632e5",
-      "t": "各アプリでの1日の作業はどんな感じですか？"
-    },
-    "orig:datagrip:st:everyday-query.body": {
-      "h": "8d2b850cbbb0",
-      "t": "**テーブル、SQL、結果を一緒に視界に保てます。** Mac では、DataGrip と DBeaver Community はどちらもクエリを返す行の上に置きます。Beekeeper Studio はその周りにもっとスペースを残します。HeidiSQL の例はより小さな MySQL コピーを使い、収益ではなく便数で路線をランキングします。"
-    },
-    "orig:datagrip:st:everyday-query.img[0].alt": {
-      "h": "db0cd099ef40",
-      "t": "DataGrip での収益による航空路線ランキング"
-    },
-    "orig:datagrip:st:everyday-query.img[1].alt": {
-      "h": "fac8731ed34e",
-      "t": "DBeaver での収益による航空路線ランキング"
-    },
-    "orig:datagrip:st:everyday-query.img[2].alt": {
-      "h": "6d293cbc06de",
-      "t": "Beekeeper Studio での収益による航空路線ランキング"
-    },
-    "orig:datagrip:st:everyday-query.img[3].alt": {
-      "h": "aba7bc54dea5",
-      "t": "DbGate での収益による航空路線ランキング"
-    },
-    "orig:datagrip:st:everyday-query.img[4].alt": {
-      "h": "32f951960b82",
-      "t": "pgAdmin での収益による航空路線ランキング"
-    },
-    "orig:datagrip:st:everyday-query.img[5].alt": {
-      "h": "5e183cf8b5b9",
-      "t": "HeidiSQL での便数による航空路線ランキング"
-    },
-    "orig:datagrip:st:everyday-query.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "航空会社は、"
-    },
-    "orig:datagrip:st:everyday-query.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional による Airlines デモデータベースです"
-    },
-    "orig:datagrip:st:everyday-query.credit[2]": {
-      "h": "f435a0332168",
-      "t": "MIT ライセンスの下で使用しています。その乗客は架空のものです。"
-    },
-    "orig:datagrip:st:fixing-data.heading": {
-      "h": "4e6aeb2bd1dc",
-      "t": "何も壊さずにデータを修正できますか？"
-    },
-    "orig:datagrip:st:fixing-data.body": {
-      "h": "8c21128996af",
-      "t": "**DataGrip と DBeaver Community はずれに気づく機会を与えてくれます。** テーブルで便ステータスを変更すると、送信または保存するまで編集がハイライトされたままです。Beekeeper Studio、DbGate、pgAdmin も編集を保留します。HeidiSQL では、別の行へ移動すると変更が保存されます。"
-    },
-    "orig:datagrip:st:fixing-data.img[0].alt": {
-      "h": "73eef96b2a08",
-      "t": "DataGrip で送信待ちの変更済み便"
-    },
-    "orig:datagrip:st:fixing-data.img[1].alt": {
-      "h": "74fb9bfdf4a9",
-      "t": "DBeaver で保存待ちの変更済み便"
-    },
-    "orig:datagrip:st:fixing-data.img[2].alt": {
-      "h": "d5959b35e7aa",
-      "t": "Beekeeper Studio で Apply 待ちの変更済み便"
-    },
-    "orig:datagrip:st:fixing-data.img[3].alt": {
-      "h": "266fa515699f",
-      "t": "DbGate で保存待ちの変更済み便"
-    },
-    "orig:datagrip:st:fixing-data.img[4].alt": {
-      "h": "9f0e48519187",
-      "t": "pgAdmin で保存待ちの変更済み便"
-    },
-    "orig:datagrip:st:fixing-data.img[5].alt": {
-      "h": "29b6fd6fedf1",
-      "t": "別の行へ移動する直前に保存される HeidiSQL での変更済み便"
-    },
-    "orig:datagrip:st:fixing-data.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "航空会社は、"
-    },
-    "orig:datagrip:st:fixing-data.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional による Airlines デモデータベースです"
-    },
-    "orig:datagrip:st:fixing-data.credit[2]": {
-      "h": "f435a0332168",
-      "t": "MIT ライセンスの下で使用しています。その乗客は架空のものです。"
-    },
-    "orig:datagrip:st:database-diagram.heading": {
-      "h": "fee1b9b48b11",
-      "t": "データベースがどのように組み合わさるか見られますか？"
-    },
-    "orig:datagrip:st:database-diagram.body": {
-      "h": "057b5d03b979",
-      "t": "**引き継いだデータベースでは図から始めてください。** DataGrip、DBeaver Community、DbGate、pgAdmin は関連テーブル間に線を描きます。下の無料の Beekeeper Studio と HeidiSQL ウィンドウは代わりに単一テーブルの列を表示します。"
-    },
-    "orig:datagrip:st:database-diagram.img[0].alt": {
-      "h": "118194652ce7",
-      "t": "DataGrip での図としての航空会社データベース"
-    },
-    "orig:datagrip:st:database-diagram.img[1].alt": {
-      "h": "dd2bd06c7553",
-      "t": "DBeaver での図としての航空会社データベース"
-    },
-    "orig:datagrip:st:database-diagram.img[2].alt": {
-      "h": "f66a8d998288",
-      "t": "DbGate での図としての航空会社データベース"
-    },
-    "orig:datagrip:st:database-diagram.img[3].alt": {
-      "h": "77fa644435fa",
-      "t": "pgAdmin での図としての航空会社データベース"
-    },
-    "orig:datagrip:st:database-diagram.img[4].alt": {
-      "h": "1a067fd3ee95",
-      "t": "Beekeeper Studio に一覧された1テーブルの列"
-    },
-    "orig:datagrip:st:database-diagram.img[5].alt": {
-      "h": "6e8e27889c43",
-      "t": "HeidiSQL のテーブルエディターで開いた flights テーブル"
-    },
-    "orig:datagrip:st:database-diagram.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "航空会社は、"
-    },
-    "orig:datagrip:st:database-diagram.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional による Airlines デモデータベースです"
-    },
-    "orig:datagrip:st:database-diagram.credit[2]": {
-      "h": "f435a0332168",
-      "t": "MIT ライセンスの下で使用しています。その乗客は架空のものです。"
-    },
-    "orig:datagrip:st:slow-query.heading": {
-      "h": "c843b92f96ee",
-      "t": "クエリが遅い理由を調べられますか？"
-    },
-    "orig:datagrip:st:slow-query.body": {
-      "h": "2f8dcd18efa0",
-      "t": "**DataGrip と DBeaver Community はクエリプランをツリーとして表示します。** 各ステップのそばの見積もりが、どこを調査すべきか決めるのを助けます。pgAdmin は図を描き、DbGate と Beekeeper Studio はプランをテキストとして表示します。クエリは異なるため、これらの画像はコストではなく表示を比較するのに使ってください。"
-    },
-    "orig:datagrip:st:slow-query.img[0].alt": {
-      "h": "60bb04c54825",
-      "t": "DataGrip でのツリーとしてのクエリプラン"
-    },
-    "orig:datagrip:st:slow-query.img[1].alt": {
-      "h": "859044ef03ba",
-      "t": "DBeaver でのツリーとしてのクエリプラン"
-    },
-    "orig:datagrip:st:slow-query.img[2].alt": {
-      "h": "f8961fc7df79",
-      "t": "pgAdmin でつながったステップとして描かれたクエリプラン"
-    },
-    "orig:datagrip:st:slow-query.img[3].alt": {
-      "h": "8eee56f02578",
-      "t": "DbGate でのテキストとしてのクエリプラン"
-    },
-    "orig:datagrip:st:slow-query.img[4].alt": {
-      "h": "ce3b4309f0f8",
-      "t": "Beekeeper Studio でのテキストとしてのクエリプラン"
-    },
-    "orig:datagrip:st:slow-query.credit[0]": {
-      "h": "a1e0bccdacd7",
-      "t": "航空会社は、"
-    },
-    "orig:datagrip:st:slow-query.credit[1]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional による Airlines デモデータベースです"
-    },
-    "orig:datagrip:st:slow-query.credit[2]": {
-      "h": "f435a0332168",
-      "t": "MIT ライセンスの下で使用しています。その乗客は架空のものです。"
+    "cmp:datagrip:gridIntro": {
+      "h": "bc727812688a",
+      "t": "**DbGate では MongoDB を無料で使えます。** DBeaver ではクエリプランを視覚的に確認できます。保存済みのクエリをまたいで列名を変更するなら、DataGrip を使い続けましょう。"
     },
     "cmp:datagrip:takeaway": {
-      "h": "683c7cf8068c",
-      "t": "**DBeaver に切り替えてください**。職場で多くの種類のデータベースを使い、無料アプリ1つが欲しい場合です。\n\n**DbGate に切り替えてください**。職場の MongoDB が DBeaver が残す空白である場合です。\n\n**DataGrip を使い続けてください**。1日の大部分で複雑な SQL を書く場合です。その補完、安全なリネーム、比較は、無料アプリが一緒には一致しない部分です。個人プロジェクトでだけ使う場合も使い続けてください。そこではすでに無料です。"
+      "h": "41fa3e6bcf32",
+      "t": "仕事でさまざまな種類のデータベースを使っていて、無料のアプリを1つにまとめたいなら、DBeaver に乗り換えましょう。\n\nDBeaver では対応できない、仕事で使う MongoDB が必要なら、DbGate に乗り換えましょう。\n\n一日の大半を複雑な SQL の作成に費やすなら、DataGrip を使い続けましょう。**補完、安全な名前変更、比較機能をすべて備えている点で、無料アプリは DataGrip に及びません。**個人プロジェクトだけに使っている場合も、すでに無料で利用できるので、そのまま使い続けましょう。"
     },
     "cmp:datagrip:method": {
       "h": "4a2958369d36",
@@ -869,8 +625,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:datagrip:trial.summary": {
-      "h": "d92dfbd07c60",
-      "t": "PostgreSQL では、DBeaver が200万行を CSV にエクスポートするのに約16秒速く節約しました。DataGrip は閲覧用に50,000行を読み込むのに約19秒速く節約しました。"
+      "h": "6b332f63fff5",
+      "t": "**閲覧は DataGrip、エクスポートは DBeaver のほうが速く完了しました。** DataGrip は大きな PostgreSQL の結果を約 19 秒早く表示しました。DBeaver は大きな CSV のエクスポートを約 16 秒早く完了しました。"
     },
     "cmp:datagrip:trial.method": {
       "h": "c2bfb1d13724",
@@ -884,13 +640,53 @@
       "h": "1ecf5765c3f7",
       "t": "2026年12月24日 · 同じ PostgreSQL 16.4 データベースで4作業を計測しました。結合の実行、50,000行の読み込み、2,000,000行の CSV へのエクスポート、5,000テーブルの一覧です。アプリの起動、クエリの入力、データの編集、その他のデータベースは計測していません。DataGrip 2026.3.2 と DbGate Community 7.4.0 を、M2 Pro、16 GB、macOS 26.5.2 の MacBook Pro で実行しました。3ラウンド、順番に先頭を交代しました。各時間はクリックまたはキー入力から結果が画面に表示されるまでを測り、エクスポートではファイルが完成するまでを測ります。DataGrip の評価は DBeaver とのテストに基づいています。ここで DataGrip を再度実行したのは DbGate と比較するためだけです。DataGrip は結合で最初に500行を読み込みました。DbGate のステータスバーは2,880を表示しました。テーブルの一覧には、両アプリでデータベースへの接続が含まれます。DataGrip は1スキーマの5,000テーブルを挙げ、DbGate はデータベース全体の5,006テーブルすべてを挙げました。DbGate は読み込み中も最初に名前を表示します。どちらも一覧が完成するまで計測しました。エクスポートオプションの選択とファイル名の入力は時間に含まれません。それにより、私たち自身の確認を含め、DataGrip ではエクスポート1回あたり約8秒、DbGate では約4秒が省かれました。エクスポートは、アプリがメッセージを表示したときではなくファイルが完成したときに終わります。DataGrip のファイルは約7%大きかったです。どちらも正しい2,000,000行を持っていました。DbGate はすべての行を読み込む前に聞きます。テスト前に「Don’t ask again」を1回チェックしました。DataGrip を50,000行に設定したのと同様です。DataGrip の同梱 AI プラグイン、および DbGate のアップデートと使用統計はオフにされていました。私たちのタイマーは255段階中1段階の色の違いを無視します。最後の表示可能な変更から約1秒後、DbGate の画像は50,000行とテーブル一覧という2作業の終わりに1段階ずつずれます。その最後のずれを数えると、それぞれに約1秒が加わります。DbGate は A を保持し、4作業すべてで依然として短い時間を持っていたでしょう。数えられるラウンドの前に、最初の練習を廃棄しました。画像リーダーが DbGate の最初のテーブル名を完成した一覧と取り違えたためです。両アプリについて質問を明確にし、練習を繰り返しました。ステップ中は1回だけ確認しました。"
     },
-    "gr:alternatives/datagrip:DBeaver:Compatibility.s": {
-      "h": "82b2f67a1c1f",
-      "t": "3つすべてがすでに持っているデータベースに接続します。保存された接続、クエリ、設定がどれだけ引き継がれるかはテストしていません。"
+    "cmp:datagrip:qa[0][0]": {
+      "h": "e0575efcce52",
+      "t": "DataGrip は無料ですか？"
     },
-    "gr:alternatives/datagrip:DBeaver:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+    "cmp:datagrip:qa[0][1]": {
+      "h": "2c90c6032c51",
+      "t": "**DataGrip は非営利目的なら無料です。**有料の仕事で使うにはサブスクリプションが必要です。1人あたり年額 $109 からで、2年目と3年目は料金が安くなります。DBeaver Community も仕事で無料で使えます。"
+    },
+    "cmp:datagrip:qa[0][2]": {
+      "h": "b0446f725ef9",
+      "t": "DataGrip の料金"
+    },
+    "cmp:datagrip:qa[1][0]": {
+      "h": "d817f000a81f",
+      "t": "MongoDB に対応している、無料の DataGrip 代替アプリはどれですか？"
+    },
+    "cmp:datagrip:qa[1][1]": {
+      "h": "c9ad02a81964",
+      "t": "**ここで紹介する2つの無料アプリのうち、DbGate が対応しています。**DbGate では無料版で MongoDB を使えます。DBeaver で MongoDB を使うには有料版が必要です。"
+    },
+    "cmp:datagrip:qa[1][2]": {
+      "h": "64f8ae24630c",
+      "t": "DbGate の対応データベース"
+    },
+    "cmp:datagrip:qa[2][0]": {
+      "h": "38b2bec7bb89",
+      "t": "DataGrip をやめるとデータが失われますか？"
+    },
+    "cmp:datagrip:qa[2][1]": {
+      "h": "78b015edabdf",
+      "t": "**いいえ。どのアプリで開いても、データはデータベースに保存されたままです。**DBeaver では DataGrip の接続をインポートできますが、パスワードと SSH キーはインポートされません。ユーザー名とあわせて、手元に用意しておきましょう。SQL ファイルは DBeaver と DbGate でも開けます。乗り換えを決めるまで、アプリを並行して使うこともできます。"
+    },
+    "cmp:datagrip:qa[2][2]": {
+      "h": "e5783224508d",
+      "t": "DBeaver で接続をインポートする方法"
+    },
+    "cmp:datagrip:qa[3][0]": {
+      "h": "2ec65580bb24",
+      "t": "DataGrip を使い続けるのがおすすめなのはどんな人ですか？"
+    },
+    "cmp:datagrip:qa[3][1]": {
+      "h": "e2d72d932177",
+      "t": "**データベースの比較、結果のグラフ化、名前の変更をよく行うなら、使い続けましょう。**ここで紹介する無料アプリには、これらすべてを備えたものはありません。主にデータを調べたり、ときどき行を修正したりするだけなら、乗り換えましょう。"
+    },
+    "cmp:datagrip:qa[3][2]": {
+      "h": "0565ea5c57e7",
+      "t": "DataGrip で2つのデータベースを比較する方法"
     },
     "gr:alternatives/datagrip:DataGrip:Compatibility.s": {
       "h": "82b2f67a1c1f",
@@ -900,17 +696,9 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/datagrip:DbGate:Compatibility.s": {
-      "h": "82b2f67a1c1f",
-      "t": "3つすべてがすでに持っているデータベースに接続します。保存された接続、クエリ、設定がどれだけ引き継がれるかはテストしていません。"
-    },
-    "gr:alternatives/datagrip:DbGate:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/datagrip:DbGate:User feedback.s": {
-      "h": "7440e7dc8f18",
-      "t": "DbGate のユーザーからの評価を付けるために必要な、40件の一次情報の意見は確認できていません。"
+      "h": "832c29386b4a",
+      "t": "DbGate のユーザー評価を採点するために必要な、実際の利用者による10件の意見は、まだ確認できていません。"
     },
     "gr:alternatives/datagrip:DbGate:User feedback.st": {
       "h": "a1854e1350e4",

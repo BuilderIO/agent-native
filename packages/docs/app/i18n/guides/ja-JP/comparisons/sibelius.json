@@ -1,0 +1,556 @@
+{
+  "units": {
+    "alt:sibelius:lead": {
+      "h": "bac526e4d145",
+      "t": "**Sibelius から乗り換える多くの人には、MuseScore Studio がおすすめです。**画面上で音符をクリックして入力したり、演奏して入力したりでき、各奏者のパートは総譜と連動します。音楽をテキストで入力したい方や、印刷した楽譜の見た目を重視する方には LilyPond が向いています。"
+    },
+    "alt:sibelius:overview": {
+      "h": "a9d667f9ec6d",
+      "t": "MuseScore Studio は、人数にかかわらず無料で使えます。LilyPond も無料ですが、使い方が大きく変わり、移行した楽譜の修正が必要になることもよくあります。**出版社や写譜者が Sibelius のファイルを求めるなら、Sibelius を使い続けましょう。**どちらの無料アプリも Sibelius のファイルを開けません。乗り換えに必要な MusicXML を書き出せるのは、有料版の Sibelius だけです。"
+    },
+    "alt:sibelius:orig.intro": {
+      "h": "5ec7fbfcbfaf",
+      "t": "Sibelius は Avid の楽譜作成ソフトです。**総譜を変更すると、奏者のパートも連動した状態にできます。**編集できるパートの範囲は、エディションによって異なります。"
+    },
+    "alt:sibelius:orig.slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "Sibelius Ultimate でギター2本の楽譜を開いた画面。「Notations」ツールの下に音符とタブ譜が表示されています"
+    },
+    "alt:sibelius:orig.slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "有料版の Ultimate です。Sibelius は Avid の商標です。Avid はこのガイドとは関係ありません。"
+    },
+    "alt:sibelius:orig.rev.intro": {
+      "h": "eb94e297bcf9",
+      "t": "コンサート当日の朝に指揮者から変更を求められても、総譜を修正し、影響するパートを確認できます。Sibelius Ultimate なら、パートを最も細かく調整できます。"
+    },
+    "alt:sibelius:orig.rev.good[0]": {
+      "h": "30e85dfebe65",
+      "t": "**直前の変更にも対応できます。**ある作曲家は、リハーサル中に何度も書き直しながら、全編のミュージカル4作品をこのソフトで舞台に上げました。"
+    },
+    "alt:sibelius:orig.rev.good[1]": {
+      "h": "37368ad0e5c8",
+      "t": "**休符に合わせて譜めくりを計画できます。**Sibelius Ultimate では、奏者が譜めくりできる場所に改ページを設定し、難しい譜めくりに警告を付けられます。"
+    },
+    "alt:sibelius:orig.rev.bad[0]": {
+      "h": "704ed7e9f606",
+      "t": "**Sibelius First は最大8段までです。**それ以上の編成の楽譜を編集するには、有料版が必要です。"
+    },
+    "alt:sibelius:orig.rev.bad[1]": {
+      "h": "e6b0a8eb546b",
+      "t": "**作品の移行には準備が必要です。**First は MusicXML を開けますが、書き出しはできません。まだ使えるうちに、Artist または Ultimate で MusicXML 形式のコピーを保存しましょう。"
+    },
+    "alt:sibelius:orig.rev.q[0].text": {
+      "h": "3a1c2e3948c8",
+      "t": "厳しいリハーサル日程の中でも、Sibelius はとても使いやすかったです。"
+    },
+    "alt:sibelius:orig.rev.q[0].source": {
+      "h": "dc94b2db56bc",
+      "t": "Conrad Askland、2021年、ミュージカル4作品について"
+    },
+    "alt:sibelius:orig.rev.q[1].text": {
+      "h": "d8b00174c014",
+      "t": "Sibelius のほうがずっと使いやすいと感じました…"
+    },
+    "alt:sibelius:orig.rev.q[1].source": {
+      "h": "1cb2662a0b17",
+      "t": "Hacker News、2024年、Finale を長年使った後の感想"
+    },
+    "alt:sibelius:orig.rev.link": {
+      "h": "e2daa9970532",
+      "t": "Sibelius を見る"
+    },
+    "alt:sibelius:orig.rev.qa[0].q": {
+      "h": "3e5a93adaae9",
+      "t": "MuseScore Studio を使っている奏者に楽譜を送れますか？"
+    },
+    "alt:sibelius:orig.rev.qa[0].a": {
+      "h": "e4f9035d5d0e",
+      "t": "**相手が編集する必要がある場合は、MusicXML を送りましょう。**Avid によると、MusicXML の書き出しは Artist と Ultimate で利用できます。\n\n余白や改ページの参考として、印刷した楽譜か PDF も添えましょう。"
+    },
+    "alt:sibelius:orig.rev.qa[0].sources[0]": {
+      "h": "1e78ff43ecf2",
+      "t": "Avid の Sibelius エディションガイド"
+    },
+    "alt:sibelius:orig.rev.qa[1].q": {
+      "h": "f12a328c68a9",
+      "t": "Sibelius は MuseScore Studio より使いやすいですか？"
+    },
+    "alt:sibelius:orig.rev.qa[1].a": {
+      "h": "cf363236e02a",
+      "t": "**使い慣れたソフトによって変わります。**Finale を長年使っていたあるユーザーは、Sibelius のほうが Finale より使いやすいと感じました。\n\n家族の楽譜を Sibelius でデジタル化した人は、後になって MuseScore を選べばよかったと思ったそうです。"
+    },
+    "alt:sibelius:orig.rev.qa[1].sources[0]": {
+      "h": "2a9a9163132b",
+      "t": "Sibelius について語る元 Finale ユーザー"
+    },
+    "alt:sibelius:orig.rev.qa[1].sources[1]": {
+      "h": "2cbfc28af55e",
+      "t": "Sibelius を選んだことを後悔しているユーザー"
+    },
+    "alt:sibelius:app:musescore.intro": {
+      "h": "56c2e191a333",
+      "t": "MuseScore Studio は、楽譜作成用の無料オープンソースアプリです。**8段までという制限はありません。**学校の吹奏楽部でも交響楽団でも、同じ機能を使えます。"
+    },
+    "alt:sibelius:app:musescore.slides[0].alt": {
+      "h": "c6f892327bd5",
+      "t": "MuseScore Studio で弦楽四重奏のベートーヴェン《大フーガ》の冒頭ページを開いた画面。左側に記号パレットが表示されています"
+    },
+    "alt:sibelius:app:musescore.slides[1].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "MuseScore Studio で《大フーガ》のチェロパートを開いた画面。4人の奏者それぞれのタブが表示されています"
+    },
+    "alt:sibelius:app:musescore.rev.intro": {
+      "h": "390057f5b54a",
+      "t": "MuseScore Studio は、誰でも無料で楽譜を開けるため、教師や編曲者、地域の音楽団体に向いています。楽譜を一度作れば、各奏者に連動したパートを用意できます。"
+    },
+    "alt:sibelius:app:musescore.rev.good[0]": {
+      "h": "6c8198835648",
+      "t": "**総譜の変更は各パートにも反映されます。**各奏者のパートは総譜と連動し、それぞれ別のタブで開きます。弦楽四重奏なら、チェロのタブに切り替えるだけで、その奏者に渡る譜面を確認できます。"
+    },
+    "alt:sibelius:app:musescore.rev.good[1]": {
+      "h": "a82f60b7ffb4",
+      "t": "**各パートをまとめて配布できます。**MuseScore のハンドブックでは、サブスクリプションなしで各パートを個別の PDF として書き出す方法を説明しています。"
+    },
+    "alt:sibelius:app:musescore.rev.good[2]": {
+      "h": "d80dfbc5b62c",
+      "t": "**音符を入力すると、その場で音を確認できます。**ある音楽家は、再生機能と、音符がすぐ楽譜に表示される点を特に評価していました。"
+    },
+    "alt:sibelius:app:musescore.rev.bad[0]": {
+      "h": "662164f84b4f",
+      "t": "**下書きは窮屈に感じることがあります。**ある音楽家は、各小節の拍数を保ちながら試行錯誤するのが難しいと感じました。"
+    },
+    "alt:sibelius:app:musescore.rev.bad[1]": {
+      "h": "cbb2d1646df1",
+      "t": "**譜めくりには注意が必要です。**Check page turns Mod は短い休符を見つけてくれますが、各パートの改ページは自分で移動する必要があります。"
+    },
+    "alt:sibelius:app:musescore.rev.q[0].text": {
+      "h": "0b88937225ce",
+      "t": "Lilypond を使うことも考えましたが、Musescore の自動再生機能がとても気に入っています。音符を置いてから結果が表示されるまでの遅れがないのもいいですね。"
+    },
+    "alt:sibelius:app:musescore.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:sibelius:app:musescore.rev.q[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse score は、小節ごとの音符数や音価が正確に合うようにすることに、とてもこだわります。"
+    },
+    "alt:sibelius:app:musescore.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "alt:sibelius:app:musescore.rev.qa[0].q": {
+      "h": "91e89bc4236e",
+      "t": "MuseScore Studio は本当に無料ですか？"
+    },
+    "alt:sibelius:app:musescore.rev.qa[0].a": {
+      "h": "fcdd5042ce7a",
+      "t": "**はい、すべて無料です。**musescore.com は楽譜を共有したりダウンロードしたりするための別のウェブサイトです。自分の楽譜を作成、印刷、書き出しするのに使う必要はありません。"
+    },
+    "alt:sibelius:app:musescore.rev.qa[0].sources[0]": {
+      "h": "7b2b83b6e609",
+      "t": "GitHub の MuseScore Studio"
+    },
+    "alt:sibelius:app:musescore.rev.qa[1].q": {
+      "h": "4004cc1514f5",
+      "t": "まだ Sibelius を使っている人と一緒に作業できますか？"
+    },
+    "alt:sibelius:app:musescore.rev.qa[1].a": {
+      "h": "e92b30a45ea4",
+      "t": "**どちらが原本を管理するか、先に決めておきましょう。**Avid によると、Sibelius First は MusicXML を読み込めますが、送り返すには Artist または Ultimate が必要です。\n\nある音楽家は、楽譜を双方向に移すと問題が起きたと報告しています。仕上げのレイアウトは一方のアプリで行い、印刷したパートを共有しましょう。"
+    },
+    "alt:sibelius:app:musescore.rev.qa[1].sources[0]": {
+      "h": "02e36ad2517d",
+      "t": "各エディションで書き出せる形式についての Avid ガイド"
+    },
+    "alt:sibelius:app:musescore.rev.qa[1].sources[1]": {
+      "h": "ecc1400c6ade",
+      "t": "ファイルを双方向に移したユーザーの体験談"
+    },
+    "alt:sibelius:app:lilypond.intro": {
+      "h": "311d09e226d7",
+      "t": "LilyPond は、入力したテキストから楽譜を浄書する無料のオープンソースプログラムです。Frescobaldi は、そのテキスト入力に特化したエディターです。**五線上の音符をクリックして入力することはできません。**"
+    },
+    "alt:sibelius:app:lilypond.slides[0].alt": {
+      "h": "be6bc0aab1b9",
+      "t": "左側の Frescobaldi にテキストで入力したバッハのコラール、右側に完成した1ページの楽譜"
+    },
+    "alt:sibelius:app:lilypond.slides[1].alt": {
+      "h": "edadf3fe05f6",
+      "t": "左側の Frescobaldi に LilyPond のテキストで入力したショパンの前奏曲 ハ短調、右側に完成した1ページのピアノ譜"
+    },
+    "alt:sibelius:app:lilypond.rev.intro": {
+      "h": "13d7e9e125bd",
+      "t": "LilyPond は、テキストでの作業が好きで、同じ曲を何度も改訂する人に向いています。音符を文字や単語で入力すると、LilyPond が印刷用の楽譜に仕上げます。"
+    },
+    "alt:sibelius:app:lilypond.rev.good[0]": {
+      "h": "3db2b2645f14",
+      "t": "**ひとつのテキストファイルから総譜とすべてのパートを作れます。**音符を一度変更すれば、総譜と奏者のパートの両方に反映されます。"
+    },
+    "alt:sibelius:app:lilypond.rev.good[1]": {
+      "h": "faa465ab41ba",
+      "t": "**印刷した楽譜の仕上がりを重視しています。**LilyPond は伝統的なクラシック音楽の浄書の見た目を目指しています。譜めくりを長い休符や自分で指定した場所に合わせることもできます。"
+    },
+    "alt:sibelius:app:lilypond.rev.good[2]": {
+      "h": "224c7a8e2c04",
+      "t": "**有料版限定の機能はありません。**五線の段数に制限はなく、LilyPond とそのエディター Frescobaldi はどちらも無料です。"
+    },
+    "alt:sibelius:app:lilypond.rev.bad[0]": {
+      "h": "f4da75d52c37",
+      "t": "**音楽はクリックで入力せず、テキストで入力します。**Frescobaldi は LilyPond ファイル用のテキストエディターです。音符をクリックすると、その音符のテキスト位置にカーソルが移動します。マウスで音を確かめながら下書きする人には、日々この違いを感じるでしょう。"
+    },
+    "alt:sibelius:app:lilypond.rev.bad[1]": {
+      "h": "058d2f4e03d9",
+      "t": "**移行した楽譜は修正が必要だと考えておきましょう。**試した楽譜の多くに、タイの欠落や音符と歌詞のずれなどの誤りがあり、ページがまったく表示されないものもありました。MusicXML 形式での書き戻しは、まだ試験段階です。"
+    },
+    "alt:sibelius:app:lilypond.rev.bad[2]": {
+      "h": "ac50e4bf2522",
+      "t": "**ページを確認するには、もう一度生成します。**テキストを入力して LilyPond を実行し、エラーを修正したら、再度実行して新しいページを確認します。"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[0].q": {
+      "h": "9ab24005cdbf",
+      "t": "Sibelius や MuseScore Studio を使っている人は、私の LilyPond の楽譜を編集できますか？"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[0].a": {
+      "h": "3b8b59aaae2a",
+      "t": "**読むだけ、または音を聴くだけなら PDF か MIDI ファイルを送りましょう。編集が必要なら、まず MusicXML を試してください。**\n\nFrescobaldi では、MusicXML の書き出しは試験段階とされています。LilyPond 自体は楽譜から MIDI ファイルを作成できますが、別のプログラムで再生するまでは音は鳴りません。"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[0].sources[0]": {
+      "h": "6c84d6f99ed8",
+      "t": "GitHub の Frescobaldi"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[0].sources[1]": {
+      "h": "c8f8ac6e32d6",
+      "t": "LilyPond の記譜法リファレンス「Creating MIDI output」"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[1].q": {
+      "h": "7f42ca22e1b4",
+      "t": "テキスト入力による記譜は、どんな人に向いていますか？"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[1].a": {
+      "h": "570b1f695f19",
+      "t": "**同じファイルを何度も改訂し、印刷した楽譜のレイアウトを保ちたい人に向いています。**同じ名前を付けた音楽から総譜と移調したパートを作れるため、変更をすべてのパートに反映しやすくなります。\n\n音符をクリックして音を確かめながら曲を作り始めるなら、Sibelius からの乗り換え先には MuseScore Studio が向いています。"
+    },
+    "alt:sibelius:app:lilypond.rev.qa[1].sources[0]": {
+      "h": "cb3b90f2b698",
+      "t": "LilyPond の入門ガイド「Orchestral parts」"
+    },
+    "alt:sibelius:out:lilypond.action": {
+      "h": "315292297b6d",
+      "t": "LilyPond を見る"
+    },
+    "alt:sibelius:compat.heading": {
+      "h": "c1e8bdd026da",
+      "t": "別のアプリでSibeliusの楽譜を開けますか？"
+    },
+    "alt:sibelius:compat.body": {
+      "h": "4e7789f23d45",
+      "t": "**印刷した元の楽譜とパートを一つずつ照らし合わせてください。**フォントや間隔が変わると、読み込んだ改ページ位置もずれることがあります。休符の後にあったページめくりが、フレーズの途中に来る場合もあります。\n\n各パートで、印が付いた短い休符を確認してください。"
+    },
+    "alt:sibelius:compat.evidence": {
+      "h": "d0656f67dd64",
+      "t": "MuseScore StudioのMusicXMLガイド"
+    },
+    "alt:sibelius:compat.table.takeaway": {
+      "h": "cdb946a8e75c",
+      "t": "有料版の期限が切れる前にMusicXMLと参照用PDFを書き出し、まず実際の楽譜を1つ試してください。"
+    },
+    "alt:sibelius:compat.table.col[0]": {
+      "h": "304cf500a52e",
+      "t": "MusicXML楽譜の読み込み"
+    },
+    "alt:sibelius:compat.table.col[1]": {
+      "h": "8dda375b45f0",
+      "t": "楽譜からパートを作成"
+    },
+    "alt:sibelius:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "使う前に知っておきたいこと"
+    },
+    "alt:sibelius:compat.table.row[0].c[0]": {
+      "h": "7d49114bf762",
+      "t": "MusicXMLを読み込めます"
+    },
+    "alt:sibelius:compat.table.row[0].c[1]": {
+      "h": "087618fd2085",
+      "t": "Ultimateではパートを細かく操作できます"
+    },
+    "alt:sibelius:compat.table.row[0].c[2]": {
+      "h": "763b526cf7c1",
+      "t": "FirstはMusicXMLを書き出せません。ArtistとUltimateでは書き出せます。無料版でパートを編集できるかどうかについては、Avidの公式ページの説明が一致していません。"
+    },
+    "alt:sibelius:compat.table.row[1].c[0]": {
+      "h": "5868a93f841a",
+      "t": "12曲中8曲が一致"
+    },
+    "alt:sibelius:compat.table.row[1].c[1]": {
+      "h": "2356dc3f35d3",
+      "t": "タブでパートを切り替え"
+    },
+    "alt:sibelius:compat.table.row[1].c[2]": {
+      "h": "156ffadce363",
+      "t": "Sibeliusから書き出した楽譜の多くは、パート、音符、歌詞が保たれていました。1曲では歌詞が少し欠け、3曲は警告を無視した場合にのみ開けて、音符の長さが変わったものもありました。印刷した楽譜と比べて、音符、歌詞、ページめくりを確認してください。"
+    },
+    "alt:sibelius:compat.table.row[2].c[0]": {
+      "h": "1c0def104f41",
+      "t": "修正が必要な場合が多い"
+    },
+    "alt:sibelius:compat.table.row[2].c[1]": {
+      "h": "e1fc7b9b8fc0",
+      "t": "1つのファイルで全パートを管理"
+    },
+    "alt:sibelius:compat.table.row[2].c[2]": {
+      "h": "05f31aa276b6",
+      "t": "MusicXMLの楽譜20曲のうち、正しく出力できたのは1曲、間違いがあったのは15曲、ページが出なかったのは4曲でした。"
+    },
+    "alt:sibelius:cred[0].text": {
+      "h": "a2cb0c4b69b5",
+      "t": "Sibeliusの画面：有料のUltimate版。"
+    },
+    "alt:sibelius:cred[1].text": {
+      "h": "fe6cd8d8370b",
+      "t": "SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
+    },
+    "cmp:sibelius:takeaway": {
+      "h": "746987e87684",
+      "t": "**教えている方、学校や地域のグループ向けに編曲する方、または8段を超える楽譜を書く方で、費用をかけたくない場合はMuseScore Studioを選びましょう。**新しい曲を書き始めるなら、こちらが手軽です。\n\n楽譜をテキストで入力することに抵抗がなく、同じファイルを何度も直しながら印刷譜やパートの見た目を重視するなら、FrescobaldiとLilyPondが合います。Sibeliusのように音符をクリックする操作とは大きく異なり、見た目を似せたアプリではありません。\n\n移行した楽譜の多くで修正が必要だったため、古い楽譜より新しい楽譜に向いています。\n\n出版社、写譜者、アンサンブルからSibelius形式を求められている場合や、パートの承認が済んでリハーサル中の場合は、Sibeliusを使い続けましょう。\n\n古い楽譜がたくさんある場合は、しばらくSibeliusを残しておきましょう。有料版を使えるうちに、1曲ずつMusicXMLに書き出してください。お使いの版で可能なら、PDFも保存しておきましょう。"
+    },
+    "cmp:sibelius:method": {
+      "h": "df1eb76655ae",
+      "t": "Sibeliusは自分の形式を扱う基準となるため、個別のテストはしていません。「総合」では満点として扱っています。\n\nSibelius、MuseScore Studio、LilyPondを、できること、ユーザーの評価、料金、無料で使える2つの選択肢の開発状況で比較しました。LilyPondとFrescobaldiは同じ行で評価しているため、どちらかにリリースがあった月を数えています。\n\n機能の評価は、MuseScore Studioの使用、ソースコード、両者のヘルプページをもとにしています。以下で説明するMusicXMLのテストを除き、LilyPondとFrescobaldiの評価は、それぞれのマニュアル、ガイド、ソースコードを確認しました。\n\n画像は、Linux上のFrescobaldiでバッハのコラールとショパンの前奏曲を開いて撮影しました。他の項目は実際に試していないため、テスト済みとはしていません。Frescobaldiの機能一覧と、確認したLilyPondおよびFrescobaldiのマニュアルやコードには、平行進行のチェック機能は見当たりませんでした。\n\nSibeliusのiPhoneおよびiPadアプリのApp Storeレビューは含めていません。別サイトであるmusescore.comだけに関する不満は、MuseScore Studioの評価には含めていません。\n\nコマンドラインでの確認では、MuseScore Studioは自分で作成した短いMusicXML楽譜を開き直したとき、移調後の音符を保っていました。\n\nLinuxで、Debianのパッケージに含まれるLilyPond 2.24.4と変換ツールmusicxml2lyを使い、MusicXMLの楽譜20曲を試しました。最新バージョンではありません。楽譜はMuseScoreで作成された公開済みのOpenScore Liederファイル（GitHub上のCC0）で、MusicXMLへの書き出しにはSibeliusではなくMuseScore Studio 4.7.8を使いました。\n\nFrescobaldiも同じmusicxml2lyツールでMusicXMLを読み込みます。スクリプトで各MusicXMLファイルと小節、パート、音符、調号、拍子記号、歌詞、強弱記号を比較し、ページが出た楽譜はそれぞれ最大8ページまで確認しました。\n\n正しく出力できたのは1曲でした。15曲には間違いがあり、4曲は変換が止まったか、LilyPondが読み込めないテキストが書き出されたため、ページが出ませんでした。\n\n3曲では、「cresc.」や「ritard.」などの語の後に続く破線が、トリルとして印刷されました。このテストでは楽譜を読み込む場合を確認しており、LilyPondで書いた楽譜は対象にしていません。\n\nMuseScore Studioは、別の楽譜セットで個別に試しました。Sibelius 7.5.1からMusicXMLで書き出した中世の楽譜12曲のうち8曲は、Linux上のMuseScore Studio 4.7.8でパート、小節、音符、歌詞が保たれていました。1曲では歌詞が2か所欠けました。\n\nほかの3曲ではMuseScoreの変換が止まりました。楽譜の警告を無視するよう指定すると、3曲すべてで音符の長さが一部変わり、そのうち1曲では歌詞が24か所欠けました。\n\nレイアウト、再生、Sibeliusへの編集の戻しは確認していません。Karen Desmondが編集およびエンコードした「Measuring Polyphony」、CC BY 3.0 US。\n\n読み込んだ楽譜をMusicXMLとして書き出し直して比較しました。記譜されたリズムが同じであれば、小さな丸め誤差は一致として扱いました。"
+    },
+    "cmp:sibelius:row:midi-entry.note": {
+      "h": "9dd4c72900dc",
+      "t": "MuseScore Studioでは、音符を1つずつ入力することも、演奏しながら入力することもできます。Sibeliusでは演奏しながら入力する機能をFlexi-timeと呼びます。Frescobaldiでは、MIDIキーボードで弾いた音符をテキストに取り込めます。"
+    },
+    "cmp:sibelius:row:parts.note": {
+      "h": "cbb3dad28672",
+      "t": "MuseScore Studioは自動でパートを作成します。SibeliusではArtistのパート編集機能は限定的で、Ultimateではすべての操作ができます。無料版でパートを編集できるかどうかについては、Avidの公式ページの説明が一致していません。LilyPondでは、テキストを変更すると楽譜とパートに反映されます。"
+    },
+    "cmp:sibelius:row:chords-and-lyrics.note": {
+      "h": "add1a49335c5",
+      "t": "3つとも、音符に結び付いたコード記号と歌詞を追加できます。LilyPondではコードで入力し、MuseScore StudioとSibeliusでは選択した音符に追加します。"
+    },
+    "cmp:sibelius:row:playing-marks.note": {
+      "h": "dcae2cbba73a",
+      "t": "3つとも音符に強弱記号、スラー、アーティキュレーションを追加できます。LilyPondでは音符の後にコマンドとして記述します。Sibeliusでは音符を選び、テキストスタイル、ショートカット、キーパッドを使って追加できます。"
+    },
+    "cmp:sibelius:row:breaks.note": {
+      "h": "cfd3bd903940",
+      "t": "休符の後に改ページを入れると、難しい箇所の途中でページをめくらずに済みます。LilyPondでは、入れたい位置に改行または改ページのコマンドをテキストで入力します。"
+    },
+    "cmp:sibelius:row:repeats.note": {
+      "h": "59125d283f45",
+      "t": "3つとも反復小節線、1番括弧と2番括弧、リハーサルマークを追加できます。"
+    },
+    "cmp:sibelius:row:pdf-parts.note": {
+      "h": "8e0ef630b503",
+      "t": "MuseScore Studioでは、すべてのパートを一度の操作で個別のファイルに書き出せます。Sibeliusの無料版ではPDFを書き出せません。Sibelius Artistで書き出せるかどうかについては、Avidの公式ページの説明が一致していないため、購入前に確認してください。LilyPondでは1つのファイルに総譜と各パートを別々のブックとしてまとめられ、それぞれを個別のPDFとして印刷できます。"
+    },
+    "cmp:sibelius:row:transpose.note": {
+      "h": "4979d51b8052",
+      "t": "Sibeliusでは選択範囲または楽譜全体を、調または音程で移調できます。LilyPondではコードに音程を指定して移調します。MuseScore Studioでは選択範囲を移調でき、何も選択していなければ楽譜全体を移調します。"
+    },
+    "cmp:sibelius:row:audio-export.note": {
+      "h": "ad4f42057340",
+      "t": "Sibeliusでは有料版が必要です。LilyPond単体ではMP3やWAVを作成できません。出力されるMIDIファイルには音が含まれないため、別のプログラムで再生して変換する必要があります。"
+    },
+    "cmp:sibelius:row:midi-export.note": {
+      "h": "9217a8691a1e",
+      "t": "Sibeliusでは有料版が必要です。LilyPondでは、楽譜にMIDI出力を含めるとMIDIファイルを作成できます。"
+    },
+    "cmp:sibelius:row:musicxml.note": {
+      "h": "ba548d41d556",
+      "t": "読み込んだ後に音符、間隔、ページめくりを確認してください。SibeliusでMusicXMLを書き出すには有料版が必要です。無料版では読み込みのみできます。LilyPondに移した楽譜の多くは修正が必要で、FrescobaldiのMusicXML書き出し機能は試験段階です。"
+    },
+    "cmp:sibelius:row:page-turns.note": {
+      "h": "86e28937413e",
+      "t": "Sibelius Ultimateでは、休符の後に自動で改ページし、ページめくりが難しい箇所に警告を表示できます。MuseScore Studioでは、Check page turns Modを使うと、演奏者の休みが短すぎるページに順に移動できます。LilyPondは警告を出しませんが、長い休符の後や指定した位置にページめくりを設定できます。"
+    },
+    "cmp:sibelius:row:parallels.note": {
+      "h": "568e934a814d",
+      "t": "Sibeliusでは、Ultimate版に付属するプラグインを使います。MuseScore StudioではFind parallels Modを使うと、2つのパート間にある平行進行を順に確認できます。LilyPondやFrescobaldiでは、同様のチェック機能は見つかりませんでした。"
+    },
+    "cmp:sibelius:row:sib-files.note": {
+      "h": "308cd1f31815",
+      "t": "有料版のSibeliusで楽譜を開き、MusicXMLに書き出してからMuseScore Studioで開きます。LilyPondにもSibeliusの読み込み機能はありません。同じMusicXMLの方法を使ってください。"
+    },
+    "cmp:sibelius:row:free-staves.note": {
+      "h": "91d33e212313",
+      "t": "Sibelius Firstでは8段までの楽譜を編集できます。MuseScore StudioとLilyPondには段数の制限がありません。"
+    },
+    "cmp:sibelius:fb[0].love": {
+      "h": "f037aed5b27d",
+      "t": "**ある演奏家は、Finaleを長年使った後ではSibeliusのほうが使いやすいと感じました。**"
+    },
+    "cmp:sibelius:fb[0].miss": {
+      "h": "e0fcea4e6131",
+      "t": "**楽譜の移行は難しいことがあります。**ある演奏家は、SibeliusとMuseScoreの間でMusicXMLファイルを双方向にやり取りするのに苦労したと話しています。"
+    },
+    "cmp:sibelius:fb[0].q[0].text": {
+      "h": "c9cdbcfa8b2c",
+      "t": "Sibeliusのほうがずっと使いやすいと感じました"
+    },
+    "cmp:sibelius:fb[0].q[0].source": {
+      "h": "1cb2662a0b17",
+      "t": "Hacker News、2024年、Finaleを長年使った後"
+    },
+    "cmp:sibelius:fb[0].q[1].text": {
+      "h": "cd3bb0203a23",
+      "t": "MuseScoreからMusicXMLで書き出した楽譜をSibeliusで読んだり、その逆をしたりするのは、Microsoft Officeと、互換性があるとうたう他の形式との間を行き来するよりも厄介に感じます。"
+    },
+    "cmp:sibelius:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "cmp:sibelius:fb[1].love": {
+      "h": "1118e4253b28",
+      "t": "**MuseScore Studioは無料で、有料の楽譜作成ソフトの代わりとして十分に使える点が好評です。**"
+    },
+    "cmp:sibelius:fb[1].miss": {
+      "h": "07c30b609a5c",
+      "t": "**音符をもっとスムーズに入力したいという声があります。**"
+    },
+    "cmp:sibelius:trial.summary": {
+      "h": "d5131903ea16",
+      "t": "**MuseScore Studioは編集にすばやく応えてくれます。**長い楽譜も約1秒で開き、曲全体の調も約3分の1秒で変更できました。\n\nLilyPondは変更のたびに全ページを再計算します。同じ楽譜で新しい調が表示されるまで10秒以上かかったため、修正を確認するたびに待ち時間が発生します。\n\n短い曲ならもっと速いかもしれませんが、計測していません。Sibeliusも計測していません。"
+    },
+    "cmp:sibelius:trial.method": {
+      "h": "ea528d36eca6",
+      "t": "2026年12月26日に、同じLinuxマシン（8コア）でMuseScore Studio 4.7.8と、Frescobaldi 3.3.0上のLilyPond 2.24.3を計測しました。計測前に時間を記録しない練習を行い、各アプリで3回ずつ、先に実行するアプリを交互に入れ替えて測り、中央値を採用しました。各アプリには作業ごとに0.1秒の猶予があり、少なくとも一方のアプリで1秒以上かかった作業だけを評価対象にしています。楽譜を開く時間は、確定操作（FrescobaldiのMusicXML読み込みではRun、MuseScore Studioのファイルを開くダイアログではReturn）から、画面録画でページが初めて表示され、その後2秒間変化しなくなるまでを測りました。この2秒は計測時間に含めていません。移調の時間は、両方のアプリで移調ダイアログのOKを押してから、同じ画面状態になるまでを測りました。Frescobaldiでは、書き換え後にEngraveを押す操作も計測に含めています。MIDI書き出しの時間は、最後のクリックから書き出されたファイルの更新が止まるまでです。各回で完成したページを確認し、すべてのMIDIファイルに同じ7,680個の移調後の音符が含まれていることも確認しました。Frescobaldiでは、新しいページが表示される前にEngraveをもう一度クリックする必要があり、その操作も計測に含めています。最初の2つの作業では両方のアプリの画面を録画したため、Frescobaldiの楽譜生成が約6%遅くなりました。この影響がなければスコアは6.1で、評価はDのままです。"
+    },
+    "cmp:sibelius:trial.gn[LilyPond and Frescobaldi]": {
+      "h": "ffb9620ccf73",
+      "t": "速度テストにはLilyPond 2.24.3を使いました。このページのMusicXMLファイル確認にはLilyPond 2.24.4を使いました。"
+    },
+    "cmp:sibelius:qa[0][0]": {
+      "h": "853f7590866f",
+      "t": "Sibeliusの料金はいくらですか？"
+    },
+    "cmp:sibelius:qa[0][1]": {
+      "h": "dfbf6a497f13",
+      "t": "**8段までの楽譜なら無料です。**それを超える場合は、Avidの有料版が必要です。\n\n料金やキャンペーンは変わるため、決める前に公式ページを確認してください。MuseScore Studioは規模にかかわらず無料です。"
+    },
+    "cmp:sibelius:qa[0][2]": {
+      "h": "89a0f6786a66",
+      "t": "AvidのサイトにあるSibelius"
+    },
+    "cmp:sibelius:qa[1][0]": {
+      "h": "7e1075ce7293",
+      "t": "Sibeliusでは音符をクリックして入力しています。LilyPondは私に向いていますか？"
+    },
+    "cmp:sibelius:qa[1][1]": {
+      "h": "5d2b3279e80e",
+      "t": "**テキスト入力が合う場合に限ります。**Frescobaldiでは、エディターに音符をテキストで入力し、LilyPondでページを作成します。ページに問題があれば、テキストを修正します。\n\n楽譜上の音符をクリックして、聴きながら曲のアイデアを形にする方は、MuseScore Studioのほうが移行しやすいでしょう。"
+    },
+    "cmp:sibelius:qa[1][2]": {
+      "h": "6c84d6f99ed8",
+      "t": "GitHub上のFrescobaldi"
+    },
+    "cmp:sibelius:qa[2][0]": {
+      "h": "a638040edab7",
+      "t": "MuseScore StudioでSibeliusのファイルを開けますか？"
+    },
+    "cmp:sibelius:qa[2][1]": {
+      "h": "61dbe75cf5be",
+      "t": "**いいえ、直接は開けません。**Sibeliusで楽譜を開き、MusicXMLに書き出してから開いてください。\n\n無料版ではMusicXMLを書き出せないため、有料サブスクリプションが切れる前に書き出してください。以前のページの見た目を確認できるよう、楽譜も印刷しておきましょう。"
+    },
+    "cmp:sibelius:qa[2][2]": {
+      "h": "d0656f67dd64",
+      "t": "MuseScore StudioのMusicXMLガイド"
+    },
+    "cmp:sibelius:qa[3][0]": {
+      "h": "0bf1ab7627fe",
+      "t": "移行した後、パートにページが1枚増えるのはなぜですか？"
+    },
+    "cmp:sibelius:qa[3][1]": {
+      "h": "35c897d0d9f8",
+      "t": "**まず間隔を確認してください。**MusicXMLから改ページを読み込んでも、フォントや間隔が違うと1行が次のページに移ることがあります。以前の印刷物と比べてから、段間を調整するか、改ページを追加してください。"
+    },
+    "cmp:sibelius:qa[3][2]": {
+      "h": "55da71e0a8a4",
+      "t": "MusicXMLの読み込み設定"
+    },
+    "cmp:sibelius:qa[4][0]": {
+      "h": "0f018f85b44f",
+      "t": "クラリネットのパートが全音高く見えるのはなぜですか？"
+    },
+    "cmp:sibelius:qa[4][1]": {
+      "h": "c9ed63e79269",
+      "t": "**おそらく間違いではありません。**B♭クラリネットでは、記譜される音は実際に鳴る音より全音高くなります。\n\nMuseScore Studioでは、どちらの音高も表示できます。移調する前にConcert pitchのオンとオフを切り替えてください。"
+    },
+    "cmp:sibelius:qa[4][2]": {
+      "h": "7464d623838b",
+      "t": "MuseScore Studioでの実音表示"
+    },
+    "cmp:sibelius:qa[5][0]": {
+      "h": "33c905d0b691",
+      "t": "すべてのパートを一度に書き出せますか？"
+    },
+    "cmp:sibelius:qa[5][1]": {
+      "h": "2246e3e3b2e6",
+      "t": "**はい。** MuseScore Studioで「File」>「Export」を選び、形式にPDFを指定して、必要なパートにチェックを入れます。まとめて出力するよう指定しない限り、各パートは個別のファイルになります。"
+    },
+    "cmp:sibelius:qa[5][2]": {
+      "h": "301792c606ee",
+      "t": "MuseScore Studioからの書き出し"
+    },
+    "cmp:sibelius:qa[6][0]": {
+      "h": "87fc3c0f1b6e",
+      "t": "Sibeliusの無料版で十分ですか？"
+    },
+    "cmp:sibelius:qa[6][1]": {
+      "h": "6d1a3a4089b3",
+      "t": "**小さな曲を書いて再生するだけなら、十分な場合があります。**最大8段、各段に2声部まで使えます。\n\nスコアはオンラインで最大10件共有できますが、PDF、MIDI、録音、MusicXMLには書き出せません。別のアプリに楽曲を移すには有料版が必要です。"
+    },
+    "cmp:sibelius:qa[6][2]": {
+      "h": "1e8a086351ac",
+      "t": "各エディションに含まれる機能"
+    },
+    "cmp:sibelius:qa[7][0]": {
+      "h": "c386079049e3",
+      "t": "Sibeliusのスコアを移行後も使えますか？"
+    },
+    "cmp:sibelius:qa[7][1]": {
+      "h": "caa533d1e479",
+      "t": "**リハーサルの前にパートを確認してください。**有料版のSibeliusからMusicXMLを書き出し、MuseScore Studioで開きます。元のスコアと音符や譜面の間隔を比べてください。休符の位置にあったページめくりが、フレーズの途中に来ることがあります。\n\n公演の1週間前に移行するのは避けてください。すでにリハーサル中の曲には、印刷済みのSibeliusのパートを使い続けてください。\n\n両方の方向で試した人の一人は、あまりうまくいかなかったそうです。移行を決める前に、実際のスコアを1つ使って試してください。"
+    },
+    "cmp:sibelius:qa[7][2]": {
+      "h": "80cb2865f5d8",
+      "t": "両方の方法を試した人"
+    },
+    "cmp:sibelius:link[0]": {
+      "h": "ff97d12c8790",
+      "t": "LilyPond：声楽曲の浄書"
+    },
+    "cmp:sibelius:link[1]": {
+      "h": "6e6197a26fd0",
+      "t": "MuseScore Studio：歌詞のハンドブック"
+    },
+    "cmp:sibelius:link[2]": {
+      "h": "25a518028f49",
+      "t": "Sibelius：コード記号ガイド"
+    },
+    "cmp:sibelius:link[3]": {
+      "h": "1a721b262acd",
+      "t": "Sibelius：スラーガイド"
+    },
+    "gr:alternatives/sibelius:Sibelius:Development.s": {
+      "h": "6d6b93637c29",
+      "t": "Scoring Notesでは、確認した12か月のうち8か月でSibeliusのアップデートが記録されています。残りの4か月に小規模なパッチがなかったとは確認できないため、評価は付けていません。"
+    },
+    "gr:alternatives/sibelius:Sibelius:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/sibelius:Sibelius:Performance.s": {
+      "h": "b0114d0f7eee",
+      "t": "こちらの環境では試用版を有効化できず、Sibeliusの所要時間を計測できませんでした。"
+    },
+    "gr:alternatives/sibelius:Sibelius:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "78c025dd1c80",
-      "t": "**複数のテイクからボーカルをつなぎ合わせたり、ステージで VST 楽器に頼ったりするなら、Ableton Live が保つべきスタジオです。** 無料のビート作りやメロディのスケッチでは、**openDAW** と **Helio** がそれぞれ一部を置き換えます。ただし openDAW は Live Set を開けず、Helio が開けるかどうかは確認していません。"
+      "h": "72abb9dd98a9",
+      "t": "**複数のテイクからボーカルを組み立てたり、ステージで VST 音源を使ったりするなら、Ableton Live を使い続けるのがおすすめです**。主にビートを作るなら openDAW で無料でできますし、落ち着いて曲を書きたいなら Helio が向いています。どちらも Live Set は開けません。"
     },
     "alt:ableton-live:overview": {
-      "h": "7cef02b422df",
-      "t": "**openDAW** は、タイムライン、ミキサー、ループランチャーを組み込み楽器と一緒にブラウザタブに置きます。**Helio** は、スケールで光るグリッド上でメロディとコードを書くことに集中します。Live Set から部品を移すということは、openDAW 向けにオーディオクリップをエクスポートするか、Helio で書き直すために MIDI ノートをエクスポートすることを意味します。"
+      "h": "b7d362996d65",
+      "t": "タイムライン、ミキサー、ループランチャー、独自の音源がそろっている openDAW のほうが近い使い心地ですが、**VST プラグインは読み込めません**。Helio はメロディーやコード向けで、ボーカルやギターの録音はできません。曲をどちらかに移すには、Live から各パートをオーディオまたは MIDI で書き出してください。"
     },
     "alt:ableton-live:orig.intro": {
       "h": "8dd1049f5e49",
@@ -81,8 +81,8 @@
       "t": "Ableton Live はよくクラッシュしますか？"
     },
     "alt:ableton-live:orig.rev.qa[0].a": {
-      "h": "55e5c38ba9f5",
-      "t": "**1件の報告では Live のクラッシュ頻度は分かりません。** ミュージシャンはほぼ毎セッションでクラッシュすると報告しています。ステージで Live に頼る前に、自分のプラグインで負荷の高いセットを試してください。"
+      "h": "51a2511d7b9d",
+      "t": "**Live がどのくらいの頻度でクラッシュするかは、1件の報告だけではわかりません。**あるミュージシャンは、ほぼ毎回のセッションでクラッシュすると報告しています。\n\nステージで Live を使う前に、手持ちのプラグインを使った負荷の高いセットで試してください。"
     },
     "alt:ableton-live:orig.rev.qa[0].sources[0]": {
       "h": "26a2664722ef",
@@ -97,8 +97,8 @@
       "t": "Ableton Live を月払いで買えますか？"
     },
     "alt:ableton-live:orig.rev.qa[1].a": {
-      "h": "12499bdc6805",
-      "t": "**はい。Suite については可能です。** Ableton のレンタル・トゥ・オウンでは、支払いながら Suite を使えます。最後の支払い後に所有します。"
+      "h": "7a0f243da330",
+      "t": "**はい、Suite なら可能です。**Ableton の分割払いプランなら、支払い中も Suite を使えます。\n\n最後の支払いが終わると、自分のものになります。"
     },
     "alt:ableton-live:orig.rev.qa[1].sources[0]": {
       "h": "6d05c33e1f07",
@@ -117,20 +117,20 @@
       "t": "Wine に関するミュージシャンの体験"
     },
     "alt:ableton-live:app:opendaw.intro": {
-      "h": "2ee129db1ddd",
-      "t": "openDAW は、タイムライン、ミキサー、ループランチャー、組み込み楽器をブラウザタブに置きます。"
+      "h": "17a1fce44234",
+      "t": "openDAW は、タイムライン、ミキサー、ループランチャー、独自の音源を備えた無料の音楽制作アプリです。**ビートを作る人や、プラグインをあまり持っていない人に向いています。**"
     },
     "alt:ableton-live:app:opendaw.unique": {
-      "h": "ad44eb9deeb0",
-      "t": "**2人が同じ曲で作業できます。** openDAW マニュアルではウェブサイト上のライブルームが説明されています。Agent-Native 版はプロジェクトをあなたのコンピュータに保ち、ライブルームを省きます。"
+      "h": "d934d0fe6a5c",
+      "t": "**2人で同じ曲を一緒に制作できます。**openDAW のマニュアルには、作業しながらプロジェクトを共有できるライブルームが説明されています。ただし、ライブルームはウェブサイト版だけの機能で、Get からインストールするエディションにはありません。"
     },
     "alt:ableton-live:app:opendaw.good": {
       "h": "df5047cb6140",
       "t": "openDAW は、きちんとしたタイムライン、ミキサー、豊富な楽器とエフェクトセット、ループランチ、テンポにまで届くオートメーションを与えます。**完成ミックスをオーディオとして保存できます**。"
     },
     "alt:ableton-live:app:opendaw.bad": {
-      "h": "0a3c5a706916",
-      "t": "**openDAW は VST の代わりに WebCLAP プラグインを使います。** VST シンセに頼るパートは、移す前にオーディオとしてエクスポートしてください。Agent-Native 版はマイクも MIDI キーボードも使えません。"
+      "h": "91be0c69ebfa",
+      "t": "**openDAW は VST の代わりに WebCLAP プラグインを使います。**VST シンセを使っているパートは、移行する前にオーディオで書き出してください。マイクや MIDI キーボードを録音するには、ウェブサイト版も必要です。"
     },
     "alt:ableton-live:app:opendaw.slides[0].alt": {
       "h": "fa6c435a06f3",
@@ -141,24 +141,24 @@
       "t": "openDAW Studio の架空の8ノートハイハットパターンです。再生を押すと、レベルメーターが上がる間再生ヘッドがタイムラインとピアノロールを横切り、その後再生が止まって1小節目へ巻き戻ります。"
     },
     "alt:ableton-live:app:opendaw.rev.intro": {
-      "h": "15c03f70549b",
-      "t": "openDAW は Live のビート作りとミックスワークフローにより近い無料マッチですが、Agent-Native 版ではウェブサイト版が提供するマイク、MIDI キーボード、ライブルームが省かれています。"
+      "h": "f470e7eea9f1",
+      "t": "Live でクリップを起動してタイムライン上でミックスするなら、無料の選択肢としては openDAW が近いです。録音したり、誰かと一緒に制作したりする場合はウェブサイト版を使ってください。Get からインストールするエディションには開発者向けツールが必要で、どちらの機能もありません。"
     },
     "alt:ableton-live:app:opendaw.rev.good[0]": {
       "h": "0939a5dad0d1",
       "t": "**組み込みサウンドは本物の出発点です。** 楽器、特にフィジカルモデリングシンセシスを褒めたユーザーがいます。そのため追加を探さずにドラムパターンとベースラインを作れます。"
     },
     "alt:ableton-live:app:opendaw.rev.good[1]": {
-      "h": "c8ed8adcf909",
-      "t": "**2人がウェブサイトで1つの曲を編集できます。** openDAW のマニュアルでは、ブラウザで共同作業するためのライブルームが説明されています。"
+      "h": "50293141ad3c",
+      "t": "**同じプロジェクト内でスケッチとミックスができます。**パートがまとまるまでクリップを起動し、タイムラインに並べて、ミックスをオーディオで保存できます。"
     },
     "alt:ableton-live:app:opendaw.rev.good[2]": {
       "h": "12cea2b1fd9d",
       "t": "**テンポはロックされません。** マニュアルでは、サビを速くしたりエンディングを遅くしたりするテンポオートメーションを扱います。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "60aeb5c506c3",
-      "t": "**ウェブサイト版と Agent-Native 版は別コピーを保持します。** 両方で曲を .odb バンドルとして保存できますが、別の Mac でサウンド付きで開くかどうかは確認していません。Agent-Native 版はマイク、MIDI キーボード、ライブルームを遮断します。"
+      "h": "3251019bff95",
+      "t": "**曲はエディション間で共有されません。**ウェブサイト版と Get からインストールするエディションには、それぞれ別のコピーが保存されます。曲を .odb バンドルとして保存できますが、別の Mac で音源も含めて開けるかは確認できていません。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -197,8 +197,8 @@
       "t": "openDAW で曲を始めて Ableton Live で仕上げられますか？"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].a": {
-      "h": "5d27ca8e0645",
-      "t": "**ミックスを Live へオーディオとして持ってきてください。** Live でそれにボーカルを録音できます。ノートを変えたり楽器バランスを取り直したりしたい場合は openDAW プロジェクトを保持してください。"
+      "h": "c1a400a4aa2d",
+      "t": "**ミックスをオーディオとして Live に読み込めます。**その上に Live でボーカルを録音できます。\n\n音符を変更したり、各音源のバランスを調整したりする場合は、openDAW のプロジェクトを残しておいてください。"
     },
     "alt:ableton-live:app:opendaw.rev.qa[0].sources[0]": {
       "h": "4980b1d0e033",
@@ -221,12 +221,12 @@
       "t": "Helio は、メロディ、ベース、コードを1つのグリッドに置きます。**あなたのスケールにあるノートが光ります。** そのためパートがどう合うか見られます。"
     },
     "alt:ableton-live:app:helio.unique": {
-      "h": "2e4f68d98bc2",
-      "t": "**保存したバージョンは最初のエンディングを保ちます。** バージョンは書きながら保存されるため、変えたエンディングを後で再訪できます。"
+      "h": "0a62c6c9ec28",
+      "t": "**曲を以前のバージョンに戻せます。**大胆なエンディングを試す前に保存しておけば、前のほうがよかったと思ったときに、昨日のバージョンを使えます。"
     },
     "alt:ableton-live:app:helio.good": {
-      "h": "f6e499f35144",
-      "t": "Helio はあなたのスケールにあるノートを示し、書きながらバージョンを保存させます。**スマートフォンから始められます。** ファイルを自分でコンピュータへ移してください。"
+      "h": "846d3544ebb0",
+      "t": "Helio ではスケール内の音が表示され、作曲しながらバージョンを保存できます。**スマートフォンでも作業を始められます**が、ファイルは自分でパソコンに移す必要があります。"
     },
     "alt:ableton-live:app:helio.bad": {
       "h": "d6a743190aba",
@@ -313,8 +313,8 @@
       "t": "Helio を使うために楽譜を読む必要がありますか？"
     },
     "alt:ableton-live:app:helio.rev.qa[0].a": {
-      "h": "c137b9b53dd2",
-      "t": "**いいえ。** Live 自身のノートエディタとよく似て、グリッド上にバーとしてノートを描きます。楽譜を読む場合は、五線譜がないため懐かしむことがあります。"
+      "h": "1c4a7833b13a",
+      "t": "**いいえ。**Live のノートエディターと同じように、グリッド上に棒状の音符を描きます。\n\n譜面を読む人は、五線譜がないため不便に感じるかもしれません。"
     },
     "alt:ableton-live:app:helio.rev.qa[0].sources[0]": {
       "h": "6e44f5946d6f",
@@ -329,8 +329,8 @@
       "t": "スマートフォンとコンピュータの Helio 間で曲が同期しますか？"
     },
     "alt:ableton-live:app:helio.rev.qa[1].a": {
-      "h": "61e25a6b0b30",
-      "t": "**ファイルを自分で移してください。** Helio のガイドではオフライン作業が説明されています。ノートだけをもう一方のデバイスで欲しい場合は MIDI としてエクスポートできます。"
+      "h": "a09739ca940f",
+      "t": "**ファイルは自分で移してください。**Helio のガイドには、オフラインでの作業方法が説明されています。\n\n別の端末で音符だけ使いたい場合は、MIDI として書き出せます。"
     },
     "alt:ableton-live:app:helio.rev.qa[1].sources[0]": {
       "h": "6e44f5946d6f",
@@ -381,72 +381,44 @@
       "t": "保ちたい各トラックを Live からオーディオとしてエクスポートしてください。openDAW でトリムや移動はできますが、ノートは変えられません。"
     },
     "alt:ableton-live:compat.table.row[1].c[0]": {
-      "h": "bc1c29a467ae",
-      "t": "未確認"
+      "h": "ac55aeba9dea",
+      "t": "コード内に .als ローダーなし"
     },
     "alt:ableton-live:compat.table.row[1].c[1]": {
       "h": "35fe5fb1cbc7",
       "t": "書き直すパート向け MIDI"
     },
     "alt:ableton-live:compat.table.row[1].c[2]": {
-      "h": "c46639df4589",
-      "t": "Helio が Live Set を開けるかどうかは確認していません。書き直すためにパートを MIDI としてエクスポートしてください。シンセのサウンドを保つには、openDAW のようなアプリで使うためにオーディオをエクスポートしてください。"
+      "h": "5655fcab6e43",
+      "t": "Helio で音符を書き直すには、パートを MIDI で書き出してください。シンセの音色を保つには、オーディオで書き出し、openDAW などのアプリで使います。"
     },
     "alt:ableton-live:cred[0].text": {
       "h": "693cd19b74b9",
       "t": "Ableton と Live は Ableton AG の商標であり、このガイドとの関連はありません。"
     },
-    "orig:ableton-live:plans": {
-      "h": "409e6b7bd083",
-      "t": "Ableton Live 12 Intro は通常 $99 の一回払いで、最大16トラックが許可されます。2026年12月に確認したとき、Ableton は一時価格 $79 を挙げていました。Standard と Suite が他の版です。"
-    },
-    "orig:ableton-live:guideLink": {
-      "h": "504640f4c1a1",
-      "t": "すべての Ableton Live 代替ソフトを見る"
-    },
-    "orig:ableton-live:slides[0].alt": {
-      "h": "67ecce9ea9c8",
-      "t": "Ableton Live 12 の Session View。カラフルなクリップのグリッドの上にデバイスのチェーンがあります"
-    },
-    "orig:ableton-live:slides[0].caption": {
-      "h": "693cd19b74b9",
-      "t": "Ableton と Live は Ableton AG の商標であり、このガイドとの関連はありません。"
-    },
-    "orig:ableton-live:st:helio-arpeggios.heading": {
-      "h": "426e359e7a27",
-      "t": "押さえたコードは単音のパターンになりますか？"
-    },
-    "orig:ableton-live:st:helio-arpeggios.body": {
-      "h": "fd961ce53eb8",
-      "t": "Live にはアルペジエーターが含まれます。**Helio には先にパターンが必要です。** 選択したノートから1つ作るか、Arpeggio patterns Mod で5つ追加できます。少なくとも3ノートのコードで1つ試してください。元に戻すとコードが戻ります。"
-    },
-    "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
-      "h": "976852e40adb",
-      "t": "Helio メニューの5つのアルペジオパターン、Alberti から Up and down まで。その横に、そのうち1つが作ったノートがあります"
-    },
     "cmp:ableton-live:takeaway": {
-      "h": "276180db3fea",
-      "t": "**組み込みサウンドでビートとアレンジメントを作る場合、音楽を教える場合、任意のコンピュータでブラウザで開けるものを欲しい場合は openDAW を選んでください。**\n\n**先にメロディを書き、制作は後で心配する場合は Helio を選んでください。**\n\n**複数テイクの最良部分から演奏を作る場合は Ableton Live のままにしてください。**"
+      "h": "ecbbb219d571",
+      "t": "**内蔵音源でビートやアレンジを作る人、音楽を教える人、どのパソコンでもブラウザーで開けるアプリを使いたい人には openDAW がおすすめです。**\n\nまずメロディーを書き、制作は後から考えたい人には Helio がおすすめです。\n\n複数のテイクからよい部分を組み合わせて演奏を作るなら、Ableton Live を使い続けてください。"
     },
     "cmp:ableton-live:method": {
-      "h": "b05d91414360",
-      "t": "Ableton Live は自形式の参照です。そのため個別にはテストせず、総合では満点として数えます。\n\nHelio の変更一覧にあるバージョンの日付を確認できなかったため、Helio には開発評価がありません。\n\nAbleton Live、openDAW、Helio は、それぞれできること、人々がそれについて語ること、コスト、開発の活発さで比較しました。機能はソースコードと作成者のヘルプページで確認しました。フィードバックスコアには直接レポート40件が必要であり、openDAW と Helio にはその数がありません。バグトラッカーは問題を持つ人々を引きつけるため、引用しますが採点は決してしません。"
+      "h": "994c51041285",
+      "t": "Ableton Live は独自形式の基準となるため、個別にはテストしていません。「総合」では満点として扱います。\n\nHelio は、変更履歴に記載されたバージョンのリリース日を確認できなかったため、「開発」の評価はありません。\n\nHelio 3.18 のコードを調べたところ、.helio と MIDI ファイルを開けましたが、Live Set を読み込む機能はありませんでした。Mac でアプリをビルドしましたが、動作確認済みの空の Live Set がなく、読み込みテストはできませんでした。openDAW は Live Set を読み込めません。\n\nAbleton Live、openDAW、Helio を、各アプリでできること、ユーザーの評価、料金、開発の活発さで比較しました。機能はソースコードと開発元のヘルプページで確認しました。\n\nユーザー評価を付けるには、実体験に基づく報告が10件必要です。バグトラッカーには問題を抱えた人が集まりやすいため、報告は引用のみとし、点数には含めていません。"
     },
     "cmp:ableton-live:row:microphone.note": {
-      "h": "33d963bce063",
-      "t": "openDAW ウェブサイトはマイクを使えます。Agent-Native 版は使えません。"
+      "h": "f8671e0fec2c",
+      "t": "openDAW では、ウェブサイト版でのみ録音できます。"
     },
     "cmp:ableton-live:row:midi-keyboard.note": {
-      "h": "e726ada9f26d",
-      "t": "Helio で録音するには F12 を押してください。openDAW ウェブサイトはキーボードを使えます。Agent-Native 版は使えません。"
+      "h": "aacb129064a6",
+      "t": "Helio では F12 を押して録音します。openDAW でキーボードを録音できるのはウェブサイト版だけです。"
     },
     "cmp:ableton-live:row:notes.note": {
       "h": "e84151204a37",
       "t": "Helio はあなたのスケールにあるノートを光らせます。openDAW ではパートを1ノートずつ入力することもできます。"
     },
     "cmp:ableton-live:row:cut-clips.note": {
-      "h": "4021f3351854",
-      "t": "Ableton Live と openDAW ではアレンジメントでオーディオクリップを分割、トリム、移動できます。openDAW ではタイムライン上のピースをリージョンと呼びます。Helio はオーディオクリップではなくノートクリップをアレンジするため、分割、トリム、移動するオーディオクリップはありません。"
+      "h": "5b2f1093682a",
+      "t": "Ableton Live と openDAW では、タイムライン上でオーディオを分割、トリミング、移動できます。Helio は録音ではなく音符を扱います。"
     },
     "cmp:ableton-live:row:loops.note": {
       "h": "8844d4834d06",
@@ -465,12 +437,12 @@
       "t": "3つすべてが完成ミックスをオーディオとして保存できます。"
     },
     "cmp:ableton-live:row:takes.note": {
-      "h": "142db769c63a",
-      "t": "Ableton Live では各テイクの最良部分から1つの演奏を作れます。openDAW ウェブサイトはすべてのテイクを独自トラックに保ちます。Agent-Native 版は録音できません。"
+      "h": "d5e90b6806b4",
+      "t": "Ableton Live では、各テイクのよい部分を組み合わせて1つの演奏を作れます。openDAW では各テイクが別々のトラックに保存され、録音できるのはウェブサイト版だけです。"
     },
     "cmp:ableton-live:row:controller.note": {
-      "h": "f2647bf0c3b7",
-      "t": "Ableton Live ではノブやパッドを画面上のほぼ何にでもリンクできます。openDAW ウェブサイトもリンクできます。Agent-Native 版はできません。Helio がノブやパッドをリンクできるかどうかは確認できませんでした。"
+      "h": "607b4656663a",
+      "t": "Ableton Live では、画面上のほぼすべての操作にノブやパッドを割り当てられます。openDAW でできるのはウェブサイト版だけです。Helio ではノブやパッドの操作を音源に送れますが、Helio 自体の操作に割り当てる方法は見つかりませんでした。"
     },
     "cmp:ableton-live:row:vst.note": {
       "h": "751ee4f04279",
@@ -485,8 +457,8 @@
       "t": "openDAW はそこではブラウザで動作します。一部の人々は Wine 経由で Linux 上で Ableton Live を実行しますが、Ableton 自身は提供していません。"
     },
     "cmp:ableton-live:row:phone.note": {
-      "h": "e9d4d1a375cc",
-      "t": "openDAW のソースコードには、スマートフォンではアプリが動作できないというスマートフォン向けメッセージが示されています。"
+      "h": "bb27a4c106cc",
+      "t": "openDAW にはパソコンの画面が必要です。"
     },
     "cmp:ableton-live:fb[0].love": {
       "h": "00e8c12c9b7d",
@@ -560,6 +532,26 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News、2023年"
     },
+    "cmp:ableton-live:trial.summary": {
+      "h": "3a2456c3c3cc",
+      "t": "**Helio は音符が非常に多い曲でも快適に動きます。**音符を開く、すべての音符を別のキーに移調する、完成したオーディオを保存する作業は、いずれも1秒未満で終わりました。\n\n同じ曲で openDAW を使うと、待ち時間が発生しました。すべての音符の移調に数秒、オーディオの保存には約30秒かかったため、大きなアレンジでは一時停止することがあります。小さな曲なら速く感じるかもしれませんが、計測はしていません。\n\n計測したのは openDAW のウェブサイト版で、Get からインストールするエディションではありません。Ableton Live は計測していません。"
+    },
+    "cmp:ableton-live:trial.method": {
+      "h": "94d90012f7b9",
+      "t": "2026年12月26日、同じ Ubuntu 24.04 Linux マシン（8コア、メモリ32 GB、グラフィックカードなし）で Helio 3.18（公式 GitHub の 3.18 リリースにある Linux ネイティブデスクトップ版）と openDAW Studio（Chrome for Testing 159.0.8154.112 で動作するウェブ版 fd15acfc-48b9-4f13-b96c-326309ab7083）を計測しました。Helio はローカルの 48 kHz ダミー JACK サーバー経由でオーディオをレンダリングしました。どちらのアプリも、自作の CC0 Format 0 MIDI ファイル（12音のコードを2,000個並べた計24,000音、120 BPM、長さ125秒）と、自作の 3 KB CC0 サイン波 SoundFont を使いました。計測開始前に、各アプリ内蔵の SoundFont プレーヤーに読み込んでいます。各アプリで3つの作業をそれぞれ3回、交互の順番で実行しました。毎回1つのアプリだけを開き、新しいプロファイルを使い、中央の計測時間を採用しました。作業ごとに0.1秒を基準時間とし、どちらかのアプリで1秒以上かかった作業だけを評価に含めます。読み込み時間は、MIDI ファイルを選択してからピアノロールの表示が2秒間変わらなくなるまで計測しました。openDAW の最初の作業にはノートエディターを開く時間も含まれます。そのため、タイムラインへの読み込み待ち時間と、リージョンの見出しをダブルクリックしてからノートエディターが開くまでの待ち時間が加わります。移調時間は、両アプリで Ctrl+A を押してから Up arrow を押し、ピアノロールの表示が2秒間変わらなくなるまで計測しました。書き出し時間は、両アプリでのオーディオ合成と 24 MB の WAV ファイルのディスク書き込みを計測し、ファイルダイアログの操作時間は含めていません。Helio では Render をクリックしてから WAV ファイルの更新が止まるまで計測しました。openDAW では Export をクリックして Save ボタンが表示されるまでと、保存ウィンドウで Return を押してから WAV ファイルの更新が止まるまでを計測しました。テスト環境は、グラフィックカードのない Linux です。Helio はデスクトップ OS では既定でソフトウェアレンダリングを使います。openDAW のタイムライン、ピアノロール、MIDI 編集、オフライン WAV ミックスダウンは、WebGL2 ではなく2Dキャンバスと CPU オーディオを使います。Ableton Live は計測していません。Helio の既定の SoundFont ゲインでは、openDAW より音量が大きく、クリッピングも多い曲が書き出されました。このテストの対象は、合成スコアでの MIDI と SoundFont を使った3つの作業のみです。ライブ録音、オーディオのワーピング、VST プラグイン、複数トラックのミックスは計測していません。"
+    },
+    "cmp:ableton-live:trial.gn[Ableton Live]": {
+      "h": "b89f13cf6a1a",
+      "t": "サインイン済みの Ableton Live がないため、計測していません。"
+    },
+    "cmp:ableton-live:trial.gn[Helio]": {
+      "h": "cb0c8ec3fc38",
+      "t": "グラフィックカードのない Linux で、openDAW と同じ SoundFont を使って Helio 3.18 を計測しました。このページのその他のチェックは、主に Mac 上の Helio 3.18 で行いました。"
+    },
+    "cmp:ableton-live:trial.gn[openDAW]": {
+      "h": "50e3494535f8",
+      "t": "グラフィックカードのない Linux で、Chrome for Testing 159.0.8154.112 を使って openDAW Studio を計測しました。Helio と同じ SoundFont を使っています。最初の作業にはノートエディターを開く時間も含まれます。"
+    },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",
       "t": "Ableton Live の無料版はありますか？"
@@ -613,76 +605,36 @@
       "t": "openDAW や Helio でボーカルを録音できますか？"
     },
     "cmp:ableton-live:qa[4][1]": {
-      "h": "88689061e597",
-      "t": "**openDAW ウェブサイトでは、はい。Helio では、いいえ。** openDAW ウェブサイトはマイクを使え、すべてのテイクを独自トラックに保ちます。openDAW の Agent-Native 版は録音できません。Helio は録音ではなくノートで動作します。"
+      "h": "9f33b225242f",
+      "t": "**openDAW のウェブサイト版ではできます。Helio ではできません。**\n\nopenDAW のウェブサイト版では、各テイクが別々のトラックに保存されます。Get からインストールするエディションでは録音できません。\n\nHelio は録音ではなく音符を扱います。"
     },
     "cmp:ableton-live:qa[4][2]": {
       "h": "e6e02cb6eae6",
       "t": "openDAW で録音する"
     },
     "gr:alternatives/ableton-live:Ableton Live:Performance.s": {
-      "h": "2c70cf04e5d5",
-      "t": "テスト用のサインイン済み Ableton Live コピーがなかったため、これらのアプリは計測していません。"
+      "h": "b89f13cf6a1a",
+      "t": "サインイン済みの Ableton Live がないため、計測していません。"
     },
     "gr:alternatives/ableton-live:Ableton Live:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
     "gr:alternatives/ableton-live:Helio:Compatibility.s": {
-      "h": "a3127c032b51",
-      "t": "Helio での編集がどう保たれるか確認するために、Ableton Live からエクスポートした MIDI ファイルがなかったため、確認できませんでした。"
+      "h": "b10a6386f2d7",
+      "t": "Helio でテストできる、動作確認済みの空の Live Set や Live からの MIDI 書き出しファイルはありませんでした。"
     },
     "gr:alternatives/ableton-live:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:alternatives/ableton-live:Helio:Development.s": {
-      "h": "ddc2353fee63",
-      "t": "Helio の GitHub 変更一覧には日付のないバージョン番号があり、そのウェブサイトでの日付付きリリースは確認できませんでした。"
-    },
-    "gr:alternatives/ableton-live:Helio:Development.st": {
-      "h": "987258b91c64",
-      "t": "日付付きリリースなし"
-    },
-    "gr:alternatives/ableton-live:Helio:Performance.s": {
-      "h": "56f1335bdbb1",
-      "t": "各アプリで楽譜のすべてのパートを同じ楽器で再生する公平な速度テストを確立できませんでした。"
-    },
-    "gr:alternatives/ableton-live:Helio:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
-    "gr:alternatives/ableton-live:Helio:User feedback.s": {
-      "h": "3a50f6fc9c1d",
-      "t": "Helio 音楽シーケンサに関する直接の意見は40件未満を確認したため、ユーザーフィードバックは評価していません。"
-    },
-    "gr:alternatives/ableton-live:Helio:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが不足"
-    },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "5e504da05227",
-      "t": "openDAW の部品についてはリリース日が見つかりましたが、音楽アプリ自体については見つかりませんでした。"
+      "h": "aa05e71d6d24",
+      "t": "openDAW の最初の日付入りリリースノートは2026年11月30日に公開されており、それ以前の日付入りリリースは見つかりませんでした。"
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
-      "h": "987258b91c64",
-      "t": "日付付きリリースなし"
-    },
-    "gr:alternatives/ableton-live:openDAW:Performance.s": {
-      "h": "2c70cf04e5d5",
-      "t": "テスト用のサインイン済み Ableton Live コピーがなかったため、これらのアプリは計測していません。"
-    },
-    "gr:alternatives/ableton-live:openDAW:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
-    "gr:alternatives/ableton-live:openDAW:User feedback.s": {
-      "h": "bfbc83437147",
-      "t": "openDAW のユーザーフィードバックを評価するために必要な直接の意見40件を確認していません。"
-    },
-    "gr:alternatives/ableton-live:openDAW:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが不足"
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
     }
   }
 }

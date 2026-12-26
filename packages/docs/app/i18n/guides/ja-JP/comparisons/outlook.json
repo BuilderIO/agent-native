@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "9d9d2b9ec529",
-      "t": "Thunderbird は複数のアカウントを一度に扱える無料のメールとカレンダーアプリです。MailCraft はクラシック Outlook のフォルダー、閲覧ペイン、リボンを取り戻します。**Thunderbird や MailCraft は、あなたの仕事のメールと古い Outlook アーカイブを処理できるでしょうか？**"
+      "h": "ce9e6520a445",
+      "t": "Thunderbird は、複数のアカウントをまとめて使える無料のメール・カレンダーアプリです。MailCraft は、昔ながらの Outlook のフォルダー、閲覧ウィンドウ、リボンを再現します。\n\n**Thunderbird や MailCraft で、仕事用メールや古い Outlook のアーカイブを扱えますか？**"
     },
     "alt:outlook:overview": {
-      "h": "fee425006ff0",
-      "t": "Thunderbird と MailCraft はどちらも月額請求なしにメールとカレンダーを一緒に保持しますが、始点は反対です。Thunderbird は Gmail、Outlook.com、Microsoft 365 の仕事用アカウントのメールを1つの一覧に表示でき、Google カレンダーも表示できます。MailCraft はクラシック Outlook のレイアウトを再現し、開発者はデスクトップアプリが古い .pst アーカイブをインポートすると言っています。"
+      "h": "2dbf0662e33c",
+      "t": "Thunderbird と MailCraft はどちらも、月額料金なしでメールとカレンダーをまとめて使えますが、出発点は正反対です。Thunderbird では Gmail、Outlook.com、Microsoft 365 の仕事用アカウントのメールをひとつの一覧にまとめられ、Google カレンダーも表示できます。\n\nMailCraft は昔ながらの Outlook のレイアウトを再現します。開発元によると、デスクトップアプリでは古い .pst アーカイブをインポートできます。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -84,17 +84,9 @@
       "h": "1e0045b3a19c",
       "t": "左にフォルダー、中央に注文の一覧、右に1件の注文を開いた Thunderbird"
     },
-    "alt:outlook:app:thunderbird.slides[0].caption": {
-      "h": "d2df74dd51b4",
-      "t": "スタジオとそのメールは架空のものです。"
-    },
     "alt:outlook:app:thunderbird.slides[1].alt": {
       "h": "b7021eff9ee4",
       "t": "3つのカレンダーから3色の予定がある Thunderbird のカレンダーでの1週間"
-    },
-    "alt:outlook:app:thunderbird.slides[1].caption": {
-      "h": "74be8d4236d2",
-      "t": "予定は架空のものです。"
     },
     "alt:outlook:app:thunderbird.slides[2].alt": {
       "h": "6a76a8f6b778",
@@ -153,32 +145,40 @@
       "t": "Microsoft 365 向け Thunderbird のアカウント設定"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "ea070b7d15be",
-      "t": "MailCraft は Windows、Mac、Linux 向けの無料でオープンソースのメールとカレンダーアプリです。そのクラシック Outlook レイアウトは Apps & Mods で探索できます。自分のメールボックスを接続するには、MailCraft からデスクトップアプリをダウンロードしてください。"
+      "h": "c8276d2c6df9",
+      "t": "MailCraft は無料のオープンソースのメール・カレンダーアプリです。「アプリと Mod」で、昔ながらの Outlook のレイアウトを試せます。\n\n自分のメールボックスを接続するには、MailCraft のデスクトップアプリをダウンロードしてください。"
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
       "t": "上にリボン、左にフォルダー、右に開いたメッセージがある MailCraft のサンプル受信トレイ"
-    },
-    "alt:outlook:app:mailcraft.slides[0].caption": {
-      "h": "ba562788d57b",
-      "t": "これは MailCraft のサンプル受信トレイです。"
     },
     "alt:outlook:app:mailcraft.slides[1].alt": {
       "h": "13aea84086d6",
       "t": "古い Outlook ファイルの内容がどこに行くかの選択肢がある MailCraft のインポートウィンドウ"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "412979088103",
-      "t": "MailCraft の開発者はサンプル .pst ファイルのインポートオプションを表示しています。自分ものをインポートするにはデスクトップアプリを使ってください。"
+      "h": "6df3371c41eb",
+      "t": "自分の .pst ファイルをインポートするには、デスクトップアプリを使ってください。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
       "t": "MailCraft のカレンダーにある架空の会議1週間"
     },
-    "alt:outlook:app:mailcraft.slides[2].caption": {
-      "h": "834fb06c2f06",
-      "t": "これは MailCraft のサンプルカレンダーです。"
+    "alt:outlook:app:mailcraft.slides[3].alt": {
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 の組み込みデモ受信トレイをスクロールしている様子です。録画は早送りで、ポインターが表示されています。"
+    },
+    "alt:outlook:app:mailcraft.slides[3].caption": {
+      "h": "6af48e7875d6",
+      "t": "実際のメールボックスではなく、組み込みのデモ受信トレイです。"
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 の組み込みデモ受信トレイをスクロールしている様子です。録画は早送りで、ポインターが表示されています。"
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "実際のメールボックスではなく、組み込みのデモ受信トレイです。"
     },
     "alt:outlook:app:mailcraft.rev.intro": {
       "h": "a3dabaa9a1cf",
@@ -189,8 +189,8 @@
       "t": "**デスクトップアプリは古い Outlook アーカイブを開けます。** MailCraft は、.pst ファイルからメール、連絡先、カレンダーの予定、タスクをインポートすると言っています。"
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
-      "h": "ee0951ad045a",
-      "t": "**デスクトップアプリで会議を計画できます。** Microsoft 365 の仕事用アカウントがあれば、MailCraft は招待の送信と回答、同僚が空いている時間の確認、Teams リンクの追加ができると言っています。"
+      "h": "f5efc8799459",
+      "t": "**デスクトップアプリで会議を予定できます。** Microsoft 365 の仕事用アカウントでは、招待の送信と返信、同僚の空き時間の確認、Teams リンクの追加ができると MailCraft は説明しています。"
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
@@ -201,8 +201,8 @@
       "t": "**会社が入れてくれない場合があります。** 勤務先が外部アプリを許可していないため、仕事用アカウントが拒否した人もいます。まず IT チームに確認してください。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "86f168547baa",
-      "t": "**受信だけでなく送信もできるか確認してください。** MailCraft の開発者は、一部の Outlook.com アカウントでは送信メールが Outbox に引っかかる場合があると警告しています。切り替える前にデスクトップアプリから自分宛にテストメッセージを送ってください。"
+      "h": "6626c434ee7f",
+      "t": "**受信だけでなく送信もできるか確認してください。** MailCraft の開発元は、一部の Outlook.com アカウントで送信メールが送信トレイに残ることがあると注意しています。乗り換える前に、デスクトップアプリから自分宛てにテストメールを送ってください。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
       "h": "5c948ee38f15",
@@ -245,8 +245,8 @@
       "t": "MailCraft は古い Outlook アーカイブの良い居場所ですか？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "5a1e21ef2b91",
-      "t": "**おそらそうですが、一方向の移動として扱ってください。** MailCraft の開発者はデスクトップアプリが .pst ファイルをインポートすると言っていますが、私たちは試していません。インポートは別コピーなので、Outlook での後の変更は引き継がれず、MailCraft はメールを .pst として保存し戻すこともできません。原本ファイルは保持してください。"
+      "h": "3059b7123f8d",
+      "t": "**できる可能性はありますが、片道の移行と考えてください。** 開発元によると、デスクトップアプリは .pst ファイルを別のコピーとしてインポートします（こちらでは未検証です）。その後の Outlook での変更は反映されず、MailCraft から .pst として保存し直すこともできないため、元のファイルは保管してください。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -257,8 +257,8 @@
       "t": "MailCraft はデスクの外でどのくらい機能しますか？"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].a": {
-      "h": "97cf6e1d5de6",
-      "t": "**Outlook ほどではありません。** Microsoft アカウントのみに対応する Android アプリはありますが、iPhone 向けは何もなく、そこでは組み込みの Mail アプリを使うことになります。コンピューターでは、会議の警告は MailCraft が実行中の間だけ表示されますが、ウィンドウを閉じてもバックグラウンドで続ける設定があります。会議を見逃せない場合は、電話のカレンダー警告をオンのままにしてください。"
+      "h": "62b1c239351c",
+      "t": "**Outlook ほど便利には使えません。** Android アプリは Microsoft アカウント専用で、iPhone 用はありません。iPhone では標準の「メール」アプリを使うことになります。パソコンでは、MailCraft の実行中にしか会議通知が表示されません（設定でバックグラウンド実行を続けられます）。会議を見逃せない場合は、スマートフォンのカレンダー通知も有効にしておきましょう。"
     },
     "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
       "h": "176d1e0b20f8",
@@ -285,8 +285,8 @@
       "t": "MailCraft のドキュメント"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a608a7a8a57b",
-      "t": "コピーが確認できるまで原本の .pst を保持し、仕事用アカウントに頼る前に送信をテストしてください。"
+      "h": "54ed1e2fad78",
+      "t": "コピーを確認するまで元の .pst を保管し、**仕事用アカウントで使う前に送信をテストしてください**。"
     },
     "alt:outlook:compat.table.caption": {
       "h": "3d56ce53e34a",
@@ -329,40 +329,16 @@
       "t": "インポートされた .pst は別コピーなので、後の変更は引き継がれません。Quick Steps には同等機能がありません。"
     },
     "alt:outlook:cred[0].text": {
-      "h": "efcc2c0ea579",
-      "t": "Thunderbird の画像: スタジオとそのメールは架空のもので、予定も架空のものです。"
-    },
-    "alt:outlook:cred[1].text": {
-      "h": "97bd2c8e9909",
-      "t": "MailCraft の画像: MailCraft のサンプル受信トレイとサンプルカレンダーです。MailCraft の開発者はサンプル .pst ファイルのインポートオプションを表示しています。自分ものをインポートするにはデスクトップアプリを使ってください。"
-    },
-    "orig:outlook:plans": {
-      "h": "82727664e8c6",
-      "t": "Mac 版 Outlook は個人利用では無料です。Microsoft は有料で広告なしメールを提供しています。Microsoft 365 Personal は Word と Excel を含み、米国では月額 $9.99 または年額 $99.99 です。価格は2026年12月に確認しました。"
-    },
-    "orig:outlook:guideLink": {
-      "h": "e4093939fba2",
-      "t": "無料の Outlook 代替品を見る"
-    },
-    "orig:outlook:slides[0].alt": {
-      "h": "430be78d7f48",
-      "t": "Focused と Other が選択された Microsoft Outlook のメッセージ一覧設定"
-    },
-    "orig:outlook:ch[0].fit": {
-      "h": "943d52a602bf",
-      "t": "独自の電話アプリがあるメールとカレンダー向け"
-    },
-    "orig:outlook:ch[1].fit": {
-      "h": "1c1c61bbc167",
-      "t": "小企業のメールを Microsoft から移す方向け"
+      "h": "4b34b9f76eec",
+      "t": "MailCraft の画像: .pst ファイルのインポートにはデスクトップアプリが必要です。"
     },
     "cmp:outlook:takeaway": {
-      "h": "077ad18fd1cf",
-      "t": "**複数のアカウント向けの無料メールとカレンダーアプリが欲しい場合、まず Thunderbird を試してください。クラシック Outlook が恋しい場合や古い .pst ファイルを開く必要がある場合は MailCraft のデスクトップアプリを試し、その間 Outlook を使い続けてください。** 勤務先が別のメールアプリを承認しない場合は Outlook を使い続けてください。"
+      "h": "5d5b1b66ebed",
+      "t": "複数のアカウントで使える無料のメール・カレンダーアプリを探しているなら、**まず Thunderbird を試してください**。\n\n昔ながらの Outlook が恋しい、または古い .pst ファイルを開きたい場合は、**MailCraft のデスクトップアプリを試し**、試用中は Outlook も残しておきましょう。\n\n勤務先が別のメールアプリを許可していない場合は、Outlook を使い続けてください。"
     },
     "cmp:outlook:method": {
-      "h": "f048d2479d6d",
-      "t": "Microsoft のヘルプページと MailCraft のドキュメント、リリースノート、既知の不足の一覧を比較しました。公正な評価を与えるために十分な機能を確認できなかったため、Outlook の「機能」の評価を取り除きました。Agent-Native 版 0.17.1 では、.pst インポートコマンドを選びました。MailCraft はブラウザーがファイルをインポートできないと言いました。ファイルの選択もアカウントの接続もしませんでした。サインイン、メール送信、会議の手配についてはドキュメントとユーザー報告に頼りました。Thunderbird の回答は、現在の安定版における開発者のコードに基づいています。画像については、架空のメールと予定で Linux 上の Thunderbird 153.9、その長期リリースを開きました。アカウントの接続や機能のテストはしていません。Outlook で確認できなかったため、メールの検索とファイルの添付は機能表から外しました。"
+      "h": "72fa60aad3ba",
+      "t": "Microsoft のヘルプページと、MailCraft のドキュメント、リリースノート、既知の問題一覧を比較しました。Outlook for Mac 16.118 では、アプリ内の英語メニュー項目とアカウントの選択肢を確認しました。メールボックスの接続、メッセージの送信、会議室の予約は行っていません。Agent-Native 版では、0.17.1 の .pst インポートコマンドを選びました。MailCraft からは、ブラウザーではファイルをインポートできないと表示されました。ファイルの選択やアカウントの接続は行っていません。サインイン、メール送信、会議の予定については、ドキュメントとユーザーの報告を参考にしました。Thunderbird については、現行の安定版に含まれる開発元のコードを確認しました。画像の撮影では、Linux 上で長期サポート版の Thunderbird 153.9 を開き、架空のメールと予定を使いました。アカウントへの接続や機能のテストはしていません。この比較では、メールの検索やファイルの添付は扱っていません。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -381,36 +357,36 @@
       "t": "MailCraft では、Microsoft アカウントのルールは実行できる場合、Microsoft のサーバーに残ります。他のものはコンピューターで実行されるので、アプリを開いたままにしてください。Thunderbird のメッセージ・フィルターは、新しいメールが届いたときに実行できます。"
     },
     "cmp:outlook:row:snooze.note": {
-      "h": "21175864d721",
-      "t": "MailCraft にはまだスヌーズボタンがありませんが、メッセージにリマインダーを設定できます。Thunderbird ではメッセージのスヌーズは見つかりませんでした。アーカイブするか、未読のままにできます。"
+      "h": "7054bfec02b8",
+      "t": "Mac の Outlook では、指定した時刻にメッセージを受信トレイへ戻せます。MailCraft にはまだスヌーズボタンはありませんが、メッセージにリマインダーを設定できます。Thunderbird では、メッセージのスヌーズ機能は見つかりませんでした。アーカイブするか、未読のままにできます。"
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "8615cff5d07a",
-      "t": "MailCraft は期限になるまでメッセージをコンピューターに保持します。そのときにアプリが閉まっている場合、メッセージは MailCraft を次に開いたときに遅れて出ます。Thunderbird の Send Later は、今すぐ送信する代わりに、あとで送信するメッセージを保存します。組み込みアプリに時刻を選ぶオプションは見つかりませんでした。"
+      "h": "85ea2e968b11",
+      "t": "Outlook for Mac では、この機能を Schedule Send と呼びます。MailCraft は送信時刻までメッセージをパソコンに保存します。その時点でアプリが閉じていると、次に MailCraft を開いたときに送信されます。Thunderbird の Send Later は、今すぐ送信せず、後で送信するためにメッセージを保存します。標準アプリには、時刻を指定する機能は見つかりませんでした。"
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
       "t": "MailCraft は Gmail、Yahoo、その他の IMAP を使うメールに対応します。IMAP はメールアプリの一般的な標準です。そこで書いた下書きはそのコンピューターに残るので、電話では見つかりません。Thunderbird も Gmail や IMAP を使う他のメールに対応します。"
     },
     "cmp:outlook:row:google-calendar.note": {
-      "h": "7d7bec66159e",
-      "t": "MailCraft はウェブリンクから1つだけ表示でき、そこで変更はできません。Thunderbird はアドオンなしで Google の予定を表示・変更できます。予定は Google Calendar に残ります。"
+      "h": "ade9a0f62e4c",
+      "t": "Outlook for Mac は Google カレンダーと同期できます。Windows では、Google の同期ツールを使うために Workspace アカウントが必要です。MailCraft ではウェブリンクからカレンダーをひとつ表示できますが、そこで変更はできません。Thunderbird はアドオンなしで Google の予定を表示・変更できます。予定は Google カレンダーに保存されます。"
     },
     "cmp:outlook:row:shared.note": {
-      "h": "059ea482c80a",
-      "t": "MailCraft では、これには仕事用または学校用アカウントが必要です。Microsoft 365 に対応しますが、Exchange サーバーにはまだ対応しません。Thunderbird は、メールサーバーがアクセスを許可した共有フォルダーを表示できます。共有メールボックスが含まれるかどうかはサーバーによります。"
+      "h": "4d4bced7ed9e",
+      "t": "Outlook for Mac では、アクセス権があれば共有メールボックスを開けます。MailCraft で使うには、仕事用または学校用のアカウントが必要です。Microsoft 365 には対応していますが、Exchange サーバーにはまだ対応していません。Thunderbird では、メールサーバーからアクセス権を与えられた共有フォルダーを表示できます。共有メールボックスが含まれるかどうかは、サーバーによって異なります。"
     },
     "cmp:outlook:row:rooms.note": {
-      "h": "d8dcd3e5b523",
-      "t": "MailCraft は人々が空いている時間を表示できますが、会議室は表示できません。Thunderbird では会議室をゲストとして追加できますが、閲覧して予約する会議室一覧はありません。"
+      "h": "16bb2cc8ee28",
+      "t": "Outlook の Room Finder は、組織の会議室一覧を使います。MailCraft では人の空き時間を確認できますが、会議室は確認できません。Thunderbird では会議室をゲストとして追加できますが、一覧から選んで予約する機能はありません。"
     },
     "cmp:outlook:row:encrypted.note": {
-      "h": "ef25ab4a771e",
-      "t": "MailCraft のデスクトップアプリはメールに署名して暗号化できますが、暗号化されたメッセージに添付されたファイルはまだ開いたり保存したりできません。Thunderbird はメールに署名して暗号化できます。まず自分のキーまたは証明書を設定します。"
+      "h": "4f7d24d4c88d",
+      "t": "Outlook for Mac は証明書を使った S/MIME に対応しています。MailCraft のデスクトップアプリではメールに署名して暗号化できますが、暗号化されたメッセージに添付されたファイルは、まだ開くことも保存することもできません。Thunderbird でもメールに署名して暗号化できます。最初に自分の鍵または証明書を設定してください。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "52ee6bbd1fef",
-      "t": "MailCraft のデスクトップアプリはファイルをインポートできますが、保存はできません。Agent-Native 版はインポートできません。Thunderbird は同じ Windows コンピューターで Outlook 自身を介してインポートします。.pst ファイル単体では不十分です。"
+      "h": "105adee04cda",
+      "t": "Outlook for Mac には、Windows の .pst アーカイブをインポートするコマンドがあります。MailCraft のデスクトップアプリではファイルをインポートできますが、.pst として保存し直すことはできません。Agent-Native 版ではインポートできません。Thunderbird でインポートするには、同じ Windows パソコン上で Outlook 自体を使います。.pst ファイルだけではインポートできません。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "86cff8cd373b",
@@ -425,8 +401,8 @@
       "t": "MailCraft には Microsoft アカウントのみ対応する Android アプリがあり、iPhone 版はありません。Thunderbird には Android アプリがありますが、iPhone アプリはまだ開発中です。電話の警告は別のアプリでも設定しておいてください。"
     },
     "cmp:outlook:row:linux.note": {
-      "h": "20dd248c4499",
-      "t": "MailCraft には独自の Linux アプリがあります。Thunderbird にもあり、Windows と Mac 向けもあります。"
+      "h": "688002d5e2b0",
+      "t": "Linux では、ブラウザーで Outlook を使ってください。非公式の Linux アプリはウェブ版を包んでいます。MailCraft には Linux 用の独自アプリがあります。Thunderbird も Linux に対応しており、Windows と Mac でも使えます。"
     },
     "cmp:outlook:fb[0].love": {
       "h": "9cf1cdc45f87",
@@ -465,8 +441,8 @@
       "t": "**Outlook が接続できなかったときに接続できたことです。** ある人は、Outlook が接続しなかった朝に MailCraft が動作していたと言っています。"
     },
     "cmp:outlook:fb[1].miss": {
-      "h": "c14009155e05",
-      "t": "**職場でサインインすることです。** 職場が Microsoft 365 でサードパーティーアプリをブロックしているため、サインインできなかった人もいます。ほとんどのレポートは MailCraft 自身の問題トラッカーから来ており、人々は問題が起きたときにそこへ行くので、どれだけ頻繁かではなく、何がうまくいかなくなるかを示します。"
+      "h": "db02b35b8f65",
+      "t": "**職場でのサインイン。** Microsoft 365 でサードパーティ製アプリがブロックされていたため、サインインできなかったという報告が1件ありました。\n\n報告の多くは、問題が起きたときにユーザーが投稿する MailCraft 独自の問題追跡ページから集めています。そのため、起こりうる問題はわかりますが、発生頻度はわかりません。"
     },
     "cmp:outlook:fb[1].q[0].text": {
       "h": "4e6741bf202f",
@@ -484,9 +460,81 @@
       "h": "bac57ac38f0c",
       "t": "GitHub, December 2026 (count には含まれません)"
     },
+    "cmp:outlook:qa[0][0]": {
+      "h": "acba0bea31ee",
+      "t": "MailCraft は仕事用アカウントで使えますか？"
+    },
+    "cmp:outlook:qa[0][1]": {
+      "h": "08b4fff05488",
+      "t": "**デスクトップアプリなら使える可能性があります。** ほかの予定を立てる前に、まずそこでサインインを試してください。会社によっては、承認されていないメールアプリをブロックしており、MailCraft を使うには管理者の許可が必要です。会社が許可しない場合、MailCraft の設定で回避することはできません。"
+    },
+    "cmp:outlook:qa[0][2]": {
+      "h": "e0fe5948aef3",
+      "t": "MailCraft のアカウント設定"
+    },
+    "cmp:outlook:qa[1][0]": {
+      "h": "a6394bee67df",
+      "t": "古い Outlook のメールを MailCraft に移せますか？"
+    },
+    "cmp:outlook:qa[1][1]": {
+      "h": "aa0126ba4c28",
+      "t": "**デスクトップアプリなら可能です。** 開発元によると、.pst ファイルをインポートできます。こちらでは試していません。"
+    },
+    "cmp:outlook:qa[1][2]": {
+      "h": "050e37712135",
+      "t": "MailCraft でインポートできるもの"
+    },
+    "cmp:outlook:qa[2][0]": {
+      "h": "63d0a051756a",
+      "t": "Outlook のルールは、Outlook を使わなくなってもメールを振り分け続けますか？"
+    },
+    "cmp:outlook:qa[2][1]": {
+      "h": "730d53d7ff86",
+      "t": "**サーバー側のルールは引き続き動作します。** 従来の Outlook for Windows で「このコンピューター上のみ」と表示されるルールは、そのアプリに依存します。Outlook の使用をやめる前に、メールをローカルフォルダーへ移動するルールがないか確認してください。"
+    },
+    "cmp:outlook:qa[2][2]": {
+      "h": "385200905e9c",
+      "t": "Microsoft のクライアントルールとサーバールールのガイド"
+    },
+    "cmp:outlook:qa[3][0]": {
+      "h": "6e4218424472",
+      "t": "MailCraft の Agent-Native 版は自分のメールで使えますか？"
+    },
+    "cmp:outlook:qa[3][1]": {
+      "h": "2825e4b222b2",
+      "t": "**サンプルメールを開けます。また、このパソコンに保存したメールを読み込めます。** ローカルの .eml または .mbox ファイルをインポートすれば、ここで読めます。実際の受信トレイへの接続、メールの送受信、.pst ファイルを開くことはできません。実際のアカウントで使うには、無料の MailCraft デスクトップアプリをダウンロードしてください。"
+    },
+    "cmp:outlook:qa[3][2]": {
+      "h": "b41f2610de6c",
+      "t": "MailCraft をダウンロード"
+    },
+    "cmp:outlook:qa[4][0]": {
+      "h": "54c5834f98b2",
+      "t": "Outlook の代わりに Thunderbird を使えますか？"
+    },
+    "cmp:outlook:qa[4][1]": {
+      "h": "fe049be25bc4",
+      "t": "**メールと同期カレンダーには使えます。** Gmail、Outlook.com、Microsoft 365 の仕事用アカウントをひとつのアプリで設定できます。古い .pst ファイルをインポートするには、引き続き Windows 上で Outlook 自体が必要です。"
+    },
+    "cmp:outlook:qa[4][2]": {
+      "h": "4c12479b4fe9",
+      "t": "Thunderbird で Microsoft 365 アカウントを設定する"
+    },
+    "cmp:outlook:qa[5][0]": {
+      "h": "a86cbbc322da",
+      "t": "Outlook をやめるとメールは削除されますか？"
+    },
+    "cmp:outlook:qa[5][1]": {
+      "h": "46c1f04f67eb",
+      "t": "**Outlook を削除する前に、MailCraft でメールを見られることを確認してください。** パソコンにしか保存されていないものはバックアップしてください。"
+    },
+    "cmp:outlook:qa[5][2]": {
+      "h": "e0fe5948aef3",
+      "t": "MailCraft のアカウント設定"
+    },
     "gr:alternatives/outlook:MailCraft:Compatibility.s": {
-      "h": "4ba75b1a043b",
-      "t": "使用を許可された他の人の Outlook 下書きが20件ないため、テストしていません。"
+      "h": "fe143b860de8",
+      "t": "ほかの人が作成した Outlook の下書きで、使用許可を得たものが10件ないため、これはテストしていません。"
     },
     "gr:alternatives/outlook:MailCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
@@ -501,42 +549,18 @@
       "t": "未テスト"
     },
     "gr:alternatives/outlook:MailCraft:User feedback.s": {
-      "h": "8f8726437ae5",
-      "t": "MailCraft メールアプリについての一次情報の意見を40件未満しか確認しなかったため、ユーザーからの評価は付けていません。"
+      "h": "35611fa40088",
+      "t": "MailCraft のメールアプリについて、本人が使った経験に基づく意見を10件未満しか確認できなかったため、ユーザー評価は採点していません。"
     },
     "gr:alternatives/outlook:MailCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "レポート数が不足しています"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
-      "h": "4ba75b1a043b",
-      "t": "使用を許可された他の人の Outlook 下書きが20件ないため、テストしていません。"
+      "h": "fe143b860de8",
+      "t": "ほかの人が作成した Outlook の下書きで、使用許可を得たものが10件ないため、これはテストしていません。"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Development.s": {
-      "h": "8bd844fe7312",
-      "t": "Outlook の日付付きリリース1年分を確認できませんでした。"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Features.s": {
-      "h": "d5db78109041",
-      "t": "公正な評価を与えるために十分な機能を確認できませんでした。"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Features.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Overall.s": {
-      "h": "152a9311feee",
-      "t": "十分な機能を確認したり、エクスポートされた下書きが編集可能なままだったかをテストしたりできなかったため、Outlook には総合評価を付けられませんでした。"
-    },
-    "gr:alternatives/outlook:Microsoft Outlook:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
@@ -548,25 +572,17 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/outlook:Thunderbird:Compatibility.s": {
-      "h": "4ba75b1a043b",
-      "t": "使用を許可された他の人の Outlook 下書きが20件ないため、テストしていません。"
-    },
-    "gr:alternatives/outlook:Thunderbird:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "gr:alternatives/outlook:Thunderbird:Performance.s": {
-      "h": "18dc1f47e490",
-      "t": "別の Microsoft メールボックスがないため、Thunderbird と Outlook の計測比較はしていません。"
+      "h": "89c75bc0a9a2",
+      "t": "両方のアプリで同じメールを使えるテスト用メールボックスがないため、Thunderbird と Outlook の速度は計測していません。"
     },
     "gr:alternatives/outlook:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
     "gr:alternatives/outlook:Thunderbird:User feedback.s": {
-      "h": "73700a6d5bf0",
-      "t": "Thunderbird のユーザーからの評価を付けるために必要な、40件の一次情報の意見は確認できていません。"
+      "h": "91f8ff25b070",
+      "t": "Thunderbird のユーザー評価を採点するために必要な、本人が使った経験に基づく意見10件を確認できていません。"
     },
     "gr:alternatives/outlook:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",

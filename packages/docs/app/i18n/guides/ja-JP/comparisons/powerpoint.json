@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "a49ef0a6ee1a",
-      "t": "**次回の発表が昨年のスライドの更新なら、試すべき無料アプリは DeckCraft です。** Open Slide はゼロから始める場合向けです。理想的には AI コーディングエージェントにスライドを書かせます。"
+      "h": "21221a6672c1",
+      "t": "既存のPowerPointプレゼンを更新するならDeckCraft、チームで編集するならGoogle Slides、新しいスライド資料をコーディングエージェントで作るならOpen Slideを試してみてください。**動画や複雑なアニメーションを使うプレゼンなら、PowerPointを使い続けましょう。**"
     },
     "alt:powerpoint:overview": {
-      "h": "aa1441b15cc9",
-      "t": "**DeckCraft** は PowerPoint ファイルを開いて保存し、タブ、サムネイル、スピーカーノートを PowerPoint ユーザーが期待する場所に備えます。**Open Slide** は新しい発表に向いており、特に Claude Code や Codex をすでに使っている場合に適します。**Google Slides** はチームがブラウザで共同編集し、PowerPoint ファイルとして返せます。"
+      "h": "94adb8b896df",
+      "t": "DeckCraftはPowerPointファイルを開いて保存でき、タブやサムネイル、発表者ノートもPowerPointユーザーになじみのある配置です。新しいプレゼンにはOpen Slideが向いています。特に、すでにClaude CodeやCodexを使っている場合におすすめです。**Google Slidesならブラウザでチーム編集でき、PowerPointファイルに戻せます。**"
     },
     "alt:powerpoint:orig.intro": {
-      "h": "71928f0db42d",
-      "t": "PowerPoint は Microsoft のプレゼンテーションアプリで、スライドを書いて並べ、発表します。"
+      "h": "20665b408c52",
+      "t": "PowerPointは、スライドの作成、構成、発表に使うMicrosoftのアプリです。**動画や複雑なアニメーションを使うプレゼンでは、引き続き使いましょう。**"
     },
     "alt:powerpoint:orig.slides[0].alt": {
       "h": "5e31bd86f758",
@@ -33,8 +33,8 @@
       "t": "銀河スライドに［フェード］が選ばれた Mac 版 PowerPoint の［切り替え］タブです。"
     },
     "alt:powerpoint:orig.rev.intro": {
-      "h": "837693e5d5a6",
-      "t": "PowerPoint は自形式の参照であるため、同僚やクライアントからのデッキは作成者の意図どおりに見えます。"
+      "h": "90c0e4f5c0aa",
+      "t": "動画、グラフ、複雑なアニメーションを含むプレゼンをクライアントが引き続き編集する必要があるなら、PowerPointが最も安心です。"
     },
     "alt:powerpoint:orig.rev.good[0]": {
       "h": "cf4fb97b95c4",
@@ -81,8 +81,8 @@
       "t": "Microsoft PowerPoint にアクセス"
     },
     "alt:powerpoint:orig.rev.qa[0].q": {
-      "h": "3f65dae18275",
-      "t": "Mac 版 PowerPoint でスライドをすべて一度に見られますか？"
+      "h": "4538c27f22e5",
+      "t": "すべてのスライドを一度に見るには？"
     },
     "alt:powerpoint:orig.rev.qa[0].a": {
       "h": "1c7273d68a86",
@@ -93,8 +93,8 @@
       "t": "Mac 版 PowerPoint の［スライドソーター］のスクリーンショット"
     },
     "alt:powerpoint:app:deckcraft.intro": {
-      "h": "4f184d4328bb",
-      "t": "DeckCraft は PowerPoint ファイルを開いて保存し、タブ、サムネイル、スピーカーノートを PowerPoint ユーザーが期待する場所に備えます。"
+      "h": "77edb868ec59",
+      "t": "**DeckCraftはPowerPointファイルを開いて保存でき**、タブやサムネイル、発表者ノートもPowerPointユーザーになじみのある配置です。"
     },
     "alt:powerpoint:app:deckcraft.slides[0].alt": {
       "h": "c0a95797c71f",
@@ -116,17 +116,33 @@
       "h": "f2a76993e3df",
       "t": "DeckCraft の［切り替え］タブ。NASA スライドの上にあります。"
     },
+    "alt:powerpoint:app:deckcraft.slides[5].alt": {
+      "h": "5521cf026345",
+      "t": "DeckCraftに付属するNorthern Lightsデッキで図形をドラッグしています。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[5].clip.alt": {
+      "h": "5521cf026345",
+      "t": "DeckCraftに付属するNorthern Lightsデッキで図形をドラッグしています。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].alt": {
+      "h": "24e3987ce150",
+      "t": "DeckCraftで、サンプルのHarbor TripデッキにFadeトランジションを適用しています。"
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
+      "h": "24e3987ce150",
+      "t": "DeckCraftで、サンプルのHarbor TripデッキにFadeトランジションを適用しています。"
+    },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",
       "t": "DeckCraft は PowerPoint のウィンドウに最も近い無料マッチですが、Get がインストールするウェブ版はコンピュータのフォントを使えず、ここの写真は Mac アプリで撮影したものです。"
     },
     "alt:powerpoint:app:deckcraft.rev.good[0]": {
-      "h": "0fbb41159d47",
-      "t": "**PowerPoint ユーザーはすぐに始められます。** DeckCraft for Mac では見出しをクリックしてスライド上で編集でき、その下にノートがあります。"
+      "h": "1cbe9dd3611c",
+      "t": "**PowerPointユーザーならすぐに使い始められます。**見出しをクリックすると、スライド上で編集でき、下にはノートが表示されます。"
     },
     "alt:powerpoint:app:deckcraft.rev.good[1]": {
-      "h": "8e411996602a",
-      "t": "**発表の並べ替えは素早いです。** Mac ではスライドソーターを開き、スライドを新しい場所へドラッグします。"
+      "h": "efd0b2c46ab1",
+      "t": "**プレゼンの順番変更も簡単です。**スライド一覧を開いて、スライドを新しい位置にドラッグします。"
     },
     "alt:powerpoint:app:deckcraft.rev.bad[0]": {
       "h": "2f1596fbcca9",
@@ -213,8 +229,8 @@
       "t": "不足分に関する DeckCraft"
     },
     "alt:powerpoint:app:openslide.intro": {
-      "h": "b3a999706eb5",
-      "t": "Open Slide は無料のブラウザスライドエディタで、そのターミナル版では AI エージェントがスライドをコードとして書けます。"
+      "h": "82db73c6f049",
+      "t": "Open Slideは無料で、新しいデッキに向いています。Agent-Nativeで手動編集するか、**ターミナル版を使ってAIに下書きを作成させられます**。"
     },
     "alt:powerpoint:app:openslide.slides[0].alt": {
       "h": "09c90eec24aa",
@@ -257,8 +273,8 @@
       "t": "**完成したデッキはウェブページにできます。** 任意のウェブホストに置いてリンクを送れば、誰も PowerPoint を必要とせずに見られます。"
     },
     "alt:powerpoint:app:openslide.rev.bad[0]": {
-      "h": "1fccb9ce7577",
-      "t": "**古いデッキは置いていかれます。** Open Slide 2.6.0 には PowerPoint インポーターが見つからなかったため、既存の発表は再構築するか PowerPoint に保つ必要があります。"
+      "h": "102faf8fe60a",
+      "t": "**以前のデッキは引き継げません。**Open SlideにはPowerPointのインポート機能が見当たりませんでした。既存のプレゼンは作り直すか、PowerPointに残す必要があります。"
     },
     "alt:powerpoint:app:openslide.rev.bad[1]": {
       "h": "be19959fbe34",
@@ -337,28 +353,28 @@
       "t": "Open Slide issue 467"
     },
     "alt:powerpoint:app:google-slides.intro": {
-      "h": "1f7165ef3110",
-      "t": "Google Slides は Google のブラウザ向けプレゼンテーションアプリで、他の人と一緒に編集します。Google Slides はまだ試していません。"
+      "h": "e2e128cf0c30",
+      "t": "**Google Slidesなら、ブラウザでチームが1つのプレゼンを編集できます。**試したPowerPointファイルはすべて開きましたが、レイアウトの確認や編集内容の書き戻しは試していません。"
     },
     "alt:powerpoint:app:google-slides.rev.intro": {
-      "h": "305439029729",
-      "t": "**Slides は、デッキをブラウザで一緒に作り、PowerPoint ファイルとして保存する場所です。**"
+      "h": "28cfe085b11d",
+      "t": "ファイルを送り合う代わりに一緒にデッキを確認したいなら、Slidesを選びましょう。"
     },
     "alt:powerpoint:app:google-slides.rev.good[0]": {
-      "h": "bf5a4a11aecd",
-      "t": "**PowerPoint ファイルは PowerPoint ファイルのままです。** Drive にアップロードして Slides で編集してください。Google によれば、変更は元の Office 形式でファイルへ自動保存されるため、PowerPoint の同僚は変換ではなく .pptx を受け取ります。"
+      "h": "6bd724200653",
+      "t": "**PowerPointのファイル形式を維持できます。**Googleによると、Slidesでの編集内容はDrive内の元の.pptxに保存されます。"
     },
     "alt:powerpoint:app:google-slides.rev.good[1]": {
-      "h": "b78e6d7a4e52",
-      "t": "**複数人が一度に作れ、コメントと戻る道があります。** 共同作業者はリアルタイムで編集、コメント、割り当てられたタスクの処理ができ、バージョン履歴は誰が何を変えたかを色付きで示し、以前のバージョンへの1クリック復元ができます。"
+      "h": "f1ccfec7f345",
+      "t": "**以前の下書きに戻せます。**変更履歴では各ユーザーの編集が色分けされ、共同編集者はコメントやタスクを追加できます。"
     },
     "alt:powerpoint:app:google-slides.rev.good[2]": {
-      "h": "613535338ae7",
-      "t": "**ライブキャプション付きで発表し、セットアップ後はオフラインで機能します。** Chrome、Edge、Safari であなたの声のキャプション付きで Slides から発表し、スピーカーノートを音声で入力し、事前にオフラインアクセスをオンにして、接続なしで作成と編集をしてください。"
+      "h": "8e4db5d07420",
+      "t": "**Chrome、Edge、Safariでライブ字幕を使って発表でき**、発表者ノートを音声入力できます。出張前にオフラインアクセスを設定すると、接続がなくても作成や編集ができます。"
     },
     "alt:powerpoint:app:google-slides.rev.bad[0]": {
-      "h": "a026f40af78f",
-      "t": "**埋め込みグラフや動画は画像になります。** SmartArt は Google Drawing になり、マクロは機能しません。それは、変換したときだけでなく、Slides で PowerPoint ファイルを編集したときにも起きます。"
+      "h": "c5185213b7fc",
+      "t": "**ファイルを変換しなくても、埋め込みグラフや動画は画像になります。**SmartArtはGoogle図形描画になり、マクロは動作しません。"
     },
     "alt:powerpoint:app:google-slides.rev.bad[1]": {
       "h": "4a0c4442d09c",
@@ -401,8 +417,8 @@
       "t": "PowerPoint デッキは開きますか？"
     },
     "alt:powerpoint:compat.body": {
-      "h": "b19e0c6c4533",
-      "t": "**DeckCraft は私たちの PowerPoint ファイルを開きましたが、公開デッキ19件のうち7件はウェブ版でレイアウトやシンボルの問題がありました。** Open Slide は取り込めません。Google によれば Slides は直接編集できますが、レイアウトがどれほど残るかは確認していません。"
+      "h": "5690ca035e68",
+      "t": "**発表前にデッキを開き、改行や記号を確認しましょう。**DeckCraftでファイルは開けましたが、スライドによって見た目が異なりました。Open SlideはPowerPointデッキをインポートできません。\n\nGoogle Slidesでは、ファイルごとに別のセットを開きました。最後のスライドまで移動できることだけを確認したため、評価はレイアウトやPowerPointに戻したときの編集結果を反映していません。"
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -453,72 +469,36 @@
       "t": "それらの発表を再び始めるか、PowerPoint または DeckCraft に保ってください。"
     },
     "alt:powerpoint:compat.table.row[2].c[0]": {
-      "h": "5b6699606df3",
-      "t": ".pptx を開いて編集する"
+      "h": "7b68d0b8f824",
+      "t": "11件中11件を開けました"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
-      "h": "2eb93e0576bf",
-      "t": ".ppt も開く"
+      "h": "51e3a01219f2",
+      "t": "未検証"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
-      "h": "2149037bc060",
-      "t": "編集は元の Office ファイルへ保存し戻します。Slides で編集すると埋め込みグラフや動画が画像になり、SmartArt が Drawing になり、マクロは機能しません。"
+      "h": "cc7304a774bb",
+      "t": "Googleによると、編集内容は元のOfficeファイルに保存され、埋め込みグラフや動画は画像に、SmartArtは図形描画になり、マクロは動作しません。"
     },
     "alt:powerpoint:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "t": "銀河の画像：NASAとSTScI"
+    },
+    "alt:powerpoint:cred[1].text": {
       "h": "d2cff8144ba1",
-      "t": "Open Slide の写真：私たちの Agent-Native 版です。"
-    },
-    "orig:powerpoint:plans": {
-      "h": "c9eac3d3ed07",
-      "t": "Microsoft 365 Personal には月額 $9.99 または年額 $99.99 でデスクトップ PowerPoint が含まれます。ウェブ版の PowerPoint は無料です。2026年12月に確認しました。"
-    },
-    "orig:powerpoint:guideLink": {
-      "h": "e8e7e11f0674",
-      "t": "PowerPoint の代替ソフトを比較"
-    },
-    "orig:powerpoint:win.alt": {
-      "h": "b7723ea2a5a1",
-      "t": "Mac 版 PowerPoint で開いた NASA の銀河スライド。上部にリボン、左にサムネイルがあります"
-    },
-    "orig:powerpoint:slides[0].alt": {
-      "h": "5e31bd86f758",
-      "t": "Mac 版 PowerPoint の NASA の発表からの銀河スライド。上部にリボン、左にサムネイル、下にノートがあります。"
-    },
-    "orig:powerpoint:slides[1].alt": {
-      "h": "f3082d8f3f45",
-      "t": "Mac 版 PowerPoint の NASA 発表の表紙です。"
-    },
-    "orig:powerpoint:slides[2].alt": {
-      "h": "38fa750a84e7",
-      "t": "Mac 版 PowerPoint で選択された銀河スライドのタイトル。リボンにフォントが表示されています。"
-    },
-    "orig:powerpoint:slides[3].alt": {
-      "h": "236c9d34aea2",
-      "t": "Mac 版 PowerPoint でグリッドとして表示された NASA デッキ31枚すべてです。"
-    },
-    "orig:powerpoint:slides[4].alt": {
-      "h": "9a03c3f63006",
-      "t": "銀河スライドに［フェード］が選ばれた Mac 版 PowerPoint の［切り替え］タブです。"
-    },
-    "orig:powerpoint:ch[0].fit": {
-      "h": "32201c4810e2",
-      "t": "PowerPoint ファイルを開くフル機能の無料オフィススイート向け"
-    },
-    "orig:powerpoint:ch[1].fit": {
-      "h": "42f8dbcb7451",
-      "t": "Mac、iPhone、iPad での洗練された発表向け"
+      "t": "Open Slideの画像：Agent-Native版で作成しました。"
     },
     "cmp:powerpoint:gridIntro": {
-      "h": "190ed57c201f",
-      "t": "**テストした2つの代替ソフトのうち、PowerPoint ファイルを開いて保存できるのは DeckCraft だけです。** Open Slide には PowerPoint インポーターがないため、空白デッキか、エージェントがコードとして書いたスライドから始めてください。Google Slides はまだ機能ごとに比較していないため、この表には含まれていません。"
+      "h": "077e1532dfd4",
+      "t": "DeckCraftは使い慣れたPowerPointツールを備え、Google Slidesではチームが1つのファイルで作業できます。Googleの機能評価はヘルプページに基づいています。\n\n**Open SlideにはPowerPointのインポート機能がありません。**空のデッキから始めるか、コーディングエージェントにコードでスライドを作成してもらいましょう。"
     },
     "cmp:powerpoint:takeaway": {
-      "h": "c2e88ef01c33",
-      "t": "**動画に依存するなら PowerPoint のままにしてください。** まれにしか発表しないなら、支払う前に無料のウェブ版を試してください。\n\n**既存のデッキを保ちながら支払いを止めたいなら DeckCraft を選んでください。** 私たちのテストでは19件のうち7件が正しく通らなかったため、各デッキを発表前に確認してください。自分のスライドを書き、自分のコンピュータから発表する人に向いています。\n\n**ほとんどのデッキをゼロから始め、すでに AI コーディングエージェントを使っていて、PowerPoint ファイルよりもデザインを重視するなら Open Slide を選んでください。**"
+      "h": "7537bcda038d",
+      "t": "動画を使うならPowerPointを使い続けましょう。たまにプレゼンする程度なら、まず無料のWeb版を試してください。\n\n**自分のコンピューターで既存のプレゼンを編集するなら、DeckCraftを選びましょう。**一部のスライドで記号が消えたりレイアウトが変わったりしたため、事前にリハーサルしてください。\n\n共有用の下書きにはGoogle Slidesを選びましょう。切り替える前に、埋め込みグラフや動画を確認してください。\n\nコーディングエージェントをすでに使っていて、古いスライドのインポートが不要なら、新しいプレゼンにOpen Slideを選びましょう。"
     },
     "cmp:powerpoint:method": {
-      "h": "a9bcd51a0d21",
-      "t": "PowerPoint は自形式の参照です。そのため個別にはテストせず、総合では満点として数えます。\n\n2026年12月23日に Mac 版 PowerPoint 16.118 でマクロ、フォントの変更、配布資料の印刷を試しました。12月24日にはそこに画像とグラフを追加しました。デッキをリアルタイムで一緒に編集できるかは確認できませんでした。それはゼロとして数え、どちらの答えでもその機能の文字評価は同じになります。\n\nOpen Slide へ PowerPoint ファイルを取り込む方法は見つからなかったため、互換性にはゼロを、総合には D を与えました。\n\nPowerPoint の日付付きリリース1年分を確認できなかったため、その開発評価は外しました。\n\nAgent-Native は DeckCraft のウェブ版、バージョン 0.20.0 をインストールします。Chrome で公開 PowerPoint ファイル19件でテストしました。12件が合格しました。ファイルが合格するには、DeckCraft で正しく見え、PowerPoint が私たちの編集を所定に置いた DeckCraft の保存コピーを開き、そのコピーが PowerPoint で正しく見える必要がありました。ステップ別では、19件のうち12件が DeckCraft で正しく見え、19件すべてが編集を所定に置いて PowerPoint で開き、19件のコピーのうち18件が PowerPoint で正しく見えました。失敗したすべてのデッキは最初のステップで失敗しました。最も多い不具合は、余分な行に折り返されて別の要素と重なったテキストと、空ボックスとして表示されたシンボルでした。フォントが異なるだけでは不具合として数えませんでした。ウェブ版は、Arial のようにインストール済みでも一部のフォントを置き換え、私たちのテストでは［インストール済みフォントを再スキャン］ボタンは何も読み込みませんでした。フォントが失敗の原因であることは証明していません。2つの AI モデルが各デッキの5枚のスライドの写真をそれぞれ判定し、すべてのスライドではありません。意見が分かれた場合は、3つ目のモデルが決めました。失敗した7件のデッキのうち2件は、2対1で決まった写真1枚だけが理由で失敗しました。準備したのは20件のデッキでしたが、画像権や非公開詳細の確認を通ったものが少なすぎました。そのためこれは評価ではなく数です。2つのセットを合わせたとき、以前の8件のデッキの結果はすでに分かっており、そのうち4件は古い編集リストを使っていました。1件のデッキは2台目の Mac で実行しました。\n\n以前の別チェックでは、DeckCraft 0.20.0 のコマンドラインツールで PowerPoint デッキ26件を保存し、前後で内容を比較しました。それはウェブ版をテストしていないため、評価には含まれません。デッキは NASA と公開 GitHub プロジェクトから得ており、講義、カンファレンス発表、中国語スライドを含みます。単語は25件、ノートはすべて26件で一致し、アニメーション1,108件すべてが残っていましたが、5件のデッキでは一部が内部で変わっていました。DeckCraft のウィンドウから再保存したデッキ3件は、ツールのファイルと正確に一致しました。その後、すべて26件を Mac 版 PowerPoint で開き、1件のデッキで数枚のスライドを詳しく見ました。24件では単語も変更し、保存してデッキを開き直しました。それは23件で機能しました。中国語デッキでは、PowerPoint が読めない内容を削除しました。これらの合計には、実行した他の4件のデッキは含まれません。それらのファイルは共有できないためです。Open Slide 2.6.0 のソースコードには PowerPoint インポーターは見つかりませんでした。Chrome を使った Agent-Native 版で1件のファイルを試しました。AI エージェントが書くスライドは判定していません。\n\n各アプリのユーザーフィードバックの出典は、そのレポートとともに挙げられています。問題を示すために GitHub の issue も引用しますが、評価には含まれません。料金は各作成者のサイトで確認しました。"
+      "h": "78e6fe759111",
+      "t": "Google SlidesでPowerPointデッキ11件を別々に開き、それぞれ最後のスライドまで移動しました。レイアウトの比較や、編集後のコピーをPowerPointで開く確認はしていません。\n\nGoogleのリリースノートには、更新が全員に届いた時期が記載されていないことがあります。そのため、Google Slidesについて1年分のリリース日を確認できませんでした。\n\nPowerPointは自身の形式の基準となるため、個別にはテストしていません。総合評価では満点として扱っています。\n\n2026年12月23日に、PowerPoint for Mac 16.118でマクロ、フォント変更、配布資料の印刷を試しました。12月24日には画像とグラフを追加しました。PowerPointとの比較によると、SharePointやOneDriveでデッキを共同編集できます。こちらでは試していません。\n\nOpen SlideにPowerPointファイルをインポートする方法が見つからなかったため、互換性は0点、総合評価はDとしました。\n\nHomebrewには、確認した12か月すべてでPowerPoint for Macの新バージョンが掲載されていました。\n\nAgent-NativeはDeckCraftのWeb版、バージョン0.20.0をインストールします。Chromeで公開済みのPowerPointファイル19件をテストし、12件が合格しました。DeckCraftで正しく表示され、DeckCraftで保存した編集済みコピーをPowerPointで開けて、そのコピーもPowerPointで正しく表示された場合に合格としました。手順ごとの結果は、DeckCraftで正しく表示されたのが19件中12件、編集内容を保ったままPowerPointで開けたのが19件すべて、PowerPointで正しく表示されたコピーが19件中18件でした。不合格のデッキはすべて最初の手順で失敗しました。最も多かった問題は、テキストが余分な行に折り返して別の要素と重なることと、記号が空の四角で表示されることでした。フォントが異なるだけでは問題としませんでした。Web版では、Arialなどインストール済みのフォントも一部置き換わり、テストでは「Rescan Installed Fonts」ボタンを押しても何も読み込まれませんでした。フォントが不合格の原因だとは確認できていません。2つのAIモデルが各デッキの5枚のスライド画像を判定し、すべてのスライドは確認していません。意見が分かれた場合は、3つ目のモデルで決定しました。不合格だった7件のうち2件は、1枚の画像だけが2対1の判定で不合格となりました。20件を予定していましたが、画像の権利と個人情報の確認を通過したファイルが少なすぎました。2つのセットを合わせた時点で、先に確認済みの8件の結果があり、そのうち4件は古い編集リストを使っていました。1件は2台目のMacで実行しました。\n\n以前に別途、DeckCraft 0.20.0のコマンドラインツールでPowerPointデッキ26件を保存し、前後の内容を比較しました。Web版のテストではないため、評価には含めていません。デッキはNASAや公開GitHubプロジェクトから取得し、講義、カンファレンスの発表、中国語のスライドが含まれていました。単語は26件中25件で一致し、ノートは26件すべてで一致しました。アニメーション1,108件はすべて残っていましたが、5件のデッキでは一部の内部設定が変わっていました。3件のデッキをDeckCraftのウィンドウから再保存したところ、ツールで保存したファイルと完全に一致しました。その後、26件すべてをPowerPoint for Macで開き、1件のデッキから数枚のスライドを詳しく確認しました。24件では単語を1つ変更して保存し、再度開きました。23件では問題なくできました。中国語のデッキでは、PowerPointが読み取れない内容を削除しました。共有できないファイルがあるため、実行した他の4件はこれらの集計に含めていません。Open Slideの2.6.0のソースコードにはPowerPointのインポート機能が見当たりませんでした。Agent-Native版ではChromeを使って1件のファイルを試しました。AIエージェントが作成したスライドは評価していません。\n\n各アプリのユーザー評価の情報源は、各アプリのレポートに記載しています。問題の例としてGitHubのIssueも引用していますが、評価には含めていません。料金は各メーカーのサイトで確認しました。"
     },
     "cmp:powerpoint:row:slide-layouts.note": {
       "h": "da2b700a8d64",
@@ -533,16 +513,16 @@
       "t": "Microsoft PowerPoint と DeckCraft は、色、フォント、レイアウトを設定するテーマやマスターでデッキ全体に1つの見た目を与えます。Open Slide のターミナル版ではテーマ名を指定すると、エージェントがデッキ全体でそのフォントと色を使います。"
     },
     "cmp:powerpoint:row:editable-pptx-files.note": {
-      "h": "a984072a23f9",
-      "t": "DeckCraft は PPTX を開いて保存します。Open Slide は PowerPoint ファイルを開けないため、既存デッキは PowerPoint か DeckCraft に留まります。"
+      "h": "872c3bab1ce9",
+      "t": "DeckCraftはPPTXを開いて保存できます。Open SlideはPowerPointファイルを開けないため、PowerPoint、DeckCraft、Google Slidesのいずれかにコピーを残してください。Slidesでは埋め込みグラフや動画が画像になります。"
     },
     "cmp:powerpoint:row:shapes.note": {
-      "h": "540db34251c9",
-      "t": "Microsoft PowerPoint と DeckCraft はテキスト付き図形を追加し、整列し、前面にあるものを変更できます。Open Slide は図形を整列し、重ねられます。その内部に入力できるかは確認していません。"
+      "h": "6b68b2e93271",
+      "t": "Microsoft PowerPointとDeckCraftでは、テキスト付きの図形を追加して配置を整え、前後関係を変更できます。Open Slideでは、四角形、角丸四角形、楕円、線を追加して整列し、重ねられます。図形内に文字を入力する方法は、説明に記載されていません。"
     },
     "cmp:powerpoint:row:tables.note": {
-      "h": "617cb703d42c",
-      "t": "Microsoft PowerPoint と DeckCraft はスライドに編集可能な表を挿入します。Open Slide で編集可能な表を確認していません。"
+      "h": "a5e157617917",
+      "t": "PowerPointとDeckCraftでは、編集可能な表をスライドに挿入できます。Open Slideには表を追加するボタンがありませんが、自分で、またはコーディングエージェントに頼んで、スライドのコードに表を書けます。"
     },
     "cmp:powerpoint:row:presenter-view.note": {
       "h": "8a369a245873",
@@ -569,16 +549,16 @@
       "t": "DeckCraft は PDF 経由で印刷します。［配布資料］を選び、次に開く PDF ビューアでプリンタを選んでください。Open Slide 自身はこれを行えません。Print handouts Mod がノート用の余白付きページを追加しますが、Agent-Native 版でのみです。Mac 版 PowerPoint では、［ファイル］>［印刷］で1ページあたり2、3、4、6、9枚のスライドの配布資料が提示されます。各スライドの横にノート用の線を入れた、1ページあたり3枚の配布資料を PDF として保存しました。紙へは印刷せず、他のレイアウトも試していません。"
     },
     "cmp:powerpoint:row:live-editing.note": {
-      "h": "7b8bfc8be609",
-      "t": "DeckCraft と Open Slide では、ファイルの順番を交代してください。"
+      "h": "2f58d9e33f9c",
+      "t": "PowerPointでは、デッキをSharePointまたはOneDriveに保存すると共同編集できます。Google Slidesでは、チームメンバーの変更が作業中に表示されます。DeckCraftとOpen Slideでは、ファイルを交代で編集します。"
     },
     "cmp:powerpoint:row:font-replacement.note": {
-      "h": "5aefe3809424",
-      "t": "DeckCraft は指定したフォントだけを変更するため、各フォントごとに繰り返す必要があります。Open Slide は［デザイン］パネルで行います。Mac 版 PowerPoint では、［フォントの置換］が私たちの6枚スライドのテストデッキ全体で1つのフォントを別のフォントに1ステップで変更しました。そのデッキにはノート、グラフ、グループ化図形はありませんでした。"
+      "h": "600834089359",
+      "t": "DeckCraftでは指定したフォントだけが変わるため、フォントごとに操作を繰り返します。Open SlideではDesignパネルで変更できます。PowerPoint for Macでは、6枚のスライドからなるテスト用デッキで「Replace Fonts」を使い、1回の操作で全体のフォントを置き換えられました。デッキにはノート、グラフ、グループ化した図形はありませんでした。Google Slidesではテーマを変更するとフォントも変わります。1つのフォントを全体で置き換える方法は確認できませんでした。"
     },
     "cmp:powerpoint:row:macro-decks.note": {
-      "h": "4d573eb29d24",
-      "t": "DeckCraft は PPTM ファイルをサポートしません。マクロなしの PPTX コピーがある場合は、代わりにそれを使ってください。Mac 版 PowerPoint では、自分で書いたマクロが通常の警告の後に実行され、保存後も残っていました。Windows で作られたマクロは試していません。"
+      "h": "ea7f4eb814b6",
+      "t": "DeckCraftとGoogle SlidesはPPTMファイルに対応していません。マクロのないPPTXコピーがあれば、そちらを使ってください。PowerPoint for Macでは、自分で作成したマクロが通常の警告の後に実行され、保存後も残っていました。Windowsで作成したマクロは試していません。"
     },
     "cmp:powerpoint:fb[0].love": {
       "h": "31353397a24e",
@@ -606,7 +586,7 @@
     },
     "cmp:powerpoint:fb[1].love": {
       "h": "78335dcdc0c0",
-      "t": "DeckCraft が控えめなノートPCでも PowerPoint ファイルをどう扱うか好むファンがいます。"
+      "t": "**DeckCraft が控えめなノートPCでも PowerPoint ファイルをどう扱うか**好むファンがいます。"
     },
     "cmp:powerpoint:fb[1].miss": {
       "h": "c171427715df",
@@ -673,8 +653,8 @@
       "t": "PowerPoint の最良の無料代替ソフトは何ですか？"
     },
     "cmp:powerpoint:qa[0][1]": {
-      "h": "e786d33acb89",
-      "t": "**この2つのうちでは、PowerPoint ファイルを開く必要があるなら DeckCraft です。** 基本的な編集だけで済むなら、Microsoft 自身の無料ウェブ版を先に試してください。LibreOffice Impress、Google Slides、Keynote も PowerPoint ファイルを開きます。"
+      "h": "e03e52c0ec7e",
+      "t": "**DeckCraftとGoogle SlidesはPowerPointファイルを開けます。**基本的な編集だけでよければ、まずMicrosoftの無料Web版を試してください。LibreOffice ImpressとKeynoteでもPowerPointファイルを開けます。"
     },
     "cmp:powerpoint:qa[0][2]": {
       "h": "4a5a757134ee",
@@ -733,64 +713,64 @@
       "t": "切り替えれば Copilot から離れられますか？"
     },
     "cmp:powerpoint:qa[5][1]": {
-      "h": "3c0f3b59d86c",
-      "t": "**Copilot は両方で消えますが、AI を邪魔にならない場所に保つのは DeckCraft だけです。** 組み込みアシスタントはなく、外部エージェントは接続した場合にのみ使えます。Open Slide は自分の AI エージェントを中心に作られているため、AI が少なくなるのではなく多くなることを覚悟してください。スライドは手で編集できます。"
+      "h": "0215812df84a",
+      "t": "**DeckCraftにはアシスタントが組み込まれていません。**外部のコーディングエージェントを接続すれば、MCPサーバー経由で利用できます。\n\nOpen Slideでは、ターミナルでコーディングエージェントに下書きを作成させられます。Agent-Nativeでは手動で編集します。"
     },
     "cmp:powerpoint:qa[5][2]": {
       "h": "4a5a757134ee",
       "t": "DeckCraft の機能"
     },
     "gr:alternatives/powerpoint:DeckCraft:Compatibility.s": {
-      "h": "a1927ee5b9f9",
-      "t": "明確な結果のあるファイルが少なくとも20件あるときにのみ文字評価を与えます。ここでは19件でした。"
+      "h": "d5e8c8bf4cdc",
+      "t": "明確な結果が得られたファイルは19件です。"
     },
     "gr:alternatives/powerpoint:DeckCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "評価対象外"
     },
-    "gr:alternatives/powerpoint:DeckCraft:Performance.s": {
-      "h": "082c607f281d",
-      "t": "PowerPoint と DeckCraft の速度評価はしていません。試行実行では、3つの作業のうち2つが信頼できる計測には速すぎました。"
-    },
-    "gr:alternatives/powerpoint:DeckCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
-    },
     "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
-      "h": "aa7450865ffb",
-      "t": "DeckCraft でのプレゼンテーション作成に関する直接の意見は40件未満を確認したため、ユーザーフィードバックは評価していません。"
+      "h": "2a72e78bc7cd",
+      "t": "DeckCraftでプレゼンを作成した本人の体験談を10件未満しか確認できなかったため、ユーザー評価は採点していません。"
     },
     "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "レポートが不足"
     },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.s": {
-      "h": "7ae944d694b0",
-      "t": "PowerPoint の日付付きリリース1年分を確認できませんでした。"
+    "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
+      "h": "4f4bec59348b",
+      "t": "Googleアカウントが必要なGoogle Slidesでは、PowerPointファイルを開いていません。"
     },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Development.st": {
+    "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:alternatives/powerpoint:Google Slides:Development.s": {
+      "h": "6defb4c19cc4",
+      "t": "Googleの発表からは、Slidesの更新が12か月それぞれで全員に届いた時期が分かりません。"
+    },
+    "gr:alternatives/powerpoint:Google Slides:Development.st": {
       "h": "5f1009f86533",
       "t": "公開記録なし"
     },
+    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
+      "h": "7c40b94ad1b9",
+      "t": "Google Slidesと他のアプリを公平に速度比較する方法が見つかりませんでした。Googleのサーバーと連携するため、計測時間にはインターネット接続の影響も含まれます。"
+    },
+    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
-      "h": "082c607f281d",
-      "t": "PowerPoint と DeckCraft の速度評価はしていません。試行実行では、3つの作業のうち2つが信頼できる計測には速すぎました。"
+      "h": "1f2aaa9cc3aa",
+      "t": "PowerPointの速度は採点していません。予備テストでは、3つの作業のうち2つが短すぎて、正確に計測できませんでした。"
     },
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "評価対象外"
     },
-    "gr:alternatives/powerpoint:Open Slide:Performance.s": {
-      "h": "d014c7cf6e37",
-      "t": "Open Slide は PowerPoint ファイルを開けないため、ここでは計測していません。"
-    },
-    "gr:alternatives/powerpoint:Open Slide:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
-      "h": "b740887808c6",
-      "t": "Open Slide プレゼンテーションエディタに関する直接の意見は40件未満を確認したため、ユーザーフィードバックは評価していません。"
+      "h": "7c0d7290a270",
+      "t": "Open Slideのプレゼン編集機能について、本人の体験談を10件未満しか確認できなかったため、ユーザー評価は採点していません。"
     },
     "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
       "h": "a1854e1350e4",

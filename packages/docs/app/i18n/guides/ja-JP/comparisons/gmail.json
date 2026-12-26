@@ -1,0 +1,464 @@
+{
+  "units": {
+    "alt:gmail:lead": {
+      "h": "1df9b26adf12",
+      "t": "Gmail はプロモーションやソーシャル関連のメールをタブに振り分けます。**パソコンで使える無料アプリのほうが合っていますか？それとも、ブラウザーで受信トレイをすっきりさせたいですか？**"
+    },
+    "alt:gmail:overview": {
+      "h": "ae0f644a424d",
+      "t": "Thunderbird は、Gmail アカウントに接続できる無料のデスクトップアプリです。オフラインでも使え、複数のアカウントをまとめられます。Agent-Native Mail は軽量な Web 版の選択肢で、現在もアルファ版です。\n\nGmail のスマートフォンアプリを使っているなら、乗り換える理由はあまりありません。"
+    },
+    "alt:gmail:orig.intro": {
+      "h": "93ef853db50b",
+      "t": "Gmail は Google の無料メールサービスです。迷惑メールのフィルタリング、ラベル、自動振り分け機能が組み込まれています。"
+    },
+    "alt:gmail:orig.slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "メッセージを作成中の Gmail のメール作成ウィンドウを描いた Google のイラスト"
+    },
+    "alt:gmail:orig.rev.intro": {
+      "h": "9bc72ef69c56",
+      "t": "Gmail は「プロモーション」や「ソーシャル」などのタブとラベルでメールを振り分けます。フォルダに移す代わりにメールをアーカイブして、後から検索します。タブを使えば、メインの一覧に表示されるメールを減らせます。"
+    },
+    "alt:gmail:orig.rev.good[0]": {
+      "h": "6c49ca681890",
+      "t": "**迷惑メールの検出に優れています。**同じアドレスを10年、20年と使っている人でも、迷惑メールはほとんど届かないと言います。ただし、以前より精度が落ちたと感じる人もいます。"
+    },
+    "alt:gmail:orig.rev.good[1]": {
+      "h": "75c7417c387d",
+      "t": "**1つのメールに複数のラベルを付けられます。**航空券の領収書に「旅行」と「税金」の両方のラベルを付けられます。フィルタを設定すれば、メールの受信時に自動でラベルを付けられます。"
+    },
+    "alt:gmail:orig.rev.good[2]": {
+      "h": "27cb47846554",
+      "t": "**設定しなくてもすぐ使えます。**ウェブでもスマートフォンでも、アカウント、アドレス、メールを1か所で使えます。Gmail に接続するアプリも、Gmail が必要です。"
+    },
+    "alt:gmail:orig.rev.bad[0]": {
+      "h": "a421b5a3aa3b",
+      "t": "**広い範囲で検索すると、目的のメールが見つかりにくいことがあります。**from: で送信者を絞るか、has:attachment でファイル付きのメールだけを検索してみてください。"
+    },
+    "alt:gmail:orig.rev.bad[1]": {
+      "h": "41013b73e23e",
+      "t": "**AI 機能を使いたくない場合もあります。**それだけが気になるなら、まず設定でオフにしてみてください。"
+    },
+    "alt:gmail:orig.rev.bad[2]": {
+      "h": "0052f1e703fd",
+      "t": "**アカウントの容量がいっぱいになると、メールを送受信できなくなります。**Gmail の15 GBは、Drive と Photos と共有です。旅行の動画で容量を使い切ると、空き容量を増やすか料金を支払うまで、メールを送受信できません。"
+    },
+    "alt:gmail:orig.rev.q[0].text": {
+      "h": "d13d5543b4f9",
+      "t": "キーワードで検索すると、関係のないメールが何百件も表示されます。"
+    },
+    "alt:gmail:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:gmail:orig.rev.qa[0].q": {
+      "h": "b849edf0885c",
+      "t": "Gmail の AI 機能をオフにできますか？"
+    },
+    "alt:gmail:orig.rev.qa[0].a": {
+      "h": "9166d3ac932e",
+      "t": "はい、ほとんどの機能をオフにできます。設定は2つあります。「Google Workspace のスマート機能」では、Gemini の要約と下書きの機能を設定できます。「Gmail、Chat、Meet のスマート機能」ではスマート作成を設定できますが、オフにすると「プロモーション」や「ソーシャル」などのタブも表示されなくなります。"
+    },
+    "alt:gmail:orig.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google のヘルプページ"
+    },
+    "alt:gmail:orig.rev.qa[1].q": {
+      "h": "b7faa455137c",
+      "t": "別のサービスを試す前に、Gmail のメールをすべてダウンロードできますか？"
+    },
+    "alt:gmail:orig.rev.qa[1].a": {
+      "h": "1e0648f831a9",
+      "t": "はい。Google Takeout でメールのコピーを作成できます。元のメールはそのまま残ります。Gmail に接続するアプリはメールを移動しないので、これはバックアップ用です。必ず行う必要はありません。"
+    },
+    "alt:gmail:orig.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google のヘルプページ"
+    },
+    "alt:gmail:app:thunderbird.intro": {
+      "h": "79443fcd5bd6",
+      "t": "Thunderbird は Mozilla の無料デスクトップメールアプリです。既存のアカウントに接続し、メールのコピーをパソコンに保存します。"
+    },
+    "alt:gmail:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "左側にフォルダ、中央に注文メールの一覧、右側に開いた注文メールを表示した Thunderbird"
+    },
+    "alt:gmail:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "t": "注文に関するメールをフォルダに移動してタグを付けるよう設定した Thunderbird の「フィルタールール」ウィンドウ"
+    },
+    "alt:gmail:app:thunderbird.rev.intro": {
+      "h": "9073e51b7560",
+      "t": "Thunderbird は Windows、Mac、Linux で使えます。Gmail のアドレスはそのまま使えます。Gmail アカウントに接続し、Gmail のラベルを読み込みます。\n\nメールの振り分けには、Thunderbird 独自のタグ、フィルター、保存した検索フォルダを使います。"
+    },
+    "alt:gmail:app:thunderbird.rev.good[0]": {
+      "h": "3b320dab987d",
+      "t": "**このパソコンで複数のアカウントをまとめられます。**「統合フォルダー」を使うと、複数のアカウントを1つの一覧にまとめられます。タグや保存した検索フォルダを使えば、メールを好みのグループに分けられます。"
+    },
+    "alt:gmail:app:thunderbird.rev.good[1]": {
+      "h": "46c2a065703c",
+      "t": "**接続が切れても使えます。**Thunderbird はメールのコピーをパソコンに保存するので、オフラインでも起動できます。オフライン中に作成したメールは、接続が戻るまで送信待ちになります。"
+    },
+    "alt:gmail:app:thunderbird.rev.good[2]": {
+      "h": "43095dfe91a3",
+      "t": "**無料で、アカウント登録も不要です。**アプリはオープンソースで、料金はかかりません。Gmail アカウントはそのまま使え、保存容量やフィルターも変わりません。"
+    },
+    "alt:gmail:app:thunderbird.rev.bad[0]": {
+      "h": "630932afc2f6",
+      "t": "**後で送信する機能は、時刻を指定する機能ではありません。**「後で送信」ボタンを使うと、すぐには送信せず、後で送るためにメールを保存します。アプリに送信時刻を指定する機能は見つかりませんでした。"
+    },
+    "alt:gmail:app:thunderbird.rev.bad[1]": {
+      "h": "016ec5d09a70",
+      "t": "**iPhone アプリはまだありません。**Thunderbird には Android アプリがあります。iPhone アプリは開発中のため、iPhone では Gmail など別のメールアプリも必要です。"
+    },
+    "alt:gmail:app:thunderbird.rev.bad[2]": {
+      "h": "655dc2139db7",
+      "t": "**要約やスヌーズの機能は組み込まれていません。**組み込みの文章要約やスヌーズ機能は見つかりませんでした。要約パネルには選択したメールの一覧が表示されます。メールは代わりにアーカイブできます。"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].q": {
+      "h": "3e2281226bd2",
+      "t": "Thunderbird でも Gmail のラベルを使えますか？"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].a": {
+      "h": "982ed2d3a5db",
+      "t": "Thunderbird は Gmail のラベルを読み込みます。「重要」や「仕事」など、Thunderbird 独自のタグも使えます。"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "50dd6900f21d",
+      "t": "Gmail のラベルに関する Thunderbird のコード"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].q": {
+      "h": "46ce382d9cc7",
+      "t": "Thunderbird でメールの送信時刻を指定できますか？"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].a": {
+      "h": "a5369d1625f7",
+      "t": "アプリに組み込まれた機能ではできません。「後で送信」は、すぐには送信せず、後で送るためにメールを保存します。アプリに送信時刻を指定する機能は見つかりませんでした。"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "t": "送信機能に関する Thunderbird の文字列"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].q": {
+      "h": "3dbbd1c68267",
+      "t": "Gmail からメールを移動する必要がありますか？"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].a": {
+      "h": "169e47f00dd2",
+      "t": "いいえ。Thunderbird は既存のアカウントに接続するため、Gmail のメールをインポートする必要はありません。オフラインでも読めるよう、このパソコンにコピーを保存します。元のメールは Gmail に残ります。"
+    },
+    "alt:gmail:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "1280d04bdbba",
+      "t": "アカウント画面に関する Thunderbird の文字列"
+    },
+    "alt:gmail:app:mail.intro": {
+      "h": "7433b9a393e3",
+      "t": "私たちは Gmail アカウント向けの無料受信トレイ、Agent-Native Mail を開発しています。現在もアルファ版です。"
+    },
+    "alt:gmail:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "t": "「すべて」「重要」「その他」「Studio」のタブの下に、メールが「高」「中」「低」に振り分けられた Agent-Native Mail の受信トレイ"
+    },
+    "alt:gmail:app:mail.slides[0].caption": {
+      "h": "614b529a73ab",
+      "t": "当社の Priority Inbox Mod を使用した画面です。"
+    },
+    "alt:gmail:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "t": "返信で触れていない内容を「未回答の質問」Mod が一覧表示している、Agent-Native Mail の返信画面"
+    },
+    "alt:gmail:app:mail.slides[1].caption": {
+      "h": "2c4be0a54110",
+      "t": "当社の Unanswered questions Mod を使用した画面です。"
+    },
+    "alt:gmail:app:mail.rev.intro": {
+      "h": "d0629f5a6629",
+      "t": "ここでは、Agent-Native Mail の新しい Web アプリを紹介します。**以前のオープンソース版とは別のものです。**"
+    },
+    "alt:gmail:app:mail.rev.good[0]": {
+      "h": "3b267525af68",
+      "t": "**アドレスもメールもそのまま使えます。**Gmail に接続するため、インポートは不要です。新しいアドレスを用意してもらう必要もありません。"
+    },
+    "alt:gmail:app:mail.rev.good[1]": {
+      "h": "c94b5f48a462",
+      "t": "**Gmail のフィルターは引き続き動作するはずです。**受信メールには Google がフィルターを適用します。Agent-Native Mail での動作は確認していないため、接続後にご自身のフィルターを確認してください。"
+    },
+    "alt:gmail:app:mail.rev.good[2]": {
+      "h": "70738c709809",
+      "t": "**キーボードで操作できます。**掲載情報によると、キーボードでスレッドを移動でき、返信中にスレッドを確認できます。"
+    },
+    "alt:gmail:app:mail.rev.bad[0]": {
+      "h": "bd494a12f4db",
+      "t": "**接続を解除しても、保存されたデータは削除されません。**プライバシーポリシーによると、削除を依頼するには連絡が必要です。"
+    },
+    "alt:gmail:app:mail.rev.qa[0].q": {
+      "h": "3402e7b5db21",
+      "t": "Agent-Native Mail を使うと、Gmail の保存容量に空きができますか？"
+    },
+    "alt:gmail:app:mail.rev.qa[0].a": {
+      "h": "c3c05baf4c68",
+      "t": "いいえ。メールは Gmail に残り、Google の保存容量（無料で15 GB、Drive と Photos で共有）に含まれます。大きなメールや Drive、Photos のファイルを削除してから、ゴミ箱を空にしてください。"
+    },
+    "alt:gmail:app:mail.rev.qa[0].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google のヘルプページ"
+    },
+    "alt:gmail:app:mail.rev.qa[1].q": {
+      "h": "142c525ee61a",
+      "t": "後から Gmail へのアクセスを停止できますか？"
+    },
+    "alt:gmail:app:mail.rev.qa[1].a": {
+      "h": "d6aab5ce2ed0",
+      "t": "はい。Google アカウントを開き、連携済みアプリから Agent-Native Mail を探してアクセス権を削除すると、メールを読めなくなります。プライバシーポリシーに記載されているとおり、保存データの削除も依頼してください。"
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google のヘルプページ"
+    },
+    "alt:gmail:app:mail.rev.qa[1].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "Agent-Native のプライバシーポリシー"
+    },
+    "alt:gmail:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Thunderbird を見る"
+    },
+    "alt:gmail:cred[0].text": {
+      "h": "25c23df5bcad",
+      "t": "Agent-Native Mail の画像：当社の Priority Inbox と Unanswered questions Mod を使用した画面です。"
+    },
+    "cmp:gmail:takeaway": {
+      "h": "929eba3e34fa",
+      "t": "**Gmail アカウント用の無料デスクトップアプリを使いたいなら、まず Thunderbird を試してみてください。**オフラインで使え、複数のアカウントをまとめられます。\n\n**同じ受信トレイを別の Web 画面で見たいなら、Agent-Native Mail を試してみてください。**スマートフォンアプリをよく使うなら、Gmail を使い続けるのがおすすめです。"
+    },
+    "cmp:gmail:method": {
+      "h": "03d9d08dcf4e",
+      "t": "ブログ記事、モバイル版の更新、限定的な公開だけでは、Web 版のリリース履歴を十分に確認できないため、Gmail の開発評価を削除しました。\n\nGmail に関する回答は Google のヘルプページに基づいています。このページでは、新しい Agent-Native Mail の Web アプリを取り上げています。「アプリと Mod」の掲載情報と公開されている Mod の画像を使用しました。確認できなかった内容は不明と記載しています。Agent-Native Mail は私たちが開発しています。\n\nThunderbird に関する回答は、公開されているコードとリリース日をもとにしています。画像の撮影には、長期サポート版の Thunderbird 153.9 を Linux で起動し、架空のメールと予定を使いました。アカウントには接続せず、機能の動作確認もしていません。\n\nここでは互換性の評価は該当しません。3つのアプリはすべて同じメールボックスを開き、ほかのアプリで開ける独自のファイル形式を持っていません。\n\nこのページのユーザーレビューの振り分けには Gemini モデルを使用しました。Gemini の開発元である Google は Gmail も提供しています。\n\nGmail は Google LLC の商標です。このガイドは Google の承認を受けたものではなく、Google との提携関係もありません。"
+    },
+    "cmp:gmail:row:accounts.note": {
+      "h": "a4ba24ad75c3",
+      "t": "Gmail のスマートフォンアプリには「すべての受信トレイ」表示があります。パソコンではアカウントを切り替えます。Agent-Native Mail は複数の Gmail アカウントを1つの受信トレイにまとめます。Thunderbird の「統合フォルダー」モードでは、複数のアカウントを1つの一覧にまとめられます。"
+    },
+    "cmp:gmail:row:search-mail.note": {
+      "h": "a9bc1a2066ce",
+      "t": "Gmail では、送信者や件名、メッセージ本文のキーワードで検索できます。Agent-Native Mail では、接続済みのすべての受信トレイをまとめて検索できます。Thunderbird では、開いているフォルダー内を送信者、宛先、件名、本文で絞り込めます。同じ検索をすべてのフォルダーに広げることもできます。"
+    },
+    "cmp:gmail:row:attach-files.note": {
+      "h": "2789f56231f9",
+      "t": "Gmail では、メールの作成中にファイルを添付でき、受信した添付ファイルもダウンロードできます。Agent-Native Mail でも、作成中にファイルを添付したり、受信したファイルをダウンロードしたりできます。Thunderbird では、メールの作成中にファイルを添付できます。"
+    },
+    "cmp:gmail:row:reading-pane.note": {
+      "h": "a1af5c45e812",
+      "t": "Gmail では、受信トレイの設定から閲覧ウィンドウを有効にできます。Agent-Native Mail には Split Reading Pane mod があります。公開されている画像では機能を確認できますが、こちらでは試していません。Thunderbird では、メッセージ一覧の横に開いているメッセージが表示され、仕切りを動かして幅を調整できます。"
+    },
+    "cmp:gmail:row:labels.note": {
+      "h": "321d8fdb1761",
+      "t": "Agent-Native Mail では、Gmail のラベルが引き継がれ、独自のラベルも追加されます。それぞれ別のタブで表示されます。Thunderbird では、Gmail のラベルを確認できます。重要や仕事など、独自のタグもあります。"
+    },
+    "cmp:gmail:row:tabs.note": {
+      "h": "e4a508df354e",
+      "t": "Gmail には「プロモーション」や「ソーシャル」などの固定タブがあります。Agent-Native Mail には、独自のタブを作る「Add Split」ボタンがあります。Thunderbird には「プロモーション」の自動タブはありません。保存した検索フォルダーやタグを使って、設定したグループにメールを振り分けられます。"
+    },
+    "cmp:gmail:row:rules.note": {
+      "h": "e60a016b3c93",
+      "t": "Gmail ではフィルタを使います。Agent-Native Mail では、ラベル付けやアーカイブを含むルールを、普段の言葉で指定してメールを振り分けます。Thunderbird のメッセージフィルターは、新着メールの受信時に実行できます。"
+    },
+    "cmp:gmail:row:snooze.note": {
+      "h": "2c85a5726382",
+      "t": "Agent-Native Mail では、指定した時刻までメッセージをスヌーズできます。Thunderbird には、メッセージをスヌーズする機能は見つかりませんでした。アーカイブするか、未読のままにできます。"
+    },
+    "cmp:gmail:row:send-later.note": {
+      "h": "c18e7fd91c21",
+      "t": "Agent-Native Mail では、指定した時刻にメールを送信できます。Thunderbird の Send Later は、すぐに送信せず、あとで送るためにメッセージを保存します。標準アプリには、時刻を指定して送信する機能は見つかりませんでした。"
+    },
+    "cmp:gmail:row:offline.note": {
+      "h": "d40a69b2594c",
+      "t": "Gmail は、設定を有効にすると Chrome でオフライン利用できます。Agent-Native Mail には接続が必要で、オフラインモードは見つかりませんでした。Thunderbird はオフラインで起動でき、メールのコピーをパソコンに保存します。"
+    },
+    "cmp:gmail:row:summaries.note": {
+      "h": "25eccebb2be0",
+      "t": "Gmail では、対応言語でスマート機能を有効にすると、長いやり取りを無料で要約できます。Agent-Native Mail では、頼むと会話を要約します。Thunderbird には、文章による要約機能は見つかりませんでした。Message Summary ペインには、選択したメッセージの一覧だけが表示されます。"
+    },
+    "cmp:gmail:row:shortcuts.note": {
+      "h": "09a707bb526c",
+      "t": "Gmail の多くのショートカットは、設定で有効にするまで使えません。掲載情報によると、キーボードだけで受信トレイを操作できます。Thunderbird では、アプリメニューに Keyboard Shortcuts が表示されます。"
+    },
+    "cmp:gmail:row:share.note": {
+      "h": "388363c948d7",
+      "t": "Agent-Native Mail では、会話へのリンクをコピーできます。Thunderbird では、メッセージへのリンクをコピーできますが、ウェブページではなくメールアプリで開きます。"
+    },
+    "cmp:gmail:row:phone.note": {
+      "h": "3c4752ff12fb",
+      "t": "Gmail には Android と iPhone 向けのアプリがあります。Agent-Native Mail には専用のスマートフォンアプリがありません。Thunderbird には Android アプリがありますが、iPhone アプリはまだ開発中です。"
+    },
+    "cmp:gmail:row:address.note": {
+      "h": "eb7ff5be40bc",
+      "t": "Mail のページによると、今使っている Gmail アカウントをそのまま使えます。Thunderbird も、既存の Gmail アカウントに接続でき、「すべてのメール」フォルダーも利用できます。"
+    },
+    "cmp:gmail:fb[0].love": {
+      "h": "2c96925d0922",
+      "t": "**ラベルやカテゴリがあり、シンプルなウェブページで使えます。** Gmail の迷惑メールフィルターを、これまで使った中で最高だと評価する人もいます。"
+    },
+    "cmp:gmail:fb[0].miss": {
+      "h": "6067498381fc",
+      "t": "**受信トレイがすっきりします。** Gmail のレイアウトがわかりにくい、AI の提案や広告が気になるという人もいます。検索機能が以前より悪くなったという声もあります。"
+    },
+    "cmp:gmail:fb[0].q[0].text": {
+      "h": "4423ca48c792",
+      "t": "また、Gmail は本物の迷惑メールをきちんとブロックしますが、共有ホスティングサーバーで SpamAssassin を試したときは、何をしても効果がありませんでした。"
+    },
+    "cmp:gmail:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News、2025年4月"
+    },
+    "cmp:gmail:qa[0][0]": {
+      "h": "7a5f4bca719d",
+      "t": "新しいメールアドレスが必要ですか？"
+    },
+    "cmp:gmail:qa[0][1]": {
+      "h": "16e46496a820",
+      "t": "**いいえ。** Agent-Native Mail は、すでにお使いの Gmail アカウント向けです。Thunderbird も Gmail アカウントに接続できます。許可すると、Agent-Native Mail はメッセージや添付ファイルの閲覧、作成したメールの送信、ラベルや設定の変更ができます。このアクセス権は Google アカウントから取り消せます。"
+    },
+    "cmp:gmail:qa[0][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native による Google データの取り扱い"
+    },
+    "cmp:gmail:qa[1][0]": {
+      "h": "242dec3ccd0c",
+      "t": "Gmail のフィルタは引き続き使えますか？"
+    },
+    "cmp:gmail:qa[1][1]": {
+      "h": "40b02f09192b",
+      "t": "**Gmail アカウント内で動作するため、使えるはずです。** プライバシーポリシーによると、Agent-Native Mail はフィルタを含む Gmail の設定を変更できます。こちらではフィルタを試していないため、接続後に設定を確認してください。"
+    },
+    "cmp:gmail:qa[1][2]": {
+      "h": "f9e5431e0f7c",
+      "t": "Gmail のフィルタの仕組み"
+    },
+    "cmp:gmail:qa[2][0]": {
+      "h": "ab8a3fe9e61c",
+      "t": "Gmail の AI をオフにできますか？"
+    },
+    "cmp:gmail:qa[2][1]": {
+      "h": "7aa6601b180f",
+      "t": "**ほとんどはオフにできます。アプリを切り替える必要もありません。** Google Workspace のスマート機能をオフにすると、Gemini による要約や下書きが停止します。入力中の候補を止めるには、Gmail の設定で Smart Compose をオフにしてください。「プロモーション」や「ソーシャル」タブを使い続けたい場合は、Gmail、Chat、Meet のスマート機能全体の設定をオンのままにしてください。"
+    },
+    "cmp:gmail:qa[2][2]": {
+      "h": "4980f01326d9",
+      "t": "Gmail のスマート機能の設定"
+    },
+    "cmp:gmail:qa[3][0]": {
+      "h": "291a2fe62e4a",
+      "t": "以前の Gmail のメッセージをコピーして保存できますか？"
+    },
+    "cmp:gmail:qa[3][1]": {
+      "h": "5d2cce4288cd",
+      "t": "**はい。Google Takeout を使います。** メールをダウンロードできます。元のメールは Gmail に残ります。Google アカウントを閉じる前に、必ずダウンロードしておきましょう。"
+    },
+    "cmp:gmail:qa[3][2]": {
+      "h": "cd09d1e1e9f0",
+      "t": "Google データをダウンロードする方法"
+    },
+    "cmp:gmail:qa[4][0]": {
+      "h": "000d1bb745fe",
+      "t": "Agent-Native Mail は Outlook や iCloud のメールでも使えますか？"
+    },
+    "cmp:gmail:qa[4][1]": {
+      "h": "5f25be990bc2",
+      "t": "**いいえ。** 2026年12月23日時点の公開版は、Gmail にのみ接続できます。Gmail のスマートフォンアプリには、Outlook、iCloud、Yahoo のアカウントを追加できます。"
+    },
+    "cmp:gmail:qa[4][2]": {
+      "h": "0b8c5f127f7e",
+      "t": "Gmail アプリに別のアカウントを追加する"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "3つとも同じメールボックスを開きます。ルール、署名、設定がどの程度引き継がれるかは試していません。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "Agent-Native Desktop の Mail アプリについて、完全なリリース履歴は確認できませんでした。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "t": "Agent-Native Mail で確認した15の機能のうち、11は検証できませんでした。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだ検証できません"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "Agent-Native Mail の機能と開発状況を評価できなかったため、総合評価はありません。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだ検証できません"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "公平に比較できるだけのメールが入ったテスト用メールボックスがないため、この2つの計測は行っていません。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
+      "h": "66cf4d9d547e",
+      "t": "Agent-Native Mail のユーザーからの評価を採点するために必要な、実体験に基づく10件の意見を確認できていません。"
+    },
+    "gr:alternatives/gmail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "3つとも同じメールボックスを開きます。ルール、署名、設定がどの程度引き継がれるかは試していません。"
+    },
+    "gr:alternatives/gmail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "gr:alternatives/gmail:Gmail:Development.s": {
+      "h": "2cb908aa5fc8",
+      "t": "モバイル版のアップデートや段階的な公開に関する告知だけでは、ウェブ版 Gmail のリリース履歴をすべて確認できません。"
+    },
+    "gr:alternatives/gmail:Gmail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:alternatives/gmail:Gmail:Performance.s": {
+      "h": "7994323d4ef4",
+      "t": "公平に比較できるだけのメールが入ったテスト用メールボックスがないため、この2つの計測は行っていません。"
+    },
+    "gr:alternatives/gmail:Gmail:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.s": {
+      "h": "5e22f8c4f504",
+      "t": "すべてのアプリで同じメールを使えるテスト用メールボックスがないため、Thunderbird の計測は行っていません。"
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未検証"
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.s": {
+      "h": "91f8ff25b070",
+      "t": "Thunderbird のユーザーからの評価を採点するために必要な、実体験に基づく10件の意見を確認できていません。"
+    },
+    "gr:alternatives/gmail:Thunderbird:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    }
+  }
+}
