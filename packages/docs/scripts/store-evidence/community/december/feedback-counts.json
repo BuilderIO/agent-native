@@ -2743,6 +2743,26 @@
       }
     ]
   },
+  "Jan": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [4, 1, 0],
+        "href": "https://hn.algolia.com/?query=jan.ai&type=comment"
+      },
+      {
+        "label": "Reddit",
+        "counts": [2, 3, 5],
+        "href": "https://www.reddit.com/r/LocalLLaMA/comments/1eza2kl/are_people_not_using_jan_a_lot/"
+      },
+      {
+        "label": "edljx",
+        "counts": [0, 1, 0],
+        "href": "https://members.edljx.com/2026/08/04/i-tried-jan-ai-as-a-chatgpt-replacement-on-linux-then-switched-back-to-ollama/"
+      }
+    ]
+  },
   "Kdenlive": {
     "finalCheck": true,
     "sources": [
@@ -5855,6 +5875,21 @@
         "label": "Obsidian Forum",
         "counts": [1, 0, 0],
         "href": "https://forum.obsidian.md/"
+      },
+      {
+        "label": "Medium",
+        "counts": [1, 0, 0],
+        "href": "https://medium.com/ai-dev-tips/ai-dev-tips-11-beautiful-db-diagrams-from-ai-sql-instantly-with-drawdb-d408f40ae617"
+      },
+      {
+        "label": "Hatena Blog",
+        "counts": [1, 0, 0],
+        "href": "https://kewpie13.hatenablog.com/entry/2024/04/18/055308"
+      },
+      {
+        "label": "LinkedIn",
+        "counts": [1, 0, 0],
+        "href": "https://www.linkedin.com/posts/dat-tran-a1602320_drawdb-a-nice-tool-to-generate-database-activity-7322886696906215425-41-s"
       }
     ],
     "bugReports": {
