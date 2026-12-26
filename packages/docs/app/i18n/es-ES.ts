@@ -544,6 +544,24 @@ const esES = {
           "La opción «Print handouts» aparece resaltada en el menú de exportación de Open Slide, sobre la presentación «Papercut Zine Fest 2027».",
         link: "Usuarios de PowerPoint sobre dejar espacio para notas manuscritas",
       },
+      "pdfcraft-find-duplicates": {
+        task: "Revisar páginas repetidas",
+        workflow:
+          "Elige Edit → Pages → Find duplicate pages. Revisa las coincidencias y desmarca las que quieras conservar antes de borrar.",
+        alt: "Una guía de viaje con una foto de una costa rocosa.",
+      },
+      "photocraft-layer-names": {
+        task: "Renombrar varias capas",
+        workflow:
+          "Selecciona las capas y elige Layer → Find and Replace Layer Names. Deja vacío el reemplazo para eliminar el texto buscado.",
+        alt: "Cartel de la costa con cinco nombres que empiezan por Spring.",
+      },
+      "openpencil-copy-all-text": {
+        task: "Reunir el texto para revisarlo",
+        workflow:
+          "Haz clic derecho en la selección y elige Copy/Paste as → Copy all text.",
+        alt: "Tarjeta de ferry con hora de salida y botón de reserva.",
+      },
       "pdfcraft-find-blanks": {
         task: "Encuentra los reversos en blanco en un escaneo PDF a doble cara",
         workflow:
@@ -1035,6 +1053,12 @@ const esES = {
         "Mira qué líneas rojas y verdes de un gráfico se vuelven indistinguibles sin cambiar un solo relleno.",
       "openslide-print-handouts":
         "Coloca tres diapositivas junto a un espacio con líneas para notas en cada página del PDF.",
+      "pdfcraft-find-duplicates":
+        "Detecta páginas repetidas en un PDF combinado y decide cuáles conservar.",
+      "photocraft-layer-names":
+        "Sustituye una palabra en los nombres seleccionados sin cambiar la imagen.",
+      "openpencil-copy-all-text":
+        "Copia el texto de un marco o varias capas para traducirlo.",
       "pdfcraft-find-blanks":
         "Revisa las páginas que parecen estar en blanco en un escaneo a doble cara y elimina solo las que selecciones.",
       "figcraft-original-tabs":

@@ -553,7 +553,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/pdfcraft-find-duplicates-result.webp?v=381ac08e09",
-      alt: "PdfCraft running the Find duplicate pages mod on a synthetic TravelGuide PDF.",
+      alt: "PdfCraft selects pages 4 and 6 of a travel guide and shows that they match pages 1 and 2.",
     },
   },
   "photocraft-layer-names": {
@@ -563,7 +563,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/photocraft-layer-names-result.webp?v=dc2b07ebd7",
-      alt: "PhotoCraft running the Find and Replace Layer Names mod on a synthetic Riviera document.",
+      alt: "On a poster of the coast, PhotoCraft changes Spring to Summer in five layer names, then restores the original names.",
     },
   },
   "openpencil-copy-all-text": {
@@ -573,7 +573,7 @@ const siteClips: Record<string, ModClip> = {
     alone: {
       poster:
         "/store-preview/mods/openpencil-copy-all-text-result.webp?v=04cd21fac7",
-      alt: "OpenPencil running Copy all text on an invented Harbor Ferries card. The Export sets button is also visible.",
+      alt: "In OpenPencil, the Harbor Ferries card is selected and the menu closes with a “Copied as text” confirmation.",
     },
   },
   "svgedit-merge-shades": {
@@ -1561,6 +1561,14 @@ export const mods = [
   },
   { id: "pdfcraft-agent-mentions", app: "pdfcraft", width: 1600, height: 1000 },
   { id: "pdfcraft-find-blanks", app: "pdfcraft", width: 2560, height: 1600 },
+  { id: "pdfcraft-find-duplicates", app: "pdfcraft", width: 1280, height: 800 },
+  { id: "photocraft-layer-names", app: "photocraft", width: 1280, height: 800 },
+  {
+    id: "openpencil-copy-all-text",
+    app: "openpencil",
+    width: 1280,
+    height: 800,
+  },
   {
     id: "photocraft-separate-texture",
     app: "photocraft",
@@ -2142,6 +2150,9 @@ export const pictureRevisions: Record<string, string> = {
   "openslide-print-handouts-detail": "931acd1141",
   "openslide-speaker-teleprompter": "6ce9462039",
   "pdfcraft-find-blanks": "9b53f249a6",
+  "pdfcraft-find-duplicates": "9e06c3f75c",
+  "photocraft-layer-names": "edebaf6b77",
+  "openpencil-copy-all-text": "f78f4e44f2",
   "pdfcraft-interleave-scans": "9c5edbf8a7",
   "pdfcraft-split-spreads": "ed4ba29f65",
   "pireel-import-captions": "d456ab5dc8",
@@ -2338,6 +2349,9 @@ export const illustratedMods = [
   "codeedit-review-changes",
   "super-productivity-quick-capture",
   "super-productivity-freshstart",
+  "pdfcraft-find-duplicates",
+  "photocraft-layer-names",
+  "openpencil-copy-all-text",
 ].flatMap((id) => mods.find((mod) => mod.id === id) ?? []);
 
 export const featuredMods = illustratedMods.filter(
