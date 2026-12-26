@@ -377,7 +377,6 @@ export const dropboxAlternatives: AlternativesGuide = {
       icon: "folder.svg",
       href: "https://drive.google.com/",
       action: "Visit Google Drive",
-      ungraded: true,
     },
   ],
 };
