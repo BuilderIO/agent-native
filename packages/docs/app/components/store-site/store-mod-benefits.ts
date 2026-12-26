@@ -721,7 +721,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
     ],
     howTo:
-      "Choose Analyze → Nyquist → Agent Native → Detect plosives. Undo in Audacity removes the label track.",
+      "Under Analyze → Nyquist, open the publisher submenu and choose Detect plosives. Undo in Audacity removes the label track.",
   },
   "audacity-tame-sibilance": {
     intro:
@@ -730,7 +730,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The voice splits at a crossover (5500 Hz by default) and only the upper band is turned down when it passes the threshold.",
       "Set the reduction to zero to bypass processing. Undo in Audacity restores the original audio.",
     ],
-    howTo: "Choose Effect → Nyquist → Agent Native → Tame sibilance and Apply.",
+    howTo:
+      "Under Effect → Nyquist, open the publisher submenu, choose Tame sibilance and click Apply.",
   },
   "lapce-review-changes": {
     intro:
