@@ -354,9 +354,8 @@ it("keeps the open grade panel when the page scrolls under a resting mouse", () 
       </GradeLink>
     )),
   );
-  const links = document.querySelectorAll("a[aria-controls]");
-  expect(links).toHaveLength(2);
-  const [overall, speed] = links;
+  const overall = screen.getByRole("link", { name: /Overall/ });
+  const speed = screen.getByRole("link", { name: /Performance/ });
   const open = () =>
     [overall, speed].map((link) => link.getAttribute("aria-expanded"));
   const wait = () => act(() => void vi.advanceTimersByTime(500));
