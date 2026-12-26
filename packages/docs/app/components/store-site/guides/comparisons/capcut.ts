@@ -251,16 +251,19 @@ export const capcut: GuideData = {
       quotes: [
         {
           text: "IMO it has the best UI of any video editing software I've used",
+          emphasis: "the best UI of any video editing software",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44708451",
         },
         {
           text: "blown away by the top quality tool you get for free",
+          emphasis: "blown away by the top quality tool",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45765152",
         },
         {
           text: "CapCut's web site sucks, and their desktop app is missing a bunch of features the mobile app has",
+          emphasis: "desktop app is missing a bunch of features",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45754836",
         },
@@ -273,6 +276,7 @@ export const capcut: GuideData = {
       quotes: [
         {
           text: "super fast, lightweight, and runs smoothly even on older hardware",
+          emphasis: "super fast, lightweight, and runs smoothly",
           source: "GitHub",
           href: "https://github.com/jub0t/Concat/issues/1016",
         },
@@ -285,11 +289,13 @@ export const capcut: GuideData = {
       quotes: [
         {
           text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
+          emphasis: "much more capable than basic editors like iMovie",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47815642",
         },
         {
           text: "even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window.",
+          emphasis: "will cause a slideshow when scrubbing",
           source: "Hacker News, 2026, using Linux",
           href: "https://news.ycombinator.com/item?id=49624068",
         },
@@ -302,11 +308,13 @@ export const capcut: GuideData = {
       quotes: [
         {
           text: "worked well on my 2014 Macbook Pro",
+          emphasis: "worked well on my 2014 Macbook Pro",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31684394",
         },
         {
           text: "Frequent freezing and crashing!",
+          emphasis: "Frequent freezing and crashing",
           source: "Linux app store, May 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
         },
@@ -318,16 +326,19 @@ export const capcut: GuideData = {
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues.",
+          emphasis: "I've had no issues",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50421733",
         },
         {
           text: "I'm still using Davinci Resolve Studio as Filmcraft isn't as far along as Photocraft",
+          emphasis: "Filmcraft isn't as far along as Photocraft",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50234179",
         },
         {
           text: "But try as I might, I could not make FilmCraft relink the media, despite a very familiar-looking Relink dialog box.",
+          emphasis: "could not make FilmCraft relink the media",
           source: "ProVideo Coalition",
           href: "https://www.provideocoalition.com/i-tried-the-artcraft-video-editor-filmcraft/",
         },

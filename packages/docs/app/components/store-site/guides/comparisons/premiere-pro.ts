@@ -196,21 +196,25 @@ export const premierePro: GuideData = {
       quotes: [
         {
           text: "no competition if you need compatible project between different programs",
+          emphasis: "no competition if you need compatible project",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=34721721",
         },
         {
           text: "I've had significantly fewer lost-work incidents with kdenlive than I did with Premiere Pro",
+          emphasis: "fewer lost-work incidents with kdenlive",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47816252",
         },
         {
           text: "I could not work without the proxy feature of Premiere.",
+          emphasis: "could not work without the proxy feature",
           source: "Hacker News, 2019",
           href: "https://news.ycombinator.com/item?id=18841376",
         },
         {
           text: "Premiere Pro kept crashing frequently and was a bit tedious to use for simple tasks.",
+          emphasis: "kept crashing frequently",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49508384",
         },
@@ -223,21 +227,25 @@ export const premierePro: GuideData = {
       quotes: [
         {
           text: "It's much more capable than basic editors like iMovie, but doesn't have the overwhelming learning curve",
+          emphasis: "much more capable than basic editors like iMovie",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47815642",
         },
         {
           text: "Kdenlive on Linux is mostly ok but even adding the most basic effects will cause a slideshow when scrubbing and during normal playback in the preview window.",
+          emphasis: "will cause a slideshow when scrubbing",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49624068",
         },
         {
           text: "I do want to use Kdenlive but coming from Shotcut I didn't find the UI as easy to use, especially when it comes to handling the timeline...",
+          emphasis: "I didn't find the UI as easy",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47816061",
         },
         {
           text: "Have now been using Kdenlive for 7 years and could not be happier, worked on a handful of documentaries each year with it and it is only improving.",
+          emphasis: "could not be happier",
           source: "Linux app store, January 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.kde.kdenlive.desktop",
         },
@@ -249,11 +257,13 @@ export const premierePro: GuideData = {
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",
+          emphasis: "I've had no issues",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50421733",
         },
         {
           text: "I'm still using Davinci Resolve Studio as Filmcraft isn't as far along as Photocraft",
+          emphasis: "Filmcraft isn't as far along as Photocraft",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50234179",
         },
@@ -266,21 +276,25 @@ export const premierePro: GuideData = {
       quotes: [
         {
           text: "Shotcut worked well on my 2014 Macbook Pro",
+          emphasis: "worked well on my 2014 Macbook Pro",
           source: "Hacker News, 2022",
           href: "https://news.ycombinator.com/item?id=31684394",
         },
         {
           text: "Not only was it perfectly stable, but it was an excellent editing experience at 1080p60fps.",
+          emphasis: "an excellent editing experience",
           source: "Linux app store, April 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
         },
         {
           text: "Frequent freezing and crashing!",
+          emphasis: "Frequent freezing and crashing",
           source: "Linux app store, May 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
         },
         {
           text: "When you try to playback a clip with text or an effect on it, it gets blurry, audio distorts, and it stutters making playback a chore.",
+          emphasis: "it gets blurry, audio distorts, and it stutters",
           source: "Linux app store, April 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/org.shotcut.Shotcut",
         },

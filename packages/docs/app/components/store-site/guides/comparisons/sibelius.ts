@@ -212,11 +212,13 @@ export const sibelius: GuideData = {
       quotes: [
         {
           text: "I found Sibelius much easier to use",
+          emphasis: "much easier to use",
           source: "Hacker News, 2024, after years with Finale",
           href: "https://news.ycombinator.com/item?id=41364103",
         },
         {
           text: "Trying to read a score exported from Musescore as MusicXML in Sibelius or vice versa feels worse than switching between Microsoft Office and other ostensibly compatible formats.",
+          emphasis: "feels worse than switching between Microsoft Office",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38460821",
         },

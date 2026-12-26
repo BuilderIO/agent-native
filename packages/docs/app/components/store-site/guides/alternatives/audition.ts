@@ -51,6 +51,7 @@ export const auditionAlternatives: AlternativesGuide = {
       quotes: [
         {
           text: "Anyone who has been paying a subscription for this has been getting ripped off wholesale.",
+          emphasis: "getting ripped off wholesale",
           source: "Hacker News, 2022, from a former beta tester",
           url: "https://news.ycombinator.com/item?id=32856021",
           kind: "bad",
@@ -120,6 +121,7 @@ export const auditionAlternatives: AlternativesGuide = {
         quotes: [
           {
             text: "I use REAPER for most things, but audacity has found a nice little niche when it comes to recording voice clips because it just does it with less hassle.",
+            emphasis: "just does it with less hassle",
             source: "Hacker News, 2026, from a REAPER user",
             url: "https://news.ycombinator.com/item?id=49549562",
             kind: "good",
@@ -187,18 +189,21 @@ export const auditionAlternatives: AlternativesGuide = {
         quotes: [
           {
             text: "…the MCP integration works remarkably smooth in real-world workflows.",
+            emphasis: "works remarkably smooth in real-world workflows",
             source: "GitHub, 2026, on using it with an AI agent",
             url: "https://github.com/storytold/soundcraft/issues/1345",
             kind: "good",
           },
           {
-            text: "Nothing is intuitive to me.",
-            source: "GitHub, 2026, from an Audacity user",
-            url: "https://github.com/storytold/soundcraft/issues/1228",
+            text: "It has some passing resemblance to Reaper, but Soundcraft isn't even close in usability and cohesiveness",
+            emphasis: "isn't even close in usability and cohesiveness",
+            source: "Hacker News, 2026",
+            url: "https://news.ycombinator.com/item?id=50441208",
             kind: "bad",
           },
           {
             text: "I saw no warning that audio had been omitted.",
+            emphasis: "no warning that audio had been omitted",
             source: "GitHub, 2026, on a long recording",
             url: "https://github.com/storytold/soundcraft/issues/2466",
             kind: "bad",
@@ -249,7 +254,7 @@ export const auditionAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "20 of 20 reopened in Audition" },
             { status: "unknown", text: "Not tried" },
-            "The edits were intact in all 20 short mono recordings. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings, because a nearly two-hour one lost its last 22 minutes on import when the sample rates didn’t match.",
+            "The edits were intact in all 20 short mono recordings. SoundCraft saves 16-bit recordings as 24-bit files, so the copies are larger. Check the length of long recordings, because a nearly two-hour one **lost its last 22 minutes on import** when the sample rates didn’t match.",
           ],
         },
       ],

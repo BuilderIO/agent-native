@@ -67,7 +67,7 @@ export const helio: AppGuide = {
           app: "Ableton Live Set (.als)",
           cells: [
             { status: "missing", text: "No .als loader in its code" },
-            "Helio opens its own projects and MIDI files. Keep the Live Set for your recordings, instruments and effects.",
+            "Helio opens its own projects and MIDI files. **Keep the Live Set** for your recordings, instruments and effects.",
           ],
         },
         {
@@ -216,11 +216,13 @@ export const helio: AppGuide = {
       quotes: [
         {
           text: "I love Ableton and use it a ton, but man does it crash almost every session for me",
+          emphasis: "man does it crash almost every session",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35538063",
         },
         {
           text: "I do music production as a hobby and Ableton Live doesn't play nice with Linux",
+          emphasis: "doesn't play nice with Linux",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45505305",
         },
@@ -233,11 +235,13 @@ export const helio: AppGuide = {
       quotes: [
         {
           text: "I really liked the UI of this app. It feels very smooth and looks amazing",
+          emphasis: "feels very smooth and looks amazing",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28384515",
         },
         {
           text: "I'm trying to get Vital to work with Helio, but this seems to crash the application when I try to run the VST version of the plugin from the app",
+          emphasis: "this seems to crash the application",
           source: "GitHub, 2025",
           href: "https://github.com/helio-fm/helio-sequencer/issues/352",
         },

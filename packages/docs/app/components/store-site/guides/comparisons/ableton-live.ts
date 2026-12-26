@@ -183,11 +183,13 @@ export const abletonLive: GuideData = {
       quotes: [
         {
           text: "what makes Ableton Live so valuable to me, is that there is no tinker. It's the fact that it is so bare-bones in a lot of ways, that makes it work for me",
+          emphasis: "what makes Ableton Live so valuable to me",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=38894859",
         },
         {
           text: "I love Ableton and use it a ton, but man does it crash almost every session for me",
+          emphasis: "man does it crash almost every session",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35538063",
         },
@@ -200,11 +202,13 @@ export const abletonLive: GuideData = {
       quotes: [
         {
           text: "The interface looks excellent, and I'm particularly impressed by the instruments, especially the physical modelling synthesis.",
+          emphasis: "The interface looks excellent",
           source: "GitHub, 2026",
           href: "https://github.com/andremichelle/openDAW/issues/589",
         },
         {
           text: "I tried turning off my internet, and neither figma nor openDAW showed anything more than a blank page",
+          emphasis: "neither figma nor openDAW showed anything",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43015092",
         },
@@ -217,11 +221,13 @@ export const abletonLive: GuideData = {
       quotes: [
         {
           text: "I really liked the UI of this app. It feels very smooth and looks amazing",
+          emphasis: "feels very smooth and looks amazing",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28384515",
         },
         {
           text: "The UI isn't 100% self explainatory, but incredibly sleek and probably worth learning if you compose/edit midi a lot",
+          emphasis: "incredibly sleek and probably worth learning",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38580140",
         },

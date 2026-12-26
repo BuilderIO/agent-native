@@ -86,7 +86,7 @@ export const filmcraft: AppGuide = {
           app: "Exported timeline (OpenTimelineIO)",
           cells: [
             { status: "missing", text: "0 of 12 intact" },
-            "All 12 timelines opened, but FilmCraft couldn’t link the footage. The timelines are our own, so they don’t count toward the grade.",
+            "All 12 timelines opened, but FilmCraft **couldn’t link the footage**. The timelines are our own, so they don’t count toward the grade.",
           ],
         },
         {
