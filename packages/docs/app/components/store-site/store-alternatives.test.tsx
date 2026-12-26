@@ -1083,7 +1083,7 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
     // oracle-change: The checked TinyPNG guide replaced the old size-limit test, so its 199 kB result is gone.
     expect(html).not.toContain("199 kB");
     // oracle-change: The checked Outlook guide says this in its answer about the Store version.
-    expect(html.includes("opens a sample mailbox with invented mail")).toBe(
+    expect(html.includes("can read mail you saved on this computer")).toBe(
       slug === "outlook",
     );
   },
