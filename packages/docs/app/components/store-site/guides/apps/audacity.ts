@@ -165,7 +165,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "You can select it. Switch a track to the spectrogram, a picture of the sound with low notes at the bottom, and a beep shows up as a bright bar. **A beep can be selected by time and pitch in both Audacity and Audition**: in a five-beep test file, the third beep is the one selected.",
+            "Switch the track to a spectrogram, a picture of the sound with low notes at the bottom. A beep appears as a bright bar. **We selected a single beep by time and pitch in both Audacity and Audition.**",
           ],
         },
         {
@@ -214,7 +214,7 @@ export const audacity: AppGuide = {
     "noise-reduction":
       "Both learn the noise from a quiet moment, then take it out of the rest.",
     "spectral-selection":
-      "A beep can be selected by time and frequency in both apps. Removing it has not been tried.",
+      "Both apps let you select a beep by time and frequency. We didn’t try removing it.",
     multitrack:
       "Audacity 4 has no mixer window. Each track has its own volume and effects.",
     recording:
