@@ -1,0 +1,576 @@
+{
+  "units": {
+    "alt:audition:lead": {
+      "h": "e2c059188718",
+      "t": "**Audacity e SoundCraft juntos podem substituir boa parte do Adobe Audition de graça**, embora nenhum dos dois dê conta sozinho das duas partes do trabalho do Audition. O Audacity limpa vozes e o SoundCraft mistura faixas com música; para tirar um projeto do Audition, planeje exportar arquivos WAV separados para cada faixa."
+    },
+    "alt:audition:overview": {
+      "h": "d6bd6acf4af9",
+      "t": "O Audacity é uma opção simples para gravar, cortar e remover ruído constante de fundo. O SoundCraft acrescenta um mixer no estilo do Pro Tools para organizar as faixas, embora seus criadores ainda o chamem de pré-alfa. **Continue com o Audition para reparos de áudio difíceis ou para trabalhar com equipes que trocam projetos do Adobe.**"
+    },
+    "alt:audition:orig.intro": {
+      "h": "4711edd5c9ce",
+      "t": "O Audition é o editor de áudio da Adobe para podcasts, diálogos e transmissões, disponível para Mac e Windows. **Seu ponto forte é ter a bancada de reparos e a mesa de mixagem lado a lado**, para você corrigir uma palavra com problema sem sair do app."
+    },
+    "alt:audition:orig.unique": {
+      "h": "b9e8c7924c8f",
+      "t": "O Audition faz reparos e mixagens em um só app. Na visualização espectral, você pode **selecionar um bipe por tempo e frequência** e trabalhar nele sem afetar o restante da gravação."
+    },
+    "alt:audition:orig.good": {
+      "h": "e05d3285f3af",
+      "t": "O Audition reúne limpeza de ruído, reparo espectral e um mixer multifaixas completo em um só app, e **é compatível com efeitos VST e VST3**. Se você edita vídeos no Premiere Pro, ele é a ferramenta de áudio feita para funcionar junto com o programa."
+    },
+    "alt:audition:orig.bad": {
+      "h": "cee0eda55aa0",
+      "t": "**O Audition exige uma assinatura**, mesmo que você só precise dele para reparos ocasionais. Um ex-testador beta ainda usava o CS6 em 2022."
+    },
+    "alt:audition:orig.slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Um episódio narrado na visualização Multitrack do Audition, com os trechos de voz em uma faixa e a música em outras três"
+    },
+    "alt:audition:orig.slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:audition:orig.slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Visualização espectral do Audition em uma gravação de voz, com uma das duas barras brilhantes selecionada"
+    },
+    "alt:audition:orig.slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "Mixer do Audition durante a reprodução de um episódio, com o medidor da voz do narrador alto e o da música mais baixo"
+    },
+    "alt:audition:orig.slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:audition:orig.rev.intro": {
+      "h": "f30c091c16a3",
+      "t": "O Audition reúne reparo espectral e um mixer multifaixas completo em um só app, para você corrigir um som com problema e equilibrar o episódio sem trocar de ferramenta."
+    },
+    "alt:audition:orig.rev.good[0]": {
+      "h": "d3d08cbb1ba1",
+      "t": "**O reparo preciso fica ao lado da mixagem.** Na visualização espectral, você pode selecionar um único bipe sob uma voz sem cortar a palavra inteira e, em seguida, passar direto para a visualização multifaixas."
+    },
+    "alt:audition:orig.rev.good[1]": {
+      "h": "df08fd9132db",
+      "t": "**A limpeza repetitiva pode ser feita em lote.** As ferramentas em lote da Adobe aplicam as mesmas edições a uma pasta inteira de gravações, um recurso que não existe no Audacity 4.0."
+    },
+    "alt:audition:orig.rev.bad[0]": {
+      "h": "a306df71cc7f",
+      "t": "**Até reparos ocasionais custam uma assinatura.** A Adobe não vende uma licença única para a versão atual."
+    },
+    "alt:audition:orig.rev.q[0].text": {
+      "h": "93f51114bbfe",
+      "t": "Quem paga uma assinatura por isso está sendo passado para trás, e muito."
+    },
+    "alt:audition:orig.rev.q[0].source": {
+      "h": "1f6e62b282b5",
+      "t": "Hacker News, 2022, comentário de um ex-testador beta"
+    },
+    "alt:audition:orig.rev.link": {
+      "h": "1dcc9cc0112a",
+      "t": "Acesse o Adobe Audition"
+    },
+    "alt:audition:orig.rev.qa[0].q": {
+      "h": "98c79a989491",
+      "t": "O DaVinci Resolve pode substituir o Audition?"
+    },
+    "alt:audition:orig.rev.qa[0].a": {
+      "h": "546b5d93f896",
+      "t": "**Depende da quantidade de reparos que você faz.** A versão gratuita do Resolve tem uma seção de áudio chamada Fairlight.\n\nUma pessoa migrou para lá com os plug-ins VST3 e só sente falta do Audition para corrigir gravações danificadas. Outra achou o espaço apertado e o uso confuso."
+    },
+    "alt:audition:orig.rev.qa[0].sources[0]": {
+      "h": "607e30d70706",
+      "t": "Comentário de um usuário sobre a migração para o Resolve"
+    },
+    "alt:audition:orig.rev.qa[0].sources[1]": {
+      "h": "ddab2db055c5",
+      "t": "Comentário de um usuário sobre a seção de áudio do Resolve"
+    },
+    "alt:audition:orig.rev.qa[1].q": {
+      "h": "2a412d791afa",
+      "t": "Posso continuar usando uma versão antiga do Audition?"
+    },
+    "alt:audition:orig.rev.qa[1].a": {
+      "h": "92b6b2b62f20",
+      "t": "**Depende do seu computador.** Um ex-testador ainda trabalhava com a versão CS6 em 2022.\n\nDeixe um segundo app pronto antes de trocar de computador."
+    },
+    "alt:audition:orig.rev.qa[1].sources[0]": {
+      "h": "af0da14cdcc1",
+      "t": "Comentário de um ex-testador beta sobre o Audition"
+    },
+    "alt:audition:app:audacity.intro": {
+      "h": "1cdecd0d5dbd",
+      "t": "O Audacity é o editor de áudio gratuito que ensinou uma geração a gravar e cortar sons. **Para um dia dedicado principalmente a vozes, ele dá conta do trabalho todo**: gravar, limpar, cortar e exportar."
+    },
+    "alt:audition:app:audacity.unique": {
+      "h": "5c1b99c9762f",
+      "t": "**O Audacity pode aprender a reconhecer o chiado constante de graça.** O manual recomenda selecionar um trecho de ruído sem fala para criar um perfil de ruído e depois aplicar a redução de ruído à gravação. Ruídos altos ou variáveis não ficam tão limpos."
+    },
+    "alt:audition:app:audacity.good": {
+      "h": "d3bb1fb6b764",
+      "t": "No espectrograma do Audacity, você pode selecionar um bipe separado da voz, assim como no Audition. **O Audacity 4 permite selecionar vários clipes e movê-los, cortá-los ou esticá-los juntos**, o que ajuda a organizar um programa inteiro."
+    },
+    "alt:audition:app:audacity.bad": {
+      "h": "fcd881f674ab",
+      "t": "**A grande reformulação do Audacity deixou alguns recursos para trás.** Macros em lote, o painel do mixer e faixas MIDI não estão na versão 4.0, então vale conferir uma rotina semanal de processamento de pastas antes de atualizar. A versão Agent-Native também não inclui plug-ins externos."
+    },
+    "alt:audition:app:audacity.slides[0].alt": {
+      "h": "8b090cb3aba5",
+      "t": "Um episódio narrado no Audacity 4, com uma faixa colorida para cada elemento: narrador, tema, música de fundo e música de encerramento"
+    },
+    "alt:audition:app:audacity.slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:audition:app:audacity.slides[1].alt": {
+      "h": "a7a2e9d11fc9",
+      "t": "Uma faixa com tons curtos inventados no Audacity. O cursor de reprodução percorre a forma de onda ampliada enquanto o medidor de nível sobe; depois, a reprodução para e volta ao início."
+    },
+    "alt:audition:app:audacity.slides[1].clip.alt": {
+      "h": "a7a2e9d11fc9",
+      "t": "Uma faixa com tons curtos inventados no Audacity. O cursor de reprodução percorre a forma de onda ampliada enquanto o medidor de nível sobe; depois, a reprodução para e volta ao início."
+    },
+    "alt:audition:app:audacity.rev.intro": {
+      "h": "4ea81fad4282",
+      "t": "O Audacity é a opção gratuita para gravar e organizar vozes. Ele não tem uma janela de mixer, então é mais fácil editar um programa com muitas faixas no Audition ou no SoundCraft."
+    },
+    "alt:audition:app:audacity.rev.good[0]": {
+      "h": "42aa696d5756",
+      "t": "**Editar vozes no dia a dia é simples.** Um usuário do REAPER ainda usa o Audacity para gravar trechos de voz com menos complicação, e você pode baixar o volume da música sob a fala usando uma linha de volume."
+    },
+    "alt:audition:app:audacity.rev.good[1]": {
+      "h": "67ac6e2f8c08",
+      "t": "**É possível reduzir o chiado constante de graça.** O manual explica como captar um trecho de ruído de fundo e limpar o restante da gravação."
+    },
+    "alt:audition:app:audacity.rev.good[2]": {
+      "h": "0567e1b32143",
+      "t": "**Ele funciona bem em diferentes plataformas.** Um usuário de longa data o utiliza em Mac, Windows e Linux."
+    },
+    "alt:audition:app:audacity.rev.bad[0]": {
+      "h": "08a60aa69bf8",
+      "t": "**A versão 4.0 não inclui algumas ferramentas da versão 3.** Macros em lote, o painel do mixer e faixas MIDI não estão na 4.0. Um professor também não encontrou o ajuste de velocidade no estilo fita, então talvez seja preciso continuar usando a versão 3 por enquanto."
+    },
+    "alt:audition:app:audacity.rev.bad[1]": {
+      "h": "79aa2c8b8823",
+      "t": "**Microfones com vários canais podem ter limitações.** Uma pessoa com um microfone de 8 canais só conseguia escolher um ou dois canais na versão 4."
+    },
+    "alt:audition:app:audacity.rev.bad[2]": {
+      "h": "2a976081f07d",
+      "t": "**A estabilidade é uma reclamação frequente.** Usuários relatam travamentos e perda de trabalho, então salve cópias de segurança de gravações longas."
+    },
+    "alt:audition:app:audacity.rev.q[0].text": {
+      "h": "fabc83c8c527",
+      "t": "Uso o REAPER para quase tudo, mas o Audacity encontrou um espaço próprio para gravar trechos de voz, porque faz isso com menos complicação."
+    },
+    "alt:audition:app:audacity.rev.q[0].source": {
+      "h": "4d65375a56ab",
+      "t": "Hacker News, 2026, comentário de um usuário do REAPER"
+    },
+    "alt:audition:app:audacity.rev.qa[0].q": {
+      "h": "d9f84da8e48b",
+      "t": "Devo usar o Audacity 4 ou continuar na versão 3?"
+    },
+    "alt:audition:app:audacity.rev.qa[0].a": {
+      "h": "e6746f5b1b99",
+      "t": "**Depende das ferramentas que você usa.** A versão 4 é uma boa opção para começar.\n\nSe você já tem uma rotina que funciona na versão 3, continue com ela por enquanto. Uma versão de teste da 4.1 traz de volta algumas ferramentas que estavam faltando, mas os criadores recomendam abrir nela apenas cópias dos seus projetos."
+    },
+    "alt:audition:app:audacity.rev.qa[0].sources[0]": {
+      "h": "ee41eed620b2",
+      "t": "Notas da versão do Audacity"
+    },
+    "alt:audition:app:audacity.rev.qa[1].q": {
+      "h": "afdd23180a8c",
+      "t": "Qual versão do Audacity devo usar para gravar voz?"
+    },
+    "alt:audition:app:audacity.rev.qa[1].a": {
+      "h": "5f4deba3b7e4",
+      "t": "**A versão baixada no site do Audacity é a indicada para gravar.** O manual explica como escolher um microfone.\n\nNão testamos a gravação com microfone na versão Agent-Native."
+    },
+    "alt:audition:app:audacity.rev.qa[1].sources[0]": {
+      "h": "8331dfc80bcb",
+      "t": "Gravação no Audacity"
+    },
+    "alt:audition:app:soundcraft.intro": {
+      "h": "31e62a6af5fe",
+      "t": "O SoundCraft é um novo estúdio de código aberto para mixar música e programas falados, com uma interface no estilo do Pro Tools. **Ele serve para a segunda parte do trabalho**: depois que as vozes estão limpas, é nele que um programa ou uma música ganham forma."
+    },
+    "alt:audition:app:soundcraft.unique": {
+      "h": "da32c3dd31f2",
+      "t": "**O SoundCraft tem uma mesa de mixagem de verdade.** Envie três vozes para a mesma reverberação, agrupe-as em um único fader e ajuste o nível manualmente enquanto o app registra cada movimento."
+    },
+    "alt:audition:app:soundcraft.good": {
+      "h": "8a746be1f70c",
+      "t": "Cada faixa do SoundCraft aceita uma cadeia de efeitos, com compressor, limitador, de-esser e reverberação incluídos. Depois de cada exportação, ele informa o volume final do programa, e **instrumentos virtuais podem tocar junto com a narração**."
+    },
+    "alt:audition:app:soundcraft.bad": {
+      "h": "4156b16c42cc",
+      "t": "**Grave em outro app primeiro.** A versão instalada pelo Get não consegue usar um microfone, e o SoundCraft não tem um recurso que reconheça o chiado constante e o remova. A exportação da mixagem também transformou nossas gravações mono em gravações estéreo mais baixas."
+    },
+    "alt:audition:app:soundcraft.slides[0].alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft com a sessão Midnight Groove e uma faixa de arpejo inventado, inspirada em um porto. Ao ampliar a linha do tempo, o som da nova faixa aparece como uma onda suave; ao reduzir a ampliação, a visualização volta a mostrar uma área maior."
+    },
+    "alt:audition:app:soundcraft.slides[0].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft com a sessão Midnight Groove e uma faixa de arpejo inventado, inspirada em um porto. Ao ampliar a linha do tempo, o som da nova faixa aparece como uma onda suave; ao reduzir a ampliação, a visualização volta a mostrar uma área maior."
+    },
+    "alt:audition:app:soundcraft.slides[1].alt": {
+      "h": "7e08c396576f",
+      "t": "Seis faixas de música geradas no SoundCraft, com bateria, baixo, teclas, pads, melodia e arpejo na linha do tempo"
+    },
+    "alt:audition:app:soundcraft.slides[2].alt": {
+      "h": "1c60271b5cac",
+      "t": "Mixer na versão web do SoundCraft, com dez canais. No Maximizer do canal principal, o limite é arrastado de 0 até −17 dB e depois volta a 0."
+    },
+    "alt:audition:app:soundcraft.slides[2].clip.alt": {
+      "h": "1c60271b5cac",
+      "t": "Mixer na versão web do SoundCraft, com dez canais. No Maximizer do canal principal, o limite é arrastado de 0 até −17 dB e depois volta a 0."
+    },
+    "alt:audition:app:soundcraft.slides[3].alt": {
+      "h": "e40a72514c40",
+      "t": "Mixer no SoundCraft, com um fader e uma cadeia de efeitos para cada faixa"
+    },
+    "alt:audition:app:soundcraft.slides[3].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:audition:app:soundcraft.slides[4].alt": {
+      "h": "bca578b26882",
+      "t": "Aproximação para mostrar uma gravação completa de seis segundos com tons inventados no SoundCraft."
+    },
+    "alt:audition:app:soundcraft.slides[4].clip.alt": {
+      "h": "bca578b26882",
+      "t": "Ampliando para mostrar uma gravação completa de um tom inventado de seis segundos no SoundCraft."
+    },
+    "alt:audition:app:soundcraft.rev.intro": {
+      "h": "760f6862b40f",
+      "t": "SoundCraft é um mixer multifaixa gratuito para shows e músicas cujas gravações já estão limpas. Grave e limpe o áudio em outro lugar, e guarde os originais, porque os criadores ainda o chamam de pré-alfa."
+    },
+    "alt:audition:app:soundcraft.rev.good[0]": {
+      "h": "e55d4b4678cf",
+      "t": "**Mixagens completas e stems separados funcionam bem.** O maximizador aumentou o volume da mixagem de voz e música até o nível que queríamos. Os arquivos separados de voz e música combinaram com a mixagem de antes."
+    },
+    "alt:audition:app:soundcraft.rev.good[1]": {
+      "h": "f3bd155a0601",
+      "t": "**O mixer tem documentação para shows completos.** A documentação explica cadeias de efeitos nas faixas, envios de reverberação compartilhados e faders de grupo."
+    },
+    "alt:audition:app:soundcraft.rev.good[2]": {
+      "h": "67d194b6693a",
+      "t": "**Um agente de IA pode controlar os comandos.** Um engenheiro de áudio relatou que o link MCP funcionou sem problemas em fluxos de trabalho reais."
+    },
+    "alt:audition:app:soundcraft.rev.bad[0]": {
+      "h": "7f13cb1591ad",
+      "t": "**Grave primeiro em outro lugar.** A edição instalada por Get não pode usar um microfone. A versão para desktop do próprio site do SoundCraft pode."
+    },
+    "alt:audition:app:soundcraft.rev.bad[1]": {
+      "h": "90826c92524f",
+      "t": "**Gravações longas podem perder o final sem aviso.** Isso aconteceu conosco quando a gravação e a sessão usavam taxas de amostragem diferentes. Use a mesma taxa e confira a duração depois da importação."
+    },
+    "alt:audition:app:soundcraft.rev.bad[2]": {
+      "h": "d80f69f8d7b2",
+      "t": "**Limpe a seleção antes de exportar.** Com um clipe ainda selecionado, SoundCraft exportou só esse clipe, em vez do show inteiro. O volume também só aparece depois da exportação."
+    },
+    "alt:audition:app:soundcraft.rev.bad[3]": {
+      "h": "911824b9a84d",
+      "t": "**Ainda parece novo e pouco familiar.** Um usuário do Audacity não achou nada intuitivo nos menus, e um usuário de DAW disse que, em usabilidade, ainda está longe do Reaper."
+    },
+    "alt:audition:app:soundcraft.rev.q[0].text": {
+      "h": "5cbab5387f54",
+      "t": "…a integração MCP funciona muito bem em fluxos de trabalho reais."
+    },
+    "alt:audition:app:soundcraft.rev.q[0].source": {
+      "h": "f71e54b9037e",
+      "t": "GitHub, 2026, sobre usar com um agente de IA"
+    },
+    "alt:audition:app:soundcraft.rev.q[1].text": {
+      "h": "0dbe5ec83937",
+      "t": "Nada me parece intuitivo."
+    },
+    "alt:audition:app:soundcraft.rev.q[1].source": {
+      "h": "013c2e196c1a",
+      "t": "GitHub, 2026, comentário de um usuário do Audacity"
+    },
+    "alt:audition:app:soundcraft.rev.q[2].text": {
+      "h": "bab96c3d0f25",
+      "t": "Não vi nenhum aviso de que o áudio tinha sido omitido."
+    },
+    "alt:audition:app:soundcraft.rev.q[2].source": {
+      "h": "aec384cb60a7",
+      "t": "GitHub, 2026, sobre uma gravação longa"
+    },
+    "alt:audition:app:soundcraft.rev.qa[0].q": {
+      "h": "56538837365c",
+      "t": "SoundCraft é bom para começar um podcast?"
+    },
+    "alt:audition:app:soundcraft.rev.qa[0].a": {
+      "h": "ab07625b3fd3",
+      "t": "**Não, comece com o Audacity.** Os menus e botões do SoundCraft deixaram um usuário do Audacity sem saber o que fazer.\n\nVolte a ele quando tiver várias vozes e músicas para equilibrar."
+    },
+    "alt:audition:app:soundcraft.rev.qa[0].sources[0]": {
+      "h": "7a3a820b4ab2",
+      "t": "Um usuário do Audacity sobre o SoundCraft"
+    },
+    "alt:audition:app:soundcraft.rev.qa[1].q": {
+      "h": "32223082ac4d",
+      "t": "SoundCraft consegue lidar com uma entrevista de duas horas?"
+    },
+    "alt:audition:app:soundcraft.rev.qa[1].a": {
+      "h": "8f22477ffbdc",
+      "t": "**Sim, se a sessão e a gravação usarem a mesma taxa de amostragem.** Quando as nossas eram diferentes, o final sumiu.\n\nQuando igualamos as taxas, o áudio foi importado por completo."
+    },
+    "alt:audition:app:soundcraft.rev.qa[1].sources[0]": {
+      "h": "148abb030b26",
+      "t": "O problema com gravações longas"
+    },
+    "alt:audition:compat.heading": {
+      "h": "4a48f7bcddfe",
+      "t": "Posso continuar trabalhando nas minhas sessões do Audition?"
+    },
+    "alt:audition:compat.body": {
+      "h": "c412be77547d",
+      "t": "**As alterações de volume em arquivos WAV mono curtos continuaram intactas ao voltar para o Audition nos dois apps**, embora o Audacity tenha adicionado um ruído bem baixo e o SoundCraft tenha salvado arquivos de 16 bits como arquivos de 24 bits. Mantenha a sessão do Audition se ainda precisar editar cortes, fades ou efeitos em várias faixas."
+    },
+    "alt:audition:compat.evidence": {
+      "h": "1de01eda638f",
+      "t": "Exportar do Audition"
+    },
+    "alt:audition:compat.table.takeaway": {
+      "h": "45d906db0c51",
+      "t": "Exporte um WAV para cada faixa e confira o tempo usando uma mixagem de referência."
+    },
+    "alt:audition:compat.table.caption": {
+      "h": "64be95f2af6b",
+      "t": "Ainda não testamos a transferência do Audition para nenhum dos dois apps. Exporte um WAV para cada faixa, todos a partir do mesmo ponto inicial, e coloque-os no começo do novo projeto."
+    },
+    "alt:audition:compat.table.col[0]": {
+      "h": "f00b5c1dc688",
+      "t": "Arquivos WAV editados"
+    },
+    "alt:audition:compat.table.col[1]": {
+      "h": "dce458d66571",
+      "t": "Sessão do Audition"
+    },
+    "alt:audition:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "alt:audition:compat.table.row[0].c[0]": {
+      "h": "fc951583f382",
+      "t": "20 de 20 reabriram no Audition"
+    },
+    "alt:audition:compat.table.row[0].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "Não testado"
+    },
+    "alt:audition:compat.table.row[0].c[2]": {
+      "h": "4203294a6b46",
+      "t": "As edições permaneceram intactas nas 20 gravações mono curtas. O Audacity também adicionou um ruído bem baixo fora do trecho editado, pequeno demais para aparecer na visualização normal do Audition."
+    },
+    "alt:audition:compat.table.row[1].c[0]": {
+      "h": "fc951583f382",
+      "t": "20 de 20 reabriram no Audition"
+    },
+    "alt:audition:compat.table.row[1].c[1]": {
+      "h": "3376bd93b5d9",
+      "t": "Não testado"
+    },
+    "alt:audition:compat.table.row[1].c[2]": {
+      "h": "25e8a9d0ec5d",
+      "t": "As edições permaneceram intactas nas 20 gravações mono curtas. O SoundCraft salva gravações de 16 bits como arquivos de 24 bits, então as cópias ficam maiores. Confira a duração de gravações longas, porque uma com quase duas horas perdeu os últimos 22 minutos na importação quando as taxas de amostragem eram diferentes."
+    },
+    "alt:audition:cred[0].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "cmp:audition:takeaway": {
+      "h": "fd647af98835",
+      "t": "**Escolha o Audacity se você grava e limpa vozes**: podcasts, narrações, palestras e entrevistas. Para a maior parte desse trabalho, você não vai sentir falta do Audition.\n\nEscolha o SoundCraft se suas gravações já estão limpas e você quer mixá-las bem com música.\n\nContinue com o Audition se você trabalha recuperando gravações difíceis, depende de plugins específicos ou troca projetos com uma equipe que usa os apps da Adobe."
+    },
+    "cmp:audition:method": {
+      "h": "54f2003ca9f5",
+      "t": "As 20 gravações são trechos de cinco segundos de uma coleção pública criada para pesquisas de reconhecimento de sons. Todas as 20 gravações editadas no Audacity abriram no Audition com as edições intactas.\n\nNo Linux, usamos o Audacity 4.0.2 para deixar um segundo de cada uma das 20 gravações mono de cinco segundos 3 dB mais baixo e depois abrimos as cópias WAV no Audition.\n\nTodas as 20 gravações editadas na versão web do SoundCraft abriram no Audition com as edições intactas.\n\nComparamos Audition, Audacity e SoundCraft pelo que cada um pode fazer, pelo que as pessoas dizem sobre eles, pelo preço e pelo ritmo de desenvolvimento. As avaliações de recursos vêm do uso dos apps, do código-fonte e das páginas de ajuda dos próprios desenvolvedores.\n\nReunimos opiniões em primeira mão de várias fontes. Rastreadores de bugs e fóruns de suporte nos ajudam a identificar problemas, mas não entram na nota de feedback.\n\nO Agent-Native instala a versão web do SoundCraft. Em um Mac, mixamos seis clipes de voz e três faixas de música.\n\nO maximizador levou essa mixagem a −16 LUFS. Com um clipe ainda selecionado, o SoundCraft exportou apenas 20 segundos do programa de quatro minutos.\n\nExportamos as faixas separadas com a ferramenta de linha de comando do SoundCraft.\n\nEm um Mac, o SoundCraft 0.21.0 cortou os últimos 22 minutos de uma gravação de quase duas horas a 44.1 kHz em uma sessão de 48 kHz. No Linux, o comando Bounce Mix transformou gravações mono em estéreo, com cada lado 3 dB mais baixo.\n\nA versão do Audacity 3 a que nos referimos é a 3.7.9. A versão de teste do 4.1 foi lançada em December 18, 2026.\n\nNa versão web do SoundCraft (0.21.0), deixamos um segundo de cada uma das 20 gravações mono curtas 3 dB mais baixo. Usamos Export Clips as Files e abrimos as cópias WAV no Audition.\n\nNão avaliamos o som de ouvido.\n\nNo próprio Audition, fizemos a mesma alteração nas mesmas 20 gravações: baixamos um segundo em 3 dB, salvamos como WAV, fechamos e abrimos de novo. As 20 de 20 voltaram corretamente.\n\nNada fora do segundo editado mudou em nenhum arquivo, e a edição mede 3 dB nas 20 gravações. Esse é um tipo de edição em gravações mono curtas, então não diz nada sobre projetos multipista, efeitos, estéreo ou arquivos longos.\n\nModelos de IA avaliaram imagens da forma de onda, não o som, e ninguém ouviu os arquivos. Um arquivo foi aprovado com dois de três votos.\n\nGravações: ESC-50 (subconjunto ESC-10) de Karol J. Piczak, CC BY 3.0, clipes do Freesound, https://github.com/karolpiczak/ESC-50.\n\nAlteramos o volume.\n\nNa versão web do SoundCraft, uma aplicação de Normalize levou dois clipes ao mesmo pico visível: as formas de onda passaram de 14 e 27 pixels para 29 cada. Não fizemos nenhuma medição de áudio e não afirmamos que o volume percebido seja igual."
+    },
+    "cmp:audition:row:recording.note": {
+      "h": "3399c4527614",
+      "t": "A edição do SoundCraft instalada por Get não pode usar um microfone. A versão para desktop do próprio site pode gravar."
+    },
+    "cmp:audition:row:cut-clips.note": {
+      "h": "972d2983234e",
+      "t": "Você pode cortar, aparar e mover trechos de uma gravação nos três apps."
+    },
+    "cmp:audition:row:fades.note": {
+      "h": "727b885c87c9",
+      "t": "Os três apps aplicam fade de entrada e saída a um clipe e fazem crossfade entre dois clipes no ponto de encontro. O SoundCraft desenha fades a partir dos cantos do clipe, com cinco formatos."
+    },
+    "cmp:audition:row:multitrack.note": {
+      "h": "99969fe8000b",
+      "t": "O SoundCraft adiciona envios e buses, permitindo que várias vozes compartilhem um efeito."
+    },
+    "cmp:audition:row:noise-reduction.note": {
+      "h": "3435b26ef115",
+      "t": "O SoundCraft tem gates e um de-esser, mas não tem um recurso que detecte e remova o som de um ventilador ou zumbido. Limpe a gravação primeiro no Audacity."
+    },
+    "cmp:audition:row:loudness.note": {
+      "h": "e0b66e79af95",
+      "t": "O Adobe Audition iguala o volume de vários clipes de uma só vez. No SoundCraft, um uso de Normalize levou dois clipes ao mesmo pico visível. O Audacity ajusta o áudio selecionado a um único nível de volume, então você iguala os clipes um por vez."
+    },
+    "cmp:audition:row:volume-automation.note": {
+      "h": "092c6ef14cdb",
+      "t": "No Audacity 4, ative Clip gain e desenhe o nível. No SoundCraft, ajuste o fader enquanto o show toca."
+    },
+    "cmp:audition:row:wav-mix.note": {
+      "h": "e7c46c3e67f4",
+      "t": "A exportação de mixagem do SoundCraft transformou gravações mono em arquivos estéreo, com cada lado 3 dB mais baixo."
+    },
+    "cmp:audition:row:mp3.note": {
+      "h": "ea4f2d8ca381",
+      "t": "O SoundCraft abre um MP3, mas não consegue salvar nesse formato. Exporte como WAV e converta para MP3 no Audacity."
+    },
+    "cmp:audition:row:spectral-selection.note": {
+      "h": "796c9925ab69",
+      "t": "Selecionamos um bipe por tempo e frequência no Audition e no Audacity. Não testamos a remoção. O SoundCraft seleciona um trecho de tempo em várias faixas."
+    },
+    "cmp:audition:row:sibilance.note": {
+      "h": "12feab4ab49a",
+      "t": "O Audition e o SoundCraft têm um de-esser integrado. O Audacity obtém um com o mod Tame sibilance."
+    },
+    "cmp:audition:row:macros.note": {
+      "h": "68132b30e1d1",
+      "t": "O Audition pode executar uma tarefa em uma pasta inteira de arquivos. O Audacity 4.0 não tem macros. Elas estão em uma versão de teste do 4.1, que não importa as antigas, então continue na versão 3 por enquanto se depender delas. A ferramenta de linha de comando do SoundCraft executa uma lista salva de comandos em uma sessão. Não testamos com uma pasta de arquivos."
+    },
+    "cmp:audition:row:omf.note": {
+      "h": "2e0fc2120b49",
+      "t": "Nem o Audacity nem o SoundCraft conseguem empacotar uma sessão como arquivo OMF. Envie arquivos WAV separados que comecem no mesmo momento."
+    },
+    "cmp:audition:fb[0].miss": {
+      "h": "660469a7c86f",
+      "t": "**Sentem falta de ter o Audition.**"
+    },
+    "cmp:audition:fb[0].q[0].text": {
+      "h": "31f0963e126d",
+      "t": "O Audition combina muito mais comigo do que o audacity, mas não faço nada nem de longe tão intenso com áudio que justifique uma assinatura de centenas de dólares por ano."
+    },
+    "cmp:audition:fb[0].q[0].source": {
+      "h": "6e6c66a79c4a",
+      "t": "Hacker News, December 18, 2023"
+    },
+    "cmp:audition:fb[1].love": {
+      "h": "4d569a744953",
+      "t": "**As pessoas adoram que o Audacity seja rápido, gratuito e esteja sempre disponível.** Algumas o usam para aparar, limpar ou gravar áudio, e várias o usam há dez anos ou mais."
+    },
+    "cmp:audition:fb[1].miss": {
+      "h": "0d8cda13d874",
+      "t": "**As pessoas querem mais estabilidade e uma interface mais clara.** Elas relatam travamentos e perda de trabalho. Uma pessoa quis voltar à versão 3 depois de experimentar o Audacity 4."
+    },
+    "cmp:audition:fb[1].q[0].text": {
+      "h": "4c55ad386e12",
+      "t": "Provavelmente é o software mais antigo que ainda uso pelo menos toda semana. É simples e funciona, além de eu poder usá-lo nos meus computadores Mac, Linux e Windows"
+    },
+    "cmp:audition:fb[1].q[0].source": {
+      "h": "17c7aa0be251",
+      "t": "Hacker News, 2025, antes do Audacity 4"
+    },
+    "cmp:audition:fb[2].love": {
+      "h": "bb39a15ae494",
+      "t": "**Uma pessoa diz que o link com agentes de IA funciona bem.**"
+    },
+    "cmp:audition:fb[2].miss": {
+      "h": "38e42465ea43",
+      "t": "**As pessoas sentem falta de um acabamento melhor e de estabilidade.** O SoundCraft ainda está no começo, e seus criadores o chamam de pré-alfa."
+    },
+    "cmp:audition:fb[2].q[0].text": {
+      "h": "28c3c2f5c864",
+      "t": "A integração com MCP funciona muito bem em situações reais de uso"
+    },
+    "cmp:audition:fb[2].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:audition:fb[2].q[1].text": {
+      "h": "d832d57e776a",
+      "t": "Passei um tempo usando o Soundcraft. Ele não é de forma alguma um clone, nem mesmo um reflexo distante de nenhum dos principais DAWs, como Ableton, FL Studio, Logic etc. Tem alguma semelhança com o Reaper, mas o Soundcraft nem chega perto em facilidade de uso e coesão"
+    },
+    "cmp:audition:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:audition:trial.summary": {
+      "h": "66a9a48f2774",
+      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Ajustar os picos de uma gravação de meia hora e salvá-la levou cerca de sete segundos em cada um deles e cerca de 49 segundos no SoundCraft, uma espera que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas levou alguns segundos nos três, então isso não será decisivo. Esses foram os únicos trabalhos que cronometramos."
+    },
+    "cmp:audition:trial.method": {
+      "h": "93a0c54b5a04",
+      "t": "Cronometramos os aplicativos em três Mac minis do mesmo modelo (M4, 16 GB de memória, macOS 26.6.2): Adobe Audition 27.0.1, Audacity 4.0.2 e SoundCraft 0.21.0 no Chrome, um aplicativo por máquina. Cada aplicativo fez cada tarefa cinco vezes, e usamos o tempo intermediário. O resultado principal usa o fim indicado pelo cronômetro para os três aplicativos, parando quando a imagem deixa de mudar ou o arquivo termina de ser criado. Cada aplicativo recebe um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um aplicativo levou um segundo ou mais. Somamos os tempos de espera do aplicativo. Para abrir, contamos desde o primeiro clique no menu File até a exibição da forma de onda completa e a resposta a dois cliques. Para limitar, contamos desde a seleção da gravação inteira, passando pelo limitador e pelas janelas de exportação, até a gravação completa do novo arquivo WAV. Para mixar, contamos desde o primeiro clique no menu File até a gravação completa do novo arquivo. Não contamos a importação e o alinhamento das faixas, nem o tempo gasto digitando ou movendo o ponteiro. A gravação é um arquivo WAV estéreo de 30 minutos, 518 MB, 48 kHz e 24 bits. A mixagem usa 12 arquivos WAV estéreo de 35 MB cada. Audition e Audacity diferem por apenas 0,03 segundos na limitação (6,93 contra 6,95 segundos), então não indicamos qual é mais rápido nessa tarefa. Se alguma máquina fosse 5% mais rápida ou mais lenta, a pontuação do Audacity ficaria entre 87,2 (B) e 95,9 (A), enquanto o Audition continuaria com A (92,1 a 100) e o SoundCraft, com D (39,2 a 47,4). O limitador foi ajustado para −6 dB antes do teste nos três aplicativos. O SoundCraft importou a gravação em uma sessão vazia; o Audition e o Audacity a abriram diretamente. Acrescentamos 0,11 segundos ao tempo do SoundCraft nas tarefas de limitação e mixagem antes de calcular as notas. O sinal de progresso do SoundCraft termina um pouco antes de a janela de salvamento aparecer, e nosso cronômetro acompanha esse sinal. A tabela mostra os tempos medidos. A nota D do SoundCraft se deve principalmente à tarefa de limitação. Sem essa tarefa, ele teria 75,5, uma nota B. Uma exportação do SoundCraft falhou em um ensaio sem cronometragem em 24 de dezembro. A exportação da gravação de 30 minutos parou com “audio I/O failed: out of memory”, em uma sessão do navegador que já havíamos usado em outros ensaios. Não sabemos a causa. Em uma nova sessão, a mesma exportação funcionou, assim como em todas as cinco rodadas contabilizadas."
+    },
+    "cmp:audition:qa[0][0]": {
+      "h": "72078d4d1dcf",
+      "t": "Quanto custa o Audition?"
+    },
+    "cmp:audition:qa[0][1]": {
+      "h": "8b8de09d42ce",
+      "t": "**Ele vem com uma assinatura da Adobe e não tem preço de compra única.** A Adobe muda os planos e as ofertas com frequência, então consulte a página antes de decidir. Audacity e SoundCraft são gratuitos."
+    },
+    "cmp:audition:qa[0][2]": {
+      "h": "08ab510587e9",
+      "t": "Audition no site da Adobe"
+    },
+    "cmp:audition:qa[1][0]": {
+      "h": "2b4e5f88b9e8",
+      "t": "O Audacity consegue remover o ruído do ventilador sem prejudicar a voz?"
+    },
+    "cmp:audition:qa[1][1]": {
+      "h": "0ea4cc01247d",
+      "t": "**Ruído constante de ventilador é o cenário ideal.** O guia do Audacity recomenda criar um perfil de ruído a partir de um trecho em que só se ouve o ventilador.\n\nOuça o que o filtro removeria. Se você ouvir palavras, reduza a intensidade."
+    },
+    "cmp:audition:qa[1][2]": {
+      "h": "4b6629ba6249",
+      "t": "Guia de redução de ruído do Audacity"
+    },
+    "cmp:audition:qa[2][0]": {
+      "h": "ede12e8b5d0b",
+      "t": "Posso usar meus plug-ins VST?"
+    },
+    "cmp:audition:qa[2][1]": {
+      "h": "d784667c6628",
+      "t": "**O Audacity baixado no próprio site oferece suporte a VST3.** A versão do Audacity do Agent-Native não inclui plug-ins externos.\n\nA documentação do SoundCraft informa que o aplicativo de desktop oferece suporte a VST3. Não testamos plug-ins na edição instalada por Get."
+    },
+    "cmp:audition:qa[2][2]": {
+      "h": "08f4c670bc1d",
+      "t": "O que o Audacity 4 oferece"
+    },
+    "cmp:audition:qa[3][0]": {
+      "h": "bbe0348ef438",
+      "t": "Posso usar o Audacity e o SoundCraft juntos?"
+    },
+    "cmp:audition:qa[3][1]": {
+      "h": "dcab17dc468b",
+      "t": "**Sim, e os dois funcionam bem em conjunto.** Limpe cada voz no Audacity, exporte como WAV e depois faça a mixagem no SoundCraft."
+    },
+    "cmp:audition:qa[3][2]": {
+      "h": "f6036521f1d0",
+      "t": "O que o SoundCraft consegue abrir"
+    },
+    "cmp:audition:qa[4][0]": {
+      "h": "bc363b36d44a",
+      "t": "O que devo enviar para alguém que vai precisar mudar a música depois?"
+    },
+    "cmp:audition:qa[4][1]": {
+      "h": "9c990fb4173b",
+      "t": "**Arquivos separados para voz e música que comecem no mesmo momento.** Assim, quem edita pode substituir ou baixar o volume da música sem alterar a voz."
+    },
+    "cmp:audition:qa[4][2]": {
+      "h": "6790adaa0263",
+      "t": "Como exportar do Audacity"
+    },
+    "gr:alternatives/audition:Adobe Audition:Development.s": {
+      "h": "34df1488d852",
+      "t": "Não conseguimos abrir as notas de versão da Adobe e não encontramos outra lista com as datas de cada atualização do Adobe Audition."
+    },
+    "gr:alternatives/audition:Adobe Audition:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Não há registro público"
+    }
+  }
+}

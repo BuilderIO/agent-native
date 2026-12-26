@@ -1,0 +1,764 @@
+{
+  "units": {
+    "alt:arc:lead": {
+      "h": "589bc693873f",
+      "t": "Arc 已不再支持在 Mac 或 Windows 电脑上打开网站，不过你的电脑里可能还留着多年的标签页。**Zen** 或 **Brave** 能帮你找回原来的使用方式吗？"
+    },
+    "alt:arc:overview": {
+      "h": "a3e0034bd980",
+      "t": "Zen 表示可以导入你的空间、文件夹和固定标签页。Brave 支持使用 Chrome 扩展，但**空间会变成需要你自己重新创建的标签组**。**Arc 自带的链接列表是两者都能用的备用方案**，里面包括两个导入工具都没能导入的标签页。"
+    },
+    "alt:arc:orig.intro": {
+      "h": "b01a337216a0",
+      "t": "Arc 把标签页放在侧边栏，并按空间整理。**Mac 和 Windows 应用都已停止运行。**"
+    },
+    "alt:arc:orig.good": {
+      "h": "8d45e3499570",
+      "t": "**它让你可以决定保留或放下一个标签页。**固定的标签页会留下，其余标签页会自动清理，而你生活中的每个部分都有自己的空间。"
+    },
+    "alt:arc:orig.bad": {
+      "h": "ca3d25420063",
+      "t": "**它需要账户，而开发团队后来转向了别的项目。**在产品结束前很久，开发就已停止。有些人一直没能通过注册页面。"
+    },
+    "alt:arc:orig.slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "Arc 的资料库，已选中“下载”，侧边栏中显示“画板”“空间”和“Boosts”"
+    },
+    "alt:arc:orig.rev.intro": {
+      "h": "312e80f30f1d",
+      "t": "**人们怀念 Arc 会自动整理的侧边栏和空间；应用停用后，现在要做的是把标签页导出来。**"
+    },
+    "alt:arc:orig.rev.good[0]": {
+      "h": "a01cc2e870cd",
+      "t": "**旧标签页会自动整理。**把标签页拖到分隔线以上，它就会留下。放在线下，Arc 会在你选定的时间后将它收起。"
+    },
+    "alt:arc:orig.rev.good[1]": {
+      "h": "b09ab17c0cda",
+      "t": "**链接知道该在哪里打开。**例如，你可以让所有 GitHub 链接都在工作空间中打开，它们就会一直在那里打开。"
+    },
+    "alt:arc:orig.rev.good[2]": {
+      "h": "c1bc974b46d5",
+      "t": "**快速查看链接不会变成另一个标签页。**从邮件或其他应用打开的链接会出现在独立的小窗口中，你可以保留或关闭它。"
+    },
+    "alt:arc:orig.rev.bad[0]": {
+      "h": "32cfabfc4a4d",
+      "t": "**你的账户已关闭。**The Browser Company 表示，会在 30 天内删除与账户关联的个人数据。你能留下的只有 Arc 保存在电脑上的内容。"
+    },
+    "alt:arc:orig.rev.bad[1]": {
+      "h": "237055c22938",
+      "t": "**只为浏览网页，你也得先有账户。**有些人没能通过注册页面就放弃了；还有一位把 Arc 当作主浏览器的用户，在账户成为必需条件后离开了。"
+    },
+    "alt:arc:orig.rev.bad[2]": {
+      "h": "ddc45ce8c38d",
+      "t": "**在关闭之前很久，它就已停止更新。**公司已转向开发下一款浏览器。Windows 版本落后于 Mac 版本，而 Linux 版始终没有推出。"
+    },
+    "alt:arc:orig.rev.q[0].text": {
+      "h": "a719a5fb23de",
+      "t": "它真的很适合我的思维方式。我第一次发现它时，简直有种豁然开朗的感觉，这么说一点也不夸张。"
+    },
+    "alt:arc:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "alt:arc:orig.rev.q[1].text": {
+      "h": "e6e45b1151e8",
+      "t": "……我喜欢把标签页往上拖就能保存的方式（就像书签，但我确实会用）"
+    },
+    "alt:arc:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "alt:arc:orig.rev.q[2].text": {
+      "h": "aad564832d0d",
+      "t": "在他们加入强制账户要求之前，我一直把 Arc 当作主浏览器。"
+    },
+    "alt:arc:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "alt:arc:orig.rev.q[3].text": {
+      "h": "e3052413b0a9",
+      "t": "我就是没法习惯把标签页放在侧边而不是顶部的布局。"
+    },
+    "alt:arc:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023 年"
+    },
+    "alt:arc:orig.rev.link": {
+      "h": "25f0914b735e",
+      "t": "访问 Arc"
+    },
+    "alt:arc:orig.rev.qa[0].q": {
+      "h": "64e753f0693a",
+      "t": "能找回保存在 Arc 中的密码吗？"
+    },
+    "alt:arc:orig.rev.qa[0].a": {
+      "h": "59347e28bc85",
+      "t": "**可能可以，但不能通过 Arc 的链接列表找回，因为列表里没有密码。**The Browser Company 表示，Dia 可以从已安装的 Arc 中导入密码。Zen 的导入代码也支持密码，但我们还没有试过这项导入。移除 Arc 前，请先检查你的登录信息。"
+    },
+    "alt:arc:orig.rev.qa[0].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "Arc 的告别页面"
+    },
+    "alt:arc:orig.rev.qa[0].sources[1]": {
+      "h": "d42488e0b3b4",
+      "t": "Zen 的导入代码"
+    },
+    "alt:arc:orig.rev.qa[0].sources[2]": {
+      "h": "c8996740fcd9",
+      "t": "Firefox 的导入代码，Zen 使用的就是这套代码"
+    },
+    "alt:arc:orig.rev.qa[1].q": {
+      "h": "cf36800f3f56",
+      "t": "能申请获取一份 Arc 数据副本吗？"
+    },
+    "alt:arc:orig.rev.qa[1].a": {
+      "h": "a1ea145aab01",
+      "t": "**不能。**公司表示，他们已无法识别或检索 Arc 用户的数据，所以你能找到的只剩 Arc 保存在自己电脑上的内容。"
+    },
+    "alt:arc:orig.rev.qa[1].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "Arc 的告别页面"
+    },
+    "alt:arc:orig.rev.qa[2].q": {
+      "h": "3e991aa1f73c",
+      "t": "Dia 只是换了名字的 Arc 吗？"
+    },
+    "alt:arc:orig.rev.qa[2].a": {
+      "h": "aadde30e9590",
+      "t": "**不是。**The Browser Company 表示，Dia 会把 Arc 的空间转换成个人资料，把文件夹转换成标签组，并带上你的链接打开规则。如果你更喜欢侧边栏，也可以开启它。"
+    },
+    "alt:arc:orig.rev.qa[2].sources[0]": {
+      "h": "7fa7125cb937",
+      "t": "Arc 的告别页面"
+    },
+    "alt:arc:app:zen.intro": {
+      "h": "427ff51c69de",
+      "t": "一款基于 Firefox 构建的开源浏览器，带有 Arc 用户熟悉的侧边栏、空间和链接预览。"
+    },
+    "alt:arc:app:zen.good": {
+      "h": "ce90a2bcaae1",
+      "t": "**你的项目可以继续保留各自的空间。**Zen 表示可以导入 Arc 的空间、固定标签页、文件夹和标签页名称。Zen 表示，你可以为每个空间设置独立的登录信息，也可以在当前阅读页面上方打开链接。"
+    },
+    "alt:arc:app:zen.bad": {
+      "h": "76efd4044e10",
+      "t": "**你的 Chrome 扩展无法跟着迁移。**Zen 使用 Firefox 附加组件，也没有手机应用。Zen 表示，在我们评测的 Mac 和 Windows 版本中，Netflix 等受保护的视频无法播放。"
+    },
+    "alt:arc:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen 中并排显示的两个页面，一个有地球全景照片，另一个有地球和月球；标签页位于左侧边栏"
+    },
+    "alt:arc:app:zen.slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo 17 乘组"
+    },
+    "alt:arc:app:zen.slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen 中虚构的 Harbor Home 页面，左侧边栏显示标签页。页面向下滚动浏览编号笔记，停顿后再返回顶部。"
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "4b10f76f9bc7",
+      "t": "Zen 中虚构的 Harbor Home 页面，左侧边栏显示标签页。页面向下滚动浏览编号笔记，停顿后再返回顶部。"
+    },
+    "alt:arc:app:zen.rev.intro": {
+      "h": "293d103534f6",
+      "t": "**只要你能接受没有 Chrome 扩展，Zen 就是目前还能安装的最接近 Arc 的选择。**"
+    },
+    "alt:arc:app:zen.rev.good[0]": {
+      "h": "124cbbeef774",
+      "t": "**你可以带走固定的标签页。**Zen 的发行说明和代码介绍了空间、固定标签页、文件夹和标签页名称的导入功能，不过我们没能亲自试用。"
+    },
+    "alt:arc:app:zen.rev.good[1]": {
+      "h": "d1f40e73c8c8",
+      "t": "**链接仍会在该去的地方打开。**Zen 的发行说明介绍了如何将网站发送到指定空间，方式与 Arc 的 Air Traffic Control 类似。示例来自 Zen 1.28b，版本比我们评测的 1.27.1b 更新。"
+    },
+    "alt:arc:app:zen.rev.good[2]": {
+      "h": "f18999c6c27e",
+      "t": "**你仍然可以预览链接。**在固定的标签页中，其他网站的链接会覆盖当前页面打开。关闭面板即可返回正在阅读的内容。"
+    },
+    "alt:arc:app:zen.rev.good[3]": {
+      "h": "2fa5b4277217",
+      "t": "**你可以从广告拦截器开始使用。**设置期间可以安装完整的 uBlock Origin；如果有该选项，它会预先选中。"
+    },
+    "alt:arc:app:zen.rev.bad[0]": {
+      "h": "9726e070b367",
+      "t": "**你的 Chrome 扩展无法跟着迁移。**很多扩展都有 Firefox 版本，但并非全部。有位迁移后一直使用 Zen 的用户表示，有些扩展的体验会变差。"
+    },
+    "alt:arc:app:zen.rev.bad[1]": {
+      "h": "d44aa1be3e37",
+      "t": "**看 Netflix 时请留着第二款浏览器。**Zen 表示，在我们评测的 Mac 和 Windows 版本中，Netflix、Disney+、Prime Video 和 Spotify 网页播放器都无法使用。其说明中说，修复已包含在预览版中。"
+    },
+    "alt:arc:app:zen.rev.bad[2]": {
+      "h": "06bbaf6b1ce2",
+      "t": "**检查你每天都会用的网站。**一位用户因为交互式网站在 Zen 中显示不正常而回到了 Arc。另一位用户表示，Zen 有时会占用大量内存。"
+    },
+    "alt:arc:app:zen.rev.q[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "强烈推荐作为 Arc 的近乎即装即用替代品，尽管它是基于 Firefox 构建的。"
+    },
+    "alt:arc:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "alt:arc:app:zen.rev.q[1].text": {
+      "h": "b80b16b55b99",
+      "t": "……我换用了 Zen，它几乎具备了我需要的所有功能，从那以后就没再回头。"
+    },
+    "alt:arc:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "alt:arc:app:zen.rev.q[2].text": {
+      "h": "9dec1045ba05",
+      "t": "我真的很想喜欢上 Zen，但它时不时就会吃光我的 RAM。"
+    },
+    "alt:arc:app:zen.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "alt:arc:app:zen.rev.q[3].text": {
+      "h": "c9f837c67544",
+      "t": "我一直在试用 Zen 浏览器作为替代品，但很多功能都缺失了。"
+    },
+    "alt:arc:app:zen.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "alt:arc:app:zen.rev.qa[0].q": {
+      "h": "0d09a4e5cdf6",
+      "t": "Zen 会像 Arc 那样自动清理旧标签页吗？"
+    },
+    "alt:arc:app:zen.rev.qa[0].a": {
+      "h": "5379bb348973",
+      "t": "**不会自动清理。**固定标签页和普通标签页分开保存，但普通标签页会一直留着，直到你关闭它们。我们的 Archive idle tabs 模组会找出你没用过的标签页，并在你确认后将它们收起。"
+    },
+    "alt:arc:app:zen.rev.qa[0].sources[0]": {
+      "h": "8d7cdb40a9ed",
+      "t": "Archive idle tabs"
+    },
+    "alt:arc:app:zen.rev.qa[1].q": {
+      "h": "c5ff586d1913",
+      "t": "Zen 能把工作和个人浏览分开到什么程度？"
+    },
+    "alt:arc:app:zen.rev.qa[1].a": {
+      "h": "2e3538350063",
+      "t": "**登录账号时分得够开，但记得之后还要重新登录。**从 Zen 的导入代码来看，选择“All profiles”会为每个额外的 Arc 配置文件创建独立容器。这样登录状态会分开，但容器共用历史记录和扩展程序。"
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[0]": {
+      "h": "d42488e0b3b4",
+      "t": "Zen 的导入代码"
+    },
+    "alt:arc:app:zen.rev.qa[1].sources[1]": {
+      "h": "e3894d4d4404",
+      "t": "Zen 的工作区和容器"
+    },
+    "alt:arc:app:zen.rev.qa[2].q": {
+      "h": "f2fada78b60d",
+      "t": "Zen 如何配合你的手机使用？"
+    },
+    "alt:arc:app:zen.rev.qa[2].a": {
+      "h": "843341d1ac7c",
+      "t": "**只能通过 Firefox。**Zen 没有手机应用，但它的常见问题解答称，你可以在手机上的 Firefox 中使用同一个 Mozilla 账号，同步书签、密码和历史记录。"
+    },
+    "alt:arc:app:zen.rev.qa[2].sources[0]": {
+      "h": "77abc0e987b6",
+      "t": "Zen 关于同步的常见问题解答"
+    },
+    "alt:arc:app:brave.intro": {
+      "h": "9ca472970945",
+      "t": "一款基于与 Arc 和 Chrome 相同的引擎构建的开源浏览器，内置广告拦截功能。"
+    },
+    "alt:arc:app:brave.good": {
+      "h": "4eb82e8b043a",
+      "t": "**你可以重新安装 Chrome 扩展程序。**Brave 还支持将标签页放在侧边栏，并排打开两个页面。"
+    },
+    "alt:arc:app:brave.bad": {
+      "h": "cf1a47a0e3da",
+      "t": "**你需要在 Mac 上重新创建工作区。**Brave 的代码列出了 Mac 导入器会迁移的内容，其中没有 Arc 工作区。你可以改用标签页分组来整理项目。"
+    },
+    "alt:arc:app:brave.slides[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "Brave 左侧边栏显示五个标签页，页面是虚构的 Larkhollow Journal 杂志，配有湖泊、山峰和海岸灯塔的照片"
+    },
+    "alt:arc:app:brave.slides[1].alt": {
+      "h": "24924880501c",
+      "t": "Brave 打开了 Shields 面板，覆盖在本地 Larkhollow Journal 页面上，显示 Shields 已开启，已拦截 0 个跟踪器、广告等内容"
+    },
+    "alt:arc:app:brave.slides[2].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave 打开了 Shields 高级选项，覆盖在本地 Larkhollow Journal 页面上，显示跟踪器和广告、HTTPS 升级、脚本、指纹识别及第三方 Cookie 的控制选项"
+    },
+    "alt:arc:app:brave.rev.intro": {
+      "h": "26f7996529f2",
+      "t": "**如果你离不开某个 Chrome 扩展程序，或想在手机上使用同一款浏览器，Brave 是更好的选择，但你需要手动重新创建工作区。**"
+    },
+    "alt:arc:app:brave.rev.good[0]": {
+      "h": "2c049c22e41d",
+      "t": "**你可以使用 Chrome 网上应用店。**Brave 也在自己的扩展程序设置中提供原版 uBlock Origin。"
+    },
+    "alt:arc:app:brave.rev.good[1]": {
+      "h": "8b516d1e738c",
+      "t": "**你也可以在手机上使用 Brave。**Brave 表示，关联设备可以共享书签、历史记录、密码和打开的标签页。"
+    },
+    "alt:arc:app:brave.rev.good[2]": {
+      "h": "bc34b2dbfda6",
+      "t": "**拦截广告无需安装扩展程序。**Brave 表示，Shields 默认会拦截第三方广告和跟踪器。"
+    },
+    "alt:arc:app:brave.rev.bad[0]": {
+      "h": "ee7585caecbd",
+      "t": "**留意你打开工作链接的方式。**Brave 可以将链接发送到容器，但需要先启用实验性“Enable Traffic Control”标记；该标记默认关闭。"
+    },
+    "alt:arc:app:brave.rev.bad[1]": {
+      "h": "227a38a4af9c",
+      "t": "**Arc 工作区无法迁移。**Arc 的链接列表可以帮你找回需要的页面，然后在 Brave 中重新整理成标签页组。"
+    },
+    "alt:arc:app:brave.rev.bad[2]": {
+      "h": "f63fc3769200",
+      "t": "**你可能仍会在起始页看到广告。**有人表示，这足以让他们弃用 Brave。"
+    },
+    "alt:arc:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "速度快，省电，使用 Brave 以来我一条广告都没看到。广告拦截是内置的，你甚至不用操心。"
+    },
+    "alt:arc:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:arc:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "据我所知，Brave 是唯一一款仍支持 Manifest V2 的 Chromium 浏览器，因此可以继续使用 UBlock Origin。这对我的使用场景至关重要。"
+    },
+    "alt:arc:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:arc:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "t": "以前不会弹出验证码和 Cloudflare 防护页面的很多网站，现在开始经常弹出这些内容。"
+    },
+    "alt:arc:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:arc:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "Brave 开始在启动画面塞广告后，我就不用它了。"
+    },
+    "alt:arc:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:arc:app:brave.rev.qa[0].q": {
+      "h": "9eef978d0471",
+      "t": "使用 Brave 需要账号吗？"
+    },
+    "alt:arc:app:brave.rev.qa[0].a": {
+      "h": "a8868b97b566",
+      "t": "**不需要，同步也不用。**Brave 表示，设备通过一段私密代码关联，并且每台设备都会在发送共享内容前加密。"
+    },
+    "alt:arc:app:brave.rev.qa[0].sources[0]": {
+      "h": "04a264695208",
+      "t": "Brave 的同步方式"
+    },
+    "alt:arc:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "可以使用 Brave 而不理会加密货币功能吗？"
+    },
+    "alt:arc:app:brave.rev.qa[1].a": {
+      "h": "2713dd34cd4b",
+      "t": "**可以。**钱包和奖励计划在你启用前都不会运行。一位使用 Brave 多年的人表示，自己从未进行过加密货币交易，这些功能也不会妨碍使用。"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave 奖励"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave 钱包"
+    },
+    "alt:arc:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "一位长期用户"
+    },
+    "alt:arc:compat.heading": {
+      "h": "58d67c21934f",
+      "t": "可以迁移 Arc 的标签页和设置吗？"
+    },
+    "alt:arc:compat.body": {
+      "h": "68849c4dc888",
+      "t": "**检查好新浏览器之前，请先保留 Arc。**Zen 会从已安装的 Arc 副本中导入内容。"
+    },
+    "alt:arc:compat.evidence": {
+      "h": "9b6ac96df1f5",
+      "t": "Zen 的迁移代码"
+    },
+    "alt:arc:compat.table.takeaway": {
+      "h": "aa509eb2df24",
+      "t": "切换前先保存 Arc 的链接列表，并在移除 Arc 前检查登录状态。"
+    },
+    "alt:arc:compat.table.col[0]": {
+      "h": "0fa3af097843",
+      "t": "工作区和固定标签页"
+    },
+    "alt:arc:compat.table.col[1]": {
+      "h": "5570a59ade33",
+      "t": "密码和已保存的链接"
+    },
+    "alt:arc:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "alt:arc:compat.table.row[0].c[0]": {
+      "h": "a40124bd38c9",
+      "t": "Zen 有此描述，未经测试"
+    },
+    "alt:arc:compat.table.row[0].c[1]": {
+      "h": "7f7e83305f1b",
+      "t": "导入代码中有此功能，未经测试"
+    },
+    "alt:arc:compat.table.row[0].c[2]": {
+      "h": "6aa11924c0fd",
+      "t": "Zen 的发行说明和代码描述了工作区、固定标签页、文件夹和标签页名称的导入方式。未固定的标签页会被跳过，可通过 Arc 的链接列表找回。"
+    },
+    "alt:arc:compat.table.row[1].c[0]": {
+      "h": "a945af4a0097",
+      "t": "工作区不会导入"
+    },
+    "alt:arc:compat.table.row[1].c[1]": {
+      "h": "bc1c29a467ae",
+      "t": "尚未确认"
+    },
+    "alt:arc:compat.table.row[1].c[2]": {
+      "h": "136be1465d58",
+      "t": "从 Arc 的链接列表中打开需要的页面，然后自行将它们整理到标签页组中。链接列表不包含密码。你可以从同一家应用商店重新安装 Chrome 扩展程序。"
+    },
+    "alt:arc:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "卡罗尔·M·海史密斯档案馆，美国国会图书馆"
+    },
+    "alt:arc:cred[1].text": {
+      "h": "2a3cf956b3d0",
+      "t": "Brave 的 Shields 面板显示已拦截 0 个，因为这是我们自己的测试页面。"
+    },
+    "cmp:arc:gridIntro": {
+      "h": "014e91e6ce88",
+      "t": "**Zen 用起来更像 Arc。**Brave 支持 Chrome 扩展程序，也有手机应用。"
+    },
+    "cmp:arc:takeaway": {
+      "h": "e3b1a11e7023",
+      "t": "如果你使用 Arc 是因为它的工作区，请选择 Zen。**这是我们会优先尝试的浏览器。**\n\n如果你依赖 Chrome 扩展程序，或想在手机上使用同一款浏览器，请选择 Brave。\n\n如果你想从 Arc 迁移密码和扩展程序，并且更愿意继续使用同一家公司的产品，请选择 Dia。"
+    },
+    "cmp:arc:method": {
+      "h": "e8be60c7d0dd",
+      "t": "最后更新于 2026 年 12 月。功能表涵盖 Arc、Zen 和 Brave。表中的信息来自各产品官网、文档、发行说明、公开代码，以及关于 Arc 的已发布报道。我们于 2026 年 12 月 23 日亲自测试了 Brave 1.101.68 的旧标签页、链接预览，以及在指定工作区打开链接的功能。我们于 2026 年 12 月 23 日亲自测试了 Zen 1.27.1b 中的 Glance：按住 Shift 点击会在页面上方打开测试链接。关于 Arc 关闭的所有信息都来自其开发方网站，我们在关闭当天查看了该网站。由于 Arc 已经关闭，我们无法使用 Arc，也无法测试导入到 Zen 的效果。功能表中没有列出书签和电脑间同步，因为我们无法在 Arc 中检查这些功能。Zen 的导入内容信息来自其发行说明和源代码。列表反映了一些 Arc 用户的需求，例如迁移 Arc 工作区，因此这些评分与 Chrome 页面上的评分不同。Zen 的视频回答适用于 Mac 和 Windows。Brave 对 Arc 工作区给出的否定结论，依据的是 1.101.67 版本的 Mac 导入代码。上面 13 项功能中，Brave 有一项仍未确认；在确认前按 0 分计算。"
+    },
+    "cmp:arc:row:a-space-for-each-project.note": {
+      "h": "7954db48262c",
+      "t": "Brave：命名标签页组。"
+    },
+    "cmp:arc:row:different-sign-ins-side-by-side.note": {
+      "h": "add0aaf0ff88",
+      "t": "Brave 有容器功能，但默认关闭。你也可以使用另一个配置文件窗口。"
+    },
+    "cmp:arc:row:folders-for-tabs.note": {
+      "h": "adf266bb1cbc",
+      "t": "Brave：标签页组。"
+    },
+    "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
+      "h": "936e242f632f",
+      "t": "Zen：这项功能叫 Glance。在 Brave 中，无论悬停、右键菜单还是按 Shift 点击，我们都没有看到预览；不过 Brave 可以在分屏视图中将链接打开在页面旁边。我们没有测试 Option 点击或鼠标中键点击。"
+    },
+    "cmp:arc:row:chrome-extensions.note": {
+      "h": "bd31459968d5",
+      "t": "Zen：使用 Firefox 附加组件。"
+    },
+    "cmp:arc:row:old-tabs-cleared-away.note": {
+      "h": "744c8f5e2c02",
+      "t": "Zen：归档闲置标签页。我们在 Brave 设置中搜索了“archive”、“close”和“inactive”，没有找到会自动关闭或归档旧标签页的选项。Memory Saver 会释放标签页占用的内存，但保留标签页。"
+    },
+    "cmp:arc:row:pinned-tabs-that-stay-put.note": {
+      "h": "b2fd40a25209",
+      "t": "Brave：关闭快捷键也会关闭已固定的标签页。相关改动即将推出。"
+    },
+    "cmp:arc:row:links-that-open-in-the-right-space.note": {
+      "h": "6f612cf8e7c5",
+      "t": "Brave：只有启用默认关闭的实验性标记后才能使用。一条规则就让我们的测试链接打开在正确的容器中。"
+    },
+    "cmp:arc:row:two-pages-side-by-side.note": {
+      "h": "a064a52c7f58",
+      "t": "Zen：最多四个。"
+    },
+    "cmp:arc:row:change-how-a-site-looks.note": {
+      "h": "973de7061c7b",
+      "t": "Zen：这也叫 Boosts。Brave：需要使用扩展程序。"
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.note": {
+      "h": "939586de33a7",
+      "t": "Zen 表示，1.28b 版本可以播放受保护的视频。我们没有测试过。Brave 表示，安装 Widevine 前会征求同意；Netflix 用这个组件播放受保护的视频。我们无法确认 Arc 是否也支持这一点。"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.note": {
+      "h": "d3ef42d8b295",
+      "t": "Brave 的代码列出了 Mac 导入器会迁移哪些内容，其中没有 Arc 空间。Arc：这是关于离开 Arc 的内容，所以不适用。"
+    },
+    "cmp:arc:fb[0].love": {
+      "h": "bd22666ddc63",
+      "t": "**它对标签页的处理方式。**"
+    },
+    "cmp:arc:fb[0].miss": {
+      "h": "381f383c96dc",
+      "t": "**有人不喜欢长时间做项目时标签页消失。**"
+    },
+    "cmp:arc:fb[0].q[0].text": {
+      "h": "27dca654fec0",
+      "t": "我第一次发现它时，简直像打开了新世界"
+    },
+    "cmp:arc:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:arc:fb[0].q[1].text": {
+      "h": "e323376c7b4e",
+      "t": "非常怀念它的标签页管理功能"
+    },
+    "cmp:arc:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:arc:fb[0].q[2].text": {
+      "h": "1017d716fb9c",
+      "t": "我有太多长期进行的项目"
+    },
+    "cmp:arc:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "cmp:arc:fb[1].love": {
+      "h": "e77e7460b690",
+      "t": "**用起来很像 Arc。**"
+    },
+    "cmp:arc:fb[1].miss": {
+      "h": "b9e7e0fb0d2b",
+      "t": "**速度快，网站显示也正常。** Zen 使用 Firefox 的引擎，有些网站在这个引擎上表现不太好。"
+    },
+    "cmp:arc:fb[1].q[0].text": {
+      "h": "ee82122657af",
+      "t": "几乎可以直接替代 Arc，只不过它是基于 Firefox 构建的"
+    },
+    "cmp:arc:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:arc:fb[1].q[1].text": {
+      "h": "c394c82bf621",
+      "t": "我喜欢它的用户体验，很多方面甚至胜过 Arc。但它在我的 M1 Max 上实在太慢了"
+    },
+    "cmp:arc:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:arc:fb[1].q[2].text": {
+      "h": "69bbcfce49bb",
+      "t": "几乎所有交互式网站在 Firefox 引擎上看起来都很糟"
+    },
+    "cmp:arc:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:arc:fb[2].love": {
+      "h": "9ef2668987ba",
+      "t": "**熟悉的体验**，以及能继续使用的扩展程序。"
+    },
+    "cmp:arc:fb[2].miss": {
+      "h": "a272b568ea13",
+      "t": "**更简单的开始方式。**"
+    },
+    "cmp:arc:fb[2].q[0].text": {
+      "h": "dd1682fd0eff",
+      "t": "我暂时选了 Brave，因为我不愿放弃 uBlock Origin"
+    },
+    "cmp:arc:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:arc:fb[2].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "禁用 Brave 自带的大部分功能后，用起来很满意"
+    },
+    "cmp:arc:fb[2].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:arc:trial.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen 绘制一页缩略图的速度是 Chrome 和 Brave 的三倍多。**它完成那篇长手册和大表格的速度也最快。尽管评分不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
+    },
+    "cmp:arc:trial.method": {
+      "h": "1bd078dc1e7d",
+      "t": "2026年12月23日 · 我们在一台搭载 M4、配有 16 GB 内存并运行 macOS 26.6.2 的 Mac mini 上进行了这些测试。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 使用全新且未登录的配置文件，打开了存储在这台 Mac 上的自建测试页面。每款浏览器都只开了一个普通标签页。Zen 的窗口比另外两款小，但我们测试的区域在三款浏览器中大小相同，且都完全可见。每项测试开始前后，我们都确认测量区域没有被任何内容遮挡。对于存储在 Mac 上的页面，Zen 会自行启用开发者模式。我们在测试页面上将其关闭。测试期间，macOS 提示可能显示在屏幕上，但不在任何一款浏览器的窗口内。由于当时有软件更新程序在运行，我们重新进行了一轮测试。我们用同样的方法检查了三款浏览器是否有更新程序在运行。对于 Chrome 和 Brave，我们还检查了更新程序自身的日志是否有变化；Zen 没有进行这项额外检查。我们对这些浏览器各计时了两次。只采用第二次的结果，因为第一次测试时 Zen 用小窗口打开了页面，而且提示信息遮住了部分页面。"
+    },
+    "cmp:arc:trial.gn[Zen]": {
+      "h": "0ecaab76f49a",
+      "t": "我们对 Chrome、Brave 和 Zen 进行了计时对比。这次测试没有包含 Arc，因此评分不代表它们与 Arc 的比较结果。"
+    },
+    "cmp:arc:trial.gn[Brave]": {
+      "h": "0ecaab76f49a",
+      "t": "我们对 Chrome、Brave 和 Zen 进行了计时对比。这次测试没有包含 Arc，因此评分不代表它们与 Arc 的比较结果。"
+    },
+    "cmp:arc:qa[0][0]": {
+      "h": "131ffde6f024",
+      "t": "删除 Arc 前，我该做些什么？"
+    },
+    "cmp:arc:qa[0][1]": {
+      "h": "de833232ed99",
+      "t": "**迁移期间请保留 Arc。**开发方已关闭所有账户，并表示会在 30 天内删除个人数据，但保存在设备上的 Arc 数据仍会留在那里。请导入到新浏览器；如果你保留了多个 Arc 配置文件，在 Zen 中选择“All profiles”。然后打开一次 Arc：即使已退出登录，启动画面仍可将标签页导出为链接列表，也请把它保存下来。\n\n**只保存在 Arc 账户中的内容可能已经无法找回。**如果你的作品放在 Easels 里，请找找有没有分享过或另存到别处的副本，因为链接列表可能不包含这些内容。"
+    },
+    "cmp:arc:qa[0][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company 的公告"
+    },
+    "cmp:arc:qa[1][0]": {
+      "h": "5b66b0614b01",
+      "t": "我的空间真的能迁移过来吗？"
+    },
+    "cmp:arc:qa[1][1]": {
+      "h": "255d46eb11eb",
+      "t": "Zen 表示，可以从已安装的 Arc 副本导入空间，以及固定标签页、文件夹和重命名过的标签页。我们没能尝试，因为 Arc 已经停止服务。**未固定的标签页不会迁移，**请从链接列表中找回。超过五层的文件夹会被合并整理，Favorites 则会变成 Essentials，也就是 Zen 顶部固定显示的网站栏。\n\nBrave 的 Mac 导入器不会迁移 Arc 空间，因此你需要根据 Arc 的链接列表，把每个项目重新建成一个标签页组。记得留出一些时间。这也是清理旧标签页的好机会。"
+    },
+    "cmp:arc:qa[1][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 版本说明"
+    },
+    "cmp:arc:qa[2][0]": {
+      "h": "9d134953a0cd",
+      "t": "Dia 怎么样？"
+    },
+    "cmp:arc:qa[2][1]": {
+      "h": "81bb859806e5",
+      "t": "Dia 是 Arc 的开发方推出、用来取代 Arc 的浏览器。The Browser Company 表示，Dia 在 Mac 和 Windows 上都可以导入密码、历史记录、空间、文件夹、固定标签页和扩展程序。空间会在 Dia 中变成配置文件。不使用 AI 功能时可以免费使用，付费套餐每月 $10 起。它不是开源项目，因此这里不对它评分。"
+    },
+    "cmp:arc:qa[2][2]": {
+      "h": "b47bdeea7e86",
+      "t": "Dia 套餐"
+    },
+    "cmp:arc:qa[3][0]": {
+      "h": "1c03096eef57",
+      "t": "我还能用 Arc 吗？"
+    },
+    "cmp:arc:qa[3][1]": {
+      "h": "fd2096aa42df",
+      "t": "不能。Arc 已于 2026年12月22日 停止在 Mac 和 Windows 上运行，账户也已关闭。Arc Search 仍可在 iPhone 上作为基础浏览器使用。Android 版本已从 Play Store 下架。如果你还装着它，请在设置中导出打开的标签页。"
+    },
+    "cmp:arc:qa[3][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company 的公告"
+    },
+    "cmp:arc:qa[4][0]": {
+      "h": "6614f57f3412",
+      "t": "我还能导出标签页吗？"
+    },
+    "cmp:arc:qa[4][1]": {
+      "h": "c461bf271979",
+      "t": "可以，只要 Arc 仍安装在设备上。先导入到 Zen 或 Dia，然后打开 Arc，再导出链接列表。"
+    },
+    "cmp:arc:qa[4][2]": {
+      "h": "cd8666522215",
+      "t": "The Browser Company 的公告"
+    },
+    "cmp:arc:qa[5][0]": {
+      "h": "61fe29e6ee31",
+      "t": "Zen 和 Arc 是同一批人开发的吗？"
+    },
+    "cmp:arc:qa[5][1]": {
+      "h": "e6cbb7bb3c18",
+      "t": "不是。Zen 是一个基于 Firefox 构建的独立开源项目。Dia 则由 Arc 的开发方推出。"
+    },
+    "cmp:arc:qa[5][2]": {
+      "h": "9390977bb7e4",
+      "t": "Zen 源代码"
+    },
+    "cmp:arc:qa[6][0]": {
+      "h": "151762d330e0",
+      "t": "Zen 也会停止服务吗？"
+    },
+    "cmp:arc:qa[6][1]": {
+      "h": "e1d390ea000e",
+      "t": "没人能保证它不会。但它的源代码是公开的，其他人可以接手继续开发，而 Arc 从来不具备这种可能。"
+    },
+    "cmp:arc:qa[6][2]": {
+      "h": "9390977bb7e4",
+      "t": "Zen 源代码"
+    },
+    "cmp:arc:qa[7][0]": {
+      "h": "c10f34e7c353",
+      "t": "什么可以替代 Boosts？"
+    },
+    "cmp:arc:qa[7][1]": {
+      "h": "31f53ec8f1e1",
+      "t": "Zen 的版本说明介绍了自带的 Boosts 功能，可以用来更改网站的外观。你可能需要重新设置，因为 Zen 的 Arc 导入内容列表中不包括 Boosts。"
+    },
+    "cmp:arc:qa[7][2]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen 版本说明"
+    },
+    "gr:alternatives/arc:Arc:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc 于 2026年12月22日 停止服务，我们没有已安装的副本来测试迁移书签和设置。"
+    },
+    "gr:alternatives/arc:Arc:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/arc:Arc:Development.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc 已于 2026年12月22日 停止在 Mac 和 Windows 上运行。"
+    },
+    "gr:alternatives/arc:Arc:Development.st": {
+      "h": "4bc7f76d36ad",
+      "t": "已停止提供"
+    },
+    "gr:alternatives/arc:Arc:Features.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc 于 2026年12月22日停止在 Mac 和 Windows 上运行。"
+    },
+    "gr:alternatives/arc:Arc:Features.st": {
+      "h": "4bc7f76d36ad",
+      "t": "已无法使用"
+    },
+    "gr:alternatives/arc:Arc:Overall.s": {
+      "h": "2f877c021dc4",
+      "t": "Arc 于 2026年12月22日停止在 Mac 和 Windows 上运行。"
+    },
+    "gr:alternatives/arc:Arc:Overall.st": {
+      "h": "4bc7f76d36ad",
+      "t": "已无法使用"
+    },
+    "gr:alternatives/arc:Arc:Performance.s": {
+      "h": "ba844dc90fd0",
+      "t": "Arc 于 2026年12月22日停止在 Mac 和 Windows 上运行，因此我们无法计时。"
+    },
+    "gr:alternatives/arc:Arc:Performance.st": {
+      "h": "4bc7f76d36ad",
+      "t": "已无法使用"
+    },
+    "gr:alternatives/arc:Brave:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc 于 2026年12月22日关闭，我们没有安装版本可用于测试书签和设置迁移。"
+    },
+    "gr:alternatives/arc:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/arc:Zen:Compatibility.s": {
+      "h": "f20d76e81929",
+      "t": "Arc 于 2026年12月22日关闭，我们没有安装版本可用于测试书签和设置迁移。"
+    },
+    "gr:alternatives/arc:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    }
+  }
+}

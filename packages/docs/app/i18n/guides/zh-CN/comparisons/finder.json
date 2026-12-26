@@ -1,0 +1,604 @@
+{
+  "units": {
+    "alt:finder:lead": {
+      "h": "933dad821e71",
+      "t": "在 Finder 里整理照片时，您可以切换标签页，也可以把两个窗口并排摆放，看看另一个文件夹里已有些什么。**RustyFiles 和 muCommander 都能在一个窗口中显示两个文件夹。**哪款更适合您的工作？"
+    },
+    "alt:finder:overview": {
+      "h": "3de42817d03a",
+      "t": "Finder、RustyFiles 和 muCommander 都能使用您现有的文件夹。**RustyFiles 和 muCommander 还可以像浏览文件夹一样浏览 ZIP 文件**，无需先解压。"
+    },
+    "alt:finder:orig.intro": {
+      "h": "9a1466d62eea",
+      "t": "**Finder 仍然是 Mac 上与系统集成最好的文件管理器，但在两个文件夹之间整理文件时，您得来回切换窗口。**"
+    },
+    "alt:finder:orig.good": {
+      "h": "cb4f175de6ed",
+      "t": "**Finder 随 Mac 附带。**Apple 的指南介绍了如何预览文件、将搜索保存为智能文件夹，或通过 AirDrop 发送文件。"
+    },
+    "alt:finder:orig.bad": {
+      "h": "3693dffc32dd",
+      "t": "**Finder 支持标签页，但没有分屏视图。**要并排查看两个不同的文件夹，您需要摆好两个窗口。双击 ZIP 文件会将其解压。"
+    },
+    "alt:finder:orig.slides[0].alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Finder 列表视图中，Run1 文件夹里的 Sample1 和 Sample1 copy"
+    },
+    "alt:finder:orig.rev.intro": {
+      "h": "9a1466d62eea",
+      "t": "**Finder 仍然是 Mac 上与系统集成最好的文件管理器，但在两个文件夹之间整理文件时，您得来回切换窗口。**"
+    },
+    "alt:finder:orig.rev.good[0]": {
+      "h": "abdfa940c093",
+      "t": "**您可以先查看文件，而不必打开它。**Apple 的“快速查看”指南建议您选中文件并按空格键预览。"
+    },
+    "alt:finder:orig.rev.good[1]": {
+      "h": "21db38a7cc16",
+      "t": "**您可以保留颜色标签。**Finder 中的标签也会显示在 RustyFiles 里，因此您可以在同一个项目中使用这两款应用。"
+    },
+    "alt:finder:orig.rev.bad[0]": {
+      "h": "ecc32808f455",
+      "t": "**搜索结果可能超出当前文件夹。**有人按文件名搜索时，结果中出现了不相关邮件里的匹配项。"
+    },
+    "alt:finder:orig.rev.bad[1]": {
+      "h": "01b7eb678ff2",
+      "t": "**简单操作也不容易找到。**一位 Mac 用户还在等着能右键点击文件夹，并在里面新建文件夹。"
+    },
+    "alt:finder:orig.rev.bad[2]": {
+      "h": "9366be703dd1",
+      "t": "**整理文件时需要来回切换。**要并排查看两个文件夹，得打开两个窗口，再手动摆放好。"
+    },
+    "alt:finder:orig.rev.q[0].text": {
+      "h": "5efe9c87736b",
+      "t": "不过 Finder 确实有米勒列视图，在我看来，这是管理和浏览文件的最佳方式。"
+    },
+    "alt:finder:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:finder:orig.rev.q[1].text": {
+      "h": "a39dda8a1711",
+      "t": "每当我需要在 Linux 或 Windows 上整理大量文件时，通过 SMB 共享导出文件，再用 Mac 整理，体验会更好。"
+    },
+    "alt:finder:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:finder:orig.rev.q[2].text": {
+      "h": "f39de896d502",
+      "t": "在我能右键点击文件夹并在其中新建文件夹之前，我都会觉得 Finder 不如 Windows 98 的资源管理器。"
+    },
+    "alt:finder:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:finder:orig.rev.qa[0].q": {
+      "h": "237337c7fbbf",
+      "t": "Finder 整理一大批照片好用吗？"
+    },
+    "alt:finder:orig.rev.qa[0].a": {
+      "h": "026895136256",
+      "t": "**功能齐全，前提是您知道工具在哪。**选中照片，选择“重命名”，再选择“替换文本”，就能修改文件名中相同的部分。常用的搜索可以保存为智能文件夹，以后再编辑。"
+    },
+    "alt:finder:orig.rev.qa[0].sources[0]": {
+      "h": "878a87fbafac",
+      "t": "Apple 关于重命名文件的说明"
+    },
+    "alt:finder:orig.rev.qa[0].sources[1]": {
+      "h": "9743846a1ed2",
+      "t": "Apple 关于智能文件夹的说明"
+    },
+    "alt:finder:orig.rev.qa[1].q": {
+      "h": "bcfae0d25ce2",
+      "t": "Finder 如何处理 ZIP 文件？"
+    },
+    "alt:finder:orig.rev.qa[1].a": {
+      "h": "bd264ea1034f",
+      "t": "**打开 ZIP 文件会解压整个压缩包。**RustyFiles 和 muCommander 可以像浏览文件夹一样查看其中内容，并只复制您需要的文件。"
+    },
+    "alt:finder:orig.rev.qa[1].sources[0]": {
+      "h": "108e2378f002",
+      "t": "Apple 关于打开 ZIP 文件的说明"
+    },
+    "alt:finder:app:rustyfiles.intro": {
+      "h": "aaa41af4844b",
+      "t": "**整理和重命名大量文件时，RustyFiles 更合适，但它的 Mac 应用仍处于测试版，请确认它复制了哪些内容。**"
+    },
+    "alt:finder:app:rustyfiles.good": {
+      "h": "6c65d5ff935a",
+      "t": "**在 Finder 中需要两个窗口完成的操作，在这里一个窗口就够了。**两个文件夹并排显示，您还可以浏览 ZIP 文件而不解压。批量重命名时，所有新名称都会在更改前显示。它也能识别您已经在 Finder 中使用的颜色标签。"
+    },
+    "alt:finder:app:rustyfiles.bad": {
+      "h": "c5934e8cb18c",
+      "t": "**它不会复制 ZIP 中的链接文件，而且我们没有看到任何提示。**一份尚未修复的问题报告指出，解压时也会发生同样的情况，并列出了其他会悄无声息地跳过文件的操作。"
+    },
+    "alt:finder:app:rustyfiles.slides[0].alt": {
+      "h": "0f3067becb57",
+      "t": "RustyFiles，照片文件夹与整个项目并排显示"
+    },
+    "alt:finder:app:rustyfiles.slides[1].alt": {
+      "h": "e19e59934759",
+      "t": "RustyFiles，查看 ZIP 内容而不解压"
+    },
+    "alt:finder:app:rustyfiles.slides[2].alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 浏览一个虚构的 FieldKit.zip 压缩包，未进行解压。录屏已加速。"
+    },
+    "alt:finder:app:rustyfiles.slides[2].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 浏览一个虚构的 FieldKit.zip 压缩包，未进行解压。录屏已加速。"
+    },
+    "alt:finder:app:rustyfiles.slides[3].alt": {
+      "h": "7dd16a640e21",
+      "t": "RustyFiles，在更改前检查新文件名"
+    },
+    "alt:finder:app:rustyfiles.slides[4].alt": {
+      "h": "8d53c2209c61",
+      "t": "RustyFiles，查看文件夹中占用空间最多的内容"
+    },
+    "alt:finder:app:rustyfiles.slides[5].alt": {
+      "h": "1c4e2a0bb076",
+      "t": "RustyFiles 以缩略图显示 NASA 照片"
+    },
+    "alt:finder:app:rustyfiles.rev.intro": {
+      "h": "aaa41af4844b",
+      "t": "**整理和重命名大量文件时，RustyFiles 更合适，但它的 Mac 应用仍处于测试版，请确认它复制了哪些内容。**"
+    },
+    "alt:finder:app:rustyfiles.rev.good[0]": {
+      "h": "f61af9480c33",
+      "t": "**您可以先浏览 ZIP 文件，再解压。**双击压缩包即可查看其中内容。RustyFiles 的源代码也展示了它如何复制单个文件。"
+    },
+    "alt:finder:app:rustyfiles.rev.good[1]": {
+      "h": "4bd18711f2a9",
+      "t": "**批量重命名前，您可以查看每个新名称。**如果之后改变主意，撤销一次即可恢复所有原始名称。"
+    },
+    "alt:finder:app:rustyfiles.rev.good[2]": {
+      "h": "a8a2f552bf8f",
+      "t": "**它会显示空间都用在了哪里。**占用空间最大的文件夹排在最前面，您可以逐层打开，直到找到占空间的内容。"
+    },
+    "alt:finder:app:rustyfiles.rev.bad[0]": {
+      "h": "ec451f5d70aa",
+      "t": "**它不会复制 ZIP 中的链接文件，而且我们没有看到任何提示。**这些链接指向其他文件或文件夹。缺少它们，应用或代码项目可能无法正常运行。"
+    },
+    "alt:finder:app:rustyfiles.rev.bad[1]": {
+      "h": "084eb721fe84",
+      "t": "**移动后请检查目标位置。**我们的测试中拖放功能正常。您也可以通过菜单将文件复制到另一个窗格。"
+    },
+    "alt:finder:app:rustyfiles.rev.bad[2]": {
+      "h": "6af4e50ac137",
+      "t": "**Return 键的作用不同。**RustyFiles 的 Mac 键盘快捷键列表中，Return 用于打开文件。在 Finder 中，它会开始重命名。"
+    },
+    "alt:finder:app:rustyfiles.rev.q[0].text": {
+      "h": "ecd655053235",
+      "t": "我打开了一个照片文件夹，浏览大量照片时，缩略图几乎立刻就显示出来了。"
+    },
+    "alt:finder:app:rustyfiles.rev.q[0].source": {
+      "h": "17effa2bb5f2",
+      "t": "How-To Geek，2026，关于 Windows"
+    },
+    "alt:finder:app:rustyfiles.rev.q[1].text": {
+      "h": "b925fa0c106a",
+      "t": "拖动文件或文件夹时，操作有时会失败。"
+    },
+    "alt:finder:app:rustyfiles.rev.q[1].source": {
+      "h": "54f75c55f31e",
+      "t": "GitHub，2026，关于 Windows 11"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].q": {
+      "h": "8620bfcc1fb0",
+      "t": "RustyFiles 与 Finder 配合得怎么样？"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].a": {
+      "h": "225fa3c7fb29",
+      "t": "**作为第二个窗口配合使用效果很好，适合补充 Finder。**它可以在 macOS 26 或更高版本上与 Finder 同时运行，源代码也显示它能打开您现有的智能文件夹。"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].sources[0]": {
+      "h": "f53fc97e9a32",
+      "t": "Mac 上的 RustyFiles"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].sources[1]": {
+      "h": "13b42cc18f37",
+      "t": "RustyFiles 如何打开智能文件夹"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].q": {
+      "h": "3cfe3117934e",
+      "t": "RustyFiles 会自动更新吗？"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].a": {
+      "h": "74b336f73aa4",
+      "t": "**Agent-Native 版本不会。**RustyFiles 的指南说，Mac 下载版会检查更新，但 Agent-Native 版本关闭了自动检查，因此请到“应用和模组”（旧版本中称为“Store”）查看是否有新版本。"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].sources[0]": {
+      "h": "fab8f7a1b718",
+      "t": "RustyFiles 官方指南"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].sources[1]": {
+      "h": "1c93484836f6",
+      "t": "我们对 Agent-Native 版本的说明"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[2].q": {
+      "h": "54839e77e816",
+      "t": "用 RustyFiles 批量重命名文件，放心吗？"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[2].a": {
+      "h": "9ae7a5ae44ad",
+      "t": "**放心，这是它的优势之一。**更改前，您可以查看每个新名称；重命名代码会在开始前检查名称是否重复；撤销一次即可恢复所有旧名称。"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[2].sources[0]": {
+      "h": "89736ac0c15d",
+      "t": "重命名代码"
+    },
+    "alt:finder:app:mucommander.intro": {
+      "h": "9ee2833f95b9",
+      "t": "**如果您每天都要在文件夹和服务器之间移动文件，muCommander 会很适合您，前提是您愿意重新熟悉一些 Finder 的操作习惯。**"
+    },
+    "alt:finder:app:mucommander.slides[0].alt": {
+      "h": "ca92e5d8fdbb",
+      "t": "muCommander，左侧是照片文件夹，其中三张照片用红色标记，右侧是交付文件夹"
+    },
+    "alt:finder:app:mucommander.slides[1].alt": {
+      "h": "4ba2d2ec0806",
+      "t": "muCommander，左侧是照片文件夹，右侧显示 Night Sky.zip 中的三张照片"
+    },
+    "alt:finder:app:mucommander.rev.intro": {
+      "h": "9ee2833f95b9",
+      "t": "**如果您整天都要在文件夹和服务器之间移动文件，而且愿意重新适应 Finder 的几个操作习惯，muCommander 会很适合您。**"
+    },
+    "alt:finder:app:mucommander.rev.good[0]": {
+      "h": "3d93135f599a",
+      "t": "**它可以帮您比较两个文件夹。**开发者表示，比较功能会标出两个面板中文件的差异。"
+    },
+    "alt:finder:app:mucommander.rev.good[1]": {
+      "h": "27605443a50a",
+      "t": "**它可以在同一个窗口中连接服务器。**官网列出了 FTP、SFTP、SMB 和 NFS，您自己的文件夹也会显示在旁边。"
+    },
+    "alt:finder:app:mucommander.rev.good[2]": {
+      "h": "a25098ed82aa",
+      "t": "**您可以先浏览 ZIP，再解压。**muCommander 会像打开文件夹一样打开 ZIP，也可以把您选中的文件打包成 ZIP。"
+    },
+    "alt:finder:app:mucommander.rev.bad[0]": {
+      "h": "cab60aacb249",
+      "t": "**我们的测试中，文件复制都中途停止了。**我们不知道原因，因此没有给它评分。"
+    },
+    "alt:finder:app:mucommander.rev.bad[1]": {
+      "h": "0bd4999c4c25",
+      "t": "**空格键会标记文件，而不是预览文件。**muCommander 的快捷键列表显示，空格键用于标记文件，F3 用于打开查看器。"
+    },
+    "alt:finder:app:mucommander.rev.bad[2]": {
+      "h": "9f9be7d6cb50",
+      "t": "**您需要在 Finder 中设置颜色标签。**muCommander 的代码表明，它可以复制已有的 Mac 颜色标签，但仍需在 Finder 中设置标签。"
+    },
+    "alt:finder:app:mucommander.rev.bad[3]": {
+      "h": "cc8712ab5b14",
+      "t": "**它提供文件夹树，不提供 Finder 的分栏视图。**文件夹树会在文件列表旁显示文件夹层级。"
+    },
+    "alt:finder:app:mucommander.rev.qa[0].q": {
+      "h": "b614a9392a78",
+      "t": "muCommander 能在多大程度上替代 Finder？"
+    },
+    "alt:finder:app:mucommander.rev.qa[0].a": {
+      "h": "589bd156baa5",
+      "t": "**不能完全替代。**它会在 Finder 旁边的独立窗口中打开，桌面仍由 Finder 管理。开发者的功能列表中没有 AirDrop 或智能文件夹支持，因此这些功能仍要用 Finder。"
+    },
+    "alt:finder:app:mucommander.rev.qa[0].sources[0]": {
+      "h": "187f75149164",
+      "t": "muCommander 官网"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].q": {
+      "h": "61539c039b6a",
+      "t": "您需要重新适应 Finder 的哪些操作习惯？"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].a": {
+      "h": "8468426b8ed4",
+      "t": "**主要是几个按键。**空格键会标记文件，而不是预览文件，因此请按 F3 打开查看器。您仍需在 Finder 中设置颜色标签，muCommander 的代码表明它可以复制已有标签。"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].sources[0]": {
+      "h": "b01bfc7f038b",
+      "t": "muCommander 的“查看”快捷键"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].sources[1]": {
+      "h": "e2f83e9721be",
+      "t": "muCommander 在 macOS 上如何复制标签"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].q": {
+      "h": "fdf27650b11e",
+      "t": "muCommander 比 Finder 多了什么？"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].a": {
+      "h": "95b50b258151",
+      "t": "**从功能介绍来看，它支持比较文件夹和连接服务器。**比较功能会标出两个面板中文件的差异，官网还列出了 FTP、SFTP、SMB 和 NFS 连接，这些服务器连接与您自己的文件夹会显示在同一个窗口中。我们没有在 muCommander 中测试文件夹比较或服务器连接。"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].sources[0]": {
+      "h": "750138ed85f4",
+      "t": "muCommander 源代码中的比较功能"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].sources[1]": {
+      "h": "187f75149164",
+      "t": "muCommander 官网"
+    },
+    "alt:finder:out:mucommander.action": {
+      "h": "2eafc4ead377",
+      "t": "访问 muCommander"
+    },
+    "alt:finder:cred[0].text": {
+      "h": "5c1edfd0340e",
+      "t": "RustyFiles 照片：NASA。Cosmic Cliffs：NASA、ESA、CSA 和 STScI"
+    },
+    "cmp:finder:gridIntro": {
+      "h": "fe3188815c8d",
+      "t": "三款应用都能处理日常工作。**RustyFiles 更适合一次处理大量文件。muCommander 更适合在两个文件夹之间移动文件和连接服务器。Finder 与 iCloud 及 Mac 其他功能的集成更好。**"
+    },
+    "cmp:finder:takeaway": {
+      "h": "5b01223a60a1",
+      "t": "哪款应用最适合您，取决于您如何处理文件。\n\n如果 Finder 已满足您的需求、您常用 iCloud，或您的 Mac 运行的是早于 macOS 26 的系统，请继续使用 Finder。\n\n如果您会整理照片、交付项目或经常在两个文件夹之间操作，可以添加 RustyFiles。**把它作为补充，不必完全切换过去。**\n\n如果您整天都在文件夹之间移动文件或连接服务器，可以添加 muCommander。**它内置了文件夹比较功能。**“应用和模组”中没有它。\n\n如果您想要一款历史更久的 Mac 应用来提供双栏视图，而且不介意付费，可以看看 ForkLift。“应用和模组”中没有它，我们也没有给它评分。"
+    },
+    "cmp:finder:method": {
+      "h": "e3e3c7282269",
+      "t": "我们移除了 Finder 的开发评分，因为 Apple 的安全更新会标注 macOS 版本日期，却不会说明 Finder 何时发生了变化。\n\n最后更新于 2026 年 12 月。我们参考了 Apple 的 Finder 功能指南和支持页面。我们还在 macOS 26.3.1 上亲自测试了 Finder 26.3 的四项功能。我们开启了“计算所有大小”并按大小排列文件夹，也在分栏视图中打开了嵌套文件夹。我们还给一个文件加上了绿色标签。起初，边栏中的“绿色标签”没有显示内容；把文件复制到桌面后，文件才出现在列表中。在桌面上，我们预览了一个文件并将它移到新文件夹，但没有重新排列图标。2026 年 12 月 24 日，我们在 Finder 27.3 中把一个文件移到废纸篓，并按名称和文件内容中的一个词找到了另一个文件。我们还在“前往”菜单中输入了服务器地址，打开“连接服务器”，但没有实际连接。关于分栏视图的评论来自 Mac 用户。RustyFiles 的信息来自其文档、公开源代码和未解决的错误报告，也来自我们在 Mac 上使用 1.3.3 版的体验。“应用和模组”安装的是 1.3.0 版。我们查看了它的代码和文档，以核对表格中的功能。RustyFiles 1.3.3 制作 ZIP 时会跳过链接文件，公开代码也能证实这一点。“应用和模组”中的 1.3.0 版使用相同代码。关于 ZIP 和跳过文件的未解决错误报告是 RustyFiles GitHub 页面上的 issue 4021。评分至少需要 10 条报告，错误报告不计入其中。报告可能涉及较早版本。Finder 的图片来自我们此前在 Finder 26.4 中进行的一次文件夹复制测试。RustyFiles 图片中的照片由 NASA 提供。对于 muCommander，我们查看了官网和 1.6.2 版的源代码。2026 年 12 月 24 日，我们打开了 1.6.2 版，只为拍摄其中两张图片。图片中，我们标记了文件并打开了一个 ZIP。12 月 26 日，我们还尝试复制文件夹，但没能完成测试。它的文件列表中有些日期是虚构的。\n\n我们还用每款应用复制并压缩了四个小文件，并解压了一个用 macOS 自带的 zip 命令制作的文件包。RustyFiles 在制作 ZIP 和解压 ZIP 时都会丢失链接文件以及使文件可执行的标记。解压时，它还把 aux.c 重命名为 aux_.c。Finder 保留了所有内容。复制文件时，两款应用都保留了所有内容。因此，我们从两款应用的测试文件夹中移除了链接文件、可执行标记和三个文件。使用原始文件夹时，RustyFiles 会无法通过检查。这项单独检查不计入速度评分。\n\nFinder 的测试窗口使用列表视图，RustyFiles 则使用其默认视图。Finder 打开文件时会短暂显示一个小窗口。我们认为这是打开动画，不会影响计时。两个 ZIP 的大小略有不同：Finder 制作的为 300.1 MB，RustyFiles 制作的为 296.7 MB。我们在 Mac 自带的设置中关闭了自动更新，但 Mac 上的管理程序仍会检查并下载更新。macOS 日志显示，计时测试期间没有检查或下载更新。\n\n这是第二次全新测试。第一次测试在 12 月 24 日完成两轮后停止，没有评分。我们的脚本三次丢弃了第三轮，之后按自身规则停止：两次是因为 Finder 进度窗口的宽度超出练习轮中出现的范围，一次是因为两款应用运行时 Mac 上的其他工作量差异过大。没有人查看过第一次测试的时间，我们也没有使用其中任何数据。\n\n第二次测试前，我们为两款应用统一调整了两项限制。进度窗口的宽度现在最高可为 600 by 220 points。此外，macOS 用于替 Finder 复制文件的 DesktopServicesHelper 不再计作其他工作。我们的规则一直将它算作 Finder 自身的工作，但脚本却在错误路径下查找它。这是我们的疏忽。\n\n我们在一轮不计时的练习中发现了这个问题。当时，Finder 复制文件期间，该辅助程序占用了整台 Mac 12.2% 的资源，复制前后几乎没有占用。即使把它计入，Finder 和另一款应用在该项复制中的差距也只有 6.7 points，低于 10 points 的限制。计时测试中，该辅助程序在 Finder 复制文件期间占用了 12.6% 至 16.0% 的资源。\n\n第二次测试中有两项检查比第一次更严格。如果 macOS 在任务期间校准时钟，任务结束前后的所有时钟读数都必须相差不超过 10 milliseconds。稳态检查开始前，还必须连续十分钟没有 Apple 更新活动。这两项检查只会让测试停止，不会让测试通过。\n\n第一次测试前，有几次练习启动在计时开始前就停止了，其中一次是 macOS 正忙于处理 Apple 更新活动，按我们的稳态检查规则必须停止。这些启动都没有产生计时数据。"
+    },
+    "cmp:finder:row:copy-move-delete.note": {
+      "h": "4d47e47b7a8c",
+      "t": "三款应用都能复制、移动、重命名和删除文件，删除的文件会移到废纸篓。在 muCommander 中，您要在它的两个面板之间完成这些操作。"
+    },
+    "cmp:finder:row:search-files.note": {
+      "h": "229acfeaedfe",
+      "t": "Finder 可以按文件名和文件内容中的词语查找文件。RustyFiles 按文件名搜索，不会搜索文件内容中的词语。muCommander 可以按名称搜索，也可以查找文件内容中的词语。"
+    },
+    "cmp:finder:row:columns.note": {
+      "h": "00acd5920fc6",
+      "t": "muCommander：它有文件夹树，但没有 Finder 的分栏视图。"
+    },
+    "cmp:finder:row:preview-with-the-space-bar.note": {
+      "h": "8571c7e709ad",
+      "t": "muCommander：空格键会标记文件。按 F3 打开查看器。"
+    },
+    "cmp:finder:row:folder-tabs.note": {
+      "h": "eb3c54d97eb4",
+      "t": "muCommander：它支持多个标签页。"
+    },
+    "cmp:finder:row:make-and-open-zip-files.note": {
+      "h": "ff9449ae36bf",
+      "t": "RustyFiles：它制作 ZIP 时会跳过链接文件。muCommander：它可以把您选中的文件打包成 ZIP。"
+    },
+    "cmp:finder:row:color-tags.note": {
+      "h": "e72337cb0ff4",
+      "t": "RustyFiles：它使用相同的颜色标签。muCommander：它的代码表明可以复制已有的 Mac 颜色标签。您需要在 Finder 中设置标签。"
+    },
+    "cmp:finder:row:rename-many-files-at-once.note": {
+      "h": "d5443ccd4dbd",
+      "t": "RustyFiles：它会提醒您文件名冲突。muCommander：它的批量重命名对话框可以重命名您选中的文件。"
+    },
+    "cmp:finder:row:airdrop.note": {
+      "h": "6eecb3762933",
+      "t": "RustyFiles：“应用和模组”中的版本关闭了附近共享。开发者提供的 Mac 下载版支持 AirDrop。muCommander 的发布说明 README 中没有列出 AirDrop。"
+    },
+    "cmp:finder:row:two-folders-side-by-side-in-one-window.note": {
+      "h": "e27b7498c811",
+      "t": "muCommander：两个文件夹会并排显示在它的两个面板中。"
+    },
+    "cmp:finder:row:smart-folders.note": {
+      "h": "139821171600",
+      "t": "RustyFiles：它可以打开您在 Finder 中创建的智能文件夹。muCommander：我们在它的功能列表中没有找到智能文件夹支持。"
+    },
+    "cmp:finder:row:connect-to-a-server.note": {
+      "h": "641dbb1d1932",
+      "t": "在 Finder 中，“前往”菜单里的“连接服务器”可以输入服务器地址；本指南没有实际连接。RustyFiles 的“支持”结论来自其文档，我们也没有在这里测试。muCommander 的开发者表示，它可以连接 FTP、SFTP、SMB 和 NFS 服务器。"
+    },
+    "cmp:finder:row:look-inside-a-zip-without-unpacking-it.note": {
+      "h": "1485b30a1071",
+      "t": "muCommander：ZIP 会像文件夹一样打开。"
+    },
+    "cmp:finder:row:run-the-desktop-and-its-icons.note": {
+      "h": "b27ca661bb0a",
+      "t": "RustyFiles：只有 Windows 版支持此功能。muCommander：我们在它的桌面代码中没有找到运行 Mac 桌面或排列桌面图标的方法；这部分代码涉及废纸篓、通知、徽章和快捷方式。"
+    },
+    "cmp:finder:row:see-whats-filling-your-disk.note": {
+      "h": "d59c73a8e3de",
+      "t": "Finder：开启“计算所有大小”后，可以显示文件夹大小并按大小排序。muCommander：您可以让它计算文件夹大小。"
+    },
+    "cmp:finder:row:compare-two-folders.note": {
+      "h": "5795a0f65ecd",
+      "t": "RustyFiles 需要“比较文件夹”模组才能实现此功能。muCommander：它内置了文件夹比较功能。"
+    },
+    "cmp:finder:fb[0].love": {
+      "h": "c57d8ad18455",
+      "t": "**分栏视图，以及一款操作方式与 Mac 其他应用一致的应用。**"
+    },
+    "cmp:finder:fb[0].miss": {
+      "h": "6f62eb30a095",
+      "t": "**值得信赖的搜索，以及简单易用的基础功能。**"
+    },
+    "cmp:finder:fb[0].q[0].text": {
+      "h": "feade28551fa",
+      "t": "Finder 确实有米勒分栏视图，我认为这是管理和浏览文件的最佳方式。"
+    },
+    "cmp:finder:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "cmp:finder:fb[0].q[1].text": {
+      "h": "902219343da7",
+      "t": "它很一致，而且操作方式和 macOS 一样"
+    },
+    "cmp:finder:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:finder:fb[0].q[2].text": {
+      "h": "5e60e5929e3c",
+      "t": "Finder 的搜索真难用"
+    },
+    "cmp:finder:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "cmp:finder:fb[0].q[3].text": {
+      "h": "f39de896d502",
+      "t": "在我能右键点击文件夹并在里面新建文件夹之前，我都会觉得 Finder 不如 Windows 98 的资源管理器。"
+    },
+    "cmp:finder:fb[0].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "cmp:finder:fb[1].take": {
+      "h": "aa38c163e627",
+      "t": "**如果您经常把大型照片文件夹压缩成 ZIP，请选择 RustyFiles。**如果您经常在两个文件夹之间操作或连接服务器，请选择 muCommander。如果您最看重 iCloud 和 macOS 的其他功能、主要解压 ZIP，或项目中包含链接文件或程序，请继续使用 Finder。"
+    },
+    "cmp:finder:fb[1].q[0].text": {
+      "h": "ecd655053235",
+      "t": "我打开了一个照片文件夹，浏览大量照片时，缩略图几乎立刻就显示出来了。"
+    },
+    "cmp:finder:fb[1].q[0].source": {
+      "h": "17effa2bb5f2",
+      "t": "How-To Geek，2026 年，Windows 版"
+    },
+    "cmp:finder:fb[1].q[1].text": {
+      "h": "b925fa0c106a",
+      "t": "拖动文件或文件夹时，有时会无法开始拖动。"
+    },
+    "cmp:finder:fb[1].q[1].source": {
+      "h": "54f75c55f31e",
+      "t": "GitHub，2026 年，Windows 11"
+    },
+    "cmp:finder:trial.summary": {
+      "h": "a4a82cac0ab3",
+      "t": "如果您经常把包含普通文件的大型文件夹压缩成 ZIP，RustyFiles 显然更合适：它大约用 3 秒，而 Finder 和 muCommander 都超过 20 秒。**如果 ZIP 中的链接文件或程序必须保持可用，请使用其他工具。**Finder 解压最快，复制速度只比 RustyFiles 慢几秒。muCommander 复制文件夹约用了 24 秒，而 Finder 用了 13 秒。它的解压时间约为 Finder 的两倍。我们的测试文件夹有 86,602 个文件，因此处理这类文件夹时，您会明显感受到差异。"
+    },
+    "cmp:finder:trial.method": {
+      "h": "9badfbbaf347",
+      "t": "2026 年 12 月 24 日和 25 日 · 12 月 24 日，我们在搭载 10 核和 16 GB 内存的 M4 Mac mini 上测试了 macOS 26.6.2 的 Finder 和 RustyFiles 1.3.0，每款应用各测五轮；12 月 25 日测试了 muCommander 1.6.2，共三轮。脚本负责点击控件。我们从松开鼠标开始计时，到最后一个文件写入时结束。Finder 和 RustyFiles 在一台 Mac mini 上测试，muCommander 在另一台同型号设备上测试，测试安排在连续两天，系统均为 macOS 26.6.2。我们在第二台同型号 Mac 上重复了 Finder 测试，每项任务的速度都快了 5% 至 9%。Finder 的评分接近临界值：去掉第 2 轮或第 4 轮，都会从 C 降到 D；去掉任意一轮后的分数在 49.1 至 54.5 之间。即使 Finder 的时间相差 20%，另外两款应用的评分也不会改变。我们用 Mac 自带的 zip 命令制作了待解压的 ZIP。我们为 muCommander 重新打包了一份，内容相同，时间戳不同。测试文件夹是 Linux 6.12 的源代码：86,602 个文件，5,758 个文件夹，共 1.48 GB。这个文件夹中的小文件远多于大多数人一次会传输的数量。复制时，我们把它拖到一个空白的第二磁盘映像中，从松开文件夹时开始计时。压缩时，我们从 Finder 的“压缩”命令、RustyFiles 的“压缩为 ZIP”或 muCommander 的 Pack 按钮开始计时。解压时，我们从 Finder 的“打开”、RustyFiles 的“智能解压”或 muCommander 的 Unpack 按钮开始计时。计时在最后一个文件写入时结束。准备工作、浏览菜单和检查完成后的文件都不计入时间。三次测试都运行了窗口检查，但没有记录检查耗时。由于其他程序占用的处理器时间不同，我们重新测了 Finder 和 RustyFiles 的第一次解压。第 1、3、5 轮先测 Finder。第 1 轮中，Finder 测试期间其他程序占用了 Mac 17.2% 的资源，RustyFiles 测试期间则为 4.0%。RustyFiles 五轮压缩时间在 2.6 至 5.9 秒之间。我们不知道原因。第 1、2 轮中，两款应用的解压时间也都比后续轮次长。第一次解压时，我们对两款应用都采用了重测结果。每个显示的时间都是通过检查的轮次中的中间值。我们检查了文件名、大小、内容和可执行标记。我们没有比较日期、其他权限或扩展属性。Finder 已经在运行。每轮测试都全新启动 RustyFiles，并退出登录，使用默认设置且关闭更新检查。Finder 的解压时间包含启动 Archive Utility 的时间。RustyFiles 解压时需要多点开一个菜单步骤。两款应用的菜单操作都不计入时间。单独检查中，我们在 muCommander 里尝试的十次文件复制都中途停止了；我们不知道原因，因此没有给它评分。"
+    },
+    "cmp:finder:qa[0][0]": {
+      "h": "7e255535901b",
+      "t": "我可以放心用 RustyFiles 处理文件吗？"
+    },
+    "cmp:finder:qa[0][1]": {
+      "h": "62fbb9b03a0b",
+      "t": "Finder 已有数十年的历史。\n\nRustyFiles 需要您多留意一些。**可以用它浏览、整理和重命名文件；大批量复制或制作 ZIP 后，请检查结果。**请保留备份，任何文件管理器都适用这一点。移动重要内容时，请先清点目标位置的文件，再删除原始副本。"
+    },
+    "cmp:finder:qa[0][2]": {
+      "h": "da417993d9c9",
+      "t": "RustyFiles 的源代码和版本发布记录"
+    },
+    "cmp:finder:qa[1][0]": {
+      "h": "a997689714e0",
+      "t": "RustyFiles 安全吗？"
+    },
+    "cmp:finder:qa[1][1]": {
+      "h": "a69cddf7b4cd",
+      "t": "它的源代码是公开的，也无需账号。请只从 Apps & Mods、rustyfiles.com、它的 GitHub 页面或该页面列出的其他来源下载。开发者警告称，rustyfiles.org 提供的版本暗藏了加密货币挖矿程序。"
+    },
+    "cmp:finder:qa[1][2]": {
+      "h": "5b3be13b29bd",
+      "t": "开发者对仿冒网站的警告"
+    },
+    "cmp:finder:qa[2][0]": {
+      "h": "686fa9965278",
+      "t": "RustyFiles 能取代 Finder 吗？"
+    },
+    "cmp:finder:qa[2][1]": {
+      "h": "a6e34445a1db",
+      "t": "不能完全取代。RustyFiles 会在 Finder 旁边的独立窗口中打开，目前只有 Windows 版提供桌面功能。"
+    },
+    "cmp:finder:qa[2][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 的文档"
+    },
+    "cmp:finder:qa[3][0]": {
+      "h": "93ef64a48deb",
+      "t": "我的标签和文件夹会保持不变吗？"
+    },
+    "cmp:finder:qa[3][1]": {
+      "h": "a982898d2404",
+      "t": "会。Finder 和 RustyFiles 显示相同的文件和标签，不会导入或移动任何内容。muCommander 的代码表明，它可以复制现有的 Mac 颜色标签。您可以在 Finder 中设置这些标签。"
+    },
+    "cmp:finder:qa[3][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 的文档"
+    },
+    "cmp:finder:qa[4][0]": {
+      "h": "1e864a5ff7e8",
+      "t": "解压 ZIP 之前，我可以先查看里面的内容吗？"
+    },
+    "cmp:finder:qa[4][1]": {
+      "h": "74c5fc60a4c9",
+      "t": "可以，在 RustyFiles 和 muCommander 中都可以。双击 ZIP 文件，就能像浏览文件夹一样查看其中内容。"
+    },
+    "cmp:finder:qa[4][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 的文档"
+    },
+    "cmp:finder:qa[5][0]": {
+      "h": "02b361b0d644",
+      "t": "我可以在 RustyFiles 中使用 AirDrop 吗？"
+    },
+    "cmp:finder:qa[5][1]": {
+      "h": "a4d5557191dd",
+      "t": "从 Apps & Mods 下载的版本不行，因为其中关闭了附近共享。在开发者提供的 Mac 下载版本中，右键点击文件后，“Send with Ferry”下会显示 AirDrop。我们没有用它发送文件。"
+    },
+    "cmp:finder:qa[5][2]": {
+      "h": "6e36aea99143",
+      "t": "Agent-Native 版本的设置方式"
+    },
+    "cmp:finder:qa[6][0]": {
+      "h": "02b9f9e1b673",
+      "t": "RustyFiles 能在较旧的 Mac 上运行吗？"
+    },
+    "cmp:finder:qa[6][1]": {
+      "h": "51ce5bae9bc4",
+      "t": "需要 macOS 26 或更高版本。"
+    },
+    "cmp:finder:qa[6][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 的文档"
+    },
+    "gr:alternatives/finder:Finder:Compatibility.s": {
+      "h": "7ca8c1f83565",
+      "t": "这三款应用都能处理您现有的文件。我们尚未测试收藏项、快捷键和设置能否顺利迁移。"
+    },
+    "gr:alternatives/finder:Finder:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未经测试"
+    },
+    "gr:alternatives/finder:Finder:Development.s": {
+      "h": "1bc7f1d73168",
+      "t": "Apple 的安全更新会列出 macOS 的日期，但没有说明 Finder 何时发生过变化。"
+    },
+    "gr:alternatives/finder:Finder:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:alternatives/finder:RustyFiles:Compatibility.s": {
+      "h": "7ca8c1f83565",
+      "t": "这三款应用都能处理您现有的文件。我们尚未测试收藏项、快捷键和设置能否顺利迁移。"
+    },
+    "gr:alternatives/finder:RustyFiles:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未经测试"
+    },
+    "gr:alternatives/finder:RustyFiles:Development.s": {
+      "h": "00c370b630af",
+      "t": "RustyFiles 首次发布于 November 2026，因此目前还没有完整一个月的发布记录可供检查。"
+    },
+    "gr:alternatives/finder:RustyFiles:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "新发布"
+    },
+    "gr:alternatives/finder:muCommander:Compatibility.s": {
+      "h": "1bab8edbe2a5",
+      "t": "我们在 muCommander 中尝试复制的 10 个文件都在中途停止了。我们不知道原因，因此没有为它打分。"
+    },
+    "gr:alternatives/finder:muCommander:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未经测试"
+    },
+    "gr:alternatives/finder:muCommander:User feedback.s": {
+      "h": "efd76d68fb17",
+      "t": "我们找到两条近期的亲身使用反馈，数量太少，无法评分。"
+    },
+    "gr:alternatives/finder:muCommander:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "反馈太少"
+    }
+  }
+}
