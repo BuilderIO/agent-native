@@ -87,7 +87,7 @@ export const clips: AppGuide = {
       "We gave Loom a D for Development. Its release list, which we read on December 22, 2026, showed web or Mac updates in only three of the 12 months from December 2025 to November 2026. We haven’t graded Loom on Customization.",
     ],
     [
-      "We opened the 10 published MP4s in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. We checked each file’s size, duration and three preview frames. We didn’t test audio, uploads or Loom links.",
+      "We opened the 10 published MP4s in the Clips beta file reader in Chrome 159 on Ubuntu 24.04. The picture width and height, the duration and three preview frames matched in every file. We didn’t test audio, uploads or Loom links.",
     ],
   ],
   credits: [{ text: "One picture is shown with our Copy chapters mod." }],
