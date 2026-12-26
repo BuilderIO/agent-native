@@ -332,6 +332,11 @@
     "released": 0,
     "unknown": 12
   },
+  "Google Drive": {
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/g/google-drive.rb",
+    "counted": 12,
+    "released": 12
+  },
   "Google Photos": {
     "source": "https://blog.google/products-and-platforms/products/photos/",
     "counted": 12,
