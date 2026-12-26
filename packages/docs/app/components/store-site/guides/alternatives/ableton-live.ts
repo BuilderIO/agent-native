@@ -9,7 +9,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       text: "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
     },
   ],
-  lead: "**Ableton Live is still the studio to keep if you piece vocals together from multiple takes or rely on VST instruments on stage.** For free beat-making or sketching melodies, **openDAW** and **Helio** each replace part of it, though openDAW can’t open a Live Set and we haven’t confirmed whether Helio can.",
+  lead: "**Ableton Live is still the studio to keep if you piece vocals together from multiple takes or rely on VST instruments on stage.** For free beat-making or sketching melodies, **openDAW** and **Helio** each replace part of it, though neither can open a Live Set: openDAW refuses the file, and Helio’s source has no .als loader.",
   overview:
     "**openDAW** puts a timeline, mixer and loop launcher in a browser tab with built-in instruments. **Helio** focuses on writing melodies and chords on a scale-lit grid. Moving parts out of a Live Set means exporting audio clips for openDAW or MIDI notes to rewrite in Helio.",
   original: {
@@ -256,9 +256,9 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         {
           app: "Helio",
           cells: [
-            { status: "unknown", text: "Not confirmed" },
+            { status: "missing", text: "No .als loader in its code" },
             { status: "partial", text: "MIDI for parts to rewrite" },
-            "We haven’t confirmed whether Helio can open a Live Set. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW.",
+            "Helio 3.18’s source opens .helio and MIDI files; no loader for a Live Set appears in the code, and we could not try one ourselves because the maker publishes no release build we may use. Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio for use in an app such as openDAW.",
           ],
         },
       ],

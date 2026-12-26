@@ -91,7 +91,6 @@ const go: Partial<Record<string, string>> = {
 const fileTests: Partial<Record<string, string>> = {
   photoshop:
     "{{passed}} of {{total}} published templates looked right in the app and again in Photoshop after saving.",
-  figma: "{{passed}} of {{total}} sample .fig previews looked almost the same.",
   "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
 };
 const muted = "text-[var(--b-text-secondary)]";
@@ -845,7 +844,7 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
                     />
                   )}
                 </span>
-                {sample && (
+                {sample && !(own && sources.button) && (
                   <span className={"block text-xs " + muted}>{sample}</span>
                 )}
               </GradeLink>

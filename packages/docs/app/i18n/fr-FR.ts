@@ -1549,6 +1549,20 @@ const frFR = {
       "{{count}} avis de première main. Une note nécessite {{reportsNeeded}} avis.",
     reportsCount: "{{total}} avis",
     reportsCountOne: "{{total}} avis",
+    twoRecent:
+      "Nous avons trouvé deux témoignages directs récents, trop peu pour attribuer une note.",
+    mobileReports:
+      "Sur ces {{total}} avis, {{mobile}} concernent l’application pour iPhone et iPad.",
+    noneFound:
+      "Nous n’avons trouvé aucun avis de première main pour attribuer une note.",
+    threeRecent:
+      "Nous avons trouvé trois témoignages directs récents, trop peu pour attribuer une note.",
+    fiveRecent:
+      "Nous avons trouvé cinq témoignages directs récents, trop peu pour attribuer une note.",
+    graphvizSearch:
+      "Nous avons trouvé des avis sur Graphviz, mais aucun témoignage direct récent sur cet éditeur web.",
+    designSearch:
+      "Nous n’avons trouvé aucun témoignage direct récent de personnes extérieures à l’équipe Agent-Native.",
     noReports: "Aucun avis comptabilisé dans cet échantillon.",
     fewReports: "Une note requiert {{reportsNeeded}} avis.",
   },
@@ -4518,7 +4532,6 @@ const frFR = {
     levelExtensions: "Extensions",
     levelSettings: "Paramètres",
     fileCount: "{{passed}} fichiers sur {{total}}",
-    reportCount: "Avis : {{count}}",
     notYetGraded: "Pas encore noté",
     noLongerAvailable: "Plus disponible",
     doesNotApply: "Sans objet",

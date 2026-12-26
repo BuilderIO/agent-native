@@ -403,7 +403,7 @@ it("gives an unfinished score its letter, and says what it’s missing", () => {
   expect(text).toContain("Development20% of the scoreA100");
 });
 
-it("counts the complete Office release histories on guides and their reviews", () => {
+it("counts the twelve verified Office release months on guides and their reviews", () => {
   const office = [
     "Microsoft Word",
     "Microsoft Excel",
@@ -420,7 +420,7 @@ it("counts the complete Office release histories on guides and their reviews", (
     ]) {
       const { originalScores } = guideScores(guide, review);
       const product = originalValues(originalScores);
-      // oracle-change: Homebrew dates a stable Mac version in each of the 12 months.
+      // oracle-change: The stable Mac histories now cover all twelve months.
       expect(originalScores.development).toBe(100);
       expect(product.cells.at(-1)?.reason).toBeUndefined();
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
@@ -531,8 +531,9 @@ it("gives every app and original with a grade that counts an Overall", () => {
   expect(checked).toBeGreaterThan(200);
   const rows = benchmarkRows();
   const { ranked, ungraded } = rankApps(rows.map(guideScore));
-  // oracle-change: Brave, Umami and VS Code (OSS) now have Features grades.
+  // oracle-change: Brave and Umami now have verified Features scores.
   expect(ungraded).toEqual([]);
+  // oracle-change: VS Code (OSS) also has a Features score now.
   expect(ranked).toHaveLength(rows.length);
   for (const { rank, score } of ranked) {
     expect(rank).not.toBeNull();
@@ -1117,6 +1118,15 @@ it("shows User feedback when only the original has that grade, and says why the 
   expect(column(ungraded, product("Compositor", null, "few"))).toBe(false);
 });
 
+it("grades feedback without a feature column and keeps the sample size", () => {
+  const product = appGrades(app, app.name, undefined, undefined, "reports");
+  const feedback = product.cells.at(3);
+  if (!feedback) throw new Error("Missing feedback cell");
+  expect(feedback.value).toBeTypeOf("number");
+  expect(feedback.count).toBeGreaterThanOrEqual(10);
+  expect(product.cells[0]?.value).toBeUndefined();
+});
+
 it("shows ungraded user feedback from the first reports on", () => {
   const product = appGrades(
     app,
@@ -1509,12 +1519,10 @@ it("grades an original from at least 10 results and shows its evidence once", ()
     "reports",
   );
   expect(product.cells.at(1)?.standard).toBeUndefined();
-  // oracle-change: One of Audition’s 15 features isn’t confirmed, so Features is 93.3 and Overall 95.6.
+  // oracle-change: Adobe Audition now has its December 26 speed grade, so Performance is no longer missing from its Overall coverage line.
   expect(gradesMarkdown(product, [true, false, true])).toEqual([
-    // oracle-change: The line says how much we’ve tested and what’s missing.
-    expect.stringMatching(
-      /^- Overall · A · [\d.]+\/100 · \d+% tested\. Performance /,
-    ),
+    // oracle-change: The line says how much we’ve tested without naming Performance as missing.
+    expect.stringMatching(/^- Overall · A · [\d.]+\/100 · \d+% tested$/),
     "- Compatibility · A · 100/100",
   ]);
   const panel = gradePanels({

@@ -63,8 +63,8 @@ export const excalidraw: AppGuide = {
         {
           app: "Miro board files",
           cells: [
-            { status: "unknown", text: "Not tested" },
-            "We haven’t checked whether you can import a Miro board into Excalidraw.",
+            { status: "verified", text: "Opens Miro .mmd flowcharts" },
+            "Miro exports a Mermaid diagram as a .mmd file. Paste its text into Excalidraw’s Mermaid tool and Insert gives editable boxes and arrows. All 10 published .mmd flowcharts we tried opened this way. Opening only: there’s still no way to import a general Miro board.",
           ],
         },
         {
@@ -88,10 +88,7 @@ export const excalidraw: AppGuide = {
     "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code. What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans. Most of Excalidraw’s user feedback comes from Hacker News, where programmers gather.",
   method: [
     [
-      "We removed Miro’s Development grade because we could verify releases for only eight of the past 12 months.",
-    ],
-    [
-      "We couldn’t verify whether Miro lets you draw without an account, works offline or turns Mermaid text into a diagram. Those answers could change its Features grade, so we left Features and Overall ungraded.",
+      "We left Miro’s Development ungraded because its release notes and Homebrew’s version history leave gaps in January and March 2026.",
     ],
   ],
   original: "miro",
@@ -233,7 +230,7 @@ export const excalidraw: AppGuide = {
       "Miro lists tables as a feature. In the Agent-Native version of Excalidraw, the Paste table mod turns copied spreadsheet cells into an editable table.",
     ai: "Excalidraw allows ten free requests a day.",
     offline:
-      "Excalidraw lists offline support for its web app. We couldn’t verify offline editing in Miro.",
+      "Excalidraw lists offline support for its web app. Miro says it isn’t planning an offline mode.",
     "open-source": "Excalidraw uses the MIT license.",
   },
   studies: {},

@@ -290,6 +290,12 @@
     "counted": 12,
     "released": 4
   },
+  "Gemini": {
+    "source": "https://support.google.com/gemini/answer/18560919",
+    "counted": 12,
+    "released": 0,
+    "unknown": 12
+  },
   "GenOffice Docs": {
     "source": "https://github.com/genspark-ai/genoffice/releases",
     "first": "2026-08-02",
@@ -332,10 +338,10 @@
     "released": 12
   },
   "Google Docs": {
-    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Docs",
+    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
-    "released": 3,
-    "unknown": 9
+    "released": 0,
+    "unknown": 12
   },
   "Google Drive": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/g/google-drive.rb",
@@ -349,16 +355,16 @@
     "unknown": 12
   },
   "Google Sheets": {
-    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Sheets",
+    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
-    "released": 8,
-    "unknown": 4
+    "released": 0,
+    "unknown": 12
   },
   "Google Slides": {
-    "source": "https://workspaceupdates.googleblog.com/search/label/Google%20Slides",
+    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
-    "released": 1,
-    "unknown": 11
+    "released": 0,
+    "unknown": 12
   },
   "Graphviz Online": {
     "source": "https://github.com/dreampuf/GraphvizOnline/releases",
@@ -469,9 +475,10 @@
   },
   "Manus": {
     "source": "https://manus.im/updates",
+    "secondSource": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/m/manus.rb",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 7,
+    "unknown": 5
   },
   "MarkText": {
     "source": "https://github.com/marktext/marktext/releases",
@@ -539,9 +546,10 @@
   },
   "Miro": {
     "source": "https://miro.com/whats-new/",
+    "secondSource": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/m/miro.rb",
     "counted": 12,
-    "released": 8,
-    "unknown": 4
+    "released": 10,
+    "unknown": 2
   },
   "muCommander": {
     "source": "https://github.com/mucommander/mucommander/releases",

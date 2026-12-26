@@ -3,7 +3,8 @@ import {
   figcraftRadius,
   openpencilBadge,
   openpencilCard,
- figcraftAutoLayout,} from "../clips";
+  figcraftAutoLayout,
+} from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 

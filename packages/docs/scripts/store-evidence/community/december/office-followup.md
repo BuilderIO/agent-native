@@ -11,12 +11,14 @@ These searches supplement [the source counts](feedback-counts.json). Counts belo
 
 We read Capterra’s most helpful reviews in site order. Dates below identify the reviews without publishing account names. We counted named reviewers once and skipped anonymous entries, vendor replies and repeated excerpts. Some reviewers received gift cards. A concrete drawback counts even in a five-star review.
 
+GPT read the 34 Pitch and Scribus reviews first. Claude Sonnet 5.6 read them without those labels. A further Claude Sonnet 5.6 pass, which had seen the second labels, compared the two. They differed on one Pitch review, dated November 8, 2021. It reports no issues but says the price may be steep for starters, so it is now mixed.
+
 ### [Pitch](https://www.capterra.com/p/186431/Pitch/reviews/)
 
 Through the third October 14, 2020 review in this sample, 18 named reviewers described using Pitch.
 
-- Positive · 2020-10-14 (team collaboration), 2021-11-08, 2022-03-23, 2023-04-06.
-- Mixed · 2020-10-14 (beta invitations), 2020-10-14 (missing features), 2020-12-03, 2021-01-14, 2021-07-21, 2021-08-03, 2021-09-02, 2022-05-16, 2022-07-29, 2022-08-16, 2022-08-17, 2022-10-06, 2023-01-23, 2023-07-04. Even the two-star reviewer credited easy collaboration alongside repeated reinstalls and missing tools.
+- Positive · 2020-10-14 (team collaboration), 2022-03-23, 2023-04-06.
+- Mixed · 2020-10-14 (beta invitations), 2020-10-14 (missing features), 2020-12-03, 2021-01-14, 2021-07-21, 2021-08-03, 2021-09-02, 2021-11-08, 2022-05-16, 2022-07-29, 2022-08-16, 2022-08-17, 2022-10-06, 2023-01-23, 2023-07-04. Even the two-star reviewer credited easy collaboration alongside repeated reinstalls and missing tools.
 
 ### [Scribus](https://www.capterra.com/p/230120/Scribus/reviews/)
 
@@ -34,3 +36,27 @@ We read tests of each editor separately, including its file operations through t
 - [Hidden Logic Lab](https://www.hiddenlogiclab.com/reviews/genoffice) · Docs positive, Sheets mixed. Document revisions survived. Sheets kept a sum and its result, but one JSON input failed.
 - [Cell and paragraph edits on note](https://note.com/happy_hound3166/n/nfdba731cefbf) · Docs and Sheets positive. Edits left unrelated document content intact and preserved spreadsheet formulas.
 - [CSV and pivot tables on note](https://note.com/lumidina/n/n18faec84fa4b) · Sheets mixed. CSV detection worked well, but the pivot table dialog broke. We skipped this writer’s Docs comments because of possible overlap with X.
+
+## OpenPencil
+
+- Positive · [Product Hunt](https://www.producthunt.com/products/openpencil-2). A user adapted the open-source editor to their own setup.
+- Mixed · [Medium](https://medium.com/%40suchetana.bauri/openpencil-cleared-40-contrast-findings-the-design-decision-remained-d6efb68c6eb6). An accessibility pass fixed 40 contrast findings but left literal colors where the designer wanted shared variables.
+- Mixed · [Samwize](https://samwize.com/2026/12/19/trying-openpencil-as-a-free-design-mcp-tool/). Layout and components survived conversion. Some linked images and browser layers did not.
+
+We also searched Hacker News, Reddit, AlternativeTo and independent blogs. We excluded the separate ZSeven-W editor and did not add the October Hacker News account already in [the earlier sample](openpencil.md).
+
+## Univer Sheets
+
+- Mixed · [Formula checks on note](https://note.com/yue_fuzuki/n/nef1535cceae8?hl=en). Most calculations matched expectations, with two exceptions for ISO.CEILING in the installed version.
+- Mixed · [DroidKernel](https://droidkernel.com/posts/droidkernel-diy-home-drive-sheets-docs-slides/). The developer got working formulas with little setup but needed a workaround for React’s double initialization in development.
+
+We searched English, Japanese and Chinese write-ups, Reddit, Hacker News, V2EX and developer blogs. We left out general SDK recommendations, Luckysheet reports and the Hacker News discussion already sampled.
+
+## Open Slide
+
+- Positive · [LinkedIn](https://www.linkedin.com/posts/pavel-efremov-analyst_for-the-last-couple-of-years-ive-been-periodically-activity-7462430599333429248-oLUl). A user found it easy to refine a theme from brand references before generating slides.
+
+## DeckCraft and MailCraft
+
+- **DeckCraft**. We checked PowerPoint comparisons, reviews and public hands-on guides. We held out [Cosmocat](https://craft.cosmocat.dev/en/t/deckcraft) and [ArtCraft Tutorial](https://artcrafttutorial.com/deckcraft/) because we couldn’t separate a personal assessment from a directory entry or checklist. We also skipped syndicated excerpts where we couldn’t read the original.
+- **MailCraft**. We searched for the UCSLabs Outlook client by publisher, domain and product name, including Reddit, MyBroadband, MacRumors and German and French discussions. We found links and feature descriptions, a different client with the same name, and reports in product and support communities outside the sample. We added none.

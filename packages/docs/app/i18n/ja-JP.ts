@@ -1494,6 +1494,18 @@ const jaJP = {
       "実体験のレポートは{{count}}件です。評価には{{reportsNeeded}}件のレポートが必要です。",
     reportsCount: "{{total}} 件のレポート",
     reportsCountOne: "{{total}} 件のレポート",
+    twoRecent:
+      "最近の利用者の体験談は2件だけで、評価に必要な件数に達しませんでした。",
+    mobileReports: "{{total}}件のうち{{mobile}}件はiPhone・iPad版の感想です。",
+    noneFound: "評価のもとになる利用者の感想は見つかりませんでした。",
+    threeRecent:
+      "最近の利用者の体験談は3件だけで、評価に必要な件数に達しませんでした。",
+    fiveRecent:
+      "最近の利用者の体験談は5件だけで、評価に必要な件数に達しませんでした。",
+    graphvizSearch:
+      "Graphviz に関する感想は見つかりましたが、このウェブエディターを使った人の最近の体験談は見つかりませんでした。",
+    designSearch:
+      "Agent-Native チーム以外の利用者による最近の体験談は見つかりませんでした。",
     noReports: "このサンプルで集計したレポートはありません。",
     fewReports: "評価には {{reportsNeeded}} 件のレポートが必要です。",
   },
@@ -4427,7 +4439,6 @@ const jaJP = {
     levelExtensions: "拡張機能",
     levelSettings: "設定",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
-    reportCount: "報告 {{count}} 件",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",

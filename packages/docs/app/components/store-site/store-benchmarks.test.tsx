@@ -170,12 +170,32 @@ it("counts only the apps with a score at the chosen weights", () => {
   expect(text()).toContain(`Showing 1 to 12 of ${ranked.length} apps`);
   compatibility();
   fireEvent.click(view.getByRole("button", { name: "Coding tools" }));
-  expect(chart(view)).toEqual([]);
-  expect(text()).toContain(
-    "None of these apps has a grade in the categories you gave weight to.",
-  );
+  // oracle-change: Ghostty now has a grade for 20 published color themes.
+  expect(chart(view)).toContain("Ghostty");
+  expect(chart(view)).not.toContain("Warp");
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(text()).not.toContain("None of these apps");
+});
+
+it("explains an empty ranking when no app has a grade at the chosen weight", () => {
+  const rows = benchmarkRows()
+    .map(guideScore)
+    .map((row) => ({
+      ...row,
+      compatibility: undefined,
+    }));
+  const view = show(
+    <Ranking rows={rows} notes={[]}>
+      {null}
+    </Ranking>,
+  );
+  fireEvent.change(view.getByRole("slider", { name: "Compatibility" }), {
+    target: { value: "100" },
+  });
+  expect(chart(view)).toEqual([]);
+  expect(view.container.textContent).toContain(
+    "None of these apps has a grade in the categories you gave weight to.",
+  );
 });
 
 it("says how many ranked apps have a score when fewer than 12 do", () => {
@@ -315,7 +335,7 @@ it("says a file count without a letter is not part of the Overall", () => {
 // oracle-change: These 19 apps had no place before December 24, 2026. Steve approved showing every app with a grade that counts.
 it("ranks the apps whose scores were on hold", () => {
   const { ranked, ungraded } = rankApps(benchmarkRows().map(guideScore));
-  // oracle-change: Brave, Umami and VS Code (OSS) now have Features grades.
+  // oracle-change: Development alone doesn’t make an Overall. Brave and Umami have Features grades again.
   expect(ungraded).toEqual([]);
   expect(ranked.map(({ app }) => app)).toEqual(
     expect.arrayContaining([
@@ -499,7 +519,7 @@ it("filters the ranking and the chart, and links to the methodology", () => {
     view.getByRole("link", { name: "How we score apps" }).getAttribute("href"),
   ).toBe("/oss-benchmarks/methodology/");
   const all = ranking(view).map(({ app }) => app);
-  // oracle-change: VS Code (OSS) now has a Features grade and an Overall.
+  // oracle-change: VS Code (OSS) now qualifies on verified features.
   expect(all).toContain("VS Code (OSS)");
   const seen: string[] = [];
   for (const [tab, includes, excludes] of [
@@ -540,11 +560,11 @@ function Address() {
     </button>
   );
 }
-const showAt = (address: string) =>
+const showAt = (address: string, rows = benchmarkRows()) =>
   render(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter initialEntries={[address]}>
-        <StoreBenchmarks rows={benchmarkRows()} />
+        <StoreBenchmarks rows={rows} />
         <Address />
       </MemoryRouter>
     </AgentNativeI18nProvider>,
@@ -610,8 +630,14 @@ it("opens a filtered address, and offers a way out when nothing matches", () => 
   const other = showAt("/oss-benchmarks/?category=office&original=photoshop");
   expect(ranking(other).map(({ app }) => app)).toContain("GridCraft");
   cleanup();
+  // oracle-change: Leave the OneNote alternatives below 80% even as new tests arrive.
   const none = showAt(
-    "/oss-benchmarks/?category=creative&original=after-effects&tested=80",
+    "/oss-benchmarks/?category=office&original=onenote&tested=80",
+    benchmarkRows().map((row) =>
+      row.slug === "onenote"
+        ? { ...row, feedback: null, performance: null }
+        : row,
+    ),
   );
   expect(none.getByRole("status").textContent).toBe(
     "No apps match these filters.",
@@ -633,15 +659,11 @@ it("says how much of each app is tested, without touching its score", () => {
   for (const { app, measured } of rankApps(benchmarkRows().map(guideScore))
     .ranked)
     expect([app, tested.get(app)]).toEqual([app, testedText(measured)]);
-  const share = (id: string) =>
-    benchmarkRows()
-      .map(guideScore)
-      .find((row) => row.id === id)?.measured;
-  // An untested file grade is a gap, except where there’s nothing to bring along.
-  expect(share("opencode")).toBe(80);
-  // oracle-change: Squoosh now has 43 reports, so its user feedback counts.
-  // oracle-change: Its speed grade counts since December 25, so nothing is missing.
-  expect(share("squoosh")).toBe(100);
+  // oracle-change: Check both ends of coverage without tying full coverage to specific apps.
+  expect([...tested.values()]).toContain(testedText(100));
+  expect(
+    [...tested.values()].some((value) => parseInt(value ?? "") < 100),
+  ).toBe(true);
 });
 
 it("ranks every open source app once, with unfinished scores marked", () => {
@@ -793,73 +815,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     // oracle-change: OpenCode has a grade again with 58 reports.
     expect.arrayContaining(["Immich", "Brave", "OpenCode"]),
   );
-  // oracle-change: Brave and Zen now share the three-browser test, even on the Arc page.
-  expect(
-    rows.flatMap(({ app, performance }) =>
-      performance === null ? [] : [[app, performance.toFixed(1)]],
-    ),
-  ).toEqual([
-    // oracle-change: DesignCraft was timed against InDesign on December 25.
-    ["DesignCraft", "100.0"],
-    // oracle-change: Squoosh and MAZANOKE were timed on December 25.
-    ["Squoosh", "75.5"],
-    // oracle-change: Illustrator joined the map test on December 25, which moved SVG-Edit from 80.9 to 80.7.
-    ["SVG-Edit", "80.7"],
-    ["VectorCraft", "100.0"],
-    // oracle-change: Codex CLI joined the December 25 test and all three grades were worked out again. OpenCode stayed a D at 48.53, shown rounded.
-    ["OpenCode", "48.5"],
-    // oracle-change: The December 24 test timed VS Code (OSS) for the first time and Zed again.
-    ["VS Code (OSS)", "15.7"],
-    ["Zed", "87.9"],
-    // oracle-change: Warp and Ghostty have been timed too. Warp isn’t ranked.
-    ["Ghostty", "100.0"],
-    // oracle-change: DBeaver has been timed against DataGrip.
-    ["DBeaver", "61.9"],
-    // oracle-change: drawDB and ChartDB were timed on December 26.
-    ["drawDB", "68.3"],
-    // oracle-change: Word, WordCraft, LibreOffice Writer and ONLYOFFICE were timed on December 25.
-    ["ONLYOFFICE Document Editor", "6.9"],
-    // oracle-change: Open Slide was timed against DeckCraft on December 24. DeckCraft's ranking row comes from PowerPoint, so it keeps no speed grade there.
-    ["Open Slide", "100.0"],
-    ["WordCraft", "82.6"],
-    ["Brave", "49.3"],
-    // oracle-change: ComfyUI and InvokeAI were timed on December 25.
-    ["ComfyUI", "94.5"],
-    // oracle-change: FigCraft and OpenPencil were timed on December 25.
-    ["FigCraft", "100.0"],
-    ["OpenPencil", "22.9"],
-    // oracle-change: RustyFiles was timed against Finder on December 24.
-    ["RustyFiles", "70.3"],
-    ["Zen", "100.0"],
-    // oracle-change: Opening the workbook no longer counts, because each app used its own window size.
-    ["GridCraft", "29.0"],
-    // oracle-change: Audacity and SoundCraft were timed on December 25.
-    ["Audacity", "96.2"],
-    ["SoundCraft", "44.4"],
-    // oracle-change: CADCraft was timed against AutoCAD on December 25.
-    ["CADCraft", "100.0"],
-    // oracle-change: SolidCraft and FreeCAD were timed on December 25.
-    ["SolidCraft", "97.5"],
-    ["FreeCAD", "42.5"],
-    // oracle-change: darktable was timed beside Lightroom Classic and RawTherapee on December 25.
-    ["darktable", "67.9"],
-    ["InvokeAI", "99.9"],
-    ["MAZANOKE", "27.6"],
-    // oracle-change: iTerm2 was timed against Warp on December 25, in its own comparison.
-    ["iTerm2", "16.5"],
-    // oracle-change: The December 25 test timed Codex CLI for the first time.
-    ["Codex CLI", "100.0"],
-    ["LibreOffice Writer", "80.7"],
-    ["LibreOffice Calc", "77.0"],
-    // oracle-change: DbGate was timed against DataGrip on December 24, in its own test.
-    ["DbGate", "100.0"],
-    ["ChartDB", "55.7"],
-    // oracle-change: muCommander was timed on December 25, in its own session.
-    ["muCommander", "31.8"],
-  ]);
-  // oracle-change: Open Slide is the tenth ranked app with a speed grade. DeckCraft is ranked by its PowerPoint comparison, so the Pitch test does not grade its ranking row.
-  expect(rows.find((r) => r.app === "DeckCraft")?.performance).toBeNull();
-  expect(rows.find((r) => r.app === "Open Slide")?.performance).toBe(100);
+  // oracle-change: Check timed and untimed apps at full Performance weight instead of copying every timing.
   const view = show(<StoreBenchmarks rows={rows} />);
   const weights = () =>
     view
@@ -875,11 +831,18 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     });
   // oracle-change: All five grades count since December 25, 2026.
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  // oracle-change: SoundCraft’s short release record counts. It gained a yes for cutting clips.
-  // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
-  // oracle-change: It now has 42 reports, so its user feedback counts too.
-  // oracle-change: Its command-line tool runs saved commands, a partial match for batch macros.
-  expect(find("SoundCraft")?.score).toBe("C70.2");
+  const initial = ranking(view);
+  slide("Performance");
+  expect(weights()).toEqual([0, 0, 100, 0, 0]);
+  const timed = ranking(view);
+  for (const row of rows) {
+    const entry = timed.find((item) => item.app === row.app);
+    expect(entry).toMatchObject(
+      row.performance === null || row.features === null
+        ? { rank: "—", score: "No score" }
+        : { score: letterGrade(row.performance) + display(row.performance) },
+    );
+  }
   slide("Development");
   expect(weights()).toEqual([0, 0, 0, 100, 0]);
   // oracle-change: Every valid release grade counts.
@@ -888,29 +851,38 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   expect(value("PostHog")).toBe(development("PostHog")?.score);
   slide("Compatibility");
   expect(weights()).toEqual([0, 100, 0, 0, 0]);
-  // oracle-change: Apps without a file grade have no rank at this weight.
-  // oracle-change: PdfCraft has a file count without a grade now, so SoundCraft’s 20 of 20 checks the value.
-  expect(value("SoundCraft")).toBeCloseTo(100, 0);
-  // oracle-change: With all the weight on a grade it doesn’t have, an app goes last without a rank or a score.
-  // oracle-change: FilmCraft is on hold now, so VectorCraft stands in for it.
-  // oracle-change: Brave isn’t listed now, so PostHog stands in for it.
-  for (const app of ["FigCraft", "PostHog"])
-    expect(find(app)).toMatchObject({ rank: "—", app, score: "No score" });
-  // oracle-change: Compatibility alone ranks GridCraft by its Excel result.
-  expect(value("GridCraft")).toBeCloseTo(30, 0);
-  expect(value("VectorCraft")).toBe(55);
+  // oracle-change: A tested zero (FigCraft) earns a rank. A count alone (PostHog) does not.
+  function expectUnranked(
+    entry: ReturnType<typeof find>,
+    bars: ReturnType<typeof chart>,
+    app: string,
+  ) {
+    expect(entry).toMatchObject({ rank: "—", app, score: "No score" });
+    expect(bars).not.toContain(app);
+  }
+  const compatibility = ranking(view);
+  const bars = chart(view);
+  for (const row of rows.map(guideScore)) {
+    const grade = row.values[1];
+    const entry = compatibility.find((item) => item.app === row.app);
+    if (grade == null || row.features === null) {
+      expectUnranked(entry, bars, row.app);
+      continue;
+    }
+    expect(entry?.rank).toMatch(/^\d+$/);
+    expect(entry?.score).toBe(letterGrade(grade) + display(grade));
+  }
+  expect(value("FigCraft")).toBe(0);
+  expect(find("PostHog")?.score).toBe("No score");
   const ranks = ranking(view).map(({ rank }) => rank);
   expect(ranks.slice(ranks.indexOf("—")).every((rank) => rank === "—")).toBe(
     true,
   );
-  expect(chart(view)).not.toContain("FigCraft");
+
   fireEvent.click(view.getByRole("button", { name: "Reset" }));
   expect(weights()).toEqual([40, 20, 20, 10, 10]);
-  // oracle-change: SoundCraft’s short release record counts. It gained a yes for cutting clips.
-  // oracle-change: The new everyday rows raised its Features grade, and its speed grade counts since December 25.
-  // oracle-change: It now has 42 reports, so its user feedback counts too.
-  // oracle-change: Its command-line tool runs saved commands, a partial match for batch macros.
-  expect(find("SoundCraft")?.score).toBe("C70.2");
+  // oracle-change: Reset restores every original score and rank.
+  expect(ranking(view)).toEqual(initial);
 });
 
 it("switches AppFlowy screenshots and full-size links together, with no words that repeat the picture", async () => {

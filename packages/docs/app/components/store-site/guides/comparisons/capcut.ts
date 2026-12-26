@@ -231,9 +231,9 @@ export const capcut: GuideData = {
         id: "exchange",
         name: "Timelines to and from other editors",
         values: ["missing", "partial", "partial", "partial", "partial"],
-        note: "Two developers who studied CapCut’s desktop app found no way to bring in or send out an editable timeline. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send the editable timeline back to CapCut. Shotcut exports a cut list. Kdenlive’s manual lists OpenTimelineIO import and export. None of our 12 Premiere timelines survived a small edit in Kdenlive intact, and none opened correctly in FilmCraft’s web edition, where clips stayed unlinked. A Kdenlive export opened in FilmCraft’s command-line tool with empty titles and missing color; the reverse has not been tried.",
+        note: "The makers of two video tools say CapCut can’t open a timeline from another editor or export its own. On a Mac, Concat opened a CapCut 10.0.0 project with all three clips in order. On Linux, an edited title survived reopening in a separate CapCut-format project created by a script. We found no way to send the editable timeline back to CapCut. Shotcut exports a cut list. Kdenlive’s manual lists OpenTimelineIO import and export. None of our 12 Premiere timelines survived a small edit in Kdenlive intact, and none opened correctly in FilmCraft’s web edition, where clips stayed unlinked. A Kdenlive export opened in FilmCraft’s command-line tool with empty titles and missing color; the reverse has not been tried.",
         sources: [
-          "https://github.com/dlopezkluever/Aiuteur/issues/70",
+          "https://timelinehop.com/capcut-to-premiere-pro/",
           "#scoring",
           "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
           "https://www.shotcut.org/features/",

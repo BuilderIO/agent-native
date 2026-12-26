@@ -1,4 +1,4 @@
-import { clipSlide, onlyofficeSchedule , onlyofficeContents} from "../clips";
+import { clipSlide, onlyofficeSchedule, onlyofficeContents } from "../clips";
 import type { AppGuide } from "../types";
 import { wordPerformance } from "../word-performance";
 import { creditParts, works } from "../works";

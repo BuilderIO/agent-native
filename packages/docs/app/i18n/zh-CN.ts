@@ -1362,6 +1362,16 @@ const zhCN = {
       "{{count}} 条亲身使用反馈。评分需要 {{reportsNeeded}} 条反馈。",
     reportsCount: "{{total}} 条反馈",
     reportsCountOne: "{{total}} 条反馈",
+    twoRecent: "我们只找到两条近期的亲身使用体验，不足以评分。",
+    mobileReports:
+      "这 {{total}} 条反馈中有 {{mobile}} 条来自 iPhone 和 iPad 版用户。",
+    noneFound: "我们没有找到可用于评分的亲身使用反馈。",
+    threeRecent: "我们只找到三条近期的亲身使用体验，不足以评分。",
+    fiveRecent: "我们只找到五条近期的亲身使用体验，不足以评分。",
+    graphvizSearch:
+      "我们找到了关于 Graphviz 的评价，但没有找到近期亲自使用这款网页编辑器的用户反馈。",
+    designSearch:
+      "我们没有找到 Agent-Native 团队以外的用户近期分享的亲身使用体验。",
     noReports: "此样本中没有计入任何反馈。",
     fewReports: "评分需要 {{reportsNeeded}} 条反馈。",
   },
@@ -4199,7 +4209,6 @@ const zhCN = {
     levelExtensions: "扩展",
     levelSettings: "设置",
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
-    reportCount: "{{count}} 条反馈",
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不适用",

@@ -1,5 +1,5 @@
-import { finderNotes, finderPerformance } from "../finder-performance";
 import { clipSlide, rustyfilesRename } from "../clips";
+import { finderNotes, finderPerformance } from "../finder-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.

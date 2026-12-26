@@ -1,4 +1,19 @@
 app,task,round,ms
+Adobe Audition,Open a 30-minute recording,1,2444.86
+Adobe Audition,Open a 30-minute recording,2,2449.32
+Adobe Audition,Open a 30-minute recording,3,2468.54
+Adobe Audition,Open a 30-minute recording,4,2458.87
+Adobe Audition,Open a 30-minute recording,5,5379.56
+Adobe Audition,Limit a 30-minute recording to −6 dB and export it,1,8961.22
+Adobe Audition,Limit a 30-minute recording to −6 dB and export it,2,6927.32
+Adobe Audition,Limit a 30-minute recording to −6 dB and export it,3,6966.01
+Adobe Audition,Limit a 30-minute recording to −6 dB and export it,4,6900.57
+Adobe Audition,Limit a 30-minute recording to −6 dB and export it,5,6672.27
+Adobe Audition,Mix 12 two-minute tracks into one WAV file,1,3151.2
+Adobe Audition,Mix 12 two-minute tracks into one WAV file,2,3109.92
+Adobe Audition,Mix 12 two-minute tracks into one WAV file,3,3160.54
+Adobe Audition,Mix 12 two-minute tracks into one WAV file,4,3108.94
+Adobe Audition,Mix 12 two-minute tracks into one WAV file,5,6514.61
 Audacity,Open a 30-minute recording,1,3210.09
 Audacity,Open a 30-minute recording,2,3178.64
 Audacity,Open a 30-minute recording,3,3204.34

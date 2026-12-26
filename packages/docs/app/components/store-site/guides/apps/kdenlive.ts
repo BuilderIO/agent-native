@@ -1,4 +1,4 @@
-import { clipSlide, kdenlivePlay , kdenliveCaptions} from "../clips";
+import { clipSlide, kdenlivePlay, kdenliveCaptions } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -110,6 +110,13 @@ export const kdenlive: AppGuide = {
           cells: [
             { status: "unknown", text: "No documented import" },
             "We found no documented way to open a Final Cut Pro library directly in Kdenlive.",
+          ],
+        },
+        {
+          app: "Final Cut Pro timeline (FCPXML)",
+          cells: [
+            { status: "missing", text: "Doesn’t open" },
+            "Kdenlive 26.12.0 didn’t open our FCPXML 1.13 test project through Open, OpenTimelineIO import, Add Clip or drag and drop. Its manual lists Open for .kdenlive projects and OpenTimelineIO import as a separate choice.",
           ],
         },
         {

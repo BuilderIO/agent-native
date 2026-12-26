@@ -1,5 +1,5 @@
-import type { AppGuide } from "../types";
 import { clipSlide, deckcraftSorterClip } from "../clips";
+import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -100,7 +100,7 @@ export const deckcraft: AppGuide = {
       "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. We couldn’t confirm editing a deck together live. It counts as zero, and either answer leaves its Features letter the same.",
+      "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.",
     ],
     [
       "Homebrew lists a new version of PowerPoint for Mac in each of the 12 months we checked.",

@@ -282,6 +282,21 @@ function sharedSpeed(slug: string, name: string) {
       source: "vs-code",
       note: "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
     };
+  if (slug === "google-docs" && name === "WordCraft")
+    return {
+      source: "word",
+      note: "WordCraft got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
+    };
+  if (slug === "google-docs" && name === "LibreOffice Writer")
+    return {
+      source: "word",
+      note: "LibreOffice Writer got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
+    };
+  if (slug === "google-docs" && name === "ONLYOFFICE Document Editor")
+    return {
+      source: "word",
+      note: "ONLYOFFICE Document Editor got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
+    };
   if (slug === "google-sheets" && name === "GridCraft")
     return {
       source: "excel",

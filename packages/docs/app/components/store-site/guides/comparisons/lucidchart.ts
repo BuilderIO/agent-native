@@ -194,11 +194,11 @@ export const lucidchart: GuideData = {
       {
         id: "history",
         name: "Go back to an earlier version",
-        values: ["partial", "unknown", "partial", "partial"],
-        note: "Lucidchart needs the Team plan, and drawDB lists it under Solo Pro. Mermaid Live Editor has a history in your browser. Excalidraw’s pages don’t say.",
+        values: ["partial", "partial", "partial", "partial"],
+        note: "Lucidchart needs the Team plan, and drawDB lists it under Solo Pro. Mermaid Live Editor has a history in your browser. In Excalidraw, you can reopen a snapshot if you saved a link to it before making changes.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/360056903132-Lucid-Plans",
-          "https://plus.excalidraw.com/pricing",
+          "https://github.com/excalidraw/excalidraw/blob/c2afe49b0c37eef1983e65fc6a4a15d873a1fd0c/excalidraw-app/data/index.ts#L216-L310",
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/pricing",
         ],
@@ -254,12 +254,12 @@ export const lucidchart: GuideData = {
       {
         id: "phone",
         name: "Edit on a phone or tablet",
-        values: ["partial", "verified", "unknown", "partial"],
-        note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. We haven’t confirmed mobile editing in Mermaid Live Editor. In our simulated-touch test of drawDB, we could drag a table at tablet size but not at phone size. A table renamed by a script kept its new name after a reload on both.",
+        values: ["partial", "verified", "verified", "partial"],
+        note: "Lucidchart’s iPhone and iPad app needs the Team plan. Excalidraw’s code lets you select and drag shapes on phones and tablets. Mermaid Live Editor lets you edit the diagram text on a phone. In our simulated-touch test of drawDB, we could drag a table at tablet size but not at phone size. A table renamed by a script kept its new name after a reload on both.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/16287878424852-Use-Lucidchart-on-the-iOS-mobile-app",
           "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/components/App.tsx#L7986-L8000",
-          "",
+          "https://github.com/mermaid-js/mermaid-live-editor/blob/6a234ae0cdf59f902e4a3e62d209381101502d10/src/lib/components/Editor.svelte#L14-L48",
           "https://github.com/drawdb-io/drawdb/blob/a72a92dfa6bf6d0a732d05a3d70eeb83fb19b7ef/src/components/EditorCanvas/Canvas.jsx#L944-L957",
         ],
       },
@@ -278,10 +278,10 @@ export const lucidchart: GuideData = {
       {
         id: "no-account",
         name: "Draw without an account",
-        values: ["unknown", "verified", "verified", "verified"],
-        note: "We couldn’t confirm whether Lucidchart lets you draw without an account.",
+        values: ["missing", "verified", "verified", "verified"],
+        note: "Lucidchart asks you to sign in before you can draw.",
         sources: [
-          "",
+          "https://lucid.co/diagram/diagram-maker",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://www.drawdb.app/pricing",
@@ -419,5 +419,5 @@ export const lucidchart: GuideData = {
   takeaway:
     "**Switch to Excalidraw** if your diagrams start as conversations and speed matters more than polish.\n\n**Switch to Mermaid Live Editor** if your diagrams belong in documents or code and change often.\n\n**Switch to drawDB** if you mostly design databases.\n\n**Stay with Lucidchart** if your team shares a library of formal diagrams, needs its cloud and business icons, or trades Visio files.",
   method:
-    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it.\n\nWe couldn’t verify whether Lucidchart lets you draw without an account. That answer could change its Features grade, so we left Features and Overall ungraded.",
+    "Lucid’s release notes cover several apps. We couldn’t tell which months Lucidchart itself changed, so we left Lucidchart’s Development ungraded.\n\nIn drawDB, we used a made-up database. We added one table with the mouse, typed a crew table and linked it to the flights table. We haven’t used Lucidchart ourselves. We relied on Lucid’s documentation and reports from people who use it.",
 };

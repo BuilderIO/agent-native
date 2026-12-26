@@ -442,7 +442,7 @@
       },
       {
         "label": "G2",
-        "counts": [0, 25, 0],
+        "counts": [0, 21, 0],
         "href": "https://www.g2.com/products/amplitude-analytics/reviews"
       }
     ],
@@ -810,7 +810,7 @@
       },
       {
         "label": "Product Hunt",
-        "counts": [2, 3, 3],
+        "counts": [1, 4, 3],
         "href": "https://www.producthunt.com/products/cap-3/reviews"
       },
       {
@@ -1684,7 +1684,7 @@
     "sources": [
       {
         "label": "G2",
-        "counts": [2, 13, 0],
+        "counts": [2, 8, 0],
         "href": "https://www.g2.com/products/dbgate/reviews"
       },
       {
@@ -2076,6 +2076,16 @@
       }
     ]
   },
+  "Firefox": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [31, 10, 6],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.mozilla.firefox"
+      }
+    ]
+  },
   "FreeCAD": {
     "finalCheck": true,
     "sources": [
@@ -2163,6 +2173,16 @@
         "label": "Linux.org",
         "counts": [0, 0, 1],
         "href": "https://www.linux.org/forums/"
+      }
+    ]
+  },
+  "Gemini": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [46, 6, 0],
+        "href": "https://apps.apple.com/us/app/id6477489729?see-all=reviews"
       }
     ]
   },
@@ -2254,6 +2274,16 @@
         "label": "OCaml Discuss",
         "counts": [1, 0, 0],
         "href": "https://discuss.ocaml.org/"
+      }
+    ]
+  },
+  "GIMP": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [13, 16, 13],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.gimp.GIMP"
       }
     ]
   },
@@ -2538,6 +2568,16 @@
       }
     ]
   },
+  "Google Drive": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [29, 4, 19],
+        "href": "https://apps.apple.com/us/app/id507874739?see-all=reviews"
+      }
+    ]
+  },
   "Google Photos": {
     "finalCheck": true,
     "sources": [
@@ -2640,6 +2680,16 @@
         "label": "TromboneChat",
         "counts": [0, 1, 0],
         "href": "https://trombonechat.com/"
+      }
+    ]
+  },
+  "Google Slides": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Apple App Store (iPhone and iPad)",
+        "counts": [18, 13, 21],
+        "href": "https://apps.apple.com/us/app/id879478102?see-all=reviews"
       }
     ]
   },
@@ -2834,6 +2884,16 @@
       }
     ]
   },
+  "Inkscape": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [14, 28, 4],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.inkscape.Inkscape"
+      }
+    ]
+  },
   "InvokeAI": {
     "finalCheck": true,
     "sources": [
@@ -2856,11 +2916,6 @@
         "label": "Reddit",
         "counts": [2, 3, 5],
         "href": "https://www.reddit.com/r/LocalLLaMA/comments/1eza2kl/are_people_not_using_jan_a_lot/"
-      },
-      {
-        "label": "edljx",
-        "counts": [0, 1, 0],
-        "href": "https://members.edljx.com/2026/08/04/i-tried-jan-ai-as-a-chatgpt-replacement-on-linux-then-switched-back-to-ollama/"
       }
     ]
   },
@@ -3175,7 +3230,7 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [9, 4, 1],
+        "counts": [8, 4, 1],
         "href": "https://news.ycombinator.com/"
       }
     ]
@@ -4094,6 +4149,11 @@
         "label": "X",
         "counts": [14, 0, 1],
         "href": "https://x.com/"
+      },
+      {
+        "label": "LinkedIn",
+        "counts": [1, 0, 0],
+        "href": "https://www.linkedin.com/posts/pavel-efremov-analyst_for-the-last-couple-of-years-ive-been-periodically-activity-7462430599333429248-oLUl"
       }
     ],
     "bugReports": {
@@ -4245,6 +4305,21 @@
         "label": "X",
         "counts": [1, 0, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "Product Hunt",
+        "counts": [1, 0, 0],
+        "href": "https://www.producthunt.com/products/openpencil-2"
+      },
+      {
+        "label": "Medium",
+        "counts": [0, 1, 0],
+        "href": "https://medium.com/%40suchetana.bauri/openpencil-cleared-40-contrast-findings-the-design-decision-remained-d6efb68c6eb6"
+      },
+      {
+        "label": "Samwize",
+        "counts": [0, 1, 0],
+        "href": "https://samwize.com/2026/12/19/trying-openpencil-as-a-free-design-mcp-tool/"
       }
     ],
     "bugReports": {
@@ -4512,7 +4587,7 @@
       },
       {
         "label": "Capterra",
-        "counts": [4, 14, 0],
+        "counts": [3, 15, 0],
         "href": "https://www.capterra.com/p/186431/Pitch/reviews/",
         "reviewYears": "2020 to 2023"
       }
@@ -4724,6 +4799,21 @@
         "label": "X",
         "counts": [15, 5, 7],
         "href": "https://x.com/"
+      }
+    ]
+  },
+  "RawTherapee": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [6, 4, 2],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/com.rawtherapee.RawTherapee"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [9, 5, 10],
+        "href": "https://news.ycombinator.com/"
       }
     ]
   },
@@ -5446,6 +5536,16 @@
       }
     ]
   },
+  "Umami": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Hacker News",
+        "counts": [16, 4, 5],
+        "href": "https://news.ycombinator.com/"
+      }
+    ]
+  },
   "Univer Sheets": {
     "finalCheck": true,
     "sources": [
@@ -5458,6 +5558,16 @@
         "label": "X",
         "counts": [1, 0, 0],
         "href": "https://x.com/"
+      },
+      {
+        "label": "note",
+        "counts": [0, 1, 0],
+        "href": "https://note.com/yue_fuzuki/n/nef1535cceae8?hl=en"
+      },
+      {
+        "label": "DroidKernel",
+        "counts": [0, 1, 0],
+        "href": "https://droidkernel.com/posts/droidkernel-diy-home-drive-sheets-docs-slides/"
       }
     ],
     "bugReports": {
@@ -5984,7 +6094,7 @@
       },
       {
         "label": "G2",
-        "counts": [2, 3, 0],
+        "counts": [2, 2, 0],
         "href": "https://www.g2.com/products/dbdiagram-io/reviews"
       }
     ],

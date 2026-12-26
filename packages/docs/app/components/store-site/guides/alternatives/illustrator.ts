@@ -286,7 +286,6 @@ export const illustratorAlternatives: AlternativesGuide = {
       icon: "vector-editor.svg",
       href: "https://inkscape.org/",
       action: "Visit Inkscape",
-      ungraded: true,
     },
   ],
   compatibility: {

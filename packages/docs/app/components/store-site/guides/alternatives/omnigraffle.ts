@@ -291,14 +291,14 @@ export const omnigraffleAlternatives: AlternativesGuide = {
         {
           app: "Graphviz Online",
           cells: [
-            { status: "unknown", text: "No DOT export found in OmniGraffle" },
+            { status: "missing", text: "Cannot open OmniGraffle files" },
             { status: "partial", text: "Takes DOT text only" },
             "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. OmniGraffle lists partial support for DOT, but the one file we tried without an account didn’t open.",
           ],
         },
       ],
       caption:
-        "OmniGraffle lists support for DOT files, but we couldn’t verify a way to send editable diagrams in the other direction.",
+        "Graphviz Online rejected both OmniGraffle drawings we tried. OmniGraffle lists DOT as an import format only.",
     },
     body: "**Treat a move off OmniGraffle as a redraw, and export a finished PDF or picture for readers** whenever the original still needs to stay editable.",
     evidence: {

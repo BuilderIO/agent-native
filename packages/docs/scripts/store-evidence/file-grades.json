@@ -1,4 +1,15 @@
 {
+  "warp": {
+    "label": "Color themes that kept a change",
+    "total": 20,
+    "passed": {
+      "Ghostty": 20
+    },
+    "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
+    "notes": {
+      "Ghostty": "Ghostty 1.4.0 loaded all 20 themes from its Mac app. We saved a new background color and reloaded the settings. The text color and all 16 terminal colors still matched each theme. We used Ghostty’s show-config command on an M4 Mac running macOS 27.2. We didn’t test importing Warp settings."
+    }
+  },
   "photoshop": {
     "label": "Photoshop templates that kept our edit and looked right",
     "total": 19,
@@ -11,10 +22,37 @@
       "Compositor": "10 of 19 templates looked right in Compositor 1.9.5, opened in Photoshop with our edit in place, and still looked right there. All 10 came back less editable, because their Smart Objects had become ordinary pictures. Based on 19 free Photoshop templates from two design sites. None had a separate text layer, and we didn’t test photo edits or paintings."
     }
   },
+  "figma": {
+    "label": "Designs that looked right in both editors and kept the edit",
+    "total": 21,
+    "totals": {
+      "FigCraft": 18,
+      "OpenPencil": 12
+    },
+    "passed": {
+      "FigCraft": 0,
+      "OpenPencil": 0
+    },
+    "notes": {
+      "FigCraft": "0 of 18 designs passed. We tried 21. For three, the copy looked right in Figma but we couldn’t check the first view in FigCraft.",
+      "OpenPencil": "0 of 12 designs passed. We tried 21. For nine, the copy looked right in Figma but we couldn’t check the first view in OpenPencil."
+    }
+  },
   "after-effects": {
     "label": "Projects that opened correctly",
     "total": 20,
-    "passed": {},
+    "passed": {
+      "HyperFrames": 0
+    },
+    "totals": {
+      "HyperFrames": 1
+    },
+    "instead": {
+      "HyperFrames": "HyperFrames 0.10.42 can’t open After Effects projects (.aep)"
+    },
+    "notes": {
+      "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file."
+    },
     "counts": {
       "EffectCraft": "0 of 20 projects opened correctly. We made the projects ourselves. There’s no grade, because we don’t have 10 by other people that we’re allowed to use."
     }
@@ -23,16 +61,16 @@
     "label": "Published designs that came back complete",
     "total": 20,
     "passed": {
-      "drawDB": 2
-    },
-    "counts": {
-      "ChartDB": "1 of 20 diagrams came back complete. Seven didn’t open, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": 2,
+      "ChartDB": 3
     },
     "totals": {
-      "drawDB": 16
+      "drawDB": 16,
+      "ChartDB": 10
     },
     "notes": {
-      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people."
+      "drawDB": "2 of 16 published designs came back complete after a column rename. In a separate test, 1 of 20 diagrams came back complete. Five didn’t open in the drawDB edition Get installs, two couldn’t be reopened there, and 12 lost a setting for empty text fields. We made the files from our own apps’ database designs. A letter needs files made by other people.",
+      "ChartDB": "3 of 10 published DBML designs opened in ChartDB 1.21.0 on Linux, opening only (December 26, 2026): every table in each file appeared in the diagram. The other seven did not open completely: one file held no tables, one file lost a table (55 of its 56 tables imported), two were refused for an invalid relationship, and three were refused by the DBML validator. We chose the 10 designs from public projects before we tested. This test opens a file; it does not save an edited copy back into dbdiagram.io."
     }
   },
   "audition": {
@@ -103,9 +141,11 @@
     "label": "Projects from other editors",
     "total": 1,
     "passed": {
+      "Kdenlive": 0,
       "Shotcut": 0
     },
     "instead": {
+      "Kdenlive": "No way to open Final Cut Pro projects",
       "Shotcut": "No way to open Final Cut Pro projects"
     }
   },
@@ -185,10 +225,31 @@
     "label": "OmniGraffle files",
     "total": 1,
     "passed": {
-      "Excalidraw": 0
+      "Excalidraw": 0,
+      "Graphviz Online": 0
     },
     "instead": {
-      "Excalidraw": "Can’t open OmniGraffle files"
+      "Excalidraw": "Can’t open OmniGraffle files",
+      "Graphviz Online": "Can’t open OmniGraffle files. Both drawings we tried gave a syntax error because the editor expects DOT text"
+    }
+  },
+  "miro": {
+    "label": "Mermaid flowcharts opened as editable diagrams (opening only)",
+    "total": 10,
+    "passed": {
+      "Excalidraw": 10,
+      "Mermaid Live Editor": 10
+    },
+    "note": "Opening only. 10 of 10 published Mermaid flowchart files (.mmd, the format Miro exports for Mermaid diagrams) opened with their boxes and arrows right. We didn’t export boards from Miro itself, because our test account could only join an existing Miro team, and we didn’t check the return trip."
+  },
+  "lucidchart": {
+    "label": "Lucidchart diagrams opened (opening only)",
+    "total": 10,
+    "passed": {},
+    "counts": {
+      "Excalidraw": "10 of 10 published Mermaid flowchart files (.mmd) opened as editable boxes and arrows in Excalidraw. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade.",
+      "Mermaid Live Editor": "10 of 10 published Mermaid flowchart files (.mmd) opened and rendered in Mermaid Live Editor. Opening only: Lucidchart’s own route to Mermaid text goes through its MCP server, which we didn’t use, so no Lucidchart-made file was tested and there’s no grade.",
+      "drawDB": "5 of 10 published sample-database SQL files (.sql) opened in drawDB, with each file’s matching database type chosen. Opening only: the other five stopped with a syntax error, often on statements beyond CREATE TABLE, and no Lucidchart-made SQL export was tested, so there’s no grade."
     }
   },
   "ableton-live": {
@@ -243,10 +304,19 @@
     }
   },
   "google-sheets": {
-    "label": "Excel files",
+    "label": "Excel files opened (opening only)",
     "total": 1,
+    "openingOnly": true,
     "passed": {
-      "Univer Sheets": 0
+      "Univer Sheets": 0,
+      "GridCraft": 8
+    },
+    "totals": {
+      "GridCraft": 10
+    },
+    "note": "Graded on 10 published Excel workbooks by other people, chosen before the test. Opening only: the app had to open each file with its contents right. We did not test saving a copy back into Google Sheets, because that needs a Google account.",
+    "notes": {
+      "GridCraft": "8 of 10 files, opening only. GridCraft 0.20.0 on Linux, tested through its command-line tool (the same engine and file reader as the web edition Get installs), without signing in anywhere. Each file had to open with its sheet names and cell contents right; 8 did. Personal Scorecard differed in hundreds of cells, and Interactive Dashboard brought 7 formula cells back as #REF!. We compared displayed cell values, allowing for currency, percent, date and accounting formats, and recalculated formulas with the tool’s own check. Formulas that work from today’s date or random numbers were left out, because they change on every open. Looking at the page, charts, pictures and colors was not part of this test, and no copy had to go back into Google Sheets."
     },
     "instead": {
       "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
@@ -293,7 +363,7 @@
       "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. The count covers the return to Word only. A grade also needs a visual check in the editor.",
       "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
       "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
-      "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. We haven’t checked how the originals look in GenOffice itself."
+      "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. In GenOffice itself, 7 of the 12 originals looked the way they do in Word."
     }
   },
   "indesign": {
@@ -309,6 +379,168 @@
     },
     "totals": {
       "DesignCraft": 16
+    }
+  },
+  "solidworks": {
+    "label": "Published SOLIDWORKS parts that opened, opening only",
+    "total": 10,
+    "openingOnly": true,
+    "note": "Graded on 10 published SOLIDWORKS parts from other people (the FreeCAD parts library under CC BY 3.0, and two GitHub projects under the MIT and GPL licences). Opening only: each app had to open the part. We did not save a copy back into SOLIDWORKS. Tested on Linux x86_64.",
+    "passed": {
+      "FreeCAD": 0,
+      "SolidCraft": 0
+    },
+    "instead": {
+      "FreeCAD": "FreeCAD 26.3.0 doesn’t support opening SOLIDWORKS parts (.sldprt): its code registers no handler for them, and it refused all 10 published parts we tried on Linux. An add-on importer needs the paid CAD Exchanger app, which we did not use.",
+      "SolidCraft": "SolidCraft 0.73.0 doesn’t support opening SOLIDWORKS parts: its file guide lists no .sldprt reader, and it refused all 10 published parts we tried on Linux. The free Dutchman workshop plugin, marked Unverified on Dec 24, 2026, partly converted the one part we tried on a Mac earlier."
+    }
+  },
+  "dropbox": {
+    "label": "Plain-folder files that arrived complete, opening only",
+    "total": 10,
+    "note": "Graded on 10 files published by other people (pictures, a CSV and PDFs from open-source projects) in one plain folder, as a person moving from Dropbox would bring. Opening only: reaching a copy back inside Dropbox needs a Dropbox account, so we did not test that leg for any app here.",
+    "passed": {
+      "Syncthing": 10,
+      "Nextcloud": 10
+    },
+    "notes": {
+      "Syncthing": "10 of 10 files, opening only. Syncthing 1.27.2 on Ubuntu 24.04 Linux brought the whole plain folder to a second copy on the same machine (loopback only), byte for byte, including a subfolder with a space in its name.",
+      "Nextcloud": "10 of 10 files, opening only. Nextcloud 31.0.14 on Ubuntu 24.04 Linux (our own scratch server on that machine) took the whole plain folder over WebDAV and handed every file back byte for byte, including a subfolder with a space in its name."
+    },
+    "counts": {
+      "Google Drive": "We didn’t move the 10 test files into Google Drive, because that needs a Google account sign-in and we have no approved test account for it, so there’s no file count or grade for Drive here."
+    }
+  },
+  "sibelius": {
+    "label": "MusicXML scores that opened correctly, opening only",
+    "total": 20,
+    "openingOnly": true,
+    "note": "Graded on 20 MusicXML scores published by other people (OpenScore Lieder on GitHub, CC0; the scores were written in MuseScore and MuseScore Studio 4.7.8 exported them to MusicXML). Opening only: LilyPond had to open each MusicXML file and produce the same score. Sending an edited score back to Sibelius was not tested, because the Sibelius trial did not activate in our setup.",
+    "passed": {
+      "LilyPond and Frescobaldi": 1
+    },
+    "notes": {
+      "LilyPond and Frescobaldi": "1 of 20 files, opening only. LilyPond 2.24.4 on Debian 13 Linux (aarch64) read each MusicXML file with its musicxml2ly converter; Frescobaldi imports MusicXML with the same LilyPond tool. One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page because the converter stopped or wrote LilyPond text it could not read. No audio was used or checked."
+    }
+  },
+  "claude-code": {
+    "label": "Package folders whose package.json kept our edit",
+    "total": 10,
+    "note": "Graded on 10 published npm package folders from npm 11.20.0. In each working copy the app read the name and version, added one trailing blank line to package.json, and reread it. The rest of the project had to stay unchanged.",
+    "passed": {
+      "Codex CLI": 10,
+      "OpenCode": 9
+    },
+    "notes": {
+      "Codex CLI": "10 of 10 files in Codex CLI 0.180.0 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. Every package.json kept exactly the added blank line, and the rest of each project stayed unchanged.",
+      "OpenCode": "9 of 10 files in OpenCode 1.19.6 on Ubuntu 24.04 on Linux, run offline with scripted replies from a local stand-in model. agent-base 7.1.4 was the miss: its package.json has no trailing newline, and the added blank line landed before its last line instead of at the end. The other 9 kept exactly the added blank line, and the rest of each project stayed unchanged."
+    }
+  },
+  "gmail": {
+    "label": "Mail files opened",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Mail": 0
+    },
+    "instead": {
+      "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
+    },
+    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. We opened them on Linux without signing in anywhere. Opening only, because no copy had to go back into Gmail. Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message."
+  },
+  "superhuman": {
+    "label": "Mail files opened",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Mail": 0
+    },
+    "instead": {
+      "Agent-Native Mail": "Agent-Native Mail has no way to open mail files (.eml or .mbox)"
+    },
+    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. We opened them on Linux without signing in anywhere. Opening only, because no copy had to go back into Superhuman. Agent-Native Mail works from a connected Gmail account instead. We checked its settings, menus and file pickers for a way to open a mail file and found none: the pickers take files to attach to a message or add to knowledge, never a mail file to open as a message."
+  },
+  "outlook": {
+    "label": "Mail files opened",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "MailCraft": 10
+    },
+    "note": "Graded on 10 mail files from Thunderbird's own test samples: plain text and HTML messages, some with attachments and embedded pictures. Opening only, because no copy had to go back into Outlook.",
+    "notes": {
+      "MailCraft": "MailCraft 0.17.1 on Linux opened all 10 files with the right subject, sender and body, through the same reader its Import command uses. The same 10 messages in one mbox file opened as 10 messages too. We signed in nowhere and sent nothing; each file was opened in a fresh local test only."
+    }
+  },
+  "google-calendar": {
+    "label": "Calendar files opened",
+    "total": 15,
+    "openingOnly": true,
+    "passed": {
+      "Agent-Native Calendar": 15
+    },
+    "note": "Graded on 15 published calendar files: 5 files holding 17 events from Thunderbird's own test samples, and 10 event files from an open-source calendar library's test samples. Opening only, because no copy had to go back into Google Calendar.",
+    "notes": {
+      "Agent-Native Calendar": "We ran the files through the same calendar reader its Import command uses, on Linux, without signing in. All 15 files opened and every event kept its title and times: 17 of 17 events in the Thunderbird files and the single event in each of the other 10. Nothing was sent or shared."
+    }
+  },
+  "todoist": {
+    "label": "Todoist CSV files opened with their task titles right (opening only)",
+    "total": 10,
+    "passed": {
+      "Vikunja": 10
+    },
+    "counts": {
+      "Super Productivity": "0 of 10 Todoist CSV files opened in Super Productivity 20.4.0 (opening only). We have not graded this. Super Productivity has a Todoist import, but it needs a key to the Todoist account, and we did not try it. Its Import from File takes its own JSON backup: a Todoist CSV was refused with Import failed: Invalid JSON, on Linux on Dec 26 and on Mac 14 on Dec 24."
+    },
+    "note": "Graded on 10 published Todoist CSV templates by other people, opening only: does the app open the file with its task titles right?",
+    "notes": {
+      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test."
+    }
+  },
+  "amplitude": {
+    "label": "Amplitude events brought over",
+    "total": 10,
+    "openingOnly": true,
+    "passed": {
+      "Umami": 0
+    },
+    "counts": {
+      "PostHog": "10 of 10 events we made in Amplitude's Export API format passed through PostHog's own importer parser on Linux, keeping their names, times and properties (page views became $pageview events). We made the events ourselves, so we show only the count, and we did not run a PostHog server to check them stored there. PostHog's cloud import needs a paid plan, and charts and cohorts have to be made again."
+    },
+    "instead": {
+      "Umami": "Umami has no way to import Amplitude events"
+    },
+    "note": "Tested on Linux on December 26, 2026, opening only. We fixed a set of 10 events in Amplitude's Export API format before running anything: page views, sign-ups, purchases and other actions with properties. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away."
+  },
+  "arc": {
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
+  },
+  "google-chrome": {
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
     }
   }
 }

@@ -1,5 +1,5 @@
-import { terminalPerformance } from "../terminal-performance";
 import { clipSlide, ghosttySearchClip } from "../clips";
+import { terminalPerformance } from "../terminal-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.

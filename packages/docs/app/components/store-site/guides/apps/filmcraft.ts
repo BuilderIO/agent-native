@@ -1,5 +1,5 @@
-import type { AppGuide } from "../types";
 import { clipSlide, filmcraftColorClip } from "../clips";
+import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.

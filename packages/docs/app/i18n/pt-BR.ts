@@ -1522,6 +1522,19 @@ const ptBR = {
       "{{count}} relatos em primeira mão. Uma nota precisa de {{reportsNeeded}}.",
     reportsCount: "{{total}} relatos",
     reportsCountOne: "{{total}} relato",
+    twoRecent:
+      "Encontramos dois relatos recentes em primeira mão, insuficientes para dar uma nota.",
+    mobileReports:
+      "Dos {{total}} relatos, {{mobile}} são sobre o aplicativo para iPhone e iPad.",
+    noneFound: "Não encontramos relatos em primeira mão para dar uma nota.",
+    threeRecent:
+      "Encontramos três relatos recentes em primeira mão, insuficientes para dar uma nota.",
+    fiveRecent:
+      "Encontramos cinco relatos recentes em primeira mão, insuficientes para dar uma nota.",
+    graphvizSearch:
+      "Encontramos relatos sobre o Graphviz, mas nenhum relato recente de quem usou este editor na web.",
+    designSearch:
+      "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native.",
     noReports: "Nenhum relato contado nesta amostra.",
     fewReports: "Uma nota precisa de {{reportsNeeded}} relatos.",
   },
@@ -4466,7 +4479,6 @@ const ptBR = {
     levelExtensions: "Extensões",
     levelSettings: "Configurações",
     fileCount: "{{passed}} de {{total}} arquivos",
-    reportCount: "Relatos: {{count}}",
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",

@@ -158,7 +158,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   // The note under the pictures says they come from the Mac app.
   expect(html.split('id="interface"')[0]).not.toContain("<video");
   expect(html).toContain("lake-compositor.webp");
-  expect(html).toContain("photoshop-color-off.webp");
+  // oracle-change: The four-editor guide pairs the lake in Compositor with the Photoshop window.
+  expect(html).toContain("lake-photoshop-window.webp");
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
@@ -409,14 +410,15 @@ it("includes the editable drawing pairs in every translated edition and keeps th
   ).toEqual([]);
 });
 
-it("leads the Figma guide with FigCraft, its mods and everyone’s price", async () => {
+// oracle-change: FigCraft and OpenPencil now have measured Compatibility grades of 0, so Agent-Native Design (no Compatibility grade) leads the Figma guide.
+it("leads the Figma guide with Agent-Native Design, FigCraft’s mods and everyone’s price", async () => {
   const path = "/apps/alternatives/figma/";
   const page = await loader({
     params: { slug: "figma" },
     request: new Request(siteUrl + path),
   });
   if (!("title" in page)) throw new Error("Expected a comparison");
-  expect(page.items[0]?.path).toBe("/apps/store/figcraft/");
+  expect(page.items[0]?.path).toBe("/apps/store/design/");
   expect(
     page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
   ).toEqual(modsForApp("figcraft").map((m) => m.id));
@@ -622,7 +624,10 @@ it("lets readers compare Miro alternatives before offering either app", async ()
     expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
     // oracle-change: The guide cites Miro’s pricing page for plan limits.
     expect(content).toContain("https://miro.com/pricing/");
-    expect(content).not.toContain("https://help.miro.com/");
+    // oracle-change: Only Miro’s help center says it has no offline mode, so the grid cites it.
+    expect(content).toContain(
+      "https://help.miro.com/hc/en-us/articles/360017731553-System-requirements",
+    );
     for (const app of ["excalidraw", "mermaid"]) {
       // oracle-change: The Markdown edition of a guide with its own file links each app's Store page.
       const get =

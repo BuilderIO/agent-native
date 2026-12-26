@@ -1536,6 +1536,20 @@ const deDE = {
       "{{count}} Nutzerberichte aus erster Hand. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     reportsCount: "{{total}} Nutzerberichte",
     reportsCountOne: "{{total}} Nutzerbericht",
+    twoRecent:
+      "Wir haben zwei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
+    mobileReports:
+      "{{mobile}} von {{total}} Berichten beziehen sich auf die App für iPhone und iPad.",
+    noneFound:
+      "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
+    threeRecent:
+      "Wir haben drei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
+    fiveRecent:
+      "Wir haben fünf aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
+    graphvizSearch:
+      "Wir fanden Berichte über Graphviz, aber keine aktuellen Erfahrungsberichte zu diesem Webeditor.",
+    designSearch:
+      "Wir fanden keine aktuellen Erfahrungsberichte von Personen außerhalb des Agent-Native-Teams.",
     noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",
     fewReports:
       "Für eine Bewertung werden {{reportsNeeded}} Nutzerberichte benötigt.",
@@ -4497,7 +4511,6 @@ const deDE = {
     levelExtensions: "Erweiterungen",
     levelSettings: "Einstellungen",
     fileCount: "{{passed}} von {{total}} Dateien",
-    reportCount: "Berichte: {{count}}",
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",
     doesNotApply: "Entfällt",

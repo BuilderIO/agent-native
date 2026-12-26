@@ -1,5 +1,5 @@
-import { illustratorPerformance } from "../illustrator-performance";
 import { clipSlide, vectorcraftLogoClip } from "../clips";
+import { illustratorPerformance } from "../illustrator-performance";
 import type { AppGuide } from "../types";
 import { works } from "../works";
 

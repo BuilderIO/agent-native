@@ -1,4 +1,4 @@
-import { clipSlide, freecadBracket , freecadExploded} from "../clips";
+import { clipSlide, freecadBracket, freecadExploded } from "../clips";
 import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 import { works } from "../works";
@@ -75,8 +75,8 @@ export const freecad: AppGuide = {
         {
           app: "SOLIDWORKS part (.sldprt) in",
           cells: [
-            { status: "missing", text: "Refused twice" },
-            "FreeCAD wouldn’t open our valve. We didn’t try a native SOLIDWORKS assembly.",
+            { status: "missing", text: "Refused all 10 tried, opening only" },
+            "FreeCAD 26.3.0 on Linux refused all 10 published SOLIDWORKS parts we tried, valve included. We didn’t try a native SOLIDWORKS assembly.",
           ],
         },
         {
@@ -233,7 +233,7 @@ export const freecad: AppGuide = {
   ],
   notes: {
     "solidworks-files":
-      "FreeCAD rejected a pneumatic valve saved as SLDPRT. We didn’t try a SOLIDWORKS assembly.",
+      "FreeCAD rejected all 10 published SOLIDWORKS parts we tried. We didn’t try a SOLIDWORKS assembly.",
     "ai-assistant":
       "SOLIDWORKS documents adding holes from a prompt. We couldn’t confirm building a whole part. FreeCAD’s Robust MCP Bridge needs a separate server. We haven’t tried either assistant.",
     machining:

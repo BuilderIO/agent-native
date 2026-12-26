@@ -97,7 +97,7 @@ export const openclaw: AppGuide = {
       "OpenClaw gets half credit for schedules and chat apps because the edition we offer turns both off.",
     ],
     [
-      "We removed the Development grade for Manus because its update list leaves out the years, so we couldn’t tell which releases counted.",
+      "We left Development ungraded for Manus because its update list omits the years and Homebrew’s version history starts in May 2026.",
     ],
     [
       "Claude drafted this review, GPT edited it, and Gemini and Muse helped sort user reports. Their makers, Anthropic, OpenAI, Google and Meta, offer assistants that compete with OpenClaw and Manus.",

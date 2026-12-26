@@ -195,7 +195,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           "**Assemblies, threads and drawings are all included.** It handled exploded pin views, modeled threads and drawing sheets, though our drawing still needed hole callouts and pocket depth.",
         ],
         bad: [
-          "**Our SOLIDWORKS part didn’t open in FreeCAD.** FreeCAD on Linux rejected the SLDPRT file we tried, so ask for a STEP export while you still have SOLIDWORKS.",
+          "**Our SOLIDWORKS parts didn’t open in FreeCAD.** FreeCAD on Linux rejected all 10 published SLDPRT parts we tried, so ask for a STEP export while you still have SOLIDWORKS.",
           "**Edits and add-ons can still break.** On Linux, resizing a motor mount dropped a rounded-edge reference, another file failed during migration, and the free SheetMetal add-on needed manual installation.",
           "**Random crashes and UX friction remain.** One user reports random crashes in version 1.0, and another prefers SOLIDWORKS’s polish and feel.",
         ],
@@ -281,7 +281,10 @@ export const solidworksAlternatives: AlternativesGuide = {
         {
           app: "SolidCraft",
           cells: [
-            { status: "partial", text: "STEP shape only" },
+            {
+              status: "partial",
+              text: "STEP shape only; SLDPRT 0 of 10, opening only",
+            },
             { status: "partial", text: "Own timeline, rigid imports" },
             "Its file guide lists no native SOLIDWORKS reader. Imported assemblies start rigid until you unlock them and add joints.",
           ],
@@ -289,7 +292,10 @@ export const solidworksAlternatives: AlternativesGuide = {
         {
           app: "FreeCAD",
           cells: [
-            { status: "partial", text: "STEP in, our SLDPRT rejected" },
+            {
+              status: "partial",
+              text: "STEP in; SLDPRT 0 of 10, opening only",
+            },
             { status: "partial", text: "17 of 20 files passed" },
             "After a script saved and reopened 20 files in six formats in FreeCAD on Linux, 17 passed the geometry checks. Both IGES files opened as surfaces, so we couldn’t edit them as solid parts.",
           ],

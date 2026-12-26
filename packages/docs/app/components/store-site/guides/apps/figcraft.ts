@@ -3,7 +3,8 @@ import {
   figcraftCards,
   figcraftRadius,
   figcraftResize,
- figcraftPrototype,} from "../clips";
+  figcraftPrototype,
+} from "../clips";
 import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 
@@ -119,7 +120,7 @@ export const figcraft: AppGuide = {
       "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "For the Figma file test, we changed one heading in each design FigCraft could import and sent the copy back. Figma opened every returned copy without repair, with the heading in place. We could judge too few first views in FigCraft to say how often a design looked right both ways.",
+      "For the Figma file test, we changed one heading in each design FigCraft could import and sent the copy back. Figma opened every returned copy without repair, with the heading in place. Of 21 published designs, two crashed on import, 14 looked different back in Figma and two more looked different in FigCraft. We left three out because we couldn’t check how they first looked in FigCraft. We used FigCraft 0.20.0’s web edition on rented Macs.",
     ],
     [
       "We checked the originals and returned copies in Figma in Safari with Figma’s font helper running. We used Safari because we couldn’t complete desktop sign-in in our setup. For two designs, the Mac we used to edit them and the Mac we used to check them had different versions of Avenir and Avenir Next.",

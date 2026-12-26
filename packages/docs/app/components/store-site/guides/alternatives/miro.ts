@@ -18,20 +18,20 @@ export const miroAlternatives: AlternativesGuide = {
         {
           app: "Excalidraw",
           cells: [
-            { status: "unknown", text: "Not tested with Miro files" },
-            "Free Excalidraw keeps one drawing in the browser, so save a file per board. Tools for moving boards over are still on its roadmap.",
+            { status: "verified", text: "Opens Miro .mmd flowcharts" },
+            "Miro exports a Mermaid diagram as a .mmd file. Paste its text into Excalidraw’s Mermaid tool and Insert gives you editable boxes and arrows. All 10 published .mmd flowcharts we tried opened this way.",
           ],
         },
         {
           app: "Mermaid Live Editor",
           cells: [
-            { status: "missing", text: "Takes text, not boards" },
-            "You rebuild the steps as text. A link gives each person a separate copy to change alone.",
+            { status: "verified", text: "Opens .mmd files" },
+            "Open a Miro .mmd export with Open MMD file and the diagram renders for editing as text. All 10 published .mmd flowcharts we tried opened this way. A link still gives each person a separate copy to change alone.",
           ],
         },
       ],
       caption:
-        "This hasn’t been tested with Miro’s own files, because the account we had could only join an existing Miro team.",
+        "Opening only: we tested published .mmd flowcharts, the format Miro exports for Mermaid diagrams, in both apps. We didn’t export boards from Miro itself, because our test account could only join an existing Miro team, and we didn’t check the return trip. General Miro boards still have no moving-over tool.",
     },
     body: "**Save a copy of the finished board for sharing**, then start the live drawing again in the new tool.",
     evidence: {

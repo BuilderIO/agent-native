@@ -82,7 +82,7 @@ it("keeps the listed app on other languages", async () => {
 it("names every app a guide covers, in page order", () => {
   const guide = alternatives.find(({ slug }) => slug === "lightroom");
   assert.isDefined(guide);
-  // oracle-change: The guide now also covers RawTherapee, which has no grade and comes last.
+  // oracle-change: The guide now also covers RawTherapee, which comes last in the default order.
   expect(guideAppNames(guide, "en-US", {})).toBe(
     "darktable, LightCraft, RawTherapee",
   );

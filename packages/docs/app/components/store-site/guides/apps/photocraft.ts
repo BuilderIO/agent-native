@@ -149,9 +149,7 @@ export const photocraft: AppGuide = {
         href: "https://github.com/storytold/photocraft/releases",
       },
     ],
-    [
-      "PhotoCraft’s Compatibility grade covers 19 published templates.",
-    ],
+    ["PhotoCraft’s Compatibility grade covers 19 published templates."],
     [
       "Pictures: A hard brush left corners in the loops we drew quickly; with a soft brush the stroke looked smooth. One click left much of the background around the owl; drawing a box helped, but we still had to clean up the edges. Photoshop kept the loops smooth even when we drew quickly with a small hard brush.",
     ],

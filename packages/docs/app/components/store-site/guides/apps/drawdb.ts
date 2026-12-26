@@ -1,4 +1,4 @@
-import { clipSlide, drawdbEdit, drawdbSchema , drawdbExport} from "../clips";
+import { clipSlide, drawdbEdit, drawdbSchema, drawdbExport } from "../clips";
 import { dbdiagramPerformance } from "../dbdiagram-performance";
 import type { AppGuide } from "../types";
 
@@ -37,7 +37,11 @@ export const drawdb: AppGuide = {
     height: 800,
     alt: "drawDB’s web editor with our own made-up botanic garden database of eleven linked tables: a list of the tables on the left and the diagram on the drawing",
   },
-  slides: [clipSlide(drawdbSchema), clipSlide(drawdbEdit), clipSlide(drawdbExport)],
+  slides: [
+    clipSlide(drawdbSchema),
+    clipSlide(drawdbEdit),
+    clipSlide(drawdbExport),
+  ],
   headline: "How does drawDB feel next to dbdiagram.io?",
   body: "If you already write DBML in dbdiagram.io, you can keep using it in drawDB. **You can work on the same design as text or as a list of tables.**",
   result:
