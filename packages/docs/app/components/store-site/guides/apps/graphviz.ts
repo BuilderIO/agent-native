@@ -22,7 +22,7 @@ export const graphviz: AppGuide = {
     "Type the connections as a list and the layout is drawn for you. Moving a label or routing a line by hand is where the typed list stops helping.",
   verdict: {
     intro:
-      "Type the routes between airports into Graphviz Online and the same list can give you a circle of cities or a network of connecting flights. **You never have to line up the cities.** The tradeoff comes when a line crosses a label and you can’t drag it clear.",
+      "**Choose Graphviz Online when you have a list of connections and want the app to arrange them for you.** If a line crosses a label, you can’t drag it clear.",
     good: [
       "**One list gives you several pictures.** Type in some airline routes, and one menu turns them into a circle of cities, then a loose network. The circle makes each city’s routes easier to follow, and the network pulls neighbors together.",
       "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",
@@ -66,7 +66,7 @@ export const graphviz: AppGuide = {
   tradeoff:
     "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. OmniGraffle’s documentation also shows rulers, layers and several canvases in one file, useful when the exact position of a wall or a door matters.",
   compatibility: {
-    heading: "Can I move a diagram between Graphviz Online and OmniGraffle?",
+    heading: "Can I move a diagram into OmniGraffle?",
     table: {
       rowLabel: "What you bring",
       takeaway:
@@ -117,7 +117,7 @@ export const graphviz: AppGuide = {
       "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try.",
     ],
     [
-      "Pictures: Graphviz Online can draw a flowchart, though the lines take long detours.",
+      "We compared eight layouts using the same 18 locations and 51 routes. Patchwork showed all 18 locations but none of the routes. The other seven showed every route.",
     ],
   ],
   original: "omnigraffle",
@@ -172,11 +172,13 @@ export const graphviz: AppGuide = {
           ],
         },
         {
-          text: ["**Works well:** You never line anything up yourself."],
+          text: [
+            "Try a few layouts before you move on. You can switch between them without editing the list.",
+          ],
         },
         {
           text: [
-            "**Choose another layout if you need to see connections.** Patchwork showed all 18 locations but none of the 51 routes. The other seven layouts showed every route.",
+            "**Avoid Patchwork if you need to see connections.** It showed the cities but left out every route.",
           ],
         },
       ],
