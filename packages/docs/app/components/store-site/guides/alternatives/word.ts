@@ -10,9 +10,9 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wordAlternatives: AlternativesGuide = {
   slug: "word",
-  lead: "Can you leave Microsoft Word and still follow every edit in a contract? We compared **WordCraft**, **LibreOffice Writer**, **ONLYOFFICE** and **GenOffice Docs** on the jobs that get harder as a document grows.",
+  lead: "**For documents you write and keep yourself, a free editor can replace Microsoft Word.** The harder case is a contract or report that goes back and forth with people who still use Word.",
   overview:
-    "**LibreOffice Writer** lets you manage a long report from its sidebar, while **WordCraft** puts familiar tabs and styles within reach. **ONLYOFFICE** lets a team work on one shared copy online. **GenOffice Docs** can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. Check tracked changes, footnotes and page breaks in the editor your readers use.",
+    "**LibreOffice Writer** is the most complete of the four, **WordCraft** feels most like Word, **ONLYOFFICE** is the only one where a team can type in one copy, and **GenOffice Docs** puts an AI assistant inside the page. All four are free on Mac, Windows and Linux.",
   original: {
     intro:
       "Microsoft Word combines page layout, tracked changes and live editing in one document.",
@@ -38,16 +38,16 @@ export const wordAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Word puts styles, page layout and review tools on separate tabs. If you know where to look, you can go from outlining a report to reviewing the final copy in the same window.",
+        "Word’s biggest advantage is that colleagues can review and edit the same file without anyone converting it.",
       good: [
-        "**You can combine separate drafts.** Microsoft’s instructions show how to bring one reviewer’s edits into a new document, then repeat with the next copy.",
-        "**A whole team can mark up one draft.** Microsoft says you can see each other’s edits as you type in a document shared through OneDrive or SharePoint. Turn on Track Changes to see who changed a price.",
-        "**Long reports get a table of contents.** Microsoft lists tools for heading styles, footnotes and a table of contents in Word. Use them to help readers find a chapter.",
+        "**Reviewing with a team is where Word is hardest to replace.** Microsoft says people editing a document shared through OneDrive or SharePoint see each other’s changes as they type, and Track Changes shows who changed a price. Among the free choices here, only ONLYOFFICE comes close, and only once it’s connected to a server.",
+        "**Separate drafts come together cleanly.** Microsoft’s instructions show how to bring one reviewer’s edits into a new document, then repeat with the next copy. That saves retyping when three people each send back their own version.",
+        "**Long reports are well served.** Heading styles, footnotes and a table of contents are all built in, so readers can find a chapter without scrolling.",
       ],
       bad: [
-        "**You may be paying for more than you need.** Microsoft 365 Personal costs $9.99 a month or $99.99 a year in the US. If you only write the occasional letter, try Word for the web first.",
-        "**The browser edition can’t run Word macros.** Microsoft’s comparison says you’ll need desktop Word to run the code in an automated template.",
-        "**Moving pictures is confusing.** One person has used Word nearly all their life and still can’t say what the rules are.",
+        "**You may be paying for more than you need.** Microsoft 365 Personal costs $9.99 a month or $99.99 a year in the US. If you mostly write letters and the odd report, the free editors here or Word for the web may be enough.",
+        "**The free browser edition is a smaller Word.** Microsoft’s comparison says it can’t run macros, so an automated template still needs the desktop app.",
+        "**Placing pictures can still be frustrating.** One person has used Word nearly all their life and still can’t say what the rules are.",
       ],
       quotes: [
         {
@@ -72,7 +72,7 @@ export const wordAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I still open my Word files if I cancel Microsoft 365?",
-          a: "Yes. Word for the web is free with a Microsoft account, and all four free editors here can open Word files. Keep a copy of your documents on your computer before you cancel.",
+          a: "Yes. All four free editors here open Word files, and Word for the web stays free with a Microsoft account. Keep a copy of your documents on your computer before you cancel.",
           sources: [
             [
               "Microsoft’s comparison of desktop Word and Word for the web",
@@ -122,16 +122,16 @@ export const wordAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Get installs the web edition. We opened its edited copies in Word and used the separate command-line tool to make the PDFs.",
+          "WordCraft is the closest of the four to Word’s look, but Get installs its web edition, which doesn’t have the Mac app’s draft comparison.",
         good: [
-          "**The layout often stays close.** In PDFs made from the same documents in all four editors, WordCraft most often kept the words near their original positions. Look at line breaks as well as page numbers.",
-          "**Review marks stay visible.** WordCraft shows each reviewer’s edits in a different color, with comments alongside the text. We also found tracked changes inside the files its command-line tool saved.",
-          "**You can build a bibliography.** WordCraft’s documentation lists citation styles including APA and MLA. It also describes how to use a Zotero library.",
+          "**It keeps a layout closer to Word than the others.** In PDFs its command-line tool made from the same documents, WordCraft most often kept words near their original positions.",
+          "**Reviewing a contract feels like Word.** Each reviewer’s edits get their own color, with comments beside the text, and tracked changes were still in the files its command-line tool saved.",
+          "**Citations are built in.** WordCraft’s documentation lists styles including APA and MLA and describes how to use a Zotero library.",
         ],
         bad: [
-          "**It’s an early release.** WordCraft’s makers call it an alpha. Save a copy before a big edit, especially if you’re working to a deadline.",
-          "**Long tables can add pages.** A 44-page United Nations budget came out at 53 pages in WordCraft’s PDF. Check page breaks before you print a big report.",
-          "**You can’t write in it together.** One person edits at a time, and there’s no version history to go back to. Save dated copies.",
+          "**It’s still an alpha, by its makers’ own label.** That matters more than any missing feature. Save a copy before a big edit, especially on a deadline.",
+          "**Long tables can add pages.** A 44-page United Nations budget came out at 53 pages in WordCraft’s PDF, so a long report needs its page breaks checked before printing.",
+          "**It’s for one writer at a time.** There’s no live editing and no version history, so keep dated copies when others send you changes.",
         ],
         quotes: [
           {
@@ -180,7 +180,7 @@ export const wordAlternatives: AlternativesGuide = {
           },
           {
             q: "How can I share a document when the layout has to be exact?",
-            a: "If page breaks matter, check the final layout in the app your reader will use. To keep the pages fixed, send a PDF. WordCraft’s Mac app exported our short document to PDF. In the web edition, PDF export did nothing for our document, though saving as .docx worked.",
+            a: "Send a PDF. WordCraft’s Mac app exported our short document to PDF, but in the web edition Get installs, PDF export did nothing for it, though saving as .docx worked.",
             sources: [
               [
                 "WordCraft’s documentation",
@@ -218,16 +218,16 @@ export const wordAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "LibreOffice Writer looks like the Word you may remember from years ago. It’s plain, sturdy and free.",
+          "LibreOffice Writer has more of Word’s features than the other three, in a plainer window that looks like the Word of years ago.",
         good: [
-          "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows.",
-          "**Some Word macros can run.** LibreOffice’s help says you may need to edit them first. WordCraft and ONLYOFFICE can’t run Word macros.",
-          "**You can write without signing in.** Open a file on your computer and start editing. You don’t need a cloud account.",
+          "**It handles book-length work well.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. As in Word, changing one heading style updates every chapter.",
+          "**Some Word macros can run.** LibreOffice’s help says you may need to edit them first. WordCraft and ONLYOFFICE can’t run Word macros at all.",
+          "**Nothing ties it to an account.** Open a file on your computer and start writing, with no cloud sign-in.",
         ],
         bad: [
-          "**Word files can shift.** Page breaks moved in some PDFs made with Writer’s command-line tool. Most files edited and saved without opening Writer’s window looked different in Word. In one, the footnotes started at 8 instead of 1. Check page references before printing.",
-          "**The buttons are small and there are many.** If you only know Word’s tabs, expect to hunt at first.",
-          "**You’ll need to check the proofreading settings.** Writer caught spelling errors but missed two grammar mistakes in our documents. Its help explains how to turn on LanguageTool for grammar checks.",
+          "**It’s the weakest of the four at sending files back to Word.** Only 3 of 12 edited documents came back right, and page breaks moved in some of its PDFs. If colleagues use Word, send a PDF or check page references before printing.",
+          "**Expect to hunt for buttons at first.** The toolbar is crowded with small icons, which takes getting used to if you only know Word’s tabs.",
+          "**Grammar checking needs setting up.** Writer caught spelling errors but missed two grammar mistakes in our documents. Its help explains how to turn on LanguageTool for grammar.",
         ],
         quotes: [
           {
@@ -311,16 +311,17 @@ export const wordAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro: "",
+        intro:
+          "ONLYOFFICE comes closest to the way a Word team works, with shared editing online and Word’s own formats at its core.",
         good: [
-          "**A team can write together.** Its maker says that once it’s connected to Dropbox, Nextcloud or your own server, several people can type in one document.",
-          "**Most documents kept their page count.** PDFs exported from ONLYOFFICE matched the page counts of the Word originals for most documents. A separate check of 1,000 files by a competing tool’s maker ranked ONLYOFFICE’s server edition first among these four.",
-          "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
+          "**Several people can type in one document.** Its maker says that works once it’s connected to Dropbox, Nextcloud or your own server. On its own, the desktop app is for one person, like the other three.",
+          "**Page counts usually hold.** PDFs exported from ONLYOFFICE matched the Word originals’ page counts for most documents, and a 1,000-file check by a competing tool’s maker ranked its server edition first among these four.",
+          "**Word users will feel at home.** Home, Insert and Layout sit along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
           "**Check captions and comments.** In some documents saved from ONLYOFFICE, words ran together in picture captions and some hidden comments lost their links to the page.",
-          "**Mail merge needs an online document.** ONLYOFFICE’s help says you can’t merge a list of names into a letter stored on your computer. Macros written for Word also need rewriting.",
-          "**One team lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
+          "**Mail merge needs an online document.** ONLYOFFICE’s help says you can’t merge a list of names into a letter stored on your computer.",
+          "**One team lost days of work.** They left after bugs in how it tracked document versions. Keep a backup before you combine several drafts.",
         ],
         quotes: [
           {
@@ -395,16 +396,16 @@ export const wordAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "GenOffice Docs is a word processor with an assistant sitting beside the page. Its makers say you can ask it to rewrite a section, or close the panel and type as you would in Word.",
+          "The assistant is the reason to choose GenOffice Docs, and it’s the part we haven’t tried, so its strengths below are its makers’ claims.",
         good: [
-          "**You stay in charge of the AI.** Its makers say that with Track Changes on, the AI’s edits arrive as tracked changes, so you accept the good ones and throw out the rest.",
+          "**You stay in charge of the AI.** Its makers say that with Track Changes on, the AI’s edits arrive as tracked changes, so you review them the way you’d review a colleague in Word.",
           "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer.",
-          "**You can work offline.** GenOffice’s makers say you can close the assistant and edit files on your computer without an account. An online assistant needs access to the text it works on.",
+          "**It works offline without an account.** GenOffice’s makers say you can close the assistant and edit files on your computer. An online assistant needs to see the text it works on.",
         ],
         bad: [
-          "**Check the first page.** Several United Nations documents lost their letterhead or special first page in GenOffice’s PDFs.",
-          "**Check new edits before you share.** In a document with tracking on, a new edit was saved as ordinary text in the file we checked. A reviewer could miss it.",
-          "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
+          "**First pages are its weak spot.** Several United Nations documents lost their letterhead or special first page in its PDFs, which matters most for official letters and reports.",
+          "**It can break the review trail.** In a document with tracking on, its command-line tool saved a new edit as ordinary text, so a reviewer could miss it. Test a tracked edit before you trust it with a contract.",
+          "**It’s for one writer at a time.** It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
           {
@@ -417,7 +418,7 @@ export const wordAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I use GenOffice without the AI?",
-            a: "Yes. Close the assistant and it’s an ordinary word processor that works without an account or an internet connection.",
+            a: "Yes. Close the assistant and it’s an ordinary word processor.",
             sources: [
               [
                 "GenOffice’s documentation",
@@ -486,7 +487,7 @@ export const wordAlternatives: AlternativesGuide = {
       caption:
         "For the 12 GOV.UK documents, we used WordCraft’s web edition, LibreOffice Writer without opening its window, ONLYOFFICE’s desktop window and GenOffice’s command-line tool. The separate PDF comparison used Mac command-line tools. GenOffice finished 21 of 22 files.",
     },
-    body: "**Keep a copy of your documents on your computer before you cancel Microsoft 365.** Word for the web is free with an account, and all four editors here can open Word files.",
+    body: "**For files that go back to Word users, LibreOffice Writer is the weakest of the four.** WordCraft, ONLYOFFICE and GenOffice Docs each got most documents back right. GenOffice Docs did best, but it can drop tracking from a new edit, so it isn’t the safe pick for contracts either.",
     evidence: {
       label: "How we checked the Word files and PDFs",
       href: "#scoring",
