@@ -737,11 +737,11 @@ describe("docs agent web generation", () => {
   );
 
   it("prints each template's own phrase once, without a second label", () => {
-    for (const [slug, copy] of Object.entries(enUS.templates)) {
-      const markdown = byPath.get(`/apps/${slug}/`)?.markdown;
-      if (!markdown?.includes("- CLI: ")) continue;
-      expect(markdown).toContain(`\n- ${copy.replaces}\n- CLI: `);
-    }
+    const byPath = new Map(pages.map((page) => [page.path, page]));
+    for (const [slug, copy] of Object.entries(enUS.templates))
+      expect(byPath.get(`/apps/${slug}/`)?.markdown, slug).toContain(
+        `\n- ${copy.replaces}\n- CLI: `,
+      );
     expect(byPath.get("/apps/mail/")?.markdown).toContain(
       "\n- Replaces or augments Superhuman, Gmail\n- CLI: ",
     );
