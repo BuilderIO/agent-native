@@ -28,7 +28,7 @@ export const drawdb: AppGuide = {
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
       "**Check your imports.** Ten of the 16 published DBML designs we tried didn’t open. The tables in our PostgreSQL file came through, but a view was missing. A SQLite user reported the same problem.",
-      "**A large import can briefly freeze drawDB.** In all six tests of the public version of drawDB 1.9.0, the app stopped responding for about 22 seconds after we imported our large diagram, then recovered without crashing. We don’t know why it paused. We didn’t test the modified version that Get installs.",
+      "**A large import can briefly freeze drawDB.** In all six tests of the public version of drawDB 1.9.0, the app stopped responding for about 22 seconds after we imported our large diagram, then recovered without crashing. We don’t know why it paused. We didn’t check for this pause in the modified version that Get installs.",
     ],
   },
   window: {
