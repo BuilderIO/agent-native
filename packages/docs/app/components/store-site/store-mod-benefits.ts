@@ -254,7 +254,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Catch an account balance that doesn’t match its transactions before importing a YNAB budget.",
     points: [
       "The check reads a full plan JSON file up to 50 MB locally. It doesn’t import the plan.",
-      "Differences appear first. A balance of 50.00 against transactions totaling 48.00 gives you a gap of 2.00 to investigate.",
+      "You see accounts with differences first. The totals include opening balances and future transactions and count a split only once.",
     ],
     howTo:
       "Choose Import my budget → nYNAB → Check balances without importing and select the export.",
