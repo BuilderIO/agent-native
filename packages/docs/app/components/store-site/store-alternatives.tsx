@@ -747,7 +747,7 @@ function heroWindows({
   originalName: string;
 }): ComponentProps<typeof EditorWindows> {
   const { decision } = page;
-  const words = pageWords(page, slug);
+  const words = page.locale === "en-US" ? alternativesGuide(slug) : undefined;
   const loop = (app: { id: string }) =>
     words?.apps[app.id]?.keepsWindow ? undefined : appClip(app);
   // An app without a grade leaves the guide's own pictures as they are.
@@ -1070,7 +1070,7 @@ function AppSections({
   const { shown } = gradeCoverage(grades);
   const path = useStorePath();
   const t = useT();
-  const english = isRich(page);
+  const english = page.locale === "en-US";
   const words = pageWords(page, guide.slug);
   const { captures, displayName, highlight, reference, decision } = screens;
   const sections = [

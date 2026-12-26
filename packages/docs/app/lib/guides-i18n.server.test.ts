@@ -98,7 +98,7 @@ describe("guides-i18n.server", () => {
   });
 });
 
-import { loadLocalizedReview } from "../routes/apps.reviews.$slug";
+import { loadLocalizedReview } from "./localized-review.server";
 
 describe("live de-DE and es-ES review bundle integration", () => {
   it("loads localized German and Spanish reviews for brave with translated titles and no em-dashes", async () => {

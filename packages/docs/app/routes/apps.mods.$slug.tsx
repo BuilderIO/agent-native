@@ -9,6 +9,7 @@ import {
 } from "react-router";
 
 import { storeModMeta } from "../components/store-site/store-meta";
+import { modBenefits } from "../components/store-site/store-mod-benefits";
 import { StoreModDetail } from "../components/store-site/store-mod-detail";
 import { ModHost } from "../components/store-site/store-mods";
 import { publicMod, storeModPath } from "../components/store-site/store-pages";
@@ -32,7 +33,7 @@ export function clientLoader({
 }: Pick<LoaderFunctionArgs, "params" | "request">) {
   const mod = publicMod(params.slug);
   if (!mod || !storeRequestEnabled(request)) return data(null, { status: 404 });
-  return { mod };
+  return { mod, benefits: undefined as ReturnType<typeof modBenefits> };
 }
 
 export function loader(args: Pick<LoaderFunctionArgs, "params" | "request">) {
@@ -74,7 +75,7 @@ export default function Detail() {
             <IconArrowLeft size={16} aria-hidden className="rtl:rotate-180" />
             {t("store.seeAllMods")}
           </Link>
-          <StoreModDetail mod={result.mod} />
+          <StoreModDetail mod={result.mod} translated={result.benefits} />
           <ModHost mod={result.mod} />
         </GridInner>
       </PageSection>
