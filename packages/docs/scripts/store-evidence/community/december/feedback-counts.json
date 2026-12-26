@@ -2081,7 +2081,7 @@
     "sources": [
       {
         "label": "Linux app store reviews",
-        "counts": [31, 8, 8],
+        "counts": [31, 10, 6],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.mozilla.firefox"
       }
     ]
@@ -2282,7 +2282,7 @@
     "sources": [
       {
         "label": "Linux app store reviews",
-        "counts": [15, 17, 10],
+        "counts": [13, 16, 13],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.gimp.GIMP"
       }
     ]
@@ -2889,7 +2889,7 @@
     "sources": [
       {
         "label": "Linux app store reviews",
-        "counts": [14, 30, 2],
+        "counts": [14, 28, 4],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.inkscape.Inkscape"
       }
     ]
@@ -4807,12 +4807,12 @@
     "sources": [
       {
         "label": "Linux app store reviews",
-        "counts": [7, 3, 2],
+        "counts": [6, 4, 2],
         "href": "https://odrs.gnome.org/1.0/reviews/api/app/com.rawtherapee.RawTherapee"
       },
       {
         "label": "Hacker News",
-        "counts": [10, 6, 10],
+        "counts": [9, 5, 10],
         "href": "https://news.ycombinator.com/"
       }
     ]

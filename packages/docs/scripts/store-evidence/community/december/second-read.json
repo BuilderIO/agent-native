@@ -1,0 +1,1158 @@
+{
+  "columns": ["app", "source", "id", "first", "second", "counted"],
+  "reports": [
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "679801",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "679974",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "680270",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "680837",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "680838",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "680851",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "681024",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "681145",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Firefox", "Linux app store reviews", "681546", "mixed", "mixed", "mixed"],
+    ["Firefox", "Linux app store reviews", "681797", "mixed", "mixed", "mixed"],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "681892",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "681982",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "682213",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "682503",
+      "negative",
+      "mixed",
+      "mixed"
+    ],
+    ["Firefox", "Linux app store reviews", "682658", "mixed", "mixed", "mixed"],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "683105",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "683112",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "683186",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "683274",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "683463",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "683562",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "683669",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "684427",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "684574",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "684949",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "685157",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "685191",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "685201",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Firefox", "Linux app store reviews", "685500", "mixed", "mixed", "mixed"],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "685582",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "685790",
+      "positive",
+      "mixed",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "685802",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Firefox", "Linux app store reviews", "685914", "mixed", "mixed", "mixed"],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "686050",
+      "positive",
+      "mixed",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "686155",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "686451",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Firefox", "Linux app store reviews", "686729", "mixed", "mixed", "mixed"],
+    ["Firefox", "Linux app store reviews", "686852", "mixed", "mixed", "mixed"],
+    ["Firefox", "Linux app store reviews", "686899", "mixed", "mixed", "mixed"],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "686957",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "687128",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "687353",
+      "negative",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "687360",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "687542",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "687560",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "687587",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Firefox",
+      "Linux app store reviews",
+      "687861",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "645266",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "645563",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["GIMP", "Linux app store reviews", "645630", "mixed", "mixed", "mixed"],
+    ["GIMP", "Linux app store reviews", "646309", "mixed", "mixed", "mixed"],
+    ["GIMP", "Linux app store reviews", "647051", "positive", "mixed", "mixed"],
+    ["GIMP", "Linux app store reviews", "647736", "mixed", "mixed", "mixed"],
+    ["GIMP", "Linux app store reviews", "651222", "mixed", "mixed", "mixed"],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "652622",
+      "mixed",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "653013",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "653145",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "653632",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "655449",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["GIMP", "Linux app store reviews", "656598", "mixed", "mixed", "mixed"],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "658809",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "659656",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["GIMP", "Linux app store reviews", "660356", "mixed", "mixed", "mixed"],
+    ["GIMP", "Linux app store reviews", "662041", "mixed", "mixed", "mixed"],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "663998",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "664407",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "665127",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "665259",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["GIMP", "Linux app store reviews", "665966", "mixed", "mixed", "mixed"],
+    ["GIMP", "Linux app store reviews", "669989", "mixed", "mixed", "mixed"],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "673675",
+      "mixed",
+      "positive",
+      "positive"
+    ],
+    ["GIMP", "Linux app store reviews", "674987", "mixed", "mixed", "mixed"],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "679475",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "679577",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "680781",
+      "mixed",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "680819",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "680967",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["GIMP", "Linux app store reviews", "681688", "positive", "mixed", "mixed"],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "681757",
+      "mixed",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "682451",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["GIMP", "Linux app store reviews", "683393", "mixed", "mixed", "mixed"],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "683789",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["GIMP", "Linux app store reviews", "684879", "positive", "mixed", "mixed"],
+    ["GIMP", "Linux app store reviews", "685043", "mixed", "mixed", "mixed"],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "686052",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "686309",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "686604",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["GIMP", "Linux app store reviews", "686712", "mixed", "mixed", "mixed"],
+    [
+      "GIMP",
+      "Linux app store reviews",
+      "687912",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "567057",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "576951",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "592784",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "595030",
+      "mixed",
+      "negative",
+      "negative"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "598702",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "601628",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "602171",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "607314",
+      "mixed",
+      "negative",
+      "negative"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "607391",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "608051",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "608378",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "610090",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "611721",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "612174",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "612351",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "613110",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "614205",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "615369",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "616150",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "616391",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "618860",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "619445",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "619834",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "625078",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "629486",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "631002",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "631019",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "631285",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "636615",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "639641",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "662192",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "663639",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "666954",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "669657",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "672731",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "673844",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "673849",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "675112",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "675175",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "677669",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "678127",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "680824",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "683414",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "684201",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "684666",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Linux app store reviews",
+      "684938",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "38413005",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "38413861",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "38414571",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "42559517",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["RawTherapee", "Hacker News", "43612289", "positive", "skip", "skip"],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "44507188",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "44507192",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["RawTherapee", "Hacker News", "44508318", "mixed", "negative", "negative"],
+    ["RawTherapee", "Hacker News", "44511100", "mixed", "mixed", "mixed"],
+    ["RawTherapee", "Hacker News", "44514206", "negative", "mixed", "negative"],
+    ["RawTherapee", "Hacker News", "44515526", "mixed", "mixed", "mixed"],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "44523145",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "45040966",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "46741974",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "46805671",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["RawTherapee", "Hacker News", "47465804", "mixed", "mixed", "mixed"],
+    ["RawTherapee", "Hacker News", "47935593", "negative", "skip", "skip"],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "48191425",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "48386226",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["RawTherapee", "Hacker News", "48411337", "mixed", "mixed", "mixed"],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "49098099",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "49098444",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "49099063",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["RawTherapee", "Hacker News", "50050879", "mixed", "mixed", "mixed"],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "50054605",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Hacker News",
+      "50794935",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "611890",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "615419",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "615846",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "620914",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "624416",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "630266",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "650615",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "661386",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "663976",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "676656",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "680408",
+      "positive",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "RawTherapee",
+      "Linux app store reviews",
+      "685105",
+      "positive",
+      "positive",
+      "positive"
+    ]
+  ]
+}
