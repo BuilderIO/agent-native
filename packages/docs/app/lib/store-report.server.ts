@@ -317,7 +317,7 @@ function sharedSpeed(slug: string, name: string) {
   if (slug === "powerpoint" && name === "DeckCraft")
     return {
       source: "pitch",
-      note: "DeckCraft’s web edition got this speed letter in our test with Pitch and Open Slide. PowerPoint wasn’t in that test, and the letter doesn’t cover DeckCraft for Mac.",
+      note: "DeckCraft’s web edition got this speed letter in our test with Open Slide. PowerPoint wasn’t in that test, and the letter doesn’t cover DeckCraft for Mac.",
     };
   if ((slug === "apple-notes" || slug === "onenote") && name === "AFFiNE")
     return {
@@ -327,7 +327,7 @@ function sharedSpeed(slug: string, name: string) {
   if (slug === "powerpoint" && name === "Open Slide")
     return {
       source: "pitch",
-      note: "Open Slide got its speed letter in our test with Pitch and DeckCraft. PowerPoint wasn’t in that test.",
+      note: "Open Slide got its speed letter in our test with DeckCraft. PowerPoint wasn’t in that test.",
     };
   if (slug === "photoshop" && name === "Compositor") {
     const timed = storeFieldwork(

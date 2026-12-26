@@ -1,54 +1,33 @@
-# Pitch, Open Slide and DeckCraft speed test on one Mac
+# Open Slide and DeckCraft speed test on one Mac
 
-December 26, 2026. We timed three jobs in one deck of 93 slides in Pitch (on the web, free plan), Open Slide 2.6.0 (the version installed from a terminal) and DeckCraft 0.20.0 (web edition). All ran in Chrome 159.0.8154.113 on the same Mac mini with M4, 10 cores and 16 GB, running macOS 26.6.2. This test replaces the one of December 24, which had no times for Pitch. No time from that test is used here.
+December 24, 2026. We timed three jobs in one deck of 93 slides in Open Slide 2.6.0 (the version installed from a terminal) and DeckCraft 0.20.0 (web edition), both from a small server on the same Mac mini with M4, 10 cores and 16 GB, running macOS 26.6.2 and Chrome 159. The apps took turns on the same Mac.
 
-Counted rounds: 5 for every job in every app. [All times in milliseconds](runs.csv)
+Pitch was timed in the same session, but its picture job could not be timed reliably, so Pitch has no speed grade and none of its times are in this record. The two apps below were compared with each other, not with Pitch.
 
-Median times and grades:
+Counted rounds: 3 for opening and replacing pictures, and 5 for the PDF export. [All counted times in milliseconds](runs.csv)
 
-| Job                                     | Pitch        | Open Slide   | DeckCraft    |
-| --------------------------------------- | ------------ | ------------ | ------------ |
-| Open a 93-slide deck to the first slide | 1.29 seconds | 0.91 seconds | 1.12 seconds |
-| Replace 8 pictures in a 93-slide deck   | 28.2 seconds | 1.11 seconds | 3.19 seconds |
-| Export 93 pages as a PDF                | 56.7 seconds | 7.8 seconds  | 41.7 seconds |
-| Score                                   | 19.5 (D)     | 100 (A)      | 46.7 (D)     |
+Median times:
 
-## Rounds
+| Job                                     | Open Slide   | DeckCraft    |
+| --------------------------------------- | ------------ | ------------ |
+| Open a 93-slide deck to the first slide | 0.91 seconds | 1.13 seconds |
+| Replace 8 pictures in a 93-slide deck   | 1.10 seconds | 3.48 seconds |
+| Export 93 pages as a PDF                | 7.8 seconds  | 42.0 seconds |
 
-The apps took turns: Pitch, Open Slide, DeckCraft in round 1, then Open Slide, DeckCraft, Pitch, then DeckCraft, Pitch, Open Slide. Our rule asks for two more rounds if an app's slowest time in a job is more than 15% and more than 250 ms above its fastest. In rounds 1 to 3, that happened only when Pitch opened the deck, so Pitch got rounds 4 and 5. Open Slide and DeckCraft ran theirs afterwards, when we already knew the earlier times, and not in turn with Pitch.
+The deck is NASA's public 31-slide presentation about the Roman Space Telescope, plus two more sets of those slides with mirrored or cropped pictures. We tripled NASA's 31-slide deck to make a heavier test than a short everyday presentation. The PowerPoint file, roman-093.pptx, is 50,734,892 bytes.
 
-Before the first round, we had planned to count rounds 4 and 5 only for the job that needed them. We then decided to count all five rounds for every job. That decision came after we knew the times of rounds 1 to 3 and all of Pitch's. It changes no grade. Rounds 1 to 3 alone give Pitch 19.8, Open Slide 100 and DeckCraft 46.9. One PDF export in Pitch took 72 seconds, in round 4. No round was dropped or repeated.
+Opening ends with the last visible change on slide 1 or in the previews you can see beside it. We did not wait for all 93 previews. In Open Slide, it starts with the click on the deck. In DeckCraft, it starts when the file is chosen with File > Open > Browse. DeckCraft opened the deck from an editor that was already running, which may help it. Open Slide started from its deck list, freshly loaded.
 
-## Deck
+Open Slide cannot open PowerPoint files, so it got the same slides, pictures and text rebuilt in its own format. DeckCraft opened the PowerPoint file.
 
-The deck is NASA's public 31-slide presentation about the Roman Space Telescope, plus two more sets of those slides with mirrored or cropped pictures. The PowerPoint file, roman-093.pptx, is 50,734,892 bytes. DeckCraft opened that file. For Pitch, we imported it before the test. Open Slide cannot open PowerPoint files, so it got the same slides, pictures and text rebuilt in its own format. Every round used a copy nobody had touched.
+For the pictures, we replaced one on each of slides 1, 3, 10, 11, 15, 19, 23 and 27. The new ones were enlarged NASA pictures with grain added, up to 4.6 MB each. We add up eight waits, each from choosing the file until the slide stops changing. Open Slide also has a Save button, so its saving time is included, until it says "Saved". DeckCraft exports the edited deck without a save. Moving between slides, opening menus and the 3 seconds we wait to be sure a slide has stopped changing are not in the times.
 
-## What we timed
+For the PDF, we used the edited deck and timed from the last export click until the finished 93-page file was in the Downloads folder. The second we take to check that the file has stopped growing is not in the time.
 
-Opening ends with the last visible change on slide 1 or in the previews you can see beside it. We did not wait for all 93 previews. In Pitch and Open Slide, it starts with the click on the deck in the freshly loaded deck list. In DeckCraft, it starts when the file is chosen with File > Open > Browse, in an editor that was already running, which may help it.
+The two PDFs differ a lot in size, about 73 MB from Open Slide and 414 MB from DeckCraft. Open Slide uses Chrome's own printing. Our test browser saved the file without showing the print window, where you would also click Save.
 
-For the pictures, we replaced one on each of slides 1, 3, 10, 11, 15, 19, 23 and 27. The new ones were enlarged NASA pictures with grain added, up to 4.6 MB each, and different files in every round. We add up eight waits, each from choosing the file until the slide stops changing. Open Slide also has a Save button, so its saving time is included, until it says "Saved". Pitch saves by itself and does not show when, and DeckCraft exports the edited deck without a save, so no saving time is added for them. Moving between slides, opening menus and the 3 seconds we wait to be sure a slide has stopped changing are not in the times.
+During the test, macOS looked for updates for up to two minutes while Pitch had its turn. It did not download or install anything.
 
-For the PDF, we used the edited deck and timed from the last export click until the finished file was in the Downloads folder. The second we take to check that the file has stopped growing is not in the time.
+A separate reader checked the recorded pictures without seeing any times. In two of nine sequences, both from Pitch, the slide looked finished more than 50 ms before our timer stopped. That is a fault in our measuring, not in Pitch. We first planned to give no grade at all if one of the three apps failed a check. Our timer got two of Pitch's steps wrong, so Pitch has no grade. We then decided to compare the other two, before we looked at any times.
 
-## Pitch
-
-Pitch works over the internet, so its times depend on the connection. We did not record how fast the connection was. The other two apps ran from a small server on the same Mac.
-
-Pitch showed each new picture sharp, then softer, then sharp again. The time ends with the last of these changes, as in every app. Stopped at the first full picture instead, its eight waits would add up to about 1.4 seconds (median of the five rounds). Pitch would then score 47.7, still a D, and the other two grades would not change.
-
-The PDF comes from Pitch's servers: the file names Chromium 153 as the program that made it, and the test browser was Chrome 159. We chose the high-quality PDF. On the free plan, it has a page of Pitch's own after the 93 slides.
-
-## PDF sizes
-
-About 73 MB from Open Slide, 307 MB from Pitch and 414 MB from DeckCraft. Open Slide uses Chrome's own printing. Our test browser saved the file without showing the print window, where you would also click Save.
-
-## Checks
-
-Before we looked at a round's times, a script compared the last picture of every opened deck and every replaced picture, 135 in all, and all 15 PDFs with our own drawings of the slides. All were right.
-
-We worked out the grades again without each app's rounds one at a time, without the opening job, and with 17 ms and 57 ms added for every fade our timer could have ended early. No grade changed.
-
-Our own checks ran on the same Mac. They used 9% to 12% of one of its ten processor cores while decks opened, 5% to 11% during the pictures and up to 5% during the export, most of it with Pitch. Taking that share off each time changes no grade. A harsher version of this check takes off all the processor time our checks used, including the seconds before and after each wait. For some jobs that is more than the whole wait, so we did not use its result, which would lower Open Slide's grade.
-
-A log kept about four times a second showed no other program in front of the browser during the rounds. It could miss something shorter.
+We checked that the app was in front before our actions, but didn’t record the screen throughout, so a brief interruption could have gone unnoticed.
