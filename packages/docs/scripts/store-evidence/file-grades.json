@@ -517,5 +517,35 @@
       "Umami": "Umami has no way to import Amplitude events"
     },
     "note": "Tested on Linux on December 26, 2026, opening only. We fixed a set of 10 events in Amplitude's Export API format before running anything: page views, sign-ups, purchases and other actions with properties. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away."
+  },
+  "arc": {
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
+  },
+  "google-chrome": {
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
   }
 }
