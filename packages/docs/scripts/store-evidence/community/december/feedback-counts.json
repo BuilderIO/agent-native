@@ -409,6 +409,10 @@
       "GitHub": 1
     }
   },
+  "Agent-Native Design": {
+    "finalCheck": true,
+    "sources": []
+  },
   "Agent-Native Mail": {
     "finalCheck": true,
     "sources": []
@@ -4438,6 +4442,12 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "Capterra",
+        "counts": [4, 14, 0],
+        "href": "https://www.capterra.com/p/186431/Pitch/reviews/",
+        "reviewYears": "2020 to 2023"
       }
     ],
     "bugReports": {
@@ -4725,10 +4735,32 @@
   },
   "SVG-Edit": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Hatena Blog",
+        "counts": [1, 0, 0],
+        "href": "https://7shi.hateblo.jp/entry/2023/09/02/162754"
+      },
+      {
+        "label": "Tencent Cloud Developer Community",
+        "counts": [0, 1, 0],
+        "href": "https://developer.cloud.tencent.com/article/2349473?from=15425&frompage=seopage"
+      }
+    ],
     "bugReports": {
       "GitHub": 57
     }
+  },
+  "Scribus": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Capterra",
+        "counts": [3, 13, 0],
+        "href": "https://www.capterra.com/p/230120/Scribus/reviews/",
+        "reviewYears": "2021 to 2024"
+      }
+    ]
   },
   "Shotcut": {
     "finalCheck": true,
