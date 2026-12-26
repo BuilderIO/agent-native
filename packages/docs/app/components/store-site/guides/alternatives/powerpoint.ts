@@ -303,7 +303,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "12 of 19 passed" },
             { status: "partial", text: "Opens, with losses" },
-            "The count is from the web edition (version 0.20.0): 12 of 19 files came through right, all 19 opened in PowerPoint with our edit, and 18 of the 19 copies looked right there. Old .ppt files lose animations, sound and video in DeckCraft.",
+            "In DeckCraft’s web edition 0.20.0, 12 of 19 decks looked right. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files lose animations, sound and video in DeckCraft.",
           ],
         },
         {
@@ -316,7 +316,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check with its command-line tool, words matched in 25 of 26 decks and notes in all 26. All 1,108 animations were still there, though some had changed inside in five decks.",
+        "DeckCraft’s web edition cannot use your computer’s fonts. In a separate comparison with its command-line tool, the words matched in 25 of 26 decks and speaker notes matched in all 26. All 1,108 animations remained, but the files stored some of them differently in five decks.",
     },
     body: "**DeckCraft is the only way here to keep working on the decks you have, though 7 of 19 published decks had layout or symbol faults in the web edition.** Open Slide can’t take them at all, so a library of old talks settles the choice.",
     evidence: {
