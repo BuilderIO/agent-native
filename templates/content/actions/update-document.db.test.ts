@@ -5033,36 +5033,33 @@ describe("saves authored in a collaborative editor", () => {
           );
         },
       );
-
-      // Without any proof both the deployed page and this one can repeat a word
-      // here, since the server can't tell what the editor had.
-      it.skipIf(proven === "without")(
-        "saves a word once when the words beside it moved on",
-        async () => {
-          const page = await openPage("Alpha one\nBravo two\nCharlie three");
-          const first = "Alpha one\nBravo two w1\nCharlie three";
-          const second = "Alpha one w4\nBravo two w1\nCharlie three";
-          const running = await page.capture(first, "tab", 1);
-          await page.type(first);
-          const early = proven === "with" ? await page.proof() : undefined;
-          const closing = await page.capture(second, "tab", 2);
-          await page.type(second);
-          const late = proven === "with" ? await page.proof() : undefined;
-          await page.changeBudget("Charlie three", "Charlie three g2");
-          await page.changeBudget("Bravo two", "Bravo");
-          await page.changeBudget("Bravo", "g7 Bravo");
-          await page.type("Alpha one w5 w4\nBravo two w1\nCharlie three");
-          await running(early);
-          const { content } = await closing(late);
-          expect(
-            ["w1", "w4", "g2", "g7"].filter(
-              (word) => content.split(word).length !== 2,
-            ),
-          ).toEqual([]);
-        },
-      );
     },
   );
+
+  // Without any proof both the deployed page and this one can repeat a word
+  // here, since the server can't tell what the editor had, so this one has proof.
+  it("saves a word once when the words beside it moved on", async () => {
+    const page = await openPage("Alpha one\nBravo two\nCharlie three");
+    const first = "Alpha one\nBravo two w1\nCharlie three";
+    const second = "Alpha one w4\nBravo two w1\nCharlie three";
+    const running = await page.capture(first, "tab", 1);
+    await page.type(first);
+    const early = await page.proof();
+    const closing = await page.capture(second, "tab", 2);
+    await page.type(second);
+    const late = await page.proof();
+    await page.changeBudget("Charlie three", "Charlie three g2");
+    await page.changeBudget("Bravo two", "Bravo");
+    await page.changeBudget("Bravo", "g7 Bravo");
+    await page.type("Alpha one w5 w4\nBravo two w1\nCharlie three");
+    await running(early);
+    const { content } = await closing(late);
+    expect(
+      ["w1", "w4", "g2", "g7"].filter(
+        (word) => content.split(word).length !== 2,
+      ),
+    ).toEqual([]);
+  });
 
   it.each(["with", "without"])(
     "saves each word once when other saves arrive late and in another order, %s the editor's snapshot",
