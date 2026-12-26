@@ -57,7 +57,6 @@ it.each(reviews)(
   },
 );
 
-/** Paragraph breaks inside a story text block render as separate paragraphs. */
 it("shows Brave story breaks as separate paragraphs", () => {
   const brave = reviewFor("brave");
   assert(brave);
@@ -69,7 +68,7 @@ it("shows Brave story breaks as separate paragraphs", () => {
     </AgentNativeI18nProvider>,
   );
   const paragraphs = [...container.querySelectorAll("p")].map(
-    (node) => node.textContent ?? "",
+    (node) => node.textContent,
   );
   const separate = (first: string, second: string) =>
     paragraphs.some((text) => text.includes(first)) &&

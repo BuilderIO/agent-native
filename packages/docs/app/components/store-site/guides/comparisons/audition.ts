@@ -1,5 +1,5 @@
-import { auditionQuote } from "../review-quotes";
 import { auditionTrial } from "../audition-performance";
+import { auditionQuote } from "../review-quotes";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.

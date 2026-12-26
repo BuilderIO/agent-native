@@ -367,7 +367,6 @@ const sourceRows: Record<string, string> = {
 };
 export const countsTowardFeatures = ({ id = "" }: { id?: string }) =>
   !(id in sourceRows);
-// Only the page has rows to expand; Markdown labels each tested result inline.
 const evidenceNotes = {
   page: "A check marked “Hands-on” is one we tested ourselves. The other checks come from documentation or source code. Expand a row for evidence and limitations.",
   markdown:
