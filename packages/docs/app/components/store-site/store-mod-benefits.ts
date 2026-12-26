@@ -516,6 +516,25 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Select the columns and choose Data → Unpivot Columns. Check which columns to keep as identifiers before you continue.",
   },
+  "jspaint-mirror-brush": {
+    intro: "Draw both wings of a butterfly with one brush stroke.",
+    points: [
+      "You can mirror left to right, top to bottom or both at once for a four-way pattern.",
+      "A dashed guide shows where the strokes will meet. One undo removes all the copies of a stroke.",
+    ],
+    howTo:
+      "Select Brush and turn on Mirror Horizontal, Mirror Vertical or both in the brush options.",
+  },
+  "jspaint-tile-preview": {
+    intro:
+      "See where the edges of a repeating pattern fail to line up while you paint.",
+    points: [
+      "Paint on the center tile and watch all eight neighbors update.",
+      "The preview leaves the canvas size alone, so saving gives you the original tile with your edits.",
+    ],
+    howTo:
+      "Choose View → Tile Preview. Press Escape to return to the usual canvas.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
