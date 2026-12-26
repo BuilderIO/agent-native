@@ -91,14 +91,14 @@ export const shotcut: AppGuide = {
           app: "Final Cut Pro 7 XML, FCPXML, OpenTimelineIO or EDL",
           cells: [
             { status: "missing", text: "None opened as an edit" },
-            "Shotcut didn’t open any of them as an edit when we tried one of each. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, plan on bringing only your footage and finished videos.",
+            "Shotcut didn’t open any of them as an edit when we tried one of each. Shotcut’s maker lists EDL and OpenTimelineIO import as future work. For now, **plan on bringing only your footage and finished videos**.",
           ],
         },
         {
           app: "Shotcut EDL into Premiere",
           cells: [
             { status: "unknown", text: "Limits reported by its makers" },
-            "Shotcut’s makers say Premiere can read it, with limits. It covers one video track and usually leaves out titles, effects, color and speed changes. We haven’t tried one in Premiere, so check it against a reference movie.",
+            "Shotcut’s makers say Premiere can read it, with limits. It covers one video track and **usually leaves out titles, effects, color and speed changes**. We haven’t tried one in Premiere, so check it against a reference movie.",
           ],
         },
       ],

@@ -82,14 +82,14 @@ export const texturecraft: AppGuide = {
           app: "Painter project (.spp)",
           cells: [
             { status: "missing", text: "No SPP reader" },
-            "TextureCraft’s command-line tool rejected all 12 Painter projects. Its roadmap says there’s no SPP reader.",
+            "TextureCraft’s command-line tool **rejected all 12 Painter projects**. Its roadmap says there’s no SPP reader.",
           ],
         },
         {
           app: "Exported texture maps + model with original UVs",
           cells: [
             { status: "partial", text: "One fill layer, per its makers" },
-            "TextureCraft says a folder of maps becomes one fill layer without the individual masks or layers. We haven’t tried this with a Painter export.",
+            "TextureCraft says a folder of maps becomes one fill layer **without the individual masks or layers**. We haven’t tried this with a Painter export.",
           ],
         },
         {
@@ -309,11 +309,13 @@ export const texturecraft: AppGuide = {
       miss: "**Startup problems and brush control.** One Windows user couldn’t launch three older versions. Another says it’s hard to change brush size with a pen without also changing hardness.",
       quotes: [
         {
+          emphasis: "close at startup",
           text: "TextureCraft 0.7.0, 0.7.1 and 0.7.2 close at startup on my Windows 11 PC",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/texturecraft/issues/1048",
         },
         {
+          emphasis: "difficult to perform a perfectly horizontal drag",
           text: "For pen users it is difficult to perform a perfectly horizontal drag.",
           source: "GitHub, 2026, on changing the brush size",
           href: "https://github.com/storytold/texturecraft/issues/545",
@@ -324,6 +326,7 @@ export const texturecraft: AppGuide = {
       name: "Substance 3D Painter",
       quotes: [
         {
+          emphasis: "easily run out of VRAM",
           text: "With 16GB I can easily run out of VRAM and encounter serious slow downs when working with multiple 4K texture sets in Substance Painter.",
           source: "Hacker News, September 21, 2022",
           href: "https://news.ycombinator.com/item?id=32924959",

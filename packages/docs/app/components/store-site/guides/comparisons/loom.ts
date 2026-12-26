@@ -190,11 +190,13 @@ export const loom: GuideData = {
       quotes: [
         {
           text: "I cannot count the number of meetings I’ve been able to skip because I could just send a video out for comments.",
+          emphasis: "meetings I’ve been able to skip",
           source: "Hacker News, October 2023",
           href: "https://news.ycombinator.com/item?id=37858318",
         },
         {
           text: "The beauty of Loom is that once you have it installed, either Desktop or Chrome, its one button - record a video, auto-generates the link, and you can immediately send off.",
+          emphasis: "you can immediately send off",
           source: "Hacker News, December 2025",
           href: "https://news.ycombinator.com/item?id=46332712",
         },

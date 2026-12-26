@@ -94,14 +94,14 @@ export const pdfcraft: AppGuide = {
           app: "Signed or certified PDFs",
           cells: [
             { status: "missing", text: "Certification broken" },
-            "Make page changes before anyone signs. When we changed pages in one certified PDF with the command-line tool, Acrobat marked the certification invalid.",
+            "Make page changes before anyone signs. When we changed pages in one certified PDF with the command-line tool, **Acrobat marked the certification invalid**.",
           ],
         },
         {
           app: "Exporting PDF to Word",
           cells: [
             { status: "partial", text: "Loses layout" },
-            "PdfCraft’s makers warn that Word export loses the layout, so expect to tidy the result.",
+            "PdfCraft’s makers warn that **Word export loses the layout**, so expect to tidy the result.",
           ],
         },
       ],
@@ -303,11 +303,13 @@ export const pdfcraft: AppGuide = {
           text: "PdfCraft works well enough for me that I cancelled my subscription",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50065902",
+          emphasis: "works well enough for me",
         },
         {
-          text: "And the pdfCraft is so much better than every pdf site on the internet.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50052553",
+          text: "it's like adobe acrobat but it's free and open source and works on linux",
+          source: "Linux app store reviews, 2026",
+          href: "https://odrs.gnome.org/1.0/reviews/api/app/ai.storyteller.pdfcraft#685795",
+          emphasis: "free and open source and works on linux",
         },
         {
           text: "it prints in color",
@@ -318,11 +320,13 @@ export const pdfcraft: AppGuide = {
           text: "Since 0.23.0 page content renders soft.",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/pdfcraft/issues/8820",
+          emphasis: "page content renders soft",
         },
         {
           text: "recognising a scanned German page turns every accented letter into „?“",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/pdfcraft/issues/524",
+          emphasis: "turns every accented letter into „?“",
         },
       ],
     },

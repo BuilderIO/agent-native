@@ -80,14 +80,14 @@ export const mermaid: AppGuide = {
           app: "Lucidchart diagrams back to Mermaid",
           cells: [
             { status: "partial", text: "Via Lucid MCP, not tested" },
-            "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export an existing diagram as Mermaid code to save as .mmd, but we didn’t use that route, so we haven’t verified what survives. The opening step itself works: all 10 published .mmd flowcharts we opened with Open MMD file rendered in this editor.",
+            "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export an existing diagram as Mermaid code to save as .mmd, but we didn’t use that route, so **we haven’t verified what survives**. The opening step itself works: all 10 published .mmd flowcharts we opened with Open MMD file rendered in this editor.",
           ],
         },
         {
           app: "Shared Mermaid link",
           cells: [
             { status: "partial", text: "Snapshot at share time" },
-            "The editor’s sharing notes say a link holds the diagram as it was when you shared it.",
+            "The editor’s sharing notes say **a link holds the diagram as it was when you shared it**.",
           ],
         },
       ],
@@ -356,11 +356,13 @@ export const mermaid: AppGuide = {
       miss: "**The same thing for less.** One user says a free app covers the same work.",
       quotes: [
         {
+          emphasis: "worked well for me",
           text: "Lucidchart has worked well for me in the past, with built in AWS icon packs.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43343568",
         },
         {
+          emphasis: "draw provides the same functionality for free",
           text: "I love lucidchart but draw provides the same functionality for free",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40258829",
@@ -376,6 +378,7 @@ export const mermaid: AppGuide = {
       name: "Mermaid Live Editor",
       quotes: [
         {
+          emphasis: "great for embedding diagrams in GitHub PRs",
           text: "I also find mermaid.live to be great for embedding diagrams in GitHub PRs.",
           source: "Bluesky, March 21, 2025",
           href: "https://bsky.app/profile/catharz.bsky.social/post/3lku7da4iwk2x",

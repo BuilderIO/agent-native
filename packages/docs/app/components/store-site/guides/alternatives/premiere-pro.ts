@@ -59,24 +59,28 @@ export const premiereProAlternatives: AlternativesGuide = {
       quotes: [
         {
           text: "no competition if you need compatible project between different programs",
+          emphasis: "no competition if you need compatible project",
           source: "Hacker News, 2023",
           kind: "good",
           url: "https://news.ycombinator.com/item?id=34721721",
         },
         {
-          text: "I've had significantly fewer lost-work incidents with kdenlive than I did with Premiere Pro",
-          source: "Hacker News, 2026",
+          text: "Only reason to use Premiere is if you collaborate with others who use it.",
+          emphasis: "Only reason to use Premiere",
+          source: "DVXuser, 2025",
           kind: "bad",
-          url: "https://news.ycombinator.com/item?id=47816252",
+          url: "https://www.dvxuser.com/threads/has-anyone-removed-adobe-cc-completely-from-their-pc.5712576/post-5719019",
         },
         {
           text: "I could not work without the proxy feature of Premiere.",
+          emphasis: "could not work without the proxy feature",
           source: "Hacker News, 2019",
           kind: "good",
           url: "https://news.ycombinator.com/item?id=18841376",
         },
         {
           text: "Premiere Pro kept crashing frequently and was a bit tedious to use for simple tasks.",
+          emphasis: "kept crashing frequently",
           source: "Hacker News, 2026",
           kind: "bad",
           url: "https://news.ycombinator.com/item?id=49508384",
@@ -369,7 +373,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported on Mac" },
             { status: "missing", text: "0 of 12 intact" },
-            "Nine sequences opened with a missing title, a missing fade or a picture at the wrong size or place. The other three came back to Premiere with smaller pictures.",
+            "Nine sequences opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller pictures.",
           ],
         },
         {
@@ -377,7 +381,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported" },
             { status: "missing", text: "0 of 12 intact" },
-            "FilmCraft opened the exported timelines but couldn’t link the footage.",
+            "FilmCraft opened the exported timelines but **couldn’t link the footage**.",
           ],
         },
         {

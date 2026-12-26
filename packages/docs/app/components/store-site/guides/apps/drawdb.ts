@@ -59,7 +59,7 @@ export const drawdb: AppGuide = {
           app: "Published DBML design, round trip",
           cells: [
             { status: "partial", text: "2 of 16 complete" },
-            "Only two exports were complete. The problems below can overlap. 10 of the 16 didn’t open in drawDB. We renamed a column in the other 6. Three of those exports wouldn’t reopen in drawDB or dbdiagram.io, and one lost its named composite key definitions. In two exports, an index still used the old column name.",
+            "Only two exports were complete. The problems below can overlap. 10 of the 16 didn’t open in drawDB. We renamed a column in the other 6. **Three of those exports wouldn’t reopen** in drawDB or dbdiagram.io, and one lost its named composite key definitions. In two exports, an index still used the old column name.",
           ],
         },
         {
@@ -83,7 +83,7 @@ export const drawdb: AppGuide = {
               status: "partial",
               text: "Export code keeps table and column notes",
             },
-            "drawDB’s DBML export code includes notes attached to tables and columns, while leaving out areas and sticky notes. Save a drawDB project file to keep those too.",
+            "drawDB’s DBML export code includes notes attached to tables and columns, while leaving out areas and sticky notes. **Save a drawDB project file** to keep those too.",
           ],
         },
       ],
@@ -302,16 +302,19 @@ export const drawdb: AppGuide = {
       miss: "**Export without signing in.** One user points out that dbdiagram.io requires a login to export.",
       quotes: [
         {
+          emphasis: "super simple to change things",
           text: "Like when you have a small group of folks that need to iterate on a DB design, it's super simple to change things.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43812690",
         },
         {
+          emphasis: "a fantastic tool",
           text: "It's a fantastic tool that I use for documenting all my schemas.",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=41375530",
         },
         {
+          emphasis: "requires login to export",
           text: "dbdiagram.io requires login to export.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43810270",
@@ -324,6 +327,7 @@ export const drawdb: AppGuide = {
       miss: "**Smoother imports.** The same import left out the views.",
       quotes: [
         {
+          emphasis: "the views were ignored",
           text: "when I uploaded the schema for one of our SQLite databases, the tables came out perfectly, but the views were ignored.",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43628402",

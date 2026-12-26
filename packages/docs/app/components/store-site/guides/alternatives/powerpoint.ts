@@ -63,18 +63,21 @@ export const powerpointAlternatives: AlternativesGuide = {
           text: "MS PowerPoint is the best for making slides for talks/classes. Used Keynote and Impress seriously, too.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=36966870",
+          emphasis: "the best for making slides for talks/classes",
         },
         {
           kind: "bad",
           text: "Sometimes I find myself hunting through 3 or 4 of these places for some obscure (e.g. table padding) option.",
           source: "Hacker News, 2020",
           url: "https://news.ycombinator.com/item?id=22356026",
+          emphasis: "hunting through 3 or 4 of these places",
         },
         {
           kind: "bad",
           text: "Bullet points were out of alignment, and several things just went off-screen.",
           source: "Hacker News, 2025, on slides made by Copilot",
           url: "https://news.ycombinator.com/item?id=46220400",
+          emphasis: "Bullet points were out of alignment",
         },
       ],
       link: [
@@ -142,18 +145,21 @@ export const powerpointAlternatives: AlternativesGuide = {
             source:
               "Hacker News, 2026, comparing DeckCraft with LibreOffice and OnlyOffice",
             url: "https://news.ycombinator.com/item?id=50820435",
+            emphasis: "much better at opening pptx files",
           },
           {
             kind: "bad",
             text: "Transitions appear stuttery, laggy, and less fluid than expected.",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/deckcraft/issues/1624",
+            emphasis: "Transitions appear stuttery, laggy",
           },
           {
             kind: "bad",
             text: "I wanted to display a presentation from my university lecturer but it does not display correctly in DeckCraft, whereas in MS Powerpoint it is perfect.",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/deckcraft/issues/2274",
+            emphasis: "does not display correctly in DeckCraft",
           },
         ],
         questions: [
@@ -235,12 +241,14 @@ export const powerpointAlternatives: AlternativesGuide = {
             text: "Current export is fine visually, it just makes tables hard to edit after .pptx generation…",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/open-slide/open-slide/issues/731",
+            emphasis: "makes tables hard to edit",
           },
           {
             kind: "bad",
             text: "When several people review a deck on the same self-hosted Open Slide instance, it’s hard to tell who left each comment.",
             source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/open-slide/open-slide/issues/643",
+            emphasis: "hard to tell who left each comment",
           },
         ],
         questions: [
@@ -356,7 +364,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "12 of 19 passed" },
             { status: "partial", text: "Opens, with losses" },
-            "In DeckCraft’s web edition 0.20.0, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files lose animations, sound and video in DeckCraft.",
+            "In DeckCraft’s web edition 0.20.0, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft.",
           ],
         },
         {
@@ -372,7 +380,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "11 of 11 opened" },
             { status: "unknown", text: "Not tested" },
-            "Google says edits save back to the original Office file, embedded charts and videos become pictures, SmartArt becomes a Drawing, and macros do not work.",
+            "Google says edits save back to the original Office file, **embedded charts and videos become pictures**, SmartArt becomes a Drawing, and macros do not work.",
           ],
         },
       ],

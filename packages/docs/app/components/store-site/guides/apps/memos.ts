@@ -60,7 +60,7 @@ export const memos: AppGuide = {
           app: "Notes exported from Memos",
           cells: [
             { status: "partial", text: "Markdown and attachments" },
-            "The export format stores notes as Markdown files and attachments separately. It leaves out accounts and settings, so back up the database and attachments before each update.",
+            "The export format stores notes as Markdown files and attachments separately. It leaves out accounts and settings, so **back up the database and attachments** before each update.",
           ],
         },
       ],

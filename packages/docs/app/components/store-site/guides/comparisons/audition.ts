@@ -196,6 +196,7 @@ export const audition: GuideData = {
       quotes: [
         {
           text: "It's probably the oldest piece of software I still use at least weekly. It's simple and just works, plus I can use on my Mac, Linux and Windows machines",
+          emphasis: "It's simple and just works",
           source: "Hacker News, 2025, before Audacity 4",
           href: "https://news.ycombinator.com/item?id=44500040",
         },
@@ -208,11 +209,13 @@ export const audition: GuideData = {
       quotes: [
         {
           text: "the MCP integration works remarkably smooth in real-world workflows",
+          emphasis: "works remarkably smooth in real-world workflows",
           source: "GitHub, 2026",
           href: "https://github.com/storytold/soundcraft/issues/1345",
         },
         {
           text: "I spent some time with Soundcraft. It is no way a clone, or even a blurry reflection of any of the leading DAWs like Ableton, FL Studio, Logic, etc. It has some passing resemblance to Reaper, but Soundcraft isn't even close in usability and cohesiveness",
+          emphasis: "isn't even close in usability and cohesiveness",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50441208",
         },

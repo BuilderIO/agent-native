@@ -34,24 +34,28 @@ export const lucidchartAlternatives: AlternativesGuide = {
       quotes: [
         {
           kind: "good",
+          emphasis: "Easily rearrange block diagrams",
           text: "Legible text as opposed to whiteboard scribble. Easily rearrange block diagrams.",
           source: "Hacker News, 2021",
           url: "https://news.ycombinator.com/item?id=27981122",
         },
         {
           kind: "good",
+          emphasis: "worked well for me",
           text: "Lucidchart has worked well for me in the past, with built in AWS icon packs.",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43343568",
         },
         {
           kind: "bad",
+          emphasis: "takes more memory than my old PC",
           text: "Now a single tab of Lucidchart takes more memory than my old PC could even address…",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=43785880",
         },
         {
           kind: "bad",
+          emphasis: "is a pain",
           text: "Making heavy changes to a Visio/Lucidchart diag is a pain.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=34910002",
@@ -113,18 +117,21 @@ export const lucidchartAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "selections work way better",
             text: "It has an excellent UI, selections work way better than Lucid or Figma etc…",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47571719",
           },
           {
             kind: "good",
-            text: "In excalidraw I can be satisfied with good-enough design.",
-            source: "Hacker News, 2025",
-            url: "https://news.ycombinator.com/item?id=45613203",
+            emphasis: "my quick go-to option",
+            text: "I tend to switch between different digital boards, and I often find that Excalidraw is my quick go-to option.",
+            source: "TidBITS Talk, 2025",
+            url: "https://talk.tidbits.com/t/dia-browser-debuts-with-contextual-ai-chat-but-arc-users-feel-left-behind/31325/8",
           },
           {
             kind: "bad",
+            emphasis: "Not suitable for proper technical diagrams",
             text: "Not suitable for proper technical diagrams (which to be fair it isn't intended to be).",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40804699",
@@ -206,6 +213,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "I can version control them",
             text: "…it lets me generate my diagrams in code rather than drawing them out by hand, which means I can version control them…",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=43351613",
@@ -293,12 +301,14 @@ export const lucidchartAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "bad",
+            emphasis: "Navigating large diagrams is hard",
             text: "Navigating large diagrams is hard currently.",
             source: "GitHub, 2026",
             url: "https://github.com/drawdb-io/drawdb/issues/1110",
           },
           {
             kind: "bad",
+            emphasis: "cluttered and hard to navigate",
             text: "When there are a large number of tables in the diagram, the table list on the left sidebar becomes cluttered and hard to navigate.",
             source: "GitHub, 2025",
             url: "https://github.com/drawdb-io/drawdb/issues/574",
@@ -361,6 +371,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
         quotes: [
           {
             kind: "good",
+            emphasis: "draw provides the same functionality for free",
             text: "I love lucidchart but draw provides the same functionality for free",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=40258829",
@@ -446,7 +457,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
               text: "SQL opens in part, Lucid route not tested",
             },
             { status: "partial", text: "Reads SQL files" },
-            "Lucidchart's SQL export omits relationships, so keep the diagram to reconnect tables. We opened 5 of 10 published sample-database SQL files here, choosing each file's matching database type (opening only). The other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested. Check for missing views too. A PostgreSQL file's view was left out after import.",
+            "Lucidchart's **SQL export omits relationships**, so keep the diagram to reconnect tables. We opened 5 of 10 published sample-database SQL files here, choosing each file's matching database type (opening only). The other five stopped with a syntax error, often on statements beyond CREATE TABLE. No Lucidchart-made SQL export was tested. Check for missing views too. A PostgreSQL file's view was left out after import.",
           ],
         },
         {
@@ -454,7 +465,7 @@ export const lucidchartAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "8 of 10 VSDX files passed" },
             { status: "unknown", text: "Not checked" },
-            "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. In a separate test, 0 of 10 older VDX files opened. We didn’t test copying and pasting or JSON.",
+            "All 10 VSDX files opened, but draw.io changed straight apostrophes to prime marks in two. In a separate test, **0 of 10 older VDX files opened**. We didn’t test copying and pasting or JSON.",
           ],
         },
       ],
