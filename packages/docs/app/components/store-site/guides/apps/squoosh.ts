@@ -30,7 +30,7 @@ export const squoosh: AppGuide = {
     "Squoosh shows what you lose before you save, and your picture stays on your computer. One picture at a time is the price of that control.",
   slides: [clipSlide(squooshQuality), clipSlide(squooshResize)],
   headline: "How much control do you want over file size?",
-  body: "TinyPNG picks the settings for you. In Squoosh, **adjust the quality and compare the two versions** before you save. MozJPEG saves a JPEG and OxiPNG saves a PNG. For a very large photo, try Browser PNG if OxiPNG stalls. On squoosh.app, OxiPNG gave us no file within three minutes on either of two tries with a 51-megapixel photo.",
+  body: "TinyPNG picks the settings for you. In Squoosh, **adjust the quality and compare the two versions** before you save. MozJPEG saves a JPEG and OxiPNG saves a PNG.",
   result:
     "If a photo is wider than your page needs, try resizing it before lowering the quality. Check fine details at the size people will see.",
   snag: "Squoosh opens one picture at a time, so a folder of fifty means fifty rounds of the same clicks.",
@@ -186,7 +186,7 @@ export const squoosh: AppGuide = {
     ],
     [
       "Is Squoosh still being updated?",
-      "Squoosh’s main code last changed in August 2024. If you need a particular format, check that it works in your browser before you switch.",
+      "The last change on Squoosh’s default branch was in August 2024. If you need a particular format, check that it works in your browser before you switch.",
       "Squoosh’s last change in our check",
       "https://github.com/GoogleChromeLabs/squoosh/commit/e8d35e0fb66eb16eff6fe8fc773eabcbb7128de3",
     ],
