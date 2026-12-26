@@ -344,7 +344,6 @@ export const photoshopAlternatives: AlternativesGuide = {
       icon: "image-editor.svg",
       href: "https://www.gimp.org/",
       action: "Visit GIMP",
-      ungraded: true,
     },
   ],
 };

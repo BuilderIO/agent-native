@@ -2000,6 +2000,16 @@
       }
     ]
   },
+  "Firefox": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [31, 8, 8],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.mozilla.firefox"
+      }
+    ]
+  },
   "FreeCAD": {
     "finalCheck": true,
     "sources": [
@@ -2143,6 +2153,16 @@
         "label": "OCaml Discuss",
         "counts": [1, 0, 0],
         "href": "https://discuss.ocaml.org/"
+      }
+    ]
+  },
+  "GIMP": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [15, 17, 10],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.gimp.GIMP"
       }
     ]
   },
@@ -2715,6 +2735,16 @@
         "label": "ZimaSpace Community",
         "counts": [1, 0, 0],
         "href": "https://community.zimaspace.com/"
+      }
+    ]
+  },
+  "Inkscape": {
+    "finalCheck": true,
+    "sources": [
+      {
+        "label": "Linux app store reviews",
+        "counts": [14, 30, 2],
+        "href": "https://odrs.gnome.org/1.0/reviews/api/app/org.inkscape.Inkscape"
       }
     ]
   },

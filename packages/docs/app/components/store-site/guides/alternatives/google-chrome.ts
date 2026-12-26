@@ -375,7 +375,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
       icon: "browser.svg",
       href: "https://www.firefox.com/en-US/",
       action: "Visit Firefox",
-      ungraded: true,
     },
   ],
 };
