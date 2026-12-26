@@ -29,8 +29,8 @@ export const squooshColors: StudyClip = {
 };
 
 export const wordcraftReport: StudyClip = {
-  src: "/store-preview/guides/word/wordcraft-report-clip.mp4?v=988079ec08",
-  poster: "/store-preview/guides/word/wordcraft-report-clip.webp?v=2d0ae3614f",
+  src: "/store-preview/guides/word/wordcraft-report-clip.mp4?v=9492502cd1",
+  poster: "/store-preview/guides/word/wordcraft-report-clip.webp?v=cfd2a9f896",
   width: 1280,
   height: 800,
   alt: "A travel report about Yosemite in WordCraft. The page scrolls from the title photo down to a chart of monthly visits with a comment beside it, then back to the top.",

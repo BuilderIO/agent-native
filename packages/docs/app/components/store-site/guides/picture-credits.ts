@@ -977,13 +977,15 @@ credits.set(
   },
 );
 credits.set("/store-preview/guides/word/wordcraft-report-clip.mp4", {
-  prefix: "Photo: Yosemite Valley, California. ",
+  prefix:
+    "Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). Photo: Yosemite Valley, California. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011634720/",
   suffix: ", Prints and Photographs Division. Cropped.",
 });
 credits.set("/store-preview/guides/word/wordcraft-report-clip.webp", {
-  prefix: "Photo: Yosemite Valley, California. ",
+  prefix:
+    "Recorded in WordCraft 0.21.0 (MIT or Apache-2.0, web edition). Photo: Yosemite Valley, California. ",
   maker: "Carol M. Highsmith Archive, Library of Congress",
   href: "https://www.loc.gov/item/2011634720/",
   suffix: ", Prints and Photographs Division. Cropped.",
