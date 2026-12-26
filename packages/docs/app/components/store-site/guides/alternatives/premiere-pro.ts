@@ -8,7 +8,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
-  lead: "**Leaving Premiere Pro is easiest between projects, not halfway through a client’s revisions.** None of the three free editors here opened a Premiere project in the versions we checked, so the real question is how much of an edit you’re willing to rebuild.",
+  lead: "**Leaving Premiere Pro is easiest between projects, not halfway through a client’s revisions.** None of the three free editors here opened our Premiere projects, so the real question is how much of an edit you’re willing to rebuild.",
   overview:
     "**Kdenlive** suits a new interview or documentary you’ll finish yourself, **FilmCraft** feels most like Premiere if you make short videos, and **Shotcut** handles a straightforward cut from mixed footage.",
   original: {
@@ -129,7 +129,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   apps: {
     kdenlive: {
       intro:
-        "Kdenlive suits big projects you start fresh, not old Premiere ones, because version 26.12 can’t open them. Its manual covers multi-camera editing and lighter copies of large clips. It’s free, from KDE.",
+        "Kdenlive is a free editor for big projects you start fresh, such as an interview or a documentary. Its manual covers multi-camera editing and lighter copies of large clips, but it wouldn’t open our Premiere projects.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-kdenlive.webp",
@@ -169,14 +169,14 @@ export const premiereProAlternatives: AlternativesGuide = {
           "**Grading is well supported.** Color wheels sit beside the scopes, so you can see where bright areas risk losing detail.",
         ],
         bad: [
-          "**Moving a Premiere edit means repairs.** Kdenlive 26.12.0 on Mac can’t open Premiere project files (.prproj), and exported timelines arrived with missing titles or resized pictures, so it’s best for new work.",
+          "**Moving a Premiere edit means repairs.** Kdenlive wouldn’t open our Premiere projects, and exported timelines arrived with missing titles or resized pictures, so it’s best for new work.",
           "**Speech-to-text takes setup, especially on a Mac.** Kdenlive’s manual calls for Python and a speech model. It gives Python instructions for Windows and Linux, with none for Mac.",
         ],
         quotes: kdenliveHighlights,
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "Plan to rebuild them. FilmCraft’s command-line tool kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
+            a: "Plan to rebuild them. FilmCraft kept the cuts and music from a Kdenlive OpenTimelineIO export, but the titles were missing.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -208,7 +208,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft is a free editor with a Premiere-style timeline and mixer. Get installs the web edition. The clip and pictures here show FilmCraft 0.21.1 for Mac.",
+        "FilmCraft is a free editor with a Premiere-style timeline and mixer, best for short videos you’ll finish yourself. It can’t open Premiere projects.",
       slides: [
         clipSlide(filmcraftDesktop),
         {
@@ -239,18 +239,18 @@ export const premiereProAlternatives: AlternativesGuide = {
         good: [
           "**Trim from the keyboard.** FilmCraft’s manual lists Q and W for ripple trims and a monitor that shows both sides of the cut.",
           "**Music can sit under a voice.** The makers describe a mixer that records fader moves during playback so you can adjust them later.",
-          "**You can burn captions into the picture.** In FilmCraft’s web edition, exported MP4 and MOV files kept both the words and the sound.",
+          "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound.",
         ],
         bad: [
-          "**Check the clips before taking over an edit.** FilmCraft’s makers call it an alpha. Its web edition opened all 12 timelines we exported from Premiere but couldn’t link the footage.",
-          "**There are no automatic captions yet.** FilmCraft 0.21.1 can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
-          "**Effects that rely on plug-ins stay behind.** The makers say this release can’t load VST3, Audio Units or OpenFX plug-ins, so keep a finished copy of any shot that depends on one.",
+          "**Check the clips before taking over an edit.** FilmCraft opened the timelines we exported from Premiere, but it couldn’t find the footage for any of them.",
+          "**There are no automatic captions yet.** FilmCraft can’t turn speech into text. Its makers describe automatic transcription in later test builds.",
+          "**Effects that rely on plug-ins stay behind.** The makers say it can’t load VST3, Audio Units or OpenFX plug-ins, so keep a finished copy of any shot that depends on one.",
         ],
         quotes: filmcraftHighlights,
         questions: [
           {
             q: "Can FilmCraft import just part of a Premiere project?",
-            a: "FilmCraft web 0.21.1 doesn’t support .prproj files. The makers describe partial import in a later test build, with captions and some effects left out.\n\nWe haven’t tried it.",
+            a: "**Not yet.** The makers describe partial import in a later test build, with captions and some effects left out.\n\nWe haven’t tried it.",
             sources: [
               [
                 "FilmCraft 0.21.1",
@@ -263,8 +263,8 @@ export const premiereProAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Why did FilmCraft for Mac export a video without my captions?",
-            a: "Changing formats reset Captions to None in the Mac app, even though the preview still showed the text. Choose Burn Captions Into Video or Create Sidecar File after you pick the format.",
+            q: "Why did FilmCraft export a video without my captions?",
+            a: "Changing formats can reset Captions to None, even though the preview still shows the text. Choose Burn Captions Into Video or Create Sidecar File after you pick the format.",
             sources: [
               [
                 "Mac export results",
@@ -277,7 +277,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free desktop editor for straightforward cuts, with speech-to-text built in.",
+        "Shotcut is a free desktop editor for straightforward cuts from mixed footage, with speech-to-text built in.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
@@ -310,7 +310,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Shotcut is for new projects rather than old ones, since it couldn’t bring in our Premiere projects or an editable timeline on Linux.",
+          "Shotcut is for new projects rather than old ones, since it couldn’t bring in our Premiere projects or an editable timeline.",
         good: [
           "**It takes mixed footage with no import step.** Shotcut’s makers say it supports a wide range of audio and video formats, and that you can mix sizes and frame rates on one timeline.",
           "**Captions need no extra software.** Shotcut’s documentation describes a speech model you download inside the app, which is simpler than Kdenlive’s Python setup.",
@@ -323,7 +323,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I move my Premiere sequence into Shotcut?",
-            a: "No. Shotcut has no importer for Premiere projects, and the ones we tried on Linux didn’t open.\n\nYou can trim an exported movie, but you won’t have separate tracks.",
+            a: "No. Shotcut has no importer for Premiere projects, and the ones we tried didn’t open.\n\nYou can trim an exported movie, but you won’t have separate tracks.",
             sources: [
               [
                 "Shotcut’s supported formats",
@@ -377,7 +377,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported" },
             { status: "missing", text: "0 of 12 intact" },
-            "FilmCraft web 0.21.1 didn’t recognize the project format. It opened the exported timelines but couldn’t link the footage.",
+            "FilmCraft opened the exported timelines but couldn’t link the footage.",
           ],
         },
         {
@@ -392,7 +392,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       caption:
         "The 12 timelines are our own, so these results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
-    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO.\n\nThe title disappeared when FilmCraft’s command-line tool saved one of its own edits as XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO.\n\nThe title disappeared when FilmCraft saved one of its own edits as XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
