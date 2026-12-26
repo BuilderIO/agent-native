@@ -238,7 +238,10 @@ describe("docs agent web generation", () => {
         "free Photoshop templates from two design sites",
       );
       expect(review).not.toContain("Open a 340 MB PSD");
-      expect(review).toContain(result.measured + "% tested");
+      // oracle-change: The review labels incomplete coverage only, including after the photo speed test.
+      expect(review?.includes(result.measured + "% tested")).toBe(
+        result.measured < 100,
+      );
     }
     const pilot = "/apps/alternatives/conductor/";
     // oracle-change: The checked Conductor guide has no OpenCode section.
