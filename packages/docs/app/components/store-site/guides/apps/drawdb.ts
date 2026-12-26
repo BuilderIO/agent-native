@@ -37,11 +37,7 @@ export const drawdb: AppGuide = {
     height: 800,
     alt: "drawDB’s web editor with our own made-up botanic garden database of eleven linked tables: a list of the tables on the left and the diagram on the drawing",
   },
-  slides: [
-    clipSlide(drawdbSchema),
-    clipSlide(drawdbEdit),
-    clipSlide(drawdbExport),
-  ],
+  slides: [clipSlide(drawdbEdit), clipSlide(drawdbExport)],
   headline: "How does drawDB feel next to dbdiagram.io?",
   body: "If you already write DBML in dbdiagram.io, you can keep using it in drawDB. **You can work on the same design as text or as a list of tables.**",
   result:
@@ -203,15 +199,16 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**A layered layout makes related tables easier to follow.** Hide link names if they cover the lines. For a presentation, you can export the simpler view as a PNG without signing in.",
+            "**Drag a table into an open space. Its links follow it.** Watch the lines move as the hosts table slides down and to the left in this twelve-table example.",
           ],
         },
         {
           text: [
-            "If you only need to show one part of the database, drawDB’s release notes say you can move or hide a whole subject area at once.",
+            "If too many lines still cross, try a layered layout or hide the link names. You can also hide a whole subject area and export a simpler PNG for a presentation without signing in.",
           ],
         },
       ],
+      clip: drawdbSchema,
       credit: [
         {
           text: "drawDB’s release notes",
