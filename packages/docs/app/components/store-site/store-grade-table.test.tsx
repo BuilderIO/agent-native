@@ -1948,7 +1948,7 @@ it("never says a graded app has no speed grade on any comparison or review panel
         products,
         trials: report.panelTrials,
       }).find((item) => item.label === "Performance");
-      const text = render(<>{panel?.panel}</>).container.textContent ?? "";
+      const text = render(<>{panel?.panel}</>).container.textContent;
       const key = "reviews/" + rev.id + " / " + product.name;
       expect({ key, text }).not.toMatchObject({
         text: expect.stringContaining("has no speed grade"),
