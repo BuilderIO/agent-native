@@ -1364,13 +1364,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/substance-3d-painter": {
-    ArmorPaint: {
-      Performance: {
-        sentence:
-          "We’re still timing ArmorPaint. In our Linux build, it saved a correct 4K shading map when we chose the output folder before pressing Bake, and a black file when we chose it afterwards.",
-        status: "Not tested",
-      },
-    },
     "Substance 3D Painter": {
       Performance: {
         sentence:
