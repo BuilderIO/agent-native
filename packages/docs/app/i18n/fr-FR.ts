@@ -1380,7 +1380,7 @@ const frFR = {
       notecraft:
         "Écrivez et dessinez vos notes. Vos pages restent dans l’application.",
       mailcraft:
-        "Explorez hors ligne une messagerie, des agendas et des contacts de démonstration.",
+        "Essayez avec des e-mails d'exemple ou importez vos fichiers .eml et .mbox enregistrés.",
       artcraft: "Créez des images et des vidéos par IA.",
       anicraft: "Animez des dessins vectoriels 2D.",
       fontcraft: "Comparez et organisez les polices.",

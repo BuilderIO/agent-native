@@ -1364,7 +1364,7 @@ const esES = {
       notecraft:
         "Escribe y dibuja notas. Tus páginas se quedan en la aplicación.",
       mailcraft:
-        "Explora correo, calendarios y contactos de muestra sin conexión.",
+        "Prueba con correo de muestra o importa archivos .eml y .mbox guardados.",
       artcraft: "Crea imágenes y vídeos con IA.",
       anicraft: "Anima vectores 2D.",
       fontcraft: "Compara y organiza fuentes.",

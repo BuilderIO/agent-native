@@ -4,11 +4,11 @@ roles:
   - engineering
   - product
 title: Dictate your prompts instead of typing them
-seo_title: AI dictation that types into any app
-meta_description: Use AI dictation to talk into Claude Code, Slack or a doc and get clean text at your cursor. Agent-Native Clips saves every dictation to search later.
+seo_title: AI dictation that types into your Mac apps
+meta_description: On a Mac, use AI dictation to talk into Claude Code, Slack or a doc and get clean text at your cursor. Agent-Native Clips saves every dictation to search later.
 updated: 2026-10-26
 hero:
-  body: Your spoken prompts, tickets and replies land as clean text at your cursor, from Claude Code to Slack. Agent-Native Clips saves every dictation, and its agent reworks one when you ask.
+  body: On a Mac, your spoken prompts, tickets and replies land as clean text at your cursor, from Claude Code to Slack. Agent-Native Clips saves every dictation, and its agent reworks one when you ask.
   button:
     label: Start dictating
     url: https://clips.agent-native.com
@@ -19,8 +19,8 @@ hero:
 how_to:
   heading: How to use AI dictation
   steps:
-    - title: Dictate into any app
-      body: Install Clips Desktop, click into Claude Code, Linear or Slack, and hold your shortcut (Fn by default, or one you pick in Settings) while you talk. Let go, and Clips puts your words at the cursor.
+    - title: Dictate into any app on your Mac
+      body: Install Clips Desktop on your Mac, click into Claude Code, Linear or Slack, and hold your shortcut (Fn by default, or one you pick in Settings) while you talk. Let go, and Clips puts your words at the cursor. On Windows and Linux, Clips doesn't use the Fn shortcut or put text into other apps.
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F493f3728ed1246bb841a651e3aa76300
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fb3785ba8ec804690836d94e31ff92e17
@@ -41,15 +41,15 @@ features:
   heading: Everything you need to dictate instead of type
   items:
     - title: Your clipboard stays put
-      body: Clips pastes into apps and puts your clipboard back, so the link you copied is still there. In terminals, it types instead.
+      body: On a Mac, Clips pastes into apps and puts your clipboard back, so the link you copied is still there. In terminals, it types instead.
     - title: AI cleanup you can undo
       body: "Clips fixes misheard words, commas and capitals and cuts false starts: automatically with a cloud engine, or in one click. The original stays."
     - title: Learns from your fixes
-      body: Fix a misheard word right after Clips pastes it, and the desktop app adds that fix to your Dictionary, so the next dictation gets it right.
+      body: On a Mac, fix a misheard word right after Clips pastes it, and the desktop app adds that fix to your Dictionary, so the next dictation gets it right.
     - title: Hands-free for long prompts
       body: Tap your shortcut twice to keep listening while you think out loud, and tap once more to stop. Press Esc to throw a dictation away.
     - title: Paste it again
-      body: Press Cmd+Ctrl+V to paste your last dictation again into another text field, handy when the cursor was in the wrong place.
+      body: On a Mac, press Cmd+Ctrl+V to paste your last dictation again into another text field, handy when the cursor was in the wrong place.
     - title: Ask the agent about it
       body: Ask "What did I say about the Q3 budget?" or "Turn that ramble into bullet points", and the agent works from your history.
 integrations:
@@ -85,7 +85,7 @@ other_uses:
   cards:
     - title: Get meeting notes without a bot in the call
       url: https://www.agent-native.com/use-cases/ai-meeting-notes/
-      body: Record your meetings from your own computer and get a summary, notes and action items.
+      body: Record your meetings from your own computer and get a summary, notes and action items. Other people's voices are captured on Mac only.
     - title: Record bugs with their console and network logs
       url: https://www.agent-native.com/use-cases/ai-bug-reporting-tool/
       body: Show the bug once in Chrome, and your coding agent gets the recording and what the page logged.
@@ -97,7 +97,7 @@ faqs:
     - q: How is Clips different from the dictation built into my computer?
       a: Built-in dictation needs no setup, but it doesn't keep a searchable history of what you said. Clips saves every dictation with its original and cleaned text, learns your words and tidies the text with AI. The Clips agent can find what you said and rework it, like turning a ramble into bullet points.
     - q: Will Clips spell my team's jargon right?
-      a: Yes, once the terms are in your Dictionary. Add them one per line, or as "term → replacement" for a word it keeps mishearing. You can also import a CSV file of terms. When you fix a word right after Clips pastes it, the desktop app saves that fix to your Dictionary for next time.
+      a: Yes, once the terms are in your Dictionary. Add them one per line, or as "term → replacement" for a word it keeps mishearing. You can also import a CSV file of terms. On a Mac, when you fix a word right after Clips pastes it, the desktop app saves that fix to your Dictionary for next time.
     - q: Are my dictations saved, and can I find an old one?
       a: Every dictation is saved with its original and cleaned text, time and length, and shows up on the Dictate page, grouped by day. Press Cmd+K to search them by what you said, or ask the [Clips agent](https://www.agent-native.com/docs/template-clips-agent/), for example "Show me what I dictated yesterday". You can delete any dictation.
     - q: Does my voice leave my computer?

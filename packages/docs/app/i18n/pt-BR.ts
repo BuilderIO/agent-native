@@ -1357,7 +1357,8 @@ const ptBR = {
       solidcraft:
         "Projete peças para impressão 3D a partir de esboços com medidas.",
       notecraft: "Escreva e desenhe notas. Suas páginas ficam no app.",
-      mailcraft: "Explore exemplos de e-mails, calendários e contatos offline.",
+      mailcraft:
+        "Experimente com e-mails de exemplo ou importe arquivos .eml e .mbox salvos.",
       artcraft: "Crie imagens e vídeos com IA.",
       anicraft: "Anime vetores 2D.",
       fontcraft: "Compare e organize fontes.",
