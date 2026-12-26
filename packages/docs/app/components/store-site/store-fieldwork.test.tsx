@@ -892,9 +892,12 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   assert(review);
   const report = reviewReport(review);
   expect(report.score.performance).toBeCloseTo(7.3048, 4);
+  // oracle-change: Version numbers move out of visible gradeNotes into method/Show all timings.
   expect(report.score.performanceNote).toContain(
-    "exporting 20 full-size JPEGs in Google Chrome 159.0.8154.113 took about six and a half minutes",
+    "exporting 20 full-size JPEGs in Chrome took about six and a half minutes",
   );
+  expect(report.score.performanceNote).not.toContain("159.0.8154.113");
+  expect(fieldwork.trial.method).toContain("Google Chrome 159.0.8154.113");
   expect(report.originalScores.performanceNote).toContain(
     "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D.",
   );
@@ -920,10 +923,15 @@ it("grades SolidCraft and FreeCAD on one model and leaves SOLIDWORKS ungraded", 
     [5126.8, 4648.3],
     [657, 1398.1],
   ]);
-  for (const id of ["solidcraft", "freecad"]) {
+  // oracle-change: Timed-version notes live in detailNotes (shown inside Show all timings), not visible gradeNotes.
+  for (const [id, name] of [
+    ["solidcraft", "SolidCraft"],
+    ["freecad", "FreeCAD"],
+  ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
-    expect(reviewReport(review).score.performanceNote).toMatch(
+    expect(reviewReport(review).score.performanceNote).toBeUndefined();
+    expect(fieldwork.trial.detailNotes?.[name]).toMatch(
       /^We timed (SolidCraft 0\.71\.0|FreeCAD 26\.3\.0) on a Mac\./,
     );
   }
@@ -952,8 +960,26 @@ it("grades Adobe Audition, Audacity and SoundCraft with the wait our timer misse
   ]);
 });
 
+// oracle-change: The December 26 long-note test replaces the missing Apple Notes trial and the borrowed AFFiNE score.
+it("uses the long-note test on Apple Notes and the Memos review", () => {
+  const guide = alternatives.find((page) => page.slug === "apple-notes");
+  const memo = reviews.find((item) => item.id === "memos");
+  assert(guide && memo);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(75.594, 3);
+  expect(rows.find((row) => row.id === "affine")?.performance).toBeCloseTo(
+    1.418,
+    3,
+  );
+  expect(rows.find((row) => row.id === "memos")?.performance).toBeCloseTo(
+    67.332,
+    3,
+  );
+  expect(reviewReport(memo).score.performance).toBeCloseTo(67.332, 3);
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat and Notion and Substance 3D Painter when their comparisons were timed on December 26.
-it.each(["amplitude", "apple-notes", "onenote", "powerpoint", "todoist"])(
+it.each(["amplitude", "onenote", "powerpoint", "todoist"])(
   "publishes no timing or speed grade for %s",
   (slug) => {
     const data = storeFieldwork("en-US", slug);
@@ -1017,9 +1043,11 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   const { score } = reviewReport(review);
   expect(score.performance).toBeCloseTo(100, 2);
   expect(score.performanceHref).toBeUndefined();
+  // oracle-change: Version number moves out of visible gradeNotes; method and timedVersions retain 1.9.5 / 2.1.1.
   expect(score.performanceNote).toContain(
-    "We timed Compositor 1.9.5 against the web version of PhotoCraft on a Mac.",
+    "We timed Compositor against the web version of PhotoCraft on a Mac.",
   );
+  expect(score.performanceNote).not.toContain("1.9.5");
 });
 
 it("keeps additional tasks outside a matched comparison and withholds invalid measurements", () => {

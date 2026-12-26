@@ -587,6 +587,46 @@
     "gr:alternatives/outlook:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
+    },
+    "cmp:outlook:trial.scope": {
+      "h": "6c442352092a",
+      "t": "Mittlere Zeit, bis sich die Nachrichtenliste nicht mehr ändert, je drei Durchgänge · 26. Dezember 2026"
+    },
+    "cmp:outlook:trial.summary": {
+      "h": "37bb48823a12",
+      "t": "**Bei allen drei Aufgaben in einem Ordner mit 100.000 Nachrichten war die Desktop-App von MailCraft schneller.** Das Sortieren nach Absender dauerte eine halbe Sekunde, bei Thunderbird rund 2,6 Sekunden. Die Nachrichten eines Absenders fand MailCraft in 0,3 Sekunden, Thunderbird in rund 2,7.\n\nThunderbird zeigte nach gut einer Sekunde die ersten Treffer, doch die Liste änderte sich noch. Wir maßen, bis sie stabil blieb.\n\nBei einem üblichen Postfach kann der Unterschied kleiner ausfallen. Outlook haben wir nicht gemessen."
+    },
+    "cmp:outlook:trial.method": {
+      "h": "2e9e989acb0e",
+      "t": "Am 26. Dezember 2026 haben wir MailCraft 0.19.0 und Thunderbird 162.0 auf derselben virtuellen Linux-Maschine getestet (acht Prozessorkerne, Ubuntu 24.04, ohne physischen Bildschirm). Beide Apps erhielten dieselben 100.000 erfundenen Nachrichten, ohne Konto oder Mailserver. Wir haben die Desktop-App von MailCraft gemessen. Über „Get“ wird die Webversion installiert. Die Apps wechselten sich bei jeder Aufgabe ab. Aus drei Durchgängen zählt jeweils der mittlere Wert. Für die erste Zehntelsekunde pro Aufgabe gibt es keinen Punktabzug. MailCraft importierte die Nachrichten selbst. Für Thunderbird legten wir die Maildatei im lokalen Ordner eines leeren Feed-Eintrags ab. Da die globale Suche solche Ordner auslässt, verwendeten wir den Schnellfilter für den geöffneten Ordner. Wir maßen vom letzten Klick oder Einfügen bis zu dem Zeitpunkt, an dem sich die Nachrichtenliste nicht mehr änderte. Diese Regel legten wir nach der ersten Zeitmessung für Thunderbird fest. Auch wenn nur die Zeit bis zum ersten Ergebnis zählt, bleiben die Noten gleich. Die Bildschirmaufnahmen lagen 0,05 Sekunden auseinander. MailCrafts Öffnungszeit von 0,05 Sekunden bedeutet daher nur, dass der Ordner beim nächsten Bild bereit war. Wir haben weder auf dem Mac noch unter Windows, mit einem verbundenen Konto oder während des Mailabrufs gemessen."
+    },
+    "cmp:outlook:trial.gn[MailCraft]": {
+      "h": "9dba5c1cde26",
+      "t": "Wir haben die Desktop-App von MailCraft unter Linux gemessen. Über „Get“ wird die Webversion installiert. Die Note beruht ausschließlich auf dem Vergleich mit Thunderbird in einem Ordner mit 100.000 erfundenen Nachrichten."
+    },
+    "cmp:outlook:trial.gn[Thunderbird]": {
+      "h": "6f1bc2d04965",
+      "t": "Wir haben Thunderbird unter Linux nur mit MailCraft verglichen, in einem lokalen Ordner mit 100.000 erfundenen Nachrichten. Für die Suche verwendeten wir den Schnellfilter. Auch bei einer Messung bis zum ersten Treffer bekäme Thunderbird ein D."
+    },
+    "orig:outlook:perf.summary": {
+      "h": "37bb48823a12",
+      "t": "**Bei allen drei Aufgaben in einem Ordner mit 100.000 Nachrichten war die Desktop-App von MailCraft schneller.** Das Sortieren nach Absender dauerte eine halbe Sekunde, bei Thunderbird rund 2,6 Sekunden. Die Nachrichten eines Absenders fand MailCraft in 0,3 Sekunden, Thunderbird in rund 2,7.\n\nThunderbird zeigte nach gut einer Sekunde die ersten Treffer, doch die Liste änderte sich noch. Wir maßen, bis sie stabil blieb.\n\nBei einem üblichen Postfach kann der Unterschied kleiner ausfallen. Outlook haben wir nicht gemessen."
+    },
+    "orig:outlook:perf.scope": {
+      "h": "6c442352092a",
+      "t": "Mittlere Zeit, bis sich die Nachrichtenliste nicht mehr ändert, je drei Durchgänge · 26. Dezember 2026"
+    },
+    "orig:outlook:perf.method": {
+      "h": "6e45700557e9",
+      "t": "Am 26. Dezember 2026 haben wir MailCraft 0.19.0 und Thunderbird 162.0 auf derselben virtuellen Linux-Maschine getestet (acht Prozessorkerne, Ubuntu 24.04, ohne physischen Bildschirm). Beide Apps erhielten dieselben 100.000 erfundenen Nachrichten, ohne Konto oder Mailserver. Wir haben die Desktop-App von MailCraft gemessen. Über „Get“ wird die Webversion installiert. Die Apps wechselten sich bei jeder Aufgabe ab. Aus drei Durchgängen zählt jeweils der mittlere Wert. Für die erste Zehntelsekunde pro Aufgabe gibt es keinen Punktabzug."
+    },
+    "orig:outlook:perf.limits": {
+      "h": "05f6cf6861a4",
+      "t": "MailCraft importierte die Nachrichten selbst. Für Thunderbird legten wir die Maildatei im lokalen Ordner eines leeren Feed-Eintrags ab. Da die globale Suche solche Ordner auslässt, verwendeten wir den Schnellfilter für den geöffneten Ordner. Wir maßen vom letzten Klick oder Einfügen bis zu dem Zeitpunkt, an dem sich die Nachrichtenliste nicht mehr änderte. Diese Regel legten wir nach der ersten Zeitmessung für Thunderbird fest. Auch wenn nur die Zeit bis zum ersten Ergebnis zählt, bleiben die Noten gleich. Die Bildschirmaufnahmen lagen 0,05 Sekunden auseinander. MailCrafts Öffnungszeit von 0,05 Sekunden bedeutet daher nur, dass der Ordner beim nächsten Bild bereit war. Wir haben weder auf dem Mac noch unter Windows, mit einem verbundenen Konto oder während des Mailabrufs gemessen."
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Messverfahren und alle Durchgänge"
     }
   }
 }

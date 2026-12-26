@@ -17,9 +17,9 @@ export const photocraftCompositorTrial: Trial = {
   timedVersions: [{ app: "Compositor", timed: "1.9.5", checked: "2.1.1" }],
   gradeNotes: {
     Compositor:
-      "We timed Compositor 1.9.5 against the web version of PhotoCraft on a Mac. Photoshop wasn’t in this test.",
+      "We timed Compositor against the web version of PhotoCraft on a Mac. Photoshop wasn’t in this test.",
     PhotoCraft:
-      "We timed the web version of PhotoCraft against Compositor 1.9.5 on a Mac. Photoshop wasn’t in this test.",
+      "We timed the web version of PhotoCraft against Compositor on a Mac. Photoshop wasn’t in this test.",
   },
   images: [],
   runs: [

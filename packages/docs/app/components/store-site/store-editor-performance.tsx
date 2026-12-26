@@ -60,6 +60,9 @@ export function EditorPerformance({
   const notes = [
     ...new Set(names.flatMap((name) => trial.gradeNotes?.[name] ?? [])),
   ];
+  const detailNotes = [
+    ...new Set(names.flatMap((name) => trial.detailNotes?.[name] ?? [])),
+  ];
   // The short view leaves out tasks that measure something small, like a shortcut.
   const graded = gradedTasks(names, trial, extras);
   const rowsFor = (t: Trial) => {
@@ -206,10 +209,18 @@ export function EditorPerformance({
         />
         <div className="mt-5 max-w-[68ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p>{text.scope}</p>
+          {detailNotes.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
           <p>{text.method}</p>
           <p>{text.limits}</p>
           {gradedExtras.map((extra) => {
             const extraNames = extra.runs.map((r) => r.app);
+            const extraDetailNotes = [
+              ...new Set(
+                extraNames.flatMap((name) => extra.detailNotes?.[name] ?? []),
+              ),
+            ];
             return (
               <div key={extra.source} className="space-y-3">
                 <p className="font-medium text-[var(--b-text-primary)]">
@@ -217,6 +228,9 @@ export function EditorPerformance({
                   {roundsOf(extra) === 1 ? "round" : "rounds"}
                 </p>
                 <TimingChart names={extraNames} rows={rowsFor(extra)} showAll />
+                {extraDetailNotes.map((note) => (
+                  <p key={note}>{note}</p>
+                ))}
                 <p>{extra.method}</p>
               </div>
             );

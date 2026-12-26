@@ -197,8 +197,8 @@ function StorySection({
     if (!only) throw new Error("Missing study row");
     return (
       <section id={study.id} className={beside}>
-        <h3 className={heading}>{study.heading}</h3>
         <div className={column}>
+          <h3 className={heading}>{study.heading}</h3>
           {only.text.flatMap(paragraphs).map((parts, at) => (
             <p
               key={at}

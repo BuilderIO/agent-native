@@ -48,14 +48,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
         status: "Not compared",
       },
     },
     EffectCraft: {
       Performance: {
         sentence:
-          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
         status: "Not compared",
       },
     },
@@ -136,18 +136,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t verify enough features or test enough exported notes to give Apple Notes an overall grade.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
-        status: "Not graded",
-      },
-    },
-    Memos: {
-      Performance: {
-        sentence:
-          "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
-        status: "Not graded",
       },
     },
   },
@@ -1924,14 +1912,14 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
         status: "Not compared",
       },
     },
     EffectCraft: {
       Performance: {
         sentence:
-          "After Effects and EffectCraft rendered the same 209-layer project differently in all eight frames we checked, so comparing their speed wouldn’t be fair.",
+          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
         status: "Not compared",
       },
     },
@@ -2311,18 +2299,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t verify enough features or test enough exported notes to give Apple Notes an overall grade.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
-        status: "Not graded",
-      },
-    },
-    Memos: {
-      Performance: {
-        sentence:
-          "We haven’t graded Apple Notes and Memos for speed. In a trial run with 10,000 notes, we didn’t find three jobs long enough to time fairly.",
-        status: "Not graded",
       },
     },
   },
