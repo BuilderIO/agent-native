@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
-  lead: "**Kdenlive**, **FilmCraft** and **Shotcut** are free editors that can take on new work, but none of them opened a Final Cut Pro edit intact. Stay with Final Cut Pro if you rely on the way its timeline keeps clips, titles and music together.",
+  lead: "Kdenlive, FilmCraft and Shotcut are free editors that can take on new work, but **none of them opened a Final Cut Pro edit intact**. Stay with Final Cut Pro if you rely on the way its timeline keeps clips, titles and music together.",
   overview:
-    "**Kdenlive** suits longer projects on any computer, and its manual covers multi-camera editing. **Shotcut** suits simple single-camera edits, and **FilmCraft** suits people who like Premiere Pro’s layout. All three use separate tracks, so check that music and titles move with a scene before you commit.",
+    "Kdenlive suits longer projects on any computer, and its manual covers multi-camera editing. Shotcut suits simple single-camera edits, and FilmCraft suits people who like Premiere Pro’s layout. All three use separate tracks, so **check that music and titles move with a scene before you commit**.",
   original: {
     intro:
       "Final Cut Pro is Apple’s video editor for Mac and iPad. This guide covers the Mac version.",
@@ -43,7 +43,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Apple’s **Magnetic Timeline** closes gaps by default as you rearrange shots. You can move an interview clip and bring its connected cutaways and sound along in one go.",
+        "Apple’s Magnetic Timeline closes gaps by default as you rearrange shots. **You can move an interview clip and bring its connected cutaways and sound along in one go.**",
       good: [
         "**Find a shot by describing it.** Apple says you can search for an action in the picture or a phrase in the dialogue on a Mac with Apple silicon, though it lists Visual Search in U.S. English only.",
         "**Try another take in place.** Apple’s guide shows how to use Auditions to compare several shots in the same spot on the timeline.",
@@ -118,7 +118,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
   apps: {
     kdenlive: {
       intro:
-        "Kdenlive gets you off the Mac, but you give up the Magnetic Timeline: titles and music won’t follow a shot unless you group them with it first. It’s free, from KDE, for Mac, Windows and Linux.",
+        "Kdenlive gets you off the Mac, but **you give up the Magnetic Timeline**: titles and music won’t follow a shot unless you group them with it first. It’s free, from KDE, for Mac, Windows and Linux.",
       slides: [
         {
           src: "/store-preview/guides/final-cut-pro/main-kdenlive.webp",
@@ -217,7 +217,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft is a free, track-based editor laid out like Premiere Pro. It reads some Final Cut Pro XML but skips titles, and its makers still call it an alpha.",
+        "FilmCraft is a free, track-based editor laid out like Premiere Pro. **It reads some Final Cut Pro XML but skips titles**, and its makers still call it an alpha.",
       slides: [
         clipSlide(filmcraftDesktop),
         {
@@ -308,7 +308,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free video editor for Mac, Windows and Linux that uses filters for tasks like adding text and resizing shots. We found no way to open Final Cut Pro projects in it.",
+        "Shotcut is a free video editor for Mac, Windows and Linux that uses filters for tasks like adding text and resizing shots. **We found no way to open Final Cut Pro projects in it.**",
       slides: [
         {
           src: "/store-preview/guides/final-cut-pro/main-shotcut.webp",
@@ -427,7 +427,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       caption:
         "FilmCraft read all 11 FCPXML files we tried. None kept the titles on the main timeline. Ten timelines had no video items and one kept three nested clips.",
     },
-    body: "**Before you switch, save captions as SRT and back up the footage.** A finished movie lets you check the cut, but it won’t give you back the separate shots, titles and audio tracks.",
+    body: "Before you switch, save captions as SRT and back up the footage. A finished movie lets you check the cut, but **it won’t give you back the separate shots, titles and audio tracks**.",
     evidence: {
       label: "FilmCraft’s supported XML versions",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md#interchange",

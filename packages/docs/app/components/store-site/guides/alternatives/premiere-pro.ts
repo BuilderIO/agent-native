@@ -10,7 +10,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
   lead: "**Leaving Premiere Pro is easiest between projects, not halfway through a client’s revisions.** None of the three free editors here opened our Premiere projects, so the real question is how much of an edit you’re willing to rebuild.",
   overview:
-    "**Kdenlive** suits a new interview or documentary you’ll finish yourself, **FilmCraft** feels most like Premiere if you make short videos, and **Shotcut** handles a straightforward cut from mixed footage.",
+    "**Kdenlive suits a new interview or documentary you’ll finish yourself**, FilmCraft feels most like Premiere if you make short videos, and Shotcut handles a straightforward cut from mixed footage.",
   original: {
     intro:
       "Premiere Pro is Adobe’s subscription video editor for Mac and Windows.",
@@ -46,7 +46,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Premiere is the safe choice whenever someone expects a Premiere project back, and its search and transcription save time on footage-heavy jobs.",
+        "Premiere is **the safe choice whenever someone expects a Premiere project back**, and its search and transcription save time on footage-heavy jobs.",
       good: [
         "**Revisions stay simple.** In Premiere, a client’s change is a quick edit, not a timeline conversion followed by repairs.",
         "**Search finds shots by description.** Searching for “two people on a bridge” brought up the right clip, which beats scrolling through filenames on a big job.",
@@ -129,7 +129,7 @@ export const premiereProAlternatives: AlternativesGuide = {
   apps: {
     kdenlive: {
       intro:
-        "Kdenlive is a free editor for big projects you start fresh, such as an interview or a documentary. Its manual covers multi-camera editing and lighter copies of large clips, but it wouldn’t open our Premiere projects.",
+        "Kdenlive is **a free editor for big projects you start fresh**, such as an interview or a documentary. Its manual covers multi-camera editing and lighter copies of large clips, but it wouldn’t open our Premiere projects.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-kdenlive.webp",
@@ -208,7 +208,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft is a free editor with a Premiere-style timeline and mixer, best for short videos you’ll finish yourself. It can’t open Premiere projects.",
+        "FilmCraft is a free editor with a Premiere-style timeline and mixer, **best for short videos you’ll finish yourself**. It can’t open Premiere projects.",
       slides: [
         clipSlide(filmcraftDesktop),
         {
@@ -277,7 +277,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a free desktop editor for straightforward cuts from mixed footage, with speech-to-text built in.",
+        "Shotcut is a free desktop editor for **straightforward cuts from mixed footage**, with speech-to-text built in.",
       slides: [
         {
           src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
@@ -392,7 +392,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       caption:
         "The 12 timelines are our own, so these results don’t count toward the Compatibility grades for FilmCraft or Kdenlive.",
     },
-    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**Titles are fragile in FilmCraft too.** It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO.\n\nThe title disappeared when FilmCraft saved one of its own edits as XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\nTitles are fragile in FilmCraft too. It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO.\n\nThe title disappeared when FilmCraft saved one of its own edits as XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",
