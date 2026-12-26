@@ -1560,8 +1560,7 @@ export const gradeReasons: Partial<
   "alternatives/todoist": {
     "Super Productivity": {
       Performance: {
-        sentence:
-          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1572,8 +1571,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -1584,8 +1582,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2811,8 +2808,7 @@ export const gradeReasons: Partial<
   "reviews/super-productivity": {
     "Super Productivity": {
       Performance: {
-        sentence:
-          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2823,8 +2819,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2942,8 +2937,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
@@ -2954,8 +2948,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
       Performance: {
-        sentence:
-          "We’re still setting up a fair speed test of these apps, with the same 300 tasks in each.",
+        sentence: "We haven’t timed these apps.",
         status: "Not tested",
       },
     },
