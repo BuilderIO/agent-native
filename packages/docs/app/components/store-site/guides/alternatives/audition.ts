@@ -196,7 +196,7 @@ export const auditionAlternatives: AlternativesGuide = {
         intro:
           "SoundCraft brings a real multitrack mixer for free, though Get installs its web edition (which can’t record from a microphone or clean up steady hiss), and its makers still call it pre-alpha.",
         good: [
-          "**Full mixes and separate stems hold up.** On a Mac, the maximizer brought a speech-and-music mix to −16 LUFS. The separate voice and music files exported with the command-line tool matched the mix before maximization.",
+          "**Full mixes and separate stems hold up.** On a Mac, its maximizer brought a speech-and-music mix to −16 LUFS, and its command-line tool exported separate voice and music files that matched the pre-maximized mix.",
           "**Its mixer is documented for full shows.** Its documentation covers track effects chains, shared reverb sends and group faders.",
           "**An AI agent can drive the controls.** One audio engineer reported that its MCP link worked smoothly in real workflows.",
         ],
