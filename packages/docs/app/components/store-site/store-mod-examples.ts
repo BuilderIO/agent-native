@@ -176,20 +176,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Listen to the vocal and drum tracks together. If the first consonant sounds clipped, lower the threshold to keep more of the quiet sound at the start of each phrase.",
   },
-                  "pdfcraft-compare-ocr": {
-    intro:
-      "Compare a PDF’s searchable text with a fresh local scan and correct individual mismatches while keeping the page image intact.",
-    heading: "Find a part number in a scanned PDF", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "A packing slip shows B104, but searching for it finds nothing. Compare the scanned number with the searchable text. If the scan read the digit 1 as a capital I, correct the text so you can find the part by number.",
-  },
-  "pdfcraft-find-blanks": {
-    intro:
-      "Review blank backs from a double-sided scan before discarding any pages.",
-    heading: "Keep the signed back of a form", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "If a page marked as blank has faint initials on the back, Command-click its thumbnail on Mac or Ctrl-click it on Windows to keep it. Delete the remaining blank pages together.",
-  },
   "photocraft-smooth-brush": {
     intro:
       "Smooth brush rounds out the bends in quick freehand strokes, especially with a small brush.",
