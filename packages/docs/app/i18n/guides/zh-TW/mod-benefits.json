@@ -3309,16 +3309,16 @@
       "t": "修整用小筆刷快速畫出弧線時可能出現的尖角。"
     },
     "mod:photocraft-smooth-brush:points.0": {
-      "h": "8c99ee5b9910",
-      "t": "比較快速畫出的圓環與慢速畫出的圓環，看看筆觸在哪裡產生變化。"
+      "h": "bc962768c77f",
+      "t": "比較開啟和關閉 Smooth brush 時畫出的同一條線，看看轉彎處如何變得更圓滑。"
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
       "t": "鉛筆工具會保留自身的筆畫效果。"
     },
     "mod:photocraft-smooth-brush:howTo": {
-      "h": "4f2cd839a013",
-      "t": "如果你已經安裝了這個 Mod，可以試試將平滑度設為 10% 的小號硬邊筆刷。"
+      "h": "252742872063",
+      "t": "將平滑度設為 10%，選擇小型硬筆刷，沿著海岸線快速畫一個圈。"
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",

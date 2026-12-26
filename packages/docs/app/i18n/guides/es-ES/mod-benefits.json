@@ -3309,16 +3309,16 @@
       "t": "Redondee las esquinas que pueden aparecer al dibujar una curva rápidamente con un pincel pequeño."
     },
     "mod:photocraft-smooth-brush:points.0": {
-      "h": "8c99ee5b9910",
-      "t": "Compara un bucle rápido con uno lento para ver dónde cambia el trazo."
+      "h": "bc962768c77f",
+      "t": "Compare el mismo trazo con y sin Smooth brush para ver cómo se redondean las curvas."
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
       "t": "El Lápiz mantiene su propio comportamiento de trazo."
     },
     "mod:photocraft-smooth-brush:howTo": {
-      "h": "4f2cd839a013",
-      "t": "Si ya tienes el mod, prueba un pincel duro pequeño con el suavizado al 10%."
+      "h": "252742872063",
+      "t": "Ajuste el suavizado al 10 %, elija un pincel pequeño y duro y dibuje rápidamente un bucle a lo largo de la costa."
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",

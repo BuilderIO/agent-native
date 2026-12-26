@@ -3309,16 +3309,16 @@
       "t": "Runden Sie Ecken ab, die beim schnellen Zeichnen einer Kurve mit einem kleinen Pinsel entstehen können."
     },
     "mod:photocraft-smooth-brush:points.0": {
-      "h": "8c99ee5b9910",
-      "t": "Vergleiche eine schnelle Schleife mit einer langsamen, um zu sehen, wo sich der Strich verändert."
+      "h": "bc962768c77f",
+      "t": "Vergleichen Sie dieselbe Linie mit und ohne Smooth brush, um zu sehen, wie die Kurven runder werden."
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
       "t": "Der Pencil behält sein eigenes Strichverhalten."
     },
     "mod:photocraft-smooth-brush:howTo": {
-      "h": "4f2cd839a013",
-      "t": "Wenn du die Mod bereits hast, probiere einen kleinen harten Pinsel mit 10% Glättung."
+      "h": "252742872063",
+      "t": "Stellen Sie die Glättung auf 10 %, wählen Sie einen kleinen, harten Pinsel und zeichnen Sie zügig eine Schleife entlang der Küste."
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",

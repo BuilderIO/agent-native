@@ -3309,16 +3309,16 @@
       "t": "Arredonde os cantos que podem surgir ao desenhar uma curva rápida com um pincel pequeno."
     },
     "mod:photocraft-smooth-brush:points.0": {
-      "h": "8c99ee5b9910",
-      "t": "Compare um laço rápido com um lento para ver onde o traço muda."
+      "h": "bc962768c77f",
+      "t": "Compare o mesmo traçado com e sem o Smooth brush para ver como as curvas ficam mais arredondadas."
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
       "t": "O Pencil mantém o próprio comportamento de traço."
     },
     "mod:photocraft-smooth-brush:howTo": {
-      "h": "4f2cd839a013",
-      "t": "Se você já tem o mod, experimente um pincel duro pequeno com suavização em 10%."
+      "h": "252742872063",
+      "t": "Ajuste a suavização para 10%, escolha um pincel pequeno e duro e desenhe rapidamente um laço ao longo da costa."
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",

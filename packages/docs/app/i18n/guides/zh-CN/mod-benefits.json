@@ -3309,16 +3309,16 @@
       "t": "用小画笔快速画曲线时，修圆可能出现的边角。"
     },
     "mod:photocraft-smooth-brush:points.0": {
-      "h": "8c99ee5b9910",
-      "t": "对比快速画出的圆环和慢速画出的圆环，看看笔触在何处发生变化。"
+      "h": "bc962768c77f",
+      "t": "对比开启和关闭 Smooth brush 时画出的同一条线，看看转弯处如何变得更圆润。"
     },
     "mod:photocraft-smooth-brush:points.1": {
       "h": "60f13fd35497",
       "t": "铅笔工具会保留自身的笔画效果。"
     },
     "mod:photocraft-smooth-brush:howTo": {
-      "h": "4f2cd839a013",
-      "t": "如果你已经安装了该 Mod，可以试试将平滑度设为 10% 的小号硬边画笔。"
+      "h": "252742872063",
+      "t": "将平滑度设为 10%，选择小号硬笔刷，沿海岸线快速画一个圈。"
     },
     "mod:posthog-rotate-dashboards:intro": {
       "h": "211d4b4411f7",
