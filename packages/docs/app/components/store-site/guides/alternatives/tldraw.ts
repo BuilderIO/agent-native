@@ -40,7 +40,7 @@ export const tldrawAlternatives: AlternativesGuide = {
       "tldraw is a free whiteboard that lets you keep several pages in one drawing.",
     slides: [],
     review: {
-      intro: "**You can start drawing before you sign in.**",
+      intro: "You can **start drawing before you sign in**.",
       good: [
         "**You can give each idea a page.** Keep alternatives side by side in the same file without zooming out to hunt for them.",
         "**A free account adds comments.** tldraw also lists a board library and view-only links that reflect later edits. Excalidraw reserves those features for Plus.",

@@ -31,7 +31,7 @@ export const tableplusAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "**TablePlus is the tidiest option for quick edits and live charts, though the free edition stops at two tabs, two windows and two advanced filters.**",
+        "**TablePlus is the tidiest option for quick edits and live charts**, though the free edition stops at two tabs, two windows and two advanced filters.",
       good: [
         "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first.",
         "**You can turn a result into a chart.** On a Mac, TablePlus can graph a query result right in the app, and its guide also explains how to put charts and tables together on a live dashboard.",
@@ -142,7 +142,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DBeaver Community lifts TablePlus’s two-tab limit and adds visual PostgreSQL query plans for free at work, at the cost of a busier window and no phone app.**",
+          "**DBeaver Community lifts TablePlus’s two-tab limit** and adds visual PostgreSQL query plans for free at work, at the cost of a busier window and no phone app.",
         good: [
           "**You can keep related work open.** Leave the tables on either side of a join in their own tabs while you check the result in a third.",
           "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree, with an estimated cost beside each step. Its guide lists SQL Server plans as a paid feature.",
@@ -234,7 +234,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**DbGate Community is the pick if you need MongoDB or Redis for free at work, though result charts and database comparisons cost extra and there is no live dashboard.**",
+          "**DbGate Community is the pick if you need MongoDB or Redis for free at work**, though result charts and database comparisons cost extra and there is no live dashboard.",
         good: [
           "**MongoDB and Redis are free.** DbGate lists MongoDB, Redis, Firebird and DuckDB among its supported databases with no Premium mark, so MongoDB and Redis are free here where DBeaver holds them back for paid editions.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",

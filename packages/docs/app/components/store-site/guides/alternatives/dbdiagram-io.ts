@@ -57,7 +57,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
     slides: [],
     review: {
       intro:
-        "**dbdiagram.io is still the cleanest choice if a small team edits DBML diagrams together or keeps them in VS Code, though grouping tables costs extra.**",
+        "**dbdiagram.io is still the cleanest choice if a small team edits DBML diagrams together** or keeps them in VS Code, though grouping tables costs extra.",
       good: [
         "**You can change the design during a meeting.** Add a table in the text and everyone watching your screen can see where it fits.",
         "**Viewers don’t need a paid seat.** dbdiagram.io lists unlimited viewers on its free plan and says new diagrams start out private.",
@@ -143,7 +143,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**drawDB is a good free choice for designing new schemas solo with DBML, but bringing an existing dbdiagram.io file across can drop parts of the schema.**",
+          "**drawDB is a good free choice for designing new schemas solo with DBML**, but bringing an existing dbdiagram.io file across can drop parts of the schema.",
         good: [
           "**You can keep notes beside your columns.** In earlier examples, drawDB read table colors and table and column notes from DBML. Groups and sticky notes didn’t come through.",
           "**Colors, groups and notes are free.** Color a table, gather several into an area or leave yourself a note, all without paying or signing in.",
@@ -222,7 +222,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**ChartDB suits developers who start from SQL or a live database and want SQL back without an account, but it’s a weaker match if you edit DBML live.**",
+          "**ChartDB suits developers who start from SQL or a live database** and want SQL back without an account, but it’s a weaker match if you edit DBML live.",
         good: [
           "**Start from SQL you already have.** Its import choices include SQL files that create tables, DBML text, and the result of one query you run in your own database.",
           "**Export SQL without an account or an API key.** For the kind of database you picked, its own code writes the script. Using AI to move a design to a different kind of database asks for your own key.",
