@@ -7,25 +7,24 @@ export const marktext: AppGuide = {
   path: "/apps/reviews/marktext/",
   title: "MarkText review: can a free app replace Typora in 2027?",
   description:
-    "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. See how its tables, folders and exports compare with Typora’s, what can change in your files when you edit them, and what to know before you open it on a Mac.",
+    "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. It suits simple notes, but check tables before you save, and its Mac download is rejected by Mac checks.",
   intro:
-    "MarkText is a free Markdown editor for Mac, Windows and Linux that works much like Typora. After four quiet years, it’s being updated again.",
+    "MarkText is a free Markdown editor that works much like Typora, for people who want that clean-page writing without paying. It is being updated again after a four-year gap.",
   verdict: {
     intro:
-      "**MarkText is a close match for Typora if you write simple notes.** Try a copy before you open a document with tables.\n\nIn two files we tested on Linux, saving a change to the title erased table text we hadn’t touched.",
+      "**MarkText is a close match for Typora if you write simple notes.** Try it on copies first if your files have wide tables.",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document.",
-      "**It costs nothing, and it’s being updated again.** New versions have been coming out since May 2026, after more than four years without one. Typora costs $14.99 once, before tax.",
+      "**It costs nothing, and it is being updated again.** After more than four years without a release, new versions have been coming since May 2026; Typora costs $14.99 once, before tax.",
     ],
     bad: [
-      "**Save a copy before editing tables.** On Linux, saving after a title change cut off text in 212 rows of one file and two rows of another. Editing in source view (Ctrl+E) first kept the text in both files.",
+      "**Save a copy before editing tables.** Saving after a title change can cut off text in rows wider than their headings, and editing in source view (Ctrl+E) first kept the text.",
       "**Your Mac may block it at first.** MarkText’s release notes say the Mac download is unsigned. A Mac’s command-line check rejected it.",
       "**Check what you paste and export.** Two rows of tab-separated text we pasted into a table landed in one cell. A web page we saved on Linux had a picture link pointing to our own computer.",
     ],
   },
-  edition:
-    "Tested December 2026 · MarkText 0.24.0 on Linux. We haven’t opened it on a Mac",
+  edition: "Tested December 2026 on Linux. Not opened on a Mac",
   choice: "A free, open-source editor built on Typora’s idea",
   reason:
     "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**",
@@ -51,7 +50,7 @@ export const marktext: AppGuide = {
   snag: "If you share those files through Git, check what changed before you send them on. MarkText can rewrite spacing outside the paragraph you edited.",
   comparison: "Features",
   tradeoff:
-    "MarkText costs nothing and gives you Typora’s way of writing, and it can open several folders in one window. A Mac’s command-line check accepted Typora and rejected MarkText.\n\nMarkText also sometimes changes text or spacing outside the part you edited.",
+    "MarkText costs nothing, gives you Typora’s way of writing and can open several folders in one window, but a Mac’s check rejected its download while accepting Typora.\n\nMarkText also sometimes changes text or spacing outside the part you edited.",
   compatibility: {
     heading: "Can MarkText open my Typora files?",
     table: {
@@ -64,14 +63,14 @@ export const marktext: AppGuide = {
           app: "Markdown files (shared with Typora)",
           cells: [
             { status: "partial", text: "8 of 18 passed on Linux" },
-            "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. On Linux, 8 of 18 public files passed. Typora itself got 7 of them right.",
+            "Both apps save ordinary Markdown files in your own folders, so there is nothing to convert. MarkText can change more of a file than you did. On Linux, 8 of 18 public files passed; Typora itself got 7 of them right.",
           ],
         },
         {
           app: "Wide table rows",
           cells: [
             { status: "missing", text: "Extra cells lost on save" },
-            "In version 0.24.0 on Linux, saving after a title change erased the extra cells in rows wider than their headings for good; Undo didn’t bring them back.",
+            "Saving after a title change erased the extra cells in rows wider than their headings for good; Undo didn’t bring them back.",
           ],
         },
         {
@@ -90,7 +89,7 @@ export const marktext: AppGuide = {
     },
   },
   takeaway:
-    "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it.\n\nThe Mac’s built-in check accepted Typora and rejected the MarkText download. We tested MarkText on Linux.\n\n**Keep copies of tables in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved.\n\nEditing a paragraph below it left the cells alone.",
+    "**Try MarkText for simple notes if you want Typora’s way of writing for free.** If you already use Typora on a Mac, we’d stay with it.\n\nA Mac’s check accepted Typora and rejected MarkText’s download, and we tested MarkText on Linux.\n\n**Keep copies of tables in either app.** On a Mac, Typora also lost extra cells in rows wider than their headings when we edited the table and saved.\n\nEditing a paragraph below it left the cells alone.",
   original: "typora",
   studies: {},
   stories: [
@@ -134,7 +133,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "**MarkText’s guide lists PDF export. Word files need an extra program.**\n\nFor a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files.\n\nWe didn’t test PDF or Word export in MarkText.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them.\n\nMarkText’s request for them is still open. We did export a web page on Linux, and one picture still pointed to our own computer.\n\nCheck those links before you publish.",
+      body: "**MarkText’s guide lists PDF export. Word files need an extra program.**\n\nFor a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files, and we haven’t tested either export.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them.\n\nMarkText’s request for page numbers is still open. When we saved a web page on Linux, one picture link still pointed to our own computer, so check links before you publish.",
       images: [],
       credit: [
         {
@@ -212,19 +211,19 @@ export const marktext: AppGuide = {
     ],
     [
       "Is MarkText still being updated?",
-      "Yes, again. There was no finished release between March 2022 and May 2026. Version 0.24 came out on December 1, 2026.",
+      "Yes, again. After a gap from March 2022 to May 2026, releases resumed, the latest in December 2026.",
       "MarkText’s releases",
       "https://github.com/marktext/marktext/releases",
     ],
     [
       "Can I open MarkText on a Mac?",
-      "MarkText offers a Mac version, but its release notes say the download is unsigned. A Mac’s own command-line check rejected it. We tested MarkText on Linux.",
+      "MarkText offers a Mac version, but its download is unsigned and a Mac’s check rejected it. We tested it on Linux.",
       "MarkText 0.24.0 release notes",
       "https://github.com/marktext/marktext/releases/tag/v0.24.0",
     ],
     [
       "Can MarkText handle long documents?",
-      "We haven’t measured its speed with them. Version 0.24 includes work to speed up large files, but someone using it still reports freezes while scrolling one.",
+      "We haven’t measured long documents ourselves. Its makers say recent releases speed up large files, but one user still reports freezes while scrolling.",
       "The report about scrolling",
       "https://github.com/marktext/marktext/issues/6247",
     ],
@@ -259,11 +258,11 @@ export const marktext: AppGuide = {
       "A Mac’s own command-line check accepted Typora and rejected MarkText. MarkText’s release notes say the Mac build is unsigned.",
     slides: "Typora needs a free helper called Pandoc for this.",
     citations:
-      "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open.",
+      "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText, and a request for citations is still open.",
     "one-document":
       "People have asked for this in both apps, and the requests are still open.",
     "daily-count":
-      "Both count the words in a document. We found no daily total in MarkText 0.24.0’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out.",
+      "Both count the words in a document. We found no daily total in MarkText’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out.",
     "format-in-place":
       "Both format your writing as you type. Some symbols stay visible, and others come back when you edit that part of the page.",
     tables:

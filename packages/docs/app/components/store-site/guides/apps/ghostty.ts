@@ -9,15 +9,15 @@ export const ghostty: AppGuide = {
   path: "/apps/reviews/ghostty/",
   title: "Ghostty review 2027: Can it replace Warp?",
   description:
-    "Ghostty is a free, open-source terminal for Mac and Linux with tabs, panes and search. You don’t need an account.\n\nHelp writing commands, sharing blocks and a Windows version are where Warp differs.",
+    "Ghostty is a free terminal with tabs, split panes and search. See how it compares with Warp for everyday commands and team workflows.",
   intro:
-    "Warp gives each command its own box, with a menu for searching or sharing the result. How do you find the same error in Ghostty when it’s buried in a long log?",
+    "Ghostty puts tabs, split panes and search within reach as soon as you open a terminal. What you give up is Warp’s help: no boxes around commands, no shared links, and settings you change by editing a text file.",
   verdict: {
     intro:
-      "Ghostty is a free terminal for Mac and Linux. Unlike Warp, it leaves writing commands to you and your shell.\n\nBoth work without an account.",
+      "Ghostty suits people who already know their shell and want a terminal they can use right away. Warp offers more help writing commands and sharing the results with teammates.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
-      "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal.",
+      "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty’s release notes say the default history limit is 50 MB per terminal.",
       "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11.\n\nWarp can do this too.",
     ],
     bad: [
@@ -27,7 +27,7 @@ export const ghostty: AppGuide = {
     ],
   },
   edition: "Checked December 2026 · Ghostty 1.4.0 · Mac and Linux",
-  choice: "A free, open-source Warp alternative for Mac and Linux",
+  choice: "A free, open-source alternative to Warp",
   reason:
     "Open it and you are at a prompt: no account, no payment, with tabs and panes whenever you need them.",
   window: {
@@ -108,7 +108,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and it’s enough to find an error you scrolled past.** Press Command-F on a Mac or Ctrl-Shift-F on Linux to search everything in the pane. Search arrived in March 2026, so older reviews that call it missing are out of date.",
+            "**Yes, and it’s enough to find an error you scrolled past.** Press Command-F on a Mac or Ctrl-Shift-F on Linux to search everything in the pane. Older reviews that call it missing are out of date.",
           ],
         },
         {

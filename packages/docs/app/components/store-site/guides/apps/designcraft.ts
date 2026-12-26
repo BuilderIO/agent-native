@@ -9,15 +9,14 @@ export const designcraft: AppGuide = {
   path: "/apps/reviews/designcraft/",
   title: "DesignCraft review: Can it replace InDesign in 2027?",
   description:
-    "DesignCraft is free for page layout. Its command-line tool opened our InDesign files, but a leaflet lost three headings without its original fonts.",
+    "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder.",
   intro:
-    "InDesign users will recognize the text frames and paragraph styles. The real work starts when you bring an old layout over and need to check that every line still fits.",
+    "DesignCraft gives you familiar tools for arranging type and pictures across multiple pages. How well it replaces InDesign depends on who needs to edit the finished layout.",
   edition:
     "December 2026 · We tried the 0.22.0 web edition that Get installs and DesignCraft’s 0.23.0 command-line tool.",
-  choice:
-    "A free, open-source InDesign alternative for Mac, Windows, Linux and the browser",
+  choice: "A free, open-source alternative to InDesign",
   reason:
-    "DesignCraft can open an old .indd layout without a subscription. It works for projects you can check page by page and deliver as a PDF.",
+    "DesignCraft lets you lay out articles, reuse styles and publish a PDF without an Adobe subscription.",
   window: {
     src: "/store-preview/guides/designcraft/designcraft-text-wrap-clip.webp",
     width: 1280,
@@ -26,66 +25,66 @@ export const designcraft: AppGuide = {
   },
   verdict: {
     intro:
-      "DesignCraft covers the occasional layout: a menu, a zine, a club newsletter, or an old InDesign booklet that needs one date changed. Check each page against the original because imported text can disappear without warning.",
+      "DesignCraft makes it easy to give a whole magazine a consistent look, from the headlines to the way text wraps around photos. It’s a good fit if you publish the PDF yourself, but a risky choice if a client needs to keep editing in InDesign.",
     good: [
-      "**You can reopen old work.** Keep the originals to compare the text, as we did when DesignCraft’s command-line tool opened an InDesign flyer and leaflet.",
-      "**Text flows between linked frames.** In the web edition, adding a line to the first frame moves the overflow into the next one.",
-      "**You can use it without a subscription.** DesignCraft is free and open source, while InDesign’s US annual plan costs $22.99 a month.",
+      "**Redesign a whole issue at once.** Change a heading style once and every heading that uses it follows.",
+      "**Move pictures without rebuilding the columns.** The text wraps around the picture and flows into the next linked frame.",
+      "**Fast PDF exports.** We could proof a whole book again in a few seconds after a correction.",
     ],
     bad: [
-      "**Check every heading.** DesignCraft’s command-line tool lost three headings in a leaflet without its original fonts, and the importer skips endnotes without warning.",
-      "**Sending work back is a gamble.** DesignCraft can’t save .indd, so it uses IDML for the return trip, where only 5 of the 16 layouts we could judge came back right in InDesign.",
-      "**Ask your printer for a proof.** Check skies and other gradients because one user saw gray or brown bands in blue gradients in PDF/X-1a files.",
+      "**Imported text can disappear.** We lost headings when fonts were missing, and DesignCraft skips endnotes without warning.",
+      "**Unreliable InDesign handoffs.** Only 5 of 16 layouts came back to InDesign intact.",
+      "**Check gradients before printing.** One user saw gray or brown bands in blue gradients in a PDF/X-1a file.",
     ],
   },
   slides: [clipSlide(designcraftMagazine)],
   headline: "How does DesignCraft feel next to InDesign?",
-  body: "**If you know InDesign, you’ll recognize the text frames and the Paragraph Styles panel.** Link two frames and the story flows from one to the next as you type.",
+  body: "**The page feels familiar as soon as you start placing text and pictures.** As in InDesign, you draw frames to decide where an article goes and use paragraph styles to keep the type consistent.",
   result:
-    "The difference shows up when you add pages. DesignCraft’s makers warn that automatic page creation can leave extra pages that are hard to remove, so link frames by hand if the page count matters.",
-  snag: "**Check imported text against the original.** An InDesign layout can open in DesignCraft with lines missing.",
+    "A late edit is easy to fit into a spread. Link the columns, add a paragraph at the top and the last few lines move into the next column on their own.",
+  snag: "**Books take more care.** DesignCraft’s makers warn that it can add pages you’ll struggle to remove, so link frames by hand when you have a fixed page count.",
   comparison: "Features",
   tradeoff:
-    "DesignCraft’s desktop guide describes mailings from a CSV file, but the 0.22.0 web edition never opened the file picker. **You still need InDesign to save .indd files, build one index across several chapters or collect comments through a link.**",
+    "InDesign can build one index across several chapters and collect comments through a shared link. Those are the features you’re most likely to miss when several people edit and proof a book together.",
   performance: indesignPerformance.summary,
   compatibility: {
     heading: "Can you send DesignCraft work back to InDesign?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Send one IDML sample with a PDF and have it checked in InDesign before moving the rest.",
+        "For an editable handoff, send a sample with a PDF so your colleague can see exactly how the pages should look.",
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "Layout sent back as IDML (web edition)",
+          app: "Layouts sent back as IDML",
           cells: [
             { status: "partial", text: "5 of 16 passed" },
-            "Of the eleven failures: three shifted colors, two lost front pages, two broke lines differently, one moved a frame or picture, one turned italic words upright, one lost the space between paragraphs, and one crashed InDesign both times we opened it. Four of the five passes come from the same project.",
+            "Colors shifted, text broke across different lines and two layouts lost their first page. One file crashed InDesign each time we opened it.",
           ],
         },
         {
-          app: "Layout with linked pictures",
+          app: "Of those, layouts with linked pictures",
           cells: [
             { status: "missing", text: "0 of 9 passed" },
-            "The pictures weren’t always the reason. They show as missing at first. Point DesignCraft at their folder once and they come back, saved inside the file instead of linked. EPS pictures stayed missing in our test.",
+            "Choosing the picture folder restored missing images, but DesignCraft embedded them in the file. EPS images stayed missing.",
           ],
         },
       ],
     },
-    body: "**Check the colors against a PDF of the original.** Three layouts changed color even though the color values stayed the same.\n\nThe files came back without their color profiles. We don’t know whether that caused the shift.\n\nIn the web edition (0.22.0) that Get installs, we could judge 16 of 20 layouts. Three lacked a fair comparison and we left one out before testing.\n\n**If your colleague needs an .indd file, keep the job in InDesign.** DesignCraft can export IDML, the format InDesign uses to exchange layouts.",
+    body: "**You can send an editable copy, but you can’t save an InDesign .indd file.** DesignCraft exports IDML, which InDesign can open.\n\nIf the layout has to match exactly, keep editing in InDesign. Even with the same color values, three layouts came back in different colors.",
     evidence: {
       label: "What DesignCraft can open and save",
       href: "https://github.com/storytold/designcraft/blob/main/docs/file-format-parity.md",
     },
   },
   takeaway:
-    "**Choose DesignCraft for your own flyers, menus, zines and small booklets, or to get into an old .indd file.** Stay with InDesign for paid work with a deadline, for long books and for anyone who expects an .indd back.",
+    "**Choose DesignCraft if you control the layout and deliver a PDF.** It’s especially handy for a recurring newsletter where you can reuse the typography and quickly proof each issue.\n\n**Keep InDesign for shared production.** You’ll avoid repairing layouts after a handoff, and your team can review the same document through a link.",
   method: [
     [
       "InDesign is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "InDesign saved each layout as an IDML exchange file, unless it already came with one. We opened that file in DesignCraft’s web edition, made one planned text change and saved it again as IDML. InDesign opened the files by script; we didn’t open them by hand. It exported every page in the same run. An automatic check compared the files, and two AI models compared the pages. A layout passed only if the check and both models found nothing but the planned change. If only one model found a fault, a third reading decided. For two layouts, that reading came from the same model as one of the first two. InDesign crashed on one layout DesignCraft saved, so there were no pages to compare. 5 of 16 layouts passed.",
+      "We could compare 16 of 20 IDML layouts. Three lacked a fair comparison and we excluded one before testing.\n\nWe changed the text once in DesignCraft, saved the layout as IDML and reopened it in InDesign by script. We compared every exported page with InDesign’s own reopened copy, allowing only the planned edit.\n\nWe used an automated comparison and two AI models. A third reading settled disagreements, twice using a model from the first pair.\n\nFive layouts passed, four from the same project. None of the nine layouts with linked pictures passed, though the pictures weren’t always the cause.\n\nThree layouts changed color and lost their color profiles, but we couldn’t establish a cause. Two lost front pages and two broke lines differently.\n\nOther layouts lost italics or paragraph spacing, or shifted a frame or picture. One crashed InDesign on both attempts.",
     ],
   ],
   original: "indesign",
@@ -98,17 +97,17 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**DesignCraft makes it easy to rearrange an illustrated article.** The columns wrap around the painting as it moves from one side of this page to the other.",
+            "**You can move a picture even after the article is laid out.** Watch the columns narrow on one side of the painting and fill the space it leaves behind.",
           ],
         },
         {
           text: [
-            "When a story runs onto another page, link the text frames. In the 0.22.0 web edition, adding a line at the top pushed the extra text into the next frame.",
+            "Linked frames save you from cutting and pasting paragraphs between pages. When we added a line at the top, the extra text carried straight on into the next frame.",
           ],
         },
         {
           text: [
-            "For a whole book, allow time to check the page count. DesignCraft’s makers warn that adding pages automatically can leave extra ones that are hard to remove.",
+            "An article can still run out of room at the end of the last frame. Check the last sentence after a big edit, especially when the page count is fixed.",
           ],
         },
       ],
@@ -123,12 +122,39 @@ export const designcraft: AppGuide = {
     },
     {
       kind: "story",
+      id: "open-indd",
+      heading: "Can I reuse an old InDesign layout?",
+      blocks: [
+        {
+          text: [
+            "**You can recover an old layout, but expect to repair the text.** DesignCraft’s separate command-line tool opened all four .indd files we tried, and each lost some text.",
+          ],
+        },
+        {
+          text: [
+            "Without the original fonts, text no longer fit in 24 places in one flyer. Even with the right fonts and pictures, three frames cut off text in a 28-page booklet.",
+          ],
+        },
+        {
+          text: [
+            "Save a PDF before you give up access to InDesign so you can check each page. Keep a separate copy of any endnotes, which DesignCraft drops without warning.",
+          ],
+        },
+        {
+          text: [
+            "If you use the app from this page, ask for an IDML copy too. That’s the format we verified there.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
       id: "styles",
       heading: "How easy is it to restyle a layout?",
       blocks: [
         {
           text: [
-            "**One style change can update every heading that uses it.** In the 0.22.0 web edition, we could also give a single word its own style without changing the rest of the paragraph.",
+            "**It’s easy to change the look of a whole publication and still make exceptions.** For a newsletter, you can give every section heading a new look by editing its paragraph style.",
           ],
         },
         {
@@ -144,34 +170,17 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "The catch is space. Larger headings push the article down, so check the last line of each column before you print.",
-          ],
-        },
-      ],
-    },
-    {
-      kind: "story",
-      id: "open-indd",
-      heading: "Can I reuse an old InDesign layout?",
-      blocks: [
-        {
-          text: [
-            "**A flyer is easy to check, but allow extra time for a booklet.** DesignCraft’s 0.23.0 command-line tool opened all four .indd files we tried, but each lost some text.",
+            "A character style gives you finer control. You can highlight a name or a quotation without changing the rest of the paragraph.",
           ],
         },
         {
           text: [
-            "Without the original fonts, text no longer fit in 24 places in one flyer. Even with the right fonts and pictures, three frames cut off text in a 28-page booklet.",
+            "For a recurring logo or page number, put it on a parent page. Move it once and the change carries through to every page that uses that layout.",
           ],
         },
         {
           text: [
-            "Compare each page with a PDF of the original and check the endnotes separately. The importer skips them without warning.",
-          ],
-        },
-        {
-          text: [
-            "In the 0.22.0 web edition that Get installs, we tried IDML files only. We haven’t checked whether it opens .indd files.",
+            "**The part that takes time is checking the fit.** Make a headline bigger and you may need to move a picture or shorten the opening paragraph to keep the first page balanced.",
           ],
         },
       ],
@@ -183,12 +192,12 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Keep your mailing in InDesign if you need personalized copies today.** In DesignCraft’s 0.22.0 web edition, Data Merge wouldn’t let us choose our CSV file, so it made no copies.",
+            "**For personalized letters or invitations, keep using InDesign.** We couldn’t select our address list in DesignCraft’s Data Merge, so we couldn’t produce the individual copies.",
           ],
         },
         {
           text: [
-            "DesignCraft’s desktop guide describes importing a CSV. We haven’t tried that edition for a mailing, so test a few addresses before committing to a print run.",
+            "If you have the separate desktop app, try a few addresses first. It lists CSV import, but we haven’t verified that it completes a mailing.",
           ],
         },
       ],
@@ -200,12 +209,12 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but don’t send a full print run without a proof.** Ask the print shop whether it takes PDF/X-1a or PDF/X-4, because the Commercial Printing preset alone doesn’t select either standard.",
+            "**Yes, but ask the printer which PDF standard they accept.** You need to choose PDF/X-1a or PDF/X-4 yourself, even with the Commercial Printing preset.",
           ],
         },
         {
           text: [
-            "DesignCraft’s code shows that RGB colors in a layout or a placed PDF can fail its PDF/X-4 check, and a user reported bands in blue gradients with PDF/X-1a. For weekly client work, stick with InDesign until the printer approves a DesignCraft proof.",
+            "A placed PDF or a layout with RGB colors can fail the PDF/X-4 check. If you use PDF/X-1a, order a proof first, especially for skies or other smooth gradients.",
           ],
         },
       ],
@@ -213,16 +222,16 @@ export const designcraft: AppGuide = {
   ],
   notes: {
     "open-and-save-idml":
-      "IDML is the exchange format for moving a layout between the two. DesignCraft’s makers say the return trip isn’t proven on real files, and it drops endnotes when it opens one.",
+      "Both apps exchange layouts through IDML. Keep a separate copy of your endnotes because DesignCraft drops them on import.",
     "text-that-flows-from-frame-to-frame":
-      "Both can run one story through linked frames. DesignCraft’s makers say its automatic page creation can leave extra pages that are hard to delete, so link frames by hand.",
+      "Both apps carry text across linked frames. Link them by hand in DesignCraft to avoid extra pages.",
     "pdf-x-files-for-printers":
-      "DesignCraft’s PDF/X-4 check can flag RGB colors in a layout or a placed PDF. One user reported gray or brown bands in blue gradients with PDF/X-1a. Ask your printer for a proof.",
+      "DesignCraft can flag RGB colors in PDF/X-4 files. Check gradients on a printed proof before ordering a full run.",
   },
   questions: [
     [
       "Can I automate a page layout?",
-      "With DesignCraft’s separate command-line app, an AI assistant can use MCP to lay out text frames, apply styles and place pictures. We checked the code without running the server.",
+      "DesignCraft’s MCP server lets an AI assistant place images, lay out text frames and apply styles through the separate command-line tool. We verified those commands in the code.",
       "MCP server code",
       "https://github.com/storytold/designcraft/blob/d1cedf0989c950dabd1204e6e343b40510f42feb/crates/mcp/src/lib.rs",
     ],
@@ -234,31 +243,31 @@ export const designcraft: AppGuide = {
     ],
     [
       "Is DesignCraft ready for paid print work?",
-      "Start with a small job you can proof yourself. **Its makers still call it pre-alpha.** Check a printed copy before you order a full run, especially if the design has gradients.",
+      "**DesignCraft is still in pre-alpha.** Start with a small job and check a printed proof before you commit to a full run.",
       "What DesignCraft still lacks",
       "https://github.com/storytold/designcraft/blob/main/docs/gaps.md",
     ],
     [
       "Can I open my old layouts in DesignCraft after I cancel InDesign?",
-      "Yes, but not perfectly. DesignCraft reads .indd files without InDesign on your computer. **Before you cancel, save a PDF of each layout you care about**, so you can see what moved or went missing. Do it first for anything with endnotes, because DesignCraft loses them.",
+      "The separate command-line tool can read .indd files without InDesign installed. **Save PDF copies before you cancel** so you can spot missing text or changed line breaks.",
       "The open report about endnotes",
       "https://github.com/storytold/designcraft/issues/3941",
     ],
     [
       "Why do my fonts look wrong in DesignCraft?",
-      "DesignCraft swaps in another font when it can't find yours. Install the fonts, then choose Reload Fonts from the Type menu. If InDesign packaged your file, **keep it in the same folder as Document fonts** and DesignCraft will use those.",
+      "DesignCraft substitutes another font if yours is missing. Install the original fonts and choose Reload Fonts from the Type menu, or keep a packaged layout beside its Document fonts folder.",
       "DesignCraft's font notes",
       "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#6-installed-fonts-not-always-found-f",
     ],
     [
       "Does DesignCraft save my work reliably?",
-      "**Only when you press Save.** The version Get installs doesn’t keep unsaved work. DesignCraft’s notes describe a recovery copy every 30 seconds for its desktop app. One user reported a long layout that opened but wouldn’t save in an earlier version. **Before you move a long document, save a copy, close it and open it again.**",
+      "**Save manually and reopen a copy before you commit to a long project.** The app available here loses unsaved edits, and one user reported a long document that opened but wouldn’t save.",
       "The open report about saving",
       "https://github.com/storytold/designcraft/issues/3211",
     ],
     [
       "Can DesignCraft make PDF forms people fill in?",
-      "Yes. DesignCraft's documentation lists text fields, check boxes, menus and signature fields, and one user says it's mostly what they use it for. Forms don't work in PDF/X files, so export a regular PDF instead.",
+      "Yes. Export a regular PDF for fillable fields, checkboxes and signatures because PDF/X files don’t support interactive forms.",
       "What DesignCraft's forms can do",
       "https://github.com/storytold/designcraft/blob/main/docs/target-app-parity.md",
     ],
@@ -279,7 +288,7 @@ export const designcraft: AppGuide = {
     {
       name: "DesignCraft",
       love: "**Getting a simple layout or a fillable PDF form done** without paying.",
-      miss: "**Font handling and basic editing that always work.** These come from its public list of known problems, not from the reports counted here.",
+      miss: "**Smoother editing.** One user described the app freezing while they added pictures and text, making it hard to move frames.",
       quotes: [
         {
           text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",

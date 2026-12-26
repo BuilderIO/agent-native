@@ -51,25 +51,26 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "**For rearranging whole pages, Get installs PdfCraft’s web edition on your computer.** Check the layout after text edits, because even a one-word correction with the command-line tool moved nearby text.",
+      "**PdfCraft is a free PDF editor for people who combine documents, fill in forms and rearrange pages.** It’s less reliable for changing text, and we wouldn’t trust it to remove sensitive information.",
     good: [
-      "**Long PDFs are easy to navigate.** The Mac app lays out pages as thumbnails. Combine two PDFs with the command-line tool and each gets a bookmark, with its original bookmarks underneath.",
-      "**You can fill in ordinary forms.** Answers we saved with PdfCraft’s command-line tool on a Mac appeared in another reader. We tried three forms and didn’t check them in Acrobat, so do that if it’s what the recipient uses.",
+      "**Page thumbnails make long PDFs easy to navigate.** When you combine files with the command-line tool, each gets a bookmark with its original bookmarks underneath.",
+      "**You can fill in ordinary forms.** Answers saved with the command-line tool appeared in another reader, but check them in Acrobat if that’s what the recipient uses.",
       "**The desktop app works offline.** You don’t need an account, and the makers say they collect no usage data. There are versions for Mac, Windows and Linux.",
-      "**The web edition leaves your original alone.** Save puts a new copy in Downloads. We checked this with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099.",
+      "**The version Get installs leaves your original alone.** Save puts a copy in Downloads.",
     ],
     bad: [
-      "**Don’t trust it with sensitive redactions.** Blacking out a small label in the Mac app erased the photo behind it. With the command-line tool, the word survived in hidden picture descriptions that screen readers can read.",
+      "**Don’t trust it with sensitive redactions.** Blacking out a label in the Mac app erased the photo behind it, while the command-line tool left the word in hidden descriptions that screen readers can read.",
       "**A small edit can shift the layout.** Replacing one word with the command-line tool moved bullets and indents on the page. The makers also warn that Word export loses the layout.",
-      "**Try printing before you need a paper copy.** Print did nothing in Agent-Native Desktop. The same web edition opened the print window in Chrome. Users also report color pages when grayscale is checked, and A3 instead of A4.",
+      "**Try printing before you need a paper copy.** Print opened a dialog in Chrome but did nothing in Agent-Native Desktop.",
+      "**Check paper size and color.** Users have reported A3 instead of A4 and color pages with grayscale selected.",
       "**Give the command-line tool a new filename.** By default it overwrites the original, as it did when we saved without one.",
     ],
   },
   headline: "How does PdfCraft feel next to Acrobat?",
-  body: "**You can browse bookmarks without losing sight of the document.** PdfCraft for Mac puts editing, conversion and signing tools along the top, much like Acrobat Pro.",
+  body: "**Acrobat users will recognize the toolbar above the page** with editing, conversion and signing tools. You can browse bookmarks without losing sight of the document.",
   result:
     "You can see two pages side by side in either app, handy when a map or photo crosses the fold.",
-  snag: "PdfCraft for Mac labels some tools “Ready” and grays out others. A familiar button doesn’t always mean the feature is available.",
+  snag: "Some tools are marked “Ready” while others are grayed out. A familiar button doesn’t always mean the feature is available.",
   comparison: "Features: can PdfCraft replace Acrobat?",
   tradeoff:
     "PdfCraft covers reading, commenting and rearranging pages, **but can’t add a trusted signing timestamp** like Acrobat or scan directly from a paper scanner without a separate app.",
@@ -105,15 +106,21 @@ export const pdfcraft: AppGuide = {
         },
       ],
     },
-    body: "**These results cover rotating and deleting pages only.** We used three original PDFs and 20 PDFs made from published presentations.",
+    body: "**Check the saved copy in your usual reader.** The file grade covers rotating and deleting pages only.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",
     },
   },
   takeaway:
-    "**Try PdfCraft for reading, commenting and reorganizing PDFs.** Save a copy in the edition you plan to use and check it in your usual reader.\n\nIf you need paper copies, try printing too.\n\nPrint did nothing in Agent-Native Desktop.\n\n**Keep Acrobat if you need trusted timestamps.** Adobe’s guide explains how to add one.\n\nCheck the cancellation terms before starting a subscription.\n\n**Use another tool for sensitive redactions.** A black box on the page can hide a word that’s still in the file.",
+    "**Choose PdfCraft for reading, commenting and organizing pages.** Check a saved copy and try printing before you need paper copies.\n\n**Keep Acrobat for trusted timestamps.** Adobe explains how to add one, but check cancellation terms before subscribing.\n\n**Use another tool for sensitive redactions.** A black box on the page can hide a word that’s still in the file.",
   method: [
+    [
+      "Get installs the web edition. We checked Save with PdfCraft 0.23.2 in Agent-Native Desktop 0.2.2099 and compared the interface in the Mac apps.",
+    ],
+    [
+      "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and checked answers on three forms in MuPDF, not Acrobat.",
+    ],
     [
       "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same.",
     ],
@@ -140,7 +147,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "**Rearranging pages is easy, but check how the finished PDF looks.** In the Mac app every page is a thumbnail, so you can spot one that’s out of order.\n\nXDA’s reviewer calls Organize pages “probably one of the tools I rely on most”.\n\nAll 23 PDFs kept both page edits in the web edition, but only ten clearly looked right. Six showed differences and we couldn’t tell for the other seven.\n\n**Check the text too if people will search or copy from it.** We split a book into ten files with the command-line tool.\n\nThe pages looked the same, but some of the text underneath had changed, such as a missing title or a different hyphen.",
+      body: "**Thumbnails make it easy to spot a page that’s out of order.** When you combine PDFs with the command-line tool, bookmarks keep each document easy to find.\n\nXDA’s reviewer calls Organize pages “probably one of the tools I rely on most”. Our web copies kept both page edits, but some looked different and others were too close to call.\n\n**Check the text if people will search or copy it.** When we split a book with the command-line tool, the pages looked the same but a title went missing from the underlying text and a hyphen changed.",
       images: [
         {
           label: "PdfCraft",
@@ -171,7 +178,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**For ordinary forms, yes.** MuPDF showed the answers on all three forms we filled in with PdfCraft’s Mac command-line tool.\n\nWe didn’t check them in Acrobat.\n\nPdfCraft’s makers warn that some older government forms have limited support.\n\n**Some signatures need more.** You can type a signature and date, but PdfCraft can’t add a trusted timestamp to confirm when you signed.",
+      body: "**For ordinary forms, yes.** MuPDF showed the answers we saved with the command-line tool, but we didn’t check them in Acrobat.\n\nPdfCraft’s makers warn that some older government forms have limited support. You can type a signature and date, but PdfCraft can’t add a trusted timestamp to confirm when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -265,7 +272,7 @@ export const pdfcraft: AppGuide = {
     ],
     [
       "Can PdfCraft read a scanned document?",
-      "**For clean English print, it can help you search.** On a Mac, PdfCraft’s command-line tool recognized about 95 in every 100 words on pages we turned into pictures to imitate scans. Check names and numbers before copying them. Accents can come out as question marks.",
+      "**It can make clean English print searchable.** The command-line tool recognized about 95 in every 100 words in our simulated scans.\n\nCheck names and numbers before copying them. Accents can come out as question marks.",
       "PdfCraft on reading scans",
       "https://github.com/storytold/pdfcraft/blob/v0.23.2/crates/ocr/README.md",
     ],

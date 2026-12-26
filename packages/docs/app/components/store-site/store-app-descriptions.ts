@@ -11,13 +11,13 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   photocraft: [
     "PhotoCraft is a free, open-source photo editor for retouching portraits, combining photos and designing graphics. Its layers keep photos, text and artwork separate, so you can change one part of a composition without rebuilding the rest.",
-    "Give a portrait a softer look, bring detail back into a landscape or create a series of posters with the same artwork and different headlines. PhotoCraft gives you control over everything from the color of the whole image to the edge of a single mask.",
+    "If you make posters, reuse the artwork and change just the headline. For portraits and landscapes, adjust color across the whole image or paint a mask to soften skin or bring out shadow detail.",
     "PhotoCraft is in early alpha. Save often and keep your original PSDs, because some files look different in PhotoCraft than in Photoshop.",
   ],
   figcraft: [
-    "FigCraft is a free, open-source design tool for websites and apps. Lay out a whole page on one canvas, and use auto layout to keep photos, headings and buttons evenly spaced as the content changes.",
-    "Say you’re designing a travel page. Give each trip its own card, turn on wrapping, then narrow the page to see the cards fall into fewer columns. Make the Book button a component, and a new color on the main one reaches every copy.",
-    "FigCraft works offline, and you can start without an account. Keep your original Figma files, because some designs look different in FigCraft than in Figma.",
+    "FigCraft is a free, open-source tool for designing websites and apps offline. It’s a good fit if you work alone and want to try a clickable prototype before writing code.",
+    "On a travel page, auto layout can keep cards evenly spaced and wrap them into fewer columns as the page narrows. Make the Book button a component, and a new color on the main one reaches every copy.",
+    "You can start without an account. Keep your original Figma files, because some designs look different in FigCraft than in Figma.",
   ],
   hyperframes: [
     "HyperFrames is a free, open-source tool that turns web pages into videos. You combine footage, sound and captions with graphics built in HTML, CSS and JavaScript, or ask an AI agent to make the changes.",
@@ -67,12 +67,12 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   effectcraft: [
     "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then use keyframes to decide when each one moves.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
-    "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. Get installs the web edition, where H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
+    "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
   ],
   filmcraft: [
     "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, the layout and trim tools should look familiar.",
     "Start with an interview. Cut the pauses, cover the joins with supporting footage and lay music underneath. Then import an SRT file for the captions.",
-    "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. Get installs the web edition, which can’t open Premiere projects directly. Its 4K exports can stop partway, so leave time to try again.",
+    "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. It can’t open Premiere Pro projects, and a 4K export can stop partway, so leave time to try again.",
   ],
   helio: [
     "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so you can see how the tune moves against the bass.",
@@ -110,9 +110,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor. Keep the original project if you export a Photoshop file, since text can turn into pixels.",
   ],
   designcraft: [
-    "DesignCraft is a free page layout app for books, magazines and reports. Get installs the web edition.",
+    "DesignCraft is a free layout app for people making newsletters, magazines and reports to share as PDFs. Get installs the web edition.",
     "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
-    "DesignCraft is still in pre-alpha. It can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
+    "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
   immich: [
     "Immich gives you a private library for photos and videos. The Agent-Native edition keeps the library on one Linux computer and needs Docker on a 64-bit Intel or AMD machine.",
@@ -120,9 +120,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "This edition doesn’t connect to other devices and leaves out the map. For automatic phone backups, face groups or searches like “sunset at the beach,” use the full version on a server you manage.",
   ],
   lightcraft: [
-    "LightCraft is a free photo editor for sorting a shoot and adjusting light and color without changing the originals.",
+    "LightCraft is a free photo editor for photographers who keep their work on one computer. Sort a shoot and adjust light and color without changing the originals.",
     "On a Mac, zoom in on two shots together to see which one has the eyes in focus. Rate the sharper frame, then save your picks as a PDF contact sheet with filenames.",
-    "Get is paused because the web edition repeatedly crashed during large RAW exports. For RAW files or a Lightroom Classic catalog, use the standalone app. It’s still in alpha, and imported Smart Collections become ordinary albums that no longer update automatically.",
+    "Get is paused because the web edition repeatedly crashed during large RAW exports. For RAW files or a Lightroom Classic catalog, use the standalone app.",
+    "The standalone app is still in alpha. Imported Smart Collections become ordinary albums that no longer update automatically.",
   ],
   squoosh: [
     "Squoosh is a free image compressor for the web. It shows the original and the smaller copy side by side so you can see what you lose as the file shrinks.",
@@ -191,14 +192,14 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You’ll need a Storybook running locally. Enter its address in Agent-Native to open it in a separate tab beside your coding agent.",
   ],
   deckcraft: [
-    "DeckCraft is a free slide editor for people who write their own talks. If you’ve used PowerPoint, you’ll recognize the tabs, slide thumbnails and space for speaker notes.",
-    "For a lesson, put a question on one slide and the answer on the next. Drag the pair into place and keep your explanation in the notes.",
-    "This web edition can’t use fonts installed on your computer. Check line breaks and symbols in imported slides, and rehearse any video or complex animations on the computer you’ll present from.",
+    "DeckCraft is a free slide editor for people who write and present their own talks. PowerPoint users will recognize the tabs, thumbnails and speaker notes.",
+    "Arrange a lesson in the slide sorter, add charts and pictures, and keep longer explanations in your notes.",
+    "This version can’t use fonts installed on your computer. Check line breaks and symbols, and rehearse video and animations on the computer you’ll use.",
   ],
   gridcraft: [
-    "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. This web edition downloads a new copy when you save.",
-    "Enter a month of sales, add up the figures for each product and chart the totals. If a column shows # signs, try widening it first. A substitute font can take up more space.",
-    "Clear filters before deleting rows or you could lose hidden rows too. GridCraft can’t run Excel macros, and saving as .xlsx strips them from the copy. Keep the original workbook.",
+    "GridCraft is a free spreadsheet editor for people who work on Excel files on their own. Saving downloads a new copy.",
+    "Use formulas and charts to compare monthly sales or plan a budget. If a substitute font leaves a column full of # signs, try widening it.",
+    "Clear filters before deleting rows or you could lose hidden rows too. Keep the original workbook because GridCraft can’t run Excel macros and saving as .xlsx strips them from the copy.",
   ],
   memos: [
     "Memos is a private notebook for short notes and attachments on one Mac. Notes appear in a feed, so you can write without choosing a folder first.",
@@ -216,9 +217,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "For help drafting slides with Claude Code or Codex, you’ll need the separate terminal edition, Node.js and a terminal that stays open while you work.",
   ],
   pdfcraft: [
-    "PdfCraft is a free PDF editor for assembling documents to share. This web edition saves a new copy in Downloads.",
-    "Combine a cover letter and scanned receipts, rotate a sideways receipt and delete blank pages. Keep signed originals because editing can invalidate a signature.",
-    "Don’t rely on PdfCraft to redact sensitive information. The command-line tool can leave hidden text in picture descriptions, and the Mac app can erase a whole photo. Give the command-line tool a new filename or it will overwrite the original.",
+    "PdfCraft is a free PDF editor for assembling documents to share. Saving puts a new copy in Downloads.",
+    "Combine files, rotate sideways pages and delete blanks. Keep signed originals because editing can invalidate a signature.",
+    "Don’t rely on PdfCraft to redact sensitive information. Its Mac app can erase an entire photo and its command-line tool can leave hidden text in picture descriptions.",
+    "Give the command-line tool a new filename or it will overwrite the original.",
   ],
   univer: [
     "Univer Sheets is a free spreadsheet for lists and calculations you keep on one Mac. It saves each edit as you finish it.",
@@ -227,8 +229,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   wordcraft: [
     "WordCraft is a free word processor for letters, essays and reports you write on your own. Its ribbon puts familiar Word controls above the page.",
-    "Open a Word draft, organize it with headings and add a table of figures. Check page references before sharing it. Text and tables can fall on different pages in Word.",
-    "WordCraft is still in alpha and has no version history. Save a dated copy before a big edit. PDF export can fail in this web edition.",
+    "Organize a draft with headings and add a table of figures. Check page references before sharing because text and tables can move in Word.",
+    "WordCraft is still in alpha and has no version history, so save a dated copy before a big edit. PDF export can fail in the version you get here.",
   ],
   presenton: [
     "Presenton is a slide editor for people who want to start with an outline. You can write slides by hand or ask an AI model to draft them.",
@@ -281,8 +283,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. This edition needs a Mac with Apple silicon.",
   ],
   calendar: [
-    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. See how meetings fit together, add Focus Blocks around them, and let guests pick a slot from your bookable hours.",
-    "It is a free alpha, and it is early. Keep Google Calendar handy for repeating events: files with them are rejected and you are directed to Google Calendar instead. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
+    "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and see how your meetings fit together.",
+    "It is a free alpha, so keep Google Calendar handy for repeating events, whose files are rejected. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
   ],
   mail: [
     "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. Conversations that need attention come to the front, and you can work through them from the keyboard with replies beside their history.",
@@ -290,23 +292,23 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   mailcraft: [
     "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window with sample messages already loaded. Browse the folder list and reading pane, open your calendar, and see how a busy inbox looks before you commit to anything.",
-    "You can import mail you saved as .eml or .mbox files and read it on your computer. This version can’t connect to a live Gmail or Outlook account, so it won’t send or receive mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
+    "You can import mail you saved as .eml or .mbox files and read it on your computer, but this version can’t connect to a live Gmail or Outlook account or send mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
   ],
   "open-webui": [
     "Open WebUI is a chat workspace where you choose the model behind your answers. Run a model on your own computer, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
-    "The app is free, but you supply the models and look after the setup. If you use a remote model, your messages go to that provider. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
+    "The app is free, but you supply the models and look after the setup, and groups over 50 people in 30 days must keep its name and logo without permission or a license. If you use a remote model, your messages go to that provider.",
   ],
   openclaw: [
-    "OpenClaw is a free, open-source assistant that runs on your computer in a private folder. Chat with agents from the Control UI, watch tool runs as they work, and manage local sessions without sending your setup to a hosted service.",
+    "OpenClaw is a free, open-source assistant that runs on your computer. Chat with it from the Control UI, watch tool runs as they work, and manage local sessions without sending your setup to a hosted service.",
     "The edition here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download. You also choose the model and pay any usage charges yourself.",
   ],
   stackedit: [
     "StackEdit is a free, open-source Markdown editor that runs in your browser, with nothing to install. Write a post, README or set of notes on the left while the finished page builds beside it and scrolls along as you type.",
-    "Keep the original of anything long. Files past about 250,000 characters can lose their ending in the browser, and a saved copy will not bring the missing text back. Long manuscripts and files with pictures beside them are harder to keep there.",
+    "Keep the original of anything long: files past about 250,000 characters can lose their ending in the browser, and a saved copy won’t bring the missing text back. Long manuscripts and files with pictures beside them are hard to keep there.",
   ],
   "super-productivity": [
     "Super Productivity combines a to-do list, a timer and a daily planner that adds up your time estimates. Give each task an estimate, block out your day, and compare the time you planned with the time you spent, which helps if you bill by the hour.",
-    "Tasks stay in your browser storage with no account, and this edition keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
+    "Tasks stay in your browser storage with no account, and the version Get installs keeps them on one computer. There is no sync to your phone here; use the full version from its maker if you add tasks from several devices.",
   ],
   plannotator: [
     "Plannotator helps you review a plan before the work begins. Open a proposal, revise the wording in a Markdown editor, and attach questions to the passages that need a decision, so reviewers argue about the exact lines instead of talking past each other.",
