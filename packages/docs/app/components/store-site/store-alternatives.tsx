@@ -169,12 +169,12 @@ const pageWords = (page: Page, slug: string) =>
 const pageOriginal = (page: Page, slug: string) =>
   page.stage2?.original ?? originalGuide(slug);
 const panel =
-  "flex flex-col gap-10 md:gap-14 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
+  "flex flex-col gap-12 md:gap-16 px-[var(--b-hero-px)] py-[var(--spacing-12)]";
 const title =
   "m-0 text-balance text-[clamp(2rem,4vw,3.75rem)] leading-[1.06] font-medium tracking-[-0.04em] [overflow-wrap:anywhere]";
 const intro =
   "m-0 text-pretty text-lg leading-relaxed text-[var(--b-text-secondary)]";
-const body = intro + " lg:max-w-[75%]";
+const body = intro + " max-w-[68ch]";
 const link =
   "inline-flex items-center gap-2 text-sm font-medium text-[var(--b-text-primary)] hover:underline underline-offset-4";
 const researchLinks =
@@ -1237,7 +1237,7 @@ function AppSections({
           <section
             key={id}
             id={"option-" + id}
-            className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+            className="scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
           >
             <h3 className="m-0 text-2xl font-medium tracking-tight">
               {about ? (
@@ -1347,12 +1347,14 @@ function AppSections({
                         <ul className="m-0 grid gap-x-6 gap-y-1 ps-4 text-[var(--b-text-secondary)] sm:grid-cols-2">
                           {item.features.map((feature) => (
                             <li key={feature} className="list-disc">
-                              {feature}
+                              <Highlights text={feature} />
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <p className={body}>{item.description}</p>
+                        <p className={body}>
+                          <Highlights text={item.description} />
+                        </p>
                       )}
                     </>
                   )}

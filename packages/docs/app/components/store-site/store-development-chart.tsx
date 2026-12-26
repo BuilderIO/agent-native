@@ -174,58 +174,105 @@ export function Development({
       !hasChanges(item) || (item.score === null && reasons?.has(item.name)),
   );
   const charted = items.filter((item) => !inOpen.includes(item));
+  const pairWithReleases = charts.length === 1 && inOpen.length > 0;
+  const chartGrid =
+    charts.length === 1
+      ? "grid-cols-1 max-w-xl"
+      : charts.length === 2
+        ? "grid-cols-1 sm:grid-cols-2 sm:gap-x-10"
+        : charts.length === 3
+          ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-9"
+          : "grid-cols-2 sm:gap-x-9 lg:grid-cols-4";
   return (
     <section
       id="development"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
         {developmentTitle}
       </h2>
       {note && (
-        <p className={"mt-3 mb-0 max-w-[72ch] leading-relaxed " + muted}>
+        <p className={"mt-4 mb-0 max-w-[68ch] leading-relaxed " + muted}>
           <Highlights text={note} />
         </p>
       )}
-      {charts.length > 0 && (
-        <>
-          <ul
+      {pairWithReleases ? (
+        <div className="mt-6 grid gap-8 md:grid-cols-2 md:items-start md:gap-x-12">
+          <div className="min-w-0">
+            <ul className="m-0 grid list-none grid-cols-1 gap-y-6 p-0">
+              {charts.map((item) => (
+                <li
+                  key={item.name}
+                  className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0"
+                >
+                  <div className="mb-2 flex flex-col items-start justify-end gap-x-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+                    <a
+                      href={item.changes.url}
+                      className="min-w-0 font-medium underline-offset-4 hover:underline"
+                    >
+                      <EditorLabel name={item.name} />
+                    </a>
+                    <Grade value={item.score} />
+                  </div>
+                  <ChangesLine item={item} peak={peak} alone />
+                </li>
+              ))}
+            </ul>
+            <p className={"mt-3 mb-0 text-sm " + muted}>{chartNote(charts)}</p>
+          </div>
+          <div
             className={
-              "mt-5 mb-0 grid list-none gap-x-5 gap-y-6 p-0 sm:grid-cols-2 sm:gap-x-9 lg:grid-cols-4 " +
-              (charts.length > 1 ? "grid-cols-2" : "grid-cols-1")
+              "min-w-0 max-w-[68ch] text-[15px] leading-relaxed [&>ul]:mt-0 [&_a]:font-medium [&_a]:text-[var(--b-text-primary)] " +
+              muted
             }
           >
-            {charts.map((item) => (
-              <li
-                key={item.name}
-                className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0"
+            <Releases items={inOpen} reasons={reasons} graded />
+          </div>
+        </div>
+      ) : (
+        <>
+          {charts.length > 0 && (
+            <>
+              <ul
+                className={
+                  "mt-6 mb-0 grid list-none gap-x-5 gap-y-6 p-0 " + chartGrid
+                }
               >
-                <div className="mb-2 flex flex-col items-start justify-end gap-x-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
-                  <a
-                    href={item.changes.url}
-                    className="min-w-0 font-medium underline-offset-4 hover:underline"
+                {charts.map((item) => (
+                  <li
+                    key={item.name}
+                    className="row-span-2 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0"
                   >
-                    <EditorLabel name={item.name} />
-                  </a>
-                  <Grade value={item.score} />
-                </div>
-                <ChangesLine
-                  item={item}
-                  peak={peak}
-                  alone={charts.length === 1}
-                />
-              </li>
-            ))}
-          </ul>
-          <p className={"mt-4 mb-0 text-sm " + muted}>{chartNote(charts)}</p>
+                    <div className="mb-2 flex flex-col items-start justify-end gap-x-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+                      <a
+                        href={item.changes.url}
+                        className="min-w-0 font-medium underline-offset-4 hover:underline"
+                      >
+                        <EditorLabel name={item.name} />
+                      </a>
+                      <Grade value={item.score} />
+                    </div>
+                    <ChangesLine
+                      item={item}
+                      peak={peak}
+                      alone={charts.length === 1}
+                    />
+                  </li>
+                ))}
+              </ul>
+              <p className={"mt-4 mb-0 text-sm " + muted}>
+                {chartNote(charts)}
+              </p>
+            </>
+          )}
+          {inOpen.length > 0 && (
+            <div className={"max-w-[68ch] text-sm leading-relaxed " + muted}>
+              <Releases items={inOpen} reasons={reasons} graded />
+            </div>
+          )}
         </>
       )}
-      {inOpen.length > 0 && (
-        <div className={"max-w-[80ch] text-sm leading-relaxed " + muted}>
-          <Releases items={inOpen} reasons={reasons} graded />
-        </div>
-      )}
-      <details className={"mt-4 max-w-[80ch] text-sm leading-relaxed " + muted}>
+      <details className={"mt-5 max-w-[68ch] text-sm leading-relaxed " + muted}>
         <summary className="w-fit cursor-pointer">{text.method}</summary>
         <p className="mt-3 mb-0">
           {developmentRule} {developmentLimits}

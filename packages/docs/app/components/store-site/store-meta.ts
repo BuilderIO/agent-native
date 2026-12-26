@@ -9,6 +9,7 @@ import {
   withDefaultSocialImage,
 } from "../../seo";
 import { DOCS_LOCALES, sitePathForLocale } from "../docs-locale";
+import { stripHighlights } from "./store-highlights";
 import { isModIndexable } from "./store-mod-details";
 import type { Mod } from "./store-mods-data";
 import { modsHub, modsHubPage, storeModPage } from "./store-pages";
@@ -20,17 +21,21 @@ export function pageMeta(
   description: string = tagline,
   card?: string,
 ) {
+  const cleanTitle = stripHighlights(title);
+  const cleanDescription = stripHighlights(description);
+  const cleanImageTitle =
+    imageTitle === null ? null : stripHighlights(imageTitle);
   return withDefaultSocialImage(
     [
-      { title },
-      { name: "description", content: description },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-      ...storeSocialImageMeta(card, imageTitle ?? title),
+      { title: cleanTitle },
+      { name: "description", content: cleanDescription },
+      { name: "twitter:title", content: cleanTitle },
+      { name: "twitter:description", content: cleanDescription },
+      ...storeSocialImageMeta(card, cleanImageTitle ?? cleanTitle),
     ],
-    imageTitle === null
+    cleanImageTitle === null
       ? DEFAULT_SOCIAL_IMAGE
-      : agentNativeSocialImageUrl(imageTitle),
+      : agentNativeSocialImageUrl(cleanImageTitle),
   );
 }
 export const STORE_META = {
@@ -130,7 +135,9 @@ export function storeModMeta(
             image,
             screenshot: image,
             softwareRequirements: app.name,
-            featureList: "id" in detail ? detail.task : detail.workflow,
+            featureList: stripHighlights(
+              "id" in detail ? detail.task : detail.workflow,
+            ),
             mainEntityOfPage: url,
           },
           storeBreadcrumbs([

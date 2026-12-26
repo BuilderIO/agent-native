@@ -466,9 +466,9 @@ export function ComparisonQuestions({
   return (
     <section
       id="questions"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
-      <h2 className="m-0 mb-4 text-2xl font-medium tracking-tight">
+      <h2 className="m-0 mb-5 text-2xl font-medium tracking-tight">
         {heading ?? article.faqHeading}
       </h2>
       <QuestionColumns

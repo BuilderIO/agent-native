@@ -75,42 +75,38 @@ export function EditorPerformance({
   return (
     <section
       id="performance"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
       <GradedHeading value={score}>{copy.title}</GradedHeading>
-      {summary.split("\n\n").map((paragraph, index) => (
-        <p
-          key={index}
-          className="mt-3 mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]"
-        >
-          <Highlights text={paragraph} />
-        </p>
-      ))}
-      {trial.apart && <ApartGrades trial={trial} />}
-      {gradedExtras.map((extra) => (
-        <div
-          key={extra.source}
-          className="mb-4 max-w-[74ch] leading-relaxed text-[var(--b-text-secondary)]"
-        >
-          {extra.summary.split("\n\n").map((paragraph, index) => (
-            <p key={index} className="mt-0 mb-2">
-              <Highlights text={paragraph} />
-            </p>
-          ))}
-          {extra.apart && (
-            <>
-              <ApartGrades trial={extra} />
-              {[...new Set(Object.values(extra.gradeNotes ?? {}))].map(
-                (note) => (
-                  <p key={note} className="m-0 text-sm">
-                    {note}
-                  </p>
-                ),
-              )}
-            </>
-          )}
-        </div>
-      ))}
+      <div className="mt-4 mb-6 grid max-w-[68ch] gap-3 leading-relaxed text-[var(--b-text-secondary)]">
+        {summary.split("\n\n").map((paragraph, index) => (
+          <p key={index} className="m-0">
+            <Highlights text={paragraph} />
+          </p>
+        ))}
+        {trial.apart && <ApartGrades trial={trial} />}
+        {gradedExtras.map((extra) => (
+          <div key={extra.source} className="grid gap-3">
+            {extra.summary.split("\n\n").map((paragraph, index) => (
+              <p key={index} className="m-0">
+                <Highlights text={paragraph} />
+              </p>
+            ))}
+            {extra.apart && (
+              <>
+                <ApartGrades trial={extra} />
+                {[...new Set(Object.values(extra.gradeNotes ?? {}))].map(
+                  (note) => (
+                    <p key={note} className="m-0 text-sm">
+                      {note}
+                    </p>
+                  ),
+                )}
+              </>
+            )}
+          </div>
+        ))}
+      </div>
       <ul className="m-0 mb-5 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
         {names.map((name) => (
           <li key={name} className="flex items-center gap-2">
@@ -126,7 +122,7 @@ export function EditorPerformance({
       {notes.map((note) => (
         <p
           key={note}
-          className="mt-0 mb-5 max-w-[74ch] text-sm text-[var(--b-text-secondary)]"
+          className="mt-0 mb-5 max-w-[68ch] text-sm text-[var(--b-text-secondary)]"
         >
           {note}
         </p>
@@ -198,7 +194,7 @@ export function EditorPerformance({
           ].flatMap(rowsFor)}
           showAll
         />
-        <div className="mt-5 max-w-[78ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+        <div className="mt-5 max-w-[68ch] space-y-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
           <p>{text.scope}</p>
           <p>{text.method}</p>
           <p>{text.limits}</p>
@@ -242,7 +238,7 @@ export function EditorPerformance({
         </div>
       </details>
       {text.note && (
-        <p className="mt-3 mb-0 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
+        <p className="mt-3 mb-0 max-w-[68ch] text-sm text-[var(--b-text-secondary)]">
           {text.note}
         </p>
       )}
