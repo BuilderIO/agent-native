@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const hyperframes: AppGuide = {
@@ -67,6 +68,35 @@ export const hyperframes: AppGuide = {
     "One developer got a first cut of a demo from an AI agent. Another user found it painfully slow to edit footage on Linux.",
   original: "after-effects",
   stories: [
+    {
+      kind: "story",
+      id: "your-footage",
+      heading: "Can you use your own footage, not just graphics?",
+      blocks: [
+        {
+          text: [
+            "**Yes. Your clips sit on a timeline under the title.** This short film has seven clips with a title over the first one.",
+          ],
+        },
+        {
+          text: [
+            "The project is still a web page, so expect some changes to need code or an AI agent.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "HyperFrames",
+              src: "/store-preview/guides/after-effects/hyperframes-main.webp",
+              alt: "A short film in HyperFrames, with the title Arctic Norway over a snowy river valley and seven clips on the timeline",
+              width: 3200,
+              height: 2000,
+            },
+          ],
+        },
+      ],
+      credit: [...creditParts([works.fjords])],
+    },
     {
       kind: "story",
       id: "new-numbers",
