@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, resolve } from "node:path";
 
 import type { DocsLocale } from "../components/docs-locale";
 import {
@@ -22,31 +21,7 @@ export type GuideI18nKind = "shared" | "comparison" | "review";
 const LOCALE_PATTERN = /^[a-z]{2}-[A-Z]{2}$/;
 const SEGMENT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 
-function viteServer(env?: { SSR: boolean }) {
-  return env?.SSR;
-}
-
-const globLoaders: Partial<Record<string, () => Promise<unknown>>> = viteServer(
-  import.meta.env,
-)
-  ? import.meta.glob("../i18n/guides/*/{comparisons,reviews}/*.json", {
-      import: "default",
-    })
-  : {};
-
 const cache = new Map<string, GuideI18nBundle | null>();
-
-function relativeKey(
-  locale: string,
-  kind: GuideI18nKind,
-  slugOrId: string | undefined,
-): string | null {
-  if (!LOCALE_PATTERN.test(locale)) return null;
-  if (kind === "shared") return `../i18n/guides/${locale}/shared.json`;
-  if (!slugOrId || !SEGMENT_PATTERN.test(slugOrId)) return null;
-  const folder = kind === "comparison" ? "comparisons" : "reviews";
-  return `../i18n/guides/${locale}/${folder}/${slugOrId}.json`;
-}
 
 function bundlePath(
   locale: string,
@@ -54,12 +29,7 @@ function bundlePath(
   slugOrId: string | undefined,
 ): string | null {
   if (!LOCALE_PATTERN.test(locale)) return null;
-  const root = join(
-    dirname(fileURLToPath(import.meta.url)),
-    "..",
-    "i18n",
-    "guides",
-  );
+  const root = resolve("app", "i18n", "guides");
   if (kind === "shared") return join(root, locale, "shared.json");
   if (!slugOrId || !SEGMENT_PATTERN.test(slugOrId)) return null;
   const folder = kind === "comparison" ? "comparisons" : "reviews";
@@ -103,33 +73,6 @@ export function loadGuideI18n(
   }
   cache.set(path, bundle);
   return bundle;
-}
-
-export async function loadGuideI18nAsync(
-  locale: DocsLocale,
-  kind: GuideI18nKind,
-  slugOrId?: string,
-): Promise<GuideI18nBundle | null> {
-  if (locale === "en-US") return null;
-  const key = relativeKey(locale, kind, slugOrId);
-  if (!key) return null;
-  const cached = cache.get(key);
-  if (cached !== undefined) return cached;
-  const loader = globLoaders[key];
-  if (loader) {
-    try {
-      const mod = await loader();
-      const bundle = parseBundleObject(mod);
-      cache.set(key, bundle);
-      return bundle;
-    } catch {
-      cache.set(key, null);
-      return null;
-    }
-  }
-  const sync = loadGuideI18n(locale, kind, slugOrId);
-  cache.set(key, sync);
-  return sync;
 }
 
 export function resolveUnit(
