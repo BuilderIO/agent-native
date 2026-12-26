@@ -823,6 +823,9 @@ it("updates the ranking without inventing scores for apps with no weighted evide
     ["Brave", "49.3"],
     // oracle-change: ComfyUI and InvokeAI were timed on December 25.
     ["ComfyUI", "94.5"],
+    // oracle-change: FigCraft and OpenPencil were timed on December 25.
+    ["FigCraft", "100.0"],
+    ["OpenPencil", "22.9"],
     // oracle-change: RustyFiles was timed against Finder on December 24.
     ["RustyFiles", "70.3"],
     ["Zen", "100.0"],

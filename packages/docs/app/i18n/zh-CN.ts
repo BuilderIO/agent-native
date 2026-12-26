@@ -4185,6 +4185,8 @@ const zhCN = {
       "我们测速的是 Lightroom Classic，即同一 Adobe 套餐包含的桌面应用。较新的 Lightroom 应用会打开已登录账户自己的图库，因此没有测速。Lightroom Classic 的速度评分计入 Lightroom 的总分。",
     lightroomClassicGrade:
       "darktable 的评分是 C，Lightroom Classic 和 RawTherapee 的评分都是 D。调亮照片时 darktable 最快，导出照片时 Lightroom Classic 最快。显示新文件夹时，Lightroom Classic 用时比另外两款长得多；调亮和导出照片时，RawTherapee 用时长得多。",
+    designAppsTimed:
+      "FigCraft 和 OpenPencil 的速度评分只比较这两款应用，测试用的是一个有 9,704 个图层的大型设计文件。如果文件较小，两者的差距可能会小得多。FigCraft 在浏览器中运行，使用的是我们自己 Mac 上的副本，因此它的用时不包括加载网页应用的时间。Figma 和 Agent-Native Design 没有参加这项测试。",
   },
   grades: {
     app: "应用",

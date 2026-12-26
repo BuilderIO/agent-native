@@ -675,28 +675,17 @@ export const gradeReasons: Partial<
           "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
-      },
     },
     Figma: {
       Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
+        sentence: "We haven’t timed Figma.",
+        status: "Not tested",
       },
     },
     OpenPencil: {
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
-        status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
       "User feedback": {
@@ -2690,17 +2679,11 @@ export const gradeReasons: Partial<
           "Our screenshots let us judge how 6 of the 19 returned designs looked when first opened in FigCraft. That’s too few to grade compatibility.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
-      },
     },
     Figma: {
       Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
+        sentence: "We haven’t timed Figma.",
+        status: "Not tested",
       },
     },
   },
@@ -3352,20 +3335,14 @@ export const gradeReasons: Partial<
   "reviews/openpencil": {
     Figma: {
       Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
-        status: "Not graded",
+        sentence: "We haven’t timed Figma.",
+        status: "Not tested",
       },
     },
     OpenPencil: {
       Compatibility: {
         sentence:
           "Our screenshots let us judge how 11 of the 20 returned designs looked when first opened in OpenPencil. That’s too few to grade compatibility.",
-        status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded speed here. Each of the three jobs we tried took FigCraft less than a second, which is too short for a fair comparison.",
         status: "Not graded",
       },
       "User feedback": {

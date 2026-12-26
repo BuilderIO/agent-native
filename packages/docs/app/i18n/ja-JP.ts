@@ -4414,6 +4414,8 @@ const jaJP = {
       "速度を計測したのは、同じAdobeプランに含まれるデスクトップアプリのLightroom Classicです。新しい方のLightroomアプリは、サインイン中のアカウント自身のライブラリを開くため、計測していません。Lightroom Classicの速度のグレードは、Lightroomの総合スコアに反映されます。",
     lightroomClassicGrade:
       "darktableはC、Lightroom ClassicとRawTherapeeはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示にはLightroom Classicがほかの2つよりはるかに長くかかり、写真を明るくする処理と書き出しにはRawTherapeeがはるかに長くかかりました。",
+    designAppsTimed:
+      "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftは自分たちのMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
   },
   grades: {
     app: "アプリ",

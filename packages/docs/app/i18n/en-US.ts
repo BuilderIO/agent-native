@@ -4396,6 +4396,8 @@ const enUS = {
       "We timed Lightroom Classic, the desktop app covered by the same Adobe plan. The newer Lightroom app wasn’t timed, because it opens the signed-in account’s own library. Lightroom Classic’s speed grade counts toward Lightroom’s overall score.",
     lightroomClassicGrade:
       "darktable earned a C, and Lightroom Classic and RawTherapee a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took much longer than the others to show a new folder, and RawTherapee took much longer to brighten and export the photos.",
+    designAppsTimed:
+      "Our speed grades for FigCraft and OpenPencil compare those two apps only, with one large design of 9,704 layers. With a small file, they may feel much closer. FigCraft ran in the browser from a copy on our own Mac, so its times don’t include loading the web app. Figma and Agent-Native Design weren’t in that test.",
   },
   grades: {
     app: "App",

@@ -281,7 +281,6 @@ it("keeps sources and feature cells aligned with the products in each English gu
 
 // oracle-change: The sync, file command and terminal tests moved whole to store-fieldwork-browsers-files and store-fieldwork-code-ai-data.
 it.each([
-  // oracle-change: The checked Figma guide has no timings. The next test keeps them off the page.
   {
     slug: "photoshop",
     apps: ["Photoshop", "Compositor"],
@@ -313,11 +312,22 @@ it.each([
     expect(run.tasks.map(({ ms }) => ms.length)).toEqual([6, 6]);
 });
 
-it("shows no speed chart in the Figma guide", () => {
-  const data = storeFieldwork("en-US", "figma");
-  assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  expect(data.additionalTrials ?? []).toEqual([]);
+// oracle-change: FigCraft and OpenPencil were timed on December 25. Figma wasn’t in that test, so it stays untimed.
+it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
+  const guide = alternatives.find((page) => page.slug === "figma");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
+  expect(speed("figcraft")).toBe(100);
+  expect(speed("openpencil")).toBeCloseTo(22.933, 3);
+  expect(speed("design")).toBeNull();
+  const summary = fieldwork?.trial?.summary;
+  expect(summary).toContain("This was one design with 9,704 layers");
+  expect(summary).toContain("don’t include loading the web app");
+  expect(summary).toContain(
+    "Figma and Agent-Native Design weren’t in this test.",
+  );
 });
 
 // oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.

@@ -4359,6 +4359,8 @@ const arSA = {
       "قسنا سرعة Lightroom Classic، وهو تطبيق سطح المكتب المشمول في خطة Adobe نفسها. لم نقس سرعة تطبيق Lightroom الأحدث، لأنه يفتح مكتبة الحساب المسجَّل دخوله. وتُحتسب درجة سرعة Lightroom Classic ضمن النتيجة الإجمالية لتطبيق Lightroom.",
     lightroomClassicGrade:
       "حصل darktable على الدرجة C، وحصل كل من Lightroom Classic وRawTherapee على الدرجة D. كان darktable الأسرع في تفتيح الصور، وكان Lightroom Classic الأسرع في تصديرها. استغرق Lightroom Classic وقتًا أطول بكثير من التطبيقين الآخرين لعرض مجلد جديد، واستغرق RawTherapee وقتًا أطول بكثير لتفتيح الصور وتصديرها.",
+    designAppsTimed:
+      "تقارن درجات السرعة لتطبيقَي FigCraft وOpenPencil بين هذين التطبيقين فقط، باستخدام تصميم واحد كبير يضم 9,704 طبقات. مع ملف صغير قد يبدو الفرق أقل بكثير. عمل FigCraft في المتصفح من نسخة على جهاز Mac الخاص بنا، لذلك لا تشمل أوقاته تحميل تطبيق الويب. لم يكن Figma وAgent-Native Design ضمن هذا الاختبار.",
   },
   grades: {
     app: "التطبيق",
