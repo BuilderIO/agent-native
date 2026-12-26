@@ -29,7 +29,7 @@ export const finderAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "When you’re picking photos for a project, Finder lets you preview, tag and batch-rename them.",
+        "**Finder is still the best-connected file manager on a Mac, but sorting between two folders means juggling windows.**",
       good: [
         "**You can look without opening.** Apple’s Quick Look guide says to select the file and press Space for a preview.",
         "**You can keep your color tags.** The tags from Finder showed up in RustyFiles too, so you can use both apps on the same project.",
@@ -61,19 +61,13 @@ export const finderAlternatives: AlternativesGuide = {
       ],
       questions: [
         {
-          q: "How do I rename a batch of photos in Finder?",
-          a: "Select the photos, choose Rename, then choose Replace Text to change the part of the name they share.",
+          q: "How good is Finder for sorting a big batch of photos?",
+          a: "**Capable, once you know where its tools are.** Select the photos, choose Rename, then Replace Text to change the part of the name they share. A search you repeat can be saved as a Smart Folder and edited later.",
           sources: [
             [
               "Apple on renaming files",
               "https://support.apple.com/guide/mac-help/mchlp1144/mac",
             ],
-          ],
-        },
-        {
-          q: "Can I save a search in Finder?",
-          a: "Yes. Save it as a Smart Folder. You can edit the search in Finder later.",
-          sources: [
             [
               "Apple on Smart Folders",
               "https://support.apple.com/guide/mac-help/mchlp2804/mac",
@@ -81,8 +75,8 @@ export const finderAlternatives: AlternativesGuide = {
           ],
         },
         {
-          q: "Can I browse a ZIP without unpacking it?",
-          a: "Finder unpacks the whole ZIP when you open it. We could browse inside the ZIP in RustyFiles.",
+          q: "How does Finder handle ZIP files?",
+          a: "**Opening a ZIP unpacks the whole archive.** RustyFiles and muCommander let you browse inside one like a folder and copy out just what you need.",
           sources: [
             [
               "Apple on opening ZIP files",
@@ -125,15 +119,15 @@ export const finderAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Keep your photos on one side and the folder you’re sending to a client on the other. You can see what’s already there before you drag anything across. The Mac app is still in beta.",
+          "**RustyFiles is the better pick for sorting and renaming lots of files, but its Mac app is still a beta, so check what it copies.**",
         good: [
-          "**You can browse a ZIP before unpacking it.** Double-click the archive to see what’s inside, and copy out a single file without unpacking the rest.",
+          "**You can browse a ZIP before unpacking it.** Double-click the archive to see what’s inside. RustyFiles’ source code also shows how it copies out a single file.",
           "**You see every new name before you rename a batch.** If you change your mind afterward, one undo restores all the original names.",
           "**It shows where your space went.** The biggest folders come first, and you can keep opening them until you find the culprit.",
         ],
         bad: [
           "**Its ZIPs leave out linked files, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.",
-          "**Check the destination after a move.** Dragging files between panes works, and files can also be copied to the other pane from the menu.",
+          "**Check the destination after a move.** Dragging worked on our Mac. You can also copy files to the other pane from the menu.",
           "**Return does something different.** RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
         ],
         quotes: [
@@ -152,8 +146,8 @@ export const finderAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can RustyFiles replace Finder on my Mac?",
-            a: "It runs alongside Finder on macOS 26 or later. RustyFiles’ source code shows it can open existing Smart Folders.",
+            q: "How well does RustyFiles fit alongside Finder?",
+            a: "**Well, as a second window rather than a replacement.** It runs beside Finder on macOS 26 or later, and its source code shows it can open your existing Smart Folders.",
             sources: [
               [
                 "RustyFiles on the Mac",
@@ -167,7 +161,7 @@ export const finderAlternatives: AlternativesGuide = {
           },
           {
             q: "Does RustyFiles update itself?",
-            a: "RustyFiles’ guide says the Mac download checks for updates. The Agent-Native version turns off automatic checks, so look in Apps & Mods (called Store in older versions) for a newer version.",
+            a: "**Not the Agent-Native version.** RustyFiles’ guide says the Mac download checks for updates, but the Agent-Native version turns off automatic checks, so look in Apps & Mods (called Store in older versions) for a newer version.",
             sources: [
               [
                 "RustyFiles’ own guide",
@@ -180,8 +174,8 @@ export const finderAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can you undo a batch rename?",
-            a: "Yes. One undo puts all the old names back. RustyFiles’ rename code also checks for duplicate names before it starts.",
+            q: "Can you trust RustyFiles with a big rename?",
+            a: "**Yes, that’s one of its strengths.** You see every new name before anything changes, the rename code checks for duplicate names before it starts, and one undo puts all the old names back.",
             sources: [
               [
                 "The rename code",
@@ -211,7 +205,7 @@ export const finderAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "muCommander puts two folders side by side, each with its own tabs. It also connects to file servers. The app is free and open source.",
+          "**muCommander suits anyone who moves files between folders and servers all day, as long as they can relearn a few Finder habits.**",
         good: [
           "**It compares two folders for you.** Its makers say the compare action marks the files that differ between the two panels.",
           "**It connects to servers in the same window.** Its website lists FTP, SFTP, SMB and NFS beside your own folders.",
@@ -224,40 +218,35 @@ export const finderAlternatives: AlternativesGuide = {
         ],
         questions: [
           {
-            q: "Can muCommander replace Finder on my Mac?",
-            a: "Not completely. It opens in its own window beside Finder, and Finder still runs the desktop. We found no AirDrop or Smart Folder support in its makers’ feature list, which lists two panels and multiple tabs.",
+            q: "How much of Finder can muCommander replace?",
+            a: "**Not all of it.** It opens in its own window beside Finder, and Finder still runs the desktop. We found no AirDrop or Smart Folder support in its makers’ feature list, so keep Finder for those.",
             sources: [
               ["muCommander’s website", "https://www.mucommander.com/"],
             ],
           },
           {
-            q: "How do I preview a file in muCommander?",
-            a: "Press F3 to open its viewer. The space bar marks the file instead.",
+            q: "Which Finder habits will you have to relearn?",
+            a: "**A few keys, mainly.** The space bar marks a file rather than previewing it, so press F3 to open the viewer instead. Color tags still have to be set in Finder, though muCommander keeps them when it copies a file on this Mac.",
             sources: [
               [
                 "muCommander’s shortcut for View",
                 "https://github.com/mucommander/mucommander/blob/1.6.2-1/mucommander-os-api/src/main/java/com/mucommander/desktop/ActionShortcuts.java#L266",
               ],
+              [
+                "How muCommander copies tags on macOS",
+                "https://github.com/mucommander/mucommander/blob/1.6.2-1/mucommander-os-macos/src/main/java/com/mucommander/desktop/macos/OSXDesktopAdapter.java#L190",
+              ],
             ],
           },
           {
-            q: "Can muCommander compare two folders?",
-            a: "Yes. Its compare action marks the files that differ between the two panels.",
+            q: "What does muCommander add over Finder?",
+            a: "**On paper, folder comparison and server connections.** Its compare action marks the files that differ between the two panels, and its website lists FTP, SFTP, SMB and NFS connections in the same window as your own folders. We only opened it to take pictures, so we haven’t tried either.",
             sources: [
               [
                 "The compare action in muCommander’s source",
                 "https://github.com/mucommander/mucommander/blob/1.6.2-1/mucommander-core/src/main/java/com/mucommander/ui/action/impl/CompareFoldersAction.java#L35",
               ],
-            ],
-          },
-          {
-            q: "Does muCommander keep my color tags?",
-            a: "When it copies a file on this Mac, it copies the Finder tags with the file. You set tags in Finder.",
-            sources: [
-              [
-                "How muCommander copies tags on macOS",
-                "https://github.com/mucommander/mucommander/blob/1.6.2-1/mucommander-os-macos/src/main/java/com/mucommander/desktop/macos/OSXDesktopAdapter.java#L190",
-              ],
+              ["muCommander’s website", "https://www.mucommander.com/"],
             ],
           },
         ],
