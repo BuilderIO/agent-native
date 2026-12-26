@@ -32,7 +32,7 @@ export const lightcraft: AppGuide = {
       "**Your originals stay put.** LightCraft’s makers say the desktop app saves your edits separately on your computer.",
     ],
     bad: [
-      "**Try exporting a copy before moving a shoot.** In the web edition, six of eight batches containing a 42-megapixel photo crashed. So did all four single exports from 45 to 60 megapixels. In a separate test, five attempts to export 20 large RAW photos produced no files. A batch of 14 smaller photos worked both times.",
+      "**Try exporting a copy before moving a shoot.** In the web edition, six of eight batches containing a 42-megapixel photo crashed. So did all four single exports from 45 to 60 megapixels. In a separate batch of 20 large RAW photos, none of five export attempts produced any files. A batch of 14 smaller photos worked both times.",
       "**Check the colors in RAW photos.** LightCraft’s makers say it estimates color for many cameras from the JPEG inside the RAW file. Matching Lightroom’s slider settings can give you a different picture.",
       "**Check the edges of automatic masks.** In the web edition, Sky selected part of the mountains above a lake. Subject picked a soft patch in the middle of the photo.",
       "**You need your own backup.** LightCraft has no cloud library or shared web albums. Keep Lightroom if you want to start an edit on your phone and finish it on a laptop.",
