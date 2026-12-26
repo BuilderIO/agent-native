@@ -314,6 +314,11 @@ function sharedSpeed(slug: string, name: string) {
       source: "dbdiagram-io",
       note: "drawDB got its speed letter in our test with ChartDB. Lucidchart wasn’t in that test.",
     };
+  if (slug === "powerpoint" && name === "DeckCraft")
+    return {
+      source: "pitch",
+      note: "DeckCraft’s web edition got this speed letter in our test with Open Slide. PowerPoint wasn’t in that test, and the letter doesn’t cover DeckCraft for Mac.",
+    };
   if (slug === "powerpoint" && name === "Open Slide")
     return {
       source: "pitch",
