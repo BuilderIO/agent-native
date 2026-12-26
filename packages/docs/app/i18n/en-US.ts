@@ -4424,6 +4424,8 @@ const enUS = {
       "Speed doesn’t count toward Overall for FigCraft and OpenPencil right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
     recheckImages:
       "Speed doesn’t count toward Overall for Squoosh and MAZANOKE right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
+    recheckVideo:
+      "Speed doesn’t count toward Overall for Shotcut and Kdenlive right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
     borderline: "borderline",
     borderlineNote:
       "{{column}} ({{app}}): This grade is borderline. The score runs from {{low}} to {{high}} with one round left out.",

@@ -1,6 +1,10 @@
 # CapCut, Shotcut and Kdenlive speed test · December 24 and 25, 2026
 
+We’re checking this test again. Its times don’t count toward any grade for now.
+
 ## Result
+
+Previously published scores (withdrawn):
 
 | App              | Score  | Letter | Leaving out one round |
 | ---------------- | ------ | ------ | --------------------- |

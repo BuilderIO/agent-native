@@ -488,37 +488,18 @@ it.each([
   );
 });
 
-// oracle-change: Kdenlive joined CapCut and Shotcut on December 25, with the same four jobs.
-it("grades the three timed apps on CapCut and explains the Opening message", () => {
+// oracle-change: We’re checking the CapCut, Shotcut and Kdenlive test again, so none of them has a speed grade for now.
+it("gives CapCut, Shotcut and Kdenlive no speed grade while their test is checked again", () => {
   const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  const trial = fieldwork?.trial;
-  assert(trial);
-  expect(originalScores.performance).toBe(100);
-  const timed = rows.filter((row) => row.performance !== null);
-  expect(timed.map((row) => row.app).sort()).toEqual(["Kdenlive", "Shotcut"]);
-  const speed = (app: string) =>
-    timed.find((row) => row.app === app)?.performance;
-  expect(speed("Shotcut")).toBeCloseTo(43.23, 2);
-  expect(speed("Kdenlive")).toBeCloseTo(27.07, 2);
-  expect(trial.pairedGradeNotice).toContain("B for CapCut and C for Shotcut");
-  const view = render(
-    <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
-  );
-  // oracle-change: The result now comes first and how we timed it is in the details.
-  expect(
-    view
-      .getByText(/We timed opening until/, { selector: "p" })
-      .closest("details"),
-  ).toBeTruthy();
-  // oracle-change: The summary explains the message now, not the name of the step.
-  expect(
-    view.getByText(/Shotcut’s opening time includes that message\./),
-  ).toBeTruthy();
+  expect(fieldwork?.trial).toBeUndefined();
+  expect(originalScores.performance).toBeNull();
+  expect(rows.map((row) => row.performance)).toEqual(rows.map(() => null));
 });
 
-it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
+// oracle-change: The Kdenlive and Shotcut reviews say we’re checking the speed test again, and no longer point to a CapCut grade.
+it("explains on the Kdenlive and Shotcut reviews that their speed test is checked again", () => {
   for (const id of ["kdenlive", "shotcut"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -534,12 +515,12 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
         />
       </MemoryRouter>,
     );
-    const link = container.querySelector(
-      'a[href="/apps/alternatives/capcut/#performance"]',
+    expect(container.textContent).toContain(
+      "We’re checking our speed test of CapCut, Shotcut and Kdenlive again, so we’ve removed their speed grades for now.",
     );
-    expect(link?.closest("p")?.textContent).toContain(
-      `We graded ${review.name}’s speed in our CapCut comparison.`,
-    );
+    expect(
+      container.querySelector('a[href="/apps/alternatives/capcut/#performance"]'),
+    ).toBeNull();
   }
 });
 

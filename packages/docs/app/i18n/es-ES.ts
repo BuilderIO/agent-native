@@ -4498,6 +4498,8 @@ const esES = {
       "En este momento, Rendimiento no cuenta en General para FigCraft y OpenPencil porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
     recheckImages:
       "En este momento, Rendimiento no cuenta en General para Squoosh y MAZANOKE porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
+    recheckVideo:
+      "En este momento, Rendimiento no cuenta en General para Shotcut y Kdenlive porque estamos revisando esa prueba de nuevo. Ese es el único motivo por el que cambiaron sus puntuaciones generales.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",

@@ -4504,6 +4504,8 @@ const deDE = {
       "„Leistung“ zählt bei FigCraft und OpenPencil derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
     recheckImages:
       "„Leistung“ zählt bei Squoosh und MAZANOKE derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
+    recheckVideo:
+      "„Leistung“ zählt bei Shotcut und Kdenlive derzeit nicht in „Gesamt“ mit, weil wir diesen Test noch einmal prüfen. Nur deshalb haben sich ihre Gesamtpunktzahlen geändert.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",

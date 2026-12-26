@@ -4213,6 +4213,8 @@ const zhCN = {
       "目前，“性能”不计入 FigCraft 和 OpenPencil 的“总体”评分，因为我们正在重新核对这项测试。这是它们的总体分数发生变化的唯一原因。",
     recheckImages:
       "目前，“性能”不计入 Squoosh 和 MAZANOKE 的“总体”评分，因为我们正在重新核对这项测试。这是它们的总体分数发生变化的唯一原因。",
+    recheckVideo:
+      "目前，“性能”不计入 Shotcut 和 Kdenlive 的“总体”评分，因为我们正在重新核对这项测试。这是它们的总体分数发生变化的唯一原因。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",

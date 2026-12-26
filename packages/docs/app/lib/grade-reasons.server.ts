@@ -338,11 +338,15 @@ export const gradeReasons: Partial<
       },
     },
     Kdenlive: {
+      Performance: checkingVideo(),
       Compatibility: {
         sentence:
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
         status: "Not tested",
       },
+    },
+    Shotcut: {
+      Performance: checkingVideo(),
     },
   },
   "alternatives/chatgpt": {
@@ -731,7 +735,7 @@ export const gradeReasons: Partial<
     Shotcut: {
       Performance: {
         sentence:
-          "In this comparison, only the export met our rules for a shared job. A speed grade needs at least three shared jobs. We graded Shotcut’s speed separately in our CapCut comparison.",
+          "In this comparison, only the export met our rules for a shared job. A speed grade needs at least three shared jobs.",
         status: "Not graded",
       },
     },
@@ -2888,11 +2892,7 @@ export const gradeReasons: Partial<
   },
   "reviews/kdenlive": {
     Kdenlive: {
-      Performance: {
-        sentence:
-          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
-        status: "Not graded",
-      },
+      Performance: checkingVideo(),
     },
     "Premiere Pro": {
       Development: {
@@ -3519,11 +3519,7 @@ export const gradeReasons: Partial<
       },
     },
     Shotcut: {
-      Performance: {
-        sentence:
-          "We graded Shotcut’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
-        status: "Not graded",
-      },
+      Performance: checkingVideo(),
     },
   },
   "reviews/solidcraft": {
@@ -3914,6 +3910,19 @@ function checkingDesign() {
 
 function checkingImages() {
   return checkingPair("Squoosh", "MAZANOKE", "grades.recheckImages");
+}
+
+function checkingVideo(): NonNullable<GradeReasons["Performance"]> {
+  return {
+    sentence:
+      "We’re checking our speed test of CapCut, Shotcut and Kdenlive again, so we’ve removed their speed grades for now.",
+    status: "Not graded",
+    overallNote: {
+      key: "grades.recheckVideo",
+      english:
+        "Speed doesn’t count toward Overall for Shotcut and Kdenlive right now, because we’re checking that test again. That’s the only reason their overall scores changed.",
+    },
+  };
 }
 
 function checkingDatabases(): NonNullable<GradeReasons["Performance"]> {

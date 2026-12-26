@@ -763,7 +763,8 @@ it.each(["capcut", "google-photos"])(
   },
 );
 
-it("keeps the CapCut and Shotcut speed grades together with the explanation in HTML and Markdown", async () => {
+// oracle-change: We’re checking the CapCut, Shotcut and Kdenlive test again, so the page has no speed grade, section or timing text in any language.
+it("shows no CapCut, Shotcut or Kdenlive speed grade while their test is checked again", async () => {
   const pages = buildAlternativesPages(undefined);
   const renderGuide = async (locale: DocsLocale) => {
     const path = sitePathForLocale("/apps/alternatives/capcut/", locale);
@@ -810,20 +811,12 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
     /We timed opening|4\.94 seconds in Shotcut|CapCut · Performance/,
   );
   const en = await renderGuide("en-US");
-  expect(en.headers).toContain("Performance");
-  expect(en.markdown).toContain("Performance · A");
-  expect(en.markdown).toContain("Performance · D");
-  // oracle-change: The summary explains the message now, not the name of the step.
-  expect(en.markdown).toContain(
-    "Shotcut’s opening time includes that message.",
-  );
-  // oracle-change: The explanation is in “About these grades”, right under the table.
-  const introduction = en.html.slice(
-    en.html.indexOf("</table>"),
-    en.html.indexOf('id="interface"'),
-  );
-  for (const text of [introduction, en.markdown])
-    expect(text).toContain("B for CapCut and C for Shotcut");
+  expect(en.headers).not.toContain("Performance");
+  expect(en.markdown).not.toContain("Performance ·");
+  for (const text of [en.html, en.markdown])
+    expect(text).not.toMatch(
+      /#performance|id="performance"|We timed opening|4\.94 s|43\.23|B for CapCut and C for Shotcut/,
+    );
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
     const { html, markdown, headers, performance } = await renderGuide(locale);
     expect(headers).not.toContain(performance);
