@@ -274,7 +274,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-split-spreads": {
     intro:
-      "Turn a scan of an open book into a PDF you can read **one page at a time**.",
+      "Turn a scan of an open book into a PDF you can **read one page at a time**.",
     points: [
       "Drag the divider onto the binding and check the same cut on several spreads.",
       "Pick left-to-right or right-to-left reading order. The original PDF stays intact.",
@@ -574,7 +574,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-unpivot-columns": {
     intro:
-      "**Turn a wide table into a list** you can filter. For example, turn January and February sales columns into rows with a month and an amount.",
+      "**Turn a wide table into a list you can filter.** For example, turn January and February sales columns into rows with a month and an amount.",
     points: [
       "You can keep a product name beside every amount and name the two new columns Month and Sales.",
       "The list opens on a new sheet. One undo removes it and leaves the original intact.",
@@ -642,7 +642,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Event → Strum chords in the MIDI editor. Choose Apply strum to commit the change or press Escape to cancel.",
   },
   "notecraft-show-backlinks": {
-    intro: "See **where you’ve mentioned a page** elsewhere in your notebooks.",
+    intro: "**See where you’ve mentioned a page** elsewhere in your notebooks.",
     points: [
       "Read the referring paragraph to see why you linked to the page, then jump back to that paragraph.",
       "The list covers local links across open notebooks and leaves out web links.",
@@ -1361,7 +1361,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "presenton-comments": {
     intro:
-      "Ask @Claude to tighten a slide or clarify its main point, **right in that slide’s comment thread**.",
+      "Ask @Claude to **tighten a slide or clarify its main point**, right in that slide’s comment thread.",
     points: [
       "Only the selected slide and the posted comment are shared, and the reply comes back on the same thread.",
       "Ordinary comments stay local, and your saved work remains when the mod is turned off.",
@@ -1371,7 +1371,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "presenton-flag-overflow": {
     intro:
-      "Step through a deck to find the slides whose text still clips, **instead of discovering them in the export**.",
+      "Step through a deck to **find the slides whose text still clips**, instead of discovering them in the export.",
     points: [
       "After the slide fonts load, stepping covers HTML and standard slides with clipped text.",
       "Check images, charts and older layouts by eye; standard slides use the export layout, which can differ slightly from the canvas.",
@@ -1629,7 +1629,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openslide-print-handouts": {
     intro:
-      "**Make handouts with three slides beside ruled note space on each A4 page**, with eight lines for notes beside each slide. Save a PDF first to check small chart labels, then print copies for the room.",
+      "Make handouts with **three slides beside ruled note space on each A4 page**, with eight lines for notes beside each slide. Save a PDF first to check small chart labels, then print copies for the room.",
     points: [
       "A short final page keeps the same space for writing.",
       "Each page carries the deck title and a page number such as 1 / 4.",
@@ -1717,7 +1717,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openslide-agent-mentions": {
     intro:
-      "**Tag @Claude or @ChatGPT on a slide comment to get a suggestion about the selected text or region**, with the reply kept in the same thread. Only a comment or reply you post with an explicit mention is sent, and only to a connected assistant; untagged comments stay local.",
+      "Tag @Claude or @ChatGPT on a slide comment to **get a suggestion about the selected text or region**, with the reply kept in the same thread. Only a comment or reply you post with an explicit mention is sent, and only to a connected assistant; untagged comments stay local.",
     points: [
       "You ask about selected text or a dragged region from right inside the slide comment, without leaving the slide.",
       "The assistant's answer stays beside your selection in the same thread, so you can act on it in context.",
@@ -1728,7 +1728,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openslide-loop-slides": {
     intro:
-      "**Play a deck on a loop for a booth or waiting screen**, starting the repeat at a slide you choose. Slides before the loop start play once when you start playback from slide 1, and the loop settings are saved on this device for each deck.",
+      "**Play a deck on a loop** for a booth or waiting screen, starting the repeat at a slide you choose. Slides before the loop start play once when you start playback from slide 1, and the loop settings are saved on this device for each deck.",
     points: [
       "You choose Loop from to set the first slide that repeats, and slides before it play once when you start from slide 1.",
       "You choose Advance every from 3, 5, 10, 15, 30 or 60 seconds, with 5 seconds as the default.",
@@ -1737,9 +1737,19 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Open the arrow beside Present and turn on Loop slides, then set Loop from and Advance every.",
   },
+  "openslide-skip-slides": {
+    intro:
+      "Give a shorter talk and **keep the extra slides in the same deck** for next time.",
+    points: [
+      "A dimmed thumbnail with a crossed-out eye shows which slides you’ll skip.",
+      "You can bring a slide back into the talk without recreating it.",
+    ],
+    howTo:
+      "Right-click a thumbnail and choose Skip slide. Choose Unskip slide to bring it back.",
+  },
   "openslide-speaker-notes": {
     intro:
-      "**Set a time target for each slide in Presenter view and see at a glance which slides run long in rehearsal**. Targets stay on this device and the audience does not see the timer.",
+      "Set a time target for each slide in Presenter view and **see at a glance which slides run long in rehearsal**. Targets stay on this device and the audience does not see the timer.",
     points: [
       "The elapsed time turns amber when you go over the target for that slide.",
       "Returning to a slide continues its accumulated time instead of restarting it.",
@@ -1750,7 +1760,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openslide-speaker-teleprompter": {
     intro:
-      "**Read your speaker notes in a scrolling view while the current slide**, the next slide and elapsed time stay in view. This window shows your notes, so present to others from a separate audience view.",
+      "**Read your speaker notes in a scrolling view** while the current slide, the next slide and elapsed time stay in view. This window shows your notes, so present to others from a separate audience view.",
     points: [
       "You adjust the note text from 20 to 72 px and scroll by hand or with Auto-scroll at 1x, 1.5x, 2x or 0.5x.",
       "Pause stops the scrolling without stopping the elapsed timer, so your timing keeps running while you catch up.",
@@ -1969,9 +1979,19 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click an array in the graph or editor and choose Find outliers, or Find outliers in the array to limit the check to that array. Press Escape to clear.",
   },
+  "wordcraft-find-repeats": {
+    intro:
+      "When you combine drafts, **find paragraphs that appear more than once**.",
+    points: [
+      "The side panel selects the first repeated paragraph.",
+      "You can jump to the matching copy and read it in context before deciding what to remove.",
+    ],
+    howTo:
+      "Choose Review → Find repeats. Select Next to see the other copy, then press Escape to close the panel.",
+  },
   "wordcraft-check-acronyms": {
     intro:
-      "**List short uppercase terms whose first use has no matching spelled-out form in adjacent parentheses**. Select a result to jump to that first use and review it in context.",
+      "List short uppercase terms whose first use has no matching spelled-out form in adjacent parentheses. Select a result to **jump to that first use and review it in context**.",
     points: [
       "Recognizes definitions in either order, such as service level agreement (SLA) and SLA (service level agreement).",
       "Only the first use of each term is listed, and all-caps lines such as headings are skipped.",
