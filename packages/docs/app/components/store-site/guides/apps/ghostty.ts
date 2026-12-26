@@ -316,7 +316,7 @@ export const ghostty: AppGuide = {
     "**Ghostty’s code changed every month from June through November 2026.** But stable updates came out in only two months of the year through November: March and October. That’s why its Development grade is low.",
   method: [
     [
-      "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves.\n\nThe other Ghostty features, everything about Linux and everything about Warp except its speed come from each maker’s documentation and from people who use them. We timed both terminals on a rented Mac.",
+      "In December 2026 we compared Ghostty 1.4.0 on an M2 Pro Mac with Warp Stable. In Ghostty we used search, split panes and the command palette ourselves.\n\nThe other Ghostty features, everything about Linux and everything about Warp except its speed come from each maker’s documentation and from people who use them. We timed both terminals on a Mac.",
     ],
     [
       "For Development we counted months with dated public releases from December 2025 through November 2026. Warp shipped in all twelve.\n\nGhostty’s test builds don’t count.",

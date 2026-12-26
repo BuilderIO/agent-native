@@ -44,7 +44,7 @@ Both apps got the same ten generated one-minute 1080p clips, at 25 frames a seco
 
 ## How we measured
 
-December 24, 2026 · We tested CapCut 10.0.0 and Shotcut 26.11.15 on a rented Mac mini with M4 and 16 GB, macOS 26.6.2. AI agents set up and ran the test.
+December 24, 2026 · We tested CapCut 10.0.0 and Shotcut 26.11.15 on a Mac mini with M4 and 16 GB, macOS 26.6.2. AI agents set up and ran the test.
 
 Three rounds. CapCut went first in rounds 1 and 3, Shotcut in round 2. Before every job we put the project and settings back and started the app again. Starting it isn’t in the times.
 

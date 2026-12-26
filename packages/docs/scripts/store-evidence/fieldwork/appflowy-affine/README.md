@@ -1,6 +1,6 @@
 # AppFlowy and AFFiNE speed test
 
-December 26, 2026. We timed AppFlowy 0.15.3 and AFFiNE 0.27.4 on the same rented Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Both used the same three made-up Markdown files, each with about 90,000 words and about 475 KB. We didn’t sign in to either app.
+December 26, 2026. We timed AppFlowy 0.15.3 and AFFiNE 0.27.4 on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Both used the same three made-up Markdown files, each with about 90,000 words and about 475 KB. We didn’t sign in to either app.
 
 Notion wasn’t in this test.
 
