@@ -26,6 +26,8 @@ style.imagery; // image direction for the selected imagery role
 
 `chooseDesignStyle(visualIntent, guides)` asigna un `visualIntent` (`layout`, `tone` y `colors` opcional) a un estilo resuelto. Cuando falta `visualIntent`, las guías eligen un diseño. Pide el `visualIntent` al modelo y deja que esta función elija el preset.
 
+Cada diseño solo tiene presets para algunos tonos. Para un tono que el diseño no tiene, la función usa el tono más cercano de `nearestTones` que sí tenga, para que el estilo conserve el carácter del encargo. `resolveDesignStyle(visualIntent, guides)` devuelve ese estilo con su `layout`, el `tone` del preset elegido y, cuando el tono pedido no tenía preset, `fallback` con `requestedTone` y `tone`. Pasa el fallback al modelo para que siga el tono pedido donde el preset difiera.
+
 ## Esquemas
 
 Los esquemas de planificación y de estilo se exportan para usarse como esquemas de entrada o salida de herramientas: `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth` y `captureHeight`.

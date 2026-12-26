@@ -26,6 +26,8 @@ style.imagery; // image direction for the selected imagery role
 
 `chooseDesignStyle(visualIntent, guides)` किसी `visualIntent` (`layout`, `tone` और वैकल्पिक `colors`) को एक रिज़ॉल्व किए गए स्टाइल से जोड़ता है। `visualIntent` न होने पर गाइड लेआउट चुनते हैं। मॉडल से `visualIntent` माँगें और प्रीसेट चुनने का काम इस फ़ंक्शन पर छोड़ दें।
 
+हर लेआउट में केवल कुछ टोन के लिए प्रीसेट होते हैं। अगर लेआउट में माँगा गया टोन नहीं है, तो फ़ंक्शन `nearestTones` में से वह सबसे नज़दीकी टोन चुनता है जो उस लेआउट में है, ताकि स्टाइल ब्रीफ़ का मिज़ाज बनाए रखे। `resolveDesignStyle(visualIntent, guides)` वही स्टाइल उसके `layout` और चुने गए प्रीसेट के `tone` के साथ लौटाता है, और जब माँगे गए टोन का कोई प्रीसेट नहीं था, तब `requestedTone` और `tone` के साथ `fallback` भी लौटाता है। यह fallback मॉडल तक पहुँचाएँ, ताकि जहाँ प्रीसेट अलग हो वहाँ मॉडल माँगे गए टोन का पालन करे।
+
 ## स्कीमा
 
 प्लानिंग और स्टाइल स्कीमा टूल के इनपुट या आउटपुट स्कीमा के रूप में उपयोग के लिए एक्सपोर्ट किए जाते हैं: `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth`, `captureHeight`।

@@ -26,6 +26,8 @@ style.imagery; // image direction for the selected imagery role
 
 `chooseDesignStyle(visualIntent, guides)` maps a `visualIntent` (`layout`, `tone` and optional `colors`) to one resolved style. When `visualIntent` is absent, the guides choose a layout. Ask the model for `visualIntent` and let this function pick the preset.
 
+Each layout has presets for only some tones. For a tone the layout lacks, the function uses the closest tone in `nearestTones` that the layout has, so the style keeps the brief's character. `resolveDesignStyle(visualIntent, guides)` returns that style with its `layout`, the `tone` of the chosen preset and, when the requested tone had no preset, `fallback` with `requestedTone` and `tone`. Pass a fallback on to the model so it can follow the requested tone where the preset differs.
+
 ## Schemas
 
 The planning and style schemas are exported for use as tool input or output schemas: `visualIntentSchema`, `guideIdSchema`, `styleIdSchema`, `styleParamsSchema`, `styleSummarySchema`, `styleOptionsSchema`, `resolvedStyleSchema`, `captureTarget`, `captureWidth` and `captureHeight`.

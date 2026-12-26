@@ -12,8 +12,13 @@ export {
 } from "./styles.js";
 export type { ResolvedStyle, StyleOptions, StyleParams } from "./styles.js";
 export { palettes } from "./tokens/palettes.js";
-export { chooseDesignStyle, visualIntentSchema } from "./choose-style.js";
-export type { VisualIntent } from "./choose-style.js";
+export {
+  chooseDesignStyle,
+  nearestTones,
+  resolveDesignStyle,
+  visualIntentSchema,
+} from "./choose-style.js";
+export type { DesignStyleChoice, VisualIntent } from "./choose-style.js";
 export { designGuides, guideIdSchema } from "./guides.js";
 export type { DesignGuideId } from "./guides.js";
 export {
