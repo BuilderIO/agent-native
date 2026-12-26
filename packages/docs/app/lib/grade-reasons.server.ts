@@ -1351,11 +1351,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/sibelius": {
     "MuseScore Studio": {
-      Compatibility: {
-        sentence:
-          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",
@@ -2485,11 +2480,6 @@ export const gradeReasons: Partial<
   },
   "reviews/musescore": {
     "MuseScore Studio": {
-      Compatibility: {
-        sentence:
-          "MuseScore itself made the 20 MusicXML files we used for LilyPond, so they wouldn’t be a fair test of MuseScore Studio.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We haven’t timed Sibelius and MuseScore Studio on the same jobs, so there’s no speed grade.",

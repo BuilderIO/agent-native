@@ -645,6 +645,16 @@
     },
     "notes": {
       "LilyPond and Frescobaldi": "1 of 20 files, opening only. LilyPond 2.24.4 on Debian 13 Linux (aarch64) read each MusicXML file with its musicxml2ly converter; Frescobaldi imports MusicXML with the same LilyPond tool. One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page because the converter stopped or wrote LilyPond text it could not read. No audio was used or checked."
+    },
+    "separate": {
+      "MuseScore Studio": {
+        "method": "open",
+        "format": "MusicXML",
+        "passed": 8,
+        "total": 12,
+        "label": "Sibelius MusicXML scores with matching parts, measures, notes and lyrics",
+        "detail": "8 of 12 medieval scores exported from Sibelius 7.5.1 as MusicXML kept their parts, measures, notes and lyrics in MuseScore Studio 4.7.8 on Linux. One lost two lyric entries. The command-line check stopped on three others. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
+      }
     }
   },
   "chatgpt": {
