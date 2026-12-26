@@ -270,8 +270,8 @@ it.each(reviews)(
     expect(studies.map(({ id }) => id)).toEqual(Object.keys(review.studies));
     for (const study of studies) {
       const text = study.kind === "edit" ? study.result : study.body;
-      // oracle-change: Bold text is markup in the page, so check every part of it.
-      for (const part of text.split("**")) expect(shown).toContain(part);
+      // oracle-change: Bold and paragraph breaks are HTML markup. Check every fragment and the original Markdown.
+      for (const part of text.split(/\*\*|\n\n/)) expect(shown).toContain(part);
       expect(md).toContain(text);
       expect(study.images.length).toBeGreaterThan(1);
       expect(shown).toContain(study.heading);

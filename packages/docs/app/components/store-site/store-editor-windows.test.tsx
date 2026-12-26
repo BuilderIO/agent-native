@@ -14,6 +14,7 @@ import { reviews } from "./guides";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
+import * as clips from "./store-app-clips";
 import type { EditorWindows as Windows } from "./store-editor-windows";
 import { StoreReview } from "./store-review";
 
@@ -191,21 +192,38 @@ it("credits HyperFrames’ clip only while it is selected", async () => {
   expect(creditFor("HyperFrames")).toBe("anotherview, CC BY 3.0");
 });
 
-// oracle-change: Loom shows the built-in trimming tool. Sibelius still shows a mod.
-it("says which mod the MuseScore picture shows, on that picture only", async () => {
-  const props = await guideWindows("sibelius");
+// oracle-change: Clips now opens with its own player. Supply the mod picture to exercise caption switching.
+it("says which mod the Clips picture shows, on that picture only", async () => {
+  const current = await guideWindows("loom");
+  assert(current);
+  const player = current.windows.find(
+    ({ name }) => name === "Agent-Native Clips",
+  );
+  assert(player);
+  expect(player.shot.src).toBe(
+    "/store-preview/guides/loom-alternatives/clips-recording.png",
+  );
+  expect(player.caption).toBeUndefined();
+  const caption = "Shown with our Copy chapters mod.";
+  const opening = clips.openingWindow;
+  const spy = vi.spyOn(clips, "openingWindow").mockImplementation((review) =>
+    review.id === "clips"
+      ? {
+          src: "/store-preview/mods/clips-copy-chapters.webp",
+          alt: "Copy chapters",
+          width: 1184,
+          height: 740,
+          caption,
+        }
+      : opening(review),
+  );
+  const props = await guideWindows("loom").finally(() => spy.mockRestore());
   assert(props);
-  const caption = "Shown with our Check page turns mod.";
   expect(
     props.windows.flatMap(({ shot, caption: text }) =>
       text ? [[shot.src, text]] : [],
     ),
-  ).toEqual([
-    [
-      "/store-preview/guides/sibelius-alternatives/musescore-page-turns.webp",
-      caption,
-    ],
-  ]);
+  ).toEqual([["/store-preview/mods/clips-copy-chapters.webp", caption]]);
   const { container } = render(inSite(<EditorWindows {...props} />));
   const shows = props.windows.map(({ name }) => {
     fireEvent.click(within(container).getByRole("button", { name }));

@@ -228,9 +228,7 @@ export const openclaw: AppGuide = {
           ],
         },
         {
-          text: [
-            "We can’t say which permissions were in effect.",
-          ],
+          text: ["We can’t say which permissions were in effect."],
         },
       ],
       credit: [
