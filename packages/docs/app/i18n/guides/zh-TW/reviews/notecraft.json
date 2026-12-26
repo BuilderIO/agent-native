@@ -1,0 +1,368 @@
+{
+  "units": {
+    "rev:notecraft:title": {
+      "h": "f3081482104a",
+      "t": "NoteCraft 評測：能取代 OneNote 嗎？"
+    },
+    "rev:notecraft:desc": {
+      "h": "738a37003861",
+      "t": "NoteCraft 桌面版會將筆記儲存在一般資料夾中。我們嘗試搬移五本 OneNote 筆記本，並檢查圖片、手寫內容和頁面日期的狀況。"
+    },
+    "rev:notecraft:edition": {
+      "h": "ec8d5f8dc84d",
+      "t": "測試於 2026 年 12 月 · 在 Mac 上使用 NoteCraft 0.0.42（也可在 Windows 和 Linux 上執行，另有 Android 測試版）"
+    },
+    "rev:notecraft:intro": {
+      "h": "1c44cd391e95",
+      "t": "如果您喜歡在 OneNote 頁面上的任何位置書寫，但希望檔案也能在應用程式外開啟，您該選哪個版本的 NoteCraft？"
+    },
+    "rev:notecraft:v.intro": {
+      "h": "b8788cda8956",
+      "t": "**如果您想要能備份或搬移的資料夾，請選 NoteCraft 桌面版。** 每個頁面及其圖片都會儲存在資料夾中。我們在 Agent-Native 中試用的版本會把筆記保存在應用程式內，而且無法匯出筆記本。如果您需要共用筆記本或在 iPad 上書寫，OneNote 會更適合。"
+    },
+    "rev:notecraft:v.good[0]": {
+      "h": "80ee82fbb760",
+      "t": "**您可以匯入舊筆記本。** NoteCraft 的 Mac 工具成功轉換了我們試用的五本 OneNote 筆記本。其中兩本出現圖片或檔案遺失的警告，請保留原始檔，並檢查對您重要的頁面。"
+    },
+    "rev:notecraft:v.good[1]": {
+      "h": "8654a0469452",
+      "t": "**您可以在頁面上的任何位置輸入文字。** 文字會放在可移動的方框中，與圖片並列；筆記本、章節和功能區也都在 OneNote 使用者熟悉的位置。"
+    },
+    "rev:notecraft:v.good[2]": {
+      "h": "aec15daed914",
+      "t": "**您可以搜尋所有筆記本。** 閱讀時，搜尋結果會留在頁面旁邊，方便您繼續閱讀。"
+    },
+    "rev:notecraft:v.good[3]": {
+      "h": "8b9132e04092",
+      "t": "**不使用 NoteCraft 也能閱讀筆記。** NoteCraft 桌面版會將每個頁面連同文字和圖片儲存在資料夾中。若要在另一台電腦上使用，請將筆記本放在透過 Dropbox 或 iCloud 同步的資料夾中。"
+    },
+    "rev:notecraft:v.bad[0]": {
+      "h": "e2661b18efef",
+      "t": "**底線可能會標錯句子。** 在 Mac 應用程式中，我們檢查了某本匯入筆記本的兩個頁面，發現底線和醒目提示都比標記的文字高出約兩行。"
+    },
+    "rev:notecraft:v.bad[1]": {
+      "h": "46d22e78f163",
+      "t": "**請保留備份。** 開發者表示 NoteCraft 仍是早期版本。由於下載檔沒有受信任的憑證簽署，您的電腦可能會發出警告。"
+    },
+    "rev:notecraft:v.bad[2]": {
+      "h": "576f4d50992a",
+      "t": "**共用或隨身使用都不方便。** 在 NoteCraft 桌面版中，兩個人可以使用同一個資料夾，但必須輪流操作。它沒有 iPhone 或 iPad 應用程式，Android 版也仍是測試版。"
+    },
+    "rev:notecraft:v.bad[3]": {
+      "h": "f09f3f42d245",
+      "t": "**把筆記本送回 OneNote 會遇到問題。** 我們找到匯入 OneNote 章節的方法，但找不到將可編輯筆記本送回去的方法。"
+    },
+    "rev:notecraft:choice": {
+      "h": "aafafb1f0acb",
+      "t": "免費開源的筆記本，風格與 OneNote 相似"
+    },
+    "rev:notecraft:reason": {
+      "h": "97637a842a15",
+      "t": "**NoteCraft 桌面版會將 OneNote 筆記本轉成一般檔案。** 請保留原始檔，尤其是您有手寫內容時。"
+    },
+    "rev:notecraft:win.alt": {
+      "h": "1abf500756b4",
+      "t": "NoteCraft 中有兩幅 Hokusai 版畫、打字筆記，以及用紅筆寫在同一頁上的「掛高一點」"
+    },
+    "rev:notecraft:slides[0].alt": {
+      "h": "cb40366ef979",
+      "t": "NoteCraft 清單，內容為虛構的渡輪啟航待辦事項。"
+    },
+    "rev:notecraft:slides[0].clip.alt": {
+      "h": "cb40366ef979",
+      "t": "NoteCraft 清單，內容為虛構的渡輪啟航待辦事項。"
+    },
+    "rev:notecraft:slides[1].alt": {
+      "h": "85041ae6079e",
+      "t": "NoteCraft 中有一份清單、Hokusai 的《神奈川沖浪裏》，以及版畫表格"
+    },
+    "rev:notecraft:headline": {
+      "h": "654a223719c2",
+      "t": "NoteCraft 用起來和 OneNote 有什麼不同？"
+    },
+    "rev:notecraft:body": {
+      "h": "cb23c9749daf",
+      "t": "**您可以在圖片旁加上標籤，之後再移動標籤。** NoteCraft 會將頁面整理到筆記本章節中，而且您不必登入帳戶就能開始使用。"
+    },
+    "rev:notecraft:result": {
+      "h": "34a58d177117",
+      "t": "在 Mac 上，彩色章節可將頁面分開。搜尋結果會留在開啟的頁面旁，方便您跨筆記本追蹤主題。"
+    },
+    "rev:notecraft:snag": {
+      "h": "30e21685e79b",
+      "t": "請勿將唯一一份副本保存在 Agent-Native 版本中。在該版本裡，開啟 File 時 NoteCraft 0.0.34 會凍結，無法匯出筆記本，而且刪除頁面或章節時會顯示資源回收桶錯誤。網頁版 0.0.42 的 File 選單可以正常使用。"
+    },
+    "rev:notecraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:notecraft:tradeoff": {
+      "h": "9c607b0b3485",
+      "t": "**輪流操作時，共用資料夾可以使用。** NoteCraft 桌面版無法合併多人同時進行的編輯。OneNote 可讓您透過 OneDrive 共用筆記本。NoteCraft 沒有 iPhone 或 iPad 應用程式。"
+    },
+    "rev:notecraft:takeaway": {
+      "h": "3823a8c114bb",
+      "t": "**如果您主要用打字記筆記，也想要本機檔案，可以試試 NoteCraft 桌面版。** 請保留 OneNote 原始檔。NoteCraft 不會匯入受密碼保護的章節和頁面日期，而且我們找不到將可編輯筆記本送回去的方法。\n\n**如果您會在投影片上做註記或需要共同編輯，請繼續使用 OneNote。** 底線移動兩行可能會改變筆記的意思。"
+    },
+    "rev:notecraft:feedback": {
+      "h": "2322e6686da7",
+      "t": "NoteCraft 的功能評為 C。在 Agent-Native Desktop 中，我們嘗試透過 Send Page 匯出時，NoteCraft 0.0.34 顯示錯誤，因此無法匯出筆記本。我們提供的版本也沒有錄音和章節鎖定功能。\n\n我們不會將 NoteCraft 公開的錯誤回報清單納入評分，因為使用者通常會在遇到問題時前往回報。引用錯誤回報的內容不會計入使用者回饋數量。"
+    },
+    "rev:notecraft:method[0][0]": {
+      "h": "95b2a67b849d",
+      "t": "我們參考了大學指南和文件來匯入 OneNote 筆記本。我們無法確認目前版本能否在不登入帳戶的情況下啟動。"
+    },
+    "rev:notecraft:method[1][0]": {
+      "h": "167830bcaf85",
+      "t": "我們檢查的 12 個月份中，Homebrew 每個月都列出一個新版 OneNote for Mac。"
+    },
+    "rev:notecraft:method[2][0]": {
+      "h": "ae8e694cd403",
+      "t": "其他檔案格式請參閱"
+    },
+    "rev:notecraft:method[2][1]": {
+      "h": "e9ef3b8c4c4c",
+      "t": "NoteCraft 可匯出的內容"
+    },
+    "rev:notecraft:method[2][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:notecraft:method[3][0]": {
+      "h": "348e87f7b6f5",
+      "t": "2026 年 12 月，我們在 Mac 上使用 NoteCraft 0.0.42 和自備筆記進行測試。我們也用匯入工具處理了五本學生公開分享的課程筆記本，並在 NoteCraft 中開啟其中一本。2026 年 12 月 24 日，我們在 Mac 上透過 Agent-Native Desktop 0.2.2099 試用 NoteCraft 0.0.34。我們關閉後重新開啟應用程式，點選 File，並嘗試匯出筆記本。我們沒有登入 OneNote。"
+    },
+    "rev:notecraft:compat.heading": {
+      "h": "71e076d9887b",
+      "t": "NoteCraft 可以開啟我的 OneNote 筆記本嗎？"
+    },
+    "rev:notecraft:compat.body": {
+      "h": "60a70166934d",
+      "t": "請在 OneNote 中保留一份副本，尤其是您會手寫註記、使用受密碼保護的章節，或需要原始頁面日期時。"
+    },
+    "rev:notecraft:compat.evidence": {
+      "h": "9c7185926fd1",
+      "t": "NoteCraft 從 OneNote 匯入的內容"
+    },
+    "rev:notecraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您要匯入的內容"
+    },
+    "rev:notecraft:compat.table.takeaway": {
+      "h": "ef6a825ea637",
+      "t": "依賴匯入的筆記本之前，請檢查對您重要的頁面，尤其是圖片和手寫內容。"
+    },
+    "rev:notecraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:notecraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "注意事項"
+    },
+    "rev:notecraft:compat.table.row[0].c[0]": {
+      "h": "96d6b0cfe8ea",
+      "t": "5 本中有 5 本成功轉換"
+    },
+    "rev:notecraft:compat.table.row[0].c[1]": {
+      "h": "64b7e2105ba7",
+      "t": "匯入後請檢查圖片和筆跡。五本筆記本中有兩本，在 Mac 工具中被標示為有圖片或檔案遺失。兩本筆記本各有超過 1,000 張圖片。我們在 Mac 應用程式中開啟其中一本。在檢查的兩個頁面上，筆跡都比原本的位置高出約兩行。"
+    },
+    "rev:notecraft:compat.table.row[1].c[0]": {
+      "h": "12698ce1ea5c",
+      "t": "略過"
+    },
+    "rev:notecraft:compat.table.row[1].c[1]": {
+      "h": "5bc4edb44b10",
+      "t": "匯入時不會帶入受密碼保護的章節，也不會保留原始頁面日期。"
+    },
+    "rev:notecraft:compat.table.row[2].c[0]": {
+      "h": "66d2c65a4ede",
+      "t": "沒有找到"
+    },
+    "rev:notecraft:compat.table.row[2].c[1]": {
+      "h": "ee18767a89f3",
+      "t": "我們找不到將可編輯筆記本送回 OneNote 的方法。NoteCraft Mac 桌面版會將每個頁面保存在本機資料夾中。"
+    },
+    "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
+      "h": "09b6953c3b80",
+      "t": "NoteCraft 適合用來做圖像筆記嗎？"
+    },
+    "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
+      "h": "6904456ed7f8",
+      "t": "**NoteCraft 適合用來製作需要在圖片旁加標籤的規劃圖和草圖。** 隨著規劃變動，您可以分別移動標籤和圖片。在 Agent-Native 版本（0.0.34 網頁版）中，重新啟動後打字筆記仍然保留。"
+    },
+    "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
+      "h": "9659fad838c5",
+      "t": "NoteCraft 中的新版文字方框，位於一頁版畫的空白處"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.heading": {
+      "h": "d95a3523be42",
+      "t": "NoteCraft 可以取代手寫筆記本嗎？"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.body": {
+      "h": "7314f486c198",
+      "t": "**快速註記可以用 NoteCraft，長時間手寫則適合用 OneNote。** 在 NoteCraft Mac 桌面版中，像箭頭或底線這類快速標記，在重新啟動後仍留在頁面上。NoteCraft 在 Mac 上無法感應筆壓。一位使用較早期 Windows 版本的使用者回報，手掌會留下痕跡，而且筆上的按鈕沒有作用。"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.img[0].alt": {
+      "h": "6afc8badcf1e",
+      "t": "NoteCraft 中版畫旁有紅筆寫的「掛高一點」和箭頭，上方開啟了筆工具"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.credit[0]": {
+      "h": "04932ce559b1",
+      "t": "NoteCraft 中的筆和筆壓"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.credit[2]": {
+      "h": "af4c833d4e3e",
+      "t": "關於手掌和筆按鈕問題的回報"
+    },
+    "rev:notecraft:story:searching-in-notecraft.heading": {
+      "h": "cb2d07518861",
+      "t": "NoteCraft 能再次找到我的筆記嗎？"
+    },
+    "rev:notecraft:story:searching-in-notecraft.body": {
+      "h": "5677cefe5763",
+      "t": "**NoteCraft 很容易搜尋打字筆記。** 閱讀時，搜尋結果會留在頁面旁邊，讓您查看多個頁面時不用重新開始。在 Mac 上，我們搜尋時找到了所有提到該字詞的頁面。NoteCraft 的開發者表示，完成設定後，它也能辨識圖片中的拉丁字母印刷文字。我們尚未測試這項功能。"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
+      "h": "131bdfcd44c9",
+      "t": "NoteCraft 中頁面旁顯示五筆「mountain」搜尋結果"
+    },
+    "rev:notecraft:qa[0][0]": {
+      "h": "2702748a567b",
+      "t": "NoteCraft 免費嗎？"
+    },
+    "rev:notecraft:qa[0][1]": {
+      "h": "b45228a4e935",
+      "t": "是。它是開源軟體，沒有付費版本，也不需要帳戶。"
+    },
+    "rev:notecraft:qa[0][2]": {
+      "h": "90e754cb0768",
+      "t": "NoteCraft 在 GitHub 上"
+    },
+    "rev:notecraft:qa[1][0]": {
+      "h": "5f99f15b9e17",
+      "t": "兩個人可以一起編輯 NoteCraft 筆記本嗎？"
+    },
+    "rev:notecraft:qa[1][1]": {
+      "h": "24f34992a9d6",
+      "t": "不能同時編輯。在 NoteCraft 自家的桌面應用程式中，您可以分享資料夾並輪流編輯。在 OneNote 中，您可以透過 OneDrive 分享筆記本。"
+    },
+    "rev:notecraft:qa[1][2]": {
+      "h": "dc7878a10b1e",
+      "t": "逐項比較 NoteCraft 的功能"
+    },
+    "rev:notecraft:qa[2][0]": {
+      "h": "37fdf12516c0",
+      "t": "NoteCraft 適合存放重要筆記嗎？"
+    },
+    "rev:notecraft:qa[2][1]": {
+      "h": "dd19a346164c",
+      "t": "單靠它還不適合。開發者稱它是早期版本，並建議您保留備份。它的下載檔也沒有受信任的憑證簽署，因此電腦可能會在您開啟時顯示警告。"
+    },
+    "rev:notecraft:qa[2][2]": {
+      "h": "6108bf063147",
+      "t": "NoteCraft 尚缺少哪些功能"
+    },
+    "rev:notecraft:qa[3][0]": {
+      "h": "9d4ee1854913",
+      "t": "NoteCraft 支援繪圖筆嗎？"
+    },
+    "rev:notecraft:qa[3][1]": {
+      "h": "d47bb2853165",
+      "t": "支援，但只有在 Windows 和部分 Linux 電腦上能感應壓力，Mac 則不支援。"
+    },
+    "rev:notecraft:qa[3][2]": {
+      "h": "4b55559b24d0",
+      "t": "使用繪圖筆在 NoteCraft 中繪圖"
+    },
+    "rev:notecraft:qa[4][0]": {
+      "h": "bb7590321010",
+      "t": "Agent-Native 版的 NoteCraft 有什麼不同？"
+    },
+    "rev:notecraft:qa[4][1]": {
+      "h": "973015a1833c",
+      "t": "在 Mac 上使用 Agent-Native Desktop 0.2.2099 測試時，NoteCraft 會在重新啟動後保留文字和筆跡，並儲存在應用程式內，而不是存成可開啟的資料夾。如果您在內建的 Welcome 筆記本中輸入文字，下次啟動時可在 Welcome notes 中找到。如果您想將筆記存成可開啟的檔案，請從 NoteCraft 的 GitHub 頁面下載完整應用程式。"
+    },
+    "rev:notecraft:qa[4][2]": {
+      "h": "1d5771df80e7",
+      "t": "「應用程式與模組」中的 NoteCraft"
+    },
+    "rev:notecraft:note:open-onenote": {
+      "h": "056f9bf40b5d",
+      "t": "NoteCraft 的 Mac 匯入工具成功轉換全部五本筆記本，但其中兩本顯示有圖片或檔案遺失。在 Mac 應用程式中檢查的兩個頁面裡，筆跡都比正確位置高出約兩行。"
+    },
+    "rev:notecraft:note:take-out": {
+      "h": "a47676f31ba0",
+      "t": "OneNote 網頁版的匯出功能只適用於個人 OneDrive 中的筆記本。NoteCraft 自家的桌面應用程式會將每個頁面存放在資料夾中。在 Agent-Native Desktop 中，我們使用 NoteCraft 0.0.34 嘗試從 Send Page 匯出時，出現了錯誤。"
+    },
+    "rev:notecraft:note:ink-to-text": {
+      "h": "6eb92eccf87b",
+      "t": "NoteCraft 的文字辨識工具需要設定，且是為列印文字設計的。我們還沒測試它辨識手寫文字的效果。"
+    },
+    "rev:notecraft:note:search-pictures": {
+      "h": "97f7f61be6af",
+      "t": "NoteCraft 的開發者表示，設定文字辨識工具後，它可以辨識拉丁字母的列印文字。我們還沒測試過。"
+    },
+    "rev:notecraft:note:password": {
+      "h": "f142642f7060",
+      "t": "匯入時，NoteCraft 會略過受密碼保護的 OneNote 區段。"
+    },
+    "rev:notecraft:note:edit-together": {
+      "h": "c96719d72315",
+      "t": "NoteCraft 無法合併兩個人的編輯內容。"
+    },
+    "rev:notecraft:note:handwriting": {
+      "h": "80f559e14d22",
+      "t": "在 Mac 上，NoteCraft 無法感應按壓力道。"
+    },
+    "orig:onenote:plans": {
+      "h": "562322637080",
+      "t": "使用 Microsoft 帳戶即可免費使用 OneNote 網頁版。資料查核日期：2026 年 12 月。"
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "查看 Microsoft OneNote 替代方案"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "Mac 版 OneNote，蜂鳥示意圖周圍有手寫筆記"
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Compatibility.s": {
+      "h": "f565e2a806c5",
+      "t": "我們沒有評分，因為沒有 10 本經他人同意使用的 OneNote 筆記本。"
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
+      "h": "d449fa7bcba4",
+      "t": "我們沒有計時，因為各應用程式中沒有設定相同的筆記本。"
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/notecraft:NoteCraft:Performance.s": {
+      "h": "d449fa7bcba4",
+      "t": "我們沒有計時，因為各應用程式中沒有設定相同的筆記本。"
+    },
+    "gr:reviews/notecraft:NoteCraft:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/notecraft:NoteCraft:User feedback.s": {
+      "h": "566b62c448fb",
+      "t": "我們尚未查證 NoteCraft 使用者回饋評分所需的 10 則第一手意見。"
+    },
+    "gr:reviews/notecraft:NoteCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報數量不足"
+    }
+  }
+}

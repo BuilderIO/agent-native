@@ -1,0 +1,444 @@
+{
+  "units": {
+    "rev:squoosh:title": {
+      "h": "e2dbeeadda31",
+      "t": "Análise do Squoosh: ele pode substituir o TinyPNG em 2027?"
+    },
+    "rev:squoosh:desc": {
+      "h": "6c5807f259a8",
+      "t": "O Squoosh permite reduzir o tamanho de uma foto no navegador e ver quanto detalhe você perde antes de salvá-la. O TinyPNG processa até 20 imagens por sessão gratuita."
+    },
+    "rev:squoosh:edition": {
+      "h": "3bcc34a5467d",
+      "t": "Dezembro de 2026 · app web do Squoosh"
+    },
+    "rev:squoosh:v.intro": {
+      "h": "ea6c2b621610",
+      "t": "**Escolha o Squoosh para a foto no topo da sua página.** Você pode decidir quanto reduzi-la enquanto os detalhes ainda estão nítidos. Para um catálogo inteiro de fotos de produtos, o TinyPNG poupa o trabalho de escolher as configurações de cada imagem."
+    },
+    "rev:squoosh:v.good[0]": {
+      "h": "869fbec20f3e",
+      "t": "**Você vê a perda de qualidade antes de salvar.** No app web, altere a qualidade, o formato ou o tamanho para ver o efeito na foto. Você pode parar antes que ela comece a ficar ruim, em vez de descobrir isso no seu site."
+    },
+    "rev:squoosh:v.good[1]": {
+      "h": "3d67838123a4",
+      "t": "**Suas imagens ficam no seu computador.** O Squoosh faz o trabalho no navegador, o que é útil para trabalhos com clientes e fotos de família. O TinyPNG mantém os arquivos enviados por até 48 horas. O Squoosh informa os tamanhos dos arquivos ao Google Analytics."
+    },
+    "rev:squoosh:v.good[2]": {
+      "h": "e1a3f113a475",
+      "t": "**Redimensione sem sair da imagem.** No app web do Squoosh, você pode definir a largura necessária para a página e comparar o original com a cópia menor."
+    },
+    "rev:squoosh:v.bad[0]": {
+      "h": "68f57e62dc19",
+      "t": "**Você trabalha com uma imagem por vez.** O site gratuito do TinyPNG aceita 20 por sessão, e o Squoosh abre uma. Nosso mod gratuito abre várias de uma vez, mas só na cópia que você executa no Agent-Native, e salva apenas arquivos JPEG."
+    },
+    "rev:squoosh:v.bad[1]": {
+      "h": "43a6d442cf6a",
+      "t": "**Você precisa escolher o formato.** JPEG não mantém transparente o fundo de um logotipo. Escolha OxiPNG ou WebP. O TinyPNG mantém um PNG como PNG."
+    },
+    "rev:squoosh:v.bad[2]": {
+      "h": "fbbca8807177",
+      "t": "**AVIF pode falhar em alguns celulares.** Uma pessoa viu um erro de memória em um celular Android depois de mudar para AVIF. Mantenha o original e tente outro formato se isso acontecer."
+    },
+    "rev:squoosh:choice": {
+      "h": "3e274824885b",
+      "t": "Uma alternativa gratuita e de código aberto ao TinyPNG que funciona no navegador"
+    },
+    "rev:squoosh:reason": {
+      "h": "3acbaa02006a",
+      "t": "O Squoosh mostra o que você perde antes de salvar, e a imagem fica no seu computador. Trabalhar com uma imagem por vez é o preço desse controle."
+    },
+    "rev:squoosh:slides[0].alt": {
+      "h": "5d4cc3d66cf1",
+      "t": "Farol de Heceta Head aberto no Squoosh. Ao arrastar o controle de qualidade do MozJPEG de 75 para 11, o lado direito fica pixelado e o arquivo diminui de 374 kB para 48.8 kB. Ao voltar o controle para 75, a imagem é restaurada."
+    },
+    "rev:squoosh:slides[0].clip.alt": {
+      "h": "5d4cc3d66cf1",
+      "t": "Farol de Heceta Head aberto no Squoosh. Ao arrastar o controle de qualidade do MozJPEG de 75 para 11, o lado direito fica pixelado e o arquivo diminui de 374 kB para 48.8 kB. Ao voltar o controle para 75, a imagem é restaurada."
+    },
+    "rev:squoosh:slides[1].alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "Imagem fictícia harbor-photo.png aberta no Squoosh. Ao ativar Resize e mudar Width de 640 para 320, Height passa a 240 e o arquivo gerado diminui de 3.83 kB para 1.91 kB. Ao desativar Resize, a imagem volta ao estado inicial."
+    },
+    "rev:squoosh:slides[1].clip.alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "Imagem fictícia harbor-photo.png aberta no Squoosh. Ao ativar Resize e mudar Width de 640 para 320, Height passa a 240 e o arquivo gerado diminui de 3.83 kB para 1.91 kB. Ao desativar Resize, a imagem volta ao estado inicial."
+    },
+    "rev:squoosh:headline": {
+      "h": "3903ca1bcdec",
+      "t": "Quanto controle você quer ter sobre o tamanho do arquivo?"
+    },
+    "rev:squoosh:body": {
+      "h": "e1a1aeb1f640",
+      "t": "O TinyPNG escolhe as configurações para você. No Squoosh, **ajuste a qualidade e compare as duas versões** antes de salvar. O MozJPEG salva em JPEG e o OxiPNG salva em PNG. Para uma foto muito grande, experimente Browser PNG se o OxiPNG travar. Em squoosh.app, o OxiPNG não gerou nenhum arquivo em três minutos em nenhuma das duas tentativas com uma foto de 51 megapixels."
+    },
+    "rev:squoosh:result": {
+      "h": "2d07e863b3b6",
+      "t": "Se a foto for mais larga do que a página precisa, experimente redimensioná-la antes de reduzir a qualidade. Confira os detalhes finos no tamanho em que as pessoas vão vê-la."
+    },
+    "rev:squoosh:snag": {
+      "h": "fc805df2ab06",
+      "t": "O Squoosh abre uma imagem por vez. Por isso, uma pasta com cinquenta imagens exige repetir os mesmos cliques cinquenta vezes."
+    },
+    "rev:squoosh:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:squoosh:tradeoff": {
+      "h": "eddbf5c70fe2",
+      "t": "O Squoosh dá controle sobre a qualidade, as dimensões e o formato. **O TinyPNG também pode remover fundos e comprimir imagens conforme você as adiciona ao WordPress.**"
+    },
+    "rev:squoosh:takeaway": {
+      "h": "41c217d5cdf8",
+      "t": "**Use o Squoosh para uma foto que queira examinar de perto ou manter no computador.** Deixe o TinyPNG para lotes de fotos de produtos ou se quiser que o WordPress comprima automaticamente os novos uploads."
+    },
+    "rev:squoosh:feedback": {
+      "h": "939b7b6abba5",
+      "t": "A maior parte do feedback dos usuários sobre o Squoosh vem do Hacker News, Lemmy e YouTube."
+    },
+    "rev:squoosh:perf": {
+      "h": "ee2f31209da4",
+      "t": "O MAZANOKE salvou uma foto de 51 megapixels como WebP mais rápido que o Squoosh: 2.7 segundos contra 4.4 no tamanho original. Com PNG, acontece o contrário. O Squoosh levou cerca de 2 segundos; o MAZANOKE, cerca de 1 minuto e 45 segundos. Os dois arquivos, porém, não são iguais: o Squoosh mantém todos os pixels, enquanto o MAZANOKE reduz as cores e salva um arquivo com um terço do tamanho. Esse trabalho determina a nota D do MAZANOKE. Sem ele, o MAZANOKE receberia A e o Squoosh, C. O PNG do Squoosh tinha 75.1 MB e o do MAZANOKE, 25.1 MB. Para o PNG, usamos o Browser PNG do Squoosh porque o OxiPNG não gerou nenhum arquivo em três minutos em nenhuma das duas tentativas com essa foto."
+    },
+    "rev:squoosh:method[0][0]": {
+      "h": "40542c7c911c",
+      "t": "A comparação se baseia na documentação dos criadores e no código público. O exemplo de processamento em lote mostra o mod Compress multiple images no Agent-Native. Os limites do TinyPNG são referentes ao site gratuito."
+    },
+    "rev:squoosh:method[1][0]": {
+      "h": "6e4e13fe4c53",
+      "t": "Um modelo Gemini ajudou a organizar as avaliações de usuários nesta página. O criador do modelo, Google, também desenvolve o Squoosh."
+    },
+    "rev:squoosh:method[2][0]": {
+      "h": "3265412cc73b",
+      "t": "Google é uma marca registrada da Google LLC. Esta análise não é endossada pela Google nem tem qualquer afiliação com a empresa."
+    },
+    "rev:squoosh:compat.heading": {
+      "h": "ded027e09d1d",
+      "t": "O Squoosh abre fotos de iPhone e outros formatos?"
+    },
+    "rev:squoosh:compat.evidence": {
+      "h": "12283ec463eb",
+      "t": "Por que o suporte a HEIC depende do navegador"
+    },
+    "rev:squoosh:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você precisa"
+    },
+    "rev:squoosh:compat.table.takeaway": {
+      "h": "6984d7ccd61f",
+      "t": "Mantenha o original e exporte primeiro uma cópia JPEG se a foto não abrir."
+    },
+    "rev:squoosh:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:squoosh:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:squoosh:compat.table.row[0].c[0]": {
+      "h": "25fc233f8184",
+      "t": "Depende do navegador"
+    },
+    "rev:squoosh:compat.table.row[0].c[1]": {
+      "h": "5a3bbfacadcc",
+      "t": "O Squoosh depende do navegador para abrir fotos HEIC. Se uma foto não abrir no Chrome, experimente o Safari antes de convertê-la para JPEG."
+    },
+    "rev:squoosh:compat.table.row[1].c[0]": {
+      "h": "7ccad76b0c81",
+      "t": "Salva como pixels"
+    },
+    "rev:squoosh:compat.table.row[1].c[1]": {
+      "h": "81f4d8d28a97",
+      "t": "O Squoosh salva uma imagem feita de pixels, em vez de um desenho editável."
+    },
+    "rev:squoosh:compat.table.row[2].c[0]": {
+      "h": "189801c22be6",
+      "t": "OxiPNG/WebP mantêm a transparência"
+    },
+    "rev:squoosh:compat.table.row[2].c[1]": {
+      "h": "521d4932a230",
+      "t": "JPEG não mantém um fundo transparente. Se Reduce palette estiver ativado, confira as bordas e as cores antes de salvar."
+    },
+    "rev:squoosh:story:quality.heading": {
+      "h": "61779ba35c07",
+      "t": "Até que ponto você pode reduzir uma foto antes que ela fique borrada?"
+    },
+    "rev:squoosh:story:quality.b[0].t[0]": {
+      "h": "8d27cf695c0e",
+      "t": "**Comece pela largura necessária na página.** Se o original for mais largo, redimensione-o primeiro. Depois, reduza a qualidade e observe uma borda nítida, como o telhado contra o céu. Se ela começar a ficar borrada, volte um pouco o controle."
+    },
+    "rev:squoosh:story:quality.b[1].t[0]": {
+      "h": "d4db199dca6d",
+      "t": "O TinyPNG escolhe as configurações para você. O Squoosh mostra a imagem mudando conforme você move o controle, para que possa decidir se vale a pena reduzir o tamanho do arquivo e perder detalhes."
+    },
+    "rev:squoosh:story:transparent.heading": {
+      "h": "87d06d1b8b4f",
+      "t": "O Squoosh pode reduzir uma imagem com fundo transparente?"
+    },
+    "rev:squoosh:story:transparent.b[0].t[0]": {
+      "h": "6e1f79e19a4b",
+      "t": "**Sim. Escolha OxiPNG ou WebP para manter o fundo transparente.** JPEG não armazena transparência. Se ativar Reduce palette para gerar um PNG menor, confira as bordas do logotipo e as sombras suaves antes de salvar."
+    },
+    "rev:squoosh:story:many-images.heading": {
+      "h": "37739b5a357b",
+      "t": "O Squoosh pode comprimir várias imagens de uma vez?"
+    },
+    "rev:squoosh:story:many-images.b[0].t[0]": {
+      "h": "d0fdcdf45fa0",
+      "t": "**O TinyPNG é mais prático para processar um lote.** O site gratuito aceita até 20 imagens por sessão. O app web do Squoosh abre uma por vez. No Agent-Native, o mod gratuito Compress multiple images permite conferir várias imagens e salvá-las juntas, mas apenas como JPEGs. Para logotipos transparentes, continue exportando um por vez."
+    },
+    "rev:squoosh:story:many-images.b[1].img[0].alt": {
+      "h": "5fc056b23685",
+      "t": "Duas fotos de montanhas no Squoosh com o mod Compress multiple images, cada uma com o novo tamanho e um botão para salvar todos os arquivos JPEG"
+    },
+    "rev:squoosh:story:many-images.b[1].img[0].detail": {
+      "h": "6529f2f49317",
+      "t": "com o mod"
+    },
+    "rev:squoosh:story:many-images.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "Mostrado com nosso "
+    },
+    "rev:squoosh:story:many-images.credit[1]": {
+      "h": "21db7edc5021",
+      "t": "Compress multiple images"
+    },
+    "rev:squoosh:story:many-images.credit[2]": {
+      "h": "ee51623ea85c",
+      "t": " mod. "
+    },
+    "rev:squoosh:story:many-images.credit[3]": {
+      "h": "1d1fae1f5af4",
+      "t": "James Wheeler"
+    },
+    "rev:squoosh:story:many-images.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:many-images.credit[5]": {
+      "h": "ba220722b5d6",
+      "t": "Pexels"
+    },
+    "rev:squoosh:story:many-images.credit[6]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:squoosh:story:many-images.credit[7]": {
+      "h": "1876294a05c0",
+      "t": "Eberhard Grossgasteiger"
+    },
+    "rev:squoosh:story:many-images.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:many-images.credit[9]": {
+      "h": "ba220722b5d6",
+      "t": "Pexels"
+    },
+    "rev:squoosh:qa[0][0]": {
+      "h": "2d2ffcbad42e",
+      "t": "O Squoosh é mesmo gratuito?"
+    },
+    "rev:squoosh:qa[0][1]": {
+      "h": "e1ecc7b16199",
+      "t": "Sim. O app web é gratuito, o código é de código aberto e você não precisa de uma conta."
+    },
+    "rev:squoosh:qa[0][2]": {
+      "h": "a4556b38a168",
+      "t": "Licença do Squoosh"
+    },
+    "rev:squoosh:qa[1][0]": {
+      "h": "ba97d84b62af",
+      "t": "O Squoosh envia minhas imagens?"
+    },
+    "rev:squoosh:qa[1][1]": {
+      "h": "5ee4a12047e6",
+      "t": "Não. O trabalho acontece no seu navegador e **a imagem fica no seu computador**. O Squoosh envia ao Google Analytics o tamanho do arquivo antes e depois, além dos dados habituais dos visitantes."
+    },
+    "rev:squoosh:qa[1][2]": {
+      "h": "c199d91be05e",
+      "t": "Notas de privacidade do Squoosh"
+    },
+    "rev:squoosh:qa[2][0]": {
+      "h": "15dbf3a1a5b2",
+      "t": "Posso usar o Squoosh sem internet?"
+    },
+    "rev:squoosh:qa[2][1]": {
+      "h": "9f93403a0fd4",
+      "t": "Sim, depois de usá-lo online nesse navegador. Você também pode instalá-lo pelo navegador para que ele abra em uma janela própria."
+    },
+    "rev:squoosh:qa[2][2]": {
+      "h": "578f4c40513c",
+      "t": "Como o Squoosh fica salvo para uso posterior"
+    },
+    "rev:squoosh:qa[3][0]": {
+      "h": "cedc9c593fd0",
+      "t": "O Squoosh ainda recebe atualizações?"
+    },
+    "rev:squoosh:qa[3][1]": {
+      "h": "1f33ed495043",
+      "t": "O código principal do Squoosh foi alterado pela última vez em agosto de 2024. Se você precisa de um formato específico, confira se ele funciona no seu navegador antes de trocar."
+    },
+    "rev:squoosh:qa[3][2]": {
+      "h": "33bf9b165093",
+      "t": "Última alteração do Squoosh verificada por nós"
+    },
+    "rev:squoosh:qa[4][0]": {
+      "h": "ed7c76d23d31",
+      "t": "Devo salvar minha imagem como WebP ou AVIF?"
+    },
+    "rev:squoosh:qa[4][1]": {
+      "h": "20170dfb31f5",
+      "t": "Experimente os dois no app web. Selecione WebP de um lado e AVIF do outro e compare os detalhes e os tamanhos dos arquivos. Observe mudanças nas bordas finas e nos fundos suaves antes de escolher o arquivo menor."
+    },
+    "rev:squoosh:qa[4][2]": {
+      "h": "5e5158a9ebb4",
+      "t": "Editor web do Squoosh"
+    },
+    "rev:squoosh:rep:fb[0].love": {
+      "h": "661e17686d51",
+      "t": "Um usuário prefere **a qualidade de imagem do TinyPNG** à do Photoshop com o mesmo tamanho de arquivo."
+    },
+    "rev:squoosh:rep:fb[0].q[0].text": {
+      "h": "7ab6283c6aea",
+      "t": "O Tinypng cria consistentemente arquivos jpg e ping com aparência melhor do que o algoritmo de exportação do Photoshop, com o mesmo tamanho de arquivo."
+    },
+    "rev:squoosh:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:squoosh:rep:fb[0].q[1].text": {
+      "h": "483407f57204",
+      "t": "Também existem opções como https://tinypng.com que fazem uma compressão PNG (basicamente) com perda para você. Funciona muito bem."
+    },
+    "rev:squoosh:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:squoosh:rep:fb[1].love": {
+      "h": "25aecceea649",
+      "t": "Um usuário gosta **do layout para reduzir imagens grandes**."
+    },
+    "rev:squoosh:rep:fb[1].miss": {
+      "h": "05ad9057d936",
+      "t": "Um usuário diz que **a quantidade de configurações pode parecer exagerada**."
+    },
+    "rev:squoosh:rep:fb[1].q[0].text": {
+      "h": "e8c69a5f97e5",
+      "t": "Adoro o squoosh! É um dos poucos PWAs que instalei e realmente uso com frequência."
+    },
+    "rev:squoosh:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:rep:fb[1].q[1].text": {
+      "h": "47b94da9e95a",
+      "t": "https://squoosh.app/ é há muito tempo minha opção preferida. A interface é fantástica para fazer o que mais procuro: reduzir arquivos de imagem grandes."
+    },
+    "rev:squoosh:rep:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:rep:fb[1].q[2].text": {
+      "h": "8d5f37015f7b",
+      "t": "O Squoosh é ótimo, mas para o usuário comum, lidar com tantos parâmetros é complicado e gera resultados estranhos."
+    },
+    "rev:squoosh:rep:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:rep:fb[1].q[3].text": {
+      "h": "bd565eac4631",
+      "t": "Desde que saíram do Google, o projeto CLI foi abandonado, e parece que o app web também."
+    },
+    "rev:squoosh:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "orig:tinypng:plans": {
+      "h": "93148311a36b",
+      "t": "O site gratuito do TinyPNG aceita até 20 imagens por sessão, com até 5 MB cada, e inclui três conversões de formato. O Web Pro custa $3.25 por mês e o Web Ultra, $12.42 por mês; ambos são cobrados anualmente. Verificado em dezembro de 2026."
+    },
+    "orig:tinypng:guideLink": {
+      "h": "3b3fe13070f7",
+      "t": "Compare com a alternativa gratuita ao TinyPNG"
+    },
+    "orig:tinypng:perf.summary": {
+      "h": "ee2f31209da4",
+      "t": "O MAZANOKE salvou uma foto de 51 megapixels como WebP mais rápido que o Squoosh: 2.7 segundos contra 4.4 no tamanho original. Com PNG, acontece o contrário. O Squoosh levou cerca de 2 segundos, e o MAZANOKE, cerca de 1 minuto e 45 segundos. Os dois arquivos, porém, não são iguais: o Squoosh preserva cada pixel, enquanto o MAZANOKE reduz as cores e salva um arquivo com um terço do tamanho. Esse trabalho determina a nota D do MAZANOKE: sem ele, o MAZANOKE receberia A e o Squoosh, C. O PNG do Squoosh tinha 75.1 MB, e o do MAZANOKE, 25.1 MB. Para o PNG, usamos o Browser PNG do Squoosh, porque o OxiPNG não gerou nenhum arquivo em até três minutos em duas de duas tentativas com essa foto."
+    },
+    "orig:tinypng:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "Tempos medianos de três tarefas, três rodadas cada · 25 de dezembro de 2026"
+    },
+    "orig:tinypng:perf.method": {
+      "h": "ce536d7fb503",
+      "t": "Cronometramos o Squoosh (squoosh.app) e o MAZANOKE 1.1.7 em 25 de dezembro de 2026, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2), usando o Chrome 159. Ambos receberam a mesma foto, um JPEG de 51 megapixels e 10 MB, e funcionaram sem conexão de rede depois de carregados. Cada app executou cada tarefa três vezes, e usamos o tempo intermediário. Nenhuma tarefa variou mais de 3% entre as rodadas. Cada app recebe um décimo de segundo por tarefa sem desconto."
+    },
+    "orig:tinypng:perf.limits": {
+      "h": "def50c244f48",
+      "t": "Cada tarefa começa quando a foto é carregada e termina quando o arquivo final está no disco. Nas duas tarefas com tamanho original, a foto continua com 8,256 x 6,192 pixels. A terceira tarefa reduz a imagem para 6,000 x 4,500. As duas tarefas com WebP usam qualidade 80. Os dois arquivos PNG não resultam do mesmo processo: o Squoosh preserva cada pixel, e o MAZANOKE reduz as cores. Se você converter para WebP, os tempos de PNG não importam. O Squoosh perde as configurações a cada nova foto, então escolhê-las faz parte do tempo. Nosso script fez isso assim que a foto apareceu. O MAZANOKE mantém as configurações e começa na hora, então definimos as opções antes. As verificações do próprio script levaram cerca de 0.2 segundos em cada tempo do Squoosh. Sem elas, as notas continuam iguais. Para PNG, usamos o “Browser PNG” do Squoosh. Qualidade 80 não significa a mesma coisa nos dois apps. Os arquivos WebP ficaram quase do mesmo tamanho: 2.9 MB no tamanho original e 1.6 MB com 6,000 pixels. Também verificamos se as imagens finais tinham aparência semelhante. As capturas que fizemos não mostravam as configurações do MAZANOKE, então nosso script as leu antes de cada tarefa. Escolhemos tarefas maiores porque a maioria das tarefas em uma versão anterior terminou em menos de um segundo. Já sabíamos, sem cronometrar, que o PNG do MAZANOKE demora. Um teste anterior fez o Squoosh esperar mais do que uma pessoa precisaria. Descartamos esses tempos e testamos de novo. Confirmamos que o app estava em primeiro plano antes de nossas ações, mas não gravamos a tela durante todo o processo, então uma interrupção breve pode ter passado despercebida."
+    },
+    "orig:tinypng:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos e cada execução"
+    },
+    "hl:squoosh[0].text": {
+      "h": "347604a87c15",
+      "t": "A opção padrão, MozJPEG com qualidade de 75%, reduziu o tamanho da imagem em mais da metade, para 2.24MB, sem perda aparente de qualidade, mesmo com o zoom alto."
+    },
+    "hl:squoosh[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "hl:squoosh[1].text": {
+      "h": "e8c69a5f97e5",
+      "t": "Adoro o squoosh! É um dos poucos PWAs que instalei e realmente uso com frequência."
+    },
+    "hl:squoosh[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:squoosh[2].text": {
+      "h": "bd565eac4631",
+      "t": "Desde que saíram do Google, o projeto CLI foi abandonado, e parece que o app web também."
+    },
+    "hl:squoosh[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "gr:reviews/squoosh:Squoosh:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "Esses apps só reduzem o tamanho das imagens, então não há nada para levar com você."
+    },
+    "gr:reviews/squoosh:Squoosh:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "Não se aplica"
+    },
+    "gr:reviews/squoosh:TinyPNG:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "Esses apps só reduzem o tamanho das imagens, então não há nada para levar com você."
+    },
+    "gr:reviews/squoosh:TinyPNG:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "Não se aplica"
+    },
+    "gr:reviews/squoosh:TinyPNG:Development.s": {
+      "h": "9773b2a97d2f",
+      "t": "Encontramos publicações sobre mudanças no TinyPNG, mas não um histórico completo de lançamentos datado para o compressor web."
+    },
+    "gr:reviews/squoosh:TinyPNG:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Nenhum registro público"
+    },
+    "gr:reviews/squoosh:TinyPNG:Performance.s": {
+      "h": "76f15527305c",
+      "t": "O TinyPNG envia imagens para compressão, enquanto o Squoosh funciona no navegador. Portanto, a comparação incluiria o tempo de envio para apenas um dos apps."
+    },
+    "gr:reviews/squoosh:TinyPNG:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Ainda não é possível testar"
+    }
+  }
+}

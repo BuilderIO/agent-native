@@ -1,0 +1,592 @@
+{
+  "units": {
+    "rev:mermaid:title": {
+      "h": "b8fd47f7c98d",
+      "t": "Mermaid Live Editor 리뷰: Lucidchart를 대체할 수 있을까요?"
+    },
+    "rev:mermaid:desc": {
+      "h": "8d5f4fb78cc0",
+      "t": "Mermaid Live Editor는 텍스트를 시퀀스 다이어그램, 순서도, 데이터베이스 다이어그램으로 바꿔 줍니다. 입력하는 동안 다이어그램이 자동으로 재배치됩니다. 직접 배치하는 방식이 여전히 나은 경우를 살펴보세요."
+    },
+    "rev:mermaid:edition": {
+      "h": "4f86757940ab",
+      "t": "2026년 12월 · 브라우저에서 사용하는 Mermaid Live Editor"
+    },
+    "rev:mermaid:v.intro": {
+      "h": "02cd7341b82c",
+      "t": "항공편이 지연되면 누가 승무원의 근무 시간을 확인하고, 누가 승객에게 알릴까요? 메시지를 순서대로 입력하면 Mermaid Live Editor가 다이어그램을 배치합니다. 단계를 추가하면 공간을 만들도록 나머지가 이동합니다. 대신 배치를 직접 조정할 수는 없습니다. 상자를 드래그할 수 없고, 공유 링크는 공유 시점의 화면을 담은 스냅샷입니다."
+    },
+    "rev:mermaid:v.good[0]": {
+      "h": "a5b125dc2d1c",
+      "t": "**누가 무엇을 언제 하는지 보여줄 때 가장 유용합니다.** 메시지를 순서대로 나열하면 레이아웃은 자동으로 정리됩니다. 번호가 매겨진 단계, 메모, “둘 중 하나” 상자도 각각 짧은 문장 하나로 추가할 수 있습니다."
+    },
+    "rev:mermaid:v.good[1]": {
+      "h": "b138e0806c16",
+      "t": "**바로 쓸 수 있는 다이어그램으로 시작하세요.** 사이드바에서 예시를 불러온 다음 라벨을 원하는 내용으로 바꾸세요. 입력하는 대로 그림이 바뀝니다."
+    },
+    "rev:mermaid:v.good[2]": {
+      "h": "7abb4ce83966",
+      "t": "**다이어그램을 문서와 함께 보관하세요.** Mermaid 텍스트를 설명하는 안내 문서와 함께 저장하세요. GitHub 문서에서 Markdown 파일에 다이어그램을 표시하는 방법을 확인할 수 있습니다."
+    },
+    "rev:mermaid:v.good[3]": {
+      "h": "9b0caa3808fb",
+      "t": "**그림 그리기와 다운로드는 무료입니다.** 계정 없이 PNG나 SVG로 저장할 수 있습니다. Lucidchart 무료 요금제에서는 다이어그램 3개를 편집할 수 있습니다."
+    },
+    "rev:mermaid:v.bad[0]": {
+      "h": "3a0a58daf530",
+      "t": "**상자를 드래그해 옮길 수 없습니다.** 화살표가 멀리 돌아가면 팀마다 레인을 만들어 보세요. 더 세밀하게 조정하려면 그리드 레이아웃으로 바꾸고 상자의 행과 열을 입력하세요."
+    },
+    "rev:mermaid:v.bad[1]": {
+      "h": "5a68cd85fcd3",
+      "t": "**공유 링크는 스냅샷입니다.** 편집기의 공유 안내에 따르면 링크에는 공유 당시의 다이어그램이 저장됩니다. 수정한 뒤에는 새 링크를 보내세요."
+    },
+    "rev:mermaid:v.bad[2]": {
+      "h": "ad9815372c18",
+      "t": "**Lucidchart 원본은 보관하세요.** Mermaid Live Editor는 텍스트가 필요합니다. Lucid에서는 AI 어시스턴트로 다이어그램을 변환하는 방법을 안내하지만, 옮긴 뒤 무엇이 유지되는지는 확인하지 않았습니다."
+    },
+    "rev:mermaid:v.bad[3]": {
+      "h": "b7c08cd816a1",
+      "t": "**PDF로 내보낼 수 없습니다.** 동료가 SVG를 열지 못하면 PNG를 보내세요. 한 사용자는 PowerPoint와 Inkscape에서 SVG를 사용하는 데 문제가 있었다고 전했습니다."
+    },
+    "rev:mermaid:choice": {
+      "h": "da686cc49b2a",
+      "t": "텍스트를 다이어그램으로 바꾸는 무료 오픈소스 페이지"
+    },
+    "rev:mermaid:reason": {
+      "h": "88eb14d7accc",
+      "t": "자주 바뀌는 다이어그램이라면 **텍스트 한 줄을 수정해 전체 그림을 자동으로 재배치할 수 있습니다.** 다음 사람이 업데이트할 수 있도록 텍스트를 문서와 함께 저장하세요."
+    },
+    "rev:mermaid:win.alt": {
+      "h": "adae04593c3e",
+      "t": "왼쪽에는 입력한 텍스트 줄이 있고 오른쪽에는 지연된 항공편에 대해 누가 누구에게 알리는지 보여주는 다이어그램이 있는 Mermaid Live Editor"
+    },
+    "rev:mermaid:slides[0].alt": {
+      "h": "c2afe396fe86",
+      "t": "가상의 페리 노선 다이어그램을 Mermaid에서 그림으로 내보낸 모습."
+    },
+    "rev:mermaid:slides[0].clip.alt": {
+      "h": "c2afe396fe86",
+      "t": "가상의 페리 노선 다이어그램을 Mermaid에서 그림으로 내보낸 모습."
+    },
+    "rev:mermaid:slides[1].alt": {
+      "h": "fbbab9831c96",
+      "t": "Mermaid Live Editor로 만든 가상의 지원 티켓 순서도입니다. 세 줄을 입력하면 아래쪽에 노란색 Ship fix 상자와 Post reply 상자가 추가되고, Undo를 누르면 처음 상태로 돌아갑니다."
+    },
+    "rev:mermaid:slides[1].clip.alt": {
+      "h": "fbbab9831c96",
+      "t": "Mermaid Live Editor로 만든 가상의 지원 티켓 순서도입니다. 세 줄을 입력하면 아래쪽에 노란색 Ship fix 상자와 Post reply 상자가 추가되고, Undo를 누르면 처음 상태로 돌아갑니다."
+    },
+    "rev:mermaid:slides[2].alt": {
+      "h": "004050f73a27",
+      "t": "Mermaid Live Editor의 지연 항공편 계획입니다. 왼쪽에는 텍스트가 있고 오른쪽에는 운영팀, 승무원, 승객을 위한 레인이 각각 있습니다."
+    },
+    "rev:mermaid:slides[3].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "Mermaid Live Editor에서 연결된 표로 표시한 공항, 항공편, 예약, 티켓"
+    },
+    "rev:mermaid:slides[3].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "rev:mermaid:slides[4].alt": {
+      "h": "2148a93b1cd2",
+      "t": "다이어그램을 그림이나 텍스트로 저장하는 Mermaid Live Editor 버튼"
+    },
+    "rev:mermaid:headline": {
+      "h": "6a1c0ec26184",
+      "t": "Lucidchart를 사용한 뒤 Mermaid Live Editor는 어떤가요?"
+    },
+    "rev:mermaid:body": {
+      "h": "a33922555541",
+      "t": "**Mermaid는 텍스트를 편집할 때마다 다이어그램을 다시 그립니다.** 단계가 바뀔 때마다 상자를 옮길 필요가 없지만, Lucidchart보다 상자 위치를 직접 조정하기 어렵습니다."
+    },
+    "rev:mermaid:result": {
+      "h": "80777c13115c",
+      "t": "Mermaid 다이어그램 가운데에 단계를 추가하면 공간을 만들도록 나머지가 이동합니다."
+    },
+    "rev:mermaid:snag": {
+      "h": "132538d5c24e",
+      "t": "오타에 주의하세요. 마지막 그림이 흐리게 화면에 남아 있을 수 있으니, 공유하기 전에 편집기가 표시한 줄을 수정하세요."
+    },
+    "rev:mermaid:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:mermaid:tradeoff": {
+      "h": "426bc25892ba",
+      "t": "**각 상자의 위치보다 단계의 순서가 더 중요하다면 Mermaid Live Editor를 선택하세요.** Lucidchart에는 실시간 공동 작업, 직접 배치, PDF 내보내기 기능이 있습니다. 여러 사람이 인쇄용 다이어그램을 준비해야 할 때 유용합니다."
+    },
+    "rev:mermaid:takeaway": {
+      "h": "d24132fd0b11",
+      "t": "**자주 바뀌는 시퀀스 다이어그램, 데이터베이스 다이어그램, 작은 순서도에는 Mermaid Live Editor로 전환하세요.** 다음 사람이 수정할 수 있도록 텍스트를 프로젝트와 함께 보관하세요. **도형을 직접 배치하거나, Visio 파일을 주고받거나, 함께 편집해야 한다면 Lucidchart를 계속 사용하세요.**"
+    },
+    "rev:mermaid:feedback": {
+      "h": "22a187f07bc5",
+      "t": "브라우저에서 Mermaid Live Editor 13.0.0을 사용했습니다. Lucidchart와의 비교는 Lucid 문서와 사용자 제보를 바탕으로 했습니다. 편집기에 대한 피드백을 살펴볼 때는 Mermaid 언어 자체에 관한 글을 제외했습니다."
+    },
+    "rev:mermaid:method[0][0]": {
+      "h": "2e8df4e5a9db",
+      "t": "Lucid의 릴리스 노트는 여러 앱을 다룹니다. Lucidchart 자체가 어느 달에 변경되었는지 확인할 수 없어 Lucidchart의 개발 항목에는 등급을 매기지 않았습니다."
+    },
+    "rev:mermaid:method[1][0]": {
+      "h": "9580325eb8bc",
+      "t": "Lucidchart 다이어그램을 Mermaid로 옮기는 방법에 관한 내용은 Lucid의 공식 페이지를 참고했습니다. 한 페이지에는 "
+    },
+    "rev:mermaid:method[1][1]": {
+      "h": "8efe879f8ac4",
+      "t": "AI 어시스턴트를 연결할 수 있는 요금제"
+    },
+    "rev:mermaid:method[1][2]": {
+      "h": "4044a011a80a",
+      "t": "가 나와 있습니다. 2026년 11월의 다른 페이지에는 "
+    },
+    "rev:mermaid:method[1][3]": {
+      "h": "746ce0726c11",
+      "t": "현재 Lucid에서 Mermaid로 내보낼 수 없다고"
+    },
+    "rev:mermaid:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": " 나와 있습니다."
+    },
+    "rev:mermaid:compat.heading": {
+      "h": "a805911bc1ba",
+      "t": "Mermaid Live Editor와 Lucidchart 사이에서 다이어그램을 옮길 수 있나요?"
+    },
+    "rev:mermaid:compat.body": {
+      "h": "c8909ba77d93",
+      "t": "**다음 사람이 수정할 수 있도록 그림과 Mermaid 텍스트를 함께 저장하세요.** PDF로 내보낼 수 없으므로 동료가 SVG를 열지 못하면 PNG를 보내세요."
+    },
+    "rev:mermaid:compat.evidence": {
+      "h": "0526692fcc5d",
+      "t": "Lucidchart에서 Mermaid 텍스트를 다루는 방법"
+    },
+    "rev:mermaid:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 항목"
+    },
+    "rev:mermaid:compat.table.takeaway": {
+      "h": "e55a69728eb0",
+      "t": "Mermaid 텍스트를 프로젝트와 함께 보관하고, 수정할 때마다 새 링크를 보내세요."
+    },
+    "rev:mermaid:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:mermaid:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 동작"
+    },
+    "rev:mermaid:compat.table.row[0].c[0]": {
+      "h": "31eb0c2ec6ce",
+      "t": "문서에 설명되어 있지만 여기서 테스트하지 않음"
+    },
+    "rev:mermaid:compat.table.row[0].c[1]": {
+      "h": "ea9c1d37d93e",
+      "t": "Lucid에 따르면 유료 Lucidchart 사용자는 지원되는 Mermaid 텍스트를 붙여넣고 코드로 편집할 수 있습니다. “Disconnect from code”를 선택하면 다이어그램이 직접 이동할 수 있는 도형으로 바뀝니다. 스윔레인은 Lucid의 지원 목록에 없습니다. 직접 테스트하지는 않았습니다."
+    },
+    "rev:mermaid:compat.table.row[1].c[0]": {
+      "h": "4c3a2c0884d1",
+      "t": "Lucid MCP를 통해 가능하지만 테스트하지 않음"
+    },
+    "rev:mermaid:compat.table.row[1].c[1]": {
+      "h": "1bc77f36e275",
+      "t": "Lucidchart의 내보내기 메뉴에는 Mermaid가 없습니다. Lucid의 MCP 서버를 사용하면 기존 다이어그램을 Mermaid 코드로 내보내 .mmd로 저장할 수 있습니다. 이 방법은 사용하지 않아 옮긴 뒤 무엇이 유지되는지 확인하지 않았습니다. 처음 열기는 가능합니다. 공개된 .mmd 순서도 10개 모두 Open MMD file로 이 편집기에서 열어 제대로 표시되는 것을 확인했습니다."
+    },
+    "rev:mermaid:compat.table.row[2].c[0]": {
+      "h": "c72ec2682ba5",
+      "t": "공유 시점의 스냅샷"
+    },
+    "rev:mermaid:compat.table.row[2].c[1]": {
+      "h": "fcdf012a4d2f",
+      "t": "편집기의 공유 안내에 따르면 링크에는 공유 당시의 다이어그램이 저장됩니다."
+    },
+    "rev:mermaid:story:sequence.heading": {
+      "h": "437f166c930c",
+      "t": "Mermaid로 누가 무엇을 언제 하는지 보여줄 수 있나요?"
+    },
+    "rev:mermaid:story:sequence.b[0].t[0]": {
+      "h": "efbd5e8ec406",
+      "t": "**Mermaid는 업무 인계 과정을 보여주는 데 특히 유용합니다.** 시퀀스 다이어그램에서는 텍스트 순서가 이벤트 순서를 정합니다. 승인 절차를 바꿀 때 뒤에 있는 단계를 일일이 옮기지 않아도 됩니다."
+    },
+    "rev:mermaid:story:sequence.b[1].img[0].alt": {
+      "h": "adae04593c3e",
+      "t": "왼쪽에는 입력한 텍스트 줄이 있고 오른쪽에는 지연된 항공편에 대해 누가 누구에게 알리는지 보여주는 다이어그램이 있는 Mermaid Live Editor"
+    },
+    "rev:mermaid:story:sequence.b[2].t[0]": {
+      "h": "0f12679f6d8a",
+      "t": "**잘하는 점:** 번호가 매겨진 단계, 메모, “둘 중 하나” 상자를 각각 짧은 텍스트 한 줄로 추가할 수 있습니다."
+    },
+    "rev:mermaid:story:flowchart.heading": {
+      "h": "5b96d4a313bc",
+      "t": "Mermaid로 깔끔한 순서도를 그릴 수 있나요?"
+    },
+    "rev:mermaid:story:flowchart.b[0].t[0]": {
+      "h": "20a2284d2d35",
+      "t": "**네, 특히 업무 책임이 바뀌는 경우에 유용합니다.** 팀마다 레인을 두면 독자가 각 결정 이후 누가 맡는지 확인할 수 있습니다. 각 상자의 위치를 직접 지정해야 한다면 Lucidchart가 더 편리합니다."
+    },
+    "rev:mermaid:story:flowchart.b[1].img[0].alt": {
+      "h": "004050f73a27",
+      "t": "Mermaid Live Editor의 지연 항공편 계획입니다. 왼쪽에는 텍스트가 있고 오른쪽에는 운영팀, 승무원, 승객을 위한 레인이 각각 있습니다."
+    },
+    "rev:mermaid:story:flowchart.b[2].t[0]": {
+      "h": "8a27d98fa8b1",
+      "t": "**잘하는 점:** 단계를 추가하면 Mermaid가 공간을 만들어 줍니다."
+    },
+    "rev:mermaid:story:database.heading": {
+      "h": "c93773057184",
+      "t": "Mermaid로 데이터베이스 다이어그램을 그릴 수 있나요?"
+    },
+    "rev:mermaid:story:database.b[0].t[0]": {
+      "h": "2936515d7592",
+      "t": "**Mermaid는 이미 이해하고 있는 데이터베이스를 문서화하는 데 유용합니다.** 표, 키, 연결 관계를 텍스트로 설명하면 됩니다. 데이터베이스에서 다이어그램을 직접 만들어야 한다면 Lucidchart에서 그 방법을 안내합니다."
+    },
+    "rev:mermaid:story:database.b[1].img[0].alt": {
+      "h": "4f2e203e3a1a",
+      "t": "Mermaid Live Editor에서 공항, 항공편, 예약, 티켓을 연결된 표로 표시"
+    },
+    "rev:mermaid:story:database.b[2].t[0]": {
+      "h": "6c7cfd564303",
+      "t": "**장점:** 각 연결선에 “출발지” 같은 문구를 넣을 수 있어 SQL을 읽지 못하는 사람도 이해하기 쉽습니다."
+    },
+    "rev:mermaid:story:database.b[3].t[0]": {
+      "h": "fe697393be6e",
+      "t": "**아쉬운 점:** Mermaid 다이어그램은 표가 어떻게 연결되는지 보여 줍니다. 표를 만들려면 SQL을 직접 작성해야 합니다."
+    },
+    "rev:mermaid:story:database.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:mermaid:story:database.credit[1]": {
+      "h": "8e6ab5001cc5",
+      "t": "Lucidchart의 데이터베이스 다이어그램 안내"
+    },
+    "rev:mermaid:story:database.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:mermaid:story:database.credit[3]": {
+      "h": "45dfabf36a9d",
+      "t": "Postgres Professional의 항공사 데모"
+    },
+    "rev:mermaid:story:database.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:mermaid:story:picture.heading": {
+      "h": "509dd94eebe0",
+      "t": "Mermaid 다이어그램을 깔끔한 이미지로 저장할 수 있나요?"
+    },
+    "rev:mermaid:story:picture.b[0].t[0]": {
+      "h": "a8e7fe516b9c",
+      "t": "**크기를 조정해야 하는 다이어그램은 SVG로, 받는 사람의 프로그램에서 SVG를 열기 어려우면 PNG로 저장하세요.** 두 형식 모두 로그인 없이 내보낼 수 있습니다. 나중에 다이어그램을 수정할 수 있도록 Mermaid 소스도 보관하세요."
+    },
+    "rev:mermaid:story:picture.b[1].img[0].alt": {
+      "h": "c0f717ec026b",
+      "t": "늦은 항공편 계획 옆에 PNG, SVG 또는 텍스트 저장 버튼이 있는 Mermaid Live Editor"
+    },
+    "rev:mermaid:story:picture.b[1].img[1].alt": {
+      "h": "e15cf502f06e",
+      "t": "운영팀, 승무원, 승객별 레인이 있는 늦은 항공편 계획을 이미지로 저장한 모습"
+    },
+    "rev:mermaid:story:picture.b[2].t[0]": {
+      "h": "5ba502edd3fa",
+      "t": "**장점:** SVG는 크기를 어떻게 조정해도 선명합니다."
+    },
+    "rev:mermaid:story:picture.b[3].t[0]": {
+      "h": "5e060bc127d6",
+      "t": "**아쉬운 점:** 한 사용자는 브라우저에서 SVG를 열 수 있었지만 PowerPoint나 Inkscape에서는 사용할 수 없었습니다. 이런 경우 PNG를 사용해 보세요."
+    },
+    "rev:mermaid:story:picture.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "rev:mermaid:story:picture.credit[1]": {
+      "h": "c4078816ee7b",
+      "t": "SVG에 관한 보고서 한 건"
+    },
+    "rev:mermaid:story:picture.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:mermaid:qa[0][0]": {
+      "h": "ea5a48bcead0",
+      "t": "Mermaid Live Editor는 무료인가요?"
+    },
+    "rev:mermaid:qa[0][1]": {
+      "h": "59c9829cfc8c",
+      "t": "**로그인하지 않아도 무료로 다이어그램을 그리고 이미지로 내보낼 수 있습니다.** AI 수정 기능을 사용하려면 계정이 필요합니다. Mermaid AI는 별도 서비스입니다. 가격 페이지에는 무료 다이어그램 3개와 연간 결제 시 사용자당 월 $10인 Plus 요금제가 나와 있습니다."
+    },
+    "rev:mermaid:qa[0][2]": {
+      "h": "39edf098e764",
+      "t": "Mermaid AI 가격"
+    },
+    "rev:mermaid:qa[1][0]": {
+      "h": "b81bce03b472",
+      "t": "코딩을 알아야 하나요?"
+    },
+    "rev:mermaid:qa[1][1]": {
+      "h": "6110dd3fbffc",
+      "t": "**아니요.** 간단한 순서도는 단계 사이에 화살표를 입력해 나열하면 됩니다. 샘플을 열고 문구를 바꿔 보세요."
+    },
+    "rev:mermaid:qa[1][2]": {
+      "h": "10310228496f",
+      "t": "Mermaid 순서도 작성 방법"
+    },
+    "rev:mermaid:qa[2][0]": {
+      "h": "d4d11b7c0801",
+      "t": "두 사람이 같은 Mermaid 다이어그램을 함께 편집할 수 있나요?"
+    },
+    "rev:mermaid:qa[2][1]": {
+      "h": "7d9f1d1242ac",
+      "t": "**Mermaid Live Editor에서는 함께 편집할 수 없습니다.** 링크에는 공유 당시 다이어그램의 사본이 담기므로, 수정할 때마다 새 링크를 보내야 합니다. 여러 사람이 편집한다면 모두가 접근할 수 있는 곳에 텍스트를 보관하세요."
+    },
+    "rev:mermaid:qa[2][2]": {
+      "h": "9385cd4e08ea",
+      "t": "Mermaid Live Editor에서 공유하는 방법"
+    },
+    "rev:mermaid:qa[3][0]": {
+      "h": "dd7d3761f018",
+      "t": "내 다이어그램은 비공개인가요?"
+    },
+    "rev:mermaid:qa[3][1]": {
+      "h": "7cd5e1f7d8fe",
+      "t": "**편집기 자체 안내에 따르면 다이어그램은 브라우저와 페이지 주소에 저장됩니다.** 주소를 아는 사람은 누구나 다이어그램을 볼 수 있습니다. 일부 내보내기 버튼과 AI 수정 기능은 다이어그램을 다른 서비스로 전송하며, 해당 버튼에 마우스를 올리면 페이지에서 이를 표시합니다."
+    },
+    "rev:mermaid:qa[3][2]": {
+      "h": "1e2894035a6d",
+      "t": "Mermaid Live Editor의 개인정보 보호 안내"
+    },
+    "rev:mermaid:qa[4][0]": {
+      "h": "cca01c989fd6",
+      "t": "Lucidchart 다이어그램을 Mermaid에서 열 수 있나요?"
+    },
+    "rev:mermaid:qa[4][1]": {
+      "h": "fb2ff25a6830",
+      "t": "**직접 내보내는 기능은 없습니다.** Lucid는 Lucidchart에 연결된 AI 어시스턴트를 이용하는 별도 방법을 안내합니다. Team 및 Enterprise에서는 관리자가 연결을 허용해야 합니다. Lucid의 FedRAMP 계정에서는 사용할 수 없습니다. 어시스턴트에게 Mermaid 텍스트를 요청해 편집기에 붙여 넣고, 모든 분기를 원본과 비교해 확인하세요. 이 방법은 직접 테스트하지 않았습니다."
+    },
+    "rev:mermaid:qa[4][2]": {
+      "h": "06e465de67d7",
+      "t": "다이어그램을 Mermaid 텍스트로 바꾸는 방법에 관한 Lucid 안내"
+    },
+    "rev:mermaid:qa[5][0]": {
+      "h": "72f4c82f006a",
+      "t": "Mermaid Live Editor를 자체 서버에서 실행할 수 있나요?"
+    },
+    "rev:mermaid:qa[5][1]": {
+      "h": "12843942e523",
+      "t": "**네.** 코드는 MIT 라이선스로 공개되어 있어 회사에서 자체 사본을 운영할 수 있습니다."
+    },
+    "rev:mermaid:qa[5][2]": {
+      "h": "0c99f435890d",
+      "t": "Mermaid Live Editor 코드"
+    },
+    "rev:mermaid:rep:fb[0].love": {
+      "h": "b61361f542fa",
+      "t": "**완성도 높은 다이어그램.** 한 사용자는 기본 제공 AWS 아이콘을 칭찬합니다. 다른 사용자는 공식 발표 자료에 Lucidchart를 사용합니다."
+    },
+    "rev:mermaid:rep:fb[0].miss": {
+      "h": "0668f8d36f54",
+      "t": "**같은 기능을 더 저렴하게.** 한 사용자는 무료 앱으로 같은 작업을 할 수 있다고 합니다."
+    },
+    "rev:mermaid:rep:fb[0].q[0].text": {
+      "h": "d6ec858557df",
+      "t": "예전에 Lucidchart를 잘 사용했습니다. AWS 아이콘 팩이 기본으로 들어 있어요."
+    },
+    "rev:mermaid:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:mermaid:rep:fb[0].q[1].text": {
+      "h": "10f4b9ea5185",
+      "t": "Lucidchart가 정말 좋지만, draw도 같은 기능을 무료로 제공합니다"
+    },
+    "rev:mermaid:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:mermaid:rep:fb[0].q[2].text": {
+      "h": "41edf5eaa8b3",
+      "t": "실시간 다이어그램에는 Excalidraw를 쓰고, 외부 문서나 좀 더 공식적인 발표 자료에는 LucidChart를 씁니다."
+    },
+    "rev:mermaid:rep:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:mermaid:rep:fb[1].take": {
+      "h": "d208caee45d5",
+      "t": "**텍스트를 수정하면 다이어그램도 바뀝니다.** 이미지와 함께 텍스트도 저장하세요."
+    },
+    "rev:mermaid:note:flowcharts": {
+      "h": "f9eb38809264",
+      "t": "두 편집기 모두 순서도를 그릴 수 있습니다."
+    },
+    "rev:mermaid:note:swimlanes": {
+      "h": "d9f577e40d93",
+      "t": "Mermaid Live Editor는 텍스트를 바탕으로 레인을 만듭니다."
+    },
+    "rev:mermaid:note:sequence": {
+      "h": "e21b5abf4f74",
+      "t": "시퀀스 다이어그램은 누가 누구에게 어떤 순서로 말하는지 보여 줍니다."
+    },
+    "rev:mermaid:note:timelines": {
+      "h": "1c1490c398e7",
+      "t": "Lucidchart의 타임라인 도구를 사용하려면 유료 요금제가 필요합니다."
+    },
+    "rev:mermaid:note:place-shapes": {
+      "h": "8b280dc078f7",
+      "t": "Mermaid의 격자 레이아웃에서는 텍스트로 상자의 행과 열을 지정할 수 있습니다."
+    },
+    "rev:mermaid:note:database": {
+      "h": "80296dd4eee1",
+      "t": "Mermaid Live Editor에 표, 키, 연결선을 입력하거나 붙여 넣으세요."
+    },
+    "rev:mermaid:note:sql": {
+      "h": "d0fabd8a21a5",
+      "t": "Lucidchart 도움말에 따르면 SQL 내보내기에는 표 사이의 연결 정보가 포함되지 않습니다. Mermaid Live Editor는 텍스트로 다이어그램을 그립니다."
+    },
+    "rev:mermaid:note:spreadsheet": {
+      "h": "12d24684f0eb",
+      "t": "Lucidchart는 데이터를 한 번 가져옵니다. 최신 상태로 유지하려면 Enterprise 요금제가 필요합니다."
+    },
+    "rev:mermaid:note:icons": {
+      "h": "92c93f98c949",
+      "t": "Lucidchart의 프리미엄 도형 모음을 사용하려면 유료 요금제가 필요합니다. Mermaid Live Editor에서는 fa:plane처럼 아이콘 이름을 입력합니다."
+    },
+    "rev:mermaid:note:templates": {
+      "h": "7053d0d124b3",
+      "t": "Lucidchart의 프리미엄 템플릿을 사용하려면 유료 요금제가 필요합니다. Mermaid Live Editor에는 샘플 다이어그램이 제공됩니다."
+    },
+    "rev:mermaid:note:keep-many": {
+      "h": "7733f198a84c",
+      "t": "Lucidchart 무료 요금제에서는 다이어그램 3개를 편집할 수 있습니다. Mermaid Live Editor는 브라우저에 편집 기록을 저장합니다."
+    },
+    "rev:mermaid:note:together": {
+      "h": "3b55070ce110",
+      "t": "Mermaid Live Editor에서는 링크를 열면 사본이 표시됩니다."
+    },
+    "rev:mermaid:note:comments": {
+      "h": "a2f7a732ebf9",
+      "t": "Lucidchart는 댓글을 지원합니다. Mermaid Live Editor는 지원하지 않습니다."
+    },
+    "rev:mermaid:note:from-text": {
+      "h": "4ff3bcbf3a1e",
+      "t": "Mermaid 텍스트를 다이어그램으로 바꾸려면 Lucidchart 유료 요금제가 필요합니다."
+    },
+    "rev:mermaid:note:ai": {
+      "h": "73dbca9193d8",
+      "t": "현재 Lucidchart는 모든 요금제에 AI를 포함합니다. Mermaid Live Editor에서는 계정을 만들어야 합니다."
+    },
+    "rev:mermaid:note:pdf": {
+      "h": "4e6cfc0458d5",
+      "t": "Mermaid Live Editor는 PNG와 SVG 파일로 저장합니다. PDF 내보내기 기능은 없습니다."
+    },
+    "rev:mermaid:note:history": {
+      "h": "549c67c69b2e",
+      "t": "Lucidchart를 사용하려면 Team 요금제가 필요합니다. Mermaid Live Editor는 브라우저에 기록을 저장합니다."
+    },
+    "rev:mermaid:note:offline": {
+      "h": "0dfd9d188c4d",
+      "t": "연결이 끊기기 전에 Lucidchart에서 다이어그램을 열고 탭을 계속 열어 두세요. Mermaid Live Editor를 오프라인으로 사용하려면 로컬 복사본을 실행하세요."
+    },
+    "rev:mermaid:note:phone": {
+      "h": "6862405ec8aa",
+      "t": "Lucidchart의 iPhone 및 iPad 앱을 사용하려면 Team 요금제가 필요합니다. Mermaid Live Editor에서는 휴대폰으로 다이어그램 텍스트를 수정할 수 있습니다."
+    },
+    "rev:mermaid:note:confluence": {
+      "h": "8cdad37b6656",
+      "t": "Lucidchart를 사용하려면 Team 요금제가 필요합니다. Mermaid 제작팀은 별도의 Confluence 앱도 제공하며, 이 앱을 사용하려면 계정이 필요합니다."
+    },
+    "rev:mermaid:note:open-source": {
+      "h": "2605746ac3d2",
+      "t": "Mermaid Live Editor는 MIT 라이선스를 사용합니다."
+    },
+    "orig:lucidchart:plans": {
+      "h": "6cb25b758301",
+      "t": "Lucidchart 무료 요금제에서는 다이어그램 3개를 수정할 수 있습니다."
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "Lucidchart 대안 보기"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "매일 Visio 파일을 주고받는 사무실에 적합"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "Mac에서 정밀하게 그림을 그리는 데 적합"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "2932cb5c9626",
+      "t": "세 가지 작업 모두 Excalidraw가 더 빨랐습니다. 좌석 3,240개가 있는 차트에서는 여는 데 약 31 ms 덜 걸렸고, 좌석 전체를 옮기는 데 약 49 ms 덜 걸렸습니다. 가장 체감하기 쉬운 차이는 실행 취소였습니다. Excalidraw에서는 차트당 약 0.17초, draw.io에서는 0.37초가 걸렸습니다. 1라운드에서 Excalidraw의 실행 취소 두 번은 각각 약 0.4초가 걸렸습니다. 두 결과 모두 포함했습니다."
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "t": "3라운드에 걸쳐 좌석 배치 차트 8개의 중앙값 · 2026년 12월 26일"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "0614264b7f17",
+      "t": "2026년 12월 26일, 테스트 페이지에서 draw.io 웹 편집기 전체 버전 33.0.9와 Excalidraw 0.18.1 오프라인 버전을 직접 실행했습니다. CPU 코어 10개와 메모리 16 GB를 갖춘 M4 Mac mini 한 대에서 macOS 26.6.2와 헤드리스 Chrome 159.0.8154.113을 사용했습니다. 편집기 실행 순서는 번갈아 바꿨습니다. 표시된 각 시간은 차트 8개를 측정한 3회 라운드 총합의 중앙값입니다. 차트당 차이가 100 ms 이하인 경우는 동일한 것으로 계산했으며, 실행 취소 항목만 draw.io의 점수를 낮췄습니다."
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "8ca6560a2e5a",
+      "t": "완성된 차트가 표시되고 페이지가 다시 반응할 때까지 각 작업 시간을 측정했습니다. 드래그 시간을 재기 전에 좌석을 선택했습니다. 차트 열기에는 편집한 draw.io 차트를 나갈지 Chrome이 묻는 과정이 포함됩니다. 별도 확인에서 자동으로 확인하도록 설정했으며, 안내 하나당 약 11 ms가 걸렸고 등급에는 영향을 주지 않았습니다. Lucidchart는 이 테스트에 포함되지 않았습니다. 이 결과는 호스팅 서비스, draw.io 데스크톱 앱 또는 텍스트와 연결선이 있는 다이어그램에는 적용되지 않습니다."
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법 및 전체 실행 결과"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "차트 열기"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "좌석 옮기기"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "이동 실행 취소"
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
+      "h": "3b19ec672af9",
+      "t": "별도의 Lucidchart 테스트 계정이 없어 테스트하지 않았습니다."
+    },
+    "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/mermaid:Lucidchart:Development.s": {
+      "h": "685125390abc",
+      "t": "릴리스 노트에 여러 Lucid 앱이 함께 다뤄져 Lucidchart 업데이트가 있었던 달을 확인할 수 없었습니다."
+    },
+    "gr:reviews/mermaid:Lucidchart:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개된 기록 없음"
+    },
+    "gr:reviews/mermaid:Lucidchart:Performance.s": {
+      "h": "9922ce507d89",
+      "t": "표를 추가하는 작업은 텍스트 편집일 수도 있고 도형 그리기일 수도 있어 두 앱에서 같은 작업을 비교하기 어렵습니다."
+    },
+    "gr:reviews/mermaid:Lucidchart:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
+      "h": "7d8d5f6f4b7c",
+      "t": "Mermaid Live Editor 자체의 날짜가 표시된 릴리스 기록을, 이 편집기가 사용하는 다이어그램 언어의 기록과 따로 찾을 수 없었습니다."
+    },
+    "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
+      "h": "987258b91c64",
+      "t": "날짜가 표시된 릴리스 없음"
+    },
+    "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
+      "h": "9922ce507d89",
+      "t": "표를 추가하는 작업은 텍스트 편집일 수도 있고 도형 그리기일 수도 있어 두 앱에서 같은 작업을 비교하기 어렵습니다."
+    },
+    "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    }
+  }
+}

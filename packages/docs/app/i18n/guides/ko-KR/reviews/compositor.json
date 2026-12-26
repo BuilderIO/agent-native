@@ -1,0 +1,504 @@
+{
+  "units": {
+    "rev:compositor:title": {
+      "h": "480afb1cb765",
+      "t": "Compositor 리뷰: Photoshop과 비교한 무료 Mac 사진 편집기"
+    },
+    "rev:compositor:desc": {
+      "h": "4d008dba801d",
+      "t": "Compositor는 최신 Mac을 사용하고, 간단한 사진 편집기로 이미지를 편집해 주로 공유하는 분에게 잘 맞습니다. 레이어가 포함된 PSD 파일을 주고받는다면 Photoshop을 계속 사용하세요."
+    },
+    "rev:compositor:edition": {
+      "h": "9aadc6b94d87",
+      "t": "2026년 12월 테스트 · Compositor 2.1.1, 일부 항목은 1.9.5로 확인 · Apple silicon, macOS 26 이상"
+    },
+    "rev:compositor:v.intro": {
+      "h": "adceadd1b2f1",
+      "t": "Compositor는 Photoshop의 사용 방식은 마음에 들지만 화면이 복잡한 점은 부담스러운 분을 위한 무료 사진 편집기입니다. 최신 Mac에서 직접 만드는 포스터, 팟캐스트 커버와 기타 그래픽 작업에 잘 맞습니다. **프로젝트 전체를 Compositor에서 작업하면 편하게 사용할 수 있습니다.** 레이어가 포함된 파일을 Photoshop으로 다시 보내면 일부 요소를 더 이상 편집할 수 없습니다."
+    },
+    "rev:compositor:v.good[0]": {
+      "h": "46418984ce1e",
+      "t": "**디자인을 쉽게 수정할 수 있습니다.** Compositor 프로젝트를 닫았다가 다시 열어도 제목과 레이어를 계속 편집할 수 있습니다. 포스터 시리즈를 하나의 프로젝트로 작업하고, 포스터마다 새 이미지를 내보낼 수 있습니다."
+    },
+    "rev:compositor:v.good[1]": {
+      "h": "29c0d3ceff96",
+      "t": "**필요한 조작 도구가 가까이에 있습니다.** 제목을 선택하면 캔버스 위 도구 막대에서 크기와 정렬을 조정할 수 있습니다. Photoshop보다 패널이 훨씬 적어 사진이 창의 대부분을 차지합니다."
+    },
+    "rev:compositor:v.good[2]": {
+      "h": "f5909327d0c7",
+      "t": "**PhotoCraft보다 배경이 덜 남았습니다.** 배경 제거 기능은 부엉이 뒤의 배경을 거의 모두 지웠지만, PhotoCraft Mac 앱에서는 배경이 많이 남았습니다. Photoshop은 가는 깃털을 더 잘 보존합니다."
+    },
+    "rev:compositor:v.bad[0]": {
+      "h": "033a6632e04f",
+      "t": "**파일을 가져올 때 색상이나 글자가 달라질 수 있습니다.** Photoshop 파일 하나에서는 녹색 그림자가 겨자색으로 바뀌었습니다. 다른 파일에서는 도시 이름의 마지막 글자가 화면과 내보낸 이미지 모두에서 잘렸습니다."
+    },
+    "rev:compositor:v.bad[1]": {
+      "h": "12276e4c3b62",
+      "t": "**PSD 파일을 다시 보내면 편집 가능한 요소가 사라집니다.** Photoshop으로 다시 보낸 포스터의 텍스트는 픽셀로 바뀌어 오타를 고치려면 글자를 다시 입력해야 합니다. 스마트 오브젝트는 일반 이미지로 들어오므로 목업 여러 곳에 반복해서 넣은 로고도 직접 교체해야 합니다."
+    },
+    "rev:compositor:v.bad[2]": {
+      "h": "7073faa2d53c",
+      "t": "**Mac이 너무 오래된 모델이면 사용할 수 없습니다.** Compositor는 Apple silicon과 macOS 26 이상이 필요하며 Windows나 Linux용 공식 버전은 없습니다. 이 조건에 맞지 않는다면 PhotoCraft를 무료로 사용할 수 있고 웹 버전도 있습니다."
+    },
+    "rev:compositor:choice": {
+      "h": "53a8384295ae",
+      "t": "Mac용 무료 오픈 소스 Photoshop 대안"
+    },
+    "rev:compositor:reason": {
+      "h": "bcc662e7dd48",
+      "t": "Compositor는 Mac에 더 잘 어울리는 방식으로 작업할 수 있습니다. 캔버스 주변에서 익힐 것이 적고, Compositor 프로젝트에서는 텍스트와 이미지를 쉽게 수정할 수 있습니다. Apple silicon과 macOS 26 이상이 필요합니다."
+    },
+    "rev:compositor:win.alt": {
+      "h": "1c11885b5099",
+      "t": "도구 막대와 레이어 패널이 보이는 Compositor에서 열린 알프스 호수 사진"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "19bc19607a9e",
+      "t": "Compositor에서 5개의 개별 레이어로 가져온 리비에라 여행 포스터"
+    },
+    "rev:compositor:slides[0].caption": {
+      "h": "28c782d58d63",
+      "t": "5개 레이어가 모두 분리된 상태로 유지됩니다."
+    },
+    "rev:compositor:slides[1].alt": {
+      "h": "ec5903d2b3a0",
+      "t": "리비에라 해안선 뒤에서 해가 왼쪽으로 이동한 Compositor 화면"
+    },
+    "rev:compositor:headline": {
+      "h": "da1344f7ba93",
+      "t": "Compositor는 Photoshop과 비교해 사용감이 어떤가요?"
+    },
+    "rev:compositor:body": {
+      "h": "24c3d746749a",
+      "t": "**Photoshop보다 익히기 쉽습니다.** 왼쪽에는 익숙한 도구 모음이, 오른쪽에는 레이어 목록이 있고 그 사이에 패널이 훨씬 적어 사진을 더 넓게 볼 수 있습니다. 캔버스 위 옵션은 선택한 도구에 따라 바뀌므로 제목을 선택하면 글자 크기와 정렬을 바로 조정할 수 있습니다."
+    },
+    "rev:compositor:result": {
+      "h": "f59f851be541",
+      "t": "포스터에서 이미지를 옮기는 방식은 Photoshop과 비슷하고, 패널에서 레이어를 쉽게 찾을 수 있습니다. PSD 파일을 열 때는 Open Project 대신 Import를 사용하세요."
+    },
+    "rev:compositor:snag": {
+      "h": "526643612ee4",
+      "t": "스마트 오브젝트는 일반 이미지 레이어로 바뀌지만, Compositor가 먼저 알려줍니다. 이미지를 옮길 수는 있어도 목업 여러 곳의 로고를 바꾸려면 직접 작업해야 합니다. 비교해 본 작은 샘플 파일 2개에서는 PhotoCraft가 스마트 오브젝트를 유지했습니다."
+    },
+    "rev:compositor:proof": {
+      "h": "2c87233075bb",
+      "t": "저장된 Compositor 프로젝트에서 단어 바꾸기"
+    },
+    "rev:compositor:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:compositor:tradeoff": {
+      "h": "851712b69c2a",
+      "t": "Compositor는 텍스트, 레이어, 마스크, 색상 조정을 지원합니다. **디자인을 공유할 때는 파일 형식이 중요합니다.** Photoshop으로 복사하면 텍스트가 픽셀로 바뀌고 Curves를 포함한 조정 레이어가 빠집니다."
+    },
+    "rev:compositor:takeaway": {
+      "h": "0b7e8bce003a",
+      "t": "**Compositor는 직접 그래픽을 만드는 Mac 사용자에게 잘 맞습니다.** 팟캐스트 커버나 투어 포스터를 만들 때 편집 가능한 프로젝트 하나를 유지하면서 공개할 때마다 새 이미지를 내보낼 수 있습니다. 고객의 PSD 파일을 다시 보내기 전에 하나씩 확인하세요. 텍스트가 픽셀로 바뀌고 색상이나 글자가 달라질 수 있습니다."
+    },
+    "rev:compositor:method[0][0]": {
+      "h": "1c48a9b2eb7d",
+      "t": "Photoshop은 자체 파일 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급은 만점으로 계산했습니다."
+    },
+    "rev:compositor:method[1][0]": {
+      "h": "4f8ae66179af",
+      "t": "샘플 PSD와 저장된 사본, 배경 제거, 개체 제거, 우주 사진, 도시 이름을 Compositor 2.1.1로 확인했습니다. 테스트한 앱은 오프라인으로 실행했고 업데이트 확인과 ChatGPT 및 Claude 설정 접근을 껐습니다. 해를 옮기고 포스터를 Photoshop으로 다시 보내고 저장된 프로젝트를 다시 여는 작업에는 이런 제한이 없는 버전 1.9.5를 사용했습니다."
+    },
+    "rev:compositor:method[2][0]": {
+      "h": "50bcea770e22",
+      "t": "두 디자인 사이트의 무료 Photoshop 템플릿을 PhotoCraft 웹 버전 0.24.6과 Compositor 1.9.5에서 사용했습니다. 각 템플릿이 앱과 Photoshop에서 어떻게 보이는지 비교했습니다. 그런 다음 앱에서 한 번 수정하고 PSD로 저장한 뒤 Photoshop에서 열어 Photoshop에서 같은 수정을 한 결과와 비교했습니다. 스크립트로 수정 사항이 반영됐는지 확인했습니다. AI 검토자 2명은 어떤 앱으로 만들었는지 모르는 상태에서 이미지를 비교했습니다. 의견이 다르면 세 번째 검토자가 판정했습니다. 템플릿 20개를 사용할 계획이었지만 테스트 조건에 맞는 것은 19개였습니다. 다운로드 파일 하나가 평소 제한인 100 MB보다 컸습니다. 다른 파일들이 제외된 뒤 제한을 250 MB로 높여 포함했습니다. Compositor에서 문제가 생긴 템플릿의 주요 원인은 사라지거나 밋밋해진 질감, 빛 또는 음영(7개)과 눈에 띄게 달라진 색상(2개)이었습니다."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "13bf3a279762",
+      "t": "작은 샘플 파일은 등급에 반영하지 않습니다. Compositor는 샘플 PSD 26개 중 23개를 열었습니다. 열리지 않은 32비트 파일 3개와 아트보드 1개는 제외했습니다. 비교한 22개 가운데 Compositor에서 제대로 보인 파일은 10개였습니다. 이 10개에 빈 레이어를 추가하고 PSD로 내보냈습니다. 스크립트로 Photoshop에서 다시 열었습니다. 수정 사항을 포함해 9개는 여전히 제대로 보였지만, 그중 5개는 편집하기 어려워졌습니다. 색상 채널마다 0부터 255까지의 척도에서 최대 8단계 차이까지 허용했습니다."
+    },
+    "rev:compositor:method[4][0]": {
+      "h": "cc1f058044a1",
+      "t": "배경 제거와 개체 제거는 기본 설정으로 사용했고, 배경 제거는 Advanced도 시도했습니다. 이 결과는 기능 등급에 반영하지 않습니다. "
+    },
+    "rev:compositor:method[4][1]": {
+      "h": "4aa70c3663f9",
+      "t": "단계와 결과"
+    },
+    "rev:compositor:method[5][0]": {
+      "h": "959e3228a011",
+      "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
+    },
+    "rev:compositor:compat.heading": {
+      "h": "b3f2789b3fa8",
+      "t": "Photoshop과 파일 공유"
+    },
+    "rev:compositor:compat.body": {
+      "h": "e153bcf28236",
+      "t": "**PSD 경고를 모두 확인하고 색상과 글자를 살펴보세요.** 샘플 파일 대부분을 가져오기 전에 Compositor가 건너뛸 항목을 표시했습니다. 다만 혼합 모드와 클리핑을 함께 사용한 파일 하나는 경고 없이 달라졌습니다. 고객이 완성된 디자인만 필요하다면 PNG를 보내세요."
+    },
+    "rev:compositor:compat.evidence": {
+      "h": "c7db2f782044",
+      "t": "결과 26개 모두 보기"
+    },
+    "rev:compositor:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "준비할 것"
+    },
+    "rev:compositor:compat.table.takeaway": {
+      "h": "43af229d7ceb",
+      "t": "수정 작업에는 Compositor 프로젝트 원본을 보관하고, 완성된 그래픽은 PNG로 보내세요. 가져오거나 Photoshop으로 다시 보내는 PSD는 하나씩 확인하세요."
+    },
+    "rev:compositor:compat.table.caption": {
+      "h": "787d5987eda5",
+      "t": "템플릿 확인(파일 19개)은 Compositor 1.9.5로, 작은 샘플 PSD 확인(26개 중 22개)은 2.1.1로 진행했습니다. 작은 샘플은 Photoshop 기능이 각각 제대로 보이는지 확인하며, 대형 프로젝트의 열기 결과를 보여 주지는 않습니다."
+    },
+    "rev:compositor:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:compositor:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "rev:compositor:compat.table.row[0].c[0]": {
+      "h": "7037899c0741",
+      "t": "19개 중 10개 통과"
+    },
+    "rev:compositor:compat.table.row[0].c[1]": {
+      "h": "041b72942535",
+      "t": "템플릿 19개 중 10개는 Compositor 1.9.5와 Photoshop에서 수정 사항이 유지된 상태로 제대로 보였습니다. 7개에서는 질감이나 음영이 사라졌고 2개에서는 색상이 달라졌습니다."
+    },
+    "rev:compositor:compat.table.row[1].c[0]": {
+      "h": "997503d55a90",
+      "t": "22개 중 10개가 제대로 보임"
+    },
+    "rev:compositor:compat.table.row[1].c[1]": {
+      "h": "ce4371d64f9d",
+      "t": "색상 조정부터 확인하세요. Compositor 2.1.1은 Brightness/Contrast, Exposure, Invert, Threshold 레이어를 건너뛰었습니다. Curves는 눈에 띄는 차이를 만들지 않았습니다. 32비트 파일 3개와 아트보드 1개는 제외했습니다."
+    },
+    "rev:compositor:compat.table.row[2].c[0]": {
+      "h": "d3405af2f065",
+      "t": "10개 중 9개가 제대로 보임"
+    },
+    "rev:compositor:compat.table.row[2].c[1]": {
+      "h": "f7b45dae8268",
+      "t": "2.1.1에서 빈 레이어를 추가한 뒤에도 10개 중 9개가 Photoshop에서 제대로 보였습니다. 이 중 5개는 편집하기 어려워졌습니다. 별도의 포스터에서는 버전 1.9.5가 텍스트를 픽셀로 바꿨습니다."
+    },
+    "rev:compositor:compat.table.row[3].c[0]": {
+      "h": "8cd8a2e671f9",
+      "t": "편집 가능한 상태 유지"
+    },
+    "rev:compositor:compat.table.row[3].c[1]": {
+      "h": "37126210040a",
+      "t": "1.9.5에서 닫았다가 다시 열어도 제목과 레이어를 편집할 수 있었습니다."
+    },
+    "rev:compositor:story:cutouts.heading": {
+      "h": "fd2eff02ddbb",
+      "t": "배경 제거 결과는 어떤가요?"
+    },
+    "rev:compositor:story:cutouts.b[0].t[0]": {
+      "h": "da2c9be31ab9",
+      "t": "**작은 이미지라면 충분하지만 인쇄하기 전에 가장자리를 확인하세요.** 배경 제거 기능은 부엉이 뒤의 배경을 거의 모두 지웁니다. 한쪽 귀 깃털 사이의 배경 일부는 남고 얼굴 둘레에는 얇고 약간 울퉁불퉁한 테두리가 생깁니다. Advanced를 사용하면 윤곽이 더 부드러워지지만 같은 부분이 남습니다. Photoshop은 가는 깃털을 더 잘 살리므로 머리카락과 털 작업에는 여전히 더 적합합니다. 같은 사진에서 PhotoCraft Mac 앱은 결과가 더 나빠 배경이 많이 남았습니다."
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Photoshop에서 깔끔하게 배경을 제거한 부엉이와 Properties 패널에 표시된 레이어 마스크"
+    },
+    "rev:compositor:story:cutouts.b[1].img[0].detail": {
+      "h": "26613805c34c",
+      "t": "클릭 한 번"
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].alt": {
+      "h": "ba36f201fc67",
+      "t": "Compositor에서 배경을 제거한 같은 부엉이. 왼쪽 귀 깃털 사이에 배경 일부가 남아 있습니다."
+    },
+    "rev:compositor:story:cutouts.b[1].img[1].detail": {
+      "h": "0513b90ea655",
+      "t": "배경 제거, Basic"
+    },
+    "rev:compositor:story:cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:compositor:story:cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:compositor:story:cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:compositor:story:removing-objects.heading": {
+      "h": "b83528ebdc88",
+      "t": "사진에서 개체를 지울 수 있나요?"
+    },
+    "rev:compositor:story:removing-objects.b[0].t[0]": {
+      "h": "78b556433e2a",
+      "t": "**작은 방해 요소는 지울 수 있지만 큰 개체를 없애면 손질이 필요합니다.** 부드러운 성운 앞의 밝은 별 2개는 깔끔하게 사라졌습니다. 사막 사진에서 버스를 지우면 지면은 자연스러워 보이지만 언덕이 날카롭게 끊기고 하늘에는 옅고 번진 자국이 남습니다. Photoshop의 채우기 기능은 결과가 더 완성도 높아 자주 작업한다면 유용합니다."
+    },
+    "rev:compositor:story:removing-objects.b[1].img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Compositor에서 올가미로 윤곽을 표시한 사막의 버려진 버스"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshop에서 사막 지면으로 대체된 버스"
+    },
+    "rev:compositor:story:removing-objects.b[1].img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositor에서 버스를 사막 지면으로 바꿨지만, 언덕이 날카롭게 잘리고 하늘에 옅고 번진 얼룩이 남았습니다"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
+      "h": "b94aaf88ff32",
+      "t": "ChatGPT나 Claude를 연결해야 하나요?"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
+      "h": "dd6570df25fc",
+      "t": "**연결하지 않아도 되니, 필요할 때까지 미뤄 두세요.** Compositor 문서에는 ChatGPT나 Claude가 열려 있는 프로젝트를 대신 편집할 수 있다고 나와 있지만, 저희는 사용해 보지 않았습니다. 그 대가로 AI 앱에 일부 접근 권한을 줘야 합니다. 기본 Mac 앱은 "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[1]": {
+      "h": "6fe845a71c53",
+      "t": "ChatGPT 설정 폴더를 변경하고 Claude 설정 일부를 읽을 권한"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[2]": {
+      "h": "d3fdb5bfee4f",
+      "t": "이 있습니다. 이는 "
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[3]": {
+      "h": "beca264a1f45",
+      "t": "설정의 Connect 버튼"
+    },
+    "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[4]": {
+      "h": "c87380a452e1",
+      "t": "을 위한 권한입니다. 이 정보를 비공개로 유지하고 싶다면, 둘 중 어느 것도 연결하지 않고 이 리뷰의 나머지 내용을 모두 따라 할 수 있습니다."
+    },
+    "rev:compositor:st:color-adjustments.heading": {
+      "h": "a45b7d1e2535",
+      "t": "색상 조정"
+    },
+    "rev:compositor:st:color-adjustments.body": {
+      "h": "7cfdd4a6dd67",
+      "t": "**색상 작업은 처음 시작한 앱에서 마무리하세요.** Compositor 1.9.5는 Photoshop의 성운 사진 레이어 12개를 모두 유지했지만, 밝은 구름 주변의 초록색 그림자가 겨자색으로 바뀌었습니다. 내보낸 이미지에는 파란색이 전혀 없었습니다. Compositor는 가져오기 전에 색상 조정 결과가 다를 수 있다고 알립니다. 레이아웃 작업을 하려면 색상을 맞춘 뒤 평면화한 사본을 가져오세요."
+    },
+    "rev:compositor:st:template-test.heading": {
+      "h": "a8665f6b4955",
+      "t": "글자가 제대로 표시될까요?"
+    },
+    "rev:compositor:st:template-test.result": {
+      "h": "0b0999f9fe8f",
+      "t": "**게시하기 전에 각 줄의 마지막 글자를 확인하세요.** Compositor 1.9.5에서는 NICE가 NIC로, 바꾼 이름 LYON이 LYO로 표시됐습니다. 글꼴이 설치되어 있어도 캔버스와 내보낸 이미지에서 글자가 빠졌습니다. Photoshop과 PhotoCraft에서는 두 단어가 모두 온전히 표시됐습니다. 글자가 많은 포스터는 먼저 PhotoCraft를 사용해 보세요."
+    },
+    "rev:compositor:st:template-test.advice": {
+      "h": "111b73c8d6d5",
+      "t": "글자가 빠졌다면 텍스트 상자를 더 넓혀 보세요. 저희는 이렇게 해서 글자를 다시 표시했지만, 단어를 다시 가운데에 맞춰야 했습니다. 포스터 한 장에서는 빠르게 해결할 수 있지만, 여러 장에 적용하면 시간이 오래 걸립니다."
+    },
+    "rev:compositor:st:template-test.evidence": {
+      "h": "e71770fb5ef9",
+      "t": "텍스트 레이어와 내보낸 결과 비교"
+    },
+    "orig:photoshop:plans": {
+      "h": "f62b7c325b25",
+      "t": "Adobe Photography 플랜에는 Photoshop과 Lightroom이 포함됩니다. 미국에서 연간 플랜을 월별로 결제하면 월 $19.99입니다. Lightroom을 쓰려고 이 플랜을 유지한다면 편집기를 바꿔도 비용을 아낄 수 없습니다. 가격은 2026년 12월에 확인했습니다."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "무료 Photoshop 대안 비교"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "같은 알프스 호수 사진을 열어 둔 Photoshop"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Curves 속성이 열린 Photoshop의 석양 사진"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Photoshop에서 같은 레이어로 연 Riviera 포스터"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "설치 없이 브라우저에서 편집할 때"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "그리기와 디지털 페인팅을 할 때"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "색상이 얼마나 비슷한가요?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "세 Mac 앱 모두 이 허블 사진의 레이어 12개를 유지했습니다. 색상을 유지한 앱은 두 곳뿐이었습니다. Photoshop은 원본을 정확히 재현했고, PhotoCraft 버전은 거의 구분할 수 없었습니다. Compositor에서는 성운이 노랗게 바뀌었습니다. Compositor의 PNG는 모든 픽셀에서 파란색 값이 0이었습니다."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Photoshop에서 원본과 똑같이 표시된 Bug Nebula의 초록색과 금색 구름"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "PhotoCraft에서 같은 초록색 그림자와 금색 하이라이트"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Compositor에서 노랗게 바뀐 구름과 그림자"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "두 색상 테스트 모두 보기"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Photoshop 템플릿을 계속 편집할 수 있나요?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "여행 포스터는 쉽게 재사용할 수 있어야 합니다. 도시는 바꾸고 디자인은 그대로 유지하는 식이죠. Mac 앱에서 Nice를 Lyon으로 바꿨을 때 Photoshop과 PhotoCraft는 전체 이름을 내보냈습니다. Compositor의 PNG에는 LYO까지만 표시됐습니다."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "글꼴이 없으면 Photoshop에서도 레이아웃이 달라질 수 있습니다. 여기서는 세 앱 모두 같은 Mac에 설치된 Arial Bold를 사용했습니다. PhotoCraft의 PSD에서는 Photoshop에서 이름을 계속 편집할 수 있었습니다. Compositor 1.9.5는 빠진 글자까지 포함해 텍스트를 이미지로 바꿨습니다."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "언덕과 석양 아래, 날짜 위에 NICE가 적힌 Riviera 여행 포스터"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "편집 가능한 포스터 다운로드 (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "Photoshop에서 날짜 위에 가운데 정렬된 LYON"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "PhotoCraft에서 날짜 위에 표시된 LYON 네 글자"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Compositor에서는 날짜 위에 LYO만 표시됨"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "원본 텍스트와 내보낸 결과 비교"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "레이어와 Smart Objects"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "다음 주에 고객이 제품 사진을 교체해야 한다면, Smart Object를 사용하면 레이아웃 안에서 원본 아트워크를 그대로 사용할 수 있습니다. Smart Objects가 포함된 작은 샘플 파일 두 개에서 PhotoCraft는 이를 Smart Objects로 유지했습니다. Compositor는 일반 이미지 레이어로 바꿨습니다. 사진을 계속 이동할 수는 있지만 원본과 연결된 상태는 사라집니다."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "파일 결과 보기"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "어떤 누끼가 가느다란 깃털을 잘 살릴까요?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop은 한 번의 클릭으로 부엉이 얼굴 주변의 가는 깃털을 살렸습니다. **PhotoCraft는 배경을 상당 부분 남겼습니다.** 부엉이 주변에 상자를 그리자 나아졌지만 가는 깃털이 잘렸습니다. Compositor는 배경을 거의 모두 제거했지만, 가장자리의 얇은 테두리와 귀 깃털 사이의 배경 조각이 남았습니다. Mac 앱 버전은 PhotoCraft 0.24.6과 Compositor 2.1.1입니다."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Photoshop에서 깔끔하게 누끼를 딴 부엉이와 Properties 패널에 표시된 레이어 마스크"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "PhotoCraft에서 한 번 클릭한 뒤의 같은 부엉이. 배경이 대부분 남아 있음"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft에서 부엉이 주변에 상자를 그린 뒤의 부엉이. 머리 뒤와 양쪽 귀 사이에 배경이 남아 있음"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Compositor에서 누끼를 딴 같은 부엉이. 왼쪽 귀 깃털 사이에 배경 조각이 남아 있음"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "큰 물체를 지운 뒤 손볼 부분은 얼마나 남나요?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**버스 뒤쪽 언덕을 살펴보세요.** Photoshop의 사막 배경은 대체로 자연스럽습니다. Compositor에서는 언덕이 날카롭게 잘리고 하늘이 번졌습니다. PhotoCraft는 바위 무늬가 반복됐고, 지워야 할 윤곽선이 남았습니다. 부드러운 배경 앞의 작고 밝은 별은 세 Mac 앱 모두 깔끔하게 처리했습니다."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Compositor에서 올가미로 윤곽을 표시한 사막의 버려진 버스"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshop에서 버스를 사막 지면으로 바꾼 결과"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositor에서 버스를 사막 지면으로 바꿨지만, 언덕이 날카롭게 잘리고 하늘에 옅고 번진 얼룩이 남은 결과"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "PhotoCraft에서 거칠고 반복된 바위 무늬로 덮인 버스"
+    },
+    "hl:compositor[0].text": {
+      "h": "624937724c76",
+      "t": "현대 오픈 소스 개발의 힘을 보여 주는 놀라운 사례로, Filter Layers(블러와 선명 효과에 쓰는 조정 레이어와 비슷한 기능)를 추가해 달라고 요청했더니 하루 만에 앱에 반영됐습니다."
+    },
+    "hl:compositor[0].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "hl:compositor[1].text": {
+      "h": "9671133bbd36",
+      "t": "개발자가 Sequoia OS 15.x를 지원하지 않기로 한 것 같습니다. Universal 바이너리인데도 지금 제 M1 iMac에서는 Compositor가 실행되지 않습니다."
+    },
+    "hl:compositor[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
+      "h": "2decb259da6c",
+      "t": "아직 이 앱들의 소요 시간을 측정하지 않았습니다."
+    },
+    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:reviews/compositor:Compositor:User feedback.s": {
+      "h": "6d03d5571f93",
+      "t": "최근 직접 사용 후기를 3건 찾았지만, 등급을 매기기에는 너무 적습니다."
+    },
+    "gr:reviews/compositor:Compositor:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "후기가 너무 적음"
+    }
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "units": {
+    "rev:marktext:title": {
+      "h": "bcfacfe94ed0",
+      "t": "MarkText レビュー: 無料アプリで2027年にTyporaを置き換えられる？"
+    },
+    "rev:marktext:desc": {
+      "h": "38c4923fd96e",
+      "t": "MarkTextは、Typoraのように書いたそばから文章を整えてくれる、無料のオープンソースMarkdownエディターです。表、フォルダー、エクスポート機能をTyporaと比べ、編集時にファイルがどう変わることがあるのか、Macで開く前に知っておきたいことを紹介します。"
+    },
+    "rev:marktext:edition": {
+      "h": "614d0e1bc010",
+      "t": "2026年12月にテスト · LinuxでMarkText 0.24.0を使用。Macでは開いていません"
+    },
+    "rev:marktext:intro": {
+      "h": "b1e899d924fb",
+      "t": "MarkTextは、Typoraによく似た使い方ができる、Mac、Windows、Linux向けの無料Markdownエディターです。4年以上の休止期間を経て、再び更新されています。"
+    },
+    "rev:marktext:v.intro": {
+      "h": "f06a7751d842",
+      "t": "**シンプルなメモを書くなら、MarkTextはTyporaによく似ています。** 表のある文書を開く前に、コピーで試してください。\n\nLinuxでテストした2つのファイルでは、タイトルを変更して保存すると、触れていない表のテキストが消えました。"
+    },
+    "rev:marktext:v.good[0]": {
+      "h": "aa8cb93075af",
+      "t": "**シンプルなメモは、書きながら整った見た目になります。** 見出し、太字、リンク、リストは、入力するとそのまま整形されます。単語にカーソルを戻すと、記号が再び表示されます。"
+    },
+    "rev:marktext:v.good[1]": {
+      "h": "48ab8617f3ad",
+      "t": "**コード、数式、図をページ上に表示できます。** 色付きのコード、数式、フローチャートが文書内に表示されます。"
+    },
+    "rev:marktext:v.good[2]": {
+      "h": "fbf662b7a722",
+      "t": "**無料で、再び更新されています。** 4年以上更新がなかった後、2026年5月から新しいバージョンが公開されています。Typoraは税抜きで一度だけ$14.99かかります。"
+    },
+    "rev:marktext:v.bad[0]": {
+      "h": "574f9d1822e1",
+      "t": "**表を編集する前にコピーを保存してください。** Linuxでは、タイトルを変更して保存すると、あるファイルでは212行、別のファイルでは2行のテキストが欠けました。先にソース表示（Ctrl+E）で編集すると、どちらのファイルでもテキストは残りました。"
+    },
+    "rev:marktext:v.bad[1]": {
+      "h": "61c0f3984f95",
+      "t": "**Macでは最初にブロックされることがあります。** MarkTextのリリースノートによると、Mac版のダウンロードには署名がありません。Macのコマンドラインチェックでは、こちらのコピーが拒否されました。"
+    },
+    "rev:marktext:v.bad[2]": {
+      "h": "c4c0264ef740",
+      "t": "**貼り付けた内容とエクスポート結果を確認してください。** タブ区切りのテキストを2行、表に貼り付けると、1つのセルに入りました。Linuxで保存したWebページでは、画像へのリンクが自分のコンピューターを指していました。"
+    },
+    "rev:marktext:choice": {
+      "h": "609e85a59fc8",
+      "t": "Typoraのアイデアをもとにした、無料のオープンソースエディター"
+    },
+    "rev:marktext:reason": {
+      "h": "faee7e891383",
+      "t": "すっきりしたページに書き込むと、Markdownの記号が入力中に消えていきます。**無料でオープンソース、そして再び更新されています。**"
+    },
+    "rev:marktext:win.alt": {
+      "h": "163160b985a6",
+      "t": "フォルダー検索を開いたMarkText。開いているページの横に、4つのファイルで見つかった「light」の検索結果が表示されています"
+    },
+    "rev:marktext:slides[0].alt": {
+      "h": "3fc4f2029929",
+      "t": "光が進む距離についての章で、2つの数式を表示しているMarkText"
+    },
+    "rev:marktext:headline": {
+      "h": "87174e507103",
+      "t": "MarkTextは本当にTyporaに似ていますか？"
+    },
+    "rev:marktext:body": {
+      "h": "2da0666a850c",
+      "t": "同じ考え方をもとに作られています。**1つのページに入力すると、Markdownがその場で整った文章に変わります。**\n\nどちらのアプリも、書いている部分以外を暗くできます。Typoraを購入したある人は、2022年にMarkTextについて「たぶん85%くらいの完成度」と評しました。"
+    },
+    "rev:marktext:result": {
+      "h": "42553c699cee",
+      "t": "MarkTextでは開いているファイルが上部のタブに並び、フォルダーは横に表示されます。同じウィンドウで複数のフォルダーを開けます。"
+    },
+    "rev:marktext:snag": {
+      "h": "d46b2ca056f3",
+      "t": "Gitでこれらのファイルを共有する場合は、送る前に変更内容を確認してください。MarkTextは、編集した段落以外の空白も書き換えることがあります。"
+    },
+    "rev:marktext:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:marktext:tradeoff": {
+      "h": "8899c84b341b",
+      "t": "MarkTextは無料で、Typoraのような書き方ができ、1つのウィンドウで複数のフォルダーを開けます。Macのコマンドラインチェックでは、Typoraは承認され、MarkTextは拒否されました。また、MarkTextは編集した部分以外のテキストや空白を変更することがあります。"
+    },
+    "rev:marktext:takeaway": {
+      "h": "c56d42056aea",
+      "t": "**Typoraのような書き方を無料で使いたいなら、シンプルなメモにMarkTextを試してみてください。** すでにMacでTyporaを使っているなら、そのまま使うのがおすすめです。Macの内蔵チェックではTyporaは承認され、MarkTextのダウンロードは拒否されました。MarkTextのテストにはLinuxを使いました。\n\n**どちらのアプリでも、表のコピーを残してください。** Macでは、Typoraでも表を編集して保存すると、見出しより幅の広い行にある余分なセルが消えました。表の下の段落を編集した場合は、セルは残りました。"
+    },
+    "rev:marktext:method[0][0]": {
+      "h": "dd0593447d19",
+      "t": "2026年12月にLinux（Debian 13）でMarkText 0.24.0を使いました。Macのコマンドラインチェックでダウンロードが拒否されたため、MacではMarkTextを開いていません。Macでは見た目や動作が少し異なる可能性があります。"
+    },
+    "rev:marktext:method[1][0]": {
+      "h": "5cefc69e86e4",
+      "t": "Linuxでサンプルのメモを書いて編集し、色付きのコード、数式、フローチャートを試しました。表を作成し、画像を貼り付け、フォルダーを検索し、Webページを保存しました。また、オープンソースプロジェクトの公開ファイルを20個開き、それぞれのタイトルに2語を加えて保存し、コマンドラインツールですべての行を比較しました。"
+    },
+    "rev:marktext:method[2][0]": {
+      "h": "5adaae981edf",
+      "t": "20個のファイルを編集しましたが、集計対象は18個です。2個はVueの紹介文を翻訳した中国語版とアラビア語版です。18個のうち1個は短い脚注のサンプルだけです。"
+    },
+    "rev:marktext:method[3][0]": {
+      "h": "b69f71d5236d",
+      "t": "MarkTextで正しく表示され、保存したコピーをTyporaで開いたときに編集内容が残り、新たな問題がなければ合格としました。また、元のファイルをTyporaで開き、最初の見出しを変更して保存し、再度開きました。Typoraでも同じ問題が表示される場合を含め、テキストの欠落や誤り、表、リンク、コードなど、目に見える不具合を数えました。フォント、色、空白の違い、ファイルに付属していないかオンラインで読み込めない画像、{width=200px}のような画像設定、GitHubでもプレーンテキストとして表示される:::ボックスなど、Webサイト固有の記号は数えていません。"
+    },
+    "rev:marktext:method[4][0]": {
+      "h": "bbda6560c6aa",
+      "t": "AIモデルにスクリーンショットを判定させました。最初の判定後に、画像、設定、記号の扱いを決めました。その後、別のAIモデルに、該当ファイルをMarkTextとTyporaで再判定させました。先の判定結果は見せていません。MarkTextで保存してTyporaで開き直したコピーについては、変更された箇所だけを数えました。"
+    },
+    "rev:marktext:method[5][0]": {
+      "h": "916c8784e192",
+      "t": "PDFやWord文書については、独自のテスト結果がありません。また、表の行をドラッグしていません。PDFについての説明はMarkTextのガイドに基づいています。スペルチェックでは、こちらの2つの誤字のどちらにも印が付きませんでした。理由はわからなかったため、頼りにする前に自分のコンピューターで試してください。"
+    },
+    "rev:marktext:method[6][0]": {
+      "h": "bd7ed6060681",
+      "t": "表のテキストが消える問題は、2回とも自分たちで確認しました。以前のバージョンで保存していない編集内容が失われたという話は、ユーザーや開発者の報告に基づいています。そのほかの情報は、MarkTextのガイド、コード、公開バグ報告、Hacker Newsへの投稿に基づいています。2026年12月にMacでTypora 1.14.18を使い、保存したコピーを開き直しました。Typoraの無料トライアルでは、表に余分なセルがある小さなファイルを4つ試しました。表に入力して保存すると、それらのセルが消えました。下の段落を編集した場合は残りました。"
+    },
+    "rev:marktext:compat.heading": {
+      "h": "7d7a1bc30658",
+      "t": "MarkTextでTyporaのファイルを開けますか？"
+    },
+    "rev:marktext:compat.body": {
+      "h": "bd2da587792d",
+      "t": "**リンクを保つには、画像をファイルと同じ場所に置いてください。** 貼り付けた画像の保存先は設定で選べます。脚注やハイライトなど一部の機能は、Markdown設定で有効にするまでオフになっています。"
+    },
+    "rev:marktext:compat.evidence": {
+      "h": "a0cb60d2a4f9",
+      "t": "MarkTextのMarkdownガイド"
+    },
+    "rev:marktext:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "引き継げるもの"
+    },
+    "rev:marktext:compat.table.takeaway": {
+      "h": "808476104d12",
+      "t": "まずコピーで試し、保存結果を信頼できるまでは幅の広い表をソース表示のままにしてください。"
+    },
+    "rev:marktext:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:marktext:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "知っておきたいこと"
+    },
+    "rev:marktext:compat.table.row[0].c[0]": {
+      "h": "19a9fae66564",
+      "t": "Linuxで18個中8個が合格"
+    },
+    "rev:marktext:compat.table.row[0].c[1]": {
+      "h": "673e2623a14c",
+      "t": "どちらのアプリも通常のMarkdownファイルを自分のフォルダーに保存するため、変換は不要です。MarkTextは、編集した範囲より広くファイルを変更することがあります。Linuxでは公開ファイル18個のうち8個が合格しました。Typoraでも、そのうち7個は正しく扱えました。"
+    },
+    "rev:marktext:compat.table.row[1].c[0]": {
+      "h": "b57afe773953",
+      "t": "保存時に余分なセルが消える"
+    },
+    "rev:marktext:compat.table.row[1].c[1]": {
+      "h": "4dd2875bcc8c",
+      "t": "Linuxのバージョン0.24.0では、タイトルを変更して保存すると、見出しより幅の広い行にある余分なセルが完全に消えました。Undoでも元に戻りませんでした。"
+    },
+    "rev:marktext:compat.table.row[2].c[0]": {
+      "h": "d4affdb95e51",
+      "t": "引き継がれないもの"
+    },
+    "rev:marktext:compat.table.row[2].c[1]": {
+      "h": "9879f50960fd",
+      "t": "Typoraのテーマは引き継がれません。MarkTextのテーマを選んでください。"
+    },
+    "rev:marktext:story:tables-in-marktext.heading": {
+      "h": "6899ec95c730",
+      "t": "MarkTextでは記号を表示せずに表を編集できますか？"
+    },
+    "rev:marktext:story:tables-in-marktext.body": {
+      "h": "8595e2ddfafc",
+      "t": "**自分で作った表ならできますが、貼り付けた表は注意が必要です。** 表のサイズを選び、Markdownの記号を表示せずにセルへ直接入力できます。行や列をドラッグして順番を入れ替えることもできます。\n\nタブ区切りのテキストを貼り付けると、1つのセルに入ることがあります。貼り付けた表を使う前に確認してください。Typoraでもサイズを選んでセルに入力できるので、表を理由に乗り換える必要はありません。"
+    },
+    "rev:marktext:story:tables-in-marktext.img[0].alt": {
+      "h": "541b4f938d6c",
+      "t": "プリントの表を記号なしで表示しているTypora"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[0]": {
+      "h": "51cb56d0f985",
+      "t": "MarkTextの編集ガイド"
+    },
+    "rev:marktext:story:folders-in-marktext.heading": {
+      "h": "b5667fbc0b14",
+      "t": "MarkTextでメモのフォルダー全体を管理できますか？"
+    },
+    "rev:marktext:story:folders-in-marktext.body": {
+      "h": "700edd34dc99",
+      "t": "**フォルダーを開くと、その中のファイルがページの横に並び、まとめて検索できます。** 検索結果をクリックするとファイルが開きます。\n\nファイルはタブで開きます。最新版では、1つのウィンドウに複数のフォルダーを追加できます。\n\nTyporaと同様、[[メモ名]]の形式でメモ同士をリンクする機能はありません。どちらのアプリでも、何年も前から要望が寄せられています。相互にリンクするメモを作りたいなら、Zettlrを検討してください。"
+    },
+    "rev:marktext:story:folders-in-marktext.credit[0]": {
+      "h": "a3e52a22bfcb",
+      "t": "フォルダーの使い方"
+    },
+    "rev:marktext:story:folders-in-marktext.credit[1]": {
+      "h": "d1dd0bc9cd46",
+      "t": "リンク付きメモの要望"
+    },
+    "rev:marktext:story:export-in-marktext.heading": {
+      "h": "db356a45c84c",
+      "t": "MarkTextでPDFやWord文書を保存できますか？"
+    },
+    "rev:marktext:story:export-in-marktext.body": {
+      "h": "45a7c38cecfe",
+      "t": "**MarkTextのガイドにはPDFへのエクスポートが記載されています。Wordファイルには別のプログラムが必要です。**\n\nPDFやWebページのエクスポートについて、ガイドには3種類のスタイルと、用紙サイズ、余白、ヘッダー、フッターの設定が説明されています。MarkTextもTyporaも、WordファイルにはPandocという無料の補助ツールを使います。\n\nMarkTextでPDFやWordへのエクスポートはテストしていません。\n\n**ページ番号が必要ならTyporaを選んでください。** エクスポートガイドに追加方法が記載されています。\n\nMarkTextではページ番号の要望がまだ未解決のままです。LinuxでWebページのエクスポートは試しましたが、画像の1つが自分のコンピューターを指したままでした。\n\n公開する前にリンクを確認してください。"
+    },
+    "rev:marktext:story:export-in-marktext.credit[0]": {
+      "h": "5acbbc1e691b",
+      "t": "MarkTextのエクスポートガイド"
+    },
+    "rev:marktext:story:export-in-marktext.credit[1]": {
+      "h": "0d2145a6c342",
+      "t": "Pandocの設定"
+    },
+    "rev:marktext:story:export-in-marktext.credit[2]": {
+      "h": "f1a1f33c0f24",
+      "t": "ページ番号の要望"
+    },
+    "rev:marktext:story:files-in-marktext.heading": {
+      "h": "135712e382e9",
+      "t": "MarkTextでファイルを安全に扱えますか？"
+    },
+    "rev:marktext:story:files-in-marktext.body": {
+      "h": "be4255b16c17",
+      "t": "**0.23から更新する前に、すべて保存してください。** 0.23までのバージョンでは、保存を促さずに終了することがありました。旧バージョンで保存していないテキストは、新バージョンで自動的に復元されません。\n\nそのため編集内容全体を失ったという報告があり、同じ人が2回経験した例もあります。ただし、通常は次にMarkTextを起動するとテキストが戻っていました。開発者によると、バージョン0.24では終了前に確認するようになりました。\n\nLinuxでは、0.24.0を強制終了した後に、保存していなかった見出しが復元されました。自動保存は有効にするまでオフのままです。また、旧バージョンのテキストが、コンピューター上に残されたファイルに保存されている可能性があります。\n\n1行を変更しただけでも、ほかの場所の空行や空白が変わることがあります。すべての変更が記録されるGitでファイルを共有する場合は厄介なので、コピーを残してください。\n\n**表にはさらに大きなリスクがあります。** Linuxでは、セル内に | がある技術文書2つで、表の行末の内容が消えました。1つのファイルでは212行分、約8,000語が失われ、もう1つでは2行が失われました。\n\nテキストはファイルを開いた時点ですでに欠けており、タイトルだけ変更して保存すると完全に消えました。保存を繰り返しても同じ結果でした。先にソース表示（Ctrl+E）で編集すると、テキストは残りました。"
+    },
+    "rev:marktext:story:files-in-marktext.img[0].alt": {
+      "h": "65f53d617b08",
+      "t": "再起動後のMarkText。見出しが変更され、未保存の作業を示す点が表示されています"
+    },
+    "rev:marktext:story:files-in-marktext.credit[0]": {
+      "h": "2d94c9c169ff",
+      "t": "空白に関する報告"
+    },
+    "rev:marktext:story:files-in-marktext.credit[1]": {
+      "h": "4c2924a34a8e",
+      "t": "確認なしで終了する"
+    },
+    "rev:marktext:story:files-in-marktext.credit[2]": {
+      "h": "d7ce0388f250",
+      "t": "0.24アップデートで追加された機能"
+    },
+    "rev:marktext:qa[0][0]": {
+      "h": "b2017ee95c89",
+      "t": "MarkTextは無料ですか？"
+    },
+    "rev:marktext:qa[0][1]": {
+      "h": "8e95d23c96f1",
+      "t": "はい。無料のオープンソースソフトウェアで、有料版はありません。Typoraは無料の15日間トライアル後、税抜きで一度だけ$14.99かかります。"
+    },
+    "rev:marktext:qa[0][2]": {
+      "h": "49dbec32aa61",
+      "t": "GitHubのMarkText"
+    },
+    "rev:marktext:qa[1][0]": {
+      "h": "9d3d09cda277",
+      "t": "MarkTextは今も更新されていますか？"
+    },
+    "rev:marktext:qa[1][1]": {
+      "h": "56eeb052bd83",
+      "t": "はい、更新が再開されました。2022年3月から2026年5月まで、正式リリースはありませんでした。バージョン0.24は2026年12月1日にリリースされました。"
+    },
+    "rev:marktext:qa[1][2]": {
+      "h": "e2dacc045f5a",
+      "t": "MarkTextのリリース"
+    },
+    "rev:marktext:qa[2][0]": {
+      "h": "cd48e884a7a9",
+      "t": "MacでMarkTextを開けますか？"
+    },
+    "rev:marktext:qa[2][1]": {
+      "h": "e8ccac4471de",
+      "t": "MarkTextにはMac版がありますが、リリースノートによるとダウンロード版には署名がありません。Macのコマンドラインチェックでは、こちらのコピーは拒否されました。MarkTextはLinuxでテストしました。"
+    },
+    "rev:marktext:qa[2][2]": {
+      "h": "5e5e2f6e0e2d",
+      "t": "MarkText 0.24.0のリリースノート"
+    },
+    "rev:marktext:qa[3][0]": {
+      "h": "37dcde8b5526",
+      "t": "MarkTextは長い文書を扱えますか？"
+    },
+    "rev:marktext:qa[3][1]": {
+      "h": "8ba10105e901",
+      "t": "長い文書での速度は測定していません。バージョン0.24には大きなファイルの処理を速くするための改善が含まれていますが、利用者からは、長い文書をスクロールするとフリーズするという報告もあります。"
+    },
+    "rev:marktext:qa[3][2]": {
+      "h": "870b1906fc54",
+      "t": "スクロールに関する報告"
+    },
+    "rev:marktext:qa[4][0]": {
+      "h": "37aa5f9400b2",
+      "t": "MarkTextにはスマートフォンアプリがありますか？"
+    },
+    "rev:marktext:qa[4][1]": {
+      "h": "df5eed83118f",
+      "t": "ありません。Mac、Windows、Linuxで動作します。ノートは通常のファイルなので、フォルダを同期すれば、スマートフォンの別のアプリで開けます。"
+    },
+    "rev:marktext:qa[4][2]": {
+      "h": "49dbec32aa61",
+      "t": "GitHubのMarkText"
+    },
+    "rev:marktext:rep:fb[0].love": {
+      "h": "55b82afb0ae3",
+      "t": "**MarkTextでの執筆。** VS CodeとMarkTextを切り替えて使う人は、必要な作業を完璧にこなせると言っています。"
+    },
+    "rev:marktext:rep:fb[0].miss": {
+      "h": "d9e1b4d33618",
+      "t": "2021年には、MarkTextは「かなりバグが多い」と言い、データを失ったという人がいました。更新が止まっているという以前の不満は、今では当てはまりません。"
+    },
+    "rev:marktext:rep:fb[0].q[0].text": {
+      "h": "375ee4c74466",
+      "t": "VS CodeとMarkTextを切り替えて使っています。必要な作業を完璧にこなせます。"
+    },
+    "rev:marktext:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:marktext:rep:fb[0].q[1].text": {
+      "h": "f4decbe04d70",
+      "t": "MarkTextはかなりバグが多く、データを失うことが何度もあってうんざりしたので、おすすめできません。"
+    },
+    "rev:marktext:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "rev:marktext:note:mac-check": {
+      "h": "a84b0ebeae12",
+      "t": "MacのコマンドラインチェックではTyporaは受け入れられ、MarkTextは拒否されました。MarkTextのリリースノートによると、Mac版には署名がありません。"
+    },
+    "rev:marktext:note:slides": {
+      "h": "e8d25286cf6f",
+      "t": "Typoraでこれを行うには、Pandocという無料の補助ツールが必要です。"
+    },
+    "rev:marktext:note:citations": {
+      "h": "427108302d05",
+      "t": "Typoraにはこの機能が組み込まれていません。typora-plugin-zoteroという無料のアドオンを使うと、TyporaをZoteroに接続できます。別のプラグインシステムと、Better BibTeXというZoteroプラグインが必要で、どちらも手動で設定します。こちらでは試していません。MarkText 0.24.0には文献管理ツールへのリンクが見つからず、引用機能の要望はまだ未対応です。"
+    },
+    "rev:marktext:note:one-document": {
+      "h": "bdd7ed158dff",
+      "t": "どちらのアプリにも要望が寄せられていますが、まだ対応されていません。"
+    },
+    "rev:marktext:note:daily-count": {
+      "h": "b0e71f38fd5c",
+      "t": "どちらも文書の単語数を数えられます。MarkText 0.24.0のコードには、1日の合計を表示する機能は見つかりませんでした。Typoraのガイドにも記載はありません。コードは公開されていないため、機能がないとは断定できません。"
+    },
+    "rev:marktext:note:format-in-place": {
+      "h": "7b0fef41cb4a",
+      "t": "どちらも入力しながら文章を整形します。一部の記号は表示されたままで、ページの該当箇所を編集すると再び表示される記号もあります。"
+    },
+    "rev:marktext:note:tables": {
+      "h": "68b226094914",
+      "t": "MarkTextでは、見出しより幅の広い表の行からテキストが失われることがあります。タブ区切りのテキストを2行貼り付けたところ、すべて1つのセルに入りました。"
+    },
+    "rev:marktext:note:export-word": {
+      "h": "e7dc0856ed0e",
+      "t": "どちらもPandocという無料の補助ツールが必要です。MarkTextでは、設定でメニューも有効にします。"
+    },
+    "rev:marktext:note:export-pdf": {
+      "h": "1326d18ba68e",
+      "t": "Typoraではページ番号を追加できます。MarkTextにはその設定がありません。"
+    },
+    "rev:marktext:note:footnotes": {
+      "h": "6df6ece0922b",
+      "t": "MarkTextでは、Markdownの設定で有効にします。"
+    },
+    "rev:marktext:note:diagrams": {
+      "h": "327ae510d2c3",
+      "t": "MarkTextはPlantUML形式の図をウェブ上のサーバーに送って描画します。サーバーは選択できます。"
+    },
+    "rev:marktext:note:themes": {
+      "h": "2d6f9869e158",
+      "t": "MarkTextのガイドには33種類のテーマが掲載されています。"
+    },
+    "rev:marktext:note:phone": {
+      "h": "948c037d1eb0",
+      "t": "どちらもパソコン専用です。"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typoraは1人、3台のデバイスで使えて、税抜きで一度だけ$14.99かかります。15日間は無料です。2026年12月確認。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Typoraの代替ソフトを見る"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "富士三十六景というタイトルの展示プラン、北斎の大波、チェックリストを表示したTypora"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "北斎の版画8点と、それぞれのサイズ、部屋、状況をまとめた表を表示したTypora"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "壁面ラベルと番号付きの部屋リストの上に、北斎の赤富士を表示したTypora"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "サイドバーに一致するファイルを表示し、開いている文書内で検索語を強調表示したTypora"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "オープンソースであることにこだわらない場合、リンク付きノートにおすすめ"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "複数の章を1つの文書にまとめて書き出せますか？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlrでは章を選び、順番を指定できます。** ノートを同じフォルダに置いたまま、書き出しに含めないこともできます。章を追加したり名前を変更したりした場合は、リストを手動で更新します。Typoraにはこの機能の要望が寄せられていますが、まだ対応されていません。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "プレビューでZettlrを表示。左側に4つの章、右側に開いている章の目次"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlrでプロジェクトを設定する方法"
+    },
+    "gr:reviews/marktext:MarkText:Performance.s": {
+      "h": "901377a7ebb1",
+      "t": "MarkTextのリリースノートによると、Mac版のダウンロードには署名がありません。Macのコマンドラインチェックでもこちらのコピーは拒否されたため、時間は計測していません。"
+    },
+    "gr:reviews/marktext:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/marktext:Typora:Performance.s": {
+      "h": "901377a7ebb1",
+      "t": "MarkTextのリリースノートによると、Mac版のダウンロードには署名がありません。Macのコマンドラインチェックでもこちらのコピーは拒否されたため、時間は計測していません。"
+    },
+    "gr:reviews/marktext:Typora:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/marktext:Typora:Development.s": {
+      "h": "e6d09f6b428f",
+      "t": "Typoraは2026年4月にバージョン1.13、7月に1.14を公開しましたが、更新一覧には日付が記載されていないものもあります。"
+    },
+    "gr:reviews/marktext:Typora:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    }
+  }
+}

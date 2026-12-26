@@ -1,0 +1,364 @@
+{
+  "units": {
+    "rev:memos:title": {
+      "h": "67b11302c2ba",
+      "t": "Memos 리뷰: 2027년에 비공개 피드로 Apple Notes를 대체할 수 있을까요?"
+    },
+    "rev:memos:desc": {
+      "h": "f6892e20d0ae",
+      "t": "Memos는 직접 운영하는 컴퓨터나 서버에 짧은 메모, 체크리스트, 표, 태그를 저장하는 비공개 스트림입니다. Apple Notes를 옮기려면 어떤 과정이 필요한지 살펴보세요."
+    },
+    "rev:memos:edition": {
+      "h": "016b677d48d2",
+      "t": "2026년 12월 · Memos 26.11.3 · 직접 운영하는 컴퓨터나 서버에서 사용하는 모든 브라우저"
+    },
+    "rev:memos:v.intro": {
+      "h": "13b33996e665",
+      "t": "**Memos는 한 사람이 계속 기록하는 노트로 가장 적합합니다.** 레시피, 장보기 목록, 사진을 메모 하나에 함께 담을 수 있습니다. 메모를 어디에 저장할지는 직접 정할 수 있지만, 서버 운영자가 누구인지는 중요합니다. 운영자는 비공개로 표시한 메모도 읽을 수 있습니다."
+    },
+    "rev:memos:v.good[0]": {
+      "h": "c133f401f7c1",
+      "t": "**레시피와 장보기 목록을 함께 보관하세요.** 메모 하나에 체크리스트, 표, 사진을 담을 수 있습니다."
+    },
+    "rev:memos:v.good[1]": {
+      "h": "8978804ff17d",
+      "t": "**태그로 검색 범위를 좁히세요.** 레시피에 #dinner를 추가한 다음, 해당 태그 안에서 재료를 검색하세요."
+    },
+    "rev:memos:v.good[2]": {
+      "h": "af6ecdf3ef33",
+      "t": "**메모를 제한된 기간 동안 공유할 수 있습니다.** 하루, 일주일, 한 달이 지나면 작동을 멈추는 링크를 만들 수 있습니다. 다른 사람에게 메모를 보여 주기에는 편리하지만, 함께 작업하기에는 적합하지 않습니다."
+    },
+    "rev:memos:v.good[3]": {
+      "h": "1b8453933564",
+      "t": "**Memos 밖에서도 파일을 읽을 수 있습니다.** 내보내기 형식은 메모를 Markdown 파일로 저장하고 첨부 파일은 따로 저장합니다."
+    },
+    "rev:memos:v.bad[0]": {
+      "h": "b0bc4fe76650",
+      "t": "**가족 목록은 Apple Notes에 두세요.** Memos 사용자 한 명은 체크리스트를 공유한 사람들이 항목을 체크할 수 없었다고 전했습니다."
+    },
+    "rev:memos:v.bad[1]": {
+      "h": "399ed7b15efd",
+      "t": "**직접 관리해야 합니다.** 내보내기에는 계정과 설정이 포함되지 않으므로 업데이트 전에 데이터베이스와 첨부 파일을 백업하세요. Agent-Native 버전은 설정이 필요 없지만, 메모는 한 대의 Mac에 저장됩니다."
+    },
+    "rev:memos:v.bad[2]": {
+      "h": "946deb57979b",
+      "t": "**당분간 Apple Notes를 계속 사용하세요.** Memos의 가져오기 페이지에서는 메모를 가져오는 방법을 찾지 못했습니다. 보관함을 옮기기 전에 새 메모로 먼저 사용해 보세요."
+    },
+    "rev:memos:choice": {
+      "h": "5cba897d77a6",
+      "t": "빠른 메모를 위한 무료 오픈 소스 스트림"
+    },
+    "rev:memos:reason": {
+      "h": "37cb42b5b09f",
+      "t": "체크리스트, 사진, 여러 태그를 넣어 짧은 메모를 작성하고 직접 운영하는 기기에 보관하세요."
+    },
+    "rev:memos:headline": {
+      "h": "9000129383c1",
+      "t": "Apple Notes와 비교하면 Memos는 어떤가요?"
+    },
+    "rev:memos:body": {
+      "h": "1da1953ac22c",
+      "t": "**복사본을 만들지 않고 메모를 여러 곳에서 찾을 수 있습니다.** 레시피에 #dinner와 #vegetarian을 붙이면 두 태그 어디에서든 찾을 수 있습니다. Apple Notes에도 태그가 있고, 함께 보관하고 싶은 레시피를 정리할 폴더도 있습니다."
+    },
+    "rev:memos:result": {
+      "h": "7167c002648e",
+      "t": "Memos에서는 태그가 메모 스트림 하나와 함께 사이드바에 표시됩니다."
+    },
+    "rev:memos:snag": {
+      "h": "f3d8d8c5eba7",
+      "t": "폴더로 업무와 집 메모를 구분한다면, 태그로 메모를 찾는 방식이 어떤지 생각해 보세요."
+    },
+    "rev:memos:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:memos:tradeoff": {
+      "h": "349b6f00bfbd",
+      "t": "**페이지 사진은 Memos에 쉽게 보관할 수 있습니다.** 가이드에서 스캔 기능은 찾지 못했습니다. 가이드에는 별도의 스케치나 사진 위에 그리는 방법이 나와 있지만, 직접 시도해 보지는 않았습니다. Apple Notes에서는 종이를 스캔하고 메모에 바로 쓸 수 있습니다."
+    },
+    "rev:memos:takeaway": {
+      "h": "2df017cfd342",
+      "t": "**짧은 메모를 많이 쓰고, 직접 운영하는 기기에 보관하고 싶으며, 관리에 신경 쓸 수 있다면 Memos로 전환하세요.** 가족과 목록을 공유하거나, 종이를 스캔하거나, 손글씨를 쓰거나, 설정 없이 iPhone에서 메모를 사용하고 싶다면 Apple Notes를 계속 사용하세요."
+    },
+    "rev:memos:feedback": {
+      "h": "d37e2b8fa890",
+      "t": "Memos의 공개 버그 신고 목록은 문제가 생겼을 때 사람들이 찾아가는 곳이므로 점수를 매기지 않습니다."
+    },
+    "rev:memos:method[0][0]": {
+      "h": "735d8e034a69",
+      "t": "Apple Notes의 개발 등급은 제외했습니다. Apple은 macOS 출시일을 기준으로 보안 업데이트 날짜를 공개하지만, Notes가 언제 변경되었는지는 밝히지 않습니다."
+    },
+    "rev:memos:method[1][0]": {
+      "h": "8e939fdd8600",
+      "t": "Memos는 문서, 공개된 코드, 사용자 제보를 참고했습니다. Apple Notes로 파일을 가져와 보고 Mac에서 샘플 체크리스트를 만들었습니다. 또한 "
+    },
+    "rev:memos:method[1][1]": {
+      "h": "6446d3df08f0",
+      "t": "Apple App Store의 Notes 설명"
+    },
+    "rev:memos:method[1][2]": {
+      "h": "52777ad6bb10",
+      "t": "과 Mac 가져오기 및 내보내기 가이드도 참고했습니다."
+    },
+    "rev:memos:compat.heading": {
+      "h": "e96916649370",
+      "t": "Apple Notes를 Memos로 가져올 수 있나요?"
+    },
+    "rev:memos:compat.body": {
+      "h": "dc74f0c23a37",
+      "t": "**Agent-Native 버전은 설정이 필요 없지만**, 메모는 한 대의 Mac에 저장됩니다. 이 버전에서는 내보내기 버튼이 작동하지 않을 수 있습니다. 내보내기가 시작되었다는 메시지가 표시되더라도, 파일을 믿고 사용하기 전에 다운로드 폴더에 ZIP 파일이 있는지 확인하세요. 메모의 텍스트는 Copy Content를 사용할 수도 있지만, 사진과 다른 파일은 따로 저장하세요."
+    },
+    "rev:memos:compat.evidence": {
+      "h": "c20261424398",
+      "t": "Memos에서 가져오고 내보낼 수 있는 항목"
+    },
+    "rev:memos:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "가져올 항목"
+    },
+    "rev:memos:compat.table.takeaway": {
+      "h": "66a60ae4dc0a",
+      "t": "새로운 짧은 메모부터 시작하고 Apple Notes 보관함은 그대로 두세요."
+    },
+    "rev:memos:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:memos:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 동작"
+    },
+    "rev:memos:compat.table.row[0].c[0]": {
+      "h": "0bc1bb157c03",
+      "t": "열리지 않음"
+    },
+    "rev:memos:compat.table.row[0].c[1]": {
+      "h": "63b5134f401b",
+      "t": "Memos의 가져오기 페이지에서는 Memos가 내보낸 ZIP 파일만 받습니다. Linux에서 Apple Notes의 Markdown 메모 10개를 가져오려 했지만, ZIP 파일이 아니라며 모두 거부했습니다. 대신 메모를 하나씩 편집기에 붙여넣을 수 있으며, 텍스트는 저장됩니다."
+    },
+    "rev:memos:compat.table.row[1].c[0]": {
+      "h": "ead77453ad19",
+      "t": "Markdown 및 첨부 파일"
+    },
+    "rev:memos:compat.table.row[1].c[1]": {
+      "h": "086f3379b824",
+      "t": "내보내기 형식은 메모를 Markdown 파일로 저장하고 첨부 파일은 따로 저장합니다. 계정과 설정은 포함되지 않으므로 업데이트 전에 데이터베이스와 첨부 파일을 백업하세요."
+    },
+    "rev:memos:story:find-a-note.heading": {
+      "h": "96d7f237f860",
+      "t": "오래된 메모를 찾을 때 Memos가 편리한가요?"
+    },
+    "rev:memos:story:find-a-note.b[0].t[0]": {
+      "h": "16c9fcdae0d1",
+      "t": "**기억나는 단어로 짧은 메모를 찾을 때 Memos가 편리합니다.** Agent-Native에서는 검색 결과에서 일치하는 단어가 눈에 띄게 표시되어 비슷한 메모 목록을 한눈에 좁힐 수 있습니다."
+    },
+    "rev:memos:story:find-a-note.b[1].img[0].alt": {
+      "h": "27c398a9584c",
+      "t": "Agent-Native에서 “notebook”으로 필터링한 Memos. 검색어가 강조 표시된 문구점 관련 메모와 사이드바의 태그가 보입니다"
+    },
+    "rev:memos:story:find-a-note.b[2].t[0]": {
+      "h": "84f0c973eb7e",
+      "t": "가끔 찾아보는 짧은 메모가 몇 개라면 스트림 방식이 잘 맞습니다. 같은 긴 문서를 계속 수정한다면 Apple Notes의 폴더를 이용해 다시 찾기가 더 쉽습니다."
+    },
+    "rev:memos:story:organize-by-tag.heading": {
+      "h": "b993a83a1341",
+      "t": "Memos는 메모를 얼마나 잘 정리하나요?"
+    },
+    "rev:memos:story:organize-by-tag.b[0].t[0]": {
+      "h": "a04a99e22370",
+      "t": "**메모를 여러 곳에 두고 싶을 때 Memos가 편리합니다.** 정원 체크리스트를 프로젝트와 계절 모두에 연결할 수 있습니다. 관리할 목록은 하나뿐입니다."
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[0].alt": {
+      "h": "319c4f6d6fad",
+      "t": "메모 하나가 있는 Memos 화면. 사이드바에 Balcony garden, first jobs라는 제목과 세 가지 할 일 체크리스트, garden 및 spring 태그가 보입니다"
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[1].alt": {
+      "h": "4e29782be202",
+      "t": "#coast와 #packing이 선택된 Apple Notes 화면. Friday at the shore와 Saturday picnic이라는 일치하는 메모 두 개가 보입니다"
+    },
+    "rev:memos:story:organize-by-tag.b[2].t[0]": {
+      "h": "0a79c2587abf",
+      "t": "Apple Notes에서도 여러 태그로 검색 범위를 좁힐 수 있습니다. 업무와 집을 위한 별도 폴더도 필요하다면 Apple Notes에서 둘 다 사용할 수 있습니다."
+    },
+    "rev:memos:story:share-a-list.heading": {
+      "h": "894d1120b76a",
+      "t": "가족 체크리스트에 Memos를 사용할 수 있나요?"
+    },
+    "rev:memos:story:share-a-list.b[0].t[0]": {
+      "h": "f123df76aea9",
+      "t": "**공유할 장보기 목록은 Apple Notes에 두세요.** Memos는 개인 심부름 목록에는 괜찮지만, 가족은 다른 사람이 이미 챙긴 항목을 확인할 수 있어야 합니다."
+    },
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Mac의 Apple Notes 화면. 등대 사진 위에 항목 두 개를 체크한 체크리스트가 보입니다"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
+      "h": "ca8922e6de56",
+      "t": "Memos 사용자 한 명은 체크리스트를 공유한 사람들이 항목을 체크할 수 없었다고 전했습니다. 가족이 목록을 읽기만 하면 되는 경우에는 링크가 더 편리합니다. 링크는 하루, 일주일, 한 달 뒤에 만료되도록 설정할 수 있습니다."
+    },
+    "rev:memos:story:look-after-memos.heading": {
+      "h": "4760bfd1f298",
+      "t": "Memos를 직접 운영하려면 얼마나 손이 많이 가나요?"
+    },
+    "rev:memos:story:look-after-memos.b[0].t[0]": {
+      "h": "c59994ca9065",
+      "t": "**Memos를 직접 운영하면 서버와 백업을 관리해야 합니다.** 휴대폰 브라우저를 사용하려면 서버가 실행 중이어야 합니다. 서버가 꺼져 있으면 브라우저에서 메모에 접속할 수 없습니다. 업데이트 전에 데이터베이스와 첨부 파일을 백업하세요. 내보내기에는 계정과 설정이 포함되지 않습니다. 업그레이드 가이드도 확인하세요. 한 사용자는 필요한 버전을 건너뛴 뒤 Memos를 열 수 없었습니다."
+    },
+    "rev:memos:story:look-after-memos.b[1].t[0]": {
+      "h": "cd45be2c59a9",
+      "t": "Agent-Native 버전은 설정이 필요 없지만, 메모는 한 대의 Mac에 저장됩니다. 내보낸다면 파일이 실제로 저장되었는지 확인하세요."
+    },
+    "rev:memos:qa[0][0]": {
+      "h": "e5003c81a339",
+      "t": "Memos는 무료인가요?"
+    },
+    "rev:memos:qa[0][1]": {
+      "h": "05a44f218147",
+      "t": "네, 모두 무료입니다. 서버를 임대하기로 한 경우에만 비용이 듭니다."
+    },
+    "rev:memos:qa[0][2]": {
+      "h": "7950fcf0a7d4",
+      "t": "Memos 가격"
+    },
+    "rev:memos:qa[1][0]": {
+      "h": "07a4d39e6364",
+      "t": "Memos를 휴대폰에서 사용할 수 있나요?"
+    },
+    "rev:memos:qa[1][1]": {
+      "h": "c052fdb93f94",
+      "t": "네, 휴대폰에서 Memos가 실행되는 컴퓨터에 접속할 수 있다면 휴대폰 브라우저에서 사용할 수 있습니다. 컴퓨터가 꺼져 있으면 브라우저에서 메모에 접속할 수 없습니다. 다른 사람들이 만든 Moe Memos 같은 휴대폰 앱도 있으며, 오프라인에서도 사용할 수 있습니다."
+    },
+    "rev:memos:qa[1][2]": {
+      "h": "70b6e727aea9",
+      "t": "다른 사람들이 만든 휴대폰 앱 Moe Memos"
+    },
+    "rev:memos:qa[2][0]": {
+      "h": "57a49879a36d",
+      "t": "Memos를 사용하려면 서버가 필요한가요?"
+    },
+    "rev:memos:qa[2][1]": {
+      "h": "63ee02f145a6",
+      "t": "Memos를 실행할 컴퓨터가 필요하며, 직접 소유한 컴퓨터를 사용해도 됩니다. Docker로 설치하거나 직접 실행하는 프로그램으로 설치할 수 있습니다. Agent-Native 버전은 설정 없이 한 대의 Mac에 메모를 저장합니다. 이 버전에서는 내보내기 버튼이 작동하지 않을 수 있으므로 파일이 실제로 저장되었는지 확인하세요."
+    },
+    "rev:memos:qa[2][2]": {
+      "h": "4432453aa03f",
+      "t": "앱 및 모드의 Memos"
+    },
+    "rev:memos:qa[3][0]": {
+      "h": "ce262b37b0d7",
+      "t": "Memos 업데이트는 순조롭게 진행되나요?"
+    },
+    "rev:memos:qa[3][1]": {
+      "h": "5ab3a20aa8ea",
+      "t": "항상 그런 것은 아닙니다. 한 사용자는 필요한 버전을 건너뛴 뒤 Memos를 열 수 없었습니다. 업데이트하기 전에 데이터베이스와 첨부 파일을 백업하고 업그레이드 가이드를 읽어 보세요. 내보내기 버튼은 계정과 설정을 포함하지 않으므로 전체 백업이 아닙니다."
+    },
+    "rev:memos:qa[3][2]": {
+      "h": "e9f3f4d9597e",
+      "t": "Memos 업그레이드 가이드"
+    },
+    "rev:memos:qa[4][0]": {
+      "h": "a60def7e302e",
+      "t": "Memos로 종이를 스캔하거나 손글씨를 쓸 수 있나요?"
+    },
+    "rev:memos:qa[4][1]": {
+      "h": "9e2fc8e239f8",
+      "t": "스케치를 그리거나 사진에 표시를 하거나 페이지 사진을 첨부할 수 있습니다. 그리기 도구는 직접 사용해 보지 않았고, Memos 가이드에서 스캐너 기능도 찾지 못했습니다. Apple Notes는 두 기능을 모두 지원합니다."
+    },
+    "rev:memos:qa[4][2]": {
+      "h": "cb356457f310",
+      "t": "Memos의 그림 및 첨부 파일"
+    },
+    "rev:memos:note:shared-list": {
+      "h": "a8913a691665",
+      "t": "한 Memos 사용자는 체크리스트를 공유받은 사람들이 항목을 완료 표시할 수 없었다고 전했습니다."
+    },
+    "rev:memos:note:scan": {
+      "h": "7c466d656472",
+      "t": "Apple Notes는 iPhone 또는 iPad로 스캔합니다. Memos에서는 사진을 추가할 수 있습니다."
+    },
+    "rev:memos:note:lock-note": {
+      "h": "0befad650a96",
+      "t": "Memos 서버를 관리하는 사람은 서버에 있는 비공개 메모를 읽을 수 있습니다."
+    },
+    "rev:memos:note:handwriting": {
+      "h": "8fe8b41899ca",
+      "t": "Memos에서는 메모 자체가 아니라 별도의 스케치나 그림 위에 그립니다. 직접 사용해 보지는 않았습니다."
+    },
+    "rev:memos:note:import-folder": {
+      "h": "c23212c94798",
+      "t": "Apple 가이드에 따르면 Notes는 Markdown 파일이 들어 있는 폴더 전체를 가져올 수 있습니다. Memos 문서에는 자체 백업을 복원하는 방법이 안내되어 있습니다."
+    },
+    "rev:memos:note:save-all": {
+      "h": "18ca42448518",
+      "t": "Apple 가이드에는 메모를 한 번에 하나씩 내보내는 방법이 설명되어 있습니다. Memos 내보내기 형식은 메모를 Markdown 파일로, 첨부 파일을 별도 파일로 저장합니다."
+    },
+    "rev:memos:note:record-audio": {
+      "h": "c3970f9a0c51",
+      "t": "Apple Notes는 말한 내용도 글로 기록합니다. Memos도 관리자가 AI 서비스를 연결하면 가능합니다."
+    },
+    "orig:apple-notes:plans": {
+      "h": "525137320cbd",
+      "t": "Apple Notes는 모든 Mac, iPhone 및 iPad에서 무료로 사용할 수 있습니다. 추가 iCloud 저장 공간은 유료입니다. 2026년 12월 확인."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Apple Notes 대안 보기"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "체크리스트에서 두 항목을 완료 표시하고 등대 사진을 보여 주는 Mac의 Apple Notes"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "#coast 및 #packing을 선택하고 일치하는 메모 두 개, Friday at the shore와 Saturday picnic을 보여 주는 Apple Notes"
+    },
+    "gr:reviews/memos:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "이번 테스트에서는 AFFiNE을 거쳐 다시 돌아온 메모가 어떻게 표시되는지 확인했기 때문에 Apple Notes에는 등급을 매기지 않았습니다."
+    },
+    "gr:reviews/memos:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:reviews/memos:Apple Notes:Development.s": {
+      "h": "fda59cbf897b",
+      "t": "Apple의 보안 업데이트에는 macOS 업데이트 날짜가 나와 있지만 Apple Notes가 언제 변경되었는지는 알 수 없습니다."
+    },
+    "gr:reviews/memos:Apple Notes:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:reviews/memos:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "공정하게 등급을 매길 만큼 기능을 충분히 확인하지 못했습니다."
+    },
+    "gr:reviews/memos:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/memos:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "Apple Notes의 전체 등급을 매기기에는 기능을 충분히 확인하지 못했고, 내보낸 메모도 충분히 테스트하지 못했습니다."
+    },
+    "gr:reviews/memos:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:reviews/memos:Apple Notes:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "Apple Notes와 Memos의 속도는 평가하지 않았습니다. 메모 10,000개로 시험했지만 공정하게 시간을 측정할 만큼 오래 걸리는 작업 세 가지를 찾지 못했습니다."
+    },
+    "gr:reviews/memos:Apple Notes:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "gr:reviews/memos:Memos:Performance.s": {
+      "h": "b16bdb85c618",
+      "t": "Apple Notes와 Memos의 속도는 평가하지 않았습니다. 메모 10,000개로 시험했지만 공정하게 시간을 측정할 만큼 오래 걸리는 작업 세 가지를 찾지 못했습니다."
+    },
+    "gr:reviews/memos:Memos:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    }
+  }
+}

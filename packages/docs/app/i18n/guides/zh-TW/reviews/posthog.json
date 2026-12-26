@@ -1,0 +1,476 @@
+{
+  "units": {
+    "rev:posthog:title": {
+      "h": "33e334bf3442",
+      "t": "PostHog 評測：能取代 Amplitude 嗎？"
+    },
+    "rev:posthog:desc": {
+      "h": "4702869fd8d3",
+      "t": "PostHog 能協助工程師從圖表追查註冊數下滑的原因，查看錄製的使用者造訪內容，並將錯誤指派給團隊成員。"
+    },
+    "rev:posthog:edition": {
+      "h": "5c8213bc34a7",
+      "t": "2026 年 12 月評測 · PostHog Cloud · 說明文件與使用者回饋"
+    },
+    "rev:posthog:v.intro": {
+      "h": "096df9171853",
+      "t": "**如果追蹤註冊數的人也會修正註冊表單，PostHog 就很適合。** PostHog 和 Amplitude 都能讓您從漏斗圖查看錄製內容。PostHog 還會將錯誤整理成團隊可指派處理的問題。\n\n如果您要從 Amplitude 移轉，請預留時間重新建立儀表板。"
+    },
+    "rev:posthog:v.good[0]": {
+      "h": "9fc986502a5a",
+      "t": "**您可以將錯誤指派給工程師。** 兩項服務都能讓您從漏斗圖跳到工作階段錄製內容，PostHog 還會將錯誤整理成可指派處理的問題。"
+    },
+    "rev:posthog:v.good[1]": {
+      "h": "5f719260bdbd",
+      "t": "**您可以不用提供信用卡就開始使用。** 沒有綁定信用卡時，資料收集會在免費額度用完後停止，避免意外產生費用（不過在額度更新前，新事件會被捨棄）。"
+    },
+    "rev:posthog:v.good[2]": {
+      "h": "eb321e996ff6",
+      "t": "**大部分程式碼都採用 MIT 授權。** 如果資料必須留在自己的伺服器上，您可以自行託管 PostHog，但部分企業功能不包含在內。"
+    },
+    "rev:posthog:v.bad[0]": {
+      "h": "fd75c4d63ccc",
+      "t": "**簡單的儀表板背後，有一長串選單。** 圖表和問卷、功能旗標及錯誤追蹤功能並列。如果您只需要查看訪客人數，可能得花不少時間熟悉。"
+    },
+    "rev:posthog:v.bad[1]": {
+      "h": "e13a3659470a",
+      "t": "**自行託管就得由您負責管理。** 您要自行安裝、更新，並在出問題時修復，因為 PostHog 不為自行託管的版本提供付費支援。此外也缺少一些功能，例如依客戶公司分組查看數據。\n\nPostHog 建議大多數公司使用其託管服務，並表示若沒有投入大量額外心力，自行託管的版本很難應付超過數十萬筆事件。"
+    },
+    "rev:posthog:v.bad[2]": {
+      "h": "fd637012182e",
+      "t": "**移轉過往資料需要付費方案。** 即使匯入本身免費，PostHog 仍要求使用付費方案才能匯入 Amplitude 事件。您還需要重新建立已儲存的圖表和儀表板。"
+    },
+    "rev:posthog:choice": {
+      "h": "116a38119d08",
+      "t": "適合工程團隊的開源為主 Amplitude 替代方案"
+    },
+    "rev:posthog:reason": {
+      "h": "ba8d94436685",
+      "t": "PostHog 將錄製內容、錯誤和功能旗標放在圖表旁。如果您從 Amplitude 移轉，請預留時間重新建立團隊常用的儀表板。"
+    },
+    "rev:posthog:headline": {
+      "h": "30084cdfbc10",
+      "t": "從 Amplitude 換到 PostHog，會用得習慣嗎？"
+    },
+    "rev:posthog:body": {
+      "h": "bc8007c202d5",
+      "t": "**Amplitude 使用者會覺得圖表很熟悉。** 比較麻煩的是，PostHog 有錄製內容、錯誤和功能旗標等工具，圖表可能不太好找。"
+    },
+    "rev:posthog:result": {
+      "h": "a4952b6aa9aa",
+      "t": "如果發布更新後註冊數下滑，先查看漏斗圖。找出使用者離開的步驟，再觀看錄製內容，了解他們放棄前發生了什麼事。"
+    },
+    "rev:posthog:snag": {
+      "h": "2656fcace932",
+      "t": "有位使用者原本因為 PostHog 簡單易用而推薦它，後來卻發現請 Claude 修改，比自己找控制項還容易。請每天使用 Amplitude 的隊友試著在 PostHog 重建一張圖表。"
+    },
+    "rev:posthog:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:posthog:tradeoff": {
+      "h": "fef795d6b612",
+      "t": "**先想想您想追蹤哪些使用者。** PostHog 免費方案可讓您依使用者行為儲存群組，例如造訪註冊頁面卻未完成註冊的使用者。Amplitude 則在 Plus 方案提供已儲存的群組。\n\nPostHog 免費方案提供基本路徑分析。進階路徑功能（例如將相似頁面分組）需要付費方案，請確認基本檢視是否能呈現您想了解的使用者歷程。"
+    },
+    "rev:posthog:takeaway": {
+      "h": "d09b1e08f46a",
+      "t": "**如果工程師會調查註冊流程中的問題，請選 PostHog。** 他們可以查看錄製內容、指派錯誤，並透過功能旗標測試修正方式。切換前，請依與已識別使用者相關的事件比例估算費用。\n\n**如果團隊已仰賴 Amplitude 的儀表板，且免費方案符合需求，就繼續使用 Amplitude。** 您可以免費錄製更多造訪內容，也不必重新建立圖表。"
+    },
+    "rev:posthog:feedback": {
+      "h": "fd39e88690c3",
+      "t": "我們參考 PostHog Cloud 和 Amplitude 官方文件，了解功能、價格與移轉限制。漏斗和結帳流程示意圖由 Amplitude 提供。\n\n使用者回饋不包含錯誤追蹤工具。最後更新於 2026 年 12 月。"
+    },
+    "rev:posthog:compat.heading": {
+      "h": "8626329c97a6",
+      "t": "可以把 Amplitude 的歷史資料帶到 PostHog 嗎？"
+    },
+    "rev:posthog:compat.body": {
+      "h": "cc7ee3a8e90d",
+      "t": "比較總數前，請先讓兩項服務並行運作。PostHog 的指南指出，它預設會過濾機器人流量，而 Amplitude 不會，因此訪客數可能不同。"
+    },
+    "rev:posthog:compat.evidence": {
+      "h": "68c27a499f3a",
+      "t": "PostHog 的 Amplitude 移轉指南"
+    },
+    "rev:posthog:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "移轉內容"
+    },
+    "rev:posthog:compat.table.takeaway": {
+      "h": "6bd7c6828549",
+      "t": "您需要 PostHog 付費方案才能匯入過往事件。即使如此，仍須重新建立圖表、儀表板和已儲存的群組。"
+    },
+    "rev:posthog:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:posthog:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "rev:posthog:compat.table.row[0].c[0]": {
+      "h": "490298feb177",
+      "t": "需要付費方案"
+    },
+    "rev:posthog:compat.table.row[0].c[1]": {
+      "h": "14b4187fe8c0",
+      "t": "PostHog 的移轉指南指出，匯入本身免費，每次最多可匯入一年資料。大型專案可能需要手動匯出。"
+    },
+    "rev:posthog:compat.table.row[1].c[0]": {
+      "h": "5a57ad10221b",
+      "t": "必須重新建立"
+    },
+    "rev:posthog:compat.table.row[1].c[1]": {
+      "h": "89b513c64386",
+      "t": "您需要在 PostHog 重新建立這些項目。"
+    },
+    "rev:posthog:story:funnels.heading": {
+      "h": "09548661eaee",
+      "t": "PostHog 能顯示使用者在哪裡放棄嗎？"
+    },
+    "rev:posthog:story:funnels.body": {
+      "h": "e45c0ab4d0c8",
+      "t": "**可以，您還能從流失點查看當時發生情況的錄製內容。** PostHog 會將漏斗（例如檢視產品、加入購物車到結帳）連結到離開使用者的工作階段錄製內容。工程師就不必猜測該查看哪個頁面。\n\n**一開始的數據可能不會和 Amplitude 相同。** PostHog 會忽略圖表結束日期之後完成的步驟，因此週五註冊、週六轉換的使用者，不會出現在結束日期為週五的圖表中。有人回報註冊數下滑前，請先確認日期範圍。"
+    },
+    "rev:posthog:story:funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Amplitude 提供的轉換漏斗示意圖，呈現從歡迎頁面到升級的流程。"
+    },
+    "rev:posthog:story:session-replay.heading": {
+      "h": "c283cfc4df55",
+      "t": "PostHog 能顯示哪裡出錯嗎？"
+    },
+    "rev:posthog:story:session-replay.body": {
+      "h": "9d8938ba6553",
+      "t": "**可以，但請先確認會記錄哪些內容，再對客戶啟用。** 錄製內容旁會顯示依時間排列的事件清單，讓您查看使用者在錯誤發生前做了什麼。PostHog 和 Amplitude 預設都會遮蔽使用者在表單中的輸入內容，但頁面上的其他文字仍可能顯示。\n\n請先在使用虛構資料的測試頁面上試用。"
+    },
+    "rev:posthog:story:session-replay.img[0].alt": {
+      "h": "302749f4e56e",
+      "t": "Amplitude 提供的結帳錄製畫面示意圖，旁邊顯示依時間排列的事件清單。"
+    },
+    "rev:posthog:story:experiments.heading": {
+      "h": "ef58d47ad43e",
+      "t": "PostHog 能在所有人看到變更前先測試嗎？"
+    },
+    "rev:posthog:story:experiments.b[0].t[0]": {
+      "h": "a13302be1542",
+      "t": "**可以，而且 PostHog 免費方案更適合用來開始。** 功能旗標可讓部分訪客看到變更，而"
+    },
+    "rev:posthog:story:experiments.b[0].t[1]": {
+      "h": "15f6fbedb8f8",
+      "t": "PostHog 的實驗指南"
+    },
+    "rev:posthog:story:experiments.b[0].t[2]": {
+      "h": "4f9994adbffa",
+      "t": "會說明如何比較結果。PostHog 免費額度每月可涵蓋 100 萬次旗標請求。"
+    },
+    "rev:posthog:story:experiments.b[1].t[0]": {
+      "h": "d0c26d07ccb0",
+      "t": "Amplitude 的 Free 和 Plus 方案每次只列出一項進行中的實驗。其實驗結果指南和"
+    },
+    "rev:posthog:story:experiments.b[1].t[1]": {
+      "h": "154baa9f9bc7",
+      "t": "價格頁面"
+    },
+    "rev:posthog:story:experiments.b[1].t[2]": {
+      "h": "a96572c6846b",
+      "t": "僅在 Growth 和 Enterprise 方案提供結果圖表。移轉實驗前，請先確認能查看哪些結果。"
+    },
+    "rev:posthog:qa[0][0]": {
+      "h": "659c9e3bff82",
+      "t": "超過 PostHog 免費額度會怎樣？"
+    },
+    "rev:posthog:qa[0][1]": {
+      "h": "6165c5b5e913",
+      "t": "**未綁定信用卡時，PostHog 會停止收集資料，也不會向您收費。** 綁定信用卡後，超出額度的用量會收費。對於允許設定帳單上限的每項產品，請設好上限。\n\nPostHog 表示，延長記錄保存時間的費用無法設上限。短暫寬限期結束後，超過上限的資料就會永久遺失。"
+    },
+    "rev:posthog:qa[0][2]": {
+      "h": "8ef98396f473",
+      "t": "PostHog 的帳單上限"
+    },
+    "rev:posthog:qa[1][0]": {
+      "h": "9446c62b5a2d",
+      "t": "PostHog 會比 Amplitude 便宜嗎？"
+    },
+    "rev:posthog:qa[1][1]": {
+      "h": "b603acec1b0f",
+      "t": "**查看與個人關聯的事件數。**每月有 5 百萬筆事件時，依 PostHog 公布的費率計算，如果全是匿名事件，費用約為 $153；如果全是已識別事件，費用約為 $560。伺服器事件預設會計為已識別事件。\n\nAmplitude 列出的相同事件量月費為 $281，按年計費則為每月 $225。"
+    },
+    "rev:posthog:qa[1][2]": {
+      "h": "3c4c5396b77a",
+      "t": "PostHog 的事件費率"
+    },
+    "rev:posthog:qa[2][0]": {
+      "h": "7056ca2c020f",
+      "t": "PostHog 會保存我的資料多久？"
+    },
+    "rev:posthog:qa[2][1]": {
+      "h": "33354fb5ed05",
+      "t": "**免費方案可保存一年事件資料，錄製內容最長保存 30 天。** 按用量付費可將事件資料保存期限延長至兩年，錄製內容最長保存 90 天。Amplitude 免費方案也提供一年資料和一個月錄製內容，但只能保存 10 張圖表。\n\nPlus 方案沒有圖表數量限制。"
+    },
+    "rev:posthog:qa[2][2]": {
+      "h": "6597005dd802",
+      "t": "PostHog 的價格與限制"
+    },
+    "rev:posthog:qa[3][0]": {
+      "h": "f8fe53b56397",
+      "t": "PostHog 全部都是開源的嗎？"
+    },
+    "rev:posthog:qa[3][1]": {
+      "h": "e7fd22ceb02e",
+      "t": "**大部分是。** PostHog 核心程式碼採用 MIT 授權。ee 資料夾中的企業功能則使用不同的專有授權。"
+    },
+    "rev:posthog:qa[3][2]": {
+      "h": "eb998a5284de",
+      "t": "PostHog 的授權"
+    },
+    "rev:posthog:qa[4][0]": {
+      "h": "aedd68068b23",
+      "t": "我應該自行託管 PostHog 嗎？"
+    },
+    "rev:posthog:qa[4][1]": {
+      "h": "43a9d027dbcf",
+      "t": "**只有在您能負責維護安裝環境時才適合。** PostHog 建議大多數公司使用其託管服務，並表示事件數成長到數十萬筆以上時，需要投入大量額外心力。自行託管版本缺少群組分析和儀表板訂閱等功能。"
+    },
+    "rev:posthog:qa[4][2]": {
+      "h": "dda42f9a554d",
+      "t": "自行託管 PostHog 前需要了解的事"
+    },
+    "rev:posthog:qa[5][0]": {
+      "h": "32919c2d7460",
+      "t": "PostHog 的 AI 能回答資料相關問題嗎？"
+    },
+    "rev:posthog:qa[5][1]": {
+      "h": "24190c7c3b99",
+      "t": "**可以，需使用 PostHog Cloud**，並由管理員啟用 PostHog AI。您可以用簡單的英文問題建立圖表、撰寫 SQL 和搜尋錄影，每月有 500 點免費額度，超出後每點 1¢。\n\n自架版無法使用。Amplitude 的所有方案都包含 AI 代理程式，Free 方案也包含。"
+    },
+    "rev:posthog:qa[5][2]": {
+      "h": "919f89cc46e5",
+      "t": "PostHog AI 可以做什麼"
+    },
+    "rev:posthog:qa[6][0]": {
+      "h": "4987f1590ac6",
+      "t": "PostHog 會用我的資料訓練 AI 嗎？"
+    },
+    "rev:posthog:qa[6][1]": {
+      "h": "36df72881eb0",
+      "t": "**在美國伺服器上可能會，除非您選擇退出。**管理員可以在組織設定中關閉這項功能。EU 伺服器預設為關閉。\n\nPostHog 表示會先將這些資料匿名化，也不會允許其他公司用這些資料訓練模型。其 AI 功能會將您的資料傳送給 Anthropic、OpenAI 和 Google，管理員可以關閉這些功能。\n\nAmplitude 表示不會使用您的資料訓練生成式 AI，也不會用來訓練客戶共用的模型。"
+    },
+    "rev:posthog:qa[6][2]": {
+      "h": "024931c345f1",
+      "t": "PostHog 對 AI 模型訓練的說明"
+    },
+    "rev:posthog:qa[7][0]": {
+      "h": "8108df49add0",
+      "t": "使用 Agent-Native 版本需要 PostHog 帳戶嗎？"
+    },
+    "rev:posthog:qa[7][1]": {
+      "h": "ac5a1eb9e61b",
+      "t": "**需要 PostHog Cloud 帳戶。**在儀表板上，Pin baseline 模組可以將已載入的數值方塊與釘選時的數值進行比較。更改日期或離開儀表板後，比較結果就會清除。"
+    },
+    "rev:posthog:qa[7][2]": {
+      "h": "e1659c21c01a",
+      "t": "應用程式與模組中的 PostHog"
+    },
+    "rev:posthog:rep:fb[0].love": {
+      "h": "dc100fcf3fb3",
+      "t": "有家公司讓**整個團隊都用上 Amplitude**，從工程師到設計師都是如此。另一位使用者則喜歡它大方的免費方案。"
+    },
+    "rev:posthog:rep:fb[0].miss": {
+      "h": "fd3ba4e0c4f5",
+      "t": "有人覺得**價格漲幅**很驚人。另一位使用者花了好幾天，還是做不出實用的圖表。"
+    },
+    "rev:posthog:rep:fb[0].q[0].text": {
+      "h": "604cdff3bf02",
+      "t": "Amplitude 是我們唯一成功讓整個團隊都用上的分析產品，團隊成員包括營運人員、工程師、設計師和產品人員。"
+    },
+    "rev:posthog:rep:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "rev:posthog:rep:fb[0].q[1].text": {
+      "h": "e379e1686a06",
+      "t": "我目前發現唯一的缺點是價格。老實說，免費額度相當大方，但之後價格突然變得非常高。"
+    },
+    "rev:posthog:rep:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:posthog:rep:fb[0].q[2].text": {
+      "h": "1df8de8e4d12",
+      "t": "我真的花了好幾天試著在 Amplitude 做出實用的圖表，結果沒時間處理自己的產品。"
+    },
+    "rev:posthog:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "rev:posthog:rep:fb[1].love": {
+      "h": "7d66d288fc23",
+      "t": "有家新創公司仰賴**免費方案**。另一位使用者平常不喜歡其他產品加入 AI 功能，卻很喜歡 PostHog 的 AI。"
+    },
+    "rev:posthog:rep:fb[1].miss": {
+      "h": "bde89502ea6d",
+      "t": "有人很難**找到需要的工具**。另一位使用者在自家伺服器上執行 PostHog 遇到問題後，改用 PostHog Cloud。"
+    },
+    "rev:posthog:rep:fb[1].q[0].text": {
+      "h": "8d3f75dd3325",
+      "t": "我們在參與的一家新創公司使用它（每月約 5,000 名活躍使用者），至今一毛錢都沒付。它對我們這麼重要，我一直很意外竟然不用付費。"
+    },
+    "rev:posthog:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:posthog:rep:fb[1].q[1].text": {
+      "h": "624b9928ba01",
+      "t": "我通常不喜歡產品硬塞 AI 功能，但我很喜歡 PostHog 裡的 AI。"
+    },
+    "rev:posthog:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:posthog:rep:fb[1].q[2].text": {
+      "h": "8fac8d08a509",
+      "t": "上次用 PH 時，我一直找不到需要的功能，最後只好連接 mcp，請 claude 幫我修改。"
+    },
+    "rev:posthog:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:posthog:rep:fb[1].q[3].text": {
+      "h": "cb63fdf0cc48",
+      "t": "我使用自架版（Posthog）的體驗很糟，只好改用他們的雲端版本。"
+    },
+    "rev:posthog:rep:fb[1].q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:posthog:note:behavioral-cohorts": {
+      "h": "6037a0223dde",
+      "t": "Amplitude 的免費方案不包含已儲存的行為分析客群。Plus 方案包含 20 個。"
+    },
+    "rev:posthog:note:error-tracking": {
+      "h": "7345e9c30be6",
+      "t": "Amplitude 會在錄影中顯示錯誤，也能將錯誤製作成圖表。PostHog 還會將錯誤整理成問題，供您指派和解決。"
+    },
+    "rev:posthog:note:source-code": {
+      "h": "47cc073dbfe0",
+      "t": "PostHog 的大部分功能採用 MIT 授權。企業功能則使用獨立的專有授權。"
+    },
+    "rev:posthog:note:self-hosting": {
+      "h": "2dc3c87e31fe",
+      "t": "PostHog 不提供自架版本的付費支援，也不包含群組分析和儀表板訂閱等功能。"
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitude **每月最多可免費追蹤 2 million 個事件**，包含 10,000 次工作階段回放、10 個已儲存的圖表，團隊成員人數不限。Plus 方案需要提供信用卡，前 2 million 個事件仍免費。每月追蹤 5 million 個事件時，費用為每月 $281，或年繳每月 $225。Growth 和 Enterprise 方案採報價計費。價格已於 December 2026 確認。"
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "比較 Amplitude 的替代方案"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "適合想用另一款以產品問題為核心的託管工具"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "適合在自家伺服器上查看網站統計資料"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "適合不使用 Cookie 的簡單網站統計"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "為什麼轉換次數可能會在漏斗中消失？"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "假設有人在星期五註冊，星期六升級。**結束日期設為星期五的 PostHog 漏斗會漏掉這筆升級。**請延長日期範圍，納入星期六，再與 Amplitude 圖表的總數比較。"
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Amplitude 展示從歡迎頁面到升級的轉換漏斗圖。"
+    },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "t": "我可以問它產品相關問題，也可以請它切分和分析資料等等。它很擅長整理我的事件資料、進行分析和建立儀表板。"
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "t": "我很喜歡 PostHog（我們幾乎在所有網頁資產和產品中都使用它），但對大多數用途來說功能太多，尤其是小型和個人專案、網站及應用程式。"
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "t": "連最簡單的查詢也可能要花十幾秒。我似乎也少錄到了不少非機器人流量的畫面。"
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "t": "我最近不得不在自己的應用程式中關閉 posthog。它收集了太多不需要的資訊，讓應用程式慢到幾乎無法使用。"
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "我們尚未測試過往事件、圖表和設定在這些工具之間的轉移效果。"
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:reviews/posthog:Amplitude:Performance.s": {
+      "h": "7f80c4798cba",
+      "t": "Amplitude 只能在登入的線上帳戶中使用，因此我們尚未與 PostHog 進行速度測試。"
+    },
+    "gr:reviews/posthog:Amplitude:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/posthog:Amplitude:User feedback.s": {
+      "h": "addbaad9f29b",
+      "t": "我們找不到 Amplitude 所需的 10 則第一手意見，因此無法評定使用者回饋等級。"
+    },
+    "gr:reviews/posthog:Amplitude:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告數量不足"
+    },
+    "gr:reviews/posthog:PostHog:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "我們尚未測試過往事件、圖表和設定在這些工具之間的轉移效果。"
+    },
+    "gr:reviews/posthog:PostHog:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:reviews/posthog:PostHog:Performance.s": {
+      "h": "7f80c4798cba",
+      "t": "Amplitude 只能在登入的線上帳戶中使用，因此我們尚未與 PostHog 進行速度測試。"
+    },
+    "gr:reviews/posthog:PostHog:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/posthog:Umami:Performance.s": {
+      "h": "7ee2e2e4d64b",
+      "t": "Amplitude 只能在登入的線上帳戶中使用，因此我們尚未測試 Umami 與它的速度。"
+    },
+    "gr:reviews/posthog:Umami:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    }
+  }
+}

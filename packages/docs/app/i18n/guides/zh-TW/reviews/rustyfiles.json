@@ -1,0 +1,528 @@
+{
+  "units": {
+    "rev:rustyfiles:title": {
+      "h": "3fb7077b140a",
+      "t": "RustyFiles 評測 2027：你的 Mac 需要第二個 Finder 嗎？"
+    },
+    "rev:rustyfiles:desc": {
+      "h": "e289b6a879e2",
+      "t": "RustyFiles 可在 Mac 上並排顯示兩個資料夾，也能讓你在解壓縮前瀏覽 ZIP，但它建立的 ZIP 可能會漏掉連結檔案。"
+    },
+    "rev:rustyfiles:edition": {
+      "h": "8923cd7b2905",
+      "t": "測試於 2026 年 12 月 · RustyFiles 1.3.3 · macOS 26 或更新版本"
+    },
+    "rev:rustyfiles:v.intro": {
+      "h": "0dcc080ef759",
+      "t": "**如果你常整理照片，RustyFiles 值得和 Finder 一起使用。** 把整組拍攝照片放在一個窗格，挑選的照片放在另一個窗格。用它查看 ZIP 內容很方便；如果裡面有連結檔案，建議改用其他工具建立 ZIP。"
+    },
+    "rev:rustyfiles:v.good[0]": {
+      "h": "abadbae83327",
+      "t": "**移動檔案的來源和目的地都看得見。** 開啟第二個窗格，再把檔案拖過去，或從選單傳送。如果複製錯了，按「復原」就能還原。\n\n在 Finder 裡，你得把兩個視窗排在一起。"
+    },
+    "rev:rustyfiles:v.good[1]": {
+      "h": "5f9c55558f47",
+      "t": "**解壓縮前就能瀏覽 ZIP 內容。** 按兩下 ZIP，就能查看裡面的檔案。找出哪個下載檔含有你要的照片時，這很方便。"
+    },
+    "rev:rustyfiles:v.good[2]": {
+      "h": "247fd5d57baf",
+      "t": "**套用前可以先檢查一批新檔名。** 替換文字、加上數字或變更大小寫，每個新檔名都會顯示在舊檔名旁邊。按一次「復原」，所有檔名就會還原。"
+    },
+    "rev:rustyfiles:v.good[3]": {
+      "h": "bc67dd45856e",
+      "t": "**找出哪些檔案佔用了磁碟空間。** 選擇資料夾後，RustyFiles 會把內容畫成區塊，最大的檔案一目了然。你可以看出哪些資料夾值得先打開。"
+    },
+    "rev:rustyfiles:v.good[4]": {
+      "h": "528eb637052b",
+      "t": "**不必搬移任何東西，也不用付費。** 它顯示的資料夾和 Finder 色彩標籤都相同，你隨時可以切回 Finder。它免費使用，也不需要帳戶。"
+    },
+    "rev:rustyfiles:v.bad[0]": {
+      "h": "6e047dd401a8",
+      "t": "**RustyFiles 建立 ZIP 時漏掉了一個連結檔案，而且沒有顯示任何訊息。** 這些連結會指向其他檔案或資料夾。缺少連結可能導致應用程式或程式碼專案無法運作。\n\n一則尚未解決的回報指出，其他操作也會漏掉檔案或中途停止。大量複製後，請先檢查目的地的檔案，再刪除原始檔。"
+    },
+    "rev:rustyfiles:v.bad[1]": {
+      "h": "bdc47343946f",
+      "t": "**Mac app 仍處於 beta 版。** 需要 macOS 26 或更新版本。"
+    },
+    "rev:rustyfiles:v.bad[2]": {
+      "h": "bbf0a619e51e",
+      "t": "**在這裡，AirDrop 要從 Finder 使用。** Agent-Native 版本會關閉附近分享功能。在製作者提供的 Mac 下載版本中，對檔案按右鍵後，AirDrop 會顯示在「使用 Ferry 傳送」下方。\n\n我們沒有測試傳送檔案。"
+    },
+    "rev:rustyfiles:v.bad[3]": {
+      "h": "341dd23138a0",
+      "t": "**請留意下載來源。** 製作者提醒，外觀相似的網站 rustyfiles.org 提供的副本藏有加密貨幣挖礦程式。請從 Apps & Mods、rustyfiles.com、其 GitHub 頁面，或 GitHub 頁面列出的其他來源下載。\n\n請到 Apps & Mods（舊版稱為「Store」）檢查更新。"
+    },
+    "rev:rustyfiles:choice": {
+      "h": "c5663e1c55fe",
+      "t": "免費、開放原始碼的雙窗格檔案管理工具"
+    },
+    "rev:rustyfiles:reason": {
+      "h": "491e04bd23dc",
+      "t": "RustyFiles 可並排顯示兩個資料夾，也能像瀏覽資料夾一樣開啟 ZIP 檔。Mac 版仍處於 beta 版。"
+    },
+    "rev:rustyfiles:win.alt": {
+      "h": "0f3067becb57",
+      "t": "RustyFiles：一個資料夾中的照片，旁邊顯示整個專案"
+    },
+    "rev:rustyfiles:slides[0].alt": {
+      "h": "d1a4d8a174fc",
+      "t": "Rusty Files：在檔案清單中重新命名一個虛構的渡輪時刻表檔案。"
+    },
+    "rev:rustyfiles:slides[0].clip.alt": {
+      "h": "d1a4d8a174fc",
+      "t": "Rusty Files：在檔案清單中重新命名一個虛構的渡輪時刻表檔案。"
+    },
+    "rev:rustyfiles:slides[1].alt": {
+      "h": "0f3067becb57",
+      "t": "RustyFiles：一個資料夾中的照片，旁邊顯示整個專案"
+    },
+    "rev:rustyfiles:slides[2].alt": {
+      "h": "df6c649e54ce",
+      "t": "RustyFiles：以大型圖片顯示 NASA 照片資料夾"
+    },
+    "rev:rustyfiles:slides[3].alt": {
+      "h": "0bc6cb1a9fe3",
+      "t": "RustyFiles：不解壓縮，直接瀏覽 ZIP 內容"
+    },
+    "rev:rustyfiles:slides[4].alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 直接瀏覽虛構的 FieldKit.zip 封存檔內容，未進行解壓縮。錄影已加速。"
+    },
+    "rev:rustyfiles:slides[4].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 直接瀏覽虛構的 FieldKit.zip 封存檔內容，未進行解壓縮。錄影已加速。"
+    },
+    "rev:rustyfiles:slides[5].alt": {
+      "h": "0b226081f238",
+      "t": "RustyFiles：變更前先預覽所有新檔名"
+    },
+    "rev:rustyfiles:slides[6].alt": {
+      "h": "45391d986eab",
+      "t": "RustyFiles：查看哪些項目最佔空間"
+    },
+    "rev:rustyfiles:headline": {
+      "h": "cfdf392f90d2",
+      "t": "在 Mac 上用起來順手嗎？"
+    },
+    "rev:rustyfiles:body": {
+      "h": "bc15d47bd2f2",
+      "t": "**雙窗格讓你同時看到兩個資料夾**，方便整理檔案。你也可以用分頁保持其他資料夾開啟。"
+    },
+    "rev:rustyfiles:result": {
+      "h": "c5ee8dac97b5",
+      "t": "Finder 的色彩標籤會顯示在 RustyFiles 側邊欄中。"
+    },
+    "rev:rustyfiles:snag": {
+      "h": "40b76d40ebbb",
+      "t": "留意 Return 鍵。RustyFiles 的 Mac 快捷鍵清單中，Return 用來開啟檔案；在 Finder 中則會開始重新命名。"
+    },
+    "rev:rustyfiles:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:rustyfiles:tradeoff": {
+      "h": "3a2c2ffa1ac3",
+      "t": "**在 ZIP 中找檔案時，RustyFiles 能省下一個步驟。** 在 Finder 中開啟封存檔會解壓縮整個檔案。RustyFiles 讓你先瀏覽內容。\n\n從公開程式碼也能看出，它可以開啟現有的智慧型資料夾。"
+    },
+    "rev:rustyfiles:takeaway": {
+      "h": "abd9fffba4cd",
+      "t": "**如果你常在不同資料夾間整理照片，或查看 ZIP 內容，可以加用 RustyFiles。** 保留備份，並在刪除原始檔前確認檔案都已複製到位。\n\n**如果你依賴 iCloud，或使用 macOS 26 以前版本的 Mac，繼續使用 Finder。** 對應用程式和程式碼專案，交付前請確認封存檔保留了連結，而且程式可以執行。"
+    },
+    "rev:rustyfiles:perf": {
+      "h": "953fea3c63f7",
+      "t": "如果你常把包含一般檔案的大資料夾壓縮成 ZIP，RustyFiles 是明顯的首選：大約 3 秒，Finder 和 muCommander 則花了 20 秒以上。如果 ZIP 必須保留連結檔案或確保程式正常運作，請改用其他工具。Finder 解壓縮最快，複製速度也只比 RustyFiles 慢幾秒。muCommander 複製資料夾約花 24 秒，Finder 則是 13 秒；解壓縮也花了約兩倍時間。我們使用含有 86,602 個檔案的資料夾進行測試，所以在這種情況下差異會很明顯。"
+    },
+    "rev:rustyfiles:method[0][0]": {
+      "h": "539c116f48a2",
+      "t": "我們也用每個應用程式複製並壓縮四個小檔案，再解壓縮一個由 macOS 內建的 zip 指令建立、含有這些檔案的 ZIP。RustyFiles 在建立和解壓縮 ZIP 時，都漏掉了一個連結和讓檔案可執行的標記。解壓縮時，它還把 aux.c 重新命名為 aux_.c。Finder 則完整保留了所有內容。複製檔案時，兩個應用程式都保留了所有內容。因此，我們從兩個應用程式的測試資料夾中移除了連結、可執行標記和三個檔案。若使用原始資料夾，RustyFiles 就無法通過檢查。這項獨立檢查不計入速度評分。"
+    },
+    "rev:rustyfiles:method[1][0]": {
+      "h": "20d94e142b67",
+      "t": "Finder 的測試視窗使用列表顯示方式，RustyFiles 則使用自己的預設檢視方式。Finder 開啟檔案時會短暫顯示一個小視窗。我們認為那是開啟效果，不會影響計時。兩個 ZIP 的大小略有不同：Finder 建立的為 300.1 MB，RustyFiles 建立的為 296.7 MB。我們在 Mac 的系統設定中關閉了自動更新，但租用公司的管理設定仍會啟用更新檢查和下載。macOS 的記錄顯示，計時測試期間沒有檢查或下載更新。"
+    },
+    "rev:rustyfiles:method[2][0]": {
+      "h": "82293fa94b57",
+      "t": "這是一次全新、獨立的測試。第一次測試於 12 月 24 日停止，只完成兩輪，沒有評分。我們的指令碼三次捨棄第三輪，之後依照自身規則停止：兩次是因為 Finder 進度視窗的寬度超出練習輪次顯示的範圍，一次是因為兩個應用程式測試期間 Mac 上的其他工作量差異太大。沒有人查看過第一次測試的時間，我們也沒有使用其中任何資料。"
+    },
+    "rev:rustyfiles:method[3][0]": {
+      "h": "22c9cb315ac1",
+      "t": "第二次測試前，我們為兩個應用程式都調整了兩項限制。進度視窗現在可使用任意寬度，但上限為 600 乘 220 點。此外，macOS 用來替 Finder 複製檔案的程式 DesktopServicesHelper，不再計為其他工作。我們的規則一直把它算作 Finder 自身的工作，但指令碼找錯了路徑。這是我們的疏失。"
+    },
+    "rev:rustyfiles:method[4][0]": {
+      "h": "885a0e8eb167",
+      "t": "我們在未計時的練習輪次中發現了這個問題。Finder 複製檔案時，該輔助程式佔用整台 Mac 12.2% 的資源，複製前後幾乎沒有使用資源。即使把輔助程式計入，兩個應用程式在這次複製中的差距也只有 6.7 個百分點，低於我們設定的 10 個百分點上限。計時輪次中，Finder 複製檔案時輔助程式使用了 12.6% 到 16.0% 的資源。"
+    },
+    "rev:rustyfiles:method[5][0]": {
+      "h": "53335253f6d0",
+      "t": "有兩項檢查比第一次測試更嚴格。如果 macOS 在工作期間校正時鐘，結束前後的所有讀數都必須相差不超過 10 毫秒。穩定性檢查前也必須連續十分鐘沒有 Apple 更新活動。這兩項檢查只會讓測試停止，不會讓測試通過。"
+    },
+    "rev:rustyfiles:method[6][0]": {
+      "h": "9b7a6ac396ee",
+      "t": "第一次測試前，有幾次練習啟動在計時前就停止了，其中一次是 macOS 正忙於 Apple 更新活動，而我們的穩定性檢查會因此停止測試。這些啟動都沒有產生計時結果。"
+    },
+    "rev:rustyfiles:method[7][0]": {
+      "h": "f6c020920deb",
+      "t": "我們移除了 Finder 的開發評分，因為 Apple 會為 macOS 發行版本標註安全性更新日期，卻不會說明 Finder 何時有變更。"
+    },
+    "rev:rustyfiles:method[8][0]": {
+      "h": "d832ef9ba0aa",
+      "t": "最後更新於 2026 年 12 月，適用於 macOS 26 上的 RustyFiles 1.3.3。Agent-Native 安裝的是 1.3.0。\n\n在 1.3.3 中，我們複製、移動、重新命名和壓縮檔案，開啟 ZIP、使用「復原」，並測量資料夾大小。其他說明來自其文件、公開原始碼和未解決的錯誤回報；Finder 的記錄則參考 Apple 的 Mac 使用手冊和 Mac 使用者回報。\n\n我們也親自在 macOS 26.3.1 上使用 Finder 26.3 測試四項功能：依大小排序資料夾、在分欄檢視中開啟巢狀資料夾、替檔案加上色彩標籤，以及在桌面預覽檔案並將它移入新資料夾。2026 年 12 月 24 日，我們在 Finder 27.3 中將檔案移到垃圾桶，並透過檔名和檔案內的文字找到另一個檔案。我們也在「連接伺服器」中輸入伺服器位址，但沒有連線。RustyFiles 1.3.3 建立 ZIP 時會略過連結檔案，正如"
+    },
+    "rev:rustyfiles:method[8][1]": {
+      "h": "eb220947eaa0",
+      "t": "其公開程式碼"
+    },
+    "rev:rustyfiles:method[8][2]": {
+      "h": "68b4bf723038",
+      "t": "所示。Agent-Native 版本 1.3.0 使用"
+    },
+    "rev:rustyfiles:method[8][3]": {
+      "h": "7493d3cac4dd",
+      "t": "相同程式碼"
+    },
+    "rev:rustyfiles:method[8][4]": {
+      "h": "ecfa7eae9256",
+      "t": "。關於 ZIP 和略過檔案的未解決回報是"
+    },
+    "rev:rustyfiles:method[8][5]": {
+      "h": "6a5b990ee0b8",
+      "t": "問題 4021"
+    },
+    "rev:rustyfiles:method[8][6]": {
+      "h": "97bc95966510",
+      "t": "。回報也涵蓋較舊版本。"
+    },
+    "rev:rustyfiles:cred[0].text": {
+      "h": "5c1edfd0340e",
+      "t": "RustyFiles 照片：NASA。宇宙懸崖：NASA、ESA、CSA 和 STScI"
+    },
+    "rev:rustyfiles:compat.heading": {
+      "h": "77a9b077262b",
+      "t": "與 Finder 搭配使用"
+    },
+    "rev:rustyfiles:compat.body": {
+      "h": "a41de15b4ea3",
+      "t": "**請保留備份。** Mac app 仍處於 beta 版，需要 macOS 26 或更新版本。"
+    },
+    "rev:rustyfiles:compat.evidence": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 的文件"
+    },
+    "rev:rustyfiles:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "使用前準備"
+    },
+    "rev:rustyfiles:compat.table.takeaway": {
+      "h": "97d09cffd62c",
+      "t": "刪除原始檔前，請先確認檔案都已複製到位。"
+    },
+    "rev:rustyfiles:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:rustyfiles:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用預期"
+    },
+    "rev:rustyfiles:compat.table.row[0].c[0]": {
+      "h": "c89f7d4c69c3",
+      "t": "兩個應用程式都相同"
+    },
+    "rev:rustyfiles:compat.table.row[0].c[1]": {
+      "h": "e3ee9fa4fb71",
+      "t": "不必匯入任何內容，而且你隨時都能繼續使用 Finder。"
+    },
+    "rev:rustyfiles:compat.table.row[1].c[0]": {
+      "h": "dd3357430f7f",
+      "t": "連結檔案遭到漏存"
+    },
+    "rev:rustyfiles:compat.table.row[1].c[1]": {
+      "h": "f178a2838594",
+      "t": "RustyFiles 1.3.3 漏掉了一個連結檔案，沒有顯示警告。解壓縮後，同一個 ZIP 裡的程式無法執行。\n\nAgent-Native 安裝的 1.3.0 版本，使用了相同的略過連結程式碼。"
+    },
+    "rev:rustyfiles:compat.table.row[2].c[0]": {
+      "h": "5c62db0012fb",
+      "t": "拖曳或使用選單"
+    },
+    "rev:rustyfiles:compat.table.row[2].c[1]": {
+      "h": "02252b7d90c5",
+      "t": "復原可還原錯誤的複製操作。開啟的報告會列出找不到檔案或中途停止的操作。"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.heading": {
+      "h": "3fa86b3fe86c",
+      "t": "我可以同時在兩個資料夾中工作嗎？"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[0].img[0].alt": {
+      "h": "5f77fdade891",
+      "t": "RustyFiles，並排顯示兩個資料夾"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[0].img[0].detail": {
+      "h": "2953414a172e",
+      "t": "並排顯示兩個資料夾"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
+      "h": "fc2cfa8fbf22",
+      "t": "**可以，這是 Mac 上值得加裝它的最大理由。**開啟第二個窗格，就能在移動檔案前先確認檔案要移到哪裡，不必排列兩個 Finder 視窗。把檔案拖到另一側，或從選單將檔案送到另一側。\n\n如果複製錯了，復原就能還原操作。"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.credit[0]": {
+      "h": "009f3361c346",
+      "t": "NASA。宇宙懸崖：NASA、ESA、CSA 和 STScI"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.heading": {
+      "h": "8b3a2d3c5a99",
+      "t": "我可以不解壓縮 ZIP 就查看裡面的內容嗎？"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
+      "h": "0bc6cb1a9fe3",
+      "t": "RustyFiles，不解壓縮就查看 ZIP 內容"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
+      "h": "4fb503593528",
+      "t": "不解壓縮就查看 ZIP 內容"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
+      "h": "a2f922dd5e03",
+      "t": "**可以，這樣就能在解壓縮大型下載檔前先檢查內容。**按兩下 ZIP，就能像瀏覽資料夾一樣查看內容。RustyFiles 的公開程式碼也顯示，它可以只取出單一檔案。"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
+      "h": "82e295925268",
+      "t": "**請使用其他工具打包應用程式或程式碼專案。**我們在 Mac 上用 RustyFiles 1.3.3 建立的 ZIP，漏掉了一個連結檔案，卻沒有發出警告。解壓縮後，封存檔中的程式無法執行。\n\n交付前，請先測試自己專案的解壓縮副本。"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
+      "h": "63e2a395f52f",
+      "t": "我可以一次重新命名多個檔案嗎？"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[0].img[0].alt": {
+      "h": "0b226081f238",
+      "t": "RustyFiles，在變更前預覽每個新名稱"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[0].img[0].detail": {
+      "h": "746d1d93a2b8",
+      "t": "在變更前預覽每個新名稱"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[1].t[0]": {
+      "h": "96c4c041d930",
+      "t": "**批次套用前，可以先檢查每個新名稱。**取代文字、加入數字、變更大小寫，或在每個名稱前加上文字。輸入時，新名稱會顯示在舊名稱旁；按一次復原就能全部還原。"
+    },
+    "rev:rustyfiles:story:can-i-rename-many-files-at-once.b[2].t[0]": {
+      "h": "233b77972637",
+      "t": "它一次只能處理一個資料夾，因此分散在多個資料夾的拍攝檔案得分批處理。"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.heading": {
+      "h": "d18124a568d2",
+      "t": "它能顯示哪些內容佔滿磁碟嗎？"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[0].img[0].alt": {
+      "h": "45391d986eab",
+      "t": "RustyFiles，查看最佔空間的內容"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[0].img[0].detail": {
+      "h": "891593d3bb16",
+      "t": "查看最佔空間的內容"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
+      "h": "07ced353f5f4",
+      "t": "**可以，適合快速找出一個大型資料夾。**RustyFiles 會把資料夾內容畫成方塊，方塊越大代表佔用空間越多。"
+    },
+    "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
+      "h": "769d7ed127a6",
+      "t": "**別急著相信總數。**RustyFiles 的公開程式碼顯示，它會略過無法開啟的資料夾，因此決定刪除內容前，請先查看略過的資料夾數量。"
+    },
+    "rev:rustyfiles:qa[0][0]": {
+      "h": "a997689714e0",
+      "t": "RustyFiles 安全嗎？"
+    },
+    "rev:rustyfiles:qa[0][1]": {
+      "h": "9e0fe2cabd43",
+      "t": "它的原始碼公開，也不需要帳戶。Mac 版仍是測試版，請保留備份。\n\n請只從 Apps & Mods、rustyfiles.com、它的 GitHub 頁面，或 GitHub 頁面列出的其他來源下載。開發者提醒，rustyfiles.org 提供的副本藏有加密貨幣挖礦程式。"
+    },
+    "rev:rustyfiles:qa[0][2]": {
+      "h": "5b3be13b29bd",
+      "t": "開發者對仿冒網站的警告"
+    },
+    "rev:rustyfiles:qa[1][0]": {
+      "h": "5d1c69e2479e",
+      "t": "如何安裝？"
+    },
+    "rev:rustyfiles:qa[1][1]": {
+      "h": "2ad9eab526fe",
+      "t": "從 Apps & Mods 取得（舊版稱為 Store），或開啟下載檔，像安裝其他 Mac 應用程式一樣將它拖到 Applications。RustyFiles 的指南指出，Mac 版下載檔會檢查更新。\n\nAgent-Native 版本會停用這些檢查。"
+    },
+    "rev:rustyfiles:qa[1][2]": {
+      "h": "75f061af1310",
+      "t": "Agent-Native 如何啟動 RustyFiles"
+    },
+    "rev:rustyfiles:qa[2][0]": {
+      "h": "751a95a0cbcb",
+      "t": "我可以繼續使用 Finder 嗎？"
+    },
+    "rev:rustyfiles:qa[2][1]": {
+      "h": "cf65a42e02e6",
+      "t": "可以。兩款應用程式都會顯示相同的資料夾和顏色標籤。不必匯入任何內容。"
+    },
+    "rev:rustyfiles:qa[2][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 的說明文件"
+    },
+    "rev:rustyfiles:qa[3][0]": {
+      "h": "3fcdc4e27f9d",
+      "t": "我可以在較舊的 Mac 上使用 RustyFiles 嗎？"
+    },
+    "rev:rustyfiles:qa[3][1]": {
+      "h": "3daf3069543c",
+      "t": "需要 macOS 26 或更新版本。Agent-Native 會在配備 Apple 晶片的 Mac 上提供 RustyFiles。"
+    },
+    "rev:rustyfiles:qa[3][2]": {
+      "h": "5ea563a13662",
+      "t": "Agent-Native 版本的 Mac 系統需求"
+    },
+    "rev:rustyfiles:qa[4][0]": {
+      "h": "746c0cf620e2",
+      "t": "它能在 Windows 上使用嗎？"
+    },
+    "rev:rustyfiles:qa[4][1]": {
+      "h": "c6e325e4932c",
+      "t": "可以，也有 Windows 版本。本頁介紹的是 Mac 版本。"
+    },
+    "rev:rustyfiles:qa[4][2]": {
+      "h": "c91df2b7c053",
+      "t": "RustyFiles 的說明文件"
+    },
+    "rev:rustyfiles:rep:fb[0].love": {
+      "h": "2b9b9054350c",
+      "t": "一位 Windows 使用者喜歡**捲動時照片縮圖顯示得很快**。"
+    },
+    "rev:rustyfiles:rep:fb[0].miss": {
+      "h": "d7865753d03c",
+      "t": "在 Windows 11 上，有人偶爾**無法開始拖曳檔案或資料夾**。"
+    },
+    "rev:rustyfiles:rep:fb[0].q[0].text": {
+      "h": "ecd655053235",
+      "t": "我打開其中一個照片資料夾，捲動瀏覽大量照片時，縮圖幾乎立刻就顯示出來。"
+    },
+    "rev:rustyfiles:rep:fb[0].q[0].source": {
+      "h": "17effa2bb5f2",
+      "t": "How-To Geek，2026 年，Windows"
+    },
+    "rev:rustyfiles:rep:fb[0].q[1].text": {
+      "h": "b925fa0c106a",
+      "t": "拖曳檔案或資料夾時，偶爾會無法開始拖曳。"
+    },
+    "rev:rustyfiles:rep:fb[0].q[1].source": {
+      "h": "54f75c55f31e",
+      "t": "GitHub，2026 年，Windows 11"
+    },
+    "rev:rustyfiles:rep:fb[1].love": {
+      "h": "c57d8ad18455",
+      "t": "**欄位檢視，還有一款操作方式符合 Mac 使用習慣的應用程式。**"
+    },
+    "rev:rustyfiles:rep:fb[1].miss": {
+      "h": "6f62eb30a095",
+      "t": "**值得信賴的搜尋，以及簡單易用的基本功能。**"
+    },
+    "rev:rustyfiles:rep:fb[1].q[0].text": {
+      "h": "feade28551fa",
+      "t": "Finder 確實有 Miller 欄位檢視，對我來說，這是管理和瀏覽檔案最好的方式。"
+    },
+    "rev:rustyfiles:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "rev:rustyfiles:rep:fb[1].q[1].text": {
+      "h": "902219343da7",
+      "t": "它的操作一致，也符合 macOS 的使用方式"
+    },
+    "rev:rustyfiles:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "rev:rustyfiles:rep:fb[1].q[2].text": {
+      "h": "5e60e5929e3c",
+      "t": "Finder 的搜尋很糟"
+    },
+    "rev:rustyfiles:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "rev:rustyfiles:rep:fb[1].q[3].text": {
+      "h": "f39de896d502",
+      "t": "在我能按右鍵在資料夾內建立資料夾之前，我都會認為 Finder 不如 Windows 98 的檔案總管。"
+    },
+    "rev:rustyfiles:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "orig:finder:plans": {
+      "h": "f55277071a8e",
+      "t": "每台 Mac 都有 Finder，不必花錢購買。"
+    },
+    "orig:finder:guideLink": {
+      "h": "996c61a205da",
+      "t": "最佳 Finder 替代方案"
+    },
+    "orig:finder:win.alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Finder 的列表檢視，Run1 資料夾中有 Sample1 和 Sample1 copy"
+    },
+    "orig:finder:slides[0].alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Finder 的列表檢視，Run1 資料夾中有 Sample1 和 Sample1 copy"
+    },
+    "orig:finder:ch[0].fit": {
+      "h": "03ff28c4b748",
+      "t": "適用於付費雙窗格 Mac 檔案管理工具"
+    },
+    "orig:finder:perf.summary": {
+      "h": "953fea3c63f7",
+      "t": "如果你經常壓縮包含一般檔案的大型資料夾，RustyFiles 顯然是首選：大約 3 秒就完成，Finder 和 muCommander 則超過 20 秒。如果 ZIP 必須保留連結檔案或程式的可用性，請改用其他工具。Finder 解壓縮最快，複製速度也只比 RustyFiles 慢幾秒。muCommander 複製資料夾約花 24 秒，Finder 則花了 13 秒。解壓縮所需時間約是 Finder 的兩倍。我們使用包含 86,602 個檔案的資料夾進行測試，因此處理這麼大的資料夾時，差異會很明顯。"
+    },
+    "orig:finder:perf.scope": {
+      "h": "ea8021da0b41",
+      "t": "Finder 和 RustyFiles 各測試五輪，muCommander 測試三輪 · 2026 年 12 月 24 日和 25 日"
+    },
+    "orig:finder:perf.method": {
+      "h": "6d3bfc96727d",
+      "t": "2026 年 12 月 24 日和 25 日 · 我們在 12 月 24 日測試 macOS 26.6.2 上的 Finder 和 RustyFiles 1.3.0，各跑五輪；12 月 25 日測試 muCommander 1.6.2，跑三輪。測試使用配備 10 核心和 16 GB 記憶體的 M4 Mac mini。腳本會點擊控制項。我們從放開滑鼠到最後一個檔案寫入完成計時。Finder 和 RustyFiles 在同一台 Mac mini 上測試，muCommander 則在另一台相同機型的 Mac mini 上測試，分別於連續兩天進行，三台都使用 macOS 26.6.2。我們在第二台相同機型的 Mac 上重做 Finder 測試時，每項工作都快了 5 到 9%。Finder 的評級接近臨界值：若不計第 2 輪或第 4 輪，評級就會從 C 降為 D；排除單一輪次後的分數介於 49.1 到 54.5。即使 Finder 的時間相差 20%，另外兩款的評級也不會改變。我們製作 ZIP 檔時使用 Mac 內建的 zip 指令解壓縮。muCommander 則重新打包一次，內容相同，但時間戳記不同。資料夾內容是 Linux 6.12 原始碼：共 86,602 個檔案、5,758 個資料夾，大小為 1.48 GB。這個資料夾的小型檔案遠多於大多數人一次傳輸的數量。複製時，我們將資料夾拖到空白的第二個磁碟映像檔，並從放開資料夾時開始計時。壓縮時，從 Finder 的 Compress 指令、RustyFiles 的 Compress to ZIP，或 muCommander 的 Pack 按鈕開始計時。解壓縮時，從 Finder 的 Open、RustyFiles 的 Extract smartly，或 muCommander 的 Unpack 按鈕開始計時。計時在最後一個檔案寫入時結束。設定、瀏覽選單和檢查完成的檔案都不計入時間。我們在三項測試中都檢查了視窗，但沒有記錄檢查花了多少時間。由於其他程式使用處理器的時間各不相同，我們重做了 Finder 和 RustyFiles 的第一次解壓縮測試。第 1、3、5 輪由 Finder 先測。第 1 輪中，Finder 測試時其他程式使用了 Mac 17.2% 的資源，RustyFiles 測試時則使用 4.0%。RustyFiles 五輪的壓縮時間介於 2.6 到 5.9 秒。我們不清楚原因。第 1 和第 2 輪中，兩款應用程式的解壓縮時間也都比後續輪次長。第一次解壓縮測試的結果，兩款應用程式都採用重測的數據。每個顯示的時間都是有效輪次中的中位數。"
+    },
+    "orig:finder:perf.limits": {
+      "h": "1558050f5249",
+      "t": "我們檢查了名稱、大小、內容和可執行標記。沒有比較日期、其他權限或延伸屬性。Finder 已經在執行。RustyFiles 每輪都重新啟動，未登入帳號，使用預設設定並關閉更新檢查。Finder 的解壓縮時間包含啟動 Archive Utility。RustyFiles 解壓縮還需要多一步選單操作。兩款應用程式的選單操作都不計入時間。"
+    },
+    "orig:finder:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "查看所有測試時間"
+    },
+    "gr:reviews/rustyfiles:Finder:Compatibility.s": {
+      "h": "c310d0e5efa2",
+      "t": "兩款都能處理您現有的檔案。我們尚未測試最愛項目、快捷鍵和設定能否順利轉移。"
+    },
+    "gr:reviews/rustyfiles:Finder:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/rustyfiles:Finder:Development.s": {
+      "h": "1bc7f1d73168",
+      "t": "Apple 的安全性更新會列出 macOS 的日期，但沒有說明 Finder 何時變更。"
+    },
+    "gr:reviews/rustyfiles:Finder:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Compatibility.s": {
+      "h": "c310d0e5efa2",
+      "t": "兩款都能處理您現有的檔案。我們尚未測試最愛項目、快捷鍵和設定能否順利轉移。"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Development.s": {
+      "h": "00c370b630af",
+      "t": "RustyFiles 首次於 2026 年 11 月推出，目前還沒有完整一個月的版本可供檢視。"
+    },
+    "gr:reviews/rustyfiles:RustyFiles:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "新"
+    }
+  }
+}

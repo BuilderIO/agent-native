@@ -1,0 +1,416 @@
+{
+  "units": {
+    "rev:effectcraft:title": {
+      "h": "f00c0aad9dc6",
+      "t": "EffectCraftのレビュー：2027年に使える無料のAfter Effects代替ソフト"
+    },
+    "rev:effectcraft:desc": {
+      "h": "b96f7f67fc11",
+      "t": "EffectCraftは、レイヤー、キーフレーム、グラフエディターを無料で使えます。タイトルの作成と透明背景での書き出しを試した結果をご紹介します。"
+    },
+    "rev:effectcraft:edition": {
+      "h": "8ee482a9aadc",
+      "t": "2026年12月 · Web版 0.26.0 のプロジェクトファイルと書き出しを検証。Get でインストールできるバージョンです。さらに、Mac用コマンドラインツール 0.27.0 で書き出しを検証しました"
+    },
+    "rev:effectcraft:v.intro": {
+      "h": "818667680fbe",
+      "t": "EffectCraftは、サブスクリプションなしでおなじみのレイヤーやキーフレームを使えます。開発元は今もアルファ版としています。クライアントに編集可能なプロジェクトを約束する前に、自分のチャンネル用のタイトルを試してみましょう。"
+    },
+    "rev:effectcraft:v.good[0]": {
+      "h": "5692c3223b81",
+      "t": "**タイトルの動きを調整できます。** EffectCraftのドキュメントには、レイヤーの加速や減速を調整するEasy Easeとグラフエディターが記載されています。"
+    },
+    "rev:effectcraft:v.good[1]": {
+      "h": "4ff52c298d89",
+      "t": "**After Effectsを使えない環境でも利用できます。** ブラウザーで開けてLinuxでも動作しますが、Linuxでドラッグするたびに待たされたという人もいました。また、macOSのバージョンが古く、最新のAfter Effectsを使えないためEffectCraftに切り替えた人もいます。"
+    },
+    "rev:effectcraft:v.good[2]": {
+      "h": "a0705a78dce9",
+      "t": "**タイトルの透明背景を保てます。** EffectCraftのMac用コマンドラインツールで作成したProRes 4444ファイルは、FFmpegで別の動画に重ねても透明なままでした。"
+    },
+    "rev:effectcraft:v.bad[0]": {
+      "h": "6ee4b5b807b2",
+      "t": "**導入を決める前にMP4への書き出しを確認しましょう。** GetでインストールできるWeb版 0.26.0では、H.264の書き出しが3回とも失敗しました。ProResは使えました。"
+    },
+    "rev:effectcraft:v.bad[1]": {
+      "h": "8ed3c0e4953a",
+      "t": "**After Effectsの作業をそのまま移すのは難しいです。** 見つからないクリップを選び直しても、試した20件のプロジェクトはどれも完全な状態に戻りませんでした。EffectCraftのWeb版では8件で動画レイヤーが失われ、残りの12件はAfter Effectsでカラーバーが表示されました。EffectCraftはAfter Effectsのプラグインを実行できず、.ffxプリセットも読み込めません。"
+    },
+    "rev:effectcraft:v.bad[2]": {
+      "h": "a82b7f6f8d2f",
+      "t": "**長時間の書き出しには十分なメモリが必要です。** Mac用コマンドラインツールで1分の1080p動画をCPU書き出ししたところ、メモリ使用量は最大約8 GBに達しました。8 GBのノートPCでは大きな負担です。グラフィックカードで書き出した人は、フレームごとにビデオメモリの使用量が増えたと話しています。"
+    },
+    "rev:effectcraft:choice": {
+      "h": "6b1e97f1ed3d",
+      "t": "Mac、Windows、Linux、ブラウザーで使える無料のオープンソースAfter Effects代替ソフト"
+    },
+    "rev:effectcraft:reason": {
+      "h": "4cac7522a472",
+      "t": "EffectCraftのドキュメントには、After Effectsとよく似たレイヤー、キーフレーム、グラフエディターが記載されています。プラグインは引き継げません。"
+    },
+    "rev:effectcraft:slides[0].alt": {
+      "h": "d80aa2aa22d1",
+      "t": "EffectCraftで、架空のHarbor Nightsタイトルレイヤーのサイズを72pxから92pxに変更。"
+    },
+    "rev:effectcraft:slides[0].clip.alt": {
+      "h": "d80aa2aa22d1",
+      "t": "EffectCraftで、架空のHarbor Nightsタイトルレイヤーのサイズを72pxから92pxに変更。"
+    },
+    "rev:effectcraft:headline": {
+      "h": "f090c8414057",
+      "t": "EffectCraftはAfter Effectsの代わりになりますか？"
+    },
+    "rev:effectcraft:body": {
+      "h": "7e09388685a9",
+      "t": "**EffectCraftはアニメーションタイトルやレイヤーを使ったグラフィック制作に向いています。** ガイドでは、キーフレームを使ってレイヤーごとにタイミングを調整する方法を紹介しています。"
+    },
+    "rev:effectcraft:result": {
+      "h": "0e619ba27149",
+      "t": "**H.264で書き出せない場合はProResを使いましょう。** EffectCraftのWeb版 0.26.0では、H.264の書き出しが3回とも失敗し、動画が作成されませんでした。ProResは使えました。"
+    },
+    "rev:effectcraft:snag": {
+      "h": "8440ce1dae18",
+      "t": "Mac用コマンドラインツールで1分の1080p動画をCPUレンダリングしたところ、メモリ使用量は最大約8 GBに達しました。8 GBのノートPCでは、ほかのアプリを使う余裕がほとんどありません。デスクトップアプリでのGPUレンダリングは測定していません。"
+    },
+    "rev:effectcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:effectcraft:tradeoff": {
+      "h": "d54a670c319e",
+      "t": "EffectCraftのドキュメントには、トラッキング、キーイング、3Dカメラ、エクスプレッション、数百種類のエフェクトが記載されています。**使えないのは、集めてきたプラグインや.ffxプリセットです。** それらを使った独自の表現は、手作業で作り直す必要があります。"
+    },
+    "rev:effectcraft:takeaway": {
+      "h": "92552d0a3d3a",
+      "t": "**サブスクリプションが気になり、自分のチャンネルや会社向けにグラフィックを作るなら、EffectCraftを選びましょう。** クライアントからプロジェクトを受け取る場合、有料プラグインが制作スタイルの一部になっている場合、納期の遅れでクライアントを失う可能性がある場合は、After Effectsを使い続けましょう。EffectCraftの開発元はアルファ版とし、現時点ではクライアント向けの制作に推奨していません。"
+    },
+    "rev:effectcraft:feedback": {
+      "h": "1ea277c3805d",
+      "t": "After Effectsの新しいバージョンに対応しない古いMacでEffectCraftを使っている人がいました。別の人は、グラフィックカードでレンダリングするとフレームごとにビデオメモリの使用量が増えると話しています。"
+    },
+    "rev:effectcraft:method[0][0]": {
+      "h": "b9f27fe36549",
+      "t": "After Effectsは独自形式の基準となるため、個別のテストは行いませんでした。「総合」では満点として扱っています。"
+    },
+    "rev:effectcraft:method[1][0]": {
+      "h": "2e97fa4e3937",
+      "t": "開いたときの状態だけを、Forticheのpy-aepコレクションから選んだ小規模なプロジェクト16件で評価しました。公開データと40件のコンポジションを比較しました。別途、公開動画クリップを使ってAfter Effectsで異なるプロジェクトを20件作成しました。これらは他の人からダウンロードしたプロジェクトではありません。EffectCraftのWeb版（0.26.0）では、作成したプロジェクト内の動画は、クリップを1つずつ選び直すまで見つかりませんでした。"
+    },
+    "rev:effectcraft:method[2][0]": {
+      "h": "d1bcd536a331",
+      "t": "ファイルの確認では、各プロジェクトをEffectCraftのWeb版（0.26.0）で開き、見つからないクリップを選び直してから、タイトルを編集し、キーフレームを移動しました。各プロジェクトを保存してEffectCraftで開き直しました。動画レイヤーがなくなった場合は失敗としました。保存したコピー20件のうち13件を、動画レイヤーが失われた1件を含めてAfter Effectsで開きました。残り7件はEffectCraftですでに動画レイヤーが失われていたため、After Effectsでは開きませんでした。13件すべてで、タイトルと移動したキーフレームは引き続き編集できました。動画レイヤーが残っていた12件について、どのファイルかを知らない2つのAIモデルで画像を比較しました。どちらも12件すべてを不一致と判定しました。まず保存したコピーを別のフォルダから開きました。次に、元のプロジェクトがクリップを参照する場所にクリップを置いたまま、同じ12件を元のプロジェクトがあるフォルダから開きました。After Effectsでは同じカラーバーが表示されました。別の確認では、移動したキーフレームを編集できる状態で、簡単な練習用プロジェクトをAfter Effectsで開けました。このプロジェクトは20件には含まれていません。20件のプロジェクトを同じ手順で2回試しました。件数には、見つからないクリップを選び直した1回目の結果を使っています。その結果を確認したあと、もう一度試し、見つからないクリップには手を加えませんでした。"
+    },
+    "rev:effectcraft:method[3][0]": {
+      "h": "feb6b7506af2",
+      "t": "EffectCraftの機能をドキュメントとソースコードで確認しました。M4 Mac miniでH.264の書き出しを試し、macOS 26.6.2で手動1回、27.0.1でスクリプトによるテストを2回行いました。Mac用コマンドラインツール 0.27.0で透明背景のProRes 4444タイトルを書き出し、FFmpegで別の動画に重ねて確認しました。Mac用コマンドラインツールで1分の動画をCPUレンダリングしたところ、メモリ使用量は最大約8 GBでした。"
+    },
+    "rev:effectcraft:cred[0].text": {
+      "h": "5c411e9400f0",
+      "t": "After Effectsのグラフは、バーの大きさを示していて、速度は示していません。"
+    },
+    "rev:effectcraft:compat.heading": {
+      "h": "a7fe1c43f976",
+      "t": "EffectCraftとAfter Effectsでプロジェクトをやり取りできますか？"
+    },
+    "rev:effectcraft:compat.body": {
+      "h": "66295fc3b5d3",
+      "t": "**After Effectsでカラーバーが表示されたら、クリップをプロジェクトと同じフォルダに置いてみましょう。** 試した1件では、これで動画が表示されました。EffectCraftのWeb版ではArialのタイトルがAfter Effectsより少し幅広く見えることがありますが、保存したファイルのフォントはArialのままでした。"
+    },
+    "rev:effectcraft:compat.evidence": {
+      "h": "115f27adba93",
+      "t": "After EffectsのプロジェクトからEffectCraftが読み込める内容を確認"
+    },
+    "rev:effectcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "移行前の環境"
+    },
+    "rev:effectcraft:compat.table.takeaway": {
+      "h": "be7056e78d0f",
+      "t": "タイトルだけを編集する場合は、見つからないクリップをそのままにして、まず保存したコピーをAfter Effectsで確認しましょう。"
+    },
+    "rev:effectcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:effectcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認できた内容"
+    },
+    "rev:effectcraft:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "開いたときに16件中13件が一致"
+    },
+    "rev:effectcraft:compat.table.row[0].c[1]": {
+      "h": "d878daea1d04",
+      "t": "16件すべて開きました。3件では、ネストされたコンポジションの設定、プレビュー解像度、またはコンポジションのサイズと長さに違いがありました。これらの小さなファイルには外部映像素材がありませんでした。"
+    },
+    "rev:effectcraft:compat.table.row[1].c[0]": {
+      "h": "4093d35c32c3",
+      "t": "20件中、完全な状態で開けたものは0件"
+    },
+    "rev:effectcraft:compat.table.row[1].c[1]": {
+      "h": "7a8c413bb470",
+      "t": "クリップを1つずつ選び直すまで動画は見つかりません。選び直して保存したあと、20件中8件で動画レイヤーが失われました。"
+    },
+    "rev:effectcraft:compat.table.row[2].c[0]": {
+      "h": "4313794497c3",
+      "t": "動画が表示されたものは12件中0件"
+    },
+    "rev:effectcraft:compat.table.row[2].c[1]": {
+      "h": "69ed72561b00",
+      "t": "動画レイヤーが残っていた12件では、After Effectsで動画の代わりにカラーバーが表示されました。"
+    },
+    "rev:effectcraft:compat.table.row[3].c[0]": {
+      "h": "75ec63744b00",
+      "t": "20件すべてで動画が表示"
+    },
+    "rev:effectcraft:compat.table.row[3].c[1]": {
+      "h": "84f949af8c40",
+      "t": "タイトルとキーフレームを1つだけ変更した場合、After Effectsでは動画が引き続き表示されました。After Effectsが元のクリップを見つけられるコンピューターで保存したコピーを開いてください。"
+    },
+    "rev:effectcraft:story:easing.heading": {
+      "h": "af33430b87a8",
+      "t": "動きを加速させたり減速させたりできますか？"
+    },
+    "rev:effectcraft:story:easing.b[0].t[0]": {
+      "h": "c582e642c78e",
+      "t": "できます。EffectCraftのグラフエディターは、After Effectsと同じように画像の下に表示されます。**線は、その時点での動きの速さを表します。** 山の部分が最も速く、平らな端が動き始めと止まるところです。グラフに触れたくない場合は、EffectCraftのドキュメントに記載されているEasy Easeを使うと、動き始めと終わりが自動でなめらかになります。"
+    },
+    "rev:effectcraft:story:easing.b[1].img[0].alt": {
+      "h": "1399b6f9e073",
+      "t": "EffectCraft 0.26.0でSignal Sweepアニメーションを表示。タイムラインの下にSpeedグラフと速度ハンドルを開いた状態"
+    },
+    "rev:effectcraft:story:easing.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "出典："
+    },
+    "rev:effectcraft:story:easing.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraftの対応機能"
+    },
+    "rev:effectcraft:story:easing.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "自分の動画にタイトルを重ねられますか？"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "187e8f360ee3",
+      "t": "できます。**タイムラインでタイトルをクリップの上に置くと、動画の上に表示されます。**"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
+      "h": "9c31b50df739",
+      "t": "EffectCraftで夕日の港のイラストに白いタイトルを重ねた画面。タイムラインではタイトルのレイヤーがharbor.mp4の上にあります"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].detail": {
+      "h": "23888f35638e",
+      "t": "バージョン 0.26.0"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "36b7e7043bf2",
+      "t": "別の動画編集ソフトでタイトルを追加したい場合は、背景の透明度が保たれるProRes 4444で保存しましょう。Mac用コマンドラインツールのバージョン 0.27.0で動作しました。GetでインストールできるWeb版での透明背景の書き出しは試していません。"
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "出典："
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraftの対応機能"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:effectcraft:story:three-d.heading": {
+      "h": "c6e60245bb69",
+      "t": "EffectCraftで3Dシーンを作れますか？"
+    },
+    "rev:effectcraft:story:three-d.b[0].t[0]": {
+      "h": "5aede798bb6e",
+      "t": "必要なツールはそろっています。**EffectCraftには、タイトルが平らなパネルの間に立ち、照明によってすべてのパネルに影ができるサンプルシーンが付属しています。** カメラ、照明、各パネルはそれぞれタイムライン上の行に表示されます。"
+    },
+    "rev:effectcraft:story:three-d.b[1].t[0]": {
+      "h": "fa2930d92692",
+      "t": "自分でシーンを作る前に、サンプルを開いてカメラを動かしてみましょう。シーンを一から作ったことはありません。"
+    },
+    "rev:effectcraft:story:three-d.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "出典："
+    },
+    "rev:effectcraft:story:three-d.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraft が対応していること"
+    },
+    "rev:effectcraft:story:three-d.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:effectcraft:story:three-d.clip.alt": {
+      "h": "66b20a9d0c49",
+      "t": "タイムラインにカメラ、ライト、カードが表示された EffectCraft の 3D Showcase サンプル。Classic 3D と表示されたタイトルが、X 軸を中心に 15 度傾いて戻ります。"
+    },
+    "rev:effectcraft:qa[0][0]": {
+      "h": "fa94a144e1ea",
+      "t": "EffectCraft は本当に無料ですか？"
+    },
+    "rev:effectcraft:qa[0][1]": {
+      "h": "1b91c871de11",
+      "t": "**はい。** EffectCraft はオープンソースです。開発元はアルファ版と案内しているため、締め切りのある作業に使う前に、個人プロジェクトで試してみてください。"
+    },
+    "rev:effectcraft:qa[0][2]": {
+      "h": "c908845869b0",
+      "t": "EffectCraft のライセンス"
+    },
+    "rev:effectcraft:qa[1][0]": {
+      "h": "bd4ba3867dec",
+      "t": "EffectCraft はブラウザで使えますか？"
+    },
+    "rev:effectcraft:qa[1][1]": {
+      "h": "c50fbb054f74",
+      "t": "**はい。ブラウザ版では Get を選ぶとインストールできます。** 長めのプロジェクトを始める前に、必要な形式に対応しているか確認してください。"
+    },
+    "rev:effectcraft:qa[1][2]": {
+      "h": "0b40b9281ccb",
+      "t": "ブラウザ版について"
+    },
+    "rev:effectcraft:qa[2][0]": {
+      "h": "2f7290db994a",
+      "t": "After Effects のエクスプレッションは引き続き使えますか？"
+    },
+    "rev:effectcraft:qa[2][1]": {
+      "h": "b6a12bdf6e9a",
+      "t": "**多くは使えるはずですが、ひとつずつ確認してください。** EffectCraft は wiggle や loopOut などの JavaScript エクスプレッションを実行できます。あるレビュアーが最初に試した wiggle は、レイヤーでまだ動作しませんでした。EffectCraft がその点を示したため、書き直す必要がありました。"
+    },
+    "rev:effectcraft:qa[2][2]": {
+      "h": "ba94591c8442",
+      "t": "EffectCraft が対応していること"
+    },
+    "rev:effectcraft:qa[3][0]": {
+      "h": "863dfa20e4c8",
+      "t": "コンポジションの抜けを見つけるにはどうすればよいですか？"
+    },
+    "rev:effectcraft:qa[3][1]": {
+      "h": "853e5e0ac541",
+      "t": "**EffectCraft に Find gaps Mod を追加してください。** 作業範囲内でどのレイヤーも有効になっていないフレームに移動できます。黒い画面が一瞬出る箇所を探してコマ送りするより簡単です。画像自体を確認する機能ではないため、黒一色または完全に透明なレイヤーは見逃すことがあります。もうひとつの Mod、Find busy frames は、重なっているレイヤーが多すぎる箇所を表示します。"
+    },
+    "rev:effectcraft:qa[3][2]": {
+      "h": "d5c038e7fce2",
+      "t": "EffectCraft 用の Mod"
+    },
+    "rev:effectcraft:note:open-aep": {
+      "h": "34e6a671affc",
+      "t": "EffectCraft の読み込みガイドによると、.aep と .aepx のプロジェクトを読み込み、開く前に未対応の機能を表示します。"
+    },
+    "rev:effectcraft:note:tracking": {
+      "h": "22fd05ffe4c1",
+      "t": "EffectCraft では、トラッキングした動きをレイヤーに適用できます。"
+    },
+    "rev:effectcraft:note:titles": {
+      "h": "2b7cb76bcb5d",
+      "t": "EffectCraft では、タイムライン上でテキストレイヤーをアニメーションさせられます。"
+    },
+    "rev:effectcraft:note:easing": {
+      "h": "6d859693366f",
+      "t": "EffectCraft には Easy Ease と Graph Editor があり、動きの速度を調整できます。"
+    },
+    "rev:effectcraft:note:expressions": {
+      "h": "1bf4bef5af69",
+      "t": "EffectCraft は wiggle や loopOut などの JavaScript エクスプレッションに対応しています。レイヤーごとに結果を確認してください。"
+    },
+    "rev:effectcraft:note:cameras": {
+      "h": "8bc8aa9156c8",
+      "t": "EffectCraft には 3D レイヤー用のカメラとライトがあります。"
+    },
+    "rev:effectcraft:note:keying": {
+      "h": "0b6726b88c49",
+      "t": "EffectCraft にはグリーンスクリーン用のキーイング機能があります。"
+    },
+    "rev:effectcraft:note:mp4": {
+      "h": "0e061866bda0",
+      "t": "EffectCraft のソースコードには H.264 MP4 の書き出し機能が記載されていますが、バージョン 0.26.0 のウェブ版では、3 回試してすべて失敗しました。"
+    },
+    "rev:effectcraft:note:mattes": {
+      "h": "6509470e55db",
+      "t": "トラックマットを使うと、別のレイヤーのどの部分を表示するか制御できます。"
+    },
+    "rev:effectcraft:note:nesting": {
+      "h": "91942df08b69",
+      "t": "ひとつのコンポジションを別のコンポジションの中に配置できます。"
+    },
+    "rev:effectcraft:note:motion-blur": {
+      "h": "1da29ea59a82",
+      "t": "EffectCraft では、動いているレイヤーにぼかしをかけられます。"
+    },
+    "rev:effectcraft:note:presets": {
+      "h": "1a22af13804d",
+      "t": "EffectCraft には独自のプリセットが 76 種類あります。After Effects の .ffx プリセットは読み込めません。"
+    },
+    "rev:effectcraft:note:plug-ins": {
+      "h": "e0e7c0d8a133",
+      "t": "EffectCraft は After Effects のプラグインを実行できません。After Effects でショットを書き出し、フッテージとして読み込んでください。"
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects は Adobe のサブスクリプションに含まれており、単体でも Adobe アプリ一式と一緒でも利用できます。買い切りはできません。現在の料金は Adobe のプランページで確認できます。"
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "After Effects の代替アプリをすべて見る"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects で開いた北極圏ノルウェーを舞台にした映像。左にエフェクトコントロール、雪に覆われた川の上にタイトル、下にレイヤーが表示されています。"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "After Effects の日照時間のグラフ。下部に Graph Editor が開いています。"
+    },
+    "hl:effectcraft[0].text": {
+      "h": "c4a16d672246",
+      "t": "新しいバージョンの After Effects を実行できない古い macOS を使っている私たちにとって、EffectCraft は大きな変化をもたらしました。"
+    },
+    "hl:effectcraft[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:effectcraft[1].text": {
+      "h": "f97aabf4c088",
+      "t": "GPU でレンダリングすると、フレームを描画するたびに VRAM の使用量が増え、解放されません。"
+    },
+    "hl:effectcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
+      "h": "6fd4aec0e81c",
+      "t": "Adobe の公開機能一覧には、After Effects の 2026 年 1 月、4 月、6 月、9 月のアップデートが記載されています。ただし、最終更新は 9 月のため、1 年分すべてを集計することはできません。"
+    },
+    "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
+    },
+    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "After Effects と EffectCraft では、209 レイヤーの同じプロジェクトを、確認した 8 フレームすべてで異なる結果にレンダリングしました。そのため、速度を比較しても公平ではありません。"
+    },
+    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "比較なし"
+    },
+    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
+      "h": "ab12a37f5b37",
+      "t": "After Effects と EffectCraft では、209 レイヤーの同じプロジェクトを、確認した 8 フレームすべてで異なる結果にレンダリングしました。そのため、速度を比較しても公平ではありません。"
+    },
+    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
+      "h": "18e7c18acb71",
+      "t": "比較なし"
+    }
+  }
+}

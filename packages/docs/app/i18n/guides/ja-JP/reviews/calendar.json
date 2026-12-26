@@ -1,0 +1,316 @@
+{
+  "units": {
+    "rev:calendar:title": {
+      "h": "a79714bd6092",
+      "t": "Agent-Native Calendar レビュー 2027：Google Calendar に追加する価値はある？"
+    },
+    "rev:calendar:desc": {
+      "h": "3bee13f96d9a",
+      "t": "Agent-Native Calendar は、Google Calendar と連携する無料アプリです。どんな人に向いているか、どの情報にアクセスして保存するか、Google Calendar だけで十分な場合についてご紹介します。"
+    },
+    "rev:calendar:edition": {
+      "h": "e02841abb056",
+      "t": "レビュー日：2026年12月 · Alpha · Web 版"
+    },
+    "rev:calendar:v.intro": {
+      "h": "5cf57a2ce5bb",
+      "t": "**予約リンクがあれば十分なら、まずは Google Calendar を使いましょう。** 無料の個人アカウントでも、予約ページを1つ作成できます。\n\nAgent-Native Calendar を試す理由は、今のスケジュールに Focus Blocks などのツールを追加できることです。この無料のアルファ版アプリは私たちが開発しています。\n\n今回レビューしたのは新しい Web 版です。Agent-Native Desktop でも開けますが、オープンソース版とは別のものです。"
+    },
+    "rev:calendar:v.good[0]": {
+      "h": "8a4d12d2d804",
+      "t": "**Google Calendar はそのまま使えます。** すでに使っているカレンダーと連携するため、移行は不要です。変更内容は Google に保存される設計ですが、こちらでは確認していません。"
+    },
+    "rev:calendar:v.good[1]": {
+      "h": "578367d44b64",
+      "t": "**掲載情報によると、ゲストに予約可能な時間を選んでもらえます。** 予約ページはテストしていません。"
+    },
+    "rev:calendar:v.good[2]": {
+      "h": "d187e3bb1412",
+      "t": "**Google のアプリも引き続き使えます。** 通知をオンにしてスマートフォンに入れておけば、アラートを受け取れます。"
+    },
+    "rev:calendar:v.bad[0]": {
+      "h": "66238042b524",
+      "t": "**有料予約を受け付ける前に確認しましょう。** Agent-Native Calendar で支払いを受け付けたり、ゲストに独自の質問をしたりできるかは確認できませんでした。"
+    },
+    "rev:calendar:choice": {
+      "h": "707e54a567a8",
+      "t": "今使っている Google Calendar と連携する無料カレンダーアプリ"
+    },
+    "rev:calendar:reason": {
+      "h": "b1e9de2d4485",
+      "t": "Agent-Native Calendar は、新しいツールをいち早く試したい Google Calendar ユーザーに向いています。**新しいカレンダーに移行せずに試せます。** 予約をほかの人も利用している場合は、今のところ Google Calendar を使い続けましょう。"
+    },
+    "rev:calendar:win.alt": {
+      "h": "f00538e19e98",
+      "t": "Agent-Native Calendar の週表示。下部におすすめのフォーカスブロックが3つ表示されています"
+    },
+    "rev:calendar:headline": {
+      "h": "9852ea4602ec",
+      "t": "Agent-Native Calendar の画面はどんな感じですか？"
+    },
+    "rev:calendar:body": {
+      "h": "b7761728b8b2",
+      "t": "週表示のグリッドには、Google Calendar とよく似た色付きのブロックが並びます。**その下に表示されるおすすめの時間は、任意で追加できる Mod「Focus Blocks」によるものです。**"
+    },
+    "rev:calendar:result": {
+      "h": "2e8bad9faf74",
+      "t": "Google アカウントを接続すると、アプリがカレンダーにアクセスできるようになります。勤務先や学校のカレンダーを使っている場合は、事前に管理者へ確認してください。外部アプリをブロックできるほか、会議を誰が見られるかについてルールがある場合もあります。"
+    },
+    "rev:calendar:snag": {
+      "h": "357efb29e576",
+      "t": "定期的な会議がある週は、Google Calendar もすぐ使えるようにしておきましょう。繰り返し予定のあるサンプルファイルは4つとも Agent-Native Calendar で読み込めず、代わりに Google Calendar を使うよう案内されました。"
+    },
+    "rev:calendar:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:calendar:tradeoff": {
+      "h": "b22cee3cffc3",
+      "t": "**Google Calendar では、予約時にゲストへ質問できます。** Agent-Native Calendar に同じ機能や支払い受付の機能があるかは確認できませんでした。Google では、複数のカレンダーを使ったリマインダー、支払い、確認機能は対象の有料プランで利用できます。勤務場所とフォーカスタイムには、対象となる職場または学校の Google Workspace アカウントが必要です。"
+    },
+    "rev:calendar:takeaway": {
+      "h": "aab8a7b57f47",
+      "t": "**すでに Google Calendar を使っていて、新しいツールを試すのが好きなら、テスト用の Google アカウントを用意して Agent-Native Calendar を試してみましょう。** なくしたり、別の会社と共有したりしても困らない予定から始めてください。\n\n**顧客の予約を受け付ける方、予約料金を請求する方、スマートフォンアプリに頼っている方、家族の予定を主に管理している方は、Google Calendar を使い続けましょう。** まずは無料の予約ページを使うのが安心です。一部の有料プランではリマインダーを利用でき、そのうち一部では支払いも受け付けられます。"
+    },
+    "rev:calendar:feedback": {
+      "h": "ad808efb04e7",
+      "t": "Builder.io が Agent-Native Calendar を開発し、このサイトを運営しています。自社アプリもほかのアプリと同じ基準で評価しています。各アプリのユーザー評価の情報源は、レポートに記載しています。"
+    },
+    "rev:calendar:method[0][0]": {
+      "h": "11859dd9c403",
+      "t": "Agent-Native Calendar の説明は、カレンダーファイルの読み込みテストを除き、掲載情報と公開画像に基づいています。Mod は試していません。"
+    },
+    "rev:calendar:method[1][0]": {
+      "h": "e4452dace800",
+      "t": "Google Calendar は Google LLC の商標です。このレビューは Google の承認を受けておらず、Google との提携関係もありません。"
+    },
+    "rev:calendar:method[2][0]": {
+      "h": "c33bb253909b",
+      "t": "このページのユーザーレビューの分類には Gemini モデルを使用しました。開発元の Google は Google Calendar も提供しています。"
+    },
+    "rev:calendar:compat.heading": {
+      "h": "dc450904e916",
+      "t": "Outlook や iCloud のカレンダーを追加できますか？"
+    },
+    "rev:calendar:compat.body": {
+      "h": "93a8e414c78a",
+      "t": "**予定をまとめて管理する場合は、スマートフォンで Google Calendar を使い続けましょう。** Google のスマートフォンアプリでは、Outlook と iCloud のカレンダーを表示し、そこに予定を追加できます。\n\nWeb 版で使えるのは公開リンクだけです。非公開のカレンダーは非公開のままにしてください。\n\nAgent-Native Calendar が Google 以外のカレンダーに対応しているかは確認できませんでした。\n\nファイルのインポートは別の機能です。繰り返し予定のないファイルは2つ読み込めました。\n\n繰り返し予定のあるファイルは4つとも読み込めず、代わりに Google Calendar でインポートするよう案内されました。"
+    },
+    "rev:calendar:compat.evidence": {
+      "h": "958618c766b7",
+      "t": "Google Calendar のスマートフォンアプリで Outlook と Apple のカレンダーを使う方法"
+    },
+    "rev:calendar:story:bookings.heading": {
+      "h": "0ebbe2167f0c",
+      "t": "予約を受け付けるには、別のアプリが必要ですか？"
+    },
+    "rev:calendar:story:bookings.body": {
+      "h": "dc9d030ccecc",
+      "t": "**おそらく不要です。Google Calendar にすでに機能があります。** 無料の個人アカウントで予約ページを1つ作れます。対応可能な時間を設定してリンクを共有すれば、相手が時間を選べます。\n\nAgent-Native Calendar にもゲストが予約できる時間を表示する機能がありますが、予約ページはテストしていません。まず顧客に案内するのは控えましょう。\n\n**追加機能を使うには Google の有料プランが必要です。** 一部の有料プランでは複数のカレンダーを同時に確認できるため、個人用カレンダーに歯医者の予約を入れると、仕事の通話がその時間に入らなくなります。\n\nゲストへのメールリマインダーも利用できます。また、一部のプランでは Stripe を通じて支払いを受け付けられます。"
+    },
+    "rev:calendar:story:bookings.img[0].alt": {
+      "h": "e048e67111ed",
+      "t": "Google Calendar で予約をブロックするカレンダーを選ぶ画面の Google 提供イラスト"
+    },
+    "rev:calendar:story:clashes.heading": {
+      "h": "dd428cf9889a",
+      "t": "会議の予定が重なっているか確認できますか？"
+    },
+    "rev:calendar:story:clashes.body": {
+      "h": "73520d29b3d6",
+      "t": "**カレンダーに空きがあっても、予定が重ならないとは限りません。** 公開されている例では、任意の Mod「Conflict Preview」が重なっている会議の名前を表示し、その日の後の時間帯を2つ候補として示しています。\n\nゲストにも都合がつくとは限りません。Google Calendar では、相手が共有しているスケジュールを確認できます。\n\nこの Mod はテストしていません。"
+    },
+    "rev:calendar:story:clashes.img[0].alt": {
+      "h": "b1905f1a3ccb",
+      "t": "Conflict Preview Mod は、予算会議と重なる Design Critique の移動先として、最初の候補に 1 PM を表示しています。2つ目の候補は 2 PM です。"
+    },
+    "rev:calendar:story:clashes.credit[0]": {
+      "h": "83af58472a77",
+      "t": "Conflict Preview Mod を使用した画面です。"
+    },
+    "rev:calendar:story:focus-time.heading": {
+      "h": "2d7faba8dff9",
+      "t": "自分の作業時間を確保できますか？"
+    },
+    "rev:calendar:story:focus-time.body": {
+      "h": "1d88f3465839",
+      "t": "**1時間半の空きを見つけるより、その時間を空けたままにするほうが難しいものです。** 任意の Mod「Focus Blocks」は、週の予定から90分の空き時間を提案するよう設計されています。\n\n試していないため、Agent-Native Calendar が招待を自動で辞退できるかも確認できていません。Google のフォーカスタイムでは、対象となる職場または学校のアカウントで招待を自動辞退できます。"
+    },
+    "rev:calendar:story:focus-time.img[0].alt": {
+      "h": "f00538e19e98",
+      "t": "Agent-Native Calendar の週表示。下部におすすめのフォーカスブロックが3つ表示されています"
+    },
+    "rev:calendar:qa[0][0]": {
+      "h": "b6466b696a7c",
+      "t": "Agent-Native Calendar は無料ですか？"
+    },
+    "rev:calendar:qa[0][1]": {
+      "h": "3062a5155eb4",
+      "t": "**アプリ自体は無料です。** Agent-Native に有料プランはありません。アシスタントを使うには AI アカウントが必要で、料金がかかる場合があります。Google に支払っている料金は変わりません。"
+    },
+    "rev:calendar:qa[0][2]": {
+      "h": "ad484a46b9c7",
+      "t": "Agent-Native の法的情報ページ"
+    },
+    "rev:calendar:qa[1][0]": {
+      "h": "4544a7bc5523",
+      "t": "Google Calendar を使うのをやめる必要がありますか？"
+    },
+    "rev:calendar:qa[1][1]": {
+      "h": "3dcd3b0f8774",
+      "t": "**いいえ。Google Calendar は使い続けるのがおすすめです。** Agent-Native Calendar は、Google アカウントにある予定と連携します。スマートフォンアプリがあるかは確認できていないため、スマートフォンでは Google Calendar を使い続けてください。"
+    },
+    "rev:calendar:qa[1][2]": {
+      "h": "9b21447b0e9e",
+      "t": "スマートフォンの Google Calendar"
+    },
+    "rev:calendar:qa[2][0]": {
+      "h": "7dab4397800e",
+      "t": "Agent-Native Calendar はどの情報にアクセスして保存しますか？"
+    },
+    "rev:calendar:qa[2][1]": {
+      "h": "6b3e008b1095",
+      "t": "**プライバシーポリシーによると、Calendar アプリはカレンダー一覧、予定の詳細、空き時間と予定ありの情報を読み取ります**（どのバージョンを指すかは明記されていません）。データは販売、広告利用、汎用 AI モデルの学習には使われませんが、インフラ提供事業者と共有される場合があります。また、削除したデータがバックアップにしばらく残ることがあります。共有できない予定が入っている Google アカウントは接続しないでください。"
+    },
+    "rev:calendar:qa[2][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native による Google データの取り扱い"
+    },
+    "rev:calendar:qa[3][0]": {
+      "h": "b79ed7e7f3dd",
+      "t": "Agent-Native Calendar を削除するには？"
+    },
+    "rev:calendar:qa[3][1]": {
+      "h": "a9a807e25e66",
+      "t": "**Google アカウントのリンク済みアプリ一覧から、アクセス権を取り消してください。** それ以降の情報にはアクセスできなくなります。すでに保存されたデータは削除されないため、問い合わせページから連絡し、削除を依頼してください。"
+    },
+    "rev:calendar:qa[3][2]": {
+      "h": "f4daea444c3d",
+      "t": "Agent-Native へのお問い合わせ"
+    },
+    "rev:calendar:qa[4][0]": {
+      "h": "ce05a964ef01",
+      "t": "Google に料金を払わずに予約を受け付けられますか？"
+    },
+    "rev:calendar:qa[4][1]": {
+      "h": "7944ce8de160",
+      "t": "**はい。予約ページを1つ利用できます。** 無料の個人 Google アカウントに含まれています。ページの追加、複数カレンダーの確認、予約した人へのリマインダーには料金がかかります。"
+    },
+    "rev:calendar:qa[4][2]": {
+      "h": "903a4e0d600e",
+      "t": "Google の無料予約ページと有料予約ページの機能"
+    },
+    "rev:calendar:qa[5][0]": {
+      "h": "80ad34a3b3a2",
+      "t": "このレビューで取り上げているのはどのバージョンですか？"
+    },
+    "rev:calendar:qa[5][1]": {
+      "h": "31d07cecf832",
+      "t": "**Web または Agent-Native デスクトップアプリで開ける新しいバージョンです。** オープンソース版とは別のものです。"
+    },
+    "rev:calendar:qa[5][2]": {
+      "h": "287dbc516d01",
+      "t": "Agent-Native Calendar"
+    },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar は Google アカウントがあれば無料で使えます。予約ページは1つ作成でき、確認対象のカレンダーも1つです。Google Workspace Business Starter も同じ制限です。Frontline と Essentials のプランには予約ページがありません。複数カレンダーの確認、リマインダーの送信、支払いの受付は Business Standard で利用できます。料金は1人あたり、年払いで月額 $14、月払いで月額 $16.80 です。Google One Premium と Google AI Pro では、最初の2つの機能を利用できますが、支払いの受付には対応していません。米国の料金、2026年12月確認。"
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "Google Calendar の無料代替アプリを見る"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Google Calendar で予約可能な時間を設定する画面の Google 提供イラスト"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Google Calendar の予約ページを共有する画面の Google 提供イラスト"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "暗号化されたカレンダーを使うなら"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "支払いを受け付けられる予約ページを使うなら"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "Google、Outlook、iCloud のカレンダーをまとめて使うなら"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Compatibility.s": {
+      "h": "09e98df6c482",
+      "t": "作成した繰り返し予定を含む4つのカレンダーファイルをAgent-Native Calendarにインポートできませんでした。他の人が公開したファイルには、アルファベット評価のみを付けています。"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Development.s": {
+      "h": "df30ffb7aaad",
+      "t": "Agent-Native DesktopのCalendarアプリについて、完全なリリース履歴を確認できませんでした。"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開情報なし"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Features.s": {
+      "h": "13e68b0c5cbd",
+      "t": "予約リマインダーやカレンダー間の予定の重複チェックなど、Agent-Native Calendarの機能を評価するのに十分な情報を確認できませんでした。"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Features.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Overall.s": {
+      "h": "878efe458512",
+      "t": "Agent-Native Calendarの機能、ファイル互換性、開発状況を評価できなかったため、総合評価はありません。"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Overall.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "これらのアプリはまだ計測していません。Google CalendarはGoogleのサーバーと連携するため、公平にテストするには、インターネット接続が結果を左右しないようにする必要があります。"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
+      "h": "7d54035ebbb5",
+      "t": "Agent-Native Calendarのユーザーからの評価を付けるのに必要な、実際に使った人の意見10件を確認できていません。"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    },
+    "gr:reviews/calendar:Google Calendar:Compatibility.s": {
+      "h": "eec26c33b272",
+      "t": "繰り返し予定やタイムゾーンがGoogle Calendarに戻したときに維持されるか判断するには、確認したカレンダーファイルがまだ十分ではありません。"
+    },
+    "gr:reviews/calendar:Google Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "gr:reviews/calendar:Google Calendar:Development.s": {
+      "h": "61e760518cfc",
+      "t": "Googleの発表だけでは、確認した各月にウェブ版Calendarへどの更新が反映されたか分かりません。"
+    },
+    "gr:reviews/calendar:Google Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開情報なし"
+    },
+    "gr:reviews/calendar:Google Calendar:Performance.s": {
+      "h": "46c7ff17af4a",
+      "t": "これらのアプリはまだ計測していません。Google CalendarはGoogleのサーバーと連携するため、公平にテストするには、インターネット接続が結果を左右しないようにする必要があります。"
+    },
+    "gr:reviews/calendar:Google Calendar:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    }
+  }
+}

@@ -1,0 +1,568 @@
+{
+  "units": {
+    "rev:solidcraft:title": {
+      "h": "c542097d9808",
+      "t": "SolidCraft レビュー: SOLIDWORKS と比較する無料の3D設計アプリ"
+    },
+    "rev:solidcraft:desc": {
+      "h": "1ec5cc8b0ec7",
+      "t": "SolidCraft は、新しい印刷用パーツを設計できる無料のオープンソース CAD アプリです。既存の SOLIDWORKS のスケッチやアセンブリの編集、加工計画には対応していません。"
+    },
+    "rev:solidcraft:edition": {
+      "h": "3c9d631f1884",
+      "t": "2026年12月レビュー · SolidCraft 0.69.1 のドキュメントとユーザーからの報告"
+    },
+    "rev:solidcraft:v.intro": {
+      "h": "6a88f87ca3a2",
+      "t": "**SolidCraft は、印刷する新しいパーツの設計に向いています。** 取引先から受け取った元のスケッチやアセンブリの拘束を編集する必要がある場合は、SOLIDWORKS を使い続けましょう。"
+    },
+    "rev:solidcraft:v.good[0]": {
+      "h": "b0eac0a67c8e",
+      "t": "**SolidCraft のファイルガイドには、STL と 3MF への書き出しが記載されています。** 印刷前にスライサーで寸法を確認してください。"
+    },
+    "rev:solidcraft:v.good[1]": {
+      "h": "0bf87b3bf57a",
+      "t": "**工場に図面を渡しましょう。** SolidCraft では、複数のビューと寸法を含む図面シートを作成できます。"
+    },
+    "rev:solidcraft:v.good[2]": {
+      "h": "d4a2f39cd7db",
+      "t": "**ユーザーから、AI を使ってパーツを作成したという報告があります。** SolidCraft のドキュメントによると、デスクトップアプリのチャットは Claude Code と Codex に対応しています。"
+    },
+    "rev:solidcraft:v.bad[0]": {
+      "h": "874dfe7ccb00",
+      "t": "**STEP 形式のコピーが必要です。** SolidCraft のファイルガイドには、SOLIDWORKS のネイティブ形式のパーツやアセンブリを開く方法が記載されていません。"
+    },
+    "rev:solidcraft:v.bad[1]": {
+      "h": "9729b57a3886",
+      "t": "**必要なエディションを確認しましょう。** SolidCraft のドキュメントによると、AI チャットとパーツをパソコン上のスライサーへ直接送る機能はデスクトップアプリで利用できます。"
+    },
+    "rev:solidcraft:v.bad[2]": {
+      "h": "9bce0d6c6ce4",
+      "t": "**フライス加工には別のツールが必要です。** SOLIDWORKS はサブスクリプションで基本的なフライス加工に対応していますが、SolidCraft では加工機能は開発ロードマップに記載されています。"
+    },
+    "rev:solidcraft:choice": {
+      "h": "7a73f460387d",
+      "t": "新しいパーツの設計に使える無料のオープンソース SOLIDWORKS 代替アプリ"
+    },
+    "rev:solidcraft:reason": {
+      "h": "981258cba3fb",
+      "t": "SolidCraft のドキュメントには、印刷用パーツを設計するツールが記載されています。SolidCraft で作成したスケッチは修正できますが、SOLIDWORKS から取り込んだ STEP 形式のコピーにはスケッチと拘束が引き継がれません。"
+    },
+    "rev:solidcraft:headline": {
+      "h": "09dd4a29f2a6",
+      "t": "SOLIDWORKS を使っている場合、SolidCraft の操作感はどれくらい似ていますか？"
+    },
+    "rev:solidcraft:body": {
+      "h": "cc52b53715b5",
+      "t": "**パーツを見回す操作は似ています。** このプレートのように、ドラッグしてモデルを回転できます。ただし、アセンブリ内でパーツをつなぐ方法は新しく覚える必要があります。"
+    },
+    "rev:solidcraft:result": {
+      "h": "b7606eca3e28",
+      "t": "SolidCraft のショートカットガイドには、SOLIDWORKS と同じ Ctrl+1 から Ctrl+8 までのビュー切り替えショートカットが記載されています。F キーでエッジを丸める代わりにモデルを画面に合わせたい場合は、SolidWorks キーボードプロファイルを選んでください。"
+    },
+    "rev:solidcraft:snag": {
+      "h": "92b55dc14739",
+      "t": "SOLIDWORKS の拘束にあたる機能として、SolidCraft ではジョイントを使います。STEP 形式のコピーには元の拘束が引き継がれないため、動きをもう一度設定する必要があります。"
+    },
+    "rev:solidcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:solidcraft:tradeoff": {
+      "h": "77d31461a1c6",
+      "t": "**SolidCraft のドキュメントには、レンダリング用のワークスペースが内蔵されていると記載されています。** SOLIDWORKS では、フォトリアリスティックレンダリングは Professional と Premium で利用できます。"
+    },
+    "rev:solidcraft:takeaway": {
+      "h": "efaf5797362c",
+      "t": "**印刷する新しいパーツの設計に、SolidCraft を試してみましょう。** ケースやブラケットから始めて、寸法を変更し、外部に送る前に図面を確認してください。\n\n趣味のプロジェクトには、SOLIDWORKS の年額 $48 の Makers エディションもあります。商用版の SOLIDWORKS では、ネイティブ形式の Makers ファイルを開けません。\n\n**取引先がスケッチやアセンブリを修正する必要がある場合は、SOLIDWORKS を使い続けましょう。** STEP 形式のコピーには設計履歴が引き継がれません。\n\nフライス加工の切削計画が必要な場合、SOLIDWORKS はサブスクリプションで基本的なフライス加工に対応しています。FreeCAD も無料で使える選択肢です。"
+    },
+    "rev:solidcraft:feedback": {
+      "h": "9018c5c3f5f4",
+      "t": "SolidCraft 0.69.1 と SOLIDWORKS Design Standard の開発元ドキュメントを比較しました。また、Mac でウェブ版から .sc デザインを開き直し、Linux 上の SolidCraft 0.73.0 でパーツファイルを確認しました。"
+    },
+    "rev:solidcraft:perf": {
+      "h": "167b17a479e4",
+      "t": "Mac では、SolidCraft のほうが大きなモデルを約7秒早く開きました。同一の穴あきプレート4,000枚からなる STEP モデルは、FreeCAD の8秒に対して、約1秒で開きました。FreeCAD のほうが約0.5秒早くモデルのサイズを2倍にしました。書き出しは SolidCraft が0.7秒、FreeCAD が1.4秒でした。macOS で SolidCraft 0.71.0 と FreeCAD 26.3.0 を使用しました。別のデザインでは結果が異なる場合があります。"
+    },
+    "rev:solidcraft:method[0][0]": {
+      "h": "992d40bf72fb",
+      "t": "総合評価では、SOLIDWORKS 独自の形式に満点を付けています。個別のテストは行っていません。"
+    },
+    "rev:solidcraft:method[1][0]": {
+      "h": "43fcab7af548",
+      "t": "各アプリのユーザーからの評価の情報源は、各レビューに記載しています。SolidCraft のバグトラッカーは含めていません。"
+    },
+    "rev:solidcraft:cred[0].text": {
+      "h": "a25a28ec6ca2",
+      "t": "SOLIDWORKS の画像: Premium プランが必要です。"
+    },
+    "rev:solidcraft:compat.heading": {
+      "h": "c8d8040bdf5c",
+      "t": "SOLIDWORKS のパーツを取り込めますか？"
+    },
+    "rev:solidcraft:compat.body": {
+      "h": "984f11d2b284",
+      "t": "**読み込んだパーツに開いた面がないか確認してください。** SolidCraft によると、干渉チェックでは開いた面は対象外です。"
+    },
+    "rev:solidcraft:compat.evidence": {
+      "h": "f004e6185d29",
+      "t": "SolidCraft で読み込み、書き出しできるファイルを確認"
+    },
+    "rev:solidcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "取り込むもの"
+    },
+    "rev:solidcraft:compat.table.takeaway": {
+      "h": "f2ba8f595dfc",
+      "t": "SOLIDWORKS の元ファイルは保管し、SolidCraft では STEP 形式のコピーを使ってください。"
+    },
+    "rev:solidcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:solidcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "想定される動作"
+    },
+    "rev:solidcraft:compat.table.row[0].c[0]": {
+      "h": "d65401ccdf4c",
+      "t": "試した10個はすべて拒否。開いたのは対象の形式のみ"
+    },
+    "rev:solidcraft:compat.table.row[0].c[1]": {
+      "h": "92f6fc127096",
+      "t": "プラグインなしの Linux 版 SolidCraft 0.73.0 では、STEP の検証用ファイルは開きましたが、試した検証済みの .sldprt パーツ10個はどれも開けませんでした。ガイドには .sldasm アセンブリへの対応が記載されていないため、SOLIDWORKS が使えるうちに STEP 形式のコピーを保存してください。"
+    },
+    "rev:solidcraft:compat.table.row[1].c[0]": {
+      "h": "63a3c2da1cc3",
+      "t": "形状は編集可能。履歴は引き継がれません"
+    },
+    "rev:solidcraft:compat.table.row[1].c[1]": {
+      "h": "c7137564ad3b",
+      "t": "読み込んだ形状にフィーチャーを追加できますが、元のスケッチや拘束は引き継がれません。アセンブリのパーツは最初、互いに固定された状態なので、動かすには固定を解除し、必要な箇所にジョイントを追加します。"
+    },
+    "rev:solidcraft:compat.table.row[2].c[0]": {
+      "h": "db663a864076",
+      "t": "ドキュメントに記載された書き出し形式"
+    },
+    "rev:solidcraft:compat.table.row[2].c[1]": {
+      "h": "2134d1c3668a",
+      "t": "SolidCraft のファイルガイドには、STL と 3MF への書き出しが記載されています。印刷前にスライサーで寸法を確認してください。"
+    },
+    "rev:solidcraft:compat.table.row[3].c[0]": {
+      "h": "a18be42bfcd3",
+      "t": "ソリッドボディとして再度開けます"
+    },
+    "rev:solidcraft:compat.table.row[3].c[1]": {
+      "h": "55e8b55d3d1b",
+      "t": "Agent-Native では、⌘S で SolidCraft 内に保存されます。Mac に .sc ファイルを保存するには、Download design を使ってください。ファイルを開き直しても、ソリッドボディは残っていました。"
+    },
+    "rev:solidcraft:story:build-with-ai.heading": {
+      "h": "75546da9a7de",
+      "t": "AI アシスタントにどこまでモデリングを任せられますか？"
+    },
+    "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
+      "h": "88ce71a2ae47",
+      "t": "**デスクトップアプリで最初の案を依頼できます。** あるユーザーは Codex に鉛筆で描いたスケッチの写真と説明文を渡し、3D モデルを作成してもらいました。"
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
+      "h": "c384287f897e",
+      "t": "SolidCraft の"
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
+      "h": "076591d440a5",
+      "t": "デスクトップガイド"
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[2]": {
+      "h": "f5fcd4770774",
+      "t": "には Claude Code、Codex、ローカルモデルが記載されており、依頼全体を取り消せると説明されています。アシスタントはまだ試していないため、パーツを作る前に寸法を確認してください。"
+    },
+    "rev:solidcraft:story:inspect-a-section.heading": {
+      "h": "ea11a31f849f",
+      "t": "印刷する前にパーツの内部を確認できますか？"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
+      "h": "6f1abf922503",
+      "t": "**はい。断面ビューを使うと、パーツを切った断面を確認できます。** このベアリングプレートの縞模様は、切断面が実体を通る部分を示しています。"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
+      "h": "8606555ed4a1",
+      "t": "SolidCraft でベアリングプレートを断面表示した図。切断面に斜線が表示されています"
+    },
+    "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
+      "h": "0adc35ec57fc",
+      "t": "このビューは SolidCraft のウェブ版 (0.62.0) で保存しました。ボルトを取り付ける場合は、穴の直径も確認してください。"
+    },
+    "rev:solidcraft:story:3d-printing.heading": {
+      "h": "20a192fb804d",
+      "t": "印刷ジョブを自分のパソコンで管理できますか？"
+    },
+    "rev:solidcraft:story:3d-printing.b[0].t[0]": {
+      "h": "516bc3fd5c8f",
+      "t": "**はい。書き出した STL または 3MF ファイルを、自分のスライサーで開けます。** 印刷前にそこで寸法を確認してください。"
+    },
+    "rev:solidcraft:story:3d-printing.b[1].t[0]": {
+      "h": "c384287f897e",
+      "t": "SolidCraft の"
+    },
+    "rev:solidcraft:story:3d-printing.b[1].t[1]": {
+      "h": "379de373d13e",
+      "t": "ファイルガイド"
+    },
+    "rev:solidcraft:story:3d-printing.b[1].t[2]": {
+      "h": "c954268c3533",
+      "t": "によると、パーツをパソコン上のスライサーへ直接送るにはデスクトップアプリが必要です。EasyPrint はパーツをオンラインのスライサーにアップロードするため、Printables へのサインインが必要です。"
+    },
+    "rev:solidcraft:story:3d-printing.b[2].t[0]": {
+      "h": "a4248d1ca31b",
+      "t": "複数のパーツがあるモデルでは、どのパーツをスライサーに送るか確認してください。ここでは、3MF ファイル用に1つのボディだけが選択されています。"
+    },
+    "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
+      "h": "18cc7316a736",
+      "t": "SolidCraft の Save As Mesh パネル。青いケースの横に、ボディ1つ、3MF 形式、Standard 品質が選択されています"
+    },
+    "rev:solidcraft:story:3d-printing.credit[0]": {
+      "h": "9ef7a0f93c6b",
+      "t": "SolidCraft (MIT または Apache-2.0)。SolidCraft 内蔵の「Plastic Enclosure」サンプルを変更しました。"
+    },
+    "rev:solidcraft:qa[0][0]": {
+      "h": "e49378106791",
+      "t": "SolidCraft のウェブ版で作業内容が失われることはありますか？"
+    },
+    "rev:solidcraft:qa[0][1]": {
+      "h": "9fd660ba63e8",
+      "t": "**サイトデータを消去すると、Firefox と Safari に保存したデザインが削除される場合があります。** SolidCraft のファイルガイドには、保存前の作業をブラウザーに保持する設定が説明されていますが、別のコピーを残すには Download design を使ってください。"
+    },
+    "rev:solidcraft:qa[0][2]": {
+      "h": "95d7b493677c",
+      "t": "ブラウザー版 SolidCraft の保存方法"
+    },
+    "rev:solidcraft:qa[1][0]": {
+      "h": "d936ee8fa2e1",
+      "t": "SolidCraft はデザインをアップロードしますか？"
+    },
+    "rev:solidcraft:qa[1][1]": {
+      "h": "7b8ba42970ba",
+      "t": "**SolidCraftによると、デザインは初期設定でコンピューター内に保存されます**。ただし、オンラインAIモデルやEasyPrintスライサーには、送信したデータが渡ります。SolidCraftは、最初のお知らせでOKを押すと匿名の利用統計を収集します。収集はプライバシー設定でオフにできます。"
+    },
+    "rev:solidcraft:qa[1][2]": {
+      "h": "fe3d74b17135",
+      "t": "SolidCraftが送信するデータとそのタイミング"
+    },
+    "rev:solidcraft:qa[2][0]": {
+      "h": "8f14406dd05b",
+      "t": "SolidCraftで、読み込んだアセンブリのパーツが動かないのはなぜですか？"
+    },
+    "rev:solidcraft:qa[2][1]": {
+      "h": "bfe2d62c3abc",
+      "t": "**SolidCraftでは、読み込んだアセンブリが一体として固定され、SOLIDWORKSの合致は引き継がれません。**「Placement」で「Unlock Contents」を選び、動かしたいパーツ同士にジョイントを追加してください。"
+    },
+    "rev:solidcraft:qa[2][2]": {
+      "h": "8d2edba64c18",
+      "t": "SolidCraftで読み込んだアセンブリを扱う方法"
+    },
+    "rev:solidcraft:qa[3][0]": {
+      "h": "60f3794b095f",
+      "t": "SolidCraftのインストール時にWindowsから警告が表示されるのはなぜですか？"
+    },
+    "rev:solidcraft:qa[3][1]": {
+      "h": "8d8165dae30e",
+      "t": "バージョン0.69.1の**Windows版には署名がありません**。会社で未署名のアプリがブロックされている場合は、インストール不要のWeb版をお使いください。"
+    },
+    "rev:solidcraft:qa[3][2]": {
+      "h": "40142dc3b9d6",
+      "t": "SolidCraftのダウンロードとインストールに関する注意"
+    },
+    "rev:solidcraft:qa[4][0]": {
+      "h": "325e9667437f",
+      "t": "SolidCraftに足りないツールを追加できますか？"
+    },
+    "rev:solidcraft:qa[4][1]": {
+      "h": "30440c837771",
+      "t": "**「Check bed fit」と「Compare blanks」は、すぐに使えるModとして用意されています。**新しいModを説明して作成を依頼することも、SolidCraftのオープンソースコードを自分で変更することもできます。"
+    },
+    "rev:solidcraft:qa[4][2]": {
+      "h": "545a1701f224",
+      "t": "Modとは"
+    },
+    "rev:solidcraft:rep:fb[0].love": {
+      "h": "457d6aed2b22",
+      "t": "あるユーザーは、**1つの寸法**でモデル全体を動かせると説明しています。別のユーザーは、FreeCADよりSOLIDWORKSでパーツを作るほうが速いと感じました。"
+    },
+    "rev:solidcraft:rep:fb[0].miss": {
+      "h": "f477c5f6eac3",
+      "t": "あるユーザーは、**クラッシュや作業内容の消失**、ファイルのバージョン管理の難しさを報告しています。"
+    },
+    "rev:solidcraft:rep:fb[0].q[0].text": {
+      "h": "5e17725fd258",
+      "t": "あとは値（スケッチの寸法またはグローバル定数）を変更して再構築すれば、かなり安定してすべてが更新されます。"
+    },
+    "rev:solidcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:solidcraft:rep:fb[0].q[1].text": {
+      "h": "2c0d2f03aa57",
+      "t": "趣味の用途でFreeCadとsolidworksの両方を使いました。同じくらい複雑なパーツなら、Solidworksではおそらく4分の1ほどの時間で作れます。"
+    },
+    "rev:solidcraft:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:solidcraft:rep:fb[0].q[2].text": {
+      "h": "a94a23fbd538",
+      "t": "Solidworksがクラッシュして作業内容が消えたり、同僚とファイルのバージョン管理に手間取ったりするのは、本当に面倒です。"
+    },
+    "rev:solidcraft:rep:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:solidcraft:rep:fb[1].love": {
+      "h": "a8b4497b54bb",
+      "t": "あるユーザーは、鉛筆のスケッチと短い説明から**3Dモデルを作成**しました。別のユーザーはSolidCraftで、自宅でプリントするパーツを作りました。"
+    },
+    "rev:solidcraft:rep:fb[1].miss": {
+      "h": "7dd400f60967",
+      "t": "あるユーザーは、SolidCraftで**バグや動作の遅さ**に遭遇し、FreeCADのほうがよいと感じました。"
+    },
+    "rev:solidcraft:rep:fb[1].q[0].text": {
+      "h": "1f0fff9737e4",
+      "t": "鉛筆で描いたスケッチの写真と説明文を渡したら、数分後には3Dモデルができていました。"
+    },
+    "rev:solidcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:solidcraft:rep:fb[1].q[1].text": {
+      "h": "65f706c1050f",
+      "t": "最近Solidcraftも試してみました。印象的なソフトですが、とても遅く、バグにも何度も遭遇するので、今のところFreeCADのほうが優れています。"
+    },
+    "rev:solidcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:solidcraft:rep:fb[1].q[2].text": {
+      "h": "55f15056e6ba",
+      "t": "私の用途にはSolidCraftが大いに役立ちました。家の中の困りごとを解決するための3Dプリント品が中心です。"
+    },
+    "rev:solidcraft:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:solidcraft:rep:fb[1].q[3].text": {
+      "h": "bb5ae918fe91",
+      "t": "リリースのたびに試していますが、CAD作業でSolidworksに取って代わる方向へ急速に進歩しています。"
+    },
+    "rev:solidcraft:rep:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:solidcraft:note:solidworks-files": {
+      "h": "593ab84e4e69",
+      "t": "SolidCraftのファイルガイドには、SLDPRTやSLDASM形式を直接読み込む機能は記載されていません。STEP形式のファイルを依頼してください。"
+    },
+    "rev:solidcraft:note:ai-assistant": {
+      "h": "d4ab61caf59c",
+      "t": "ユーザーはSolidCraftでAIを使ってパーツを作ったと話していますが、デスクトップ版のチャット機能は未検証です。SOLIDWORKSでは、指示文から穴を追加する機能や、STEPおよびIGES形式のパーツを編集可能にする機能が紹介されています。ただし、説明文だけでパーツ全体を作れるかは確認できませんでした。"
+    },
+    "rev:solidcraft:note:machining": {
+      "h": "f7931d842743",
+      "t": "SOLIDWORKSでは、サブスクリプションに基本的なフライス加工機能が含まれ、より高度な加工機能は別売りです。SolidCraftでは、加工機能は開発予定とされています。"
+    },
+    "rev:solidcraft:note:product-renders": {
+      "h": "e2a9c11a146b",
+      "t": "SOLIDWORKSのVisualizeはProfessionalとPremiumに含まれますが、Standardプランには含まれません。SolidCraftには、組み込みの「Render」ワークスペースが用意されています。"
+    },
+    "rev:solidcraft:note:interference": {
+      "h": "9d6428018cc1",
+      "t": "SolidCraftのSTEPガイドによると、干渉チェックでは開いた面は対象外です。まず読み込んだパーツに隙間がないか確認してください。"
+    },
+    "rev:solidcraft:note:glb-export": {
+      "h": "435326df8a4b",
+      "t": "SolidCraftでは色、金属感、粗さをエクスポートできます。透過パーツや画像テクスチャがあると、エクスポートできない場合があります。"
+    },
+    "rev:solidcraft:note:flat-pattern": {
+      "h": "e3c7d32deeb5",
+      "t": "どちらも板金を展開し、平面形状をDXFで保存できます。"
+    },
+    "rev:solidcraft:note:constrained-sketches": {
+      "h": "8fdd6be89737",
+      "t": "寸法を変更すると、パーツが再構築されます。"
+    },
+    "rev:solidcraft:note:assembly-motion": {
+      "h": "db2d55abfb66",
+      "t": "SOLIDWORKSでは接続を「合致」、SolidCraftでは「ジョイント」と呼びます。"
+    },
+    "rev:solidcraft:note:dimensioned-drawings": {
+      "h": "12cab7cdb429",
+      "t": "どちらも複数のビューと寸法を含む図面シートを作成できます。"
+    },
+    "rev:solidcraft:note:step-files": {
+      "h": "e969f9b6aa02",
+      "t": "SolidCraftのファイルガイドには、STEP形式の読み込みとエクスポートが記載されています。読み込んだ形状にフィーチャーを追加できますが、元のスケッチや合致は含まれません。"
+    },
+    "rev:solidcraft:note:configurations": {
+      "h": "74206ed3dcb4",
+      "t": "1つのパーツに複数の寸法セットを持たせられます。"
+    },
+    "rev:solidcraft:note:thickening": {
+      "h": "96418182c9c1",
+      "t": "面に厚みを付けて、製作できる形状にします。"
+    },
+    "rev:solidcraft:note:threads": {
+      "h": "db751d24933b",
+      "t": "どちらも実際のねじ山をモデル化できます。"
+    },
+    "rev:solidcraft:note:exploded-views": {
+      "h": "5a6bf87c60b1",
+      "t": "アセンブリを分解して、組み立て方を示します。"
+    },
+    "rev:solidcraft:note:iges-files": {
+      "h": "8599d1d7ee0e",
+      "t": "今でも一部のサプライヤーが求める、古い交換用ファイル形式です。"
+    },
+    "rev:solidcraft:note:mesh-import": {
+      "h": "cb57e0954023",
+      "t": "どちらもメッシュモデルを読み込み、作業の出発点にできます。"
+    },
+    "rev:solidcraft:note:3mf-printing": {
+      "h": "f1ad16632eeb",
+      "t": "プリントする前に、スライサーで配置を確認してください。"
+    },
+    "orig:solidworks:plans": {
+      "h": "e318d0d9ae2e",
+      "t": "SOLIDWORKSのDesign Standardは、米国の1ユーザー向けで年額$2,820です。地域の税金は別途かかります。Professionalはフォトリアルなレンダリング機能が追加され、年額$3,456です。Premiumはケーブル配線機能が追加され、年額$4,716です。個人プロジェクト向けのSOLIDWORKS for Makersは年額$48です。商用版のSOLIDWORKSでは、Makersのネイティブファイルを開けません。2026年12月確認。"
+    },
+    "orig:solidworks:guideLink": {
+      "h": "41705c39216b",
+      "t": "SOLIDWORKSの無料代替ソフトを見る"
+    },
+    "orig:solidworks:slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "t": "青く選択された小型ファスナーがある、SOLIDWORKSの機械制御パネル"
+    },
+    "orig:solidworks:slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "t": "SOLIDWORKSで、透過表示の電子機器ケース内に配線されたケーブル"
+    },
+    "orig:solidworks:slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "t": "Premiumプランが必要です。"
+    },
+    "orig:solidworks:perf.summary": {
+      "h": "167b17a479e4",
+      "t": "Macでは、SolidCraftのほうが大きなモデルを約7秒早く開きました。同じ穴あきプレート4,000個からなるSTEPモデルは、SolidCraftで約1秒、FreeCADで8秒かかりました。モデルのサイズを2倍にする操作は、FreeCADのほうが約0.5秒早く完了しました。エクスポートはSolidCraftで0.7秒、FreeCADで1.4秒でした。macOSでSolidCraft 0.71.0とFreeCAD 26.3.0を使用しました。デザインによって結果は異なる場合があります。"
+    },
+    "orig:solidworks:perf.scope": {
+      "h": "a691251ea6ff",
+      "t": "4,000パーツのモデルを使った3つの作業について、各3回計測した中央値 · 2026年12月25日"
+    },
+    "orig:solidworks:perf.method": {
+      "h": "d1c6870e79b6",
+      "t": "2026年12月25日、同じMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）で、FreeCAD 26.3.0とSolidCraft 0.71.0のMacアプリを同じファイルを使って計測しました。各アプリでそれぞれの作業を3回行い、中央の計測時間を採用しています。画面の変化が止まるか、ファイルの処理が完了した時点で計測を止めます。各アプリには、減点なしで作業ごとに0.1秒を加算します。別の評価者が計測時間を知らない状態で練習時の画面を確認しました。エクスポート後は毎回ファイルを開き直し、4,000個すべてのパーツを確認しました。モデルには、自作スクリプトで作成した、穴あきプレート4,000個を含む32.6 MBのSTEPファイルを使用しました。読み込みは、インポート画面で最後にクリックしてから、モデル全体の表示が完了するまでを計測します。サイズ変更は、クリックやキー入力のたびに発生する待ち時間を合計します。拡大プレビューの表示までと、OKを押した後の待ち時間も含みます。FreeCADでは、原点を確定した後、倍率の入力欄が表示されるまでの待ち時間も含みます。エクスポートは、「Save」をクリックしてからファイルの書き込みが完了するまでを計測します。SOLIDWORKSは計測していません。"
+    },
+    "orig:solidworks:perf.limits": {
+      "h": "b22af1377972",
+      "t": "サイズ変更の2段階目で、計測した4回のうち1回、FreeCADがクラッシュしました。原因はわかりません。テストスクリプトが影響した可能性があります。その回は除外して再計測し、再計測分だけを集計しています。計測していない以前の試行でも、モデルのサイズ変更時にOKをクリックするとFreeCADがクラッシュしました。また別の未計測の試行では、通常どおり終了した後にmacOSで「FreeCAD quit unexpectedly」と表示されました。先にファイルをエクスポートしていた場合は、そのファイルはすでに完成していました。各作業を1回ずつ除くと、FreeCADは42.2から42.6、SolidCraftは96.6から97.5です。評価文字は変わりません。SolidCraftでは、エクスポート画面を開いている間に処理の一部が進んでおり、計測開始前に済んでいました。その処理を両アプリの時間に加えても、評価と各作業で速かったアプリは変わりません（FreeCAD 45.6、SolidCraft 97.5）。片方のアプリだけに加えると、FreeCADは40.8から47.4となり、評価はDのままです。FreeCADの練習では2段階で、計測者が記録した時刻より評価者が完成画面を早く確認していました。読み込みでは0.46秒、サイズ変更では0.16秒早く確認しています。この差を差し引くと、FreeCADは43.3、SolidCraftは96.4です。評価文字は変わりません。SolidCraftは「Open」画面で待機中も、1つのプロセッサコアの約14%を使用していました。集計対象の計測を始める前に、両アプリのこの種のバックグラウンド処理に対する上限を引き上げました。拡大後のモデルの位置は異なります。FreeCADは原点を中心に、SolidCraftはモデルの中央を中心に拡大します。サイズは同じです。評価前に、ほかの試行を12回中止または除外しました。いずれもアプリの不具合が理由ではありません。"
+    },
+    "orig:solidworks:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全試行"
+    },
+    "orig:solidworks:st:resize-a-part.heading": {
+      "h": "fdd8c7bf05ff",
+      "t": "穴を描き直さずに、1つの寸法でパーツのサイズを変更できますか？"
+    },
+    "orig:solidworks:st:resize-a-part.body": {
+      "h": "56e8f549eab2",
+      "t": "Linux版FreeCADでは可能です。厚みをスプレッドシートのセルに紐づけます。**14、16、22 mmのどのサイズでも、キャリアのポケットと2つのねじ穴はそのままの位置に保たれました**。ただし、サイズごとにセル参照を編集する必要があります。SolidCraftのモデリングガイドには、スケッチの寸法を変更して連動するフィーチャーを更新する方法が記載されています。このパーツでは未検証です。"
+    },
+    "orig:solidworks:st:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "FreeCADのスケッチでは、プレートの幅と奥行きが赤で表示されています"
+    },
+    "orig:solidworks:st:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "FreeCAD のスプレッドシートの横に置いたキャリア。22 mm のセルが選択されています"
+    },
+    "orig:solidworks:st:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "FreeCAD で穴の内側にあるらせん状のねじ山を拡大した画像"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
+      "h": "63fed8b55d21",
+      "t": "図面を加工業者に送る前に、何を確認すべきですか？"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.body": {
+      "h": "87841f775c1f",
+      "t": "FreeCAD の図面では、4つのビューと6つの寸法がすべて PDF に保持されました。送る前に、**タイトルブロックのサンプル材質と公差の値を確認してください**。今回の図面では、穴の注記とポケットの深さがまだ必要でした。別のブラケットでは、2つの部品が重なるかどうかを確認しました。青い三日月形の部分は、その位置で部品がぶつかる箇所です。全可動範囲はテストしていません。"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
+      "h": "26d391c79fd1",
+      "t": "FreeCAD の A3 用紙に、キャリアの4つのビューと6つの寸法を表示した図面"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
+      "h": "85074ccb3de7",
+      "t": "中央の穴の横に青い三日月形で表示された、FreeCAD の部品同士で重なる部分"
+    },
+    "orig:solidworks:st:milling-simulation.heading": {
+      "h": "4121ea486599",
+      "t": "金属を切削する前に、CNC カッターが削り残す部分を確認できますか？"
+    },
+    "orig:solidworks:st:milling-simulation.body": {
+      "h": "4be7ffc76f85",
+      "t": "**仮想カッターは角に細長い削り残しを2か所残しました。** FreeCAD なら、金属を切削する前に見つけられます。GRBL プログラムはポケットと外周を加工し、ねじ穴は別の工程用に残しました。FreeCAD には、マシンが見つからないという警告が表示されました。切削設定の確認や、ミルでのプログラム実行はしていません。SolidCraft のロードマップには加工機能が記載されています。"
+    },
+    "orig:solidworks:st:milling-simulation.img[0].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "FreeCAD のシミュレーション画面。工具がポケットの上に上がり、角に細い帯状の削り残しが見えます"
+    },
+    "hl:solidcraft[0].text": {
+      "h": "1f0fff9737e4",
+      "t": "鉛筆のスケッチ写真と説明文を渡すと、数分後には3Dモデルができていました。"
+    },
+    "hl:solidcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:solidcraft[1].text": {
+      "h": "e8d6becc9757",
+      "t": "1997年から Solidworks を使っていますが、Solidcraft は2週間ごとにリリースを重ね、Solidworks の年次リリースより機能が充実していると自信を持って言えます。"
+    },
+    "hl:solidcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "hl:solidcraft[2].text": {
+      "h": "65f706c1050f",
+      "t": "最近 Solidcraft も試しました。すばらしいソフトですが動作がとても遅く、バグにも何度も遭遇するので、今のところは FreeCAD のほうが優れています。"
+    },
+    "hl:solidcraft[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
+      "h": "c94f4e22f19e",
+      "t": "SOLIDWORKS のサービスパックの予定表を開けず、更新日の完全な一覧もほかに見つかりませんでした。"
+    },
+    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
+      "h": "5f1009f86533",
+      "t": "公開情報なし"
+    },
+    "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
+      "h": "6dbfc791ce67",
+      "t": "SOLIDWORKS は Windows でしか動作しないため、SolidCraft と同じ Mac で所要時間を計測できません。"
+    },
+    "gr:reviews/solidcraft:SOLIDWORKS:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/solidcraft:SolidCraft:Compatibility.s": {
+      "h": "942597cc0972",
+      "t": "有料の SOLIDWORKS プランも、認定リストに載っているグラフィックスを搭載した Windows PC もありません。"
+    },
+    "gr:reviews/solidcraft:SolidCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    }
+  }
+}
