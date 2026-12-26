@@ -53,8 +53,8 @@
       "t": "EffectCraft 免费提供图层、关键帧和图表编辑器。看看它处理标题和透明背景导出的效果。"
     },
     "rev:effectcraft:v.intro": {
-      "h": "73a08fdcdb9e",
-      "t": "EffectCraft 是一款免费的动态标题和动态图形应用，界面布局与 After Effects 很相似。您可以用它制作自己的视频，但客户项目仍建议用 After Effects，因为 EffectCraft 还处于 alpha 阶段，项目也无法可靠地往返转换。"
+      "h": "95617b53eadc",
+      "t": "EffectCraft 是一款免费的**动画标题和动态图形**应用，布局与 After Effects 很相似。您可以用它制作自己的视频，但客户项目仍建议使用 After Effects，因为 EffectCraft 仍处于 alpha 阶段，项目无法安全地转回 After Effects。"
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -284,38 +284,6 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
-    "rev:effectcraft:story:title-over-video.heading": {
-      "h": "138f393e6ce2",
-      "t": "可以在自己的视频上叠加标题吗？"
-    },
-    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**可以。** 把标题放在时间轴中视频片段上方，标题就会显示在视频上。"
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraft 中夕阳下的海港绘图上叠加了白色标题，时间轴中的标题图层位于 harbor.mp4 上方"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "46322817538f",
-      "t": "想在其他视频编辑器中添加标题吗？可以将标题保存为 ProRes 4444，这种格式会保留透明背景。"
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "56f1af5dc663",
-      "t": "我们用 EffectCraft 的命令行工具成功完成了这项操作。还没有在 Get 安装的版本中试过。"
-    },
-    "rev:effectcraft:story:title-over-video.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "来源："
-    },
-    "rev:effectcraft:story:title-over-video.credit[1]": {
-      "h": "09f982d71046",
-      "t": "EffectCraft 支持的功能"
-    },
-    "rev:effectcraft:story:title-over-video.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
     "rev:effectcraft:story:three-d.heading": {
       "h": "c6e60245bb69",
       "t": "可以在 EffectCraft 中制作 3D 场景吗？"
@@ -347,6 +315,38 @@
     "rev:effectcraft:story:three-d.clip.alt": {
       "h": "66b20a9d0c49",
       "t": "EffectCraft 的 3D Showcase 示例，时间轴中列出了摄像机、灯光和卡片。标题文字为 Classic 3D，沿 X 轴倾斜十五度后再回正。"
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "可以在自己的视频上叠加标题吗？"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "dc61d210b76f",
+      "t": "**可以。** 把标题放在时间轴中视频片段上方，标题就会显示在视频上。"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
+      "h": "9c31b50df739",
+      "t": "EffectCraft 中夕阳下的海港绘图上叠加了白色标题，时间轴中的标题图层位于 harbor.mp4 上方"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "46322817538f",
+      "t": "想在其他视频编辑器中添加标题吗？可以将标题保存为 ProRes 4444，这种格式会保留透明背景。"
+    },
+    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
+      "h": "56f1af5dc663",
+      "t": "我们用 EffectCraft 的命令行工具成功完成了这项操作。还没有在 Get 安装的版本中试过。"
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraft 支持的功能"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "rev:effectcraft:qa[0][0]": {
       "h": "fa94a144e1ea",
@@ -468,22 +468,6 @@
       "h": "8e04af012eb0",
       "t": "After Effects 中的日照时长图表，下方打开了 Graph Editor"
     },
-    "hl:effectcraft[0].text": {
-      "h": "c4a16d672246",
-      "t": "对于我们这些使用较旧 macOS 版本、无法运行新版 After Effects 的人来说，EffectCraft 带来了很大改变。"
-    },
-    "hl:effectcraft[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
-    },
-    "hl:effectcraft[1].text": {
-      "h": "f97aabf4c088",
-      "t": "使用 GPU 渲染时，VRAM 占用会随着每一帧的渲染而增加，且不会释放。"
-    },
-    "hl:effectcraft[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
-    },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",
       "t": "Adobe 的公开功能列表记录了 After Effects 在 2026 年 1 月、4 月、6 月和 9 月的更新，但页面最后一次修改是在 9 月，因此我们无法统计完整一年的更新。"
@@ -493,16 +477,16 @@
       "t": "无公开记录"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects 和 EffectCraft 对同一个含 209 个图层的项目进行渲染时，我们检查的 8 帧结果都不一样，因此比较两者的速度并不公平。"
+      "h": "2653c63cc1bc",
+      "t": "在我们检查的全部八帧中，After Effects 和 EffectCraft 对 69 层测试项目的绘制效果相同。我们还没有完成计时，因此暂未评定速度。"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "未比较"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects 和 EffectCraft 对同一个含 209 个图层的项目进行渲染时，我们检查的 8 帧结果都不一样，因此比较两者的速度并不公平。"
+      "h": "2653c63cc1bc",
+      "t": "在我们检查的全部八帧中，After Effects 和 EffectCraft 对 69 层测试项目的绘制效果相同。我们还没有完成计时，因此暂未评定速度。"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

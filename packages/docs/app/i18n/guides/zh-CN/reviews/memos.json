@@ -4,17 +4,57 @@
       "h": "67b11302c2ba",
       "t": "Memos 评测：2027 年，私密动态流能取代 Apple Notes 吗？"
     },
-    "rev:memos:desc": {
-      "h": "f6892e20d0ae",
-      "t": "Memos 是一个私密的短笔记动态流，支持清单、表格和标签，可运行在您自己的电脑或服务器上。了解迁移 Apple Notes 需要做些什么。"
-    },
     "rev:memos:edition": {
       "h": "016b677d48d2",
       "t": "2026 年 12 月 · Memos 26.11.3 · 任意浏览器，可从您自己的电脑或服务器访问"
     },
+    "rev:memos:choice": {
+      "h": "5cba897d77a6",
+      "t": "免费开源的快速笔记动态流"
+    },
+    "rev:memos:reason": {
+      "h": "37cb42b5b09f",
+      "t": "撰写包含清单、图片和多个标签的短笔记，并将它们保存在您自己的设备上。"
+    },
+    "rev:memos:headline": {
+      "h": "9000129383c1",
+      "t": "Memos 和 Apple Notes 用起来有什么不同？"
+    },
+    "rev:memos:body": {
+      "h": "274a8e317239",
+      "t": "**Apple Notes 用户可以继续使用标签，但没有文件夹可供选择。** 一份标有 #dinner 和 #vegetarian 的食谱会同时出现在同一列表的两个标题下。"
+    },
+    "rev:memos:result": {
+      "h": "7167c002648e",
+      "t": "在 Memos 中，标签显示在侧边栏里，旁边是一条统一的笔记动态流。"
+    },
+    "rev:memos:snag": {
+      "h": "f3d8d8c5eba7",
+      "t": "如果您用文件夹区分工作和生活，可以想想如何改用标签找到这些笔记。"
+    },
+    "rev:memos:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:memos:tradeoff": {
+      "h": "cf22fecad911",
+      "t": "**您可以在 Memos 中保存页面照片。** 我们在它的指南中没有找到扫描功能。\n\n指南介绍了如何在单独的草图中或图片上绘画，但我们没有试过。\n\nApple Notes 可以扫描纸质文件，还能让您直接在笔记中书写。"
+    },
+    "rev:memos:takeaway": {
+      "h": "2df017cfd342",
+      "t": "**如果您经常写短笔记，想把笔记保存在自己的设备上，也不介意自行维护，可以切换到 Memos。**如果您会和家人共享清单、扫描纸张、手写，或希望 iPhone 上的笔记开箱即用，请继续使用 Apple Notes。"
+    },
+    "rev:memos:feedback": {
+      "h": "d37e2b8fa890",
+      "t": "Memos 的公开错误报告列表不计分，因为用户通常会在出现问题时前往那里。"
+    },
+    "rev:memos:desc": {
+      "h": "f6892e20d0ae",
+      "t": "Memos 是一个私密的短笔记动态流，支持清单、表格和标签，可运行在您自己的电脑或服务器上。了解迁移 Apple Notes 需要做些什么。"
+    },
     "rev:memos:v.intro": {
-      "h": "13b33996e665",
-      "t": "**Memos 最适合一个人用作持续记录的笔记本。**食谱、购物清单和照片可以放在同一条笔记里。您可以决定笔记存放在哪里，但服务器由谁运行很重要。即使您将笔记标记为私密，服务器的运营者仍然可以读取。"
+      "h": "56631a034400",
+      "t": "**Memos 是一款免费的笔记应用，适合保存大量简短笔记，并通过标签或搜索查找的人。** 您可以用它记录个人清单和想法；如果家人需要一起勾选事项，则继续使用 Apple Notes。"
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -37,66 +77,30 @@
       "t": "**把家庭清单留在 Apple Notes。**一位 Memos 用户反映，与他共享清单的人无法勾选已完成的项目。"
     },
     "rev:memos:v.bad[1]": {
-      "h": "399ed7b15efd",
-      "t": "**维护工作由您负责。**每次更新前都要备份数据库和附件，因为导出不会包含账户和设置。Agent-Native 版本无需设置，但笔记只保存在一台 Mac 上。"
+      "h": "6be491507c0b",
+      "t": "**请选择您信任的服务器。** 即使标记为私密的笔记，服务器运营者也能读取；如果自己运行服务器，则需要管理更新和备份。"
     },
     "rev:memos:v.bad[2]": {
       "h": "946deb57979b",
       "t": "**暂时保留 Apple Notes。**我们在 Memos 的导入页面上没找到导入 Apple Notes 的方法。迁移存档前，先用新笔记试试。"
     },
-    "rev:memos:choice": {
-      "h": "5cba897d77a6",
-      "t": "免费开源的快速笔记动态流"
-    },
-    "rev:memos:reason": {
-      "h": "37cb42b5b09f",
-      "t": "撰写包含清单、图片和多个标签的短笔记，并将它们保存在您自己的设备上。"
-    },
-    "rev:memos:headline": {
-      "h": "9000129383c1",
-      "t": "Memos 和 Apple Notes 用起来有什么不同？"
-    },
-    "rev:memos:body": {
-      "h": "1da1953ac22c",
-      "t": "**一条笔记可以出现在多个地方，而无需复制。**给食谱添加 #dinner 和 #vegetarian 后，在任一标签下都能找到它。Apple Notes 也支持标签，还可以用文件夹整理想放在一起的食谱。"
-    },
-    "rev:memos:result": {
-      "h": "7167c002648e",
-      "t": "在 Memos 中，标签显示在侧边栏里，旁边是一条统一的笔记动态流。"
-    },
-    "rev:memos:snag": {
-      "h": "f3d8d8c5eba7",
-      "t": "如果您用文件夹区分工作和生活，可以想想如何改用标签找到这些笔记。"
-    },
-    "rev:memos:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:memos:tradeoff": {
-      "h": "349b6f00bfbd",
-      "t": "**在 Memos 中保存页面照片很方便。**我们在它的指南中没找到扫描功能。指南介绍了在单独的草图或图片上绘画，但我们没有试过。Apple Notes 可以扫描纸张，也可以直接在笔记中手写。"
-    },
-    "rev:memos:takeaway": {
-      "h": "2df017cfd342",
-      "t": "**如果您经常写短笔记，想把笔记保存在自己的设备上，也不介意自行维护，可以切换到 Memos。**如果您会和家人共享清单、扫描纸张、手写，或希望 iPhone 上的笔记开箱即用，请继续使用 Apple Notes。"
-    },
-    "rev:memos:feedback": {
-      "h": "d37e2b8fa890",
-      "t": "Memos 的公开错误报告列表不计分，因为用户通常会在出现问题时前往那里。"
-    },
     "rev:memos:method[0][0]": {
-      "h": "735d8e034a69",
-      "t": "我们移除了 Apple Notes 的开发评分，因为 Apple 的安全更新只标注 macOS 版本日期，没有说明 Notes 何时发生变化。"
+      "h": "005524f72f14",
+      "t": "高亮显示的搜索结果来自 Agent-Native。在 Linux 上，Memos 拒绝了 Apple Notes 导出的十篇 Markdown 笔记，因为它的导入器需要 Memos ZIP 文件。"
     },
     "rev:memos:method[1][0]": {
+      "h": "735d8e034a69",
+      "t": "我们移除了 Apple Notes 的开发评分，因为 Apple 的安全更新会标注 macOS 版本日期，却不会说明 Notes 何时发生了变化。"
+    },
+    "rev:memos:method[2][0]": {
       "h": "8e939fdd8600",
-      "t": "评测 Memos 时，我们参考了它的文档、公开代码和用户反馈。我们尝试将文件导入 Apple Notes，并在 Mac 上创建了一份示例清单。我们还参考了"
+      "t": "对于 Memos，我们参考了它的文档、已发布代码和用户反馈。我们尝试将文件导入 Apple Notes，并在 Mac 上创建了一份示例清单。我们还使用了"
     },
-    "rev:memos:method[1][1]": {
+    "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
-      "t": "Apple App Store 上 Notes 的介绍"
+      "t": "Apple App Store 中的 Notes 介绍"
     },
-    "rev:memos:method[1][2]": {
+    "rev:memos:method[2][2]": {
       "h": "52777ad6bb10",
       "t": "以及它的 Mac 导入和导出指南。"
     },
@@ -105,8 +109,8 @@
       "t": "我能把 Apple Notes 导入 Memos 吗？"
     },
     "rev:memos:compat.body": {
-      "h": "dc74f0c23a37",
-      "t": "**Agent-Native 版本无需设置**，但笔记只保存在一台 Mac 上。它的导出按钮可能无法使用。即使提示显示导出已开始，也请先确认 ZIP 文件已出现在下载文件夹中，再依赖导出功能。您也可以使用 Copy Content 复制单条笔记的文本，但照片和其他文件需要单独保存。"
+      "h": "ca7a4f695e05",
+      "t": "**Agent-Native 版本无需设置**，但会将笔记保存在一台 Mac 上。它的导出按钮可能无法正常使用。\n\n即使提示显示导出已开始，也请先在下载文件夹中确认 ZIP 文件已生成，再依赖它。您也可以使用 Copy Content 复制笔记文本，但照片和其他文件需要单独保存。"
     },
     "rev:memos:compat.evidence": {
       "h": "c20261424398",
@@ -145,12 +149,12 @@
       "t": "导出格式会将笔记保存为 Markdown 文件，并把附件单独保存。它不会包含账户和设置，因此每次更新前都要备份数据库和附件。"
     },
     "rev:memos:story:find-a-note.heading": {
-      "h": "96d7f237f860",
-      "t": "Memos 适合查找旧笔记吗？"
+      "h": "a85ed7dfc746",
+      "t": "我能快速找到旧笔记吗？"
     },
     "rev:memos:story:find-a-note.b[0].t[0]": {
-      "h": "16c9fcdae0d1",
-      "t": "**Memos 很适合通过记得的词语查找短笔记。**在 Agent-Native 中，搜索结果里的匹配词会突出显示，您可以快速从相似笔记中找到目标。"
+      "h": "eb008dbd7ea2",
+      "t": "**搜索一个词或标签通常就够了。** 搜索会高亮匹配的词，您无需逐条打开笔记，也能区分相似内容。"
     },
     "rev:memos:story:find-a-note.b[1].img[0].alt": {
       "h": "27c398a9584c",
@@ -180,6 +184,26 @@
       "h": "0a79c2587abf",
       "t": "Apple Notes 也可以用多个标签缩小搜索范围。如果您还需要单独的工作和生活文件夹，Apple Notes 两者都支持。"
     },
+    "rev:memos:story:look-after-memos.heading": {
+      "h": "4760bfd1f298",
+      "t": "运行 Memos 要花多少工夫？"
+    },
+    "rev:memos:story:look-after-memos.b[0].t[0]": {
+      "h": "5ee07391f292",
+      "t": "**如果您自行运行 Memos，只有服务器开启时，手机才能访问您的笔记。** 您可以用自己的电脑来运行服务器。"
+    },
+    "rev:memos:story:look-after-memos.b[1].t[0]": {
+      "h": "71e3494c7540",
+      "t": "**更新前请备份数据库和附件。** 普通导出不会包含账户和设置。"
+    },
+    "rev:memos:story:look-after-memos.b[2].t[0]": {
+      "h": "ba2ae9381902",
+      "t": "跳过某个版本前，请先阅读升级指南。一位用户因为错过必需的版本，之后无法打开 Memos。"
+    },
+    "rev:memos:story:look-after-memos.b[3].t[0]": {
+      "h": "cd45be2c59a9",
+      "t": "Agent-Native 版本省去了设置步骤，但笔记会保存在一台 Mac 上。如果您导出笔记，请确认文件确实已生成。"
+    },
     "rev:memos:story:share-a-list.heading": {
       "h": "894d1120b76a",
       "t": "我可以用 Memos 创建家庭清单吗？"
@@ -195,18 +219,6 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "一位 Memos 用户表示，与他共享清单的人无法勾选已完成的项目。如果家人只需要查看清单，使用链接更合适。您可以将链接设置为一天、一周或一个月后失效。"
-    },
-    "rev:memos:story:look-after-memos.heading": {
-      "h": "4760bfd1f298",
-      "t": "运行 Memos 要花多少工夫？"
-    },
-    "rev:memos:story:look-after-memos.b[0].t[0]": {
-      "h": "c59994ca9065",
-      "t": "**自己运行 Memos，就要维护服务器和备份。**手机浏览器需要连接到运行 Memos 的电脑。电脑关机时，浏览器就无法访问笔记。更新前要备份数据库和附件。导出不会包含账户和设置。也请查看升级指南。有用户跳过了一个必需版本后，无法再打开 Memos。"
-    },
-    "rev:memos:story:look-after-memos.b[1].t[0]": {
-      "h": "cd45be2c59a9",
-      "t": "Agent-Native 版本无需设置，但笔记只保存在一台 Mac 上。如果您导出笔记，请确认文件确实已保存到设备上。"
     },
     "rev:memos:qa[0][0]": {
       "h": "e5003c81a339",
@@ -237,8 +249,8 @@
       "t": "使用 Memos 需要服务器吗？"
     },
     "rev:memos:qa[2][1]": {
-      "h": "63ee02f145a6",
-      "t": "您需要一台运行 Memos 的电脑，用自己的电脑就可以。您可以通过 Docker 安装，也可以将它安装为需要手动启动的程序。Agent-Native 版本无需设置，笔记会保存在一台 Mac 上。它的导出按钮可能无法使用，因此请确认文件确实已保存到设备上。"
+      "h": "c361c40abe77",
+      "t": "**您可以在自己的电脑上运行 Memos。** 使用 Docker 安装，或自行启动程序。\n\n通过 Get 安装的版本无需设置，但会将笔记保存在一台 Mac 上。导出后请检查“下载”文件夹，因为 ZIP 文件可能根本不会生成。"
     },
     "rev:memos:qa[2][2]": {
       "h": "4432453aa03f",
@@ -249,8 +261,8 @@
       "t": "Memos 更新顺利吗？"
     },
     "rev:memos:qa[3][1]": {
-      "h": "5ab3a20aa8ea",
-      "t": "不一定。有位用户跳过了一个必需版本的更新后，无法打开 Memos。每次更新前，请备份数据库和附件，并阅读升级指南。导出按钮不能完整备份，因为它不会包含账户和设置。"
+      "h": "792565db5282",
+      "t": "**请先查看升级指南。** 有人因跳过必需的版本而无法打开 Memos。\n\n更新前请备份数据库和附件。仅导出数据不会包含账户和设置。"
     },
     "rev:memos:qa[3][2]": {
       "h": "e9f3f4d9597e",
@@ -297,8 +309,8 @@
       "t": "Apple Notes 也能整理出录音中的讲话内容。Memos 也可以，但需要管理员连接 AI 服务。"
     },
     "orig:apple-notes:plans": {
-      "h": "525137320cbd",
-      "t": "Apple Notes 随每台 Mac、iPhone 和 iPad 免费提供。额外的 iCloud 存储空间需要付费。核实于 2026 年 12 月。"
+      "h": "f69c7ee15bef",
+      "t": "每台 Mac、iPhone 和 iPad 都免费提供 Apple Notes。**额外的 iCloud 存储空间需要付费。** 核实于 2026年12月。"
     },
     "orig:apple-notes:guideLink": {
       "h": "bcbeb5dd1d39",

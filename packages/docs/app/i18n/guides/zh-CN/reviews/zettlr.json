@@ -4,25 +4,65 @@
       "h": "be1fb14f677b",
       "t": "Zettlr 评测：2027 年，它是适合长篇写作的免费 Typora 替代品吗？"
     },
+    "rev:zettlr:edition": {
+      "h": "7d8bff4b2ca6",
+      "t": "2026 年 12 月在 Mac 和 Linux 上测试"
+    },
+    "rev:zettlr:intro": {
+      "h": "3f4e8fe0dee4",
+      "t": "Zettlr 是一款免费的 Markdown 编辑器，适合需要处理较长内容的写作者，比如需要将草稿扩展成章节并引用资料。它内置引用、关联笔记和整篇文档导出功能；短篇内容用不着这么多工具。"
+    },
+    "rev:zettlr:speed": {
+      "h": "6172178bc2a4",
+      "t": "在 Linux 上与 MarkText 对比计时，每款应用各进行三轮。Typora 未参与本次测试。"
+    },
+    "rev:zettlr:choice": {
+      "h": "644461021962",
+      "t": "适合写论文、学位论文和书籍的免费 Typora 替代品"
+    },
+    "rev:zettlr:reason": {
+      "h": "b282e5afbd83",
+      "t": "Zettlr 免费提供一处管理笔记、资料和章节的空间。**写学位论文、论文或书籍时，它能处理引文、互相关联的笔记，还能将全文导出为一份文档。**"
+    },
+    "rev:zettlr:headline": {
+      "h": "9159c1df80c5",
+      "t": "Zettlr 用起来和 Typora 有什么不同？"
+    },
+    "rev:zettlr:body": {
+      "h": "75b446045dde",
+      "t": "页面本身看起来很熟悉。**Zettlr 会在您输入时显示标题、图片和表格，但有些符号仍会显示出来，有些表格则会以纯文本形式呈现。**\n\n页面周围的布局有所不同。Zettlr 可以在一侧显示文件，另一侧显示大纲，顶部还有一排按钮。\n\n它提供专注模式，可以隐藏这些内容。Typora 从一开始就几乎只让您专注于文字。"
+    },
+    "rev:zettlr:result": {
+      "h": "8d07fd684fed",
+      "t": "写长章节时，大纲有助于在不同部分之间快速跳转。如果只写一页，您可能更喜欢 Typora 简洁的视图。"
+    },
+    "rev:zettlr:snag": {
+      "h": "2c1e9bc09201",
+      "t": "迁移整个文件夹前，先检查包含复杂表格的页面。Zettlr 可能会保留文件内容，但让它变得难以阅读。"
+    },
+    "rev:zettlr:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:zettlr:tradeoff": {
+      "h": "aa76eeca5fc9",
+      "t": "**如果最终稿要交给编辑并使用 Word，Zettlr 更有优势。**它内置了 Pandoc。Typora 导出 Word 时则需要您单独安装这个程序。\n\n如果要制作排版精美的 PDF，Zettlr 的指南建议您安装 LaTeX。"
+    },
+    "rev:zettlr:takeaway": {
+      "h": "8e7ad4de2026",
+      "t": "**如果您正在写学位论文、论文或书籍，或者经常记录彼此关联的笔记，可以选择 Zettlr。** 如果您主要写单页内容，并希望屏幕尽可能简洁，可以继续使用 Typora。"
+    },
     "rev:zettlr:desc": {
       "h": "9f53ade27fd8",
       "t": "Zettlr 是一款免费的开源写作应用，适合写论文、学位论文和书籍，能把引文、章节和互相关联的笔记集中在一处。导出为 Word 或 PDF 前，请检查它如何处理互相关联的笔记名称。"
     },
-    "rev:zettlr:edition": {
-      "h": "2a1a6275fbc2",
-      "t": "测试于 2026 年 12 月 · Zettlr 4.11.1 · 在 Mac 和 Linux 上"
-    },
-    "rev:zettlr:intro": {
-      "h": "d19b1bd6ec65",
-      "t": "Zettlr 是一款免费的 Markdown 编辑器，适合较长篇幅的写作，提供引文、章节、互相关联的笔记和 Word 文件等工具。"
-    },
     "rev:zettlr:v.intro": {
-      "h": "66b6c0f4c90b",
-      "t": "**草稿扩展成章节并加入参考文献时，Zettlr 就派上用场了。** 每章都可以单独存成一个文件，还能在不离开当前页面的情况下查找资料。\n\n短篇写作时，Typora 需要考虑的设置更少。在 Zettlr 中，建议先开启自动保存。"
+      "h": "93947f36be79",
+      "t": "**草稿扩展成章节和参考文献后，Zettlr 就能派上用场。**您可以把每章放在单独的文件中，也可以不离开当前页面就查找资料。\n\n如果是短篇内容，用 Typora 就不必操心那么多设置。"
     },
     "rev:zettlr:v.good[0]": {
-      "h": "4ca1a15eeadf",
-      "t": "**引用资料只需输入几个字母。** 输入 @ 和作者姓名的一部分，选中书目，Zettlr 就会生成参考文献列表。Zettlr 的指南介绍了如何使用从 Zotero 保存的文献库。Typora 没有内置 Zotero 连接功能。"
+      "h": "d7294135eea2",
+      "t": "**只需输入几个字母就能引用资料。**输入 @ 和名称的一部分，选中书籍，Zettlr 就会根据 Zotero 文库生成参考文献列表。Typora 没有内置 Zotero 连接功能。"
     },
     "rev:zettlr:v.good[1]": {
       "h": "c2a219f04f04",
@@ -37,20 +77,12 @@
       "t": "**自动保存默认关闭。** 在 Linux 上强制退出会丢失尚未保存的内容。开始写作前请先开启自动保存。"
     },
     "rev:zettlr:v.bad[1]": {
-      "h": "df52c81abfa8",
-      "t": "**导出后的文档中，互相关联的名称可能会消失。** Zettlr 的代码显示，默认设置会在导出时彻底移除以 [[note name]] 形式写入的链接。设置中还有一个名为“Unlink internal links”的选项。发送前请检查导出的文档。"
+      "h": "eef5d80fe0c7",
+      "t": "**导出后的文档中，关联名称可能会消失。**默认情况下，导出会彻底移除 [[note name]] 链接，因此发送前请阅读导出的文档，并检查“Unlink internal links”设置。"
     },
     "rev:zettlr:v.bad[2]": {
       "h": "09f19f01898c",
       "t": "**打印版式需要额外设置。** Zettlr 的指南建议使用名为 LaTeX 的独立程序，生成排版类似印刷论文的 PDF。"
-    },
-    "rev:zettlr:choice": {
-      "h": "644461021962",
-      "t": "适合写论文、学位论文和书籍的免费 Typora 替代品"
-    },
-    "rev:zettlr:reason": {
-      "h": "b282e5afbd83",
-      "t": "Zettlr 免费提供一处管理笔记、资料和章节的空间。**写学位论文、论文或书籍时，它能处理引文、互相关联的笔记，还能将全文导出为一份文档。**"
     },
     "rev:zettlr:win.alt": {
       "h": "9b075bec38c7",
@@ -76,37 +108,13 @@
       "h": "e6ffe88f1eeb",
       "t": "Zettlr 显示一幅画、一张图表，以及一个显示已写 46 个、目标 50 个单词的圆环"
     },
-    "rev:zettlr:headline": {
-      "h": "9159c1df80c5",
-      "t": "Zettlr 用起来和 Typora 有什么不同？"
-    },
-    "rev:zettlr:body": {
-      "h": "75b446045dde",
-      "t": "页面本身看起来很熟悉。**Zettlr 会在您输入时显示标题、图片和表格，但有些符号仍会显示出来，有些表格则会以纯文本形式呈现。**\n\n页面周围的布局有所不同。Zettlr 可以在一侧显示文件，另一侧显示大纲，顶部还有一排按钮。\n\n它提供专注模式，可以隐藏这些内容。Typora 从一开始就几乎只让您专注于文字。"
-    },
-    "rev:zettlr:result": {
-      "h": "8d07fd684fed",
-      "t": "写长章节时，大纲有助于在不同部分之间快速跳转。如果只写一页，您可能更喜欢 Typora 简洁的视图。"
-    },
-    "rev:zettlr:snag": {
-      "h": "2c1e9bc09201",
-      "t": "迁移整个文件夹前，先检查包含复杂表格的页面。Zettlr 可能会保留文件内容，但让它变得难以阅读。"
-    },
-    "rev:zettlr:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:zettlr:tradeoff": {
-      "h": "04fa92e8f354",
-      "t": "**如果最终稿要交给编辑，并且使用 Word，Zettlr 更有优势。** 它内置了 Pandoc；Typora 导出 Word 时则要求您另外安装这个程序。若要制作排版精美的 PDF，Zettlr 的指南建议添加 LaTeX。"
-    },
-    "rev:zettlr:takeaway": {
-      "h": "8e7ad4de2026",
-      "t": "**如果您正在写学位论文、论文或书籍，或者经常记录彼此关联的笔记，可以选择 Zettlr。** 如果您主要写单页内容，并希望屏幕尽可能简洁，可以继续使用 Typora。"
+    "rev:zettlr:perf": {
+      "h": "79745814533c",
+      "t": "**Zettlr 剪切整本书并保存约需 0.3 秒，但导出 HTML 和 PDF 分别约需 4.6 秒和 5.7 秒。**MarkText 导出 HTML 不到半秒，导出 PDF 约需 1.8 秒，剪切并保存约需 3.6 秒。我们在 Linux 上为两款应用计时；Typora 未参与本次测试。"
     },
     "rev:zettlr:method[0][0]": {
-      "h": "26a1c2e88350",
-      "t": "我们于 2026 年 12 月在 Mac 和 Linux（Debian 13）上使用 Zettlr 4.11.1。在 Mac 上，我们打开了一份分为四章的指南，进行了搜索，并查看了导出窗口。"
+      "h": "e0f24061c343",
+      "t": "我们于 2026 年 12 月在 Mac 和 Linux（Debian 13）上使用 Zettlr 4.11.1 进行测试。在 Mac 上，我们打开了一份分为四章的指南，搜索内容并查看了导出窗口。在 Linux 上，Zettlr 正确处理了 18 个文件中的 3 个；Typora 本身则正确处理了其中 7 个。"
     },
     "rev:zettlr:method[1][0]": {
       "h": "b168687e489c",
@@ -149,8 +157,8 @@
       "t": "Linux 上 18 个文件中有 3 个通过"
     },
     "rev:zettlr:compat.table.row[0].c[1]": {
-      "h": "a6cf2e448096",
-      "t": "两款应用都使用普通 Markdown 文件，因此无需转换，Typora 仍然可以打开这些文件。在 Linux 上，Zettlr 能正常处理 18 个公开文件中的 3 个。Typora 本身正确显示了其中 7 个。您的 Typora 主题不会随文件迁移。"
+      "h": "aa7024c67cc9",
+      "t": "两款应用都使用普通 Markdown 文件，因此无需转换，Typora 仍然可以打开这些文件。您的 Typora 主题不会随文件一起保留。"
     },
     "rev:zettlr:compat.table.row[1].c[0]": {
       "h": "8076713c53ab",
@@ -173,8 +181,8 @@
       "t": "Zettlr 能和 Zotero 配合使用吗？"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "6bf663a9f97b",
-      "t": "**可以，这是选择 Zettlr 写学位论文的一个重要理由。** 输入 @ 和作者姓名的一部分，调出书目，然后按 Tab 添加。\n\n引用过的书籍会列在页面旁边。Zettlr 的指南说明，导出时，最终参考文献列表会采用学校或期刊要求的格式。Typora 没有内置 Zotero 连接功能。\n\n**Zotero 需要先做一些设置。** 您需要将文献库保存到文件中；如果选择“Keep updated”，免费的 Zotero 插件 Better BibTeX 可以让该文件保持更新。\n\n我们在 Linux 上用一个小型书目文件试用了引用建议，没有连接 Zotero 本身。写作时，引用的显示形式始终相同，因此建议尽早导出一页，检查格式。"
+      "h": "a0e4b6e9c93f",
+      "t": "**是的，这也是选择 Zettlr 写论文的一个重要理由。**输入 @ 和名字的一部分，就会出现书目建议，然后按 Tab 添加引用。\n\n你引用过的书目会列在页面旁边。Zettlr 的指南说明，导出时，最终书目列表会按你学校或期刊的格式显示。Typora 本身没有 Zotero 集成功能。\n\n**Zotero 需要先做一些设置。**你需要将文献库保存到文件中。如果选择“Keep updated”，免费的 Zotero 插件 Better BibTeX 可以让该文件保持最新。\n\n我们在 Linux 上用一个小型书目文件测试了这些建议，没有实际使用 Zotero。写作时引用的显示效果相同，因此建议尽早导出一页，检查格式。"
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -187,22 +195,6 @@
     "rev:zettlr:story:citations-in-zettlr.credit[1]": {
       "h": "6c0e060cf59d",
       "t": "设置 Zotero"
-    },
-    "rev:zettlr:story:chapters-in-zettlr.heading": {
-      "h": "998bb04d16cc",
-      "t": "Zettlr 能把章节合并成一份文档吗？"
-    },
-    "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "20d17ea8e482",
-      "t": "**Zettlr 的指南介绍了如何将一个章节文件夹制作成书籍。** 在项目中选择文件并设置顺序。\n\n即使笔记和早期草稿在同一个文件夹中，也可以将它们排除。如果您重命名或添加章节，需要手动更新列表。\n\n我们在 Mac 上查看了导出窗口，但没有导出完整书籍。Typora 用户曾提出合并文件的需求，目前该请求仍未解决。"
-    },
-    "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
-      "h": "6b5b7b1870dd",
-      "t": "Zettlr 在 Preview 中打开，左侧有四个章节，右侧显示当前章节的目录"
-    },
-    "rev:zettlr:story:chapters-in-zettlr.credit[0]": {
-      "h": "fe8e421e0918",
-      "t": "如何在 Zettlr 中设置项目"
     },
     "rev:zettlr:story:notes-in-zettlr.heading": {
       "h": "a4b220dd5433",
@@ -248,6 +240,22 @@
       "h": "4273eadb71ce",
       "t": "文件更改时崩溃"
     },
+    "rev:zettlr:story:chapters-in-zettlr.heading": {
+      "h": "998bb04d16cc",
+      "t": "Zettlr 能把章节合并成一份文档吗？"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.body": {
+      "h": "20d17ea8e482",
+      "t": "**Zettlr 的指南介绍了如何将一个章节文件夹制作成书籍。** 在项目中选择文件并设置顺序。\n\n即使笔记和早期草稿在同一个文件夹中，也可以将它们排除。如果您重命名或添加章节，需要手动更新列表。\n\n我们在 Mac 上查看了导出窗口，但没有导出完整书籍。Typora 用户曾提出合并文件的需求，目前该请求仍未解决。"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr 在 Preview 中打开，左侧有四个章节，右侧显示当前章节的目录"
+    },
+    "rev:zettlr:story:chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "如何在 Zettlr 中设置项目"
+    },
     "rev:zettlr:story:learning-zettlr.heading": {
       "h": "efbdaf0dedce",
       "t": "开始写长篇草稿前，我需要做哪些设置？"
@@ -285,8 +293,8 @@
       "t": "Zettlr 还在更新吗？"
     },
     "rev:zettlr:qa[1][1]": {
-      "h": "aaf5b70e7bed",
-      "t": "是的，几乎每个月都会更新。4.11.1 版于 2026 年 12 月 11 日发布，修复了一个安全漏洞；4.11.0 版也修复了安全漏洞，所以请及时更新 Zettlr。它已不再支持 macOS 12。"
+      "h": "821ce77649e1",
+      "t": "是的，几乎每个月都会更新，最近一次是在 2026 年 12 月。近期版本修复了安全漏洞，请及时更新 Zettlr；它已不再支持 macOS 12。"
     },
     "rev:zettlr:qa[1][2]": {
       "h": "c20d93274603",
@@ -309,8 +317,8 @@
       "t": "Zettlr 能打开我的 Obsidian 笔记吗？"
     },
     "rev:zettlr:qa[3][1]": {
-      "h": "da0e0b61f504",
-      "t": "可以，打开同一个文件夹即可。按 Obsidian 自有方式链接的图片不会显示，除非你把链接改成标准格式。Obsidian 中有一项设置可以让新链接采用标准格式。Obsidian 的插件无法迁移过来。"
+      "h": "adfe81b6a27d",
+      "t": "可以，打开同一个文件夹即可。使用 Obsidian 特有方式链接的图片不会显示，除非将链接改为标准格式（Obsidian 的一项设置可以为新链接自动完成此操作）；Obsidian 插件也不会一并迁移。"
     },
     "rev:zettlr:qa[3][2]": {
       "h": "82efeff86b6d",
@@ -432,6 +440,26 @@
       "h": "0334991a353c",
       "t": "适合管理关联笔记，如果你不在意是否开源"
     },
+    "orig:typora:perf.summary": {
+      "h": "a08fd0fdbdb0",
+      "t": "我们在 Linux 上对 MarkText 和 Zettlr 进行了计时对比。Typora 没有本次测试的评分。"
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "t": "在 Linux 上对 MarkText 和 Zettlr 进行了计时，每款应用各进行三轮。Typora 未参与本次测试。"
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "t": "2026 年 12 月 26 日，我们在一台 Linux 电脑（Ubuntu 24.04、8 个虚拟 CPU、16 GB 内存）上为 MarkText 0.24.0 和 Zettlr 4.11.1 计时。两款应用都使用官方 Linux 版本，无需账户或登录。Zettlr 使用其内置的 Pandoc；MarkText 则需要额外安装一个系统库才能启动。我们在两款应用中使用了同一本 Markdown 书籍，即《白鲸》的文本并额外添加两行，共 1,828,228 字节。每款应用各进行三轮，并在每轮交替先启动的应用。每项任务取中间用时，每项任务扣除十分之一秒；只有至少一款应用用时达到一秒的任务才计入结果。剪切操作会选中除最后一行 End 之外的全部内容，然后剪切并保存；两款应用在剪切和保存按键之间都固定暂停 230 毫秒，扣除这段暂停后，输入的字符相同。HTML 导出使用各应用自带的 HTML 导出功能，PDF 则使用 Zettlr 的 Simple PDF 配置和 MarkText 的 PDF 导出功能。每次导出的计时从最后一次点击开始。随后计时器再等一秒，确认生成的文件已停止变化，并从每次导出用时中扣除这一秒。计时器在点击后 0.3 秒首次检查文件，因此更快的导出仍会显示至少 0.3 秒；所以 MarkText 的 HTML 导出时间可能比显示的更短。我们检查了每个导出文件的内容是否与原书一致：每个字母都按原顺序保留，包括 Pandoc 以列表编号形式生成的章节数字。"
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "t": "只有 MarkText 和 Zettlr 在 Linux 上参与了计时。Typora 未参与本次测试，因此没有速度评分。"
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方式和每次运行结果"
+    },
     "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
       "h": "76e6ee85709f",
       "t": "可以将多个章节导出为一个文档吗？"
@@ -449,8 +477,8 @@
       "t": "如何在 Zettlr 中设置项目"
     },
     "gr:reviews/zettlr:Typora:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "我们没有对 Typora 和 Zettlr 进行计时评分。在一次性测试中，我们使用一本 1.8 MB 的书，每次执行命令后约 1.25 秒查看结果。到那时，两款编辑器都已插入文本，并替换了全书中的一个词。Zettlr 还已剪切整篇文本。Typora 当时仍在处理这一步。Typora 无法打开我们的 3.7 MB 文件。"
+      "h": "540d487adeea",
+      "t": "Typora 没有参与评分计时。在一次单独测试中，我们使用一本 1.8 MB 的书籍，并在每条命令执行约 1.25 秒后查看结果。到那时，两款编辑器都已插入文本，并替换了书中所有匹配的词。Zettlr 还剪切了整篇文本，而 Typora 当时仍在处理这一步。Typora 无法打开我们的 3.7 MB 文件。"
     },
     "gr:reviews/zettlr:Typora:Performance.st": {
       "h": "51e3a01219f2",
@@ -463,14 +491,6 @@
     "gr:reviews/zettlr:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "没有公开记录"
-    },
-    "gr:reviews/zettlr:Zettlr:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "我们没有对 Typora 和 Zettlr 进行计时评分。在一次性测试中，我们使用一本 1.8 MB 的书，每次执行命令后约 1.25 秒查看结果。到那时，两款编辑器都已插入文本，并替换了全书中的一个词。Zettlr 还已剪切整篇文本。Typora 当时仍在处理这一步。Typora 无法打开我们的 3.7 MB 文件。"
-    },
-    "gr:reviews/zettlr:Zettlr:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     }
   }
 }

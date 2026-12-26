@@ -53,8 +53,8 @@
       "t": "FilmCraft 是一款免费的视频剪辑软件，采用类似 Premiere 的时间线。看看它如何处理已有剪辑、SRT 字幕和 4K 导出。"
     },
     "rev:filmcraft:v.intro": {
-      "h": "a44b7c76f65f",
-      "t": "FilmCraft 是一款免费的视频编辑器，适合已经熟悉 Premiere Pro 的用户。你可以用它制作并独立完成新视频，但不适合继续处理 Premiere 项目，因为它无法打开这类项目。"
+      "h": "5d47fa652516",
+      "t": "FilmCraft 是一款免费视频编辑器，适合已经熟悉 Premiere Pro 的人。如果您要**制作并独立完成新视频**，可以选择它；如果您还需要继续处理 Premiere 项目，则不适合，因为它无法打开这些项目。"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -565,8 +565,8 @@
       "t": "标题和主体都能放进手机屏幕吗？"
     },
     "orig:premiere-pro:st:filmcraft-vertical.body": {
-      "h": "7ae689a3aab7",
-      "t": "**将宽画面填满竖屏画幅，会裁掉约三分之二的画面宽度。**在 Mac 版 FilmCraft 中，“Vertical”工作区可以显示标题是否仍能完整呈现。开发者称自动重构画面只是近似处理，因此请检查主体是否始终留在画面中。"
+      "h": "91355b06c92b",
+      "t": "**用宽画面填满竖屏画面会裁掉大约三分之二的宽度。**在 FilmCraft 中，竖屏工作区会显示标题是否仍能完整显示。开发者称自动重新取景只能做到大致调整，因此请检查主体在整个画面中是否始终可见。"
     },
     "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
       "h": "f67b3716fdb5",
@@ -584,25 +584,9 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "hl:filmcraft[0].text": {
-      "h": "59e0fe01512f",
-      "t": "我一直在用 filmcraft 剪辑视频，目前没有遇到问题。"
-    },
-    "hl:filmcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:filmcraft[1].text": {
-      "h": "f9af7c0eca67",
-      "t": "但我怎么试都没法让 FilmCraft 重新链接媒体，尽管它的“Relink”对话框看起来非常熟悉。"
-    },
-    "hl:filmcraft[1].source": {
-      "h": "703348293bad",
-      "t": "ProVideo Coalition，2026"
-    },
     "gr:reviews/filmcraft:FilmCraft:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "我们没能完成 Premiere Pro 和 FilmCraft 的公平速度测试。我们只计时了两个小步骤，而评分需要三个共同任务。"
+      "h": "76f45682a1f9",
+      "t": "FilmCraft 的速度评分参考了我们的 [CapCut 对比](/apps/alternatives/capcut/#performance)。"
     },
     "gr:reviews/filmcraft:FilmCraft:Performance.st": {
       "h": "f83d298e6751",
@@ -617,12 +601,12 @@
       "t": "没有公开记录"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "我们没能完成 Premiere Pro 和 FilmCraft 的公平速度测试。我们只计时了两个小步骤，而评分需要三个共同任务。"
+      "h": "3c9499cd5b83",
+      "t": "我们只计时了 Premiere Pro 中两个简单步骤，而评分需要三个共同任务。"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     }
   }
 }

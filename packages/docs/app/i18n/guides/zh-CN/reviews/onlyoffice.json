@@ -4,21 +4,61 @@
       "h": "b646b6685143",
       "t": "ONLYOFFICE 评测：它能免费替代 Microsoft Word 吗？"
     },
-    "rev:onlyoffice:desc": {
-      "h": "c26b150ee845",
-      "t": "ONLYOFFICE 可以免费离线编辑 Word 文件。我们检查了为 Word 用户另存副本时，分页、批注和修订会如何变化。"
-    },
     "rev:onlyoffice:edition": {
       "h": "2e723ba8d418",
       "t": "评测于 2026 年 12 月 · Mac 上的 ONLYOFFICE Desktop Editors 10.0.0 · 适用于报告、合同和已发布的 Word 文件"
     },
+    "rev:onlyoffice:choice": {
+      "h": "80616a80e575",
+      "t": "适合日常 Word 文件的免费简洁文字处理软件"
+    },
+    "rev:onlyoffice:reason": {
+      "h": "9cacb8682016",
+      "t": "ONLYOFFICE 使用 Word 自有格式。我们用它的命令行工具转换 22 份已发布的 Word 文件，其中 18 份保持了页数不变。ONLYOFFICE 表示，您可以通过其云服务、其他服务或自己的服务器协同编辑。"
+    },
+    "rev:onlyoffice:headline": {
+      "h": "dbd4bf9438e4",
+      "t": "如果您熟悉 Word，ONLYOFFICE 用起来怎么样？"
+    },
+    "rev:onlyoffice:body": {
+      "h": "7ccb73c89468",
+      "t": "**Word 用户会熟悉“开始”、“插入”和“布局”。** 每份文档都会在自己的标签页中打开，修订内容可在“协作”中查看。"
+    },
+    "rev:onlyoffice:result": {
+      "h": "2ca0a6ce67af",
+      "t": "您可以免费获得一款打开 Word 文件并将其另存为 Word 文件的应用，无需注册账号。同一下载包还包含电子表格和演示文稿应用。"
+    },
+    "rev:onlyoffice:snag": {
+      "h": "a8140ef29417",
+      "t": "一位用户使用一年后表示，相比 LibreOffice 更喜欢 ONLYOFFICE，但可调整的设置不多。"
+    },
+    "rev:onlyoffice:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:onlyoffice:tradeoff": {
+      "h": "da75b9d2bc76",
+      "t": "**内置样式、目录、脚注、修订和 PDF 工具。** 语法检查和引文功能需要安装插件；管理参考文献则可使用 Zotero 或 Mendeley。\n\nAI 助手需要您自己的账号或本地模型。桌面版不支持听写，只有在线文件有版本历史记录。"
+    },
+    "rev:onlyoffice:takeaway": {
+      "h": "ffd9605fdc40",
+      "t": "**如果您想免费离线处理日常 Word 文件，可以选择 ONLYOFFICE。** 不妨试着打开一份带有批注和图片的文档。\n\n在 Word 中打开保存的副本，检查批注是否仍指向正确段落，以及图片说明是否显示正常。\n\n**如果您需要在桌面版中使用邮件合并或 VBA 宏，或者团队已经通过 OneDrive 或 SharePoint 共享文档，请继续使用 Word。** **如果您想要内置参考文献目录，可以试试 LibreOffice Writer 来写论文。**"
+    },
+    "rev:onlyoffice:feedback": {
+      "h": "4e62e613721e",
+      "t": "每款应用的用户反馈来源都列在相应的报告中。对于 ONLYOFFICE Document Editor，我们没有纳入手机和平板应用的评价。"
+    },
+    "rev:onlyoffice:desc": {
+      "h": "c26b150ee845",
+      "t": "ONLYOFFICE 可以免费离线编辑 Word 文件。我们检查了为 Word 用户另存副本时，分页、批注和修订会如何变化。"
+    },
     "rev:onlyoffice:v.intro": {
-      "h": "1217818768fa",
-      "t": "**如果您经常通过电子邮件收到 Word 文件，ONLYOFFICE 很适合您。**您可以在电脑上编辑文件，无需注册账号。我们检查的 12 份文档中，有 9 份在 Word 中重新打开后看起来正常。发送修改后的文件前，请仔细检查题注和批注。本评测介绍的是文档编辑器。"
+      "h": "c4c291841bcc",
+      "t": "**ONLYOFFICE 是一款免费的文字处理软件，适合离线编辑 Word 文件并将文件发回的人。** 它的功能区让人感到熟悉，但分享副本前请检查批注和图片说明。"
     },
     "rev:onlyoffice:v.good[0]": {
-      "h": "96ee055ec519",
-      "t": "**Word 文件通常能保持页数不变。**我们用 ONLYOFFICE 的命令行工具将 22 份已发布的 Word 文件转换为 PDF，其中 18 份的页数与发布者提供的 Word PDF 相同，不过页面内的文字行仍可能移动。在一项规模更大的外部测试中，ONLYOFFICE 服务器版的得分高于较旧版本的 WordCraft、LibreOffice 和 GenOffice Docs。"
+      "h": "f2e042499aa8",
+      "t": "**我们将 ONLYOFFICE 命令行工具生成的 PDF 与发布方提供的 Word PDF 进行比较，大多数文档的页数都保持不变。** 但仍可能有文字换到其他页面。"
     },
     "rev:onlyoffice:v.good[1]": {
       "h": "37b84a6749d4",
@@ -37,16 +77,8 @@
       "t": "**有些办公功能在电脑上无法使用。**文档说明邮件合并仅适用于在线文档；宏使用 JavaScript，而不是 Word 的 VBA，因此现有 Word 宏需要重写。"
     },
     "rev:onlyoffice:v.bad[2]": {
-      "h": "5133449b38c4",
-      "t": "**精细排版可能让您头疼。**有用户表示，单个词或短语的样式无法正常使用。如果您正在写论文，请先测试自己的文档。LibreOffice Writer 内置文献来源列表，也有用户用它完成了整篇博士论文。"
-    },
-    "rev:onlyoffice:choice": {
-      "h": "80616a80e575",
-      "t": "适合日常 Word 文件的免费简洁文字处理软件"
-    },
-    "rev:onlyoffice:reason": {
-      "h": "9cacb8682016",
-      "t": "ONLYOFFICE 使用 Word 自有格式。我们用它的命令行工具转换 22 份已发布的 Word 文件，其中 18 份保持了页数不变。ONLYOFFICE 表示，您可以通过其云服务、其他服务或自己的服务器协同编辑。"
+      "h": "b3e3bd9119c0",
+      "t": "**迁移整篇文档前，先试试论文所用的样式。** 有人反映，单独设置词语和短语的样式时遇到了问题。"
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -76,69 +108,49 @@
       "h": "732869b4b85c",
       "t": "ONLYOFFICE 电子表格编辑器中的虚构渡轮时刻表。将剩余自行车数量从 6 改为 10 后，总数从 23 更新为 27；随后撤销操作，两处数值都会恢复。"
     },
-    "rev:onlyoffice:headline": {
-      "h": "dbd4bf9438e4",
-      "t": "如果您熟悉 Word，ONLYOFFICE 用起来怎么样？"
-    },
-    "rev:onlyoffice:body": {
-      "h": "755865ca2a5a",
-      "t": "**多个文档可以在同一个窗口中打开**，每个文档都有自己的标签页。与 Microsoft 的图片相比，功能区看起来没那么拥挤。修订功能位于 Collaboration 下。"
-    },
-    "rev:onlyoffice:result": {
-      "h": "2ca0a6ce67af",
-      "t": "您可以免费获得一款打开 Word 文件并将其另存为 Word 文件的应用，无需注册账号。同一下载包还包含电子表格和演示文稿应用。"
-    },
-    "rev:onlyoffice:snag": {
-      "h": "a8140ef29417",
-      "t": "一位用户使用一年后表示，相比 LibreOffice 更喜欢 ONLYOFFICE，但可调整的设置不多。"
-    },
-    "rev:onlyoffice:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:onlyoffice:tradeoff": {
-      "h": "8d0deb320ffa",
-      "t": "样式、目录、脚注、修订和 PDF 等常用工具都已内置，**而许多额外功能则需要插件或在线存储。**引用管理（Zotero、Mendeley）和语法检查需要插件；AI 辅助需要您自己的账号或本地模型；桌面版无法使用听写功能；版本历史仅适用于在线文件。"
-    },
-    "rev:onlyoffice:takeaway": {
-      "h": "a10dc912c84a",
-      "t": "**如果您想免费离线办公，日常处理 Word 文件时请选择 ONLYOFFICE**。试着编辑一份带评论和图片的文档。用 Word 打开保存的副本，检查评论是否仍指向正确的段落，以及图片说明是否显示正确。\n\n**如果您需要在桌面版 Word 中进行邮件合并或使用 VBA 宏，或者团队已经通过 OneDrive 或 SharePoint 共享文档，请继续使用 Word**。**如果您希望使用内置的参考文献功能，可以试试 LibreOffice Writer 来撰写论文**。"
-    },
-    "rev:onlyoffice:feedback": {
-      "h": "4e62e613721e",
-      "t": "每款应用的用户反馈来源都列在相应的报告中。对于 ONLYOFFICE Document Editor，我们没有纳入手机和平板应用的评价。"
-    },
     "rev:onlyoffice:perf": {
-      "h": "7dfa5916f380",
-      "t": "LibreOffice Writer 打开一份 836,000 词的带插图文档最快，耗时约两秒。WordCraft 不到三秒，Microsoft Word 约八秒。LibreOffice 保存也最快，不过四款应用都不到两秒。ONLYOFFICE 用五分钟以上才完成对一份 1.7 百万词文档中 5,168 处匹配内容的修改，其他三款只用了几秒。"
+      "h": "bdb5695d0c5e",
+      "t": "**LibreOffice Writer 打开和保存长篇插图文档的速度最快，而 WordCraft 替换草稿全文的速度最快。** 在 ONLYOFFICE 中，这项替换操作耗时超过五分钟；在 Word 和另外两款编辑器中只需几秒。"
     },
     "rev:onlyoffice:method[0][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word 是其自有格式的参照标准，因此我们没有单独测试它。在总体评分中，Word 按满分计算。"
+      "h": "80ebfcb601cf",
+      "t": "ONLYOFFICE 和 WordCraft 的命令行工具在 22 份文档中有 18 份保持了页数，LibreOffice Writer 有 15 份，GenOffice Docs 已完成的 21 份中有 18 份。ONLYOFFICE 其余四份 PDF 的页数都相差一页，其中三份至少有一半文字换到了其他页面。"
     },
     "rev:onlyoffice:method[1][0]": {
-      "h": "a17698e92bf3",
-      "t": "我们选取了英国政府网站 GOV.UK 上发布的 20 份 Word 文档。一个 AI 智能体自行挑选了其中 18 份文档的网页，另外两份则按固定规则选出。计入结果的 12 份文档中，智能体选中了 11 份。在任何应用保存副本之前，两份网页清单就已确定。之后，我们将三份包含电子邮件地址的文档换成了同一网页清单中通过检查的其他文档。当时有些应用已经保存了这三份文档的副本，但我们还没有在 Word 中打开过它们。一个脚本对每份文档做了一处小修改并保存。我们使用的是 ONLYOFFICE 10.0.0 自带的窗口。我们在 Microsoft Word 中打开保存后的副本，并将页面与原文件进行比较。只有 12 份文档计入结果，因为另外 8 份使用的字体并未同时安装在两台测试 Mac 上。"
+      "h": "f8c976e3bc54",
+      "t": "WordCraft 的 13 份文件和 ONLYOFFICE 的 7 份文件中，至少 95% 的文字与原位置相差约 2 mm 以内。我们使用的是 Mac 和 WordCraft 0.21.0，与 Get 安装的网页版不同。"
     },
     "rev:onlyoffice:method[2][0]": {
-      "h": "5a8445774f4d",
-      "t": "对于 WordCraft、GenOffice Docs 和 LibreOffice Writer，文档必须在编辑器中显示正常，并且在 Word 中打开后也保持正常。ONLYOFFICE 只统计在 Word 中打开后显示正常的文档数量。AI 模型在不知道文档由哪款应用保存的情况下比较页面。首次统计后，我们增加了一项检查。在这 12 份文档中，有 8 份可能因编辑操作本身而发生变化，因此我们在 Word 中进行相同编辑，再次比较。如果 Word 也会造成相同变化，就不计为应用的问题。我们在看到新结果前就确定了这条规则。Claude Opus 5.6 这一 AI 模型负责第二轮比较，使 ONLYOFFICE 的统计数量增加了一份。我们还没有检查原始文档在 ONLYOFFICE 中的显示效果。"
+      "h": "69a87232bc7d",
+      "t": "另一项针对 1,000 份文件的比较中，ONLYOFFICE 服务器版排名高于 WordCraft 0.19.1、LibreOffice 和 GenOffice Docs。我们的长文档测试包括一本 336 页的书，以及一份使用命令行工具后仍保持 44 页的联合国预算文件。"
     },
     "rev:onlyoffice:method[3][0]": {
-      "h": "3a4b3f76cbc0",
-      "t": "Homebrew 在我们检查的 12 个月中，每个月都会列出一个新版 Mac 版 Word。"
+      "h": "c7ab263b670f",
+      "t": "Word 是其自有格式的参照标准，因此我们没有单独测试。它在总体评分中计为满分。"
     },
     "rev:onlyoffice:method[4][0]": {
+      "h": "a17698e92bf3",
+      "t": "我们选取了 20 份发布在英国政府网站 GOV.UK 上的 Word 文档。AI 智能体自行选择了其中 18 份文档对应的网页，另外两份则由固定规则选出。在计入评分的 12 份文档中，智能体选出了 11 份。两份网页列表都在任何应用保存副本之前确定。之后，我们将三份含有电子邮件地址的文档替换为列表中通过检查的其他文档。有些应用当时已经保存了这三份文档的副本，但我们尚未在 Word 中打开过它们。脚本在每份文档中做了一处小改动并保存。我们使用 ONLYOFFICE 10.0.0 自带的窗口操作，然后在 Microsoft Word 中打开保存的副本，与原文档逐页比较。只有 12 份文档计入结果，因为其余八份使用的字体并未同时安装在我们的两台测试 Mac 上。"
+    },
+    "rev:onlyoffice:method[5][0]": {
+      "h": "5a8445774f4d",
+      "t": "对于 WordCraft、GenOffice Docs 和 LibreOffice Writer，文档必须在编辑器中显示正确，并且在 Word 中打开后也保持正确。ONLYOFFICE 只显示在 Word 中打开后正确的文档数量。AI 模型在不知道文档由哪个应用保存的情况下比较页面。第一次统计后，我们增加了一项检查。在这 12 份文档中，有八份的改动本身可能导致内容移动，因此我们在 Word 中做了相同改动并再次比较。Word 也会造成的变化不计入应用的失分。我们在看到新结果之前就确定了这条规则。第二次比较由一个 AI 模型 Claude Opus 5.6 完成，为 ONLYOFFICE 的统计结果增加了一份文档。我们尚未检查这些原文档在 ONLYOFFICE 中的显示效果。"
+    },
+    "rev:onlyoffice:method[6][0]": {
+      "h": "3a4b3f76cbc0",
+      "t": "我们检查的 12 个月里，Homebrew 每个月都会列出一个新版 Mac 版 Word。"
+    },
+    "rev:onlyoffice:method[7][0]": {
       "h": "5b4e6fd5b1e5",
-      "t": "2026 年 12 月 23 日，我们亲自测试了 Word 16.118 的引用、AI 写作面板、分栏和查找替换功能。12 月 24 日，我们查看了 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 打印窗口中的页面选择选项，没有实际打印。同一天，我们尝试在 Agent-Native Desktop 0.2.2068 和 Chrome 中使用 WordCraft 0.21.0 网页版进行打印。我们无法确认 Word 是否能在 Linux 上运行。此项按零分计算，而且无论答案如何，其功能评级都不变。"
+      "t": "我们于 December 23, 2026 亲自测试了 Word 16.118 的引文功能、AI 写作面板、分栏和查找替换。December 24，我们查看了 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 打印窗口中的页面选择选项，没有实际打印。同一天，我们尝试在 Agent-Native Desktop 0.2.2068 和 Chrome 中从 WordCraft 0.21.0 网页版打印。我们无法确认 Word 是否能在 Linux 上运行，因此该项计为零；无论答案如何，其功能评级字母都不变。"
     },
     "rev:onlyoffice:compat.heading": {
-      "h": "c89d41153c24",
-      "t": "可以把 ONLYOFFICE 文件发回给使用 Word 的人吗？"
+      "h": "c6fc9a768e38",
+      "t": "我可以把修改后的文档发回 Word 吗？"
     },
     "rev:onlyoffice:compat.body": {
-      "h": "e4dbf35cbea7",
-      "t": "用 ONLYOFFICE 桌面应用保存已发布的 Word 文件后，正文、表格和脚注都保持完整；一位用户表示，他在两款应用中编辑简历时没有遇到格式变化。"
+      "h": "c534458611ae",
+      "t": "**从 ONLYOFFICE 桌面应用保存已发布的 Word 文件后，正文、表格和脚注都保持完整。** 一位用户表示，他们在两个应用中编辑简历时，格式没有变化。"
     },
     "rev:onlyoffice:compat.evidence": {
       "h": "4c1395947948",
@@ -185,12 +197,12 @@
       "t": "ONLYOFFICE 帮助文档称，宏使用 JavaScript，而不是 Word 的 VBA，因此现有宏需要重写。"
     },
     "rev:onlyoffice:story:word-files.heading": {
-      "h": "ea1535a65b6e",
-      "t": "生成 PDF 时，分页会和 Word 一样吗？"
+      "h": "016531a7d3b9",
+      "t": "我的 PDF 会和 Word 一样分页吗？"
     },
     "rev:onlyoffice:story:word-files.body": {
-      "h": "64a791c82bba",
-      "t": "**大多数 PDF 的页数相同，但段落位置可能会变化。**请检查您提供给读者的页码。使用 ONLYOFFICE 命令行工具生成的 PDF 中，有 22 份里有 18 份与作者用 Word 生成的 PDF 页数一致。其余四份各只多了一页或少了一页，但其中三份至少有一半的词落在了不同的页面上。\n\nWordCraft 也有 22 份中的 18 份页数保持不变；LibreOffice Writer 有 15 份，GenOffice Docs 在完成转换的 21 份中有 18 份保持不变。WordCraft 在保持文字位置不变方面表现更好。13 份文件中，至少 95% 的词与原位置相差约 2 mm 以内。ONLYOFFICE 有 7 份达到这一标准。\n\n这些 PDF 是我们在 Mac 上使用各应用的命令行工具生成的，其中包括 WordCraft 0.21.0。Get 会安装 WordCraft 网页版。一项独立的 1,000 份文件测试中，ONLYOFFICE 服务器版的排名高于 WordCraft 0.19.1、LibreOffice 和 GenOffice Docs。"
+      "h": "85587b8fc988",
+      "t": "**请检查您提供给读者的页码。** 大多数 PDF 保持了原始页数，但即使只差一页，也可能导致一半文字出现在不同页面上。\n\nWordCraft 保持页数的频率同样高，而且更多文字留在了接近原来的位置。这些结果来自命令行工具，因此无法说明网页版编辑器处理您的文件时会怎样。\n\n另一项比较中，ONLYOFFICE 服务器版在这些编辑器中排名第一。决定用它处理长篇项目之前，先试试带插图的一章。"
     },
     "rev:onlyoffice:story:word-files.img[0].alt": {
       "h": "ca9978ea4c16",
@@ -225,12 +237,12 @@
       "t": "，其作者也开发了一款同类工具。我们的页数统计不包括一份阿拉伯语文档和一份中文文档，因为我们无法匹配它们使用的字体。"
     },
     "rev:onlyoffice:story:reviewing.heading": {
-      "h": "cda579286626",
-      "t": "ONLYOFFICE 能处理批注和修订吗？"
+      "h": "d771c5e6c105",
+      "t": "审阅草稿有多方便？"
     },
     "rev:onlyoffice:story:reviewing.body": {
-      "h": "b258e4d47c57",
-      "t": "**您可以按顺序逐条处理草稿中的批注。**左侧列表会将每条批注与对应段落配对，和 Word 的批注列表很像。每位审阅者都有自己的颜色，页面上方提供 Accept 和 Reject。您还可以比较或合并两份草稿。\n\n**合并修改前请先保留一份副本。**我们保存的某些文件中，修订被拆成了更小的片段，隐藏批注也丢失了与页面的链接。一位用户表示，团队在使用修订和版本时遇到问题，导致数天的工作成果受损，几年前便离开了这款应用。"
+      "h": "2a386a79dd68",
+      "t": "**您可以轻松地逐条查看草稿中的批注。** 左侧列表将每条批注与对应段落配对，和 Word 的批注列表很像。\n\n每位审阅者都有自己的颜色，页面上方有“接受”和“拒绝”选项。\n\n您还可以比较或合并两份草稿。\n\n**合并修改前请留一份副本。** 我们保存的部分文件中，修订内容被拆成了更小的片段，隐藏批注也失去了与页面的关联。\n\n一位用户表示，他们的团队几年前离开了该应用，因为修订和版本问题让他们损失了好几天的工作成果。"
     },
     "rev:onlyoffice:story:reviewing.img[0].alt": {
       "h": "d1918b57769c",
@@ -253,12 +265,12 @@
       "t": "。"
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "2980f0edaea1",
-      "t": "ONLYOFFICE 能取代 Google Docs，方便多人协作写作吗？"
+      "h": "32bb8d84b770",
+      "t": "团队可以一起写文档吗？"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "2cc42a3e1a22",
-      "t": "**可以，前提是团队有共享文档的地方。**ONLYOFFICE 的帮助文档介绍了通过其免费云服务、Nextcloud、Dropbox 或自己的服务器共同编辑的方式，**既可以实时协作，也可以在有人保存时同步。**一位用户称团队连续一年都在使用协作编辑；另一个团队则在 2023 年的一次更新后无法连接文件服务器。我们没有亲自测试，建议您先和团队一起试用，再决定是否迁移。"
+      "h": "060c0794c52f",
+      "t": "**可以，只要团队有共享文档的位置。** ONLYOFFICE 表示，您可以通过其云服务、Nextcloud、Dropbox 或自己的服务器实时编辑，也可以在保存时交换修改内容。\n\n一位用户称赞团队协作编辑一年后的体验；另一个团队则在 2023 年更新后无法连接文件服务器。我们尚未亲自测试共同创作功能，因此迁移前请先测试您的配置。"
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -281,12 +293,12 @@
       "t": "。"
     },
     "rev:onlyoffice:story:long-documents.heading": {
-      "h": "6ba8209ff8ca",
-      "t": "ONLYOFFICE 能处理论文或长篇报告吗？"
+      "h": "d5f1fcd8ee2b",
+      "t": "它能处理论文或长篇报告吗？"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "2993af299c86",
-      "t": "**我们会用它来写长篇报告。**在一本 336 页的书中，使用查找和替换修改全文后，更新目录也都正确无误。命令行工具处理一份联合国预算时保持了 44 页，不过页面内的文字位置有所变化。\n\n**写论文的话，建议先试试带引文的章节。**ONLYOFFICE 提供脚注、公式、“Headings”面板，以及 Zotero 和 Mendeley 插件。有人反映，单独设置词语和短语的样式不太顺手。LibreOffice Writer 内置了书目管理功能，另有人用它写了学位论文。"
+      "h": "492ecd8b31e4",
+      "t": "**我们会用它处理长篇报告。** 全书范围的替换和更新目录的结果都正确，不过预算 PDF 中有些文字在页面内发生了移动。\n\n**请先试试带引文的一章。** ONLYOFFICE 列出了脚注、公式、“标题”面板，以及用于 Zotero 和 Mendeley 的插件。\n\n有人反映，单独设置词语样式时遇到了问题。LibreOffice Writer 内置参考文献目录，另有人用它写过学位论文。"
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -321,8 +333,8 @@
       "t": "ONLYOFFICE 真的免费吗？"
     },
     "rev:onlyoffice:qa[0][1]": {
-      "h": "c26919e79266",
-      "t": "**是的，在自己的电脑上使用免费。**Windows、Mac 和 Linux 版桌面应用免费且开源。该公司另售付费云服务和服务器方案。Microsoft Word 随 Microsoft 365 Personal 订阅的价格为每月 $9.99 或每年 $99.99。使用 Microsoft 账户即可免费使用网页版 Word。"
+      "h": "f0bdcd5f5a91",
+      "t": "**是的，Windows、Mac 和 Linux 上的桌面应用均免费且开源。** 该公司还销售云服务和服务器方案。\n\nWord 网页版可使用 Microsoft 账号免费访问。Microsoft 365 Personal 包含桌面版 Word，价格为每月 $9.99 或每年 $99.99。"
     },
     "rev:onlyoffice:qa[0][2]": {
       "h": "439d6870ec55",
@@ -357,8 +369,8 @@
       "t": "处理 Word 文件，ONLYOFFICE 和 LibreOffice 哪个更好？"
     },
     "rev:onlyoffice:qa[3][1]": {
-      "h": "0b14b17c33ab",
-      "t": "**如果您看重版面保真度，选 ONLYOFFICE。**在我们的命令行检查中，ONLYOFFICE 在 22 个文件中有 18 个保住了页数，LibreOffice 则有 15 个；在一项外部的 1,000 个文件基准测试中，ONLYOFFICE 服务器版的排名也更高。LibreOffice Writer 在本地邮件合并和内置书目管理方面更强。"
+      "h": "6e9cfa1bfa7b",
+      "t": "**在我们的 PDF 比较中，ONLYOFFICE 更常保持原始页数。** Writer 在本地邮件合并和内置参考文献管理方面更强。"
     },
     "rev:onlyoffice:qa[3][2]": {
       "h": "5f5a3ecfe828",
@@ -517,8 +529,8 @@
       "t": "两款应用都能生成供读者阅读的 PDF。"
     },
     "orig:word:plans": {
-      "h": "20e10c7368c2",
-      "t": "Microsoft 365 Personal 包含桌面版 Word，在美国一个人的订阅价格为每月 $9.99 或每年 $99.99。使用 Microsoft 账户可免费使用网页版 Word。"
+      "h": "5a5d338cf0bc",
+      "t": "美国地区的 Microsoft 365 Personal 为一人提供桌面版 Word，价格为每月 $9.99 或每年 $99.99。**Word 网页版可使用 Microsoft 账号免费访问。**"
     },
     "orig:word:guideLink": {
       "h": "a150695a46d6",
@@ -541,16 +553,16 @@
       "t": "Microsoft Word for Mac 中，咖啡饮品表格上方打开了表格样式"
     },
     "orig:word:perf.summary": {
-      "h": "7dfa5916f380",
-      "t": "LibreOffice Writer 打开一份包含 836,000 个单词的图文文档最快，大约只用了两秒。WordCraft 用时不到三秒，Microsoft Word 大约用了八秒。LibreOffice 保存速度也最快，不过四款应用的保存时间都不到两秒。在一份包含 1.7-million 个单词的文档中替换 5,168 处匹配内容，ONLYOFFICE 用了五分多钟，另外三款只用了几秒钟。"
+      "h": "bdb5695d0c5e",
+      "t": "**LibreOffice Writer 打开和保存长篇插图文档的速度最快，而 WordCraft 替换草稿全文的速度最快。** 在 ONLYOFFICE 中，这项替换操作耗时超过五分钟；在 Word 和另外两款编辑器中只需几秒。"
     },
     "orig:word:perf.scope": {
-      "h": "43d17ea25372",
-      "t": "长篇带插图 Word 文档中三项任务的中位耗时，每项进行三轮 · December 25, 2026"
+      "h": "e58abafd9f4f",
+      "t": "Word 打开这本书的时间最长，但四款编辑器都在两秒内完成了保存。"
     },
     "orig:word:perf.method": {
-      "h": "1ff9e8a8a81d",
-      "t": "December 25, 2026 · 原书共 209,128 词，包含 13 张图片。我们通过重复这本书的内容制作了更长的版本。打开的文档有 836,392 词、49 张图片，约 1,300 页。我们累计了四段等待时间：执行“打开”命令、选择文件、第一页加载完成，以及按下 Return 后文字显示出来。用于替换的文档有 1,672,744 词。我们将 “mountain” 替换为 “icefield”，共 5,168 处，区分大小写并匹配 “mountains” 等词。两个词都已填入。我们从点击“全部替换”开始计时，直到最后一处更改显示在屏幕上，然后检查保存的文件，确认 5,168 处都已替换。用于保存的文档有 418,216 词和 25 张图片，我们先对其中的 “glacier” 进行了 708 次不计时的替换。然后将文件另存为新的 .docx 文件。我们从最后一次启动保存的点击或按键开始计时，直到文件保存完成。选择文件名和文件夹的时间不计入。WordCraft 网页版通过 Chrome 的保存窗口进行保存。我们检查了文本、替换内容和图片数量，但没有检查格式。每款应用都在各自的 Mac mini 上运行三次，设备搭载 M4 芯片、16 GB 内存和 macOS 26.6.2（Word 16.118.1、Chrome 159.0.8154.113 中的 WordCraft、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice 的三次保存结果来自一组重复测试，因为另一次登录打乱了第一次测试。"
+      "h": "c12f3cd1ca7b",
+      "t": "December 25, 2026 · 每项任务我们进行了三轮测试并取中位数。这本书本身有 209,128 个单词和 13 张图片。我们通过重复书的内容制作了更长的版本。打开测试用的版本有 836,392 个单词、49 张图片，约 1,300 页。我们累计记录了四段等待时间：点击“打开”命令后、选择文件后、第一页加载完成后，以及输入 Return 后该内容显示在页面上所需的时间。用于替换的版本有 1,672,744 个单词。我们将 “mountain” 替换为 “icefield” 5,168 次，区分大小写，并包含 “mountains” 等单词。替换前这两个词都已填好。我们从点击“全部替换”开始计时，直到最后一处修改显示在屏幕上，然后检查保存的文件，确认全部 5,168 处修改都已完成。用于保存的版本有 418,216 个单词和 25 张图片，我们先在其中进行了 708 处未计时的 “glacier” 替换。我们用新名称将其保存为 .docx 文件。从最后一次启动保存的点击或按键开始计时，直到文件保存完成。选择名称和文件夹的时间不计入。WordCraft 网页版通过 Chrome 的保存窗口保存文件。我们检查了文本、替换结果和图片数量，但没有检查格式。每款应用都在各自配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac mini 上运行三次（Word 16.118.1、Chrome 中的 WordCraft 159.0.8154.113、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice 的三次保存测试来自一次重复测试；之前另一次登录中断了首轮测试。"
     },
     "orig:word:perf.limits": {
       "h": "f32acc7094d8",
@@ -581,8 +593,8 @@
       "t": "您的 Word 文件看起来会一样吗？"
     },
     "orig:word:st:word-file-layout.body": {
-      "h": "7b6054fa911a",
-      "t": "**检查分页位置。**我们将各编辑器用同一份文档生成的 PDF 与 Word 原文件进行比较。WordCraft 最常能让文字保持在原来的位置附近。这里有一份文档在 LibreOffice Writer 中打开后，首行被移到了上一页。有些 GenOffice Docs 生成的 PDF 丢失了信头，因此请检查信件的第一页。\n\n**在 WordCraft 中编辑后，文件在 Word 中打开时可能看起来不同。**一份在 LibreOffice Writer 中编辑并保存的文档，脚注编号从 8 开始，而不是 1。ONLYOFFICE 保存的文件中，隐藏评论有时会丢失与页面的关联，图片说明中的文字也会连在一起。如果需要来回传递编辑内容，请保留原文件。"
+      "h": "48004e70d1fd",
+      "t": "**请检查分页位置。** 在我们与 Word 比较的 PDF 中，WordCraft 最常让文字留在接近原来的位置。\n\n在一份文档中，LibreOffice Writer 将首行移到了上一页。部分 GenOffice Docs PDF 丢失了信头，因此也请检查第一页。\n\n**交换修改内容时，请保留原始文件。** 在一份由 Writer 保存的文档中，脚注编号从 8 开始，而不是从 1 开始。\n\n在部分 ONLYOFFICE 文件中，隐藏批注失去了与页面的关联，图片说明中的文字也连在了一起。"
     },
     "orig:word:st:word-file-layout.img[0].alt": {
       "h": "e36c846bb8da",

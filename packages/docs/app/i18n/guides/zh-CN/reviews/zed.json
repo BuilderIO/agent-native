@@ -89,8 +89,8 @@
       "t": "Zed 中打开了排期项目，中间显示 round-robin.ts 代码，右侧显示项目文件"
     },
     "rev:zed:perf": {
-      "h": "18995b96abce",
-      "t": "处理大型文件时，VS Code 最先完成“全部替换”。对超过一百万行进行排序时，Zed 快了几秒，在同时编辑方面也领先。Agent-Native 中的 VS Code (OSS) 在这三项测试中都耗时最长。"
+      "h": "32cbd392755e",
+      "t": "**VS Code 在大文件中最先完成了“全部替换”。** Zed 在排序超过一百万行时快了好几秒，在同时编辑方面也领先。Agent-Native 中的 VS Code (OSS) 在这三项测试中都耗时最长。"
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -157,20 +157,28 @@
       "t": "Zed 能使用你已经付费订阅的 AI 吗？"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "d4b590327f8f",
-      "t": "Zed 的指南列出了 Claude、Codex、Copilot 和 OpenCode，您可以连接这些智能体，Zed 不会另收连接费。登录和计费由服务提供商负责。\n\n**请确认您的套餐支持您想用的智能体。**"
+      "h": "75759b04644d",
+      "t": "Zed 的指南列出了 Claude、Codex、Copilot 和 OpenCode，你可以连接这些智能体，无需向 Zed 单独支付连接费用。登录和计费由服务商处理。"
     },
-    "rev:zed:story:agents.b[1].img[0].alt": {
+    "rev:zed:story:agents.b[1].t[0]": {
+      "h": "b953e8721acf",
+      "t": "**请确认你的套餐涵盖了想使用的智能体。**"
+    },
+    "rev:zed:story:agents.b[2].img[0].alt": {
       "h": "7723e22d9236",
-      "t": "Zed 中显示按项目分组的 AI 对话列表，其中一个对话正在逐步执行计划"
+      "t": "Zed 中按项目分组的 AI 对话列表，其中一个对话正在执行计划"
     },
-    "rev:zed:story:agents.b[1].img[1].alt": {
+    "rev:zed:story:agents.b[2].img[1].alt": {
       "h": "3d1278b62e7d",
-      "t": "Cursor 左侧显示代理列表，中间显示已完成工作的摘要，右侧显示已更改的文件"
+      "t": "Cursor 左侧显示智能体列表，中间显示已完成工作的摘要，右侧显示已更改的文件"
     },
-    "rev:zed:story:agents.b[2].t[0]": {
-      "h": "5f6c9bb1982b",
-      "t": "先别取消任何服务。**智能体在 Zed 中的表现可能和在自己的应用中不同。**有位用户在 Zed 中使用 Codex，但更喜欢在自己的应用中使用 Claude。\n\n我们还没有亲自连接这些智能体，请先试试您平时的工作流程。"
+    "rev:zed:story:agents.b[3].t[0]": {
+      "h": "817a2b793105",
+      "t": "先别取消任何服务。**智能体在 Zed 中的表现可能与在自己的应用中不同。** 有人曾在 Zed 中使用 Codex，但更喜欢在 Claude 自己的应用中使用它。"
+    },
+    "rev:zed:story:agents.b[4].t[0]": {
+      "h": "98eac967a745",
+      "t": "我们还没有亲自连接这些智能体，所以请先试试你平时的工作。"
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +233,12 @@
       "t": "VS Code 中一个文件的新旧代码分别显示在左右两侧，新增内容以绿色标出"
     },
     "rev:zed:story:changes.b[2].t[0]": {
-      "h": "c0a5c2ba6888",
-      "t": "智能体修改大量文件时，所有内容都集中在一个页面里，可能会让人觉得累。一位开发者觉得这种方式很难用，另一位喜欢 Zed 的用户仍更愿意用 VS Code 检查 AI 的编辑内容。\n\n**如果您一天中的大部分工作都是这样，请先在两款应用中各试一次大规模更改，再决定是否切换。**"
+      "h": "7f98924835e5",
+      "t": "智能体改动很多文件时，只看那一个页面可能会让人疲惫。一位开发者觉得这样很费劲，另一位喜欢 Zed 的开发者仍更喜欢用 VS Code 检查 AI 的改动。"
+    },
+    "rev:zed:story:changes.b[3].t[0]": {
+      "h": "55180eaca210",
+      "t": "**如果你大部分时间都在做这类工作，切换前请在两款应用中各试一次大型改动。**"
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -309,8 +321,12 @@
       "t": "VS Code 在同一处冲突上打开合并编辑器，将传入版本和当前版本并排显示在结果上方"
     },
     "rev:zed:story:conflicts.b[2].t[0]": {
-      "h": "742b466fabd6",
-      "t": "**如果需要从每个版本中挑选部分内容来合并，VS Code 更合适。**它会将两个版本并排显示在上方，并在下方单独显示合并结果，方便您查看要组合的内容。在 Zed 中，您需要直接在文件里手动编辑这些内容。\n\n如果您的团队经常修改同一段代码，这是继续安装 VS Code 的好理由。"
+      "h": "9209e671c2c9",
+      "t": "**如果需要结合不同版本中的内容，VS Code 更合适。** 它会在单独的结果区上方显示两个版本，让你看清要合并哪些内容。在 Zed 中，你得在文件里手动编辑合并后的内容。"
+    },
+    "rev:zed:story:conflicts.b[3].t[0]": {
+      "h": "1e0c5aa0ca20",
+      "t": "如果你的团队经常修改相同的代码，这就是继续安装 VS Code 的好理由。"
     },
     "rev:zed:story:conflicts.credit[0]": {
       "h": "949b2bad4e06",
@@ -337,16 +353,20 @@
       "t": "Zed 的调试器够好吗？可以不用 VS Code 吗？"
     },
     "rev:zed:story:debugging.b[0].t[0]": {
-      "h": "0d6d5d89a5fc",
-      "t": "**对于一个小型 TypeScript 项目，Zed 足以完成基本工作。**您可以在某一行暂停、逐步执行代码、检查变量并尝试运行表达式。它与 VS Code 的主要区别在于面板的位置。\n\nZed 将这些内容放在代码下方的一个面板中，而 VS Code 会把调用堆栈和断点放在左侧。"
+      "h": "a0ccc9c98528",
+      "t": "**对于小型 TypeScript 项目，Zed 已能满足基本需求。** 你可以在某一行暂停，逐步执行代码，检查变量并尝试表达式。与 VS Code 的主要区别在于各项功能的位置。"
     },
-    "rev:zed:story:debugging.b[1].img[0].alt": {
+    "rev:zed:story:debugging.b[1].t[0]": {
+      "h": "97ff97c9128c",
+      "t": "Zed 将这些内容放在代码下方的同一个面板中，而 VS Code 会把调用堆栈和断点放在左侧。"
+    },
+    "rev:zed:story:debugging.b[2].img[0].alt": {
       "h": "7e0db0e1f796",
-      "t": "Zed 在脚本第 16 行暂停，调试器的堆栈帧、控制台和终端在代码下方排列显示"
+      "t": "Zed 在脚本的第 16 行暂停，代码下方依次显示调试器的堆栈帧、控制台和终端"
     },
-    "rev:zed:story:debugging.b[2].t[0]": {
+    "rev:zed:story:debugging.b[3].t[0]": {
       "h": "ab366366823a",
-      "t": "编程语言比布局更重要。请确认 Zed 支持您使用的语言的调试器，再在自己的项目中试用。"
+      "t": "编程语言比布局更重要。请确认 Zed 支持你所用语言的调试器，然后在自己的项目中试一试。"
     },
     "rev:zed:story:debugging.credit[0]": {
       "h": "c707ee4ecc24",
@@ -677,8 +697,8 @@
       "t": "用于基于相同开放核心构建的桌面应用"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "t": "处理大型文件时，VS Code 最先完成全部替换。排序超过一百万行时，Zed 快了几秒，同时编辑时也领先。Agent-Native 中的 VS Code (OSS) 在这三项任务中都用时最长。"
+      "h": "32cbd392755e",
+      "t": "**VS Code 在大文件中最先完成了“全部替换”。** Zed 在排序超过一百万行时快了好几秒，在同时编辑方面也领先。Agent-Native 中的 VS Code (OSS) 在这三项测试中都耗时最长。"
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",
@@ -803,54 +823,6 @@
     "orig:vs-code:st:side-by-side-files.img[1].alt": {
       "h": "7472926a12a1",
       "t": "Zed 中的拆分窗格。"
-    },
-    "hl:zed[0].text": {
-      "h": "043c1b6fb147",
-      "t": "大约三个月前我换用了 Zed，说实话，我很喜欢。它运行顺畅，不会卡顿，也不会占用我所有的 RAM。"
-    },
-    "hl:zed[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[1].text": {
-      "h": "46fa95d26b3e",
-      "t": "我从 VSCode 换到 Zed 后，立刻点了“disable AI”按钮。真舒服。"
-    },
-    "hl:zed[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[2].text": {
-      "h": "fb432c0bdf93",
-      "t": "多缓冲区结果很棒，用来“亲手”搜索和替换尤其方便。"
-    },
-    "hl:zed[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[3].text": {
-      "h": "ff433dfc95d3",
-      "t": "我真的很想用 Zed，它的技术方案和产品设计看起来都很棒。不过用了几个月后，我不得不放弃，因为 TypeScript LSP 实在慢得让人受不了。比 VSCode 慢了一个数量级，检查一次更改经常要超过 10 秒。"
-    },
-    "hl:zed[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[4].text": {
-      "h": "e4a2089dd39b",
-      "t": "我很喜欢 Zed，也想用它，但需要高效写代码时，我总会回到 VSCode，而不是把时间花在折腾编辑器上。"
-    },
-    "hl:zed[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[5].text": {
-      "h": "72440571602f",
-      "t": "也许我只是需要适应一下，但用 Git 集成审查代码时，我很难看明白；所有更改都塞进一个大编辑器里，比逐个文件展示更难理解；所以审查 LLM 生成的大量更改让我很疲惫。"
-    },
-    "hl:zed[5].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
     },
     "gr:reviews/zed:Visual Studio Code:Compatibility.s": {
       "h": "aa5e2824ccb1",

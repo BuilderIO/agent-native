@@ -101,8 +101,8 @@
       "t": "VS Code (OSS) 中打开着一个 TypeScript 文件。定位到第 6 行的 plan 函数并将其折叠后，第 7 行的函数体会收起。展开后第 7 行重新显示，随后光标回到第 1 行。"
     },
     "rev:code-server:perf": {
-      "h": "18995b96abce",
-      "t": "处理大型文件时，VS Code 最先完成“全部替换”。对超过一百万行的内容进行排序时，Zed 快了几秒，在同时编辑方面也领先。Agent-Native 中的 VS Code (OSS) 在这三项任务上都耗时最长。"
+      "h": "32cbd392755e",
+      "t": "**VS Code 在大型文件中率先完成了“全部替换”。** Zed 在排序超过一百万行时快了几秒，在同时编辑方面也领先。Agent-Native 中的 VS Code (OSS) 在这三项测试中都耗时最长。"
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -393,16 +393,20 @@
       "t": "可以同时查看所有已打开的文件吗？"
     },
     "rev:code-server:story:open-files.b[0].t[0]": {
-      "h": "924897297952",
-      "t": "**如果你经常打开很多文件，值得添加这个模组。**顶部的标签页很快就会挤得看不清。Vertical Tabs 模组会改为在侧边列出文件，那里有足够空间显示完整文件名。\n\n如果只打开几个文件，普通标签页就够用了。"
+      "h": "cf8a34ab6b51",
+      "t": "**如果您经常打开很多文件，值得添加。** 顶部的标签页很快就会挤得难以辨认，因此 Vertical Tabs 模组会将文件列在侧边，方便显示完整文件名。"
     },
     "rev:code-server:story:open-files.b[1].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "如果你把窗口拆分，文件列表会按窗口区域分组，方便你看出每个文件的位置。你也可以搜索列表。"
+      "h": "b62fd37d931d",
+      "t": "只打开少量文件时，普通标签页就够用了。"
     },
-    "rev:code-server:story:open-files.b[2].img[0].alt": {
+    "rev:code-server:story:open-files.b[2].t[0]": {
+      "h": "6bb8b21d9b44",
+      "t": "如果您将窗口分屏，列表会按区域分组，方便您分辨文件所在位置。您也可以搜索列表。"
+    },
+    "rev:code-server:story:open-files.b[3].img[0].alt": {
       "h": "6a6b22c55235",
-      "t": "安装了 Vertical Tabs 模组的 VS Code (OSS)，在代码旁分成两组列出六个已打开的文件"
+      "t": "安装 Vertical Tabs 模组的 VS Code (OSS)，在代码旁分两组列出六个已打开的文件"
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",
@@ -689,8 +693,8 @@
       "t": "用于同一开放核心打造的桌面应用"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "t": "在大文件上执行全部替换时，VS Code 最快完成。在对超过一百万行进行排序时，Zed 快了几秒，同时编辑时也领先。Agent-Native 中的 VS Code (OSS) 在这三项任务上都耗时最长。"
+      "h": "32cbd392755e",
+      "t": "**VS Code 在大型文件中率先完成了“全部替换”。** Zed 在排序超过一百万行时快了几秒，在同时编辑方面也领先。Agent-Native 中的 VS Code (OSS) 在这三项测试中都耗时最长。"
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",
@@ -815,54 +819,6 @@
     "orig:vs-code:st:side-by-side-files.img[1].alt": {
       "h": "7472926a12a1",
       "t": "Zed 中的分屏。"
-    },
-    "hl:code-server[0].text": {
-      "h": "74e1e14ee97f",
-      "t": "如果把电脑任务交给云端处理，而且不需要进行图形密集型操作，那么每天用性能较弱的平板电脑也会非常轻松。"
-    },
-    "hl:code-server[0].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News，2024"
-    },
-    "hl:code-server[1].text": {
-      "h": "8bcdfe04abc5",
-      "t": "我经常在 Boox 平板上配蓝牙键盘使用，效果很好。"
-    },
-    "hl:code-server[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News，2023"
-    },
-    "hl:code-server[2].text": {
-      "h": "5358fe361f64",
-      "t": "……无论我从哪里连接，体验几乎都完全一样。"
-    },
-    "hl:code-server[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:code-server[3].text": {
-      "h": "e8821cd1cc16",
-      "t": "遗憾的是，我用 code-server、vscodium 等工具时，在专有扩展方面遇到了太多问题，而我的实际开发机器在云端，所以我依赖 Remote Dev 扩展。"
-    },
-    "hl:code-server[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News，2023"
-    },
-    "hl:code-server[4].text": {
-      "h": "ad1c001b96d5",
-      "t": "所以，从编辑器切换到网页时，编辑器通常会被挂起；切回来时就得刷新，而且 SSH 连接、调试器或其他正在运行的内容也会断开。"
-    },
-    "hl:code-server[4].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News，2023"
-    },
-    "hl:code-server[5].text": {
-      "h": "04214d8b0bad",
-      "t": "在 iPad Safari 中使用 code-server 时，Cmd+N 等快捷键无法使用，而且 Safari 的界面还占用了非常宝贵的屏幕空间。"
-    },
-    "hl:code-server[5].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News，2021"
     },
     "gr:reviews/code-server:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

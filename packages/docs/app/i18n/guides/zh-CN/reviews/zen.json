@@ -41,8 +41,8 @@
       "t": "功能"
     },
     "rev:zen:tradeoff": {
-      "h": "fb6ffdb132fb",
-      "t": "Zen 提供空间、文件夹、分屏视图和链接预览。您需要用 Firefox 附加组件替代 Chrome 扩展；Zen 表示，在我们评测的 Mac 和 Windows 版本中，受保护的视频无法播放。"
+      "h": "e59f22f33f32",
+      "t": "Zen 支持空间、文件夹、分屏视图和链接预览。**您需要用 Firefox 附加组件替代 Chrome 扩展程序**；Zen 还表示，我们评测的 Mac 和 Windows 版本无法播放受保护的视频。"
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",
@@ -101,8 +101,8 @@
       "t": "Zen 中的虚构 Harbor Home 页面，左侧是标签页侧边栏。页面向下滚动，经过编号笔记后停顿，再回到顶部。"
     },
     "rev:zen:perf": {
-      "h": "0392e07bbe1e",
-      "t": "Zen 绘制一页缩略图的速度比 Chrome 和 Brave 快三倍多。它完成长手册和大表格的速度也最快。尽管评分不同，Chrome 和 Brave 在这三项测试中的表现很接近。"
+      "h": "cbd5d6405dc1",
+      "t": "**Zen 绘制一页缩略图的速度是 Chrome 和 Brave 的三倍多**。它也最先完成了长篇手册和大表格。尽管评分不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -252,6 +252,18 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "它能播放 Netflix 吗？"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "d86e815c6a65",
+      "t": "**在 Mac 或 Windows 上使用 Netflix 时，请保留另一个浏览器。**Zen 的常见问题解答称，我们评测的版本无法播放 Netflix 或 Prime Video 的受保护视频。其发行说明提到，预览版已修复此问题。"
+    },
+    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
+      "h": "8886424618c6",
+      "t": "我们没有试用。"
+    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "链接能在对应的空间中打开吗？"
@@ -269,8 +281,12 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "daa02ea3dcca",
-      "t": "您可以选择网址的一部分，以及应打开匹配链接的空间。示例显示的是 Zen 1.28b。\n\n我们没有在 1.27.1b 中检查此功能。"
+      "h": "b06dad3d38d0",
+      "t": "您可以选择网址的一部分，并指定匹配链接应在哪个空间打开。示例展示的是 Zen 1.28b。"
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "f83a3f7a4d77",
+      "t": "我们没有在 1.27.1b 中检查这一点。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -303,14 +319,6 @@
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
       "t": "Glance"
-    },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "它能播放 Netflix 吗？"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "101a8f0e9563",
-      "t": "**在 Mac 或 Windows 上观看 Netflix 时，请保留第二款浏览器。** Zen 的常见问题说明称，我们评测的版本无法播放 Netflix 或 Prime Video 的受保护视频。Zen 的更新说明介绍了预览版中的一项修复。\n\n我们没有尝试此功能。"
     },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
@@ -497,8 +505,8 @@
       "t": "由 Arc 的开发者提供，用于导入空间和密码"
     },
     "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen 绘制缩略图页面的速度是 Chrome 和 Brave 的三倍多。完成长篇手册和大型表格的速度也最快。尽管评分各不相同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
+      "h": "cbd5d6405dc1",
+      "t": "**Zen 绘制一页缩略图的速度是 Chrome 和 Brave 的三倍多**。它也最先完成了长篇手册和大表格。尽管评分不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -527,46 +535,6 @@
     "orig:arc:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "绘制缩略图"
-    },
-    "hl:zen[0].text": {
-      "h": "8d4bd6b2db00",
-      "t": "强烈推荐，几乎可以直接替代 Arc，不过它基于 Firefox 构建。"
-    },
-    "hl:zen[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zen[1].text": {
-      "h": "ebf48108fc57",
-      "t": "Zen 远远是我最喜欢的浏览器体验。我从 1994 年 Netscape 时代起就一直在使用互联网。"
-    },
-    "hl:zen[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zen[2].text": {
-      "h": "b80b16b55b99",
-      "t": "……我换用了 Zen，发现它几乎具备了我需要的所有功能，从此就没再回头。"
-    },
-    "hl:zen[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zen[3].text": {
-      "h": "9dec1045ba05",
-      "t": "我真的很想喜欢 Zen，但它时不时就会占满我的内存。"
-    },
-    "hl:zen[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zen[4].text": {
-      "h": "c9f837c67544",
-      "t": "我一直在试用 Zen 浏览器作为替代品，但很多功能都缺失了。"
-    },
-    "hl:zen[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
     },
     "gr:reviews/zen:Arc:Compatibility.s": {
       "h": "f20d76e81929",

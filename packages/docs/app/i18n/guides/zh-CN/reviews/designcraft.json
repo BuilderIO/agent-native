@@ -41,20 +41,24 @@
       "t": "功能"
     },
     "rev:designcraft:tradeoff": {
-      "h": "93a05008c58a",
-      "t": "InDesign 可以为多个章节生成一个索引，还能通过共享链接收集评论。多人一起编辑和校对书籍时，您最可能会想念这些功能。"
+      "h": "4786679cf323",
+      "t": "**InDesign 更适合团队审阅。**您可以通过共享链接收集所有人的评论，并为多个章节建立统一索引。"
     },
     "rev:designcraft:takeaway": {
       "h": "9f6007559920",
       "t": "**如果您负责控制版面并交付 PDF，可以选择 DesignCraft。**它尤其适合定期发布的通讯，您可以重复使用字体排版，并快速校对每一期。\n\n**多人协作制作时请继续使用 InDesign。**这样可以避免交接后修复版面，团队也能通过链接审阅同一份文档。"
+    },
+    "rev:designcraft:activity": {
+      "h": "5706bcdf48a9",
+      "t": "DesignCraft 于 11 月发布了一次更新，**这是它 A 背后的唯一一个完整月份**。现在判断它是否会继续每月更新还为时过早。"
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "DesignCraft 是一款免费的 InDesign 替代品，适用于通讯、杂志和书籍。它擅长发布 PDF，但共享可编辑版面比较困难。"
     },
     "rev:designcraft:v.intro": {
-      "h": "6f9351a21972",
-      "t": "DesignCraft 可以轻松让整本杂志风格统一，从标题到文字环绕照片的方式都能保持一致。如果您自己发布 PDF，它会很合适；如果客户需要继续在 InDesign 中编辑，选择它就有风险。"
+      "h": "f1497ea07ddc",
+      "t": "DesignCraft 能轻松统一整本杂志的风格，从标题到文字环绕照片的方式都可以调整。**如果您自己发布 PDF，它会很适合您**；但如果客户需要继续在 InDesign 中编辑，选择它就有风险。"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -93,8 +97,8 @@
       "t": "DesignCraft 中示例杂志的封面。打开 Pages 面板会切换到双页文章跨页，再返回封面。"
     },
     "rev:designcraft:perf": {
-      "h": "5961d57e2750",
-      "t": "发送校样时，DesignCraft 最能节省时间。我们重新导出整本书的 PDF 只用了约 2.5 秒，而 InDesign 接近 15 秒。\n\nDesignCraft 打开 IDML 文件也更快。对于小幅修改，差距没那么明显：两个应用全书替换一个词都只花了约一秒。"
+      "h": "4d4e7318c253",
+      "t": "**发送校样时，DesignCraft 最省时间。**导出整本书的新 PDF 大约只需 2.5 秒，而 InDesign 接近 15 秒。\n\nDesignCraft 打开 IDML 文件也更快。对于小幅修改，差距就没那么明显了：两个应用在全书范围内替换一个词都只需大约一秒。"
     },
     "rev:designcraft:method[0][0]": {
       "h": "9a54990ef9e8",
@@ -193,8 +197,8 @@
       "t": "重新设置版面样式有多容易？"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
-      "h": "4f9d6dfddbcb",
-      "t": "**您可以轻松更改整份出版物的外观，同时保留个别例外。**制作通讯时，您可以编辑段落样式，一次更改所有栏目标题的样式。"
+      "h": "9d5b1fd76de7",
+      "t": "您可以**统一整份出版物的样式，同时保留个别例外。**例如制作简报时，您可以编辑段落样式，为每个部分的标题换一种新样式。"
     },
     "rev:designcraft:story:styles.b[1].img[0].alt": {
       "h": "3cacb94206b7",
@@ -381,8 +385,8 @@
       "t": "DesignCraft 可以标记 PDF/X-4 文件中的 RGB 颜色。下大批量订单前，请先检查打印样张上的渐变效果。"
     },
     "orig:indesign:plans": {
-      "h": "09a88feac87c",
-      "t": "在美国，InDesign 年付方案的价格为每月 $22.99，并提供 7 天免费试用。查询于 2026 年 12 月。"
+      "h": "bc85f6774933",
+      "t": "**在美国，InDesign 按年付费的方案为每月 $22.99**，并提供 7 天免费试用。价格核实于 2026 年 12 月。"
     },
     "orig:indesign:guideLink": {
       "h": "310f59afe455",
@@ -397,8 +401,8 @@
       "t": "InDesign 中一页彩色圆形和方形，其中一个方形处于选中状态，右侧显示其设置"
     },
     "orig:indesign:perf.summary": {
-      "h": "5961d57e2750",
-      "t": "发送校样时，DesignCraft 最能节省时间。我们导出整本书的新 PDF 只用了约 2.5 秒，而 InDesign 接近 15 秒。\n\nDesignCraft 打开 IDML 文件也更快。小幅修改时，差距就没那么明显了：两款应用将整本书中的一个词替换掉，都只用了约 1 秒。"
+      "h": "4d4e7318c253",
+      "t": "**发送校样时，DesignCraft 最省时间。**导出整本书的新 PDF 大约只需 2.5 秒，而 InDesign 接近 15 秒。\n\nDesignCraft 打开 IDML 文件也更快。对于小幅修改，差距就没那么明显了：两个应用在全书范围内替换一个词都只需大约一秒。"
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",

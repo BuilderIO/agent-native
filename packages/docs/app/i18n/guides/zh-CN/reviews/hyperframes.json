@@ -4,17 +4,57 @@
       "h": "01174ae71f25",
       "t": "HyperFrames 评测：2027 年它能取代 After Effects 吗？"
     },
-    "rev:hyperframes:desc": {
-      "h": "cc94f5c54688",
-      "t": "HyperFrames 能把网页变成成品视频，因此同一个动画模板可以换上新文字或数字后重新渲染。合成和 .aep 项目仍用 After Effects。"
-    },
     "rev:hyperframes:edition": {
       "h": "f26c72b56df8",
       "t": "2026 年 12 月 · 根据 HyperFrames 文档、源代码和短 MP4 导出结果"
     },
+    "rev:hyperframes:choice": {
+      "h": "1b147e594793",
+      "t": "一款免费开源的视频工具，适合宁愿改数字也不愿移动关键帧的人"
+    },
+    "rev:hyperframes:reason": {
+      "h": "0d2144d6aa2f",
+      "t": "HyperFrames 适合反复制作的视频。文字或数字有变化时，一个模板就能生成新版本。"
+    },
+    "rev:hyperframes:headline": {
+      "h": "f4e7ba4dc6d0",
+      "t": "HyperFrames 和 After Effects 有多大区别？"
+    },
+    "rev:hyperframes:body": {
+      "h": "5bc8c556da50",
+      "t": "**除非您已经会制作网页，否则需要学习一种新的工作方式。**它有预览窗口和时间轴，但真正的项目是背后的网页。\n\n如果您不了解 HTML，可以让 AI 代理来修改。\n\n**HyperFrames 适合反复制作的视频。**合成工作还是用 After Effects 完成。"
+    },
+    "rev:hyperframes:result": {
+      "h": "6fba847ebca0",
+      "t": "**请准备好在命令行中导出。**我们测试时，命令行成功生成了 MP4。\n\n通过 Get 安装的编辑器在 Mac 上导出失败，因为它找不到或无法下载 Chrome。"
+    },
+    "rev:hyperframes:snag": {
+      "h": "a07f09ea3ec8",
+      "t": "您还需要 FFmpeg 和浏览器才能通过命令行导出。如果您从没用过终端，可以让 AI 代理帮您安装配置。"
+    },
+    "rev:hyperframes:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:hyperframes:tradeoff": {
+      "h": "d77eb897d4be",
+      "t": "HyperFrames 可以制作动画网页图形，包括 3D 场景。\n\n**它没有绿幕抠像器、After Effects 表达式，也无法打开 .aep 文件。**它可以跟随手部或识别人脸，但不能跟踪您指定的对象，因此合成工作请在其他软件中完成。"
+    },
+    "rev:hyperframes:takeaway": {
+      "h": "d5050dfadb4d",
+      "t": "**如果您反复制作内容相同、只更换文字或数字的视频，或者已经在使用编程代理，可以选择 HyperFrames。**每周图表、产品更新和个性化片头都很适合用它制作。\n\n如果您需要凭手感和眼力逐帧制作一次性作品，或者需要处理绿幕或实际合成，请继续使用 After Effects。"
+    },
+    "rev:hyperframes:feedback": {
+      "h": "f511cfc824df",
+      "t": "一位开发者用 AI 智能体做出了演示视频的初剪。另一位用户发现，在 Linux 上编辑素材慢得让人难以忍受。"
+    },
+    "rev:hyperframes:desc": {
+      "h": "cc94f5c54688",
+      "t": "HyperFrames 能把网页变成成品视频，因此同一个动画模板可以换上新文字或数字后重新渲染。合成和 .aep 项目仍用 After Effects。"
+    },
     "rev:hyperframes:v.intro": {
-      "h": "64c5e3c3f990",
-      "t": "HyperFrames 把视频看作会动的网页。你可以编写网页，也可以描述想要的效果，让 AI 智能体来编写，然后由 HyperFrames 将其变成成品影片。如果你做过网站，这种方式会很自然。如果你多年都在拖动图层，可能会觉得一切都得从头学起。"
+      "h": "9e49e4c11a63",
+      "t": "HyperFrames 可以把网页转换成完整视频。**如果您反复制作同一类视频，例如每周图表或个性化片头，并希望只更换文字或数字就能生成新版本，可以选择它。**\n\n您可以编写网页，也可以把想法描述给 AI 代理。如果您习惯在时间轴上逐帧调整镜头，或者需要处理绿幕，请继续使用 After Effects。"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "6bb52864095d",
@@ -25,8 +65,8 @@
       "t": "**智能体一次就能帮你完成很多工作。** 有人让智能体查看自己的应用，并请它制作演示视频。成片仍需要大量打磨，但第一次尝试就足以让人看到视频制作的可能性。"
     },
     "rev:hyperframes:v.good[2]": {
-      "h": "1e11ae746719",
-      "t": "**你可以在自己的电脑上使用。** HeyGen 表示，其开源命令行工具和打开的浏览器编辑器无需登录即可免费使用。使用 HyperFrames Studio 则需要账号，无论是在 HeyGen 网站上使用还是下载应用都一样。使用 HeyGen 的语音和虚拟形象也需要账号。"
+      "h": "86c9ad45a69f",
+      "t": "**您可以在自己的电脑上使用。**HeyGen 表示，其开源命令行工具和打开的浏览器编辑器无需登录即可免费使用。使用 HyperFrames Studio（在 HeyGen 网站或应用中）以及 HeyGen 的语音和头像功能，则需要账号。"
     },
     "rev:hyperframes:v.bad[0]": {
       "h": "4eb10cb7c946",
@@ -40,53 +80,21 @@
       "h": "d57ea1a4f4ae",
       "t": "**手动修剪可能很麻烦。** 一位剪完整部视频的用户发现，在性能强劲的 Linux 电脑上，时间线慢得让人难以忍受。"
     },
-    "rev:hyperframes:choice": {
-      "h": "1b147e594793",
-      "t": "一款免费开源的视频工具，适合宁愿改数字也不愿移动关键帧的人"
-    },
-    "rev:hyperframes:reason": {
-      "h": "0d2144d6aa2f",
-      "t": "HyperFrames 适合反复制作的视频。文字或数字有变化时，一个模板就能生成新版本。"
-    },
-    "rev:hyperframes:headline": {
-      "h": "7690197683cb",
-      "t": "HyperFrames 能取代 After Effects 吗？"
-    },
-    "rev:hyperframes:body": {
-      "h": "562eed5ffed4",
-      "t": "**HyperFrames 适合反复制作的视频。** 它的指南展示了如何在画布上选中标题并更改字号或字体，但背后的网页才是真正的项目。如果你懂 HTML，这种方式会让你更自由。如果不懂，AI 智能体也能帮你修改，HyperFrames 也正是为此而设计的。合成工作仍适合在 After Effects 中完成。"
-    },
-    "rev:hyperframes:result": {
-      "h": "6caf85ed1a7c",
-      "t": "**请做好使用命令行导出的准备。** 我们的测试中，命令行成功生成了 MP4。在通过 Get 安装的编辑器中，我们两次导出 MP4 都失败了，因为版本 0.10.42 找不到 Chrome，也无法下载自己的副本。"
-    },
-    "rev:hyperframes:snag": {
-      "h": "02f1e55de487",
-      "t": "HyperFrames 列出的命令行导出要求包括 FFmpeg 和浏览器。"
-    },
-    "rev:hyperframes:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:hyperframes:tradeoff": {
-      "h": "88566dfa7ff6",
-      "t": "HyperFrames 可以为网页图形制作动画，包括 3D 场景。**它没有绿幕抠像工具、没有 After Effects 表达式，也无法打开 .aep**；我们还找到了手部和面部工具，但没有通用的运动跟踪器。它不适合合成工作。"
-    },
-    "rev:hyperframes:takeaway": {
-      "h": "af93647aa25a",
-      "t": "**如果你经常用新文字或数字制作同一类视频，或者已经在使用编程智能体，就可以选择 HyperFrames。** 每周图表、产品更新和个性化片头都很适合用它制作。手工精细打磨的一次性作品，以及任何涉及绿幕或实际合成的内容，仍适合用 After Effects。"
-    },
-    "rev:hyperframes:feedback": {
-      "h": "f511cfc824df",
-      "t": "一位开发者用 AI 智能体做出了演示视频的初剪。另一位用户发现，在 Linux 上编辑素材慢得让人难以忍受。"
-    },
     "rev:hyperframes:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "After Effects 是其自身格式的标准，因此我们没有单独测试。总体评分按满分计算。"
     },
     "rev:hyperframes:method[1][0]": {
-      "h": "146079b8109c",
-      "t": "我们根据 HyperFrames 的文档和源代码核对了其功能。我们使用命令行工具渲染了短 MP4，并在 Mac 上通过 Get 安装的编辑器中尝试导出 MP4 两次，使用的是 0.10.42 版本。对于 After Effects 项目，我们扫描了 Ubuntu 24.04.5 (x86_64) 上安装的 762 个 0.10.42 版本文件，没有发现 .aep 导入器；确认 FFmpeg 没有 .aep 读取器；并打开 Studio 编辑器，发现其 Assets 导入仅接受视频、图片、音频和字体。这涵盖了命令行版本及其打开的 Studio 编辑器，不包括单独的桌面应用。HyperFrames 可以播放从 After Effects 导出的 Lottie 动画，但那是另一种独立文件。"
+      "h": "6b3274f4ce67",
+      "t": "我们根据 HyperFrames 的文档和源代码核对了它的功能。我们用命令行工具渲染了几段简短的 MP4，并在 Mac 上用通过 Get 安装的编辑器（版本 0.10.42）尝试导出 MP4 两次。两次都失败了，因为编辑器找不到 Chrome，也无法下载自己的副本。"
+    },
+    "rev:hyperframes:method[2][0]": {
+      "h": "445d9fc880a4",
+      "t": "对于 After Effects 项目，我们扫描了 Ubuntu 24.04.5 (x86_64) 上已安装的 762 个版本 0.10.42 文件，没有找到 .aep 导入器；确认 FFmpeg 不支持读取 .aep 文件；还打开了 Studio 编辑器，发现其 Assets 导入功能只接受视频、图片、音频和字体。这涵盖了命令行版本及其打开的 Studio 编辑器，不包括单独的桌面应用。"
+    },
+    "rev:hyperframes:method[3][0]": {
+      "h": "a7d7c483bca5",
+      "t": "HyperFrames 可以播放从 After Effects 导出的 Lottie 动画；Lottie 是一种单独的文件。"
     },
     "rev:hyperframes:compat.heading": {
       "h": "7fb692c301b4",
@@ -121,8 +129,8 @@
       "t": "无法打开"
     },
     "rev:hyperframes:compat.table.row[0].c[1]": {
-      "h": "1566a384337e",
-      "t": "HyperFrames 0.10.42 的命令行版本及其打开的 Studio 编辑器都无法打开 After Effects 项目。我们在 Ubuntu 24.04.5 上扫描了其安装的 762 个文件，没有发现 .aep 导入器；FFmpeg 没有 .aep 读取器；Studio 的 Assets 导入仅接受视频、图片、音频和字体。请先在 After Effects 中渲染要保留的内容，再将其作为素材放进 HyperFrames，或者把动画重新制作成网页。"
+      "h": "548fa44c489e",
+      "t": "HyperFrames 支持视频、图片、音频和字体。您可以在 After Effects 中渲染需要保留的内容，再将它作为素材放进 HyperFrames；也可以把动画重新制作成网页。"
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -137,28 +145,60 @@
       "t": "可用；编辑器导出失败"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "2a4f82cdfd49",
-      "t": "你需要 FFmpeg 和浏览器。通过 Get 安装的编辑器在 Mac 上导出 MP4 两次均失败，版本为 0.10.42。"
+      "h": "c57328db7d8b",
+      "t": "您需要 FFmpeg 和浏览器。在 Mac 上，通过 Get 安装的编辑器导出失败了。"
+    },
+    "rev:hyperframes:story:your-footage.heading": {
+      "h": "0eda39791898",
+      "t": "除了图形，您还能使用自己的视频素材吗？"
+    },
+    "rev:hyperframes:story:your-footage.b[0].t[0]": {
+      "h": "bac3204551d6",
+      "t": "**可以。您的视频片段会放在标题下方的时间轴上。**这部短片有七个片段，标题叠加在第一个片段上。"
+    },
+    "rev:hyperframes:story:your-footage.b[1].t[0]": {
+      "h": "621855bb965b",
+      "t": "项目本身仍是网页，因此有些修改需要编写代码或请 AI 代理帮忙。"
+    },
+    "rev:hyperframes:story:your-footage.b[2].img[0].alt": {
+      "h": "d26fa6a457f7",
+      "t": "HyperFrames 中的一部短片：标题为 Arctic Norway，画面是白雪覆盖的河谷，时间轴上有七个片段"
+    },
+    "rev:hyperframes:story:your-footage.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:hyperframes:story:your-footage.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:hyperframes:story:your-footage.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
       "h": "f969d68c0c49",
       "t": "能用新数字再次制作同一段视频吗？"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "39f806350309",
-      "t": "可以，只要你把图表做成从数据读取数字的模板。填入下一年的数据后，数字、柱形和年份都会更新。**布局保持不变**，因此不必重新制作图表。普通视频不会这样自动更新。"
+      "h": "710feb2ea861",
+      "t": "可以，只要将图表制作成从数据读取数字的模板。填入下一年的数据后，数字、柱形和年份都会随之更新。"
     },
-    "rev:hyperframes:story:new-numbers.b[1].img[0].alt": {
+    "rev:hyperframes:story:new-numbers.b[1].t[0]": {
+      "h": "cc878372cc5a",
+      "t": "**布局保持不变**，因此您不必重新制作图表。普通视频无法这样更新。"
+    },
+    "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
-      "t": "HyperFrames 中的柱状图，标题为 Harbor ferry riders，数值从 2025 年 1 月的 310 上升到 6 月的 780"
+      "t": "HyperFrames 中的柱状图，标题为 Harbor ferry riders，显示 2025 年 1 月的 310 人增长至 6 月的 780 人"
     },
-    "rev:hyperframes:story:new-numbers.b[1].img[1].alt": {
+    "rev:hyperframes:story:new-numbers.b[2].img[1].alt": {
       "h": "38d07b539b6f",
-      "t": "同一张柱状图换成 2026 年数据，数值从 1 月的 520 上升到 6 月的 870"
+      "t": "同一张柱状图换成 2026 年数据，显示 1 月的 520 人增长至 6 月的 870 人"
     },
-    "rev:hyperframes:story:new-numbers.b[2].t[0]": {
+    "rev:hyperframes:story:new-numbers.b[3].t[0]": {
       "h": "d9ea51097aea",
-      "t": "这很适合每周销售报告，或为名单上的每个人制作一段片头。如果视频只用一次，制作模板反而会增加工作量。"
+      "t": "这很适合每周销售报告，或为名单上的每个人制作一段片头。如果视频只需要制作一次，制作模板反而会增加工作量。"
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",
@@ -177,16 +217,20 @@
       "t": "不改代码也能更改标题吗？"
     },
     "rev:hyperframes:story:without-code.b[0].t[0]": {
-      "h": "a04bd627cdad",
-      "t": "可以进行简单更改。**点击预览中的标题，右侧就会打开设置。** 你可以在那里修改文字，以及字体、字号、字重和间距。"
+      "h": "21bce795a85c",
+      "t": "可以，适合简单修改文字和字体样式。"
     },
-    "rev:hyperframes:story:without-code.b[1].img[0].alt": {
+    "rev:hyperframes:story:without-code.b[1].t[0]": {
+      "h": "02e68a98dc46",
+      "t": "**在预览中点击标题，右侧就会打开设置。**您可以在这里修改文字，以及字体、字号、字重和间距。"
+    },
+    "rev:hyperframes:story:without-code.b[2].img[0].alt": {
       "h": "303164d7c7c8",
-      "t": "HyperFrames 预览中选中的标题 Harbor ferry riders，右侧面板显示标题文字、字体、字号和字重"
+      "t": "HyperFrames 预览中选中的标题 Harbor ferry riders，右侧面板显示其文字、字体、字号和字重"
     },
-    "rev:hyperframes:story:without-code.b[2].t[0]": {
+    "rev:hyperframes:story:without-code.b[3].t[0]": {
       "h": "27635213470d",
-      "t": "要更改元素的运动方式，可能仍需打开代码。"
+      "t": "要更改动画效果，可能还是需要打开代码。"
     },
     "rev:hyperframes:story:without-code.credit[0]": {
       "h": "c707ee4ecc24",
@@ -217,8 +261,8 @@
       "t": "使用 HyperFrames 需要懂编程吗？"
     },
     "rev:hyperframes:qa[1][1]": {
-      "h": "d592fee0e236",
-      "t": "**不需要，但懂一些会更方便。** 你可以向 AI 智能体描述想制作的视频，并获得一个可运行的项目。能够看懂网页并自行修改文字，可以省去很多来回沟通。"
+      "h": "b5d85c1200ac",
+      "t": "**不会，但会有帮助。**您可以向 AI 代理描述视频，让它生成一个可用的项目。\n\n如果您能读懂网页并自己改一个词，就能省去很多来回沟通。"
     },
     "rev:hyperframes:qa[1][2]": {
       "h": "f9b90d6c8ff2",
@@ -229,8 +273,8 @@
       "t": "不登录也能使用 HyperFrames 吗？"
     },
     "rev:hyperframes:qa[2][1]": {
-      "h": "a01b1736827d",
-      "t": "**可以，使用命令行工具即可。** 它会在你的电脑上制作视频，并打开本地编辑器，无需账号。Studio 应用需要免费的 HeyGen 账号。"
+      "h": "4f453d4f27da",
+      "t": "**可以，使用命令行工具即可。**它会在您的电脑上制作视频并打开本地编辑器，无需账号。\n\nStudio 应用需要免费的 HeyGen 账号。"
     },
     "rev:hyperframes:qa[2][2]": {
       "h": "61bd0f0c2372",
@@ -241,8 +285,8 @@
       "t": "HyperFrames 能导出透明标题吗？"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "cb10ef84fe7a",
-      "t": "**HyperFrames 的渲染指南列出了支持透明视频的 MOV 和 WebM。**背景保持空白；如果要导入 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，请选择 MOV。MP4 会填充背景。"
+      "h": "2221c702a982",
+      "t": "**HyperFrames 的渲染指南列出了 MOV 和 WebM 格式，可用于导出透明视频。**将背景留空；如果要导入 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，请选择 MOV。\n\nMP4 会填满背景。"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -293,8 +337,8 @@
       "t": "HyperFrames 使用 Three.js 制作镜头运动。"
     },
     "rev:hyperframes:note:mp4": {
-      "h": "909545cca98d",
-      "t": "HyperFrames 可通过命令行生成 MP4。在通过 Get 安装的编辑器中，我们在 Mac 上导出的两个 MP4 都失败了，因为 0.10.42 版找不到 Chrome，也无法下载自己的副本。"
+      "h": "db958a88a54d",
+      "t": "HyperFrames 可以通过命令行生成 MP4。在 Mac 上，通过 Get 安装的编辑器导出失败了，因为它找不到或无法下载 Chrome。"
     },
     "rev:hyperframes:note:presets": {
       "h": "213417d0e1a0",
@@ -323,22 +367,6 @@
     "orig:after-effects:slides[1].alt": {
       "h": "8e04af012eb0",
       "t": "After Effects 中的日照时长图表，下方打开了图表编辑器"
-    },
-    "hl:hyperframes[0].text": {
-      "h": "a9f0580528c3",
-      "t": "之后还需要大量润色，但这个开头已经达到了我需要的 80%，让我觉得这件事是可行的。"
-    },
-    "hl:hyperframes[0].source": {
-      "h": "ecacd9ea577e",
-      "t": "Hacker News，2026 年，谈他们自己应用的视频"
-    },
-    "hl:hyperframes[1].text": {
-      "h": "48c85652167a",
-      "t": "……在时间轴中编辑慢得让人难受，但正如你所知，它仍适合做一些小改动。"
-    },
-    "hl:hyperframes[1].source": {
-      "h": "c96148755742",
-      "t": "GitHub，2026 年，谈 Linux"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",

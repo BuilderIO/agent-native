@@ -45,8 +45,8 @@
       "t": "**如果您怀念经典版 Outlook，或想在 Linux 上使用桌面邮件应用，可以试试 MailCraft。** 在 MailCraft 桌面应用中，先添加一个账户，然后给自己发一封邮件。\n\n如果您使用 Microsoft 365，也请回复一封会议邀请。确认账户能正常使用之前，请保留 Outlook。\n\n**如果您依赖 Quick Steps，或雇主不批准使用其他邮件应用，请继续使用 Outlook。**"
     },
     "rev:mailcraft:feedback": {
-      "h": "d96ce0ba86ec",
-      "t": "我们参考了 MailCraft 的文档、发布说明和已知问题列表，也看了用户反馈。在 Agent-Native 版本 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 提示浏览器无法导入该文件。我们没有选择文件，也没有连接账户。\n\n关于桌面应用的信息来自 MailCraft 的文档。Outlook 信息参考了截至 2026 年 12 月 21 日记录的 Microsoft 页面。对于 Outlook for Mac 16.118，我们查看了应用文件中的英文菜单命令和账户选项。我们没有连接邮箱、发送邮件或预订会议室。MailCraft 自己的问题跟踪器中的反馈不计入评分，因为用户通常会在遇到问题时去那里留言。MailCraft 的开发者与我们无关，但我们为它制作了两个模组。这里展示的 GitHub 问题引用不计入用户反馈数量。"
+      "h": "8e7de82b07d4",
+      "t": "我们参考了 MailCraft 的文档、发行说明、已知问题列表，以及使用者的报告。在 Agent-Native 版本 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 提示浏览器无法导入该文件。我们没有选择文件，也没有连接账户。\n\n除了我们在 Linux 上计时得出的速度数据外，关于桌面应用的信息都来自 MailCraft 的文档。关于 Outlook，我们参考了截至 2026 年 12 月 21 日记录的 Microsoft 页面。对于 Outlook for Mac 16.118，我们检查了应用文件中的英文菜单命令和账户选项。我们没有连接邮箱、发送邮件或预订会议室。MailCraft 自己的问题跟踪器中的报告不计入评分，因为用户通常会在遇到问题时前往那里反馈。MailCraft 的开发者与我们没有关联，但我们为它制作了这两个模组。此处显示的 GitHub 问题引用不计入用户报告数量。"
     },
     "rev:mailcraft:desc": {
       "h": "0f149eabaa79",
@@ -103,6 +103,10 @@
     "rev:mailcraft:slides[1].clip.caption": {
       "h": "6af48e7875d6",
       "t": "内置演示收件箱，并非真实邮箱。"
+    },
+    "rev:mailcraft:perf": {
+      "h": "37bb48823a12",
+      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 桌面应用完成这三项任务都更快。**按发件人排序用了半秒，而 Thunderbird 大约用了 2.6 秒。查找某位发件人的邮件用了 0.3 秒，而 Thunderbird 大约用了 2.7 秒。\n\nThunderbird 在一秒多后显示了第一批结果，但列表还在不断变化。我们的计时会持续到列表停止变化。\n\n在普通邮箱中，差距可能会小一些。我们没有测试 Outlook。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",
@@ -332,6 +336,26 @@
       "h": "1c1c61bbc167",
       "t": "帮助小型公司将邮件从 Microsoft 迁出"
     },
+    "orig:outlook:perf.summary": {
+      "h": "37bb48823a12",
+      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 桌面应用完成这三项任务都更快。**按发件人排序用了半秒，而 Thunderbird 大约用了 2.6 秒。查找某位发件人的邮件用了 0.3 秒，而 Thunderbird 大约用了 2.7 秒。\n\nThunderbird 在一秒多后显示了第一批结果，但列表还在不断变化。我们的计时会持续到列表停止变化。\n\n在普通邮箱中，差距可能会小一些。我们没有测试 Outlook。"
+    },
+    "orig:outlook:perf.scope": {
+      "h": "6c442352092a",
+      "t": "邮件列表停止变化所需时间的中位数，每项任务各进行三轮 · 2026 年 12 月 26 日"
+    },
+    "orig:outlook:perf.method": {
+      "h": "6e45700557e9",
+      "t": "2026 年 12 月 26 日，我们在同一台 Linux 虚拟计算机上运行 MailCraft 0.19.0 和 Thunderbird 162.0（8 个处理器核心，Ubuntu 24.04，无实体屏幕）。两款应用都使用了相同的 100,000 封虚构邮件，没有连接账户或邮件服务器。我们计时的是 MailCraft 桌面应用，而不是通过 Get 安装的网页版。每款应用轮流完成每项任务三次，取中间值。每项任务允许用时 0.1 秒，且不扣分。"
+    },
+    "orig:outlook:perf.limits": {
+      "h": "05f6cf6861a4",
+      "t": "MailCraft 自行导入了这些邮件。对于 Thunderbird，我们将邮件文件放入一个空订阅源条目所属的本地文件夹。Thunderbird 的完整搜索不涵盖这类文件夹，因此我们使用了 Quick Filter 来搜索当前打开的文件夹。每次计时都从最后一次点击或粘贴开始，直到邮件列表停止变化。我们是在看到一次 Thunderbird 的计时结果后才加上这条规则的。即使只计时到结果首次出现，各项结果的字母等级也相同。我们根据间隔 0.05 秒拍摄的图片进行测量，因此 MailCraft 打开文件夹所需的 0.05 秒只表示它在下一张图片时已经准备就绪。我们没有在 Mac 或 Windows 上测试任何一款应用，也没有使用实时账户或在下载邮件时进行测试。"
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行的结果"
+    },
     "gr:reviews/mailcraft:MailCraft:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "我们还没有测试，因为没有 10 封由他人撰写且获准使用的 Outlook 草稿。"
@@ -339,14 +363,6 @@
     "gr:reviews/mailcraft:MailCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
-    },
-    "gr:reviews/mailcraft:MailCraft:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "我们没有测量这些应用的用时。MailCraft 的开发者表示，其 Mac 应用尚未使用 Apple 证书签名，因此我们没有安装它进行速度测试。"
-    },
-    "gr:reviews/mailcraft:MailCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未测试"
     },
     "gr:reviews/mailcraft:MailCraft:User feedback.s": {
       "h": "35611fa40088",
@@ -365,8 +381,8 @@
       "t": "暂时无法测试"
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "我们没有测量这些应用的用时。MailCraft 的开发者表示，其 Mac 应用尚未使用 Apple 证书签名，因此我们没有安装它进行速度测试。"
+      "h": "ada522ea7df9",
+      "t": "我们没有测试 Outlook。邮件测试使用的是没有关联账户的虚构邮件。"
     },
     "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

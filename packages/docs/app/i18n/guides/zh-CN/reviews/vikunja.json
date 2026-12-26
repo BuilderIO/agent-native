@@ -41,8 +41,8 @@
       "t": "功能"
     },
     "rev:vikunja:tradeoff": {
-      "h": "76afb9f0c33d",
-      "t": "Vikunja 提供不限数量的项目、时间线，以及部署在自己服务器上的任务管理。您需要放弃 Todoist 已完成的手机应用和更灵活的重复日期设置，并且需要有人运行服务器或支付托管费用。"
+      "h": "7b3f646e14f5",
+      "t": "Vikunja 为您提供**在自己的服务器上创建不限数量的项目、时间线和任务**。您需要放弃 Todoist 完善的手机应用和更智能的重复日期功能，而且需要有人维护服务器或支付托管费用。"
     },
     "rev:vikunja:takeaway": {
       "h": "8a8272ab4808",
@@ -184,6 +184,26 @@
       "h": "9d2c27d5eff0",
       "t": "Todoist 的方案"
     },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "t": "自行运行 Vikunja 有多麻烦？"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "6bbb5c368b1e",
+      "t": "**如果家里人都依赖 Vikunja，就需要有人确保服务器保持在线并及时更新。** Vikunja 指南建议备份数据库和附件文件。\n\n如果您想把这些工作交给 Vikunja 的开发方，托管家庭方案最多支持五人，每月 €10。"
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "t": "安装 Vikunja"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "t": "需要备份的内容"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 的价格"
+    },
     "rev:vikunja:story:repeating-in-vikunja.heading": {
       "h": "1dc0d9748377",
       "t": "Vikunja 能重复任务并提醒我吗？"
@@ -207,26 +227,6 @@
     "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
       "h": "638bbc1fa3e2",
       "t": "Todoist 的提醒"
-    },
-    "rev:vikunja:story:running-vikunja.heading": {
-      "h": "db5b89b6c2bf",
-      "t": "自行运行 Vikunja 有多麻烦？"
-    },
-    "rev:vikunja:story:running-vikunja.body": {
-      "h": "6bbb5c368b1e",
-      "t": "**如果家里人都依赖 Vikunja，就需要有人确保服务器保持在线并及时更新。** Vikunja 指南建议备份数据库和附件文件。\n\n如果您想把这些工作交给 Vikunja 的开发方，托管家庭方案最多支持五人，每月 €10。"
-    },
-    "rev:vikunja:story:running-vikunja.credit[0]": {
-      "h": "ca8e92035459",
-      "t": "安装 Vikunja"
-    },
-    "rev:vikunja:story:running-vikunja.credit[1]": {
-      "h": "6b4fc314ae7d",
-      "t": "需要备份的内容"
-    },
-    "rev:vikunja:story:running-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Vikunja 的价格"
     },
     "rev:vikunja:qa[0][0]": {
       "h": "1bcd947f98c6",

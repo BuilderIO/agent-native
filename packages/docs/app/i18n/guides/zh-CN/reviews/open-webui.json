@@ -121,8 +121,8 @@
       "t": "可以把 ChatGPT 聊天记录导入 Open WebUI 吗？"
     },
     "rev:open-webui:compat.body": {
-      "h": "3acb5702a539",
-      "t": "无论迁移方向如何，都要单独保存图片和附件；其他 Open WebUI 实例可以读取 Open WebUI 导出文件。"
+      "h": "63b3ad24c3fe",
+      "t": "**分别保存图片和附件**，无论导入还是导出；另一份 Open WebUI 副本可以读取 Open WebUI 导出的文件。"
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",
@@ -335,38 +335,6 @@
     "orig:chatgpt:ch[0].fit": {
       "h": "a416696adc3d",
       "t": "适合为一群人托管聊天应用，并可在一个地方使用多家模型公司的服务"
-    },
-    "hl:open-webui[0].text": {
-      "h": "331ddcf0de52",
-      "t": "我一直在用 Open WebUI，真的很惊喜，它的 ChatGPT 界面比 ChatGPT 本身还好用！"
-    },
-    "hl:open-webui[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025 年"
-    },
-    "hl:open-webui[1].text": {
-      "h": "355a5a8b7469",
-      "t": "功能很丰富，对 MCP 的支持也不错，而且容易部署和维护。"
-    },
-    "hl:open-webui[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025 年"
-    },
-    "hl:open-webui[2].text": {
-      "h": "2f84ae791bb7",
-      "t": "我的孩子对 AI 兴趣不大，不过每当他们好奇时，都有自己的账户，可以在我们的家庭网络上使用。"
-    },
-    "hl:open-webui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "hl:open-webui[3].text": {
-      "h": "5e23505469ea",
-      "t": "我经常用 Open WebUI，但它有些方面做得不够好（界面、庞大的 Docker 镜像），而且它注重商业化，这让我不太想参与贡献。"
-    },
-    "hl:open-webui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025 年"
     },
     "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",
