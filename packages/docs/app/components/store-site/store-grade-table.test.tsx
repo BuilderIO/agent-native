@@ -157,7 +157,7 @@ it("shows every price in the reader’s language, with its amount from left to r
       <AgentNativeI18nProvider
         catalog={docsI18nCatalog}
         initialLocale={initialLocale}
-        initialMessages={initialLocale === "ar-SA" ? arabic : undefined}
+        {...(initialLocale === "ar-SA" && { initialMessages: arabic })}
       >
         <Price label={label} />
       </AgentNativeI18nProvider>,
