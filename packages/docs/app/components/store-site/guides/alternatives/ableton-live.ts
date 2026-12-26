@@ -86,7 +86,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         },
         {
           q: "Does Ableton offer Live for Linux?",
-          a: "**Ableton offers Live for Mac and Windows.** One musician who tried running it on Linux through Wine gave up before finishing a piece.",
+          a: "**No, only for Mac and Windows.** One musician who tried running it on Linux through Wine gave up before finishing a piece.",
           sources: [
             [
               "One musician’s experience with Wine",

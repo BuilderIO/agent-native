@@ -117,7 +117,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         intro:
           "In MuseScore Studio, the conductor and the players can all use the same free app, and each player’s part shows where they will have to turn the page.",
         good: [
-          "**A change in the score reaches the parts.** We made all four players’ parts from Beethoven’s Grosse Fuge and could switch from the score to the cello part in a tab.",
+          "**A change in the score reaches the parts.** Each player’s part is linked to the full score and opens in its own tab, so you can jump straight to the cello part to check it.",
           "**You can hand out the parts in one go.** The MuseScore handbook explains how to export each part as a separate PDF without a subscription.",
           "**You hear the notes as you enter them.** One musician singled out the playback and how quickly the notes appeared on the page.",
         ],
@@ -195,7 +195,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**You type music, you don’t click it in.** Frescobaldi is a text editor for LilyPond files. Clicking a note moves the cursor to its text. People who sketch by ear with the mouse will feel this every day.",
-          "**Expect to repair scores you move in.** Of 20 MusicXML scores put through LilyPond’s converter, one came out right, 15 had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
+          "**Expect to repair scores you move in.** Only one of the 20 MusicXML scores we put through LilyPond’s converter came out right. Fifteen had mistakes such as missing ties or words under the wrong note, and four gave no page at all. Frescobaldi imports with LilyPond’s tools too, and its own MusicXML export is experimental.",
           "**You check the page by making it again.** Frescobaldi’s own workflow is type, press the keys to run LilyPond, fix errors, then run it again to see the new page.",
         ],
         questions: [
@@ -247,7 +247,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens MusicXML" },
             { status: "verified", text: "Parts linked in tabs" },
-            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself. Check the placement of words and dynamics after importing MusicXML. In a score from an earlier version of MuseScore, the slurs and dynamics came through, but ‘sempre’ overlapped ‘pp’. This wasn’t a Sibelius file.",
+            "Free at any size. The Check page turns mod points out short rests, but you still move the breaks yourself. Check where words and dynamics land after importing MusicXML. In a score from an earlier version of MuseScore, “sempre” ended up on top of “pp”. We haven’t tried a file from Sibelius.",
           ],
         },
         {

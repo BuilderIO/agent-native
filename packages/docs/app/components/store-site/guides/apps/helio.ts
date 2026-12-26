@@ -42,7 +42,7 @@ export const helio: AppGuide = {
   headline: "Can Helio replace Ableton Live?",
   body: "**Helio lets you see how a melody moves against the bass.** Each part has its own color on the same grid. You’ll still need another app to record, perform or mix.",
   result:
-    "Check the accents if you export a melody as MIDI. In a short exercise on the Mac, the edited pitches, start times and lengths all came through, but Helio lowered the velocity of each note from 96 to 95.",
+    "You can finish a melody in another app by exporting it as MIDI. In a short test on a Mac, every pitch, start time and note length came through. Each note was slightly softer, with its velocity down from 96 to 95.",
   snag: "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
@@ -59,7 +59,7 @@ export const helio: AppGuide = {
           app: "Live melody exported as MIDI, into Helio",
           cells: [
             { status: "unknown", text: "Not tried with a file from Live" },
-            "Helio can open a MIDI file, so export the clip from Live as MIDI. Our Mac exercise used a separate MIDI file.",
+            "Helio opens MIDI files, so export the clip from Live as MIDI.",
           ],
         },
         {
@@ -73,14 +73,14 @@ export const helio: AppGuide = {
           app: "Edited melody out as MIDI",
           cells: [
             { status: "partial", text: "Pitches carry; velocity shifts" },
-            "That’s what we saw in our Mac exercise. Each note’s velocity went from 96 to 95.",
+            "In a short melody on a Mac, pitches and timing survived the export. Each note’s velocity went from 96 to 95.",
           ],
         },
       ],
     },
     body: "",
     evidence: {
-      label: "The separate MIDI exercise in Helio for Mac",
+      label: "How we checked MIDI export in Helio for Mac",
       href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#editing-a-midi-note-in-opendaw-and-helio",
     },
   },
@@ -91,7 +91,7 @@ export const helio: AppGuide = {
       "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We removed Helio’s Development grade because we couldn’t verify release dates for the versions on its change list.",
+      "Helio has no Development grade, because we couldn’t verify release dates for the versions on its change list.",
     ],
   ],
   credits: [
@@ -141,7 +141,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Does Helio keep my work when I close it?",
-      body: "**Yes. An edited melody was still there when we reopened Helio on the Mac.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
+      body: "**Yes. On a Mac, our edited melody was still there after we quit and reopened Helio.** Before you rewrite a passage, save a version in the project. Then you can return to the earlier idea without keeping a folder full of copies. Keep a backup of the project somewhere else too.",
       images: [
         {
           label: "Helio, before we closed it",
