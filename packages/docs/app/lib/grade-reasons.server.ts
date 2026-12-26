@@ -936,11 +936,6 @@ export const gradeReasons: Partial<
       },
     },
     Scribus: {
-      Performance: {
-        sentence:
-          "Scribus 1.6 can only search and replace in one text at a time, so it can’t do all three jobs in our speed test.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Scribus.",
