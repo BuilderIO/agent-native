@@ -60,6 +60,7 @@ export const lightroomAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**You keep paying between shoots.** Adobe’s US annual plan costs $11.99 a month, even if you only edit a few times a year.",
+        "**Crashes can cost you edits.** Some Mac users report losing changes when Lightroom crashed.",
         "**Some work stays in Lightroom Classic.** Adobe’s migration guide says Lightroom leaves behind your folder structure, edit history and Smart Collections.",
       ],
       quotes: [

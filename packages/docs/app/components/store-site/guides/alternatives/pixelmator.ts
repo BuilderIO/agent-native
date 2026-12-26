@@ -113,7 +113,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       unique:
         "Compositor is **the closest of the two to a simple Mac app**. The options above the canvas change with the tool, so there are few panels to hunt through.",
       good: "You get layers, masks, live text and color adjustments. Its documentation also lists background removal, a tool for bending a layer and light and color controls for RAW photos. **It says Compositor's own projects keep your text and images editable.**",
-      bad: "**You need an Apple silicon Mac with macOS 26 or later.** There are no templates or pen tool for logos. PSD export turns text into pixels and leaves out adjustment layers. Check imported colors and line endings, too. A nebula turned yellow and a word lost its last letter until we widened the text box.",
+      bad: "**You need an Apple silicon Mac with macOS 26 or later.** You won’t find templates or a pen tool for logos. PSD export turns text into pixels and leaves out adjustment layers. Check imported colors and line endings, too. A nebula turned yellow and a word lost its last letter until we widened the text box.",
       slides: [
         {
           src: "/store-preview/samples/lake-compositor.webp",
@@ -264,7 +264,7 @@ export const pixelmatorAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PhotoCraft open RAW photos from my camera?",
-            a: "**Try a file from your camera first.** In the web edition Get installs, our one Canon CR2 photo opened, brightened and saved as a PSD. The RAW preview stayed blank until we moved to the editor to see the change. The command-line tool in PhotoCraft’s Mac app developed all ten files we tried, including Canon CR3, but lacked a color profile for one camera.",
+            a: "**Try a file from your camera first.** In the web edition Get installs, our one Canon CR2 photo opened, brightened and saved as a PSD. The RAW preview stayed blank. We could see the change only in the editor. The command-line tool in PhotoCraft’s Mac app developed all ten files we tried, including Canon CR3, but lacked a color profile for one camera.",
             sources: [
               [
                 "Our RAW test in the web edition",

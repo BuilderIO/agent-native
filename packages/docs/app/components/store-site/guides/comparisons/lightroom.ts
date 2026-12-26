@@ -21,7 +21,7 @@ export const lightroom: GuideData = {
         id: "import-photos",
         name: "Import photos from a folder or memory card",
         values: ["verified", "verified", "verified"],
-        note: "All three desktop apps can bring in a shoot from a folder or card. LightCraft and darktable can also catalog files where they are on disk. We haven’t checked this in LightCraft’s web edition, the one Get installs.",
+        note: "All three desktop apps can bring in a shoot from a folder or card. LightCraft and darktable can also catalog files where they are on disk. We haven’t checked this in LightCraft’s web edition.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/add-import-and-capture-photos/add-photos.html",
           "https://github.com/storytold/lightcraft/blob/cc863a3bbc2bb9f8e79f25f10393299d09614f2d/docs/user/guides/import-photos.md",
@@ -146,7 +146,7 @@ export const lightroom: GuideData = {
         id: "find-by-date-or-keyword",
         name: "Find photos by date or keyword",
         values: ["verified", "verified", "verified"],
-        note: "All three desktop apps can narrow the library to a date or a keyword. Lightroom and darktable also let you filter by camera model. LightCraft’s desktop library has Keywords and By Date views. We haven’t checked this in its web edition, the one Get installs.",
+        note: "All three desktop apps can narrow the library to a date or a keyword. Lightroom and darktable also let you filter by camera model. LightCraft’s desktop library has Keywords and By Date views. We haven’t checked this in its web edition.",
         sources: [
           "https://helpx.adobe.com/lightroom/desktop/organize-photos/organize-photos.html",
           "https://github.com/storytold/lightcraft/blob/cc863a3bbc2bb9f8e79f25f10393299d09614f2d/docs/library-shortcuts.md?plain=1#L114",
@@ -343,7 +343,7 @@ export const lightroom: GuideData = {
     ],
   },
   gridIntro:
-    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person's hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable is the steadier long-running app of the two free ones, and the steeper one to learn. LightCraft’s features grade is for its desktop app. Get installs the web edition, and we’ve only checked part of it there.",
+    "All three cover the everyday jobs on one computer: ratings, albums, comparing shots, hand-drawn masks and copying edits across a shoot. **Lightroom pulls ahead when you edit on a phone, share albums online or want it to pick out a person's hair or skin.** LightCraft and darktable work without an account and both run on Linux. darktable has been around longer and takes more time to learn. LightCraft’s Features grade covers its desktop app. We checked only some features in the web edition. Get is paused because large RAW exports crashed that edition.",
   feedback: [
     {
       name: "Adobe Lightroom",
