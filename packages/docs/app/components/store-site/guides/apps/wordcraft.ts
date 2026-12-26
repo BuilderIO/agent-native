@@ -101,7 +101,7 @@ export const wordcraft: AppGuide = {
   takeaway:
     "**Switch to WordCraft if you mostly write and edit ordinary documents on your own** and want Word’s layout without the subscription. WordCraft also has a Linux edition. **Stay with Microsoft Word if a page number in the wrong place has consequences**, if you run macros, or if colleagues edit alongside you. **Stay with Google Docs if you write with other people most days.** You can try WordCraft without giving anything up: open copies of your own files in it for a week, then decide.",
   feedback:
-    "We don’t count bug trackers or support forums here, because people usually go there to report problems. Most of WordCraft’s user feedback comes from Hacker News.",
+    "We don’t count bug trackers or support forums here, because people usually go there to report problems. About half of WordCraft’s user feedback comes from posts on X.",
   original: "word",
   method: [
     [

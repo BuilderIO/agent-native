@@ -49,7 +49,7 @@
       },
       {
         "label": "X",
-        "counts": [2, 0, 0],
+        "counts": [9, 3, 0],
         "href": "https://x.com/"
       }
     ]
@@ -417,6 +417,11 @@
         "label": "Mac Power Users",
         "counts": [0, 0, 1],
         "href": "https://talk.macpowerusers.com/"
+      },
+      {
+        "label": "X",
+        "counts": [5, 0, 2],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -499,6 +504,11 @@
         "label": "YouTube",
         "counts": [2, 2, 9],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [19, 9, 18],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -752,6 +762,16 @@
         "label": "OSArch Community",
         "counts": [0, 1, 0],
         "href": "https://community.osarch.org/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [6, 3, 3],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [22, 8, 9],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -1375,6 +1395,11 @@
         "label": "Hacker News",
         "counts": [1, 0, 0],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "X",
+        "counts": [2, 0, 1],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -1482,6 +1507,11 @@
         "label": "YouTube",
         "counts": [1, 0, 1],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [0, 0, 3],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -1592,6 +1622,11 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [8, 4, 6],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -1610,6 +1645,16 @@
         "label": "PrintPlanet",
         "counts": [1, 0, 0],
         "href": "https://printplanet.com/forums/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [2, 0, 4],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [19, 11, 11],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -1703,7 +1748,18 @@
   },
   "EffectCraft": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [3, 1, 2],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [43, 11, 22],
+        "href": "https://x.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 62
     }
@@ -1743,7 +1799,7 @@
       },
       {
         "label": "X",
-        "counts": [2, 0, 0],
+        "counts": [36, 3, 6],
         "href": "https://x.com/"
       }
     ],
@@ -1801,12 +1857,12 @@
       },
       {
         "label": "YouTube",
-        "counts": [1, 0, 2],
+        "counts": [8, 5, 9],
         "href": "https://www.youtube.com/"
       },
       {
         "label": "X",
-        "counts": [2, 1, 2],
+        "counts": [30, 9, 13],
         "href": "https://x.com/"
       }
     ]
@@ -1998,6 +2054,11 @@
         "label": "YouTube",
         "counts": [2, 1, 7],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [14, 9, 9],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -2009,7 +2070,7 @@
     "sources": [
       {
         "label": "YouTube",
-        "counts": [1, 0, 2],
+        "counts": [1, 1, 3],
         "href": "https://www.youtube.com/"
       }
     ],
@@ -2460,12 +2521,12 @@
       },
       {
         "label": "YouTube",
-        "counts": [0, 1, 4],
+        "counts": [0, 1, 5],
         "href": "https://www.youtube.com/"
       },
       {
         "label": "X",
-        "counts": [1, 2, 0],
+        "counts": [31, 18, 13],
         "href": "https://x.com/"
       }
     ],
@@ -2485,6 +2546,11 @@
         "label": "LinuxMusicians",
         "counts": [0, 0, 1],
         "href": "https://linuxmusicians.com/index.php"
+      },
+      {
+        "label": "X",
+        "counts": [2, 1, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -2496,7 +2562,7 @@
     "sources": [
       {
         "label": "X",
-        "counts": [23, 0, 6],
+        "counts": [81, 8, 24],
         "href": "https://x.com/"
       },
       {
@@ -2546,8 +2612,13 @@
       },
       {
         "label": "YouTube",
-        "counts": [1, 0, 1],
+        "counts": [1, 0, 5],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [34, 2, 9],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -2757,7 +2828,7 @@
       },
       {
         "label": "X",
-        "counts": [0, 1, 0],
+        "counts": [8, 2, 11],
         "href": "https://x.com/"
       }
     ]
@@ -2942,6 +3013,11 @@
         "label": "YouTube",
         "counts": [0, 0, 1],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [7, 2, 19],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -2955,8 +3031,13 @@
       },
       {
         "label": "YouTube",
-        "counts": [1, 2, 9],
+        "counts": [1, 3, 8],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [8, 1, 1],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -3024,6 +3105,11 @@
         "label": "Beehaw",
         "counts": [0, 1, 0],
         "href": "https://beehaw.org/"
+      },
+      {
+        "label": "X",
+        "counts": [34, 4, 15],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -3039,6 +3125,11 @@
         "label": "YouTube",
         "counts": [11, 1, 8],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [34, 3, 3],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -3059,8 +3150,13 @@
       },
       {
         "label": "YouTube",
-        "counts": [2, 0, 0],
+        "counts": [3, 0, 2],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [3, 1, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -3074,6 +3170,11 @@
         "label": "Hacker News",
         "counts": [7, 0, 2],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "X",
+        "counts": [25, 2, 4],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -3749,7 +3850,18 @@
   },
   "Open Slide": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 0],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [14, 0, 1],
+        "href": "https://x.com/"
+      }
+    ],
     "bugReports": {
       "GitHub": 54
     }
@@ -3886,11 +3998,6 @@
     "finalCheck": true,
     "sources": [
       {
-        "label": "Hacker News",
-        "counts": [1, 0, 0],
-        "href": "https://news.ycombinator.com/"
-      },
-      {
         "label": "Open Source Design",
         "counts": [0, 0, 1],
         "href": "https://discourse.opensourcedesign.net/"
@@ -3899,6 +4006,11 @@
         "label": "YouTube",
         "counts": [1, 0, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [1, 0, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -4361,6 +4473,11 @@
         "label": "YouTube",
         "counts": [2, 0, 5],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [15, 5, 7],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -4374,7 +4491,7 @@
       },
       {
         "label": "X",
-        "counts": [7, 3, 1],
+        "counts": [43, 6, 6],
         "href": "https://x.com/"
       }
     ],
@@ -4600,8 +4717,13 @@
       },
       {
         "label": "YouTube",
-        "counts": [4, 2, 10],
+        "counts": [7, 6, 16],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [1, 2, 1],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -4625,11 +4747,6 @@
         "label": "X",
         "counts": [1, 0, 0],
         "href": "https://x.com/"
-      },
-      {
-        "label": "YouTube",
-        "counts": [1, 0, 0],
-        "href": "https://www.youtube.com/"
       }
     ],
     "bugReports": {
@@ -4643,6 +4760,11 @@
         "label": "Hacker News",
         "counts": [3, 0, 1],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "X",
+        "counts": [23, 5, 13],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -4661,6 +4783,11 @@
         "label": "FSDeveloper",
         "counts": [2, 0, 0],
         "href": "https://www.fsdeveloper.com/forum/"
+      },
+      {
+        "label": "X",
+        "counts": [34, 6, 19],
+        "href": "https://x.com/"
       }
     ]
   },
@@ -4674,7 +4801,7 @@
       },
       {
         "label": "X",
-        "counts": [4, 5, 7],
+        "counts": [12, 6, 15],
         "href": "https://x.com/"
       },
       {
@@ -4964,6 +5091,16 @@
         "label": "LowEndTalk",
         "counts": [1, 0, 0],
         "href": "https://lowendtalk.com/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 1],
+        "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [57, 4, 9],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -5032,6 +5169,11 @@
         "label": "Hacker News",
         "counts": [0, 1, 1],
         "href": "https://news.ycombinator.com/"
+      },
+      {
+        "label": "X",
+        "counts": [1, 0, 0],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -5317,12 +5459,12 @@
       },
       {
         "label": "YouTube",
-        "counts": [3, 1, 2],
+        "counts": [12, 5, 10],
         "href": "https://www.youtube.com/"
       },
       {
         "label": "X",
-        "counts": [1, 0, 0],
+        "counts": [32, 8, 4],
         "href": "https://x.com/"
       }
     ],
@@ -5561,8 +5703,13 @@
       },
       {
         "label": "YouTube",
-        "counts": [0, 2, 1],
+        "counts": [0, 3, 2],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [19, 0, 1],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
@@ -5579,8 +5726,13 @@
       },
       {
         "label": "YouTube",
-        "counts": [0, 2, 0],
+        "counts": [1, 2, 0],
         "href": "https://www.youtube.com/"
+      },
+      {
+        "label": "X",
+        "counts": [7, 1, 3],
+        "href": "https://x.com/"
       }
     ],
     "bugReports": {
