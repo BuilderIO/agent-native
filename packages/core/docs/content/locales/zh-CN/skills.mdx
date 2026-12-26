@@ -1,45 +1,25 @@
 ---
-title: "用 Claude Code 或 Codex 自定义开源应用"
-description: "有了这些技能，你可以让编程智能体查找并安装模组，为自己的应用副本添加新功能。"
+title: "用你的编程智能体自定义开源应用"
+description: "安装 Agent-Native 技能，在你自己的开源应用副本中查找、添加和移除模组。"
 ---
 
-# 用 Claude Code 或 Codex 自定义开源应用 {#skills-for-your-coding-agent}
+# 用你的编程智能体自定义开源应用 {#skills-for-your-coding-agent}
 
-有了这些技能，你可以让编程智能体查找并安装[模组](/apps/mods/)，为自己的应用副本添加新功能。
-
-例如，让智能体为 Excalidraw 添加 **Paste table**。`an-mod` 技能会打开一个副本，你可以把电子表格中的单元格粘贴到画布上，直接编辑。
+Agent-Native 技能会教你的编程智能体如何查找[模组](/apps/mods/)、将模组应用到你自己的应用副本，并为你打开该副本。例如，**Paste table** 可让你将电子表格单元格粘贴到 Excalidraw 中，并在画布上编辑它们。
 
 ## 安装技能 {#skills}
 
-请智能体检查是否已安装 [Node.js](https://nodejs.org/) 22.18 或更高版本，以及 [Git](https://git-scm.com/) 是否已安装并设置了你的姓名和邮箱。
-
-选择一个文件夹，在里面与智能体聊天。新建一个空文件夹也可以。在该文件夹的终端里运行下面对应的一条命令，或请智能体代为运行。如果提示安装 `an-mod`，请按 **Enter**。
-
-**Claude Code**
+你需要安装 [Node.js](https://nodejs.org/) 22.18 或更高版本，以及 [Git](https://git-scm.com/)，并设置你的姓名和邮箱。在使用智能体的文件夹中运行：
 
 ```bash
-npx an-mod@latest skills install --agent claude-code --yes
+npx an-mod@latest skills install
 ```
 
-**Codex**
-
-```bash
-npx an-mod@latest skills install --agent codex --yes
-```
-
-如果使用其他智能体，请运行 `npx an-mod@latest skills install`。按 **Space** 选择智能体，按 **Enter** 确认。依次选择 **Project** 和 **Yes**。可以跳过 **find-skills**。
-
-这样会在 `.claude/skills/`（Claude Code）或 `.agents/skills/`（Codex）中添加五项技能。Finder 会隐藏名称以点开头的文件夹，请智能体检查技能是否都在。应用稍后才会下载。
+使用 **Space** 选择智能体，使用 **Enter** 确认。安装器支持 OpenCode、Antigravity、Claude Code、Codex 和[其他智能体](https://github.com/vercel-labs/skills#supported-agents)。选择 **Project** 可将五项技能安装到此文件夹中。你可以跳过 **find-skills**。
 
 ## 试用 Paste table {#try-paste-table}
 
-在同一文件夹中开始新对话。如果使用 Claude Code，请输入以下内容。
-
-```text
-/an-mod excalidraw excalidraw-paste-table
-```
-
-如果使用 Codex 或其他智能体，请试试下面的请求。
+在同一文件夹中开始新对话，并向智能体发出以下请求：
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
@@ -57,7 +37,7 @@ Name,Team
 Lee,Blue
 ```
 
-想试试别的模组？告诉智能体应用名称，请它查找可用的模组。然后像上面一样使用 `/an-mod`，先写应用，再写模组。
+想试试别的模组？告诉智能体应用名称，请它查找可用的模组。然后告诉智能体要添加哪个模组。
 
 ## 重新打开你的副本 {#open-your-copy-again}
 
@@ -82,7 +62,7 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ### 全部移除 {#remove-everything}
 
 1. 请智能体停止 Excalidraw 并删除你的副本。你对应用代码所做的改动也会一并删除。
-2. 从上面的技能文件夹中删除 `an-mod`、`an-install`、`an-mod-search`、`an-mod-add` 和 `an-mod-publish` 这五个文件夹。
+2. 从项目的技能文件夹中删除 `an-mod`、`an-install`、`an-mod-search`、`an-mod-add` 和 `an-mod-publish` 这五个文件夹（例如 `.agents/skills/` 或 `.claude/skills/`）。
 
 ## 其他技能 {#other-skills}
 

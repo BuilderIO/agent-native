@@ -1,45 +1,25 @@
 ---
-title: "Personalize apps de código aberto com Claude Code ou Codex"
-description: "Com essas habilidades, você pode pedir ao seu agente de programação que encontre e instale mods para adicionar recursos à sua própria cópia de um app."
+title: "Personalize apps de código aberto com seu agente de programação"
+description: "Instale as habilidades do Agent-Native para encontrar, adicionar e remover mods na sua própria cópia de um aplicativo de código aberto."
 ---
 
-# Personalize apps de código aberto com Claude Code ou Codex {#skills-for-your-coding-agent}
+# Personalize apps de código aberto com seu agente de programação {#skills-for-your-coding-agent}
 
-Com essas habilidades, você pode pedir ao seu agente de programação que encontre e instale [mods](/apps/mods/) para adicionar recursos à sua própria cópia de um app.
-
-Por exemplo, peça ao agente que adicione **Paste table** ao Excalidraw. A habilidade `an-mod` abre uma cópia em que você pode colar células de uma planilha e editá-las diretamente na tela de desenho.
+As habilidades do Agent-Native ensinam seu agente de programação a encontrar [mods](/apps/mods/), aplicá-los à sua própria cópia de um aplicativo e abri-la para você. Por exemplo, **Paste table** permite colar células de planilha no Excalidraw e editá-las na tela de desenho.
 
 ## Instale as habilidades {#skills}
 
-Peça ao agente que verifique se você tem o [Node.js](https://nodejs.org/) 22.18 ou posterior e o [Git](https://git-scm.com/) com seu nome e e-mail configurados.
-
-Escolha a pasta em que você vai conversar com o agente. Pode ser uma pasta nova e vazia. Execute um dos comandos abaixo no terminal dessa pasta ou peça ao agente que o execute. Se aparecer uma solicitação para instalar `an-mod`, pressione **Enter**.
-
-**Claude Code**
+Você vai precisar do [Node.js](https://nodejs.org/) 22.18 ou posterior e do [Git](https://git-scm.com/) com seu nome e e-mail configurados. Na pasta em que você usa seu agente, execute:
 
 ```bash
-npx an-mod@latest skills install --agent claude-code --yes
+npx an-mod@latest skills install
 ```
 
-**Codex**
-
-```bash
-npx an-mod@latest skills install --agent codex --yes
-```
-
-Para outro agente, execute `npx an-mod@latest skills install`. Use **Space** para selecionar os agentes e **Enter** para confirmar. Escolha **Project** e depois **Yes**. Você pode pular **find-skills**.
-
-Isso adiciona cinco habilidades a `.claude/skills/` (Claude Code) ou `.agents/skills/` (Codex). O Finder oculta pastas cujo nome começa com ponto, então peça ao agente que confira se elas estão lá. O aplicativo será baixado mais tarde.
+Selecione seu agente com **Space** e confirme com **Enter**. O instalador aceita OpenCode, Antigravity, Claude Code, Codex e [outros agentes](https://github.com/vercel-labs/skills#supported-agents). Escolha **Project** para instalar as cinco habilidades nesta pasta. Você pode pular **find-skills**.
 
 ## Experimente o Paste table {#try-paste-table}
 
-Inicie uma nova conversa na mesma pasta. No Claude Code, digite o seguinte.
-
-```text
-/an-mod excalidraw excalidraw-paste-table
-```
-
-No Codex ou em outro agente, experimente este pedido.
+Inicie uma nova conversa na mesma pasta e peça ao agente:
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
@@ -57,7 +37,7 @@ Name,Team
 Lee,Blue
 ```
 
-Para experimentar outra opção, diga ao agente o nome de um aplicativo e peça que procure mods para ele. Depois, use `/an-mod` como no exemplo acima, com o aplicativo primeiro e o mod depois.
+Para experimentar outra opção, peça ao agente que encontre mods para um aplicativo que você indicar. Informe qual mod adicionar.
 
 ## Abra sua cópia novamente {#open-your-copy-again}
 
@@ -82,7 +62,7 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ### Remova tudo {#remove-everything}
 
 1. Peça ao agente que pare o Excalidraw e exclua sua cópia. Isso também apaga as alterações que você fez no código dela.
-2. Na pasta de habilidades indicada acima, exclua as pastas `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` e `an-mod-publish`.
+2. Exclua as pastas `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` e `an-mod-publish` da pasta de habilidades do projeto (por exemplo, `.agents/skills/` ou `.claude/skills/`).
 
 ## Outras habilidades {#other-skills}
 

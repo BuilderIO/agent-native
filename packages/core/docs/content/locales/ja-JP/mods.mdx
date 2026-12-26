@@ -1,50 +1,38 @@
 ---
 title: "Mod でアプリをカスタマイズする"
-description: "描画ツールをウィンドウの上部に置きたい場合は、FigCraft に Classic UI Mod をインストールします。いつでも元に戻せます。別のレイアウトをエージェントに作ってもらうこともできます。"
+description: "アプリの見た目や動作を変える Mod を探し、あとで削除したり、自分の変更を AI エージェントに説明したりできます。"
 ---
 
 # Mod でアプリをカスタマイズする {#customize-an-app-with-mods}
 
-描画ツールをウィンドウの上部に置きたい場合は、FigCraft に **Classic UI** Mod をインストールします。いつでも元に戻せます。別のレイアウトをエージェントに作ってもらうこともできます。
-
-## Mod の仕組み {#how-mods-work}
-
-サインインせずに[無料の Mod を探せます](/apps/mods/)。Mod を追加したり作ったりするには、AI アカウントを接続します。契約中の ChatGPT（Plus、Pro、Team）や Claude（Pro、Max、Team）を利用できます。ほかのプロバイダーでは従量課金の場合があります。FigCraft に Agent-Native アカウントは不要です。
-
-## Mod の機能を確認する {#read-the-code-first}
-
-Mod の名前をクリックすると、何が変わるか、どこで機能を使えるかがわかります。**View code** があれば、変更を行ごとに確認できます。この手順は省略できます。信頼できる Mod だけをインストールしてください。
+Mod はアプリの見た目や動作を変えます。[既存の Mod を見る](/apps/mods/)ことも、AI エージェントに作ってもらうこともできます。
 
 ## Mod をインストールする {#install-a-mod}
 
-1. [FigCraft を入手し](/docs/desktop#local-apps-from-the-store)、作業中のファイルをすべて保存します。
-2. Agent-Native で **アプリと Mod → Mods**（以前のバージョンでは **Store**）を選びます。**Search mods** に **Classic UI** と入力します。
-3. 検索結果に **for FigCraft** と表示されていることを確認し、**Get** をクリックします。
-4. **AI に接続して Mod を追加** が表示されたら、**ChatGPT** または **Claude** を選んでサインインします。ほかの選択肢を見るには **その他のプロバイダー** を選びます。接続するとインストールが再開します。
-5. **Get** が **Manage** に変わったら **My Apps → FigCraft** を開き、上部にツールバーがあることを確認します。
+1. [アプリを入手し](/docs/desktop#local-apps-from-the-store)、作業を保存します。
+2. **アプリと Mod → Mods** を開き、アプリを検索します。
 
-![Mods タブの FigCraft 用 Classic UI。横に Get、上に Make a mod と Manage installed mods があります。](/screenshots/mods-classic-ui.webp)
+![Mods タブの FigCraft 用 Classic UI と Get ボタン。](/screenshots/mods-classic-ui.webp)
 
-インストール中も作業を続けられます。キャンセルするには、回転する円にポインタを合わせ、四角が表示されたらクリックします。
+### Mod の機能を確認する {#read-the-code-first}
+
+Mod を開いて、何が変わるか確認します。**View code** があれば使います。信頼できる Mod だけをインストールしてください。
+
+**Get** をクリックし、求められたら AI アカウントを接続します。**Get** が **Manage** に変わったら、**My Apps** からアプリを開きます。
+
+たとえば、**Classic UI** は FigCraft の描画ツールをウィンドウの下部から上部に移動します。
+
+![Classic UI をインストールした後、描画ツールが上部に表示された FigCraft。](/store-preview/mods/figcraft-classic-tools.webp)
 
 ## Mod を管理する {#manage-your-mods}
 
-**Classic UI** では、FigCraft 左上の渦巻きアイコンをクリックして **View → Panels → Classic UI** を選ぶと、2 つのレイアウトを切り替えられます。Mod はインストールされたままです。
-
-インストール済みの Mod を管理するには、**アプリと Mod → Mods → Manage installed mods** を選びます。**Mods** で Mod 名の横にある **Manage** をクリックします。
-
-- **一時的にオフにする。** **Pause** があれば選びます。**再開** で再びオンになります。**Pause** がない場合は Mod を削除し、後で再度 **Get** をクリックします。
-- **Mod を 1 つ削除する。** **Uninstall mod** を選び、確認を求められたら確定します。
-- **アプリへの直前の変更を取り消す。** **Undo last change** があれば選びます。複数の Mod を一度に追加した場合は、**Undo 2 mods** のようにボタンに個数が表示され、それらがすべて削除されます。
+**アプリと Mod → Mods → Manage installed mods** を開きます。Mod の横にある **Manage** を選び、**Pause** があればそれを、なければ **Uninstall mod** を選びます。**再開** で一時停止中の Mod を再びオンにします。
 
 ## 自分の Mod を作る {#make-your-own-mod}
 
-1. **アプリと Mod → Mods → Make a mod**（以前のバージョンでは **Store**）を選び、**FigCraft** を選択します。アプリの選択を求められなければ、すでに FigCraft が選ばれています。
-2. 求められたら AI に接続します。チャットで変更点を 1 つだけ説明して送信します。たとえば「ズーム倍率の横に、キャンバスの倍率を 100% に戻すボタンを追加して。ほかの操作部分はそのままにして」と伝えます。
-3. チャットの AI エージェントが自動で変更を適用することがあります。確認を求められたら **変更を確認** を選び、問題がなければ **Apply** を選びます。**Build preview** が表示されたらクリックして変更を試し、**維持** または **破棄** を選びます。
-4. FigCraft が画面にない場合は **My Apps** から開きます。ズームインして新しいボタンを試します。倍率が元に戻らなければ、同じチャットでエージェントに状況を伝えます。
+**アプリと Mod → Mods → Make a mod** を選び、アプリを選んで、変更したい内容を説明します。たとえば「ズーム倍率の横に、キャンバスの倍率を 100% に戻すボタンを追加して」と伝えます。
 
-採用した変更を取り消すには、まず絵を保存します。FigCraft タブ右上の 3 点メニュー **App options** を開き、**History** を選びます。以前のバージョンにポインタを合わせて **Restore** をクリックします。アプリがそのバージョンに戻るので、それ以降の変更もすべて取り消されます。
+変更をアプリで試します。元に戻すには、作業を保存し、以前のバージョンで **App options → History → Restore** を選びます。これにより、それ以降の変更も取り消されます。
 
 ## Mod を共有する {#share-a-mod}
 
@@ -53,9 +41,7 @@ Mod の名前をクリックすると、何が変わるか、どこで機能を�
 ## うまくいかないとき {#if-something-goes-wrong}
 
 - **AI の設定画面を閉じた場合。** リクエストはキャンセルされます。もう一度 **Get** または **Make a mod** をクリックして接続を完了します。
-- **Mod が表示されない場合。** **View progress** があれば確認します。時計は別の変更が先に処理されることを示します。インストール後に Mod のページで新機能の場所を確認します。すべての Mod が消えたように見える場合は **App options** を開き、**Back to my version** があれば選びます。
 - **未保存の作業があり再読み込みできない場合。** ファイルを保存して **再オープン** を選びます。ボタンがなければアプリのタブを閉じ、**My Apps** から開き直します。
-- **Mod の追加後にアプリが開かない場合。** 「アプリと Mod」の Mod なら **アプリと Mod → Mods → Manage installed mods**、続いて **Manage → Uninstall mod** を選びます。自分で加えた変更なら **App options → History** を選び、以前のバージョンに戻します。その後 **My Apps** からアプリを開きます。
 
 ## 次のステップ {#next-steps}
 

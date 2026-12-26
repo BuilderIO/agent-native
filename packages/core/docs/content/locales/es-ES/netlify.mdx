@@ -1,13 +1,14 @@
 ---
-title: "Despliega una app de chat con IA en Netlify"
-description: "Conecta una base de datos de producción y usa la CLI de Netlify para publicar la app en una dirección HTTPS."
+title: "Despliega una app de Agent-Native en Netlify"
+description: "Despliega una app independiente de Agent-Native con la CLI de Netlify. Conecta tu base de datos de producción, define las variables de entorno y publica actualizaciones."
+search: "Netlify despliegue aplicación independiente Nitro netlify preset CLI funciones producción migrar compilar desplegar keep-warm A2A_SECRET automatizaciones inactivo base de datos reposo Windows"
 ---
 
-# Despliega una app de chat con IA en Netlify {#netlify}
+# Despliega una app de Agent-Native en Netlify {#netlify}
 
-La [plantilla Chat de Agent-Native](/docs/template-chat) incluye inicio de sesión, historial de conversaciones y una acción de ejemplo que puede ejecutar tu agente de IA.
+Despliega una app independiente de Agent-Native desde tu terminal con la CLI de Netlify. Netlify sirve tus archivos estáticos por HTTPS y ejecuta el código del servidor como funciones.
 
-Conecta una base de datos de producción y usa la CLI de Netlify para publicar la app en una dirección HTTPS. Netlify sirve los archivos estáticos y ejecuta el código del servidor como funciones.
+¿Ya has desplegado esta app en Netlify? [Implementa una actualización](#deploy-updates).
 
 <Callout tone="info">
 
@@ -16,30 +17,29 @@ Se requiere Node.js `22.22+`.
 </Callout>
 
 También necesitas una cuenta de Netlify. Ejecuta los comandos de esta guía en tu propio
-equipo. La Netlify CLI sube la compilación terminada a Netlify por ti.
-
-Los comandos están escritos para una shell bash, como Terminal en macOS o Linux.
+equipo. La Netlify CLI sube la compilación terminada a Netlify por ti. Los
+comandos están escritos para una shell bash, como Terminal en macOS o Linux.
 En Windows, ejecútalos en Git Bash o WSL, no en PowerShell.
 
-## Paso 1: Crea la aplicación {#step-1-create-the-app}
+## Paso 1: Abre o crea tu aplicación {#step-1-create-the-app}
 
-Crea tu nueva aplicación independiente. El siguiente ejemplo crea una aplicación a partir de la plantilla Chat,
-pero puedes empezar desde cualquier plantilla. Entra en la carpeta de la aplicación e
-instala sus dependencias. `corepack enable` activa la versión de `pnpm` que la aplicación
-espera, así que no necesitas instalar `pnpm` por tu cuenta.
+**Aplicación existente:** Abre una terminal en la carpeta de tu app independiente. Si las dependencias ya están instaladas, [continúa con el paso 2](#step-2-configure-environment-secrets).
+
+**Aplicación nueva:** Crea una app independiente desde cualquier plantilla. Este ejemplo usa [Chat](/docs/template-chat).
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
 
 cd my-app
+```
 
+Desde la carpeta de tu aplicación, instala las dependencias si hace falta.
+
+```bash
 corepack enable
 
 pnpm install
 ```
-
-Si quieres, reemplaza `my-app` por el nombre de tu aplicación. El resto de esta guía
-supone que estás dentro de la carpeta de la aplicación.
 
 <Callout tone="info">
 
@@ -202,7 +202,7 @@ en lugar de en una vista previa de borrador.
 `--no-build` sube esa compilación tal cual, sin volver a compilar.
 
 Cuando el comando termina, muestra la dirección de producción de la aplicación. Ábrela y
-crea la primera cuenta.
+comprueba que tu app se carga e inicia sesión si tu app lo requiere.
 
 ## Implementa actualizaciones {#deploy-updates}
 

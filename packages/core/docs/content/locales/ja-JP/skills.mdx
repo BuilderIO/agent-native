@@ -1,45 +1,25 @@
 ---
-title: "Claude Code や Codex でオープンソースアプリをカスタマイズする"
-description: "これらのスキルを使うと、自分用のアプリに機能を追加する Mod の検索とインストールをコーディングエージェントに頼めます。"
+title: "コーディングエージェントでオープンソースアプリをカスタマイズする"
+description: "Agent-Native スキルをインストールして、自分用のオープンソースアプリのコピーで Mod を探し、追加し、削除します。"
 ---
 
-# Claude Code や Codex でオープンソースアプリをカスタマイズする {#skills-for-your-coding-agent}
+# コーディングエージェントでオープンソースアプリをカスタマイズする {#skills-for-your-coding-agent}
 
-これらのスキルを使うと、自分用のアプリに機能を追加する [Mod](/apps/mods/) の検索とインストールをコーディングエージェントに頼めます。
-
-たとえば、Excalidraw に **Paste table** を追加するよう頼んでみましょう。`an-mod` スキルで自分用のコピーが開き、スプレッドシートのセルを貼り付けてキャンバス上で直接編集できます。
+Agent-Native スキルは、コーディングエージェントに [Mod](/apps/mods/) を探し、自分用のアプリのコピーに適用して開く方法を教えます。たとえば、**Paste table** ではスプレッドシートのセルを Excalidraw に貼り付けてキャンバス上で編集できます。
 
 ## スキルをインストールする {#skills}
 
-[Node.js](https://nodejs.org/) 22.18 以降と [Git](https://git-scm.com/) がインストールされ、Git に名前とメールアドレスが設定されているか、エージェントに確認を依頼します。
-
-エージェントとチャットするフォルダーを選びます。新しく作った空のフォルダーでもかまいません。そのフォルダーでターミナルを開き、次のいずれかのコマンドを実行するか、エージェントに実行を依頼します。`an-mod` のインストールを求められたら **Enter** を押します。
-
-**Claude Code**
+[Node.js](https://nodejs.org/) 22.18 以降と、名前とメールアドレスを設定した [Git](https://git-scm.com/) が必要です。エージェントを使うフォルダーで、次のコマンドを実行します。
 
 ```bash
-npx an-mod@latest skills install --agent claude-code --yes
+npx an-mod@latest skills install
 ```
 
-**Codex**
-
-```bash
-npx an-mod@latest skills install --agent codex --yes
-```
-
-他のエージェントを使う場合は `npx an-mod@latest skills install` を実行します。**Space** でエージェントを選択し、**Enter** で確定します。**Project**、**Yes** の順に選びます。**find-skills** はスキップできます。
-
-これで `.claude/skills/`（Claude Code）または `.agents/skills/`（Codex）に 5 つのスキルが追加されます。名前がドットで始まるフォルダーは Finder に表示されないので、エージェントにスキルが入っているか確認してもらいます。アプリのダウンロードは後で行います。
+**Space** でエージェントを選択し、**Enter** で確定します。インストーラーは OpenCode、Antigravity、Claude Code、Codex および[その他のエージェント](https://github.com/vercel-labs/skills#supported-agents)に対応しています。**Project** を選ぶと、このフォルダーに 5 つのスキルがインストールされます。**find-skills** はスキップできます。
 
 ## Paste table を試す {#try-paste-table}
 
-同じフォルダーで新しいチャットを開始します。Claude Code では次のように入力します。
-
-```text
-/an-mod excalidraw excalidraw-paste-table
-```
-
-Codex など他のエージェントでは、次のように依頼してみてください。
+同じフォルダーで新しいチャットを開始し、エージェントに次のように依頼します。
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
@@ -57,7 +37,7 @@ Name,Team
 Lee,Blue
 ```
 
-他の Mod を試すには、アプリ名を伝えてエージェントに Mod を探してもらいます。次に、上の例と同じように `/an-mod` の後にアプリ、Mod の順で指定します。
+他の Mod を試すには、アプリ名を伝えてエージェントに Mod を探してもらいます。追加する Mod をエージェントに伝えてください。
 
 ## 自分用のコピーをもう一度開く {#open-your-copy-again}
 
@@ -82,7 +62,7 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ### すべて削除する {#remove-everything}
 
 1. エージェントに Excalidraw を停止して自分用のコピーを削除するよう依頼します。コードに加えた変更も削除されます。
-2. 上記のスキル用フォルダーから、`an-mod`、`an-install`、`an-mod-search`、`an-mod-add`、`an-mod-publish` の各フォルダーを削除します。
+2. プロジェクトのスキル用フォルダー（たとえば `.agents/skills/` や `.claude/skills/`）から、`an-mod`、`an-install`、`an-mod-search`、`an-mod-add`、`an-mod-publish` の各フォルダーを削除します。
 
 ## その他のスキル {#other-skills}
 

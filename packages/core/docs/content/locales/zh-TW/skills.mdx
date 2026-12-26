@@ -1,45 +1,25 @@
 ---
-title: "使用 Claude Code 或 Codex 自訂開放原始碼應用程式"
-description: "有了這些技能，你可以請程式碼代理尋找並安裝模組，為自己的應用程式副本加入新功能。"
+title: "用你的程式碼代理自訂開放原始碼應用程式"
+description: "安裝 Agent-Native 技能，在你自己的開放原始碼應用程式副本中尋找、新增和移除模組。"
 ---
 
-# 使用 Claude Code 或 Codex 自訂開放原始碼應用程式 {#skills-for-your-coding-agent}
+# 用你的程式碼代理自訂開放原始碼應用程式 {#skills-for-your-coding-agent}
 
-有了這些技能，你可以請程式碼代理尋找並安裝[模組](/apps/mods/)，為自己的應用程式副本加入新功能。
-
-例如，請代理為 Excalidraw 加入 **Paste table**。`an-mod` 技能會開啟副本，讓你將試算表中的儲存格貼到畫布上直接編輯。
+Agent-Native 技能會教你的程式碼代理如何尋找[模組](/apps/mods/)，將模組套用到你自己的應用程式副本，並為你開啟副本。例如，**Paste table** 讓你把試算表儲存格貼到 Excalidraw 中，在畫布上直接編輯。
 
 ## 安裝技能 {#skills}
 
-請代理檢查是否已安裝 [Node.js](https://nodejs.org/) 22.18 或更高版本，以及 [Git](https://git-scm.com/) 是否已安裝並設定了你的姓名和電子郵件地址。
-
-選擇一個資料夾，在裡面與代理聊天。建立一個空資料夾也可以。在該資料夾的終端機中執行下面對應的一條指令，或請代理代為執行。如果提示安裝 `an-mod`，請按 **Enter**。
-
-**Claude Code**
+你需要安裝 [Node.js](https://nodejs.org/) 22.18 或更高版本，以及 [Git](https://git-scm.com/)，並設定你的姓名和電子郵件。在你使用代理的資料夾中執行以下指令：
 
 ```bash
-npx an-mod@latest skills install --agent claude-code --yes
+npx an-mod@latest skills install
 ```
 
-**Codex**
-
-```bash
-npx an-mod@latest skills install --agent codex --yes
-```
-
-如果使用其他代理，請執行 `npx an-mod@latest skills install`。按 **Space** 選擇代理，按 **Enter** 確認。依次選擇 **Project** 和 **Yes**。可以跳過 **find-skills**。
-
-這樣會在 `.claude/skills/`（Claude Code）或 `.agents/skills/`（Codex）中新增五項技能。Finder 會隱藏名稱以點開頭的資料夾，請代理檢查技能是否都在。應用程式稍後才會下載。
+按 **Space** 選擇你的代理，按 **Enter** 確認。安裝程式支援 OpenCode、Antigravity、Claude Code、Codex 和[其他代理](https://github.com/vercel-labs/skills#supported-agents)。選擇 **Project**，將五項技能安裝到這個資料夾。你可以跳過 **find-skills**。
 
 ## 試用 Paste table {#try-paste-table}
 
-在同一資料夾中開始新對話。如果使用 Claude Code，請輸入以下內容。
-
-```text
-/an-mod excalidraw excalidraw-paste-table
-```
-
-如果使用 Codex 或其他代理，請試試下面的請求。
+在同一資料夾中開始新對話，並向你的代理提出以下要求：
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
@@ -57,7 +37,7 @@ Name,Team
 Lee,Blue
 ```
 
-想試試別的模組？告訴代理應用程式名稱，請它尋找可用的模組。然後像上面一樣使用 `/an-mod`，先寫應用程式，再寫模組。
+想試試別的，請代理為你指定的應用程式尋找模組。告訴代理要新增哪個模組。
 
 ## 重新開啟你的副本 {#open-your-copy-again}
 
@@ -72,7 +52,7 @@ Tell me the address if my browser doesn't open.
 
 ## 復原變更 {#undo-the-change}
 
-`an-mod-add` 技能既能新增模組，也能移除模組。移除模組後，應用程式會保留。
+`an-mod-add` 技能除了新增模組，也能移除模組。這樣會保留應用程式。
 
 ```text
 Stop my copy of Excalidraw. Use an-mod-add to remove only
@@ -82,7 +62,7 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ### 全部移除 {#remove-everything}
 
 1. 請代理停止 Excalidraw 並刪除你的副本。你對原始碼所做的變更也會一並刪除。
-2. 從上面的技能資料夾中刪除 `an-mod`、`an-install`、`an-mod-search`、`an-mod-add` 和 `an-mod-publish` 這五個資料夾。
+2. 從專案的技能資料夾（例如 `.agents/skills/` 或 `.claude/skills/`）中刪除 `an-mod`、`an-install`、`an-mod-search`、`an-mod-add` 和 `an-mod-publish` 資料夾。
 
 ## 其他技能 {#other-skills}
 
@@ -96,7 +76,7 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ## 遇到問題時 {#if-something-goes-wrong}
 
 - `command not found: npx` 請安裝內含 npx 的 [Node.js](https://nodejs.org/)，然後重新開啟終端機。
-- `Multiple installs of excalidraw` 請代理列出所有副本及其資料夾，再告訴它使用哪一個。
+- `Multiple installs of excalidraw` 請代理列出所有副本並顯示它們的資料夾，再告訴它使用哪一個。
 - 如果代理無法辨識技能，請在安裝技能的資料夾中開始新對話。
-- 如果應用程式已啟動但沒有顯示，請向代理詢問本機網址，然後在瀏覽器中開啟。
+- 如果應用程式已啟動但沒有顯示，請向代理詢問本機網址，然後在瀏覽器中開啟該網址。
 - 如果無法新增模組，請詢問代理哪一步失敗了，以及你的副本是否有變更。你也可以[自己執行指令](/docs/mod-cli/)。

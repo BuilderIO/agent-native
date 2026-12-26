@@ -1,45 +1,25 @@
 ---
-title: "تخصيص التطبيقات مفتوحة المصدر باستخدام Claude Code أو Codex"
-description: "تتيح لك هذه المهارات أن تطلب من وكيل البرمجة البحث عن تعديلات وتثبيتها لإضافة ميزات إلى نسختك الخاصة من التطبيق."
+title: "تخصيص التطبيقات مفتوحة المصدر باستخدام وكيل البرمجة الخاص بك"
+description: "ثبّت مهارات Agent-Native للبحث عن التعديلات وإضافتها وإزالتها في نسختك الخاصة من أحد التطبيقات مفتوحة المصدر."
 ---
 
-# تخصيص التطبيقات مفتوحة المصدر باستخدام Claude Code أو Codex {#skills-for-your-coding-agent}
+# تخصيص التطبيقات مفتوحة المصدر باستخدام وكيل البرمجة الخاص بك {#skills-for-your-coding-agent}
 
-تتيح لك هذه المهارات أن تطلب من وكيل البرمجة البحث عن [تعديلات](/apps/mods/) وتثبيتها لإضافة ميزات إلى نسختك الخاصة من التطبيق.
-
-مثلًا، اطلب من الوكيل إضافة **Paste table** إلى Excalidraw. تفتح مهارة `an-mod` نسخة يمكنك فيها لصق خلايا من جدول بيانات وتحريرها مباشرة على لوحة الرسم.
+تعلّم مهارات Agent-Native وكيلَ البرمجة الخاص بك كيفية البحث عن [تعديلات](/apps/mods/) وتطبيقها على نسختك الخاصة من أحد التطبيقات وفتحها لك. على سبيل المثال، يتيح لك **Paste table** لصق خلايا جدول بيانات في Excalidraw وتحريرها على لوحة الرسم.
 
 ## تثبيت المهارات {#skills}
 
-اطلب من وكيلك التأكد من تثبيت [Node.js](https://nodejs.org/) بالإصدار 22.18 أو أحدث و[Git](https://git-scm.com/) مع ضبط اسمك وبريدك الإلكتروني فيه.
-
-اختر المجلد الذي ستتحدث فيه مع وكيلك. يمكنك استخدام مجلد جديد فارغ. نفّذ أحد الأوامر التالية في الطرفية من داخل المجلد أو اطلب من وكيلك تنفيذه. إذا طُلب منك تثبيت `an-mod`، فاضغط على **Enter**.
-
-**Claude Code**
+تحتاج إلى [Node.js](https://nodejs.org/) بالإصدار 22.18 أو أحدث و[Git](https://git-scm.com/) مع ضبط اسمك وبريدك الإلكتروني فيه. في المجلد الذي تستخدم فيه وكيلك، نفّذ:
 
 ```bash
-npx an-mod@latest skills install --agent claude-code --yes
+npx an-mod@latest skills install
 ```
 
-**Codex**
-
-```bash
-npx an-mod@latest skills install --agent codex --yes
-```
-
-لوكيل آخر، نفّذ `npx an-mod@latest skills install`. استخدم **Space** لاختيار الوكلاء و**Enter** للتأكيد. اختر **Project** ثم **Yes**. يمكنك تخطي **find-skills**.
-
-يضيف ذلك خمس مهارات إلى `.claude/skills/` في Claude Code أو `.agents/skills/` في Codex. يخفي Finder المجلدات التي تبدأ أسماؤها بنقطة، لذا اطلب من وكيلك التأكد من وجودها. يُنزَّل التطبيق لاحقًا.
+حدّد وكيلك باستخدام **Space** وأكّد باستخدام **Enter**. يدعم المثبّت OpenCode وAntigravity وClaude Code وCodex و[وكلاء آخرين](https://github.com/vercel-labs/skills#supported-agents). اختر **Project** لتثبيت المهارات الخمس في هذا المجلد. يمكنك تخطي **find-skills**.
 
 ## تجربة Paste table {#try-paste-table}
 
-ابدأ محادثة جديدة في المجلد نفسه. في Claude Code، اكتب ما يلي.
-
-```text
-/an-mod excalidraw excalidraw-paste-table
-```
-
-في Codex أو أي وكيل آخر، جرّب هذا الطلب.
+ابدأ محادثة جديدة في المجلد نفسه واطلب من وكيلك:
 
 ```text
 Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
@@ -57,7 +37,7 @@ Name,Team
 Lee,Blue
 ```
 
-لتجربة شيء آخر، اذكر لوكيلك اسم تطبيق واطلب منه البحث عن تعديلات له. ثم استخدم `/an-mod` متبوعًا باسم التطبيق أولًا ثم التعديل كما سبق.
+لتجربة شيء آخر، اطلب من وكيلك البحث عن تعديلات لتطبيق تذكره. حدّد لوكيلك التعديل الذي تريد إضافته.
 
 ## إعادة فتح نسختك {#open-your-copy-again}
 
@@ -82,7 +62,7 @@ excalidraw-paste-table from it. Reopen it and check it's gone.
 ### إزالة كل شيء {#remove-everything}
 
 1. اطلب من وكيلك إيقاف Excalidraw وحذف نسختك. سيؤدي ذلك أيضًا إلى حذف التغييرات التي أجريتها على شيفرتها.
-2. احذف المجلدات `an-mod` و`an-install` و`an-mod-search` و`an-mod-add` و`an-mod-publish` من مجلد المهارات المذكور أعلاه.
+2. احذف المجلدات `an-mod` و`an-install` و`an-mod-search` و`an-mod-add` و`an-mod-publish` من مجلد مهارات المشروع (على سبيل المثال، `.agents/skills/` أو `.claude/skills/`).
 
 ## مهارات أخرى {#other-skills}
 
