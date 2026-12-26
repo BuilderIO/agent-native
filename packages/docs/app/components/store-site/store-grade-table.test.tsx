@@ -1718,7 +1718,7 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
     assert.isDefined(speed);
     expect(speed.value).not.toBeNull();
   }
-  expect(gradeCoverage(products).overallNotes ?? []).toHaveLength(0);
+  expect(gradeCoverage(products).note).toBeUndefined();
   expect(rows.length).toBeGreaterThan(0);
   expect(
     render(<GradeTable products={products} />, "fr-FR").queryByText(
