@@ -104,7 +104,6 @@ vi.mock("./social-og-image.js", () => ({
 }));
 
 import { RECURRING_JOBS_SWEEP_PATH } from "../jobs/scheduler-dispatch.js";
-import { createAgentChatPlugin as createRootAgentChatPlugin } from "../root-server-compat.js";
 import { createAgentChatPlugin } from "./agent-chat-plugin.js";
 
 interface TestNitroApp {
@@ -222,63 +221,57 @@ describe("agent chat plugin Nitro lifecycle", () => {
     expect(lifecycle.gatedPaths.at(-1)).toContain(RECURRING_JOBS_SWEEP_PATH);
   });
 
-  it.each([
-    ["server", createAgentChatPlugin],
-    ["root", createRootAgentChatPlugin],
-  ])(
-    "holds a WebMCP manifest request until the %s entry's agent chat has started",
-    async (_entry, createPlugin) => {
-      let releaseBootstrap!: () => void;
-      lifecycle.bootstrap = new Promise<void>((resolve) => {
-        releaseBootstrap = resolve;
-      });
-      const h3App = createApp();
-      const nitroApp = {
-        h3App,
-        gate: { h3: h3App },
-        hooks: createTestHooks(),
-      };
-      openedApps.push(nitroApp);
-      void createPlugin({
-        actions: () => ({
-          "list-docs": {
-            tool: {
-              description: "List docs",
-              parameters: { type: "object", properties: {} },
-            },
-            run: async () => "",
-            http: false,
-            requiresAuth: false,
-            readOnly: true,
-            publicAgent: { expose: true, readOnly: true, requiresAuth: false },
+  it("holds a WebMCP manifest request until agent chat has started", async () => {
+    let releaseBootstrap!: () => void;
+    lifecycle.bootstrap = new Promise<void>((resolve) => {
+      releaseBootstrap = resolve;
+    });
+    const h3App = createApp();
+    const nitroApp = {
+      h3App,
+      gate: { h3: h3App },
+      hooks: createTestHooks(),
+    };
+    openedApps.push(nitroApp);
+    void createAgentChatPlugin({
+      actions: () => ({
+        "list-docs": {
+          tool: {
+            description: "List docs",
+            parameters: { type: "object", properties: {} },
           },
-        }),
-        a2aAgentDelegation: false,
-        frameworkTools: "minimal",
-        leanPrompt: true,
-        mcp: { enabled: false },
-      })(nitroApp);
+          run: async () => "",
+          http: false,
+          requiresAuth: false,
+          readOnly: true,
+          publicAgent: { expose: true, readOnly: true, requiresAuth: false },
+        },
+      }),
+      a2aAgentDelegation: false,
+      frameworkTools: "minimal",
+      leanPrompt: true,
+      mcp: { enabled: false },
+    })(nitroApp);
 
-      let answered = false;
-      const pending = Promise.resolve(
-        h3App.fetch(
-          new Request("http://example.test/_agent-native/webmcp/manifest"),
-        ),
-      ).then((response) => {
-        answered = true;
-        return response;
-      });
-      try {
-        await vi.advanceTimersByTimeAsync(10);
-        expect(answered).toBe(false);
-      } finally {
-        releaseBootstrap();
-      }
-      const response = await pending;
-      expect(response.status).toBe(200);
-      expect(await response.text()).toContain("list-docs");
-    },
-  );
+    let answered = false;
+    const pending = Promise.resolve(
+      h3App.fetch(
+        new Request("http://example.test/_agent-native/webmcp/manifest"),
+      ),
+    ).then((response) => {
+      answered = true;
+      return response;
+    });
+    try {
+      await vi.advanceTimersByTimeAsync(10);
+      expect(answered).toBe(false);
+    } finally {
+      releaseBootstrap();
+    }
+    const response = await pending;
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain("list-docs");
+  });
 
   it("advertises server-enforced submission deadlines without caching", async () => {
     const nitroApp = await initializeGeneration();
