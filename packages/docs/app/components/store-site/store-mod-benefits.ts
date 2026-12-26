@@ -650,6 +650,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Choose Tools → Group circles. Select objects first to limit the scope.",
   },
+  "materialcraft-find-dead-ends": {
+    intro:
+      "Jump to the branches of a material graph that never reach an output, so dead work stops hiding in the graph.",
+    points: [
+      "The check walks back from every output and groups unused nodes into branches; choosing one frames it in the graph.",
+      "Annotations are ignored and nothing is deleted. The check makes no edits.",
+    ],
+    howTo:
+      "Choose Tools → Find dead ends. Step between results with Previous and Next, and press Esc to return to your original view.",
+  },
+  "materialcraft-trace-impact": {
+    intro:
+      "See the shortest path from a selected node to each output it affects, before you change something upstream.",
+    points: [
+      "Choose an output to frame its shortest path from the node.",
+      "Shared paths and cycles are counted once per output. The check makes no edits.",
+    ],
+    howTo:
+      "Select a node and choose Tools → Trace impact. Press Esc to return to your original view.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
