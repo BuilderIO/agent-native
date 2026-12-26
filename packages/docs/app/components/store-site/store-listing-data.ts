@@ -173,7 +173,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   appflowy: {
     alternative: "Notion",
     overview:
-      "AppFlowy is a free, open-source alternative to Notion for keeping notes, documents and databases on your own Mac. No account or server is required, so everything you write stays private on your computer.",
+      "AppFlowy is a free, open-source workspace for people who want Notion-style pages and project boards on their own computer. You can start without an account or a server.",
     features: [
       "Write notes and documents on your Mac",
       "Organize information in databases",
@@ -185,7 +185,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   memos: {
     alternative: "Apple Notes",
     overview:
-      "Memos is an open-source alternative to Apple Notes for capturing quick thoughts. Write a note in a line or two, tag it, and find it again later with search, all stored privately on your Mac.",
+      "Memos is a free, open-source notebook for quick notes, checklists and photos. Tags and search suit personal collections, while Apple Notes is a better fit for shared lists.",
     features: [
       "Capture a note in a line or two",
       "Tag notes with #topics",
