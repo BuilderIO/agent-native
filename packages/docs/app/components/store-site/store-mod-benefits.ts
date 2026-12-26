@@ -324,6 +324,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click the starting grid and choose Compare results. Pick the other result and the key column.",
   },
+  "opendaw-strip-silence": {
+    intro:
+      "Cut quiet gaps out of a recording while keeping each phrase in time with the other tracks.",
+    points: [
+      "The shaded parts show what will go. Lower Threshold if a quiet syllable would be cut.",
+      "Raise Min gap to keep short pauses and use Fade to soften the cuts.",
+    ],
+    howTo:
+      "Right-click an audio region and choose Strip silence. Review the waveform before choosing Apply.",
+  },
+  "opendaw-select-alternates": {
+    intro:
+      "Soften every other hi-hat hit without picking out the offbeats one by one.",
+    points: [
+      "Start with one note to count hits of that pitch, or select a passage to limit the pattern.",
+      "Drag one selected point down in the Velocity lane to soften the selected hits together.",
+    ],
+    howTo:
+      "Right-click a hi-hat in the Piano Roll and choose Select alternates → Every 2nd.",
+  },
   "figcraft-compare-gaps": {
     intro:
       "See exactly where a row or column of cards stops being even. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
