@@ -1,7 +1,4 @@
-import {
-  clipSlide,
-  filmcraftDesktop,
-} from "../clips";
+import { clipSlide, filmcraftDesktop } from "../clips";
 import { filmcraftHighlights } from "../highlights/filmcraft";
 import { kdenliveHighlights } from "../highlights/kdenlive";
 import { shotcutHighlights } from "../highlights/shotcut";
