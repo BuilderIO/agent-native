@@ -1194,6 +1194,8 @@ const arSA = {
       alternativeInfo:
         "{{app}} بديل مفتوح المصدر لتطبيق {{product}}. نزّله مجانًا وخصّصه باستخدام Agent-Native.",
       appInfo: "نزّل {{app}} مجانًا وخصّصه باستخدام Agent-Native.",
+      unavailable: "«{{name}}» غير متاح للتثبيت حاليًا.",
+      spedUp: "تم تسريع التسجيل.",
       get: "احصل عليه في Agent-Native",
       selectMod: "في صفحة {{app}}، اختر {{name}} ضمن التعديلات.",
       before: "قبل",

@@ -3,9 +3,9 @@ import {
   type Mod,
   everydayMods,
   isReleasedMod,
+  modCardVideo,
   modImage,
   mods,
-  modVideo,
 } from "./store-mods-data";
 
 // Lead with visually distinct tools on hosts that have many illustrated mods.
@@ -32,7 +32,7 @@ const detailPicks = new Set([
 /** Clips come first, then mods people can get, then the picks above. */
 export function rankPromos(list: readonly Mod[]) {
   const checks: ((mod: Mod) => boolean)[] = [
-    (mod) => !!modVideo(mod),
+    (mod) => !!modCardVideo(mod),
     isReleasedMod,
     (mod) => everydayMods.includes(mod),
     (mod) => detailPicks.has(mod.id),

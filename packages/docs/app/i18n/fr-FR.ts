@@ -1241,6 +1241,8 @@ const frFR = {
         "{{app}} est une alternative open source à {{product}}. Téléchargez-la gratuitement et personnalisez-la avec Agent-Native.",
       appInfo:
         "Téléchargez {{app}} gratuitement et personnalisez-la avec Agent-Native.",
+      unavailable: "{{name}} ne peut pas être installé pour le moment.",
+      spedUp: "Enregistrement accéléré.",
       get: "Obtenir dans Agent-Native",
       selectMod:
         "Sur la fiche de {{app}}, choisissez « {{name}} » dans les mods.",

@@ -1235,6 +1235,8 @@ const esES = {
       alternativeInfo:
         "{{app}} es una alternativa de código abierto a {{product}}. Descárgala gratis y personalízala con Agent-Native.",
       appInfo: "Descarga {{app}} gratis y personalízala con Agent-Native.",
+      unavailable: "{{name}} no está disponible para instalar en este momento.",
+      spedUp: "Grabación acelerada.",
       get: "Obtener en Agent-Native",
       selectMod: "En la ficha de {{app}}, elige «{{name}}» en Mods.",
       before: "Antes",

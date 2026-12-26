@@ -1237,6 +1237,8 @@ const deDE = {
         "{{app}} ist eine Open-Source-Alternative zu {{product}}. Lade die App kostenlos herunter und passe sie mit Agent-Native an.",
       appInfo:
         "Lade {{app}} kostenlos herunter und passe die App mit Agent-Native an.",
+      unavailable: "„{{name}}“ kann derzeit nicht installiert werden.",
+      spedUp: "Aufnahme beschleunigt.",
       get: "In Agent-Native holen",
       selectMod: "Wähle im Eintrag für {{app}} unter Mods „{{name}}“.",
       before: "Vorher",
