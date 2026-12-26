@@ -9819,11 +9819,14 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       return out;
     }
+    function declarationKey(entry) {
+      return JSON.stringify([entry[1], entry[2]]);
+    }
     function applyStyleAttribute(live, previousSource, nextSource) {
       if (previousSource === nextSource) return;
       var previousOwned = {};
       styleDeclarations(previousSource).forEach(function(entry) {
-        previousOwned[entry[0]] = entry[1];
+        previousOwned[entry[0]] = declarationKey(entry);
       });
       var nextDeclarations = styleDeclarations(nextSource);
       var nextOwned = {};
@@ -9837,7 +9840,8 @@ export const editorChromeBridgeScript: string = `"use strict";
           previousOwned,
           entry[0]
         );
-        if (wasSource && previousOwned[entry[0]] === entry[1]) return;
+        if (wasSource && previousOwned[entry[0]] === declarationKey(entry))
+          return;
         target.style.setProperty(entry[0], entry[1], entry[2]);
       });
       styleDeclarations(live.getAttribute("style") ?? "").forEach(
@@ -9847,7 +9851,7 @@ export const editorChromeBridgeScript: string = `"use strict";
             previousOwned,
             entry[0]
           );
-          if (wasSource && previousOwned[entry[0]] === entry[1]) {
+          if (wasSource && previousOwned[entry[0]] === declarationKey(entry)) {
             target.style.removeProperty(entry[0]);
           }
         }

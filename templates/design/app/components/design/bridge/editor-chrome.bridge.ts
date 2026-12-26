@@ -8533,6 +8533,12 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     return out;
   }
 
+  // Priority is part of the declaration: a source change from !important to
+  // normal must reach the live element even when the value is unchanged.
+  function declarationKey(entry: [string, string, string]): string {
+    return JSON.stringify([entry[1], entry[2]]);
+  }
+
   function applyStyleAttribute(
     live: Element,
     previousSource: string,
@@ -8543,7 +8549,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
     if (previousSource === nextSource) return;
     var previousOwned: Record<string, string> = {};
     styleDeclarations(previousSource).forEach(function (entry) {
-      previousOwned[entry[0]] = entry[1];
+      previousOwned[entry[0]] = declarationKey(entry);
     });
     var nextDeclarations = styleDeclarations(nextSource);
     var nextOwned: Record<string, true> = {};
@@ -8557,7 +8563,8 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
         previousOwned,
         entry[0],
       );
-      if (wasSource && previousOwned[entry[0]] === entry[1]) return;
+      if (wasSource && previousOwned[entry[0]] === declarationKey(entry))
+        return;
       target.style.setProperty(entry[0], entry[1], entry[2]);
     });
     styleDeclarations(live.getAttribute("style") ?? "").forEach(
@@ -8567,7 +8574,7 @@ declare var __INITIAL_SOURCE_OWNERSHIP__: string;
           previousOwned,
           entry[0],
         );
-        if (wasSource && previousOwned[entry[0]] === entry[1]) {
+        if (wasSource && previousOwned[entry[0]] === declarationKey(entry)) {
           target.style.removeProperty(entry[0]);
         }
       },
