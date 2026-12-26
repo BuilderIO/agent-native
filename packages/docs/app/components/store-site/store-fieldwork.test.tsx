@@ -318,6 +318,26 @@ it.each([
 });
 
 // oracle-change: FigCraft and OpenPencil were timed on December 25. Figma wasn’t in that test, so it stays untimed.
+it("scores Firefox on Linux and keeps the original Mac browser grades", () => {
+  const guide = alternatives.find((page) => page.slug === "google-chrome");
+  const brave = reviews.find((item) => item.id === "brave");
+  assert(guide && brave);
+  const { originalScores, rows } = guideScores(guide);
+  const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
+  expect(originalScores.performance).toBeCloseTo(50.495, 3);
+  expect(speed("brave")).toBeCloseTo(49.326, 3);
+  expect(speed("zen")).toBe(100);
+  expect(speed("firefox")).toBe(100);
+  const { trials, score } = reviewReport(brave);
+  expect(score.performance).toEqual(speed("brave"));
+  expect(trials[1]?.runs.map((run) => run.app)).toEqual([
+    "Firefox",
+    "Brave",
+    "Zen",
+    "Chromium",
+  ]);
+});
+
 it("grades FigCraft and OpenPencil from one design, and not Figma", () => {
   const guide = alternatives.find((page) => page.slug === "figma");
   assert(guide);

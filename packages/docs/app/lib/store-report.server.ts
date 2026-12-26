@@ -384,7 +384,18 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     readGuide(guide, review);
   const trial = fieldwork?.trial;
   // Use the complete timed group even on a page comparing only some of it.
-  const participants = trial?.fullGroup ? trialNames(fieldwork) : grid.apps;
+  const participants = trial?.fullGroup
+    ? [
+        ...new Set([
+          ...trialNames(fieldwork),
+          ...(fieldwork?.additionalTrials ?? []).flatMap((extra) =>
+            extra.graded && extra.fullGroup
+              ? extra.runs.map(({ app }) => app)
+              : [],
+          ),
+        ]),
+      ]
+    : grid.apps;
   const speeds =
     speedGraded.has(guide.slug) && !(review && trial?.pairedGradeNotice)
       ? speedScores(participants, trial, fieldwork?.additionalTrials)
