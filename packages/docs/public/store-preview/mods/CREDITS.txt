@@ -688,3 +688,33 @@ openpencil-stress-test-text.mp4
 openpencil-stress-test-text-result.webp
 openpencil-stress-test-text-result-800.webp
   Recorded in OpenPencil (MIT, local web build) with Stress test text mod (Export sets button also visible in the Export panel), using an invented Harbor trips board; trimmed static pauses and added the pointer overlay.
+
+pireel-correct-all.mp4
+pireel-correct-all-result.webp
+pireel-correct-all-result-800.webp
+  Recorded in Pireel Studio 0.1.0 (AGPL-3.0-only) web edition with Find and replace mod (Import captions button also visible in the transcript toolbar), using an invented Harbor Route slide and captions; trimmed static pauses and added the pointer overlay.
+
+excalidraw-insert-equation.mp4
+excalidraw-insert-equation-result.webp
+excalidraw-insert-equation-result-800.webp
+  Recorded in Excalidraw (MIT, local web build) with Insert equation mod, using an invented standard-deviation board and LaTeX formula; trimmed static pauses and added the pointer overlay.
+
+plannotator-check-overlaps.mp4
+plannotator-check-overlaps-result.webp
+plannotator-check-overlaps-result-800.webp
+  Recorded in Plannotator 0.29.29 (Apache-2.0) with Check overlaps mod (Check anchors button also visible in the toolbar), using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.
+
+plannotator-check-anchors.mp4
+plannotator-check-anchors-result.webp
+plannotator-check-anchors-result-800.webp
+  Recorded in Plannotator 0.29.29 (Apache-2.0) with Check anchors mod, using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.
+
+memos-split-headings.mp4
+memos-split-headings-result.webp
+memos-split-headings-result-800.webp
+  Recorded in Memos 26.11.3 (MIT) with Split headings mod (shows the split preview step only, no memo created), using invented harbor notes; trimmed static pauses and added the pointer overlay.
+
+memos-carry-unfinished.mp4
+memos-carry-unfinished-result.webp
+memos-carry-unfinished-result-800.webp
+  Recorded in Memos 26.11.3 (MIT) with Carry unfinished mod, using invented harbor notes; trimmed static pauses and added the pointer overlay.

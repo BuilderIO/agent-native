@@ -2143,6 +2143,78 @@ for (const file of [
       " (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.",
   });
 }
+for (const file of [
+  "/store-preview/mods/pireel-correct-all.mp4",
+  "/store-preview/mods/pireel-correct-all-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Pireel Studio 0.1.0",
+    href: "https://github.com/pireel/pireel",
+    suffix:
+      " (AGPL-3.0-only) web edition with Find and replace mod (Import captions button also visible in the transcript toolbar), using an invented Harbor Route slide and captions; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/excalidraw-insert-equation.mp4",
+  "/store-preview/mods/excalidraw-insert-equation-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Excalidraw",
+    href: "https://github.com/excalidraw/excalidraw",
+    suffix:
+      " (MIT, local web build) with Insert equation mod, using an invented standard-deviation board and LaTeX formula; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/plannotator-check-overlaps.mp4",
+  "/store-preview/mods/plannotator-check-overlaps-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Plannotator 0.29.29",
+    href: "https://github.com/backnotprop/plannotator",
+    suffix:
+      " (Apache-2.0) with Check overlaps mod (Check anchors button also visible in the toolbar), using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/plannotator-check-anchors.mp4",
+  "/store-preview/mods/plannotator-check-anchors-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Plannotator 0.29.29",
+    href: "https://github.com/backnotprop/plannotator",
+    suffix:
+      " (Apache-2.0) with Check anchors mod, using an invented Harbor app plan document; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/memos-split-headings.mp4",
+  "/store-preview/mods/memos-split-headings-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Memos 26.11.3",
+    href: "https://github.com/usememos/memos",
+    suffix:
+      " (MIT) with Split headings mod (shows the split preview step only, no memo created), using invented harbor notes; trimmed static pauses and added the pointer overlay.",
+  });
+}
+for (const file of [
+  "/store-preview/mods/memos-carry-unfinished.mp4",
+  "/store-preview/mods/memos-carry-unfinished-result.webp",
+]) {
+  credits.set(file, {
+    prefix: "Recorded in ",
+    maker: "Memos 26.11.3",
+    href: "https://github.com/usememos/memos",
+    suffix:
+      " (MIT) with Carry unfinished mod, using invented harbor notes; trimmed static pauses and added the pointer overlay.",
+  });
+}
 
 /** A credit filed for one `?v=` version wins over the one for the file. */
 export const pictureCredit = (src: string) =>
