@@ -38,3 +38,4 @@ For each job, an app gets full credit up to the fastest median plus a tenth of a
 - Final Cut Pro's picture was larger during the jumps, 597 by 336 points against 420 by 236 in Kdenlive.
 - Final Cut Pro used its faster single-pass H.264 setting, which picks the data rate itself. Kdenlive used Apple's hardware encoder at an average of 20 Mb/s. We didn't compare picture quality.
 - An earlier set from December 24 isn't used, because we couldn't prove when the project had finished opening.
+- An independent reading of Kdenlive's three rounds found no differences.
