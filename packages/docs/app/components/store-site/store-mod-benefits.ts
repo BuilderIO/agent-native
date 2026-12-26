@@ -1299,6 +1299,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click an array in the graph or editor and choose Find outliers, or Find outliers in the array to limit the check to that array. Press Escape to clear.",
   },
+  "wordcraft-check-acronyms": {
+    intro:
+      "List short uppercase terms whose first use has no matching spelled-out form in adjacent parentheses. Select a result to jump to that first use and review it in context.",
+    points: [
+      "Recognizes definitions in either order, such as service level agreement (SLA) and SLA (service level agreement).",
+      "Only the first use of each term is listed, and all-caps lines such as headings are skipped.",
+      "Review each suggestion in context, because only a definition in adjacent parentheses counts as spelled out.",
+      "No edits are made, and Escape restores your original selection.",
+    ],
+    howTo:
+      "Choose Review → Check acronyms, then select a result or use Previous and Next to highlight its first use. Press Escape to return to your original selection.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
