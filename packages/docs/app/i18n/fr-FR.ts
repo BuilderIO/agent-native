@@ -4522,7 +4522,7 @@ const frFR = {
     recheckAutoCAD:
       "Pour le moment, Performance ne compte pas dans Global pour AutoCAD et CADCraft, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle la note d’AutoCAD a augmenté et celle de CADCraft a baissé.",
     recheckDatabases:
-      "Pour le moment, Performance ne compte pas dans Global pour TablePlus, DataGrip, DBeaver et DbGate, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs notes globales ont changé.",
+      "Pour le moment, Performance ne compte pas dans Global pour TablePlus, DataGrip, DBeaver et DbGate, car nous vérifions de nouveau ce test. C’est la seule raison pour laquelle leurs scores globaux ont changé.",
     borderline: "limite",
     borderlineNote:
       "{{column}} ({{app}}): Cette note est limite. Le score va de {{low}} à {{high}} avec une série exclue.",
