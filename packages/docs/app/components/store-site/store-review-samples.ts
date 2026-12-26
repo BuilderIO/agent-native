@@ -227,7 +227,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   filmcraft: results(
     "Timeline imports",
-    "OpenTimelineIO timelines opened in the web edition",
+    "timelines exported from Premiere Pro",
     12,
     0,
     "Footage linked",
@@ -243,7 +243,7 @@ const charts: Partial<Record<string, Chart>> = {
   ),
   effectcraft: results(
     "After Effects projects",
-    "projects we made and opened in the web edition",
+    "video projects we made in After Effects",
     20,
     0,
     "Opened intact",

@@ -67,12 +67,12 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   effectcraft: [
     "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then use keyframes to decide when each one moves.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
-    "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. Get installs the web edition, where H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
+    "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
   ],
   filmcraft: [
     "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, the layout and trim tools should look familiar.",
     "Start with an interview. Cut the pauses, cover the joins with supporting footage and lay music underneath. Then import an SRT file for the captions.",
-    "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. Get installs the web edition, which can’t open Premiere projects directly. Its 4K exports can stop partway, so leave time to try again.",
+    "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. It can’t open Premiere Pro projects, and a 4K export can stop partway, so leave time to try again.",
   ],
   helio: [
     "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so you can see how the tune moves against the bass.",
