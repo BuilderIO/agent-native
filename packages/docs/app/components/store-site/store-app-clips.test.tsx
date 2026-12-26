@@ -76,9 +76,16 @@ it("plays an app’s clip in place of its first picture only", () => {
   appClip.mockReturnValue(clip);
   const { shots } = photocraft();
   const page = renderPage();
-  const stills = page.querySelectorAll(`img[src="${clip.poster}"]`);
+  // oracle-change: the clip now also has a preview button beside it, so count
+  // the large picture and the preview separately.
+  const posters = [
+    ...page.querySelectorAll<HTMLImageElement>(`img[src="${clip.poster}"]`),
+  ];
+  expect(posters.filter((img) => img.closest("button"))).toHaveLength(1);
+  const stills = posters.filter((img) => !img.closest("button"));
   expect(stills).toHaveLength(1);
-  const still = stills.item(0);
+  const still = stills.at(0);
+  if (!still) throw new Error("Missing the clip’s first picture");
   expect(still.getAttribute("alt")).toBe(clip.alt);
   expect(still.getAttribute("loading")).toBe("eager");
   // The other pictures don’t open on their own, so this one doesn’t either.
