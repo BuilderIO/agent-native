@@ -297,7 +297,7 @@ export const dropboxAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**No desktop app for Linux.** Drive for desktop runs on 64-bit Windows 10 and up and on macOS Ventura 13.0 or higher. On Linux the desktop version isn’t available, so Google points you to Drive on the web.",
-          "**Folder permissions reach every file inside.** When you share a folder, all files and subfolders inside it inherit those same sharing permissions. You cannot give someone less access to a file than they have to its parent folder.",
+          "**Files usually inherit the folder’s permissions.** To share a folder but keep some files private, put those files in a subfolder with limited access.",
           "**Streamed files still count toward your Google storage.** They use very little space on your computer, but they count if you own them, in the same shared space as Gmail and Google Photos.",
         ],
         questions: [
