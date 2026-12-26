@@ -596,7 +596,6 @@ it.each(aloneMods.filter(modCardVideo).map((mod) => mod.id))(
   },
 );
 
-// oracle-change: Match names in Univer now shows a clip instead of a pair of pictures.
 it("says when a mod can't be installed and plays its clip only on its own page", () => {
   for (const id of withdrawnMods) {
     const mod = findMod(id);
@@ -623,6 +622,7 @@ it("says that the Smooth brush recording was sped up", () => {
   expect(container.textContent).toContain("store.modDetail.spedUp");
 });
 
+// oracle-change: Match names in Univer now shows a clip instead of a pair of pictures.
 it.each(["ghostty-toggle-tabs"])(
   "shows the verified pair for %s at its natural dimensions",
   (id) => {

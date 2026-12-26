@@ -907,4 +907,4 @@ super-productivity-freshstart-result-800.webp
 photocraft-smooth-brush.mp4
 photocraft-smooth-brush-result.webp
 photocraft-smooth-brush-result-800.webp
-  Recorded in PhotoCraft (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. Static pauses were trimmed, motion plays faster than real time, and a pointer overlay was added; no motion interpolation was used.
+  Recorded in PhotoCraft (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. We trimmed static pauses, sped it up and added the pointer.

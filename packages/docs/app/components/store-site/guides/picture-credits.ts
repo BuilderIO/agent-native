@@ -2879,7 +2879,7 @@ for (const file of [
     maker: "PhotoCraft",
     href: "https://github.com/storytold/photocraft",
     suffix:
-      " (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. Static pauses were trimmed, motion plays faster than real time, and a pointer overlay was added; no motion interpolation was used.",
+      " (MIT or Apache-2.0, revision 3d66f4ef) with the Smooth brush mod on a made-up sample image. We trimmed static pauses, sped it up and added the pointer.",
   });
 }
 
