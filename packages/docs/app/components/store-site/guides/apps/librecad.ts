@@ -61,7 +61,7 @@ export const librecad: AppGuide = {
   compatibility: {
     heading: "Opening and returning AutoCAD drawings",
     table: {
-      rowLabel: "AutoCAD round trip (18 DXFs, 2 DWGs)",
+      rowLabel: "Test",
       takeaway:
         "Ask for a DXF, send a reference PDF with your edits, and have the recipient check one returned copy before committing a project.",
       columns: ["Result", "What to expect"],
@@ -74,7 +74,7 @@ export const librecad: AppGuide = {
           ],
         },
         {
-          app: "Edited DXF back to AutoCAD",
+          app: "AutoCAD round trip (18 DXFs, 2 DWGs)",
           cells: [
             { status: "partial", text: "0 of 20 exact copies" },
             "LibreCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing looked right in both LibreCAD and AutoCAD, but no copy had only our change. LibreCAD added unused line types to every copy, changed the units in three of those 12 and lost page tabs in four copies. AutoCAD couldn’t open one copy.",
