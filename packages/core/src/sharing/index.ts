@@ -19,6 +19,8 @@ export {
   requireShareableResource,
   listShareableResources,
   MAX_PUBLIC_FOLLOWERS,
+  MAX_SHARE_FOLLOWERS,
+  type ShareFollower,
   type ShareableResourceRegistration,
   type ShareEmailExtras,
 } from "./registry.js";
