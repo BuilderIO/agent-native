@@ -219,13 +219,13 @@ export const outlook: GuideData = {
         {
           text: "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues. One feature preventing us from switching is the lack of support for the KnowBe4 Phish Alert Button (PAB).",
           emphasis: "MailCraft connected and worked without any issues",
-          source: "GitHub, December 2026 (not included in the count)",
+          source: "GitHub, December 2026",
           href: "https://github.com/UCSLabs/mailcraft/issues/2269",
         },
         {
           text: "My organisation’s Microsoft 365 tenant does not allow custom (third-party) applications, so I cannot sign in to MailCraft with my work account.",
           emphasis: "does not allow custom (third-party) applications",
-          source: "GitHub, December 2026 (not included in the count)",
+          source: "GitHub, December 2026",
           href: "https://github.com/UCSLabs/mailcraft/issues/2902",
         },
       ],
