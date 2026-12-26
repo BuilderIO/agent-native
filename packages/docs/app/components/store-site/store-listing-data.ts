@@ -46,7 +46,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   compositor: {
     alternative: "Adobe Photoshop",
     overview:
-      "Arrange images on a zoomable canvas on an Apple silicon Mac running macOS 26 or later. Recent files can appear in other copies of Compositor.",
+      "Make layered posters and covers on a zoomable canvas on an Apple silicon Mac with macOS 26 or later. Recent files can appear in other copies of Compositor.",
     features: [
       "Compose images in layers",
       "Zoom in for detail work",
