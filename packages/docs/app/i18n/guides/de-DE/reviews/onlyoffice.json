@@ -41,8 +41,8 @@
       "t": "**Formatvorlagen, Inhaltsverzeichnisse, Fußnoten, nachverfolgte Änderungen und PDF-Tools sind integriert.** Für Grammatikprüfungen und Zitate brauchen Sie Plugins. Für Literaturangaben können Sie Zotero oder Mendeley verwenden.\n\nFür KI-Hilfe benötigen Sie ein eigenes Konto oder ein lokales Modell. Die Diktierfunktion funktioniert auf dem Desktop nicht, und nur für Online-Dateien gibt es einen Versionsverlauf."
     },
     "rev:onlyoffice:takeaway": {
-      "h": "ffd9605fdc40",
-      "t": "**Wählen Sie ONLYOFFICE für alltägliche Word-Dateien**, wenn Sie kostenlos offline arbeiten möchten. Probieren Sie ein Dokument mit Kommentaren und Bildern aus.\n\nÖffnen Sie die gespeicherte Kopie in Word und prüfen Sie, ob die Kommentare noch auf die richtigen Textstellen verweisen und die Bildunterschriften stimmen.\n\n**Bleiben Sie bei Word, wenn Sie auf dem Desktop Serienbriefe oder VBA-Makros verwenden** oder Ihr Team bereits Dokumente über OneDrive oder SharePoint teilt. **Probieren Sie LibreOffice Writer für eine Abschlussarbeit aus**, wenn Sie ein integriertes Literaturverzeichnis möchten."
+      "h": "b5e15d9098ad",
+      "t": "**Wählen Sie ONLYOFFICE für alltägliche Word-Dateien**, wenn Sie kostenlos offline arbeiten möchten. Die Symbolleiste wird Ihnen vertraut vorkommen, wenn Sie Word nutzen.\n\nTesten Sie ein Dokument mit Kommentaren und Bildern. Öffnen Sie die gespeicherte Kopie in Word und prüfen Sie, ob die Kommentare noch den richtigen Textstellen zugeordnet sind und die Bildunterschriften korrekt angezeigt werden.\n\n**Bleiben Sie bei Word für den Seriendruck am Desktop oder VBA-Makros** oder wenn Ihr Team Dokumente bereits über OneDrive oder SharePoint teilt. **Probieren Sie LibreOffice Writer für eine Abschlussarbeit aus**, wenn Sie ein integriertes Literaturverzeichnis möchten."
     },
     "rev:onlyoffice:feedback": {
       "h": "4e62e613721e",
@@ -53,8 +53,8 @@
       "t": "Mit ONLYOFFICE können Sie Word-Dateien kostenlos und offline bearbeiten. Wir haben geprüft, was mit Seitenumbrüchen, Kommentaren und nachverfolgten Änderungen passiert, wenn wir eine Kopie für jemanden speichern, der Word verwendet."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "c4c291841bcc",
-      "t": "**ONLYOFFICE ist ein kostenloses Textverarbeitungsprogramm für alle, die Word-Dateien offline bearbeiten und anschließend zurücksenden.** Die Menüleiste ist vertraut, aber prüfen Sie Kommentare und Bildunterschriften, bevor Sie Ihre Kopie teilen."
+      "h": "3d3fe077377b",
+      "t": "ONLYOFFICE ist ein kostenloses Office-Paket, das Word-Dateien offline öffnet. Wenn zwei Personen einen Entwurf kommentieren, **muss jeder Kommentar der richtigen Textstelle zugeordnet bleiben**."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "f2e042499aa8",

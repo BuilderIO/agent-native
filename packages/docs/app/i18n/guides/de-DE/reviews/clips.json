@@ -41,8 +41,8 @@
       "t": "Loom speichert Ihre Videos für Sie.\n\n**Mit Clips können Sie Aufnahmen kostenlos kürzen und mit Passwörtern schützen.**\n\nDie kostenlose Chrome-Erweiterung kann Browserprotokolle in Fehlerberichte aufnehmen. Bei Loom kosten diese Funktionen extra.\n\nLoom erstellt Transkripte in jedem Tarif. Clips versucht zuerst, direkt auf Ihrem Gerät zu transkribieren, und kann als Ausweichlösung KI-Credits verwenden."
     },
     "rev:clips:takeaway": {
-      "h": "bcffea5511ca",
-      "t": "**Probieren Sie Agent-Native Clips aus, wenn Sie das Limit von 25 Videos bei Loom erreicht haben oder nur fürs Kürzen bezahlen.** Nehmen Sie einen typischen Ablauf auf und prüfen Sie, ob Sie das Video herunterladen können, bevor Sie Ihre Mediathek übertragen.\n\n**Bleiben Sie bei Loom, wenn Sie mit dem Smartphone aufnehmen oder sich nicht selbst um den Speicher kümmern möchten.** Wenn Ihr Team auf Transkripte angewiesen ist, prüfen Sie vor dem Wechsel eine Aufnahme Ihrer eigenen Stimme in Clips."
+      "h": "8c5bc09b5741",
+      "t": "**Probieren Sie Agent-Native Clips aus, wenn Sie das Limit von 25 Videos bei Loom erreicht haben oder nur fürs Kürzen oder Hinzufügen von Passwörtern zahlen.** Sie verbinden den Speicher für Ihre Videos selbst. Die App ist noch in der Beta.\n\nNehmen Sie einen typischen Walkthrough auf und prüfen Sie, ob Sie ihn herunterladen können, bevor Sie Ihre Mediathek umziehen.\n\n**Bleiben Sie bei Loom, wenn Sie mit dem Smartphone aufnehmen oder sich nicht selbst um den Speicher kümmern möchten.** Wenn Ihr Team auf Transkripte angewiesen ist, testen Sie vor dem Wechsel in Clips eine Aufnahme mit Ihrer eigenen Stimme."
     },
     "rev:clips:feedback": {
       "h": "431275d8832f",
@@ -53,8 +53,8 @@
       "t": "Mit Agent-Native Clips können Sie Bildschirmaufnahmen kostenlos kürzen. Erfahren Sie, wann es sich lohnt, eigenen Speicher einzurichten und wann Sie besser bei Loom bleiben."
     },
     "rev:clips:v.intro": {
-      "h": "d537017a8d6c",
-      "t": "Agent-Native Clips nimmt Ihren Bildschirm auf und stellt Ihnen eine Seite zum Teilen bereit, mit Kommentaren und Reaktionen. **Es passt gut, wenn Sie Loom nur fürs Kürzen oder den Passwortschutz bezahlen**, denn beides ist hier kostenlos.\n\nSie müssen selbst einen Speicher für Ihre Videos verbinden. Außerdem ist Clips noch in der Beta. Wir entwickeln Agent-Native Clips."
+      "h": "41f65d0fc057",
+      "t": "Loom berechnet Gebühren fürs Kürzen und für Passwörter. Agent-Native Clips, unser Bildschirmrekorder, bietet Ihnen beides kostenlos. **Worum müssen Sie sich stattdessen selbst kümmern?**"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",

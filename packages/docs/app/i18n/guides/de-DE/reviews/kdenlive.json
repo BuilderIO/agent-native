@@ -45,8 +45,8 @@
       "t": "Auf dem Papier deckt Kdenlive die meisten alltäglichen Funktionen von Premiere Pro ab, darunter Multicam, Proxy-Dateien und die Stabilisierung verwackelter Aufnahmen. Untertitel aus Sprache und das Freistellen einer Person sind ebenfalls möglich, müssen aber erst eingerichtet werden.\n\n**Die Lücken zeigen sich, wenn andere beteiligt sind.** Unsere Premiere-Pro-Projekte ließen sich in Kdenlive nicht öffnen.\n\nIm Mixer können Sie die Lautstärke jeder Spur einstellen, aber wir haben keine Möglichkeit gefunden, Fader-Bewegungen aufzuzeichnen. Kdenlive kann einen Mix auf den Rundfunk-Lautheitsstandard einstellen, doch wir haben keine Lautheitsanzeige gefunden, mit der sich das überprüfen lässt."
     },
     "rev:kdenlive:takeaway": {
-      "h": "46e100b3409e",
-      "t": "**Wählen Sie Kdenlive, wenn Sie Ihre Videos von Anfang bis Ende selbst erstellen** und keinen Editor mehr mieten möchten. Es ist auch der naheliegende nächste Schritt, wenn Ihnen ein einfacher Editor zu klein wird.\n\nErstellen Sie damit erst ein vollständiges Video, bevor Sie etwas kündigen.\n\n**Bleiben Sie bei Premiere Pro, wenn Kunden oder Kollegen Ihnen Projekte dafür schicken** oder Ihre Arbeit stark auf After Effects setzt.\n\n**Bleiben Sie bei Final Cut Pro, wenn Sie die magnetische Timeline lieben**, denn etwas Vergleichbares bietet Kdenlive nicht.\n\n**Bleiben Sie bei CapCut, wenn Sie auf dem Smartphone schneiden** oder mit den fertigen Videos dort anfangen."
+      "h": "e20eb6289399",
+      "t": "**Wählen Sie Kdenlive, wenn Sie Ihre Videos von Anfang bis Ende selbst produzieren** und keinen Editor mehr mieten möchten. Es ist auch der naheliegende nächste Schritt, wenn ein einfacher Editor Ihnen nicht mehr ausreicht.\n\nErstellen Sie damit erst ein richtiges Video, bevor Sie etwas kündigen.\n\n**Bleiben Sie bei Premiere Pro, wenn Kundinnen, Kunden oder Kolleginnen und Kollegen Ihnen Projekte dafür schicken** oder Ihre Arbeit stark auf After Effects setzt. Bearbeitungen lassen sich nicht problemlos zwischen den beiden Programmen übertragen.\n\n**Bleiben Sie bei Final Cut Pro, wenn Sie die magnetische Timeline lieben**, denn Kdenlive hat nichts Vergleichbares.\n\n**Bleiben Sie bei CapCut, wenn Sie auf dem Smartphone schneiden** oder mit den fertigen Videos dort loslegen."
     },
     "rev:kdenlive:feedback": {
       "h": "45ad372ac0f9",
@@ -57,8 +57,8 @@
       "t": "Kdenlive ist ein kostenloses Videobearbeitungsprogramm mit Farbrädern, Scopes und Untertiteln. Sieh dir an, was mit einer Premiere-Timeline passiert, wenn du sie dort öffnest."
     },
     "rev:kdenlive:v.intro": {
-      "h": "5e4578794d45",
-      "t": "**Kdenlive vereint Schnitt, Farbe und Ton ohne Abonnement.** Es eignet sich für alle, die ihre Videos selbst fertigstellen und sich weiterentwickeln möchten. Behalten Sie Premiere Pro, wenn Sie bearbeitbare Projekte hin und her schicken, denn Änderungen lassen sich zwischen den beiden Programmen nicht zuverlässig übertragen."
+      "h": "ca6ac86592f0",
+      "t": "Kdenlive ist ein kostenloser Videoeditor mit Farbe, Ton und Untertiteln auf einer Timeline. Das Abo zu kündigen, klingt verlockend, aber **können Sie ihm ein Projekt anvertrauen, das Sie sich nicht leisten können zu verlieren?**"
     },
     "rev:kdenlive:v.good[0]": {
       "h": "024dd0f5aba0",
@@ -611,30 +611,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
-    },
-    "hl:kdenlive[0].text": {
-      "h": "6eca5aee47c4",
-      "t": "Ich möchte Kdenlive wirklich nutzen, aber nach Shotcut fand ich die Benutzeroberfläche nicht so einfach, besonders bei der Arbeit mit der Zeitleiste ..."
-    },
-    "hl:kdenlive[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:kdenlive[1].text": {
-      "h": "4e49b9941177",
-      "t": "Ich nutze Kdenlive jetzt seit 7 Jahren und könnte nicht zufriedener sein. Ich habe damit jedes Jahr an einigen Dokumentarfilmen gearbeitet, und das Programm wird immer besser."
-    },
-    "hl:kdenlive[1].source": {
-      "h": "b285d44b8bbf",
-      "t": "Linux-App-Store, Januar 2026"
-    },
-    "hl:kdenlive[2].text": {
-      "h": "3743298fb2d2",
-      "t": "Es kann viel mehr als einfache Editoren wie iMovie, hat aber keine überwältigende Lernkurve"
-    },
-    "hl:kdenlive[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
       "h": "0de17dbb2dc9",

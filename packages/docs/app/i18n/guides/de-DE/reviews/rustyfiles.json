@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "af7f4eaca33b",
-      "t": "**RustyFiles erspart Ihnen einen Schritt, wenn Sie eine Datei in einem ZIP suchen.** Finder entpackt das ganze Archiv, sobald Sie es öffnen. Mit RustyFiles können Sie es erst durchsuchen.\n\nDer öffentlich zugängliche Quellcode zeigt außerdem, dass sich damit vorhandene intelligente Ordner öffnen lassen."
+      "h": "9f4fd96a2d03",
+      "t": "**RustyFiles spart Ihnen einen Schritt, wenn Sie eine Datei in einem ZIP-Archiv suchen.** Finder entpackt das ganze Archiv, wenn Sie es öffnen. Mit RustyFiles können Sie erst den Inhalt durchsuchen.\n\nDer öffentlich zugängliche Code zeigt außerdem, dass sich damit vorhandene Smart Folders öffnen lassen. Die Mac-Version ist noch in der Beta, und ein von RustyFiles erstelltes ZIP-Archiv kann verknüpfte Dateien auslassen. Prüfen Sie daher, was enthalten ist, bevor Sie die Originale löschen."
     },
     "rev:rustyfiles:takeaway": {
       "h": "abd9fffba4cd",
@@ -49,8 +49,8 @@
       "t": "RustyFiles zeigt auf dem Mac zwei Ordner nebeneinander und lässt Sie ZIP-Dateien vor dem Entpacken durchsuchen. Bei selbst erstellten ZIP-Dateien können jedoch verknüpfte Dateien fehlen."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "0dcc080ef759",
-      "t": "**RustyFiles lohnt sich zusätzlich zum Finder, wenn Sie viele Fotos sortieren.** Lassen Sie die ganze Fotoserie in einer Ansicht und Ihre Auswahl in der anderen. Zum Durchsuchen einer ZIP-Datei würden wir es verwenden. Wenn verknüpfte Dateien enthalten sind, sollten Sie zum Erstellen der ZIP-Datei ein anderes Tool wählen."
+      "h": "3959266e1752",
+      "t": "RustyFiles ist ein kostenloser Dateimanager mit zwei nebeneinander angeordneten Bereichen. **Kann es das Sortieren eines großen Fotoshootings und den Blick in ein ZIP-Archiv einfacher machen, als mit mehreren Finder-Fenstern zu hantieren?**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

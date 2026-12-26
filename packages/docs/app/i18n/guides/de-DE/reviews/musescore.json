@@ -41,16 +41,16 @@
       "t": "**Sie können für ein ganzes Orchester schreiben und die Stimmen kostenlos exportieren.** Beim kostenlosen Sibelius ist bei acht Notensystemen Schluss.\n\nSibelius Ultimate spielt seine Stärke beim Drucken aus. Es kann Seitenumbrüche bei Pausen setzen.\n\nIn MuseScore Studio zeigt Ihnen der Mod Check page turns, wo Sie nachsehen sollten. Die Umbrüche setzen Sie selbst."
     },
     "rev:musescore:takeaway": {
-      "h": "18a5de9c5364",
-      "t": "**Wählen Sie MuseScore Studio, wenn Sie unterrichten, für eine Schul-, Kirchen- oder Gemeindegruppe arrangieren oder etwas Neues beginnen.** Damit haben Sie alles, was Sie zum Austeilen der Stimmen brauchen.\n\n**Bleiben Sie bei Sibelius, wenn ein Verlag oder Notenkopist Sibelius-Dateien erwartet**, wenn Sie sich auf den automatischen Seitenumbruch verlassen oder ein Konzert kurz bevorsteht und die Stimmen bereits auf den Notenständern liegen. Wenn Sie viele ältere Partituren haben, behalten Sie beide Programme eine Weile und übertragen Sie jedes Stück, wenn Sie es das nächste Mal brauchen."
+      "h": "d3c7aa3022ff",
+      "t": "**Wählen Sie MuseScore Studio, wenn Sie unterrichten, für eine Schule, Kirche oder eine Gemeinschaftsgruppe arrangieren oder etwas Neues anfangen.** Verknüpfte Stimmen und der Druck sind in jeder Größe kostenlos.\n\nUm eine Sibelius-Partitur zu übernehmen, benötigen Sie einen MusicXML-Export aus einer kostenpflichtigen Sibelius-Version.\n\n**Bleiben Sie bei Sibelius, wenn ein Verlag oder Notenkopist Sibelius-Dateien erwartet**, wenn Sie sich auf das automatische Seitenlayout verlassen oder ein Konzert kurz bevorsteht und die Stimmen bereits auf den Notenpulten liegen. Wenn Sie ein Regal voller älterer Partituren haben, behalten Sie beide Programme eine Weile und übertragen Sie jedes Stück, wenn Sie es das nächste Mal brauchen."
     },
     "rev:musescore:desc": {
       "h": "32b526e76d3f",
       "t": "Mit MuseScore Studio können Sie kostenlos Partituren in Orchestergröße mit verknüpften Einzelstimmen schreiben, drucken und exportieren. Erfahren Sie, wie Sie eine Sibelius-Partitur übertragen und was Sie vor dem Drucken prüfen sollten."
     },
     "rev:musescore:v.intro": {
-      "h": "1cbc403b71aa",
-      "t": "MuseScore Studio ist eine kostenlose App zum Schreiben von Noten, vom Lied bis zur vollständigen Orchesterpartitur. **Es eignet sich gut, wenn Sie unterrichten, arrangieren oder für eine Gruppe schreiben**, denn verknüpfte Stimmen und Drucken sind in jeder Größe kostenlos.\n\nBleiben Sie bei Sibelius, wenn ein Verlag dessen Dateien erwartet oder Sie automatisch gesetzte Seitenumbrüche brauchen. Um eine Sibelius-Partitur zu übernehmen, benötigen Sie einen MusicXML-Export aus einer kostenpflichtigen Edition."
+      "h": "0aa5b2cf345e",
+      "t": "MuseScore Studio ist eine kostenlose App zum Schreiben von Noten, von einem einzelnen Lied bis zu einer vollständigen Orchesterpartitur. Bevor Sie Sibelius verlassen, sollten Sie herausfinden, **was mit Ihren älteren Partituren und den Seitenwenden geschieht, auf die Ihre Musiker angewiesen sind**."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -391,22 +391,6 @@
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
       "t": "Überlappende sempre- und pp-Angaben in MuseScore Studio"
-    },
-    "hl:musescore[0].text": {
-      "h": "0b88937225ce",
-      "t": "Ich habe überlegt, Lilypond zu verwenden, aber die automatische Wiedergabe in Musescore gefällt mir sehr gut, ebenso wie die fehlende Verzögerung zwischen dem Platzieren der Noten und dem Anzeigen des Ergebnisses."
-    },
-    "hl:musescore[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:musescore[1].text": {
-      "h": "daa4698185e5",
-      "t": "…muse score ist unglaublich starr, wenn es darum geht, sicherzustellen, dass Sie in jedem Takt genau die richtige Anzahl an Noten und Notenwerten haben."
-    },
-    "hl:musescore[1].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
     },
     "gr:reviews/musescore:Sibelius:Development.s": {
       "h": "6d6b93637c29",

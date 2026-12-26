@@ -41,16 +41,16 @@
       "t": "Super Productivity bietet **einen Timer, einen Tagesplan und kostenlose Erinnerungen**. Todoist synchronisiert sich nach der Anmeldung und Sie können Aufgaben anderen Personen zuweisen."
     },
     "rev:super-productivity:takeaway": {
-      "h": "fc74cd7588a9",
-      "t": "**Wechsle zu Super Productivity, wenn du nach Stunden abrechnest, deine Tage zu voll planst oder überwiegend an einem Computer arbeitest.** Bleib bei Todoist, wenn du den ganzen Tag über Aufgaben am Handy hinzufügst oder Projekte mit anderen teilst."
+      "h": "39d0ea306699",
+      "t": "**Wechseln Sie zu Super Productivity, wenn Sie nach Stunden abrechnen, Ihre Tage zu voll planen oder überwiegend an einem Computer arbeiten.** Bleiben Sie bei Todoist, wenn Sie den ganzen Tag Aufgaben vom Smartphone aus hinzufügen oder Projekte mit anderen teilen.\n\nTodoist erfordert weniger Aufwand, wenn Sie nur Fristen brauchen."
     },
     "rev:super-productivity:desc": {
       "h": "dd4c39d76f1d",
       "t": "Super Productivity ist eine kostenlose To-do-Liste mit Timer und Tagesplaner, der Ihre Zeitschätzungen zusammenrechnet. Sie eignet sich für alle, die ihre Arbeit stundenweise planen. Die App passt zu einer Person an einem Computer. Todoist ist besser geeignet, wenn Sie den ganzen Tag über Aufgaben auf dem Smartphone hinzufügen oder Projekte teilen."
     },
     "rev:super-productivity:v.intro": {
-      "h": "4b6c46faf3dd",
-      "t": "**Super Productivity eignet sich für alle, die sich am Ende des Tages fragen, wo die Zeit geblieben ist.** Laut Anleitung gibt es für jede Aufgabe einen Timer. So können Sie geplante und tatsächlich benötigte Zeit vergleichen.\n\nTodoist ist unkomplizierter, wenn Sie nur Fristen brauchen."
+      "h": "35ccdd34c4cd",
+      "t": "Super Productivity ergänzt jede Aufgabe um einen Timer und einen Tagesplan. So können Sie die geplante mit der tatsächlich aufgewendeten Zeit vergleichen. **Ist Ihnen dieser genauere Blick auf Ihren Tag den zusätzlichen Aufwand gegenüber einer einfachen Liste mit Fristen wert?**"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "18e793df6b64",
@@ -295,30 +295,6 @@
     "orig:todoist:ifLink": {
       "h": "1f630e382176",
       "t": "Todoist auf der Website ansehen"
-    },
-    "hl:super-productivity[0].text": {
-      "h": "c16c57cdf797",
-      "t": "Damit kann ich meine Zeit viel einfacher erfassen und meinen Tag planen."
-    },
-    "hl:super-productivity[0].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux-App-Store, 2026"
-    },
-    "hl:super-productivity[1].text": {
-      "h": "8eb8abd96e88",
-      "t": "Ich nutze es als schlankes Projektmanagement-Tool, um meine Arbeit für verschiedene Kunden und Projekte zu planen und mich darauf zu konzentrieren."
-    },
-    "hl:super-productivity[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux-App-Store, 2026"
-    },
-    "hl:super-productivity[2].text": {
-      "h": "5334d4ef9eea",
-      "t": "Wenn der Fokusmodus aktiv ist, stürzt die App ab und wird ausgeblendet, sobald ich sie minimiere."
-    },
-    "hl:super-productivity[2].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux-App-Store, 2026"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
       "h": "902a9a736dfb",

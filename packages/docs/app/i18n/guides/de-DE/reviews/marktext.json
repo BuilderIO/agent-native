@@ -12,6 +12,10 @@
       "h": "9ba4c1a8ea64",
       "t": "MarkText ist ein kostenloser Markdown-Editor, der ähnlich wie Typora funktioniert. Er eignet sich für alle, die ohne Kosten auf einer übersichtlichen Seite schreiben möchten. Nach vier Jahren Pause wird er wieder aktualisiert."
     },
+    "rev:marktext:speed": {
+      "h": "ee97513ca36b",
+      "t": "Unter Linux gegen Zettlr gemessen, jeweils drei Durchläufe. Typora war nicht Teil dieses Tests."
+    },
     "rev:marktext:choice": {
       "h": "609e85a59fc8",
       "t": "Ein kostenloser Open-Source-Editor nach dem Vorbild von Typora"
@@ -53,8 +57,8 @@
       "t": "MarkText ist ein kostenloser Open-Source-Markdown-Editor, der deinen Text wie Typora direkt beim Schreiben formatiert. Er eignet sich für einfache Notizen. Prüfe Tabellen vor dem Speichern, und beachte, dass die Sicherheitsprüfung auf dem Mac den Download ablehnt."
     },
     "rev:marktext:v.intro": {
-      "h": "69b1590acc2c",
-      "t": "**MarkText kommt Typora sehr nahe und eignet sich für einfache Notizen.** Wenn deine Dateien breite Tabellen enthalten, probiere es zuerst mit Kopien aus."
+      "h": "37d23c5e6805",
+      "t": "MarkText ist kostenlos und zeigt Ihr Markdown schon beim Schreiben als fertige Seite an, ähnlich wie Typora. **Finden Sie heraus, was es mit einer breiten Tabelle macht**, bevor Sie Ihre eigenen Notizen darin öffnen."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -87,6 +91,10 @@
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
       "t": "MarkText zeigt zwei Gleichungen in einem Kapitel darüber, wie weit Licht reisen kann"
+    },
+    "rev:marktext:perf": {
+      "h": "ddb9c1c1f7bd",
+      "t": "**MarkText exportierte das Buch in weniger als einer halben Sekunde als HTML und in etwa 1.8 Sekunden als PDF. Das Ausschneiden des ganzen Buchs und Speichern dauerte jedoch etwa 3.6 Sekunden.** Zettlr brauchte für HTML etwa 4.6 Sekunden und für PDF 5.7 Sekunden. Ausschneiden und Speichern dauerte etwa 0.3 Sekunden. Wir haben beide Apps unter Linux gemessen. Typora war nicht Teil dieses Tests."
     },
     "rev:marktext:method[0][0]": {
       "h": "dd0593447d19",
@@ -408,6 +416,26 @@
       "h": "0334991a353c",
       "t": "für verknüpfte Notizen, wenn Open Source für Sie keine Rolle spielt"
     },
+    "orig:typora:perf.summary": {
+      "h": "a2fe9e31d281",
+      "t": "Unter Linux **schnitt Zettlr das Buch am schnellsten aus und speicherte es, während MarkText am schnellsten als HTML und PDF exportierte.** Ausschneiden und Speichern dauerte bei Zettlr etwa 0.3 Sekunden, bei MarkText etwa 3.6 Sekunden. MarkText exportierte HTML in weniger als einer halben Sekunde, Zettlr brauchte dafür etwa 4.6 Sekunden. Für den PDF-Export brauchte MarkText etwa 1.8 Sekunden, Zettlr etwa 5.7 Sekunden. Bei beiden Exporten behielt jede App alle Buchstaben des Buchs bei. Nach dem Ausschneiden blieb wie vorgesehen nur die letzte Zeile des Buchs übrig."
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "t": "MarkText und Zettlr unter Linux, jeweils drei Durchläufe. Typora war nicht Teil dieses Tests."
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "t": "Am 26. Dezember 2026 haben wir MarkText 0.24.0 und Zettlr 4.11.1 auf einem Linux-Computer gemessen (Ubuntu 24.04, 8 virtuelle CPUs, 16 GB Arbeitsspeicher). Beide Apps liefen mit offiziellen Linux-Versionen, ohne Konto und Anmeldung. Zettlr verwendete das mitgelieferte Pandoc. MarkText benötigte zum Start eine zusätzliche Systembibliothek. Wir haben in beiden Apps dasselbe Markdown-Buch verwendet: den Text von Moby-Dick mit zwei zusätzlichen Zeilen, 1,828,228 Bytes. Jede App wurde dreimal gemessen, wobei die jeweils zuerst gestartete App pro Durchlauf wechselte. Für jeden Vorgang zählt die mittlere Zeit, auf eine Zehntelsekunde genau und ohne Abzug. Ein Vorgang wird nur gewertet, wenn mindestens eine App eine Sekunde oder länger brauchte. Beim Ausschneiden wird alles außer einer abschließenden End-Zeile ausgewählt, dann ausgeschnitten und gespeichert. Zwischen den Tastendrücken zum Ausschneiden und Speichern gab es in beiden Apps dieselbe feste Pause von 230 ms. Abzüglich dieser Pause sind die Buchstabenzeiten gleich. Für den HTML-Export wurde jeweils die HTML-Exportfunktion der App verwendet. Für PDF kamen Zettlrs Simple-PDF-Profil und der PDF-Export von MarkText zum Einsatz. Die Zeitmessung für jeden Export begann nach dem letzten Klick. Danach wartete der Timer eine weitere Sekunde, um sicherzustellen, dass sich die fertige Datei nicht mehr änderte. Diese Sekunde wurde von jeder Exportzeit abgezogen. Unser Timer suchte 0.3 Sekunden nach dem Klick zum ersten Mal nach der Datei. Deshalb würde auch ein kürzerer Export mindestens diese Zeit anzeigen. Der HTML-Export von MarkText könnte also schneller gewesen sein als angegeben. Wir haben den Inhalt jeder exportierten Datei mit dem Buch verglichen: alle Buchstaben in der richtigen Reihenfolge, einschließlich der Kapitelnummer, die Pandoc als Listennummerierung ausgibt."
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "t": "Gemessen wurden nur MarkText und Zettlr unter Linux. Typora war nicht Teil dieses Tests und erhält hier daher keine Geschwindigkeitsbewertung."
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen und jeder Durchlauf"
+    },
     "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
       "h": "76e6ee85709f",
       "t": "Können Sie mehrere Kapitel als ein Dokument exportieren?"
@@ -424,17 +452,9 @@
       "h": "fe8e421e0918",
       "t": "So richten Sie ein Projekt in Zettlr ein"
     },
-    "gr:reviews/marktext:MarkText:Performance.s": {
-      "h": "8f4e771be97e",
-      "t": "Laut den Versionshinweisen von MarkText ist der Mac-Download nicht signiert. Die Befehlszeilenprüfung auf einem Mac lehnte ihn ab, deshalb haben wir die Zeit nicht gemessen."
-    },
-    "gr:reviews/marktext:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "8f4e771be97e",
-      "t": "Laut den Versionshinweisen von MarkText ist der Mac-Download nicht signiert. Die Befehlszeilenprüfung auf einem Mac lehnte ihn ab, deshalb haben wir die Zeit nicht gemessen."
+      "h": "540d487adeea",
+      "t": "Wir haben Typora nicht für eine Bewertung gemessen. Bei einer einmaligen Prüfung mit einem 1.8 MB großen Buch haben wir etwa 1.25 Sekunden nach jedem Befehl nachgesehen. Bis dahin hatten beide Editoren den Text eingefügt und ein Wort im ganzen Buch ersetzt. Zettlr hatte außerdem den gesamten Text ausgeschnitten. Typora war mit diesem Schritt noch beschäftigt. Typora konnte unsere 3.7 MB große Datei nicht öffnen."
     },
     "gr:reviews/marktext:Typora:Performance.st": {
       "h": "51e3a01219f2",

@@ -41,8 +41,8 @@
       "t": "In der Dokumentation von EffectCraft stehen Tracking, Keying, 3D-Kameras, Expressions und Hunderte Effekte.\n\n**Ihre gesammelten Plug-ins und .ffx-Voreinstellungen kann das Programm jedoch nicht ausführen.** Wenn Ihr typischer Look von einem davon abhängt, müssen Sie ihn von Hand nachbauen."
     },
     "rev:effectcraft:takeaway": {
-      "h": "8029402fc4dd",
-      "t": "**Wählen Sie EffectCraft, wenn Sie Grafiken für Ihren eigenen Kanal oder Ihr Unternehmen erstellen und Sie vor allem das Abo stört.** Bleiben Sie bei After Effects, wenn Kunden Ihnen Projekte schicken, ein kostenpflichtiges Plug-in zu Ihrem Stil gehört oder eine verspätete Lieferung Sie den Kunden kosten würde.\n\nDie Entwickler von EffectCraft bezeichnen das Programm selbst als Alpha und empfehlen es noch nicht für Kundenprojekte."
+      "h": "45c5a176c837",
+      "t": "**Wählen Sie EffectCraft, wenn Sie Grafiken für Ihren eigenen Kanal oder Ihr Unternehmen erstellen und Sie vor allem das Abonnement stört.** Bleiben Sie bei After Effects, wenn Kunden Ihnen Projekte schicken, ein kostenpflichtiges Plug-in zu Ihrem Stil gehört oder eine verspätete Lieferung Sie den Kunden kosten würde.\n\nProjekte lassen sich nicht sicher zurück zu After Effects übertragen. Die Entwickler von EffectCraft bezeichnen es selbst als Alpha-Version und empfehlen es noch nicht für Kundenaufträge."
     },
     "rev:effectcraft:feedback": {
       "h": "1ea277c3805d",
@@ -53,8 +53,8 @@
       "t": "EffectCraft bietet Ebenen, Keyframes und einen Graph-Editor kostenlos. Erfahren Sie, wie gut Titel und Exporte mit transparentem Hintergrund funktionieren."
     },
     "rev:effectcraft:v.intro": {
-      "h": "95617b53eadc",
-      "t": "EffectCraft ist eine kostenlose App für **animierte Titel und Motion Graphics** und ähnlich aufgebaut wie After Effects. Verwenden Sie die App für Ihre eigenen Videos, aber nutzen Sie für Kundenprojekte weiterhin After Effects, da EffectCraft noch in der Alpha-Phase ist und sich Projekte nicht sicher zurückübertragen lassen."
+      "h": "4c9a6aba1158",
+      "t": "EffectCraft ist eine kostenlose App für animierte Titel und Motion Graphics, die ähnlich wie After Effects aufgebaut ist. Bevor Sie dafür ein Abonnement kündigen, sollten Sie sich ansehen, **was mit Ihren alten Projekten passiert und mit einem Video, das morgen fertig sein muss**."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -468,22 +468,6 @@
       "h": "8e04af012eb0",
       "t": "Ein Diagramm der Tageslichtstunden in After Effects mit geöffnetem Graph-Editor darunter"
     },
-    "hl:effectcraft[0].text": {
-      "h": "c4a16d672246",
-      "t": "EffectCraft ist für alle, die mit älteren macOS-Versionen arbeiten und neuere After-Effects-Versionen nicht ausführen können, eine echte Bereicherung."
-    },
-    "hl:effectcraft[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
-    "hl:effectcraft[1].text": {
-      "h": "f97aabf4c088",
-      "t": "Beim Rendern mit der GPU steigt die VRAM-Nutzung mit jedem gerenderten Frame an und wird nicht wieder freigegeben."
-    },
-    "hl:effectcraft[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",
       "t": "Adobes öffentliche Funktionsübersicht führt After-Effects-Updates für Januar, April, Juni und September 2026 auf. Sie wurde jedoch zuletzt im September geändert, daher können wir nicht das gesamte Jahr berücksichtigen."
@@ -493,16 +477,16 @@
       "t": "Kein öffentlicher Nachweis"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects und EffectCraft haben dasselbe Projekt mit 209 Ebenen in allen acht geprüften Frames unterschiedlich gerendert. Ein Geschwindigkeitsvergleich wäre daher nicht fair."
+      "h": "2653c63cc1bc",
+      "t": "After Effects und EffectCraft haben unser Testprojekt mit 69 Ebenen in allen acht geprüften Einzelbildern gleich dargestellt. Wir haben die Zeitmessungen noch nicht abgeschlossen, daher gibt es noch keine Geschwindigkeitsbewertung."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "Nicht verglichen"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects und EffectCraft haben dasselbe Projekt mit 209 Ebenen in allen acht geprüften Frames unterschiedlich gerendert. Ein Geschwindigkeitsvergleich wäre daher nicht fair."
+      "h": "2653c63cc1bc",
+      "t": "After Effects und EffectCraft haben unser Testprojekt mit 69 Ebenen in allen acht geprüften Einzelbildern gleich dargestellt. Wir haben die Zeitmessungen noch nicht abgeschlossen, daher gibt es noch keine Geschwindigkeitsbewertung."
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

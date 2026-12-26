@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · ComfyUI-Dokumentation 0.49.0"
     },
     "rev:comfyui:intro": {
-      "h": "084504de9be9",
-      "t": "Ein Prompt funktioniert weiterhin, aber ComfyUI überlässt Ihnen die einzelnen Schritte, die Midjourney normalerweise für Sie übernimmt. Der zusätzliche Aufwand lohnt sich, wenn Sie eine Bearbeitung wiederholen möchten."
+      "h": "6306bc11b61e",
+      "t": "Mit ComfyUI können Sie die Schritte verbinden, die aus einer Eingabeaufforderung ein Bild machen. Der Praxistest kommt nach dem ersten Produktfoto, wenn Sie **dieselbe Bearbeitung auf einen ganzen Katalog anwenden** müssen."
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -57,8 +57,8 @@
       "t": "Mit ComfyUI können Sie die Schritte hinter einem Bild speichern und kostenlos wiederverwenden. Lohnt sich der zusätzliche Einrichtungsaufwand, wenn Sie in Midjourney einfach mit einem Satz loslegen können?"
     },
     "rev:comfyui:v.intro": {
-      "h": "ce7e36a014cd",
-      "t": "ComfyUI ist ein kostenloses Tool zum Erstellen und Bearbeiten von Bildern. Die einzelnen Schritte können Sie speichern und wiederverwenden. **Es eignet sich für alle, die dieselben Bearbeitungen auf eine Bildserie anwenden**, während sich mit Midjourney leichter schnell eine Idee ausprobieren lässt."
+      "h": "6306bc11b61e",
+      "t": "Mit ComfyUI können Sie die Schritte verbinden, die aus einer Eingabeaufforderung ein Bild machen. Der Praxistest kommt nach dem ersten Produktfoto, wenn Sie **dieselbe Bearbeitung auf einen ganzen Katalog anwenden** müssen."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -335,46 +335,6 @@
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir die Zeiten gemessen und alle Durchläufe durchgeführt"
-    },
-    "hl:comfyui[0].text": {
-      "h": "f872d1a0c12f",
-      "t": "…Ich finde die Oberfläche angenehm, sobald man sich daran gewöhnt hat. Wenn Sie nicht weiterwissen, kopieren Sie zum Einstieg einen Workflow und fügen Sie ihn ein."
-    },
-    "hl:comfyui[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:comfyui[1].text": {
-      "h": "de0458251f0c",
-      "t": "Ich habe vor Kurzem ComfyUI verwendet. In der Doku stand, ich solle einen Screenshot einer Node-Konfiguration hineinziehen, um sie zu laden. Ich konnte es kaum glauben, aber es hat funktioniert."
-    },
-    "hl:comfyui[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:comfyui[2].text": {
-      "h": "2dda1759d981",
-      "t": "Ich liebe es, Flux2 lokal mit ComfyUI auszuführen."
-    },
-    "hl:comfyui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:comfyui[3].text": {
-      "h": "e4091a16e312",
-      "t": "In ComfyUI mit dem standardmäßigen z-image-Workflow hat das Erzeugen eines einzelnen Bildes bei mir 399 Sekunden gedauert. Währenddessen ist der Computer eingefroren und der Ton meiner AirPods ist ausgefallen."
-    },
-    "hl:comfyui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:comfyui[4].text": {
-      "h": "947b8a139375",
-      "t": "Was mich stört: ComfyUI ist auf einem normalen Bildschirm mit Trackpad einfach unglaublich schwierig zu bedienen."
-    },
-    "hl:comfyui[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/comfyui:ComfyUI:Compatibility.s": {
       "h": "ddde4f8d3b4a",

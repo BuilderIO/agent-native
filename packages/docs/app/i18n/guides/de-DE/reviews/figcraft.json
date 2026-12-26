@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 · FigCraft-Webversion 0.20.0 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "55ed79ec3338",
-      "t": "Mit FigCraft können Sie kostenlos und offline Websites gestalten und Apps prototypisieren. Am besten eignet es sich für Einzelprojekte, bei denen niemand eine bearbeitbare Figma-Datei benötigt."
+      "h": "0057b32632cc",
+      "t": "Mit FigCraft können Sie kostenlos und offline Websites gestalten und klickbare Prototypen erstellen. Schwierig wird es, wenn ein Team **denselben Button über mehrere Dateien hinweg synchron halten muss**."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -45,8 +45,8 @@
       "t": "**FigCraft deckt Zeichnungen, Komponenten und Layout ab.** Wählen Sie Figma für die Zusammenarbeit in Echtzeit und ein umfangreicheres Set an Entwickler-Tools."
     },
     "rev:figcraft:takeaway": {
-      "h": "5dc0a15e6557",
-      "t": "**Wechseln Sie zu FigCraft, wenn Sie allein gestalten und ein neues Projekt beginnen.** Ein Portfolio, ein Nebenprojekt oder eine App-Idee ist ein guter Anfang.\n\n**Bleiben Sie bei Figma, wenn Sie auf Plugins angewiesen sind, Ihr Team eine Bibliothek gemeinsam nutzt oder ein Kunde am Ende eine Figma-Datei erwartet.**"
+      "h": "a760501e9a9b",
+      "t": "**Wechseln Sie zu FigCraft, wenn Sie allein gestalten und etwas Neues anfangen.** Ein Portfolio, ein Nebenprojekt oder eine App-Idee ist ein guter Anfang.\n\n**Bleiben Sie bei Figma, wenn Sie auf Plugins angewiesen sind**, Ihr Team eine Bibliothek gemeinsam nutzt oder ein Kunde am Ende eine Figma-Datei erwartet."
     },
     "rev:figcraft:feedback": {
       "h": "6371f99bd47f",
@@ -57,8 +57,8 @@
       "t": "FigCraft ist eine kostenlose Open-Source-Design-App, die offline funktioniert. Sie bietet Zeichenwerkzeuge, Prototypen und die Übergabe an Entwickler. Beim Export einer Figma-Datei können jedoch Notizen und Musterfüllungen verloren gehen."
     },
     "rev:figcraft:v.intro": {
-      "h": "e05f89020051",
-      "t": "FigCraft ist eine kostenlose App, mit der Sie offline Websites gestalten und anklickbare Prototypen erstellen können. **Es eignet sich besser für einzelne Designer als für Teams**, die gemeinsam bearbeiten oder Komponenten in mehreren Dateien teilen müssen."
+      "h": "0057b32632cc",
+      "t": "Mit FigCraft können Sie kostenlos und offline Websites gestalten und klickbare Prototypen erstellen. Schwierig wird es, wenn ein Team **denselben Button über mehrere Dateien hinweg synchron halten muss**."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -485,8 +485,8 @@
       "t": "Beide können Rechtecke, Ellipsen, Linien und benutzerdefinierte Formen zeichnen."
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "Der kostenlose Tarif von Figma umfasst unbegrenzt viele Entwürfe und ein tägliches Kontingent an KI-Guthaben. Ein Full-Design-Sitz im Professional-Tarif kostet **$16 pro Monat bei jährlicher Abrechnung oder $20 bei monatlicher Abrechnung**. Dev-Sitze kosten $12 beziehungsweise $15, Collab-Sitze $3 beziehungsweise $5. Full-Sitze kosten im Organization-Tarif $55 und im Enterprise-Tarif $90, jeweils bei jährlicher Abrechnung. Personen, die nur ansehen und kommentieren, zahlen nichts. Stand: Dezember 2026."
+      "h": "efd13c80f800",
+      "t": "Sie können **kostenlos ansehen und kommentieren**. Der kostenlose Figma-Tarif umfasst außerdem unbegrenzt viele Entwürfe und ein tägliches Kontingent an KI-Credits.\n\nIm Professional-Tarif kostet ein Full-Design-Sitzplatz bei jährlicher Abrechnung $16 pro Monat oder bei monatlicher Abrechnung $20. Ein Dev-Sitzplatz kostet bei jährlicher Abrechnung $12 pro Monat oder bei monatlicher Abrechnung $15. Ein Collab-Sitzplatz kostet unter denselben Bedingungen $3 oder $5.\n\nEin Full-Sitzplatz kostet im Organization-Tarif $55 pro Monat und im Enterprise-Tarif $90, jeweils bei jährlicher Abrechnung. Stand: Dezember 2026."
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",

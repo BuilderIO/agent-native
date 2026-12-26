@@ -37,12 +37,12 @@
       "t": "Funktionen"
     },
     "rev:graphviz:tradeoff": {
-      "h": "dc42700cf9e9",
-      "t": "**Mit automatischem Layout kommen Sie bei einer Verbindungenkarte weiter als bei einem Grundriss.** Graphviz Online kann verbundene Städte gruppieren. Die Dokumentation von OmniGraffle zeigt außerdem Lineale, Ebenen und mehrere Arbeitsflächen in einer Datei. Das ist hilfreich, wenn eine Wand oder Tür genau positioniert sein muss."
+      "h": "5e99adc9c600",
+      "t": "**Mit automatischem Layout kommen Sie bei einem Streckenplan weiter als bei einem Grundriss.** Graphviz Online kann miteinander verbundene Städte gruppieren. Für die präzise Platzierung von Wänden und Türen bietet OmniGraffle Lineale, Ebenen und mehrere Zeichenflächen in einer Datei."
     },
     "rev:graphviz:takeaway": {
-      "h": "2adce331885b",
-      "t": "**Verwenden Sie Graphviz Online, wenn Sie bereits eine Liste von Verbindungen** in einer Tabelle oder einem Skript haben. Bewahren Sie den DOT-Text zusammen mit dem Bild auf, damit Sie ihn aktualisieren können. **Verwenden Sie OmniGraffle weiter für Grundrisse, Wireframes und Diagramme, bei denen jede Linie genau platziert werden muss.**"
+      "h": "006542b41739",
+      "t": "**Nutzen Sie Graphviz Online, wenn Sie bereits eine Verbindungsliste** in einer Tabelle oder einem Skript haben. Bewahren Sie den DOT-Text zusammen mit der Grafik auf, damit Sie ihn aktualisieren können.\n\nSie können eine Linie nicht so ziehen, dass sie nicht mehr durch eine Beschriftung läuft. **Bleiben Sie bei OmniGraffle für Grundrisse, Wireframes und Diagramme, bei denen jede Linie genau an einer bestimmten Stelle liegen muss.**"
     },
     "rev:graphviz:feedback": {
       "h": "f2a55cc69d63",
@@ -53,8 +53,8 @@
       "t": "Graphviz Online ist eine kostenlose Webseite, die aus einer eingegebenen Liste eine Verbindungenkarte erstellt. Bei Grundrissen, Wireframes und manuell platzierten Beschriftungen zeigt sich der Unterschied zu OmniGraffle."
     },
     "rev:graphviz:v.intro": {
-      "h": "10ddc40a6570",
-      "t": "**Wählen Sie Graphviz Online, wenn Sie eine Liste von Verbindungen haben und die App diese für Sie anordnen soll.** Wenn eine Linie eine Beschriftung kreuzt, können Sie sie nicht wegziehen."
+      "h": "69ffd56af7f8",
+      "t": "Geben Sie Graphviz Online eine Verbindungsliste, und das Netzwerk wird für Sie gezeichnet. Die Herausforderung ist, **alle Strecken gut lesbar zu halten**, wenn die Linien immer zahlreicher werden."
     },
     "rev:graphviz:v.good[0]": {
       "h": "4edb9a14ccd3",
@@ -517,8 +517,8 @@
       "t": "Graphviz Online verwendet die BSD-Lizenz."
     },
     "orig:omnigraffle:plans": {
-      "h": "01b7d096e90c",
-      "t": "OmniGraffle für Mac kostet einmalig $149.99 für Standard oder $249.99 für Pro. Spätere Versionen gibt es vergünstigt. Die App für iPhone und iPad ist separat erhältlich und kostet einmalig $59.99 oder $119.99. Ein Abonnement kostet $129.99 pro Jahr und umfasst Pro für Mac, iPhone und iPad. Es gibt eine kostenlose 14-tägige Testphase. Stand: Dezember 2026."
+      "h": "ba3c0e34b721",
+      "t": "**Sie können OmniGraffle für Mac direkt kaufen**: Standard kostet $149.99, Pro $249.99. Upgrades sind vergünstigt.\n\nDie iPhone- und iPad-App ist separat erhältlich und kostet einmalig $59.99 oder $119.99. Ein Abonnement kostet $129.99 pro Jahr und umfasst Pro für Mac, iPhone und iPad.\n\nEs gibt eine kostenlose 14-tägige Testversion. Stand: Dezember 2026."
     },
     "orig:omnigraffle:guideLink": {
       "h": "094f20970b23",

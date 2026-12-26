@@ -9,8 +9,8 @@
       "t": "Dezember 2026 · Dateiprüfungen in der Desktop-App OpenPencil 0.18.0. Get installiert eine Webversion in Agent-Native."
     },
     "rev:openpencil:intro": {
-      "h": "8b033493b835",
-      "t": "Wenn Sie Figma verwenden, kommen Ihnen die Ebenen links und die Einstellungen für Ihre Auswahl rechts bekannt vor. Sie können eine lokale .fig-Datei ohne Konto bearbeiten, sollten das Ergebnis aber in Figma prüfen, bevor Sie die Datei zurückschicken."
+      "h": "8ff9cbc625f0",
+      "t": "Mit OpenPencil können Sie eine lokale Figma-Datei ohne Konto bearbeiten. Wenn Sie eine Überschrift ändern, **was ändert sich sonst noch, wenn die Datei zurück zu Figma geht?**"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -45,8 +45,8 @@
       "t": "Auto-Layout, Komponenten und Variablen sind dokumentiert, **Links zwischen Bildschirmen in Prototypen werden jedoch noch nicht unterstützt.** In der Agent-Native-Version fehlen außerdem Live-Räume und gehostete Bibliotheken."
     },
     "rev:openpencil:takeaway": {
-      "h": "2114e5e4727b",
-      "t": "**Wählen Sie OpenPencil für kleine Änderungen und Exporte aus lokalen Figma-Dateien ohne Konto.** Für Prototypen, Plugins und gemeinsame Bibliotheken bleiben Sie bei Figma."
+      "h": "30ec72cf568c",
+      "t": "**Wählen Sie OpenPencil für kleinere Änderungen und Exporte** aus lokalen Figma-Dateien ohne Konto. Prüfen Sie die Kopie in Figma, bevor Sie sie zurücksenden.\n\nNutzen Sie Figma weiterhin für Prototypen, Plugins und gemeinsam genutzte Bibliotheken."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -57,8 +57,8 @@
       "t": "Mit OpenPencil können Sie lokale Figma-Dateien kostenlos bearbeiten. Erfahren Sie, wie es mit Designänderungen umgeht und was Ihnen bei Prototypen, Plugins und Teambibliotheken fehlt."
     },
     "rev:openpencil:v.intro": {
-      "h": "2cd18e4ba8e3",
-      "t": "**OpenPencil ist praktisch, wenn Ihnen jemand eine Figma-Datei zum Prüfen, Anpassen oder Exportieren schickt.** Bei der Präsentation eines Ablaufs oder beim Aufbau eines Designsystems stoßen Sie an Grenzen."
+      "h": "8ff9cbc625f0",
+      "t": "Mit OpenPencil können Sie eine lokale Figma-Datei ohne Konto bearbeiten. Wenn Sie eine Überschrift ändern, **was ändert sich sonst noch, wenn die Datei zurück zu Figma geht?**"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -513,8 +513,8 @@
       "t": "Beide zeichnen Rechtecke, Ellipsen, Linien und benutzerdefinierte Formen."
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "Der kostenlose Figma-Tarif umfasst unbegrenzt viele Entwürfe und ein tägliches Kontingent an KI-Guthaben. Ein Full-Design-Sitzplatz im Professional-Tarif kostet **$16 im Monat bei jährlicher Abrechnung oder $20 bei monatlicher Abrechnung**. Dev-Sitzplätze kosten $12 oder $15, Collab-Sitzplätze $3 oder $5. Full-Sitzplätze kosten im Organization-Tarif $55 und im Enterprise-Tarif $90, jeweils bei jährlicher Abrechnung. Personen, die nur ansehen und kommentieren, nutzen Figma kostenlos. Stand: Dezember 2026."
+      "h": "efd13c80f800",
+      "t": "Sie können **kostenlos ansehen und kommentieren**. Der kostenlose Tarif von Figma umfasst außerdem unbegrenzt viele Entwürfe und ein tägliches Kontingent an KI-Credits.\n\nIm Professional-Tarif kostet ein Full-Design-Sitzplatz $16 pro Monat bei jährlicher Abrechnung oder $20 bei monatlicher Abrechnung. Ein Dev-Sitzplatz kostet $12 pro Monat bei jährlicher Abrechnung oder $15 bei monatlicher Abrechnung. Ein Collab-Sitzplatz kostet unter denselben Bedingungen $3 oder $5.\n\nEin Full-Sitzplatz kostet im Organization-Tarif $55 pro Monat und im Enterprise-Tarif $90 pro Monat, jeweils bei jährlicher Abrechnung. Stand: Dezember 2026."
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",
@@ -571,22 +571,6 @@
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen und alle Durchläufe"
-    },
-    "hl:openpencil[0].text": {
-      "h": "3af85a2bb102",
-      "t": "Ich nutze OpenPencil als direkten Ersatz für Figma, und für meine Anforderungen funktioniert es gut."
-    },
-    "hl:openpencil[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openpencil[1].text": {
-      "h": "de4f162dc075",
-      "t": "Ich habe openpencil ausprobiert. Es wirkt sehr träge und lenkt insgesamt von dem ab, was ich damit vorhabe."
-    },
-    "hl:openpencil[1].source": {
-      "h": "2cbd504c585d",
-      "t": "Open Source Design-Forum, 2026"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
       "h": "98bfb9f72a50",

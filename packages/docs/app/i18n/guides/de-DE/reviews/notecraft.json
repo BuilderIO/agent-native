@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 · NoteCraft 0.0.42 auf einem Mac (läuft auch unter Windows und Linux, Android-Testversion verfügbar)"
     },
     "rev:notecraft:intro": {
-      "h": "1c44cd391e95",
-      "t": "Wenn Sie gern an beliebiger Stelle auf einer OneNote-Seite schreiben, Ihre Dateien aber auch außerhalb der App öffnen möchten: Welche Version von NoteCraft sollten Sie wählen?"
+      "h": "da72f21762ab",
+      "t": "Mit NoteCraft können Sie Text, Bilder und Skizzen beliebig auf einer Notizbuchseite anordnen. Können Sie **eine Kopie behalten, die Sie außerhalb der App lesen können**?"
     },
     "rev:notecraft:choice": {
       "h": "aafafb1f0acb",
@@ -45,8 +45,8 @@
       "t": "**Ein freigegebener Ordner funktioniert, wenn Sie sich abwechseln.** Die Desktop-App von NoteCraft kann gleichzeitige Änderungen nicht zusammenführen.\n\n**Bleiben Sie bei OneNote, wenn Sie ein Notizbuch über OneDrive teilen oder auf einem iPad schreiben.** NoteCraft hat keine iPhone- oder iPad-App."
     },
     "rev:notecraft:takeaway": {
-      "h": "b5240fca5560",
-      "t": "**Probieren Sie die eigene Desktop-App von NoteCraft aus, wenn Sie hauptsächlich tippen und lokale Dateien möchten.** Behalten Sie die OneNote-Originale.\n\nNoteCraft übernimmt keine passwortgeschützten Abschnitte und Seitendaten, und wir haben keine Möglichkeit gefunden, ein bearbeitbares Notizbuch zurückzusenden.\n\n**Bleiben Sie bei OneNote, wenn Sie Folien kommentieren oder gemeinsam bearbeiten.** Eine Unterstreichung, die um zwei Zeilen verrutscht, kann die Bedeutung einer Notiz verändern."
+      "h": "a15899dfd0e5",
+      "t": "**Probieren Sie die Desktop-App von NoteCraft aus, wenn Sie hauptsächlich tippen und lokale Dateien möchten.** Wir konnten in Agent-Native kein Notizbuch aus NoteCraft exportieren. Bewahren Sie daher die OneNote-Originale auf.\n\nNoteCraft überspringt passwortgeschützte Abschnitte und Seitendaten. Außerdem haben wir keine Möglichkeit gefunden, ein bearbeitbares Notizbuch zurückzusenden.\n\n**Bleiben Sie bei OneNote, wenn Sie Folien kommentieren oder gemeinsam arbeiten.** Eine Unterstreichung, die um zwei Zeilen verrutscht, kann die Bedeutung einer Notiz verändern."
     },
     "rev:notecraft:feedback": {
       "h": "8f336d9b5598",
@@ -57,8 +57,8 @@
       "t": "Die Desktop-App von NoteCraft speichert Notizen in gewöhnlichen Ordnern. Wir haben fünf OneNote-Notizbücher übertragen und geprüft, was mit Bildern, Handschrift und Seitendaten passiert."
     },
     "rev:notecraft:v.intro": {
-      "h": "ee5ae26d75d7",
-      "t": "**NoteCraft ist ein kostenloses Notizbuch für alle, die Text, Bilder und Skizzen gern an beliebiger Stelle auf einer Seite anordnen.** Wählen Sie die eigene Desktop-App von NoteCraft für Dateien, die Sie sichern können, denn wir konnten kein Notizbuch aus Agent-Native exportieren."
+      "h": "da72f21762ab",
+      "t": "Mit NoteCraft können Sie Text, Bilder und Skizzen beliebig auf einer Notizbuchseite anordnen. Können Sie **eine Kopie behalten, die Sie außerhalb der App lesen können**?"
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",
