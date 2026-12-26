@@ -110,6 +110,61 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "Right-click a swatch in the Fill color picker and choose Pin swatch. Right-click a pinned swatch to unpin it.",
   },
+  "univer-compare-sheets": {
+    intro:
+      "See every value that changed between two versions of a sheet, with added and removed rows kept apart from plain price changes.",
+    points: [
+      "Rows are paired by an identifier you choose, such as a product code, and repeated identifiers pair up in order.",
+      "The comparison uses calculated values and ignores formatting, and no new sheet is added when the values match.",
+      "Both source sheets stay intact, and one Undo removes the comparison sheet.",
+    ],
+    howTo:
+      "Right-click the original sheet tab and choose Compare sheets, then pick the revised sheet and the column that identifies each row.",
+  },
+  "univer-formula-auditor": {
+    intro:
+      "Trace a wrong total back to the first input that went wrong, instead of guessing which cell in the chain to change.",
+    points: [
+      "The sidebar shows the formula, its result and intermediate calculations, and Precedents and Dependents highlight the cells feeding or using the formula.",
+      "Choose any address to follow the calculation across sheets, and edit a value to watch the result update.",
+      "Auditing leaves values and formatting untouched. Highlights cover up to 64 references per group on the current sheet, with up to 24 intermediate steps; some expressions have no separate step.",
+    ],
+    howTo:
+      "Select a cell and choose Formulas → Audit formulas, or right-click the cell and choose Audit formulas. Press Esc to clear the highlights.",
+  },
+  "univer-match-names": {
+    intro:
+      "Pair the same company across two lists even when the names are spelled differently, and keep the uncertain pairs aside for a human look.",
+    points: [
+      "Suffixes such as Inc. and LLC, punctuation, case and ampersands are normalized before names are scored against each other.",
+      "Clear matches, confidence percentages and borderline pairs marked Needs review, with their top candidates, land on a new Matched Names sheet.",
+      "Neither source list is overwritten, and a single Undo removes the generated sheet.",
+    ],
+    howTo:
+      "Select the first list, right-click and choose Match names, then pick the second list. Review the pairs marked Needs review before relying on them.",
+  },
+  "univer-split-rows": {
+    intro:
+      "Turn a cell holding a whole list of names into one row per person, with the rest of the row repeated beside each name.",
+    points: [
+      "Commas, semicolons and line breaks separate items, and double quotes keep a name like “Lee, Kim” together.",
+      "Rows without lists are kept once, and calculated values are copied beside each item.",
+      "The original sheet stays intact, and Undo once removes the new sheet.",
+    ],
+    howTo:
+      "Select the column with the lists, right-click and choose Split rows. If several selected columns hold lists, pick the column to split.",
+  },
+  "univer-unpivot-columns": {
+    intro:
+      "Turn twelve monthly columns into one clean row per month, with each customer’s details still attached to every row.",
+    points: [
+      "Columns left of the ones you unpivot stay attached as identifiers by default, and any column can be toggled before you create the sheet.",
+      "A live preview shows the shape of the result before anything is written.",
+      "The new sheet has a frozen header row and keeps your number formats, the source sheet stays untouched, and one Undo removes the result.",
+    ],
+    howTo:
+      "Select the table and choose Unpivot columns from the context menu. Keep Item as the identifier, check the preview and click Create sheet.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
