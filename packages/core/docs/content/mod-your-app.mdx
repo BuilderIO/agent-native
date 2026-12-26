@@ -23,7 +23,7 @@ You can't mod a hosted app from inside it, and the desktop app can't install mod
 
 ## Make a change {#make}
 
-Ask your coding agent for one change:
+Start with a clean copy so unrelated edits don’t end up in your mod. Ask your coding agent for one change:
 
 > Add a text box and a Count words button to my home page. Show the number of words under the button. Don't commit it yet.
 
@@ -35,13 +35,13 @@ Try it in your app.
 
 ## Add it to another copy {#add}
 
-> Use an-mod to add the count-words mod to my other copy of the app.
+> Make a fresh copy of this same GitHub project in a separate folder, apply the local count-words mod there and open it for me.
 
-The result goes on a new branch, so the copy stays as it was. Ask your agent to run the app from that branch and try it.
+To use a copy you already have, name its folder instead. The result goes on a new branch, so the copy’s main code stays as it was.
 
 ## Undo it {#undo}
 
-> Use an-mod to remove count-words and keep my other mods.
+> Use an-mod to remove count-words from that copy and keep my other mods.
 
 To take back the last step instead, ask your agent to roll it back.
 
