@@ -183,7 +183,7 @@ export const abletonLive: GuideData = {
       quotes: [
         {
           text: "what makes Ableton Live so valuable to me, is that there is no tinker. It's the fact that it is so bare-bones in a lot of ways, that makes it work for me",
-          emphasis: "what makes Ableton Live so valuable to me",
+          emphasis: "there is no tinker",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=38894859",
         },

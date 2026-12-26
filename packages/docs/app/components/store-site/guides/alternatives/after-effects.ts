@@ -121,29 +121,28 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           {
             text: "I am really liking EffectCraft! It works great for me.",
             emphasis: "I am really liking EffectCraft",
-            source: "GitHub, 2026 (not included in the count)",
+            source: "GitHub, 2026",
             url: "https://github.com/storytold/effectcraft/issues/1845",
             kind: "good",
           },
           {
             text: "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects.",
             emphasis: "has been a game changer",
-            source: "GitHub, 2026 (not included in the count)",
+            source: "GitHub, 2026",
             url: "https://github.com/storytold/effectcraft/issues/1542",
             kind: "good",
           },
           {
             text: "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released.",
             emphasis: "VRAM use climbs with every frame rendered",
-            source: "GitHub, 2026 (not included in the count)",
+            source: "GitHub, 2026",
             url: "https://github.com/storytold/effectcraft/issues/879",
             kind: "bad",
           },
           {
             text: "In windows it performs just like AE or even better it's fast and snappy but in linux oh lord there is always a delay when draging around…",
             emphasis: "there is always a delay",
-            source:
-              "GitHub, 2026, from someone who finds it snappy on Windows (not included in the count)",
+            source: "GitHub, 2026, from someone who finds it snappy on Windows",
             url: "https://github.com/storytold/effectcraft/issues/3378",
             kind: "bad",
           },
@@ -203,7 +202,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           {
             text: "…editing in timeline is painfully slow - and it is still useful for small edits as you know.",
             emphasis: "editing in timeline is painfully slow",
-            source: "GitHub, 2026, on Linux (not included in the count)",
+            source: "GitHub, 2026, on Linux",
             url: "https://github.com/heygen-com/hyperframes/issues/6927",
             kind: "bad",
           },
