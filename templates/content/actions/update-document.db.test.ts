@@ -5039,9 +5039,66 @@ describe("saves authored in a collaborative editor", () => {
         await openEditorTab(page.id, OWNER);
         await page.type("Plan\nEnd");
         await page.changeBudget("Plan", "Plan now");
-        await page.propose("Plan now\nEnd");
+        // oracle-change: another tab's request leaves the live copy as it is, as
+        // only that tab knows if it still stands behind its deletion. Its own
+        // request, the next line, shows the agent's change to everyone.
+        expect((await page.propose("Plan now\nEnd")).status).toBe("stale");
+        await (
+          await page.request("Plan now\nEnd", "first", undefined, OWNER, true)
+        )();
         expect(await page.shown()).toBe("Plan now\nEnd");
       });
+
+      it.each([
+        ["a line", "Plan\nEnd", "Plan now\nEnd"],
+        ["all text", "", ""],
+      ])(
+        "doesn't settle the deletion of %s by a tab that only looks open",
+        async (_name, now, merged) => {
+          const page = await openPage(saved);
+          await openEditorTab(page.id, OWNER);
+          await page.type(now);
+          await page.changeBudget("Plan", "Plan now");
+          expect((await page.propose(merged)).status).toBe("stale");
+          await lastSeen(page.id, 20_000);
+          await aged(page.id, 20_000);
+          expect((await page.propose(merged)).status).toBe("adopted");
+          expect(await page.shown()).toBe(agents);
+        },
+      );
+
+      it.each([0, 60_000])(
+        "shows all of a version restored after that, %i ms later",
+        async (ms) => {
+          const restore = (await import("./restore-document-version.js"))
+            .default;
+          const page = await openPage(saved);
+          await page.type("Plan\nEnd");
+          await page.changeBudget("Plan", "Plan now");
+          await aged(page.id, 60_000);
+          const versions = await getDb()
+            .select()
+            .from(schema.documentVersions)
+            .where(eq(schema.documentVersions.documentId, page.id));
+          const version = versions.find(
+            (row: { content: string }) => row.content === saved,
+          );
+          const frontend = { caller: "frontend", userEmail: OWNER } as const;
+          await runWithRequestContext(frontend, async () =>
+            restore.run(
+              {
+                documentId: page.id,
+                versionId: version.id,
+                expectedUpdatedAt: (await documentRow(page.id)).updatedAt,
+              },
+              frontend,
+            ),
+          );
+          await aged(page.id, ms);
+          await page.propose("Plan\nEnd");
+          expect(await page.shown()).toBe(saved);
+        },
+      );
 
       it("leaves the asking tab's own deletion alone", async () => {
         const page = await openPage(saved);
@@ -5084,6 +5141,33 @@ describe("saves authored in a collaborative editor", () => {
         await page.changeBudget("Plan", "Plan now");
         await page.propose(`${agents} and more`);
         expect(await page.shown()).toBe(`${agents} and more`);
+      });
+
+      it("saves typing another tab's request already merged, without a notice", async () => {
+        const page = await openPage(saved);
+        const typed = `${saved} and more`;
+        const save = await page.capture(typed, "typing");
+        await page.type(typed);
+        await page.changeBudget("Plan", "Plan now");
+        const proof = await page.proof();
+        expect((await page.propose(`${agents} and more`)).status).toBe(
+          "adopted",
+        );
+        const result = await save(proof);
+        expect(result).not.toHaveProperty("preserved");
+        expect(result.content).toBe(`${agents} and more`);
+        expect(await page.history("collab-before-adopt")).toEqual([]);
+      });
+
+      it("files a typed word the saved page has only in another line", async () => {
+        const page = await openPage("First here\nSecond there\nThird");
+        const typed = "First here there\nThird";
+        await page.type(typed);
+        await page.changeBudget("Third", "Third now");
+        await aged(page.id, 60_000);
+        await page.propose("First here there\nThird now");
+        expect(await page.shown()).toBe("First here\nSecond there\nThird now");
+        expect(await page.history("collab-before-adopt")).toEqual([typed]);
       });
     });
 

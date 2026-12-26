@@ -526,6 +526,26 @@ describe("adopt-document-snapshot decision matrix", () => {
           { caller: "frontend", userEmail: OWNER } as never,
         ),
       );
+      // oracle-change: A's tab asks as well, as every open one does, and only its
+      // own request settles what it deleted. B alone changes nothing there.
+      if (bAdopt1.status === "stale") {
+        await runWithRequestContext({ userEmail: OWNER }, () =>
+          adoptDocumentSnapshot.run(
+            {
+              id,
+              revision: revSaved,
+              mergeOnServer: "first",
+              editorHoldsUnsaved: true,
+              adoptionUpdateBase64: buildProposalOverState(
+                stateBeforeB,
+                savedContent,
+                203,
+              ),
+            },
+            { caller: "frontend", userEmail: OWNER } as never,
+          ),
+        );
+      }
       const liveAfterB1 = readLiveMarkdown(await collab.getState(id));
 
       // Check 5: second proposal of the same revision changes nothing.
@@ -778,6 +798,11 @@ describe("adopt-document-snapshot decision matrix", () => {
         await getDbExec().execute({
           sql: "UPDATE _collab_docs SET updated_at = ? WHERE doc_id = ?",
           args: [tAfter35Live, id],
+        });
+        // A's tab showed itself last 40 s ago too.
+        await getDbExec().execute({
+          sql: "UPDATE _collab_awareness SET last_seen = last_seen - 40000 WHERE doc_id = ?",
+          args: [id],
         });
         const revReopen = revOf(dBeforeReopen);
         const stateBeforeReopen = await collab.getState(id);

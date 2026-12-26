@@ -1354,6 +1354,11 @@ describe("a deletion put back beside typing", () => {
   ])("%s", (_name, live, saved, content) => {
     expect(savedWithTyping(live, base, saved)).toBe(content);
   });
+  it("has no place for a line it moved", () => {
+    const page = "First line here\nSecond line there\nThird";
+    expect(savedWithTyping("Third\nFirst line here", page, page)).toBeNull();
+    expect(savedWithTyping("First Third line here", page, page)).toBeNull();
+  });
 });
 
 describe("what an editor changed and never saved", () => {

@@ -446,7 +446,12 @@ export function savedWithTyping(
   const inBase = countIn(base);
   const inLive = countIn(live);
   const inSaved = countIn(saved);
-  return wordsOf(saved).every((word) => inContent(word) >= inSaved(word)) &&
+  // Text it moved would stand twice, where it was and where it is.
+  const typed = (word: string) => Math.max(0, inLive(word) - inBase(word));
+  return wordsOf(content).every(
+    (word) => inContent(word) <= inSaved(word) + typed(word),
+  ) &&
+    wordsOf(saved).every((word) => inContent(word) >= inSaved(word)) &&
     wordsOf(live).every(
       (word) =>
         inLive(word) <= Math.max(inBase(word), inSaved(word)) ||

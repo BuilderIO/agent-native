@@ -861,7 +861,7 @@ export default defineAction({
     let page = access.resource;
     const savedBody = page.content ?? "";
     let decisionReason = "allowed";
-    let displaced = { typing: false, restoringDeletion: false };
+    let displaced = { typing: false, keepsLiveText: false };
     // Every permitted replacement goes through the same History check, while
     // the document lock still protects the exact state we inspected.
     const protect =
@@ -876,7 +876,7 @@ export default defineAction({
       async (
         ctx: SnapshotAdoptionBeforeCommitContext,
       ): Promise<SnapshotAdoptionDecision> => {
-        displaced = { typing: false, restoringDeletion: false };
+        displaced = { typing: false, keepsLiveText: false };
         if (ctx.isEmptyLiveDoc && !ctx.hasPriorWrites) {
           decisionReason = "empty_live_doc";
           return mergeOnServer === "only" ? "stale" : "allow";
@@ -914,13 +914,21 @@ export default defineAction({
             liveMatchesSaved(liveBefore, after.markdown))
         )
           return decision;
-        // Putting back a deleted line without taking anything out leaves the
-        // typing in place. A recovery entry would tell a delayed save otherwise.
+        // A merge that puts something beside the live text leaves the typing in
+        // place. A recovery entry would tell a delayed save otherwise. Where the
+        // saved page replaces the live text, a typed word it has elsewhere can
+        // look kept, so that always gets its entry.
         if (
-          displaced.restoringDeletion &&
+          displaced.keepsLiveText &&
           liveBefore.kind === "body" &&
           after.kind === "body" &&
-          addsOnlyTo(liveBefore.markdown, after.markdown)
+          addsOnlyTo(liveBefore.markdown, after.markdown) &&
+          // Every word is still whole too.
+          !unsavedWordChanges(
+            after.markdown,
+            liveBefore.markdown,
+            liveBefore.markdown,
+          ).deleted
         )
           return decision;
         if (isNonEmptyMarkdown(text)) {
@@ -1090,7 +1098,7 @@ export default defineAction({
               content !== liveBefore.markdown
                 ? updateToPage(context.committed, liveBefore.markdown, content)
                 : null;
-            displaced.restoringDeletion = !!update;
+            displaced.keepsLiveText = !!update;
             decisionReason = update
               ? "unsaved_deletion_abandoned"
               : "unsaved_live_change_in_use";
@@ -1158,6 +1166,7 @@ export default defineAction({
             }))
           ) {
             decisionReason = "live_plus_outside_writes";
+            displaced.keepsLiveText = true;
             // The same text, but placed so that typing beside it stays whole.
             const update = updateToPage(
               context.committed,
@@ -1173,17 +1182,27 @@ export default defineAction({
           if (
             liveBase !== null &&
             liveBefore.kind === "body" &&
-            !editorHoldsUnsaved &&
-            !isExplicitRestore
+            !editorHoldsUnsaved
           ) {
             const unsaved = unsavedWordChanges(
               liveBefore.markdown.replace(/<empty-block\s*\/>/g, ""),
               liveBase.body,
               currentSavedBody,
             );
+            // Typing newer than a restore stays, as below.
             const abandoned =
               unsaved.deleted &&
-              (await otherEditorSeenAt(id, editorClientId)) === null;
+              !(isExplicitRestore && unsaved.typed && collabStrictlyAfterSave);
+            // An open tab saves its own deletion and takes the saved page in
+            // itself. Taking it in here would settle the deletion for good,
+            // even if that tab is gone and only its row is still fresh.
+            if (
+              abandoned &&
+              (await otherEditorSeenAt(id, editorClientId)) !== null
+            ) {
+              decisionReason = "unsaved_deletion_in_use";
+              return "stale";
+            }
             if (abandoned && unsaved.typed && collabRecentlyEdited)
               return withTypingKept(liveBase.body);
             const update = abandoned
@@ -1226,6 +1245,7 @@ export default defineAction({
             );
             if (update) {
               decisionReason = "live_plus_unseen_writes";
+              displaced.keepsLiveText = true;
               return { decision: "allow", update };
             }
           }
