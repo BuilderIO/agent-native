@@ -1,8 +1,8 @@
 diff --git a/crates/engine/src/io.rs b/crates/engine/src/io.rs
-index d23d11a..b0d6a09 100644
+index 5ec658e..7977056 100644
 --- a/crates/engine/src/io.rs
 +++ b/crates/engine/src/io.rs
-@@ -146,13 +146,133 @@ fn mailbox_budget() -> std::sync::Arc<mailcraft_model::load_limit::Budget> {
+@@ -157,13 +157,133 @@ fn mailbox_budget() -> std::sync::Arc<mailcraft_model::load_limit::Budget> {
  }
  
  /// Items a mailbox is read with in the browser: as many as a desktop program always allows.
@@ -141,10 +141,10 @@ index d23d11a..b0d6a09 100644
  /// The mailbox as one self-contained file: everything in it, attachments as base64.
  pub fn write_mailbox(mb: &Mailbox) -> Result<Vec<u8>, String> {
 diff --git a/crates/ui-egui/src/backstage.rs b/crates/ui-egui/src/backstage.rs
-index f1b6ba1..30c6360 100644
+index 0053b61..fe1ef69 100644
 --- a/crates/ui-egui/src/backstage.rs
 +++ b/crates/ui-egui/src/backstage.rs
-@@ -690,6 +690,22 @@ fn download_in_full(app: &mut MailApp, ui: &mut Ui, a: &mailcraft_model::Account
+@@ -691,6 +691,22 @@ fn download_in_full(app: &mut MailApp, ui: &mut Ui, a: &mailcraft_model::Account
      ui.add_space(8.0);
  }
  
@@ -167,7 +167,7 @@ index f1b6ba1..30c6360 100644
  fn open(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
      heading(ui, tl!("Open & Export"), t);
      section(ui, tl!("Bring in"), t);
-@@ -730,7 +746,7 @@ fn open(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
+@@ -731,7 +747,7 @@ fn open(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
      ];
      for (icon, title, text, command) in save_out {
          if tile(ui, icon, title, text, t) {
@@ -177,7 +177,7 @@ index f1b6ba1..30c6360 100644
      }
      section(ui, tl!("Start over"), t);
 diff --git a/crates/ui-egui/src/files.rs b/crates/ui-egui/src/files.rs
-index d1f029b..308991d 100644
+index e59b030..84304a0 100644
 --- a/crates/ui-egui/src/files.rs
 +++ b/crates/ui-egui/src/files.rs
 @@ -85,7 +85,9 @@ fn export_name(app: &MailApp, id: &str, params: &Value) -> Option<String> {
@@ -270,7 +270,7 @@ index d1f029b..308991d 100644
  /// Run an export without a path and hand its bytes to the browser.
  fn download(app: &mut MailApp, id: &str, params: Value) -> Result<Value, String> {
      let r = app.execute(id, params)?;
-@@ -990,3 +1057,6 @@ mod tests {
+@@ -1018,3 +1085,6 @@ mod tests {
          assert_eq!(decode("***"), None);
      }
  }
