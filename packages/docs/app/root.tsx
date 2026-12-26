@@ -409,10 +409,18 @@ function SeoLinks() {
   const canonical = `${SITE_URL}${canonicalPath}`;
   const alternates = alternateLinksForPath(location.pathname);
   const markdownPath = docsMarkdownPathForPath(location.pathname);
+  // Articles and use cases name their own address with the rest of their tags.
+  const namesItself = /^\/(?:articles|use-cases)\//.test(
+    sitePathForLocale(location.pathname),
+  );
   return (
     <>
-      <link rel="canonical" href={canonical} />
-      <meta property="og:url" content={canonical} />
+      {!namesItself && (
+        <>
+          <link rel="canonical" href={canonical} />
+          <meta property="og:url" content={canonical} />
+        </>
+      )}
       <meta property="og:site_name" content="Agent-Native" />
       {markdownPath ? (
         <link
