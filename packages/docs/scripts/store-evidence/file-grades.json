@@ -202,6 +202,9 @@
     "passed": {
       "Agent-Native Clips": 10
     },
+    "counts": {
+      "Cap": "Cap 0.7.1 opened the one MP4 we tried on a Mac without asking us to sign in. The dimensions, duration and three video frames matched the original within our tolerances. We couldn’t verify export because our test tools couldn’t reach the Export button. One recording is too few for a grade."
+    },
     "note": "Graded on 10 published MP4 screen recordings from Microsoft’s Visual Studio Code documentation (vscode-docs, Code Basics, CC BY 3.0 US). We checked local opening only. We didn’t test audio, uploads, Loom links or sending edited files back.",
     "notes": {
       "Agent-Native Clips": "In Chrome 159 on Ubuntu 24.04, the Clips beta file reader (bb9dbbb4) read every video’s dimensions and duration correctly. Three preview frames per video matched FFmpeg within our tolerance. In a separate check, 11 of 12 recordings we made passed. One preview frame differed. Those recordings don’t count toward the grade."
