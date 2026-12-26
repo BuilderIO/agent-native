@@ -4,10 +4,7 @@ import { join } from "node:path";
 
 import { format } from "oxfmt";
 
-import {
-  apps,
-  withdrawnMods,
-} from "../../docs/app/components/store-site/store-content";
+import { apps } from "../../docs/app/components/store-site/store-content";
 import { hasPublicModPage } from "../../docs/app/components/store-site/store-mod-details";
 import { mods } from "../../docs/app/components/store-site/store-mods-data";
 import {
@@ -84,7 +81,6 @@ for (const path of Object.keys(JSON.parse(read("source-lock.json")))) {
       ...videoSize,
     };
   }
-  if (withdrawnMods.has(slug)) continue;
   if (!mods.some((m) => m.id === slug)) {
     const { title, summary } = metadata;
     extra.push({

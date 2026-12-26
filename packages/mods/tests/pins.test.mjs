@@ -48,6 +48,24 @@ await test("Desktop finds Smooth brush by the patch it ships", () => {
     "photocraft-smooth-brush",
   );
   assert.equal(packageForPatch("figcraft", digest), undefined);
+  const previousDigest = createHash("sha256")
+    .update(
+      readFileSync(
+        join(
+          root,
+          "photocraft/photocraft-smooth-brush/previous/93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb.patch",
+        ),
+      ),
+    )
+    .digest("hex");
+  assert.equal(
+    previousDigest,
+    "93ffccfe304d4324114606ba76caa954d308a8e8d992e8b56a2bc2c4173059fb",
+  );
+  assert.ok(
+    mod.previousPatchIds.includes(previousDigest),
+    "photocraft-smooth-brush must retain its v1 patchId for upgrade and removal",
+  );
 });
 
 test("every base editor patch starts with diff --git so Desktop accepts it", () => {
