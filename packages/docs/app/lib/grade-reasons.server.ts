@@ -2109,6 +2109,13 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
+    Cursor: {
+      Performance: {
+        sentence:
+          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
+        status: "Not tested",
+      },
+    },
   },
   "reviews/comfyui": {
     ComfyUI: {
@@ -3025,6 +3032,13 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
+    Umami: {
+      Performance: {
+        sentence:
+          "Amplitude only works in a signed-in online account, so we haven’t timed Umami against it.",
+        status: "Not tested",
+      },
+    },
   },
   "reviews/qcad": {
     "QCAD Community": {
@@ -3342,6 +3356,13 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Zed removed the final blank line on save. We couldn’t reopen the saved projects in Visual Studio Code to finish the check.",
+        status: "Not tested",
+      },
+    },
+    Cursor: {
+      Performance: {
+        sentence:
+          "Cursor is now Grok Build, which asks you to sign in before you can use it, so we couldn’t time it.",
         status: "Not tested",
       },
     },
