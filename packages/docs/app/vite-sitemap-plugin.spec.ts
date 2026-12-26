@@ -185,6 +185,13 @@ describe("docs agent web generation", () => {
     expect(rows?.find((line) => line.includes("[MAZANOKE]"))).toMatch(
       /; Performance · D · 27\.\d\/100 \(The PNG job decides this grade\./,
     );
+    // oracle-change: The speed grades are back, so LibreOffice Calc shows its Excel speed time again.
+    expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(
+      /; Performance · B · 77\/100/,
+    );
+    expect(rows?.find((line) => line.includes("[Zen]"))).toMatch(
+      /; Performance · A · 100\/100 \(We timed Chrome, Brave and Zen against each other\./,
+    );
     expect(ranked).not.toHaveLength(0);
     expect(rows).toHaveLength(ranked.length);
     // oracle-change: Performance counts toward Overall, so every ranked app shows the field.
@@ -236,15 +243,29 @@ describe("docs agent web generation", () => {
   });
 
   it("compares the timed apps on a page that also lists apps we never timed", () => {
+    const word = pages.find(
+      ({ path }) => path === "/apps/alternatives/word/",
+    )?.markdown;
+    for (const app of ["Microsoft Word", "WordCraft", "LibreOffice Writer"])
+      expect(word).toContain(
+        "- Open an 836,000-word document · " + app + " · ",
+      );
+    expect(word).not.toContain("can’t be compared across apps");
     const excel = pages.find(
       ({ path }) => path === "/apps/alternatives/excel/",
     )?.markdown;
     for (const app of ["Microsoft Excel", "GridCraft", "LibreOffice Calc"])
       expect(excel).toContain("- Sort by three columns · " + app + " · ");
     expect(excel).not.toContain("can’t be compared across apps");
+    // oracle-change: The speed grades are back, so the Excel page no longer says they were removed.
+    expect(excel).not.toContain("we’ve removed their speed grades for now");
     expect(excel).toContain(
       "No timing available for GenOffice Sheets, Univer Sheets.",
     );
+    const finalCut = pages.find(
+      ({ path }) => path === "/apps/alternatives/final-cut-pro/",
+    )?.markdown;
+    expect(finalCut).toContain("No timing available for FilmCraft.");
   });
 
   it("connects the benchmark index to the Photoshop study and its data", () => {

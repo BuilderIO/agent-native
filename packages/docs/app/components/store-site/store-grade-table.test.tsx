@@ -1698,3 +1698,31 @@ it("says Unverified, without a grade or a link, when we have no Customization an
     view.unmount();
   }
 });
+
+// oracle-change: The AutoCAD and CADCraft speed grades are back, so this checks that their Overall counts Performance and no note says it was left out.
+it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note about leaving it out", () => {
+  const guide = alternatives.find(({ slug }) => slug === "autocad");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  const products = [
+    originalValues(originalScores),
+    ...rows.map((entry) => appValues(guideScore(entry))),
+  ].map((product) => {
+    const name = product.name ?? "";
+    const cells = product.cells.map((cell) => ({ ...cell, href: "scoring" }));
+    return { ...product, name, listed: name, icon: null, cells };
+  });
+  expect(products.length).toBeGreaterThan(1);
+  for (const product of products) {
+    const speed = product.cells[gradeColumns.indexOf("Performance")];
+    assert.isDefined(speed);
+    expect(speed.value).not.toBeNull();
+  }
+  expect(gradeCoverage(products).overallNotes ?? []).toHaveLength(0);
+  expect(rows.length).toBeGreaterThan(0);
+  expect(
+    render(<GradeTable products={products} />, "fr-FR").queryByText(
+      /^Pour le moment, Performance ne compte pas/,
+    ),
+  ).toBeNull();
+});

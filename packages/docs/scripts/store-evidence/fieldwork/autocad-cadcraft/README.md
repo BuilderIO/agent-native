@@ -46,5 +46,5 @@ We also saved the moved drawing as DXF. Both apps took well under a second, so t
 - With one app 5% faster and the other 5% slower, AutoCAD gets 29.5 or 35.3, still a D, and CADCraft still gets an A.
 - Without any one round of either app, AutoCAD gets 31.9 to 32.8. Without any one job, it gets 23.1 to 38.7. Both are always a D.
 - No round was thrown out and neither app crashed in a counted round. Before any practice, AutoCAD stopped answering once after we pressed Cancel in its settings. Our own helper was operating it, so we can’t rule out our tool.
-- In all three AutoCAD rounds, the zoom test started with the unit one above the planned one in view, so its zoom start differed from the plan. We didn’t measure whether that changes the time.
+- In all three AutoCAD rounds, the zoom test started zoomed in on the part of the drawing just above the one we planned. We didn’t measure whether that changes the time.
 - The window list was recorded only at the start of the test in each round, not throughout.
