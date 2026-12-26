@@ -1489,9 +1489,9 @@ const jaJP = {
     love: "ユーザーが評価する点",
     miss: "ユーザーが物足りなく感じる点",
     countedOne:
-      "レポートは現在1件です。評価には{{reportsNeeded}}件のレポートが必要です。",
+      "1人のレポートです。評価には{{reportsNeeded}}件のレポートが必要です。",
     countedMany:
-      "実体験のレポートは現在{{count}}件です。評価には{{reportsNeeded}}件のレポートが必要です。",
+      "実体験のレポートは{{count}}件です。評価には{{reportsNeeded}}件のレポートが必要です。",
     reportsCount: "{{total}} 件のレポート",
     reportsCountOne: "{{total}} 件のレポート",
     noReports: "このサンプルで集計したレポートはありません。",

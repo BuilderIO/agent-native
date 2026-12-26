@@ -1523,9 +1523,9 @@ const deDE = {
     barMixed: "gemischt",
     barNegative: "negativ",
     countedOne:
-      "Bisher ein Nutzerbericht. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "Ein Nutzerbericht. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     countedMany:
-      "Bisher {{count}} Nutzerberichte aus erster Hand. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
+      "{{count}} Nutzerberichte aus erster Hand. Für eine Bewertung werden {{reportsNeeded}} benötigt.",
     reportsCount: "{{total}} Nutzerberichte",
     reportsCountOne: "{{total}} Nutzerbericht",
     noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",

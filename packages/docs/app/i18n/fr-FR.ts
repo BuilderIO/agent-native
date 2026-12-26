@@ -1536,9 +1536,9 @@ const frFR = {
     love: "Ce que les utilisateurs adorent",
     miss: "Ce que les utilisateurs regrettent",
     countedOne:
-      "Un seul avis pour l’instant. Une note nécessite {{reportsNeeded}} avis.",
+      "L’avis d’une seule personne. Une note nécessite {{reportsNeeded}} avis.",
     countedMany:
-      "{{count}} avis de première main pour l’instant. Une note nécessite {{reportsNeeded}} avis.",
+      "{{count}} avis de première main. Une note nécessite {{reportsNeeded}} avis.",
     reportsCount: "{{total}} avis",
     reportsCountOne: "{{total}} avis",
     noReports: "Aucun avis comptabilisé dans cet échantillon.",

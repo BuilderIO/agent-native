@@ -1514,9 +1514,10 @@ const ptBR = {
     from: "De {{sources}}",
     sourcesMethod: "Metodologia e fontes",
     evidence: "Ler os relatos",
-    countedOne: "Um relato até agora. Uma nota precisa de {{reportsNeeded}}.",
+    countedOne:
+      "O relato de uma pessoa. Uma nota precisa de {{reportsNeeded}}.",
     countedMany:
-      "{{count}} relatos em primeira mão até agora. Uma nota precisa de {{reportsNeeded}}.",
+      "{{count}} relatos em primeira mão. Uma nota precisa de {{reportsNeeded}}.",
     reportsCount: "{{total}} relatos",
     reportsCountOne: "{{total}} relato",
     noReports: "Nenhum relato contado nesta amostra.",
