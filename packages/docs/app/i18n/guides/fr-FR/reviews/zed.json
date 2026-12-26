@@ -1,0 +1,876 @@
+{
+  "units": {
+    "rev:zed:title": {
+      "h": "5ac494c0c4e2",
+      "t": "Avis sur Zed en 2027 : peut-il remplacer VS Code ou Cursor ?"
+    },
+    "rev:zed:desc": {
+      "h": "56d22514784b",
+      "t": "Zed est un éditeur de code gratuit et open source qui exécute l’agent d’IA de votre choix, ou aucun. Vous n’avez pas besoin de compte pour modifier du code. \n\nZed a son propre catalogue d’extensions. Vérifiez donc que les outils dont vous dépendez y sont disponibles avant de changer d’éditeur."
+    },
+    "rev:zed:edition": {
+      "h": "a21e129cb377",
+      "t": "Testé en décembre 2026 · Zed 1.33.0 pour Mac"
+    },
+    "rev:zed:v.intro": {
+      "h": "3186864f4a27",
+      "t": "**Zed vaut le détour si vous corrigez souvent plusieurs fichiers à la fois ou si vous voulez choisir votre agent d’IA.** Prévoyez de reconstituer une partie de votre configuration VS Code ou Cursor. Zed a son propre catalogue d’extensions. Vérifiez donc que les outils dont vous dépendez y sont disponibles avant de changer d’éditeur. \n\nSes outils pour les notebooks et les conflits de fusion complexes restent basiques."
+    },
+    "rev:zed:v.good[0]": {
+      "h": "7cccb76488fd",
+      "t": "**Vous pouvez commencer à déboguer sans extension.** Zed répertorie des débogueurs intégrés pour huit langages, dont Python et TypeScript."
+    },
+    "rev:zed:v.good[1]": {
+      "h": "427e4bb0602a",
+      "t": "**Vous choisissez l’IA, ou n’en utilisez aucune.** Le guide de Zed cite Claude, Codex, Copilot et OpenCode comme agents externes. Un réglage permet de masquer les outils d’IA."
+    },
+    "rev:zed:v.good[2]": {
+      "h": "01af526deaf7",
+      "t": "**Certains trouvent l’application légère.** Des personnes passées de VS Code apprécient la rapidité de Zed."
+    },
+    "rev:zed:v.bad[0]": {
+      "h": "d2984f97ef75",
+      "t": "**Vérifiez vos extensions avant de changer.** Les options d’extension documentées par Zed ne comprennent pas de panneaux personnalisés, comme un explorateur de base de données."
+    },
+    "rev:zed:v.bad[1]": {
+      "h": "bfcda215f33c",
+      "t": "**Il n’y a pas d’éditeur complet de notebooks.** Le guide de Zed explique comment exécuter des cellules de code dans un fichier ordinaire. VS Code ouvre les notebooks Jupyter avec une extension gratuite."
+    },
+    "rev:zed:v.bad[2]": {
+      "h": "2566590df3db",
+      "t": "**Essayez d’abord les outils propres au langage de votre projet.** Un développeur Python revenait régulièrement à PyCharm. Un autre a trouvé que VS Code gérait mieux un grand projet TypeScript."
+    },
+    "rev:zed:choice": {
+      "h": "9b770c36a332",
+      "t": "Une alternative gratuite et open source à VS Code et Cursor qui exécute l’agent d’IA de votre choix"
+    },
+    "rev:zed:reason": {
+      "h": "85020bdbf5a8",
+      "t": "Zed met le code au premier plan et vous laisse choisir un agent. Son guide explique comment connecter Claude ou Codex. \n\nVous n’avez pas besoin de compte pour modifier du code."
+    },
+    "rev:zed:win.alt": {
+      "h": "62042fd90867",
+      "t": "Zed ouvert sur le projet de planification, avec le code de round-robin.ts au centre et les fichiers du projet à droite"
+    },
+    "rev:zed:slides[0].alt": {
+      "h": "62042fd90867",
+      "t": "Zed ouvert sur le projet de planification, avec le code de round-robin.ts au centre et les fichiers du projet à droite"
+    },
+    "rev:zed:headline": {
+      "h": "a321d3113c57",
+      "t": "Comment se compare Zed à VS Code ?"
+    },
+    "rev:zed:body": {
+      "h": "7c778bed3cdc",
+      "t": "**Zed réserve la majeure partie de la fenêtre à votre code.** VS Code vous permet de garder davantage d’éléments ouverts autour, d’une liste de tests à des panneaux entiers ajoutés par des extensions. Si vous les utilisez tous les jours, la différence se fera sentir."
+    },
+    "rev:zed:result": {
+      "h": "d18f05b5c51e",
+      "t": "Zed vous permet aussi de modifier le code directement dans les résultats de recherche. Quand un nom change dans plusieurs fichiers, vous pouvez vérifier les lignes autour et corriger chaque occurrence sans ouvrir toute une rangée d’onglets."
+    },
+    "rev:zed:snag": {
+      "h": "bf4fb4403ee7",
+      "t": "Zed ne propose pas de liste de tests à parcourir. Vous lancez chacun d’eux à côté de son code."
+    },
+    "rev:zed:comparison": {
+      "h": "9f0d7a09e22e",
+      "t": "Fonctionnalités : Zed peut-il remplacer VS Code ?"
+    },
+    "rev:zed:tradeoff": {
+      "h": "7b161fd03700",
+      "t": "**Zed couvre les tâches courantes de modification, Git et débogage, mais VS Code va plus loin pour certains projets.** VS Code peut, par exemple, ouvrir un projet dans un conteneur, tandis que la prise en charge de cette fonction par Zed est encore en développement. Le guide de Zed explique comment exécuter des agents sur votre ordinateur ou sur un ordinateur auquel vous vous connectez."
+    },
+    "rev:zed:takeaway": {
+      "h": "7327b4bc4bb6",
+      "t": "**Essayez Zed si vous modifiez souvent plusieurs fichiers ensemble** ou si vous voulez utiliser Claude Code ou Codex à côté de votre code. **Gardez VS Code pour les notebooks, son éditeur de fusion ou une extension que vous ne pouvez pas remplacer.** Restez sur Cursor si ses suggestions Tab vous manqueraient. \n\nOuvrez un vrai projet dans Zed pendant une semaine et notez chaque fois que vous revenez à votre ancien éditeur."
+    },
+    "rev:zed:feedback": {
+      "h": "5cab10ef1d23",
+      "t": "Les notes comparent Zed à VS Code. Nous avons utilisé les deux applications Mac pour modifier des fichiers, exécuter un programme dans le terminal, le déboguer, examiner les modifications Git et résoudre un conflit de fusion. \n\nLes autres fonctionnalités sont évaluées à partir de la documentation et du code public. Pour nos conseils sur le passage de Cursor à un autre éditeur, nous avons utilisé la documentation de Cursor, des images et des avis d’utilisateurs. \n\nLa note Développement couvre les mois où une version publique datée est sortie, de décembre 2025 à novembre 2026. Les commentaires sur la rapidité ressentie de Zed viennent des utilisateurs."
+    },
+    "rev:zed:perf": {
+      "h": "18995b96abce",
+      "t": "VS Code a terminé le premier le remplacement global sur les gros fichiers. Zed a gagné plusieurs secondes lors du tri de plus d’un million de lignes et est aussi arrivé en tête pour les modifications simultanées. VS Code (OSS) dans Agent-Native a été le plus lent sur les trois tâches."
+    },
+    "rev:zed:method[0][0]": {
+      "h": "a92319ca80eb",
+      "t": "Nous avons utilisé des modèles d’IA d’Anthropic, OpenAI, Google et Meta pour préparer cet avis et trier les retours d’utilisateurs. Certaines de ces entreprises proposent aussi des outils de programmation concurrents."
+    },
+    "rev:zed:compat.heading": {
+      "h": "ac7660b0685a",
+      "t": "Votre configuration VS Code fonctionne-t-elle dans Zed ?"
+    },
+    "rev:zed:compat.body": {
+      "h": "073aeac9bcbd",
+      "t": "**Recherchez les extensions dont vous dépendez dans le catalogue de Zed avant de changer.** Essayez aussi votre formateur de code et votre débogueur sur un vrai projet."
+    },
+    "rev:zed:compat.evidence": {
+      "h": "c89c0ce8865a",
+      "t": "Passer de VS Code à Zed"
+    },
+    "rev:zed:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous conservez"
+    },
+    "rev:zed:compat.table.takeaway": {
+      "h": "05f3c834ab47",
+      "t": "Votre code ne nécessite aucune modification. Vous pouvez donc garder le même dossier ouvert dans les deux éditeurs pendant que vous décidez."
+    },
+    "rev:zed:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:zed:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi vous attendre"
+    },
+    "rev:zed:compat.table.row[0].c[0]": {
+      "h": "0f156201e119",
+      "t": "Importation documentée"
+    },
+    "rev:zed:compat.table.row[0].c[1]": {
+      "h": "5d1d230abd33",
+      "t": "Le guide de Zed indique que vous pouvez importer ces réglages et utiliser les raccourcis standard de VS Code. Zed lit aussi les configurations de débogage enregistrées dans votre projet."
+    },
+    "rev:zed:compat.table.row[1].c[0]": {
+      "h": "ff341aa15bb3",
+      "t": "Éléments non transférés"
+    },
+    "rev:zed:compat.table.row[1].c[1]": {
+      "h": "d8a6b1a75e59",
+      "t": "Zed a son propre catalogue, et les capacités d’extension documentées ne comprennent pas de panneau personnalisé, comme un explorateur de base de données."
+    },
+    "rev:zed:compat.table.row[2].c[0]": {
+      "h": "8761628a966d",
+      "t": "Aucune modification nécessaire"
+    },
+    "rev:zed:compat.table.row[2].c[1]": {
+      "h": "cb0554fbb225",
+      "t": "Les deux éditeurs fonctionnent directement sur vos fichiers source. Vous n’avez donc aucun projet à convertir."
+    },
+    "rev:zed:story:agents.heading": {
+      "h": "8bf04590d406",
+      "t": "Zed peut-il utiliser l’IA pour laquelle vous payez déjà ?"
+    },
+    "rev:zed:story:agents.b[0].t[0]": {
+      "h": "263f6d48ac14",
+      "t": "Le guide de Zed cite Claude, Codex, Copilot et OpenCode parmi les agents que vous pouvez connecter sans frais de connexion supplémentaires de la part de Zed. Votre fournisseur gère la connexion et la facturation. \n\n**Vérifiez que votre forfait couvre l’agent souhaité.**"
+    },
+    "rev:zed:story:agents.b[1].img[0].alt": {
+      "h": "7723e22d9236",
+      "t": "Zed avec une liste de conversations d’IA regroupées par projet, dont l’une suit un plan"
+    },
+    "rev:zed:story:agents.b[1].img[1].alt": {
+      "h": "3d1278b62e7d",
+      "t": "Cursor avec une liste d’agents à gauche, un résumé du travail terminé et les fichiers modifiés à droite"
+    },
+    "rev:zed:story:agents.b[2].t[0]": {
+      "h": "057d8de681b8",
+      "t": "Ne résiliez encore rien. **Un agent peut se comporter différemment dans Zed et dans sa propre application.** Une personne a utilisé Codex dans Zed, mais a préféré Claude dans sa propre application. \n\nNous n’avons pas connecté ces agents nous-mêmes. Essayez donc d’abord avec vos tâches habituelles."
+    },
+    "rev:zed:story:agents.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "rev:zed:story:agents.credit[1]": {
+      "h": "df4f3d0795e5",
+      "t": "Agents compatibles avec Zed"
+    },
+    "rev:zed:story:agents.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:agents.credit[3]": {
+      "h": "6964187ec5a9",
+      "t": "Le témoignage d’une personne"
+    },
+    "rev:zed:story:agents.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:agents.credit[5]": {
+      "h": "af0af0b23a1e",
+      "t": "Capture d’écran de Zed"
+    },
+    "rev:zed:story:agents.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:agents.credit[7]": {
+      "h": "e112e04f0cb7",
+      "t": "Capture d’écran de Cursor"
+    },
+    "rev:zed:story:agents.credit[8]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zed:story:changes.heading": {
+      "h": "2a222a935d60",
+      "t": "Zed convient-il à la révision des changements ?"
+    },
+    "rev:zed:story:changes.b[0].t[0]": {
+      "h": "8763bd1442ca",
+      "t": "**Zed convient bien à une correction qui touche quelques fichiers.** Tous les fichiers modifiés apparaissent sur une même page, avec l’ancien et le nouveau code côte à côte, et vous pouvez corriger une ligne sans quitter la révision. Un développeur qui vérifie encore le code à la main parle d’« une vue des différences agréable »."
+    },
+    "rev:zed:story:changes.b[1].img[0].alt": {
+      "h": "11e6cb1ae17f",
+      "t": "Zed affichant côte à côte les anciennes et nouvelles lignes dans README et round-robin.ts, avec les ajouts en vert"
+    },
+    "rev:zed:story:changes.b[1].img[1].alt": {
+      "h": "cc11bbc15603",
+      "t": "VS Code affichant les anciennes lignes d’un fichier à gauche et les nouvelles à droite, avec les ajouts en vert"
+    },
+    "rev:zed:story:changes.b[2].t[0]": {
+      "h": "08d821c355f2",
+      "t": "Cette page unique peut devenir fatigante quand un agent modifie beaucoup de fichiers. Un développeur a trouvé l’expérience difficile, et un autre, qui apprécie Zed, préfère quand même VS Code pour vérifier les modifications faites par l’IA. \n\n**Si cela occupe la majeure partie de votre journée, essayez une grosse modification dans les deux éditeurs avant de changer.**"
+    },
+    "rev:zed:story:changes.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "rev:zed:story:changes.credit[1]": {
+      "h": "429732325ef7",
+      "t": "Git dans Zed"
+    },
+    "rev:zed:story:changes.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[3]": {
+      "h": "2096b4f3255b",
+      "t": "Réviser les changements d’un agent"
+    },
+    "rev:zed:story:changes.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[5]": {
+      "h": "4129781e303a",
+      "t": "Apprécie l’affichage de Zed"
+    },
+    "rev:zed:story:changes.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[7]": {
+      "h": "b2b319f7b4a3",
+      "t": "Le trouve fatigant"
+    },
+    "rev:zed:story:changes.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[9]": {
+      "h": "5546021716e3",
+      "t": "Préfère VS Code pour cela"
+    },
+    "rev:zed:story:changes.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[11]": {
+      "h": "c790f2692e06",
+      "t": "Comment Zed affiche les modifications côte à côte"
+    },
+    "rev:zed:story:changes.credit[12]": {
+      "h": "4e7734ee5e1f",
+      "t": ". Image : "
+    },
+    "rev:zed:story:changes.credit[13]": {
+      "h": "c7bac46904be",
+      "t": "Microsoft"
+    },
+    "rev:zed:story:changes.credit[14]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:changes.credit[15]": {
+      "h": "b928ab0b8bf0",
+      "t": "CC BY 3.0 US"
+    },
+    "rev:zed:story:conflicts.heading": {
+      "h": "5822980c6c8b",
+      "t": "Zed suffit-il pour gérer les conflits de fusion ?"
+    },
+    "rev:zed:story:conflicts.b[0].t[0]": {
+      "h": "4dd1d2cc0641",
+      "t": "**Zed convient quand un côté est clairement le bon.** Il signale chaque conflit dans le fichier, et vous choisissez votre version, la leur ou les deux."
+    },
+    "rev:zed:story:conflicts.b[1].img[0].alt": {
+      "h": "7ab39f9e6285",
+      "t": "Zed affichant un conflit dans le fichier, une version en vert au-dessus de l’autre en bleu, avec les boutons Use HEAD, Use no-show-tiebreak et Use Both"
+    },
+    "rev:zed:story:conflicts.b[1].img[1].alt": {
+      "h": "b0f034021219",
+      "t": "L’éditeur de fusion de VS Code sur le même conflit, avec les versions entrante et actuelle côte à côte au-dessus du résultat"
+    },
+    "rev:zed:story:conflicts.b[2].t[0]": {
+      "h": "e85a4e852d06",
+      "t": "**VS Code est plus pratique quand le résultat doit combiner des éléments des deux versions.** Il affiche les deux versions côte à côte, au-dessus d’un résultat séparé, pour que vous puissiez voir ce que vous combinez. Dans Zed, vous devez modifier ce mélange directement dans le fichier. \n\nSi votre équipe modifie souvent le même code, c’est une bonne raison de garder VS Code installé."
+    },
+    "rev:zed:story:conflicts.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "rev:zed:story:conflicts.credit[1]": {
+      "h": "61db9bc515da",
+      "t": "Conflits de fusion dans Zed"
+    },
+    "rev:zed:story:conflicts.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zed:story:conflicts.credit[3]": {
+      "h": "8c5b80506acf",
+      "t": "L’éditeur de fusion de VS Code"
+    },
+    "rev:zed:story:conflicts.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zed:story:debugging.heading": {
+      "h": "4da7d8ce82e9",
+      "t": "Le débogueur de Zed est-il assez bon pour se passer de VS Code ?"
+    },
+    "rev:zed:story:debugging.b[0].t[0]": {
+      "h": "d16001662787",
+      "t": "**Pour un petit projet TypeScript, Zed couvrait les besoins de base.** Vous pouvez vous arrêter sur une ligne, parcourir le code pas à pas, vérifier vos variables et essayer une expression. La principale différence avec VS Code tient à l’emplacement des éléments. \n\nZed les regroupe dans un panneau sous le code, tandis que VS Code place la pile d’appels et les points d’arrêt à gauche."
+    },
+    "rev:zed:story:debugging.b[1].img[0].alt": {
+      "h": "7e0db0e1f796",
+      "t": "Zed en pause à la ligne 16 d’un script, avec les cadres du débogueur, la console et le terminal alignés sous le code"
+    },
+    "rev:zed:story:debugging.b[2].t[0]": {
+      "h": "ab366366823a",
+      "t": "Le choix dépend davantage de votre langage que de la disposition. Vérifiez que Zed propose un débogueur pour le vôtre, puis essayez-le sur votre projet."
+    },
+    "rev:zed:story:debugging.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Source : "
+    },
+    "rev:zed:story:debugging.credit[1]": {
+      "h": "72acc1199816",
+      "t": "Le débogueur de Zed"
+    },
+    "rev:zed:story:debugging.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:zed:qa[0][0]": {
+      "h": "35edd6a97264",
+      "t": "Zed est-il vraiment gratuit ?"
+    },
+    "rev:zed:qa[0][1]": {
+      "h": "f0435abfb5e9",
+      "t": "**Oui.** Vous pouvez modifier du code sans compte. Zed ne facture pas la connexion à un agent externe, mais le fournisseur de cet agent peut exiger un compte ou un forfait payant. \n\nZed propose ses propres prédictions de modification illimitées avec l’offre Pro à $10 par mois."
+    },
+    "rev:zed:qa[0][2]": {
+      "h": "dee778ae85b4",
+      "t": "Les offres de Zed"
+    },
+    "rev:zed:qa[1][0]": {
+      "h": "7fbb9067dd7f",
+      "t": "Puis-je utiliser Zed sans aucune IA ?"
+    },
+    "rev:zed:qa[1][1]": {
+      "h": "8f169a33e916",
+      "t": "**Oui.** Un réglage permet de tout désactiver. La modification du code, Git et le débogage fonctionnent comme avant."
+    },
+    "rev:zed:qa[1][2]": {
+      "h": "122804bec589",
+      "t": "Désactiver l’IA dans Zed"
+    },
+    "rev:zed:qa[2][0]": {
+      "h": "f6589f7501ae",
+      "t": "Les extensions de VS Code fonctionnent-elles dans Zed ?"
+    },
+    "rev:zed:qa[2][1]": {
+      "h": "58f6794deff0",
+      "t": "**Non.** Zed a ses propres extensions, dont beaucoup ajoutent un langage ou un thème."
+    },
+    "rev:zed:qa[2][2]": {
+      "h": "f595d7e37167",
+      "t": "Les extensions de Zed"
+    },
+    "rev:zed:qa[3][0]": {
+      "h": "591e6cc80895",
+      "t": "Zed prend-il en charge mon langage de programmation ?"
+    },
+    "rev:zed:qa[3][1]": {
+      "h": "e5d71d47881d",
+      "t": "**Consultez le guide du langage correspondant à votre projet.** Zed cite Python, JavaScript, Go, Rust et C++ parmi les langages pris en charge d’emblée. Les autres langages nécessitent une extension."
+    },
+    "rev:zed:qa[3][2]": {
+      "h": "d1ade182444f",
+      "t": "Langages dans Zed"
+    },
+    "rev:zed:qa[4][0]": {
+      "h": "34f417bbc6d0",
+      "t": "Cursor est-il devenu Grok Build ?"
+    },
+    "rev:zed:qa[4][1]": {
+      "h": "c3d8c4bcf0e4",
+      "t": "**Oui.** Cursor est devenu Grok Build en novembre 2026."
+    },
+    "rev:zed:qa[4][2]": {
+      "h": "4aa51c748ac1",
+      "t": "Cursor s’appelle désormais Grok Build"
+    },
+    "rev:zed:qa[5][0]": {
+      "h": "4a849d594c0f",
+      "t": "Deux personnes peuvent-elles modifier le même fichier dans Zed ?"
+    },
+    "rev:zed:qa[5][1]": {
+      "h": "d662b8a49d91",
+      "t": "**Oui, en direct et avec la voix.** Vous devez tous les deux vous connecter. Partagez uniquement avec des personnes de confiance, car elles peuvent accéder aux fichiers du projet."
+    },
+    "rev:zed:qa[5][2]": {
+      "h": "5dbcb7ff1123",
+      "t": "Collaborer dans Zed"
+    },
+    "rev:zed:rep:fb[0].love": {
+      "h": "65229a9bcb35",
+      "t": "Les utilisateurs apprécient **la rapidité et la légèreté de Zed**. Un développeur passé de VS Code a aimé pouvoir désactiver l’IA."
+    },
+    "rev:zed:rep:fb[0].miss": {
+      "h": "d55c3f8152dc",
+      "t": "**Les extensions qu’ils utilisent dans VS Code.** Un développeur n’a pas pu récupérer un outil destiné aux concepteurs de puces. Un autre a trouvé fatigant de passer en revue de nombreux fichiers modifiés dans une seule vue."
+    },
+    "rev:zed:rep:fb[0].q[0].text": {
+      "h": "97bf9c94b3a3",
+      "t": "Tout fonctionne, il n’y a pas de ralentissements et ça ne dévore pas toute ma RAM."
+    },
+    "rev:zed:rep:fb[0].q[0].source": {
+      "h": "23a47957d3c4",
+      "t": "Hacker News, avril 2026"
+    },
+    "rev:zed:rep:fb[0].q[1].text": {
+      "h": "31a1326b385f",
+      "t": "C’est très rapide, intuitif et open source."
+    },
+    "rev:zed:rep:fb[0].q[1].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News, novembre 2026"
+    },
+    "rev:zed:rep:fb[0].q[2].text": {
+      "h": "c34c15680ed4",
+      "t": "J’adorerais le porter sur Zed, mais je ne peux pas, car c’est une extension de visualisation avec une webview personnalisée."
+    },
+    "rev:zed:rep:fb[0].q[2].source": {
+      "h": "36793a4903da",
+      "t": "Hacker News, janvier 2026"
+    },
+    "rev:zed:rep:fb[1].love": {
+      "h": "7ce42f9606f4",
+      "t": "Les utilisateurs apprécient **la facilité avec laquelle ils peuvent ajouter la prise en charge d’un autre langage** et ouvrir un projet sur un serveur via SSH."
+    },
+    "rev:zed:rep:fb[1].miss": {
+      "h": "9fb4caf8a4f8",
+      "t": "**Un éditeur qui reste réactif.** Un développeur passe parfois à Sublime Text pendant quelques jours quand VS Code ralentit son ordinateur."
+    },
+    "rev:zed:rep:fb[1].q[0].text": {
+      "h": "f47b8eaf31c9",
+      "t": "VSCode via SSH, c’est vraiment top. Je l’utilise tout le temps avec mon serveur."
+    },
+    "rev:zed:rep:fb[1].q[0].source": {
+      "h": "2c058b693e88",
+      "t": "Hacker News, décembre 2025"
+    },
+    "rev:zed:rep:fb[1].q[1].text": {
+      "h": "b1bbafe1efe6",
+      "t": "J’ai pu commencer tout de suite avec la plupart des langages en installant une extension"
+    },
+    "rev:zed:rep:fb[1].q[1].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News, avril 2024"
+    },
+    "rev:zed:rep:fb[1].q[2].text": {
+      "h": "2ec9f19fc437",
+      "t": "… parfois, quand il ralentit mon système, ça me rend fou."
+    },
+    "rev:zed:rep:fb[1].q[2].source": {
+      "h": "9fcfda51ebac",
+      "t": "Hacker News, avril 2024"
+    },
+    "rev:zed:rep:fb[2].love": {
+      "h": "1a406dceaae6",
+      "t": "Les développeurs apprécient les **suggestions Tab de Cursor**. L’un d’eux garde l’éditeur et la fenêtre des agents ouverts sur le même projet."
+    },
+    "rev:zed:rep:fb[2].miss": {
+      "h": "8b6bb04f8836",
+      "t": "**L’interface familière de VS Code.** Un développeur envisageait de quitter Cursor à cause de ce changement."
+    },
+    "rev:zed:rep:fb[2].q[0].text": {
+      "h": "b856ab1cf972",
+      "t": "Cursor Tab est de loin meilleur que toutes les autres prédictions de « prochaine modification » que j’ai utilisées."
+    },
+    "rev:zed:rep:fb[2].q[0].source": {
+      "h": "7fdc2cf6cd9e",
+      "t": "Hacker News, août 2026, témoignage d’une personne passée à Zed"
+    },
+    "rev:zed:rep:fb[2].q[1].text": {
+      "h": "a100e2bb2efe",
+      "t": "Cursor prend toujours en charge l’IDE et la fenêtre Agents, ouverts en même temps sur le même projet. J’utilise souvent les deux et je passe de l’un à l’autre."
+    },
+    "rev:zed:rep:fb[2].q[1].source": {
+      "h": "924531f15f5a",
+      "t": "Hacker News, mai 2026"
+    },
+    "rev:zed:rep:fb[2].q[2].text": {
+      "h": "7c589483bace",
+      "t": "J’utilise Cursor, mais son interface ne ressemble plus à celle de VS Code, alors je vais probablement revenir à neovim et opencode"
+    },
+    "rev:zed:rep:fb[2].q[2].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, décembre 2026"
+    },
+    "rev:zed:note:vscode-extensions": {
+      "h": "91f530a734e9",
+      "t": "Zed a ses propres extensions. Il ne peut pas exécuter les extensions de VS Code."
+    },
+    "rev:zed:note:panels": {
+      "h": "90b449da616a",
+      "t": "Les extensions de VS Code peuvent ajouter un panneau entier, par exemple un explorateur de bases de données. Les extensions de Zed peuvent ajouter des langages, des thèmes et des outils, mais pas de panneaux."
+    },
+    "rev:zed:note:notebooks": {
+      "h": "510e968427cd",
+      "t": "VS Code ouvre les notebooks Jupyter avec une extension gratuite. Zed peut exécuter les cellules dans un fichier ordinaire et afficher les résultats, mais il ne dispose pas d’un éditeur de notebooks complet."
+    },
+    "rev:zed:note:merge": {
+      "h": "788fda6582ff",
+      "t": "VS Code peut afficher les deux versions au-dessus du résultat. Zed signale le conflit dans le fichier et vous permet de choisir un côté ou les deux."
+    },
+    "rev:zed:note:browser": {
+      "h": "ff8b3702d14a",
+      "t": "Zed fonctionne sur ordinateur. Pour accéder à VS Code dans un navigateur, configurez un tunnel vers un ordinateur qui reste allumé."
+    },
+    "rev:zed:note:multi-file": {
+      "h": "ef9b100c9d6e",
+      "t": "Zed vous permet de modifier les fichiers directement dans les résultats de recherche. VS Code peut afficher plusieurs fichiers modifiés ensemble pour les modifier, mais ses résultats de recherche ne fonctionnent pas de cette façon."
+    },
+    "rev:zed:note:web-requests": {
+      "h": "cdc9df0294ac",
+      "t": "VS Code propose une extension gratuite appelée httpYac pour cela. L’extension HTTP Kulala de Zed nécessite aussi un outil distinct et une commande à configurer vous-même."
+    },
+    "rev:zed:note:collab": {
+      "h": "30cd71eb8892",
+      "t": "La collaboration en direct est intégrée à Zed. Elle n’est pas vérifiée dans VS Code."
+    },
+    "rev:zed:note:containers": {
+      "h": "262b0249f4f0",
+      "t": "VS Code peut ouvrir un projet dans un conteneur. La prise en charge de cette fonction dans Zed est encore en développement. \n\nVous devez redémarrer le conteneur vous-même après avoir modifié ses paramètres."
+    },
+    "rev:zed:note:tests": {
+      "h": "ba3e16296cd9",
+      "t": "VS Code affiche les tests et leurs résultats dans une barre latérale. Dans Zed, vous lancez un test à côté de son code, sans liste à parcourir."
+    },
+    "rev:zed:note:shortcuts": {
+      "h": "9af065f49f7e",
+      "t": "Vous pouvez modifier les raccourcis clavier dans les deux éditeurs."
+    },
+    "rev:zed:note:extensions": {
+      "h": "9a007536bd19",
+      "t": "Zed a son propre catalogue. Celui de VS Code est bien plus fourni."
+    },
+    "rev:zed:note:terminal": {
+      "h": "b2c6e78b7baa",
+      "t": "Les deux éditeurs ont un terminal intégré."
+    },
+    "rev:zed:note:git": {
+      "h": "77ec6659c242",
+      "t": "Vous pouvez examiner les modifications et créer un commit dans les deux éditeurs."
+    },
+    "rev:zed:note:compare": {
+      "h": "9560b4181c21",
+      "t": "Dans les deux éditeurs, sélectionnez deux fichiers pour voir leurs différences."
+    },
+    "rev:zed:note:refactoring": {
+      "h": "9418af734c6f",
+      "t": "Les deux éditeurs peuvent renommer un symbole dans tout un projet ou transformer un bloc de code en fonction. Les options dépendent du langage."
+    },
+    "rev:zed:note:debugging": {
+      "h": "e3b110bbf382",
+      "t": "Zed inclut des débogueurs."
+    },
+    "rev:zed:note:ai": {
+      "h": "02505c0830f1",
+      "t": "VS Code inclut Copilot. Zed a son propre panneau d’agent."
+    },
+    "rev:zed:note:predictions": {
+      "h": "94604f627549",
+      "t": "Copilot suggère votre prochaine modification dans VS Code. Dans Zed, vous pouvez choisir le fournisseur."
+    },
+    "rev:zed:note:review-ai": {
+      "h": "adf48cbfdcc9",
+      "t": "Dans les deux éditeurs, vous pouvez conserver une modification d’un agent et supprimer les autres."
+    },
+    "rev:zed:note:agents": {
+      "h": "9b5be81a6ef1",
+      "t": "Claude Code et Codex fonctionnent dans les deux éditeurs."
+    },
+    "rev:zed:note:parallel": {
+      "h": "c33376d0d134",
+      "t": "Les deux éditeurs vous permettent d’exécuter plusieurs agents à la fois."
+    },
+    "rev:zed:note:models": {
+      "h": "1abfe089c3db",
+      "t": "Les deux éditeurs vous permettent de changer de modèle ou d’utiliser votre propre clé API."
+    },
+    "rev:zed:note:local-models": {
+      "h": "66b741d391db",
+      "t": "Les deux éditeurs peuvent utiliser un modèle exécuté sur votre ordinateur avec un outil comme Ollama."
+    },
+    "rev:zed:note:ai-off": {
+      "h": "a76b6c3cf849",
+      "t": "Dans les deux éditeurs, un réglage permet de masquer les outils d’IA intégrés."
+    },
+    "rev:zed:note:remote": {
+      "h": "51e73e0ae654",
+      "t": "Les deux applications de bureau vous permettent d’ouvrir un projet sur un autre ordinateur."
+    },
+    "rev:zed:note:ports": {
+      "h": "fc755df190fd",
+      "t": "Les deux éditeurs vous permettent d’ouvrir un site exécuté sur un autre ordinateur. Dans Zed, indiquez les ports dans vos paramètres avant de vous connecter."
+    },
+    "rev:zed:note:vim": {
+      "h": "278b02743e81",
+      "t": "Zed intègre un mode Vim. VS Code utilise une extension."
+    },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code est gratuit sur Windows, macOS et Linux. Les forfaits d’IA sont facultatifs. Vérifié en décembre 2026."
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "Comparer des alternatives à VS Code"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "VS Code avec le projet de planification à gauche et round-robin.ts ouvert à droite"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "Le projet de planification et round-robin.ts dans VS Code"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "VS Code avec un projet ouvert."
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "Examen des modifications dans VS Code."
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "Débogage dans VS Code."
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "Terminal dans VS Code."
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "pour une application de bureau construite à partir du même socle open source"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "18995b96abce",
+      "t": "VS Code a terminé Remplacer tout en premier sur les gros fichiers. Zed a gagné plusieurs secondes pour trier plus d’un million de lignes et a aussi été plus rapide pour les modifications simultanées. VS Code (OSS) dans Agent-Native a été le plus lent pour les trois tâches."
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "6cb58f3d51d7",
+      "t": "Trois tâches, cinq essais chacune sur un Mac mini loué."
+    },
+    "orig:vs-code:perf.method": {
+      "h": "ac99ccd099b8",
+      "t": "24 décembre 2026 · VS Code (OSS) s’est exécuté dans Agent-Native, où le Store l’installe, et non comme une application de bureau distincte. Nous avons utilisé des fichiers texte fictifs d’environ 47 et 95 MB. Les résultats ne décrivent pas le travail quotidien sur de petits fichiers. Nous n’avons pas chronométré le démarrage des applications, l’ouverture des fichiers, la saisie, les extensions ni les projets contenant beaucoup de fichiers. Nous avons effectué ces tests sur un Mac loué, et non sur l’un des nôtres : un Mac mini avec M4, 16 GB, macOS 26.6.2. VS Code 1.151.1, Zed 1.33.0 et VS Code (OSS), qui est code-server 4.150.0 dans Agent-Native 0.2.2050. Toutes les applications étaient déconnectées, avec de nouveaux profils, sans extensions ajoutées et avec l’IA et les mises à jour désactivées. Cinq essais, en alternant l’ordre de passage. Chaque mesure va de la première pression sur une touche jusqu’à l’enregistrement du fichier terminé sur le disque. Un script a simulé les frappes. Le test n’a pris aucune image. Un lecteur indépendant a plutôt vérifié le compte rendu d’entraînement, et un script a comparé chaque fichier enregistré au fichier attendu. Ce test remplace nos notes précédentes de VS Code et Zed du 23 décembre. Nous avions pris cette décision avant d’obtenir les mesures de ce test."
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "628721c5629e",
+      "t": "VS Code (OSS) ouvre et enregistre les fichiers par l’intermédiaire d’un petit serveur local, tandis que les deux autres travaillent directement sur le fichier. Ses temps incluent cette opération et le travail propre à Agent-Native. VS Code (OSS) exécute code-server 4.150.0, qui n’est pas la même version que VS Code 1.151.1. Les fenêtres des applications avaient la même taille, mais pas la zone de texte. Dans Agent-Native, elle était beaucoup plus étroite. Nous n’avons pas mesuré si cela modifie le temps. Nous avons augmenté la limite de taille des fichiers dans les deux VS Code et donné aux trois éditeurs les mêmes raccourcis pour les tâches. Avant les tâches de chaque application, nous avons cliqué une fois dans le texte. Sans ce clic, VS Code (OSS) ne récupérait pas le clavier après le changement d’application. Le test a été interrompu et relancé cinq fois avant le premier essai comptabilisé : une perte de connexion, une heure de départ lue avec une seconde d’écart, un raccourci d’enregistrement qui ne fonctionnait pas lorsque la zone de recherche était ouverte, une vérification du compteur de touches trop stricte et un relevé de charge qui retardait nos propres vérifications. Ces cinq problèmes venaient de notre configuration, que nous avons corrigée avant de comptabiliser les temps. Le score tolère 0.1 seconde par tâche en plus du meilleur temps, afin que les écarts minimes ne comptent pas. Nous avons fixé cette tolérance avant le premier essai comptabilisé. Avec une tolérance de 0.1 seconde par pression de touche, VS Code obtiendrait 50.0 (C), VS Code (OSS) 19.2 (D) et Zed 92.7 (A). Le classement serait le même. Un essai n’était comptabilisé que si les autres programmes utilisaient au plus 40% de la puissance de calcul du Mac pour chaque tâche, et si cet usage différait d’au plus 10 points entre les applications pour une même tâche. Le maximum était de 1.5%. Cinq essais sont comptabilisés. Après trois essais, le temps le plus lent de VS Code pour modifier 10,000 correspondances dépassait son meilleur temps de 52% (0.6 seconde). Au-delà de 15%, notre règle impose deux essais supplémentaires. Un essai a été annulé pour les trois applications, car macOS a corrigé son horloge pendant une tâche. Nous l’avons répété sans consulter aucun temps. Lors de l’essai 4, le programme de gestion de la société de location a demandé à macOS ses paramètres de mise à jour. macOS n’a recherché ni téléchargé de mises à jour pendant un essai comptabilisé."
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "Comment nous évaluons la vitesse"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "Remplacer 390,000"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "Trier 1,560,000 lignes"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "Modifier 10,000 occurrences d’un coup"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "Que se passe-t-il lorsque deux personnes modifient la même ligne ?"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**VS Code vous aide davantage quand un conflit est complexe.** Il affiche les deux versions côte à côte, avec le résultat en dessous, pour que vous puissiez prendre un élément dans chacune. Zed signale le conflit directement dans le fichier et propose trois boutons : garder une version, garder l’autre ou garder les deux. C’est plus rapide quand une version est clairement la bonne."
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "Éditeur de fusion dans VS Code."
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Conflit de fusion dans Zed."
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "Pouvez-vous vérifier vos modifications avant de les valider ?"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "Oui, dans les deux. La différence apparaît lorsque vous avez modifié plusieurs fichiers. VS Code peut aussi afficher plusieurs fichiers modifiés ensemble, mais ici un seul fichier est ouvert, avec les anciennes lignes à gauche et les nouvelles à droite. **Zed affiche tous les fichiers modifiés sur une seule page**, ce qui vous permet de faire défiler le README jusqu’au code."
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "Examen des modifications dans VS Code."
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Examen des modifications dans Zed."
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "Pouvez-vous interrompre votre code pour l’examiner ?"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "Oui. Nous avons interrompu le même script sur la même ligne dans les deux éditeurs. **Zed regroupe le débogueur dans un panneau sous votre code.** VS Code le répartit : la pile d’appels et les points d’arrêt se trouvent à gauche, et la console en dessous."
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "Débogage dans VS Code."
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "Débogage dans Zed."
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "Pouvez-vous exécuter des commandes sans quitter l’éditeur ?"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "Oui. Les deux ouvrent un terminal sous votre code. Ils ont tous deux exécuté un petit script, et le résultat apparaît juste sous le fichier que vous modifiez."
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "Terminal dans VS Code."
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Terminal dans Zed."
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "Pouvez-vous trouver un fichier avec quelques lettres de son nom ?"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "Saisissez quelques lettres de son nom dans l’un ou l’autre éditeur. **Zed ratisse plus large.** Pour « slot », VS Code a affiché cinq fichiers. La liste de Zed était plus longue et comprenait des résultats moins proches, comme time.ts. Le fichier recherché, slots.ts, arrivait en premier dans VS Code et en deuxième dans Zed, sous le fichier déjà ouvert."
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "Recherche d’un fichier dans VS Code."
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "Recherche d’un fichier dans Zed."
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "Pouvez-vous garder deux fichiers ouverts côte à côte ?"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "Oui. Divisez la fenêtre : chaque côté a ses propres onglets. Vous pouvez ainsi lire les règles d’un côté tout en modifiant le code qui les utilise de l’autre."
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "Volets divisés dans VS Code."
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Volets divisés dans Zed."
+    },
+    "hl:zed[0].text": {
+      "h": "043c1b6fb147",
+      "t": "Je suis passé à Zed il y a environ trois mois et, franchement, j’adore. Ça marche tout simplement, ça ne ralentit pas et ça ne dévore pas toute ma RAM."
+    },
+    "hl:zed[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[1].text": {
+      "h": "46fa95d26b3e",
+      "t": "Je suis passé de VSCode à Zed et j’ai cliqué sur le bouton « disable AI » tellement vite. Le bonheur."
+    },
+    "hl:zed[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[2].text": {
+      "h": "fb432c0bdf93",
+      "t": "Le résultat multibuffer est vraiment pratique pour rechercher et remplacer en intervenant directement."
+    },
+    "hl:zed[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[3].text": {
+      "h": "ff433dfc95d3",
+      "t": "J’ai vraiment envie d’utiliser Zed, son approche technique et la conception du produit semblent excellentes. Mais j’ai dû arrêter après quelques mois, car le LSP TypeScript était d’une lenteur insupportable. Il était dix fois plus lent que VSCode, et il fallait souvent plus de 10 secondes pour vérifier les types après une modification."
+    },
+    "hl:zed[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[4].text": {
+      "h": "e4a2089dd39b",
+      "t": "J’aime beaucoup Zed et j’aimerais l’utiliser, mais je reviens sans cesse à VSCode quand j’ai besoin d’avancer dans mon code au lieu de me battre avec mon éditeur."
+    },
+    "hl:zed[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[5].text": {
+      "h": "72440571602f",
+      "t": "Je dois peut-être encore m’y habituer, mais j’ai du mal à suivre les modifications de code avec l’intégration Git. Un seul grand éditeur avec toutes les modifications est plus difficile à comprendre que l’affichage des fichiers un par un. C’était donc fatigant d’examiner les gros changements produits par les LLM."
+    },
+    "hl:zed[5].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/zed:Visual Studio Code:Compatibility.s": {
+      "h": "aa5e2824ccb1",
+      "t": "Ces éditeurs travaillent directement sur vos fichiers source. Nous n’avons pas évalué la qualité du transfert des projets et des paramètres. La prise en charge des extensions est comptée dans Fonctionnalités."
+    },
+    "gr:reviews/zed:Visual Studio Code:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Non noté"
+    },
+    "gr:reviews/zed:Zed:Compatibility.s": {
+      "h": "36988f829f6e",
+      "t": "Zed a supprimé la dernière ligne vide lors de l’enregistrement. Nous n’avons pas pu rouvrir les projets enregistrés dans Visual Studio Code pour terminer la vérification."
+    },
+    "gr:reviews/zed:Zed:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:reviews/zed:Cursor:Performance.s": {
+      "h": "99703a5e9b19",
+      "t": "Cursor s’appelle maintenant Grok Build et exige une connexion avant utilisation. Nous n’avons donc pas pu le chronométrer."
+    },
+    "gr:reviews/zed:Cursor:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    }
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "units": {
+    "rev:openclaw:title": {
+      "h": "13f7ce8431c4",
+      "t": "Avis sur OpenClaw : devriez-vous utiliser votre propre assistant en 2027 ?"
+    },
+    "rev:openclaw:desc": {
+      "h": "371fec7b3272",
+      "t": "OpenClaw exécute un assistant IA sur un ordinateur que vous gérez. L’édition choisie détermine s’il peut travailler selon un horaire."
+    },
+    "rev:openclaw:edition": {
+      "h": "4e8b174e218c",
+      "t": "Documentation examinée en décembre 2026"
+    },
+    "rev:openclaw:v.intro": {
+      "h": "02a9f51f7f72",
+      "t": "**Pour les tâches récurrentes, choisissez le téléchargement proposé par OpenClaw.** L’édition disponible dans Agent-Native désactive les tâches planifiées et les applications de chat.\n\nAvec l’une ou l’autre édition, vous choisissez le modèle, payez les frais d’utilisation éventuels et décidez à quoi l’assistant peut accéder. Manus s’occupe de l’ordinateur à votre place."
+    },
+    "rev:openclaw:v.good[0]": {
+      "h": "0b5ad8bb01c5",
+      "t": "**La version complète peut envoyer des mises à jour dans les applications de chat.** OpenClaw documente les connexions à WhatsApp, iMessage et Discord."
+    },
+    "rev:openclaw:v.good[1]": {
+      "h": "83442c2e0078",
+      "t": "**Vous choisissez où le modèle s’exécute.** Le guide d’OpenClaw présente des modèles qui s’exécutent sur votre ordinateur et d’autres hébergés par un fournisseur."
+    },
+    "rev:openclaw:v.good[2]": {
+      "h": "45f59c2c2ca2",
+      "t": "**Vous pouvez lire et modifier sa mémoire.** OpenClaw conserve des notes dans des fichiers que vous contrôlez, ce qui vous permet de suivre les changements avec un système de contrôle de version."
+    },
+    "rev:openclaw:v.bad[0]": {
+      "h": "8bc4e7a6ba61",
+      "t": "**« Ask me » autorise quand même les modifications dans le dossier de travail.** Le comportement documenté lui permet de modifier les fichiers de son dossier de travail. Les tâches planifiées nécessitent des vérifications d’autorisation distinctes."
+    },
+    "rev:openclaw:v.bad[1]": {
+      "h": "f2c369c8f737",
+      "t": "**Vous gérez l’ordinateur et les mises à jour.** Les tâches planifiées nécessitent un ordinateur qui reste allumé. Une personne qui a renoncé a signalé : « à chaque mise à jour, quelque chose ne fonctionnait plus »."
+    },
+    "rev:openclaw:v.bad[2]": {
+      "h": "eca4f1ad92ce",
+      "t": "**Vous faites vous-même les retouches finales.** Manus propose des éditeurs intégrés pour les présentations et les sites web. Nous n’avons trouvé aucun éditeur visuel équivalent dans la documentation d’OpenClaw."
+    },
+    "rev:openclaw:choice": {
+      "h": "b316594cb25f",
+      "t": "Un assistant gratuit que vous gérez vous-même"
+    },
+    "rev:openclaw:reason": {
+      "h": "0ae887527ab7",
+      "t": "Le téléchargement proposé par OpenClaw permet d’exécuter des tâches selon un horaire et d’envoyer les résultats dans une application de chat. L’édition Agent-Native désactive ces deux fonctionnalités."
+    },
+    "rev:openclaw:win.alt": {
+      "h": "a14abee8aca8",
+      "t": "OpenClaw avec une conversation sur des factures en retard à gauche et un tableau de bord avec un graphique et une liste de clients à droite"
+    },
+    "rev:openclaw:slides[0].alt": {
+      "h": "a14abee8aca8",
+      "t": "OpenClaw avec une conversation sur des factures en retard à gauche et un tableau de bord avec un graphique et une liste de clients à droite"
+    },
+    "rev:openclaw:headline": {
+      "h": "c61323bdc6e5",
+      "t": "À quoi ressemble le résultat final ?"
+    },
+    "rev:openclaw:body": {
+      "h": "8c04f29f7e1a",
+      "t": "**OpenClaw peut conserver le résultat à côté de la conversation.** Dans son exemple de factures, vous pouvez comparer la liste de clients et le graphique à votre demande."
+    },
+    "rev:openclaw:result": {
+      "h": "cbd7d2fbab1b",
+      "t": "Manus affiche une vidéo terminée à côté des fichiers créés. Pour les présentations et les sites web, il propose aussi un éditeur pour que vous puissiez apporter vous-même des modifications."
+    },
+    "rev:openclaw:snag": {
+      "h": "e666a1007ce8",
+      "t": "Nous n’avons pas trouvé d’éditeur similaire dans la documentation d’OpenClaw. Si vous faites souvent les dernières retouches à la main, Manus vous conviendra mieux."
+    },
+    "rev:openclaw:comparison": {
+      "h": "a13f72e12506",
+      "t": "Fonctionnalités : OpenClaw peut-il remplacer Manus ?"
+    },
+    "rev:openclaw:tradeoff": {
+      "h": "dbca968a1c79",
+      "t": "L’édition installée avec Get désactive les horaires et les applications de chat, tandis que le téléchargement proposé par OpenClaw inclut les deux. La documentation de Manus explique aussi comment modifier des présentations et des sites web dans l’application, mais nous n’avons pas trouvé d’éditeur comparable dans le guide d’OpenClaw."
+    },
+    "rev:openclaw:takeaway": {
+      "h": "a257cb997928",
+      "t": "**Choisissez la version complète d’OpenClaw si vous souhaitez gérer vous-même les tâches récurrentes.** Essayez une routine et vérifiez la facture avant d’en ajouter d’autres. **Gardez Manus si vous avez besoin que le travail continue pendant que votre ordinateur portable est en veille** et que vous n’avez pas d’autre ordinateur à laisser allumé. Son guide explique comment les tâches s’exécutent dans le cloud."
+    },
+    "rev:openclaw:feedback": {
+      "h": "c82eea3608d0",
+      "t": "Le tableau des fonctionnalités s’appuie sur la documentation des deux éditeurs et sur les paramètres publics de la version d’OpenClaw proposée dans Agent-Native. Les conversations sur les factures et les voyages sont des exemples d’OpenClaw. Les images de Manus proviennent de ses guides et de son blog."
+    },
+    "rev:openclaw:activity": {
+      "h": "3f78e3363905",
+      "t": "**Le code public d’OpenClaw a changé plus de 7 000 fois par mois** de juin à novembre 2026. Le graphique inclut les modifications automatisées du projet d’origine. La note de Développement compte les mois avec une version datée."
+    },
+    "rev:openclaw:method[0][0]": {
+      "h": "468ae623f73c",
+      "t": "OpenClaw obtient la moitié des points pour les horaires et les applications de chat, car l’édition que nous proposons désactive ces deux fonctionnalités."
+    },
+    "rev:openclaw:method[1][0]": {
+      "h": "0aa2e3a8e15e",
+      "t": "9to5Mac a annoncé le lancement de l’application de bureau Manus le 17 mars 2026. Homebrew recense des mises à jour de mai à novembre. Nous n’avons pas pu vérifier les quatre autres mois, donc nous n’avons pas attribué de note à Développement."
+    },
+    "rev:openclaw:method[2][0]": {
+      "h": "650742775936",
+      "t": "Claude a rédigé cette évaluation, GPT l’a modifiée, et Gemini et Muse ont aidé à trier les avis des utilisateurs. Leurs éditeurs, Anthropic, OpenAI, Google et Meta, proposent des assistants concurrents d’OpenClaw et de Manus."
+    },
+    "rev:openclaw:compat.heading": {
+      "h": "43650bdaa11b",
+      "t": "Pouvez-vous récupérer votre travail depuis Manus ?"
+    },
+    "rev:openclaw:compat.body": {
+      "h": "b03da252de09",
+      "t": "Vérifiez les autorisations et lisez les compétences tierces avant de les activer. Testez une routine récurrente avant de transférer le reste."
+    },
+    "rev:openclaw:compat.evidence": {
+      "h": "5c208aef75eb",
+      "t": "Fonctionnement des compétences OpenClaw"
+    },
+    "rev:openclaw:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous récupérez"
+    },
+    "rev:openclaw:compat.table.takeaway": {
+      "h": "068a04b499d7",
+      "t": "Vous pouvez conserver les fichiers créés par Manus. Pour exécuter les mêmes tâches selon un horaire, il vous faudra le téléchargement proposé par OpenClaw et du temps pour tout reconfigurer."
+    },
+    "rev:openclaw:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:openclaw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "rev:openclaw:compat.table.row[0].c[0]": {
+      "h": "8addc0ccba60",
+      "t": "Téléchargement manuel"
+    },
+    "rev:openclaw:compat.table.row[0].c[1]": {
+      "h": "e04bc0017823",
+      "t": "Téléchargez les fichiers de Manus dans le dossier de travail d’OpenClaw. Un rapport terminé ne comprend pas la tâche qui l’a créé."
+    },
+    "rev:openclaw:compat.table.row[1].c[0]": {
+      "h": "d168ccf21c47",
+      "t": "Documenté, non testé"
+    },
+    "rev:openclaw:compat.table.row[1].c[1]": {
+      "h": "5f3f1545804a",
+      "t": "Les deux éditeurs documentent le même format. Nous n’avons pas testé le transfert de compétences entre les deux. Prévoyez de modifier celles qui utilisent un outil Manus."
+    },
+    "rev:openclaw:compat.table.row[2].c[0]": {
+      "h": "5a57ad10221b",
+      "t": "À reconstruire"
+    },
+    "rev:openclaw:compat.table.row[2].c[1]": {
+      "h": "8de8d1964c77",
+      "t": "Reconnectez les comptes et reconfigurez les horaires. La version Agent-Native désactive les horaires et les applications de chat."
+    },
+    "rev:openclaw:story:research.heading": {
+      "h": "6ff2876045f4",
+      "t": "OpenClaw peut-il faire des recherches pour vous ?"
+    },
+    "rev:openclaw:story:research.b[0].t[0]": {
+      "h": "a331f8102993",
+      "t": "**Il peut rassembler les informations, mais Manus est plus adapté pour les présenter.** Un exemple de la documentation d’OpenClaw compare le coût d’un séjour dans deux villes, puis suit l’évolution des tarifs. Le guide de Manus montre comment modifier des présentations dans l’application, et nous n’avons pas trouvé d’éditeur similaire dans le guide d’OpenClaw."
+    },
+    "rev:openclaw:story:research.b[1].img[0].alt": {
+      "h": "90cd7585fb80",
+      "t": "Conversation OpenClaw avec un tableau comparant le coût d’un séjour à Victoria et à Vancouver, puis une alerte indiquant une baisse des tarifs"
+    },
+    "rev:openclaw:story:research.b[2].t[0]": {
+      "h": "d1fddd5b386f",
+      "t": "Pour recevoir les alertes sur les tarifs dans une application de chat, il vous faudra le téléchargement proposé par OpenClaw et un ordinateur qui reste allumé."
+    },
+    "rev:openclaw:story:research.b[3].t[0]": {
+      "h": "813e21fa8f13",
+      "t": "La qualité dépend du modèle que vous connectez. Vérifiez les prix vous-même avant de réserver."
+    },
+    "rev:openclaw:story:research.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "rev:openclaw:story:research.credit[1]": {
+      "h": "df54d2ca3089",
+      "t": "Une personne qui a utilisé OpenClaw pour une étude de marché"
+    },
+    "rev:openclaw:story:research.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:research.credit[3]": {
+      "h": "4508749a11f9",
+      "t": "L’exemple proposé par OpenClaw : comparer deux voyages, puis suivre les tarifs"
+    },
+    "rev:openclaw:story:research.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:story:schedules.heading": {
+      "h": "8d16e9eaf43b",
+      "t": "OpenClaw peut-il effectuer une tâche chaque semaine sans qu’on le lui demande ?"
+    },
+    "rev:openclaw:story:schedules.b[0].t[0]": {
+      "h": "2d2f4721cb5f",
+      "t": "La version complète peut planifier des tâches récurrentes et envoyer les résultats dans une application de chat, tandis que **la version Agent-Native désactive les horaires.** L’offre gratuite de Manus inclut deux tâches planifiées."
+    },
+    "rev:openclaw:story:schedules.b[1].img[0].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Écran d’automatisation Manus avec les options d’horaire, de tâche déclenchée et d’automatisation avancée"
+    },
+    "rev:openclaw:story:schedules.b[2].t[0]": {
+      "h": "2badb642bff2",
+      "t": "Une personne utilise OpenClaw pour connaître le prix de l’argent chaque matin."
+    },
+    "rev:openclaw:story:schedules.b[3].t[0]": {
+      "h": "bc3317f81b22",
+      "t": "OpenClaw recommande de garder un ordinateur allumé pour les tâches planifiées."
+    },
+    "rev:openclaw:story:schedules.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "rev:openclaw:story:schedules.credit[1]": {
+      "h": "12793a046705",
+      "t": "Une personne qui reçoit chaque jour le cours de l’argent d’OpenClaw"
+    },
+    "rev:openclaw:story:schedules.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:schedules.credit[3]": {
+      "h": "cd706bda4b53",
+      "t": "Fonctionnement des tâches planifiées dans OpenClaw"
+    },
+    "rev:openclaw:story:schedules.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:schedules.credit[5]": {
+      "h": "af9acd4bba4a",
+      "t": "Manus propose trois façons de lancer automatiquement une tâche"
+    },
+    "rev:openclaw:story:schedules.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:story:permissions.heading": {
+      "h": "17aabdb88d41",
+      "t": "Que peut faire OpenClaw sans demander ?"
+    },
+    "rev:openclaw:story:permissions.b[0].t[0]": {
+      "h": "54337547e17a",
+      "t": "Avec l’accès complet, l’assistant peut modifier des fichiers et exécuter des commandes sans demander. **Choisissez « Read only » pour limiter les outils de gestion des fichiers à la lecture, sans modification.**"
+    },
+    "rev:openclaw:story:permissions.b[1].t[0]": {
+      "h": "f6d8630fb828",
+      "t": "**« Ask me » autorise tout de même certaines modifications.** Le guide d’OpenClaw indique qu’il peut modifier les fichiers du dossier de travail et exécuter les commandes que vous avez déjà autorisées. Vérifiez séparément les tâches planifiées. Une personne a raconté que l’assistant avait dépensé un budget marketing en faux abonnés en quelques minutes. Nous ne pouvons pas dire quelles autorisations étaient actives."
+    },
+    "rev:openclaw:story:permissions.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "rev:openclaw:story:permissions.credit[1]": {
+      "h": "b711128ff3bd",
+      "t": "Les paramètres d’autorisation d’OpenClaw"
+    },
+    "rev:openclaw:story:permissions.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:permissions.credit[3]": {
+      "h": "6ca98a2c1cb8",
+      "t": "OpenClaw et les instructions trompeuses"
+    },
+    "rev:openclaw:story:permissions.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:permissions.credit[5]": {
+      "h": "ee293b9ef79a",
+      "t": "Le témoignage d’une personne sur un budget marketing"
+    },
+    "rev:openclaw:story:permissions.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:story:skills.heading": {
+      "h": "1c3e36c16894",
+      "t": "Peut-on apprendre quelque chose de nouveau à OpenClaw ?"
+    },
+    "rev:openclaw:story:skills.b[0].t[0]": {
+      "h": "f46c5ba45d68",
+      "t": "**Oui, si vous êtes à l’aise avec la rédaction d’instructions dans un fichier texte.** OpenClaw et Manus documentent tous deux un fichier appelé SKILL.md. Un ensemble simple d’instructions est un bon point de départ. Si une étape fait appel à un outil disponible uniquement dans Manus, vous devrez la réécrire."
+    },
+    "rev:openclaw:story:skills.b[1].img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Page Skills de Manus avec un menu proposant Build with Manus, Upload a skill, Add from official et Import from GitHub"
+    },
+    "rev:openclaw:story:skills.b[2].t[0]": {
+      "h": "2958d85eec79",
+      "t": "Avec Manus, vous pouvez aussi en créer une en la décrivant, ce qui est plus simple si vous n’avez jamais rédigé ce type d’instructions."
+    },
+    "rev:openclaw:story:skills.b[3].t[0]": {
+      "h": "4cbc5c30c92d",
+      "t": "Tout le monde peut en publier une. OpenClaw conseille de lire celles des autres avant de les activer."
+    },
+    "rev:openclaw:story:skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "rev:openclaw:story:skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "Fonctionnement des skills d’OpenClaw"
+    },
+    "rev:openclaw:story:skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Manus permet de créer une skill en la décrivant ou d’en importer une"
+    },
+    "rev:openclaw:story:skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:qa[0][0]": {
+      "h": "2dd7bcde5c4f",
+      "t": "OpenClaw est-il sûr ?"
+    },
+    "rev:openclaw:qa[0][1]": {
+      "h": "0db937a009f1",
+      "t": "Utilisez un ordinateur ou un compte utilisateur distinct et ne lui donnez accès qu’aux fichiers dont il a besoin. La documentation indique que « Read only » bloque les modifications de fichiers et les commandes dans cette conversation. Les tâches planifiées doivent être vérifiées séparément."
+    },
+    "rev:openclaw:qa[0][2]": {
+      "h": "6acd1f1ad09b",
+      "t": "Sécurité d’OpenClaw"
+    },
+    "rev:openclaw:qa[1][0]": {
+      "h": "55ed67ce237d",
+      "t": "OpenClaw est-il payant ?"
+    },
+    "rev:openclaw:qa[1][1]": {
+      "h": "df1d1038b5a9",
+      "t": "L’application est gratuite. Les modèles hébergés peuvent facturer à l’usage. Une personne a indiqué avoir dépensé environ 25¢ par semaine pour de petites tâches, après avoir payé environ $10 pour la configuration. Une autre a dit avoir dépensé environ $500 le premier jour. Essayez une tâche et vérifiez la facture avant de la planifier."
+    },
+    "rev:openclaw:qa[1][2]": {
+      "h": "1936ea27ee84",
+      "t": "Le témoignage sur les 25¢ par semaine"
+    },
+    "rev:openclaw:qa[2][0]": {
+      "h": "b7fb55e70e74",
+      "t": "OpenClaw fonctionne-t-il sous Windows ?"
+    },
+    "rev:openclaw:qa[2][1]": {
+      "h": "3c44f32141e0",
+      "t": "Oui. Il fonctionne aussi sur Mac et Linux."
+    },
+    "rev:openclaw:qa[2][2]": {
+      "h": "94c548706ca2",
+      "t": "La documentation d’OpenClaw"
+    },
+    "rev:openclaw:qa[3][0]": {
+      "h": "d5fda842c11f",
+      "t": "OpenClaw peut-il fonctionner quand mon ordinateur est en veille ?"
+    },
+    "rev:openclaw:qa[3][1]": {
+      "h": "f563751a48da",
+      "t": "Non. Lancez-le sur un ordinateur ou un serveur loué qui reste allumé."
+    },
+    "rev:openclaw:qa[3][2]": {
+      "h": "624a8a419ac1",
+      "t": "Exécuter OpenClaw sur une autre machine"
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manus est gratuit avec 300 crédits par jour, jusqu’à 1,500 par mois, pour le modèle le plus léger. L’offre Pro commence à $20 par mois pour 4,000 crédits, avec 17% de réduction en cas de paiement annuel. Informations vérifiées en décembre 2026."
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "Voir les alternatives à Manus"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus avec une liste de fichiers terminés à gauche et une vidéo de deux personnes dans un jardin à droite"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "Le menu des modèles de Manus avec quatre choix, à côté d’une liste de fournisseurs de modèles externes que vous pouvez connecter"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Écran d’automatisation de Manus avec des choix pour une tâche planifiée, une tâche déclenchée et une automatisation avancée"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "Pouvez-vous réutiliser les instructions d’une compétence Manus ?"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "Les deux éditeurs documentent le format SKILL.md. **Les instructions en texte brut peuvent être reprises dans OpenClaw.** Vérifiez si elles font appel à des outils disponibles uniquement dans Manus, car ces parties devront être réécrites."
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Page Skills de Manus avec un menu proposant Build with Manus, Upload a skill, Add from official et Import from GitHub"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Sources : "
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "Fonctionnement des compétences OpenClaw"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Manus vous permet de créer une compétence en la décrivant ou d’en importer une"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "hl:openclaw[0].text": {
+      "h": "925ec93ae9ad",
+      "t": "Il a publié un itinéraire quotidien pour tout le monde dans notre groupe WhatsApp et s’est occupé de toutes les « corvées » que je déteste faire en tant que personne qui organise le voyage entre amis."
+    },
+    "hl:openclaw[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[1].text": {
+      "h": "2ea6dfc9f9f5",
+      "t": "C’est surtout mon LLM principal au quotidien, auquel j’accède via WhatsApp. Mais au lieu que la mémoire soit enfermée chez un fournisseur en particulier, elle est stockée dans un système de contrôle de version que je peux lire et modifier."
+    },
+    "hl:openclaw[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[2].text": {
+      "h": "a91a7a94e5c6",
+      "t": "J’ai utilisé OpenClaw une fois pour une étude de marché sur mesure. Il a parfaitement fonctionné."
+    },
+    "hl:openclaw[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[3].text": {
+      "h": "e619becf9268",
+      "t": "bon, je veux quand même l’utiliser, mais le premier jour où j’ai essayé openclaw + opus, ça m’a coûté environ $500..."
+    },
+    "hl:openclaw[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "gr:reviews/openclaw:Manus:Compatibility.s": {
+      "h": "81cd52d8fc8c",
+      "t": "Nous n’avons pas testé dans quelle mesure les tâches, instructions et paramètres précédents peuvent être transférés entre ces assistants."
+    },
+    "gr:reviews/openclaw:Manus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:reviews/openclaw:Manus:Development.s": {
+      "h": "76616b6aff40",
+      "t": "9to5Mac a annoncé le lancement de l’application de bureau en mars et Homebrew recense des mises à jour de mai à novembre. Nous n’avons pas pu vérifier les quatre autres mois."
+    },
+    "gr:reviews/openclaw:Manus:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Aucune trace publique"
+    },
+    "gr:reviews/openclaw:Manus:Performance.s": {
+      "h": "0c259b1045f5",
+      "t": "Manus fonctionne dans le cloud, tandis qu’OpenClaw tourne sur un ordinateur de votre choix avec un modèle que vous fournissez. Le temps mesuré dépendrait donc de l’ordinateur et du modèle, pas de l’application."
+    },
+    "gr:reviews/openclaw:Manus:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Pas encore testable"
+    },
+    "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
+      "h": "47af779912ed",
+      "t": "OpenClaw n’importe les sessions précédentes que depuis une autre installation d’OpenClaw, via sa passerelle en cours d’exécution. Nous n’avons donc pas pu tester le transfert de conversations de recettes lors de cet essai."
+    },
+    "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "gr:reviews/openclaw:OpenClaw:Performance.s": {
+      "h": "0c259b1045f5",
+      "t": "Manus fonctionne dans le cloud, tandis qu’OpenClaw tourne sur un ordinateur de votre choix avec un modèle que vous fournissez. Le temps mesuré dépendrait donc de l’ordinateur et du modèle, pas de l’application."
+    },
+    "gr:reviews/openclaw:OpenClaw:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "Pas encore testable"
+    },
+    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
+      "h": "b99d0ea80cb5",
+      "t": "Manus et Hermes Agent peuvent suivre des étapes différentes à chaque fois qu’ils s’attaquent à une tâche. Le temps nécessaire dépend aussi du modèle d’IA utilisé."
+    },
+    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    }
+  }
+}
