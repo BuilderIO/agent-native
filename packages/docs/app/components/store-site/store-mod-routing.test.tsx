@@ -479,7 +479,7 @@ it("indexes each pinned source mod once and routes unlisted packages to GitHub",
   );
   // oracle-change: a withdrawn package stays pinned for removal and must have no live source.
   const available = Object.keys(sourceLock).filter(
-    (path) => !withdrawnMods.has(path.split("/")[1]!),
+    (path) => !withdrawnMods.has(path.slice(path.indexOf("/") + 1)),
   );
   expect(packages.sort()).toEqual(available.sort());
   for (const id of withdrawnMods) {
