@@ -12,6 +12,28 @@ const fixture = vi.hoisted(() => ({
   personalValue: "fake-personal-credential" as string | null,
 }));
 
+const userSettings = vi.hoisted(
+  () => new Map<string, Record<string, unknown>>(),
+);
+vi.mock("../settings/user-settings.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../settings/user-settings.js")>()),
+  getUserSettingEntry: async (email: string, key: string) => {
+    const value = userSettings.get(`${email}|${key}`);
+    return value === undefined ? { found: false } : { found: true, value };
+  },
+  mutateUserSetting: async (
+    email: string,
+    key: string,
+    updater: (
+      current: Record<string, unknown> | null,
+    ) => Record<string, unknown>,
+  ) => {
+    const next = updater(userSettings.get(`${email}|${key}`) ?? null);
+    userSettings.set(`${email}|${key}`, next);
+    return next;
+  },
+}));
+
 vi.mock("../db/client.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../db/client.js")>()),
   getDbExec: () => ({
@@ -46,6 +68,18 @@ vi.mock("../settings/store.js", async (importOriginal) => ({
     }
     throw new Error(`Unexpected setting: ${key}`);
   },
+  listSettingsByPrefix: async (prefix: string) =>
+    prefix === `u:${fixture.email}:credential:` && fixture.personalValue
+      ? ["GENERIC_SERVICE_TOKEN", "ANTHROPIC_API_KEY"].map((key) => ({
+          key: `${prefix}${key}`,
+          value: { value: fixture.personalValue },
+        }))
+      : [],
+}));
+
+vi.mock("../server/builder-oauth.js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../server/builder-oauth.js")>()),
+  hasStoredBuilderOAuthGrant: async () => false,
 }));
 
 vi.mock("../secrets/storage.js", () => ({
@@ -56,6 +90,7 @@ vi.mock("../secrets/storage.js", () => ({
       ? { value: "fake-org-credential" }
       : null,
   prefetchAppSecrets: async () => {},
+  listAppSecretSummaries: async () => [],
 }));
 
 import {
@@ -80,6 +115,7 @@ function resolveGenericCredential() {
 
 describe("generic credentials with real organization resolution", () => {
   beforeEach(() => {
+    userSettings.clear();
     fixture.membershipError = null;
     fixture.membershipIds = [fixture.orgId];
     fixture.role = "owner";

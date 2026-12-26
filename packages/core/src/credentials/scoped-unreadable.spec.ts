@@ -42,7 +42,7 @@ const mocks = vi.hoisted(() => ({
   canManageOrg: vi.fn(),
   assertCredentialStoreReadable: vi.fn(),
   isPersonalCredentialScope: vi.fn(),
-  readsOrgCredentialFirst: vi.fn(),
+  readsSharedCredentialFirst: vi.fn(),
   isPersonalProviderKeyUseRestricted: vi.fn(),
   isPersonalProviderPolicyKey: vi.fn(),
   readOrgMemberRole: vi.fn(),
@@ -86,8 +86,8 @@ vi.mock("../server/credential-provider.js", () => ({
 vi.mock("../server/credential-read-order.js", () => ({
   isPersonalCredentialScope: (...args: unknown[]) =>
     mocks.isPersonalCredentialScope(...args),
-  readsOrgCredentialFirst: (...args: unknown[]) =>
-    mocks.readsOrgCredentialFirst(...args),
+  readsSharedCredentialFirst: (...args: unknown[]) =>
+    mocks.readsSharedCredentialFirst(...args),
 }));
 
 vi.mock("../server/personal-provider-key-policy.js", () => ({
@@ -229,7 +229,10 @@ const bypassBoundaries = () => [
     name: "isPersonalCredentialScope",
     mock: mocks.isPersonalCredentialScope,
   },
-  { name: "readsOrgCredentialFirst", mock: mocks.readsOrgCredentialFirst },
+  {
+    name: "readsSharedCredentialFirst",
+    mock: mocks.readsSharedCredentialFirst,
+  },
   {
     name: "isPersonalProviderKeyUseRestricted",
     mock: mocks.isPersonalProviderKeyUseRestricted,
