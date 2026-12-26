@@ -47,10 +47,14 @@ About 73 MB from Open Slide, 307 MB from Pitch and 414 MB from DeckCraft. Open S
 
 Before we looked at a round's times, a script compared the last picture of every opened deck and every replaced picture, 135 in all, and all 15 PDFs with our own drawings of the slides. All were right.
 
-We worked out the grades again without each app's rounds one at a time, without the opening job, and with 17 ms and 57 ms added for every fade our timer could have ended early. No grade changed.
+We worked out the grades again without each app's rounds one at a time, and without the opening job. No grade changed.
 
-Our own checks ran on the same Mac. They used 9% to 12% of one of its ten processor cores while decks opened, 5% to 11% during the pictures and up to 5% during the export, most of it with Pitch. Taking that share off each time changes no grade, and Open Slide stays quickest at every job.
+Our timer can miss the last faint step of a fade. We added 17 ms, and then 57 ms, to the opening and to each picture change, for every combination of apps. With 17 ms, no grade changed. With 57 ms added for Open Slide but not for DeckCraft, DeckCraft would score 51.1, a C instead of a D. With 57 ms added for all three apps, it stays a D.
 
-Before the test, we had written down a harsher version of this check. It takes off all the processor time our checks used, including the seconds before and after each wait. With it, Open Slide would get a C instead of an A, and the other two would still get a D. For some jobs it takes off more than the whole wait, so it can't be a real limit for that wait. We decided not to use it after we had seen the times.
+Our own checks ran on the same Mac. They used 9% to 12% of one of its ten processor cores while decks opened, 5% to 11% during the pictures and up to 5% during the export, most of it with Pitch. Taking that share off each time changes no grade.
+
+Before the test, we had written down a harsher version of this check. It takes off all the processor time our checks used, including the seconds before and after each wait. With it, Open Slide would get a C instead of an A, and the other two would still get a D. For some jobs it takes off more than the whole wait, so it can't be a real limit for that wait.
+
+Our written rule asked us to stop for a separate decision if this check changed a grade. We first put the grades into this repository before that decision was made. It was then made, after the times were known: the check is left out and the grades stay.
 
 A log kept about four times a second showed no other program in front of the browser during the rounds. It could miss something shorter.
