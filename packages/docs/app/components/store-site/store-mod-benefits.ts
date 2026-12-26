@@ -999,6 +999,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     howTo:
       "In Export, choose PNG 1x · 2x · 3x + SVG, then use the regular Export button to download the ZIP.",
   },
+  "squoosh-batch-compression": {
+    intro:
+      "Compress a set of photos to JPEG using Squoosh's default JPEG settings, and compare each original size with its result. Save the finished JPEGs in one ZIP or individually.",
+    points: [
+      "Images compress one at a time, and one failed image does not stop the rest. Finished results stay available after a failure or after returning from Compare.",
+      "Duplicate names stay distinct in the ZIP. Removing a row can be undone, and a finished image comes back with its result unchanged.",
+      "Original files stay untouched, and opening one photo in the single image editor does not change the rest of the batch.",
+    ],
+    howTo:
+      "Drop or pick more than one image to open the batch sheet. Choose Save all JPEGs for one ZIP, or the download button on a single row.",
+  },
+  "squoosh-choose-background": {
+    intro:
+      "Composite a transparent image onto an exact hex color before encoding, so the exported file carries the background you chose.",
+    points: [
+      "The Background row shows only when the image has transparent pixels. Opaque photos do not show it.",
+      "Set the color with the swatch or a six digit hex value. Each output keeps its own background setting, so one side can stay transparent while the other gets the color.",
+      "Turning Background off restores transparency for that output.",
+    ],
+    howTo:
+      "Open a transparent image, turn on Background in the compress options, and set the color swatch or hex field, then export.",
+  },
 };
 
 export function modBenefits(id: Mod["id"], locale: string) {
