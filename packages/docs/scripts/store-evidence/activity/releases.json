@@ -707,10 +707,9 @@
     "released": 12
   },
   "Superhuman": {
-    "source": "https://superhuman.com/products/whats-new",
+    "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/s/superhuman.rb",
     "counted": 12,
-    "released": 2,
-    "unknown": 10
+    "released": 12
   },
   "SVG-Edit": {
     "source": "https://github.com/SVG-Edit/svgedit/releases",
