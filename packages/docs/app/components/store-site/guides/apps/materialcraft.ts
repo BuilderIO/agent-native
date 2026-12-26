@@ -129,6 +129,22 @@ export const materialcraft: AppGuide = {
         },
         {
           text: [
+            "This stone wall shows why you might want to share the project. Three of its sliders let a teammate adjust the number of stones across the wall, the surface grain and the gap between stones.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "MaterialCraft web 0.5.0",
+              src: "/store-preview/guides/materialcraft/stone-wall-materialcraft.webp",
+              alt: "Stone wall on a cylinder and in a flat preview beside the graph, with Stones across set to 11, Surface grain to 0.55 and Gap width to 2.50",
+              width: 1600,
+              height: 1000,
+            },
+          ],
+        },
+        {
+          text: [
             "MaterialCraft can’t export an SBSAR file, so you can’t pass those sliders on to someone using Substance 3D Painter or a game engine plug-in. You can send finished texture images instead.",
           ],
         },
