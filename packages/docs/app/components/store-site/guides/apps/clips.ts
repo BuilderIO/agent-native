@@ -70,7 +70,7 @@ export const clips: AppGuide = {
         },
       ],
       caption:
-        "These Loom options come from the documentation. We tested local MP4 previews separately with the Clips beta code from December 26 in Chrome 159 on Ubuntu 24.04. Of three frames per recording, one frame in one video differed from FFmpeg. We didn’t test audio, uploads or Loom links.",
+        "These Loom options come from the documentation. We tested the Clips beta file reader separately in Chrome 159 on Ubuntu 24.04. All 10 published MP4s from Microsoft’s VS Code documentation opened with the right dimensions, duration and three matching preview frames. We didn’t test audio, uploads or Loom links.",
     },
     body: "**Keep the original video in Loom** whenever Clips can only embed it rather than copy an MP4 into your storage.",
     evidence: {

@@ -206,7 +206,7 @@ export const loomAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We haven’t tried either Loom importer. Separately, we tested the local file reader and preview code in Clips with 12 of our own MP4 screen recordings in Chrome 159 on Ubuntu 24.04. We compared three frames per file with FFmpeg. One frame differed in one recording.",
+        "We haven’t tried either Loom importer. The Clips file reader opened all 10 published MP4 screen recordings from Microsoft’s VS Code documentation. We checked the size, duration and three preview frames per file. We couldn’t run Cap’s editor on the test machine.",
     },
     body: "**Check the copy before you cancel Loom.** Play the moved video and try a trim. If it still plays from Loom, you don’t have your own copy yet. Cap’s Loom importer needs Cap Pro. Clips needs a server with storage you connect.",
     evidence: {
