@@ -115,7 +115,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Will a Material Maker material work straight away in my game engine?",
+            q: "Can I use Material Maker in my game workflow?",
             a: "**It depends on the engine.** Unity and Godot take a finished material. For Unreal Engine 5, change one setting first, and then a script builds the material for you. In Unreal Engine 4 you connect it by hand.",
             sources: [
               [
@@ -129,9 +129,9 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     },
     materialcraft: {
       intro:
-        "A free app laid out like Designer, with a large library and a lot still being finished.",
+        "MaterialCraft suits Designer users who want familiar controls and a library of patterns to adapt.",
       good: "**Your Designer habits carry over.** MaterialCraft’s guide describes how to search for a block, connect it and adjust it in a panel on the right.",
-      bad: "**Check fine detail at the size you need.** Dirt 4 gave us an error at 1024 pixels in MaterialCraft’s Mac command-line tool. Try a smaller pattern before committing to a large surface.",
+      bad: "**Try a pattern at full size before you build on it.** A block that previews well can fail when you need a more detailed texture.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
@@ -145,10 +145,10 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "MaterialCraft is only weeks old. Keep a backup of your Designer projects.",
+          "Keep a backup of your Designer projects. Even a file that opens can lose your edits on the return trip.",
         good: [
           "**Your habits carry over.** Its documentation describes the same way of working: search for a block with the space bar, connect it, and adjust it in a panel on the right.",
-          "**Most of its library works.** With the Mac command-line tool, 163 of 180 patterns, noises and materials worked at 1024 pixels.",
+          "**Start with a library pattern.** Most rendered in our command-line check, but some failed when we asked for a detailed image.",
           "**An AI agent can build a material for you.** Its commands are open to an agent, so describe a surface and then change the blocks yourself.",
         ],
         bad: [
@@ -179,7 +179,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
             ],
           },
           {
-            q: "Can someone adjust my MaterialCraft material without MaterialCraft?",
+            q: "Can I share the sliders without MaterialCraft?",
             a: "**No.** TextureCraft’s guide says you can adjust a linked material in its desktop app, but only if MaterialCraft is installed too. Painter can’t read the file, so send finished images to anyone who doesn’t have both apps.",
             sources: [
               [
