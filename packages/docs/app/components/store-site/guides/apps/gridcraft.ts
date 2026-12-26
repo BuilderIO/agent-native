@@ -259,7 +259,7 @@ export const gridcraft: AppGuide = {
         {
           app: "Excel macros in an edited file",
           cells: [
-            { status: "partial", text: "Kept, cannot run" },
+            { status: "partial", text: "Depends on the file format" },
             "Keep Excel for running macros. The web edition’s .xlsx copy of one calculator lost its macros. The command-line tool kept them in all six .xlsm files we could edit.",
           ],
         },
