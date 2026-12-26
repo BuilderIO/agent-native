@@ -108,14 +108,14 @@ export const texturecraft: AppGuide = {
           app: "Exported texture maps + model with original UVs",
           cells: [
             { status: "partial", text: "One fill layer, per its makers" },
-            "Importing a folder of maps as one fill layer is described by TextureCraft’s makers. Painting over it loses the individual masks and layers. That transfer with a Painter export is untried here.",
+            "Importing a folder of maps as one fill layer is described by TextureCraft’s makers. Painting over it loses the individual masks and layers. We haven’t tried this with a Painter export.",
           ],
         },
         {
           app: "OBJ model that won’t open directly on Mac",
           cells: [
             { status: "partial", text: "Works via New Project" },
-            "File > New Project let us open the same OBJ in TextureCraft 0.7.3 on Mac.",
+            "One OBJ failed to open directly in TextureCraft 0.7.3 on Mac. File > New Project opened it.",
           ],
         },
       ],
@@ -260,7 +260,7 @@ export const texturecraft: AppGuide = {
     "studio-color":
       "TextureCraft shows the OpenColorIO setting but doesn’t let you use it.",
     "pen-pressure":
-      "Adobe documents pressure for brush size and flow. TextureCraft’s guide says desktop browsers lack pen pressure. The Mac and Linux apps added it in 0.7.3. A pen is untried here.",
+      "Adobe documents pressure for brush size and flow. TextureCraft’s guide says desktop browsers lack pen pressure. The Mac and Linux apps added it in 0.7.3. We haven’t tried a pen.",
     "alembic-models":
       "Adobe documents Alembic mesh import. Painter and TextureCraft bring in a single frame. TextureCraft rules out older HDF5 files. Whether Painter opens that older format is unknown.",
     "layer-masks":
@@ -296,7 +296,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Will I lose my work if TextureCraft crashes?",
-      "**Save copies as you work.** Agent-Native installs the web edition of 0.7.3. A choice of recovery copies is described in 0.7.4. Recovery is untested here.",
+      "**Save copies as you work.** Agent-Native installs the web edition of 0.7.3. The release notes for 0.7.4 describe a choice of recovery copies. We haven’t tested recovery.",
       "TextureCraft 0.7.4 release notes",
       "https://github.com/storytold/texturecraft/releases/tag/v0.7.4",
     ],
@@ -314,7 +314,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "How big do TextureCraft projects get?",
-      "**Allow room for project files as well as exported images.** One user reported a project with four large texture tiles and a couple of layers exceeding 1 GB in TextureCraft 0.3. The same project is unmeasured in the current version.",
+      "**Allow room for project files as well as exported images.** One user reported a project with four large texture tiles and a couple of layers exceeding 1 GB in TextureCraft 0.3. We haven’t measured project sizes in the current version.",
       "The report about file size",
       "https://github.com/storytold/texturecraft/issues/200",
     ],

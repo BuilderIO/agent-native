@@ -56,7 +56,7 @@ export const autocad: GuideData = {
         id: "dwg-files",
         name: "DWG files",
         values: ["verified", "partial", "missing", "partial"],
-        note: "CADCraft’s documentation says its desktop app (0.22.1) reads DWG files but can lose objects on save. In CADCraft web 0.21.0, attaching a DWG was refused with a DXF suggestion. LibreCAD has a basic DWG importer, but all five files failed to open on Linux in checks. QCAD Community on Linux found no DWG importer for any of the files we tried. QCAD reserves DWG for Professional.",
+        note: "CADCraft’s documentation says its desktop app (0.22.1) reads DWG files but can lose objects on save. CADCraft web 0.21.0 refused the DWG we tried to attach and suggested DXF. LibreCAD has a basic DWG importer, but none of our five files opened on Linux. QCAD Community on Linux couldn’t open any DWG we tried. QCAD reserves DWG for Professional.",
         sources: [
           "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-Core/files/GUID-5692ECA7-091D-446B-B946-BC8FF893E296.htm",
           "https://github.com/storytold/cadcraft/blob/v0.22.1/docs/file-format-parity.md#L24-L52",

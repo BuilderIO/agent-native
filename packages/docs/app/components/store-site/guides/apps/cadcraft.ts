@@ -144,7 +144,7 @@ export const cadcraft: AppGuide = {
     "dwg-files":
       "The web edition rejected our DWGs. CADCraft documents DWG support on desktop, but objects can disappear when you save back to DWG.",
     hatches:
-      "In our web test, an ANSI31 hatch left interior holes clear. Lists 23 patterns with no preview in the hatch dialog.",
+      "In our web test, an ANSI31 hatch left interior holes clear. CADCraft lists 23 patterns but shows no preview in the hatch dialog.",
     "formatted-notes":
       "You can’t preview final tab, indent or column placement while typing.",
     "linked-tables":
@@ -172,7 +172,7 @@ export const cadcraft: AppGuide = {
     "linked-drawings":
       "In our web test, trying to link a DXF opened a second tab with no reference. Desktop supports attaching, reloading and unloading drawings, but forgets unloaded state when you close the file.",
     "dxf-files":
-      "In our web test, a saved DXF reopened with editable hatch scale. Saves DXF 2000 through 2018 (no R12), and separate leader lines on multi-arrow callouts can merge.",
+      "In our web test, a saved DXF reopened with editable hatch scale. CADCraft saves DXF 2000 through 2018 but not R12, and separate leader lines on multi-arrow callouts can merge.",
     "grid-and-circle-copies":
       "Both support changing the count and spacing of grid and circular copies.",
     "drawing-comparison":

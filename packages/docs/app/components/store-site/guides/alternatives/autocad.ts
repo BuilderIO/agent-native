@@ -99,7 +99,7 @@ export const autocadAlternatives: AlternativesGuide = {
       intro:
         "CADCraft keeps the AutoCAD habit of a command line below the drawing and a Properties panel on the right.",
       good: "**Show a plan at scale.** CADCraft’s guide shows how to put a scaled view of a drawing on a sheet.",
-      bad: "**The Agent-Native version can’t open DWG.** DWG needs a DXF instead, and the web app has no autosave, so an unsaved tab is lost work.",
+      bad: "**The Agent-Native version can’t open DWG.** Ask for a DXF instead. The web app has no autosave either, so an unsaved tab is lost work.",
       slides: [
         {
           src: "/store-preview/guides/cadcraft/twin-vent.png",
@@ -125,7 +125,7 @@ export const autocadAlternatives: AlternativesGuide = {
           "**Fill a panel without covering the holes.** In CADCraft web 0.21.0, the holes stayed clear and the hatch was still editable after reopening the DXF. A monochrome plot printed the cyan hatch in black on one A4 page.",
         ],
         bad: [
-          "**The Agent-Native version can’t open DWG.** DWG needs a DXF instead, and the web app has no autosave, so saving often matters.",
+          "**The Agent-Native version can’t open DWG.** Ask for a DXF instead. The web app has no autosave, so save often.",
           "**Ask for a self-contained drawing.** CADCraft documents linked drawings only for its desktop app. The web app rejects a DWG attachment in favour of DXF, and a linked DXF opens in a separate tab instead.",
           "**Keep a copy of your plot settings.** CADCraft says it can’t read AutoCAD’s binary CTB or STB files, which control how lines look on paper.",
         ],
@@ -197,7 +197,7 @@ export const autocadAlternatives: AlternativesGuide = {
       intro:
         "LibreCAD is a free 2D drafting app for plans you can exchange as DXF.",
       good: "**Start with a DXF if you need the layers.** LibreCAD on Linux listed the layers in a three-bedroom house plan, including the glazing.",
-      bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and older DWGs failed to open in Linux checks.",
+      bad: "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and none of the five DWGs we tried on Linux opened.",
       slides: [
         {
           src: "/store-preview/guides/librecad-review/house.webp",
@@ -227,7 +227,7 @@ export const autocadAlternatives: AlternativesGuide = {
           "**Edit a symbol once to update every copy.** In LibreCAD on Linux, a ring added to one plant symbol appeared in all three copies, even after we reopened the drawing.",
         ],
         bad: [
-          "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and older DWGs failed to open in Linux checks.",
+          "**Ask for DXF before you start.** LibreCAD describes its DWG support as basic, and none of the five DWGs we tried on Linux opened.",
           "**Keep a PDF of each sheet.** After saving and reopening a drawing in LibreCAD, we found one empty layout in place of the two named sheets.",
         ],
         quotes: [
@@ -280,7 +280,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I print to scale from LibreCAD?",
-            a: "**Yes, for a PDF.** A scale of 1:50 in print preview exports to PDF. Drawing units come first, and a known length on the printout is the check that the scale held.",
+            a: "**Yes, to a PDF.** Set the drawing units first, choose a scale such as 1:50 in print preview, then export. Measure a known length on the printout to check the scale.",
             sources: [
               [
                 "LibreCAD’s common questions",
@@ -365,7 +365,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Should I choose QCAD Community or LibreCAD for DWG files?",
-            a: "**Ask for a DXF instead.** Neither LibreCAD nor QCAD Community opened DWGs in Linux checks, so a DWG return still needs AutoCAD.",
+            a: "**Ask for a DXF instead.** Neither LibreCAD nor QCAD Community opened any DWG we tried on Linux. If someone needs a DWG back, you’ll need another app, such as AutoCAD.",
             sources: [
               [
                 "LibreCAD’s FAQ",

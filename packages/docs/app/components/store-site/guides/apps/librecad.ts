@@ -206,7 +206,7 @@ export const librecad: AppGuide = {
     ],
     [
       "Can I recover unsaved changes in LibreCAD?",
-      "**If LibreCAD closes unexpectedly, look beside the original for a filename starting with #.** Open that autosaved file and save a new copy.",
+      "**If LibreCAD closes unexpectedly, look beside the original for a filename starting with #.** Open that autosaved file and save a new copy. That brought back our last circle after we forced the app to close.",
       "How LibreCAD names autosaved files",
       "https://docs.librecad.org/en/latest/getstart/configure.html",
     ],
