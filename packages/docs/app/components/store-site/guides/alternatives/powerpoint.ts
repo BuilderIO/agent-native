@@ -140,13 +140,13 @@ export const powerpointAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "Transitions appear stuttery, laggy, and less fluid than expected.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/deckcraft/issues/1624",
           },
           {
             kind: "bad",
             text: "I wanted to display a presentation from my university lecturer but it does not display correctly in DeckCraft, whereas in MS Powerpoint it is perfect.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/storytold/deckcraft/issues/2274",
           },
         ],
@@ -232,13 +232,13 @@ export const powerpointAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "Current export is fine visually, it just makes tables hard to edit after .pptx generation…",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/open-slide/open-slide/issues/731",
           },
           {
             kind: "bad",
             text: "When several people review a deck on the same self-hosted Open Slide instance, it’s hard to tell who left each comment.",
-            source: "GitHub, 2026",
+            source: "GitHub, 2026 (not included in the count)",
             url: "https://github.com/open-slide/open-slide/issues/643",
           },
         ],
