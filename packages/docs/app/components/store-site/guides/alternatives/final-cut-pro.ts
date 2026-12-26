@@ -5,9 +5,9 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
-  lead: "Apple’s Magnetic Timeline moves a connected title along with its interview clip by default. If you switch from Final Cut Pro to **Kdenlive**, **FilmCraft** or **Shotcut**, what happens to the titles, music and cuts you’ve already lined up?",
+  lead: "**Kdenlive**, **FilmCraft** and **Shotcut** are free editors that can take on new work, but none of them opened a Final Cut Pro edit intact. Stay with Final Cut Pro if you rely on the way its timeline keeps clips, titles and music together.",
   overview:
-    "Existing libraries still need Final Cut Pro for revisions on the Magnetic Timeline. For new work, Kdenlive’s manual shows how to cut between cameras, Shotcut’s release notes explain how to make captions from speech, and FilmCraft’s guide shows how to record volume changes as you listen. All three free editors use tracks, so moving a scene with its music and titles is the check that matters.",
+    "**Kdenlive** suits longer projects on any computer, and its manual covers multi-camera editing. **Shotcut** suits simple single-camera edits, and **FilmCraft** suits people who like Premiere Pro’s layout. All three use separate tracks, so check that music and titles move with a scene before you commit.",
   original: {
     intro:
       "Final Cut Pro is Apple’s video editor for Mac and iPad. This guide covers the Mac version.",
@@ -217,7 +217,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
     filmcraft: {
       keepsWindow: true,
       intro:
-        "FilmCraft is a track-based editor its makers still call an alpha. Get installs the web edition. The clip and pictures here show FilmCraft 0.21.1 for Mac.",
+        "FilmCraft is a free, track-based editor laid out like Premiere Pro. It reads some Final Cut Pro XML but skips titles, and its makers still call it an alpha.",
       slides: [
         clipSlide(filmcraftDesktop),
         {
@@ -245,8 +245,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML.",
-          "**Check gradual slowdowns.** In our test, a clip set to slow gradually from 100% to 25% over eight seconds in FilmCraft 0.21.1’s web edition came out at normal speed, in the preview and in the exported MOV.",
-          "**Bring your captions.** FilmCraft’s documentation says speech recognition is off in 0.21.1. Its web edition can import an SRT file instead, and it saved both captions we brought in to a new one.",
+          "**Check gradual slowdowns.** When we set a clip to slow down gradually, FilmCraft played it at normal speed, both in the preview and in the exported file.",
+          "**Bring your captions.** FilmCraft’s documentation says speech recognition is switched off. You can import an SRT file instead and save the captions to a new one.",
         ],
         quotes: [
           {
@@ -271,7 +271,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will FilmCraft preserve a title I made in Final Cut Pro?",
-            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles.\n\nThe title was gone when FilmCraft’s command-line tool exported an edit as FCPXML and reopened it. Keep a finished movie for reference.",
+            a: "Plan to recreate it. FilmCraft’s FCPXML importer skips titles.\n\nThe title was gone when FilmCraft exported an edit as FCPXML and reopened it. Keep a finished movie for reference.",
             sources: [
               [
                 "FilmCraft’s XML importer",
@@ -281,7 +281,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use my camera originals in FilmCraft?",
-            a: "Check the recording format first. FilmCraft 0.21.1 lists ProRes support but puts ProRes RAW, BRAW and other camera RAW formats on its missing list.\n\nKeep the originals and try converting a short clip before moving a shoot.",
+            a: "Check the recording format first. FilmCraft lists ProRes support but puts ProRes RAW, BRAW and other camera RAW formats on its missing list.\n\nKeep the originals and try converting a short clip before moving a shoot.",
             sources: [
               [
                 "FilmCraft’s camera formats",
@@ -295,7 +295,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I use my Audio Units in FilmCraft?",
-            a: "FilmCraft lists Audio Units and VST3 as unsupported in version 0.21.1. Save a mix with those effects applied if you need the same sound.",
+            a: "FilmCraft lists Audio Units and VST3 as unsupported. Save a mix with those effects applied if you need the same sound.",
             sources: [
               [
                 "FilmCraft’s plug-in limits",
@@ -404,7 +404,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           cells: [
             { status: "unknown", text: "We found no documented way" },
             { status: "missing", text: "Our test file didn’t open" },
-            "Kdenlive 26.12.0 didn’t open our FCPXML 1.13 test project through Open, OpenTimelineIO import, Add Clip or drag and drop. Start from the original footage or a finished movie.",
+            "Kdenlive didn’t open our FCPXML test project. Start from the original footage or a finished movie.",
           ],
         },
         {
@@ -420,12 +420,12 @@ export const finalCutProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "No importer in code" },
             { status: "missing", text: "Sample file didn’t open" },
-            "Shotcut 26.11.15 on Linux didn’t open the one sample FCPXML file we tried. To change individual shots, plan to rebuild the edit.",
+            "Shotcut didn’t open the one sample FCPXML file we tried. To change individual shots, plan to rebuild the edit.",
           ],
         },
       ],
       caption:
-        "FilmCraft 0.21.1 read all 11 FCPXML files we tried. None kept the titles on the main timeline. Ten timelines had no video items and one kept three nested clips.",
+        "FilmCraft read all 11 FCPXML files we tried. None kept the titles on the main timeline. Ten timelines had no video items and one kept three nested clips.",
     },
     body: "**Before you switch, save captions as SRT and back up the footage.** A finished movie lets you check the cut, but it won’t give you back the separate shots, titles and audio tracks.",
     evidence: {
