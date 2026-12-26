@@ -363,7 +363,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We used GridCraft’s command-line tool with small workbooks we made to match a Google Sheets download. Get installs the web edition.",
+        "GridCraft’s command-line tool opened 8 of 10 published Excel workbooks correctly. We checked opening only. We tested the Google Sheets formulas separately in small workbooks we made. Get installs the web edition.",
     },
     body: "**Moving suits a sheet that’s finished or only yours.** A live team sheet loses its sharing, version history and Apps Script macros, because the Excel download is only a copy.",
     evidence: {

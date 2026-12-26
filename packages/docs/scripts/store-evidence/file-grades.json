@@ -357,18 +357,12 @@
   "word": {
     "label": "Documents that came back right in Word after one small edit",
     "total": 12,
-    "passed": {
-      "WordCraft": 9,
-      "ONLYOFFICE Document Editor": 9
-    },
+    "passed": {},
     "counts": {
+      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. The count covers the return to Word only. A grade also needs a visual check in the editor.",
       "LibreOffice Writer": "3 of 12 GOV.UK documents came back right in Word after a script made one small edit without opening Writer’s window. In one that didn’t, the footnotes started at 8 instead of 1. We haven’t checked how the originals look in Writer itself.",
+      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself.",
       "GenOffice Docs": "11 of 12 GOV.UK documents came back right in Word after a script made one small edit with GenOffice’s command-line tool. In the twelfth, our edit inside a text box was never made. In GenOffice itself, 7 of the 12 originals looked the way they do in Word."
-    },
-    "note": "Graded on 12 published GOV.UK Word documents, roundtrip only: after one small edit in the app, did the document come back right in Word?",
-    "notes": {
-      "WordCraft": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in WordCraft’s web edition. In one that didn’t, a table lost its black shading, so white headings came back black on white. In WordCraft itself, 5 of the 12 originals looked the way they do in Word. The grade covers the return to Word only, not how the originals look in WordCraft.",
-      "ONLYOFFICE Document Editor": "9 of 12 GOV.UK documents came back right in Word after a script made one small edit in ONLYOFFICE’s own window. In one that didn’t, words were newly hyphenated throughout the text. We haven’t checked how the originals look in ONLYOFFICE itself, so the grade covers the return to Word only."
     }
   },
   "indesign": {
@@ -517,5 +511,35 @@
       "Umami": "Umami has no way to import Amplitude events"
     },
     "note": "Tested on Linux on December 26, 2026, opening only. We fixed a set of 10 events in Amplitude's Export API format before running anything: page views, sign-ups, purchases and other actions with properties. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away."
+  },
+  "arc": {
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
+  },
+  "google-chrome": {
+    "label": "Bookmarks that kept their link and edited title",
+    "total": 20,
+    "passed": {
+      "Brave": 20,
+      "Zen": 20,
+      "Firefox": 20
+    },
+    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "notes": {
+      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
+      "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
+    }
   }
 }
