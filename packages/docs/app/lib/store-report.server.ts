@@ -594,6 +594,20 @@ export function pageOrders() {
   return orders;
 }
 
+export function localizedSpeed<
+  T extends {
+    performance: number | null;
+    performanceNote?: string;
+    performanceHref?: string;
+  },
+>(row: T, paired = false, translatedNote?: string) {
+  if (paired) return withoutSpeed(row);
+  if (!row.performanceNote) return row;
+  if (!translatedNote || translatedNote === row.performanceNote)
+    return withoutSpeed(row);
+  return { ...row, performanceNote: translatedNote };
+}
+
 export function withoutSpeed<
   T extends {
     performance: number | null;
