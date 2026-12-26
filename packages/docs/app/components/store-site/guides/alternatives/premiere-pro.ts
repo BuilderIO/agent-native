@@ -1,8 +1,6 @@
 import {
   clipSlide,
-  filmcraftCaptions,
   filmcraftDesktop,
-  filmcraftMain,
 } from "../clips";
 import { filmcraftHighlights } from "../highlights/filmcraft";
 import { kdenliveHighlights } from "../highlights/kdenlive";
@@ -237,8 +235,6 @@ export const premiereProAlternatives: AlternativesGuide = {
           width: 3200,
           height: 2000,
         },
-        clipSlide(filmcraftMain),
-        clipSlide(filmcraftCaptions),
       ],
       review: {
         intro:

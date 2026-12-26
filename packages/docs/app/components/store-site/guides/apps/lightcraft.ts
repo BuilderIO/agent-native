@@ -1,4 +1,4 @@
-import { clipSlide, lightcraftEdit, lightcraftExposure, lightcraftMask, lightcraftNightfall } from "../clips";
+import { clipSlide, lightcraftExposure, lightcraftNightfall } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -54,8 +54,6 @@ export const lightcraft: AppGuide = {
     },
     clipSlide(lightcraftNightfall),
     clipSlide(lightcraftExposure),
-    clipSlide(lightcraftMask),
-    clipSlide(lightcraftEdit),
   ],
   clip: {
     src: "/store-preview/guides/lightroom/lightcraft-grid-clip.mp4?v=483c3f6cc9",

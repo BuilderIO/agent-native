@@ -4,7 +4,6 @@ import {
   pdfcraftOcr,
   pdfcraftPageJump,
   pdfcraftRotate,
-  pdfcraftForm,
   pdfcraftRedact,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -44,7 +43,6 @@ export const pdfcraft: AppGuide = {
       credit: works.earthAtNight,
     },
     clipSlide(pdfcraftRedact),
-    clipSlide(pdfcraftForm),
     {
       src: "/store-preview/guides/pdfcraft-review/edit-pdfcraft.webp",
       alt: "PdfCraft for Mac with a paragraph selected above a photo of Mount Etna.",
