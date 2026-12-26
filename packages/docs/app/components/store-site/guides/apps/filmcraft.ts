@@ -137,18 +137,7 @@ export const filmcraft: AppGuide = {
           ],
         },
       ],
-      credit: [
-        {
-          text: "Hou Yi Shoots the Suns",
-          href: "https://github.com/lemomo-ai/lemo-opuscar-films/blob/7a9f859bc2e9787fe42a3fac471e991b8439eded/README.md",
-        },
-        " by Lemomo (LemoLab), ",
-        {
-          text: "CC BY 4.0",
-          href: "https://creativecommons.org/licenses/by/4.0/",
-        },
-        ".",
-      ],
+      credit: [...creditParts([works.lemomo])],
     },
     {
       kind: "images",

@@ -14,6 +14,10 @@ Video and pictures from films
   https://commons.wikimedia.org/wiki/File:Aerial_imagery_of_fjords_and_rivers_in_Arctic_Norway.webm
   https://creativecommons.org/licenses/by/3.0/
   Changes: trimmed, color corrected and titled. Shown inside video editors.
+  "Hou Yi Shoots the Suns", "The Runaway Loaf" and "The Moon's Fax", Lemo-Opuscar by Lemomo (LemoLab), (c) 2026 SecondFirst Pty Ltd, trading as LemoLab, CC BY 4.0
+  https://github.com/lemomo-ai/lemo-opuscar-films/blob/7a9f859bc2e9787fe42a3fac471e991b8439eded/README.md
+  https://creativecommons.org/licenses/by/4.0/
+  Changes: short excerpts, edited together. Shown as an exported frame and inside FilmCraft.
   Tears of Steel, (CC) Blender Foundation, mango.blender.org, CC BY 3.0
   https://mango.blender.org/
   https://creativecommons.org/licenses/by/3.0/

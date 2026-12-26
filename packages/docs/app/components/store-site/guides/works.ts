@@ -109,6 +109,11 @@ export const works = {
     href: "https://zenodo.org/records/15802038",
     license: by40,
   },
+  lemomo: {
+    text: "Lemomo (LemoLab)",
+    href: "https://github.com/lemomo-ai/lemo-opuscar-films/blob/7a9f859bc2e9787fe42a3fac471e991b8439eded/README.md",
+    license: by40,
+  },
   macleod: {
     text: "Kevin MacLeod",
     href: "https://incompetech.com/",
