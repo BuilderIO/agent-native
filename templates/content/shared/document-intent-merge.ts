@@ -417,6 +417,30 @@ export function unsavedWordChanges(
 }
 
 /**
+ * Whether every line of `before` still stands in `body`, in the same order and
+ * each as one unbroken run of whole words in one line.
+ */
+export function holdsLinesWhole(body: string, before: string): boolean {
+  const lines = body.split("\n").map(wordsOf);
+  let line = 0;
+  let from = 0;
+  return before.split("\n").every((text) => {
+    const run = wordsOf(text);
+    if (run.length === 0) return true;
+    for (; line < lines.length; line += 1, from = 0) {
+      const words = lines[line] ?? [];
+      for (let at = from; at + run.length <= words.length; at += 1) {
+        if (run.every((word, index) => words[at + index] === word)) {
+          from = at + run.length;
+          return true;
+        }
+      }
+    }
+    return false;
+  });
+}
+
+/**
  * `saved` with what an editor typed in `live`, but not with what it deleted
  * there from `base`. Null where that has no certain place.
  */

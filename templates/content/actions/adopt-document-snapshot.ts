@@ -32,6 +32,7 @@ import { otherEditorSeenAt } from "../server/lib/open-editors.js";
 import {
   addsOnlyTo,
   bodyHoldsChanges,
+  holdsLinesWhole,
   savedWithTyping,
   unsavedWordChanges,
   withoutChange,
@@ -922,13 +923,7 @@ export default defineAction({
           displaced.keepsLiveText &&
           liveBefore.kind === "body" &&
           after.kind === "body" &&
-          addsOnlyTo(liveBefore.markdown, after.markdown) &&
-          // Every word is still whole too.
-          !unsavedWordChanges(
-            after.markdown,
-            liveBefore.markdown,
-            liveBefore.markdown,
-          ).deleted
+          holdsLinesWhole(after.markdown, liveBefore.markdown)
         )
           return decision;
         if (isNonEmptyMarkdown(text)) {

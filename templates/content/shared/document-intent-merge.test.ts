@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   hasWholeChange,
   bodyHoldsChanges,
+  holdsLinesWhole,
   holdsSave,
   leavesOut,
   mergeBlocksFieldEdits,
@@ -1374,6 +1375,33 @@ describe("what an editor changed and never saved", () => {
       deleted,
       typed,
     });
+  });
+});
+
+describe("holdsLinesWhole", () => {
+  it.each([
+    ["Plan\nEnd", "Plan now\nBudget\nmy End"],
+    ["Plan\n<empty-block/>\nEnd", "Plan\n<empty-block/>\nEnd here"],
+    ["Plan\nPlan", "Plan Plan"],
+    ["", "Plan"],
+  ])("finds the lines of %j in %j", (before, body) => {
+    expect(holdsLinesWhole(body, before)).toBe(true);
+  });
+  it.each([
+    ["Cost 20", "Cost 200"],
+    ["Ann", "Anna"],
+    ["call Bob", "call B ob"],
+    ["call Bob", "call B\nob"],
+    ["Ship Friday", "Ship Monday\nReview Friday"],
+    [
+      "First line here there\nThird",
+      "First line here\nSecond line there\nThird",
+    ],
+    ["Plan\nEnd", "End\nPlan"],
+    ["Plan\nPlan", "Plan\nEnd"],
+    ["Budget Spring", "Budget now Spring"],
+  ])("doesn't find those of %j in %j", (before, body) => {
+    expect(holdsLinesWhole(body, before)).toBe(false);
   });
 });
 

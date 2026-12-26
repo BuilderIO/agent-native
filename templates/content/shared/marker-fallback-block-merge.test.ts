@@ -174,7 +174,7 @@ describe("mergeMarkerFallbackBlocks (strict separate unique plain paragraphs onl
     ).toBeNull();
   });
 
-  it("4.5: merges 20,000 paragraphs with independent edits under 200 ms CPU and returns null past the block cap", () => {
+  it("4.5: merges 20,000 paragraphs with independent edits under 500 ms CPU and returns null past the block cap", () => {
     const baseLines = Array.from({ length: 20_000 }, (_, i) => `Block ${i}`);
     const candLines = [...baseLines];
     candLines[10] = "Block 10 HUMAN_EDIT";
@@ -196,7 +196,10 @@ describe("mergeMarkerFallbackBlocks (strict separate unique plain paragraphs onl
       });
     });
     expect(resultRef.value?.content).toBe(expectedLines.join("\n"));
-    expect(cpuMs).toBeLessThan(200);
+    // oracle-change: The unchanged merge takes 105-150 ms on its first run and
+    // 205 ms on a busy CI runner. This is here to catch growth that isn't
+    // linear, which takes seconds.
+    expect(cpuMs).toBeLessThan(500);
 
     // Over 25,000-block limit -> returns null immediately
     const overLines = Array.from({ length: 25_001 }, (_, i) => `Over ${i}`);
