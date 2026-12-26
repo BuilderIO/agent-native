@@ -1,4 +1,5 @@
 import type { AppGuide } from "../types";
+import { clipSlide, notecraftChecklist } from "../clips";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const notecraft: AppGuide = {
@@ -22,6 +23,7 @@ export const notecraft: AppGuide = {
     alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
   },
   slides: [
+    clipSlide(notecraftChecklist),
     {
       src: "/store-preview/guides/onenote/checklist-notecraft.webp",
       alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",

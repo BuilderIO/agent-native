@@ -1,4 +1,5 @@
 import { terminalPerformance } from "../terminal-performance";
+import { clipSlide, ghosttySearchClip } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -36,6 +37,7 @@ export const ghostty: AppGuide = {
     alt: "The output of a Git log in Ghostty, with green and red marks beside each changed file and the prompt at the bottom",
   },
   slides: [
+    clipSlide(ghosttySearchClip),
     {
       src: "/store-preview/guides/warp/ghostty-palette.webp",
       alt: "Ghostty’s command palette open over a Git log, with split typed and matching actions listed",

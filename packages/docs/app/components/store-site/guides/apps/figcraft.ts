@@ -3,7 +3,7 @@ import {
   figcraftCards,
   figcraftRadius,
   figcraftResize,
-} from "../clips";
+ figcraftPrototype,} from "../clips";
 import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 
@@ -38,7 +38,7 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source Figma alternative for Mac, Windows and Linux",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
-  slides: [clipSlide(figcraftRadius)],
+  slides: [clipSlide(figcraftRadius), clipSlide(figcraftPrototype)],
   headline: "How does FigCraft feel next to Figma?",
   body: "**Working together means sending files.** In the Agent-Native web edition, there’s no shared canvas that everyone has open, so agree on who has the current copy.",
   result: "A shared component library isn’t an option there either.",

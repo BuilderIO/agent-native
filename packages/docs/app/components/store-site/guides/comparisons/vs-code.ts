@@ -264,7 +264,7 @@ export const vsCode: GuideData = {
         id: "collab",
         name: "Live collaboration",
         values: ["verified", "partial", "verified"],
-        note: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension, which is in maintenance mode with no new features planned. Coder’s guide for VS Code (OSS) explains how to configure code-server for CodeTogether. Free sessions last up to an hour.",
+        note: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension. Coder’s guide for VS Code (OSS) explains how to configure code-server for CodeTogether. Free sessions last up to an hour.",
         sources: [
           "https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare",
           "https://coder.com/docs/code-server/collaboration",
