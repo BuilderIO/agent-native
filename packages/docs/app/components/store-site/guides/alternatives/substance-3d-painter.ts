@@ -5,7 +5,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
   slug: "substance-3d-painter",
   lead: "Painting rust, scratches and worn leather straight onto a 3D model is a joy, and Substance 3D Painter made it normal. The price is what sends people looking.",
   overview:
-    "TextureCraft puts materials, model and layers where Painter users expect them, but it is still early and its file format may change. ArmorPaint costs $19 once and is past 1.0. Material Maker builds the material first and paints second. Existing Painter projects stay editable only in Painter, because none of the three alternatives lists its SPP files.",
+    "TextureCraft puts materials, model and layers where Painter users expect them, but it is still early and its file format may change. ArmorPaint costs $19 once and is past 1.0. Material Maker builds the material first and paints second. None of the three alternatives opened any of the 12 Painter projects we tried.",
   original: {
     intro:
       "Adobe’s app for painting materials onto 3D models, widely used for games and film.",
@@ -284,7 +284,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           app: "TextureCraft",
           cells: [
-            { status: "missing", text: "Can’t read .spp" },
+            { status: "missing", text: "0 of 12 opened" },
             { status: "unknown", text: "Fill-layer import untried" },
             "Its makers say a folder of texture maps imports as one fill layer, leaving the original layers and masks behind. We haven’t tried this with a Painter export.",
           ],
@@ -292,7 +292,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           app: "ArmorPaint",
           cells: [
-            { status: "missing", text: ".spp not listed" },
+            { status: "missing", text: "0 of 12 opened" },
             { status: "missing", text: "Model only" },
             "Opens the model from OBJ, FBX, Blender or glTF files instead of the Painter project. The ready-made app costs $19 once.",
           ],
@@ -300,7 +300,7 @@ export const substance3dPainterAlternatives: AlternativesGuide = {
         {
           app: "Material Maker",
           cells: [
-            { status: "missing", text: "Own formats only" },
+            { status: "missing", text: "0 of 12 opened" },
             { status: "missing", text: "Start again" },
             "Its code loads only its own two project types, so a Painter project starts again from the model in its own format.",
           ],
